@@ -159,3 +159,9 @@ On the parity wire, compare the two hidden output pins at the fixed weight two f
 There is a direct causal restriction on the verifier itself. On this tape the input comes first and the proposed certificate follows a delimiter. In p steps on an n-bit input the head can inspect at most the first max(0,p−n−1) certificate bits. Cutting off everything beyond that point preserves the verifier's control state, including any answer it has given.
 
 This yields an unconditional statement about P. If a total verifier always finishes by n+1 steps, the same machine decides its language with an empty certificate. Longer polynomial deadlines can reach the witness, so extending this argument to all of NP would require a further bound on what the machine can do with the information that arrives. [Causal proof on the actual tape machine](research/locality.md#how-much-of-a-certificate-can-reach-the-tape-head)
+
+## 2026-11-22 · Trying a symbolic shortcut through perfect matchings
+
+Some physical partition sums can be evaluated by counting weighted perfect matchings in a planar graph. We tried replacing a soft two-input OR and its two independently adjustable pins by components of that kind. A perfect matching covers vertices in pairs. At each one-bit connection that fact restricts which labels can have nonzero weight.
+
+Four measurements suffice to test the proposed replacement. Switch the two requested pins through their four settings. A common middle gadget with the required parity forces the resulting 2×2 table to have determinant zero if all four entries are nonzero. The actual clause gives four positive entries and a nonzero determinant throughout the warm range. The discrepancy persists at constant readout accuracy. An algorithm using several parity sectors or larger interfaces would face a different test. [Matching experiment](research/matching-readout.md)

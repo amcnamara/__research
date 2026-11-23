@@ -1,6 +1,7 @@
 import PhysicalPnp.Cooling
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.Latency
+import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
