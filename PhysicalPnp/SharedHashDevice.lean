@@ -124,4 +124,153 @@ theorem description (p : ℕ) [NeZero p] (F : CNF (Fin d)) :
   rw [records_relabel]
   exact track_records _
 
+def residueVar (d : ℕ) {p : ℕ} [NeZero p] (c : PinHashSearch.Bucket p) : Var d p :=
+  .inr ((ZMod.finEquiv p).symm c.1,Fin.last d,(ZMod.finEquiv p).symm c.2)
+
+theorem residue_correct {p : ℕ} [NeZero p] (F : CNF (Fin d)) (y : Var d p → Bool)
+    (ok : (named p F).eval y = true) (c : PinHashSearch.Bucket p) :
+    y (residueVar d c) = true ↔ hash c.1 (y ∘ Sum.inl) = c.2 := by
+  let a := (ZMod.finEquiv p).symm c.1
+  have proof := last_flag (machine d a) (y ∘ includeTrack a) (((named_spec F y).mp ok).2 a) ((ZMod.finEquiv p).symm c.2)
+  change y (residueVar d c) = true ↔ (ZMod.finEquiv p).symm c.2 = path (machine d a) (y ∘ Sum.inl) (Fin.last d) at proof
+  have finish : (ZMod.finEquiv p) (path (machine d a) (y ∘ Sum.inl) (Fin.last d)) = hash c.1 (y ∘ Sum.inl) := by
+    simp only [machine,a,(ZMod.finEquiv p).apply_symm_apply,PhysicalHashQueries.path_value]
+    rfl
+  rw [proof]
+  constructor
+  · intro same
+    rw [← finish,← same,(ZMod.finEquiv p).apply_symm_apply]
+  · intro same
+    apply (ZMod.finEquiv p).injective
+    rw [(ZMod.finEquiv p).apply_symm_apply,finish,same]
+
+def ordinary (p : ℕ) (i : Fin d) := numbering d p (.inl i)
+def terminal (d : ℕ) {p : ℕ} [NeZero p] (c : PinHashSearch.Bucket p) := numbering d p (residueVar d c)
+
+theorem terminal_ne_ordinary {p : ℕ} [NeZero p] (c : PinHashSearch.Bucket p) (i : Fin d) :
+    terminal d c ≠ ordinary p i := by simp [terminal,ordinary,residueVar]
+
+def bitPins (p : ℕ) : Option (Fin d × Bool) → Fin (arity d p) → Option Bool
+  | none => fun _ => none
+  | some (i,b) => fun k => if k = ordinary p i then some b else none
+
+def pins {p : ℕ} [NeZero p] (key : Test d p) (k : Fin (arity d p)) : Option Bool :=
+  if k = terminal d key.1 then some true else bitPins p key.2 k
+
+private theorem matches_put (i : Fin n) (b : Bool) (requests : Fin n → Option Bool)
+    (free : requests i = none) (y : Fin n → Bool) :
+    Matches (fun j => if j=i then some b else requests j) y ↔ y i=b ∧ Matches requests y := by
+  constructor
+  · intro ok
+    refine ⟨ok i b (if_pos rfl),?_⟩
+    intro j c hj
+    have other : j ≠ i := by rintro rfl; rw [free] at hj; contradiction
+    exact ok j c ((if_neg other).trans hj)
+  · rintro ⟨hi,rest⟩ j c hj
+    by_cases same : j = i
+    · subst j
+      exact hi.trans (Option.some.inj (by simpa only [if_pos rfl] using hj))
+    · exact rest j c (by simpa only [if_neg same] using hj)
+
+private theorem bitPins_matches (p : ℕ) (key : Option (Fin d × Bool)) (y : Fin (arity d p) → Bool) :
+    Matches (bitPins p key) y ↔ bitTest key (y ∘ ordinary p) = true := by
+  cases key with
+  | none => simp [bitPins,bitTest,Matches]
+  | some v =>
+    obtain ⟨i,b⟩ := v
+    rw [bitPins,matches_put _ _ (fun _ => none) rfl]
+    simp [bitTest,Matches]
+
+theorem pins_match {p : ℕ} [NeZero p] (key : Test d p) (y : Fin (arity d p) → Bool) :
+    Matches (pins key) y ↔ y (terminal d key.1)=true ∧ bitTest key.2 (y ∘ ordinary p)=true := by
+  have free : bitPins p key.2 (terminal d key.1) = none := by
+    cases k : key.2 with
+    | none => rfl
+    | some v => obtain ⟨i,b⟩ := v; simp [bitPins,terminal_ne_ordinary]
+  exact (matches_put _ _ _ free y).trans (and_congr_right' (bitPins_matches p key.2 y))
+
+theorem models_iff {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) :
+    (∃ a : ParsimoniousCNF.Models (formula p F), Matches (pins key) a.val) ↔
+      ∃ x, F.eval x = true ∧ accepts key x = true := by
+  constructor
+  · rintro ⟨⟨y,ok⟩,matchBits⟩
+    let s := y ∘ numbering d p
+    have good : (named p F).eval s = true := by simpa only [formula,CNF.eval_relabel] using ok
+    have out := (pins_match key y).mp matchBits
+    have hashOK := (residue_correct F s good key.1).mp out.1
+    refine ⟨s ∘ Sum.inl,((named_spec F s).mp good).1,?_⟩
+    simpa only [accepts,Bool.and_eq_true,decide_eq_true_eq] using And.intro hashOK out.2
+  · rintro ⟨x,ok,test⟩
+    let s := extend (p:=p) x
+    let y := s ∘ (numbering d p).symm
+    have good : (named p F).eval s = true := named_extend F x ok
+    have back : y ∘ numbering d p = s := by funext v; simp [y]
+    have base : y ∘ ordinary p = x := by funext i; simp [y,s,ordinary,extend]
+    have raw : (formula p F).eval y = true := by simpa only [formula,CNF.eval_relabel,back] using good
+    have pair : hash key.1.1 x = key.1.2 ∧ bitTest key.2 x = true := by
+      simpa only [accepts,Bool.and_eq_true,decide_eq_true_eq] using test
+    obtain ⟨hashOK,bit⟩ := pair
+    have last := (residue_correct F s good key.1).mpr hashOK
+    refine ⟨⟨y,raw⟩,(pins_match _ y).mpr ⟨?_,?_⟩⟩
+    · simpa only [y,terminal,Function.comp_apply,Equiv.symm_apply_apply] using last
+    · rwa [base]
+
+def reply {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) : Bool :=
+  IsingPinnedFeasibility.query (formula p F) (pins key)
+
+private theorem response_iff {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) :
+    responses (PhysicalHashQueries.modelPool F) key = true ↔ ∃ x, F.eval x = true ∧ accepts key x = true := by
+  simp [responses,PinBatchSearch.reply,Finset.Nonempty,PinHashSearch.mask,PhysicalHashQueries.modelPool]
+
+theorem reply_eq {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) :
+    reply F key = responses (PhysicalHashQueries.modelPool F) key := by
+  apply Bool.eq_iff_iff.mpr
+  rw [reply,IsingPinnedFeasibility.query_iff,models_iff,response_iff]
+
+/-- Either fixed polarity of the physical gauge gives the same full bank of answers. -/
+theorem clamped_iff {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) (gauge : Bool) :
+    IsingPinnedClamps.Feasible (formula p F) (pins key) gauge ↔ responses (PhysicalHashQueries.modelPool F) key = true := by
+  rw [IsingPinnedClamps.feasible_iff,models_iff,response_iff]
+
+/-- The gauge and selector are always addressed, in addition to these formula coordinates. -/
+def addresses {p : ℕ} [NeZero p] (key : Test d p) : Finset (Fin (arity d p)) :=
+  insert (terminal d key.1) (match key.2 with | none => ∅ | some (i,_) => {ordinary p i})
+
+theorem specified_eq {p : ℕ} [NeZero p] (key : Test d p) :
+    IsingPinnedClamps.specified (pins key) = addresses key := by
+  rcases key with ⟨c,none|⟨i,b⟩⟩
+  · ext k
+    by_cases h : k = terminal d c <;> simp [IsingPinnedClamps.specified,pins,bitPins,addresses,h]
+  · ext k
+    by_cases ht : k = terminal d c <;> by_cases hi : k = ordinary p i <;>
+      simp [IsingPinnedClamps.specified,pins,bitPins,addresses,ht,hi,Ne.symm (terminal_ne_ordinary c i)]
+
+theorem port_count {p : ℕ} [NeZero p] (key : Test d p) :
+    (IsingPinnedClamps.specified (pins key)).card + 2 = if key.2.isSome then 4 else 3 := by
+  rw [specified_eq]
+  rcases key with ⟨c,none|⟨i,b⟩⟩ <;> simp [addresses,terminal_ne_ordinary]
+
+theorem resources {p : ℕ} [NeZero p] (F : CNF (Fin d)) (key : Test d p) :
+    let D := formula p F
+    let N := IsingTwoTrackVerifier.order D
+    (IsingPinnedClamps.panel D (pins key) (IsingPinnedClamps.row N)).card =
+      (if key.2.isSome then 4 else 3) * (2*N+1) := by
+  dsimp only
+  rw [(IsingPinnedClamps.resources (formula p F) (pins key)).2,port_count]
+
+/-- The prime chosen from a public multiplicity promise yields polynomial
+variable and clause-record counts for the entire fixed device input. -/
+theorem promise_budget (F : CNF (Fin d)) (r : ℕ) :
+    let p := PinHashSearch.modulus d r
+    let bound := 2*(d*r+1)
+    arity d p ≤ d+bound*((d+1)*bound) ∧
+      records (formula p F) ≤ records F+bound*(2+d*(bound*8)+bound*(bound*3)) := by
+  dsimp only
+  have h := (PinHashSearch.modulus_spec d r).2.2
+  constructor
+  · unfold arity
+    gcongr
+  · apply (description _ F).trans
+    gcongr
+
 end PhysicalPnp.SharedHashDevice
