@@ -127,4 +127,35 @@ theorem decode_verifier (V : Machine) (x : Word) (w t : ℕ) (total : Thermal.To
   exact scan_checked (IsingImprovement.graph F) (IsingImprovement.reference F) u (IsingImprovement.tryCertificate V x w t total)
     (fun S => (IsingImprovement.tryCertificate_iff V x w t total S).mpr) f zero mono concave band low
 
+def Downhill (F : LocalReferenceSpin.Formula d) (f : ℚ→ℚ) :=
+  ∃ u,InBand 1 u ∧ score (IsingImprovement.graph F) (IsingImprovement.reference F) f u<0
+
+theorem word_iff (V : Machine) (x : Word) (w t : ℕ) (total : Thermal.TotalAt V x w t)
+    (f : ℚ→ℚ) (zero : f 0=0) (positive : 0<f 1)
+    (mono : MonotoneOn f (Set.Icc 0 1)) (concave : ConcaveOn ℚ (Set.Icc 0 1) f) :
+    Downhill (ParsimoniousCNF.verifierCNF V x w t) f ↔ Nonempty (Thermal.AcceptingCertificates V x w t) :=
+  (downhill_iff _ _ f zero positive mono concave).trans (IsingImprovement.cut_iff_certificate V x w t total)
+
+/-- The proposed deterministic decider receives only the ordinary input.
+The response law is fixed for the theorem and the output language needs
+no oracle for measuring or preparing a field. -/
+theorem p_equals_np_iff (f : ℚ→ℚ) (zero : f 0=0) (positive : 0<f 1)
+    (mono : MonotoneOn f (Set.Icc 0 1)) (concave : ConcaveOn ℚ (Set.Icc 0 1) f) :
+    PEqualsNP ↔ ∀ (V : Machine) (w t : Polynomial ℕ),
+      (∀ x,Thermal.TotalAt V x (w.eval x.length) (t.eval x.length)) →
+      ∃ L : Language,InP L ∧ ∀ x,L x=true ↔ Downhill (ParsimoniousCNF.verifierCNF V x (w.eval x.length) (t.eval x.length)) f := by
+  have word (V : Machine) (w t : Polynomial ℕ) (x : Word) :
+      IsingImprovement.language V w t x=true ↔ Downhill (ParsimoniousCNF.verifierCNF V x (w.eval x.length) (t.eval x.length)) f := by
+    rw [IsingImprovement.language,decide_eq_true_eq]
+    exact (downhill_iff _ _ f zero positive mono concave).symm
+  rw [IsingImprovement.p_equals_np_iff_improvement]
+  constructor
+  · intro solve V w t total
+    exact ⟨_,solve V w t total,word V w t⟩
+  · intro solve V w t total
+    obtain ⟨L,fast,accept⟩ := solve V w t total
+    have eq : L=IsingImprovement.language V w t := funext fun x =>
+      Bool.eq_iff_iff.mpr ((accept x).trans (word V w t x).symm)
+    exact eq ▸ fast
+
 end PhysicalPnp.SignedCutConcaveResponse
