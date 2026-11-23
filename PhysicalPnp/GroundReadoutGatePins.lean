@@ -11,6 +11,7 @@ open LocalReferenceSpin (Formula Spin Occ ClauseId Factor acc socket sites liter
 open GroundReadoutTernary (program)
 open private wire_use from PhysicalPnp.LocalReferenceSpin
 open private sum_clause_lengths from PhysicalPnp.LocalReferenceSpin
+open private median_pair from PhysicalPnp.GroundReadoutGate
 
 def Hits (F : Formula n) (pins : Finset (Spin F)) : Prop :=
   ∀ o : Occ F, ∃ v ∈ pins, v ∈ (program F (some (.gate o))).address
@@ -111,5 +112,55 @@ private theorem chain_groups (n : ℕ) (b : Bool) (c : ClauseId (WarmEqualityCha
 theorem chain_minimum (n : ℕ) (b : Bool) : minimum (WarmEqualityChain.formula n b)=2*n+2 := by
   simp only [minimum,chain_groups,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
     smul_eq_mul,mul_one,WarmEqualityChain.clauses]
+
+def restricted (F : Formula n) (pins : Finset (Spin F)) (fixed : Spin F→Bool) (o : Occ F) : Predicate :=
+  fun x => ordered F o fun j => if ports F o j∈pins then fixed (ports F o j) else x j
+
+private theorem depends_on_pair (r : Predicate) (i j : Fin 3)
+    (locality : ∀ x y : Triple, x i=y i → x j=y j → r x=r y) : Closed r := by
+  intro x y z hx hy hz
+  let m := SignedGroundMedian.combine SignedGroundMedian.middle x y z
+  have pair : (m i,m j)=(x i,x j) ∨ (m i,m j)=(y i,y j) ∨ (m i,m j)=(z i,z j) :=
+    median_pair ..
+  rcases pair with h|h|h
+  · exact (locality _ _ (congrArg Prod.fst h) (congrArg Prod.snd h)).trans hx
+  · exact (locality _ _ (congrArg Prod.fst h) (congrArg Prod.snd h)).trans hy
+  · exact (locality _ _ (congrArg Prod.fst h) (congrArg Prod.snd h)).trans hz
+
+/-- For every assignment of the pins, the local table is majority closed
+exactly when its address list contains a pin. The claim concerns these
+original tables individually before global constraint propagation. -/
+theorem restricted_closed_iff (F : Formula n) (pins : Finset (Spin F)) (fixed : Spin F→Bool) (o : Occ F) :
+    Closed (restricted F pins fixed o) ↔ ∃ v∈pins, v∈(program F (some (.gate o))).address := by
+  rw [occurrence_addresses]
+  have eq : (∃ v∈pins, v∈List.ofFn (ports F o)) ↔ ∃ j, ports F o j∈pins := by
+    constructor
+    · rintro ⟨v,h,m⟩
+      obtain ⟨j,rfl⟩ := List.mem_ofFn.mp m
+      exact ⟨j,h⟩
+    · rintro ⟨j,h⟩; exact ⟨_,h,List.mem_ofFn.mpr ⟨j,rfl⟩⟩
+  rw [eq]
+  constructor
+  · intro closed
+    by_contra! no
+    have same : restricted F pins fixed o=ordered F o := by
+      funext x; simp [restricted,no]
+    rw [same] at closed
+    exact occurrence_not_closed F o closed
+  · rintro ⟨p,member⟩
+    apply depends_on_pair _ (first p) (second p)
+    intro x y hx hy
+    apply congrArg (ordered F o)
+    funext j
+    have cover : j=p ∨ j=first p ∨ j=second p := by
+      fin_cases p <;> fin_cases j <;> decide
+    rcases cover with rfl|rfl|rfl
+    · simp [member]
+    · rw [hx]
+    · rw [hy]
+
+theorem hits_iff_closed (F : Formula n) (pins : Finset (Spin F)) (fixed : Spin F→Bool) :
+    Hits F pins ↔ ∀ o, Closed (restricted F pins fixed o) :=
+  forall_congr' fun o => (restricted_closed_iff F pins fixed o).symm
 
 end PhysicalPnp.GroundReadoutGate
