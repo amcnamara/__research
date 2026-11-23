@@ -8,9 +8,12 @@ finite record. This ideal minimum differs from the energy of a prepared sample. 
 
 namespace PhysicalPnp.Verification
 
-def feasibleEnergies (V : Machine) (x : Word) (limit t : ℕ) : Set ℕ :=
-  {e | ∃ w : Word, w.length ≤ limit ∧ ∃ h : History V.Site t,
+def witnessEnergies (V : Machine) (x w : Word) (t : ℕ) : Set ℕ :=
+  {e | ∃ h : History V.Site t,
     energy V.signalRule (initialWindow (loadPair V.device x w) 0 t) V.device.read true h = e}
+
+def feasibleEnergies (V : Machine) (x : Word) (limit t : ℕ) : Set ℕ :=
+  {e | ∃ w : Word, w.length ≤ limit ∧ e ∈ witnessEnergies V x w t}
 
 /-- An honest computation pays at most one unit, the output pin, for any requested answer. -/
 theorem honest_energy_le_one {S : Type} [DecidableEq S] (rule : Rule S) {t : ℕ}
@@ -22,11 +25,32 @@ theorem honest_energy_le_one {S : Type} [DecidableEq S] (rule : Rule S) {t : ℕ
   rw [zero, zero_add]
   split <;> decide
 
-private theorem feasible_small (V : Machine) (x : Word) (limit t : ℕ) :
-    ∃ e ∈ feasibleEnergies V x limit t, e ≤ 1 := by
-  let row := initialWindow (loadPair V.device x []) 0 t
-  exact ⟨_, ⟨[], Nat.zero_le _, build V.signalRule row, rfl⟩,
+private theorem witness_small (V : Machine) (x w : Word) (t : ℕ) :
+    ∃ e ∈ witnessEnergies V x w t, e ≤ 1 := by
+  let row := initialWindow (loadPair V.device x w) 0 t
+  exact ⟨_, ⟨build V.signalRule row, rfl⟩,
     honest_energy_le_one V.signalRule row V.device.read true⟩
+
+private theorem least_penalty (energies : Set ℕ) (b : Bool) (zero : 0 ∈ energies ↔ b = true)
+    (small : ∃ e ∈ energies, e ≤ 1) : IsLeast energies (if b then 0 else 1) := by
+  cases hx : b with
+  | true => exact ⟨zero.mpr hx, fun _ _ => Nat.zero_le _⟩
+  | false =>
+    have absent : 0 ∉ energies := fun hz => Bool.noConfusion (hx.symm.trans (zero.mp hz))
+    obtain ⟨e, he, small⟩ := small
+    have positive {a : ℕ} (ha : a ∈ energies) : 0 < a :=
+      Nat.pos_of_ne_zero (fun h => absent (h ▸ ha))
+    have one : e = 1 := Nat.le_antisymm small (positive he)
+    exact ⟨one ▸ he, fun _ ha => positive ha⟩
+
+/-- Optimizing the history with the witness pinned gives the same energy, one,
+for every rejected witness, independent of how many input bits it gets wrong. -/
+theorem pinned_minimum_energy (V : Machine) (x w : Word) (t : ℕ) (b : Bool)
+    (result : (V.run (V.initial x w) t).control = .halt b) :
+    IsLeast (witnessEnergies V x w (t + t + 1)) (if b then 0 else 1) := by
+  apply least_penalty _ _ _ (witness_small ..)
+  simpa only [witnessEnergies, Set.mem_setOf_eq, energy_zero_iff, Observed] using
+    observed_halt_iff V x w t b true result
 
 /-- For the same verifier and polynomial budgets at all lengths, the minimum is
 exactly zero on yes inputs and exactly one on no inputs. -/
@@ -35,18 +59,9 @@ theorem np_minimum_energy {L : Language} (mem : InNP L) :
       IsLeast (feasibleEnergies V x (s.eval x.length) (clock.eval x.length))
         (if L x then 0 else 1) := by
   obtain ⟨V, s, clock, spec⟩ := np_zero_energy mem
-  refine ⟨V, s, clock, fun x => ?_⟩
-  let energies := feasibleEnergies V x (s.eval x.length) (clock.eval x.length)
-  have zero : 0 ∈ energies ↔ L x = true := (spec x).symm
-  cases hx : L x with
-  | true => exact ⟨zero.mpr hx, fun _ _ => Nat.zero_le _⟩
-  | false =>
-    have absent : 0 ∉ energies := fun hz => Bool.noConfusion (hx.symm.trans (zero.mp hz))
-    obtain ⟨e, he, small⟩ := feasible_small V x (s.eval x.length) (clock.eval x.length)
-    have positive {a : ℕ} (ha : a ∈ energies) : 0 < a :=
-      Nat.pos_of_ne_zero (fun h => absent (h ▸ ha))
-    have one : e = 1 := Nat.le_antisymm small (positive he)
-    exact ⟨one ▸ he, fun _ ha => positive ha⟩
+  refine ⟨V, s, clock, fun x => least_penalty _ _ (spec x).symm ?_⟩
+  obtain ⟨e, he, small⟩ := witness_small V x [] (clock.eval x.length)
+  exact ⟨e, ⟨[], Nat.zero_le _, he⟩, small⟩
 
 /-- One additional output constraint beyond the input pins and transitions. -/
 def terms (t : ℕ) : ℕ := (t + 1) ^ 2 + 1
