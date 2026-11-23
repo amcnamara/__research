@@ -99,6 +99,22 @@ theorem binary_tv (coin : GibbsLastUpdate.Coins V) (i : V) (x y : V → Bool) :
   rw [opposite,abs_neg]
   ring
 
+/-- Changing one free coordinate has zero effect at nonneighbors, and at
+most the single-bond influence at a free neighbor, under arbitrary pins. -/
+theorem pinned_one_tv (G : SignedCut.Network V J) (simple : Simple G) {z : ℝ} (pos : 0 < z) (cold : z ≤ 1)
+    (pins : Finset V) (fixed : V → Bool) (i j : Free pins) (x y : Free pins → Bool)
+    (otherSame : ∀ k, k ≠ j → x k = y k) :
+    (∑ b, |(GibbsHeatCoins.coins (pinnedEnergy G pins fixed) pos).prob i x b -
+      (GibbsHeatCoins.coins (pinnedEnergy G pins fixed) pos).prob i y b|)/2 ≤
+      if j.val ∈ neighborhood G i.val then influence z else 0 := by
+  rw [binary_tv,pinned_coin,pinned_coin]
+  apply one_neighbor G simple pos cold
+  intro k diff
+  by_cases locked : k ∈ pins
+  · simp [extend,locked]
+  · simp only [extend,dif_neg locked]
+    exact otherSame ⟨k,locked⟩ (fun eq => diff (congrArg Subtype.val eq))
+
 variable [Fintype V]
 
 omit [DecidableEq J] in
