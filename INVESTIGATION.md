@@ -17,3 +17,9 @@ Three experiments are taking shape. One gives a device questions *after* it has 
 ## 2026-11-22 · How much of the universe must the observer simulate?
 
 Imagine a line of cells that send information just one position per tick. To predict one cell after three ticks we need seven initial cells. The first step computes five new cells, the second computes three, and the last computes one. Lean now checks the general calculation. At time t, a finite evaluator reads 2t + 1 initial cells and calls the local rule exactly t² times. A mathematically infinite line can therefore give a prediction with a finite, explicitly counted computation. This gives us a yardstick for comparing more ambitious physical models.
+
+## 2026-11-22 · One bit sent in the other direction
+
+One side of a boundary holds a formula. The other side fixes every variable and asks whether that assignment satisfies the formula. For three variables there are eight possible assignments. A sender who gets no hint must cover all eight answers. A single bit from the observer identifies which half of the table matters, and four reply bits then suffice. Lean checks both the lower bound and a protocol attaining it, including a receiver that already holds information about the formula.
+
+The example also explains why the units matter. The bound grows exponentially in the number of **variables**. A formula describing an arbitrary table can itself be that large. Measured in **input bits**, sending the formula across and evaluating it locally always works here. A separation argument has to survive that option. [Transmission experiment](research/transmission.md)
