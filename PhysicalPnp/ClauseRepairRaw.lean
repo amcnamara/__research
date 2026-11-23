@@ -47,6 +47,22 @@ def load (method : Method) (p : Packed) : Option Result :=
 
 def search (method : Method) (w : Word) := (SpectralRawFormula.parse w).bind (load method)
 
+theorem verified_result (w : Word) (r : Result) (parsed : SpectralRawFormula.parse w=some r.input)
+    (checked : r.input.formula.eval r.assignment=true) :
+    (∃ F : Std.Sat.CNF ℕ,HistoryCNF.parse w=some F ∧ F.eval r.raw=true) ∧
+    IsingImprovement.weight r.input.formula (EqualityChainCut.candidate r.input.formula r.assignment)= -2 := by
+  cases r with
+  | mk p a =>
+    obtain ⟨F,original,packed⟩ := (SpectralRawFormula.parse_eq ..).mp parsed
+    change SpectralRawFormula.pack F=p at packed
+    subst p
+    have zero := (EqualityChainCut.zero_violations ..).mpr checked
+    refine ⟨⟨F,original,?_⟩,?_⟩
+    · apply (HotReadout.violations_zero ..).mp
+      rw [Result.raw,SpectralRawFormula.extend_energy]
+      exact zero
+    · exact (EqualityChainCut.candidate_weight _ _).trans (by rw [zero]; decide)
+
 theorem certificate (method : Method) (w : Word) (r : Result) (hit : search method w=some r) :
     (∃ F : Std.Sat.CNF ℕ,HistoryCNF.parse w=some F ∧ F.eval r.raw=true) ∧
     IsingImprovement.weight r.input.formula (EqualityChainCut.candidate r.input.formula r.assignment)= -2 := by
@@ -57,13 +73,7 @@ theorem certificate (method : Method) (w : Word) (r : Result) (hit : search meth
   | some a =>
     cases checked : p.formula.eval a <;> simp [made,checked] at found
     subst r
-    obtain ⟨F,original,rfl⟩ := (SpectralRawFormula.parse_eq ..).mp parsed
-    have zero := (EqualityChainCut.zero_violations ..).mpr checked
-    refine ⟨⟨F,original,?_⟩,?_⟩
-    · apply (HotReadout.violations_zero ..).mp
-      rw [Result.raw,SpectralRawFormula.extend_energy]
-      exact zero
-    · simp [EqualityChainCut.candidate_weight,zero]
+    exact verified_result w _ parsed checked
 
 theorem sound (method : Method) (w : Word) (hit : (search method w).isSome=true) :
     HistoryCNF.BinarySAT w := by
