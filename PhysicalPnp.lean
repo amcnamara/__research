@@ -13,6 +13,7 @@ import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.EqualityChainCutTable
+import PhysicalPnp.EqualityChainObservers
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FiniteFilterCNF
@@ -21,7 +22,11 @@ import PhysicalPnp.FixedBathTickets
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.GibbsPatternMean
+import PhysicalPnp.GroundReadoutChoiceCapacity
+import PhysicalPnp.GroundReadoutFlowBudget
 import PhysicalPnp.GroundReadoutFlowDecision
+import PhysicalPnp.GroundReadoutGadgets
+import PhysicalPnp.GroundReadoutGatePins
 import PhysicalPnp.GroundReadoutTernary
 import PhysicalPnp.HotChain
 import PhysicalPnp.IndependentBathCopies
