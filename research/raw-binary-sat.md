@@ -5,7 +5,7 @@ The binary language reads framed lists of clauses, literals and little-endian va
 Each comparison uses cursors pointing to positions on the original tape. A fixed finite transition table copies or advances the cursors. Two full one-head sweeps implement a cursor instruction, and the two-symbol lookahead layer accounts for its own overhead. For raw input length $n$ and any mask of length at most $n$, the actual single-head verifier halts by
 
 $$
-4\big[n\big(n(2n+3)+2\big)+2n+3\big](2n+2).
+4\big[n\big(n(2n+3)+2\big)+2n+3\big]\, (2n+2).
 $$
 
 This proves `BinarySATMembership.inNP` for every raw string on the project's model. Each negative cut on the associated two-track device yields a selection mask and an assignment satisfying the formula returned by the parser. The fixed device also recovers a mask in $n+1$ adaptive one-bit feasibility replies. [Cursor simulation](../PhysicalPnp/BinarySATCursors.lean) · [Quartic-clock membership](../PhysicalPnp/BinarySATMembership.lean) · [Raw SAT, cuts and assignments](../PhysicalPnp/BinarySATPhysical.lean)
