@@ -179,5 +179,25 @@ theorem planar_pair (D : Problem w m) (i : Fin w) (hm : 0 < m) (l : ℕ)
     exact ⟨by linarith, by linarith⟩
   exact specified_pair (mem D i hm l) (mem D' i' hm' l') ne
 
+/-- Four forward calls distinguish the two endpoint rates of a single fixed-bath bond. -/
+theorem four_call_control :
+    yesProbability (accepting (1/3) 4) (run repeatForward (2/3) (ket 0) 4) = 6272/6561 ∧
+    yesProbability (accepting (1/3) 4) (run repeatForward (1/3) (ket 0) 4) = 0 := by
+  have hp : (2/3:ℝ) ∈ Set.Icc (1/4:ℝ) (3/4) := ⟨by norm_num, by norm_num⟩
+  have hr : (1/3:ℝ) ∈ Set.Icc (1/4:ℝ) (3/4) := ⟨by norm_num, by norm_num⟩
+  refine ⟨?_, reference_rejected hr _⟩
+  rw [acceptance hp]
+  let d := angle (2/3)-angle (1/3)
+  have s : Real.sin d = 1/3 := by
+    rw [show d = angle (2/3)-angle (1/3) from rfl, Real.sin_sub,
+      sin_angle hp, cos_angle hr, cos_angle hp, sin_angle hr,
+      show (1:ℝ)-1/3=2/3 by norm_num, show (1:ℝ)-2/3=1/3 by norm_num,
+      ← sq, ← sq, Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num)]
+    norm_num
+  have c : Real.cos d ^ 2 = 8/9 := by nlinarith only [s, Real.sin_sq_add_cos_sq d]
+  change Real.sin ((4:ℝ)*d)^2 = _
+  rw [show (4:ℝ)*d = 2*(2*d) by ring, Real.sin_two_mul, Real.sin_two_mul, Real.cos_two_mul, s, c]
+  nlinarith only [c]
+
 end
 end PhysicalPnp.RotationReadout
