@@ -74,8 +74,7 @@ import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
-import PhysicalPnp.UniformVerifierSearch
-import PhysicalPnp.VerifierThermalDefects
+import PhysicalPnp.VerifierReadoutDecision
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessDetectorNoise
 import PhysicalPnp.WitnessHorizon
