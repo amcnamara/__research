@@ -1,4 +1,6 @@
 import PhysicalPnp.AreaSimulation
+import PhysicalPnp.BackgroundNative
+import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BinaryField
 import PhysicalPnp.Cooling
 import PhysicalPnp.FermionParity
