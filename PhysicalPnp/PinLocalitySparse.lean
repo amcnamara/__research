@@ -167,4 +167,43 @@ theorem two_words (w : Finset (Word d)) (few : w.card ≤ 2) :
     recover d 1 (reply w) = w ∧ (bank d 2).length = (2*d+1)^2 :=
   ⟨recovery w few,bank_length _ _⟩
 
+theorem sound (w : Finset (Word d)) : recover d t (reply w) ⊆ w := by
+  intro x hx
+  obtain ⟨ps,_,hit⟩ := Finset.mem_biUnion.mp hx
+  have one := (emitted w ps x).mp hit
+  exact (Finset.mem_filter.mp (one ▸ Finset.mem_singleton_self x : x ∈ select w ps)).1
+
+/-- Finding one member can use every pin pattern up to logarithmic isolation
+order, together with the extra pin that reads each candidate bit. -/
+theorem some_row (w : Finset (Word d)) (live : w.Nonempty) (few : w.card ≤ r) :
+    (recover d r.log2 (reply w)).Nonempty := by
+  obtain ⟨card,power,_⟩ := PinningOrder.isolation w live
+  obtain ⟨x,one⟩ := Finset.card_eq_one.mp card
+  have room := (Nat.le_log2 (ne_of_gt ((Finset.card_pos.mpr live).trans_le few))).mpr (power.trans few)
+  exact ⟨x,Finset.mem_biUnion.mpr ⟨_,List.mem_toFinset.mpr ((mem_bank _).mpr room),
+    (emitted _ _ _).mpr one⟩⟩
+
+/-- Pick a particular recovered word by its explicit binary index. -/
+def first (d t : ℕ) (out : Pattern d → Bool) : Option (Word d) :=
+  let indices := (recover d t out).image (Transmission.wordIndex d)
+  if h : indices.Nonempty then some ((Transmission.wordIndex d).symm (indices.min' h)) else none
+
+theorem find_one (w : Finset (Word d)) (live : w.Nonempty) (few : w.card ≤ r) :
+    ∃ x ∈ w, first d r.log2 (reply w) = some x := by
+  have h := (some_row w live few).image (Transmission.wordIndex d)
+  obtain ⟨x,hx,eq⟩ := Finset.mem_image.mp (Finset.min'_mem _ h)
+  refine ⟨x,sound w hx,?_⟩
+  simp only [first,dif_pos h,Option.some.injEq]
+  rw [← eq,Equiv.symm_apply_apply]
+
+/-- At 64 coordinates and at most 65 witnesses, the fixed bank for finding
+one member is already smaller than the necessary bank for finding them all. -/
+theorem separate_at_64 : (bank 64 (Nat.log2 65 + 1)).length < 2^64 := by
+  have scale : Nat.log2 65 = 6 := by
+    apply Nat.le_antisymm
+    · exact Nat.le_of_lt_succ ((Nat.log2_lt (by decide : 65 ≠ 0)).mpr (by decide))
+    · exact (Nat.le_log2 (by decide : 65 ≠ 0)).mpr (by decide)
+  rw [bank_length,scale]
+  norm_num
+
 end PhysicalPnp.PinLocalitySparse

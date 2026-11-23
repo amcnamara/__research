@@ -97,4 +97,10 @@ theorem physical_recovery (F : Formula d) (few : (PinLocalityCNF.models F).card 
   rw [physical_reply]
   exact ⟨PinLocalitySparse.recovery _ few, PinLocalitySparse.bank_length _ _⟩
 
+theorem physical_find_one (F : Formula d) (live : (PinLocalityCNF.models F).Nonempty)
+    (few : (PinLocalityCNF.models F).card ≤ r) :
+    ∃ x ∈ PinLocalityCNF.models F, PinLocalitySparse.first d r.log2 (physical F) = some x := by
+  rw [physical_reply]
+  exact PinLocalitySparse.find_one _ live few
+
 end PhysicalPnp.PinLocalityClamps
