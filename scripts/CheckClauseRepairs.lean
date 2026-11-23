@@ -1,0 +1,85 @@
+import PhysicalPnp.ClauseAffineFilterControl
+import PhysicalPnp.ClauseAffineScopeRaw
+import PhysicalPnp.ClauseOccurrenceCycleShape
+import PhysicalPnp.ClauseOverlapCube
+import PhysicalPnp.ClauseOverlapWeights
+import PhysicalPnp.ClauseRepairRawWork
+
+open PhysicalPnp
+open ClauseOverlapLadder (formula marker)
+open LocalReferenceSpin (Formula)
+
+private def expect (test : Bool) (description : String) : IO Unit :=
+  unless test do throw (IO.userError description)
+
+private def check (w : Word) (method : ClauseRepairRaw.Method) (expected : Bool) : IO ℕ := do
+  let output := ClauseRepairRawWork.report method w
+  expect (output.value.isSome==expected) s!"Unexpected repair on {w.length} bits"
+  if let some found := output.value then
+    let original := HistoryCNF.parse w
+    expect (original.any (fun f=>f.eval found.raw)) "Returned named assignment fails its input"
+  return output.work
+
+private def scrambled (F : Formula n) : Word :=
+  BinarySATRaw.code ((F.map fun c=>c.reverse.map fun (i,b)=>
+    ((5000+5*(n-1-i.val)).bits++[false,false],b)).reverse)
+
+private def ladders : IO Unit := do
+  for b in [1,2,4,8,16] do
+    let a := fun _ : Fin b=>false
+    for sign in [false,true] do
+      let F := formula a (marker b sign)
+      let w := HistoryCNF.serialize F
+      let linear ← check w .linear (!sign)
+      let filtered ← check w .filtered (!sign)
+      let reordered := scrambled F
+      let _ ← check reordered .linear (!sign)
+      let _ ← check reordered .filtered (!sign)
+      IO.println s!"{b} shared bits, SAT {(!sign)}, {w.length} input bits, linear work {linear}, filtered work {filtered}, scrambled input {reordered.length} bits."
+
+private def duplicate : IO Unit := do
+  for (b,terms,k,entries,attempts) in [(1,10,5,34,66),(2,16,8,88,174),(4,28,14,180,358),
+      (8,52,26,364,726),(16,100,50,732,1462)] do
+    for sign in [false,true] do
+      let a := fun _ : Fin b=>false
+      let d := marker b sign
+      let w := HistoryCNF.serialize (ClauseOverlapWeights.weighted a d)
+      let some p := SpectralRawFormula.parse w | throw (IO.userError "Weighted file failed to parse")
+      let old := ClauseOverlapLadder.measure w.length p.formula
+      expect (old.answer==(!sign) && old.movingTerms==terms && old.checks==k &&
+        old.entries==entries && old.attempts==attempts) "Unexpected weighted parity comparison"
+      let _ ← check w .linear (!sign)
+      IO.println s!"{b} duplicated clauses, SAT {(!sign)}, {k} checks, {entries} retained entries, {attempts} attempted transitions."
+  for sign in [false,true] do
+    let draw := ClauseOverlapWeights.dimensions (fun _ : Fin 32=>false) (marker 32 sign)
+    expect (draw.any (fun d=>d.bits==13765 && d.movingTerms==196 && d.rank==98 && d.checks==98))
+      "Unexpected 32-link syndrome dimensions"
+
+private def controls : IO Unit := do
+  for flag in [false,true] do
+    let w := ClauseOverlapCube.word flag
+    for method in [ClauseRepairRaw.Method.linear,.filtered] do
+      let _ ← check w method flag
+      if let some r := ClauseRepairRaw.search method w then
+        expect ([r.raw 0,r.raw 1,r.raw 2]==[false,true,false]) "Unexpected cube witness"
+  let tied := HistoryCNF.serialize ClauseAffineFilterControl.tied
+  let _ ← check tied .linear false
+  let work ← check tied .filtered true
+  let _ ← check (HistoryCNF.serialize ClauseAffineFilterControl.either) .filtered false
+  let small : Formula 2 := [[(0,true),(1,true),(1,true)],[(0,false),(0,false),(1,false)]]
+  have slots : ClauseOccurrenceCycle.ThreeSlots small := by
+    intro c hc
+    simp only [small,List.mem_cons,List.not_mem_nil,or_false] at hc
+    rcases hc with rfl|rfl <;> rfl
+  let hidden := ClauseOccurrenceCycle.encode small slots
+  let w := HistoryCNF.serialize hidden
+  let _ ← check w .linear false
+  let _ ← check w .filtered false
+  let witness := ClauseOccurrenceCycle.lift (ClauseOccurrenceCycle.source small slots) (fun i=>i==0)
+  expect (hidden.eval witness) "Hidden satisfiable control lost its model"
+  IO.println s!"Eight-row cube recovered 010, filtered equality/OR repair took {work} operations on {tied.length} bits, both methods missed the satisfiable {w.length}-bit occurrence control."
+
+def main : IO Unit := do
+  controls
+  ladders
+  duplicate
