@@ -1,4 +1,5 @@
 import PhysicalPnp.IsingCovariance
+import PhysicalPnp.IsingPatchMarginals
 import PhysicalPnp.QuadraticPhase
 
 /-! Integer-charge inequalities for binary spin moments. An odd total charge gives a unit
@@ -164,5 +165,154 @@ theorem full_support {m : ℕ} (hm : 0<m) (c : Fin (2*m+1) → ℤ) (odd : Odd (
   have hk : k=0 := (h i).symm.trans zero
   have allzero (j) : c j=0 := (h j).trans hk
   simp [allzero] at odd
+
+
+/-- A physical cell common to every choice of cable lengths. -/
+def patchSite (len : IsingPatchNetwork.Cable N → ℕ) (i : Fin N) : IsingPatchNetwork.Spin len :=
+  .inl (i,0,0)
+
+theorem patch_section (len : IsingPatchNetwork.Cable N → ℕ) :
+    Function.RightInverse (patchSite len) (IsingPatchMarginals.label len) := fun _ => rfl
+
+theorem patch_score {m : ℕ} (hm : 0<m) (len : IsingPatchNetwork.Cable (2*m+1) → ℕ) :
+    (∑ i,∑ j, IsingCovariance.covariance m (IsingPatchMarginals.label len (patchSite len i))
+      (IsingPatchMarginals.label len (patchSite len j)))=0 :=
+  copied_score hm _ _ (patch_section len)
+
+/-- For any sampling law on the entire patch network, the same physical readout is at least one. -/
+theorem patch_valid (m : ℕ) (len : IsingPatchNetwork.Cable (2*m+1) → ℕ)
+    (p : IsingPatchNetwork.Field len → ℝ) (pos : ∀ s,0≤p s) (norm : ∑ s,p s=1) :
+    1 ≤ ∑ i,∑ j,moment p IsingPatchMarginals.read (patchSite len i) (patchSite len j) :=
+  representatives m p IsingPatchMarginals.read (patchSite len) pos norm
+
+/-- An explicit exact table format with one positive common denominator. -/
+structure RationalTable (n : ℕ) where
+  denominator : ℕ
+  numerators : Vector (Vector ℤ n) n
+
+def RationalTable.entry (T : RationalTable n) (i j : Fin n) : ℤ := T.numerators[i.val][j.val]
+
+noncomputable def RationalTable.real (T : RationalTable n) (i j : Fin n) : ℝ :=
+  (T.entry i j : ℝ)/(T.denominator:ℝ)
+
+private def accumulate (f : α → Meter ℤ) : List α → Meter ℤ
+  | [] => ⟨0,1⟩
+  | x::xs =>
+    let v := f x
+    let tail := accumulate f xs
+    ⟨v.value+tail.value,v.work+tail.work+2⟩
+
+private theorem acc_value (f : α → Meter ℤ) (xs : List α) :
+    (accumulate f xs).value = (xs.map (fun x => (f x).value)).sum := by
+  induction xs <;> simp [accumulate, *]
+
+private theorem acc_work (f : α → Meter ℤ) (xs : List α) (w : ℕ) (h : ∀ x,(f x).work=w) :
+    (accumulate f xs).work=1+xs.length*(w+2) := by
+  induction xs with
+  | nil => simp [accumulate]
+  | cons x xs ih => simp [accumulate,h,ih]; ring
+
+/-- The list is constructed once and shared by both loops. Row pointers and indexed
+integer values are single reads. Multiplication, addition, comparison, parity, and loop
+steps are word operations. The meter charges two operations per enumeration entry. -/
+def score (c : Vector ℤ n) (T : RationalTable n) (rows cols : List (Fin n)) : Meter ℤ :=
+  accumulate (fun i =>
+    let ci := c[i.val]
+    let row := T.numerators[i.val]
+    let sub := accumulate (fun j => ⟨ci*row[j.val]*c[j.val],4⟩) cols
+    ⟨sub.value,sub.work+2⟩) rows
+
+theorem score_value (c : Vector ℤ n) (T : RationalTable n) :
+    (score c T (List.finRange n) (List.finRange n)).value = form (fun i => c[i.val]) T.entry := by
+  simp only [score,acc_value,← Fin.sum_univ_def,form,RationalTable.entry,Int.cast_id]
+
+theorem score_work (c : Vector ℤ n) (T : RationalTable n) (rows cols : List (Fin n)) :
+    (score c T rows cols).work=1+rows.length*(5+6*cols.length) := by
+  unfold score
+  apply (acc_work _ _ (3+6*cols.length) ?_).trans
+  · ring
+  · intro i
+    dsimp
+    rw [acc_work _ _ 4 (fun _ => rfl)]
+    ring
+
+/-- A true return value certifies failure of one necessary global law. Both charges and all
+table entries are supplied. Finding a witness for an arbitrary table is a separate problem. -/
+def reject (c : Vector ℤ n) (T : RationalTable n) : Meter Bool :=
+  let ids := List.finRange n
+  let total := accumulate (fun i => ⟨c[i.val],1⟩) ids
+  let q := score c T ids ids
+  ⟨decide (0<T.denominator ∧ total.value%2=1 ∧ q.value<(T.denominator:ℤ)),total.work+q.work+2*n+7⟩
+
+theorem reject_work (c : Vector ℤ n) (T : RationalTable n) :
+    (reject c T).work=9+10*n+6*n^2 := by
+  simp only [reject,acc_work (fun i : Fin n => (⟨c[i.val],1⟩ : Meter ℤ)) (List.finRange n) 1 (fun _ => rfl),score_work,List.length_finRange]
+  ring
+
+private theorem real_form (c : Vector ℤ n) (T : RationalTable n) :
+    form (fun i => c[i.val]) T.real = ((form (fun i => c[i.val]) T.entry : ℤ) : ℝ) / T.denominator := by
+  simp only [form,RationalTable.real,Int.cast_sum,Int.cast_mul,Int.cast_id,Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem reject_iff (c : Vector ℤ n) (T : RationalTable n) :
+    (reject c T).value=true ↔
+      0<T.denominator ∧ Odd (∑ i : Fin n,c[i.val]) ∧ form (fun i => c[i.val]) T.real<1 := by
+  simp only [reject,decide_eq_true_eq,acc_value,← Fin.sum_univ_def,Int.odd_iff,score_value]
+  refine and_congr_right fun hd => and_congr_right fun _ => ?_
+  rw [real_form, div_lt_iff₀ (show 0<(T.denominator:ℝ) by exact_mod_cast hd),one_mul]
+  exact_mod_cast Iff.rfl
+
+theorem reject_sound [Fintype S] (c : Vector ℤ n) (T : RationalTable n) (p : S → ℝ)
+    (obs : S → Fin n → Bool) (pos : ∀ s,0≤p s) (norm : ∑ s,p s=1) (bad : (reject c T).value=true)
+    (law : ∀ i j,T.real i j=moment p obs i j) : False := by
+  obtain ⟨_,odd,low⟩ := (reject_iff c T).1 bad
+  have eq : T.real=moment p obs := funext fun i => funext (law i)
+  rw [eq] at low
+  exact (not_lt_of_ge (valid p obs _ pos norm odd)) low
+
+private theorem acc_abs (f : α → Meter ℤ) (xs : List α) (B : ℤ) (h : ∀ x, |(f x).value|≤B) :
+    |(accumulate f xs).value| ≤ xs.length*B := by
+  induction xs with
+  | nil => simp [accumulate]
+  | cons a xs ih =>
+    calc _ ≤ |(f a).value|+|(accumulate f xs).value| := abs_add_le _ _
+         _ ≤ B+xs.length*B := add_le_add (h a) ih
+         _ = _ := by simp; ring
+
+/-- Covers every row or column suffix visited by the scan. With n rows, n columns and
+b-bit inputs its arithmetic uses O(b+log(n+1)) bits per intermediate integer. -/
+theorem score_abs (c : Vector ℤ n) (T : RationalTable n) (rows cols : List (Fin n)) (B M : ℤ)
+    (b0 : 0≤B) (m0 : 0≤M) (charges : ∀ i : Fin n, |c[i.val]|≤B) (entries : ∀ i j, |T.entry i j|≤M) :
+    |(score c T rows cols).value| ≤ rows.length*(cols.length*(B*M*B)) := by
+  apply acc_abs
+  intro i
+  apply acc_abs
+  intro j
+  change |c[i.val]*T.entry i j*c[j.val]| ≤ B*M*B
+  rw [abs_mul,abs_mul]
+  exact mul_le_mul (mul_le_mul (charges i) (entries i j) (abs_nonneg _) b0)
+    (charges j) (abs_nonneg _) (mul_nonneg b0 m0)
+
+def cliqueTable (m : ℕ) : RationalTable (2*m+1) :=
+  ⟨2*m,Vector.ofFn (fun i => Vector.ofFn (fun j => if i=j then 2*(m:ℤ) else -1))⟩
+
+theorem clique_representation {m : ℕ} (hm : 0<m) : (cliqueTable m).real=IsingCovariance.covariance m := by
+  funext i j
+  by_cases h : i=j
+  · simp [RationalTable.real,RationalTable.entry,cliqueTable,IsingCovariance.covariance,h,hm.ne']
+  · simp [RationalTable.real,RationalTable.entry,cliqueTable,IsingCovariance.covariance,h,IsingCovariance.pair_moment hm]
+
+theorem rejects_clique {m : ℕ} (hm : 0<m) :
+    (reject (Vector.replicate _ 1) (cliqueTable m)).value=true := by
+  rw [reject_iff,clique_representation hm]
+  simp only [Vector.getElem_replicate]
+  exact ⟨by change 0<2*m; omega,odd_ones m,by rw [clique_value hm]; norm_num⟩
+
+example : (reject (Vector.replicate 5 1) (cliqueTable 2)).value=true := by decide
+example : (reject (Vector.replicate 5 1) (cliqueTable 2)).work=209 := by decide
 
 end PhysicalPnp.IsingParityWitness
