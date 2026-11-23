@@ -122,6 +122,101 @@ theorem bond_count (m B : ℕ) :
     Fintype.card (Bond m B) = Fintype.card (Tie m)*B + (pairs m).card*2 := by
   simp [Bond,Fintype.card_sum]
 
+private def tieIndex (m : ℕ) : Tie m ≃ (Label m × Fin (2*m)) ⊕ (Fin (2*m) × Label m) ⊕ Label m where
+  toFun
+    | .row i j => .inl (i,j)
+    | .col i j => .inr (.inl (i,j))
+    | .diag i => .inr (.inr i)
+  invFun
+    | .inl (i,j) => .row i j
+    | .inr (.inl (i,j)) => .col i j
+    | .inr (.inr i) => .diag i
+  left_inv t := by cases t <;> rfl
+  right_inv t := by rcases t with ⟨i,j⟩|⟨i,j⟩|i <;> rfl
+
+theorem unit_count (m B : ℕ) :
+    Fintype.card (Bond m B) = (2*(2*m+1)*(2*m)+(2*m+1))*B+2*(2*m+1)*(2*m) := by
+  rw [bond_count,Fintype.card_congr (tieIndex m)]
+  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,pairs,Finset.offDiag_card,Finset.card_univ]
+  rw [Nat.mul_succ (2*m+1) (2*m),Nat.add_sub_cancel]
+  ring
+
+/-- A constant strength cannot enforce the clique floor on all lengths.
+Opposite row and column spins pay exactly the N diagonal ties. -/
+def splitState (m : ℕ) : State m := Prod.snd
+
+theorem split_energy (m B : ℕ) : energy B (splitState m)=B*(2*m+1) := by
+  have ties : bad (splitState m) = Finset.univ.image (Tie.diag : Label m → Tie m) := by
+    ext t
+    cases t <;> simp [bad,splitState,tieEnds]
+  have inject : Function.Injective (Tie.diag : Label m → Tie m) := fun _ _ h => Tie.diag.inj h
+  rw [energy,ties,Finset.card_image_of_injective _ inject]
+  simp [like,splitState]
+
+theorem necessary_strength (m B : ℕ) (enforces : ∀ s : State m, 4*m^2≤energy B s) : 2*m≤B := by
+  by_contra! small
+  have upper := Nat.mul_le_mul_left (2*m+1) (show B+1≤2*m by omega)
+  have lower := enforces (splitState m)
+  rw [split_energy] at lower
+  nlinarith
+
+private def rowBlock (i : Label m) := (Finset.univ.erase i).image (fun j => (i,j))
+private def colBlock (j : Label m) := (Finset.univ.erase j).image (fun i => (i,j))
+
+private def block : Tie m → Finset (Cell m)
+  | .row i _ => rowBlock i
+  | .col _ j | .diag j => colBlock j
+
+private theorem block_size (t : Tie m) : (block t).card=2*m := by
+  have row (i : Label m) : Function.Injective (fun j : Label m => (i,j)) := fun _ _ h => congrArg Prod.snd h
+  have col (j : Label m) : Function.Injective (fun i : Label m => (i,j)) := fun _ _ h => congrArg Prod.fst h
+  cases t <;> simp [block,rowBlock,colBlock,Finset.card_image_of_injective _ (row _),
+    Finset.card_image_of_injective _ (col _)]
+
+private def repaired (s : State m) (i : Label m) := s ((i,i),false)
+
+private theorem undamaged (s : State m) {i j : Label m} (ne : i≠j)
+    (safe : (i,j)∉(bad s).biUnion block) :
+    s ((i,j),false)=repaired s i ∧ s ((i,j),true)=repaired s j := by
+  have eq (t : Tie m) (inside : (i,j)∈block t) : s (tieEnds t).1=s (tieEnds t).2 := by
+    by_contra fail
+    exact safe (Finset.mem_biUnion.mpr ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,fail⟩,inside⟩)
+  have row (c : Label m) := line (fun l => s ((i,l),false))
+    (fun k => eq (.row i k) (by simp [block,rowBlock,ne.symm])) c
+  have col (r : Label m) := line (fun l => s ((l,j),true))
+    (fun k => eq (.col k j) (by simp [block,colBlock,ne])) r
+  have diag := eq (.diag j) (by simp [block,colBlock,ne])
+  exact ⟨(row j).trans (row i).symm,(col i).trans ((col j).symm.trans diag.symm)⟩
+
+/-- Repair both tracks to their horizontal diagonal values. Each violated
+tie can spoil at most N−1 onsite comparisons, each of weight two. -/
+theorem repair_bound (s : State m) :
+    2*IsingMarginals.energy (repaired s) ≤ 2*(like s).card + (4*m)*(bad s).card := by
+  have cover : like (encode (repaired s)) ⊆ like s ∪ (bad s).biUnion block := by
+    rintro ⟨i,j⟩ h
+    obtain ⟨off,same⟩ := Finset.mem_filter.mp h
+    by_cases hit : (i,j)∈(bad s).biUnion block
+    · exact Finset.mem_union_right _ hit
+    · obtain ⟨a,b⟩ := undamaged s (Finset.mem_offDiag.mp off).2.2 hit
+      exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨off,a.trans (same.trans b.symm)⟩)
+  have count := (Finset.card_le_card cover).trans (Finset.card_union_le _ _)
+  have errors : ((bad s).biUnion block).card ≤ ∑ t ∈ bad s,(block t).card := Finset.card_biUnion_le
+  simp only [block_size,Finset.sum_const,nsmul_eq_mul] at errors
+  change IsingMarginals.energy (repaired s) ≤ _ at count
+  nlinarith only [count,errors]
+
+theorem linear_floor (m B : ℕ) (strong : 4*m≤B) :
+    (∀ s : State m, 4*m^2≤energy B s) ∧ energy B (encode (IsingMarginals.balanced m))=4*m^2 := by
+  constructor
+  · intro s
+    have logical := IsingMarginals.ground_lower m (repaired s)
+    have repair := repair_bound s
+    have pays := Nat.mul_le_mul_right (bad s).card strong
+    unfold energy
+    omega
+  · rw [encoded_energy,IsingMarginals.ground_attained]
+    ring
+
 section Marginals
 
 variable {X Y : Type*} [DecidableEq X] [DecidableEq Y]
