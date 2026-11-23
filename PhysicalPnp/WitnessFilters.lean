@@ -74,7 +74,7 @@ private theorem many {d} (s : Finset (Input d)) (yes : s.Nonempty) :
 abbrev Advice (n d : ℕ) := (k : Fin (d+3)) → Fin (8*(n+1)) → Seed d k.val
 
 /-- The same table works for all n-bit public inputs for a fixed family. The table
-has no dependency on the individual public input; constructing it uniformly is an extra condition. -/
+has no dependency on the individual public input; polynomial-time uniform construction is an extra condition. -/
 theorem common_filters {n d} (family : (Fin n → Bool) → Finset (Input d)) :
     ∃ table : Advice n d, ∀ x, (family x).Nonempty ↔
       ∃ (k : Fin (d+3)) (i : Fin (8*(n+1))), Odd (survivors (family x) (table k i)).card := by
