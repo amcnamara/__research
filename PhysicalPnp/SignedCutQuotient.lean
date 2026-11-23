@@ -31,6 +31,11 @@ original source orientation. This is executable on any physical mask. -/
 def project (F : Source n m) (x : Fin n→Bool) (S : State n m) : Fin n→Bool :=
   SignedCut.flip x (IsingListPatch.rounded F (SignedCut.flip (lift F x) S))
 
+private theorem total_votes (N : ℕ) (p : IsingConsensus.Patch (IsingPatchNetwork.width N)) :
+    IsingConsensus.error p true+IsingConsensus.error p false=N*4+1 := by
+  have one (b : Bool) : HotChain.mismatch b true+HotChain.mismatch b false=1 := by cases b <;> decide
+  simp [IsingConsensus.error,← Finset.sum_add_distrib,one,IsingPatchNetwork.width]
+
 private theorem majority_xor (N : ℕ) (b : Bool) (p : IsingConsensus.Patch (IsingPatchNetwork.width N)) :
     IsingSignedPatch.majority (fun r c => b ^^ p r c)=(b ^^ IsingSignedPatch.majority p) := by
   cases b
@@ -41,9 +46,7 @@ private theorem majority_xor (N : ℕ) (b : Bool) (p : IsingConsensus.Patch (Isi
       intro r _
       change HotChain.mismatch (!(p r 0)) a=HotChain.mismatch (p r 0) (!a)
       cases p r 0 <;> cases a <;> decide
-    have one (a : Bool) : HotChain.mismatch a true+HotChain.mismatch a false=1 := by cases a <;> decide
-    have votes : IsingConsensus.error p true+IsingConsensus.error p false=N*4+1 := by
-      simp [IsingConsensus.error,← Finset.sum_add_distrib,one,IsingPatchNetwork.width]
+    have votes := total_votes N p
     have reverse : (IsingConsensus.error p false<IsingConsensus.error p true) ↔
         ¬IsingConsensus.error p true<IsingConsensus.error p false := by omega
     simp [IsingSignedPatch.majority,err,reverse]
@@ -62,6 +65,36 @@ theorem project_eq_rounded (F : Source n m) (x : Fin n→Bool) (S : State n m) :
     simp only [IsingListPatch.lift_original]
     exact majority_xor _ _ _
   rw [project,eq,SignedCut.flip_between]
+
+abbrev Boundary (n m : ℕ) := Fin n × IsingPatchLayout.Side (order n m)
+
+def readBoundary (n m : ℕ) (S : State n m) (p : Boundary n m) := S (.inl (IsingListPatch.original m p.1,p.2,0))
+
+def decodeBoundary (n m : ℕ) (bits : Boundary n m→Bool) (i : Fin n) :=
+  decide (2*order n m+1≤(Finset.univ.filter (fun r => bits (i,r)=true)).card)
+
+theorem boundary_count (n m : ℕ) : Fintype.card (Boundary n m)=n*(4*(n+2*m)+1) := by
+  simp [Boundary,IsingPatchLayout.Side,IsingPatchNetwork.width,IsingListPatch.order,Nat.mul_comm]
+
+/-- One read per original patch-boundary site suffices to return the
+projected cut. Routed wires and all private patch spins can be discarded. -/
+theorem decode_boundary (F : Source n m) (x : Fin n→Bool) (S : State n m) :
+    decodeBoundary n m (readBoundary n m S)=project F x S := by
+  rw [project_eq_rounded]
+  funext i
+  let N := order n m
+  let p : IsingConsensus.Patch (IsingPatchNetwork.width N) := fun r c => S (.inl (IsingListPatch.original m i,r,c))
+  let tally := (Finset.univ.filter (fun r => readBoundary n m S (i,r)=true)).card
+  have count : tally=IsingConsensus.error p false := by
+    unfold tally
+    rw [Finset.card_filter]
+    apply Finset.sum_congr rfl
+    intro r _
+    change (if p r 0=true then 1 else 0)=HotChain.mismatch (p r 0) false
+    cases p r 0 <;> rfl
+  have votes := total_votes N p
+  change decide (2*N+1≤tally)=decide (IsingConsensus.error p true<IsingConsensus.error p false)
+  exact decide_eq_decide.mpr (by omega)
 
 theorem project_lift (F : Source n m) (x u : Fin n→Bool) : project F x (lift F u)=u := by
   rw [project,← lift_flip,rounded_lift,SignedCut.flip_between]
