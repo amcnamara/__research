@@ -1,0 +1,17 @@
+# Detecting a sparse set of witnesses by parity
+
+Suppose a verifier has at most $r$ accepting words on the input. For words encoded by $d$ bits, one fixed list of **$r(dr+1)$ parity masks** detects whether any witness exists. It depends only on $d$ and $r$. For polynomial $r$, there are polynomially many settings to try. Each setting asks whether an odd number of accepting words belongs to its mask. The cost of supplying that parity is a separate computational question. [Mask list and reader](../PhysicalPnp/SparseMoments.lean) · [Bounded-verifier specialization](../PhysicalPnp/SparseVerifier.lean)
+
+## Why a nonempty set produces a nonzero bit
+
+Represent a word $a$ by the polynomial $K_a(T)=\sum_i a_i T^i$ with binary coefficients. Distinct words of the same width have distinct polynomials. For each $0\le j<r$, consider the sum of $K_a(T)^j$ over the accepting words. Every coefficient is a parity response. Only the first $dr+1$ coefficient positions need to be tested.
+
+To see why these sums cannot all vanish on a nonempty set of at most $r$ distinct labels, first allow a nonzero weight on each label. Choose one label $b$. Subtracting $b$ times the $j$-th sum from the next sum replaces each weight at $a$ by its old weight times $a-b$. This deletes $b$ and preserves the other nonzero weights because polynomial multiplication has no zero divisors. Repeating would reduce a putative cancellation to a single nonzero weight whose zeroth sum cannot vanish. This proof works over any integral domain. Power-sum tests for sparse binary errors are central to classical coding theory. [Elimination proof](../PhysicalPnp/SparseMoments.lean) · [Bose and Ray-Chaudhuri, 1960](https://www.sciencedirect.com/science/article/pii/S0019995860902874)
+
+## Preparing one mask on a candidate
+
+The coefficient predicate has a short algorithm. Store the coefficients through the required degree in an array. In characteristic two, squaring copies each even-index coefficient from its half-index and fills the odd slots with zeros. An odd step of binary powering also multiplies by the original word polynomial using truncated convolution. Through degree $D$, the executable evaluator charges exactly $\operatorname{popcount}(j)(D+1)(D+2)$ operations in the two-element field. Its counter covers additions and multiplications. Array access and index arithmetic lie outside that count. For $1+T$, the cube produces coefficients $1,1,1,1$ and the fourth power produces $1,0,0,0,1$. [Array evaluator and exact count](../PhysicalPnp/MomentMask.lean)
+
+The same squaring identity bounds how many witness bits need to interact in each monomial defining a mask. When $j$ doubles, its coefficient predicates just move. Passing from $2j$ to $2j+1$ multiplies each contributing term by at most one input bit. The first $r$ moments therefore have Boolean degree at most $\lfloor\log_2 r\rfloor$ for $r>0$. A compact membership test can evaluate each mask even when expanding it into all of its monomials would be expensive. The construction remains well-defined when $r=0$ and the promise forces an empty set. [Boolean degree theorem](../PhysicalPnp/MomentDegree.lean)
+
+With unrestricted witness multiplicity, a deterministic observer limited to parity replies can require one measurement per possible witness. A promise of few witnesses changes that conclusion. Reading the input formula or computing a parity reply can itself reveal or require information beyond this observer interface. [Parity-query lower bounds](parity-queries.md)

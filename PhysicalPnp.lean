@@ -10,10 +10,10 @@ import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
-import PhysicalPnp.TripleTrees
+import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
+import PhysicalPnp.TripleTrees
 import PhysicalPnp.WarmMeasurement
-import PhysicalPnp.WitnessFilters
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries
 
