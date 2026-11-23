@@ -75,6 +75,37 @@ theorem no_tautology (want : Fin n → Bool) (three : 3≤n) {c : CNF.Clause (Fi
   have eq := List.inj_on_of_nodup_map (clause_shape want three hc).2 yes no rfl
   exact Bool.noConfusion (congrArg Prod.snd eq)
 
+private theorem predecessor_missing (four : 4≤n) (i : Fin n) :
+    (finRotate n).symm i ∉ [i,next i,next (next i)] := by
+  have p := step_val ((finRotate n).symm i)
+  rw [show next ((finRotate n).symm i)=i from (finRotate n).apply_symm_apply i] at p
+  have h := step_val i
+  have j := step_val (next i)
+  simp only [List.mem_cons,List.not_mem_nil,or_false,Fin.ext_iff]
+  split_ifs at p h j <;> omega
+
+/-- At four or more variables no two different clause records are equal
+even after permuting their literals. -/
+theorem perm_implies_eq (want : Fin n → Bool) (four : 4≤n) {c e : CNF.Clause (Fin n)}
+    (hc : c ∈ signed want) (he : e ∈ signed want) (perm : c.Perm e) : c=e := by
+  obtain ⟨i,b,d,rfl⟩ := (mem_signed ..).mp hc
+  obtain ⟨j,b',d',rfl⟩ := (mem_signed ..).mp he
+  have keys (v : Fin n) : v ∈ [i,next i,next (next i)] ↔ v ∈ [j,next j,next (next j)] :=
+    (perm.map Prod.fst).mem_iff
+  have inside : i=j ∨ i=next j ∨ i=next (next j) := by simpa using (keys i).mp (by simp)
+  have eq : i=j := by
+    rcases inside with ok | one | two
+    · exact ok
+    · exact (predecessor_missing four i ((keys _).mpr (by simp [one,next]))).elim
+    · exact (predecessor_missing four i ((keys _).mpr (by simp [two,next]))).elim
+  subst j
+  obtain ⟨h₁,h₂,h₃⟩ := distinct (by omega : 3≤n) i
+  have second := perm.mem_iff.mp (show (next i,b) ∈ clause i (want i) b d from by simp [clause])
+  have third := perm.mem_iff.mp (show (next (next i),d) ∈ clause i (want i) b d from by simp [clause])
+  have sb : b=b' := by simpa [clause,h₁.symm,h₃] using second
+  have sd : d=d' := by simpa [clause,h₂.symm,h₃.symm] using third
+  simp [sb,sd]
+
 theorem both_signs (want : Fin n → Bool) (v : Fin n) (b : Bool) :
     ∃ c ∈ signed want, (v,b) ∈ c := by
   let j := (finRotate n).symm v
@@ -82,6 +113,20 @@ theorem both_signs (want : Fin n → Bool) (v : Fin n) (b : Bool) :
     by simp [clause,j,next]⟩
 
 def occurrences (F : Formula n) (v : Fin n) := (F.flatMap (fun c => c.map Prod.fst)).count v
+
+private theorem sum_blocks (want : Fin n → Bool) (f : Formula n → ℕ) (zero : f []=0)
+    (app : ∀ A B, f (A++B)=f A+f B) : f (signed want) = ∑ i, f (block i (want i)) := by
+  have tally (is : List (Fin n)) : f (is.flatMap (fun i=>block i (want i))) =
+      (is.map (fun i=>f (block i (want i)))).sum := by
+    induction is with
+    | nil => exact zero
+    | cons i is ih => simp [app,ih]
+  rw [signed,tally,← List.ofFn_eq_map,List.sum_ofFn]
+
+private theorem perm_count (p : Equiv.Perm (Fin n)) (v : Fin n) (k : ℕ) :
+    (∑ i, if p i=v then k else 0) = k := by
+  rw [Equiv.sum_comp p (fun j => if j=v then k else 0)]
+  simp
 
 private theorem block_occurrences (i v : Fin n) (w : Bool) :
     occurrences (block i w) v = (if i=v then 4 else 0) + (if next i=v then 4 else 0) +
@@ -91,24 +136,37 @@ private theorem block_occurrences (i v : Fin n) (w : Bool) :
 
 /-- Count positions in the public literal lists, including every repeated occurrence. -/
 theorem occurrences_eq (want : Fin n → Bool) (v : Fin n) : occurrences (signed want) v = 12 := by
-  have tally (is : List (Fin n)) :
-      occurrences (is.flatMap (fun i => block i (want i))) v =
-        (is.map (fun i => occurrences (block i (want i)) v)).sum := by
-    induction is with
-    | nil => rfl
-    | cons i is ih =>
-      simpa only [occurrences,List.flatMap_cons,List.flatMap_append,List.count_append,
-        List.map_cons,List.sum_cons,add_right_inj] using ih
-  unfold signed
-  rw [tally,← List.ofFn_eq_map,List.sum_ofFn]
+  rw [sum_blocks want (fun F=>occurrences F v) rfl (by simp [occurrences])]
   simp only [block_occurrences,Finset.sum_add_distrib]
-  have one (p : Equiv.Perm (Fin n)) : (∑ i, if p i=v then 4 else 0 : ℕ) = 4 := by
-    rw [Equiv.sum_comp p (fun j => if j=v then (4:ℕ) else 0)]
-    simp
-  rw [show (∑ i : Fin n, if next i=v then 4 else 0 : ℕ)=4 from one (finRotate n),
+  rw [show (∑ i : Fin n, if next i=v then 4 else 0 : ℕ)=4 from perm_count (finRotate n) v 4,
     show (∑ i : Fin n, if next (next i)=v then 4 else 0 : ℕ)=4 from
-      one ((finRotate n).trans (finRotate n))]
+      perm_count ((finRotate n).trans (finRotate n)) v 4]
   simp
+
+def literalCount (F : Formula n) (v : Fin n) (b : Bool) := F.flatten.count (v,b)
+
+private theorem block_literalCount (i v : Fin n) (w b : Bool) :
+    literalCount (block i w) v b = (if i=v ∧ w=b then 4 else 0) +
+      (if next i=v then 2 else 0) + (if next (next i)=v then 2 else 0) := by
+  cases w <;> cases b <;> simp [literalCount,block,clause,List.count_cons] <;> split_ifs <;> omega
+
+/-- The two selector roles contribute two copies of each polarity apiece.
+The data role contributes four copies of the prescribed bit. -/
+theorem literal_count (want : Fin n → Bool) (v : Fin n) (b : Bool) :
+    literalCount (signed want) v b = if want v=b then 8 else 4 := by
+  rw [sum_blocks want (fun F=>literalCount F v b) rfl (by simp [literalCount])]
+  simp only [block_literalCount,Finset.sum_add_distrib]
+  rw [show (∑ i : Fin n, if next i=v then 2 else 0 : ℕ)=2 from perm_count (finRotate n) v 2,
+    show (∑ i : Fin n, if next (next i)=v then 2 else 0 : ℕ)=2 from
+      perm_count ((finRotate n).trans (finRotate n)) v 2]
+  simp only [ite_and,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  split <;> rfl
+
+def majority (F : Formula n) (v : Fin n) : Bool := decide (literalCount F v false < literalCount F v true)
+
+theorem majority_recovers (want : Fin n → Bool) : majority (signed want) = want := by
+  funext i
+  cases b : want i <;> simp [majority,literal_count,b]
 
 /-- Resolving the two clauses with opposite third literals leaves their common pair. -/
 theorem resolve_pair (i : Fin n) (w b : Bool) (a : Fin n → Bool) :
