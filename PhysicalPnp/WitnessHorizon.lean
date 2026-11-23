@@ -1,4 +1,5 @@
-import PhysicalPnp.GroundCount
+import PhysicalPnp.NoisyOutput
+import PhysicalPnp.WarmReadout
 import Mathlib.Data.List.OfFn
 
 /-! How much certificate information can actually reach a sequential verifier
@@ -118,5 +119,28 @@ theorem many_extensions (V : Machine) (x u : Word) (s p : ℕ)
     simp only [extend, Thermal.word_encode, List.append_cancel_left_eq] at words
     exact List.ofFn_injective words
   simpa using Fintype.card_le_of_injective extend inj
+
+/-- Ranging only over visible certificate prefixes gives an ensemble for the same
+decision with the shorter temperature budget. Its multiplicities can change. -/
+theorem visible_sample (V : Machine) (x : Word) (s p : ℕ) (total : Thermal.TotalAt V x s p)
+    {z : ℚ} (hz : 0 < z) :
+    let r := min s (visible x.length p)
+    let t := p+p+1
+    z ≤ Thermal.fugacity (NoisyOutput.sampleBits V r t) →
+    (Thermal.Accepts V x s p → 3/4 ≤ NoisyOutput.groundProbability V x r t z) ∧
+    (¬Thermal.Accepts V x s p → NoisyOutput.groundProbability V x r t z = 0) := by
+  dsimp only
+  intro cold
+  have h := NoisyOutput.sample_success V x _ p
+    (fun w hw => total w (hw.trans (min_le_left ..))) hz cold
+  simpa only [← trim_certificate_bound V x s p] using h
+
+theorem visible_warm_residue (V : Machine) (x : Word) (s p : ℕ) (total : Thermal.TotalAt V x s p) :
+    let r := min s (visible x.length p)
+    let t := p+p+1
+    0 < Warm.numerator (@Thermal.cost V x r t) (Verification.terms t) (Warm.modulus r) %
+      Warm.modulus r ↔ Thermal.Accepts V x s p :=
+  (Warm.residue_decides V x _ p (fun w hw => total w (hw.trans (min_le_left ..)))).trans
+    (trim_certificate_bound V x s p).symm
 
 end PhysicalPnp.WitnessHorizon
