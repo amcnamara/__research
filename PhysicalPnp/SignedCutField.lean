@@ -102,5 +102,27 @@ theorem robust_scan (G : Network V E) (x : V→Bool) (u v : V→ℚ) (band : InB
   obtain ⟨t,h⟩ := scan_complete G x v band (by linarith only [(abs_le.mp (stable G x u v ε noise)).2,margin])
   exact ⟨t,h,scan_sound G x _ h⟩
 
+theorem checked_scan (G : Network V E) (x : V→Bool) (u : V→ℚ) (check : (V→Bool)→Option A)
+    (accept : ∀ S,weight G x S<0 → (check S).isSome=true) (band : InBand 1 u) (low : variation G x u<0) :
+    ∃ a, (scan G x u).bind (fun t => check (threshold u t))=some a := by
+  obtain ⟨t,hit⟩ := scan_complete G x u band low
+  rw [hit]
+  exact Option.isSome_iff_exists.mp (accept _ (scan_sound G x u hit))
+
 end Rational
+
+/-- A full analog record less than half a unit from a binary field decodes
+the identical mask by a single threshold, regardless of the graph size. -/
+theorem threshold_half {V : Type*} (S : V→Bool) (u : V→ℚ)
+    (close : ∀ i, |u i-bitField S i|<1/2) : threshold u (1/2) = S := by
+  funext i
+  have h := abs_lt.mp (close i)
+  cases bit : S i with
+  | false =>
+    have upper : u i<1/2 := by simpa [bitField,bit] using h.2
+    exact decide_eq_false (not_le.mpr upper)
+  | true =>
+    have lower : -(1/2:ℚ)<u i-1 := by simpa [bitField,bit] using h.1
+    exact decide_eq_true (show (1/2:ℚ)≤u i by linarith)
+
 end PhysicalPnp.SignedCutField
