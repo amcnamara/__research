@@ -417,3 +417,33 @@ It takes just 28 equally likely configurations. Choose one of the vectors used t
 The square patches that exposed the false readings also give us a way to represent the original computation. Put one extra bond between the verifier's reference spin and its answer spin. It prefers the two to disagree. An accepting witness can satisfy that preference for free. On a no input the reference configuration still comes within one unit of the known floor. The local routing doubles the difference, leaving exactly two units between the possible lowest energies. The wiring now has the same two-spins-per-site limit as the measurement experiment.
 
 This changes what an instrument would have to do. It can tolerate an inverse-polynomial calibration error on every bond. It also has room for two quarter-unit errors, one in how close the prepared state comes to minimum energy and one in the detector. The hard part is getting the spins into a configuration of sufficiently low energy or predicting that energy from the input. The physical geometry and the readout accuracy now both fit inside polynomial resources. Their bounds alone leave P versus NP open. [Ground-energy construction and calibration](research/two-track-verifier.md)
+
+## 2026-11-23 · Starting two units from an answer
+
+We can now write down a starting orientation for every spin using the input alone. On a no input it is already a ground state. On a yes input it sits exactly two energy units too high. I wondered how much a device would have to tell us about a better state. It can simply name any group of spins whose simultaneous reversal lowers the energy. Following the wiring from that group gives an accepting witness for the original computation. Conversely, each witness gives a group that saves exactly two units, and decoding that group recovers the same witness. [Construction and witness decoder](PhysicalPnp/IsingImprovement.lean)
+
+How near is a state two energy units away? That depends on what we measure. One of two designated patch boundaries must change its majority. With $N$ routed patches, every improving flip has to reach at least $2N+1$ spins on one such boundary. The effect also occurs for a machine that looks at the first input bit and halts in one step. Making its allowed witness longer increases the number of spins that must change, while the answer still takes one step to obtain from the original word. [Distance and one-step control](PhysicalPnp/IsingImprovementRadius.lean)
+
+## 2026-11-23 · Could the wiring itself certify a minimum?
+
+Think of each satisfied bond as a wire that can carry one unit of traffic. Each broken bond asks to send one unit between its endpoints. If all those requests can be delivered at once, any flip that repairs broken bonds must break at least as many good ones. The starting state is then a ground state.
+
+Five spins expose the limit of this test. Two hubs each connect to all three rim spins, giving six good wires. The three pairs around the rim and the pair of hubs make four requests. Every request must travel at least two links, so the six wires would have to carry at least eight units between them. Splitting the traffic evenly actually achieves a load of $4/3$ per wire. Yet examining the possible cuts proves the starting state already has the minimum energy of four. The wiring rule misses a true ground state even with perfectly divisible traffic. [Cut and flow proofs](research/signed-improvement.md#when-routing-can-certify-a-minimum)
+
+## 2026-11-23 · Can a tiny analog signal reveal a witness?
+
+Give every spin a real number between zero and $r$. For each satisfied bond, add the absolute difference of its two readings. For each broken bond, subtract that difference. Imagine sweeping a horizontal level through all the readings and flipping the spins above it. The score of the field is exactly the sum of the resulting cut weights, each multiplied by the distance swept before the cut changes. A negative score therefore supplies an improving flip at some measured level. A rational record can be decoded directly into an accepting word. [Threshold proof and decoder](research/signed-fields.md)
+
+On a yes input the lowest score is exactly $-2r$ for every positive amplitude $r$, however small. On a no input it is zero. The spatial requirement goes the other way. Allowing arbitrary real values at any $2N$ spins, with the other spins held at a common level, can never lower the score. The one-step verifier has both properties. The missing step for a general verifier is choosing which sites should move together from the information in the input. [Support bound](PhysicalPnp/IsingDirectionalSupport.lean)
+
+## 2026-11-23 · Taking the wires back out
+
+Could we make the hard part of our own solver disappear just by reading the circuit diagram differently? On a star with one misaligned leaf, one vertex touches every broken bond. After routing that star onto the physical grid, the number of vertices required grows quadratically with the number of leaves. The flow solver tries all colorings of those vertices, so this is an enormous difference in its running cost.
+
+We can undo that routing exactly. Read the majority on the boundary of each original patch and discard the connecting wires. Every energy-lowering physical change projects to a change on the original list. Any change found on that list can be lifted back, with exactly twice its original energy change. Repairing the one bad leaf solves the star in either representation. On a verifier the same rewrite takes us back to the selector circuit, where the existence of a one-unit improvement is still the original decision. [Rounding, solver and star control](research/signed-improvement.md#undoing-the-routing)
+
+## 2026-11-23 · Five preparations and ten different questions
+
+I tried giving each vertex a genuine quantum state and asking how well each pair could be distinguished. The five preparations use only one flag bit and one qubit. All ten pairwise best readings are attainable, and combining them gives a negative score of $-2/5$. Yet the spin network is already in a ground state. Where did the apparent improvement come from?
+
+Each rim pair wants the qubit measured along its own direction. The table mixes answers from different experiments. Apply one common measurement to every preparation and retain its full distribution of outcomes. Its signed score is always at least zero. This is a concrete limit on using certainty about pairs to infer a global answer. It also specifies which information a device would have to provide for that inference to be sound. [Preparations, measurements and exact scores](research/quantum-cut-readout.md)
