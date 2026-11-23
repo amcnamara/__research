@@ -1,5 +1,5 @@
 import PhysicalPnp.LastSymbolReadout
-import PhysicalPnp.VerifierReadoutDecision
+import PhysicalPnp.RelativeProbabilityCode
 
 /-! Absolute fixed-point precision of the improvement probability on the same
 two last-bit inputs. The reader sees a single signed integer tick count. Every
@@ -110,5 +110,64 @@ theorem hundred_bits (b : ℕ) (works : Robust 99 b) : 10^14≤b := by
   have upper := mul_le_mul_of_nonneg_left coef.le (Nat.cast_nonneg b)
   have digits : (10:ℝ)^14≤b := by nlinarith only [h,cube,upper,logPos]
   exact_mod_cast digits
+
+private theorem raw_code_capacity (x : Word) :
+    sites (LastSymbolControl.formula x)+2 ≤
+      (VerifierReadoutPrecision.precisionPolynomial LastSymbolControl.verifier 0 (Polynomial.X+1)).eval x.length + 2 := by
+  let cost (w t : ℕ) := sites (ParsimoniousCNF.verifierCNF LastSymbolControl.verifier x w t)+2
+  let time : Polynomial ℕ := Polynomial.X+1
+  let cap := (VerifierReadoutPrecision.precisionPolynomial LastSymbolControl.verifier 0 time).eval x.length+2
+  have est : cost ((0 : Polynomial ℕ).eval x.length) (time.eval x.length) ≤ cap :=
+    (VerifierReadoutPrecision.raw_widths LastSymbolControl.verifier 0 time x).1
+  have tt : time.eval x.length=x.length+1 := by simp [time]
+  rw [Polynomial.eval_zero,tt] at est
+  exact est
+
+private theorem numeric_capacity :
+    (VerifierReadoutPrecision.precisionPolynomial LastSymbolControl.verifier 0 (Polynomial.X+1)).eval 100+2 ≤
+      2^338 := by
+  simp only [VerifierReadoutPrecision.precisionPolynomial,PlanarVerifierReadout.resourcePolynomial,
+    HistoryCNF.variablePolynomial,ParsimoniousCNF.recordPolynomial,HistoryCNF.recordPolynomial,
+    LastSymbolControl.site_count,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_add,
+    Polynomial.eval_C,Polynomial.eval_X,Polynomial.eval_zero,Polynomial.eval_one,Polynomial.eval_ofNat]
+  decide +kernel
+
+/-- A zero symbol and one exponent for each possible positive binary scale of
+the same physical amplitude fit in 338 bits on both 100-bit inputs. -/
+theorem hundred_bit_code_capacity (side : Bool) : sites (instanceFor side 99)+2≤2^338 := by
+  apply (raw_code_capacity (LastSymbolControl.input side 99)).trans
+  rw [LastSymbolControl.input_length]
+  exact numeric_capacity
+
+/-- This representation is formed from the exact rational probability. -/
+def packedRecord (side : Bool) : BitVec 338 := RelativeProbabilityCode.pack (hundred_bit_code_capacity side)
+  (RelativeProbabilityCode.recordCode (instanceFor side 99))
+
+/-- A single decoder for both possible inputs. Zero is the exact zero
+probability; a nonzero word carries one dyadic exponent. -/
+def unpack {w : ℕ} (word : BitVec w) : ℚ :=
+  if word=0 then 0 else RelativeProbabilityCode.dyadic (word.toNat-1)
+
+private theorem unpack_pack {S w : ℕ} (bound : S+2≤2^w) (i : Fin (S+2)) :
+    unpack (RelativeProbabilityCode.pack bound i)=RelativeProbabilityCode.value i := by
+  simp only [unpack,RelativeProbabilityCode.value,RelativeProbabilityCode.pack_zero,RelativeProbabilityCode.pack_val]
+
+theorem packed_accuracy (side : Bool) :
+    unpack (packedRecord side) ≤ record (instanceFor side 99) ∧
+      record (instanceFor side 99) ≤ 2*unpack (packedRecord side) := by
+  have same := unpack_pack (hundred_bit_code_capacity side)
+    (RelativeProbabilityCode.recordCode (instanceFor side 99))
+  change unpack (packedRecord side)=_ at same
+  rw [same]
+  exact RelativeProbabilityCode.record_accurate _
+
+theorem packed_decision (side : Bool) : packedRecord side ≠ 0 ↔ side=true := by
+  let F := instanceFor side 99
+  rw [packedRecord,ne_eq,RelativeProbabilityCode.pack_zero]
+  have verdict := RelativeProbabilityCode.record_verdict F _ (RelativeProbabilityCode.record_accurate F)
+  have cut := (SignedCut.improves_iff (IsingImprovement.graph F) (IsingImprovement.reference F)).trans
+    (LastSymbolControl.improves_iff (LastSymbolControl.input side 99))
+  exact verdict.trans ((VerifierReadoutPrecision.exact_cut F).trans (cut.trans
+    (by simp only [LastSymbolControl.input_answer])))
 
 end PhysicalPnp.LastSymbolPrecision
