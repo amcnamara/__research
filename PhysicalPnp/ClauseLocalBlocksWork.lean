@@ -66,29 +66,29 @@ private theorem assemble_work (F : Formula n) (L : ℕ) (size : F.length≤L) (e
     rw [show (label F).length=F.length by simp [label],Nat.succ_mul ss.length]
     omega
 
-def organize (p : Packed) : Meter Front :=
-  let tags := labelMeter p.formula
+/-- Group the supplied dense formula. The caller chooses the type of its
+successful result, so quotient solvers can retain the source coordinates. -/
+def organizeAs (F : Formula n) (loaded : List (Block n)→α) (wide : α) : Meter α :=
+  let tags := labelMeter F
   if tags.value.2 then
     let names := tags.value.1.map Prod.fst
     let uniq := unique names
     let tables := assemble tags.value.1 uniq.value
-    ⟨.loaded p tables.value,tags.work+uniq.work+tables.work+2*tags.value.1.length+3⟩
-  else ⟨.wide,tags.work+1⟩
+    ⟨loaded tables.value,tags.work+uniq.work+tables.work+2*tags.value.1.length+3⟩
+  else ⟨wide,tags.work+1⟩
 
-theorem organize_value (p : Packed) : (organize p).value=
-    if fits p.formula then .loaded p (groups p.formula) else .wide := by
-  cases h : fits p.formula <;> simp [organize,label_value,h,unique_value,assemble_value,groups,keys]
+theorem organizeAs_value (F : Formula n) (loaded : List (Block n)→α) (wide : α) :
+    (organizeAs F loaded wide).value=if fits F then loaded (groups F) else wide := by
+  cases h : fits F <;> simp [organizeAs,label_value,h,unique_value,assemble_value,groups,keys]
 
-theorem organize_work (p : Packed) (L : ℕ) (size : p.formula.length≤L) (entries : literals p.formula≤L) :
-    (organize p).work≤230*(L+1)^2 := by
-  let F := p.formula
+theorem organizeAs_work (F : Formula n) (loaded : List (Block n)→α) (wide : α)
+    (L : ℕ) (size : F.length≤L) (entries : literals F≤L) : (organizeAs F loaded wide).work≤230*(L+1)^2 := by
   have tags := label_work F L entries
   have grid := Nat.mul_le_mul_right (2*L+4) entries
   have dims : (label F).length=F.length := List.length_map ..
   cases ok : fits F with
   | false =>
-    change (organize p).work≤_
-    simp only [organize,label_value,show fits p.formula=false from ok,Bool.false_eq_true,if_false]
+    simp only [organizeAs,label_value,ok,Bool.false_eq_true,if_false]
     change (labelMeter F).work+1≤_
     nlinarith only [tags,grid,size,Nat.zero_le L,Nat.zero_le (L*L)]
   | true =>
@@ -103,11 +103,19 @@ theorem organize_work (p : Packed) (L : ℕ) (size : p.formula.length≤L) (entr
       (Nat.add_le_add_right ((List.length_map ..).le.trans (dims.le.trans size)) 1) 2)
     have filled := (assemble_work F L size entries ks width).trans (Nat.add_le_add_left
       (Nat.mul_le_mul_right _ cap) 1)
-    simp only [organize,label_value,show fits p.formula=true from ok,if_true,unique_value]
+    simp only [organizeAs,label_value,ok,if_true,unique_value]
     change (labelMeter F).work+(unique ((label F).map Prod.fst)).work+(assemble (label F) ks).work+
       2*(label F).length+3≤_
     rw [dims]
     nlinarith only [tags,grid,u,filled,size,Nat.zero_le L,Nat.zero_le (L*L)]
+
+def organize (p : Packed) : Meter Front := organizeAs p.formula (.loaded p) .wide
+
+theorem organize_value (p : Packed) : (organize p).value=
+    if fits p.formula then .loaded p (groups p.formula) else .wide := organizeAs_value ..
+
+theorem organize_work (p : Packed) (L : ℕ) (size : p.formula.length≤L) (entries : literals p.formula≤L) :
+    (organize p).work≤230*(L+1)^2 := organizeAs_work _ _ _ L size entries
 
 /-- Prepare materialized affine-recognizer inputs directly from the raw
 binary word. Malformed and wide inputs keep their distinct statuses. -/
