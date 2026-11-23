@@ -1,5 +1,6 @@
 import PhysicalPnp.IsingSyndromeVerifier
 import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Eval.Coeff
 
 /-! Exact factorization at a shared spin and a signed triangle-cactus algorithm.
 The zero-field articulation identity is also used by
@@ -192,5 +193,133 @@ theorem cactus_weight {R : Type*} [CommSemiring R] (C : Cactus n) (b : Bool) (z 
       have diff : m+1-frustrated C=m-frustrated C+1 := by have := frustrated_le C; omega
       simp only [Bool.false_eq_true, if_false, Nat.add_zero, diff, pow_succ]
       ring
+
+
+theorem cycle_excess (C : Cactus n) :
+    (records C).length + 1 - Fintype.card (Sites n) = n := by
+  rw [record_count, vertex_count]; omega
+
+/-- The two local fields per block, plus the free root, name every physical spin once. -/
+def siteEquiv (n : ℕ) : (Bool × Pinned n) ≃ (Sites n → Bool) where
+  toFun q := spin q.1 q.2
+  invFun x := (x none, fun i => (x (some (i,false)),x (some (i,true))))
+  left_inv q := by rcases q with ⟨b,x⟩; rfl
+  right_inv x := by funext i; rcases i with _ | ⟨i,b⟩ <;> first | rfl | cases b <;> rfl
+
+def freeEnergy (C : Cactus n) (q : Bool × Pinned n) := energy C q.1 q.2
+
+theorem free_weight {R : Type*} [CommSemiring R] (C : Cactus n) (z : R) :
+    weight (freeEnergy C) z = 2 * weight (energy C false) z := by
+  change (∑ q : Bool × Pinned n, z ^ (energy C q.1 q.2)) = _
+  rw [Fintype.sum_prod_type, Fintype.sum_bool]
+  change weight (energy C true) z + weight (energy C false) z = _
+  rw [cactus_weight, cactus_weight]
+  ring
+
+private theorem triangle_floor : ∀ s : Signs, ∀ a : Bool, ∀ v : Pair,
+    (if oddSign s then 1 else 0) ≤ triangle s a v := by decide
+
+theorem energy_ge (C : Cactus n) (b : Bool) (x : Pinned n) : frustrated C ≤ energy C b x := by
+  induction C with
+  | root => rfl
+  | attach C a s ih => exact Nat.add_le_add (ih _) (triangle_floor s _ _)
+
+private theorem weight_factored {R : Type*} [CommSemiring R] (C : Cactus n) (b : Bool) (z : R) :
+    weight (energy C b) z =
+      ((1+3*z^2)^(n-frustrated C) * (3+z^2)^(frustrated C)) * z^(frustrated C) := by
+  rw [cactus_weight, show 3*z+z^3=(3+z^2)*z by ring, mul_pow]; ring
+
+theorem ground_count (C : Cactus n) (b : Bool) :
+    multiplicity (energy C b) (frustrated C) = 3^(frustrated C) := by
+  rw [← coefficient, weight_factored]
+  rw [Polynomial.coeff_mul_X_pow', if_pos (le_refl _), Nat.sub_self]
+  rw [Polynomial.coeff_zero_eq_eval_zero]
+  simp
+
+theorem floor_attained (C : Cactus n) (b : Bool) : ∃ x, energy C b x = frustrated C := by
+  have h : 0 < multiplicity (energy C b) (frustrated C) := by rw [ground_count]; positivity
+  obtain ⟨x,hx⟩ := Fintype.card_pos_iff.mp h
+  exact ⟨x,hx⟩
+
+theorem free_ground (C : Cactus n) :
+    multiplicity (freeEnergy C) (frustrated C) = 2*3^(frustrated C) := by
+  rw [← coefficient, free_weight, two_mul, Polynomial.coeff_add, coefficient, ground_count, two_mul]
+
+/-- Integer numerator of the half-fugacity partition, with common denominator 8 per triangle. -/
+structure Summary where
+  floor : ℕ
+  degeneracy : ℕ
+  numerator : ℕ
+  deriving Repr, DecidableEq
+
+/-- The per-record charge covers one constructor inspection, three sign reads, two XORs, a branch,
+up to three integer-word operations, and two record accesses. Multipliers are at most 14. -/
+def solve : {n : ℕ} → Cactus n → Frontier.Meter Summary
+  | _, .root => ⟨⟨0,1,1⟩,1⟩
+  | _, .attach C _ s =>
+    let prev := solve C
+    let v := prev.value
+    let next := if oddSign s then (⟨v.floor+1,3*v.degeneracy,13*v.numerator⟩ : Summary)
+                else ⟨v.floor,v.degeneracy,14*v.numerator⟩
+    ⟨next,prev.work+12⟩
+
+theorem solve_value (C : Cactus n) :
+    (solve C).value = ⟨frustrated C,3^(frustrated C),14^(n-frustrated C)*13^(frustrated C)⟩ := by
+  induction C with
+  | root => rfl
+  | @attach m C a s ih =>
+    simp only [solve,ih,frustrated]
+    cases h : oddSign s with
+    | false =>
+      have diff : m+1-frustrated C=m-frustrated C+1 := by have := frustrated_le C; omega
+      simp [diff,pow_succ]; ring
+    | true => simp [pow_succ]; constructor <;> ring
+
+theorem solve_work (C : Cactus n) : (solve C).work = 1+12*n := by
+  induction C with
+  | root => rfl
+  | attach C _ _ ih => simp only [solve, ih]; omega
+
+theorem word_bound (C : Cactus n) :
+    (solve C).value.numerator ≤ 2^(4*n) ∧ (solve C).value.degeneracy ≤ 2^(2*n) := by
+  rw [solve_value]
+  have hf := frustrated_le C
+  change 14 ^ (n-frustrated C) * 13 ^ (frustrated C) ≤ 2^(4*n) ∧ 3 ^ (frustrated C) ≤ 2^(2*n)
+  constructor
+  · calc _ ≤ 16^(n-frustrated C) * 16^(frustrated C) :=
+            Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (Nat.pow_le_pow_left (by decide) _)
+         _ = 16^n := by rw [← pow_add, Nat.sub_add_cancel hf]
+         _ = _ := by rw [pow_mul]; rfl
+  · calc _ ≤ 4^(frustrated C) := Nat.pow_le_pow_left (by decide) _
+         _ ≤ 4^n := Nat.pow_le_pow_right (by decide) hf
+         _ = _ := by rw [pow_mul]; rfl
+
+theorem half_partition (C : Cactus n) (b : Bool) :
+    Gibbs.partition (energy C b) (1/2) = ((solve C).value.numerator : ℚ) / 8^n := by
+  change weight _ _ = _
+  rw [cactus_weight,solve_value]
+  change (1+3*(1/2 : ℚ)^2)^(n-frustrated C)*(3*(1/2:ℚ)+(1/2:ℚ)^3)^(frustrated C) =
+    ((14^(n-frustrated C)*13^(frustrated C) : ℕ) : ℚ) / 8^n
+  push_cast
+  rw [show (1+3*(1/2:ℚ)^2)=14/8 by norm_num, show (3*(1/2:ℚ)+(1/2:ℚ)^3)=13/8 by norm_num,
+    div_pow, div_pow, div_mul_div_comm, ← pow_add, Nat.sub_add_cancel (frustrated_le C)]
+
+def latest : (n : ℕ) → Sites n
+  | 0 => none
+  | _+1 => some (0,true)
+
+/-- Successive triangles share only the last spin created by their predecessor. -/
+def chain : (n : ℕ) → Cactus n
+  | 0 => .root
+  | n+1 => .attach (chain n) (latest n) (false,false,true)
+
+@[simp] theorem frustrated_chain (n : ℕ) : frustrated (chain n)=n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [chain,frustrated,oddSign,ih]
+
+theorem chain_value (n : ℕ) : (solve (chain n)).value = ⟨n,3^n,13^n⟩ := by simp [solve_value]
+
+example : (solve (chain 6)).value = ⟨6,729,4826809⟩ := by decide
 
 end PhysicalPnp.IsingArticulation
