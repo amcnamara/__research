@@ -22,11 +22,12 @@ private theorem changed (F : Formula d) (a : IsingGaugeGrid.State F)
   rw [same true, same false, no] at yes
   contradiction
 
-theorem crossing (F : Formula d) (k : ℕ) {T : ℕ} (path : Fin (T+1) → State F k)
+theorem crossing_batch (F : Formula d) (k width m : ℕ)
+    (budget : width+2*m ≤ 2*k+2) {T : ℕ} (path : Fin (T+1) → State F k)
     (beginning : path 0 = start F k)
-    (localSteps : ∀ j : Fin T, hammingDist (path j.succ) (path j.castSucc) ≤ 1)
+    (localSteps : ∀ j : Fin T, hammingDist (path j.succ) (path j.castSucc) ≤ width)
     (better : energy F k (path (Fin.last T)) < energy F k (start F k)) :
-    ∃ j, base F k + 2*(IsingGrid.offset F + 2*k*(k+1)) ≤ energy F k (path j) := by
+    ∃ j, base F k + 2*(IsingGrid.offset F + 2*m*(2*k+1-m)) ≤ energy F k (path j) := by
   let z := read F k (path (Fin.last T))
   obtain ⟨low, aligned⟩ := improving F k _ better
   obtain ⟨side,switched⟩ := changed F (z ∘ Sum.inl) low
@@ -46,26 +47,35 @@ theorem crossing (F : Formula d) (k : ℕ) {T : ℕ} (path : Fin (T+1) → State
     rw [last,FerromagneticClique.opposite_dist after before switched,Fintype.card_fin]
   let coords : Fin (2*k+1) ↪ Fin (nv F k) :=
     ⟨(labels F k) ∘ group F k side, (labels F k).injective.comp (group_injective F k side)⟩
-  have step (i : Fin T) : height i.succ ≤ height i.castSucc + 1 := by
+  have step (i : Fin T) : height i.succ ≤ height i.castSucc + width := by
     let physical := IsingLocalProjection.rounded_hamming (network F k) (path i.succ) (path i.castSucc)
-    have short : hammingDist (slice i.succ) (slice i.castSucc) ≤ 1 :=
+    have short : hammingDist (slice i.succ) (slice i.castSucc) ≤ width :=
       (FerromagneticClique.restrict_dist coords _ _).trans (physical.trans (localSteps i))
     have triangle := hammingDist_triangle (slice i.succ) (slice i.castSucc) (fun _ => before)
     change height i.succ ≤ hammingDist (slice i.succ) (slice i.castSucc) + height i.castSucc at triangle
     omega
-  obtain ⟨j,mid⟩ := FerromagneticClique.hits_level height k (by omega) step (by omega)
-  have cost : FerromagneticClique.walls (slice j) = 2*k*(k+1) := by
+  obtain ⟨j,atLow,atHigh⟩ := FerromagneticClique.hits_band height m (2*k+1-m) width
+    (by omega) (by omega) step (by omega)
+  have cost : 2*m*(2*k+1-m) ≤ FerromagneticClique.walls (slice j) := by
     have eq := FerromagneticClique.walls_exact (slice j) before
     change FerromagneticClique.walls (slice j) = 2*height j*(Fintype.card (Fin (2*k+1))-height j) at eq
-    rw [mid,Fintype.card_fin,show 2*k+1-k=k+1 by omega] at eq
-    exact eq
+    rw [eq,Fintype.card_fin,Nat.mul_assoc,Nat.mul_assoc]
+    exact Nat.mul_le_mul_left 2 (FerromagneticClique.band_product atLow (by omega))
   let u := read F k (path j)
   have part : FerromagneticClique.walls (slice j) ≤ ∑ a : Bool, FerromagneticClique.walls (u ∘ group F k a) :=
     Finset.single_le_sum (f := fun a => FerromagneticClique.walls (u ∘ group F k a))
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ side)
-  rw [cost] at part
+  have copies := cost.trans part
   refine ⟨j,(Nat.add_le_add_left (Nat.mul_le_mul_left 2 ?_) _).trans (rounded_bound F k (path j))⟩
-  exact Nat.add_le_add (IsingGaugeDecision.floor_le F (u ∘ Sum.inl)) part
+  exact Nat.add_le_add (IsingGaugeDecision.floor_le F (u ∘ Sum.inl)) copies
+
+theorem crossing (F : Formula d) (k : ℕ) {T : ℕ} (path : Fin (T+1) → State F k)
+    (beginning : path 0 = start F k)
+    (localSteps : ∀ j : Fin T, hammingDist (path j.succ) (path j.castSucc) ≤ 1)
+    (better : energy F k (path (Fin.last T)) < energy F k (start F k)) :
+    ∃ j, base F k + 2*(IsingGrid.offset F + 2*k*(k+1)) ≤ energy F k (path j) := by
+  have h := crossing_batch F k 1 k (by omega) path beginning localSteps better
+  simpa only [show 2*k+1-k=k+1 by omega] using h
 
 /-- Charge the peak relative to the actual starting energy. At k=2 there are
 five spins per logical clique, and the excess is already at least 22 units. -/

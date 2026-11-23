@@ -66,4 +66,27 @@ theorem hits_level {T : ℕ} (f : Fin (T+1) → ℕ) (k : ℕ) (lo : f 0 ≤ k)
       change f (Fin.last (T+1)) ≤ f (Fin.last T).castSucc+1 at last
       exact ⟨Fin.last _, by omega⟩
 
+theorem hits_band {T : ℕ} (f : Fin (T+1) → ℕ) (low high width : ℕ)
+    (beginning : f 0 ≤ high) (ending : low ≤ f (Fin.last T))
+    (steps : ∀ i : Fin T, f i.succ ≤ f i.castSucc+width) (room : width + low ≤ high+1) :
+    ∃ i, low ≤ f i ∧ f i ≤ high := by
+  induction T with
+  | zero => exact ⟨0,ending,beginning⟩
+  | succ T ih =>
+    by_cases early : low ≤ f (Fin.last T).castSucc
+    · obtain ⟨i,hit⟩ := ih (fun i => f i.castSucc) beginning early (fun i => steps i.castSucc)
+      exact ⟨i.castSucc,hit⟩
+    · have last := steps (Fin.last T)
+      change f (Fin.last (T+1)) ≤ f (Fin.last T).castSucc+width at last
+      exact ⟨Fin.last _,ending,by omega⟩
+
+theorem band_product {low h n : ℕ} (left : low ≤ h) (right : h+low ≤ n) :
+    low*(n-low) ≤ h*(n-h) := by
+  obtain ⟨δ,rfl⟩ := Nat.exists_eq_add_of_le left
+  obtain ⟨γ,rfl⟩ := Nat.exists_eq_add_of_le right
+  have a : low+δ+low+γ-low = δ+low+γ := by omega
+  have b : low+δ+low+γ-(low+δ) = low+γ := by omega
+  rw [a,b]
+  nlinarith only [Nat.zero_le (δ*γ)]
+
 end PhysicalPnp.FerromagneticClique
