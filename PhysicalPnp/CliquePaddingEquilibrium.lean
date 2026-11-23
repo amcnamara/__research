@@ -54,7 +54,7 @@ theorem split (F : Formula d) (k : ℕ) (a : IsingGaugeGrid.State F) (u : Copies
     · rfl
   rw [bits,walls_flip]
 
-theorem weighted_factor (F : Formula d) (k : ℕ) (z : ℚ) (obs : IsingGaugeGrid.State F → ℚ) :
+theorem weighted_factor {R : Type*} [CommSemiring R] (F : Formula d) (k : ℕ) (z : R) (obs : IsingGaugeGrid.State F → R) :
     (∑ s : Sites F k → Bool, obs (s ∘ Sum.inl)*z^(logical F k s)) =
       (∑ a, obs a*z^(IsingGaugeDecision.energy F a)) * (∑ u : Copies k,z^penalty k u) := by
   rw [← (relativeBits F k).symm.sum_comp (fun s => obs (s ∘ Sum.inl)*z^logical F k s),Fintype.sum_prod_type]
@@ -67,7 +67,8 @@ theorem weighted_factor (F : Formula d) (k : ℕ) (z : ℚ) (obs : IsingGaugeGri
   change obs a * z^logical F k (restore F k a u) = _
   rw [split,pow_add,mul_assoc]
 
-theorem expectation (F : Formula d) (k : ℕ) (z : ℚ) (positive : 0 < z) (obs : IsingGaugeGrid.State F → ℚ) :
+theorem expectation {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    (F : Formula d) (k : ℕ) (z : R) (positive : 0 < z) (obs : IsingGaugeGrid.State F → R) :
     (∑ s : Sites F k → Bool, obs (s ∘ Sum.inl)*z^logical F k s) / (∑ s : Sites F k → Bool,z^logical F k s) =
     (∑ a, obs a*z^IsingGaugeDecision.energy F a) / (∑ a,z^IsingGaugeDecision.energy F a) := by
   have partition := weighted_factor F k z (fun _ => 1)

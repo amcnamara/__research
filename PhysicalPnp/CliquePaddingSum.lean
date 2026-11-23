@@ -12,10 +12,10 @@ open WitnessIsolation (Input asBits fromBits)
 
 def side (u : Fin (2*k) → Bool) : Fin (2*k+1) → Bool := Fin.cases false u
 
-def oneBlock (k : ℕ) (z : ℚ) := ∑ u : Fin (2*k) → Bool, z^FerromagneticClique.walls (side u)
+def oneBlock {R : Type*} [CommSemiring R] (k : ℕ) (z : R) := ∑ u : Fin (2*k) → Bool, z^FerromagneticClique.walls (side u)
 
-def byCount (k : ℕ) (z : ℚ) :=
-  ∑ j ∈ Finset.range (2*k+1), ((2*k).choose j : ℚ)*z^(2*j*(2*k+1-j))
+def byCount {R : Type*} [CommSemiring R] (k : ℕ) (z : R) :=
+  ∑ j ∈ Finset.range (2*k+1), ((2*k).choose j : R)*z^(2*j*(2*k+1-j))
 
 private def bitsets (d : ℕ) : Input d ≃ (Fin d → Bool) :=
   ⟨asBits,fromBits,WitnessIsolation.fromBits_asBits,WitnessIsolation.asBits_fromBits⟩
@@ -29,7 +29,7 @@ theorem side_cost (S : Input (2*k)) : FerromagneticClique.walls (side (asBits S)
     simp [asBits]
   rw [dist,Fintype.card_fin]
 
-theorem oneBlock_eq (k : ℕ) (z : ℚ) : oneBlock k z = byCount k z := by
+theorem oneBlock_eq {R : Type*} [CommSemiring R] (k : ℕ) (z : R) : oneBlock k z = byCount k z := by
   unfold oneBlock byCount
   rw [← (bitsets (2*k)).sum_comp (fun u => z^FerromagneticClique.walls (side u))]
   change (∑ S : Input (2*k), z^FerromagneticClique.walls (side (asBits S))) = _
@@ -48,7 +48,7 @@ private def sides (k : ℕ) : ((Fin (2*k) → Bool) × (Fin (2*k) → Bool)) ≃
   left_inv := by rintro ⟨a,b⟩; rfl
   right_inv := by intro u; funext v; rcases v with ⟨b,i⟩; cases b <;> rfl
 
-theorem multiplier (k : ℕ) (z : ℚ) : (∑ u : Copies k, z^penalty k u) = (byCount k z)^2 := by
+theorem multiplier {R : Type*} [CommSemiring R] (k : ℕ) (z : R) : (∑ u : Copies k, z^penalty k u) = (byCount k z)^2 := by
   rw [← oneBlock_eq, pow_two,← (sides k).sum_comp (fun u => z^penalty k u),Fintype.sum_prod_type]
   unfold oneBlock
   rw [Finset.sum_mul]
@@ -59,5 +59,9 @@ theorem multiplier (k : ℕ) (z : ℚ) : (∑ u : Copies k, z^penalty k u) = (by
   intro b _
   rw [penalty,Fintype.sum_bool,pow_add]
   rfl
+
+theorem five_spin (z : ℝ) : byCount 2 z = 1+5*z^8+10*z^12 := by
+  norm_num [byCount,Finset.sum_range_succ,Nat.choose]
+  ring
 
 end PhysicalPnp.CliquePaddingSum
