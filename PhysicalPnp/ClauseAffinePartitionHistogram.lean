@@ -139,4 +139,69 @@ theorem zero_count (F : Formula n) (aff : affine? F=true) (pins : Pins n) :
   have zero (a : Fin n→Bool) : violations F a=0 ↔ F.eval a=true := HotReadout.violations_zero F a
   simpa only [atLevel,Fin.val_zero,zero] using h
 
+/-- Every cell during execution fits in one more binary digit than the
+number of already processed sites. This includes inconsistent pins. -/
+theorem register_bound (m floor : ℕ) (ss : List Site) (j : Fin (m+1)) :
+    (build m floor ss).levels[j.val]<2^(ss.length+1) := by
+  have size (rs : List Site) (k : Fin (m+1)) : (build m floor rs).levels[k.val]≤2^rs.length := by
+    induction rs generalizing k with
+    | nil => simp only [build,Vector.getElem_ofFn,List.length_nil,pow_zero]; split <;> decide
+    | cons s rs ih =>
+      have shifted (v : Move) : readShift (build m floor rs).levels k v≤2^rs.length := by
+        unfold readShift
+        split
+        · exact ih ⟨k.val-v.charge,(Nat.sub_le ..).trans_lt k.isLt⟩
+        · exact Nat.zero_le _
+      change (Vector.ofFn (fun t : Fin (m+1) =>
+        readShift (build m floor rs).levels t s.1+readShift (build m floor rs).levels t s.2))[k.val]≤_
+      simp only [Vector.getElem_ofFn,Fin.eta,List.length_cons,pow_succ]
+      have h0 := shifted s.1
+      have h1 := shifted s.2
+      omega
+  exact (size ss j).trans_lt (by simp [pow_succ])
+
+private def levelIndex (F : Formula n) (x : Fin n→Bool) : Fin (F.length+1) :=
+  ⟨violations F x,Nat.lt_succ_of_le (HotReadout.violations_le F x)⟩
+
+/-- A single histogram gives the exact sum of any observable of energy. -/
+theorem weighted_read [AddCommMonoid R] (F : Formula n) (aff : affine? F=true)
+    (pins : Pins n) (f : ℕ→R) :
+    (∑ j : Fin (F.length+1),(histogram F pins).levels[j.val] • f j.val)=
+      ∑ a : Fin n→Bool,if Extends pins a then f (violations F a) else 0 := by
+  let pool := Finset.univ.filter (fun a : Fin n→Bool => Extends pins a)
+  have fiber (j : Fin (F.length+1)) :
+      pool.filter (fun a=>levelIndex F a=j)=atLevel F pins j.val := by
+    ext a
+    simp [pool,atLevel,levelIndex,Fin.ext_iff]
+  have maps : ∀ a∈pool,levelIndex F a∈(Finset.univ : Finset (Fin (F.length+1))) :=
+    fun _ _=>Finset.mem_univ _
+  calc
+    _ = ∑ j : Fin (F.length+1),∑ _a∈pool.filter (fun a=>levelIndex F a=j), f j.val := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [fiber,histogram_count F aff,Finset.sum_const]
+    _ = ∑ a∈pool,f (levelIndex F a).val :=
+      Finset.sum_fiberwise_of_maps_to' maps (fun j=>f j.val)
+    _ = _ := by simp [pool,Finset.sum_filter,levelIndex]
+
+theorem moment_read (F : Formula n) (aff : affine? F=true) (pins : Pins n) (k : ℕ) :
+    (∑ j : Fin (F.length+1),(histogram F pins).levels[j.val]*j.val^k)=
+      ClauseViolationMoments.moment F pins k := by
+  rw [ClauseViolationMoments.moment_eq]
+  simpa only [nsmul_eq_mul] using weighted_read F aff pins (fun e=>e^k)
+
+theorem partition_read [CommSemiring R] (F : Formula n) (aff : affine? F=true)
+    (pins : Pins n) (z : R) :
+    (∑ j : Fin (F.length+1),((histogram F pins).levels[j.val]:R)*z^j.val)=
+      ∑ a : Fin n→Bool,if Extends pins a then z^(violations F a) else 0 := by
+  simpa only [nsmul_eq_mul] using weighted_read F aff pins (fun e=>z^e)
+
+/-- A two-clause cancellation leaves one free site. Pinning and contradictory
+pins exercise both branches of the same executable table. -/
+theorem cancellation_control :
+    (histogram ClauseEnergyPolynomial.cancelling []).levels.toList=[2,2,0] ∧
+    (histogram ClauseEnergyPolynomial.cancelling [(0,true)]).levels.toList=[2,0,0] ∧
+    (histogram ClauseEnergyPolynomial.cancelling [(0,false),(0,true)]).levels.toList=[0,0,0] := by
+  decide
+
 end PhysicalPnp.ClauseAffinePartition
