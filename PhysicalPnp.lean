@@ -7,6 +7,7 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.QuantumReadout
+import PhysicalPnp.TapeSweep
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries

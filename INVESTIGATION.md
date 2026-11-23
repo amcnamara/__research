@@ -165,3 +165,9 @@ This yields an unconditional statement about P. If a total verifier always finis
 Some physical partition sums can be evaluated by counting weighted perfect matchings in a planar graph. We tried replacing a soft two-input OR and its two independently adjustable pins by components of that kind. A perfect matching covers vertices in pairs. At each one-bit connection that fact restricts which labels can have nonzero weight.
 
 Four measurements suffice to test the proposed replacement. Switch the two requested pins through their four settings. A common middle gadget with the required parity forces the resulting 2×2 table to have determinant zero if all four entries are nonzero. The actual clause gives four positive entries and a nonzero determinant throughout the warm range. The discrepancy persists at constant readout accuracy. An algorithm using several parity sectors or larger interfaces would face a different test. [Matching experiment](research/matching-readout.md)
+
+## 2026-11-22 · Charging the tape head for the physical observer
+
+We already knew how to evaluate the cells that can influence one observation. Now a single conventional tape head performs the computation. It scans the row, remembers two old symbols, and writes the next row as it goes. At the delimiter it reverses direction and runs the local rule with left and right exchanged. That reversal matters for rules such as “copy your left neighbor.”
+
+From a supplied row of 2t+1 cells the head first halts with the observation after exactly (t+1)(t+2) transitions. This charges for moving the head and finding the row ends as well as applying the local rule. For the general reverse simulation we still need to compute the deadline and prepare the centered row from the original binary input. Those setup costs are explicit outstanding work in the technical index. [Tape implementation and executable trace](research/tape-sweep.md)
