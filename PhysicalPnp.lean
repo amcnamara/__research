@@ -1,3 +1,4 @@
+import PhysicalPnp.ConeLoaderComparison
 import PhysicalPnp.Cooling
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.Latency
@@ -6,7 +7,8 @@ import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
-import PhysicalPnp.QuadraticPhaseCost
+import PhysicalPnp.PhaseCompression
+import PhysicalPnp.PhaseSplit
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.WarmMeasurement
