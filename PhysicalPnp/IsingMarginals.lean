@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic
 
 /-! A local consistency test for pairwise antiferromagnets. All proper
@@ -43,13 +44,17 @@ def entry (m : ℕ) (ones zeros : Finset V) := mass m ones.card zeros.card
 
 /-- Sum the two possible readings at each additional site. The sites in the
 list may be encountered in any order. -/
-def extensions (m : ℕ) (ones zeros : Finset V) : List V → ℚ
-  | [] => entry m ones zeros
-  | i::rest => extensions m (insert i ones) zeros rest + extensions m ones (insert i zeros) rest
+def extensionsOf (f : ℕ → ℕ → ℚ) (ones zeros : Finset V) : List V → ℚ
+  | [] => f ones.card zeros.card
+  | i::rest => extensionsOf f (insert i ones) zeros rest + extensionsOf f ones (insert i zeros) rest
 
-theorem restrict (m : ℕ) (sites : List V) (ones zeros : Finset V) (distinct : sites.Nodup)
-    (fresh : ∀ i ∈ sites, i∉ones ∧ i∉zeros) (capacity : ones.card+zeros.card+sites.length ≤ 2*m) :
-    extensions m ones zeros sites = entry m ones zeros := by
+abbrev extensions (m : ℕ) := @extensionsOf V _ (mass m)
+
+theorem restrict_of (k : ℕ) (f : ℕ → ℕ → ℚ)
+    (add_site : ∀ a b, a+b<k → f (a+1) b+f a (b+1)=f a b)
+    (sites : List V) (ones zeros : Finset V) (distinct : sites.Nodup)
+    (fresh : ∀ i ∈ sites, i∉ones ∧ i∉zeros) (capacity : ones.card+zeros.card+sites.length ≤ k) :
+    extensionsOf f ones zeros sites = f ones.card zeros.card := by
   induction sites generalizing ones zeros with
   | nil => rfl
   | cons i sites ih =>
@@ -58,12 +63,17 @@ theorem restrict (m : ℕ) (sites : List V) (ones zeros : Finset V) (distinct : 
     have sep (j) (h : j∈sites) : j≠i ∧ j∉ones ∧ j∉zeros :=
       ⟨fun e => unused (e ▸ h),fresh j (List.mem_cons_of_mem _ h)⟩
     simp only [List.length_cons] at capacity
-    rw [extensions,ih _ _ tail (fun j h => ⟨by simp [(sep j h).1,(sep j h).2.1],(sep j h).2.2⟩)
+    rw [extensionsOf,ih _ _ tail (fun j h => ⟨by simp [(sep j h).1,(sep j h).2.1],(sep j h).2.2⟩)
       (by rw [Finset.card_insert_of_not_mem one]; omega),
       ih _ _ tail (fun j h => ⟨(sep j h).2.1,by simp [(sep j h).1,(sep j h).2.2]⟩)
       (by rw [Finset.card_insert_of_not_mem zero]; omega)]
-    simp only [entry,Finset.card_insert_of_not_mem one,Finset.card_insert_of_not_mem zero]
-    exact split m ones.card zeros.card (by omega)
+    simp only [Finset.card_insert_of_not_mem one,Finset.card_insert_of_not_mem zero]
+    exact add_site ones.card zeros.card (by omega)
+
+theorem restrict (m : ℕ) (sites : List V) (ones zeros : Finset V) (distinct : sites.Nodup)
+    (fresh : ∀ i ∈ sites, i∉ones ∧ i∉zeros) (capacity : ones.card+zeros.card+sites.length ≤ 2*m) :
+    extensions m ones zeros sites = entry m ones zeros :=
+  restrict_of (2*m) (mass m) (split m) sites ones zeros distinct fresh capacity
 
 theorem normalized (m : ℕ) (sites : List V) (distinct : sites.Nodup) (fits : sites.length ≤ 2*m) :
     extensions m ∅ ∅ sites = 1 := by
@@ -134,6 +144,22 @@ theorem ground_lower (m : ℕ) (s : Fin (2*m+1) → Bool) : 2*m^2 ≤ energy s :
   have lower : 2*(m:ℤ)^2≤energy s := by nlinarith only [round,ei]
   exact_mod_cast lower
 
+def balanced (m : ℕ) (i : Fin (2*m+1)) := decide (i.val<m)
+
+theorem ground_attained (m : ℕ) : energy (balanced m) = 2*m^2 := by
+  let cut : Fin (2*m+1) := ⟨m,by omega⟩
+  have red : color (balanced m) true = Finset.Iio cut := by
+    ext i
+    simp [color,balanced,cut,Fin.lt_def]
+  have hi : (color (balanced m) true).card=m := by rw [red,Fin.card_Iio]
+  have all := Finset.filter_card_add_filter_neg_card_eq_card (s:=Finset.univ) (fun i => balanced m i=true)
+  have total : (color (balanced m) true).card+(color (balanced m) false).card=2*m+1 := by
+    simpa [color] using all
+  have lo : (color (balanced m) false).card=m+1 := by omega
+  have value := energy_formula (balanced m)
+  rw [Fintype.card_fin,hi,lo] at value
+  nlinarith
+
 def tableEnergy (m : ℕ) : ℚ :=
   ((Finset.univ : Finset (Fin (2*m+1))).offDiag.card:ℚ)*agreement m
 
@@ -154,22 +180,28 @@ theorem false_threshold {m : ℕ} (pos : 0<m) :
     have sqpos : 0<m^2 := pow_pos pos _
     omega
 
-theorem no_global_law {m : ℕ} (pos : 0<m) (p : (Fin (2*m+1) → Bool) → ℚ)
+theorem global_agreement_bound (m : ℕ) (p : (Fin (2*m+1) → Bool) → ℚ)
     (prob : ∀ s, 0≤p s) (norm : ∑ s, p s=1)
-    (agreements : ∀ i j : Fin (2*m+1), i≠j → (∑ s, if s i=s j then p s else 0)=agreement m) : False := by
+    (q : ℚ) (agreements : ∀ i j : Fin (2*m+1), i≠j → (∑ s, if s i=s j then p s else 0)=q) :
+    2*(m:ℚ)^2 ≤ ((Finset.univ : Finset (Fin (2*m+1))).offDiag.card:ℚ)*q := by
   let pairs := (Finset.univ : Finset (Fin (2*m+1))).offDiag
-  have mean : (∑ s, p s*(energy s:ℚ)) = tableEnergy m := by
+  have mean : (∑ s, p s*(energy s:ℚ)) = (pairs.card:ℚ)*q := by
     have each (s : Fin (2*m+1) → Bool) : p s*(energy s:ℚ) =
         ∑ e ∈ pairs, if s e.1=s e.2 then p s else 0 := by
       simp [energy,pairs,Finset.sum_ite, mul_comm]
     rw [Finset.sum_congr rfl (fun s _ => each s),Finset.sum_comm]
     calc
-      _ = ∑ _ ∈ pairs, agreement m := Finset.sum_congr rfl fun ij hj => agreements _ _ (Finset.mem_offDiag.mp hj).2.2
-      _ = _ := by simp [tableEnergy,pairs]
+      _ = ∑ _ ∈ pairs, q := Finset.sum_congr rfl fun ij hj => agreements _ _ (Finset.mem_offDiag.mp hj).2.2
+      _ = _ := by simp
   have lower : 2*(m:ℚ)^2 ≤ ∑ s, p s*(energy s:ℚ) := calc
     _ = ∑ s, p s*(2*(m:ℚ)^2) := by rw [← Finset.sum_mul,norm,one_mul]
     _ ≤ _ := Finset.sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (by exact_mod_cast ground_lower m s) (prob s)
-  rw [mean] at lower
+  exact lower.trans mean.le
+
+theorem no_global_law {m : ℕ} (pos : 0<m) (p : (Fin (2*m+1) → Bool) → ℚ)
+    (prob : ∀ s, 0≤p s) (norm : ∑ s, p s=1)
+    (agreements : ∀ i j : Fin (2*m+1), i≠j → (∑ s, if s i=s j then p s else 0)=agreement m) : False := by
+  have lower : 2*(m:ℚ)^2 ≤ tableEnergy m := global_agreement_bound m p prob norm _ agreements
   linarith only [lower,(false_threshold pos).1]
 
 end PhysicalPnp.IsingMarginals
