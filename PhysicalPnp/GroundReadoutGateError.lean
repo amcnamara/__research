@@ -45,19 +45,23 @@ theorem gadgets (sign : Bool) (j : Fin 4) : Physical (change sign j) :=
 def error [Fintype I] (mass : I → ℚ) (table : I → Predicate) (sign : Bool) (x : Triple) : ℚ :=
   ∑ i, mass i * miss (table i) sign x
 
+theorem critical_sum [Fintype I] (mass : I → ℚ) (nonneg : ∀ i, 0≤mass i) (unit : ∑ i,mass i=1)
+    (table : I → Predicate) (realized : ∀ i, Physical (table i)) (sign : Bool) :
+    (1:ℚ) ≤ ∑ j : Fin 4,error mass table sign (critical sign j) := by
+  have each (i : I) : (1:ℚ) ≤ ∑ j : Fin 4, (miss (table i) sign (critical sign j) : ℚ) := by
+    exact_mod_cast must_miss sign (table i) (GroundReadoutGadgets.necessary _ (realized i))
+  rw [← unit]
+  unfold error
+  rw [Finset.sum_comm]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [← Finset.mul_sum]
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left (each i) (nonneg i)
+
 theorem worst_row [Fintype I] (mass : I → ℚ) (nonneg : ∀ i, 0≤mass i) (unit : ∑ i,mass i=1)
     (table : I → Predicate) (realized : ∀ i, Physical (table i)) (sign : Bool) :
     ∃ j : Fin 4, 1/4 ≤ error mass table sign (critical sign j) := by
-  have each (i : I) : (1:ℚ) ≤ ∑ j : Fin 4, (miss (table i) sign (critical sign j) : ℚ) := by
-    exact_mod_cast must_miss sign (table i) (GroundReadoutGadgets.necessary _ (realized i))
-  have sum : (1:ℚ) ≤ ∑ j : Fin 4,error mass table sign (critical sign j) := by
-    rw [← unit]
-    unfold error
-    rw [Finset.sum_comm]
-    apply Finset.sum_le_sum
-    intro i _
-    rw [← Finset.mul_sum]
-    simpa only [mul_one] using mul_le_mul_of_nonneg_left (each i) (nonneg i)
+  have sum := critical_sum mass nonneg unit table realized sign
   by_contra! small
   have contradiction := Finset.sum_lt_sum_of_nonempty (s:=Finset.univ) Finset.univ_nonempty (fun i _ => small i)
   norm_num at contradiction
