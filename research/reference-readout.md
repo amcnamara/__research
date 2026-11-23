@@ -16,6 +16,8 @@ The same decoder works on a linear-size network where each constraint touches at
 
 Let N be the number of spins, C the number of unit checks and q = 2ᵇ. Before reducing the population fraction, its denominator is at most $K=2^{N+bC}$. Distinct fractions whose reduced denominators are at most K differ by at least $1/K^2$. A scalar measurement with absolute error **strictly below** $1/(2K^2)$ therefore identifies the true fraction uniquely among those candidates. This accuracy takes a polynomial number of binary places as a function of the original word for any fixed bounded verifier. The measurement may need exponentially many trials to resolve them. [Rational-spacing proof](../PhysicalPnp/ReferencePrecision.lean) · [Polynomial on the original input](../PhysicalPnp/SparseReferenceReadout.lean)
 
+Once the reading is supplied as integer ticks, recovering the rational need not involve searching every denominator up to K. Euclidean continued fractions and two endpoint checks suffice. For a meter record with h fractional bits, the decoder examines at most 2h+3 candidates. This gives a concrete cost for the digital part of reading the spin. [Executable reconstruction and operand-size bounds](rational-reconstruction.md)
+
 ## How a threshold can give the wrong answer
 
 Three one-variable examples have three two-literal clauses apiece. Write a doubled positive unit clause as P, a doubled negative unit clause as N, and a tautology as T. At q = 16 the kernel checks the following readings.

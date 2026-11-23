@@ -333,3 +333,9 @@ Resolving these two populations from independent samples costs a number of trial
 The detector can touch exactly one equality bond. We distribute the logical switch through copies and evaluate each clause through checks on at most three spins. When the switch is off there is one zero-energy configuration. When it is on there is one per accepting witness. Breaks in the copy wires contribute at positive temperature, but the arithmetic of the measured odds already accounts for all those excited configurations. The same decoder works.
 
 How long a digital reading suffices? With N spins, C checks and b bits setting the temperature, the reduced denominator of the switch population is at most 2 raised to N+bC. Two fractions with that bound cannot be arbitrarily close. A number of binary places polynomial in the original word length determines the fraction uniquely. Producing those places is the open operation. [Network and calculation](research/reference-readout.md#one-equality-bond-and-a-finite-number-of-binary-places)
+
+## 2026-11-23 · Once the digits arrive, can we decode them efficiently?
+
+Suppose the detector delivers an integer tick and tells us how many binary places it used. We still have to recover the exact fraction behind the reading. Trying every possible denominator would be expensive. Continued fractions do the job in at most 2h+3 candidate checks for an h-place reading. In a small test the decoder recovers 3/7 from 439/1024.
+
+The proof includes the error window, operand sizes and the Euclidean steps. It distinguishes an actual ambiguity at the boundary. If only denominators up to one are allowed, a reading of one half is exactly halfway between zero and one. For the larger caps used by the apparatus, there is no such tie at the certified tolerance. This places the outstanding physical cost before the digital reconstruction. [Decoder and proved costs](research/rational-reconstruction.md)
