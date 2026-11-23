@@ -103,4 +103,66 @@ theorem copied_score {m : ℕ} (hm : 0<m) (label : V → Fin (2*m+1)) (pick : Fi
   simp only [h]
   exact IsingCovariance.zero_total_variance hm
 
+
+/-- If two charges differ, the nontrivial cut at one of their levels supplies
+at least 2(N−1) units to the ordered squared-difference sum. -/
+theorem nonconstant_passes {m : ℕ} (hm : 0<m) (c : Fin (2*m+1) → ℤ)
+    {a b : Fin (2*m+1)} (different : c a ≠ c b) : 1 ≤ form c (IsingCovariance.covariance m) := by
+  let lo (i : Fin (2*m+1)) : ℝ := if c i=c a then 1 else 0
+  let hi (i : Fin (2*m+1)) : ℝ := if c i=c a then 0 else 1
+  have lo_pos (i) : 0 ≤ lo i := by dsimp [lo]; split <;> norm_num
+  have hi_pos (i) : 0 ≤ hi i := by dsimp [hi]; split <;> norm_num
+  have lo_one : 1 ≤ ∑ i,lo i := by
+    simpa [lo] using Finset.single_le_sum (f := lo) (fun i _ => lo_pos i) (Finset.mem_univ a)
+  have hi_one : 1 ≤ ∑ i,hi i := by
+    simpa [hi,different.symm] using Finset.single_le_sum (f := hi) (fun i _ => hi_pos i) (Finset.mem_univ b)
+  have add : (∑ i,lo i)+(∑ i,hi i)=2*(m:ℝ)+1 := by
+    rw [← Finset.sum_add_distrib]
+    have each (i) : lo i+hi i=1 := by dsimp [lo,hi]; split <;> norm_num
+    simp [each]
+  have product : 2*(m:ℝ) ≤ (∑ i,lo i)*(∑ i,hi i) := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr lo_one) (sub_nonneg.mpr hi_one)]
+  have gap (i j) (h : c i≠c j) : (1:ℝ) ≤ ((c i:ℝ)-(c j:ℝ))^2 := by
+    exact_mod_cast unit_square (sub_ne_zero.mpr h)
+  have crossing (i j) : lo i*hi j + hi i*lo j ≤ ((c i:ℝ)-(c j:ℝ))^2 := by
+    by_cases ei : c i=c a <;> by_cases ej : c j=c a <;> simp [lo,hi,ei,ej]
+    · simpa [ei] using gap i j (by omega)
+    · simpa [ej] using gap i j (by omega)
+    · exact sq_nonneg _
+  have total := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun j _ => crossing i j)
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.sum_mul] at total
+  have identity := IsingCovariance.covariance_identity hm (fun i => (c i:ℝ))
+  change 4*(m:ℝ)*form c (IsingCovariance.covariance m) = _ at identity
+  have pos : 0 < (4*(m:ℝ)) := by positivity
+  apply le_of_mul_le_mul_left _ pos
+  rw [mul_one, identity]
+  nlinarith only [product,total]
+
+theorem constant_value {m : ℕ} (hm : 0<m) (k : ℤ) :
+    form (fun _ => k) (IsingCovariance.covariance m)=0 := by
+  have id := IsingCovariance.covariance_identity hm (fun _ => (k:ℝ))
+  simp only [sub_self,zero_pow (by decide : 2≠0), Finset.sum_const_zero] at id
+  exact (mul_eq_zero.mp id).resolve_left (by positivity)
+
+/-- On this PSD table the only integer-charge direction with score below one is constant. -/
+theorem clique_below_iff {m : ℕ} (hm : 0<m) (c : Fin (2*m+1) → ℤ) :
+    form c (IsingCovariance.covariance m)<1 ↔ ∃ k, ∀ i,c i=k := by
+  constructor
+  · intro h
+    refine ⟨c 0,fun i => ?_⟩
+    by_contra different
+    exact (not_le_of_gt h) (nonconstant_passes hm c different)
+  · rintro ⟨k,h⟩
+    have eq : c=fun _ => k := funext h
+    rw [eq,constant_value hm]; norm_num
+
+theorem full_support {m : ℕ} (hm : 0<m) (c : Fin (2*m+1) → ℤ) (odd : Odd (∑ i,c i))
+    (bad : form c (IsingCovariance.covariance m)<1) : ∀ i,c i≠0 := by
+  obtain ⟨k,h⟩ := (clique_below_iff hm c).1 bad
+  intro i zero
+  have hk : k=0 := (h i).symm.trans zero
+  have allzero (j) : c j=0 := (h j).trans hk
+  simp [allzero] at odd
+
 end PhysicalPnp.IsingParityWitness
