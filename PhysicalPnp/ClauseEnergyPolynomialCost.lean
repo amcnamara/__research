@@ -7,7 +7,7 @@ The bounds concern these finite-set/word operations. -/
 namespace PhysicalPnp.ClauseEnergyPolynomial
 open Std.Sat
 open LocalReferenceSpin (Formula)
-open private timesBit keys live from PhysicalPnp.ClauseEnergyPolynomial
+open private timesBit keys live coeff_absent from PhysicalPnp.ClauseEnergyPolynomial
 
 def positives (c : CNF.Clause (Fin n)) := (c.filter Prod.snd).length
 
@@ -184,5 +184,144 @@ theorem three_clause_work (F : Formula n) (width : Width F 3) :
   have h := compiler_work F 3 width
   dsimp [clauseCharge] at h
   nlinarith only [h]
+
+private theorem clause_records (c : CNF.Clause (Fin n)) : ∀ t∈clause c,
+    t.1.card≤c.length ∧ (t.2=1 ∨ t.2 = -1) := by
+  induction c with
+  | nil => simp [clause]
+  | cons l rest ih =>
+    obtain ⟨i,b⟩ := l
+    have multiplied (z : ℤ) (unit : z=1 ∨ z = -1) (t) (ht : t∈timesBit i z (clause rest)) :
+        t.1.card≤rest.length+1 ∧ (t.2=1 ∨ t.2 = -1) := by
+      obtain ⟨u,hu,rfl⟩ := List.mem_map.mp ht
+      refine ⟨(Finset.card_insert_le i u.1).trans (Nat.succ_le_succ (ih u hu).1),?_⟩
+      rcases (ih u hu).2 with h|h <;> rcases unit with rfl|rfl <;> simp [h]
+    cases b
+    · exact multiplied 1 (Or.inl rfl)
+    · intro t ht
+      rcases List.mem_append.mp ht with orig|mul
+      · exact ⟨(ih t orig).1.trans (Nat.le_succ _),(ih t orig).2⟩
+      · exact multiplied (-1) (Or.inr rfl) t mul
+
+private theorem raw_records (F : Formula n) (W : ℕ) (width : Width F W) (t : Term n) (ht : t∈raw F) :
+    t.1.card≤W ∧ (t.2=1 ∨ t.2 = -1) := by
+  obtain ⟨c,mem,h⟩ := List.mem_flatMap.mp ht
+  exact ⟨(clause_records c t h).1.trans (width c mem),(clause_records c t h).2⟩
+
+private theorem coefficient_bound (l : Terms n) (unit : ∀ t∈l, t.2=1 ∨ t.2 = -1) (s : Finset (Fin n)) :
+    |coeff l s|≤(l.length:ℤ) := by
+  induction l with
+  | nil => simp [coeff]
+  | cons t l ih =>
+    have bound := ih (fun u hu=>unit u (List.mem_cons_of_mem _ hu))
+    have head : |if t.1=s then t.2 else 0|≤(1:ℤ) := by
+      rcases unit t List.mem_cons_self with h|h <;> by_cases z : t.1=s <;> simp [h,z]
+    change |(if t.1=s then t.2 else 0)+coeff l s| ≤ _
+    apply (abs_add_le ..).trans
+    simp only [List.length_cons,Nat.cast_add_one]
+    omega
+
+theorem record_bounds (F : Formula n) (W : ℕ) (width : Width F W) (s : Finset (Fin n)) (k : ℤ)
+    (mem : (s,k)∈table F) : s.card≤W ∧ |k|≤(F.length*2^W:ℕ) := by
+  obtain ⟨co,nz⟩ := (nonzero_coeff _ _ _).mp mem
+  have occurs : s∈(raw F).map Prod.fst := by
+    by_contra missing
+    exact nz (co.symm.trans (coeff_absent _ _ missing))
+  obtain ⟨u,hu,rfl⟩ := List.mem_map.mp occurs
+  refine ⟨(raw_records F W width u hu).1,?_⟩
+  rw [←co]
+  exact (coefficient_bound _ (fun v hv=>(raw_records F W width v hv).2) _).trans
+    (by exact_mod_cast raw_size F W width)
+
+theorem table_size (F : Formula n) : (table F).length≤(raw F).length := by
+  simp only [table,collect,List.length_map,live,keys]
+  exact (List.length_filter_le ..).trans ((List.dedup_sublist _).length_le.trans_eq (List.length_map ..))
+
+/-- Cost of materializing a requested output bit from the sparse table. -/
+def choiceMeter (t : Terms n) (i : Fin n) : Meter Bool :=
+  let v := weigh {i} t
+  ⟨decide (v.value<0),v.work+1⟩
+
+theorem choice_meter (t : Terms n) (i : Fin n) :
+    (choiceMeter t i).value=choose t i ∧ (choiceMeter t i).work=2*t.length+1 := by
+  simp [choiceMeter,choose,weigh_spec]
+
+private def checkClause (t : Terms n) : CNF.Clause (Fin n) → Meter Bool
+  | [] => ⟨false,1⟩
+  | (i,b)::l =>
+    let a := choiceMeter t i
+    let r := checkClause t l
+    ⟨(a.value==b) || r.value,r.work+a.work+2⟩
+
+private theorem check_clause (t : Terms n) (c : CNF.Clause (Fin n)) :
+    (checkClause t c).value=c.eval (choose t) ∧ (checkClause t c).work=1+c.length*(2*t.length+3) := by
+  induction c with
+  | nil => simp [checkClause,CNF.Clause.eval]
+  | cons entry c ih =>
+    obtain ⟨i,b⟩ := entry
+    simp [checkClause,choice_meter,ih,CNF.Clause.eval]
+    ring
+
+private def checkFormula (t : Terms n) : Formula n → Meter Bool
+  | [] => ⟨true,1⟩
+  | c::l =>
+    let v := checkClause t c
+    let r := checkFormula t l
+    ⟨v.value && r.value,v.work+r.work+2⟩
+
+private theorem check_formula (t : Terms n) (F : Formula n) : (checkFormula t F).value=F.eval (choose t) ∧
+    (checkFormula t F).work=1+3*F.length+LocalReferenceSpin.literalCount F*(2*t.length+3) := by
+  induction F with
+  | nil => simp [checkFormula,CNF.eval,LocalReferenceSpin.literalCount]
+  | cons c l ih =>
+    simp [checkFormula,check_clause,ih,CNF.eval,LocalReferenceSpin.literalCount,List.sum_cons]
+    ring
+
+private def smallMeter : Terms n→Meter Bool
+  | [] => ⟨true,1⟩
+  | t::ts =>
+    let r := smallMeter ts
+    ⟨decide (t.1.card≤1) && r.value,r.work+2⟩
+
+private theorem small_meter (t : Terms n) : (smallMeter t).value=small t ∧ (smallMeter t).work=1+2*t.length := by
+  induction t with
+  | nil => simp [smallMeter,small]
+  | cons x t ih => simp [smallMeter,ih,small,Nat.mul_succ,add_assoc]
+
+def solveMeter (F : Formula n) : Meter (Answer n) :=
+  let p := compileMeter F
+  let check := checkFormula p.value F
+  if check.value then ⟨.found (choose p.value),p.work+check.work+1⟩
+  else
+    let aff := smallMeter p.value
+    ⟨if aff.value then .unsat else .unknown,p.work+check.work+aff.work+2⟩
+
+theorem solver_value (F : Formula n) : (solveMeter F).value=solve F := by
+  simp only [solveMeter,compiler_value,(check_formula ..).1,(small_meter ..).1,solve]
+  split <;> rfl
+
+private theorem literal_bound (F : Formula n) (W : ℕ) (width : Width F W) :
+    LocalReferenceSpin.literalCount F≤F.length*W := by
+  induction F with
+  | nil => simp [LocalReferenceSpin.literalCount]
+  | cons c l ih =>
+    have cc := width c (by simp)
+    have tail := ih (fun t ht=>width t (List.mem_cons_of_mem _ ht))
+    change c.length+LocalReferenceSpin.literalCount l≤(l.length+1)*W
+    rw [Nat.add_mul,one_mul]; omega
+
+/-- Includes exact verification of the candidate in the original public
+clauses and the affine check. A returned assignment is a function; the
+separate choice_meter theorem prices each later output-bit request. -/
+theorem solver_work_three (F : Formula n) (width : Width F 3) :
+    (solveMeter F).work≤250*(F.length+1)^2 := by
+  have base := three_clause_work F width
+  have size : (table F).length≤8*F.length := by
+    simpa [Nat.mul_comm] using (table_size F).trans (raw_size F 3 width)
+  have lits : LocalReferenceSpin.literalCount F≤3*F.length := by
+    simpa [Nat.mul_comm] using literal_bound F 3 width
+  have tests := Nat.mul_le_mul lits (show 2*(table F).length+3≤16*F.length+3 by omega)
+  simp only [solveMeter,compiler_value,(check_formula ..).2,(small_meter ..).2]
+  split <;> dsimp only <;> nlinarith only [base,size,tests]
 
 end PhysicalPnp.ClauseEnergyPolynomial
