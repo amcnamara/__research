@@ -42,6 +42,8 @@ theorem run_add (c : Frame Q A) (m n : ℕ) : P.run c (m+n) = P.run (P.run c m) 
 
 def initial (x : Word) : Frame Q A := ⟨0,.inl P.start, P.input ∘ layout x []⟩
 
+def initialPair (x w : Word) : Frame Q A := ⟨0,.inl P.start,P.input ∘ layout x w⟩
+
 private def readState (e : Q ≃ Fin q) : Fin (q+1) → Q := Fin.cases P.start e.symm
 
 private def readControl (e : Q ≃ Fin q) : Control q → Q ⊕ Bool
@@ -91,18 +93,30 @@ theorem view_run (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (c : (P.machine qc ac).Co
 theorem view_initial (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x : Word) :
     P.view qc ac ((P.machine qc ac).initial x []) = P.initial x := rfl
 
+theorem view_initial_pair (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x w : Word) :
+    P.view qc ac ((P.machine qc ac).initial x w) = P.initialPair x w := rfl
+
+theorem machine_pos_pair (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x w : Word) (n : ℕ) :
+    ((P.machine qc ac).run ((P.machine qc ac).initial x w) n).pos = (P.run (P.initialPair x w) n).pos := by
+  rw [← P.view_initial_pair qc ac x w, ← P.view_run]; rfl
+
 theorem machine_pos (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x : Word) (n : ℕ) :
-    ((P.machine qc ac).run ((P.machine qc ac).initial x []) n).pos = (P.run (P.initial x) n).pos := by
-  rw [← P.view_initial qc ac x, ← P.view_run]; rfl
+    ((P.machine qc ac).run ((P.machine qc ac).initial x []) n).pos = (P.run (P.initial x) n).pos :=
+  P.machine_pos_pair qc ac x [] n
+
+theorem machine_halts_pair (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x w : Word) (n : ℕ) (b : Bool)
+    (h : (P.run (P.initialPair x w) n).ctrl = .inr b) :
+    ((P.machine qc ac).run ((P.machine qc ac).initial x w) n).control = .halt b := by
+  rw [← P.view_initial_pair qc ac x w, ← P.view_run] at h
+  change P.readControl qc _ = .inr b at h
+  cases hc : ((P.machine qc ac).run ((P.machine qc ac).initial x w) n).control with
+  | live i => rw [hc] at h; contradiction
+  | halt a => rw [hc] at h; exact congrArg Control.halt (Sum.inr.inj h)
 
 theorem machine_halts (qc : Q ≃ Fin q) (ac : A ≃ Fin a) (x : Word) (n : ℕ) (b : Bool)
     (h : (P.run (P.initial x) n).ctrl = .inr b) :
-    ((P.machine qc ac).run ((P.machine qc ac).initial x []) n).control = .halt b := by
-  rw [← P.view_initial qc ac x, ← P.view_run] at h
-  change P.readControl qc _ = .inr b at h
-  cases hc : ((P.machine qc ac).run ((P.machine qc ac).initial x []) n).control with
-  | live i => rw [hc] at h; contradiction
-  | halt a => rw [hc] at h; exact congrArg Control.halt (Sum.inr.inj h)
+    ((P.machine qc ac).run ((P.machine qc ac).initial x []) n).control = .halt b :=
+  P.machine_halts_pair qc ac x [] n b h
 
 end Table
 
