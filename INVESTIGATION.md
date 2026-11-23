@@ -23,3 +23,9 @@ Imagine a line of cells that send information just one position per tick. To pre
 One side of a boundary holds a formula. The other side fixes every variable and asks whether that assignment satisfies the formula. For three variables there are eight possible assignments. A sender who gets no hint must cover all eight answers. A single bit from the observer identifies which half of the table matters, and four reply bits then suffice. Lean checks both the lower bound and a protocol attaining it, including a receiver that already holds information about the formula.
 
 The example also explains why the units matter. The bound grows exponentially in the number of **variables**. A formula describing an arbitrary table can itself be that large. Measured in **input bits**, sending the formula across and evaluating it locally always works here. A separation argument has to survive that option. [Transmission experiment](research/transmission.md)
+
+## 2026-11-22 · Getting an ordinary machine's answer home
+
+The comparison model now runs any ordinary single-tape Turing machine. A row of cells stores the tape, and the finite control state travels with the head. When the machine accepts, its cell lights a signal that travels back to the observer. If the machine has halted by step 100, its head is at most 100 cells away, so tick 201 is a sufficient deadline. A rejecting run leaves the signal dark. Lean checks the deadline for every machine, input and running time.
+
+This gives the physical idea a precise target. Find one efficiently verifiable language that defeats **every** such local device on some input for each polynomial deadline. Any supposed polynomial-time Turing machine for that language could have been installed in the row, which would contradict the bound. The physical experiments can now be tested against this quantifier. [Local simulation and transfer theorem](research/locality.md)
