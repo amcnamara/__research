@@ -71,6 +71,31 @@ theorem overlap_comm (p q : A → ℝ) : overlap p q = overlap q p := by
   unfold overlap
   simp_rw [min_comm (p _) (q _)]
 
+omit [Fintype A] in
+theorem all_agree (p : A → ℝ) (x : Fin t → A) : record p x ≠ 0 ↔ ∀ i, p (x i) ≠ 0 := by
+  simp [record, Finset.prod_ne_zero_iff]
+
+/-- Probability under q that every outcome belongs to the support of p. -/
+def retained (p q : A → ℝ) (t : ℕ) :=
+  ∑ x : Fin t → A, if record p x = 0 then 0 else record q x
+
+theorem retained_self (p : A → ℝ) (mass : ∑ o, p o = 1) (t : ℕ) : retained p p t = 1 := by
+  have same (x : Fin t → A) : (if record p x = 0 then 0 else record p x) = record p x := by
+    split <;> simp_all
+  simp only [retained, same, record_mass, mass, one_pow]
+
+theorem retained_other {p q : A → ℝ} (q0 : ∀ o, 0 ≤ q o) (order : OrderedSupport p q) (t : ℕ) :
+    retained p q t = (overlap p q)^t := by
+  rw [← overlap_power q0 order t]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases zero : record p x = 0
+  · rw [if_pos zero, zero]
+    exact (min_eq_left (show 0 ≤ record q x from Finset.prod_nonneg fun j _ => q0 (x j))).symm
+  · have le (j) := (order (x j)).resolve_left ((all_agree p x).mp zero j)
+    rw [if_neg zero, min_eq_right (show record q x ≤ record p x from
+      Finset.prod_le_prod (fun j _ => q0 (x j)) (fun j _ => le j))]
+
 end Records
 
 abbrev Outcome := Bool × Bool
@@ -96,6 +121,19 @@ theorem corrected_law (i : Fin 3) (o : Outcome) : single (.inr i) o = rimWeight 
   rw [single_rim]
   rcases o with ⟨f,k⟩
   cases k <;> fin_cases i <;> norm_num [rimWeight, SignedCutQubitCommon.sign, rim, Matrix.cons_val]
+
+theorem hub_agreement (f : Bool) (x : Fin t → Outcome) :
+    record (single (.inl f)) x ≠ 0 ↔ ∀ j, (x j).1 = f := by
+  rw [all_agree]
+  apply forall_congr'
+  intro j
+  by_cases same : f = (x j).1 <;> simp [single_hub, same, eq_comm]
+
+theorem rim_agreement (x : Fin t → Outcome) :
+    (record (single (.inr 0)) x ≠ 0 ↔ ∀ j, (x j).2 = true) ∧
+    (record (single (.inr 1)) x ≠ 0 ↔ ∀ j, (x j).2 = false) := by
+  constructor <;> rw [all_agree] <;> apply forall_congr' <;> intro j <;>
+    rw [corrected_law] <;> cases h : (x j).2 <;> norm_num [rimWeight,Matrix.cons_val]
 
 private theorem half_bound (v : State) (o : Outcome) : single v o ≤ 1/2 := by
   rcases v with f | i
@@ -160,6 +198,20 @@ theorem exact_readout (t : ℕ) (b : Bond 3) : readout t b = 1 - (ambiguity b)^t
   · rw [overlap_comm (record (t := t) p), overlap_comm p]
     exact overlap_power (fun o => (SignedCutQubitCommon.normalized detector _).1 o) h t
 
+/-- For each queried pair, testing membership in the support of one endpoint
+has probability one there and exactly the ambiguity power at the other. -/
+theorem pair_event (t : ℕ) (b : Bond 3) :
+    ∃ v w : State, ((v = (ising 3).left b ∧ w = (ising 3).right b) ∨
+      (w = (ising 3).left b ∧ v = (ising 3).right b)) ∧
+      retained (single v) (single v) t = 1 ∧ retained (single v) (single w) t = (ambiguity b)^t := by
+  rcases ordered b with h | h
+  · exact ⟨_,_,Or.inl ⟨rfl,rfl⟩, retained_self _ (SignedCutQubitCommon.normalized detector _).2 t,
+      (retained_other (fun o => (SignedCutQubitCommon.normalized detector _).1 o) h t).trans
+        (congrArg (·^t) (overlap_one b))⟩
+  · exact ⟨_,_,Or.inr ⟨rfl,rfl⟩, retained_self _ (SignedCutQubitCommon.normalized detector _).2 t,
+      (retained_other (fun o => (SignedCutQubitCommon.normalized detector _).1 o) h t).trans
+        (congrArg (·^t) ((overlap_comm _ _).trans (overlap_one b)))⟩
+
 theorem ambiguity_bound (b : Bond 3) : 0 ≤ ambiguity b ∧ ambiguity b ≤ 16/25 := by
   rcases b with e | (_ | i)
   · norm_num [ambiguity]
@@ -169,6 +221,12 @@ theorem ambiguity_bound (b : Bond 3) : 0 ≤ ambiguity b ∧ ambiguity b ≤ 16/
 theorem uniform_loss (t : ℕ) (b : Bond 3) : 1 - readout t b ≤ (16/25:ℝ)^t := by
   rw [exact_readout, sub_sub_cancel]
   exact pow_le_pow_left₀ (ambiguity_bound b).1 (ambiguity_bound b).2 _
+
+/-- Two copies per output precision bit suffice uniformly for the five-state family. -/
+theorem precision (bits : ℕ) (b : Bond 3) : 1 - readout (2*bits) b ≤ (1/2:ℝ)^bits := by
+  apply (uniform_loss (2*bits) b).trans
+  rw [pow_mul]
+  exact pow_le_pow_left₀ (by norm_num) (by norm_num) bits
 
 /-- Any possible test of the two t-copy states has output laws of mass one.
 This comparison even allows an arbitrary outcome type and a different test
