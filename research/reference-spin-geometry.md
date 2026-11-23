@@ -1,0 +1,21 @@
+# A model count behind one equality bond
+
+Given a CNF formula $F$, the construction produces one Boolean spin $r$ with a single incident equality bond. Fixing $r=0$ leaves exactly one zero-energy configuration. Fixing $r=1$ leaves exactly as many zero-energy configurations as $F$ has full satisfying assignments. Every factor touches at most three spins, and each spin participates in at most three factors. The formula may contain empty clauses, repeated literals, or variables that never appear. [Lean construction and counting equivalences](../PhysicalPnp/LocalReferenceSpin.lean)
+
+## How the spin controls the formula
+
+A path of equality bonds starts at $r$. Its interior supplies one switch copy per original variable and one per clause. A final unused endpoint ensures $r$ still has exactly one neighbor for the empty formula. Each original variable has its own path. The first spin stores the original bit, and each literal occurrence receives a fresh later copy. Repeated appearances of a high-frequency variable therefore increase its wire length. They consume no extra factor ports on any one spin. [`reference_incident`, `incident_port` and `degree_le`](../PhysicalPnp/LocalReferenceSpin.lean)
+
+Each clause carries a running OR, initialized to false. A three-spin gate reads the previous OR and the next occurrence bit with its original polarity, and sets the next OR. A two-spin factor requires the clause’s final OR to be true when its switch is active. A second kind of two-spin factor requires a variable’s original bit to be false when its switch is inactive. The energy is one unit per failed factor. Once the original bits and $r$ are fixed, all the wire copies and OR values have unique values at zero energy. For $r=0$ all original bits are forced false. For $r=1$ the only remaining condition on those bits is $F$. [`activeEquiv`, `inactiveEquiv`, `ground_false` and `ground_true`](../PhysicalPnp/LocalReferenceSpin.lean)
+
+For example, the single clause $x_0\lor x_0$ with declared variables $x_0,x_1$ has two satisfying assignments. Its spin system therefore has two active ground configurations, one for each value of the unused $x_1$. An empty clause yields zero active configurations. An empty conjunction over zero variables yields one configuration in each sector. Applied to a verifier that halts by its deadline on every bounded certificate, the active count gives the exact number of distinct accepting certificates. [`edge_controls` and `verifier_ground`](../PhysicalPnp/LocalReferenceSpin.lean)
+
+## Size and geometry
+
+For $n$ declared variables, $m$ clauses and $k$ literal occurrences, the system uses exactly $2n+2m+2k+2$ spins and $2n+3m+2k+1$ factors. The second number also bounds the energy in both pinned sectors. Assignments with the reference fixed in either direction are in bijection with assignments on all the remaining spins. The construction reads the given CNF and indexes its occurrences. Its output-size proof counts sites and factors. [`spin_count`, `factor_count`, `energy_le` and `sectorEquiv`](../PhysicalPnp/LocalReferenceSpin.lean)
+
+Flipping only the reference spin preserves the outcome of every factor except its one incident bond. A satisfied bond becomes violated and raises the energy by one. A violated bond becomes satisfied and lowers the energy by one. This gives an exact relationship between paired configurations at every energy. A finite-temperature measurement weights these configurations according to the temperature and the measurement protocol. [`other_checks` and `flip_energy`](../PhysicalPnp/LocalReferenceSpin.lean)
+
+The graph here is the bipartite incidence graph between spins and factors. Its degree bound gives locality on that graph. An embedding into a regular spatial lattice would require a routing construction and a bound on the added sites.
+
+Copying a variable with equality constraints is a standard operation in factor graphs for counting problems. Cai, Lu and Xia proved a complexity dichotomy for Boolean counting constraint systems even when every variable appears at most three times. Here the equality paths and deterministic gates additionally give a specified readout spin of degree one and fix both sector counts. [Cai, Lu and Xia, *The complexity of complex weighted Boolean #CSP*](https://doi.org/10.1016/j.jcss.2013.07.003)
