@@ -17,12 +17,13 @@ private theorem merge_read : ∀ g a b : Bool,
 private theorem joint_zero : ∀ g c a b : Bool,
     (g ^^ a) = false → (g ^^ b) = false → (g ^^ merge c a b) = false := by decide
 
-theorem merge_energy [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ)
+theorem pair_energy [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ)
     (field : V → Bool → ℝ) (pos : ∀ e, 0≤strength e) (pin : Fin k → V) (cover : Covers G pin)
     (x y : V → Bool) (agree : ∀ i, x (pin i) = y (pin i))
-    (A : ℝ) (floor : ∀ s, A ≤ energy G strength field s) (up : Bool) :
-    energy G strength field (fun v => merge up (x v) (y v)) - A ≤
-      (energy G strength field x-A) + (energy G strength field y-A) := by
+    (up : Bool) :
+    energy G strength field (fun v => merge up (x v) (y v)) +
+      energy G strength field (fun v => merge (!up) (x v) (y v)) ≤
+      energy G strength field x + energy G strength field y := by
   have low : ∀ a b : Bool, SignedGroundMedian.lower a b b = merge false a b := by decide
   have mid : ∀ a b : Bool, SignedGroundMedian.middle a b b = b := by decide
   have high : ∀ a b : Bool, SignedGroundMedian.upper a b b = merge true a b := by decide
@@ -32,13 +33,21 @@ theorem merge_energy [Fintype V] [Fintype E] (G : Network V E) (strength : E →
     show SignedGroundMedian.combine SignedGroundMedian.middle x y y = y from funext (fun v => mid (x v) (y v)),
     show SignedGroundMedian.combine SignedGroundMedian.upper x y y = (fun v => merge true (x v) (y v))
       from funext (fun v => high _ _)] at sorted
-  cases up <;> linarith only [sorted, floor (fun v => merge false (x v) (y v)),
-    floor (fun v => merge true (x v) (y v))]
+  cases up <;> simp only [Bool.not_true, Bool.not_false] <;> linarith only [sorted]
+
+theorem merge_energy [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ)
+    (field : V → Bool → ℝ) (pos : ∀ e, 0≤strength e) (pin : Fin k → V) (cover : Covers G pin)
+    (x y : V → Bool) (agree : ∀ i, x (pin i) = y (pin i))
+    (A : ℝ) (floor : ∀ s, A ≤ energy G strength field s) (up : Bool) :
+    energy G strength field (fun v => merge up (x v) (y v)) - A ≤
+      (energy G strength field x-A) + (energy G strength field y-A) := by
+  linarith only [pair_energy G strength field pos pin cover x y agree up,
+    floor (fun v => merge (!up) (x v) (y v))]
 
 def read (port : Fin b → Fin q → V) (frame : Fin b → Fin q → Bool) (s : V → Bool) (i j) :=
   frame i j ^^ s (port i j)
 
-private theorem erase_pair {a b : Fin q} (different : a ≠ b) (g : Fin q → Bool) (c : Bool)
+theorem erase_pair {a b : Fin q} (different : a ≠ b) (g : Fin q → Bool) (c : Bool)
     (ga : g a = c) (gb : g b = c) (j : Fin q) (x y : Bool)
     (hx : (g j ^^ x) = decide (a=j)) (hy : (g j ^^ y) = decide (b=j)) :
     (g j ^^ merge c x y) = false := by
@@ -86,6 +95,18 @@ theorem capacity [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ
 
 private theorem two_equal : ∀ g : Fin 3 → Bool, ∃ a b : Fin 3, a≠b ∧ g a=g b := by decide
 
+theorem like_polarities (frame : Fin b → Fin 3 → Bool) :
+    ∃ (letter : Fin b → Fin 2 ↪ Fin 3) (polarity : Fin b → Bool),
+      ∀ i j, frame i (letter i j) = polarity i := by
+  choose a c neq eq using fun i => two_equal (frame i)
+  let select (i : Fin b) (j : Fin 2) := if j=0 then a i else c i
+  let letter (i : Fin b) : Fin 2 ↪ Fin 3 := ⟨select i,by
+    intro x y h
+    fin_cases x <;> fin_cases y <;> simp_all [select,(neq i).symm]⟩
+  have same (i : Fin b) (j : Fin 2) : frame i (letter i j) = frame i (a i) := by
+    fin_cases j <;> simp [letter,select,eq i]
+  exact ⟨letter,fun i => frame i (a i),same⟩
+
 /-- With three one-hot ports, at least two point in the same direction in
 every local spin frame. Thus b independent choices need at least b pins. -/
 theorem trits [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ)
@@ -96,15 +117,9 @@ theorem trits [Fintype V] [Fintype E] (G : Network V E) (strength : E → ℝ)
       ∀ i j, read port frame s i j = decide (w i=j))
     (exclude : ∀ s i, (∀ j, read port frame s i j=false) → A+2*δ < energy G strength field s) :
     b ≤ k := by
-  choose a c neq eq using fun i => two_equal (frame i)
-  let select (i : Fin b) (j : Fin 2) := if j=0 then a i else c i
-  let letter (i : Fin b) : Fin 2 ↪ Fin 3 := ⟨select i,by
-    intro x y h
-    fin_cases x <;> fin_cases y <;> simp_all [select,(neq i).symm]⟩
-  have same (i : Fin b) (j : Fin 2) : frame i (letter i j) = frame i (a i) := by
-    fin_cases j <;> simp [letter,select,eq i]
+  obtain ⟨letter,polarity,same⟩ := like_polarities frame
   have count := capacity G strength field pos pin cover port frame A δ floor encode exclude
-    letter (fun i => frame i (a i)) same
+    letter polarity same
   exact (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp count
 
 end PhysicalPnp.SignedGroundPortCapacity
