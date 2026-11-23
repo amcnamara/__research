@@ -13,6 +13,8 @@ import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseMomentSamples
+import PhysicalPnp.ClauseParityTrellis
+import PhysicalPnp.ClauseParityWork
 import PhysicalPnp.ClauseProductMeanIntegerDecode
 import PhysicalPnp.ClauseProductTrap
 import PhysicalPnp.ClauseQuadraticRaw
@@ -20,6 +22,10 @@ import PhysicalPnp.ClauseReversibleControl
 import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
+import PhysicalPnp.ClauseWalshCliqueNative
+import PhysicalPnp.ClauseWalshStarMatched
+import PhysicalPnp.ClauseWalshStarOrderTrellis
+import PhysicalPnp.ClauseWalshStarProjection
 import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
 import PhysicalPnp.CyclicUnitFormula
@@ -77,6 +83,11 @@ import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.Padding
 import PhysicalPnp.ParallelWitnessReadout
+import PhysicalPnp.ParityBasisCutMessages
+import PhysicalPnp.ParityMinimumBudgetGeneration
+import PhysicalPnp.ParityTrellisSearchWork
+import PhysicalPnp.ParityWitnessBudgetLimit
+import PhysicalPnp.ParityWitnessMultiplicityPairs
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
 import PhysicalPnp.PinLocalityClamps
