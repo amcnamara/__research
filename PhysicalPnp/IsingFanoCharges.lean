@@ -129,4 +129,42 @@ theorem all_odd (c : Reading → ℤ) (odd : Odd (∑ s,c s)) :
   change 3*IsingParityWitness.form c (fun i j => (gram i j:ℝ)) = ∑ p,(chargeAt c p:ℝ)^2 at identity
   linarith
 
+
+/-- Lexicographic indexing provides the actual integer table consumed by the metered checker. -/
+def number : Reading ≃ Fin 28 := finProdFinEquiv
+
+def input : IsingParityWitness.RationalTable 28 :=
+  ⟨3,Vector.ofFn (fun i => Vector.ofFn (fun j =>
+    ∑ p,coeff (number.symm i) p*coeff (number.symm j) p))⟩
+
+theorem input_value (i j : Reading) : input.real (number i) (number j) = (gram i j:ℝ) := by
+  simp [IsingParityWitness.RationalTable.real,IsingParityWitness.RationalTable.entry,input,gram]
+
+theorem checker_passes (c : Vector ℤ 28) : (IsingParityWitness.reject c input).value=false := by
+  apply Bool.eq_false_iff.mpr
+  intro rejected
+  obtain ⟨_,odd,low⟩ := (IsingParityWitness.reject_iff c input).1 rejected
+  let v (i : Reading) := c[(number i).val]
+  have total : (∑ i,v i) = ∑ j : Fin 28,c[j.val] := number.sum_comp (fun j => c[j.val])
+  have compare : IsingParityWitness.form v (fun i j => (gram i j:ℝ)) =
+      IsingParityWitness.form (fun i => c[i.val]) input.real := by
+    unfold IsingParityWitness.form
+    rw [← number.sum_comp (fun i => ∑ j : Fin 28,(c[i.val]:ℝ)*input.real i j*(c[j.val]:ℝ))]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← number.sum_comp (fun j => (c[(number i).val]:ℝ)*input.real (number i) j*(c[j.val]:ℝ))]
+    simp only [input_value,v]
+  rw [← total] at odd
+  rw [← compare] at low
+  exact (not_lt_of_ge (all_odd v odd)) low
+
+theorem unit_attained (i : Reading) :
+    ∃ c : Reading → ℤ, Odd (∑ j,c j) ∧ IsingParityWitness.form c (fun s t => (gram s t:ℝ))=1 := by
+  use fun j => if i=j then 1 else 0
+  constructor
+  · simp
+  · simp [IsingParityWitness.form,ite_mul,mul_ite,diagonal]
+
+example : (IsingParityWitness.reject (Vector.ofFn (fun i : Fin 28 => (i.val:ℤ)^2+37)) input).work=4993 := by decide
+
 end PhysicalPnp.IsingFanoCharges
