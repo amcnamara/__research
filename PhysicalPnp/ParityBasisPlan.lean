@@ -118,19 +118,26 @@ private def eagerSyndrome (P : Plan n t) (y : Word t) : Word P.checks :=
 @[csimp] private theorem syndrome_eq_eager : @syndrome=@eagerSyndrome := by
   funext n t P y; exact (read_syndromeVector P y).symm
 
-private def eagerParameters : (P : Plan n t) → Word t → Word P.rank
-  | .done,_ => Fin.elim0
-  | .check rest,y => eagerParameters rest (Fin.tail y)
+def parameterVector : (P : Plan n t) → Word t → Vector Bool P.rank
+  | .done,_ => #v[]
+  | .check rest,y => rest.parameterVector (Fin.tail y)
   | .pivot _ _ m rest,y =>
     let v := residualVector m y
-    Fin.cons (y 0) (eagerParameters rest (fun i=>v[i.val]))
+    prependBit (y 0) (rest.parameterVector (fun i=>v[i.val]))
+
+theorem read_parameterVector (P : Plan n t) (y : Word t) :
+    (fun i : Fin P.rank=>(P.parameterVector y)[i.val])=P.parameters y := by
+  induction P with
+  | done => funext i; exact Fin.elim0 (i : Fin 0)
+  | check P ih => exact ih _
+  | pivot p s m P ih =>
+    change (fun i : Fin (P.rank+1)=>(prependBit (y 0) (P.parameterVector (fun j=>(residualVector m y)[j.val])))[i.val])=_
+    rw [read_prependBit,ih,read_residualVector]; rfl
+
+private def eagerParameters (P : Plan n t) (y : Word t) := (P.parameterVector y).get
 
 @[csimp] private theorem parameters_eq_eager : @parameters=@eagerParameters := by
-  funext n t P
-  induction P with
-  | done => rfl
-  | check P ih => funext y; simp only [parameters,eagerParameters,ih]
-  | pivot p s m P ih => funext y; simp only [parameters,eagerParameters,ih,read_residualVector]
+  funext n t P y; exact (P.read_parameterVector y).symm
 
 /-- Invert all row operations on arbitrary independent parameter and syndrome bits. -/
 def pack : (P : Plan n t) → Word P.rank → Word P.checks → Word t
@@ -138,6 +145,32 @@ def pack : (P : Plan n t) → Word P.rank → Word P.checks → Word t
   | .check rest,z,s => Fin.cons (s (0 : Fin (rest.checks+1))) (rest.pack z (Fin.tail s))
   | .pivot _ _ m rest,z,s => Fin.cons (z (0 : Fin (rest.rank+1)))
       (twist m (z (0 : Fin (rest.rank+1))) (rest.pack (Fin.tail z) s))
+
+def packVector : (P : Plan n t) → Word P.rank → Word P.checks → Vector Bool t
+  | .done,_,_ => #v[]
+  | .check rest,z,s => prependBit (s (0 : Fin (rest.checks+1))) (rest.packVector z (Fin.tail s))
+  | .pivot _ _ m rest,z,s =>
+    let b := z (0 : Fin (rest.rank+1))
+    let v := rest.packVector (Fin.tail z) s
+    prependBit b (Vector.ofFn (fun i=>v[i.val] ^^ (m[i.val] && b)))
+
+theorem read_packVector (P : Plan n t) (z : Word P.rank) (s : Word P.checks) :
+    (fun i : Fin t=>(P.packVector z s)[i.val])=P.pack z s := by
+  induction P with
+  | done => funext i; exact Fin.elim0 i
+  | check P ih =>
+    simp only [packVector,read_prependBit,ih,pack]
+  | pivot p r m P ih =>
+    simp only [packVector,read_prependBit,pack]
+    apply congrArg (Fin.cons _)
+    funext i
+    rw [←ih]
+    simp
+
+private def eagerPack (P : Plan n t) (z : Word P.rank) (s : Word P.checks) := (P.packVector z s).get
+
+@[csimp] private theorem pack_eq_eager : @pack=@eagerPack := by
+  funext n t P z s; exact (P.read_packVector z s).symm
 
 @[simp] theorem residual_pack (m : Vector Bool t) (b : Bool) (x : Word t) :
     residual m (Fin.cons b (twist m b x))=x := by simp [residual]
