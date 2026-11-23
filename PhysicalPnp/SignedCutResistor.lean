@@ -155,4 +155,69 @@ theorem variation_iff {n : ℕ} (hn : 0 < n) (h : K) :
   · intro bound v
     exact (mul_nonneg (sub_nonneg.mpr bound) (abs_nonneg _)).trans (variation_lower _ _)
 
+/-- The affine test fits in a fixed unit voltage range for every path length. -/
+theorem affine_in_band {n : ℕ} (hn : 0 < n) (i : Fin (n+1)) :
+    0 ≤ affine n (0 : K) 1 i ∧ affine n (0 : K) 1 i ≤ 1 := by
+  have pos : (0 : K) < n := by exact_mod_cast hn
+  have index : i.val ≤ n := Nat.lt_succ_iff.mp i.isLt
+  have nonneg : (0 : K) ≤ i.val := by positivity
+  simpa [affine] using And.intro
+    (div_nonneg nonneg pos.le)
+    ((div_le_one pos).2 (by exact_mod_cast index : (i.val : K) ≤ n))
+
+theorem fixed_bits_minimum {n : ℕ} (hn : 0 < n) (h : K) :
+    IsLeast {e | ∃ x : Fin (n+1) → Bool,
+      x 0 = false ∧ x (Fin.last n) = true ∧ bitEnergy h x = e} (1-h) := by
+  refine ⟨⟨step n, by simp [step], by simp [step, hn.ne'], step_energy hn h⟩, ?_⟩
+  rintro _ ⟨x, left, right, rfl⟩
+  rw [bit_eq_variation]
+  simpa [span, SignedCutCoarea.bitField, left, right] using
+    variation_lower h (SignedCutCoarea.bitField x : FieldOn n K)
+
+/-- Positive successive bonds and a negative endpoint bond. The edge type
+keeps the two parallel bonds distinct in the one-step case. -/
+def network (n : ℕ) : SignedCut.Network (Fin (n+1)) (Option (Fin n)) where
+  left  | none => Fin.last n | some i => i.succ
+  right | none => 0 | some i => i.castSucc
+  negative | none => true | some _ => false
+
+omit [IsStrictOrderedRing K] in
+theorem network_variation (v : FieldOn n K) :
+    SignedCutCoarea.variation (network n) (fun _ => false) v = variation 1 v := by
+  rw [SignedCutCoarea.variation, Fintype.sum_option]
+  change ((-1 : ℤ) : K) * |span v| + (∑ i : Fin n, ((1 : ℤ) : K) * |drop v i|) =
+    (∑ i, |drop v i|) - 1 * |span v|
+  simp only [Int.cast_neg, Int.cast_one, neg_one_mul, one_mul]
+  ring
+
+theorem unit_weight (x : Fin (n+1) → Bool) :
+    (SignedCut.weight (network n) (fun _ => false) x : K) = bitEnergy (1 : K) x := by
+  rw [← SignedCutCoarea.variation_bit, network_variation, bit_eq_variation]
+
+theorem flat_energy (n : ℕ) : SignedCut.energy (network n) (fun _ => false) = 1 := by
+  rw [SignedCut.energy, Fintype.sum_option]
+  change 1 + (∑ _ : Fin n, (0 : ℕ)) = 1
+  simp
+
+theorem flat_ground {n : ℕ} (hn : 0 < n) (x : Fin (n+1) → Bool) :
+    1 ≤ SignedCut.energy (network n) x := by
+  conv_lhs => rw [← flat_energy n]
+  apply (SignedCut.optimal_iff (network n) (fun _ => false)).mp _ x
+  intro S
+  have stable := (binary_iff hn (1 : ℚ)).2 le_rfl S
+  rw [← unit_weight] at stable
+  exact_mod_cast stable
+
+/-- The all-equal spin is an actual ground state while a bounded affine
+voltage has negative quadratic energy as soon as the path has two bonds. -/
+theorem unit_separation {n : ℕ} (hn : 1 < n) :
+    (∀ x : Fin (n+1) → Bool, 1 ≤ SignedCut.energy (network n) x) ∧
+      (∀ i, 0 ≤ affine n (0 : K) 1 i ∧ affine n (0 : K) 1 i ≤ 1) ∧
+      elastic 1 (affine n (0 : K) 1) < 0 := by
+  have pos : 0 < n := by omega
+  refine ⟨flat_ground pos, affine_in_band pos, ?_⟩
+  have one : (1 : K) < n := by exact_mod_cast hn
+  have inv_lt : 1/(n : K) < 1 := (div_lt_one (lt_trans zero_lt_one one)).mpr one
+  simpa [affine_elastic pos] using sub_neg.mpr inv_lt
+
 end PhysicalPnp.SignedCutResistor
