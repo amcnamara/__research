@@ -1,4 +1,4 @@
-import PhysicalPnp.HotChain
+import PhysicalPnp.FixedBathWire
 import PhysicalPnp.ReferenceReadout
 
 /-! Sum out independent chains attached to Boolean tests of a system state. -/
@@ -92,5 +92,41 @@ theorem occupancy_of [Fintype A] [Fintype B] (n : ℕ) (off : A → I → Bool) 
       ReferenceReadout.occupancy (baseEnergy off) (baseEnergy on) eff := by
   rw [ReferenceReadout.occupancy,partition_of n off z prefactor eff wire,partition_of n on z prefactor eff wire,← mul_add]
   exact mul_div_mul_left _ _ (pow_ne_zero _ nonzero)
+
+/-- At bath fugacity one half, summing the n hidden spins on every chain
+implements the same effective fugacity for every test of the original state. -/
+theorem hidden_weight (n : ℕ) (bad : A → I → Bool) (a : A) :
+    (∑ x : Aux I n, (1/2:ℚ)^decoratedEnergy n bad (a,x)) =
+      FixedBathWire.scale n ^ Fintype.card I *
+      HotReadout.fugacity (FixedBathWire.radix n) ^ baseEnergy bad a :=
+  hidden_weight_of n bad a _ _ _ (FixedBathWire.weight_eq n)
+
+theorem partition_eq [Fintype A] (n : ℕ) (bad : A → I → Bool) :
+    Gibbs.partition (decoratedEnergy n bad) (1/2) =
+      FixedBathWire.scale n ^ Fintype.card I *
+      Gibbs.partition (baseEnergy bad) (HotReadout.fugacity (FixedBathWire.radix n)) :=
+  partition_of n bad _ _ _ (FixedBathWire.weight_eq n)
+
+/-- The common factor cancels between sectors with the same term set and chain length. -/
+theorem occupancy_eq [Fintype A] [Fintype B] (n : ℕ) (off : A → I → Bool) (on : B → I → Bool) :
+    ReferenceReadout.occupancy (decoratedEnergy n off) (decoratedEnergy n on) (1/2) =
+      ReferenceReadout.occupancy (baseEnergy off) (baseEnergy on)
+        (HotReadout.fugacity (FixedBathWire.radix n)) :=
+  occupancy_of n off on _ _ _ (FixedBathWire.scale_pos n).ne' (FixedBathWire.weight_eq n)
+
+/-- Direct enumeration for one always-satisfied off test and one always-violated on test.
+Two internal spins replace the effective logical fugacity 13/14. -/
+theorem two_spin_control :
+    ReferenceReadout.occupancy (decoratedEnergy 2 (fun (_ : Unit) (_ : Unit) => false))
+      (decoratedEnergy 2 (fun (_ : Unit) (_ : Unit) => true)) (1/2) = 13/27 := by
+  have one (b : Bool) : Gibbs.partition (decoratedEnergy 2 (fun (_ : Unit) (_ : Unit) => b)) (1/2) =
+      HotChain.partition 2 b false (1/2:ℚ) := by
+    rw [Gibbs.partition,Fintype.sum_prod_type,Fintype.sum_unique,hidden_product,Fintype.prod_unique]
+    rfl
+  have z (b : Bool) : HotChain.partition 0 b false (1/2:ℚ) = (1/2:ℚ)^HotChain.mismatch b false := by
+    simp [HotChain.partition,HotChain.energy]
+  rw [ReferenceReadout.occupancy,one,one]
+  simp only [HotChain.step 1,HotChain.step 0,z]
+  norm_num [HotChain.mismatch]
 
 end PhysicalPnp.ChainDecoration
