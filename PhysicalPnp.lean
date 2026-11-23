@@ -10,9 +10,13 @@ import PhysicalPnp.BinarySATPhysical
 import PhysicalPnp.BinarySATReduction
 import PhysicalPnp.BinarySATTape
 import PhysicalPnp.CenterDefectFamily
+import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseEnergyPolynomialCost
+import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseMomentSamples
+import PhysicalPnp.ClauseOccurrenceQuotientRaw
+import PhysicalPnp.ClauseOverlapWeights
 import PhysicalPnp.ClauseParityTrellis
 import PhysicalPnp.ClauseParityWork
 import PhysicalPnp.ClausePinMemoryArea
@@ -21,10 +25,12 @@ import PhysicalPnp.ClausePinScan
 import PhysicalPnp.ClauseProductMeanIntegerDecode
 import PhysicalPnp.ClauseProductTrap
 import PhysicalPnp.ClauseQuadraticRaw
+import PhysicalPnp.ClauseRepairCube
 import PhysicalPnp.ClauseReversibleControl
 import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
+import PhysicalPnp.ClauseTriangleRepairWork
 import PhysicalPnp.ClauseWalshCliqueNative
 import PhysicalPnp.ClauseWalshStarMatched
 import PhysicalPnp.ClauseWalshStarOrderTrellis

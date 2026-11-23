@@ -4,6 +4,9 @@ import PhysicalPnp.ClauseOccurrenceCycleShape
 import PhysicalPnp.ClauseOverlapCube
 import PhysicalPnp.ClauseOverlapWeights
 import PhysicalPnp.ClauseRepairRawWork
+import PhysicalPnp.ClauseTriangleRepairWork
+import PhysicalPnp.ClauseImplicationTrianglesBoundary
+import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 
 open PhysicalPnp
 open ClauseOverlapLadder (formula marker)
@@ -79,7 +82,42 @@ private def controls : IO Unit := do
   expect (hidden.eval witness) "Hidden satisfiable control lost its model"
   IO.println s!"Eight-row cube recovered 010, filtered equality/OR repair took {work} operations on {tied.length} bits, both methods missed the satisfiable {w.length}-bit occurrence control."
 
+private def quotientCheck (w : Word) (expected : Bool) : IO ℕ := do
+  let q := ClauseTriangleRepair.report w
+  expect (q.value.isSome==expected) s!"Unexpected quotient result on {w.length} bits"
+  if let some r := q.value then
+    expect ((HistoryCNF.parse w).any (fun F=>F.eval r.raw)) "Quotient witness fails original clauses"
+  return q.work
+
+private def quotientLadders : IO Unit := do
+  let triangle := HistoryCNF.serialize ClauseImplicationTriangles.triangleOr
+  let square := HistoryCNF.serialize ClauseImplicationTriangles.squareOr
+  let _ ← quotientCheck triangle true
+  let _ ← quotientCheck square false
+  let covered := ClauseImplicationTernaryCover.control
+  let _ ← quotientCheck (HistoryCNF.serialize covered) false
+  expect (covered.eval (fun _=>true)) "Covered implication example lost its data model"
+  expect (ClauseImplicationTernaryCover.repair covered==some #v[true,true,true,false,false,false])
+    "Projection failed to recover the six-site witness"
+  let edges := ClauseImplicationTernaryCover.detect covered
+  for i in List.finRange 3 do
+    expect (edges.contains (ClauseImplicationTernaryCover.fromSite i,ClauseImplicationTernaryCover.toSite i))
+      "A projected local table lost an implication"
+  for b in [1,2,4] do
+    for sign in [false,true] do
+      let a := fun _ : Fin b=>false
+      let d := marker b sign
+      let F := formula a d
+      have slots : ClauseOccurrenceCycle.ThreeSlots F := fun _ h=>(ClauseOverlapLadder.clause_shape a d h).1
+      let hidden := ClauseOccurrenceCycle.encode F slots
+      let w := HistoryCNF.serialize hidden
+      let _ ← check w .linear false
+      let work ← quotientCheck w (!sign)
+      let _ ← quotientCheck (scrambled hidden) (!sign)
+      IO.println s!"{b} shared bits with private copies, SAT {(!sign)}, {w.length} input bits, {work} charged quotient operations."
+
 def main : IO Unit := do
   controls
   ladders
   duplicate
+  quotientLadders
