@@ -14,14 +14,20 @@ def add (x y : Word t) : Word t := fun i=>x i ^^ y i
 def unit (i : Fin t) : Word t := fun j=>decide (j=i)
 def active (y : Word t) : Row t := Finset.univ.filter (fun i=>y i)
 
-/-- Materialize the transformed tail. Each mask bit selects a target row to
-which the first row is added over GF(2). -/
+/-- Read one coordinate of the reversible row update. In particular,
+reading a packed word follows one tail coordinate at each pivot. -/
 def twist (mask : Vector Bool t) (b : Bool) (y : Word t) : Word t :=
-  let v := Vector.ofFn (fun i : Fin t => y i ^^ (mask[i.val] && b))
+  let v := Vector.ofFn (fun i : Fin t=>y i ^^ (mask[i.val] && b))
   fun i=>v[i.val]
 
 @[simp] theorem twist_apply (mask : Vector Bool t) (b : Bool) (y : Word t) (i : Fin t) :
     twist mask b y i = (y i ^^ (mask[i.val] && b)) := by simp [twist]
+
+private def twistAt (mask : Vector Bool t) (b : Bool) (y : Word t) (i : Fin t) :=
+  y i ^^ (mask[i.val] && b)
+
+@[csimp] private theorem twist_eq_pointwise : @twist=@twistAt := by
+  funext t m b y i; exact twist_apply m b y i
 
 private theorem undo (x m b : Bool) : ((x ^^ (m && b)) ^^ (m && b))=x := by
   cases x <;> cases m <;> cases b <;> rfl
@@ -30,6 +36,16 @@ private theorem undo (x m b : Bool) : ((x ^^ (m && b)) ^^ (m && b))=x := by
     twist mask b (twist mask b y)=y := by funext i; simp only [twist_apply,undo]
 
 def residual (m : Vector Bool t) (y : Word (t+1)) := twist m (y 0) (Fin.tail y)
+
+/-- Store the complete active right-hand side before the next pivot.
+The head is read once, independently of later uses of the output. -/
+def residualVector (m : Vector Bool t) (y : Word (t+1)) : Vector Bool t :=
+  let head := y 0
+  Vector.ofFn (fun i : Fin t=>y i.succ ^^ (m[i.val] && head))
+
+@[simp] theorem read_residualVector (m : Vector Bool t) (y : Word (t+1)) :
+    (fun i : Fin t=>(residualVector m y)[i.val])=residual m y := by
+  funext i; simp [residualVector,residual,Fin.tail]
 
 private theorem linbit (a b m x y : Bool) :
     ((x ^^ y) ^^ (m && (a ^^ b))) = ((x ^^ (m && a)) ^^ (y ^^ (m && b))) := by
@@ -69,6 +85,52 @@ def parameters : (P : Plan n t) → Word t → Word P.rank
   | .done,_ => Fin.elim0
   | .check rest,y => rest.parameters (Fin.tail y)
   | .pivot _ _ m rest,y => Fin.cons (y 0) (rest.parameters (residual m y))
+
+private def prependBit (b : Bool) (v : Vector Bool t) : Vector Bool (t+1) :=
+  Vector.ofFn (Fin.cons b (fun i : Fin t=>v[i.val]))
+
+@[simp] private theorem read_prependBit (b : Bool) (v : Vector Bool t) :
+    (fun i : Fin (t+1)=>(prependBit b v)[i.val])=Fin.cons b (fun i : Fin t=>v[i.val]) := by
+  funext i; simp [prependBit]
+
+def syndromeVector : (P : Plan n t) → Word t → Vector Bool P.checks
+  | .done,_ => #v[]
+  | .check rest,y => prependBit (y 0) (rest.syndromeVector (Fin.tail y))
+  | .pivot _ _ m rest,y =>
+    let v := residualVector m y
+    rest.syndromeVector (fun i=>v[i.val])
+
+theorem read_syndromeVector (P : Plan n t) (y : Word t) :
+    (fun i : Fin P.checks=>(P.syndromeVector y)[i.val])=P.syndrome y := by
+  induction P with
+  | done => funext i; exact Fin.elim0 (i : Fin 0)
+  | check P ih =>
+    change (fun i : Fin (P.checks+1)=>(prependBit (y 0) (P.syndromeVector (Fin.tail y)))[i.val])=_
+    rw [read_prependBit,ih]; rfl
+  | pivot p s m P ih =>
+    change (fun i : Fin P.checks=>(P.syndromeVector (fun j=>(residualVector m y)[j.val]))[i.val])=_
+    rw [ih,read_residualVector]; rfl
+
+private def eagerSyndrome (P : Plan n t) (y : Word t) : Word P.checks :=
+  let v := P.syndromeVector y
+  fun i=>v[i.val]
+
+@[csimp] private theorem syndrome_eq_eager : @syndrome=@eagerSyndrome := by
+  funext n t P y; exact (read_syndromeVector P y).symm
+
+private def eagerParameters : (P : Plan n t) → Word t → Word P.rank
+  | .done,_ => Fin.elim0
+  | .check rest,y => eagerParameters rest (Fin.tail y)
+  | .pivot _ _ m rest,y =>
+    let v := residualVector m y
+    Fin.cons (y 0) (eagerParameters rest (fun i=>v[i.val]))
+
+@[csimp] private theorem parameters_eq_eager : @parameters=@eagerParameters := by
+  funext n t P
+  induction P with
+  | done => rfl
+  | check P ih => funext y; simp only [parameters,eagerParameters,ih]
+  | pivot p s m P ih => funext y; simp only [parameters,eagerParameters,ih,read_residualVector]
 
 /-- Invert all row operations on arbitrary independent parameter and syndrome bits. -/
 def pack : (P : Plan n t) → Word P.rank → Word P.checks → Word t

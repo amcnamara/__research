@@ -65,7 +65,8 @@ def recoverVector : Plan n t → Word t → Vector Bool n
   | .done,_ => Vector.replicate n false
   | .check rest,y => rest.recoverVector (Fin.tail y)
   | .pivot p s m rest,y =>
-    let x := rest.recoverVector (residual m y)
+    let rhs := residualVector m y
+    let x := rest.recoverVector (fun i=>rhs[i.val])
     x.set p.val (y 0 ^^ parity s (fun i=>x[i.val]))
 
 def recover (P : Plan n t) (y : Word t) : Word n :=
@@ -198,6 +199,29 @@ def Plan.columnTable (P : Plan n t) : Vector (Vector Bool P.checks) t :=
 
 @[simp] theorem Plan.columnTable_apply (P : Plan n t) (i : Fin t) (j : Fin P.checks) :
     P.columnTable[i.val][j.val]=P.columns i j := by simp [columnTable]
+
+private def eagerColumnTable (P : Plan n t) : Vector (Vector Bool P.checks) t :=
+  Vector.ofFn (fun i=>P.syndromeVector (unit i))
+
+@[csimp] private theorem columnTable_eq_eager : @Plan.columnTable=@eagerColumnTable := by
+  funext n t P
+  apply Vector.ext
+  intro i hi
+  apply Vector.ext
+  intro j hj
+  let u : Fin t := ⟨i,hi⟩
+  let v : Fin P.checks := ⟨j,hj⟩
+  simpa [Plan.columnTable,eagerColumnTable,Plan.columns,u,v] using (congrFun (P.read_syndromeVector (unit u)) v).symm
+
+/-- Materialize each input of a syndrome decoder once before repeatedly
+looking up coordinates. The consumer may be any pure search strategy. -/
+def Plan.withInputs (P : Plan n t) (want : Word t) (use : (Fin t→Word P.checks)→Word P.checks→α) : α :=
+  let columns := P.columnTable
+  let target := P.syndromeVector want
+  use (fun i j=>columns[i.val][j.val]) (fun j=>target[j.val])
+
+@[simp] theorem Plan.withInputs_eq (P : Plan n t) (want : Word t) (use : (Fin t→Word P.checks)→Word P.checks→α) :
+    P.withInputs want use=use P.columns (P.syndrome want) := by simp [withInputs,read_syndromeVector]
 
 def Plan.fiberEquiv (P : Plan n t) (s : Word P.checks) :
     {y : Word t // P.syndrome y=s} ≃ Word P.rank where
