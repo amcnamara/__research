@@ -1,4 +1,3 @@
-import PhysicalPnp.AreaSimulation
 import PhysicalPnp.BackgroundAdvice
 import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BackgroundNative
@@ -20,7 +19,7 @@ import PhysicalPnp.PhaseCompression
 import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
-import PhysicalPnp.PlanarSpinGrid
+import PhysicalPnp.PlanarRecords
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.RationalReconstruction
 import PhysicalPnp.ReferenceChain
