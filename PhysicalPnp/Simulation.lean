@@ -167,4 +167,15 @@ theorem local_lower_bound_separates (L : Language) (hNP : InNP L)
   obtain ⟨x, hx⟩ := lower D p
   exact hx (correct x)
 
+/-- In the other direction, a local algorithm for each NP language and a polynomial
+classical implementation of each such clocked readout would establish equality. -/
+theorem local_upper_bound_collapses
+    (algorithms : ∀ L : Language, InNP L → InLocalP L)
+    (compile : ∀ (D : LocalDevice) (p : Polynomial ℕ),
+      InP (fun x => D.output x (p.eval x.length))) : PEqualsNP := by
+  intro L
+  refine ⟨p_subset_np, fun hNP => ?_⟩
+  obtain ⟨D, p, correct⟩ := algorithms L hNP
+  exact (funext correct) ▸ compile D p
+
 end PhysicalPnp

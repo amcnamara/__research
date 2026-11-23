@@ -51,3 +51,7 @@ This narrows what the universe's finite size can tell us. The observations alone
 ## 2026-11-22 · Diluting a signal without losing a single solution
 
 Take any formula and add 30 fresh variables, each required to be true. Every old solution extends in exactly one way. A satisfying random assignment is now 1,073,741,824 times rarer, even though a solver reading the clauses can strip off the additions. Lean verifies the exact factor for any number of added variables. This gives future physical measures a simple trial. Change the representation cheaply, allow the solver to undo the change, and see which resource bound survives. [Padding experiment](research/precision.md#keeping-every-solution-while-changing-the-measured-rate)
+
+## 2026-11-22 · A genuine speed limit on an easy task
+
+Place 101 bits in a line and ask an observer at the first cell whether any bit is one. If the last bit is the only one, the observer must wait at least 100 ticks for it to arrive. A rule that simply passes a lit signal to its neighbors achieves that time. Lean verifies both statements for every length, and verifies a linear-time tape algorithm for the same language. This is what an actual physical lower bound looks like. To settle P versus NP in the negative, the lower bound would have to outgrow every polynomial on a language with an efficient verifier. [Causal latency proof](PhysicalPnp/Latency.lean)

@@ -1,5 +1,5 @@
 import PhysicalPnp.Capacity
-import PhysicalPnp.FiniteObservation
+import PhysicalPnp.Latency
 import PhysicalPnp.Padding
 import PhysicalPnp.Simulation
 import PhysicalPnp.Transmission
