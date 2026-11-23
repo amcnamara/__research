@@ -1,4 +1,4 @@
-import PhysicalPnp.IsingGaugeLayout
+import PhysicalPnp.IsingGaugeReadout
 
 /-! Clique-minor certificates for the interaction graph of the field-free compiler.
 Signs and parallel copies do not affect adjacency. -/
@@ -335,5 +335,124 @@ theorem verifier_macro_minor (V : Machine) (x : Word) (w t : ℕ) :
     Nonempty (CliqueMinor Five (macroEnds (ParsimoniousCNF.verifierCNF V x w t))) := by
   obtain ⟨c,h⟩ := verifier_unit V x w t
   exact ⟨unitMinor _ c h⟩
+
+/-- The endpoint graph of every signed, spatially routed microscopic bond. -/
+abbrev MicroEdge (F : Formula d) (n : ℕ) := Edge F × IsingLayout.Link n
+abbrev MicroVertex (F : Formula d) (n : ℕ) := IsingGaugeLayout.Spin (rows F) (columns F) n
+
+def microEnds (F : Formula d) (n : ℕ) (e : MicroEdge F n) (s : Bool) :=
+  (IsingGaugeLayout.signedPort F n e.1 e.2 s).1
+
+/-- Contract each private chain onto its left endpoint, leaving its final bond across to the right. -/
+private def project (F : Formula d) (n : ℕ) : MicroVertex F n → Vertex F
+  | .inl v => v
+  | .inr (e,_) => macroEnds F e false
+
+private def beforeLast (F : Formula d) (e : Edge F) : (n : ℕ) → MicroVertex F n
+  | 0 => .inl (macroEnds F e false)
+  | n+1 => .inr (e,Fin.last n)
+
+private theorem project_last (e : Edge F) (n : ℕ) : project F n (beforeLast F e n)=macroEnds F e false := by
+  cases n <;> rfl
+
+private theorem lastStep (e : Edge F) (n : ℕ) :
+    Adjacent (microEnds F n) (beforeLast F e n) (.inl (macroEnds F e true)) := by
+  cases n with
+  | zero => exact ⟨(e,()),Or.inl ⟨rfl,rfl⟩⟩
+  | succ n => exact ⟨(e,.inr (.inr ())),Or.inl ⟨rfl,rfl⟩⟩
+
+private theorem toFiber (s : Vertex F → Prop) (n : ℕ) (v : MicroVertex F n) (h : s (project F n v)) :
+    Within (microEnds F n) (s ∘ project F n) (.inl (project F n v)) v := by
+  rcases v with v|⟨e,k⟩
+  · exact .refl
+  cases n with
+  | zero => exact Fin.elim0 k
+  | succ n =>
+    change s (macroEnds F e false) at h
+    induction k using Fin.induction with
+    | zero => exact .single ⟨h,⟨(e,.inl ()),Or.inl ⟨rfl,rfl⟩⟩,h⟩
+    | succ i ih => exact ih.tail ⟨h,⟨(e,.inr (.inl i)),Or.inl ⟨rfl,rfl⟩⟩,h⟩
+
+private theorem bondWalk (s : Vertex F → Prop) (n : ℕ) (e : Edge F)
+    (hl : s (macroEnds F e false)) (hr : s (macroEnds F e true)) :
+    Within (microEnds F n) (s ∘ project F n) (.inl (macroEnds F e false)) (.inl (macroEnds F e true)) := by
+  have hl' : s (project F n (beforeLast F e n)) := (project_last e n).symm ▸ hl
+  have walk := toFiber s n (beforeLast F e n) hl'
+  rw [project_last] at walk
+  exact walk.tail ⟨hl',lastStep e n,hr⟩
+
+private theorem reverseWalk {ends : E → Bool → V} {s : V → Prop} {x y : V} (h : Within ends s x y) :
+    Within ends s y x :=
+  Relation.ReflTransGen.symmetric (fun _ _ w => ⟨w.2.2,w.2.1.reverse,w.1⟩) h
+
+private theorem liftWalk (s : Vertex F → Prop) (n : ℕ) {v w : Vertex F} (h : Within (macroEnds F) s v w) :
+    Within (microEnds F n) (s ∘ project F n) (.inl v) (.inl w) := by
+  induction h with
+  | refl => exact .refl
+  | tail _ edge ih =>
+    apply ih.trans
+    rcases edge with ⟨hl,⟨e,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩,hr⟩
+    · exact bondWalk s n e hl hr
+    · exact reverseWalk (bondWalk s n e hr hl)
+
+/-- Subdividing every bond by any chosen common number of hidden spins preserves the minor. -/
+def routedMinor (n : ℕ) (M : CliqueMinor J (macroEnds F)) : CliqueMinor J (microEnds F n) where
+  branch i := M.branch i ∘ project F n
+  center i := .inl (M.center i)
+  member := M.member
+  connected i v h :=
+    (liftWalk (M.branch i) n (M.connected i (project F n v) h)).trans (toFiber _ n v h)
+  disjoint i j v := M.disjoint i j (project F n v)
+  joined i j different := by
+    rcases M.joined i j different with ⟨v,w,hv,hw,⟨e,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩⟩
+    · exact ⟨beforeLast F e n,.inl (macroEnds F e true),by simpa only [Function.comp_apply,project_last] using hv,hw,lastStep e n⟩
+    · exact ⟨.inl (macroEnds F e true),beforeLast F e n,hv,by simpa only [Function.comp_apply,project_last] using hw,(lastStep e n).reverse⟩
+
+/-- Applies to every actual history produced from a raw machine and input, with arbitrary
+certificate and time cutoffs, every subdivision length, and no behavioral hypothesis. -/
+theorem verifier_routed_minor (V : Machine) (x : Word) (w t n : ℕ) :
+    Nonempty (CliqueMinor Five (microEnds (ParsimoniousCNF.verifierCNF V x w t) n)) := by
+  obtain ⟨M⟩ := verifier_macro_minor V x w t
+  exact ⟨routedMinor n M⟩
+
+/-- A concrete positive unit clause gives the same obstruction in an eight-row, eight-column routing program. -/
+abbrev singleLiteral : Formula 1 := [[(0,true)]]
+
+theorem single_dimensions : rows singleLiteral=8 ∧ columns singleLiteral=8 := by decide
+
+def single_routed_minor (n : ℕ) : CliqueMinor Five (microEnds singleLiteral n) :=
+  routedMinor n (unitMinor singleLiteral ⟨0,by decide⟩ (by decide))
+
+open private original hidden from PhysicalPnp.IsingGaugeLayout
+
+private theorem hidden_coord (e : IsingGaugeLayout.Edge v m) (k : Fin n) :
+    ((hidden (v:=v) (m:=m) e k) : IsingGaugeLayout.Spin v m n × Bool).1=.inr (e,k) := rfl
+
+/-- With at least two private spins per path, no two microscopic terms use the same
+unordered pair. Combining parallel couplings cannot remove an edge of this graph. -/
+theorem unique_unordered_pair (F : Formula d) (n : ℕ) (a b : MicroEdge F (n+2))
+    (same : (microEnds F (n+2) a false=microEnds F (n+2) b false ∧
+             microEnds F (n+2) a true=microEnds F (n+2) b true) ∨
+            (microEnds F (n+2) a false=microEnds F (n+2) b true ∧
+             microEnds F (n+2) a true=microEnds F (n+2) b false)) : a=b := by
+  rcases a with ⟨e,⟨⟩|i|⟨⟩⟩ <;> rcases b with ⟨f,⟨⟩|j|⟨⟩⟩ <;>
+    simp_all [microEnds,IsingGaugeLayout.signedPort,original,hidden_coord]
+  rcases same with ⟨rfl,rfl⟩|⟨⟨_,left⟩,_,right⟩
+  · exact ⟨rfl,rfl⟩
+  · have a := congrArg Fin.val left
+    have b := congrArg Fin.val right
+    change i.val=j.val+1 at a
+    change i.val+1=j.val at b
+    omega
+
+/-- The fixed-bath verifier's actual calibration always satisfies the pair uniqueness bound. -/
+theorem calibrated_two (F : Formula d) (w : ℕ) : 2≤IsingGaugeReadout.length F w := by
+  have pos : 0<PlanarVerifierReadout.maxEnergy F := by
+    have c := PlanarVerifierReadout.columns_pos F
+    change 0<4*(rows F+1)*columns F
+    positivity
+  have count := IsingGaugeGrid.edge_count F
+  have enough : 2^1<2*Fintype.card (Edge F) := by omega
+  exact ((Nat.pow_lt_iff_lt_clog (by decide : 1<2)).mp enough).trans_le (le_max_right _ _)
 
 end PhysicalPnp.IsingNonplanar
