@@ -525,3 +525,15 @@ Repeating a bond consumes a physical resource. Could a box of hidden spins repro
 ## 2026-11-23 · What if we build more devices instead?
 
 Putting the extra bonds on separate devices lets each spin keep its original degree. I tested this on a path with 100 bonds. Equal endpoint bits can satisfy every bond. Opposite bits force a defect somewhere. At a warm temperature the defect's effect on the total is so small that even $10^{84}$ independent paths can still give the two cases the same permitted factor-two reading. Increasing the strength on the *same* spins and making *separate* copies have very different physical prices. The public path is easy to solve directly. [Independent-copy experiment](research/positive-partition.md#does-duplicating-the-entire-device-preserve-the-advantage)
+
+## 2026-11-23 · What can we calculate from a warm lattice?
+
+I tried calculating the partition sum from the public wiring. Imagine fixing the spins one at a time and asking how likely the next spin was to point down. Multiply those probabilities and you get the probability that every spin points down. We know the weight of that particular configuration simply by counting its broken bonds. Dividing its weight by its probability gives the weight of the entire ensemble.
+
+At the temperature in this experiment, each bond passes on at most one seventh of an error in its neighbor's log odds. With at most four neighbors, that gave us a place to stop the calculation at a certified precision. Lean checks both the arithmetic and the effect of truncating the recursion, including on graphs with cycles. We now have a fast way to estimate this total on the original wiring. The stronger bonds that made the meters decide every verifier also removed the four-contact condition behind this calculation. [Calculation, resources and temperature](research/warm-partition-algorithms.md)
+
+## 2026-11-23 · Move one probe onto the wire
+
+I went back to the two 100-bit inputs with opposite answers. Suppose we can read every spin in every storage patch, then use what we saw to decide which patch spins to pin for a fresh experiment. We can even request a very rare patch pattern. Lean proves that a common reader still needs at least $2^{6{,}400{,}000}/18$ fresh preparations for two-thirds success on both inputs. When the instrument reports just the total partition sum, each input lies within $2^{-38{,}400{,}000}$ of the same reference as a fraction of that reference.
+
+Moving the instrument across the last bond of a wire changes the experiment. It sees one hidden wire spin and the neighboring patch spin. Just 192 independent readings of whether they agree suffice to determine that bond's programmed sign with the same confidence. The signs of certain pairs and triangles of wires, taken individually, even specify the entire energy landscape up to physically equivalent spin flips. We can calculate those signs from the public wiring already. The computational question is how to use them to find the minimum energy. [The two instruments and the recoverable signs](research/warm-verifier-cables.md)
