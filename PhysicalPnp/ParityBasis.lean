@@ -166,6 +166,12 @@ private theorem build_recover (t : ℕ) (A : Fin t → Row n) (y : Word t)
       refine Fin.cases ?_ (fun k=>congrFun rest k) j
       simp [rowWord,empty,parity,head]
 
+theorem build_consistent_iff (A : Fin t → Row n) (y : Word t) :
+    (build t A).syndrome y=zero (build t A).checks ↔ ∃x,rowWord A x=y := by
+  constructor
+  · intro h; exact ⟨_,build_recover t A y h⟩
+  · rintro ⟨x,rfl⟩; exact build_generated t A x
+
 theorem generated (rows : List (Row n)) (x : Word n) :
     (compile rows).syndrome (evalRows rows x)=zero (compile rows).checks := build_generated ..
 
@@ -174,10 +180,8 @@ theorem recover_correct (rows : List (Row n)) (y : Word rows.length)
     evalRows rows ((compile rows).recover y)=y := build_recover _ _ _ ok
 
 theorem consistent_iff (rows : List (Row n)) (y : Word rows.length) :
-    (compile rows).syndrome y=zero (compile rows).checks ↔ ∃ x, evalRows rows x=y := by
-  constructor
-  · intro ok; exact ⟨_,recover_correct rows y ok⟩
-  · rintro ⟨x,rfl⟩; exact generated rows x
+    (compile rows).syndrome y=zero (compile rows).checks ↔ ∃ x, evalRows rows x=y :=
+  build_consistent_iff _ _
 
 /-- Materialized syndrome columns for a consumer making repeated lookups. -/
 def Plan.columnTable (P : Plan n t) : Vector (Vector Bool P.checks) t :=
@@ -193,8 +197,11 @@ def Plan.fiberEquiv (P : Plan n t) (s : Word P.checks) :
   left_inv y := Subtype.ext (by simpa only [← y.property] using P.pack_parts y.val)
   right_inv z := P.parameters_pack z s
 
+def build_imageEquiv (A : Fin t→Row n) : {y : Word t // ∃x,rowWord A x=y} ≃ Word (build t A).rank :=
+  (Equiv.subtypeEquivRight (fun y=>(build_consistent_iff A y).symm)).trans ((build t A).fiberEquiv (zero _))
+
 def imageEquiv (rows : List (Row n)) : {y : Word rows.length // ∃x,evalRows rows x=y} ≃ Word (compile rows).rank :=
-  (Equiv.subtypeEquivRight (fun y=>(consistent_iff rows y).symm)).trans ((compile rows).fiberEquiv (zero _))
+  build_imageEquiv _
 
 theorem image_card (rows : List (Row n)) :
     Fintype.card {y : Word rows.length // ∃x, evalRows rows x=y} = 2^(compile rows).rank := by
