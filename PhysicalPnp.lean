@@ -11,6 +11,15 @@ import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FixedBathTickets
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
+import PhysicalPnp.IsingArticulation
+import PhysicalPnp.IsingFanoEnergy
+import PhysicalPnp.IsingFanoFour
+import PhysicalPnp.IsingFanoThree
+import PhysicalPnp.IsingFanoVisibility
+import PhysicalPnp.IsingGenus
+import PhysicalPnp.IsingJointReadout
+import PhysicalPnp.IsingLocalHierarchy
+import PhysicalPnp.IsingPackedCharge
 import PhysicalPnp.Latency
 import PhysicalPnp.LocalHotTrial
 import PhysicalPnp.MatchingReadout
