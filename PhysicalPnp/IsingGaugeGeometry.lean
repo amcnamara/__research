@@ -185,10 +185,94 @@ theorem read_cell (p : X → Fin h × Fin w) (track : X → K) (inj : Function.I
 
 variable [DecidableEq X] [Fintype K]
 
+def snapshot (p : X → Fin h × Fin w) (track : X → K) (R : Finset Point) (s : X → Bool)
+    (x : R) : Option (K → Bool) :=
+  if x.val.2.2=0 then some (display p track s (column x.val)) else none
+
 def observations (p : X → Fin h × Fin w) (track : X → K) (R : Finset Point) :
     Finset (R → Option (K → Bool)) :=
-  Finset.univ.image (fun s : X → Bool => fun x : R =>
-    if x.val.2.2=0 then some (display p track s (column x.val)) else none)
+  Finset.univ.image (snapshot p track R)
+
+def voxel (p : X → Fin h × Fin w) (x : X) : Point := (((p x).1.val:ℤ),((p x).2.val:ℤ),0)
+def visible (p : X → Fin h × Fin w) (R : Finset Point) := Finset.univ.filter fun x : X => voxel p x ∈ R
+
+omit [Fintype X] [DecidableEq K] [DecidableEq X] [Fintype K] in
+private theorem point_of_address (p : X → Fin h × Fin w) (track : X → K) (x : X) (z : Point) (k : K)
+    (zero : z.2.2=0) (eq : address p track x=(column z,k)) : voxel p x=z := by
+  exact Prod.ext (congrArg (fun t : Column × K => t.1.1) eq)
+    (Prod.ext (congrArg (fun t : Column × K => t.1.2) eq) zero.symm)
+
+omit [DecidableEq X] [Fintype K] in
+theorem snapshot_eq_iff (p : X → Fin h × Fin w) (track : X → K)
+    (inj : Function.Injective fun x => (p x,track x)) (R : Finset Point) (s t : X → Bool) :
+    snapshot p track R s=snapshot p track R t ↔ ∀ x, voxel p x ∈ R → s x=t x := by
+  constructor
+  · intro eq x mem
+    have atCell : some (display p track s (address p track x).1)=
+        some (display p track t (address p track x).1) := congrFun eq ⟨voxel p x,mem⟩
+    simpa only [read_cell p track inj] using congrFun (Option.some.inj atCell) (track x)
+  · intro agree
+    funext z
+    by_cases zero : z.val.2.2=0
+    · simp only [snapshot,zero,if_true,Option.some.injEq]
+      funext k
+      apply Bool.eq_iff_iff.mpr
+      simp only [display,decide_eq_true_eq]
+      apply exists_congr
+      intro x
+      exact and_congr_right fun e => by rw [agree x ((point_of_address p track x z.val k zero e).symm ▸ z.property)]
+    · simp [snapshot,zero]
+
+def freeVisible (p : X → Fin h × Fin w) (R : Finset Point) (pins : X → Option Bool) :=
+  (visible p R).filter fun x => pins x=none
+
+def pinnedObservations (p : X → Fin h × Fin w) (track : X → K) (R : Finset Point) (pins : X → Option Bool) :=
+  Finset.univ.image (fun s : X → Bool => snapshot p track R (fun x => (pins x).getD (s x)))
+
+/-- Any collection of local pins is allowed. Count precisely the unfixed
+Boolean spins whose physical voxel lies in the region. -/
+theorem pinned_observation_count (p : X → Fin h × Fin w) (track : X → K)
+    (inj : Function.Injective fun x => (p x,track x)) (R : Finset Point) (pins : X → Option Bool) :
+    (pinnedObservations p track R pins).card=2^(freeVisible p R pins).card := by
+  let free := freeVisible p R pins
+  let extend (u : free → Bool) (x : X) := if hx : x ∈ free then u ⟨x,hx⟩ else false
+  let draw (u : free → Bool) := snapshot p track R (fun x => (pins x).getD (extend u x))
+  have inject : Function.Injective draw := by
+    intro u w eq
+    funext x
+    have ⟨hx,unpinned⟩ := Finset.mem_filter.mp x.property
+    have vals := (snapshot_eq_iff p track inj R _ _).mp eq x.val (Finset.mem_filter.mp hx).2
+    simpa only [unpinned,Option.getD_none,extend,dif_pos x.property] using vals
+  have all : pinnedObservations p track R pins=Finset.univ.image draw := by
+    ext obs
+    constructor
+    · intro h
+      obtain ⟨s,_,rfl⟩ := Finset.mem_image.mp h
+      refine Finset.mem_image.mpr ⟨fun x => s x.val,Finset.mem_univ _,?_⟩
+      apply (snapshot_eq_iff p track inj R _ _).mpr
+      intro x hx
+      cases eq : pins x with
+      | some b => simp
+      | none =>
+        have mem : x ∈ free := Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx⟩,eq⟩
+        simp only [Option.getD_none,extend,dif_pos mem]
+    · intro h
+      obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp h
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ (extend u))
+  rw [all,Finset.card_image_of_injective _ inject,Finset.card_univ,Fintype.card_fun,Fintype.card_coe,Fintype.card_bool]
+
+/-- With every spin free, empty slots, holes, and fixed cells off the plane
+add no records. -/
+theorem observation_count (p : X → Fin h × Fin w) (track : X → K)
+    (inj : Function.Injective fun x => (p x,track x)) (R : Finset Point) :
+    (observations p track R).card=2^(visible p R).card := by
+  simpa [pinnedObservations,observations,freeVisible] using
+    pinned_observation_count p track inj R (fun _ => none)
+
+theorem log_observations (p : X → Fin h × Fin w) (track : X → K)
+    (inj : Function.Injective fun x => (p x,track x)) (R : Finset Point) :
+    Real.log (observations p track R).card = (visible p R).card*Real.log 2 := by
+  rw [observation_count p track inj R,Nat.cast_pow,Nat.cast_ofNat,Real.log_pow]
 
 theorem entropy (p : X → Fin h × Fin w) (track : X → K) (R : Finset Point) {planck faceArea : ℝ}
     (hp : 0<planck) (scale : 2*planck*((Fintype.card K : ℝ)*Real.log 2) ≤ faceArea) :

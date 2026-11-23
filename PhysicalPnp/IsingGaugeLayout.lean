@@ -1,6 +1,7 @@
 import PhysicalPnp.IsingGaugeGeometry
 import PhysicalPnp.IsingGaugeGrid
 import PhysicalPnp.IsingPaths
+import PhysicalPnp.FixedBathVerifier
 
 /-! A field-free microscopic lattice for the signed verifier with local gauges.
 Every endpoint is a dynamical Boolean spin together with a polarity. -/
@@ -82,6 +83,32 @@ theorem area (F : Formula d) (n : ℕ) :
   unfold PlanarVerifierReadout.cells
   ring
 
+/-- Evaluate the polynomial at the raw input length. The macro rectangle has
+at most r cells, its signed grid has at most 11r edges, and the dilation acts
+on both axes. -/
+noncomputable def areaBudget (V : Machine) (s p : Polynomial ℕ) :=
+  let r := PlanarVerifierReadout.resourcePolynomial V s p
+  r*(s+1+2*(11*r)+1)^2
+
+theorem verifier_area (V : Machine) (s p : Polynomial ℕ) (x : Word) :
+    let w := s.eval x.length
+    let F := ParsimoniousCNF.verifierCNF V x w (p.eval x.length)
+    let n := FixedBathVerifier.length w (Fintype.card (IsingGaugeGrid.Edge F))
+    Fintype.card (IsingLayout.Rectangle (rows F) (columns F) n) ≤ (areaBudget V s p).eval x.length := by
+  let w := s.eval x.length
+  let F := ParsimoniousCNF.verifierCNF V x w (p.eval x.length)
+  let r := (PlanarVerifierReadout.resourcePolynomial V s p).eval x.length
+  let n := FixedBathVerifier.length w (Fintype.card (IsingGaugeGrid.Edge F))
+  have rectangle : PlanarVerifierReadout.cells F ≤ r :=
+    (PlanarSpinGrid.grid_area _ _).symm.le.trans (PlanarVerifierReadout.verifier_resources V s p x).1
+  have edges : Fintype.card (IsingGaugeGrid.Edge F) ≤ 11*r := (IsingGaugeGrid.verifier_resources V s p x).2
+  have size := (FixedBathVerifier.calibration w (Fintype.card (IsingGaugeGrid.Edge F))).2.2
+  have dilation : n+1 ≤ w+1+2*(11*r)+1 := by dsimp only [n]; omega
+  change Fintype.card (IsingLayout.Rectangle (rows F) (columns F) n) ≤ _
+  rw [area]
+  simpa only [areaBudget,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_add,Polynomial.eval_one,
+    Polynomial.eval_ofNat,w,r] using Nat.mul_le_mul rectangle (Nat.pow_le_pow_left dilation 2)
+
 theorem spin_count (F : Formula d) (n : ℕ) :
     Fintype.card (Spin (rows F) (columns F) n)=
       Fintype.card (IsingGaugeGrid.Vertex F)+Fintype.card (IsingGaugeGrid.Edge F)*n := by
@@ -131,6 +158,12 @@ theorem nearest_neighbor (F : Formula d) (n : ℕ) (e : IsingGaugeGrid.Edge F) (
 
 abbrev referenceEdge (F : Formula d) : IsingGaugeGrid.Edge F := .inl (IsingLayout.referenceEdge F)
 abbrev readBit (F : Formula d) : IsingGaugeGrid.Vertex F := .inl (IsingGrid.readBit F)
+
+/-- At arbitrary wire length both members of the relative readout occupy
+the same fine lattice site on independent tracks. -/
+theorem read_ports_colocated (F : Formula d) (n : ℕ) :
+    place (problem F) (Sum.inl (β := Edge (rows F) (columns F) × Fin n) (readBit F)) =
+      place (problem F) (.inl (.inr (IsingGaugeGrid.referenceSite F))) := rfl
 
 private theorem read_port (F : Formula d) (e : IsingGaugeGrid.Edge F) (b : Bool) :
     (IsingGaugeGrid.port F e b).1=readBit F ↔ e=referenceEdge F ∧ b=false := by
