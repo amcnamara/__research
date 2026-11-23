@@ -2,7 +2,9 @@ import PhysicalPnp.IsingSyndrome
 import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! Strictly materialized dynamic programming on the k fundamental cycle parities
-and the requested Hamming weight. -/
+and the requested Hamming weight. The meter counts operations on indexed records,
+Boolean keys, table nodes and binary count words. Individual Turing-tape moves are unmetered.
+This use of parity states is related to [Wolf's syndrome trellis](https://doi.org/10.1109/TIT.1978.1055821). -/
 namespace PhysicalPnp.IsingSyndrome
 
 open Frontier (Meter Table)
@@ -224,6 +226,17 @@ theorem count_work (T : Tree n) (chords : Vector (Edge (n+1)) k) (b : ℕ) :
     omega
   · simp only [meteredCount, if_neg h]
     omega
+
+/-- Logarithmically many independent cycles give polynomial logical work in the edge list. -/
+theorem logarithmic_rank_work (T : Tree n) (chords : Vector (Edge (n+1)) k) (b d : ℕ)
+    (rank : k ≤ ((n+k+1)^d).log2) :
+    (meteredCount T chords b).work ≤ 2*k+1+n*(12*k+2) +
+      (n+1)*((n+k+1)*((rowBound k+2)*(n+k+1)^d+3)+2)+k+4 := by
+  apply (count_work T chords b).trans
+  have power := (Nat.le_log2 (by positivity : (n+k+1)^d ≠ 0)).mp rank
+  unfold layerBound
+  gcongr
+  exact min_le_right _ _
 
 /-- One dynamic program returns the entire weight enumerator. Row collection
 charges one length-k lookup and three vector operations per coefficient. -/
