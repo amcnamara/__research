@@ -41,14 +41,18 @@ private theorem track_spec (M : Filter d m) (y : FiniteFilterCNF.Var d m → Boo
     CNF.eval_cons, CNF.Clause.eval_cons, CNF.Clause.eval_nil, Bool.or_false, CNF.eval_nil,
     Bool.and_true, beq_iff_eq]
 
+theorem path_flag (M : Filter d m) (y : FiniteFilterCNF.Var d m → Bool)
+    (ok : (track M).eval y = true) (i : Fin (d+1)) : y (tag i (path M (y ∘ Sum.inl) i)) = true := by
+  obtain ⟨⟨first,step⟩,_⟩ := (track_spec M y).mp ok
+  induction i using Fin.induction with
+  | zero => exact first
+  | succ i ih => exact step i _ ih
+
 theorem last_flag (M : Filter d m) (y : FiniteFilterCNF.Var d m → Bool)
     (ok : (track M).eval y = true) (q : Fin m) :
     y (tag (Fin.last d) q) = true ↔ q = path M (y ∘ Sum.inl) (Fin.last d) := by
-  obtain ⟨⟨first,step⟩,unique⟩ := (track_spec M y).mp ok
-  have reached (i : Fin (d+1)) : y (tag i (path M (y ∘ Sum.inl) i)) = true := by
-    induction i using Fin.induction with
-    | zero => exact first
-    | succ i ih => exact step i _ ih
+  have unique := ((track_spec M y).mp ok).2
+  have reached := path_flag M y ok
   constructor
   · intro marked
     by_contra ne
@@ -272,5 +276,61 @@ theorem promise_budget (F : CNF (Fin d)) (r : ℕ) :
     gcongr
   · apply (description _ F).trans
     gcongr
+
+/-- When the transition for a fixed input bit is injective, a spurious mark
+would survive to a second, forbidden mark in the final row. -/
+theorem reversible_flags (M : Filter d m) (inj : ∀ i b, Function.Injective (fun q => M.next i q b))
+    (y : FiniteFilterCNF.Var d m → Bool) (ok : (track M).eval y = true) (r : Fin (d+1)) (q : Fin m) :
+    y (tag r q)=true ↔ q=path M (y ∘ Sum.inl) r := by
+  have step := ((track_spec M y).mp ok).1.2
+  have only (i : Fin (d+1)) : ∀ v, y (tag i v)=true → v=path M (y ∘ Sum.inl) i := by
+    induction i using Fin.reverseInduction with
+    | last => exact fun v => (last_flag M y ok v).mp
+    | cast i ih =>
+      intro v marked
+      exact inj i (y (.inl i)) (ih _ (step i v marked))
+  exact ⟨only r q, fun h => h ▸ path_flag M y ok r⟩
+
+theorem machine_injective {p : ℕ} [NeZero p] (a : Fin p) (i : Fin d) (b : Bool) :
+    Function.Injective (fun q => (machine d a).next i q b) := by
+  intro u v same
+  apply (ZMod.finEquiv p).injective
+  exact add_right_cancel ((ZMod.finEquiv p).symm.injective same)
+
+theorem named_unique {p : ℕ} [NeZero p] (F : CNF (Fin d)) (y : Var d p → Bool)
+    (ok : (named p F).eval y = true) : y = extend (y ∘ Sum.inl) := by
+  funext u
+  rcases u with i|⟨a,r,q⟩
+  · rfl
+  · apply Bool.eq_iff_iff.mpr
+    change y (.inr (a,r,q)) = true ↔ decide (q = path (machine d a) (y ∘ Sum.inl) r) = true
+    rw [decide_eq_true_eq]
+    exact reversible_flags (machine d a) (machine_injective a) (y ∘ includeTrack a) (((named_spec F y).mp ok).2 a) r q
+
+/-- Each satisfying assignment has exactly one extension on all installed
+tracks, even though mutual exclusion is imposed only at the final layer. -/
+def modelsEquiv (p : ℕ) [NeZero p] (F : CNF (Fin d)) :
+    ParsimoniousCNF.Models (formula p F) ≃ ParsimoniousCNF.Models F where
+  toFun m := ⟨m.val ∘ ordinary p, ((named_spec F (m.val ∘ numbering d p)).mp
+    (by simpa only [formula,CNF.eval_relabel] using m.property)).1⟩
+  invFun m := ⟨extend m.val ∘ (numbering d p).symm,by
+    simpa [formula, Function.comp_def] using named_extend (p:=p) F m.val m.property⟩
+  left_inv m := by
+    apply Subtype.ext
+    have good : (named p F).eval (m.val ∘ numbering d p) = true := by
+      simpa only [formula,CNF.eval_relabel] using m.property
+    funext j
+    have h := congrFun (named_unique F _ good).symm ((numbering d p).symm j)
+    simpa only [Function.comp_apply,Equiv.apply_symm_apply] using h
+  right_inv m := by
+    apply Subtype.ext
+    funext i
+    change extend (p:=p) m.val ((numbering d p).symm (numbering d p (.inl i))) = m.val i
+    rw [Equiv.symm_apply_apply]
+    rfl
+
+theorem model_count (p : ℕ) [NeZero p] (F : CNF (Fin d)) :
+    Fintype.card (ParsimoniousCNF.Models (formula p F)) = Fintype.card (ParsimoniousCNF.Models F) :=
+  Fintype.card_congr (modelsEquiv p F)
 
 end PhysicalPnp.SharedHashDevice
