@@ -177,3 +177,15 @@ From a supplied row of 2t+1 cells the head first halts with the observation afte
 We now have two physical quantities with an exact connection to the original decision. One has a large enough gap to measure at low temperature, provided the ensemble can be prepared. The other keeps the temperature in a fixed warm band and puts the answer in the low bits of a partition sum. The examples identify where a physical experiment can expend exponential effort even though an algorithm reading its description solves it quickly. A general result must account for that algorithm's freedom to rewrite the problem.
 
 A fresh build of the committed sources checked all 32 research modules. The audit traversed 1,273 compiled theorem declarations and found only Lean's standard foundational axioms. P versus NP remains unresolved. A deterministic polynomial-time predictor on arbitrary raw inputs, or a proof excluding *every* such predictor for one NP language, would move the conclusion beyond these equivalences. [Research index](research/INDEX.md)
+
+## 2026-11-22 · Computing the low bits by interference
+
+Measuring a warm partition sum one bit at a time can be expensive. Could we make the unwanted contributions cancel in a calculation? Assign each Boolean configuration a sign, plus or minus, and sum the signs. A violated equation can be given a partner of the opposite sign. A valid assignment survives. The question is whether we can add these signed contributions without explicitly visiting all the configurations.
+
+There is a useful boundary to test. Quadratic interactions admit exact elimination. An ordinary verifier can also use AND, which introduces a third interacting bit in this construction. The literature studies this distinction for quantum circuits. Here we can test it on the same unrestricted verifier whose witness count the warm detector reads. [Montanaro on quantum circuits and low-degree polynomials](https://arxiv.org/abs/1607.08473)
+
+## 2026-11-22 · Building a clock from the input length
+
+The physical observer needs to know when to read its answer. Starting with the raw input, can an ordinary tape machine locate position p(n) for *any* fixed polynomial deadline? We can produce the number without a multiplication instruction. A loop over n input positions repeats its body n times. Nesting these loops gives powers of n, and running finite blocks in sequence adds their outputs.
+
+Lean checks that every natural-coefficient polynomial has such a finite program, with an exact polynomial count of abstract instructions. The next cost to charge is moving the head to the loop counters and back. [Clock program](PhysicalPnp/ClockProgram.lean)
