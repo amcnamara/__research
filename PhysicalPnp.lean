@@ -4,6 +4,7 @@ import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
+import PhysicalPnp.HotSampling
 import PhysicalPnp.Latency
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
