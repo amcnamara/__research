@@ -187,4 +187,8 @@ theorem solver_work (bs : List (Block n)) : (report bs).work≤solverBound n bs.
     change _+_+(8*(validation bs v.get).2+2*bs.length+1)≤_
     omega
 
+theorem solver_mono {n N b B : ℕ} (width : n≤N) (blocks : b≤B) : solverBound n b≤solverBound N B := by
+  unfold solverBound gaussianBound pivotBound
+  gcongr
+
 end PhysicalPnp.ClauseLocalAffineWork
