@@ -172,6 +172,68 @@ theorem event_bound [Fintype I] (E : Spins V → ℕ) {z : K} (positive : 0<z) (
 
 end Weights
 
+section Bonds
+
+variable [Fintype J] [DecidableEq V]
+
+def neighbors (G : SignedCut.Network V J) (i : V) : Finset J :=
+  Finset.univ.filter (fun e => G.left e=i ∨ G.right e=i)
+
+def incident (G : SignedCut.Network V J) (A : Finset V) : Finset J :=
+  Finset.univ.filter (fun e => G.left e∈A ∨ G.right e∈A)
+
+/-- Count a touched unit bond only once, including loops and edges internal to the block. -/
+theorem change_energy (G : SignedCut.Network V J) (A : Finset V) (x y : Spins V)
+    (same : ∀ i, i∉A → y i=x i) : SignedCut.energy G y ≤ SignedCut.energy G x + (incident G A).card := by
+  rw [SignedCut.energy,SignedCut.energy,incident,Finset.card_filter,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro e _
+  by_cases touch : G.left e∈A ∨ G.right e∈A
+  · rw [if_pos touch]
+    have unit : SignedCut.cost G y e≤1 := by
+      unfold SignedCut.cost IsingSignedPatch.edgeCost HotChain.mismatch
+      split_ifs <;> omega
+    omega
+  · have left := same (G.left e) (fun h => touch (.inl h))
+    have right := same (G.right e) (fun h => touch (.inr h))
+    simp only [if_neg touch,Nat.add_zero,SignedCut.cost,left,right,le_refl]
+
+theorem update_energy (G : SignedCut.Network V J) (i : V) (b : Bool) (x : Spins V) :
+    SignedCut.energy G (Function.update x i b) ≤ SignedCut.energy G x + (neighbors G i).card := by
+  have eq : incident G {i}=neighbors G i := by ext e; simp [incident,neighbors]
+  rw [← eq]
+  exact change_energy G {i} _ _ fun v hv => Function.update_of_ne (fun h => hv (Finset.mem_singleton.mpr h)) _ _
+
+theorem overwrite_energy (G : SignedCut.Network V J) (P : Pattern V) (x : Spins V) :
+    SignedCut.energy G (P.overwrite x) ≤ SignedCut.energy G x + (incident G P.sites).card :=
+  change_energy G P.sites x (P.overwrite x) (fun _ hv => if_neg hv)
+
+theorem incident_bound (G : SignedCut.Network V J) (A : Finset V) (D : ℕ)
+    (degree : ∀ v ∈ A, (neighbors G v).card≤D) : (incident G A).card ≤ A.card*D := by
+  classical
+  have eq : incident G A = A.biUnion (neighbors G) := by
+    ext e
+    constructor
+    · intro h
+      rcases (Finset.mem_filter.mp h).2 with hl|hr
+      · exact Finset.mem_biUnion.mpr ⟨_,hl,Finset.mem_filter.mpr ⟨Finset.mem_univ _,Or.inl rfl⟩⟩
+      · exact Finset.mem_biUnion.mpr ⟨_,hr,Finset.mem_filter.mpr ⟨Finset.mem_univ _,Or.inr rfl⟩⟩
+    · intro h
+      obtain ⟨v,hv,atV⟩ := Finset.mem_biUnion.mp h
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+      rcases (Finset.mem_filter.mp atV).2 with hl|hr
+      · exact .inl (hl ▸ hv)
+      · exact .inr (hr ▸ hv)
+  rw [eq]
+  exact Finset.card_biUnion_le.trans ((Finset.sum_le_sum degree).trans_eq (by simp))
+
+end Bonds
+
+theorem update_patch (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchLayout.Spin N)
+    (b : Bool) (x : IsingPatchLayout.State N) :
+    IsingSignedPatch.physicalEnergy neg (Function.update x i b) ≤ IsingSignedPatch.physicalEnergy neg x + 4 :=
+  (update_energy (SignedCut.ofPatch neg) i b x).trans (Nat.add_le_add_left (IsingPatchLayout.degree i) _)
+
 end
 
 end PhysicalPnp.GibbsPatterns
