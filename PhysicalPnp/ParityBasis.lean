@@ -1,0 +1,182 @@
+import PhysicalPnp.ParityBasisPlan
+
+/-! Executable Gaussian elimination over GF(2), including repeated and empty
+measurement supports. The target word is unconstrained until a zero row is
+encountered. Back substitution reconstructs actual data bits. -/
+namespace PhysicalPnp.ParityBasis
+
+open scoped symmDiff
+
+def rowWord (A : Fin t → Row n) (x : Word n) : Word t := fun i=>parity (A i) x
+
+/-- Compute and store all pivot-incidence bits once. -/
+def mask (A : Fin (t+1) → Row n) (p : Fin n) : Vector Bool t :=
+  Vector.ofFn (fun i : Fin t=>decide (p∈A i.succ))
+
+def reduced (A : Fin (t+1) → Row n) (m : Vector Bool t) : Fin t → Row n :=
+  let rs := Vector.ofFn (fun i : Fin t=>if m[i.val] then A i.succ ∆ A 0 else A i.succ)
+  fun i=>rs[i.val]
+
+theorem reduced_apply (A : Fin (t+1) → Row n) (p : Fin n) (i : Fin t) :
+    reduced A (mask A p) i = if p∈A i.succ then A i.succ ∆ A 0 else A i.succ := by
+  simp [reduced,mask]
+
+def build : (t : ℕ) → (Fin t → Row n) → Plan n t
+  | 0,_ => .done
+  | t+1,A =>
+    if h : (A 0).Nonempty then
+      let p := (A 0).min' h
+      let m := mask A p
+      .pivot p ((A 0).erase p) m (build t (reduced A m))
+    else .check (build t (Fin.tail A))
+
+theorem build_pivot (A : Fin (t+1) → Row n) (h : (A 0).Nonempty) :
+    build (t+1) A = .pivot ((A 0).min' h) ((A 0).erase ((A 0).min' h)) (mask A ((A 0).min' h))
+      (build t (reduced A (mask A ((A 0).min' h)))) := by rw [build,dif_pos h]
+
+theorem build_check (A : Fin (t+1) → Row n) (h : ¬(A 0).Nonempty) :
+    build (t+1) A = .check (build t (Fin.tail A)) := by rw [build,dif_neg h]
+
+def numbered (rows : List (Row n)) : Fin rows.length → Row n :=
+  let v : Vector (Row n) rows.length := ⟨rows.toArray,by simp⟩
+  fun i=>v[i.val]
+
+@[simp] theorem numbered_apply (rows : List (Row n)) (i : Fin rows.length) : numbered rows i=rows[i] := by
+  simp [numbered]
+
+def compile (rows : List (Row n)) := build rows.length (numbered rows)
+def evalRows (rows : List (Row n)) := rowWord (numbered rows)
+
+theorem evalRows_apply (rows : List (Row n)) (x : Word n) (i : Fin rows.length) :
+    evalRows rows x i=ClauseWalsh.parity rows[i] x := by simp [evalRows,rowWord,parity]
+
+namespace Plan
+
+def recoverVector : Plan n t → Word t → Vector Bool n
+  | .done,_ => Vector.replicate n false
+  | .check rest,y => rest.recoverVector (Fin.tail y)
+  | .pivot p s m rest,y =>
+    let x := rest.recoverVector (residual m y)
+    x.set p.val (y 0 ^^ parity s (fun i=>x[i.val]))
+
+def recover (P : Plan n t) (y : Word t) : Word n :=
+  let v := P.recoverVector y
+  fun i=>v[i.val]
+
+@[simp] theorem recover_check (P : Plan n t) (y : Word (t+1)) :
+    P.check.recover y=P.recover (Fin.tail y) := rfl
+
+theorem recover_pivot (p : Fin n) (s : Row n) (m : Vector Bool t) (P : Plan n t) (y : Word (t+1)) :
+    (Plan.pivot p s m P).recover y = Function.update (P.recover (residual m y)) p
+      (y 0 ^^ parity s (P.recover (residual m y))) := by
+  funext j
+  by_cases eq : j=p
+  · subst j; simp [recover,recoverVector]
+  · have ne : p.val≠j.val := fun e => eq (Fin.ext e.symm)
+    simp [recover,recoverVector,ne,eq]
+
+end Plan
+
+private theorem parity_set_other (s : Row n) (x : Word n) (p : Fin n) (b : Bool) (absent : p∉s) :
+    parity s (Function.update x p b)=parity s x := by
+  have filter : s.filter (fun j=> Function.update x p b j)=s.filter (fun j=>x j) := by
+    ext j
+    by_cases eq : j=p
+    · subst j; simp [absent]
+    · simp [eq]
+  simp [parity,ClauseWalsh.parity,filter]
+
+private theorem row_reduced (A : Fin (t+1) → Row n) (p : Fin n) (x : Word n) :
+    rowWord (reduced A (mask A p)) x = residual (mask A p) (rowWord A x) := by
+  funext j
+  change parity (reduced A (mask A p) j) x = _
+  rw [reduced_apply]
+  by_cases h : p∈A j.succ <;> simp [rowWord,residual,mask,Fin.tail,h,
+    parity,ClauseWalsh.parity_symmDiff]
+
+private theorem eliminated (A : Fin (t+1) → Row n) (p : Fin n) (hp : p∈A 0) (j : Fin t) :
+    p∉reduced A (mask A p) j := by
+  by_cases h : p∈A j.succ <;> simp [reduced_apply,h,hp,Finset.mem_symmDiff]
+
+private theorem repair (A : Fin (t+1) → Row n) (p : Fin n) (hp : p∈A 0) (x : Word n) (y : Word (t+1))
+    (good : rowWord (reduced A (mask A p)) x = residual (mask A p) y) :
+    rowWord A (Function.update x p (y 0 ^^ parity ((A 0).erase p) x))=y := by
+  let piece := (A 0).erase p
+  let b := y 0 ^^ parity piece x
+  let x' := Function.update x p b
+  have fresh : p∉piece := by simp [piece]
+  have first : rowWord A x' 0=y 0 := by
+    have eq : A 0=insert p piece := (Finset.insert_erase hp).symm
+    change parity (A 0) x'=_
+    rw [eq]
+    change ClauseWalsh.parity (insert p piece) x'=_
+    rw [ClauseWalsh.parity_insert p piece fresh]
+    change (Function.update x p b p ^^ parity piece (Function.update x p b))=_
+    rw [Function.update_self,parity_set_other _ _ _ _ fresh]
+    simp [b]
+  have rest : rowWord (reduced A (mask A p)) x'=rowWord (reduced A (mask A p)) x :=
+    funext (fun j=>parity_set_other _ _ _ _ (eliminated A p hp j))
+  have eq := ((row_reduced A p x').symm.trans rest).trans good
+  change twist (mask A p) (rowWord A x' 0) (Fin.tail (rowWord A x')) =
+    twist (mask A p) (y 0) (Fin.tail y) at eq
+  rw [first] at eq
+  have back := congrArg (twist (mask A p) (y 0)) eq
+  simp only [twist_twice] at back
+  exact funext (fun i=>Fin.cases first (fun j=>congrFun back j) i)
+
+private theorem build_generated (t : ℕ) (A : Fin t → Row n) (x : Word n) :
+    (build t A).syndrome (rowWord A x)=zero (build t A).checks := by
+  induction t with
+  | zero => funext i; exact Fin.elim0 (i : Fin 0)
+  | succ t ih =>
+    by_cases h : (A 0).Nonempty
+    · rw [build_pivot A h]
+      simp only [Plan.syndrome,Plan.checks]
+      rw [← row_reduced]
+      exact ih _
+    · have empty : A 0=∅ := Finset.not_nonempty_iff_eq_empty.mp h
+      rw [build_check A h]
+      simp only [Plan.syndrome,Plan.checks]
+      funext j
+      refine Fin.cases ?_ (fun k=>?_) j
+      · simp [rowWord,empty,zero,parity]
+      · exact congrFun (ih (Fin.tail A)) k
+
+private theorem build_recover (t : ℕ) (A : Fin t → Row n) (y : Word t)
+    (ok : (build t A).syndrome y=zero (build t A).checks) : rowWord A ((build t A).recover y)=y := by
+  induction t with
+  | zero => funext i; exact Fin.elim0 i
+  | succ t ih =>
+    by_cases h : (A 0).Nonempty
+    · let p := (A 0).min' h
+      have hp : p∈A 0 := Finset.min'_mem _ _
+      rw [build_pivot A h] at ok ⊢
+      simp only [Plan.syndrome,Plan.checks] at ok
+      simp only [Plan.recover_pivot]
+      exact repair A p hp _ y (ih (reduced A (mask A p)) _ ok)
+    · have empty : A 0=∅ := Finset.not_nonempty_iff_eq_empty.mp h
+      rw [build_check A h] at ok ⊢
+      simp only [Plan.syndrome,Plan.checks] at ok
+      have head : y 0=false := congrFun ok 0
+      have tail := congrArg Fin.tail ok
+      simp only [Fin.tail_cons] at tail
+      have rest := ih (Fin.tail A) (Fin.tail y) tail
+      simp only [Plan.recover_check]
+      funext j
+      refine Fin.cases ?_ (fun k=>congrFun rest k) j
+      simp [rowWord,empty,parity,head]
+
+theorem generated (rows : List (Row n)) (x : Word n) :
+    (compile rows).syndrome (evalRows rows x)=zero (compile rows).checks := build_generated ..
+
+theorem recover_correct (rows : List (Row n)) (y : Word rows.length)
+    (ok : (compile rows).syndrome y=zero (compile rows).checks) :
+    evalRows rows ((compile rows).recover y)=y := build_recover _ _ _ ok
+
+theorem consistent_iff (rows : List (Row n)) (y : Word rows.length) :
+    (compile rows).syndrome y=zero (compile rows).checks ↔ ∃ x, evalRows rows x=y := by
+  constructor
+  · intro ok; exact ⟨_,recover_correct rows y ok⟩
+  · rintro ⟨x,rfl⟩; exact generated rows x
+
+end PhysicalPnp.ParityBasis
