@@ -47,7 +47,7 @@ declared source variable to false and thus supplies exactly one assignment. -/
 def optional (p : Packet) : Packet :=
   ⟨p.arity+1, guarded (Fin.last p.arity,false) (p.formula.relabel Fin.castSucc) ++ locks p.arity⟩
 
-private theorem optional_spec (p : Packet) (a : Fin (p.arity+1) → Bool) :
+theorem optional_spec (p : Packet) (a : Fin (p.arity+1) → Bool) :
     (optional p).formula.eval a = true ↔
       if a (Fin.last p.arity) then p.formula.eval (a ∘ Fin.castSucc) = true
       else ∀ i : Fin p.arity, a i.castSucc = false := by

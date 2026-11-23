@@ -20,6 +20,7 @@ import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
+import PhysicalPnp.ReferenceReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
