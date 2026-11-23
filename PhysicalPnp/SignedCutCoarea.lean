@@ -25,31 +25,31 @@ def sweep (f : K→K) (a : K) : List K → K
 section SweepAlgebra
 omit [LinearOrder K] [IsStrictOrderedRing K]
 
-private theorem sweep_congr (ts : List K) {f h : K→K} (agree : ∀ t∈ts,f t=h t) (a : K) :
+theorem sweep_congr (ts : List K) {f h : K→K} (agree : ∀ t∈ts,f t=h t) (a : K) :
     sweep f a ts=sweep h a ts := by
   induction ts generalizing a with
   | nil => rfl
   | cons t ts ih =>
     rw [sweep,sweep,agree t (by simp),ih (fun v hv => agree v (List.mem_cons_of_mem _ hv))]
 
-private theorem sweep_zero (ts : List K) (a : K) : sweep (fun _ => (0:K)) a ts=0 := by
+theorem sweep_zero (ts : List K) (a : K) : sweep (fun _ => (0:K)) a ts=0 := by
   induction ts generalizing a with
   | nil => rfl
   | cons t ts ih => simp [sweep,ih]
 
-private theorem sweep_sub (ts : List K) (f h : K→K) (a : K) :
+theorem sweep_sub (ts : List K) (f h : K→K) (a : K) :
     sweep (fun t => f t-h t) a ts=sweep f a ts-sweep h a ts := by
   induction ts generalizing a with
   | nil => simp [sweep]
   | cons t ts ih => simp only [sweep,ih]; ring
 
-private theorem sweep_scale (ts : List K) (c : K) (f : K→K) (a : K) :
+theorem sweep_scale (ts : List K) (c : K) (f : K→K) (a : K) :
     sweep (fun t => c*f t) a ts=c*sweep f a ts := by
   induction ts generalizing a with
   | nil => simp [sweep]
   | cons t ts ih => simp only [sweep,ih]; ring
 
-private theorem sweep_sum [Fintype E] (ts : List K) (f : E→K→K) (a : K) :
+theorem sweep_sum [Fintype E] (ts : List K) (f : E→K→K) (a : K) :
     sweep (fun t => ∑ e,f e t) a ts=∑ e,sweep (f e) a ts := by
   induction ts generalizing a with
   | nil => simp [sweep]
@@ -57,7 +57,7 @@ private theorem sweep_sum [Fintype E] (ts : List K) (f : E→K→K) (a : K) :
 
 end SweepAlgebra
 
-private theorem sweep_mono {ts : List K} {a : K} (sorted : (a::ts).Pairwise (·<·))
+theorem sweep_mono {ts : List K} {a : K} (sorted : (a::ts).Pairwise (·<·))
     {f h : K→K} (le : ∀ v∈ts,f v≤h v) : sweep f a ts≤sweep h a ts := by
   induction ts generalizing a with
   | nil => rfl
@@ -66,10 +66,10 @@ private theorem sweep_mono {ts : List K} {a : K} (sorted : (a::ts).Pairwise (·<
     · exact mul_le_mul_of_nonneg_left (le _ (by simp)) (sub_nonneg.mpr ((List.pairwise_cons.mp sorted).1 t (by simp)).le)
     · exact ih (List.pairwise_cons.mp sorted).2 (fun v hv => le v (List.mem_cons_of_mem _ hv))
 
-private def below (b t : K) := if t≤b then (1:K) else 0
+def below (b t : K) := if t≤b then (1:K) else 0
 
 omit [IsStrictOrderedRing K] in
-private theorem sweep_below {ts : List K} {a b : K} (sorted : (a::ts).Pairwise (·<·))
+theorem sweep_below {ts : List K} {a b : K} (sorted : (a::ts).Pairwise (·<·))
     (hit : b∈a::ts) : sweep (below b) a ts=b-a := by
   induction ts generalizing a with
   | nil => simp at hit; simp [sweep,hit]
