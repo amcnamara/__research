@@ -1,4 +1,4 @@
-import PhysicalPnp.PlanarLeafNoise
+import PhysicalPnp.LeafRotation
 
 /-! A constant-time raw decision and its fixed-temperature reference-spin readout.
 Each allowed certificate accepts exactly when the input begins with true. -/
@@ -147,5 +147,28 @@ theorem shot_budget (k : ℕ) {t : ℕ} (test : Precision.ShotTest t)
     (yes : 2/3 ≤ test.accept (rate true k)) (no : test.accept (rate false k) ≤ 1/3) :
     9^((input true k).length+1) ≤ t :=
   input_length true k ▸ PlanarLeafNoise.calibrated_budget (formula true k) (formula false k) (k+1) test yes no
+
+/-- The same two raw words under the reversible rotation interface. -/
+theorem rotation_budget {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (k : ℕ) (P : LeafRotation.Program ι) (v : LeafRotation.Register ι) (unit : ‖v‖=1)
+    (t : ℕ) (U : LeafRotation.Register ι →ₗᵢ[ℂ] E) (S : Submodule ℂ E) [S.HasOrthogonalProjection]
+    (yes : 2/3 ≤ QuantumReadout.yesProbability S (U (LeafRotation.run P (rate true k) v t)))
+    (no : QuantumReadout.yesProbability S (U (LeafRotation.run P (rate false k) v t)) ≤ 1/3) :
+    3^((k+1)+2) ≤ 6*t :=
+  LeafRotation.calibrated_budget (formula true k) (formula false k) (k+1) P v unit t U S yes no
+
+theorem ten_bit_shots {t : ℕ} (test : Precision.ShotTest t)
+    (yes : 2/3 ≤ test.accept (rate true 9)) (no : test.accept (rate false 9) ≤ 1/3) :
+    31381059609 ≤ t := shot_budget 9 test yes no
+
+theorem ten_bit_calls {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (P : LeafRotation.Program ι) (v : LeafRotation.Register ι) (unit : ‖v‖=1)
+    (t : ℕ) (U : LeafRotation.Register ι →ₗᵢ[ℂ] E) (S : Submodule ℂ E) [S.HasOrthogonalProjection]
+    (yes : 2/3 ≤ QuantumReadout.yesProbability S (U (LeafRotation.run P (rate true 9) v t)))
+    (no : QuantumReadout.yesProbability S (U (LeafRotation.run P (rate false 9) v t)) ≤ 1/3) :
+    88574 ≤ t := by
+  have h := rotation_budget 9 P v unit t U S yes no
+  norm_num at h
+  omega
 
 end PhysicalPnp.FirstSymbolControl
