@@ -1,12 +1,13 @@
 import PhysicalPnp.BackgroundAdvice
 import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BackgroundNative
+import PhysicalPnp.BathCalibration
 import PhysicalPnp.BinaryField
 import PhysicalPnp.Cooling
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
-import PhysicalPnp.FixedBathApparatus
+import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
