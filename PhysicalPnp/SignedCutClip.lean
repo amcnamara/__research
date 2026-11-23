@@ -2,7 +2,9 @@ import PhysicalPnp.SignedCutCoarea
 
 /-! A clipped scalar difference is half the length of the symmetric
 difference of two equal-length intervals. A finite sweep on their endpoints
-therefore decomposes the whole signed response into Boolean cut weights. -/
+therefore decomposes the whole signed response into Boolean cut weights.
+The interval-indicator embedding also appears in Theorem 6 of Eitan
+Bachmat's [Topics in Performance Analysis](https://www.cs.bgu.ac.il/~ebachmat/book-26-11-11.pdf). -/
 namespace PhysicalPnp.SignedCutClip
 
 open SignedCut (Network polarity weight)
@@ -198,6 +200,57 @@ theorem mixture_nonnegative [Fintype V] [Fintype E] (G : Network V E) (x : V →
   obtain ⟨p, hp, rfl⟩ := List.mem_map.mp ha
   exact mul_nonneg (good p hp).2 (nonnegative G x stable u (good p hp).1)
 
+omit [IsStrictOrderedRing K] in
+private theorem mixture_zero (L : List (K × K)) (caps : ∀ p ∈ L, 0 ≤ p.1) : mixture L 0 = 0 := by
+  induction L with
+  | nil => rfl
+  | cons p L ih =>
+    have zero := ih (fun q h => caps q (List.mem_cons_of_mem _ h))
+    have cap := caps p List.mem_cons_self
+    simpa [mixture, min_eq_left cap] using zero
+
+theorem mixture_binary [Fintype E] (G : Network V E) (x S : V → Bool) (L : List (K × K))
+    (caps : ∀ p ∈ L, 0 ≤ p.1) {A : K} (ha : 0 ≤ A) :
+    (∑ e, (polarity G x e : K)*mixture L |twoLevel A S (G.left e)-twoLevel A S (G.right e)|) =
+      mixture L A * (weight G x S : K) := by
+  simp only [weight, Int.cast_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro e _
+  cases a : S (G.left e) <;> cases b : S (G.right e) <;>
+    simp [twoLevel, SignedCut.crosses, a, b, abs_of_nonneg ha, mixture_zero L caps, mul_comm]
+
+theorem mixture_stable_iff [Fintype V] [Fintype E] (G : Network V E) (x : V → Bool) (L : List (K × K))
+    (good : ∀ p ∈ L, 0 ≤ p.1 ∧ 0 ≤ p.2) {A : K} (ha : 0 ≤ A) (active : 0 < mixture L A) :
+    (∀ S, 0 ≤ weight G x S) ↔
+    ∀ u : V → K, 0 ≤ ∑ e, (polarity G x e : K)*mixture L |u (G.left e)-u (G.right e)| := by
+  refine ⟨fun stable => mixture_nonnegative G x L good stable, ?_⟩
+  intro h S
+  have test := h (twoLevel A S)
+  rw [mixture_binary G x S L (fun p hp => (good p hp).1) ha] at test
+  exact_mod_cast (nonneg_of_mul_nonneg_right test active : 0 ≤ (weight G x S : K))
+
+/-- A simultaneous uniform error in the field and in the saturation level
+affects each bond by at most the larger of the two error budgets. -/
+theorem precision [Fintype E] (G : Network V E) (x : V → Bool) (u v : V → K) {s t ε δ : K}
+    (noise : ∀ i, |v i-u i| ≤ ε) (capNoise : |t-s| ≤ δ) :
+    |response G x v t - response G x u s| ≤ (Fintype.card E : K)*max (2*ε) δ := by
+  have bound (e : E) :
+      |(polarity G x e : K)*(min |v (G.left e)-v (G.right e)| t - min |u (G.left e)-u (G.right e)| s)| ≤
+      max (2*ε) δ := by
+    have sign : |(polarity G x e : K)|=1 := by unfold polarity; split <;> norm_num
+    rw [abs_mul, sign, one_mul]
+    apply (abs_min_sub_min_le_max _ _ _ _).trans
+    apply max_le_max _ capNoise
+    apply (abs_abs_sub_abs_le_abs_sub _ _).trans
+    rw [show v (G.left e)-v (G.right e)-(u (G.left e)-u (G.right e)) =
+      (v (G.left e)-u (G.left e))-(v (G.right e)-u (G.right e)) by ring]
+    exact (abs_sub _ _).trans ((add_le_add (noise _) (noise _)).trans_eq (two_mul ε).symm)
+  rw [response, response, ← Finset.sum_sub_distrib]
+  simp only [← mul_sub]
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using
+    Finset.sum_le_sum (s := Finset.univ) (fun e _ => bound e)
+
 def scan [Fintype V] [Fintype E] (G : Network V E) (x : V → Bool) (u : V → ℚ) (s : ℚ) :=
   (levels u s).find? (fun t => decide (weight G x (mask u s t) < 0))
 
@@ -213,5 +266,23 @@ theorem scan_complete [Fintype V] [Fintype E] (G : Network V E) (x : V → Bool)
   | none =>
     have impossible := List.find?_eq_none.mp h t mem
     simp [bad] at impossible
+
+theorem robust_scan [Fintype V] [Fintype E] (G : Network V E) (x : V → Bool) (u v : V → ℚ) {s t ε δ : ℚ}
+    (ht : 0 ≤ t) (noise : ∀ i, |v i-u i| ≤ ε) (capNoise : |t-s| ≤ δ)
+    (margin : response G x u s + (Fintype.card E : ℚ)*max (2*ε) δ < 0) :
+    ∃ a, scan G x v t = some a ∧ weight G x (mask v t a) < 0 := by
+  have hi := (abs_le.mp (precision G x u v noise capNoise)).2
+  obtain ⟨a, hit⟩ := scan_complete G x v ht (by linarith)
+  exact ⟨a, hit, scan_sound _ _ _ hit⟩
+
+/-- Three well-separated levels on an unstable triangle saturate all three
+bonds. A Boolean cut can cross at most two of them. -/
+theorem three_levels :
+    let G : Network (Fin 3) (Fin 3) := ⟨![0,1,0], ![1,2,2], fun _ => true⟩
+    let x : Fin 3 → Bool := fun _ => false
+    (∀ S, -2 ≤ weight G x S) ∧ (∃ S, weight G x S = -2) ∧
+      response G x (![0,1,2] : Fin 3 → ℚ) 1 = -3 := by
+  dsimp only
+  exact ⟨by decide +kernel, ⟨![false,true,false], by decide +kernel⟩, by decide +kernel⟩
 
 end PhysicalPnp.SignedCutClip
