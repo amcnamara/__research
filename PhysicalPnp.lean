@@ -13,6 +13,7 @@ import PhysicalPnp.QuantumReadout
 import PhysicalPnp.TripleTrees
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.WarmMeasurement
+import PhysicalPnp.WitnessFilters
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries
 
