@@ -1,8 +1,8 @@
 import PhysicalPnp.Cooling
-import PhysicalPnp.DefectPatterns
 import PhysicalPnp.HistoryCNF
 import PhysicalPnp.Latency
 import PhysicalPnp.Metropolis
+import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.WarmReadout
