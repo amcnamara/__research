@@ -94,22 +94,28 @@ def levelRows {n d : ℕ} (family : Bits n → Finset (Input d)) (k : ℕ) :=
 def filterTable {n d : ℕ} (family : Bits n → Finset (Input d)) : WitnessFilters.Advice n d := fun k i =>
   seedEquiv d k ((levelRows family k).get ⟨i, by simp⟩)
 
+theorem filterTable_isolates {n d : ℕ} (family : Bits n → Finset (Input d)) (x : Bits n)
+    (yes : (family x).Nonempty) :
+    ∃ (k : Fin (d+3)) (i : Fin (8*(n+1))), (survivors (family x) (filterTable family k i)).card = 1 := by
+  let k : Fin (d+3) := ⟨level (family x).card, by have := (known_level (family x) yes).1; omega⟩
+  have small : (levelInputs family k).card < 2^(n+1) := by
+    have bound : (levelInputs family k).card ≤ 2^n := by simpa [Bits] using (levelInputs family k).card_le_univ
+    have nz : 0 < 2^n := pow_pos (by decide) _
+    rw [pow_succ]
+    omega
+  obtain ⟨z, hz, good⟩ := rows_cover (affineGood family k) (levelInputs family k)
+    (by decide : 0 < 8) (affine_density family) small x (by simp [levelInputs, k, yes])
+  obtain ⟨i, rfl⟩ := List.mem_iff_get.mp (show z ∈ levelRows family k from hz)
+  refine ⟨k, ⟨i, by simpa using i.isLt⟩, ?_⟩
+  exact of_decide_eq_true good
+
 theorem filterTable_correct {n d : ℕ} (family : Bits n → Finset (Input d)) (x : Bits n) :
     (family x).Nonempty ↔ ∃ (k : Fin (d+3)) (i : Fin (8*(n+1))),
       Odd (survivors (family x) (filterTable family k i)).card := by
   constructor
   · intro yes
-    let k : Fin (d+3) := ⟨level (family x).card, by have := (known_level (family x) yes).1; omega⟩
-    have small : (levelInputs family k).card < 2^(n+1) := by
-      have bound : (levelInputs family k).card ≤ 2^n := by simpa [Bits] using (levelInputs family k).card_le_univ
-      have nz : 0 < 2^n := pow_pos (by decide) _
-      rw [pow_succ]
-      omega
-    obtain ⟨z, hz, good⟩ := rows_cover (affineGood family k) (levelInputs family k)
-      (by decide : 0 < 8) (affine_density family) small x (by simp [levelInputs, k, yes])
-    obtain ⟨i, rfl⟩ := List.mem_iff_get.mp (show z ∈ levelRows family k from hz)
-    refine ⟨k, ⟨i, by simpa using i.isLt⟩, ?_⟩
-    exact (of_decide_eq_true good).symm ▸ (by decide : Odd 1)
+    obtain ⟨k,i,single⟩ := filterTable_isolates family x yes
+    exact ⟨k,i,single.symm ▸ (by decide : Odd 1)⟩
   · rintro ⟨k,i,odd⟩
     by_contra no
     simp [Finset.not_nonempty_iff_eq_empty.mp no, survivors] at odd
