@@ -143,7 +143,7 @@ def avoids (P : I → Pattern V) (chosen : Finset I) (x : Spins V) := ∀ i ∈ 
 any exterior event, even when its Gibbs weight is arbitrarily small. -/
 theorem restricted_avoid_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
     (P : I → Pattern V) (s B : ℕ) (apart : ∀ i j, i≠j → Disjoint (P i).sites (P j).sites)
-    (small : ∀ i, (P i).sites.card≤s) (cost : ∀ i x, E ((P i).overwrite x) ≤ E x+B) 
+    (small : ∀ i, (P i).sites.card≤s) (cost : ∀ i x, E ((P i).overwrite x) ≤ E x+B)
     (event : Spins V → Prop) (preserve : ∀ i x, event x → event ((P i).overwrite x)) (U : Finset I) :
     mass E z (fun x => event x ∧ avoids P U x) ≤ (1-z^B/(2:K)^s)^U.card * mass E z event := by
   classical
