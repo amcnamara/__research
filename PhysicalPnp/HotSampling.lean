@@ -70,6 +70,17 @@ theorem half_rate (E : A → ℕ) {C : ℕ} (bounded : ∀ a, E a ≤ C) (w k : 
     simpa only [pow_one] using (pow_le_pow_right₀ (by norm_num : (1:ℚ) ≤ 2) (by omega : 1≤k+1))
   linarith only [h, one_div_le_one_div_of_le (by norm_num : (0:ℚ)<2) pow2]
 
+theorem partition_band (E : A → ℕ) {C : ℕ} (bound : ∀ a, E a ≤ C) (w k : ℕ) :
+    (Fintype.card A : ℚ)/2 ≤ Gibbs.partition E (fugacity (radix w k C)) ∧
+    Gibbs.partition E (fugacity (radix w k C)) ≤ Fintype.card A := by
+  have npos : (0:ℚ)<Fintype.card A := by exact_mod_cast Fintype.card_pos
+  have qpos : 0<radix w k C := by unfold radix; positivity
+  have lo := half_rate E bound w k
+  have hi := (rate_mem E qpos).2
+  change 1/2 ≤ Gibbs.partition E (fugacity (radix w k C)) / Fintype.card A at lo
+  change Gibbs.partition E (fugacity (radix w k C)) / Fintype.card A ≤ 1 at hi
+  exact ⟨by linarith only [(le_div_iff₀ npos).mp lo], by simpa using (div_le_iff₀ npos).mp hi⟩
+
 /-- A concrete equivalence for using b fair bits as an integer ticket. -/
 def bitIndex (b : ℕ) : (Fin b → Bool) ≃ Fin (2^b) :=
   (Equiv.arrowCongr (Equiv.refl _) finTwoEquiv.symm).trans finFunctionFinEquiv

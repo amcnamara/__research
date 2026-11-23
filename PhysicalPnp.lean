@@ -21,7 +21,7 @@ import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
-import PhysicalPnp.ThermalNormalization
+import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
