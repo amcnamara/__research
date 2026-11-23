@@ -1,4 +1,6 @@
 import PhysicalPnp.SpectralUnitUpper
+import PhysicalPnp.ClauseEnergyPolynomial
+import PhysicalPnp.ClauseSpectralSearch
 import Mathlib.Combinatorics.SimpleGraph.Path
 
 /-! Expand each prescribed data bit into four genuinely ternary clauses using
@@ -174,6 +176,11 @@ private def matchEquiv (want : Fin n → Bool) : (Fin n → Bool) ≃ (Fin n →
   left_inv d := funext (fun i => twice (d i) (want i))
   right_inv d := funext (fun i => twice (d i) (want i))
 
+theorem sum_mismatches {R : Type*} [AddCommMonoid R] (want : Fin n → Bool) (f : ℕ → R) :
+    (∑ x : Fin n → Bool, f (SpectralUnitLower.badCount n (fun i => x i == want i))) =
+      ∑ x, f (SpectralUnitLower.badCount n x) :=
+  (matchEquiv want).sum_comp (fun d => f (SpectralUnitLower.badCount n d))
+
 theorem sum_signed {R : Type*} [Semiring R] (want : Fin n → Bool) (f : ℕ → R) :
     (∑ a : Fin (n+2) → Bool, f (EqualityChainCut.violations (signed want) a)) =
       4*∑ d : Fin n → Bool, f (EqualityChainCut.violations (SpectralUnitLower.units n) d) := by
@@ -181,7 +188,7 @@ theorem sum_signed {R : Type*} [Semiring R] (want : Fin n → Bool) (f : ℕ →
   calc
     _ = 4 * ∑ x, f (SpectralUnitLower.badCount n (matchEquiv want x)) :=
       sum_data (fun x => f (SpectralUnitLower.badCount n (matchEquiv want x)))
-    _ = _ := congrArg (4 * ·) ((matchEquiv want).sum_comp (fun d => f (SpectralUnitLower.badCount n d)))
+    _ = _ := congrArg (4 * ·) (sum_mismatches want f)
 
 theorem sum_observable {R : Type*} [Semiring R] (n : ℕ) (f : ℕ → R) :
     (∑ a : Fin (n+2) → Bool, f (EqualityChainCut.violations (formula n) a)) =
@@ -207,5 +214,43 @@ theorem signed_degree_budget (want : Fin n → Bool) (d : ℕ) :
 
 theorem degree_budget (n d : ℕ) :
     (∃ p : ℚ[X], p.natDegree ≤ d ∧ 0 < trace n p) ↔ n/2 ≤ d := signed_degree_budget _ _
+
+theorem search_budget (want : Fin n → Bool) (d : ℕ) :
+    (∃ a, ClauseSpectralSearch.witness (signed want) d = some a) ↔ n/2 ≤ d :=
+  (ClauseSpectralSearch.recognizes _ d).trans (signed_degree_budget want d)
+
+theorem sum_bad (n : ℕ) (a : Fin n → Bool) :
+    (SpectralUnitLower.badCount n a : ℤ) = ∑ i, if a i then 0 else 1 := by
+  induction n with
+  | zero => simp [SpectralUnitLower.badCount]
+  | succ n ih =>
+    have h := SpectralUnitLower.count_cons n (a 0) (Fin.tail a)
+    rw [Fin.cons_self_tail] at h
+    rw [h, Nat.cast_add, ih, Fin.sum_univ_succ]
+    cases b : a 0 <;> simp [b,Fin.tail,add_comm]
+
+theorem affine_recognized (want : Fin n → Bool) : ClauseEnergyPolynomial.affine? (signed want) = true := by
+  apply ClauseEnergyPolynomial.signed_sites (signed want) 0 data want
+  intro a
+  simp [violations_signed,sum_bad]
+
+theorem model_iff (want : Fin n → Bool) (a : Fin (n+2) → Bool) :
+    (signed want).eval a = true ↔ ∀ i, a (data i) = want i := by
+  rw [← HotReadout.violations_zero]
+  change EqualityChainCut.violations (signed want) a = 0 ↔ _
+  simp [violations_signed,SpectralUnitLower.badCount,List.count_eq_zero,List.mem_ofFn]
+
+/-- The executable affine test operates on the same public clause list as the
+spectral test. Its returned data bits match every prescribed value. -/
+theorem affine_found (want : Fin n → Bool) : ∃ a,
+    ClauseEnergyPolynomial.solve (signed want) = .found a ∧
+    (∀ i, a (data i) = want i) ∧
+    IsingImprovement.weight (signed want) (EqualityChainCut.candidate (signed want) a) = -2 := by
+  have aff := (ClauseEnergyPolynomial.affine_iff _).mp (affine_recognized want)
+  have sat : ∃ a, (signed want).eval a=true := ⟨assignment want false false,
+    (model_iff ..).mpr (by intro i; simp [assignment,data])⟩
+  obtain ⟨a,found⟩ := (ClauseEnergyPolynomial.complete_on_affine _ aff).1.mpr sat
+  exact ⟨a,found,(model_iff ..).mp (ClauseEnergyPolynomial.found_sound _ _ found),
+    ClauseEnergyPolynomial.found_cut _ _ found⟩
 
 end PhysicalPnp.MaskedUnitFormula
