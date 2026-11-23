@@ -14,12 +14,14 @@ open ClauseParityEnergy (desired errors loss moving outcomes supports weights)
 open ParityBasis (Plan compile evalRows add zero)
 open LocalReferenceSpin (Formula)
 
-def optimize (ts : Terms n) : ParityBasis.Word n :=
+def optimizeVector (ts : Terms n) : Vector Bool n :=
   let P := compile (supports ts)
   let want := desired ts
-  match ParityMinimum.decode P.columns (weights ts) (P.syndrome want) with
-  | some r => P.recover (add want r.read)
-  | none => zero n
+  match P.withInputs want (fun cols target=>ParityMinimum.decode cols (weights ts) target) with
+  | some r => P.recoverVector (add want r.read)
+  | none => Vector.replicate n false
+
+def optimize (ts : Terms n) : ParityBasis.Word n := (optimizeVector ts).get
 
 theorem column_syndrome (P : Plan n t) (e : ParityBasis.Word t) :
     ParityMinimum.syndrome P.columns e=P.syndrome e :=
@@ -59,15 +61,21 @@ theorem optimize_le (ts : Terms n) (x : ParityBasis.Word n) :
   have feasible := (column_syndrome P r.read).symm.trans ok
   have le := ParityMinimum.optimal P.columns (weights ts) (P.syndrome want) r hit
     (errors ts x) (errors_feasible ts x)
-  change loss (weights ts) (errors ts (match ParityMinimum.decode P.columns (weights ts)
-    (P.syndrome want) with | some r=>P.recover (add want r.read) | none=>zero n))≤_
-  rw [hit]
-  change loss (weights ts) (errors ts (P.recover (add want r.read)))≤_
-  rw [realize_error ts r.read feasible]
+  have picked : optimize ts=P.recover (add want r.read) := by
+    unfold optimize optimizeVector
+    dsimp only
+    rw [Plan.withInputs_eq]
+    change (match ParityMinimum.decode P.columns (weights ts) (P.syndrome want) with
+      | some r=>P.recoverVector (add want r.read) | none=>Vector.replicate n false).get=_
+    rw [hit]
+    rfl
+  rw [picked,realize_error ts r.read feasible]
   rw [eq] at le
   exact le
 
-def minimizer (F : Formula n) : ParityBasis.Word n := optimize (moving (ClauseWalsh.table F))
+def minimizerVector (F : Formula n) : Vector Bool n := optimizeVector (moving (ClauseWalsh.table F))
+
+def minimizer (F : Formula n) : ParityBasis.Word n := (minimizerVector F).get
 
 theorem minimum (F : Formula n) (x : ParityBasis.Word n) :
     EqualityChainCut.violations F (minimizer F)≤EqualityChainCut.violations F x := by
@@ -78,7 +86,9 @@ theorem minimum (F : Formula n) (x : ParityBasis.Word n) :
     exact add_le_add_left (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr h) (by decide)) _
   exact Int.ofNat_le.mp (le_of_mul_le_mul_left z (ClauseWalsh.scale_pos F))
 
-def decision (F : Formula n) : Bool := F.eval (minimizer F)
+def decision (F : Formula n) : Bool :=
+  let x := minimizerVector F
+  F.eval x.get
 
 theorem decision_correct (F : Formula n) : decision F=true ↔ ∃ x,F.eval x=true := by
   refine ⟨fun h=>⟨_,h⟩,?_⟩

@@ -11,12 +11,14 @@ open ClauseParityEnergy (moving supports desired weights errors)
 open ClauseParitySearch (column_syndrome errors_feasible realize_error)
 open ParityBasis (compile add zero)
 
-def fixTerms (ts : ClauseWalsh.Terms n) : Fin n→Bool :=
+def fixTermsVector (ts : ClauseWalsh.Terms n) : Vector Bool n :=
   let P := compile (supports ts)
   let b := desired ts
-  match ParityTrellisSearch.search P.columns (weights ts) (P.syndrome b) with
-  | some r => P.recover (add b r.read)
-  | none => zero n
+  match P.withInputs b (fun cols target=>ParityTrellisSearch.search cols (weights ts) target) with
+  | some r => P.recoverVector (add b r.read)
+  | none => Vector.replicate n false
+
+def fixTerms (ts : ClauseWalsh.Terms n) : Fin n→Bool := (fixTermsVector ts).get
 
 theorem cheapest (ts : ClauseWalsh.Terms n) (x : Fin n→Bool) :
     ClauseParityEnergy.loss (weights ts) (errors ts (fixTerms ts))≤
@@ -28,14 +30,24 @@ theorem cheapest (ts : ClauseWalsh.Terms n) (x : Fin n→Bool) :
   have rc := (column_syndrome P r.read).symm.trans ok
   have le := ParityTrellisSearch.optimal P.columns (weights ts) (P.syndrome b) r hit _ (errors_feasible ts x)
   rw [eq] at le
-  change ClauseParityEnergy.loss _ (errors ts (match ParityTrellisSearch.search P.columns (weights ts)
-    (P.syndrome b) with | some r=>P.recover (add b r.read) | none=>zero n))≤_
-  rw [hit]
-  change ClauseParityEnergy.loss _ (errors ts (P.recover (add b r.read)))≤_
-  rw [realize_error ts _ rc]
+  have picked : fixTerms ts=P.recover (add b r.read) := by
+    unfold fixTerms fixTermsVector
+    dsimp only
+    rw [ParityBasis.Plan.withInputs_eq]
+    change (match ParityTrellisSearch.search P.columns (weights ts) (P.syndrome b) with
+      | some r=>P.recoverVector (add b r.read) | none=>Vector.replicate n false).get=_
+    rw [hit]
+    rfl
+  rw [picked,realize_error ts _ rc]
   exact le
 
-def minimizer (F : Formula n) := fixTerms (moving (ClauseWalsh.table F))
+def minimizerVector (F : Formula n) := fixTermsVector (moving (ClauseWalsh.table F))
+
+def minimizer (F : Formula n) := (minimizerVector F).get
+
+def decideFormula (F : Formula n) : Bool :=
+  let x := minimizerVector F
+  F.eval x.get
 
 theorem minimum (F : Formula n) (x : Fin n→Bool) :
     EqualityChainCut.violations F (minimizer F)≤EqualityChainCut.violations F x := by
@@ -52,6 +64,11 @@ theorem same_energy (F : Formula n) :
 
 theorem decision (F : Formula n) : F.eval (minimizer F)=ClauseParitySearch.decision F := by
   apply Bool.eq_iff_iff.mpr
-  simp only [ClauseParitySearch.decision,←EqualityChainCut.zero_violations,same_energy]
+  change (F.eval (minimizer F)=true ↔ F.eval (ClauseParitySearch.minimizer F)=true)
+  simp only [←EqualityChainCut.zero_violations,same_energy]
+
+theorem decideFormula_correct (F : Formula n) : decideFormula F=true ↔ ∃ x,F.eval x=true := by
+  change F.eval (minimizer F)=true ↔ _
+  rw [decision,ClauseParitySearch.decision_correct]
 
 end PhysicalPnp.ClauseParityTrellis

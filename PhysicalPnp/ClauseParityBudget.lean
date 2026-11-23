@@ -24,22 +24,39 @@ theorem model_iff (F : Formula n) (x : Fin n→Bool) :
     by_contra nz
     exact (not_lt_of_ge h) (mul_pos (ClauseWalsh.scale_pos F) (Int.natCast_pos.mpr (Nat.pos_of_ne_zero nz)))
 
-def witness (F : Formula n) : Option (Fin n→Bool) :=
+def witnessVector (F : Formula n) : Option (Vector Bool n) :=
   let tab := table F
   if baseline tab≤0 then
     let ts := moving tab
     let P := compile (supports ts)
     let want := desired ts
-    (ParityMinimumBudget.search P.columns (weights ts) (P.syndrome want)
-      ((-baseline tab).toNat/2)).map (fun r=>P.recover (add want r.read))
+    (P.withInputs want (fun cols target=>ParityMinimumBudget.search cols (weights ts) target
+      ((-baseline tab).toNat/2))).map (fun r=>P.recoverVector (add want r.read))
   else none
+
+def witness (F : Formula n) : Option (Fin n→Bool) := (witnessVector F).map Vector.get
+
+private theorem witness_eq (F : Formula n) :
+    witness F =
+      let tab := table F
+      if baseline tab≤0 then
+        let ts := moving tab
+        let P := compile (supports ts)
+        let want := desired ts
+        (ParityMinimumBudget.search P.columns (weights ts) (P.syndrome want)
+          (budget F)).map (fun r=>P.recover (add want r.read))
+      else none := by
+  unfold witness witnessVector budget
+  dsimp only
+  split <;> simp [ParityBasis.Plan.withInputs_eq,Option.map_map,Function.comp_def,ParityBasis.Plan.recover]
+  rfl
 
 theorem sound (F : Formula n) (x : Fin n→Bool) (hit : witness F=some x) : F.eval x=true := by
   let ts := moving (table F)
   let P := compile (supports ts)
   let want := desired ts
   by_cases hb : baseline (table F)≤0
-  · simp only [witness,if_pos hb,Option.map_eq_some_iff] at hit
+  · simp only [witness_eq,if_pos hb,Option.map_eq_some_iff] at hit
     obtain ⟨r,found,rfl⟩ := hit
     obtain ⟨valid,price,small⟩ := ParityMinimumBudget.sound P.columns (weights ts) (P.syndrome want)
       (budget F) r found
@@ -49,7 +66,7 @@ theorem sound (F : Formula n) (x : Fin n→Bool) (hit : witness F=some x) : F.ev
     rw [ClauseParitySearch.realize_error ts r.read ok]
     rw [price] at small
     exact small
-  · simp [witness,hb] at hit
+  · simp [witness_eq,hb] at hit
 
 theorem complete (F : Formula n) (x : Fin n→Bool) (sat : F.eval x=true) :
     ∃ y,witness F=some y := by
@@ -60,7 +77,7 @@ theorem complete (F : Formula n) (x : Fin n→Bool) (sat : F.eval x=true) :
   obtain ⟨r,hit⟩ := ParityMinimumBudget.complete P.columns (weights ts) (P.syndrome want)
     (budget F) (ClauseParityEnergy.weight_pos F) (errors ts x) (ClauseParitySearch.errors_feasible ts x) small
   refine ⟨P.recover (add want r.read),?_⟩
-  simp only [witness,if_pos hb]
+  simp only [witness_eq,if_pos hb]
   change (ParityMinimumBudget.search P.columns (weights ts) (P.syndrome want) (budget F)).map _=_
   rw [hit]
   rfl
