@@ -311,23 +311,26 @@ theorem pseudo_energy (m B : ℕ) (hm : 0<m) : (∑ e : Bond m B,pseudoCost m e)
 
 /-- Any real linear combination of physical spins groups the coefficients
 of all copies of one logical label. This proves PSD even on the entire grid. -/
-theorem covariance_psd {m : ℕ} (hm : 0<m) (c : Spin m → ℝ) :
-    0≤∑ u, ∑ v, c u*covariance m (label u) (label v)*c v := by
-  let bucket (i : Label m) := ∑ u : Spin m, if label u=i then c u else 0
-  have group (f : Label m → ℝ) : (∑ i,bucket i*f i) = ∑ u,c u*f (label u) := by
+theorem pullback_covariance_psd {X : Type*} [Fintype X] {m : ℕ} (hm : 0<m) (ρ : X→Label m) (c : X → ℝ) :
+    0≤∑ u, ∑ v, c u*covariance m (ρ u) (ρ v)*c v := by
+  let bucket (i : Label m) := ∑ u : X, if ρ u=i then c u else 0
+  have group (f : Label m → ℝ) : (∑ i,bucket i*f i) = ∑ u,c u*f (ρ u) := by
     simp only [bucket,Finset.sum_mul,ite_mul,zero_mul]
     rw [Finset.sum_comm]
     simp
-  have groupR (f : Label m → ℝ) : (∑ i,f i*bucket i) = ∑ u,f (label u)*c u := by
+  have groupR (f : Label m → ℝ) : (∑ i,f i*bucket i) = ∑ u,f (ρ u)*c u := by
     simpa only [mul_comm] using group f
   have same (i : Label m) : (∑ j,bucket i*covariance m i j*bucket j) =
-      bucket i*(∑ v,covariance m i (label v)*c v) := by
+      bucket i*(∑ v,covariance m i (ρ v)*c v) := by
     rw [← groupR (fun j => covariance m i j),Finset.mul_sum]
     simp only [mul_assoc]
   have nonneg := IsingCovariance.covariance_psd hm bucket
   simp only [same] at nonneg
   rw [group] at nonneg
   simpa only [Finset.mul_sum,mul_assoc] using nonneg
+
+theorem covariance_psd {m : ℕ} (hm : 0<m) (c : Spin m → ℝ) :
+    0≤∑ u, ∑ v, c u*covariance m (label u) (label v)*c v := pullback_covariance_psd hm label c
 
 /-- The locally prescribed bond means cannot come from any probability
 law on physical spin configurations. -/
