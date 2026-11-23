@@ -23,10 +23,19 @@ theorem checked (method : Method) (w : Word) (r : Result) (hit : search method w
     subst r
     exact ⟨parsed,ok⟩
 
-def state (method : Method) (w : Word) (r : Result) (hit : search method w=some r) : State w.length :=
-  let certified := checked method w r hit
+def fromChecked (w : Word) (r : Result)
+    (certified : SpectralRawFormula.parse w=some r.input ∧ r.input.formula.eval r.assignment=true) : State w.length :=
   let physical := (ClauseParityFixedInput.models w r.input certified.1).symm ⟨r.assignment,certified.2⟩
   Fin.cons true physical.val
+
+theorem fromChecked_attains (w : Word) (r : Result) (h) :
+    meter w.length (program w) (fromChecked w r h)=cutoff w.length := by
+  apply (ParityGuardFixedWord.at_cutoff w _).mpr
+  let a := (ClauseParityFixedInput.models w r.input h.1).symm ⟨r.assignment,h.2⟩
+  exact ⟨rfl,by simpa only [fromChecked,Fin.tail_cons] using a.property⟩
+
+def state (method : Method) (w : Word) (r : Result) (hit : search method w=some r) : State w.length :=
+  fromChecked w r (checked method w r hit)
 
 /-- The raw entry point runs the deterministic search once and materializes
 the complete board state on a successful return. -/
@@ -45,11 +54,8 @@ theorem repair_at (method : Method) (w : Word) (r : Result) (hit : search method
     rfl
 
 theorem attained (method : Method) (w : Word) (r : Result) (hit : search method w=some r) :
-    meter w.length (program w) (state method w r hit)=cutoff w.length := by
-  apply (ParityGuardFixedWord.at_cutoff w _).mpr
-  let h := checked method w r hit
-  let a := (ClauseParityFixedInput.models w r.input h.1).symm ⟨r.assignment,h.2⟩
-  exact ⟨rfl,by simpa only [state,Fin.tail_cons] using a.property⟩
+    meter w.length (program w) (state method w r hit)=cutoff w.length :=
+  fromChecked_attains w r (checked method w r hit)
 
 /-- At an attaining board state, recover the assignment on the original
 numeric labels, including the packed representation's default outside its
