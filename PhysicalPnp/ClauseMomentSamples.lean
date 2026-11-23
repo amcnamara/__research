@@ -123,4 +123,72 @@ theorem shot_budget (n K : ℕ) (positive : 0<n) (test : Reader K)
   have : (2:ℝ)^n≤6*K := by linarith
   exact_mod_cast this
 
+private theorem always_bounded (n : ℕ) (x : Assignment n) : badCount n x≤n := by
+  simpa [badCount] using (List.count_le_length (l:=List.ofFn x) (a:=false))
+
+private theorem no_endpoint (positive : 0<n) (x : Assignment n) :
+    ¬(violations (formula n false) x=0 ∨ violations (formula n false) x=n+1) := by
+  have nozero : violations (formula n false) x≠0 := by
+    intro z
+    have hit := (EqualityChainCut.zero_violations ..).mp z
+    rw [(ClauseMomentPrecision.decisions n positive).2 x] at hit
+    contradiction
+  have maxEnergy : violations (formula n false) x≤n := by
+    rw [ClauseMomentPrecision.energy]
+    by_cases same : x=flat n true
+    · simp [same,ClauseMomentPrecision.flat_count]
+      omega
+    · simpa [same] using always_bounded n x
+  exact fun h => h.elim nozero (fun z=>by omega)
+
+private theorem endpoint_iff (positive : 0<n) (x : Assignment n) :
+    (violations (formula n true) x=0 ∨ violations (formula n true) x=n+1) ↔ x∉quiet n := by
+  by_cases q : x∈quiet n
+  · obtain ⟨f,t⟩ := (mem_quiet n x).mp q
+    have e : violations (formula n true) x=violations (formula n false) x := by
+      simp [ClauseMomentPrecision.energy,f,t]
+    simp [q,e,no_endpoint positive]
+  · rw [iff_true_intro q,iff_true]
+    by_cases f : x=flat n false
+    · exact Or.inr (by simp [ClauseMomentPrecision.energy,f,ClauseMomentPrecision.flat_count])
+    · have t : x=flat n true := by
+        by_contra h
+        exact q ((mem_quiet n x).mpr ⟨f,h⟩)
+      exact Or.inl (by simp [ClauseMomentPrecision.energy,t,ClauseMomentPrecision.flat_count,different positive])
+
+/-- Answer yes as soon as at least one sampled energy is 0 or n+1. -/
+def endpoints (n K : ℕ) (u : Fin K→ℕ) : ℝ := if ∃i,u i=0 ∨ u i=n+1 then 1 else 0
+
+theorem attained (positive : 0<n) (K : ℕ) :
+    probability n true K (endpoints n K)=gap n K ∧ probability n false K (endpoints n K)=0 := by
+  have y (xs : Fin K→Assignment n) : endpoints n K (transcript n true xs)=
+      if xs∈shared n K then 0 else 1 := by
+    have eq : (∃i,transcript n true xs i=0 ∨ transcript n true xs i=n+1) ↔ xs∉shared n K := by
+      simp only [transcript,endpoint_iff positive,shared,Fintype.mem_piFinset,not_forall]
+    by_cases h : xs∈shared n K <;> simp [endpoints,eq,h]
+  have z (xs : Fin K→Assignment n) : endpoints n K (transcript n false xs)=0 := by
+    have none : ¬∃ i,transcript n false xs i=0 ∨ transcript n false xs i=n+1 :=
+      fun ⟨i,h⟩=>no_endpoint positive (xs i) h
+    simp [endpoints,none]
+  simp only [probability,y,z,Finset.sum_const_zero,zero_div,and_true]
+  exact changed_mass positive K
+
+theorem exact_variation (positive : 0<n) (K : ℕ) :
+    IsGreatest {r : ℝ | ∃ test : Reader K,(∀ u,0≤test u ∧ test u≤1) ∧
+      probability n true K test-probability n false K test=r} (gap n K) := by
+  obtain ⟨yes,no⟩ := attained positive K
+  refine ⟨⟨endpoints n K,?_,by rw [yes,no,sub_zero]⟩,?_⟩
+  · intro u
+    unfold endpoints
+    split <;> norm_num
+  · rintro r ⟨test,valid,rfl⟩
+    exact (le_abs_self _).trans (observation_gap positive K test valid)
+
+theorem hundred (K : ℕ) (test : Reader K) (valid : ∀ u,0≤test u ∧ test u≤1)
+    (yes : 2/3≤probability 100 true K test) (no : probability 100 false K test≤1/3) :
+    211275100038038233582783867563≤K := by
+  have lower := shot_budget 100 K (by decide) test valid yes no
+  norm_num at lower
+  omega
+
 end PhysicalPnp.ClauseMomentSamples
