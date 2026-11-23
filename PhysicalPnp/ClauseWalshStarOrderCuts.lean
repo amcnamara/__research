@@ -117,4 +117,47 @@ theorem grouped_total (b : ℕ) (target : Space b) :
   have cap := Finset.sum_le_sum (s:=Finset.univ) (fun d _=>grouped_count (d : Fin (2*b+2)).val target)
   simpa [Nat.mul_comm] using cap
 
+/-- Once the hub has been read every shape is realized. A processed leaf can
+compensate for the common hub contribution, and every unfinished arm still
+has its own independently adjustable pair contribution. -/
+theorem shape_live (d : ℕ) (begun : 0<d) (target : Space b) (bits : ZMod 2 × ZMod 2) :
+    shape d target bits∈live .grouped d target := by
+  let u := shape d target bits
+  apply (ParityCutStates.mem_live ..).mpr
+  constructor
+  · refine ⟨write .grouped bits.1 (fun i=>u i-bits.1) 0,?_⟩
+    funext i
+    rw [left_value]
+    by_cases leaf : 2*i.val+1<d
+    · simp [offset,begun,leaf,u]
+    · have still : ¬2*i.val+2<d := by omega
+      simp [shape,offset,begun,leaf,still]
+  · refine ⟨write .grouped 0 0 (target-u),?_⟩
+    funext i
+    rw [right_value]
+    have started : ¬d≤0 := by omega
+    by_cases done : 2*i.val+2<d
+    · have l : ¬d≤2*i.val+1 := by omega
+      have p : ¬d≤2*i.val+2 := by omega
+      simp [shape,offset,started,done,l,p]
+    · have p : d≤2*i.val+2 := by omega
+      simp [offset,started,p,u]
+
+/-- The bound of four is attained immediately after the first leaf whenever
+a second arm remains untouched. Both independent message bits are observable. -/
+theorem grouped_peak (b : ℕ) (h : 2≤b) (target : Space b) :
+    (live .grouped 2 target).card=4 := by
+  have injective : Function.Injective (shape 2 target) := by
+    intro a c eq
+    let i : Fin b := ⟨0,by omega⟩
+    let j : Fin b := ⟨1,by omega⟩
+    exact Prod.ext (by simpa [shape,j] using congrFun eq j) (by simpa [shape,i] using congrFun eq i)
+  have sub : Finset.univ.image (shape 2 target)⊆live .grouped 2 target := by
+    intro s mem
+    obtain ⟨bits,_,rfl⟩ := Finset.mem_image.mp mem
+    exact shape_live 2 (by decide) target bits
+  have lb := Finset.card_le_card sub
+  rw [Finset.card_image_of_injective _ injective] at lb
+  exact (grouped_count _ _).antisymm (by simpa [Fintype.card_prod,ZMod.card] using lb)
+
 end PhysicalPnp.ClauseWalshStarOrder
