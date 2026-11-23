@@ -36,6 +36,7 @@ import PhysicalPnp.IsingPinnedClamps
 import PhysicalPnp.IsingTwoTrackMeasurement
 import PhysicalPnp.IsingVerifierConvex
 import PhysicalPnp.IsingWitnessSearch
+import PhysicalPnp.LastSymbolReadout
 import PhysicalPnp.Latency
 import PhysicalPnp.LocalHotTrial
 import PhysicalPnp.LogicalCliqueTemperature
@@ -72,6 +73,7 @@ import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
+import PhysicalPnp.UniformCertificateReadout
 import PhysicalPnp.UniformVerifierSearch
 import PhysicalPnp.VerifierThermalDefects
 import PhysicalPnp.WarmMeasurement
