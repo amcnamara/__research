@@ -271,4 +271,50 @@ theorem verifier_resources (V : Machine) (s p : Polynomial ℕ) (x : Word) :
   · rw [Fintype.card_sum]
     exact (Nat.add_le_add edge (pins.trans (Nat.mul_le_mul_left 2 area))).trans_eq (by omega)
 
+private def channel (F : Formula d) : Vertex F → Option (Fin 3)
+  | .inl (.vertical _ _ k) => some k
+  | _ => none
+set_option maxHeartbeats 2000000 in
+theorem loop_sign (F : Formula d) (e : Edge F) (same : (port F e false).1=(port F e true).1) :
+    (port F e false).2=(port F e true).2 := by
+  have f3 : ¬ (3:Fin 6).val < 3 := by decide
+  have f4 : ¬ (4:Fin 6).val < 3 := by decide
+  have f5 : ¬ (5:Fin 6).val < 3 := by decide
+  rcases e with ⟨t,k⟩|t
+  · cases t with
+    | horizontal i j =>
+      by_cases h : k=0 <;> simp [port,IsingGrid.endpoint,IsingGrid.horizontal_bond,h,IsingGates.idle,Bond.endpoint,convert]
+    | vertical i j p =>
+      by_cases h : k=0 <;> simp [port,IsingGrid.endpoint,IsingGrid.vertical_bond,h,IsingGates.idle,Bond.endpoint,convert]
+    | bind j q =>
+      by_cases h : k=0 <;> cases v : (problem F).port j q <;>
+        simp [port,IsingGrid.endpoint,IsingGrid.bond,IsingGrid.rule,IsingGates.Rule.bond,v,h,IsingGates.idle,Bond.endpoint,convert]
+    | gate j =>
+      have col := congrArg (channel F) same
+      clear same
+      simp only [port,IsingGrid.endpoint,IsingGrid.bond,IsingGrid.rule,Bond.endpoint,Bool.false_eq_true,if_false,if_true] at col ⊢
+      generalize (PlanarVerifierReadout.factorIndex F).symm j = f at col ⊢
+      cases f with
+      | gate o =>
+        cases h : (LocalReferenceSpin.literal F o).2 <;> fin_cases k <;>
+          simp_all [IsingGrid.gateRule,IsingGrid.agrees,IsingGates.Rule.bond,IsingGates.triangle,IsingGates.triple,Fin.append,Fin.addCases,convert,Lit.flip,IsingGates.idle,channel,f3,f4,f5] <;>
+          simp_all only [dif_neg (by decide : ¬ (3:Fin 6).val<3),dif_neg (by decide : ¬ (4:Fin 6).val<3),dif_neg (by decide : ¬ (5:Fin 6).val<3)] <;> simp_all [channel]
+      | _ =>
+        fin_cases k <;> simp_all [IsingGrid.gateRule,IsingGates.Rule.bond,IsingGates.triangle,IsingGates.triple,Fin.append,Fin.addCases,convert,Lit.flip,IsingGates.idle,channel,f3,f4,f5]
+  · rfl
+/-- Removing self loops leaves an interaction list in which both endpoints are
+distinct dynamical spins. Every removed term has identically zero energy. -/
+abbrev ActiveEdge (F : Formula d) := {e : Edge F // (port F e false).1 ≠ (port F e true).1}
+
+theorem active_energy (F : Formula d) (s : State F) :
+    energy F s=∑ e : ActiveEdge F,(bond F e.val).cost s := by
+  let different := fun e : Edge F => (port F e false).1 ≠ (port F e true).1
+  have zero (e : {e : Edge F // ¬ different e}) : (bond F e.val).cost s=0 := by
+    have same : (port F e.val false).1=(port F e.val true).1 := not_ne_iff.mp e.property
+    have pair : port F e.val false=port F e.val true := Prod.ext same (loop_sign F e.val same)
+    simp [bond,Bond.cost,endpoint,pair,HotChain.mismatch]
+  rw [energy,← Fintype.sum_subtype_add_sum_subtype different (fun e => (bond F e).cost s)]
+  simp only [zero,Finset.sum_const_zero,Nat.add_zero]
+  rfl
+
 end PhysicalPnp.IsingGaugeGrid
