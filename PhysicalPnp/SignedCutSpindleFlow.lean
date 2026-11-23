@@ -6,7 +6,7 @@ through the two hubs and sends the hub demand equally through all rim vertices.
 The lower bound covers every real flow satisfying vertex conservation. -/
 namespace PhysicalPnp.SignedCutSpindle
 
-open SignedCutMultiflow (Flow divergence delta)
+open SignedCutMultiflow (Flow divergence delta cross)
 
 private theorem next_ne {n : ℕ} (hn : 2≤n) (i : Fin n) : finRotate n i≠i := by
   cases n with
@@ -117,5 +117,65 @@ theorem no_unit_routing {n : ℕ} (hn : 2≤n) : ¬∃ F : Flow (network n),∀ 
   have nr : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
   have pos := one_div_pos.mpr nr
   linarith
+
+
+/-- A single rim vertex saturates a nonzero cut in every ordinary spindle. -/
+def singleton (k : Fin n) : Vertex n → Bool
+  | .inl _ => false
+  | .inr i => decide (i=k)
+
+theorem singleton_cut {n : ℕ} (hn : 2≤n) (k : Fin n) :
+    capacity (singleton k)=2 ∧ demand (singleton k)=2 := by
+  have mark (i : Fin n) : cross false (singleton k (.inr i)) = if i=k then 1 else 0 := by
+    by_cases h : i=k <;> simp [singleton,cross,h]
+  have pair (i : Fin n) : cross (singleton k (.inr i)) (singleton k (.inr (finRotate n i))) =
+      (if i=k then 1 else 0)+(if finRotate n i=k then 1 else 0) := by
+    by_cases a : i=k
+    · have b : finRotate n i≠k := fun eq => next_ne hn i (eq.trans a.symm)
+      simp only [singleton,decide_eq_true a,decide_eq_false b,if_pos a,if_neg b]; rfl
+    · by_cases b : finRotate n i=k
+      · simp only [singleton,decide_eq_false a,decide_eq_true b,if_neg a,if_pos b]; rfl
+      · simp only [singleton,decide_eq_false a,decide_eq_false b,if_neg a,if_neg b]; rfl
+  constructor
+  · rw [capacity,Fintype.sum_prod_type,Fintype.sum_bool]
+    change (∑ i,cross false (singleton k (.inr i)))+(∑ i,cross false (singleton k (.inr i)))=2
+    simp [mark]
+  · rw [demand_eq]
+    change 0+(∑ i,cross (singleton k (.inr i)) (singleton k (.inr (finRotate n i))))=2
+    simp only [zero_add,pair,Finset.sum_add_distrib]
+    rw [Equiv.sum_comp (finRotate n) (fun i => if i=k then (1:ℕ) else 0)]
+    simp
+
+def cutFits (n : ℕ) (C : ℝ) := ∀ x : Vertex n→Bool,(demand x:ℝ)≤C*(capacity x:ℝ)
+
+theorem routing_cutFits {n : ℕ} (F : Flow (network n)) (C : ℝ) (fits : ∀ e,F.load e≤C) : cutFits n C := by
+  intro x
+  have sum := SignedCutMultiflow.cut_sound F (fun _ => C) fits x
+  simpa only [demand,capacity,Nat.cast_sum,← Finset.sum_mul,mul_comm C] using sum
+
+theorem odd_cut_scale {n : ℕ} (hn : 2≤n) (odd : Odd n) (C : ℝ) : cutFits n C ↔ 1≤C := by
+  constructor
+  · intro h
+    let k : Fin n := ⟨0,by omega⟩
+    have bound := h (singleton k)
+    rw [(singleton_cut hn k).1,(singleton_cut hn k).2] at bound
+    norm_num1 at bound
+    linarith only [bound]
+  · intro h x
+    have bound : (demand x:ℝ) ≤ capacity x := by exact_mod_cast odd_cuts odd x
+    exact bound.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right h (show 0≤(capacity x:ℝ) by positivity))
+
+theorem even_cut_scale {n : ℕ} (hn : 2≤n) (even : Even n) (C : ℝ) :
+    cutFits n C ↔ 1+1/(n:ℝ)≤C := by
+  constructor
+  · intro h
+    have bound := h (alternating n)
+    rw [(even_gain even).1,(even_gain even).2,Nat.cast_add,Nat.cast_one] at bound
+    have pos : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
+    calc 1+1/(n:ℝ) = ((n:ℝ)+1)/n := by field_simp
+         _ ≤ C := (div_le_iff₀ pos).2 bound
+  · intro h
+    obtain ⟨F,hF⟩ := (routable_iff hn C).2 h
+    exact routing_cutFits F C hF
 
 end PhysicalPnp.SignedCutSpindle
