@@ -146,6 +146,11 @@ theorem minimum_cut (G : Digraph n m) (s t : Fin n) (ne : s ≠ t) (q : Side n)
   rw [cert.tight]
   exact value_le _ _ _ _ cert.feasible q hs ht
 
+theorem maximum_flow (G : Digraph n m) (s t : Fin n) (ne : s ≠ t) (g : Flow m) {value : ℕ}
+    (valid : Valid G g s t value) : value ≤ (solve G s t).value := by
+  have cert := (solve_spec G s t ne).1
+  exact (value_le _ _ _ _ valid _ cert.source cert.sink).trans_eq cert.tight
+
 /-- Combined bound for the two measured probe loops. Finite endpoint tables
 are materialized once and the flow is a vector with one bit per record. -/
 theorem probe_bound (G : Digraph n m) (s t : Fin n) (ne : s ≠ t) :

@@ -34,6 +34,25 @@ def net (G : Digraph n m) (f : Flow m) (q : Side n) : ℤ := ∑ e, transfer G f
 def Valid (G : Digraph n m) (f : Flow m) (s t : Fin n) (value : ℕ) : Prop :=
   ∀ q, net G f q = (value : ℤ) * jump q s t
 
+/-- At a vertex, outgoing units minus incoming units. Self-loops cancel. -/
+def balance (G : Digraph n m) (f : Flow m) (v : Fin n) : ℤ :=
+  (∑ e, if G.tail e = v ∧ read f e = true then 1 else 0) -
+    ∑ e, if G.head e = v ∧ read f e = true then 1 else 0
+
+theorem conservation (G : Digraph n m) (f : Flow m) {s t : Fin n} {z : ℕ}
+    (valid : Valid G f s t z) (v : Fin n) : balance G f v =
+      (if s=v then (z : ℤ) else 0) - (if t=v then (z : ℤ) else 0) := by
+  let q : Side n := fun i => decide (i=v)
+  have singleton : balance G f v = net G f q := by
+    unfold balance net
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro e _
+    cases h : read f e <;> by_cases a : G.tail e = v <;> by_cases b : G.head e = v <;>
+      simp [q, transfer, jump, bit, a, b, h]
+  rw [singleton, valid q]
+  by_cases a : s=v <;> by_cases b : t=v <;> simp [q, jump, bit, a, b]
+
 def empty (m : ℕ) : Flow m := Vector.replicate m false
 
 theorem valid_empty (G : Digraph n m) (s t : Fin n) : Valid G (empty m) s t 0 := by
