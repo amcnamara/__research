@@ -1,4 +1,5 @@
 import PhysicalPnp.AreaSimulation
+import PhysicalPnp.BinaryField
 import PhysicalPnp.Cooling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
@@ -16,7 +17,6 @@ import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
-import PhysicalPnp.SpectralIsolation
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalNormalization
 import PhysicalPnp.ThermalObservations
