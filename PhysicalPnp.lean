@@ -7,12 +7,14 @@ import PhysicalPnp.Cooling
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
+import PhysicalPnp.FiniteFilterCNF
 import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FixedBathTickets
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.IsingArticulation
+import PhysicalPnp.IsingCertificatePins
 import PhysicalPnp.IsingDirectionalSupport
 import PhysicalPnp.IsingFanoEnergy
 import PhysicalPnp.IsingFanoFour
@@ -23,8 +25,10 @@ import PhysicalPnp.IsingGenus
 import PhysicalPnp.IsingJointReadout
 import PhysicalPnp.IsingLocalHierarchy
 import PhysicalPnp.IsingPackedCharge
+import PhysicalPnp.IsingPinnedClamps
 import PhysicalPnp.IsingTwoTrackMeasurement
 import PhysicalPnp.IsingVerifierConvex
+import PhysicalPnp.IsingWitnessSearch
 import PhysicalPnp.Latency
 import PhysicalPnp.LocalHotTrial
 import PhysicalPnp.MatchingReadout
@@ -33,8 +37,10 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.Padding
+import PhysicalPnp.ParallelWitnessReadout
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
+import PhysicalPnp.PinRadixSearch
 import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
