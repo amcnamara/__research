@@ -8,6 +8,7 @@ import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FirstSymbolControl
+import PhysicalPnp.FixedBathTickets
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
