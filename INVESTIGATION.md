@@ -345,3 +345,27 @@ The proof includes the error window, operand sizes and the Euclidean steps. It d
 The wires for a verifier formula can now be laid on a square grid. Horizontal tracks carry variable values. Vertical tracks carry the three inputs to each small check. Where two tracks cross they occupy different bits of the same cell. This gives an explicit binary description and a polynomial bound on the number of cells. The spin read by the detector sits at the end of a single bond. Even after counting every excited configuration on the added wires, its exact thermal odds still recover the accepting-witness count.
 
 This brought the original area and precision questions into the same experiment. For each occupied column of a surrounding three-dimensional region there is a top and a bottom boundary face. Four Boolean tracks per planar cell therefore fit a fixed area budget at every input length. For that same grid the full sampler accepts at least half its proposals, and a finite binary record of its boundary-spin probability gives the witness count by an executable calculation. What we still lack is a way to produce the needed reading, or its yes/no consequence, from the input in deterministic polynomial time. [Geometry, decoder and remaining cost](research/planar-verifier-readout.md)
+
+## 2026-11-23 · Can one temperature work for every input?
+
+The first grid needed a different temperature as the computation grew. I tried keeping the penalty for a failed check fixed and lengthening a wire instead. There is a small example you can count by hand. Put one spin between two endpoints and give each disagreement weight one half. Equal endpoints then have total weight one plus one quarter. Opposite endpoints have total weight one. A longer wire brings those two weights closer together by an exactly known amount.
+
+That difference is enough to carry the witness count. All the wires fit on a plane, the detector still touches one ordinary bond, and the enlarged grid still meets a fixed area budget. Each wire can also be sampled by walking along it, keeping the current bit on two of three tickets and flipping it on the third. Even with both endpoints prescribed, at least a third of these walks succeed. The counting signal survives in the equilibrium probability of a spin that can be sampled cheaply. [Fixed-temperature experiment](research/fixed-bath.md)
+
+## 2026-11-23 · A one-transition answer that takes billions of spin readings
+
+I wanted to know whether the measurement cost really applied to the verifier apparatus. We gave it the simplest possible decision. Read the first bit and return it. Two ten-bit words differ at that first bit and agree everywhere else. The machine finishes on its first transition. The two compiled grids have the same dimensions, and their boundary probabilities are provably different.
+
+Someone handed only independent readings of that spin needs at least 31,381,059,609 observations to tell the two cases apart with error at most one third on each. A single wire near the edge attenuates everything the rest of the grid can say. This puts a numerical limit on the inference we can draw from physics. The observation can be extraordinarily costly even when the computation it represents is easy. [Checked example](PhysicalPnp/FirstSymbolControl.lean) · [How the boundary wire attenuates the signal](research/fixed-bath.md#what-independent-observations-can-tell-us)
+
+## 2026-11-23 · Allowing each physical check to drift
+
+The fixed-temperature arithmetic uses an ideal value of one half. A physical instrument also has calibration error. If one check drifts while everything else stays fixed, we can group the configurations into just four piles according to the observed bit and whether that check failed. This gives a bound on how far its reading can move. Adding these bounds over all the checks gives an error budget for the whole apparatus.
+
+The count is still correct if the sum of the calibration errors and the detector error fits within one last-place unit of the specified reading. A polynomial number of binary places suffices, so one last-place unit can be exceedingly small. Keeping the temperature setting fixed removed one engineering demand and let us quantify another. [Calibration proof and tolerance](research/fixed-bath.md#how-accurately-the-checks-must-be-set)
+
+## 2026-11-23 · Giving a quantum instrument access to the spin
+
+Independent observations discard the state after each reading. I tried giving the observer a stronger instrument. It can use a reversible rotation encoding the spin’s probability, undo it, and combine successive calls coherently in a quantum workspace before taking a measurement.
+
+Even this instrument needs at least 88,574 calls for the same ten-bit example. The two probabilities are so close that one rotation can move the candidate states apart by only a small amount. The proof tracks that distance through every operation the instrument may perform. The ordinary first-bit calculation still takes one transition. Here the physical limit depends on which operation delivers information about the input. [Coherent access model and bounds](research/fixed-bath.md#coherent-access-to-the-same-probability)
