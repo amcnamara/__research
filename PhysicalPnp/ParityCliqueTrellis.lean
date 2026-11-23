@@ -139,4 +139,36 @@ theorem all_orders (es : List (Edge (n+1))) (hn : 1≤n) (all : ∀e,e∈es) :
   rw [ParityTrellisSearch.layer_card _ _ _ _ (by simp [supports])]
   simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_coe,ParityCliqueCut.free_card,size] using low
 
+private theorem next_attempts (C : Fin t→Word k) (w : Fin t→ℕ) (y : Word k) (d : ℕ) (small : d<t) :
+    (report C w y (d+1)).attempts=(report C w y d).attempts+2*(report C w y d).rows.length := by
+  simp [ParityTrellisSearch.report_eq,ParityTrellisSearch.layers,small]
+
+private theorem attempts_mono (C : Fin t→Word k) (w : Fin t→ℕ) (y : Word k) :
+    Monotone (fun d=>(report C w y d).attempts) := by
+  apply monotone_nat_of_le_succ
+  intro d
+  by_cases h : d<t
+  · simpa only [next_attempts C w y d h] using Nat.le_add_right (report C w y d).attempts (2*(report C w y d).rows.length)
+  · simp [ParityTrellisSearch.report_eq,ParityTrellisSearch.layers,h]
+
+/-- The next layer tries both bit values from every one of the certified
+rows. The full execution records all of those attempts. -/
+theorem full_attempts (es : List (Edge (n+1))) (hn : 1≤n) (all : ∀e,e∈es)
+    (want : Word (supports es).length) (weight : Fin (supports es).length→ℕ) :
+    2^n≤(report (plan es).columns weight ((plan es).syndrome want) es.length).attempts := by
+  obtain ⟨d,hd,width⟩ := all_orders es hn all
+  let C := (plan es).columns
+  let y := (plan es).syndrome want
+  have double := Nat.mul_le_mul_left 2 (width want weight)
+  have next := next_attempts C weight y d (by simpa [supports] using hd)
+  have grow := attempts_mono C weight y (show d+1≤es.length from hd)
+  have exp : 2^n=2*(2^(n-1)) := by
+    calc
+      _ = 2^((n-1)+1) := congrArg (2^·) (by omega)
+      _ = _ := by rw [pow_succ,Nat.mul_comm]
+  rw [exp]
+  have localBound : 2*(report C weight y d).rows.length ≤ (report C weight y (d+1)).attempts := by
+    rw [next]; exact Nat.le_add_left ..
+  exact double.trans (localBound.trans grow)
+
 end PhysicalPnp.ParityCliqueTrellis
