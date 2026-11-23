@@ -139,3 +139,9 @@ This tests an observer that knows the setup and receives the scalar measurement 
 We closed the gap in the clause generator. New constraints fix every unused data bit and every extra label. Now each accepting certificate produces exactly one satisfying assignment, and reading the assignment gives back that certificate. The 14-variable example that had 64 solutions now has one.
 
 Then we changed only the observation deadline. A machine that always says yes in one step has one permitted certificate in this test. At deadline one its formula is satisfied by a fraction 2⁻⁸⁹⁶ of all assignments. Giving the halted machine one extra tape step drops the fraction to 2⁻²¹¹². Both encodings preserve the exact witness count. The extra cells change how often an observer guessing every bit will find it. [Count-preserving generator and deadline experiment](research/parsimonious-cnf.md)
+
+## 2026-11-22 · Counting many histories with one table entry
+
+The slow single-spin example has a fast symbolic solution. Replace all pairs of implications by equalities between neighbors on a path and keep the pin. The satisfying assignments are exactly the same. As the counter advances along the path, it retains at most two live bits. When a bit has appeared in its last clause, the counter adds the counts for its two settings and discards the bit. On 16 variables the implementation returns the exact count of one in 947 logical operations.
+
+The general counter works for any supplied ordering that fits its instructions. If at most logarithmically many variables must be held live, the table and the measured work are polynomial in the input schedule. The research question is now whether useful representations can be found uniformly from arbitrary verifier inputs. A bound on the width of one encoding cannot exclude an algorithm that finds a different encoding. [Counter, cost model and example](research/frontier.md)

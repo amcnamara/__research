@@ -1,4 +1,5 @@
 import PhysicalPnp.Cooling
+import PhysicalPnp.Frontier
 import PhysicalPnp.Latency
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
