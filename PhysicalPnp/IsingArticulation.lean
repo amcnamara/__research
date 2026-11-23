@@ -73,6 +73,28 @@ theorem raw_convolution [Fintype A] (base : A → ℕ) (shared : A → Bool)
       ∑ q ∈ Finset.antidiagonal j, multiplicity base q.1 * multiplicity (blockCost es false) q.2 :=
   join_spectrum base shared (blockCost es) flipBits (block_reversal es) j
 
+
+/-- The unpinned block contributes twice the single pinned sector. The factor of two is
+written multiplicatively so the identity also holds for energy-enumerator polynomials. -/
+theorem free_block {R : Type*} [CommSemiring R] [Fintype B]
+    (block : Bool → B → ℕ) (reverse : Bool → B ≃ B)
+    (invariant : ∀ b x, block b (reverse b x) = block false x) (z : R) :
+    weight (fun q : Bool × B => block q.1 q.2) z = 2*weight (block false) z := by
+  have h : weight (block true) z = weight (block false) z := by
+    unfold weight
+    rw [← (reverse true).sum_comp (fun x => z^(block true x))]
+    simp only [invariant]
+  unfold weight at h ⊢
+  rw [Fintype.sum_prod_type,Fintype.sum_bool,h,two_mul]
+
+theorem free_raw_join [Fintype A] (base : A → ℕ) (shared : A → Bool)
+    (es : List (IsingSyndrome.Edge (n+1))) (z : ℚ) :
+    2*Gibbs.partition (joined base shared (blockCost es)) z =
+      Gibbs.partition base z * Gibbs.partition (fun q : Bool × Bits n => blockCost es q.1 q.2) z := by
+  rw [raw_join]
+  change 2*(weight base z*weight (blockCost es false) z) = weight base z*weight _ z
+  rw [free_block (blockCost es) flipBits (block_reversal es)]; ring
+
 abbrev Signs := Bool × Bool × Bool
 abbrev Pair := Bool × Bool
 abbrev Sites (n : ℕ) := Option (Fin n × Bool)
@@ -200,6 +222,72 @@ theorem cactus_weight {R : Type*} [CommSemiring R] (C : Cactus n) (b : Bool) (z 
 theorem cycle_excess (C : Cactus n) :
     (records C).length + 1 - Fintype.card (Sites n) = n := by
   rw [record_count, vertex_count]; omega
+
+
+/-- Actual violated-bond bits in the cyclic order used in the three bond records. -/
+def defects (s : Signs) (a : Bool) (v : Pair) : Signs :=
+  (defect s.1 a v.1,defect s.2.1 v.1 v.2,defect s.2.2 v.2 a)
+
+private def invertRow (s : Signs) (a : Bool) (w : Signs) : Pair :=
+  let u := a ^^ s.1 ^^ w.1
+  (u,u ^^ s.2.1 ^^ w.2.1)
+
+private theorem row_parity : ∀ s : Signs, ∀ a : Bool, ∀ v : Pair,
+    oddSign (defects s a v) = oddSign s := by decide
+
+private theorem row_left : ∀ s : Signs, ∀ a : Bool, ∀ v : Pair, invertRow s a (defects s a v)=v := by decide
+
+private theorem row_right : ∀ s : Signs, ∀ a : Bool, ∀ w : Signs,
+    oddSign w=oddSign s → defects s a (invertRow s a w)=w := by decide
+
+def signRows : {n : ℕ} → Cactus n → Fin n → Signs
+  | _, .root => Fin.elim0
+  | _, .attach C _ s => Fin.cons s (signRows C)
+
+def defectRows : {n : ℕ} → Cactus n → Bool → Pinned n → Fin n → Signs
+  | _, .root, _, _ => Fin.elim0
+  | _, .attach C site s, b, x =>
+    Fin.cons (defects s (spin b (Fin.tail x) site) (x 0)) (defectRows C b (Fin.tail x))
+
+def reassemble : {n : ℕ} → Cactus n → Bool → (Fin n → Signs) → Pinned n
+  | _, .root, _, _ => Fin.elim0
+  | _, .attach C site s, b, w =>
+    let tail := reassemble C b (Fin.tail w)
+    Fin.cons (invertRow s (spin b tail site) (w 0)) tail
+
+theorem actual_parities (C : Cactus n) (b : Bool) (x : Pinned n) (i : Fin n) :
+    oddSign (defectRows C b x i) = oddSign (signRows C i) := by
+  induction C with
+  | root => exact i.elim0
+  | attach C site s ih => exact Fin.cases (row_parity s _ _) (fun j => ih _ j) i
+
+theorem reassemble_actual (C : Cactus n) (b : Bool) (x : Pinned n) :
+    reassemble C b (defectRows C b x)=x := by
+  induction C with
+  | root => exact Subsingleton.elim _ _
+  | attach C site s ih => simp only [reassemble,defectRows,Fin.tail_cons,Fin.cons_zero,ih,row_left,Fin.cons_self_tail]
+
+theorem actual_reassembled (C : Cactus n) (b : Bool) (w : Fin n → Signs)
+    (h : ∀ i, oddSign (w i)=oddSign (signRows C i)) : defectRows C b (reassemble C b w)=w := by
+  induction C with
+  | root => exact Subsingleton.elim _ _
+  | attach C site s ih =>
+    have tail := ih (Fin.tail w) (fun i => h i.succ)
+    have head : oddSign (w 0)=oddSign s := h 0
+    simp only [reassemble,defectRows,Fin.tail_cons,Fin.cons_zero,tail]
+    rw [row_right s _ (w 0) head,Fin.cons_self_tail]
+
+/-- The n cycle-parity equations have disjoint rows. Every error table obeying them is realized
+by exactly one spin configuration at a fixed root, including for an arbitrary attachment tree. -/
+theorem realizable_iff (C : Cactus n) (b : Bool) (w : Fin n → Signs) :
+    (∃! x, defectRows C b x = w) ↔ ∀ i, oddSign (w i)=oddSign (signRows C i) := by
+  constructor
+  · rintro ⟨x,h,_⟩ i
+    rw [← h]; exact actual_parities C b x i
+  · intro h
+    refine ⟨reassemble C b w,actual_reassembled C b w h,?_⟩
+    intro x hx
+    rw [← hx,reassemble_actual]
 
 /-- The two local fields per block, plus the free root, name every physical spin once. -/
 def siteEquiv (n : ℕ) : (Bool × Pinned n) ≃ (Sites n → Bool) where
@@ -427,6 +515,10 @@ theorem raw_work (n : ℕ) (raw : List (Link (Sites n))) :
   unfold rawSolve
   rw [rows_work _ (1+8*raw.length) (fun i => scan_work i.val raw)]
   ring
+
+theorem raw_energy (C : Cactus n) (raw : List (Link (Sites n))) (h : raw.Perm (records C))
+    (b : Bool) (x : Pinned n) : (raw.map (fun e => (asBond e).cost (spin b x))).sum=energy C b x :=
+  (h.map _).sum_eq.trans (record_energy C b x)
 
 /-- A supplied block decomposition can be checked against the input's multiplicities and endpoints. -/
 def accepts (C : Cactus n) (raw : List (Link (Sites n))) := decide (raw.Perm (records C))
