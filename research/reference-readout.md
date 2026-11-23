@@ -10,6 +10,12 @@ An observer is handed the odds in lowest terms, $a/b$. Common-factor cancellatio
 
 For a direct implementation on a verifier CNF, the switch guards each clause. In the inactive state a lock forces every declared variable to zero. In the active state the locks release and the original clauses determine the models. The exact population stays between one third and two thirds at the calibrated high temperature because the two sectors contain equally many assignments. A uniform deterministic polynomial-time algorithm for deciding positivity of the decoded count on every original verifier word would prove P = NP. The Lean theorem also proves the converse. The new target is the low modular information in an exact occupation probability. [Uniform construction and decision equivalence](../PhysicalPnp/ReferenceReadout.lean) · [Exact high-temperature sampling](hot-sampling.md)
 
+## One equality bond and a finite number of binary places
+
+The same decoder works on a linear-size network where each constraint touches at most three spins, each spin participates in at most three constraints, and the observed spin touches **exactly one equality bond**. The off sector still has one ground configuration and the on sector has the verifier’s accepting count. Excitations of the added wires are incorporated in both sectors. Only the ground-sector counts and the common bound on energy enter the modular argument. [Bounded-degree compiler](reference-spin-geometry.md) · [One-bond decision equivalence](../PhysicalPnp/SparseReferenceReadout.lean)
+
+Let N be the number of spins, C the number of unit checks and q = 2ᵇ. Before reducing the population fraction, its denominator is at most $K=2^{N+bC}$. Distinct fractions whose reduced denominators are at most K differ by at least $1/K^2$. A scalar measurement with absolute error **strictly below** $1/(2K^2)$ therefore identifies the true fraction uniquely among those candidates. This accuracy takes a polynomial number of binary places as a function of the original word for any fixed bounded verifier. The measurement may need exponentially many trials to resolve them. [Rational-spacing proof](../PhysicalPnp/ReferencePrecision.lean) · [Polynomial on the original input](../PhysicalPnp/SparseReferenceReadout.lean)
+
 ## How a threshold can give the wrong answer
 
 Three one-variable examples have three two-literal clauses apiece. Write a doubled positive unit clause as P, a doubled negative unit clause as N, and a tautology as T. At q = 16 the kernel checks the following readings.

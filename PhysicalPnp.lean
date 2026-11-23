@@ -10,7 +10,6 @@ import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
 import PhysicalPnp.LocalHotTrial
-import PhysicalPnp.LocalReferenceSpin
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
@@ -23,6 +22,7 @@ import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.ReferenceChain
+import PhysicalPnp.SparseReferenceReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning

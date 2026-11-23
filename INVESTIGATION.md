@@ -327,3 +327,9 @@ Three formulas show why a threshold would miss this. Each has one variable and t
 In an open spin chain a free endpoint is on exactly half the time. Change the far boundary and that population shifts. At defect weight 1−1/q, with n internal spins, the shift is exactly one part in 2(2q−1)ⁿ⁺¹. Both readings remain near one half. Yet their exact odds distinguish whether the active sector has a ground state, just as the verifier construction requires.
 
 Resolving these two populations from independent samples costs a number of trials proportional to the inverse *square* of their difference. Moving the probe toward the changed boundary increases the signal by an exactly calculable factor for each bond crossed. The chain supplies both an example of a hard remote measurement and a direct algebraic solution from the input. [Spatial dependence and shot counts](research/reference-chain.md)
+
+## 2026-11-23 · How little of the apparatus does the detector have to touch?
+
+The detector can touch exactly one equality bond. We distribute the logical switch through copies and evaluate each clause through checks on at most three spins. When the switch is off there is one zero-energy configuration. When it is on there is one per accepting witness. Breaks in the copy wires contribute at positive temperature, but the arithmetic of the measured odds already accounts for all those excited configurations. The same decoder works.
+
+How long a digital reading suffices? With N spins, C checks and b bits setting the temperature, the reduced denominator of the switch population is at most 2 raised to N+bC. Two fractions with that bound cannot be arbitrarily close. A number of binary places polynomial in the original word length determines the fraction uniquely. Producing those places is the open operation. [Network and calculation](research/reference-readout.md#one-equality-bond-and-a-finite-number-of-binary-places)
