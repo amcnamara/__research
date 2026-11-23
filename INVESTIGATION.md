@@ -171,3 +171,9 @@ Four measurements suffice to test the proposed replacement. Switch the two reque
 We already knew how to evaluate the cells that can influence one observation. Now a single conventional tape head performs the computation. It scans the row, remembers two old symbols, and writes the next row as it goes. At the delimiter it reverses direction and runs the local rule with left and right exchanged. That reversal matters for rules such as “copy your left neighbor.”
 
 From a supplied row of 2t+1 cells the head first halts with the observation after exactly (t+1)(t+2) transitions. This charges for moving the head and finding the row ends as well as applying the local rule. For the general reverse simulation we still need to compute the deadline and prepare the centered row from the original binary input. Those setup costs are explicit outstanding work in the technical index. [Tape implementation and executable trace](research/tape-sweep.md)
+
+## 2026-11-22 · What would change the answer to P versus NP?
+
+We now have two physical quantities with an exact connection to the original decision. One has a large enough gap to measure at low temperature, provided the ensemble can be prepared. The other keeps the temperature in a fixed warm band and puts the answer in the low bits of a partition sum. The examples identify where a physical experiment can expend exponential effort even though an algorithm reading its description solves it quickly. A general result must account for that algorithm's freedom to rewrite the problem.
+
+A fresh build of the committed sources checked all 32 research modules. The audit traversed 1,273 compiled theorem declarations and found only Lean's standard foundational axioms. P versus NP remains unresolved. A deterministic polynomial-time predictor on arbitrary raw inputs, or a proof excluding *every* such predictor for one NP language, would move the conclusion beyond these equivalences. [Research index](research/INDEX.md)
