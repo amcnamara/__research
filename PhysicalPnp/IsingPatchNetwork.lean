@@ -87,7 +87,7 @@ private theorem point_inj : Function.Injective (@point N) := by
   have fg : f=g := congrArg Prod.snd op
   cases uv; cases ab; cases fg; rfl
 
-private theorem summed_errors (x : Patches N) (b : Fin N → Bool) :
+theorem summed_errors (x : Patches N) (b : Fin N → Bool) :
     (∑ e : Cable N, (HotChain.mismatch (terminal x e false) (b e.1.val.1) +
       HotChain.mismatch (terminal x e true) (b e.1.val.2))) ≤ ∑ i,IsingConsensus.error (x i) (b i) := by
   let g := fun p : Fin N × Fin (width N+1) => HotChain.mismatch (x p.1 p.2 0) (b p.1)
