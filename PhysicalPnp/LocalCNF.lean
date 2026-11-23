@@ -45,7 +45,7 @@ theorem records_each {n : ℕ} (f : Fin n → CNF α) (b : ℕ)
 
 abbrev Grid (k d : ℕ) := Fin (d+1) × Fin (2*d+1) × Fin k
 
-private def col {d : ℕ} (j : Fin (2*d-1)) (shift : ℕ) (hs : shift ≤ 2) :
+def col {d : ℕ} (j : Fin (2*d-1)) (shift : ℕ) (hs : shift ≤ 2) :
     Fin (2*d+1) := ⟨j.val + shift, by have := j.isLt; omega⟩
 
 /-- Columns in each row are indexed from its own left edge. Three successive
@@ -68,7 +68,7 @@ private theorem gate (a b c out : Bool) :
       (a = true → b = true → c = true → out = true) := by
   cases a <;> cases b <;> cases c <;> cases out <;> decide
 
-private theorem eval_transitions {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule : Rule S)
+theorem eval_transitions {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule : Rule S)
     (a : Grid k d → Bool) : (transitions e rule d).eval a = true ↔
     ∀ (r : Fin d) (j : Fin (2*d-1)) (l m h : Fin k),
       a (r.castSucc, col j 0 (by decide), l) = true →
@@ -77,7 +77,7 @@ private theorem eval_transitions {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule 
       a (r.succ, col j 0 (by decide), e (rule (e.symm l) (e.symm m) (e.symm h))) = true := by
   simp [transitions, or_assoc, gate]
 
-private theorem eval_outputPins {S : Type} {k d : ℕ} (e : S ≃ Fin k) (read : S → Bool)
+theorem eval_outputPins {S : Type} {k d : ℕ} (e : S ≃ Fin k) (read : S → Bool)
     (a : Grid k d → Bool) : (outputPins e read d).eval a = true ↔
       ∀ z : S, a (Fin.last d, 0, e z) = true → read z = true := by
   simp only [outputPins, eval_each]
@@ -118,6 +118,27 @@ theorem actual_output {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule : Rule S) (
   rw [eval_outputPins]
   simp [actual]
 
+/-- Every satisfying history marks the genuine label at each cell of the backward cone. -/
+theorem forces_cell {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule : Rule S) (start : ℤ → S)
+    (a : Grid k d → Bool)
+    (initial : ∀ j : Fin (2*d+1), a (0,j,e (start ((j.val : ℤ)-d))) = true)
+    (steps : (transitions e rule d).eval a = true)
+    (r : ℕ) (hr : r ≤ d) (j : ℕ) (hj : j + 2*r ≤ 2*d) :
+    a (⟨r, by omega⟩, ⟨j, by omega⟩, e (evolve rule start r ((j : ℤ)-d+r))) = true := by
+  induction r generalizing j with
+  | zero => simpa [evolve] using initial ⟨j, by omega⟩
+  | succ r ih =>
+    let left := evolve rule start r ((j : ℤ)-d+r)
+    let middle := evolve rule start r (((j : ℤ)+1)-d+r)
+    let right := evolve rule start r (((j : ℤ)+2)-d+r)
+    have takeStep := (eval_transitions e rule a).mp steps ⟨r, by omega⟩ ⟨j, by omega⟩
+      (e left) (e middle) (e right)
+    have h₀ := ih (by omega) j (by omega)
+    have h₁ := ih (by omega) (j+1) (by omega)
+    have h₂ := ih (by omega) (j+2) (by omega)
+    have out := takeStep h₀ (by simpa [middle, col] using h₁) (by simpa [right, col] using h₂)
+    simpa [col, left, middle, right, evolve_shift] using out
+
 /-- Every satisfying Boolean assignment marks each genuine state in the cone.
 Additional marked states cannot create acceptance, because every rejecting
 output state is forbidden by a negative unit clause. -/
@@ -126,23 +147,8 @@ theorem forces_output {S : Type} {k d : ℕ} (e : S ≃ Fin k) (rule : Rule S) (
     (initial : ∀ j : Fin (2*d+1), a (0,j,e (start ((j.val : ℤ)-d))) = true)
     (steps : (transitions e rule d).eval a = true) (output : (outputPins e read d).eval a = true) :
     read (evolve rule start d 0) = true := by
-  have forced (r : ℕ) (hr : r ≤ d) (j : ℕ) (hj : j + 2*r ≤ 2*d) :
-      a (⟨r, by omega⟩, ⟨j, by omega⟩, e (evolve rule start r ((j : ℤ)-d+r))) = true := by
-    induction r generalizing j with
-    | zero => simpa [evolve] using initial ⟨j, by omega⟩
-    | succ r ih =>
-      let left := evolve rule start r ((j : ℤ)-d+r)
-      let middle := evolve rule start r (((j : ℤ)+1)-d+r)
-      let right := evolve rule start r (((j : ℤ)+2)-d+r)
-      have takeStep := (eval_transitions e rule a).mp steps ⟨r, by omega⟩ ⟨j, by omega⟩
-        (e left) (e middle) (e right)
-      have h₀ := ih (by omega) j (by omega)
-      have h₁ := ih (by omega) (j+1) (by omega)
-      have h₂ := ih (by omega) (j+2) (by omega)
-      have out := takeStep h₀ (by simpa [middle, col] using h₁) (by simpa [right, col] using h₂)
-      simpa [col, left, middle, right, evolve_shift] using out
   apply (eval_outputPins e read a).mp output
-  simpa using forced d (by omega) 0 (by omega)
+  simpa using forces_cell e rule start a initial steps d (by omega) 0 (by omega)
 
 theorem transition_records {S : Type} {k : ℕ} (e : S ≃ Fin k) (rule : Rule S) (d : ℕ) :
     records (transitions e rule d) ≤ d * ((2*d+1) * (k * (k * (k*5)))) := by

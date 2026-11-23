@@ -133,3 +133,9 @@ Some of that cooling is genuinely needed for this sampling procedure. Every reje
 Could the fine resolution in the warm experiment be an artifact of a loose rounding estimate? If we know how many configurations there are and the maximum possible energy, arithmetic gives a minimum spacing between distinct partition sums. A simple parity wire attains exactly that spacing. Each site can pass a bit unchanged or flip it in two different ways. Requiring even parity admits a perfect configuration, while requiring odd parity forces at least one defect. Their warm readings can nevertheless be exponentially close, and a small change in the temperature setting makes them exactly equal.
 
 This tests an observer that knows the setup and receives the scalar measurement with the final pin hidden. A program reading the wire description can simply inspect the pin. A physical readout bound becomes relevant to P versus NP only when it survives that access to the input. [Wire, spacing and calibration](research/warm-readout.md#how-far-apart-can-two-such-readings-be)
+
+## 2026-11-22 · Preserving every witness still leaves the measured fraction adjustable
+
+We closed the gap in the clause generator. New constraints fix every unused data bit and every extra label. Now each accepting certificate produces exactly one satisfying assignment, and reading the assignment gives back that certificate. The 14-variable example that had 64 solutions now has one.
+
+Then we changed only the observation deadline. A machine that always says yes in one step has one permitted certificate in this test. At deadline one its formula is satisfied by a fraction 2⁻⁸⁹⁶ of all assignments. Giving the halted machine one extra tape step drops the fraction to 2⁻²¹¹². Both encodings preserve the exact witness count. The extra cells change how often an observer guessing every bit will find it. [Count-preserving generator and deadline experiment](research/parsimonious-cnf.md)

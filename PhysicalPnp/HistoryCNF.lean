@@ -15,14 +15,14 @@ abbrev Var (k w d : ℕ) := Fin w ⊕ Fin w ⊕ Grid k d
 
 def variableCount (k w d : ℕ) := w + (w + (d+1) * ((2*d+1)*k))
 
-private def numbering (k w d : ℕ) : Var k w d ≃ Fin (variableCount k w d) :=
+def numbering (k w d : ℕ) : Var k w d ≃ Fin (variableCount k w d) :=
   let row := ((Equiv.refl (Fin (d+1))).prodCongr finProdFinEquiv).trans finProdFinEquiv
   let tail := ((Equiv.refl (Fin w)).sumCongr row).trans finSumFinEquiv
   ((Equiv.refl (Fin w)).sumCongr tail).trans finSumFinEquiv
 
-private def present (i : Fin w) : Var k w d := .inl i
-private def dataBit (i : Fin w) : Var k w d := .inr (.inl i)
-private def cell (v : Grid k d) : Var k w d := .inr (.inr v)
+def present (i : Fin w) : Var k w d := .inl i
+def dataBit (i : Fin w) : Var k w d := .inr (.inl i)
+def cell (v : Grid k d) : Var k w d := .inr (.inr v)
 
 /-- An absent certificate entry forces the next one to be absent. -/
 def boundary (k w d : ℕ) : CNF (Var k w d) :=
@@ -40,7 +40,7 @@ private theorem eval_boundary (a : Var k w d → Bool) : (boundary k w d).eval a
     have r := h i.val (by have := i.isLt; omega)
     cases hn : a (present ⟨i.val+1, by have := i.isLt; omega⟩) <;> simp_all
 
-private def active {w : ℕ} (len : Fin (w+1)) (i : Fin w) : Bool := decide (i.val < len.val)
+def active {w : ℕ} (len : Fin (w+1)) (i : Fin w) : Bool := decide (i.val < len.val)
 
 private theorem boundary_has_length {w : ℕ} (flag : Fin w → Bool)
     (down : ∀ j (hj : j+1 < w), flag ⟨j+1,hj⟩ = true → flag ⟨j, by omega⟩ = true) :
@@ -65,7 +65,7 @@ private theorem boundary_has_length {w : ℕ} (flag : Fin w → Bool)
     simpa [f, i.isLt, active, h] using hf
   · simpa [active, h, f, i.isLt] using after i.val (by omega)
 
-private def witness {w : ℕ} (len : Fin (w+1)) (bits : Fin w → Bool) : Word :=
+def witness {w : ℕ} (len : Fin (w+1)) (bits : Fin w → Bool) : Word :=
   List.ofFn fun i : Fin len.val => bits (Fin.castLE (by have := len.isLt; omega) i)
 
 private theorem represent_word (z : Word) (hz : z.length ≤ w) :
@@ -181,6 +181,27 @@ private theorem named_spec (D : LocalDevice) (e : D.State ≃ Fin k) (x : Word)
       (transitions e D.tick d).eval (a ∘ cell) = true ∧ (outputPins e D.read d).eval (a ∘ cell) = true := by
   simp [named, and_assoc]
 
+/-- Assignment-level interface to the concrete history clauses and certificate boundary. -/
+theorem named_history_iff (D : LocalDevice) (e : D.State ≃ Fin k) (x : Word)
+    (a : Var k w d → Bool) : (named D e x w d).eval a = true ↔
+    ∃ len : Fin (w+1), a ∘ present = active len ∧
+      (∀ j : Fin (2*d+1), a (cell (0,j,e (Verification.loadPair D x
+        (witness len (a ∘ dataBit)) ((j.val : ℤ)-d)))) = true) ∧
+      (transitions e D.tick d).eval (a ∘ cell) = true ∧
+      (outputPins e D.read d).eval (a ∘ cell) = true := by
+  rw [named_spec]
+  constructor
+  · rintro ⟨edge, pins, steps, out⟩
+    obtain ⟨len, flags⟩ := boundary_has_length (a ∘ present) ((eval_boundary a).mp edge)
+    exact ⟨len, flags, (top_spec D e x len a flags).mp pins, steps, out⟩
+  · rintro ⟨len, flags, pins, steps, out⟩
+    refine ⟨(eval_boundary a).mpr ?_, (top_spec D e x len a flags).mpr pins, steps, out⟩
+    intro j hj
+    change (a ∘ present) _ = true → (a ∘ present) _ = true
+    rw [flags]
+    simp only [active, decide_eq_true_eq]
+    omega
+
 private theorem sat_relabel {α β : Type} (f : CNF α) (e : α ≃ β) :
     (∃ b, (f.relabel e).eval b = true) ↔ ∃ a, f.eval a = true := by
   constructor
@@ -195,26 +216,20 @@ theorem encode_sat_iff (D : LocalDevice) (e : D.State ≃ Fin k) (x : Word) (w d
   rw [encode, sat_relabel]
   constructor
   · rintro ⟨a, ha⟩
-    obtain ⟨edge, pins, steps, out⟩ := (named_spec D e x a).mp ha
-    obtain ⟨len, flags⟩ := boundary_has_length (a ∘ present) ((eval_boundary a).mp edge)
+    obtain ⟨len, _, pins, steps, out⟩ := (named_history_iff D e x a).mp ha
     let z := witness len (a ∘ dataBit)
     have len_ok : z.length ≤ w := by simp [z, witness]; have := len.isLt; omega
     exact ⟨z, len_ok, forces_output e D.tick (Verification.loadPair D x z) D.read (a ∘ cell)
-      ((top_spec D e x len a flags).mp pins) steps out⟩
+      pins steps out⟩
   · rintro ⟨z, hz, accepts⟩
     obtain ⟨len, bits, rfl⟩ := represent_word z hz
     let start := Verification.loadPair D x (witness len bits)
     let a : Var k w d → Bool := Sum.elim (active len) (Sum.elim bits (actual e D.tick start))
-    refine ⟨a, (named_spec D e x a).mpr ⟨(eval_boundary a).mpr ?_, ?_,
+    refine ⟨a, (named_history_iff D e x a).mpr ⟨len, rfl, ?_,
       actual_transitions e D.tick start, (actual_output e D.tick start D.read).mpr accepts⟩⟩
-    · intro j hj
-      change decide (j+1 < len.val) = true → decide (j < len.val) = true
-      simp only [decide_eq_true_eq]
-      omega
-    · rw [top_spec D e x len a rfl]
-      intro j
-      change actual e D.tick start (0,j,e (start ((j.val : ℤ)-d))) = true
-      simp [actual, evolve]
+    intro j
+    change actual e D.tick start (0,j,e (start ((j.val : ℤ)-d))) = true
+    simp [actual, evolve]
 
 theorem verifierCNF_sat_iff (V : Machine) (x : Word) (w runtime : ℕ)
     (total : ∀ z : Word, z.length ≤ w →
