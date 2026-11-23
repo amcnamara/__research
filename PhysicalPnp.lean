@@ -3,6 +3,11 @@ import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BackgroundNative
 import PhysicalPnp.BathCalibration
 import PhysicalPnp.BinaryField
+import PhysicalPnp.BinarySATLiteralWriter
+import PhysicalPnp.BinarySATPhysical
+import PhysicalPnp.BinarySATReduction
+import PhysicalPnp.BinarySATTape
+import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.FermionParity
@@ -31,6 +36,7 @@ import PhysicalPnp.IsingVerifierConvex
 import PhysicalPnp.IsingWitnessSearch
 import PhysicalPnp.Latency
 import PhysicalPnp.LocalHotTrial
+import PhysicalPnp.LogicalCliqueTemperature
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
@@ -40,6 +46,7 @@ import PhysicalPnp.Padding
 import PhysicalPnp.ParallelWitnessReadout
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
+import PhysicalPnp.PinLocalityClamps
 import PhysicalPnp.PinRadixSearch
 import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
@@ -47,6 +54,7 @@ import PhysicalPnp.PhaseResidue
 import PhysicalPnp.PlanarMeter
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.ReferenceChain
+import PhysicalPnp.SharedSparseWitness
 import PhysicalPnp.SignedCutConcaveResponse
 import PhysicalPnp.SignedCutFlowAuto
 import PhysicalPnp.SignedCutMatchingSpindle
@@ -63,6 +71,7 @@ import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
+import PhysicalPnp.WitnessDetectorNoise
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries
 
