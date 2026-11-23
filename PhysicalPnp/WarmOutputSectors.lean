@@ -52,27 +52,25 @@ theorem comparison (hN : 0<N) (s t : Cable N → Bool) (accept reject : Patches 
     (mul_le_mul_of_nonneg_left (against_reference v hN accept reject a b).2 (sq_nonneg (radius N)))
   exact ⟨(one s t).trans_eq (by ring),(one t s).trans_eq (by ring)⟩
 
-/-- The reciprocal multiplicative gap relative to either positive denominator. -/
-theorem relative_gap (hN : 0<N) (s t : Cable N → Bool) (accept reject : Patches N → ℚ)
-    (a : Supported accept) (b : Supported reject) :
-    |ratio s accept reject / ratio t accept reject - 1| ≤ (radius N)^4-1 := by
-  have ht := ratio_pos t accept reject a b
-  have hs := ratio_pos s accept reject a b
-  have band := comparison hN s t accept reject a b
-  have dim : 1 ≤ (radius N)^4 := one_le_pow₀ (by unfold radius; exact le_add_of_nonneg_right (by positivity))
-  set x := ratio s accept reject/ratio t accept reject
-  have x0 : 0<x := div_pos hs ht
-  have upper : x≤(radius N)^4 := (div_le_iff₀ ht).mpr band.1
-  have lower : 1≤(radius N)^4*x := by
-    change 1≤(radius N)^4*(ratio s accept reject/ratio t accept reject)
-    rw [← mul_div_assoc,le_div_iff₀ ht,one_mul]
-    exact band.2
+theorem relative_of_bounds {x y M : ℚ} (bounds : x≤M*y ∧ y≤M*x) (positive : 0<y) (scale : 1≤M) :
+    |x/y-1| ≤ M-1 := by
+  have upper : x/y ≤ M := (div_le_iff₀ positive).mpr bounds.1
+  have lower : 1 ≤ M*(x/y) := by
+    rw [← mul_div_assoc,le_div_iff₀ positive,one_mul]
+    exact bounds.2
   apply abs_sub_le_iff.mpr
   constructor
   · linarith
-  · by_cases side : 1≤x
+  · by_cases side : 1≤x/y
     · linarith
-    · nlinarith only [lower,mul_nonneg (sub_nonneg.mpr dim) (sub_nonneg.mpr (le_of_not_ge side))]
+    · nlinarith only [lower,mul_nonneg (sub_nonneg.mpr scale) (sub_nonneg.mpr (le_of_not_ge side))]
+
+/-- The reciprocal multiplicative gap relative to either positive denominator. -/
+theorem relative_gap (hN : 0<N) (s t : Cable N → Bool) (accept reject : Patches N → ℚ)
+    (a : Supported accept) (b : Supported reject) :
+    |ratio s accept reject / ratio t accept reject - 1| ≤ (radius N)^4-1 :=
+  relative_of_bounds (comparison hN s t accept reject a b) (ratio_pos t _ _ a b)
+    (one_le_pow₀ (le_add_of_nonneg_right (by positivity : (0:ℚ)≤(1/2)^N)))
 
 theorem radius_four (N : ℕ) : (radius N)^4 - 1 ≤ 15*(1/2:ℚ)^N := by
   let x := (1/2:ℚ)^N
