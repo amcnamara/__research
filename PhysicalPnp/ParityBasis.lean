@@ -179,4 +179,62 @@ theorem consistent_iff (rows : List (Row n)) (y : Word rows.length) :
   · intro ok; exact ⟨_,recover_correct rows y ok⟩
   · rintro ⟨x,rfl⟩; exact generated rows x
 
+/-- Materialized syndrome columns for a consumer making repeated lookups. -/
+def Plan.columnTable (P : Plan n t) : Vector (Vector Bool P.checks) t :=
+  Vector.ofFn (fun i=>let c := P.columns i; Vector.ofFn c)
+
+@[simp] theorem Plan.columnTable_apply (P : Plan n t) (i : Fin t) (j : Fin P.checks) :
+    P.columnTable[i.val][j.val]=P.columns i j := by simp [columnTable]
+
+def Plan.fiberEquiv (P : Plan n t) (s : Word P.checks) :
+    {y : Word t // P.syndrome y=s} ≃ Word P.rank where
+  toFun y := P.parameters y.val
+  invFun z := ⟨P.pack z s,P.syndrome_pack z s⟩
+  left_inv y := Subtype.ext (by simpa only [← y.property] using P.pack_parts y.val)
+  right_inv z := P.parameters_pack z s
+
+def imageEquiv (rows : List (Row n)) : {y : Word rows.length // ∃x,evalRows rows x=y} ≃ Word (compile rows).rank :=
+  (Equiv.subtypeEquivRight (fun y=>(consistent_iff rows y).symm)).trans ((compile rows).fiberEquiv (zero _))
+
+theorem image_card (rows : List (Row n)) :
+    Fintype.card {y : Word rows.length // ∃x, evalRows rows x=y} = 2^(compile rows).rank := by
+  simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] using Fintype.card_congr (imageEquiv rows)
+
+theorem checks_eq (rows : List (Row n)) : (compile rows).checks = rows.length-(compile rows).rank := by
+  have h := (compile rows).checks_add_rank
+  omega
+
+theorem rank_le (rows : List (Row n)) : (compile rows).rank ≤ n := by
+  let P := compile rows
+  have onto : Function.Surjective (fun x=>P.parameters (evalRows rows x)) := by
+    intro z
+    let y := P.pack z (zero _)
+    have valid : P.syndrome y=zero _ := P.syndrome_pack _ _
+    exact ⟨P.recover y,(congrArg P.parameters (recover_correct rows y valid)).trans (P.parameters_pack _ _)⟩
+  apply (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
+  simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] using Fintype.card_le_of_surjective _ onto
+
+theorem rank_eq_of_injective (rows : List (Row n)) (inj : Function.Injective (evalRows rows)) :
+    (compile rows).rank=n := by
+  let P := compile rows
+  have detects : Function.Injective (fun x=>P.parameters (evalRows rows x)) := by
+    intro x y h
+    change P.parameters (evalRows rows x)=P.parameters (evalRows rows y) at h
+    apply inj
+    calc
+      _ = P.pack (P.parameters (evalRows rows x)) (zero _) := by rw [← generated rows x]; exact (P.pack_parts _).symm
+      _ = P.pack (P.parameters (evalRows rows y)) (zero _) := by rw [h]
+      _ = _ := by rw [← generated rows y]; exact P.pack_parts _
+  apply le_antisymm (rank_le rows) ((Nat.pow_le_pow_iff_right (by decide : 1<2)).mp ?_)
+  simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] using Fintype.card_le_of_injective _ detects
+
+theorem rank_eq_of_singletons (rows : List (Row n)) (all : ∀ i : Fin n, {i}∈rows) :
+    (compile rows).rank=n := by
+  apply rank_eq_of_injective
+  intro x y h
+  funext i
+  obtain ⟨j,hit⟩ := List.get_of_mem (all i)
+  change rows[j]={i} at hit
+  simpa only [evalRows_apply,hit,ClauseWalsh.parity_singleton] using congrFun h j
+
 end PhysicalPnp.ParityBasis
