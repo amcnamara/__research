@@ -14,9 +14,14 @@ import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
+import PhysicalPnp.ClauseLinearTwoProbe
+import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseMomentSamples
 import PhysicalPnp.ClauseOccurrenceQuotientRaw
 import PhysicalPnp.ClauseOverlapWeights
+import PhysicalPnp.ClausePairBlindRestrictionRaw
+import PhysicalPnp.ClausePairFrequency
+import PhysicalPnp.ClausePairProbePin
 import PhysicalPnp.ClauseParityTrellis
 import PhysicalPnp.ClauseParityWork
 import PhysicalPnp.ClausePinMemoryArea
@@ -92,6 +97,8 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.Padding
+import PhysicalPnp.PairHiddenCapacity
+import PhysicalPnp.PairShareBoard
 import PhysicalPnp.ParallelWitnessReadout
 import PhysicalPnp.ParityBasisCutMessages
 import PhysicalPnp.ParityGuardDriftLimit
@@ -102,6 +109,8 @@ import PhysicalPnp.ParityGuardProgramDecode
 import PhysicalPnp.ParityGuardProgramMeaning
 import PhysicalPnp.ParityGuardVerifier
 import PhysicalPnp.ParityMinimumBudgetGeneration
+import PhysicalPnp.ParityShareRigidity
+import PhysicalPnp.ParityShareSAT
 import PhysicalPnp.ParityTrellisSearchWork
 import PhysicalPnp.ParityWitnessBudgetLimit
 import PhysicalPnp.ParityWitnessMultiplicityPairs
