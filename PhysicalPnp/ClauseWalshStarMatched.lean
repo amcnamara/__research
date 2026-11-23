@@ -73,4 +73,16 @@ theorem matched_minimum (b : ℕ) (flag : Bool) (x : Fin (b+2)→Bool) :
     exact Bool.noConfusion h.1
   · exact Nat.zero_le _
 
+theorem physical_cut (b : ℕ) :
+    IsingImprovement.weight (matched b true)
+      (EqualityChainCut.candidate (matched b true) (shortcut (b+1)))= -2 ∧
+      ∀ mask,0≤IsingImprovement.weight (matched b false) mask := by
+  constructor
+  · rw [EqualityChainCut.candidate_weight,proposal_energy]
+    decide
+  · intro mask
+    by_contra! neg
+    obtain ⟨x⟩ := (IsingImprovement.cuts_iff _).mp ⟨mask,neg⟩
+    exact Bool.noConfusion ((matched_model b false x.val).mp x.property).1
+
 end PhysicalPnp.ClauseWalshStar
