@@ -19,3 +19,5 @@ Flipping only the reference spin preserves the outcome of every factor except it
 The graph here is the bipartite incidence graph between spins and factors. Its degree bound gives locality on that graph. An embedding into a regular spatial lattice would require a routing construction and a bound on the added sites.
 
 Copying a variable with equality constraints is a standard operation in factor graphs for counting problems. Cai, Lu and Xia proved a complexity dichotomy for Boolean counting constraint systems even when every variable appears at most three times. Here the equality paths and deterministic gates additionally give a specified readout spin of degree one and fix both sector counts. [Cai, Lu and Xia, *The complexity of complex weighted Boolean #CSP*](https://doi.org/10.1016/j.jcss.2013.07.003)
+
+The numbered factor adapter now routes this particular compiler to a rectangular nearest-neighbor array. The finite-temperature end-spin readout recovers the same accepting count at the routed array’s own calibrated temperature. [Planar verifier construction](planar-verifier-readout.md)
