@@ -151,4 +151,84 @@ theorem colored_moment (C : Coloring I) (u v : I × Fin 4) :
   rw [h,gram]
   ring
 
+
+private theorem fair_bit : ∀ (p : Point) (b : Bool),
+    (∑ q : Fin 8,if pointBit p q=b then (1/24:ℚ) else 0)=1/6 := by decide +kernel
+
+private theorem signed_slot (C : Coloring I) (a : I) (z : Fin 3) (b : Bool) :
+    (∑ q : Seed,if slot C a q.1=z ∧ pointBit (chosen C a q.1) q.2=b then mass q else 0)=1/6 := by
+  have row (j : Color) :
+      (∑ q : Fin 8,if slot C a j=z ∧ pointBit (chosen C a j) q=b then (1/24:ℚ) else 0) =
+        if slot C a j=z then 1/6 else 0 := by
+    by_cases h : slot C a j=z
+    · simpa [h] using fair_bit (chosen C a j) b
+    · simp [h]
+  rw [Fintype.sum_prod_type]
+  simp only [mass,row,(slot C a).sum_comp (fun j => if j=z then (1/6:ℚ) else 0)]
+  simp
+
+theorem colored_four_spin (C : Coloring I) (a : I) (x : Fin 4 → Bool) :
+    (∑ q : Seed,if (fun k => draw C q (a,k))=x then mass q else 0)=
+      if ∃ u : Fin 3 × Bool,column u.1 u.2=x then 1/6 else 0 := by
+  by_cases has : ∃ u : Fin 3 × Bool,column u.1 u.2=x
+  · rw [if_pos has]
+    obtain ⟨⟨z,b⟩,rfl⟩ := has
+    have word (q : Seed) : (fun k => draw C q (a,k))=column z b ↔
+        slot C a q.1=z ∧ pointBit (chosen C a q.1) q.2=b := by
+      change column (slot C a q.1) (pointBit (chosen C a q.1) q.2)=column z b ↔ _
+      constructor
+      · intro h
+        exact Prod.mk.inj (IsingFanoContexts.distinct_columns
+          (a₁ := (slot C a q.1,pointBit (chosen C a q.1) q.2)) (a₂ := (z,b)) h)
+      · rintro ⟨h,g⟩; rw [h,g]
+    simp only [word,signed_slot]
+  · rw [if_neg has]
+    apply Finset.sum_eq_zero
+    intro q _
+    exact if_neg (fun h => has ⟨(slot C a q.1,pointBit (chosen C a q.1) q.2),h⟩)
+
+theorem repeat_draw (C : Coloring I) {i j : I} (h : C.line i=C.line j) (q : Seed) (k : Fin 4) :
+    draw C q (i,k)=draw C q (j,k) := by simp [draw,chosen,slot,h]
+
+abbrev Address := Fin 3 × Fin 4
+
+/-- Push forward the 24 equally probable seeds to the 4096 twelve-spin records. -/
+def joint (L : Fin 3 → Line) (x : Address → Bool) : ℚ :=
+  ∑ q : Seed,if draw (forThree L) q=x then mass q else 0
+
+theorem joint_nonnegative (L : Fin 3 → Line) (x : Address → Bool) : 0≤joint L x :=
+  Finset.sum_nonneg fun q _ => by split <;> first | exact nonnegative q | rfl
+
+theorem integral (L : Fin 3 → Line) (f : (Address → Bool) → ℚ) :
+    (∑ x,joint L x*f x)=∑ q : Seed,mass q*f (draw (forThree L) q) := by
+  simp only [joint,Finset.sum_mul,ite_mul,zero_mul]
+  rw [Finset.sum_comm]
+  simp
+
+theorem joint_normalized (L : Fin 3 → Line) : ∑ x,joint L x=1 := by
+  simpa using (integral L (fun _ => 1)).trans (by simpa using normalized)
+
+/-- Every one of the 144 ordered pair moments of the same twelve-spin law agrees
+with the prescribed entry for the two logical readings. -/
+theorem joint_moment (L : Fin 3 → Line) (u v : Address) :
+    moment (joint L) id u v=gram (L u.1,u.2) (L v.1,v.2) := by
+  have integ := integral L (fun x => (sign (x u):ℚ)*(sign (x v):ℚ))
+  unfold moment
+  simp only [id_eq,mul_assoc]
+  rw [integ]
+  simpa [moment,mul_assoc,reading,forThree] using colored_moment (forThree L) u v
+
+theorem joint_four_spin (L : Fin 3 → Line) (a : Fin 3) (x : Fin 4 → Bool) :
+    (∑ y : Address → Bool,if (fun k => y (a,k))=x then joint L y else 0)=
+      if ∃ u : Fin 3 × Bool,column u.1 u.2=x then 1/6 else 0 := by
+  have integ := integral L (fun y => if (fun k => y (a,k))=x then (1:ℚ) else 0)
+  simp only [mul_ite,mul_one,mul_zero] at integ
+  exact integ.trans (colored_four_spin (forThree L) a x)
+
+/-- The law is chosen separately for each triple. Line choices may repeat. -/
+theorem three_lines (L : Fin 3 → Line) :
+    ∃ p : (Address → Bool) → ℚ, (∀ x,0≤p x) ∧ ∑ x,p x=1 ∧
+      ∀ u v : Address,moment p id u v=gram (L u.1,u.2) (L v.1,v.2) :=
+  ⟨joint L,joint_nonnegative L,joint_normalized L,joint_moment L⟩
+
 end PhysicalPnp.IsingFanoThree
