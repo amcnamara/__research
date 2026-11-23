@@ -13,6 +13,7 @@ import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
+import PhysicalPnp.SpectralIsolation
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
