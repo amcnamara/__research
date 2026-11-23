@@ -112,4 +112,95 @@ theorem arity_le (F : CNF ℕ) : (pack F).names.length ≤ (F.map List.length).s
   have h := (List.dedup_sublist (occurrences F)).length_le
   simpa [occurrences,names,pack,List.length_flatMap,Function.comp_def] using h
 
+theorem parse_eq (x : Word) (p : Packed) :
+    parse x=some p ↔ ∃ F,HistoryCNF.parse x=some F ∧ pack F=p := by
+  simp [parse]
+
+def digitCount (F : BinarySATRaw.Formula) :=
+  (F.map (fun c => (c.map (fun l => l.1.length)).sum)).sum
+
+private theorem clause_bits (c : List BinarySATRaw.Literal) :
+    (BinarySATRaw.clauseCode c).length=1+3*c.length+2*(c.map (fun l => l.1.length)).sum := by
+  induction c with
+  | nil => rfl
+  | cons l c ih =>
+    change (true::(BinarySATRaw.literalCode l++BinarySATRaw.clauseCode c)).length=_
+    simp only [List.length_cons,List.length_append,List.map_cons,List.sum_cons,BinarySATRaw.literalCode,
+      BinarySATRaw.digitsCode,framed_bits_length,ih]
+    omega
+
+/-- Cost of the original spelling. Redundant high zero digits still count
+toward its bit length, although they do not create new variables. -/
+theorem code_length (F : BinarySATRaw.Formula) :
+    (BinarySATRaw.code F).length=1+2*F.length+3*(F.map List.length).sum+2*digitCount F := by
+  induction F with
+  | nil => rfl
+  | cons c F ih =>
+    change (true::(BinarySATRaw.clauseCode c++BinarySATRaw.code F)).length=_
+    simp only [List.length_cons,List.length_append,List.map_cons,List.sum_cons,clause_bits,ih,digitCount]
+    omega
+
+theorem parse_budget (x : Word) (p : Packed) (h : parse x=some p) :
+    p.names.length≤(p.formula.map List.length).sum ∧
+    1+2*p.formula.length+3*(p.formula.map List.length).sum ≤ x.length := by
+  obtain ⟨F,raw,rfl⟩ := (parse_eq ..).mp h
+  rw [clause_shape]
+  refine ⟨arity_le _,?_⟩
+  obtain ⟨spelling,rfl,rfl⟩ := (BinarySATRaw.parse_iff ..).mp raw
+  rw [code_length]
+  simp [pack,BinarySATRaw.meaning,List.map_map,Function.comp_def]
+
+theorem parameter_bounds (x : Word) (p : Packed) (h : parse x=some p) :
+    p.names.length≤x.length ∧ p.formula.length≤x.length ∧ LocalCNF.records p.formula≤x.length := by
+  have records (F : CNF (Fin p.names.length)) : LocalCNF.records F=F.length+(F.map List.length).sum := by
+    induction F with
+    | nil => rfl
+    | cons c F ih => simp [LocalCNF.records] at ih ⊢; omega
+  obtain ⟨names_bound,bits⟩ := parse_budget x p h
+  rw [records]
+  omega
+
+private theorem entry_length (emit : α→Word) (xs : List α) (a : α) (ha : a∈xs) :
+    (emit a).length ≤ (frame emit xs).length := by
+  induction xs with
+  | nil => simp at ha
+  | cons x xs ih =>
+    rcases List.mem_cons.mp ha with rfl|mem
+    · simp only [frame,List.length_cons,List.length_append]
+      omega
+    · have := ih mem
+      simp only [frame,List.length_cons,List.length_append]
+      omega
+
+private theorem numeral_bound (bits : Word) : bits.foldr Nat.bit 0<2^bits.length := by
+  induction bits with
+  | nil => decide
+  | cons bit bits ih => cases bit <;> simp [Nat.bit,pow_succ] <;> omega
+
+/-- Numeric names may be exponentially large. Their binary comparisons
+have at most the input length in bits, including for noncanonical words. -/
+theorem name_bound (x : Word) (p : Packed) (ok : parse x=some p) (v : ℕ) (hv : v∈p.names) :
+    v<2^x.length := by
+  obtain ⟨F,raw,rfl⟩ := (parse_eq ..).mp ok
+  obtain ⟨spelling,rfl,rfl⟩ := (BinarySATRaw.parse_iff ..).mp raw
+  change v∈(occurrences (BinarySATRaw.meaning spelling)).dedup at hv
+  obtain ⟨row,memberRow,hit⟩ := List.mem_flatMap.mp (List.mem_dedup.mp hv)
+  obtain ⟨c,hc,rfl⟩ := List.mem_map.mp memberRow
+  obtain ⟨li,memberLit,rfl⟩ := List.mem_map.mp hit
+  obtain ⟨l,hl,rfl⟩ := List.mem_map.mp memberLit
+  have digit := numeral_bound l.1
+  have literal := entry_length BinarySATRaw.literalCode c l hl
+  have clause := entry_length BinarySATRaw.clauseCode spelling c hc
+  change (BinarySATRaw.literalCode l).length ≤ (BinarySATRaw.clauseCode c).length at literal
+  change (BinarySATRaw.clauseCode c).length ≤ (BinarySATRaw.code spelling).length at clause
+  simp only [BinarySATRaw.literalCode,List.length_cons,BinarySATRaw.digitsCode,framed_bits_length] at literal
+  exact digit.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+
+/-- The same variable is spelled once with a redundant high zero. Both
+occurrences share one coordinate even when the decoded number is huge. -/
+theorem alias_example (digits : Word) : ∃ p,parse (BinarySATRaw.code
+    [[(digits,true),(digits++[false],false)]])=some p ∧ p.names=[digits.foldr Nat.bit 0] := by
+  refine ⟨_,by simp only [parse,BinarySATRaw.parse_code,Option.map_some]; rfl,?_⟩
+  simp [pack,names,occurrences,BinarySATRaw.meaning,BinarySATRaw.value,List.foldr_append,Nat.bit]
+
 end PhysicalPnp.SpectralRawFormula
