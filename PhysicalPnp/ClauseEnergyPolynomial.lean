@@ -170,4 +170,199 @@ theorem coefficients_unique (p q : Terms n) (equal : ∀ a,evaluate a p=evaluate
     rw [← Finset.sum_erase_add _ _ contains,← Finset.sum_erase_add s.powerset (coeff q) contains,rest] at sums
     exact add_left_cancel sums
 
+private def linearTerms (c : ℤ) (w : Fin n→ℤ) : Terms n :=
+  (∅,c)::(List.finRange n).map (fun i=>({i},w i))
+
+private theorem linear_eval (c : ℤ) (w : Fin n→ℤ) (a : Fin n→Bool) :
+    evaluate a (linearTerms c w)=c+∑ i,w i*bit (a i) := by
+  have el (xs : List (Fin n)) :
+      evaluate a (xs.map (fun i=>({i},w i)))=(xs.map (fun i=>w i*bit (a i))).sum := by
+    induction xs with
+    | nil => rfl
+    | cons i l ih => simp [evaluate,mono,bit,ih]
+  rw [linearTerms,evaluate,el,←List.ofFn_eq_map,List.sum_ofFn]
+  simp [mono]
+
+private theorem linear_coeff (c : ℤ) (w : Fin n→ℤ) (s : Finset (Fin n)) :
+    coeff (linearTerms c w) s = (if ∅=s then c else 0) + ∑ i,if {i}=s then w i else 0 := by
+  have el (xs : List (Fin n)) :
+      coeff (xs.map (fun i=>({i},w i))) s=(xs.map (fun i=>if {i}=s then w i else 0)).sum := by
+    induction xs with
+    | nil => rfl
+    | cons i l ih => simp [coeff,ih]
+  rw [linearTerms,coeff,el,←List.ofFn_eq_map,List.sum_ofFn]
+
+private theorem linear_empty (c : ℤ) (w : Fin n→ℤ) : coeff (linearTerms c w) ∅=c := by
+  simp [linear_coeff]
+
+private theorem linear_single (c : ℤ) (w : Fin n→ℤ) (i : Fin n) :
+    coeff (linearTerms c w) {i}=w i := by
+  have ne : (∅ : Finset (Fin n))≠{i} := by
+    intro eq
+    have hold : i∈(∅ : Finset (Fin n)) := eq ▸ Finset.mem_singleton_self i
+    simp at hold
+  simp [linear_coeff,ne]
+
+private theorem linear_large (c : ℤ) (w : Fin n→ℤ) (s : Finset (Fin n)) (large : 2≤s.card) :
+    coeff (linearTerms c w) s=0 := by
+  have nonempty : ∅ ≠ s := by rintro rfl; simp at large
+  have notOne (i : Fin n) : {i}≠s := by rintro rfl; simp at large
+  simp [linear_coeff,nonempty,notOne]
+
+def small (t : Terms n) : Bool := t.all (fun p=>decide (p.1.card≤1))
+def affine? (F : Formula n) := small (table F)
+
+def IsAffine (F : Formula n) : Prop :=
+  ∃ (c : ℤ) (w : Fin n→ℤ), ∀ a, (EqualityChainCut.violations F a:ℤ)=c+∑ i,w i*bit (a i)
+
+private theorem test_coeff (F : Formula n) :
+    affine? F=true ↔ ∀ s : Finset (Fin n), 2≤s.card → coeff (table F) s=0 := by
+  constructor
+  · intro yes s big
+    have allSmall := List.all_eq_true.mp yes
+    rw [table,collect_coeff]
+    by_contra nz
+    have mem := (nonzero_coeff F s _).mpr ⟨rfl,nz⟩
+    have little : s.card≤1 := of_decide_eq_true (allSmall _ mem)
+    omega
+  · intro high
+    apply List.all_eq_true.mpr
+    rintro ⟨s,z⟩ mem
+    apply decide_eq_true
+    by_contra! big
+    obtain ⟨val,nz⟩ := (nonzero_coeff F s z).mp mem
+    have off := high s big
+    rw [table,collect_coeff,val] at off
+    exact nz off
+
+def constant (F : Formula n) := coeff (table F) ∅
+def unary (F : Formula n) (i : Fin n) := coeff (table F) {i}
+
+/-- The canonical affine expression retains the empty support, even on
+an unsatisfiable constant penalty such as the empty clause. -/
+theorem affine_value (F : Formula n) (h : affine? F=true) (a : Fin n→Bool) :
+    (EqualityChainCut.violations F a:ℤ)=constant F+∑ i,unary F i*bit (a i) := by
+  have same (s : Finset (Fin n)) : coeff (table F) s=coeff (linearTerms (constant F) (unary F)) s := by
+    by_cases zero : s.card=0
+    · obtain rfl := Finset.card_eq_zero.mp zero; exact (linear_empty ..).symm
+    by_cases one : s.card=1
+    · obtain ⟨i,rfl⟩ := Finset.card_eq_one.mp one; exact (linear_single (constant F) (unary F) i).symm
+    have high : 2≤s.card := by omega
+    rw [(test_coeff F).mp h s high,linear_large _ _ _ high]
+  rw [←table_exact,←linear_eval]
+  exact from_coeff _ _ same a
+
+theorem affine_iff (F : Formula n) : affine? F=true ↔ IsAffine F := by
+  refine ⟨fun h=>⟨constant F,unary F,affine_value F h⟩,?_⟩
+  rintro ⟨c,w,h⟩
+  apply (test_coeff F).mpr
+  intro s high
+  have same (a : Fin n→Bool) : evaluate a (table F)=evaluate a (linearTerms c w) := by
+    rw [table_exact,h,linear_eval]
+  rw [coefficients_unique _ _ same s,linear_large _ _ _ high]
+
+def choose (t : Terms n) (i : Fin n) := decide (coeff t {i}<0)
+def choice (F : Formula n) := choose (table F)
+
+private theorem choose_term (z : ℤ) (v : Bool) : z*bit (decide (z<0)) ≤ z*bit v := by
+  by_cases negative : z<0 <;> cases v <;> simp [bit,negative] <;> omega
+
+theorem choice_min (F : Formula n) (aff : affine? F=true) (a : Fin n→Bool) :
+    EqualityChainCut.violations F (choice F) ≤ EqualityChainCut.violations F a := by
+  apply Int.ofNat_le.mp
+  rw [affine_value F aff,affine_value F aff]
+  exact add_le_add_left (Finset.sum_le_sum (fun i _=>choose_term (unary F i) (a i))) _
+
+inductive Answer (n : ℕ) where
+  | found (assignment : Fin n→Bool)
+  | unsat
+  | unknown
+  deriving DecidableEq
+
+/-- The original CNF always checks a proposed model. An unsatisfiability
+result also requires the collected polynomial to be affine. -/
+def solve (F : Formula n) : Answer n :=
+  let t := table F
+  let a := choose t
+  if F.eval a then .found a else if small t then .unsat else .unknown
+
+theorem solve_of_choice (F : Formula n) (good : F.eval (choice F)=true) :
+    solve F=.found (choice F) := by
+  change (if F.eval (choice F) then Answer.found (choice F)
+    else if affine? F then Answer.unsat else Answer.unknown) = _
+  rw [if_pos good]
+
+theorem found_sound (F : Formula n) (a : Fin n→Bool) (h : solve F=.found a) : F.eval a=true := by
+  change (if F.eval (choice F) then _ else if affine? F then _ else _) = _ at h
+  cases ok : F.eval (choice F) <;> cases af : affine? F <;> simp [ok,af] at h <;> exact h ▸ ok
+
+private theorem zero_iff (F : Formula n) (a : Fin n→Bool) : EqualityChainCut.violations F a=0 ↔ F.eval a=true := by
+  simp [EqualityChainCut.violations,Std.Sat.CNF.eval,List.filter_eq_nil_iff,List.all_eq_true]
+
+theorem unsat_sound (F : Formula n) (h : solve F=.unsat) : ¬∃ a,F.eval a=true := by
+  rintro ⟨a,ok⟩
+  have candidate : F.eval (choice F)=false ∧ affine? F=true := by
+    change (if F.eval (choice F) then _ else if affine? F then _ else _) = _ at h
+    cases test : F.eval (choice F) <;> cases af : affine? F <;> simp_all
+  have best := choice_min F candidate.2 a
+  rw [(zero_iff F a).mpr ok] at best
+  exact Bool.noConfusion (((zero_iff F _).mp (Nat.eq_zero_of_le_zero best)).symm.trans candidate.1)
+
+theorem complete_on_affine (F : Formula n) (aff : IsAffine F) :
+    ((∃ a,solve F=.found a) ↔ ∃ a,F.eval a=true) ∧ (solve F=.unsat ↔ ¬∃ a,F.eval a=true) := by
+  have test := (affine_iff F).mpr aff
+  by_cases good : F.eval (choice F)=true
+  · have yes := solve_of_choice F good
+    simp [yes,show ∃a,F.eval a=true from ⟨_,good⟩]
+  · have no : solve F=.unsat := by
+      change (if F.eval (choice F) then _ else if affine? F then _ else _)=_
+      simp [good,test]
+    simp [no,unsat_sound F no]
+
+theorem found_cut (F : Formula n) (a : Fin n→Bool) (h : solve F=.found a) :
+    IsingImprovement.weight F (EqualityChainCut.candidate F a) = -2 := by
+  rw [EqualityChainCut.candidate_weight,(zero_iff F a).mpr (found_sound F a h)]; decide
+
+/-- A sum of signed single-bit mismatch penalties is recognized even when
+its original clauses have higher arity or several penalties share a site. -/
+theorem signed_sites (F : Formula n) (base : ℤ) (site : Fin m→Fin n) (want : Fin m→Bool)
+    (h : ∀ a, (EqualityChainCut.violations F a:ℤ)=
+      base+∑ j, if a (site j)=want j then (0:ℤ) else 1) : affine? F=true := by
+  let slope (j : Fin m) : ℤ := if want j then -1 else 1
+  let w (i : Fin n) := ∑ j, if site j=i then slope j else 0
+  apply (affine_iff F).mpr
+  refine ⟨base+∑ j,bit (want j),w,?_⟩
+  intro a
+  have regroup : (∑ i, w i*bit (a i)) = ∑ j,slope j*bit (a (site j)) := by
+    change (∑ i, (∑ j,if site j=i then slope j else 0)*bit (a i))=_
+    simp_rw [Finset.sum_mul,ite_mul,zero_mul]
+    rw [Finset.sum_comm]
+    simp
+  have term (j : Fin m) : (if a (site j)=want j then (0:ℤ) else 1)=
+      bit (want j)+slope j*bit (a (site j)) := by
+    cases h₁ : want j <;> cases h₂ : a (site j) <;> simp [bit,slope,h₁,h₂]
+  rw [h,regroup]
+  simp_rw [term,Finset.sum_add_distrib,add_assoc]
+
+/-- Neither input clause is unary, but together they cost exactly one
+when the first bit is false. -/
+def cancelling : Formula 2 := [[(0,true),(1,true)],[(0,true),(1,false)]]
+
+theorem cancellation_control : affine? cancelling=true ∧
+    constant cancelling=1 ∧ unary cancelling 0 = -1 ∧ unary cancelling 1=0 ∧
+    solve cancelling=.found (fun i=>i==0) := by
+  refine ⟨by decide,by decide,by decide,by decide,?_⟩
+  have good : cancelling.eval (choice cancelling)=true := by decide
+  rw [solve_of_choice cancelling good]
+  apply congrArg Answer.found
+  funext i
+  fin_cases i <;> decide
+
+/-- Both a repeated literal and an opposite-sign tautology occur; the
+empty clause leaves an unavoidable constant penalty. -/
+def repeated : Formula 1 := [[],[(0,true),(0,true)],[(0,true),(0,false)]]
+
+theorem repeated_control : affine? repeated=true ∧ constant repeated=2 ∧
+    unary repeated 0 = -1 ∧ solve repeated=.unsat := by decide
+
 end PhysicalPnp.ClauseEnergyPolynomial
