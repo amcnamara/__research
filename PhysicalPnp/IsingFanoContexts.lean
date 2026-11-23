@@ -171,4 +171,35 @@ theorem four_spin_marginal (l t : Line) (s : Bool) (x : Fin 4 → Bool) :
 theorem coincident (l : Line) (q : Seed) (k : Fin 4) : draw l l q (false,k)=draw l l q (true,k) := by
   simp [draw,position,alignment,linked,chosen,side,coin]
 
+
+/-- The probability of each of the 256 possible eight-spin records. -/
+def joint (l t : Line) (x : Address → Bool) : ℚ := ∑ q : Seed,if draw l t q=x then mass q else 0
+
+theorem joint_nonnegative (l t : Line) (x : Address → Bool) : 0≤joint l t x :=
+  Finset.sum_nonneg fun q _ => by split <;> first | exact nonnegative q | rfl
+
+theorem integral (l t : Line) (f : (Address → Bool) → ℚ) :
+    (∑ x,joint l t x*f x)=∑ q : Seed,mass q*f (draw l t q) := by
+  simp only [joint,Finset.sum_mul,ite_mul,zero_mul]
+  rw [Finset.sum_comm]
+  simp
+
+theorem joint_normalized (l t : Line) : ∑ x,joint l t x=1 := by
+  simpa using (integral l t (fun _ => 1)).trans (by simpa using normalized)
+
+theorem joint_moment (l t : Line) (u v : Address) :
+    moment (joint l t) id u v=gram (reading l t u) (reading l t v) := by
+  have integ := integral l t (fun x => (sign (x u):ℚ)*(sign (x v):ℚ))
+  unfold moment
+  simp only [id_eq,mul_assoc]
+  rw [integ]
+  simpa [moment,mul_assoc] using two_line_moment l t u v
+
+theorem joint_four_spin (l t : Line) (s : Bool) (x : Fin 4 → Bool) :
+    (∑ y : Address → Bool,if (fun k => y (s,k))=x then joint l t y else 0)=
+      if ∃ u : Fin 3 × Bool,column u.1 u.2=x then 1/6 else 0 := by
+  have integ := integral l t (fun y => if (fun k => y (s,k))=x then (1:ℚ) else 0)
+  simp only [mul_ite,mul_one,mul_zero] at integ
+  exact integ.trans (four_spin_marginal l t s x)
+
 end PhysicalPnp.IsingFanoContexts
