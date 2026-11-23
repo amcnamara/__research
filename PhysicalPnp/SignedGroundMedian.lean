@@ -18,7 +18,7 @@ def combine (op : Bool → Bool → Bool → Bool) (x y z : V → Bool) (v : V) 
   op (x v) (y v) (z v)
 
 theorem middle_flip : ∀ (g a b c : Bool),
-    middle (g ^^ a) (g ^^ b) (g ^^ c) = g ^^ middle a b c := by decide
+    middle (g ^^ a) (g ^^ b) (g ^^ c) = (g ^^ middle a b c) := by decide
 
 private theorem bond_sort : ∀ (s a b c l m n : Bool),
     (s=true → (a=b ∧ b=c) ∨ (l=m ∧ m=n)) →
