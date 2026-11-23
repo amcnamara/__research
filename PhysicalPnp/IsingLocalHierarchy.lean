@@ -1,5 +1,6 @@
 import PhysicalPnp.IsingSpatialWitness
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-! An explicit hierarchy of local spin tables, with full second-moment
 positivity at every level. The entry bound applies when each assignment in
@@ -142,5 +143,172 @@ theorem exceeds_area_budget (C d : ℕ) : ∃ threshold : ℕ, ∀ m≥threshold
        _ = (C*45^d)*N^(4*d) := by rw [mul_pow,pow_mul,mul_assoc]
        _ < 2^N := large N (by dsimp [N]; omega)
        _ ≤ cells := required_entries (by omega) reject full
+
+section Full
+
+variable {X : Type*} [Fintype X] [DecidableEq X] {p : Table X} {k : ℕ}
+
+private theorem expand (f : Feasible k p) (full : Fintype.card X≤k) (A B U : Finset X) :
+    ∑ H∈U.powerset, p (A∪H) (B∪(U\H))=p A B := by
+  induction U using Finset.induction_on with
+  | empty => simp
+  | @insert i U fresh old =>
+    rw [Finset.sum_powerset_insert fresh,← Finset.sum_add_distrib,←old]
+    apply Finset.sum_congr rfl
+    intro H hH
+    have absent : i∉H := fun h => fresh ((Finset.mem_powerset.mp hH) h)
+    rw [Finset.insert_sdiff_of_not_mem _ absent,Finset.insert_sdiff_insert,Finset.sdiff_insert_of_not_mem fresh,
+      Finset.union_insert,Finset.union_insert,add_comm]
+    exact f.restrict _ _ _ ((Finset.card_le_univ _).trans (full.trans (le_max_right _ _)))
+
+/-- `H` is the set of spins equal to one in a complete assignment. -/
+def weight (p : Table X) (H : Finset X) := p H Hᶜ
+
+/-- At a full level, one common distribution recovers every cylinder. -/
+theorem full_cylinders (f : Feasible k p) (full : Fintype.card X≤k) (A B : Finset X) :
+    p A B=∑ H : Finset X, if A⊆H ∧ B⊆Hᶜ then weight p H else 0 := by
+  rw [← expand f full A B Finset.univ,Finset.powerset_univ]
+  apply Finset.sum_congr rfl
+  intro H _
+  change p (A∪H) (B∪Hᶜ)=_
+  by_cases ok : A⊆H ∧ B⊆Hᶜ
+  · simp [ok,Finset.union_eq_right.mpr ok.1,Finset.union_eq_right.mpr ok.2,weight]
+  · rw [if_neg ok]
+    apply f.conflict _ _ ((Finset.card_le_univ _).trans (full.trans (le_max_right _ _)))
+    intro dis
+    apply ok
+    constructor
+    · intro u hu
+      by_contra no
+      exact Finset.disjoint_left.mp dis (Finset.mem_union_left _ hu)
+        (Finset.mem_union_right _ (Finset.mem_compl.mpr no))
+    · intro u hu
+      apply Finset.mem_compl.mpr
+      intro yes
+      exact Finset.disjoint_left.mp dis (Finset.mem_union_right _ yes) (Finset.mem_union_left _ hu)
+
+theorem full_law (f : Feasible k p) (full : Fintype.card X≤k) :
+    (∀ H, 0≤weight p H) ∧ (∑ H,weight p H)=1 := by
+  refine ⟨fun H => f.nonnegative _ _ ((Finset.card_le_univ _).trans (full.trans (le_max_right _ _))),?_⟩
+  simpa [f.normalized] using (full_cylinders f full ∅ ∅).symm
+
+private theorem full_agreement (f : Feasible k p) (full : Fintype.card X≤k) (u v : X) :
+    agree p u v=∑ H : Finset X, if (u∈H ↔ v∈H) then weight p H else 0 := by
+  rw [agree,full_cylinders f full {u,v} ∅,full_cylinders f full ∅ {u,v},← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro H _
+  by_cases a : u∈H <;> by_cases b : v∈H <;> simp [Finset.insert_subset_iff,a,b]
+
+end Full
+
+def stateOf (H : Finset (Vertex m)) : IsingPatchLayout.State (2*m+1) := fun i => decide (i∈H)
+
+theorem full_energy {m k : ℕ} {p : Table (Vertex m)} (f : Feasible k p) (full : Fintype.card (Vertex m)≤k) :
+    objective p=∑ H,weight p H*(IsingSpatialWitness.energy (stateOf H):ℚ) := by
+  have norm := (full_law f full).2
+  have bond (b : Edge m) : (if IsingPatchLayout.negative b then agree p (IsingPatchLayout.ends b).1 (IsingPatchLayout.ends b).2
+      else 1-agree p (IsingPatchLayout.ends b).1 (IsingPatchLayout.ends b).2)=
+      ∑ H,weight p H*(IsingPatchLayout.cost (stateOf H) b:ℚ) := by
+    rw [full_agreement f full]
+    cases sign : IsingPatchLayout.negative b
+    · simp only [Bool.false_eq_true,if_false]
+      rw [← norm,← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro H _
+      by_cases a : (IsingPatchLayout.ends b).1∈H <;> by_cases c : (IsingPatchLayout.ends b).2∈H <;>
+        simp [IsingPatchLayout.cost,stateOf,HotChain.mismatch,sign,a,c]
+    · simp only [if_true]
+      apply Finset.sum_congr rfl
+      intro H _
+      by_cases a : (IsingPatchLayout.ends b).1∈H <;> by_cases c : (IsingPatchLayout.ends b).2∈H <;>
+        simp [IsingPatchLayout.cost,stateOf,HotChain.mismatch,sign,a,c]
+  unfold objective
+  simp_rw [bond]
+  rw [Finset.sum_comm]
+  simp only [IsingSpatialWitness.energy,Nat.cast_sum,Finset.mul_sum]
+
+theorem full_lower_bound {m k : ℕ} {p : Table (Vertex m)} (f : Feasible k p)
+    (full : Fintype.card (Vertex m)≤k) : 4*(m:ℚ)^2≤objective p := by
+  obtain ⟨pos,norm⟩ := full_law f full
+  calc _ = ∑ H,weight p H*(4*(m:ℚ)^2) := by rw [← Finset.sum_mul,norm,one_mul]
+       _ ≤ ∑ H,weight p H*(IsingSpatialWitness.energy (stateOf H):ℚ) :=
+         Finset.sum_le_sum (fun H _ => mul_le_mul_of_nonneg_left (by exact_mod_cast (IsingSpatialWitness.minimum m).1 (stateOf H)) (pos H))
+       _ = _ := (full_energy f full).symm
+
+theorem full_excludes {m k : ℕ} (full : Fintype.card (Vertex m)≤k) : Excludes m k := by
+  rintro ⟨p,f,low⟩
+  unfold target at low
+  linarith only [full_lower_bound f full,low]
+
+section PhysicalLaw
+
+variable {X : Type*} [Fintype X] [DecidableEq X]
+
+private def atom (s : X→Bool) : Table X := fun A B =>
+  if (∀ i∈A,s i=true) ∧ (∀ i∈B,s i=false) then 1 else 0
+
+/-- A uniformly chosen state and its global spin flip have unbiased sites
+and the same energy on every signed pair interaction. -/
+def flipLaw (s : X→Bool) : Table X := fun A B => (atom s A B + atom (fun i => !(s i)) A B)/2
+
+private theorem atom_split (s : X→Bool) (A B : Finset X) (i : X) :
+    atom s (insert i A) B + atom s A (insert i B) = atom s A B := by
+  cases val : s i <;> simp [atom,val]
+
+theorem flip_agreement (s : X→Bool) (u v : X) : agree (flipLaw s) u v = if s u=s v then 1 else 0 := by
+  cases a : s u <;> cases b : s v <;> norm_num [agree,flipLaw,atom,a,b]
+
+theorem flip_feasible (s : X→Bool) (k : ℕ) : Feasible k (flipLaw s) := by
+  constructor
+  · norm_num [flipLaw,atom]
+  · intro A B _
+    unfold flipLaw atom
+    split_ifs <;> norm_num
+  · intro A B _ conflict
+    obtain ⟨i,ha,hb⟩ := Finset.not_disjoint_iff.mp conflict
+    have fails (w : X→Bool) : atom w A B=0 := by
+      apply if_neg
+      intro ⟨a,b⟩
+      exact Bool.noConfusion ((a i ha).symm.trans (b i hb))
+    simp [flipLaw,fails]
+  · intro A B i _
+    unfold flipLaw
+    linarith only [atom_split s A B i,atom_split (fun i => !(s i)) A B i]
+  · intro u
+    cases a : s u <;> norm_num [flipLaw,atom,a]
+  · intro c
+    let sign (u : X) : ℝ := if s u then 1 else -1
+    have product (u v : X) : moment (flipLaw s) u v=sign u*sign v := by
+      rw [moment,flip_agreement]
+      cases a : s u <;> cases b : s v <;> norm_num [sign,a,b]
+    calc 0 ≤ (∑ u,c u*sign u)^2 := sq_nonneg _
+         _ = _ := by
+           rw [sq,Finset.sum_mul_sum]
+           apply Finset.sum_congr rfl
+           intro u _
+           apply Finset.sum_congr rfl
+           intro v _
+           rw [product]
+           ring
+
+end PhysicalLaw
+
+theorem flip_objective (s : IsingPatchLayout.State (2*m+1)) :
+    objective (flipLaw s)=(IsingSpatialWitness.energy s:ℚ) := by
+  simp only [objective,flip_agreement,IsingSpatialWitness.energy,Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro b _
+  cases neg : IsingPatchLayout.negative b <;> cases a : s (IsingPatchLayout.ends b).1 <;>
+    cases c : s (IsingPatchLayout.ends b).2 <;> norm_num [IsingPatchLayout.cost,HotChain.mismatch,neg,a,c]
+
+theorem exact_at_full (m k : ℕ) (full : Fintype.card (Vertex m)≤k) :
+    (∀ p : Table (Vertex m), Feasible k p → 4*(m:ℚ)^2≤objective p) ∧
+    ∃ p : Table (Vertex m), Feasible k p ∧ objective p=4*(m:ℚ)^2 := by
+  refine ⟨fun _ f => full_lower_bound f full,?_⟩
+  obtain ⟨s,attains⟩ := (IsingSpatialWitness.minimum m).2
+  refine ⟨flipLaw s,flip_feasible s k,?_⟩
+  rw [flip_objective,attains]
+  push_cast
+  rfl
 
 end PhysicalPnp.IsingLocalHierarchy
