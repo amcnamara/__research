@@ -1,7 +1,7 @@
 import PhysicalPnp.ClauseParityBudget
-import PhysicalPnp.ClauseParityVerifier
+import PhysicalPnp.ClauseParityTrellis
 
-/-! Compare both public searches to exhaustive assignment evaluation on every
+/-! Compare the three public searches to exhaustive assignment evaluation on every
 truth set of three named variables, plus formulas with repeated clauses and
 integer minima greater than one. Run with lake env lean --run. -/
 
@@ -22,8 +22,10 @@ private def check (F : Formula 3) : IO (ℕ×ℕ×ℕ) := do
   let best := energies.foldl min F.length
   let x := ClauseParitySearch.minimizer F
   let y := ClauseParityBudget.witness F
+  let pruned := ClauseParityTrellis.minimizer F
   let packed := HistoryCNF.serialize F
-  unless EqualityChainCut.violations F x==best && (y.isSome == (best==0)) &&
+  unless EqualityChainCut.violations F x==best && EqualityChainCut.violations F pruned==best &&
+      (y.isSome == (best==0)) &&
       y.all F.eval && (ClauseParityVerifier.raw packed == (best==0)) do
     throw (IO.userError s!"Parity decision disagrees with exhaustive search on {repr F}")
   let rs := ClauseParityEnergy.supports (ClauseParityEnergy.moving (ClauseWalsh.table F))
