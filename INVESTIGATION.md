@@ -61,3 +61,9 @@ Place 101 bits in a line and ask an observer at the first cell whether any bit i
 Give the row a proposed witness as well as the original input. Record the cells in the causal past of the answer. Each entry can be checked against its three predecessors. At a deadline of two ticks there are five cells in the first row, three in the next, and one in the last. In general the whole record has (T+1)² entries, a polynomial for a polynomial-time verifier.
 
 Count one unit of energy for each violated constraint, including a final requirement that the answer be yes. Lean proves that every NP language has this representation. A yes input admits a witness and a zero-energy record. On a no input every candidate has a violation. This gives a concrete place in a physical model to look for the hard step. A device can check a candidate record locally. It still needs a way to produce the right witness or determine that every candidate fails. [Verification and energy proof](research/verification.md)
+
+## 2026-11-22 · A detector that needs only polynomial precision
+
+The energy experiment gave a different answer from the rare-signal experiment. On a no input, record the honest run for the empty witness. Every local constraint passes except the demand that the answer be yes. The minimum energy is therefore exactly one unit. On a yes input it is zero. Even after dividing by the total number of constraints, the gap is inverse-polynomial.
+
+Lean checked both the gap and the midpoint measurement. The crucial word is *minimum*. A detector that can accurately read one candidate's energy still needs a preparation procedure with a guarantee about the best candidate. This is a specific resource to investigate next, and a reason to reconsider claims that all physical encodings of SAT require exponential measurement precision. [Minimum-energy experiment](research/verification.md#what-precision-would-an-ideal-ground-energy-reading-need)
