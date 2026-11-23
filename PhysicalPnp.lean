@@ -9,6 +9,7 @@ import PhysicalPnp.Latency
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
+import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
