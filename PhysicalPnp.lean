@@ -6,6 +6,7 @@ import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
+import PhysicalPnp.QuadraticPhaseCost
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.WarmMeasurement
