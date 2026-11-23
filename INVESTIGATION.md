@@ -189,3 +189,9 @@ There is a useful boundary to test. Quadratic interactions admit exact eliminati
 The physical observer needs to know when to read its answer. Starting with the raw input, can an ordinary tape machine locate position p(n) for *any* fixed polynomial deadline? We can produce the number without a multiplication instruction. A loop over n input positions repeats its body n times. Nesting these loops gives powers of n, and running finite blocks in sequence adds their outputs.
 
 Lean checks that every natural-coefficient polynomial has such a finite program, with an exact polynomial count of abstract instructions. The next cost to charge is moving the head to the loop counters and back. [Clock program](PhysicalPnp/ClockProgram.lean)
+
+## 2026-11-22 · The trip back from the observer to the tape
+
+The clock now runs with a real head moving one square at a time. It represents a counter by a mark at the numbered position and uses the input delimiter to tell when a loop has run n times. A second track keeps the original data, including any certificate, while the timer works. Once the head reaches the deadline position, it can prepare the observer’s whole region of influence and sweep through it. Lean charges every transition from the original input to the answer. [The clock](PhysicalPnp/UnaryClock.lean) · [Folded tape](research/cone-loader.md)
+
+This closes a question we started with. A fixed number of states per cell and a one-cell-per-tick signal speed can support every polynomial-time tape decider and verifier. Every polynomial-time decider and verifier on this line can in turn run on a tape. To use these physical constraints to prove a separation, we now know exactly what would suffice. We need one language with short, checkable witnesses that defeats every local decision rule at every polynomial deadline. [Class equivalences](PhysicalPnp/ConeLoaderComparison.lean)

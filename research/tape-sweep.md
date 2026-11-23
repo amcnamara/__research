@@ -11,7 +11,7 @@ A pass over $n\geq2$ states takes $n+1$ transitions and leaves $n-2$ outputs. Th
 - `prepared_device` accepts the $2t+1$ states obtained from the device’s origin-marked loader on $x$. Its clock starts with those work symbols on the tape. The machine discovers when to stop from the shrinking row itself.
 - `binary_cone` starts with the ordinary binary input layout. It applies a fixed map from bits to local states during the first scan. It covers a word that itself supplies the full cone, with one bit selecting each state. [Both machine interfaces](../PhysicalPnp/TapeSweep.lean)
 
-For an arbitrary device deadline $p(|x|)$, the repository’s raw word $x$ can have a different length and content from its cone. A general compiler still needs to evaluate the fixed polynomial from the input length and prepare the appropriate centered row, including negative-index blanks, the origin flag and the input delimiter. The prepared-row construction currently expresses that step as a Lean function. Its one-tape cost remains open here.
+For an arbitrary device deadline $p(|x|)$, the raw word can have a different length and content from its cone. A second construction computes the deadline on that raw tape, preserves its marks, and folds the two sides of the cone together. Its clock includes preparation, the origin and delimiter, and all sweeps through readout. The construction applies equally to a public word followed by a certificate. [Raw-input loader and class equivalences](cone-loader.md)
 
 ## An asymmetric rule as a control
 
