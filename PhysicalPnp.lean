@@ -16,6 +16,7 @@ import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
+import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
@@ -23,7 +24,6 @@ import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
-import PhysicalPnp.ThermalShotNoise
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessHorizon

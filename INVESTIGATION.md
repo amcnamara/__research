@@ -309,3 +309,9 @@ The consequence is unusually concrete. Load the answer to the nth halting questi
 Take ten free spins between fixed endpoints, with a disagreement weighted one half. There are 2,097,152 possible tickets. Equal boundaries pass 88,574 tickets and opposite boundaries pass 88,573. How often must we repeat the experiment to tell the difference? The variance of the common background matters. Even with unrestricted processing of the independent flags, at least 19,767,541,817 are necessary for error at most one third in each case.
 
 We also checked an integer threshold that succeeds within a constant factor of the lower bound. Giving the observer clean qubits with the corresponding square-root amplitudes, and permitting a joint projective measurement, preserves the lower bound. A coherent operation that prepares *and unprepares* those qubits would supply additional access. [Statistical lower bound, upper bound and quantum model](research/thermal-shot-noise.md)
+
+## 2026-11-23 · What if we put the detector next to the hidden boundary?
+
+The billions-of-flags result concerned one particular reading from the whole chain. A spin next to the hidden boundary tells a different story. Hold its other neighbor at zero. With a mismatch weighted one half, the spin is zero with probability four fifths in one experiment and one half in the other. The gap is independent of how many spins lie farther down the chain.
+
+The new readout comes with an explicit decision rule and counted preparation. At defect weight 1−1/q, 12q² clamped observations suffice for error at most one third on either input, and every rule through this interface needs at least q²/36. The nearby spin carries a comparable signal even without clamping. The intervention supplies a simple way to prepare the one free spin. The earlier lower bound therefore depends on where the detector can read. [Local computation, sampling law and threshold](research/pinned-chain.md)
