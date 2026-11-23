@@ -34,7 +34,7 @@ def transitions (M : Filter d m) : CNF (Var d m) :=
 def terminal (M : Filter d m) : CNF (Var d m) := each fun q : Fin m =>
   if M.accept q then [] else [[(tag (Fin.last d) q,false)]]
 
-private theorem rules (M : Filter d m) (a : Var d m → Bool) :
+theorem rules (M : Filter d m) (a : Var d m → Bool) :
     (transitions M).eval a = true ↔ ∀ i q, a (tag i.castSucc q) = true →
       a (tag i.succ (M.next i q (a (.inl i)))) = true := by
   simp only [transitions, eval_each]
@@ -105,19 +105,20 @@ theorem satisfiable (f : CNF (Fin d)) (M : Filter d m) :
     refine ⟨extend M a ∘ (numbering d m).symm,?_⟩
     simpa [formula, Function.comp_def] using lift f M a base ok
 
+theorem transition_records (M : Filter d m) : records (transitions M) ≤ d*(m*8) := by
+  apply records_each
+  intro i
+  apply records_each
+  intro q
+  rfl
+
 theorem record_bound (f : CNF (Fin d)) (M : Filter d m) :
     records (formula f M) ≤ records f + 2 + d*(m*8) + m*2 := by
-  have steps : records (transitions M) ≤ d*(m*8) := by
-    apply records_each
-    intro i
-    apply records_each
-    intro q
-    rfl
   have stop : records (terminal M) ≤ m*2 := by
     apply records_each
     intro q
     cases h : M.accept q <;> simp [h,records]
   simp only [formula,named,records_relabel,records_append]
-  exact Nat.add_le_add (Nat.add_le_add_left steps _) stop
+  exact Nat.add_le_add (Nat.add_le_add_left (transition_records M) _) stop
 
 end PhysicalPnp.FiniteFilterCNF
