@@ -15,6 +15,9 @@ import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseMomentSamples
 import PhysicalPnp.ClauseParityTrellis
 import PhysicalPnp.ClauseParityWork
+import PhysicalPnp.ClausePinMemoryArea
+import PhysicalPnp.ClausePinQuantumBasis
+import PhysicalPnp.ClausePinScan
 import PhysicalPnp.ClauseProductMeanIntegerDecode
 import PhysicalPnp.ClauseProductTrap
 import PhysicalPnp.ClauseQuadraticRaw
@@ -26,6 +29,7 @@ import PhysicalPnp.ClauseWalshCliqueNative
 import PhysicalPnp.ClauseWalshStarMatched
 import PhysicalPnp.ClauseWalshStarOrderTrellis
 import PhysicalPnp.ClauseWalshStarProjection
+import PhysicalPnp.ClauseWalshTemplateMinimal
 import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
 import PhysicalPnp.CyclicUnitFormula
@@ -84,6 +88,13 @@ import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.Padding
 import PhysicalPnp.ParallelWitnessReadout
 import PhysicalPnp.ParityBasisCutMessages
+import PhysicalPnp.ParityGuardDriftLimit
+import PhysicalPnp.ParityGuardFormulaBounds
+import PhysicalPnp.ParityGuardNoisyWord
+import PhysicalPnp.ParityGuardProgramCost
+import PhysicalPnp.ParityGuardProgramDecode
+import PhysicalPnp.ParityGuardProgramMeaning
+import PhysicalPnp.ParityGuardVerifier
 import PhysicalPnp.ParityMinimumBudgetGeneration
 import PhysicalPnp.ParityTrellisSearchWork
 import PhysicalPnp.ParityWitnessBudgetLimit
