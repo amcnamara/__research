@@ -29,3 +29,16 @@ T \ge \frac{7}{16}\exp\!\left(\frac{(640 L^2)^3}{5457^5}\right).
 $$
 
 The proof checks the numerical lower bound for $L=100$ directly. The ordinary algorithm has access to the input. The experiment's reader has access to the shared one-bit output over time. The bound identifies what this distinction costs on a decision problem already in P. [Optimal test on correlated traces](../PhysicalPnp/ImprovementTrace.lean) · [Finite numerical bound and failure under every polynomial budget](../PhysicalPnp/LastSymbolReadout.lean)
+
+## Reading a probability instead of waiting for a hit
+
+Keep the same two 100-bit inputs and the same equilibrium physics at $z=1/2$. This time suppose an instrument returns the normalized probability $p$ of a strict energy improvement. The no input has $p=0$. The yes probability is positive and obeys $p\le\exp(-N^3/2^{21})$. Consider two ways to report this scalar.
+
+| Meter specification | Verified resource on the 100-bit pair |
+| --- | --- |
+| Signed integer ticks of size $2^{-b}$. Any reading with absolute error at most one tick is admissible. The reader must decide correctly with probability at least $2/3$ on every admitted tick for either input. | At least $10^{14}$ fractional binary places are necessary. |
+| An exact zero code, or one dyadic value $v$ satisfying $v\le p\le2v$, encoded from the exact probability. | One 338-bit word suffices. A shared decoder recovers the approximate magnitude and distinguishes zero on both inputs. |
+
+For the fixed-point instrument let $\delta=2^{-b}$. The exact condition for robust discrimination is $2\delta<p$. If $p\le2\delta$, the *same integer tick*, one, is allowed on both inputs. If $p>2\delta$, comparing the reported value with $\delta$ decides the pair. Combining this with the upper bound on $p$ gives $N^3/2^{21}<(b-1)\log 2$. The lower bound follows by substituting the proven size of the 100-bit apparatus. [Exact criterion and numerical bit bound](../PhysicalPnp/LastSymbolPrecision.lean)
+
+For the relative instrument, a yes probability is at least $2^{-S}$, where $S$ is the number of spins, since a ground state belongs to the event. A code for zero and the $S+1$ powers $1,1/2,\ldots,2^{-S}$ cover the possible probabilities within a factor of two. The compiler's resource bound gives $S+2\le2^{338}$ for either word, and the Lean implementation packs the reported scale into a 338-bit vector. The encoder consumes the exact rational probability. Generating a valid code from an unknown raw input still requires telling zero from every positive value. That requirement is where the P versus NP question enters this particular meter. [Relative code and its raw decision consequence](../PhysicalPnp/RelativeProbabilityCode.lean) · [Shared 338-bit decoder and both numerical comparisons](../PhysicalPnp/LastSymbolPrecision.lean)
