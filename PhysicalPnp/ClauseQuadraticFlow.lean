@@ -69,11 +69,16 @@ private theorem list_cost (xs : List (Item n)) (x : Side n) :
 def endpoints (es : List (Edge n)) (i : Fin es.length) : Edge n :=
   es.toArray[i.val]'(by simp)
 
-def graph (xs : List (Item n)) := SignedCutFlow.double (endpoints (records xs))
+/-- Build the endpoint array once before passing its indexed reads to the flow. -/
+def graph (xs : List (Item n)) :=
+  let es := records xs
+  let table := es.toArray
+  SignedCutFlow.double (fun i : Fin es.length => table[i.val]'(by simp [table]))
 
 theorem cap_eq (xs : List (Item n)) (x : Side n) :
     (SignedCutFlow.cap (graph xs) (extend x) : ℤ) = 2*value xs x+offset xs := by
-  rw [graph,SignedCutFlow.double_cap]
+  change (SignedCutFlow.cap (SignedCutFlow.double (endpoints (records xs))) (extend x) : ℤ) = _
+  rw [SignedCutFlow.double_cap]
   have lookup (es : List (Edge n)) (q : Side (n+2)) :
       (∑ i : Fin es.length, cost q (endpoints es i)) = (es.map (cost q)).sum := by
     rw [←List.sum_ofFn]
