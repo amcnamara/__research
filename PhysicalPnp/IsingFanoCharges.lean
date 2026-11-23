@@ -39,4 +39,94 @@ theorem form_identity (c : Reading → ℤ) : 3*IsingParityWitness.form c (fun i
     ∑ p : Point, ((∑ i, c i*coeff i p : ℤ):ℝ)^2 := by
   simpa only [IsingParityWitness.form,Int.cast_sum,Int.cast_mul] using gram_identity (fun i => (c i:ℝ))
 
+
+def chargeAt (c : Reading → ℤ) (p : Point) := ∑ s,c s*coeff s p
+
+def support (c : Reading → ℤ) : Finset Point := Finset.univ.filter (fun p => chargeAt c p % 2=1)
+
+/-- Three binary coordinates of the nonzero point label. -/
+def digit (j : Fin 3) (p : Point) : ℤ := if (p.val+1).testBit j.val then 1 else 0
+
+private theorem odd_row : ∀ s : Reading, (∑ p, coeff s p) ≡ 1 [ZMOD 2] := by decide +kernel
+
+private theorem line_parity : ∀ (s : Reading) (j : Fin 3), (∑ p,digit j p*coeff s p) ≡ 0 [ZMOD 2] := by
+  decide +kernel
+
+private theorem some_digit : ∀ p : Point, ∃ j : Fin 3,digit j p=1 := by decide +kernel
+
+private theorem sum_congruent (t : Finset α) (f g : α → ℤ) (h : ∀ i,f i ≡ g i [ZMOD 2]) :
+    (∑ i ∈ t,f i) ≡ (∑ i ∈ t,g i) [ZMOD 2] := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => rfl
+  | insert i rest fresh ih => simpa only [Finset.sum_insert fresh] using (h i).add ih
+
+private theorem residue (z : ℤ) : (if z%2=1 then 1 else 0) ≡ z [ZMOD 2] := by
+  unfold Int.ModEq
+  split <;> omega
+
+private theorem transpose (c : Reading → ℤ) (w : Point → ℤ) :
+    (∑ p, w p * chargeAt c p) = ∑ s,c s*(∑ p,w p*coeff s p) := by
+  simp only [chargeAt, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro p _
+  ring
+
+private theorem coordinate (c : Reading → ℤ) (w : Point → ℤ) (r : ℤ)
+    (rows : ∀ s,(∑ p,w p*coeff s p) ≡ r [ZMOD 2]) :
+    (∑ p ∈ support c,w p) ≡ (∑ s,c s*r) [ZMOD 2] := by
+  rw [support,Finset.sum_filter]
+  have left : (∑ p, if chargeAt c p%2=1 then w p else 0) ≡ (∑ p,w p*chargeAt c p) [ZMOD 2] := by
+    apply sum_congruent
+    intro p
+    simpa only [mul_ite,mul_one,mul_zero] using (residue (chargeAt c p)).mul_left (w p)
+  rw [transpose] at left
+  exact left.trans (sum_congruent _ _ _ (fun s => (rows s).mul_left (c s)))
+
+/-- The number of odd point charges has the parity of the total input charge. -/
+theorem support_parity (c : Reading → ℤ) : ((support c).card:ℤ) ≡ (∑ s,c s) [ZMOD 2] := by
+  simpa using coordinate c (fun _ => 1) 1 (fun s => by simpa using odd_row s)
+
+/-- At every binary digit an even number of odd-charge points have that digit set. -/
+theorem support_bit (c : Reading → ℤ) (j : Fin 3) : (∑ p ∈ support c,digit j p) ≡ 0 [ZMOD 2] := by
+  simpa using coordinate c (digit j) 0 (fun s => line_parity s j)
+
+theorem support_not_single (c : Reading → ℤ) : (support c).card≠1 := by
+  intro one
+  obtain ⟨p,hp⟩ := Finset.card_eq_one.mp one
+  obtain ⟨j,bit⟩ := some_digit p
+  have no : ¬((1:ℤ) ≡ 0 [ZMOD 2]) := by decide
+  exact no (by simpa [hp,bit] using support_bit c j)
+
+theorem support_three (c : Reading → ℤ) (odd : Odd (∑ s,c s)) : 3≤(support c).card := by
+  have parity := (support_parity c).eq
+  have charge := Int.odd_iff.mp odd
+  have single := support_not_single c
+  omega
+
+theorem norm_lower (c : Reading → ℤ) (odd : Odd (∑ s,c s)) : (3:ℤ) ≤ ∑ p,(chargeAt c p)^2 := by
+  have term (p : Point) : (if chargeAt c p%2=1 then (1:ℤ) else 0) ≤ (chargeAt c p)^2 := by
+    split
+    · rename_i h
+      have nonzero : chargeAt c p≠0 := by omega
+      have positive := sq_pos_of_ne_zero nonzero
+      omega
+    · exact sq_nonneg _
+  have bound := Finset.sum_le_sum (s := Finset.univ) (fun p _ => term p)
+  rw [← Finset.sum_filter] at bound
+  calc (3:ℤ) ≤ (support c).card := by exact_mod_cast support_three c odd
+       _ ≤ _ := by simpa [support] using bound
+
+/-- The table survives every supplied odd-total integer-charge certificate, including charges
+of unbounded magnitude or support. The finite checks above cover incidences and labels only. -/
+theorem all_odd (c : Reading → ℤ) (odd : Odd (∑ s,c s)) :
+    1 ≤ IsingParityWitness.form c (fun i j => (gram i j:ℝ)) := by
+  have norm : (3:ℝ) ≤ ∑ p,(chargeAt c p:ℝ)^2 := by exact_mod_cast norm_lower c odd
+  have identity := form_identity c
+  change 3*IsingParityWitness.form c (fun i j => (gram i j:ℝ)) = ∑ p,(chargeAt c p:ℝ)^2 at identity
+  linarith
+
 end PhysicalPnp.IsingFanoCharges
