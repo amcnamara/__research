@@ -3,7 +3,7 @@ import PhysicalPnp.Cooling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FrontierClique
-import PhysicalPnp.HotReadout
+import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
