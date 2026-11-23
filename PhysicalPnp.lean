@@ -4,7 +4,6 @@ import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
-import PhysicalPnp.HotSampling
 import PhysicalPnp.Latency
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
@@ -19,6 +18,7 @@ import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.SpectralIsolation
 import PhysicalPnp.TapeSweep
+import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessHorizon
