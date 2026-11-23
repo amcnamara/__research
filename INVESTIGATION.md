@@ -371,3 +371,21 @@ Independent observations discard the state after each reading. I tried giving th
 Even this instrument needs at least 88,574 calls for the same ten-bit example. The two probabilities are so close that one rotation can move the candidate states apart by only a small amount. The proof tracks that distance through every operation the instrument may perform. The ordinary first-bit calculation still takes one transition. Here the physical limit depends on which operation delivers information about the input. [Coherent access model and bounds](research/fixed-bath.md#coherent-access-to-the-same-probability)
 
 There is also a way to reach the inverse-gap scaling. Give the instrument the two possible probabilities beforehand, repeat the rotation on a single qubit, and choose a final measurement that rejects the second possibility with certainty. Enough repetitions make the first possibility detectable with probability at least three quarters. The price of this construction is explicit. Both candidate probabilities are needed to set up the measurement. [Single-qubit construction](PhysicalPnp/RotationReadout.lean)
+
+## 2026-11-23 · Can ordinary magnets implement the verifier?
+
+I tried replacing the logical checks with the simplest magnetic preference. Each pair wants to point the same way or opposite ways. Three spins around a triangle can have preferences that cannot all be satisfied. The cheapest arrangement then leaves one bond unhappy. Three triangles sharing the right spins can reach their individual minima together exactly when an AND gate gives the correct result.
+
+This turns the verifier into a public list of signed bonds with a calculable energy floor. A proposed witness can be checked by following the bonds. The harder question is whether *any* witness lets every triangle reach its floor at once. [From gates to ordinary spin pairs](research/ising-pairs.md)
+
+## 2026-11-23 · Two individually fair spins can carry an answer together
+
+Take away every external magnetic field. Now flipping every spin in the apparatus gives a configuration of exactly the same energy. At any positive temperature, even a perfect measurement of the probability that one specified spin points up returns one half on every input. That seemed like a place where the information might have disappeared.
+
+It survives in whether two spins in the same cell agree. One spin supplies a local reference for the other. Their equilibrium probability of disagreement, read to a specified number of binary places, gives the exact number of accepting witnesses. Lean also counts the records physically present in a region. If it contains seven unfixed spins, there are exactly 128 possible local records, however many witnesses the apparatus represents. This puts a concrete limit on an argument from storage density alone. [Unpinned readout](PhysicalPnp/IsingGaugeReadout.lean) · [Regional records](PhysicalPnp/IsingGaugeGeometry.lean)
+
+## 2026-11-23 · What can four spins tell us about five?
+
+Imagine paying four units for each pair of five spins that points the same way. Try every split. The cheapest has two spins pointing one way and three the other. That costs sixteen. Yet we can give an observer probability tables for every group of four spins, consistent on every shared measurement, which predict a cost of fifteen. Even checking the variance of every weighted sum of the five spins fails to expose the problem.
+
+The tell is an integer. The tables say that the total magnetization is always zero. Five signs, each either plus one or minus one, always add up to an odd number. A symbolic algorithm that looks for that parity condition catches the impossible reading immediately. The counterexample tests what local consistency can establish and points to the global information a better algorithm can use. [Five-spin calculation and general odd-size proof](research/ising-marginals.md)
