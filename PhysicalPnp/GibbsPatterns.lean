@@ -109,19 +109,33 @@ theorem force_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
       intro x _
       by_cases h : old x ∧ P.occurs x <;> simp [h]
 
+theorem conditional_occurrence (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
+    (P : Pattern V) (s B : ℕ) (small : P.sites.card≤s) (cost : ∀ x, E (P.overwrite x) ≤ E x+B)
+    (old : Spins V → Prop) (preserve : ∀ x, old x → old (P.overwrite x)) :
+    z^B/(2:K)^s * mass E z old ≤ mass E z (fun x => old x ∧ P.occurs x) := by
+  have forced := force_mass E positive cold P B cost old preserve
+  have scale : (2:K)^P.sites.card ≤ (2:K)^s := pow_le_pow_right₀ (by norm_num) small
+  have cmp := forced.trans (mul_le_mul_of_nonneg_right scale (mass_nonneg E positive.le _))
+  rw [div_mul_eq_mul_div]
+  apply (div_le_iff₀ (by positivity)).mpr
+  simpa only [mul_comm (mass E z (fun x => old x ∧ P.occurs x))] using cmp
+
 theorem conditional_avoidance (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
     (P : Pattern V) (s B : ℕ) (small : P.sites.card≤s) (cost : ∀ x, E (P.overwrite x) ≤ E x+B)
     (old : Spins V → Prop) (preserve : ∀ x, old x → old (P.overwrite x)) :
     mass E z (fun x => old x ∧ ¬P.occurs x) ≤ (1-z^B/(2:K)^s) * mass E z old := by
-  have forced := force_mass E positive cold P B cost old preserve
-  have scale : (2:K)^P.sites.card ≤ (2:K)^s := pow_le_pow_right₀ (by norm_num) small
-  have cmp := forced.trans (mul_le_mul_of_nonneg_right scale (mass_nonneg E positive.le _))
-  have prob : z^B/(2:K)^s * mass E z old ≤ mass E z (fun x => old x ∧ P.occurs x) := by
-    rw [div_mul_eq_mul_div]
-    apply (div_le_iff₀ (by positivity)).mpr
-    simpa only [mul_comm (mass E z (fun x => old x ∧ P.occurs x))] using cmp
+  have prob := conditional_occurrence E positive cold P s B small cost old preserve
   rw [sub_mul,one_mul]
   linarith only [prob,split E z old P.occurs]
+
+/-- Any exterior event can condition the Gibbs law as long as it has positive mass. -/
+theorem exterior_rate (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
+    (P : Pattern V) (s B : ℕ) (small : P.sites.card≤s) (cost : ∀ x, E (P.overwrite x) ≤ E x+B)
+    (old : Spins V → Prop) (exterior : ∀ x y, (∀ v, v∉P.sites → x v=y v) → old x → old y)
+    (live : 0<mass E z old) :
+    z^B/(2:K)^s ≤ mass E z (fun x => old x ∧ P.occurs x) / mass E z old :=
+  (le_div_iff₀ live).mpr (conditional_occurrence E positive cold P s B small cost old
+    (fun x => exterior x (P.overwrite x) (fun _ h => (if_neg h).symm)))
 
 def avoids (P : I → Pattern V) (chosen : Finset I) (x : Spins V) := ∀ i ∈ chosen, ¬(P i).occurs x
 
@@ -233,6 +247,53 @@ theorem update_patch (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchL
     (b : Bool) (x : IsingPatchLayout.State N) :
     IsingSignedPatch.physicalEnergy neg (Function.update x i b) ≤ IsingSignedPatch.physicalEnergy neg x + 4 :=
   (update_energy (SignedCut.ofPatch neg) i b x).trans (Nat.add_le_add_left (IsingPatchLayout.degree i) _)
+
+/-- An explicitly numbered block specifies its values at the designated spin coordinates. -/
+def ofEmbedding [DecidableEq V] (a : Fin s ↪ V) (bits : Fin s → Bool) : Pattern V where
+  sites := Finset.univ.map a
+  value v := decide (∃ j, a j=v ∧ bits j=true)
+
+theorem occurs_embedding [DecidableEq V] (a : Fin s ↪ V) (bits : Fin s → Bool) (x : Spins V) :
+    (ofEmbedding a bits).occurs x ↔ ∀ j, x (a j)=bits j := by
+  have entry (j : Fin s) : (ofEmbedding a bits).value (a j)=bits j := by simp [ofEmbedding]
+  constructor
+  · exact fun h j => (h (a j) (Finset.mem_map.mpr ⟨j,Finset.mem_univ _,rfl⟩)).trans (entry j)
+  · intro h v hv
+    obtain ⟨j,_,rfl⟩ := Finset.mem_map.mp hv
+    exact (h j).trans (entry j).symm
+
+theorem embed_disjoint [DecidableEq V] (a : I → Fin s ↪ V) (bits : I → Fin s → Bool)
+    (distinct : Function.Injective (fun p : I × Fin s => a p.1 p.2)) {i j : I} (different : i≠j) :
+    Disjoint (ofEmbedding (a i) (bits i)).sites (ofEmbedding (a j) (bits j)).sites := by
+  apply Finset.disjoint_left.mpr
+  intro v hv hw
+  obtain ⟨u,_,eu⟩ := Finset.mem_map.mp hv
+  obtain ⟨w,_,ew⟩ := Finset.mem_map.mp hw
+  exact different (congrArg Prod.fst (distinct (a₁:=(i,u)) (a₂:=(j,w)) (eu.trans ew.symm)))
+
+theorem avoid_embeddings [Fintype V] [DecidableEq V] [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1) (a : I → Fin s ↪ V) (bits : I → Fin s → Bool)
+    (distinct : Function.Injective (fun q : I × Fin s => a q.1 q.2)) (B : ℕ)
+    (cost : ∀ i x, E ((ofEmbedding (a i) (bits i)).overwrite x) ≤ E x+B)
+    (event : Spins V → Prop) (excludes : ∀ x, event x → ∀ i, ¬∀ j, x (a i j)=bits i j) :
+    probability E z event ≤ (1-z^B/(2:K)^s)^(Fintype.card I) :=
+  event_bound E positive cold (fun i => ofEmbedding (a i) (bits i)) s B
+    (fun _ _ d => embed_disjoint a bits distinct d) (fun _ => by simp [ofEmbedding]) cost event
+    (fun x h i w => excludes x h i ((occurs_embedding _ _ _).mp w))
+
+theorem avoid_signed_patch [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (neg : IsingPatchNetwork.Cable N → Bool) {z : K} (positive : 0<z) (cold : z≤1)
+    (a : I → Fin s ↪ IsingPatchLayout.Spin N) (bits : I → Fin s → Bool)
+    (distinct : Function.Injective (fun q : I × Fin s => a q.1 q.2))
+    (event : IsingPatchLayout.State N → Prop) (excludes : ∀ x, event x → ∀ i, ¬∀ j, x (a i j)=bits i j) :
+    probability (IsingSignedPatch.physicalEnergy neg) z event ≤ (1-z^(s*4)/(2:K)^s)^(Fintype.card I) := by
+  apply avoid_embeddings (IsingSignedPatch.physicalEnergy neg) positive cold a bits distinct (s*4) _ event excludes
+  intro i x
+  let P := ofEmbedding (a i) (bits i)
+  have bound := incident_bound (SignedCut.ofPatch neg) P.sites 4 (fun v _ => IsingPatchLayout.degree v)
+  have num : P.sites.card=s := by simp [P,ofEmbedding]
+  rw [num] at bound
+  exact (overwrite_energy (SignedCut.ofPatch neg) P x).trans (Nat.add_le_add_left bound _)
 
 end
 
