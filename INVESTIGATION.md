@@ -153,3 +153,9 @@ The comparison also survives optimizing the order of the original clauses. Every
 There is a way to turn the warm partition sum into actual binary reports. Choose a configuration uniformly. Toss one coin per violation and report a hit only if all the coins pass. The fraction of hits is the partition sum divided by the number of configurations. This measurement avoids waiting for thermal equilibrium and shifts the cost into how many reports we need.
 
 On the parity wire, compare the two hidden output pins at the fixed weight two fifths. Even if the reader saves every report and processes them together, it needs at least 5·15ⁿ/9 independent reports for a two-thirds chance of giving the right answer in both cases. For a two-site wire the bound is already 125. The pin itself would settle the question in one inspection if the reader could access the description. [Finite coins and the measurement lower bound](research/warm-measurement.md)
+
+## 2026-11-22 · A speed limit that does constrain verification
+
+There is a direct causal restriction on the verifier itself. On this tape the input comes first and the proposed certificate follows a delimiter. In p steps on an n-bit input the head can inspect at most the first max(0,p−n−1) certificate bits. Cutting off everything beyond that point preserves the verifier's control state, including any answer it has given.
+
+This yields an unconditional statement about P. If a total verifier always finishes by n+1 steps, the same machine decides its language with an empty certificate. Longer polynomial deadlines can reach the witness, so extending this argument to all of NP would require a further bound on what the machine can do with the information that arrives. [Causal proof on the actual tape machine](research/locality.md#how-much-of-a-certificate-can-reach-the-tape-head)
