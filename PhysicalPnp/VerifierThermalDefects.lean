@@ -66,7 +66,7 @@ theorem hit_le_probability (F : Formula d) {z : ℝ} (positive : 0<z)
   simpa only [equilibriumHit,probability,mul_div_assoc] using
     div_le_div_of_nonneg_right hit (GibbsPatterns.total_pos (energy F) positive).le
 
-private theorem power_le_exp (n : ℕ) {c : ℝ} (c_le : c≤1) :
+theorem power_le_exp (n : ℕ) {c : ℝ} (c_le : c≤1) :
     (1-c)^n ≤ Real.exp (-(n:ℝ)*c) := by
   have h : 1-c≤Real.exp (-c) := by linarith only [Real.add_one_le_exp (-c)]
   have bound := pow_le_pow_left₀ (sub_nonneg.mpr c_le) h n
