@@ -6,7 +6,7 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.QuantumReadout
-import PhysicalPnp.WarmParity
+import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessQueries
 
 /-! Lean investigations of information bounds and computational complexity. -/

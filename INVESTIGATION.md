@@ -147,3 +147,9 @@ The slow single-spin example has a fast symbolic solution. Replace all pairs of 
 The general counter works for any supplied ordering that fits its instructions. If at most logarithmically many variables must be held live, the table and the measured work are polynomial in the input schedule. The research question is now whether useful representations can be found uniformly from arbitrary verifier inputs. A bound on the width of one encoding cannot exclude an algorithm that finds a different encoding. [Counter, cost model and example](research/frontier.md)
 
 The comparison also survives optimizing the order of the original clauses. Every pair of spins shares a clause, so their live intervals must overlap. Intervals on a line that meet pairwise have a common point. At that stage the counter must hold all 16 spins live. Lean gives at least 65,536 charged operations for every ordering of the dense clauses, against the measured 947 for the path on the very same counter. [Ordering theorem](PhysicalPnp/FrontierClique.lean)
+
+## 2026-11-22 · A warm experiment that can start from uniform samples
+
+There is a way to turn the warm partition sum into actual binary reports. Choose a configuration uniformly. Toss one coin per violation and report a hit only if all the coins pass. The fraction of hits is the partition sum divided by the number of configurations. This measurement avoids waiting for thermal equilibrium and shifts the cost into how many reports we need.
+
+On the parity wire, compare the two hidden output pins at the fixed weight two fifths. Even if the reader saves every report and processes them together, it needs at least 5·15ⁿ/9 independent reports for a two-thirds chance of giving the right answer in both cases. For a two-site wire the bound is already 125. The pin itself would settle the question in one inspection if the reader could access the description. [Finite coins and the measurement lower bound](research/warm-measurement.md)
