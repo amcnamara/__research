@@ -193,4 +193,47 @@ theorem magnitude_bound {n} (q : Quad n) : (solve q).toInt.natAbs ≤ 2 ^ n := b
     have hk : k ≤ n := by simpa [e, Answer.exponent] using h
     cases b <;> simpa [Answer.toInt, sign, Int.natAbs_pow] using Nat.pow_le_pow_right (by decide : 0 < 2) hk
 
+private def scaleOK : Answer → ℕ → Prop
+  | .zero, _ => True
+  | .power _ e, n => n ≤ 2 * e
+
+private theorem twice_scale (r : Answer) {k n : ℕ} (old : scaleOK r k) (removed : n ≤ k + 2) :
+    scaleOK r.twice n := by
+  cases r with
+  | zero => trivial
+  | power b e => simp only [scaleOK, Answer.twice] at old ⊢; omega
+
+private theorem next_scale {n} (s : Shape n) (q : Quad n) (rec : ∀ {m}, Quad m → Meter Answer)
+    (ih : ∀ {m}, m ≤ n → ∀ r : Quad m, scaleOK (rec r).value m) :
+    scaleOK (s.next q rec).value (n + 1) := by
+  cases s with
+  | constant b =>
+    cases b with
+    | false => exact twice_scale _ (ih le_rfl q) (by omega)
+    | true => trivial
+  | cut p => exact twice_scale _ (ih (Nat.le_succ _) (p.quad q).value) le_rfl
+
+private theorem run_scale (fuel : ℕ) {n} (q : Quad n) : scaleOK (run fuel q).value n := by
+  induction fuel generalizing n with
+  | zero => cases q <;> simp [run, scaleOK]
+  | succ fuel ih =>
+    cases q with
+    | base => exact Nat.le_refl _
+    | row a q => exact next_scale _ _ _ (fun _ => ih)
+
+/-- A surviving factor of two pays for at most two eliminated variables. -/
+theorem nonzero_exponent {n} (q : Quad n) {b : Bool} {e : ℕ} (result : solve q = .power b e) :
+    (n + 1) / 2 ≤ e ∧ e ≤ n := by
+  have low : scaleOK (solve q) n := run_scale n q
+  have high : (solve q).exponent ≤ n := run_exponent n q
+  simp only [result, scaleOK, Answer.exponent] at low high
+  omega
+
+theorem quadratic_divisibility {n} (q : Quad n) : (2 : ℤ) ^ ((n + 1) / 2) ∣ gap q := by
+  rw [← solve_correct]
+  cases result : solve q with
+  | zero => exact dvd_zero _
+  | power b e =>
+    exact dvd_mul_of_dvd_right (pow_dvd_pow _ (nonzero_exponent q result).1) _
+
 end PhysicalPnp.QuadraticPhase
