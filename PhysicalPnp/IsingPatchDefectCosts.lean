@@ -107,6 +107,16 @@ theorem overwrite_le (neg : Cable N → Bool) (i : Fin (Count N)) (bits : Fin 5 
     physicalEnergy neg ((GibbsPatterns.ofEmbedding (block N i) bits).overwrite x) ≤ physicalEnergy neg x + 16 :=
   (GibbsPatterns.overwrite_energy (SignedCut.ofPatch neg) _ x).trans (Nat.add_le_add_left (touched neg i bits) _)
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 300000 in
+/-- The bound of sixteen is sharp even for all-positive couplings and the
+specific defect pattern. This tile is interior to the first of two patches. -/
+theorem overwrite_sharp : ∃ i : Fin (Count 2), ∃ x : State 2,
+    physicalEnergy (fun _ => false) ((GibbsPatterns.ofEmbedding (block 2 i) pattern).overwrite x) =
+      physicalEnergy (fun _ => false) x + 16 := by
+  refine ⟨numbering 2 (0,1,0),fun _ => true,?_⟩
+  decide +kernel
+
 /-- One record per declared variable, clause, and literal, plus one. -/
 def size (F : Formula d) := d + F.length + LocalReferenceSpin.literalCount F + 1
 
