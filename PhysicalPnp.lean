@@ -5,7 +5,7 @@ import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.QuantumReadout
-import PhysicalPnp.WarmReadout
+import PhysicalPnp.WarmParity
 import PhysicalPnp.WitnessQueries
 
 /-! Lean investigations of information bounds and computational complexity. -/

@@ -150,4 +150,98 @@ theorem read_witness_count (V : Machine) (x : Word) (s p : ℕ) (total : Thermal
     Verification.energy_le_term_count ..) _ accuracy, Int.toNat_natCast]
   exact verifier_residue V x s p total
 
+/-- The known number of configurations determines a second residue of the numerator. -/
+theorem size_congruence (E : A → ℕ) {C : ℕ} (bounded : ∀ v, E v ≤ C) (a : ℕ) :
+    numerator E C a ≡ Fintype.card A * denominator a ^ C [MOD a+1] := by
+  have same : a ≡ denominator a [MOD a+1] := by
+    change a % (a+1) = denominator a % (a+1)
+    rw [show denominator a = a+(a+1) by unfold denominator; omega, Nat.add_mod_right]
+  have term (v : A) : a ^ E v * denominator a ^ (C-E v) ≡ denominator a ^ C [MOD a+1] := by
+    have m := (same.pow (E v)).mul_right (denominator a ^ (C-E v))
+    simpa only [← pow_add, Nat.add_sub_of_le (bounded v)] using m
+  simpa [numerator] using sum_congr_mod Finset.univ term
+
+/-- Two different readings of equal-size spaces with the same integer energy ceiling
+must be separated by at least one step of their common arithmetic grid. -/
+theorem equal_size_spacing {B : Type*} [Fintype B] (E : A → ℕ) (F : B → ℕ)
+    {C : ℕ} (eBound : ∀ v, E v ≤ C) (fBound : ∀ v, F v ≤ C)
+    (size : Fintype.card A = Fintype.card B) (a : ℕ)
+    (less : Gibbs.partition E (parameter a) < Gibbs.partition F (parameter a)) :
+    Gibbs.partition E (parameter a) + ((a:ℚ)+1) / (denominator a : ℚ)^C ≤
+      Gibbs.partition F (parameter a) := by
+  have hd : 0 < (denominator a : ℚ)^C := by unfold denominator; positivity
+  have order : numerator E C a < numerator F C a := by
+    have r := mul_lt_mul_of_pos_right less hd
+    rw [← numerator_eq E eBound, ← numerator_eq F fBound] at r
+    exact_mod_cast r
+  have modE := size_congruence E eBound a
+  rw [size] at modE
+  have divides := (Nat.modEq_iff_dvd' order.le).mp (modE.trans (size_congruence F fBound a).symm)
+  have gap := Nat.le_of_dvd (Nat.sub_pos_of_lt order) divides
+  have step : numerator E C a + (a+1) ≤ numerator F C a := by omega
+  have cast : (numerator E C a : ℚ) + ((a:ℚ)+1) ≤ numerator F C a := by exact_mod_cast step
+  rw [numerator_eq E eBound, numerator_eq F fBound] at cast
+  apply le_of_mul_le_mul_right ?_ hd
+  rwa [add_mul, div_mul_cancel₀ _ hd.ne']
+
+theorem partition_calibration (E : A → ℕ) {C : ℕ} (bound : ∀ v, E v ≤ C)
+    {z u : ℚ} (hz : z ∈ Set.Icc 0 1) (hu : u ∈ Set.Icc 0 1) :
+    |Gibbs.partition E z - Gibbs.partition E u| ≤
+      (Fintype.card A : ℚ) * C * |z-u| := by
+  have point (v : A) : |z^E v-u^E v| ≤ |z-u| * (C : ℚ) := by
+    refine (abs_pow_sub_pow_le z u (E v)).trans ?_
+    have limit : max |z| |u| ≤ 1 := by
+      rw [abs_of_nonneg hz.1, abs_of_nonneg hu.1]
+      exact max_le hz.2 hu.2
+    have nonneg : 0 ≤ max |z| |u| := (abs_nonneg z).trans (le_max_left ..)
+    exact (mul_le_of_le_one_right (by positivity) (pow_le_one₀ nonneg limit)).trans
+      (mul_le_mul_of_nonneg_left (by exact_mod_cast bound v) (abs_nonneg _))
+  rw [Gibbs.partition, Gibbs.partition, ← Finset.sum_sub_distrib]
+  calc
+    _ ≤ ∑ v : A, |z^E v-u^E v| := Finset.abs_sum_le_sum_abs ..
+    _ ≤ ∑ _ : A, |z-u| * (C : ℚ) := Finset.sum_le_sum fun v _ => point v
+    _ = _ := by simp; ring
+
+theorem calibrated_readout (V : Machine) (x : Word) (s p : ℕ) (total : Thermal.TotalAt V x s p)
+    {u y : ℚ} (bath : u ∈ Set.Icc 0 1) :
+    let t := p+p+1
+    let C := Verification.terms t
+    let a := modulus s
+    let allowance := (1/4 : ℚ) / (denominator a : ℚ)^C
+    |y - Gibbs.partition (@Thermal.cost V x s t) u| < allowance →
+    (Fintype.card (Thermal.Configuration V s t) : ℚ) * C * |u-parameter a| ≤ allowance →
+    (readInteger C a y).toNat % a = Fintype.card (Thermal.AcceptingCertificates V x s p) := by
+  dsimp only
+  intro read calibration
+  apply read_witness_count V x s p total
+  have band := parameter_band s
+  have changeZ := partition_calibration (@Thermal.cost V x s (p+p+1))
+    (C := Verification.terms (p+p+1)) (fun v => Verification.energy_le_term_count ..)
+    bath (show parameter (modulus s) ∈ Set.Icc 0 1 from ⟨by linarith [band.1], by linarith [band.2]⟩)
+  have three := abs_sub_le y (Gibbs.partition (@Thermal.cost V x s (p+p+1)) u)
+    (Gibbs.partition (@Thermal.cost V x s (p+p+1)) (parameter (modulus s)))
+  have sum := add_lt_add_of_lt_of_le read (changeZ.trans calibration)
+  exact (three.trans_lt sum).trans_eq (by ring)
+
+/-- The warm decision uses only the positivity of the residue, on the original binary input. -/
+def residueLanguage (V : Machine) (s p : Polynomial ℕ) : Language := fun x =>
+  let w := s.eval x.length
+  let d := p.eval x.length
+  let t := d+d+1
+  decide (0 < numerator (@Thermal.cost V x w t) (Verification.terms t) (modulus w) % modulus w)
+
+theorem p_equals_np_iff_warm_residue :
+    PEqualsNP ↔ ∀ (V : Machine) (s p : Polynomial ℕ),
+      (∀ x, Thermal.TotalAt V x (s.eval x.length) (p.eval x.length)) → InP (residueLanguage V s p) := by
+  have same (V : Machine) (s p : Polynomial ℕ)
+      (h : ∀ x, Thermal.TotalAt V x (s.eval x.length) (p.eval x.length)) :
+      residueLanguage V s p = Thermal.prediction V s p := by
+    funext x
+    apply Bool.eq_iff_iff.mpr
+    simpa only [residueLanguage, decide_eq_true_eq] using
+      (residue_decides V x _ _ (h x)).trans (Thermal.prediction_iff V s p x (h x)).symm
+  rw [Thermal.p_equals_np_iff_thermal_prediction]
+  exact ⟨fun solve V s p h => (same V s p h).symm ▸ solve V s p h,
+    fun solve V s p h => same V s p h ▸ solve V s p h⟩
+
 end PhysicalPnp.Warm
