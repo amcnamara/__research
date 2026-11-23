@@ -7,6 +7,7 @@ import PhysicalPnp.BinarySATLiteralWriter
 import PhysicalPnp.BinarySATPhysical
 import PhysicalPnp.BinarySATReduction
 import PhysicalPnp.BinarySATTape
+import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
 import PhysicalPnp.DecoratedSampling
@@ -17,6 +18,7 @@ import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FixedBathTickets
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
+import PhysicalPnp.GibbsPatternMean
 import PhysicalPnp.HotChain
 import PhysicalPnp.IsingArticulation
 import PhysicalPnp.IsingCertificatePins
@@ -70,6 +72,8 @@ import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
+import PhysicalPnp.UniformVerifierSearch
+import PhysicalPnp.VerifierThermalDefects
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessDetectorNoise
 import PhysicalPnp.WitnessHorizon
