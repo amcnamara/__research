@@ -139,6 +139,35 @@ theorem zero_count (F : Formula n) (aff : affine? F=true) (pins : Pins n) :
   have zero (a : Fin n→Bool) : violations F a=0 ↔ F.eval a=true := HotReadout.violations_zero F a
   simpa only [atLevel,Fin.val_zero,zero] using h
 
+/-- A pin may exclude every absolute minimizer. Each factor counts the
+zero-charge allowed values at one coordinate, including both values when tied. -/
+theorem pinned_ground (F : Formula n) (aff : affine? F=true) (pins : Pins n) :
+    (histogram F pins).levels[(floorIndex F).val]=
+      ∏ i,(localTerm (permits pins i false) (penalty F i false) (0 : ℕ)+
+        localTerm (permits pins i true) (penalty F i true) 0) := by
+  rw [ground_count F aff,atLevel,Finset.card_filter]
+  have h := independent 0 (penalty F) pins (0 : ℕ)
+  simp only [zero_add,pow_zero,one_mul] at h
+  refine Eq.trans ?_ h
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [normal F aff,zero_pow_eq]
+  by_cases ok : Extends pins a <;> simp [ok]
+
+/-- Without pins, every zero unary coefficient gives one independent binary
+choice in the ground space, even when the minimum energy is positive. -/
+theorem ground_degeneracy (F : Formula n) (aff : affine? F=true) :
+    (histogram F []).levels[(floorIndex F).val]=
+      2^(Finset.univ.filter (fun i : Fin n=>gap F i=0)).card := by
+  have site_count (i : Fin n) :
+      localTerm (permits [] i false) (penalty F i false) (0 : ℕ)+
+      localTerm (permits [] i true) (penalty F i true) 0=(if gap F i=0 then 2 else 1) := by
+    cases h : choice F i <;> by_cases w : gap F i=0 <;> simp [permits,penalty,localTerm,h,w,zero_pow_eq]
+  rw [pinned_ground F aff]
+  simp_rw [site_count]
+  rw [← Finset.prod_const]
+  exact (Finset.prod_filter (fun i : Fin n=>gap F i=0) (fun _ => (2 : ℕ))).symm
+
 /-- Every cell during execution fits in one more binary digit than the
 number of already processed sites. This includes inconsistent pins. -/
 theorem register_bound (m floor : ℕ) (ss : List Site) (j : Fin (m+1)) :
