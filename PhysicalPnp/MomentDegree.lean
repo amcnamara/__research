@@ -103,4 +103,18 @@ theorem sparse_low_order {d r} (s : Finset (Bits d)) (few : s.card ≤ r) (yes :
   simp only [mask, Finset.mem_filter, Finset.mem_univ, true_and, ← e x]
   cases a : eval p x <;> decide
 
+/-- Every proposed setting, including those that return zero, has the bounded order. -/
+theorem bank_order {d r} {q : Finset (Bits d)} (hq : q ∈ bank d r) :
+    ∃ p : Phase (Fin d), CubicEncoding.degreeLE p r.log2 ∧ q = Finset.univ.filter (fun x => eval p x) := by
+  obtain ⟨row,hr,member⟩ := List.mem_flatten.mp hq
+  obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hr
+  obtain ⟨k,rfl⟩ := List.mem_ofFn.mp member
+  obtain ⟨t,lower,reps⟩ := moment_order d j
+  obtain ⟨p,deg,e⟩ := reps k
+  have le : t ≤ r.log2 := (Nat.le_log2 (by have := j.isLt; omega)).mpr (lower.trans j.isLt)
+  refine ⟨p,fun u hu => (deg u hu).trans le,?_⟩
+  ext x
+  simp only [mask, Finset.mem_filter, Finset.mem_univ, true_and, ← e x]
+  cases a : eval p x <;> decide
+
 end PhysicalPnp.MomentDegree

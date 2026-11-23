@@ -8,6 +8,7 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.Padding
 import PhysicalPnp.ParsimoniousCNF
 import PhysicalPnp.PhaseCompression
+import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
