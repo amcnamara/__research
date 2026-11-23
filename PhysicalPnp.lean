@@ -1,4 +1,5 @@
 import PhysicalPnp.GroundEnergy
+import PhysicalPnp.HistoryCount
 import PhysicalPnp.Latency
 import PhysicalPnp.Padding
 import PhysicalPnp.QuantumReadout
