@@ -97,4 +97,18 @@ theorem refutes_pair (yes : Bool) : refutes (ClausePairObservation.formula yes)=
     apply refutes_sound _ bad
     exact ⟨ClausePairObservation.sample,(ClausePairObservation.accepts ..).mpr ⟨rfl,by decide,by decide⟩⟩
 
+set_option maxRecDepth 9000 in
+set_option maxHeartbeats 1200000 in
+/-- Executing the witness search on the same two public signed files also decides the pair. -/
+theorem find_pair (yes : Bool) : (findModel (ClausePairObservation.formula yes)).isSome=yes := by
+  cases yes with
+  | false =>
+    apply Bool.eq_false_iff.mpr
+    intro hit
+    obtain ⟨v,hv⟩ := Option.isSome_iff_exists.mp hit
+    exact refutes_sound _ (refutes_pair false) ⟨v.get,find_sound _ v hv⟩
+  | true =>
+    apply List.findSome?_isSome_iff.mpr
+    exact ⟨(1,true),by simp [queries],by decide +kernel⟩
+
 end PhysicalPnp.ClausePairProbe
