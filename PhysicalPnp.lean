@@ -20,6 +20,7 @@ import PhysicalPnp.PhaseCompression
 import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
+import PhysicalPnp.PlanarSpinGrid
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.RationalReconstruction
 import PhysicalPnp.ReferenceChain
