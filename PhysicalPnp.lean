@@ -12,7 +12,7 @@ import PhysicalPnp.PhaseResidue
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
-import PhysicalPnp.TripleTrees
+import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries
