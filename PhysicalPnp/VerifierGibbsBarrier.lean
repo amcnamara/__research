@@ -96,6 +96,67 @@ theorem one_step_control (n : ℕ) :
   refine ⟨(VerifierActivationBarrier.one_step_control n 2).1,?_⟩
   exact (cold_scan _ 2 1023 (by decide)).trans (by norm_num [height])
 
+def incident (i : IsingPatchLayout.Spin N) : Finset (IsingPatchLayout.Bond N) := by
+  classical
+  exact Finset.univ.filter (fun b : IsingPatchLayout.Bond N => (IsingPatchLayout.ends b).1=i ∨ (IsingPatchLayout.ends b).2=i)
+
+private theorem mem_incident (i : IsingPatchLayout.Spin N) (b : IsingPatchLayout.Bond N) :
+    b∈incident i ↔ (IsingPatchLayout.ends b).1=i ∨ (IsingPatchLayout.ends b).2=i := by
+  classical
+  simp [incident]
+
+private theorem incident_degree (i : IsingPatchLayout.Spin N) : (incident i).card≤4 := by
+  classical
+  convert IsingPatchLayout.degree i using 2
+  ext b
+  simp [incident]
+
+def nearby (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchLayout.Spin N) (x : IsingPatchLayout.State N) :=
+  ∑ b ∈ incident i, IsingSignedPatch.bondCost neg x b
+
+private def outside (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchLayout.Spin N) (x : IsingPatchLayout.State N) :=
+  ∑ b ∈ (incident i)ᶜ, IsingSignedPatch.bondCost neg x b
+
+private theorem split_energy (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchLayout.Spin N) (x : IsingPatchLayout.State N) :
+    IsingSignedPatch.physicalEnergy neg x = nearby neg i x + outside neg i x :=
+  (Finset.sum_add_sum_compl (incident i) (IsingSignedPatch.bondCost neg x)).symm
+
+private theorem outside_flip (neg : IsingPatchNetwork.Cable N → Bool) (i : IsingPatchLayout.Spin N) (x : IsingPatchLayout.State N) :
+    outside neg i (GibbsSingleSpin.flip i x) = outside neg i x := by
+  apply Finset.sum_congr rfl
+  intro b hb
+  have absent : ¬((IsingPatchLayout.ends b).1=i ∨ (IsingPatchLayout.ends b).2=i) :=
+    fun e => Finset.mem_compl.mp hb ((mem_incident i b).mpr e)
+  have hl : (IsingPatchLayout.ends b).1 ≠ i := fun h => absent (.inl h)
+  have hr : (IsingPatchLayout.ends b).2 ≠ i := fun h => absent (.inr h)
+  simp only [IsingSignedPatch.bondCost,GibbsSingleSpin.flip,if_neg hl,if_neg hr]
+
+/-- After choosing a physical site, the heat-bath coin depends only on the
+incident unit bonds. Every nonincident term cancels from the conditional law. -/
+theorem four_bond_update (F : Formula d) (k : ℕ) {z : ℝ} (positive : 0<z)
+    (i : PhysicalSpin F k) (x : State F k) :
+    let neg := IsingListPatch.cableSign (VerifierCliquePadding.network F k)
+    let y := GibbsSingleSpin.flip i x
+    (incident i).card ≤ 4 ∧ (GibbsSingleSpin.site (energy F k) positive i).prob x y =
+      z^(nearby neg i y) / (z^(nearby neg i x)+z^(nearby neg i y)) := by
+  dsimp only
+  refine ⟨incident_degree i,?_⟩
+  have different : GibbsSingleSpin.flip i x ≠ x := by
+    intro eq
+    have h := GibbsSingleSpin.flip_distance i x
+    rw [eq,hammingDist_self] at h
+    contradiction
+  let neg := IsingListPatch.cableSign (VerifierCliquePadding.network F k)
+  let y := GibbsSingleSpin.flip i x
+  have coin : (GibbsSingleSpin.site (energy F k) positive i).prob x y =
+      z^(IsingSignedPatch.physicalEnergy neg y) / (z^(IsingSignedPatch.physicalEnergy neg x)+z^(IsingSignedPatch.physicalEnergy neg y)) := by
+    change (if y=x then _ else 0) + (if y=y then _ else 0) = _
+    rw [if_neg different,if_pos rfl,zero_add]
+    rfl
+  rw [coin,split_energy neg i y,split_energy neg i x,outside_flip neg i x]
+  simp only [pow_add,← add_mul]
+  exact mul_div_mul_right _ _ (pow_pos positive _).ne'
+
 end
 
 end PhysicalPnp.VerifierGibbsBarrier
