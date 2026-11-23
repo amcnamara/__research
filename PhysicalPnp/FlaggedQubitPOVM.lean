@@ -1,5 +1,5 @@
 import PhysicalPnp.FlaggedQubitComplex
-import PhysicalPnp.SignedCutQubitCommon
+import PhysicalPnp.SignedCutQubitBasis
 
 /-! A normalized complex measurement on the joint flag and qubit. The
 outcome operators may have arbitrary coherences. Their complete classical
@@ -124,6 +124,40 @@ theorem shared_loss (P : POVM A) :
     SignedCutQubitCommon.delta ≤ SignedCutQubitSpindle.target (.inr (some 1))-tv P (.inr (some 1)) ∨
     SignedCutQubitCommon.delta ≤ SignedCutQubitSpindle.target (.inr (some 2))-tv P (.inr (some 2)) := by
   simpa only [tv_eq] using SignedCutQubitCommon.shared_loss (toAffine P)
+
+theorem tv_upper (P : POVM A) (b : Bond 3) : tv P b≤SignedCutQubitSpindle.target b := by
+  rw [tv_eq]
+  exact SignedCutQubitCommon.tv_upper _ _
+
+theorem independently_attained (b : Bond 3) :
+    ∃ P : POVM (Bool × Bool),tv P b=SignedCutQubitSpindle.target b := by
+  obtain ⟨M,best⟩ := SignedCutQubitCommon.independently_attained b
+  exact ⟨realize M,by rw [tv_eq,roundtrip,best]⟩
+
+def optimal : POVM (Bool × Bool) := realize SignedCutQubitCommon.optimal
+
+theorem optimal_tv (b : Bond 3) : tv optimal b=SignedCutQubitCommon.tv SignedCutQubitCommon.optimal b := by
+  rw [optimal,tv_eq,roundtrip]
+
+theorem optimal_error (b : Bond 3) : |SignedCutQubitSpindle.target b-tv optimal b|≤SignedCutQubitCommon.delta := by
+  rw [optimal_tv]
+  exact SignedCutQubitCommon.optimal_error b
+
+theorem critical_pairs : (SignedCutQubitSpindle.target (.inr (some 1))-tv optimal (.inr (some 1))=SignedCutQubitCommon.delta) ∧
+    (SignedCutQubitSpindle.target (.inr (some 2))-tv optimal (.inr (some 2))=SignedCutQubitCommon.delta) := by
+  simp only [optimal_tv]
+  exact ⟨SignedCutQubitCommon.optimal_one,SignedCutQubitCommon.optimal_two⟩
+
+/-- The lower and upper thresholds coincide across all finite-outcome POVMs. -/
+theorem feasible_iff (eps : ℝ) :
+    (∃ n : ℕ,∃ P : POVM (Fin n),∀ b,|SignedCutQubitSpindle.target b-tv P b|≤eps) ↔
+      SignedCutQubitCommon.delta≤eps := by
+  rw [← SignedCutQubitCommon.feasible_iff]
+  constructor
+  · rintro ⟨n,P,fits⟩
+    exact ⟨n,toAffine P,by simpa only [tv_eq] using fits⟩
+  · rintro ⟨n,M,fits⟩
+    exact ⟨n,realize M,by simpa only [tv_eq,roundtrip] using fits⟩
 
 end
 end PhysicalPnp.FlaggedQubitPOVM
