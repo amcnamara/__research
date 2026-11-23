@@ -1,5 +1,5 @@
 import PhysicalPnp.ParityComposition
-import PhysicalPnp.WitnessFilters
+import PhysicalPnp.ConditionalIsolation
 
 /-! Combine a common table of affine tests into a single first-bit readout
 for each original binary input. -/
@@ -40,6 +40,18 @@ theorem single_readout (V : Machine) (n w t : ℕ)
         bit (compose (experiments (ParsimoniousCNF.verifierCNF V (List.ofFn x) w t) table)) = 1 := by
   obtain ⟨table,works⟩ := compiled_advice V n w t total
   exact ⟨table,fun x => (works x).trans (any_report _ table).symm⟩
+
+/-- A uniform, executable choice of the table on ordinary input. Its setup evaluates
+finite counting sums, for which no polynomial running time is assumed. -/
+def calibrated (V : Machine) (x : Word) (w t : ℕ) : Packet :=
+  compose (experiments (ParsimoniousCNF.verifierCNF V x w t)
+    (ConditionalIsolation.compiledTable V x.length w t))
+
+theorem calibrated_decides (V : Machine) (x : Word) (w t : ℕ) (total : Thermal.TotalAt V x w t) :
+    Thermal.Accepts V x w t ↔ bit (calibrated V x w t) = 1 := by
+  have h := ConditionalIsolation.compiledTable_correct V x.length w t x.get
+    (by simpa using total)
+  simpa only [List.ofFn_get, calibrated] using h.trans (any_report _ _).symm
 
 private theorem sum_bound {α : Type*} (ps : List α) (v : α → ℕ) (b : ℕ)
     (bounded : ∀ p ∈ ps, v p ≤ b) : (ps.map v).sum ≤ ps.length*b := by
