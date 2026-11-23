@@ -24,6 +24,8 @@ The field-free arrangement uses at most 115 Boolean spins at a fine-lattice site
 
 Spin encodings of NP problems have a long history. Lucas gives Ising formulations for the 21 problems on Karp’s list. Barahona distinguishes planar zero-field models admitting exact algorithms from other geometries and fields. The square layout here has multiple channels at a coordinate and permits wires to pass independently at a crossing. A planar embedding of the *interaction graph* is a stronger requirement. [Lucas](https://arxiv.org/abs/1302.5843) · [Barahona](https://doi.org/10.1088/0305-4470/15/10/028)
 
+In this particular compiler the interaction graph contains $K_{3,2t+1}$ as a minor for every verifier at cutoff $t$. With the classical surface genus bound, the orientable genus is at least $\lceil t/2\rceil$. Padding the clock of a machine that always accepts in one transition produces the same growth. This identifies the cost of direct enumeration across the graph's handles and explains why it cannot by itself measure the decision time of the underlying language. [Minor construction and scope of the topology argument](ising-genus.md) · [Algorithms on the signed bonds](ising-syndromes.md)
+
 ## The cost of reading both spins
 
 Let $u$ be the probability of disagreement. The probabilities of 00 and 11 are each $(1-u)/2$, and those of 01 and 10 are each $u/2$. Recording the full ordered pair adds a fair orientation independent of the disagreement. For any randomized rule that branches on all four outcomes across independent preparations, Lean constructs a rule on just the disagreement bits with exactly the same acceptance probability. [Four-outcome law and transcript theorem](../PhysicalPnp/IsingJointReadout.lean)

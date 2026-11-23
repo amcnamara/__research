@@ -389,3 +389,25 @@ It survives in whether two spins in the same cell agree. One spin supplies a loc
 Imagine paying four units for each pair of five spins that points the same way. Try every split. The cheapest has two spins pointing one way and three the other. That costs sixteen. Yet we can give an observer probability tables for every group of four spins, consistent on every shared measurement, which predict a cost of fifteen. Even checking the variance of every weighted sum of the five spins fails to expose the problem.
 
 The tell is an integer. The tables say that the total magnetization is always zero. Five signs, each either plus one or minus one, always add up to an odd number. A symbolic algorithm that looks for that parity condition catches the impossible reading immediately. The counterexample tests what local consistency can establish and points to the global information a better algorithm can use. [Five-spin calculation and general odd-size proof](research/ising-marginals.md)
+
+## 2026-11-23 · What happens if we give the observer the wiring diagram?
+
+Someone holding the signed bond list can follow the wires and write equations for the mistakes around each loop. On a tree of triangles, even a long list of independent loops is cheap to handle. Five frustrated triangles joined at single spins have exactly 243 lowest-energy configurations when one spin is fixed. We can get that count by multiplying five small answers. Another shortcut uses the topology of the network. Our verifier graphs can need arbitrarily many handles to draw without crossings, even when their input machine always answers yes after one step. Watching an algorithm struggle with that diagram would tell us something about the diagram. The original word still has its one-step answer. [Counting on the public bonds](research/ising-syndromes.md) · [One-step topology control](research/ising-genus.md)
+
+## 2026-11-23 · Putting the impossible energy on a square grid
+
+Five spins all interacting with one another is a convenient thought experiment. I wanted to know whether its one-unit energy discrepancy depended on putting too many interactions in the same place. We replaced each logical spin with a square patch. A disagreement inside a patch costs a broken ordinary bond. That lets us prove that choosing one sign for the entire patch can never make the best achievable energy worse. Wires from different patches can cross using two spins at that site.
+
+The discrepancy survives with only four unit bonds touching any site. As the patches grow, a method that stores an entry for every pattern it measures needs more entries than any fixed polynomial in the grid's area before it rules out the false energy. Yet summing one spin from each patch and checking parity still catches it. The storage cost depends on what the observer insists on writing down. [Grid, storage bound and short check](research/ising-marginals.md#what-an-explicit-table-must-store)
+
+## 2026-11-23 · A table that passes every odd-sum test
+
+The five-spin example raised a natural possibility. Perhaps checking the parity of *every* weighted sum of spins would catch all impossible measurements. A seven-point drawing gives a case where all the odd-sum tests pass. Each of its seven lines carries four spins. Read any three complete lines and a genuine twelve-spin experiment can reproduce all their pair readings. Now take the three lines through one point and a fourth line that misses it. The readings require that point to be chosen one third of the time. Whenever it is chosen, there is nowhere left to put the choice required on the fourth line.
+
+The contradiction has an energy we can read off. The proposed measurements predict 168 broken bonds. Every physical assignment breaks at least 176, and we found one that breaks exactly 176. A stronger weighted-sum test can expose the problem too. It combines the line conditions into one integer check whose largest coefficient takes 109 bits. Here the geometry tells us why the check works. Finding equally informative checks from an arbitrary verifier is still open. [Four-line obstruction, energy and integer check](research/ising-fano.md)
+
+## 2026-11-23 · How wrong does one reading have to be?
+
+An impossible prediction at infinite precision leaves a practical question. How close can a genuine set of spins come? For the 28-spin table we found the exact answer. Allow each pair reading to move independently. Some pair's probability of agreement must change by **at least one forty-second**. There is a genuine distribution that attains exactly that error on every distinct pair at once.
+
+It takes just 28 equally likely configurations. Choose one of the vectors used to build the drawing. Each spin takes the sign of its vector’s inner product with the chosen one. This reduces every distinct-pair correlation to six sevenths of its proposed strength. The sum of seven squared readings certifies that the original correlations cannot be matched any more closely. We have both a bound on the error and an explicit ensemble that attains it. [Threshold and realizing distribution](research/ising-fano.md#the-exact-measurement-tolerance)
