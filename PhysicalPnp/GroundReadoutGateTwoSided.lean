@@ -136,4 +136,126 @@ theorem blind_realized (setting : Bool) (x : Row b) : blind setting x ↔
   · rintro ⟨s,ok,_⟩
     exact ok.2 ()
 
+/-- A setting either accepts outright, or inspects one gate with a prescribed
+value for its incoming accumulator. -/
+abbrev Setting (b : ℕ) := Option (Fin b × Bool)
+
+def legalAt (sign : Fin b → Bool) (x : Row b) (i : Fin b) : Bool :=
+  GroundReadoutGate.gate (sign i) (fun j => x (i,j))
+
+def legalBlocks (sign : Fin b → Bool) (x : Row b) : Finset (Fin b) :=
+  Finset.univ.filter (fun i => legalAt sign x i=true)
+
+def inspect (sign : Fin b → Bool) : Setting b → Row b → Prop
+  | none,_ => True
+  | some (i,t),x => x (i,0)=t ∧ legalAt sign x i=true
+
+/-- The selected block uses one one-site pin and one two-site truth table.
+The other blocks' spins do not occur in these probes. -/
+def inspectProbes (sign : Fin b → Bool) : Setting b → List (GroundReadoutMajority.Probe (Fin b × Fin 3))
+  | none => []
+  | some (i,t) => [⟨(i,0),(i,0),fun a _ => a==t⟩,⟨(i,1),(i,2),fun a c => c==(t || (a==sign i))⟩]
+
+theorem probe_count (sign : Fin b → Bool) (s : Setting b) : (inspectProbes sign s).length ≤ 2 := by
+  cases s with
+  | none => simp [inspectProbes]
+  | some p => rcases p with ⟨i,t⟩; rfl
+
+theorem probes_spec (sign : Fin b → Bool) (s : Setting b) (x : Row b) :
+    (∀ p∈inspectProbes sign s,p.test x=true) ↔ inspect sign s x := by
+  cases s with
+  | none => simp [inspectProbes,inspect]
+  | some p =>
+    rcases p with ⟨i,t⟩
+    simp only [inspectProbes,List.mem_cons,List.not_mem_nil,or_false,forall_eq_or_imp,forall_eq,
+      GroundReadoutMajority.Probe.test,beq_iff_eq,inspect,legalAt,GroundReadoutGate.gate]
+    exact and_congr_right fun h => by rw [h]
+
+theorem inspected_closed (sign : Fin b → Bool) (s : Setting b) : Closed (inspect sign s) := by
+  intro x y z hx hy hz
+  apply (probes_spec ..).mp
+  intro p hp
+  exact p.preserved x y z ((probes_spec ..).mpr hx p hp) ((probes_spec ..).mpr hy p hp)
+    ((probes_spec ..).mpr hz p hp)
+
+/-- The physical witness is the exposed assignment itself. All bonds are
+absent and every unary energy is zero. -/
+def free (b : ℕ) : SignedCut.Network (Fin b × Fin 3) (Fin 0) := ⟨Fin.elim0,Fin.elim0,Fin.elim0⟩
+
+theorem inspected_realized (sign : Fin b → Bool) (s : Setting b) (x : Row b) : inspect sign s x ↔
+    ∃ y, GroundReadoutMajority.Ground (free b) (fun _ => 0) (fun _ _ => 0) 0
+      (fun j : Fin (inspectProbes sign s).length => (inspectProbes sign s).get j) y ∧
+      GroundReadoutMajority.read id (fun _ => false) y=x := by
+  have same (y : Row b) : GroundReadoutMajority.read id (fun _ => false) y=y :=
+    funext fun j => Bool.false_xor (y j)
+  have tests (y : Row b) : (∀ j : Fin (inspectProbes sign s).length, ((inspectProbes sign s).get j).test y=true) ↔
+      inspect sign s y := by
+    rw [←probes_spec]
+    simp [List.forall_mem_iff_getElem,Fin.forall_iff]
+  constructor
+  · intro h
+    exact ⟨x,⟨by simp [SignedGroundMedian.energy],(tests x).mpr h⟩,same x⟩
+  · rintro ⟨y,ok,h⟩
+    rw [same] at h
+    exact h ▸ (tests y).mp ok.2
+
+def weight (b : ℕ) (_ : Setting b) : ℚ := 1/(2*b+1)
+
+theorem weight_nonneg (s : Setting b) : 0≤weight b s := by unfold weight; positivity
+
+theorem weight_unit (b : ℕ) : (∑ s : Setting b,weight b s)=1 := by
+  have den : 2*(b:ℚ)+1≠0 := by positivity
+  simp [weight,Setting]
+  field_simp
+  ring
+
+/-- Each legal block contributes exactly one compatible choice of its
+incoming bit, and the always-passing setting contributes one more. -/
+theorem inspect_rate (sign : Fin b → Bool) (x : Row b) :
+    acceptance (weight b) (inspect sign) x = (((legalBlocks sign x).card:ℚ)+1)/(2*b+1) := by
+  classical
+  let u : ℚ := 1/(2*b+1)
+  have pair (i : Fin b) : (∑ t : Bool,if inspect sign (some (i,t)) x then u else 0) =
+      if legalAt sign x i then u else 0 := by
+    cases h : x (i,0) <;> cases hit : legalAt sign x i <;> simp [Fintype.sum_bool,inspect,h,hit]
+  change (∑ s : Setting b,if inspect sign s x then u else 0) = _
+  rw [Fintype.sum_option,Fintype.sum_prod_type]
+  rw [if_pos (show inspect sign none x from True.intro)]
+  simp only [pair]
+  rw [← Finset.sum_filter]
+  change u+∑ _ ∈ legalBlocks sign x,u=_
+  simp only [Finset.sum_const,nsmul_eq_mul,u]
+  ring
+
+theorem valid_iff_all (sign : Fin b → Bool) (x : Row b) : Valid sign x ↔ (legalBlocks sign x).card=b := by
+  have sizes : (legalBlocks sign x).card=b ↔ legalBlocks sign x=Finset.univ := by
+    simpa only [Fintype.card_fin] using Finset.card_eq_iff_eq_univ (legalBlocks sign x)
+  rw [sizes,Finset.eq_univ_iff_forall]
+  simp [Valid,legalBlocks,legalAt]
+
+def upper (b : ℕ) : ℚ := (b:ℚ)/(2*b+1)
+
+theorem attainable (sign : Fin b → Bool) :
+    Guarantees (weight b) (inspect sign) sign (upper b) (upper b) := by
+  have den : (0:ℚ)<2*b+1 := by positivity
+  constructor
+  · intro x h
+    rw [inspect_rate,(valid_iff_all ..).mp h,upper]
+    apply le_of_eq
+    field_simp
+    ring
+  · intro x h
+    rw [inspect_rate,upper]
+    apply (div_le_div_iff_of_pos_right den).mpr
+    have less : (legalBlocks sign x).card < b := lt_of_le_of_ne
+      (by simpa using Finset.card_le_univ (legalBlocks sign x)) (fun eq => h ((valid_iff_all ..).mpr eq))
+    exact_mod_cast (show (legalBlocks sign x).card+1 ≤ b from less)
+
+theorem attainable_deficit (b : ℕ) : 1/2-upper b=1/((4:ℚ)*b+2) := by
+  unfold upper
+  have h : (2*(b:ℚ)+1)≠0 := by positivity
+  have k : (4*(b:ℚ)+2)≠0 := by positivity
+  field_simp
+  ring
+
 end PhysicalPnp.GroundReadoutGateTwoSided
