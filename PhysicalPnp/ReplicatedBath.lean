@@ -55,16 +55,17 @@ private theorem no_cost (F : Formula d) (no : ¬Nonempty (ParsimoniousCNF.Models
   rw [← IsingImprovement.reference_energy]
   exact le_of_not_gt fun lt => no ⟨IsingImprovement.modelOfImprovement F s lt⟩
 
-private theorem suppressed (n : ℕ) : (2 : ℚ)^n * z^(4 * (n+3)) ≤ 1/8 := by
+private theorem suppressed (n : ℕ) : (2 : ℚ)^n * z^(4 * (n+3)) ≤ 1/27 := by
   rw [pow_mul]
   have h := pow_le_pow_left₀ (by norm_num : (0 : ℚ) ≤ z^4)
-    (by norm_num : z^4 ≤ (1/2 : ℚ)) (n+3)
+    (by norm_num : z^4 ≤ (1/3 : ℚ)) (n+3)
   calc
-    _ ≤ (2 : ℚ)^n * (1/2 : ℚ)^(n+3) := mul_le_mul_of_nonneg_left h (by positivity)
-    _ = _ := by rw [pow_add, ← mul_assoc, ← mul_pow]; norm_num
+    _ ≤ (2 : ℚ)^n * (1/3 : ℚ)^(n+3) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = (2/3 : ℚ)^n * (1/27) := by rw [pow_add, ← mul_assoc, ← mul_pow]; norm_num
+    _ ≤ _ := mul_le_of_le_one_left (by norm_num) (pow_le_one₀ (by norm_num) (by norm_num))
 
 theorem no_mass (F : Formula d) (no : ¬Nonempty (ParsimoniousCNF.Models F)) :
-    relativeTotal F ≤ 1/8 := by
+    relativeTotal F ≤ 1/27 := by
   have point (s : State F) : z^(copies F * (energy F s - floor F)) ≤ z^(4 * (sites F+3)) := by
     have gap : 2 ≤ energy F s - floor F := by have := no_cost F no s; omega
     apply pow_le_pow_of_le_one (by norm_num) (by norm_num)
@@ -90,6 +91,27 @@ theorem read_total (F : Formula d) (meter : ℚ) (lo : total F / 2 ≤ meter)
   · intro yes
     have bound := mul_le_mul_of_nonneg_left (yes_mass F yes) pos.le
     linarith
+
+/-- Simultaneous factor-two uncertainty in the measured sum and the common
+positive calibration still leaves a gap between the possible ratios. -/
+theorem read_pair (F : Formula d) (meter calibration : ℚ) (lo : total F / 2 ≤ meter)
+    (hi : meter ≤ 2*total F) (baseLo : scale F / 2 ≤ calibration)
+    (baseHi : calibration ≤ 2*scale F) : calibration / 5 < meter ↔ Nonempty (ParsimoniousCNF.Models F) := by
+  have pos := scale_pos F
+  rw [normalized] at lo hi
+  constructor
+  · intro high
+    by_contra no
+    have bound := mul_le_mul_of_nonneg_left (no_mass F no) pos.le
+    linarith only [baseLo, hi, high, bound, pos]
+  · intro yes
+    have bound := mul_le_mul_of_nonneg_left (yes_mass F yes) pos.le
+    linarith only [baseHi, lo, bound, pos]
+
+theorem effective_fugacity (F : Formula d) :
+    total F = Gibbs.partition (energy F) (z^(copies F)) := by
+  simp only [total, Gibbs.partition, parallel_energy, ← pow_mul]
+  rfl
 
 def language (V : Machine) (w t : Polynomial ℕ) : Language := fun x =>
   let F := ParsimoniousCNF.verifierCNF V x (w.eval x.length) (t.eval x.length)
