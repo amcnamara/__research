@@ -139,6 +139,25 @@ theorem gap_identity (c : W → I → ℤ) (M : I → I → ℝ) (diag : ∀i,M 
   rw [h,moment_identity c M diag]
   ring
 
+/-- When the table comes from normalized weights on genuine binary configurations,
+the predicted energy equals the mean of the executable bond costs. -/
+theorem physical_mean {S : Type*} [Fintype S] (c : W → I → ℤ) (p : S → ℝ) (obs : S → I → Bool)
+    (norm : ∑ x,p x=1) :
+    predicted c (IsingParityWitness.moment p obs)=∑ x,p x*(energy c (obs x):ℝ) := by
+  have sums : candidate c (IsingParityWitness.moment p obs) = ∑ x,p x*(square c (obs x):ℝ) := by
+    simp only [candidate,IsingParityWitness.expectation]
+    rw [Finset.sum_comm]
+    simp [square,Finset.mul_sum]
+  have physical (x : S) : (square c (obs x):ℝ)=(baseline c:ℝ)+2*(energy c (obs x):ℝ) := by
+    exact_mod_cast spin_identity c (obs x)
+  simp_rw [physical,mul_add] at sums
+  rw [Finset.sum_add_distrib,← Finset.sum_mul,norm,one_mul] at sums
+  have scale : (∑ x,p x*(2*(energy c (obs x):ℝ)))=2*(∑ x,p x*(energy c (obs x):ℝ)) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun x _ => by ring)
+  rw [scale,moment_identity c _ (IsingParityWitness.moment_diag p obs norm)] at sums
+  linarith
+
 /-- Unary unit-bond output length is charged even when coefficients are supplied in binary. -/
 theorem edge_bound (c : W → I → ℤ) :
     Fintype.card (Edge c)≤∑ w,(∑ i,(c w i).natAbs)^2 := by
