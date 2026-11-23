@@ -21,7 +21,7 @@ def Accurate (P : Word → Prop) (w : ℕ) (ask : Query → Bool) : Prop :=
 structure Run where
   result : Option Word
   trace : List Query
-  deriving Repr
+  deriving DecidableEq, Repr
 
 private def record (q : Query) (run : Run) : Run := ⟨run.result, q :: run.trace⟩
 
@@ -169,6 +169,41 @@ theorem seek_correct {P : Word → Prop} {ask : Query → Bool} (w : ℕ)
       | some z =>
         rw [outcome] at old
         exact ⟨old.1, old.2.1.trans (Nat.le_succ _), fun y hy ok => old.2.2 y (shrink y hy ok) ok⟩
+
+private theorem fill_stable (ideal actual : Query → Bool) (k r : ℕ) (p : Word)
+    (agree : ∀ q ∈ (fill ideal k r p).trace, actual q = ideal q) :
+    fill actual k r p = fill ideal k r p := by
+  induction r generalizing p with
+  | zero => rfl
+  | succ r ih =>
+    let q : Query := ⟨k,p ++ [false]⟩
+    have first : actual q = ideal q := agree q List.mem_cons_self
+    change record q (fill actual k r (p ++ [!(actual q)])) =
+      record q (fill ideal k r (p ++ [!(ideal q)]))
+    rw [first]
+    exact congrArg (record q) (ih _ (fun t ht => agree t (List.mem_cons_of_mem _ ht)))
+
+/-- Only the ideal run's actual questions need agreement, including when the
+other detector could behave arbitrarily on unreached branches. -/
+theorem seek_stable (ideal actual : Query → Bool) (w : ℕ)
+    (agree : ∀ q ∈ (seek ideal w).trace, actual q = ideal q) : seek actual w = seek ideal w := by
+  induction w with
+  | zero => simp [seek, agree ⟨0,[]⟩ List.mem_cons_self]
+  | succ w ih =>
+    let q : Query := ⟨w+1,[]⟩
+    have first : actual q = ideal q := agree q List.mem_cons_self
+    simp only [seek, show actual ⟨w+1,[]⟩ = ideal ⟨w+1,[]⟩ from first]
+    cases b : ideal q with
+    | false =>
+      have no : ideal ⟨w+1,[]⟩ = false := b
+      simp only [no, Bool.false_eq_true, if_false]
+      apply congrArg (record q)
+      exact ih (fun t ht => agree t (by simp [seek, record, no, ht]))
+    | true =>
+      have yes : ideal ⟨w+1,[]⟩ = true := b
+      simp only [yes, if_true]
+      apply congrArg (record q)
+      exact fill_stable _ _ _ _ _ (fun t ht => agree t (by simp [seek, record, yes, ht]))
 
 /-- Any protocol that can distinguish the empty family and every singleton family
 of bounded words needs at least this many bits in a padded binary transcript.
