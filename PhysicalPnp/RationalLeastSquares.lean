@@ -126,4 +126,23 @@ theorem optimal (d : ℕ) (A : Mat (d+1)) (sym : Symmetric A) (pos : PSD A) (v :
   simpa only [normalized,RationalNegativeDirection.table_eq,←flip_left A (lastMin d (flipMatrix A)),flip_value]
     using last_optimal d (flipMatrix A) s h (flipVector v) one
 
+/-- A zero residual is decidable by evaluating the returned vector, even
+when the matrix has a nontrivial kernel. -/
+theorem zero_iff (d : ℕ) (A : Mat (d+1)) (sym : Symmetric A) (pos : PSD A) :
+    quad A (normalized d A)=0 ↔ ∃ v : Vec (d+1),v 0=1 ∧ quad A v=0 := by
+  constructor
+  · exact fun h => ⟨_,constant_term d A,h⟩
+  · rintro ⟨v,fixed,kernel⟩
+    exact le_antisymm ((optimal d A sym pos v fixed).trans_eq kernel) (pos _)
+
+/-- Both a zero pivot and a nonzero off-diagonal coupling occur in
+the form (2x₀−x₁)² with a free third coordinate. -/
+theorem singular_example :
+    let A : Mat 3 := ![![4,-2,0],![-2,1,0],![0,0,0]]
+    normalized 2 A=![1,2,0] ∧ quad A (normalized 2 A)=0 := by decide +kernel
+
+theorem fractional_example :
+    let A : Mat 2 := ![![3,1],![1,2]]
+    normalized 1 A=![1,-1/2] ∧ quad A (normalized 1 A)=5/2 := by decide +kernel
+
 end PhysicalPnp.RationalLeastSquares
