@@ -1,4 +1,5 @@
 import PhysicalPnp.IsingSyndrome
+import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! Strictly materialized dynamic programming on the k fundamental cycle parities
 and the requested Hamming weight. -/
@@ -223,5 +224,99 @@ theorem count_work (T : Tree n) (chords : Vector (Edge (n+1)) k) (b : ℕ) :
     omega
   · simp only [meteredCount, if_neg h]
     omega
+
+/-- One dynamic program returns the entire weight enumerator. Row collection
+charges one length-k lookup and three vector operations per coefficient. -/
+def spectrum (T : Tree n) (chords : Vector (Edge (n+1)) k) : Meter (Vector ℕ (n+k+1)) :=
+  let code := prepare T chords
+  let tab := tables (n+k) code.value
+  ⟨Vector.ofFn (fun j => (tab.value[j.val].fetch (fun _ => false)).value),
+   code.work+tab.work+(n+k+1)*(k+4)+2⟩
+
+theorem spectrum_get (T : Tree n) (chords : Vector (Edge (n+1)) k) (j : Fin (n+k+1)) (r : Bool) :
+    (spectrum T chords).value[j.val] = Fintype.card {x : Bits (n+1) // x 0=r ∧ energy T chords x=j.val} := by
+  rw [← tableCount_correct]
+  simp only [spectrum, Vector.getElem_ofFn, prepare_value]
+  exact (tables_correct (compile T chords) (n+k) j _).trans
+    (tables_correct (compile T chords) j.val (Fin.last j.val) _).symm
+
+theorem spectrum_work (T : Tree n) (chords : Vector (Edge (n+1)) k) :
+    (spectrum T chords).work ≤ 2*k+1+n*(12*k+2)+(n+1)*layerBound k (n+k)+(n+k+1)*(k+4)+2 := by
+  simp only [spectrum, prepare_work]
+  have := tables_work (prepare T chords).value (n+k)
+  omega
+
+def minimum (T : Tree n) (chords : Vector (Edge (n+1)) k) : ℕ :=
+  (spectrum T chords).value.toList.findIdx (fun x => decide (0<x))
+
+private theorem spectrum_pos (T : Tree n) (chords : Vector (Edge (n+1)) k) (j : Fin (n+k+1)) (r : Bool) :
+    0 < (spectrum T chords).value[j.val] ↔ ∃ x : Bits (n+1), x 0=r ∧ energy T chords x=j.val := by
+  rw [spectrum_get _ _ _ r, Fintype.card_pos_iff]
+  exact ⟨fun ⟨x⟩ => ⟨x.val,x.property⟩, fun ⟨x,h⟩ => ⟨⟨x,h⟩⟩⟩
+
+theorem minimum_le (T : Tree n) (chords : Vector (Edge (n+1)) k) (x : Bits (n+1)) :
+    minimum T chords ≤ energy T chords x := by
+  by_contra! h
+  let j : Fin (n+k+1) := ⟨energy T chords x, Nat.lt_succ_of_le (energy_le T chords x)⟩
+  have yes := (spectrum_pos T chords j (x 0)).2 ⟨x,rfl,rfl⟩
+  have no := List.not_of_lt_findIdx (p := fun y : ℕ => decide (0<y))
+    (xs := (spectrum T chords).value.toList) h
+  simp only [Vector.getElem_toList, decide_eq_false_iff_not] at no
+  exact no yes
+
+theorem minimum_attained (T : Tree n) (chords : Vector (Edge (n+1)) k) (r : Bool) :
+    ∃ x : Bits (n+1), x 0=r ∧ energy T chords x=minimum T chords := by
+  have bound := (minimum_le T chords (fun _ => r)).trans (energy_le T chords _)
+  let j : Fin (n+k+1) := ⟨minimum T chords, Nat.lt_succ_of_le bound⟩
+  apply (spectrum_pos T chords j r).1
+  have inside : minimum T chords < (spectrum T chords).value.toList.length := by
+    simpa only [Vector.length_toList] using (Nat.lt_succ_of_le bound)
+  have hit := List.findIdx_getElem (p := fun y : ℕ => decide (0<y)) (w := inside)
+  simpa only [Vector.getElem_toList, decide_eq_true_eq] using hit
+
+/-- Every inconsistent parallel pair incurs exactly one defect for every spin state. -/
+def Edge.opposite (e : Edge v) : Edge v := {e with negative := !e.negative}
+
+theorem opposite_bad (e : Edge v) (x : Bits v) : e.opposite.bad x = !(e.bad x) := by
+  cases a : x e.left <;> cases b : x e.right <;> cases s : e.negative <;> simp [Edge.opposite, Edge.bad, a,b,s]
+
+theorem complementary_pairs (es : List (Edge v)) (x : Bits v) :
+    ((es ++ es.map Edge.opposite).filter (fun e => e.bad x)).length = es.length := by
+  rw [List.filter_append, List.length_append, List.filter_map, List.length_map]
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    cases h : e.bad x <;> simp [Function.comp_def, opposite_bad, h] at ih ⊢ <;> omega
+
+/-- With any number or geometry of contradictory chord pairs, the entire chord
+sector has constant energy. The remaining tree always admits a defect-free state. -/
+theorem paired_energy (T : Tree n) (chords : Vector (Edge (n+1)) k) (x : Bits (n+1)) :
+    energy T (chords ++ chords.map Edge.opposite) x = hamming (treeErrors T x)+k := by
+  rw [raw_energy, rawEdges, List.filter_append, List.length_append, Vector.toList_append, Vector.toList_map,
+    complementary_pairs]
+  have eq := congrArg (fun l : List Bool => (l.filter id).length) (tree_edge_list T x)
+  simpa [hamming, List.filter_map, Function.comp_def] using congrArg (fun a => a+k) eq
+
+theorem paired_minimum (T : Tree n) (chords : Vector (Edge (n+1)) k) :
+    minimum T (chords ++ chords.map Edge.opposite) = k := by
+  obtain ⟨x, _, att⟩ := minimum_attained T (chords ++ chords.map Edge.opposite) false
+  rw [paired_energy] at att
+  have lower := minimum_le T (chords ++ chords.map Edge.opposite) (restore T false (fun _ => false))
+  rw [paired_energy, errors_restore] at lower
+  have zero : hamming (fun _ : Fin n => false) = 0 := by simp [hamming, List.ofFn_const]
+  rw [zero, Nat.zero_add] at lower
+  omega
+
+def complete (v : ℕ) : Vector (Edge v) (v*v) := Vector.ofFn (fun j =>
+  let pair := finProdFinEquiv.symm j
+  ⟨pair.1,pair.2,false⟩)
+
+theorem complete_pair (a b : Fin v) : ∃ j : Fin (v*v), (complete v)[j.val] = ⟨a,b,false⟩ := by
+  refine ⟨finProdFinEquiv (a,b), ?_⟩
+  simp only [complete, Vector.getElem_ofFn, Fin.eta, Equiv.symm_apply_apply]
+
+/-- A complete underlying interaction graph with two signed chords per ordered pair. -/
+theorem dense_control (T : Tree n) :
+    minimum T (complete (n+1) ++ (complete (n+1)).map Edge.opposite) = (n+1)*(n+1) := paired_minimum T _
 
 end PhysicalPnp.IsingSyndrome
