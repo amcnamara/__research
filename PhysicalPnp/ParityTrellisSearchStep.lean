@@ -7,18 +7,14 @@ namespace PhysicalPnp.ParityTrellisSearch
 open ParityMinimum (Bits)
 open ParityCutRank (Space word)
 
-def snapshot (v : Space k) : Space k := let a := Vector.ofFn v; fun i=>a[i.val]
-
-@[simp] theorem snapshot_eq (v : Space k) : snapshot v=v := by funext i; simp [snapshot]
-
 def take (i : Fin t) (v : Space k) (w : ℕ) (r : Entry t k) : Entry t k :=
-  ⟨snapshot (v+r.key),insert i r.used,w+r.price⟩
+  Entry.ofKey (v+r.key) (insert i r.used) (w+r.price)
 
 def options (i : Fin t) (v : Space k) (w : ℕ) (rows : List (Entry t k)) :=
   rows.flatMap (fun r=>[r,take i v w r])
 
 def start (C : Fin t→Bits k) (target : Space k) (Q : Finset (Fin t)) : List (Entry t k) :=
-  if allowed (ParityBasis.rankReport C Q).plan target then [⟨0,∅,0⟩] else []
+  if allowed (ParityBasis.rankReport C Q).plan target then [Entry.ofKey 0 ∅ 0] else []
 
 def advance (C : Fin t→Bits k) (w : Fin t→ℕ) (target : Space k) (i : Fin t)
     (Q : Finset (Fin t)) (rows : List (Entry t k)) :=
@@ -110,7 +106,7 @@ theorem advance_correct (C : Fin t→Bits k) (w : Fin t→ℕ) (target : Space k
         abel
       obtain ⟨q,m,key,cheap⟩ := old.least _ prior priorFuture
       let r := take i (word k (C i)) (w i) q
-      have rkey : r.key=vectorSum C U := by simpa only [r,take,snapshot_eq,key] using sum
+      have rkey : r.key=vectorSum C U := by simpa only [r,take,Entry.ofKey_key,key] using sum
       have rcheap : r.price≤weightSum w U := (Nat.add_le_add_left cheap (w i)).trans_eq cost
       apply finish r _ rkey rcheap
       exact (kept r).mpr ⟨Or.inr ⟨q,m,rfl⟩,rkey ▸ (show Reaches C Q (target-vectorSum C U) from ⟨v,subv,eq⟩)⟩

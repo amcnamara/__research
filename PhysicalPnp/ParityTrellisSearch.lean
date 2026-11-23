@@ -29,7 +29,8 @@ def layers (C : Fin t→Bits k) (w : Fin t→ℕ) (goal : Space k) : ℕ→Repor
 def report (C : Fin t→Bits k) (w : Fin t→ℕ) (y : Bits k) (d : ℕ) :=
   let columns := Vector.ofFn (fun i=>Vector.ofFn (C i))
   let weights := Vector.ofFn w
-  layers (fun i j=>columns[i.val][j.val]) (fun i=>weights[i.val]) (snapshot (word k y)) d
+  let target := Vector.ofFn (word k y)
+  layers (fun i j=>columns[i.val][j.val]) (fun i=>weights[i.val]) (fun i=>target[i.val]) d
 
 theorem report_eq (C : Fin t→Bits k) (w : Fin t→ℕ) (y : Bits k) (d : ℕ) :
     report C w y d=layers C w (word k y) d := by simp [report]

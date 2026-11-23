@@ -48,7 +48,10 @@ materializes the remaining target bits once, and a zero row tests its head. -/
 def zeroCheck : (P : Plan t k)→Bits k→Bool
   | .done,_ => true
   | .check rest,y => !y 0 && zeroCheck rest (Fin.tail y)
-  | .pivot _ _ m rest,y => zeroCheck rest (ParityBasis.residual m y)
+  | .pivot _ _ m rest,y =>
+    let head := y 0
+    let tail := Vector.ofFn (fun i=>y i.succ ^^ (m[i.val] && head))
+    zeroCheck rest (fun i=>tail[i.val])
 
 theorem zeroCheck_iff (P : Plan t k) (y : Bits k) :
     zeroCheck P y=true ↔ P.syndrome y=ParityBasis.zero P.checks := by

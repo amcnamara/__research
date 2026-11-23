@@ -9,9 +9,23 @@ namespace PhysicalPnp.ParityTrellisSearch
 open ParityCutRank (Space)
 
 structure Entry (t k : ℕ) where
-  key : Space k
+  buffer : Vector (ZMod 2) k
   used : Finset (Fin t)
   price : ℕ
+
+def Entry.key (r : Entry t k) : Space k := fun i=>r.buffer[i.val]
+
+def Entry.ofKey (s : Space k) (used : Finset (Fin t)) (price : ℕ) : Entry t k :=
+  ⟨Vector.ofFn s,used,price⟩
+
+@[simp] theorem Entry.ofKey_key (s : Space k) (used : Finset (Fin t)) (price : ℕ) :
+    (Entry.ofKey s used price).key=s := by funext i; simp [Entry.key,Entry.ofKey]
+
+@[simp] theorem Entry.ofKey_used (s : Space k) (used : Finset (Fin t)) (price : ℕ) :
+    (Entry.ofKey s used price).used=used := rfl
+
+@[simp] theorem Entry.ofKey_price (s : Space k) (used : Finset (Fin t)) (price : ℕ) :
+    (Entry.ofKey s used price).price=price := rfl
 
 def pick (xs : List (Entry t k)) (s : Space k) :=
   (xs.filter (fun q=>decide (q.key=s))).argmin Entry.price
