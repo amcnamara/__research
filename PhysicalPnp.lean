@@ -23,6 +23,7 @@ import PhysicalPnp.SparseVerifier
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
+import PhysicalPnp.ThermalShotNoise
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WitnessHorizon
