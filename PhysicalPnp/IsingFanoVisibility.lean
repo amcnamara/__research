@@ -136,6 +136,51 @@ theorem accuracy_attained (i j : Reading) (different : i≠j) :
   rw [realizes]
   rcases (entries i j).2 different with e|e <;> norm_num [table,different,e]
 
+section Agreement
+
+variable {S : Type*} [Fintype S]
+
+noncomputable def agree (p : S→ℝ) (a : S→Reading→Bool) (i j : Reading) :=
+  ∑ s,if a s i=a s j then p s else 0
+
+theorem agree_eq (p : S→ℝ) (a : S→Reading→Bool) (norm : ∑ s,p s=1) (i j : Reading) :
+    agree p a i j=(1+moment p a i j)/2 := by
+  have term (s : S) : 2*(if a s i=a s j then p s else 0)=
+      p s + p s*(sign (a s i):ℝ)*(sign (a s j):ℝ) := by
+    cases hi : a s i <;> cases hj : a s j <;> simp [sign] <;> ring
+  have sum := Finset.sum_congr (rfl : (Finset.univ : Finset S)=Finset.univ) (fun s _ => term s)
+  rw [← Finset.mul_sum,Finset.sum_add_distrib,norm] at sum
+  change 2*agree p a i j=1+moment p a i j at sum
+  linarith
+
+private theorem agree_error (p : S→ℝ) (a : S→Reading→Bool) (norm : ∑ s,p s=1) (i j : Reading) :
+    |agree p a i j-(1+table 1 i j)/2|=|moment p a i j-table 1 i j|/2 := by
+  rw [agree_eq p a norm]
+  rw [show (1+moment p a i j)/2-(1+table 1 i j)/2=(moment p a i j-table 1 i j)/2 by ring,abs_div]
+  norm_num
+
+theorem agreement_witness (p : S→ℝ) (a : S→Reading→Bool)
+    (pos : ∀ s,0≤p s) (norm : ∑ s,p s=1) :
+    ∃ i j,i≠j ∧ 1/42≤|agree p a i j-(1+table 1 i j)/2| := by
+  let off := (Finset.univ : Finset Reading).offDiag
+  let err := fun q : Reading×Reading => |moment p a q.1 q.2-table 1 q.1 q.2|
+  have nz : off.Nonempty := ⟨((0,0),(0,1)),Finset.mem_offDiag.mpr
+    ⟨Finset.mem_univ _,Finset.mem_univ _,by decide⟩⟩
+  obtain ⟨⟨i,j⟩,inside,largest⟩ := Finset.exists_max_image off err nz
+  have bound := accuracy_floor p a pos norm (err (i,j)) (fun u v h => largest (u,v)
+    (Finset.mem_offDiag.mpr ⟨Finset.mem_univ _,Finset.mem_univ _,h⟩))
+  refine ⟨i,j,(Finset.mem_offDiag.mp inside).2.2,?_⟩
+  rw [agree_error p a norm]
+  dsimp only [err] at bound
+  linarith
+
+theorem agreement_attained (i j : Reading) (different : i≠j) :
+    |agree (mass (6/7)) obs i j-(1+table 1 i j)/2|=1/42 := by
+  rw [agree_error _ _ (normalized _),accuracy_attained i j different]
+  norm_num
+
+end Agreement
+
 noncomputable def quadratic (a : Reading→ℝ) (M : Reading→Reading→ℝ) :=
   ∑ i, ∑ j,a i*M i j*a j
 
