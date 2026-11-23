@@ -136,6 +136,20 @@ theorem optimal_error (b : Bond 3) : |target b - tv optimal b| ≤ delta := by
     · change |target (.inr (some 2)) - tv optimal (.inr (some 2))| ≤ delta
       rw [optimal_two, abs_of_pos (by linarith : 0 < delta)]
 
+/-- Allowing a separate four-outcome basis choice for each requested pair
+recovers its entire target distance. -/
+theorem independently_attained (b : Bond 3) :
+    ∃ M : Measurement (Bool × Bool), tv M b = target b := by
+  rcases b with ⟨f,i⟩ | (_ | i)
+  · exact ⟨optimal, optimal_spoke f i⟩
+  · exact ⟨optimal, optimal_hub_pair⟩
+  · let unit := SignedCutQubitSpindle.axis_unit i
+    refine ⟨basisMeasurement (axis i) unit, ?_⟩
+    have self : dot (axis i) (axis i) = 1 := by
+      simpa only [dot, UnitAxis, sq] using unit
+    rw [rim_tv, basis_ratio, self, abs_one, mul_one]
+    rfl
+
 /-- For a specified tolerance, some common finite outcome set suffices
 exactly at and above the minimax value. Four outcomes always attain it. -/
 theorem feasible_iff (eps : ℝ) :

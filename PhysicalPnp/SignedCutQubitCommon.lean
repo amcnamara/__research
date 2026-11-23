@@ -164,5 +164,81 @@ theorem shared_loss (M : Measurement A) :
   have upper := tangent M alpha beta optimal_circle
   nlinarith only [violate,upper,optimal_circle]
 
+private theorem subset_formula (M : Measurement A) (S : Finset A) (f : Bool) (q : Plane) :
+    (∑ o ∈ S, (M.effect o).bias f) +
+      dot (∑ o ∈ S, ((M.effect o).axis f).1, ∑ o ∈ S, ((M.effect o).axis f).2) q =
+      ∑ o ∈ S, ((M.effect o).bias f + dot ((M.effect o).axis f) q) := by
+  simp only [dot, Finset.sum_add_distrib, ← Finset.sum_mul]
+
+/-- Reporting membership in any group of outcomes gives a valid binary effect. -/
+def coarse (M : Measurement A) (S : Finset A) : Effect where
+  bias f := ∑ o ∈ S, (M.effect o).bias f
+  axis f := (∑ o ∈ S, ((M.effect o).axis f).1, ∑ o ∈ S, ((M.effect o).axis f).2)
+  allowed f q h := by
+    rw [subset_formula]
+    have pos (o : A) := ((M.effect o).allowed f q h).1
+    have total : (∑ o, ((M.effect o).bias f + dot ((M.effect o).axis f) q)) = 1 := by
+      simp [dot, Finset.sum_add_distrib, ← Finset.sum_mul, M.mass, M.zsum, M.xsum]
+    exact ⟨Finset.sum_nonneg (fun o _ => pos o),
+      (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun o _ _ => pos o)).trans_eq total⟩
+
+theorem coarse_value (M : Measurement A) (S : Finset A) (v : Vertex 3) :
+    value (coarse M S) v = ∑ o ∈ S, value (M.effect o) v := by
+  rcases v with f | i
+  · rfl
+  · simp only [value, Sum.elim_inr, FlaggedQubit.rimValue, coarse, dot, ← Finset.sum_div,
+      Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul]
+
+/-- For each fixed pair the positive-likelihood-difference outcomes recover
+its full total variation in one binary decision. -/
+theorem tv_event (M : Measurement A) (b : Bond 3) :
+    ∃ S : Finset A, tv M b = bias (coarse M S) b := by
+  classical
+  let l := (ising 3).left b
+  let r := (ising 3).right b
+  let d (o : A) := law M l o - law M r o
+  let S := Finset.univ.filter (fun o => 0 ≤ d o)
+  have zero : ∑ o, d o = 0 := by
+    simp only [d, Finset.sum_sub_distrib, (normalized M l).2, (normalized M r).2, sub_self]
+  have part (x : ℝ) : |x| = 2*(if 0 ≤ x then x else 0) - x := by
+    by_cases h : 0 ≤ x
+    · rw [abs_of_nonneg h, if_pos h]; ring
+    · rw [abs_of_neg (lt_of_not_ge h), if_neg h]; ring
+  have sum : (∑ o, |d o|) = 2*(∑ o ∈ S, d o) := by
+    simp only [part, Finset.sum_sub_distrib, ← Finset.mul_sum, zero, sub_zero, S, Finset.sum_filter]
+  have pos : 0 ≤ ∑ o ∈ S, d o := Finset.sum_nonneg fun o ho => (Finset.mem_filter.mp ho).2
+  refine ⟨S, ?_⟩
+  change (∑ o, |d o|)/2 = |value (coarse M S) l - value (coarse M S) r|
+  rw [coarse_value, coarse_value, ← Finset.sum_sub_distrib]
+  change (∑ o, |d o|)/2 = |∑ o ∈ S, d o|
+  rw [sum, abs_of_nonneg pos]
+  ring
+
+theorem coarse_le (M : Measurement A) (b : Bond 3) (S : Finset A) :
+    bias (coarse M S) b ≤ tv M b := by
+  classical
+  let l := (ising 3).left b
+  let r := (ising 3).right b
+  let d (o : A) := law M l o - law M r o
+  have zero : (∑ o ∈ S, d o) + (∑ o ∈ Sᶜ, d o) = 0 := by
+    rw [Finset.sum_add_sum_compl]
+    simp only [d, Finset.sum_sub_distrib, (normalized M l).2, (normalized M r).2, sub_self]
+  have opp : (∑ o ∈ Sᶜ, d o) = -(∑ o ∈ S, d o) := by linarith only [zero]
+  have bound := add_le_add (Finset.abs_sum_le_sum_abs d S) (Finset.abs_sum_le_sum_abs d Sᶜ)
+  rw [opp, abs_neg, Finset.sum_add_sum_compl] at bound
+  change |value (coarse M S) l - value (coarse M S) r| ≤ (∑ o, |d o|)/2
+  rw [coarse_value, coarse_value, ← Finset.sum_sub_distrib]
+  change |∑ o ∈ S, d o| ≤ (∑ o, |d o|)/2
+  linarith only [bound]
+
+theorem best_event (M : Measurement A) (b : Bond 3) :
+    IsGreatest (Set.range (fun S => bias (coarse M S) b)) (tv M b) := by
+  obtain ⟨S, witness⟩ := tv_event M b
+  exact ⟨⟨S, witness.symm⟩, fun _ ⟨T, eq⟩ => eq ▸ coarse_le M b T⟩
+
+theorem tv_upper (M : Measurement A) (b : Bond 3) : tv M b ≤ target b := by
+  obtain ⟨S, eq⟩ := tv_event M b
+  exact eq.trans_le (SignedCutQubitSpindle.upper (coarse M S) b)
+
 end
 end PhysicalPnp.SignedCutQubitCommon
