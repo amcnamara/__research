@@ -1,5 +1,5 @@
 import PhysicalPnp.ClauseParityFixedInput
-import PhysicalPnp.PairShareDensityArchitecture
+import PhysicalPnp.PairShareDensityWeights
 import PhysicalPnp.Gibbs
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Find
@@ -149,6 +149,11 @@ def rawModels (w : Word) (p : SpectralRawFormula.Packed) (ok : SpectralRawFormul
       ParsimoniousCNF.Models p.formula × Anchor (anchors n) :=
   (models ..).trans ((ClauseParityFixedInput.models w p ok).prodCongr (Equiv.refl _))
 
+/-- One independently addressable spin per unit storage cell. Clause interactions
+can span arbitrarily many columns of this strip. -/
+def storageStrip (k n : ℕ) : Site k n ≃ Fin 1 × Fin (k+n) :=
+  finSumFinEquiv.trans (Equiv.uniqueProd (Fin (k+n)) (Fin 1)).symm
+
 theorem resources (w : Word) :
     let n := ClauseParityFixedInput.spinCount w.length
     Fintype.card (Site (anchors n) n)=n+anchors n ∧
@@ -166,5 +171,57 @@ theorem resources (w : Word) :
   · intro c hc
     exact (width _ (PairShareDensity.layout_card _) c).trans
       (Nat.mul_le_mul_left 3 (ClauseParityFixedInput.board_width w c hc))
+
+theorem partition (m : Fin n → Mask k) (F : Formula n) (q : ℚ) :
+    Gibbs.partition (energy m F) q=2^k * Gibbs.partition (HotReadout.violations F) q :=
+  PairShareDensity.partition m (fun v => q^HotReadout.violations F v)
+
+/-- Measure two named spins of a single draw from the full board. -/
+def pairRead (m : Fin n → Mask k) (F : Formula n) (q : ℚ) (i j : Site k n) (a b : Bool) : ℚ :=
+  PairGroundIdentifiability.jointMass (fun x => q^energy m F x) i j a b / Gibbs.partition (energy m F) q
+
+/-- Also applies at zero fugacity when at least one zero-energy configuration exists. -/
+theorem pair_of_positive_partition (m : Fin n → Mask k) (two : ∀i, (m i).card=2)
+    (unique : Function.Injective m) (F : Formula n) (q : ℚ) (pos : 0<Gibbs.partition (energy m F) q)
+    (i j : Site k n) (a b : Bool) :
+    pairRead m F q i j a b=if i=j then (if a=b then 1/2 else 0) else 1/4 := by
+  let v : Fin n → Bool := fun _ => false
+  have flat := (PairShareDensity.local_iff m (fun i => (two i).le) v).mpr ⟨two, unique⟩
+  exact PairShareDensity.probability m ((PairShareDensity.flat_data_iff m v).mp flat)
+    (fun y => q^HotReadout.violations F y) pos i j a b
+
+theorem warm_pair (m : Fin n → Mask k) (two : ∀i, (m i).card=2) (unique : Function.Injective m)
+    (F : Formula n) (q : ℚ) (positive : 0<q) (i j : Site k n) (a b : Bool) :
+    pairRead m F q i j a b=if i=j then (if a=b then 1/2 else 0) else 1/4 :=
+  pair_of_positive_partition m two unique F q (Gibbs.partition_pos _ positive) i j a b
+
+/-- The parity read on one addressed triple retains the original logical-bit probability. -/
+theorem logical_ratio (m : Fin n → Mask k) (F : Formula n) (q : ℚ) (i : Fin n) (b : Bool) :
+    (∑ x : Micro k n, if decode m x i=b then q^energy m F x else 0) / Gibbs.partition (energy m F) q =
+    (∑ v, if v i=b then q^HotReadout.violations F v else 0) / Gibbs.partition (HotReadout.violations F) q := by
+  have num := PairShareDensity.partition m (fun v => if v i=b then q^HotReadout.violations F v else 0)
+  rw [show (∑ x : Micro k n, if decode m x i=b then q^energy m F x else 0)=_ from num, partition]
+  exact mul_div_mul_left _ _ (by positivity)
+
+theorem raw_pair (w : Word) (q : ℚ) (positive : 0<q)
+    (i j : Site (anchors (ClauseParityFixedInput.spinCount w.length)) (ClauseParityFixedInput.spinCount w.length))
+    (a b : Bool) :
+    pairRead (masks _) (ClauseParityFixedInput.board w) q i j a b =
+      if i=j then (if a=b then 1/2 else 0) else 1/4 :=
+  warm_pair _ (PairShareDensity.layout_card _) (PairShareDensity.layout_injective _) _ q positive i j a b
+
+/-- For every width-three formula on 100 logical bits, including unsatisfiable ones. -/
+theorem hundred (F : Formula 100) (narrow : ∀c∈F, c.length≤3) (q : ℚ) (positive : 0<q) :
+    let m := PairShareDensity.layout (k:=15) (n:=100) (by decide)
+    Fintype.card (Site 15 100)=115 ∧
+    (∀c∈F, (addresses m c).card≤9) ∧
+    ((∃v, F.eval v=true) ↔ ∃x, energy m F x=0) ∧
+    Gibbs.partition (energy m F) q=32768 * Gibbs.partition (HotReadout.violations F) q ∧
+    ∀i j a b, pairRead m F q i j a b=if i=j then (if a=b then 1/2 else 0) else 1/4 := by
+  dsimp only
+  refine ⟨by decide, fun c hc => ?_, logical_iff .., ?_, ?_⟩
+  · exact (width _ (PairShareDensity.layout_card _) c).trans (Nat.mul_le_mul_left 3 (narrow c hc))
+  · rw [partition]; norm_num
+  · exact warm_pair _ (PairShareDensity.layout_card _) (PairShareDensity.layout_injective _) F q positive
 
 end PhysicalPnp.PairShareBoard
