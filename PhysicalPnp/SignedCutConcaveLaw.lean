@@ -7,6 +7,9 @@ At positive sample distances in increasing order, give each cap its incoming
 secant slope minus its outgoing slope. The outgoing slope after the last
 sample is zero. This constructs a finite clipped-distance law that agrees at
 every sample, even when the original concave law is discontinuous at zero.
+
+See E. Bachmat, *Topics in Performance Analysis*, Chapter 1, Theorem 6,
+https://www.cs.bgu.ac.il/~ebachmat/book-26-11-11.pdf.
 -/
 
 namespace PhysicalPnp.SignedCutConcaveLaw
@@ -157,5 +160,79 @@ theorem interpolate (f : K → K) (S : Finset K) (domain : ∀ t ∈ S, t ∈ Se
   intro p hp
   exact ⟨(cap_mem hp).1, (cap_mem hp).2,
     weight_nonneg (s := Set.Icc (0 : K) 1) ⟨le_rfl,zero_le_one⟩ domain mono (falling_of_concave hc) hp⟩
+
+/-- Total coefficient mass bounds the gain of the mixture. -/
+def gain (L : List (K × K)) := (L.map Prod.snd).sum
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem gain_pieces (f : K → K) (x : K) (xs : List K) :
+    gain (pieces f x xs) = nextSlope f x xs := by
+  induction xs generalizing x with
+  | nil => rfl
+  | cons y ys ih =>
+    change secant f x y - nextSlope f y ys + gain (pieces f y ys) = secant f x y
+    rw [ih, sub_add_cancel]
+
+theorem gain_bound (L : List (K × K)) (t : K) (weights : ∀ p ∈ L, 0 ≤ p.2) :
+    value L t ≤ gain L * t := by
+  induction L with
+  | nil => simp [value, gain]
+  | cons p L ih =>
+    change p.2 * min t p.1 + value L t ≤ (p.2 + gain L)*t
+    rw [add_mul]
+    exact add_le_add (mul_le_mul_of_nonneg_left (min_le_left _ _) (weights p (by simp)))
+      (ih (fun q hq => weights q (List.mem_cons_of_mem _ hq)))
+
+/-- The table attains the minimum total gain already forced by the first
+positive observation. -/
+theorem optimal_gain {f : K → K} {S : Finset K} {u : K} {us : List K}
+    (zero : f 0 = 0) (first : samples S = u::us) :
+    gain (table f S) = f u/u ∧
+      ∀ L : List (K × K), (∀ p ∈ L, 0 ≤ p.2) → value L u = f u → f u/u ≤ gain L := by
+  have mem : u ∈ samples S := by simp [first]
+  have pos := ((mem_samples S u).mp mem).2
+  constructor
+  · simp only [table, gain_pieces, first, nextSlope, secant, zero, sub_zero]
+  · intro L weights fit
+    apply (div_le_iff₀ pos).mpr
+    simpa only [fit] using gain_bound L u weights
+
+def jump (t : K) : K := if 0 < t then 1 else 0
+
+theorem jump_shape : Monotone (jump : K → K) ∧ ConcaveOn K (Set.Icc 0 1) (jump : K → K) := by
+  constructor
+  · intro x y xy
+    by_cases hx : 0 < x
+    · simp [jump, hx, hx.trans_le xy]
+    · simp only [jump, if_neg hx]; split <;> norm_num
+  · apply concaveOn_of_slope_anti_adjacent (convex_Icc _ _)
+    intro x y z hx _ xy yz
+    have hy : 0 < y := hx.1.trans_lt xy
+    simp only [jump, if_pos hy, if_pos (hy.trans yz), sub_self, zero_div]
+    apply div_nonneg _ (sub_nonneg.mpr xy.le)
+    split <;> norm_num
+
+/-- Resolving a unit jump at distance 2⁻ᵇ has an exact gain cost of 2ᵇ.
+One positive clip achieves it and agrees with the jump at all larger inputs. -/
+theorem dyadic_jump (b : ℕ) :
+    let u : K := 1/(2:K)^b
+    (∀ L : List (K × K), (∀ p ∈ L, 0 ≤ p.2) → value L u = 1 → (2:K)^b ≤ gain L) ∧
+      gain [(u,(2:K)^b)] = (2:K)^b ∧
+      ∀ t : K, t = 0 ∨ u ≤ t → value [(u,(2:K)^b)] t = jump t := by
+  let u : K := 1/(2:K)^b
+  have pos : (0 : K) < u := by dsimp [u]; positivity
+  have nz : (2:K)^b ≠ 0 := by positivity
+  refine ⟨?_, by simp [gain], ?_⟩
+  · intro L weights fit
+    change value L u = 1 at fit
+    have bound : 1/u ≤ gain L := (div_le_iff₀ pos).mpr (by simpa only [fit] using gain_bound L u weights)
+    simpa [u] using bound
+  · intro t ht
+    rcases ht with rfl | h
+    · simp [value, jump, min_eq_left pos.le]
+    · change u ≤ t at h
+      change (2:K)^b * min t u + 0 = jump t
+      rw [min_eq_right h]
+      simp [jump, pos.trans_le h, u, nz]
 
 end PhysicalPnp.SignedCutConcaveLaw
