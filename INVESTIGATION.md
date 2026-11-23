@@ -321,3 +321,9 @@ The new readout comes with an explicit decision rule and counted preparation. At
 Give a switch one reference configuration of zero energy when it is off. When it is on, give it one zero-energy configuration per accepting witness. At high temperature it flips both ways often. Its exact odds are a fraction. In the numerator, every excited contribution disappears modulo the chosen integer. The denominator equals one modulo that integer before the fraction is reduced. Consequently, even after cancellation we can invert its reduced denominator and recover the exact witness count.
 
 Three formulas show why a threshold would miss this. Each has one variable and three clauses of the same length. Their switch probabilities are 241/497, 30/61 and 32/63, in increasing order. Their witness counts are one, zero and two. Lean verifies the numbers and the general reduction on the original verifier input. The open operation is reading or computing the pertinent arithmetic digits efficiently. [One-spin decoder and worked example](research/reference-readout.md)
+
+## 2026-11-23 · A remote switch can be evenly split and still be hard to read
+
+In an open spin chain a free endpoint is on exactly half the time. Change the far boundary and that population shifts. At defect weight 1−1/q, with n internal spins, the shift is exactly one part in 2(2q−1)ⁿ⁺¹. Both readings remain near one half. Yet their exact odds distinguish whether the active sector has a ground state, just as the verifier construction requires.
+
+Resolving these two populations from independent samples costs a number of trials proportional to the inverse *square* of their difference. Moving the probe toward the changed boundary increases the signal by an exactly calculable factor for each bond crossed. The chain supplies both an example of a hard remote measurement and a direct algebraic solution from the input. [Spatial dependence and shot counts](research/reference-chain.md)

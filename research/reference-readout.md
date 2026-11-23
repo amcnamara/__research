@@ -21,3 +21,7 @@ Three one-variable examples have three two-literal clauses apiece. Write a doubl
 | T, T, T | 32/63 | 32/31 | 2 |
 
 The unsatisfiable example lies strictly between two satisfiable examples. All use the same temperature and the same numbers of variables, clauses and literal occurrences. The order of the three populations already prevents either orientation of a threshold test on those numbers. [Checked values](../PhysicalPnp/ReferenceReadout.lean)
+
+A binary chain provides an exactly soluble measurement control for this decoder. The free or pinned far boundary changes the remote switch population by $1/[2(2q-1)^{n+1}]$. The switch remains well populated. Resolving its tiny change with independent observations costs on the order of $(2q-1)^{2(n+1)}$ trials. Bringing a probe close to the changed boundary removes the dependence on the total length. [Remote-spin calculation and matched sample bounds](reference-chain.md)
+
+The complexity of inferring probabilities and computing exact equilibrium averages has a substantial literature. Cooper proved NP-hardness for probabilistic inference in belief networks. Sinclair and Srivastava proved exact hardness results for aggregate observables including ferromagnetic Ising magnetization. The construction here specifies a single normalized switch population, a finite-temperature modular decoder, and the cost of observing particular readout interfaces. [Cooper](https://www.sciencedirect.com/science/article/pii/000437029090060D) · [Sinclair and Srivastava](https://arxiv.org/abs/1211.2376)
