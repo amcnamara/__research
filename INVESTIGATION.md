@@ -75,3 +75,9 @@ Could the rare-signal result disappear if the observer handles the evidence as a
 ## 2026-11-22 · Does the energy point toward a better guess?
 
 We tried holding a candidate witness fixed while letting its entire history settle optimally. Every wrong witness earns precisely the same score. So we let an observer choose its next candidate after seeing all the earlier scores. On an all-failure run, any untried candidate could be the only solution. A handful of unit clauses can realize exactly that possibility. Lean proves the observer must try all 2ⁿ candidates in the worst case when these verdicts are its only access to the formula. A more informative dynamics would have to exploit the clauses or the intermediate physical states. This pinpoints what information a new proposal should try to preserve. [Adaptive witness experiment](research/verification.md#does-optimizing-a-history-help-select-the-next-witness)
+
+## 2026-11-22 · What remains worth investigating
+
+The physical representation is now explicit enough to distinguish two experiments that began with the same intuition. A detector looking for a rare satisfying sample can face exponential cost. A detector handed the true minimum of the local verifier energy needs only inverse-polynomial precision per term. The open issue moves to the preparation dynamics. My next research question would be whether the pattern of *which* local constraints fail can guide a device from the original input to a correct decision under a uniform time bound. Optimizing the history separately for each guessed witness erases that information.
+
+The proofs, including the failed shortcuts, are collected in a reproducible Lean build. The [technical index](research/INDEX.md) identifies the hypotheses that a new construction or lower bound would have to discharge. The [overview](README.md) links the results to the nearby research literature.
