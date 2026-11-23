@@ -1,3 +1,4 @@
+import PhysicalPnp.RandomScanLaws
 import PhysicalPnp.VerifierScheduledDefects
 import Mathlib.Data.Complex.ExponentialBounds
 
@@ -86,16 +87,10 @@ private theorem one_bound (coins : GibbsLastUpdate.Coins V) (A : Finset V) (s x 
   have h := pow_le_pow_right₀ (a := (2:ℝ)) (by norm_num) (update_count A s x i b)
   by_cases inA : i∈A <;> simpa [moment,inA,pow_succ,mul_comm,show (1:ℝ)+1=2 by norm_num] using h
 
-omit [DecidableEq V] in
-private theorem mix_average [Fintype V] (law : Law V) (family : V → Kernel α) (f : α → ℝ) (x : α) :
-    average (GibbsSingleSpin.mixture law family) f x = ∑ i, law.p i * average (family i) f x := by
-  simp only [average,GibbsSingleSpin.mixture,Finset.sum_mul,Finset.mul_sum,mul_assoc]
-  exact Finset.sum_comm
-
 theorem scan_moment [Fintype V] (E : (V → Bool) → ℕ) {z : ℝ} (positive : 0<z)
     (law : Law V) (A : Finset V) (s x : V → Bool) :
     average (GibbsSingleSpin.randomScan E positive law) (moment A s) x ≤ (1+selection law A)*moment A s x := by
-  rw [GibbsSingleSpin.randomScan,mix_average]
+  rw [GibbsSingleSpin.randomScan,← RandomScanLaws.mixture_average]
   calc
     _ ≤ ∑ i, law.p i * (((1:ℝ) + if i∈A then 1 else 0)*moment A s x) := by
       apply Finset.sum_le_sum
