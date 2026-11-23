@@ -117,4 +117,109 @@ theorem model_improves (F : Formula d) (m : ParsimoniousCNF.Models F) (A : Choic
   rw [model_energy,IsingImprovement.reference_energy,← Finset.card_eq_zero]
   omega
 
+def slice (x : State N) : Finset (State N) := Finset.univ.map ⟨deform x,distinct x⟩
+
+@[simp] theorem deformed_mem (x : State N) (A : Choice N) : deform x A∈slice x :=
+  Finset.mem_map.mpr ⟨A,Finset.mem_univ _,rfl⟩
+
+@[simp] theorem origin_mem (x : State N) : x∈slice x := by simpa using deformed_mem x ∅
+
+theorem slice_count (x : State N) : (slice x).card=2^(N^3) := by
+  rw [slice,Finset.card_map,Finset.card_univ,Fintype.card_finset,IsingPatchDefects.block_count]
+
+private theorem sum_slice {K : Type*} [AddCommMonoid K] (x : State N) (f : State N → K) :
+    ∑ y ∈ slice x, f y = ∑ A : Choice N, f (deform x A) := by simp [slice]
+
+private theorem powerset_sum {K : Type*} [CommSemiring K] (u : K) (N : ℕ) :
+    (∑ A : Choice N, u^A.card)=(1+u)^(N^3) := by
+  simpa only [Finset.prod_const,Finset.card_univ,IsingPatchDefects.block_count,Finset.powerset_univ] using
+    (Finset.prod_one_add (f:=fun _ : Fin (Count N) => u) Finset.univ).symm
+
+theorem partition {K : Type*} [CommSemiring K] (neg : Cable N → Bool) (x : State N) (flat : Aligned x) (z : K) :
+    (∑ y ∈ slice x, z^(physicalEnergy neg y)) = z^(physicalEnergy neg x)*(1+z^4)^(N^3) := by
+  rw [sum_slice]
+  simp only [energy neg x flat,pow_add,pow_mul,← Finset.mul_sum,powerset_sum]
+
+noncomputable section
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Normalized Gibbs probability restricted to the explicit physical configurations in the slice. -/
+def probabilityOn (E : State N → ℕ) (z : K) (x : State N) (event : State N → Prop) : K := by
+  classical exact (∑ y ∈ slice x, if event y then z^(E y) else 0) / ∑ y ∈ slice x, z^(E y)
+
+private theorem sum_at {α R : Type*} [AddCommMonoid R] (s : Finset α) (a : α) (f : α → R)
+    (D : ∀ i, Decidable (i=a)) (present : a∈s) :
+    (∑ i ∈ s, @ite R (i=a) (D i) (f i) 0)=f a := by
+  rw [Finset.sum_eq_single_of_mem a present (fun i _ hi => if_neg hi),if_pos rfl]
+
+theorem point_probability (neg : Cable N → Bool) (x : State N) (flat : Aligned x) {z : K} (positive : 0<z) (A : Choice N) :
+    probabilityOn (physicalEnergy neg) z x (fun y => y=deform x A) =
+      (z^4)^A.card/(1+z^4)^(N^3) := by
+  classical
+  rw [probabilityOn,sum_at _ _ (fun y : State N => z^(physicalEnergy neg y)) (fun y => Classical.propDecidable (y=deform x A)) (deformed_mem x A),partition neg x flat,energy neg x flat,pow_add,pow_mul]
+  exact mul_div_mul_left _ _ (pow_pos positive _).ne'
+
+theorem ambient_point (neg : Cable N → Bool) (x : State N) (flat : Aligned x) {z : K} (positive : 0<z) :
+    GibbsPatterns.probability (physicalEnergy neg) z (fun y => y=x) ≤ 1/(1+z^4)^(N^3) := by
+  classical
+  let E := physicalEnergy neg
+  have domain : 0 < ∑ y ∈ slice x, z^(E y) :=
+    Finset.sum_pos (fun _ _ => pow_pos positive _) ⟨x,origin_mem x⟩
+  have more : (∑ y ∈ slice x, z^(E y)) ≤ ∑ y, z^(E y) :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => (pow_pos positive _).le)
+  have restricted : GibbsPatterns.probability E z (fun y => y=x) ≤ probabilityOn E z x (fun y => y=x) := by
+    simp only [GibbsPatterns.probability,GibbsPatterns.mass,probabilityOn,if_true]
+    rw [sum_at _ _ (fun y => z^(E y)) (fun y => Classical.propDecidable (y=x)) (Finset.mem_univ x),
+      sum_at _ _ (fun y => z^(E y)) (fun y => Classical.propDecidable (y=x)) (origin_mem x)]
+    exact div_le_div_of_nonneg_left (pow_nonneg positive.le (E x)) domain more
+  apply restricted.trans_eq
+  simpa only [deform_empty,Finset.card_empty,pow_zero] using point_probability neg x flat positive (∅ : Choice N)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem on_congr (E : State N → ℕ) (z : K) (x : State N) {a b : State N → Prop}
+    (agree : ∀ A, a (deform x A) ↔ b (deform x A)) : probabilityOn E z x a = probabilityOn E z x b := by
+  classical
+  unfold probabilityOn
+  congr 1
+  apply Finset.sum_congr rfl
+  intro y hy
+  obtain ⟨A,_,rfl⟩ := Finset.mem_map.mp hy
+  simp only [show (⟨deform x,distinct x⟩ : Choice N ↪ State N) A = deform x A from rfl,agree A]
+
+private theorem on_certain (E : State N → ℕ) {z : K} (positive : 0<z) (x : State N) {event : State N → Prop}
+    (all : ∀ A, event (deform x A)) : probabilityOn E z x event=1 := by
+  rw [on_congr E z x (b:=fun _ => True) (fun A => iff_true_intro (all A))]
+  simp only [probabilityOn,if_true]
+  exact div_self (Finset.sum_pos (fun _ _ => pow_pos positive _) ⟨x,origin_mem x⟩).ne'
+
+/-- With this same restricted Gibbs law, an energy improvement requires no flipped centers,
+while every configuration yields the original full model on the boundary. -/
+theorem model_readouts (F : Formula d) (m : ParsimoniousCNF.Models F) {z : K} (positive : 0<z) :
+    let x := IsingImprovement.modelState F m
+    let N := IsingTwoTrackVerifier.order F
+    probabilityOn (IsingTwoTrackVerifier.energy F) z x (IsingPinnedFeasibility.Improves F) = 1/(1+z^4)^(N^3) ∧
+    probabilityOn (IsingTwoTrackVerifier.energy F) z x (fun y => IsingPinnedFeasibility.read F y=m.val) = 1 := by
+  dsimp only
+  let x := IsingImprovement.modelState F m
+  let neg := IsingListPatch.cableSign (IsingTwoTrackVerifier.source F)
+  refine ⟨?_,on_certain _ positive x (model_read F m)⟩
+  have eq (A) : IsingPinnedFeasibility.Improves F (deform x A) ↔ deform x A = deform x ∅ :=
+    (model_improves F m A).trans (distinct x).eq_iff.symm
+  rw [on_congr (IsingTwoTrackVerifier.energy F) z x (b:=fun y => y=deform x ∅) eq]
+  simpa only [Finset.card_empty,pow_zero] using point_probability neg x (lift_aligned _) positive ∅
+
+theorem half_temperature (F : Formula d) (m : ParsimoniousCNF.Models F) :
+    let x := IsingImprovement.modelState F m
+    probabilityOn (IsingTwoTrackVerifier.energy F) (1/2:ℝ) x (IsingPinnedFeasibility.Improves F) =
+      (16/17:ℝ)^((IsingTwoTrackVerifier.order F)^3) ∧
+    probabilityOn (IsingTwoTrackVerifier.energy F) (1/2:ℝ) x (fun y => IsingPinnedFeasibility.read F y=m.val) = 1 := by
+  obtain ⟨raw,read⟩ := model_readouts (K:=ℝ) F m (z:=1/2) (by norm_num)
+  refine ⟨raw.trans ?_,read⟩
+  rw [one_div,← inv_pow]
+  congr 1
+  norm_num
+
+end
+
 end PhysicalPnp.CenterDefectFamily
