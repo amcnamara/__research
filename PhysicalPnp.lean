@@ -18,6 +18,7 @@ import PhysicalPnp.QuantumReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.SpectralIsolation
 import PhysicalPnp.TapeSweep
+import PhysicalPnp.ThermalNormalization
 import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.WarmMeasurement
