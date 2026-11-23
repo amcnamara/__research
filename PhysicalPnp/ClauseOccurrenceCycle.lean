@@ -147,6 +147,18 @@ theorem encode_sat (F : Formula n) (slots : ThreeSlots F) :
     (∃ y,(encode F slots).eval y=true) ↔ ∃ x,F.eval x=true := by
   simpa [encode] using sat_iff (source F slots)
 
+theorem lift_constant (A : Source n m) (bit : Bool) :
+    lift A (fun _=>bit)=fun _=>bit := by
+  funext j
+  obtain ⟨s,rfl⟩ := (siteIndex n m).surjective j
+  rcases s with i|p|p <;> simp [lift]
+
+theorem encode_constant (F : Formula n) (slots : ThreeSlots F) (bit : Bool) :
+    (encode F slots).eval (fun _=>bit)=F.eval (fun _=>bit) := by
+  apply Bool.eq_iff_iff.mpr
+  simpa only [lift_constant,original_source,encode] using
+    (lift_accepts (source F slots) (fun _=>bit))
+
 theorem encode_model_count (F : Formula n) (slots : ThreeSlots F) :
     Fintype.card {y : Bits (sites n F.length) // (encode F slots).eval y=true} =
     Fintype.card {x : Bits n // F.eval x=true} := by
