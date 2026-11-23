@@ -1,4 +1,4 @@
-import PhysicalPnp.LeafRotation
+import PhysicalPnp.RotationReadout
 
 /-! A constant-time raw decision and its fixed-temperature reference-spin readout.
 Each allowed certificate accepts exactly when the input begins with true. -/
@@ -170,5 +170,22 @@ theorem ten_bit_calls {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerP
   have h := rotation_budget 9 P v unit t U S yes no
   norm_num at h
   omega
+
+/-- Calibration with both actual candidate populations gives a one-sided
+single-qubit test whose cost is bounded in terms of their actual separation. -/
+theorem known_pair (k : ℕ) :
+    let p : ℝ := rate true k
+    let r : ℝ := rate false k
+    let t := RotationReadout.queries p r
+    (t:ℝ) < Real.pi/(3*|p-r|)+1 ∧
+      3/4 ≤ QuantumReadout.yesProbability (RotationReadout.accepting r t)
+        (LeafRotation.run RotationReadout.repeatForward p (RotationReadout.ket 0) t) ∧
+      QuantumReadout.yesProbability (RotationReadout.accepting r t)
+        (LeafRotation.run RotationReadout.repeatForward r (RotationReadout.ket 0) t) = 0 := by
+  let n (b) := FixedBathVerifier.length (k+1) (PlanarVerifierReadout.maxEnergy (formula b k))
+  have ne : ((rate true k:ℚ):ℝ) ≠ ((rate false k:ℚ):ℝ) := by exact_mod_cast rates_ne k
+  exact RotationReadout.planar_pair (PlanarVerifierReadout.problem (formula true k)) (PlanarVerifierReadout.refRow _)
+    (PlanarVerifierReadout.columns_pos _) (n true) (PlanarVerifierReadout.problem (formula false k))
+    (PlanarVerifierReadout.refRow _) (PlanarVerifierReadout.columns_pos _) (n false) ne
 
 end PhysicalPnp.FirstSymbolControl
