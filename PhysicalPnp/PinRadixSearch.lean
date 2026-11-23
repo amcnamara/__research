@@ -6,6 +6,10 @@ continue inside one known-nonempty block. Repeating this mixed-radix search
 attains the product bound for prescribed widths. The budget theorem also
 covers readers with branch-dependent batch sizes and a worst-case total
 budget enforced only on nonempty inputs.
+
+Assadi, Chakrabarty and Khanna give the nonempty single-element recovery
+problem, the partition construction (Lemma 4.1) and the OR-query per-round
+lower bound (Appendix A, Theorem 11), https://arxiv.org/abs/2007.06098.
 -/
 
 namespace PhysicalPnp.PinRoundSearch
