@@ -16,6 +16,14 @@ private def positionFintype : (t : ℕ) → Fintype (Position t)
 
 instance (t : ℕ) : Fintype (Position t) := positionFintype t
 
+private def positionDecidableEq : (t : ℕ) → DecidableEq (Position t)
+  | 0 => inferInstanceAs (DecidableEq (Fin 1))
+  | t + 1 =>
+    letI := positionDecidableEq t
+    inferInstanceAs (DecidableEq (Fin (2 * (t + 1) + 1) ⊕ Position t))
+
+instance (t : ℕ) : DecidableEq (Position t) := positionDecidableEq t
+
 @[simp] theorem position_card (t : ℕ) : Fintype.card (Position t) = (t + 1) ^ 2 := by
   induction t with
   | zero => change Fintype.card (Fin 1) = _; simp
@@ -46,9 +54,8 @@ def historyValues (S : Type) : (t : ℕ) → History S t ≃ (Position t → S)
       ((windowValues S (t + 1)).prodCongr (historyValues S t)).trans
         (Equiv.sumArrowEquivProdArrow _ _ _).symm
 
-noncomputable instance (S : Type) [Fintype S] (t : ℕ) : Fintype (History S t) := by
-  classical
-  exact Fintype.ofEquiv (Position t → S) (historyValues S t).symm
+instance (S : Type) [Fintype S] (t : ℕ) : Fintype (History S t) :=
+  Fintype.ofEquiv (Position t → S) (historyValues S t).symm
 
 @[simp] theorem history_card (S : Type) [Fintype S] (t : ℕ) :
     Fintype.card (History S t) = Fintype.card S ^ ((t + 1) ^ 2) := by

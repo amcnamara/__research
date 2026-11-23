@@ -114,6 +114,17 @@ private theorem mismatches_zero {S : Type} [DecidableEq S] (xs ys : List S) :
     | nil => simp [mismatches]
     | cons y ys => by_cases h : x = y <;> simp [mismatches, h, ih]
 
+private theorem mismatches_le_length {S : Type} [DecidableEq S] (xs ys : List S)
+    (width : xs.length = ys.length) : mismatches xs ys ≤ xs.length := by
+  induction xs generalizing ys with
+  | nil => simp_all [mismatches]
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp at width
+    | cons y ys =>
+      have tail := ih ys (by simpa using width)
+      by_cases h : x = y <;> simp [mismatches, h] <;> omega
+
 /-- Count each initial pin or four-cell transition that disagrees with the stored history. -/
 def defects {S : Type} [DecidableEq S] (rule : Rule S) :
     {t : ℕ} → Window S t → History S t → ℕ
@@ -127,6 +138,14 @@ theorem defects_zero_iff {S : Type} [DecidableEq S] (rule : Rule S)
   | finish row => simp [defects, check, mismatches_zero, Subtype.ext_iff]
   | earlier row rest ih => simp [defects, check, mismatches_zero, Subtype.ext_iff, ih]
 
+theorem defects_le_entries {S : Type} [DecidableEq S] (rule : Rule S)
+    {t : ℕ} (expected : Window S t) (h : History S t) : defects rule expected h ≤ h.entries := by
+  induction h with
+  | finish row => exact mismatches_le_length _ _ (row.property.trans expected.property.symm)
+  | earlier row rest ih =>
+    exact Nat.add_le_add (mismatches_le_length _ _ (row.property.trans expected.property.symm))
+      (ih (nextWindow rule row))
+
 private theorem map_singleton_iff {S : Type} (read : S → Bool) (row : List S) (b : Bool) :
     row.map read = [b] ↔ ∃ z, row = [z] ∧ read z = b := by
   cases row with
@@ -137,6 +156,14 @@ private theorem map_singleton_iff {S : Type} (read : S → Bool) (row : List S) 
 def energy {S : Type} [DecidableEq S] (rule : Rule S) {t : ℕ}
     (expected : Window S t) (read : S → Bool) (b : Bool) (h : History S t) : ℕ :=
   defects rule expected h + if h.finalRow.val.map read = [b] then 0 else 1
+
+theorem energy_le_term_count {S : Type} [DecidableEq S] (rule : Rule S) {t : ℕ}
+    (row : Window S t) (read : S → Bool) (b : Bool) (h : History S t) :
+    energy rule row read b h ≤ (t + 1) ^ 2 + 1 := by
+  have bound := defects_le_entries rule row h
+  rw [entries_exact] at bound
+  unfold energy
+  split <;> omega
 
 theorem energy_zero_iff {S : Type} [DecidableEq S] (rule : Rule S) {t : ℕ}
     (expected : Window S t) (read : S → Bool) (b : Bool) (h : History S t) :

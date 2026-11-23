@@ -85,3 +85,9 @@ The proofs, including the failed shortcuts, are collected in a reproducible Lean
 ## 2026-11-22 · Replacing a perfect ground-state oracle with a finite-temperature experiment
 
 An ideal detector handed the minimum energy can decide any NP language in our construction. Could an ordinary equilibrium measurement give the same answer while accounting for every incorrect configuration? The first ingredient is an exact count. A history with C cell entries and q possible states per cell has qᶜ configurations, including the inconsistent ones. Lean now gives an explicit bijection between histories and assignments of states to cell positions. That lets us compare the combined weight of the incorrect histories with the weight of even a single accepting one. [History count](PhysicalPnp/HistoryCount.lean)
+
+## 2026-11-22 · A finite-temperature prediction equivalent to P versus NP
+
+We can now include every possible history at once. If there are at most 2ᴮ configurations, weight each additional violation by a factor 2⁻⁽ᴮ⁺²⁾. On a yes input an accepting history alone has weight one. All the excited configurations combined contribute at most a quarter to the mean violation count. On a no input the mean is at least one because every candidate has a violation. The required inverse temperature and the accuracy of the average per constraint both scale polynomially in their respective resource units.
+
+Lean checks that a polynomial-time deterministic threshold predictor for these ensembles exists for every verifier exactly when P = NP. This removes the exact-ground-state premise from the earlier experiment. The new task is to predict an equilibrium average from an ordinary binary input. The next test is how much work it takes to get from a distribution we can easily prepare to the required cold one. [Finite-temperature experiment](research/thermal.md)
