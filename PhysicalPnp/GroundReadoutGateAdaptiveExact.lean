@@ -310,4 +310,65 @@ theorem sharp_depth (sign : Fin b → Bool) (t : Tree b) (nonempty : 0<b)
   simp [GroundReadoutTernaryCube.full] at h
   omega
 
+/-- Every kept word and every fault on a kept free index follows the same
+complete transcript. Only negative replies can consume free coordinates. -/
+structure Common (sign : Fin b → Bool) (t : Tree b) (c d : Cube b) (path : List Bool) : Prop where
+  subset : d.free ⊆ c.free
+  inside : ∀ w,Contains d w → Contains c w
+  cost : c.free.card≤d.free.card+2*path.count false
+  legal : ∀ w,Contains d w → t.transcript (criticalWord sign w)=path
+  corrupted : ∀ w,Contains d w → ∀ i∈d.free,t.transcript (fault sign w i)=path
+
+theorem common_leaf (sign : Fin b → Bool) (t : Tree b) (c : Cube b) : ∃ d path,Common sign t c d path := by
+  classical
+  induction t generalizing c with
+  | leaf out => exact ⟨c,[],Finset.Subset.refl _,fun _ h => h,by simp,fun _ _ => rfl,fun _ _ _ _ => rfl⟩
+  | query R closed yes no iy ino =>
+    by_cases live : c.free.Nonempty
+    · by_cases all : ∀ w,Contains c w → R (criticalWord sign w)
+      · obtain ⟨d,path,go⟩ := iy c
+        refine ⟨d,true::path,go.subset,go.inside,by simpa using go.cost,?_,?_⟩
+        · intro w hw
+          have hit := (Tree.answer_true ..).mpr (all w (go.inside w hw))
+          simp only [Tree.transcript,hit,ite_true,go.legal w hw]
+        · intro w hw i hi
+          have hit := (Tree.answer_true ..).mpr (full_slice sign R closed c all w (go.inside w hw) i (go.subset hi))
+          simp only [Tree.transcript,hit,ite_true,go.corrupted w hw i hi]
+      · push_neg at all
+        obtain ⟨v,hv,bad⟩ := all
+        obtain ⟨d,keep⟩ := negative_cube sign R closed c live v hv bad
+        obtain ⟨e,path,go⟩ := ino d
+        refine ⟨e,false::path,fun _ h => keep.subset (go.subset h),fun w h => keep.inside w (go.inside w h),?_,?_,?_⟩
+        · have first := keep.cost
+          have rest := go.cost
+          simp only [List.count_cons_self]
+          omega
+        · intro w hw
+          have miss := (answer_false ..).mpr (keep.reject _ (ports_word sign d w (go.inside w hw)))
+          simp only [Tree.transcript,miss,Bool.false_eq_true,ite_false,go.legal w hw]
+        · intro w hw i hi
+          have miss := (answer_false ..).mpr (keep.reject _ (ports_fault sign d w (go.inside w hw) i (go.subset hi)))
+          simp only [Tree.transcript,miss,Bool.false_eq_true,ite_false,go.corrupted w hw i hi]
+    · let path := (Tree.query R closed yes no).transcript (criticalWord sign c.base)
+      refine ⟨c,path,Finset.Subset.refl _,fun _ h => h,by omega,?_,fun _ _ i hi => (live ⟨i,hi⟩).elim⟩
+      intro w hw
+      have only : w=c.base := funext fun i => hw i (fun hi => live ⟨i,hi⟩)
+      exact only ▸ rfl
+
+/-- Even unbounded affirmative testing cannot replace negative information:
+some valid critical input to an exact tester receives at least ceil(b/2)
+negative answers on its actual path. -/
+theorem negative_replies (sign : Fin b → Bool) (t : Tree b) (correct : ∀ x,t.run x=true ↔ Valid sign x) :
+    ∃ w : TernaryWord b,b≤2*(t.transcript (criticalWord sign w)).count false := by
+  obtain ⟨d,path,keep⟩ := common_leaf sign t (GroundReadoutTernaryCube.full b)
+  have hw := GroundReadoutTernaryCube.contains_base d
+  have empty : ¬d.free.Nonempty := by
+    rintro ⟨i,hi⟩
+    have trace := (keep.legal d.base hw).trans (keep.corrupted d.base hw i hi).symm
+    have equal := t.run_eq_of_transcript_eq _ _ trace
+    exact fault_invalid sign d.base i ((correct _).mp (equal ▸ (correct _).mpr (critical_valid sign d.base)))
+  refine ⟨d.base,?_⟩
+  rw [keep.legal d.base hw]
+  simpa [GroundReadoutTernaryCube.full,Finset.not_nonempty_iff_eq_empty.mp empty] using keep.cost
+
 end PhysicalPnp.GroundReadoutGateAdaptiveExact
