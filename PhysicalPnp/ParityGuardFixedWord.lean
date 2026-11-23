@@ -1,6 +1,6 @@
 import PhysicalPnp.ClauseParityFixedInput
 import PhysicalPnp.ClauseParityTrellis
-import PhysicalPnp.ParityGuardBinaryFormula
+import PhysicalPnp.ParityGuardProgramReadout
 
 /-! A raw SAT file programs only one strength bit per mounted parity.
 Every other parameter, including the bare-energy threshold, is a function
@@ -40,19 +40,27 @@ theorem decision_iff (x : Word) :
     exact ⟨_,((at_cutoff x v).mp h).2⟩
 
 def ground (x : Word) : ℤ :=
-  let data := ClauseParityTrellis.minimizerVector (board x)
-  meter x.length (program x) (Fin.cons true data.get)
+  let F := board x
+  let installed := ParityGuardProgram.cache F
+  let settings := ParityGuardProgram.fromCache installed (clauses x.length)
+  let data := ClauseParityTrellis.minimizerVector F
+  ParityGuardProgram.measure installed settings (Fin.cons true data.get)
+
+theorem ground_reading (x : Word) : ground x=meter x.length (program x)
+    (Fin.cons true (ClauseParityTrellis.minimizer (board x))) :=
+  (ParityGuardProgram.measure_image _ (clauses x.length) _).trans
+    (ParityGuardBinaryFormula.run_program _ _ _).symm
 
 theorem ground_value (x : Word) : ground x=cutoff x.length+
     8*(EqualityChainCut.violations (board x) (ClauseParityTrellis.minimizer (board x)):ℤ) := by
-  rw [ground,meter,program,ParityGuardBinaryFormula.run_program]
+  rw [ground_reading,meter,program,ParityGuardBinaryFormula.run_program]
   exact ParityGuardBinaryFormula.active _ (board_width x) (board_length x).le _
 
 theorem ground_min (x : Word) (v : State x.length) : ground x≤meter x.length (program x) v := by
   let data := ClauseParityTrellis.minimizer (board x)
   have best := (ParityGuardBinaryFormula.minimum_iff _ (board_width x) (board_length x).le
     (Fin.cons true data)).mpr ⟨rfl,by simpa [data] using ClauseParityTrellis.minimum (board x)⟩
-  simpa only [ground,meter,program,ParityGuardBinaryFormula.run_program] using best v
+  simpa only [ground_reading,meter,program,ParityGuardBinaryFormula.run_program] using best v
 
 theorem gap (x : Word) : (HistoryCNF.BinarySAT x → ground x=cutoff x.length) ∧
     (¬HistoryCNF.BinarySAT x → cutoff x.length+8≤ground x) := by
