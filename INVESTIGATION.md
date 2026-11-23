@@ -55,3 +55,9 @@ Take any formula and add 30 fresh variables, each required to be true. Every old
 ## 2026-11-22 · A genuine speed limit on an easy task
 
 Place 101 bits in a line and ask an observer at the first cell whether any bit is one. If the last bit is the only one, the observer must wait at least 100 ticks for it to arrive. A rule that simply passes a lit signal to its neighbors achieves that time. Lean verifies both statements for every length, and verifies a linear-time tape algorithm for the same language. This is what an actual physical lower bound looks like. To settle P versus NP in the negative, the lower bound would have to outgrow every polynomial on a language with an efficient verifier. [Causal latency proof](PhysicalPnp/Latency.lean)
+
+## 2026-11-22 · Where NP fits in spacetime
+
+Give the row a proposed witness as well as the original input. Record the cells in the causal past of the answer. Each entry can be checked against its three predecessors. At a deadline of two ticks there are five cells in the first row, three in the next, and one in the last. In general the whole record has (T+1)² entries, a polynomial for a polynomial-time verifier.
+
+Count one unit of energy for each violated constraint, including a final requirement that the answer be yes. Lean proves that every NP language has this representation. A yes input admits a witness and a zero-energy record. On a no input every candidate has a violation. This gives a concrete place in a physical model to look for the hard step. A device can check a candidate record locally. It still needs a way to produce the right witness or determine that every candidate fails. [Verification and energy proof](research/verification.md)

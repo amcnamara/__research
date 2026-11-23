@@ -1,0 +1,17 @@
+# An NP verifier inside a finite causal cone
+
+Every language in this repository’s NP model has a verifier whose accepting computation leaves a polynomial-size record of local events. A yes input admits a bounded witness and a record that satisfies every local check. On a no input, every bounded witness fails at least one check when acceptance is required at the observation point. This gives a physical-information representation of the existential question. The difficulty lies in selecting an accepting witness. [Lean proof](../PhysicalPnp/Verification.lean)
+
+## What the observer can check
+
+Give the verifier an input `x` followed by a delimiter and a proposed witness `w`. A cell’s loader receives its own tape mark and one bit telling it whether it sits at the origin. The same finite alphabet and radius-one update rule handle every input and witness length. If the verifier halts by step `p(n)`, the observer at the origin can read its answer by tick `T = 2p(n) + 1`, allowing time for a signal to return from the head. [Machine simulation](../PhysicalPnp/Simulation.lean)
+
+At that tick the observer’s causal past has rows of widths `2T+1, 2T−1, …, 1`. Compare the first row with the loaded marks. For each subsequent cell, compare its value with the rule applied to its three predecessors. Finally require the singleton output cell to report acceptance. For example, at two ticks the record contains rows of five, three and one cells. Five input comparisons and four transition checks determine all nine entries.
+
+`check_iff_build` proves that fixing the initial row determines exactly one record that passes the input and transition checks. `checked_observation_iff` identifies its last value with the actual observation of the infinite line. `entries_at_deadline` and `pin_and_transition_count` give exactly **(T+1)²** finite-alphabet entries, comprising **2T+1** initial pins and **T²** transition constraints. One additional pin asks for the answer. The alphabet is constant for the chosen verifier, so each entry takes a constant number of bits.
+
+## The zero-energy question
+
+Assign one unit of energy to each failed pin or transition. Every interior term depends on four entries, the updated cell and its three predecessors. `np_zero_energy` proves that `x` belongs to the language exactly when some polynomially bounded witness and some history have total energy zero. The reverse implication uses verifier totality. For a given bounded witness the verifier produces a definite answer, so an apparently accepting record for a rejecting run must violate a constraint. [Verifier theorem and energy](../PhysicalPnp/Verification.lean)
+
+This energy is a classical count of violations. The witness determines part of the boundary condition and ranges over bounded strings in the theorem. A proposal to use relaxation to decide SAT would need a dynamics, a success criterion and an initialization rule depending only on the input. A mathematical inference to P would also need uniform deterministic polynomial cost for obtaining the decision. The polynomial space occupied by one satisfying record supplies neither the witness nor a bound on relaxation time. Computation tableaux and spin encodings have substantial precedent. Cook encoded time-bounded computation in Boolean constraints, and Gu and Perales constructed planar Ising blocks that implement Boolean logic in ground states. [Cook, 1971](https://www.cs.cmu.edu/~15455/resources/Cook1971-complx-thm-proof.pdf) · [Gu and Perales, 2012](https://doi.org/10.1103/PhysRevE.86.011116)
