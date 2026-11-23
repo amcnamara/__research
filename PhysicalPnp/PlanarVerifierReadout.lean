@@ -344,10 +344,10 @@ noncomputable def precisionPolynomial (V : Machine) (s p : Polynomial ℕ) (k : 
   let a := resourcePolynomial V s p
   a+(s+Polynomial.C k+a+2)*a
 
-theorem verifier_precision (V : Machine) (s p : Polynomial ℕ) (k : ℕ) (x : Word) :
+theorem verifier_recordBits (V : Machine) (s p : Polynomial ℕ) (k : ℕ) (x : Word) :
     let w := s.eval x.length
     let F := ParsimoniousCNF.verifierCNF V x w (p.eval x.length)
-    (population F w k).den ≤ 2^(precisionPolynomial V s p k).eval x.length := by
+    recordBits F w k ≤ (precisionPolynomial V s p k).eval x.length := by
   let w := s.eval x.length
   let F := ParsimoniousCNF.verifierCNF V x w (p.eval x.length)
   let a := (resourcePolynomial V s p).eval x.length
@@ -356,11 +356,14 @@ theorem verifier_precision (V : Machine) (s p : Polynomial ℕ) (k : ℕ) (x : W
   have c : maxEnergy F ≤ a := (PlanarSpinGrid.term_count (rows F) (columns F)).symm.le.trans limits.2.1
   have e : HotReadout.bits w k (maxEnergy F) ≤ w+k+a+2 := by unfold HotReadout.bits; omega
   have bitCost := Nat.add_le_add q (Nat.mul_le_mul e c)
-  change (population F w k).den ≤ _
-  apply (denominator_bound F w k).trans
-  apply Nat.pow_le_pow_right (by decide)
   simpa only [recordBits,precisionPolynomial,Polynomial.eval_add,Polynomial.eval_mul,
     Polynomial.eval_C,Polynomial.eval_ofNat,w,a] using bitCost
+
+theorem verifier_precision (V : Machine) (s p : Polynomial ℕ) (k : ℕ) (x : Word) :
+    let w := s.eval x.length
+    let F := ParsimoniousCNF.verifierCNF V x w (p.eval x.length)
+    (population F w k).den ≤ 2^(precisionPolynomial V s p k).eval x.length :=
+  (denominator_bound _ _ _).trans (Nat.pow_le_pow_right (by decide) (verifier_recordBits V s p k x))
 
 theorem empty_control :
     let F := ([] : Formula 0)
