@@ -1,5 +1,6 @@
 import PhysicalPnp.DefectPatterns
 import PhysicalPnp.Latency
+import PhysicalPnp.Metropolis
 import PhysicalPnp.Padding
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.ThermalDecision

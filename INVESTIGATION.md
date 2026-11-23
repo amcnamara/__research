@@ -97,3 +97,9 @@ Lean checks that a polynomial-time deterministic threshold predictor for these e
 Would the *locations* of defects tell us which witnesses are promising? Leave the output unconstrained and mark every failed check in a history. Given the same alphabet and deadline, any particular pattern has exactly the same weight for every witness, input, and local update rule. This holds even if the rule erases information. To see why, label each cell by whether and how it differs from the value its actual predecessors predict. Any choice of these error labels reconstructs exactly one history, row by row.
 
 Demanding a yes output changes the answer. The partition sum then depends on the fraction of those error assignments that actually produce yes when decoded. An observer looking only at unconstrained defect locations loses the computation. An observer measuring how the errors affect the output can still see it. [Defect counts and the output pin](research/defects.md)
+
+## 2026-11-22 · A witness that is common at equilibrium and slow to visit
+
+Take 16 Boolean variables. Tell every variable to imply every other one, then require one to be true. The satisfying assignment is apparent from the formula. It also has at least two-thirds of the equilibrium weight when a violated clause costs a factor of one quarter. Start all-false, however, and the first spin that turns true breaks many implications at once. Even an algorithm that reads the formula and adaptively chooses the most favorable single spin needs at least 178,956,971 proposals for a two-thirds chance of visiting the witness under the stated Metropolis acceptance rule.
+
+Flip all the spins together and the cost falls immediately. This pair of results makes the restriction on allowable moves visible. Any attempt to use slow thermal dynamics to separate P from NP has to cover algorithms that can recognize and exploit this structure. [Dynamics, bounds and collective move](research/metropolis.md)
