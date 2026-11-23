@@ -7,6 +7,8 @@ import PhysicalPnp.ClauseRepairRawWork
 import PhysicalPnp.ClauseTriangleRepairWork
 import PhysicalPnp.ClauseImplicationTrianglesBoundary
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
+import PhysicalPnp.ClausePairBlindWord
+import PhysicalPnp.ClausePairObservation
 
 open PhysicalPnp
 open ClauseOverlapLadder (formula marker)
@@ -116,8 +118,32 @@ private def quotientLadders : IO Unit := do
       let _ ← quotientCheck (scrambled hidden) (!sign)
       IO.println s!"{b} shared bits with private copies, SAT {(!sign)}, {w.length} input bits, {work} charged quotient operations."
 
+private def localReadings : IO Unit := do
+  for yes in [true,false] do
+    let F := ClausePairObservation.formula yes
+    let w := HistoryCNF.serialize F
+    let models := ((Transmission.assignments 11).filter (fun x=>F.eval x)).length
+    expect (models==(if yes then 896 else 0)) "Matched 13-clause file has the wrong model count"
+    for k in List.finRange 13 do
+      for i in List.finRange 3 do
+        for j in List.finRange 3 do
+          for a in [false,true] do
+            for b in [false,true] do
+              let value := ClausePairObservation.response yes ⟨k,i,j,a,b⟩
+              expect (value==decide (i≠j ∨ a=b)) "Unexpected within-clause pair support"
+    let answer := ClausePairObservation.triple (ClausePairObservation.signAt yes 7) ClausePairObservation.setting
+    expect (answer==yes && (ClausePairBlindWord.search w).isNone) "Unexpected projected repair or ternary observation"
+    IO.println s!"{w.length}-bit matched file, {models} models, 468 local pair queries, ternary test {answer}."
+  for original in [[false],[true]] do
+    let w := ClausePairBlindWord.file original
+    let some p := SpectralRawFormula.parse w | throw (IO.userError "Proper ternary output failed to parse")
+    expect (p.formula.length==376 && p.formula.all (fun c=>c.length==3)) "Ternary recoding has wrong dimensions"
+    expect ((ClausePairBlindWord.search w).isNone) "Pair-based search unexpectedly returned a witness"
+    IO.println s!"Source {original}, SAT {HistoryCNF.binarySATLanguage original}, proper ternary output {w.length} bits, {p.formula.length} clauses."
+
 def main : IO Unit := do
   controls
   ladders
   duplicate
   quotientLadders
+  localReadings
