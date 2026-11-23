@@ -98,6 +98,9 @@ theorem sound (F : Formula n) (x : Bits n) (sat : F.eval x=true) : Satisfies (eq
   obtain ⟨a,k,b,c⟩ := (linked_iff F i j).mp mem
   exact Bool.eq_iff_iff.mpr ⟨forces F x sat _ _ a,(forces F x sat _ _ c).comp (forces F x sat _ _ b)⟩
 
+theorem linked_agrees (F : Formula n) (x : Bits n) (sat : F.eval x=true) :
+    ∀e∈linked F,x e.1=x e.2 := fun ⟨i,j⟩ mem=>(agrees_iff F x).mp (sound F x sat) i j mem
+
 theorem emitted (F : Formula n) : (equations F).length≤(arcs F).length ∧ (arcs F).length≤F.length :=
   ⟨(List.length_map ..).le.trans (List.length_filter_le ..),List.length_filterMap_le ..⟩
 
