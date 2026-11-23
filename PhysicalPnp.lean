@@ -1,6 +1,6 @@
 import PhysicalPnp.Capacity
 import PhysicalPnp.FiniteObservation
-import PhysicalPnp.Precision
+import PhysicalPnp.Padding
 import PhysicalPnp.Simulation
 import PhysicalPnp.Transmission
 

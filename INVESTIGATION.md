@@ -47,3 +47,7 @@ What if the device starts with the *exact probability* stored as a real coordina
 Imagine a much more generous experiment. We know the correct answer to *every* input up to some fixed size, however large. Lean constructs a single linear-time machine agreeing with all of them. It follows the input through a finite tree of hardwired answers. The tree can be enormous, but its size is fixed for the chosen cutoff. Lean also constructs a language outside NP that agrees on exactly the same tested inputs and defeats every proposed verifier somewhere beyond them.
 
 This narrows what the universe's finite size can tell us. The observations alone admit both completions. An argument from an all-scales physical law would supply a different kind of evidence. The challenge is to translate that law into a uniform resource bound on the *specified* language. [Finite observations experiment](research/finite-observation.md)
+
+## 2026-11-22 · Diluting a signal without losing a single solution
+
+Take any formula and add 30 fresh variables, each required to be true. Every old solution extends in exactly one way. A satisfying random assignment is now 1,073,741,824 times rarer, even though a solver reading the clauses can strip off the additions. Lean verifies the exact factor for any number of added variables. This gives future physical measures a simple trial. Change the representation cheaply, allow the solver to undo the change, and see which resource bound survives. [Padding experiment](research/precision.md#keeping-every-solution-while-changing-the-measured-rate)
