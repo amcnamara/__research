@@ -1,0 +1,30 @@
+# What must fit behind a boundary?
+
+Suppose a device has finished preparing a formula and its input is taken away. How much must remain inside the device? For a single satisfiability decision one retained bit suffices. For a device that must later answer questions about the witnesses, the memory requirement depends on which questions the observer can ask. The cost of computing that first bit is the unresolved issue for SAT.
+
+## Counting distinguishable answers
+
+Fix a witness predicate on `k + d` variables. A query specifies the values of the first `k` variables and asks whether some assignment to the other `d` variables works. There are `2^k` queries. Any pattern of yes and no answers is possible across the family of arbitrary predicates. To realize one, make the predicate depend only on the visible variables and copy the desired answer at each address. If two patterns left the same stored state, a reader would give the same answer at an address where they differ. Storing the answers themselves attains the lower bound. [Lean proofs](../PhysicalPnp/Capacity.lean)
+
+| What must the reader recover? | Exact retained bits in the worst case | Lean result |
+| --- | ---: | --- |
+| Existence of any witness | 1 | `decision_fits_iff` |
+| One given arbitrary `n`-bit witness, bit by bit | `n` | `witness_fits_iff` |
+| Extendibility of every assignment to `k` designated variables | `2^k` | `projected_fits_iff` |
+| Every membership answer for an arbitrary `n`-variable predicate | `2^n` | `projected_fits_iff` with `k = n, d = 0` |
+
+For example, with 40 witness variables and three visible variables, eight bits suffice to retain any of the 256 possible answer patterns. There are still up to `2^37` completions per query. The tail-recursive `scan_project` checks a single query by counting down through the hidden assignments with one accumulator bit. Its counter, access to the predicate, and the cost of evaluating each candidate are additional resources.
+
+For an `m`-bit formula description, retain the description and recompute on demand, or keep its whole projected answer table. The smaller takes `min(m, 2^k)` bits. This upper bound holds for **every** interpretation of the input string. It is sharp over interpretations because the first `min(m, 2^k)` input bits can supply independently selectable answers. This is why counting unrestricted predicates overstates what a short formula forces a device to store. See `description_projection_fits` and `indexed_projection_fits_iff`. Projecting formulas onto a subset of their variables has an active literature, including formally certified projected compilation. [Darwiche and Marquis, 2002](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/jair/pub/volume17/darwiche02a.pdf) · [Bryant, Tan and Heule, SAT 2025](https://doi.org/10.4230/LIPIcs.SAT.2025.8)
+
+## Translating the count into area
+
+A semiclassical black hole of horizon area `A` has entropy `S_BH/k_B = A/(4 ℓ_P²)`. Dividing by `ln 2` expresses this in bits. Bekenstein’s separate energy–radius argument gives `S/k_B ≤ 2πER/(ℏc)` under the conditions of that bound, with a thought experiment for negligible self-gravity. Covariant bounds concern entropy on specified light-sheets. One quantum proof covers free fields with weak gravitational backreaction. [Bekenstein, 1973](https://doi.org/10.1103/PhysRevD.7.2333) · [Hawking, 1975](https://doi.org/10.1007/BF02345020) · [Bekenstein, 1981](https://doi.org/10.1103/PhysRevD.23.287) · [Bousso, Casini, Fisher and Maldacena, 2014](https://arxiv.org/abs/1404.5635)
+
+To translate entropy into storage, specify an observer and a common resource budget under which the code states can be prepared, mixed and distinguished exactly. For `N` orthogonal pure code states their uniform mixture has entropy `k_B ln N`. Assume an area budget bounds this quantity for the admissible memory states. Then `projected_area_lower_bound` gives **A ≥ 4 ℓ_P² ln(2) · 2^k** for the family of arbitrary predicates above. The hypothesis concerns distinguishable states accessible to the reader. Establishing that hypothesis for a physical device, including access to information behind a horizon, is a separate physical question. Approximate quantum retrieval has its own quantitative bounds. [Nayak, 1999](https://arxiv.org/abs/quant-ph/9904093)
+
+## Testing the cost of access
+
+Can charging for reads turn this memory argument into a time bound? Let an `m`-bit mask `x` specify the variables allowed to be true. A later query `q` specifies variables required to be true. The resulting unit clauses are satisfiable exactly when `q ⊆ x`. Allow arbitrary preprocessing into `b` binary cells, then allow `t` adaptive reads. Record each address and returned bit. On each pair `(x,x)` the answer is yes. If two distinct such pairs had the same record, the reader could exchange their memories and follow the same path. Both cross queries would return yes, forcing each subset to contain the other. Thus **2^m ≤ (2b)^t**. This holds even with unlimited local computation. See `extendible_iff_assignment`, `Reader.eval_exchange` and `adaptive_cell_bound`. The underlying access model is the static bit-probe model. [Gál and Miltersen, 2006](https://doi.org/10.4230/DagSemProc.06111.17)
+
+With one read, precisely **2^m − 1** cells suffice and are necessary for all nonempty queries. All of them fail on the empty input and succeed on the full input. Consequently, queries sharing a cell must decode its two possible values identically. Distinct queries disagree on at least one input. A separate cell per query attains the bound, and the empty query always returns yes. With `m` reads, the same decision needs just the original `m` cells, by scanning the two masks. See `one_probe_cell_bound`, `oneProbeTable` and `linear_cell_reader`. This easy unit-clause family is a control for future SAT proposals. Any argument that predicts exponential area here must identify the deadline or access restriction responsible, then show how it would apply across all polynomial-time algorithms for unrestricted SAT.
