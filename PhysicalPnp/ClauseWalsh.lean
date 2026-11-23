@@ -156,4 +156,46 @@ theorem coefficients_unique (ts us : Terms n) (equal : ∀ x,evaluate x ts=evalu
   rw [coefficient_formula] at eq
   exact mul_right_cancel₀ (by positivity : (2:ℤ)^n≠0) eq.symm
 
+theorem coefficient_lift (v : ℤ) (ts : Terms n) (s : Finset (Fin n)) :
+    coeff (liftScale v ts) s=v*coeff ts s := by
+  induction ts with
+  | nil => simp [liftScale,coeff,ClauseEnergyPolynomial.coeff]
+  | cons t ts ih =>
+    change (if t.1=s then v*t.2 else 0)+coeff (liftScale v ts) s=v*((if t.1=s then t.2 else 0)+coeff ts s)
+    rw [ih,mul_add]
+    by_cases eq : t.1=s <;> simp [eq]
+
+theorem same_energy_coeff (F G : Formula n)
+    (same : ∀ x,EqualityChainCut.violations F x=EqualityChainCut.violations G x) (s : Finset (Fin n)) :
+    scale G*coeff (table F) s=scale F*coeff (table G) s := by
+  have eq (x : Fin n→Bool) : evaluate x (liftScale (scale G) (table F))=
+      evaluate x (liftScale (scale F) (table G)) := by
+    simp only [lift_value,table_exact,same]
+    ring
+  simpa only [← coefficient_lift] using coefficients_unique _ _ eq s
+
+theorem same_energy_support (F G : Formula n)
+    (same : ∀ x,EqualityChainCut.violations F x=EqualityChainCut.violations G x) (s : Finset (Fin n)) :
+    coeff (table F) s=0 ↔ coeff (table G) s=0 := by
+  have e := same_energy_coeff F G same s
+  constructor
+  · intro z
+    rw [z,mul_zero] at e
+    exact (mul_eq_zero.mp e.symm).resolve_left (scale_pos F).ne'
+  · intro z
+    rw [z,mul_zero] at e
+    exact (mul_eq_zero.mp e).resolve_left (scale_pos G).ne'
+
+/-- The four clauses forbid the four words of the opposite parity. -/
+def xorThree (wanted : Bool) : Formula 3 :=
+  [[(0,true),(1,true),(2,wanted)],[(0,true),(1,false),(2,!wanted)],
+   [(0,false),(1,true),(2,!wanted)],[(0,false),(1,false),(2,wanted)]]
+
+theorem xorThree_control (want : Bool) :
+    scale (xorThree want)=8 ∧ (table (xorThree want)).length=2 ∧
+      coeff (table (xorThree want)) ∅=4 ∧
+      coeff (table (xorThree want)) Finset.univ=(if want then 4 else -4) ∧
+      ∀ x : Fin 3→Bool,(xorThree want).eval x=(parity Finset.univ x==want) := by
+  cases want <;> decide
+
 end PhysicalPnp.ClauseWalsh
