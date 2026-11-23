@@ -13,6 +13,8 @@ import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseMomentSamples
+import PhysicalPnp.ClauseProductMeanIntegerDecode
+import PhysicalPnp.ClauseProductTrap
 import PhysicalPnp.ClauseQuadraticRaw
 import PhysicalPnp.ClauseReversibleControl
 import PhysicalPnp.ClauseSpectralControls
@@ -83,6 +85,10 @@ import PhysicalPnp.PinnedChainReadout
 import PhysicalPnp.PinningOrder
 import PhysicalPnp.PhaseResidue
 import PhysicalPnp.PlanarMeter
+import PhysicalPnp.ProductFieldBudget
+import PhysicalPnp.ProductFieldCyclic
+import PhysicalPnp.ProductFieldSelection
+import PhysicalPnp.ProductFieldWideClause
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.ReferenceChain
 import PhysicalPnp.SharedSparseWitness
