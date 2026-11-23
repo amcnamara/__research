@@ -127,6 +127,16 @@ theorem rep_iff_connected (es : List (Pair n)) (i j : Fin n) :
 theorem least (es : List (Pair n)) (i j : Fin n) (h : Connected es i j) : rep es i≤j :=
   ((rep_iff_connected es i j).mpr h).le.trans (rep_le es j)
 
+/-- Reordering pairs, reversing their directions, or replacing them by any
+other edges with the same components gives identical compiled addresses. -/
+theorem canonical (es fs : List (Pair n))
+    (paths : ∀i j, Connected es i j ↔ Connected fs i j) : rep es=rep fs := by
+  have member (pairs : List (Pair n)) (i : Fin n) : Connected pairs i (rep pairs i) :=
+    (rep_iff_connected ..).mp (rep_fixed pairs i).symm
+  funext i
+  exact le_antisymm (least es i _ ((paths ..).mpr (member fs i)))
+    (least fs i _ ((paths ..).mp (member es i)))
+
 theorem isolated (es : List (Pair n)) (i : Fin n) (h : ∀e∈es, e.1≠i ∧ e.2≠i) :
     rep es i=i := by
   let x := fun k => decide (k=i)
@@ -150,6 +160,17 @@ def lift (es : List (Pair n)) (x : Fin n→Bool) : Fin n→Bool :=
 
 theorem lift_agrees (es : List (Pair n)) (x : Fin n→Bool) : Agrees es (lift es x) :=
   fun i j h => congrArg x (model_agrees es i j h)
+
+/-- Every quotient variable outside the representative set is free. Two
+complete assignments lift to the same original bits exactly when the
+assignments coincide on representatives. -/
+theorem lift_eq_iff (es : List (Pair n)) (x y : Fin n→Bool) :
+    lift es x=lift es y ↔ ∀i, rep es i=i → x i=y i := by
+  constructor
+  · intro same i fixed
+    simpa [fixed] using congrFun same i
+  · intro h
+    exact funext (fun i => h (rep es i) (rep_fixed es i))
 
 theorem eval_quotient (es : List (Pair n)) (F : Formula n) (x : Fin n→Bool) :
     (quotient es F).eval x=F.eval (lift es x) := CNF.eval_relabel _ _ _
