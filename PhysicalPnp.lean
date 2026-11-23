@@ -6,6 +6,7 @@ import PhysicalPnp.FilterComposition
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
+import PhysicalPnp.LocalHotTrial
 import PhysicalPnp.MatchingReadout
 import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
