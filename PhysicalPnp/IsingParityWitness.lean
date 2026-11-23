@@ -315,4 +315,46 @@ theorem rejects_clique {m : ℕ} (hm : 0<m) :
 example : (reject (Vector.replicate 5 1) (cliqueTable 2)).value=true := by decide
 example : (reject (Vector.replicate 5 1) (cliqueTable 2)).work=209 := by decide
 
+
+theorem moment_diag [Fintype S] (p : S → ℝ) (obs : S → I → Bool) (norm : ∑ s,p s=1) (i : I) :
+    moment p obs i i=1 := by
+  rw [moment,← norm]
+  apply Finset.sum_congr rfl
+  intro s _
+  cases h : obs s i <;> simp [sign,h]
+
+/-- If every off-diagonal entry of a true moment table is at most ε above the pseudo-value,
+the necessary total unit gap must fit into the N(N−1) measured entries. -/
+theorem error_floor {m : ℕ} (hm : 0<m) [Fintype S] (p : S → ℝ) (obs : S → Fin (2*m+1) → Bool)
+    (pos : ∀ s,0≤p s) (norm : ∑ s,p s=1) (ε : ℝ)
+    (errors : ∀ i j,i≠j → moment p obs i j-IsingCovariance.covariance m i j≤ε) :
+    1 ≤ ((2*(m:ℝ)+1)*(2*m))*ε := by
+  have bound (i j) : moment p obs i j-IsingCovariance.covariance m i j ≤
+      ε-(if i=j then ε else 0) := by
+    by_cases h : i=j
+    · subst j; simp [moment_diag p obs norm,IsingCovariance.covariance]
+    · simpa [h] using errors i j h
+  have sum := Finset.sum_le_sum (s := Finset.univ) (fun i _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun j _ => bound i j))
+  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true,Finset.sum_const,
+    Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,IsingCovariance.zero_total_variance hm,sub_zero] at sum
+  have lo := representatives m p obs id pos norm
+  simp only [id_eq] at lo
+  push_cast at sum
+  exact lo.trans (sum.trans_eq (by ring))
+
+theorem some_pair {m : ℕ} (hm : 0<m) [Fintype S] (p : S → ℝ) (obs : S → Fin (2*m+1) → Bool)
+    (pos : ∀ s,0≤p s) (norm : ∑ s,p s=1) :
+    ∃ i j,i≠j ∧ 1/((2*(m:ℝ)+1)*(2*m)) ≤ moment p obs i j-IsingCovariance.covariance m i j := by
+  let off := (Finset.univ : Finset (Fin (2*m+1))).offDiag
+  let err (q : Fin (2*m+1) × Fin (2*m+1)) := moment p obs q.1 q.2-IsingCovariance.covariance m q.1 q.2
+  let u : Fin (2*m+1) := ⟨1,by omega⟩
+  have ne : (0 : Fin (2*m+1))≠u := by intro h; exact (by decide : (0:ℕ)≠1) (congrArg Fin.val h)
+  obtain ⟨⟨i,j⟩,inside,largest⟩ := Finset.exists_max_image off err ⟨(0,u),Finset.mem_offDiag.mpr
+    ⟨Finset.mem_univ _,Finset.mem_univ _,ne⟩⟩
+  refine ⟨i,j,(Finset.mem_offDiag.mp inside).2.2,(div_le_iff₀ (by positivity)).mpr ?_⟩
+  rw [mul_comm]
+  exact error_floor hm p obs pos norm _ (fun a b h => largest (a,b)
+    (Finset.mem_offDiag.mpr ⟨Finset.mem_univ _,Finset.mem_univ _,h⟩))
+
 end PhysicalPnp.IsingParityWitness
