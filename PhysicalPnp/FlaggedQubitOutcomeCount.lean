@@ -130,5 +130,105 @@ theorem outcome_minimum :
         ∀b,|target b-FlaggedQubitPOVM.tv P b|≤SignedCutQubitCommon.delta :=
   ⟨fun P => four_necessary P,FlaggedQubitPOVM.optimal,by decide,FlaggedQubitPOVM.optimal_error⟩
 
+private theorem binary_tv (M : Measurement Bool) (b : SignedCutSpindle.Bond 3) :
+    SignedCutQubitCommon.tv M b=SignedCutQubitSpindle.bias (M.effect false) b := by
+  let l := (SignedCutSpindle.ising 3).left b
+  let r := (SignedCutSpindle.ising 3).right b
+  have rest (v) : SignedCutQubitCommon.law M v true=1-SignedCutQubitCommon.law M v false := by
+    have norm := (SignedCutQubitCommon.normalized M v).2
+    rw [Fintype.sum_bool] at norm
+    linarith
+  let x := SignedCutQubitCommon.law M l false
+  let y := SignedCutQubitCommon.law M r false
+  change (∑ o : Bool,|SignedCutQubitCommon.law M l o-SignedCutQubitCommon.law M r o|)/2=|x-y|
+  rw [Fintype.sum_bool,rest l,rest r]
+  have eq : (1-x)-(1-y)= -(x-y) := by ring
+  change (|(1-x)-(1-y)|+|x-y|)/2=|x-y|
+  rw [eq,abs_neg]
+  ring
+
+/-- One binary output shares a unit of total variation between the two hubs
+and the antipodal rim preparations. Both pairs are individually orthogonal. -/
+theorem binary_tradeoff (P : FlaggedQubitPOVM.POVM Bool) :
+    FlaggedQubitPOVM.tv P (.inr none)+FlaggedQubitPOVM.tv P (.inr (some 0))≤1 := by
+  simp only [FlaggedQubitPOVM.tv_eq,binary_tv]
+  let e := (FlaggedQubitPOVM.toAffine P).effect false
+  change |e.bias false-e.bias true|+
+      |FlaggedQubit.rimValue e (1,0)-FlaggedQubit.rimValue e (-1,0)|≤1
+  have diam : FlaggedQubit.rimValue e (1,0)-FlaggedQubit.rimValue e (-1,0)=(e.axis false).1-(e.axis true).1 := by
+    simp [FlaggedQubit.rimValue,FlaggedQubit.dot]
+    ring
+  rw [diam]
+  have a := contrast_reserve e false (1,0) (by norm_num [UnitAxis])
+  have b := contrast_reserve e true (1,0) (by norm_num [UnitAxis])
+  have c := contrast_reserve e false (-1,0) (by norm_num [UnitAxis])
+  have d := contrast_reserve e true (-1,0) (by norm_num [UnitAxis])
+  simp only [contrast,FlaggedQubit.dot,mul_one,mul_zero,mul_neg,add_zero] at a b c d
+  rcases abs_cases (e.bias false-e.bias true) with ⟨x,_⟩|⟨x,_⟩ <;>
+    rcases abs_cases ((e.axis false).1-(e.axis true).1) with ⟨y,_⟩|⟨y,_⟩ <;>
+    rw [x,y] <;> linarith only [a,b,c,d]
+
+private def complement (e : Effect) : Effect where
+  bias f := 1-e.bias f
+  axis f := -(e.axis f)
+  allowed f q h := by
+    have a := e.allowed f q h
+    simp [FlaggedQubit.dot] at a ⊢
+    constructor <;> linarith
+
+private def binary (e : Effect) : Measurement Bool where
+  effect o := if o then complement e else e
+  mass f := by simp [Fintype.sum_bool,complement]
+  zsum f := by simp [Fintype.sum_bool,complement]
+  xsum f := by simp [Fintype.sum_bool,complement]
+
+/-- The average of reading the flag and testing the signed Z polarization. -/
+def halfEffect : Effect where
+  bias f := if f then 1/4 else 3/4
+  axis f := if f then (-1/4,0) else (1/4,0)
+  allowed f q h := by
+    have bound := abs_le.mp (FlaggedQubit.dot_bound (a:=(1,0)) (by norm_num [UnitAxis]) h)
+    simp [FlaggedQubit.dot] at bound
+    cases f <;> dsimp [FlaggedQubit.dot] <;> constructor <;> linarith
+
+def binaryOptimal := FlaggedQubitPOVM.realize (binary halfEffect)
+
+theorem binary_error (b : SignedCutSpindle.Bond 3) : |target b-FlaggedQubitPOVM.tv binaryOptimal b|≤1/2 := by
+  simp only [binaryOptimal,FlaggedQubitPOVM.tv_eq,FlaggedQubitPOVM.roundtrip,binary_tv]
+  change |target b-SignedCutQubitSpindle.bias halfEffect b|≤1/2
+  rcases b with ⟨f,i⟩|(_|i)
+  · cases f <;> fin_cases i <;> norm_num [target,SignedCutQubitSpindle.bias,SignedCutQubitSpindle.value,
+      SignedCutSpindle.ising,SignedCutSpindle.network,halfEffect,FlaggedQubit.hubValue,FlaggedQubit.rimValue,
+      FlaggedQubit.dot,SignedCutQubitSpindle.rim,Matrix.cons_val] <;>
+      simp (disch := norm_num) [abs_of_nonneg,abs_of_nonpos] <;> norm_num
+  · norm_num [target,SignedCutQubitSpindle.bias,SignedCutQubitSpindle.value,SignedCutSpindle.ising,
+      SignedCutSpindle.network,halfEffect,FlaggedQubit.hubValue]
+    simp (disch := norm_num) [abs_of_nonneg]
+    norm_num
+  · fin_cases i
+    · change abs ((2:ℝ)/2-abs (FlaggedQubit.rimValue halfEffect (1,0)-FlaggedQubit.rimValue halfEffect (-1,0)))≤1/2
+      norm_num [FlaggedQubit.rimValue,halfEffect,FlaggedQubit.dot]
+      simp (disch := norm_num) [abs_of_nonneg]
+      norm_num
+    · change abs ((8/5:ℝ)/2-abs (FlaggedQubit.rimValue halfEffect (-1,0)-FlaggedQubit.rimValue halfEffect (7/25,24/25)))≤1/2
+      norm_num [FlaggedQubit.rimValue,halfEffect,FlaggedQubit.dot]
+      simp (disch := norm_num) [abs_of_nonneg,abs_of_nonpos]
+      norm_num
+    · change abs ((6/5:ℝ)/2-abs (FlaggedQubit.rimValue halfEffect (7/25,24/25)-FlaggedQubit.rimValue halfEffect (1,0)))≤1/2
+      norm_num [FlaggedQubit.rimValue,halfEffect,FlaggedQubit.dot]
+      simp (disch := norm_num) [abs_of_nonneg,abs_of_nonpos]
+      norm_num
+
+theorem binary_feasible_iff (eps : ℝ) :
+    (∃ P : FlaggedQubitPOVM.POVM Bool,∀b,|target b-FlaggedQubitPOVM.tv P b|≤eps) ↔ 1/2≤eps := by
+  constructor
+  · rintro ⟨P,fits⟩
+    have a := (le_abs_self _).trans (fits (.inr none))
+    have b := (le_abs_self _).trans (fits (.inr (some 0)))
+    change 1-FlaggedQubitPOVM.tv P (.inr none)≤eps at a
+    rw [show target (.inr (some 0))=(1:ℝ) by norm_num [target,SignedCutQubitSpindle.length,Matrix.cons_val]] at b
+    linarith only [a,b,binary_tradeoff P]
+  · exact fun h => ⟨binaryOptimal,fun b => (binary_error b).trans h⟩
+
 end
 end PhysicalPnp.FlaggedQubitOutcomeCount
