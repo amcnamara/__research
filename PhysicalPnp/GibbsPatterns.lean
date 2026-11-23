@@ -139,10 +139,13 @@ theorem exterior_rate (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z�
 
 def avoids (P : I → Pattern V) (chosen : Finset I) (x : Spins V) := ∀ i ∈ chosen, ¬(P i).occurs x
 
-theorem avoid_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
+/-- Disjoint patterns survive the same finite-energy estimate after conditioning on
+any exterior event, even when its Gibbs weight is arbitrarily small. -/
+theorem restricted_avoid_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
     (P : I → Pattern V) (s B : ℕ) (apart : ∀ i j, i≠j → Disjoint (P i).sites (P j).sites)
-    (small : ∀ i, (P i).sites.card≤s) (cost : ∀ i x, E ((P i).overwrite x) ≤ E x+B) (U : Finset I) :
-    mass E z (avoids P U) ≤ (1-z^B/(2:K)^s)^U.card * mass E z (fun _ => True) := by
+    (small : ∀ i, (P i).sites.card≤s) (cost : ∀ i x, E ((P i).overwrite x) ≤ E x+B) 
+    (event : Spins V → Prop) (preserve : ∀ i x, event x → event ((P i).overwrite x)) (U : Finset I) :
+    mass E z (fun x => event x ∧ avoids P U x) ≤ (1-z^B/(2:K)^s)^U.card * mass E z event := by
   classical
   have survival : 0≤1-z^B/(2:K)^s := by
     apply sub_nonneg.mpr
@@ -153,19 +156,27 @@ theorem avoid_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
     have eq : avoids P ∅ = fun _ => True := by funext x; simp [avoids]
     simp [eq]
   | @insert i U fresh ih =>
-    have preserve (x) (kept : avoids P U x) : avoids P U ((P i).overwrite x) := by
+    have keep (x) (kept : event x ∧ avoids P U x) : event ((P i).overwrite x) ∧ avoids P U ((P i).overwrite x) := by
+      refine ⟨preserve i x kept.1,?_⟩
       intro j hj matchJ
       have ne : i≠j := fun e => fresh (e ▸ hj)
-      exact kept j hj (((P i).other_unchanged _ (apart i j ne) x).mp matchJ)
-    have join : avoids P (insert i U) = fun x => avoids P U x ∧ ¬(P i).occurs x := by
+      exact kept.2 j hj (((P i).other_unchanged _ (apart i j ne) x).mp matchJ)
+    have join : (fun x => event x ∧ avoids P (insert i U) x) = fun x => (event x ∧ avoids P U x) ∧ ¬(P i).occurs x := by
       funext x
       apply propext
-      simp [avoids,and_comm]
+      simp [avoids,and_assoc,and_comm,and_left_comm]
     rw [join,Finset.card_insert_of_not_mem fresh,pow_succ]
-    apply (conditional_avoidance E positive cold (P i) s B (small i) (cost i) _ preserve).trans
+    apply (conditional_avoidance E positive cold (P i) s B (small i) (cost i) _ keep).trans
     calc
       _ ≤ _ := mul_le_mul_of_nonneg_left ih survival
       _ = _ := by ring
+
+theorem avoid_mass (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
+    (P : I → Pattern V) (s B : ℕ) (apart : ∀ i j, i≠j → Disjoint (P i).sites (P j).sites)
+    (small : ∀ i, (P i).sites.card≤s) (cost : ∀ i x, E ((P i).overwrite x) ≤ E x+B) (U : Finset I) :
+    mass E z (avoids P U) ≤ (1-z^B/(2:K)^s)^U.card * mass E z (fun _ => True) := by
+  simpa only [true_and] using restricted_avoid_mass E positive cold P s B apart small cost
+    (fun _ => True) (fun _ _ _ => trivial) U
 
 /-- At equilibrium every test is conditioned on avoiding the preceding blocks. -/
 theorem avoidance [Fintype I] (E : Spins V → ℕ) {z : K} (positive : 0<z) (cold : z≤1)
