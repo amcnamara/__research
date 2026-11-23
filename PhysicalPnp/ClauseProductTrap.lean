@@ -101,4 +101,53 @@ theorem eighth (n : ℕ) :
   · rw [first_gap]; norm_num
   · convert coordinated (n+1) (1/8) using 1 <;> norm_num
 
+private theorem local_edge (ε r p q : ℚ) (h₁ : ε≤p ∧ p≤r) (h₂ : ε≤q ∧ q≤r) :
+    (1-ε-r)*((p-ε)+(q-ε))≤mismatch p q-mismatch ε ε := by
+  unfold mismatch
+  nlinarith [mul_nonneg (sub_nonneg.mpr h₁.1) (sub_nonneg.mpr h₂.2),
+    mul_nonneg (sub_nonneg.mpr h₂.1) (sub_nonneg.mpr h₁.2)]
+
+/-- Every vertex belongs to an edge once the path has at least two vertices. -/
+private theorem incident (d : Fin (n+2)→ℚ) (nonneg : ∀ i,0≤d i) (j : Fin (n+2)) :
+    d j ≤ ∑ e : Fin (n+1),(d e.castSucc+d e.succ) := by
+  have one (e : Fin (n+1)) : d e.castSucc+d e.succ ≤ ∑ i : Fin (n+1),(d i.castSucc+d i.succ) :=
+    Finset.single_le_sum (f:=fun i : Fin (n+1)=>d i.castSucc+d i.succ)
+      (fun i _=>add_nonneg (nonneg _) (nonneg _)) (Finset.mem_univ e)
+  induction j using Fin.cases with
+  | zero => exact (le_add_of_nonneg_right (nonneg _)).trans (one 0)
+  | succ i => exact (le_add_of_nonneg_left (nonneg _)).trans (one i)
+
+/-- A sufficiently small box traps moves even when every coordinate changes at
+once. The estimate is uniform in the length of a nontrivial path. -/
+theorem local_box (n : ℕ) (ε r : ℚ) (small : ε+r≤1/2) (p : Fin (n+2)→ℚ)
+    (box : ∀ i,ε≤p i ∧ p i≤r) (j : Fin (n+2)) :
+    (1-2*(ε+r))*(p j-ε) ≤ mean (formula (n+1)) p-mean (formula (n+1)) (flat (n+1) ε) := by
+  let d (i : Fin (n+2)) := p i-ε
+  let S := ∑ e : Fin (n+1),(d e.castSucc+d e.succ)
+  have above (k : Fin (n+2)) : d k≤S :=
+    incident d (fun i=>sub_nonneg.mpr (box i).1) k
+  have edges : (1-ε-r)*S≤
+      (∑ i : Fin (n+1),mismatch (p i.castSucc) (p i.succ))-(n+1:ℕ)*mismatch ε ε := by
+    calc
+      _ = ∑ i : Fin (n+1),(1-ε-r)*(d i.castSucc+d i.succ) := Finset.mul_sum ..
+      _ ≤ ∑ i : Fin (n+1),(mismatch (p i.castSucc) (p i.succ)-mismatch ε ε) :=
+        Finset.sum_le_sum fun i _=>local_edge ε r _ _ (box _) (box _)
+      _ = _ := by simp [Finset.sum_sub_distrib]
+  have mult := mul_le_mul_of_nonneg_left (above j) (show 0≤1-2*(ε+r) by linarith)
+  have root := above 0
+  change p 0-ε≤S at root
+  change (1-2*(ε+r))*(p j-ε)≤(1-2*(ε+r))*S at mult
+  rw [mean_path,mean_path]
+  unfold flat
+  rw [flat_objective,objective]
+  linarith
+
+theorem boundary (n : ℕ) (p : Fin (n+2)→ℚ) (box : ∀ i,1/8≤p i ∧ p i≤1/4)
+    (reached : ∃i,p i=1/4) :
+    mean (formula (n+1)) (flat (n+1) (1/8))+1/32≤mean (formula (n+1)) p := by
+  obtain ⟨i,hit⟩ := reached
+  have bound := local_box n (1/8) (1/4) (by norm_num) p box i
+  rw [hit] at bound
+  linarith
+
 end PhysicalPnp.ClauseProductTrap
