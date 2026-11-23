@@ -128,4 +128,70 @@ theorem total_count (F : Formula d) :
     Fintype.card (State F)=2^d * Fintype.card (Fiber F (zero d)) := by
   simpa only [Fintype.card_prod,Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] using Fintype.card_congr (productEquiv F)
 
+noncomputable section
+
+theorem uniform_fraction {V : Type*} [Fintype V] [DecidableEq V] (E : (V → Bool) → ℕ)
+    (event : (V → Bool) → Prop) [DecidablePred event] :
+    GibbsPatterns.probability E (1:ℝ) event =
+      (Fintype.card {x : V → Bool // event x} : ℝ)/Fintype.card (V → Bool) := by
+  classical
+  simp [GibbsPatterns.probability,GibbsPatterns.mass,Fintype.card_subtype]
+
+/-- Restriction to one factor of a finite product takes the uniform law to the uniform law. -/
+theorem projection_ratio {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] [Nonempty B]
+    (R : S → A) (q : S ≃ A × B) (first : ∀ x, (q x).1=R x) (event : A → Prop) [DecidablePred event] :
+    (Fintype.card {x : S // event (R x)} : ℝ)/Fintype.card S =
+      (Fintype.card {a : A // event a} : ℝ)/Fintype.card A := by
+  have eventCard := Fintype.card_congr (restrictFirst R q first event)
+  rw [eventCard,Fintype.card_congr q,Fintype.card_prod,Fintype.card_prod,Nat.cast_mul,Nat.cast_mul]
+  exact mul_div_mul_right _ _ (Nat.cast_ne_zero.mpr Fintype.card_pos.ne')
+
+theorem uniform_event (F : Formula d) (event : Bits d → Prop) [DecidablePred event] :
+    GibbsPatterns.probability (IsingTwoTrackVerifier.energy F) (1:ℝ) (fun x => event (read F x)) =
+      (Fintype.card {v : Bits d // event v} : ℝ)/(2:ℝ)^d := by
+  have live : 0<Fintype.card (Fiber F (zero d)) := Fintype.card_pos_iff.mpr ⟨(productEquiv F (fun _ => false)).2⟩
+  rw [uniform_fraction,event_count,total_count,Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
+  exact mul_div_mul_right _ _ (Nat.cast_ne_zero.mpr live.ne')
+
+theorem one_word (F : Formula d) (b : Bits d) :
+    GibbsPatterns.probability (IsingTwoTrackVerifier.energy F) (1:ℝ) (fun x => read F x=b) = 1/(2:ℝ)^d := by
+  rw [uniform_event F (fun v => v=b)]
+  simp [Fintype.card_subtype]
+
+def formulaCheck (F : Formula d) := GibbsPatterns.probability (IsingTwoTrackVerifier.energy F) (1:ℝ)
+  (fun x => F.eval (read F x)=true)
+
+theorem model_probability (F : Formula d) : formulaCheck F = (Fintype.card (ParsimoniousCNF.Models F):ℝ)/(2:ℝ)^d :=
+  uniform_event F (fun a => F.eval a=true)
+
+theorem verifier_rate (V : Machine) (x : Word) (w t : ℕ) (total : Thermal.TotalAt V x w t) :
+    formulaCheck (ParsimoniousCNF.verifierCNF V x w t) =
+      (Fintype.card (Thermal.AcceptingCertificates V x w t):ℝ)/(2:ℝ)^(IsingCertificatePins.Vars V w t) := by
+  rw [model_probability,ParsimoniousCNF.model_count V x w t total]
+
+theorem control_variables (k : ℕ) : IsingCertificatePins.Vars FirstSymbolControl.verifier (k+1) 1 = 2*(k+1)+896 := by
+  change (k+1)+((k+1)+896)=_
+  omega
+
+theorem control_rate (b : Bool) (k : ℕ) : formulaCheck (FirstSymbolControl.formula b k) =
+    if b then ((2^(k+1+1)-1:ℕ):ℝ)/(2:ℝ)^(2*(k+1)+896) else 0 := by
+  have h := model_probability (FirstSymbolControl.formula b k)
+  change formulaCheck _ = _/(2:ℝ)^(IsingCertificatePins.Vars FirstSymbolControl.verifier (k+1) 1) at h
+  rw [control_variables,FirstSymbolControl.models] at h
+  cases b <;> simpa using h
+
+theorem control_rare (k : ℕ) :
+    formulaCheck (FirstSymbolControl.formula true k) < 1/(2:ℝ)^((k+1)+895) := by
+  rw [control_rate,if_pos rfl]
+  let w := k+1
+  change ((2^(w+1)-1:ℕ):ℝ)/(2:ℝ)^(2*w+896) < 1/(2:ℝ)^(w+895)
+  have numerator : ((2^(w+1)-1:ℕ):ℝ)<(2:ℝ)^(w+1) := by
+    exact_mod_cast Nat.sub_lt (by positivity : 0<(2:ℕ)^(w+1)) Nat.zero_lt_one
+  have cancel : (2:ℝ)^(w+1)/(2:ℝ)^(2*w+896) = 1/(2:ℝ)^(w+895) := by
+    rw [show 2*w+896=(w+1)+(w+895) by omega,pow_add (2:ℝ) (w+1) (w+895)]
+    simpa only [mul_one] using mul_div_mul_left (1:ℝ) ((2:ℝ)^(w+895)) (pow_pos (by norm_num : (0:ℝ)<2) (w+1)).ne'
+  exact (div_lt_div_of_pos_right numerator (by positivity)).trans_eq cancel
+
+end
+
 end PhysicalPnp.UniformBoundaryReadout
