@@ -1,0 +1,19 @@
+# Can the positions of local errors reveal a witness?
+
+For the verifier history studied here, every input and candidate witness at a given deadline produces **exactly the same equilibrium distribution of failed checks** when the observer’s output is left free. An observer can see the whole spatial pattern, including correlations among arbitrarily chosen positions. The result holds for any deterministic three-neighbor rule on the same alphabet. [Lean proof](../PhysicalPnp/DefectPatterns.lean)
+
+## A change of coordinates
+
+Fix the desired top row, the rule, and a reference symbol in an alphabet of size `q`. At a cell with predicted value `a`, exchange labels `a` and the reference and leave all other labels alone. Apply this permutation to the stored cell value. Its new label equals the reference precisely when the original cell passes its check. At the top the prediction comes from the loader. In each later row it comes from the three **actual** predecessor values, including any earlier errors.
+
+Any assignment of new labels decodes uniquely. Start at the top, undo its exchanges, and use the reconstructed values to predict the next row. Continue to the tip. This reverses the coordinate change even for rules that erase information. `errorCoordinates` proves the bijection for the triangular records used by the NP verifier. `pattern_preserving_equiv` uses the same error symbols to pair histories of different rules and boundaries, preserving the locations of **all** failed checks. [Finite history coordinates](../PhysicalPnp/HistoryCount.lean) · [Pattern bijection](../PhysicalPnp/DefectPatterns.lean)
+
+## What an equilibrium observation measures
+
+Write `K = (T+1)²` for the number of cells, including the top row. Top-row disagreements carry a unit penalty, so all stored values remain available. Any particular mask of `k` failed positions occurs in **(q−1)^k** histories. At each good position only the reference symbol is possible. At each failed position one can choose any of the other `q−1` symbols independently. For example, over three symbols a mask with two specified failures has four histories, wherever those failures occur.
+
+Give a history with `d` failed checks weight `z^d`. Summing over the histories gives **Z₀ = [1 + (q−1)z]^K**. For nonnegative `z`, normalization therefore makes the flags independent with failure probability `(q−1)z / [1 + (q−1)z]` at each cell. `defects_eq_sum_flags` connects the flags to the original violation count, `pattern_multiplicity` counts each mask, and `defect_product` allows different weights at every position. [Partition calculation](../PhysicalPnp/DefectPatterns.lean)
+
+Restoring the requested output changes the experiment. Let `G` be the total free-output weight of error assignments that decode to the requested bit. The partition sum becomes **Z = z Z₀ + (1−z)G**. The new term depends on how errors propagate through the rule to the readout. `output_pinned_partition` proves this decomposition for each fixed witness. In the verifier ensemble, the witness must still range over its allowed strings. Time-dependent observations and correlations between actual cell labels and the output remain candidates for investigating a preparation process. [Output-pin theorem](../PhysicalPnp/DefectPatterns.lean) · [Verifier ensemble](thermal.md)
+
+Crosson, Bacon and Brown derived the closely related mapping from classical circuit-history energies to independent noisy gates and inputs. Their sections III–IV include a reversible relabeling argument. Chamon and colleagues analyzed circuit-independent bulk thermodynamics in a reversible vertex model with suitable boundaries. The result here specializes the counting to the exact local defects in the Lean verifier, including irreversible rules and soft input pins. [Crosson, Bacon and Brown, 2010](https://arxiv.org/abs/1006.4388) · [Chamon et al., 2017](https://arxiv.org/abs/1604.05354)
