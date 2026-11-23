@@ -30,15 +30,18 @@ theorem marks_eq (A : Fin (t+1)→Bits n) (p : Fin n) : marks A p=mask (fun j=>s
   intro i hi
   simp [marks,mask]
 
-def tail (A : Fin (t+1)→Bits n) (m : Vector Bool t) : Fin t→Bits n :=
+def tailTable (A : Fin (t+1)→Bits n) (m : Vector Bool t) : Vector (Bits n) t :=
   let top := A 0
-  let v := Vector.ofFn (fun j : Fin t=>if m[j.val] then sum (A j.succ) top else A j.succ)
+  Vector.ofFn (fun j : Fin t=>if m[j.val] then sum (A j.succ) top else A j.succ)
+
+def tail (A : Fin (t+1)→Bits n) (m : Vector Bool t) : Fin t→Bits n :=
+  let v := tailTable A m
   fun j=>v[j.val]
 
 theorem tail_eq (A : Fin (t+1)→Bits n) (m : Vector Bool t) :
     (fun j=>support (tail A m j)) = reduced (fun j=>support (A j)) m := by
   funext j
-  cases h : m[j.val] <;> simp [tail,reduced,h,support_sum]
+  cases h : m[j.val] <;> simp [tail,tailTable,reduced,reducedTable,h,support_sum]
 
 structure Report (n t : ℕ) where
   plan : Plan n t
@@ -54,7 +57,8 @@ def eliminate : (t : ℕ) → (Fin t→Bits n) → Report n t
       let p := top.min' h
       let m := marks A p
       let acted := m.toList.count true
-      let next := eliminate t (tail A m)
+      let remaining := tailTable A m
+      let next := eliminate t (fun j=>remaining[j.val])
       ⟨.pivot p (top.erase p) m next.plan,
         next.siteReads+n+t+2*(n*acted),next.xors+n*acted,next.pivotEntries+top.card⟩
     else
@@ -68,7 +72,9 @@ theorem eliminate_eq (t : ℕ) (A : Fin t→Bits n) :
   | succ t ih =>
     by_cases h : (support (A 0)).Nonempty
     · rw [build_pivot _ h,eliminate,dif_pos h]
-      simp only [ih,tail_eq,marks_eq]
+      simp only [ih,marks_eq]
+      rw [←tail_eq A (mask (fun j=>support (A j)) ((support (A 0)).min' h))]
+      rfl
     · rw [build_check _ h,eliminate,dif_neg h]
       exact congrArg Plan.check (ih (Fin.tail A))
 
@@ -103,15 +109,15 @@ theorem cost (t : ℕ) (A : Fin t→Bits n) :
 
 /-- Input conversion makes a single support-membership query per table entry. -/
 def table (rows : List (Row n)) : Vector (Bits n) rows.length :=
-  let source := numbered rows
-  Vector.ofFn (fun j=>encode (source j))
+  let source := inputTable rows
+  Vector.ofFn (fun j : Fin rows.length=>encode source[j.val])
 
 def report (rows : List (Row n)) : Report n rows.length :=
   let data := table rows
   eliminate rows.length (fun j=>data[j.val])
 
 theorem report_eq (rows : List (Row n)) : (report rows).plan=compile rows := by
-  simp [report,eliminate_eq,compile,table,numbered]
+  simp [report,eliminate_eq,compile,table]
 
 theorem report_cost (rows : List (Row n)) :
     (report rows).siteReads ≤ (2*n+1)*rows.length^2 ∧ (report rows).xors ≤ n*rows.length^2 ∧

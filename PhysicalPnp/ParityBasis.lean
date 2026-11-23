@@ -13,13 +13,17 @@ def rowWord (A : Fin t → Row n) (x : Word n) : Word t := fun i=>parity (A i) x
 def mask (A : Fin (t+1) → Row n) (p : Fin n) : Vector Bool t :=
   Vector.ofFn (fun i : Fin t=>decide (p∈A i.succ))
 
+def reducedTable (A : Fin (t+1) → Row n) (m : Vector Bool t) : Vector (Row n) t :=
+  let top := A 0
+  Vector.ofFn (fun i : Fin t=>if m[i.val] then A i.succ ∆ top else A i.succ)
+
 def reduced (A : Fin (t+1) → Row n) (m : Vector Bool t) : Fin t → Row n :=
-  let rs := Vector.ofFn (fun i : Fin t=>if m[i.val] then A i.succ ∆ A 0 else A i.succ)
+  let rs := reducedTable A m
   fun i=>rs[i.val]
 
 theorem reduced_apply (A : Fin (t+1) → Row n) (p : Fin n) (i : Fin t) :
     reduced A (mask A p) i = if p∈A i.succ then A i.succ ∆ A 0 else A i.succ := by
-  simp [reduced,mask]
+  simp [reduced,reducedTable,mask]
 
 def build : (t : ℕ) → (Fin t → Row n) → Plan n t
   | 0,_ => .done
@@ -27,24 +31,29 @@ def build : (t : ℕ) → (Fin t → Row n) → Plan n t
     if h : (A 0).Nonempty then
       let p := (A 0).min' h
       let m := mask A p
-      .pivot p ((A 0).erase p) m (build t (reduced A m))
+      let remaining := reducedTable A m
+      .pivot p ((A 0).erase p) m (build t (fun i=>remaining[i.val]))
     else .check (build t (Fin.tail A))
 
 theorem build_pivot (A : Fin (t+1) → Row n) (h : (A 0).Nonempty) :
     build (t+1) A = .pivot ((A 0).min' h) ((A 0).erase ((A 0).min' h)) (mask A ((A 0).min' h))
-      (build t (reduced A (mask A ((A 0).min' h)))) := by rw [build,dif_pos h]
+      (build t (reduced A (mask A ((A 0).min' h)))) := by rw [build,dif_pos h]; rfl
 
 theorem build_check (A : Fin (t+1) → Row n) (h : ¬(A 0).Nonempty) :
     build (t+1) A = .check (build t (Fin.tail A)) := by rw [build,dif_neg h]
 
+def inputTable (rows : List (Row n)) : Vector (Row n) rows.length := ⟨rows.toArray,by simp⟩
+
 def numbered (rows : List (Row n)) : Fin rows.length → Row n :=
-  let v : Vector (Row n) rows.length := ⟨rows.toArray,by simp⟩
+  let v := inputTable rows
   fun i=>v[i.val]
 
 @[simp] theorem numbered_apply (rows : List (Row n)) (i : Fin rows.length) : numbered rows i=rows[i] := by
-  simp [numbered]
+  simp [numbered,inputTable]
 
-def compile (rows : List (Row n)) := build rows.length (numbered rows)
+def compile (rows : List (Row n)) :=
+  let source := inputTable rows
+  build rows.length (fun i=>source[i.val])
 def evalRows (rows : List (Row n)) := rowWord (numbered rows)
 
 theorem evalRows_apply (rows : List (Row n)) (x : Word n) (i : Fin rows.length) :
