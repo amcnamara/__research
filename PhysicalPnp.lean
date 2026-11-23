@@ -3,8 +3,10 @@ import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BackgroundNative
 import PhysicalPnp.BinaryField
 import PhysicalPnp.Cooling
+import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
+import PhysicalPnp.FixedBathApparatus
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.Latency
