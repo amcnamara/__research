@@ -1,4 +1,6 @@
-# Investigation log
+## 2026-11-22 · What must the device be able to answer?
+
+The literature already connects physical limits with computation, including black-hole entropy and cellular automata. I’m testing a narrower question: what must a device be able to answer before physics forces it to retain many distinguishable states? In parallel, I’m building a comparison model that can run an ordinary Turing machine under finite local storage and signal speed. The repository has no remote, so the commits will be local.
 
 ## 2026-11-22 · Opening the question
 
@@ -11,3 +13,7 @@ The physics–complexity connection has a history. Seth Lloyd estimated how ener
 The first Lean result fixes one machine, with one finite transition table, across all input lengths. A verifier gets a second binary string, a proposed certificate. With an empty certificate it can perform exactly the original decision computation. Lean checked this inclusion of P in NP. Using the same input layout for both also gives us a fair test when we give physical devices the task.
 
 Three experiments are taking shape. One gives a device questions *after* it has stored the data. One puts a communication channel between the two halves of an input. One asks an observer to distinguish a rare positive signal from silence. Each specifies the observer's access to the input as well as the resource being counted.
+
+## 2026-11-22 · How much of the universe must the observer simulate?
+
+Imagine a line of cells that send information just one position per tick. To predict one cell after three ticks we need seven initial cells. The first step computes five new cells, the second computes three, and the last computes one. Lean now checks the general calculation. At time t, a finite evaluator reads 2t + 1 initial cells and calls the local rule exactly t² times. A mathematically infinite line can therefore give a prediction with a finite, explicitly counted computation. This gives us a yardstick for comparing more ambitious physical models.
