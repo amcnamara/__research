@@ -9,7 +9,7 @@ import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FixedBathTickets
-import PhysicalPnp.FlaggedQubitComplex
+import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.HotChain
 import PhysicalPnp.IsingArticulation
@@ -44,8 +44,10 @@ import PhysicalPnp.ReferenceChain
 import PhysicalPnp.SignedCutConcaveResponse
 import PhysicalPnp.SignedCutFlowAuto
 import PhysicalPnp.SignedCutMatchingSpindle
-import PhysicalPnp.SignedCutQubitCommon
-import PhysicalPnp.SignedCutQuotientExamples
+import PhysicalPnp.SignedCutOutcomes
+import PhysicalPnp.SignedCutQubitCopies
+import PhysicalPnp.SignedCutQubitLatticePOVM
+import PhysicalPnp.SignedCutQubitPadding
 import PhysicalPnp.SignedCutResistor
 import PhysicalPnp.SignedCutResponse
 import PhysicalPnp.SparseReferenceReadout

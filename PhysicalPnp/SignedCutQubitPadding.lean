@@ -102,6 +102,20 @@ theorem raw_acceptance (V : Machine) (x : Word) (w t : ℕ) (total : Thermal.Tot
     (∃ S,physicalWeight (source F) (reference F) S<0) ↔ Thermal.Accepts V x w t :=
   (improves_iff _).trans (IsingImprovement.cut_iff_accepts V x w t total)
 
+def language (V : Machine) (w t : Polynomial ℕ) : Language := fun x =>
+  let F := ParsimoniousCNF.verifierCNF V x (w.eval x.length) (t.eval x.length)
+  decide (∃ S,physicalWeight (source F) (reference F) S<0)
+
+theorem language_eq (V : Machine) (w t : Polynomial ℕ) : language V w t=IsingImprovement.language V w t := by
+  funext x
+  unfold language IsingImprovement.language
+  apply decide_eq_decide.mpr
+  exact improves_iff (ParsimoniousCNF.verifierCNF V x (w.eval x.length) (t.eval x.length))
+
+theorem p_equals_np_iff : PEqualsNP ↔ ∀ (V : Machine) (w t : Polynomial ℕ),
+    (∀ x,Thermal.TotalAt V x (w.eval x.length) (t.eval x.length)) → InP (language V w t) := by
+  simp only [language_eq,IsingImprovement.p_equals_np_iff_improvement]
+
 noncomputable def pairScore (F : Formula d) := score (SignedCutQuotient.graph (source F)) (IsingListPatch.lift (source F) (reference F))
     (fun a b => SignedCutQubitLattice.distance (physicalLabel F a) (physicalLabel F b))
 
