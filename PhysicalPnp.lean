@@ -94,9 +94,11 @@ import PhysicalPnp.FixedSearchControls
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.FixedSearchEscape
 import PhysicalPnp.FixedSearchFingerprintComparison
+import PhysicalPnp.FixedSearchFingerprintDisturbance
 import PhysicalPnp.FixedSearchMaskReadout
 import PhysicalPnp.FixedSearchNativeLookup
 import PhysicalPnp.FixedSearchPortClock
+import PhysicalPnp.FixedSearchPortCompression
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchPositiveRecord
 import PhysicalPnp.FixedSearchQuantumReadout
