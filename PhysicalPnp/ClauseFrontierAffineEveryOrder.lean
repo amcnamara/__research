@@ -70,13 +70,13 @@ private theorem fibers {T : Type} [Fintype T] (tag : T→Bool) (C : ℕ)
   rw [Fintype.card_sigma,Fintype.sum_bool] at eq
   have p := bounded false; have q := bounded true; omega
 
-theorem frontier_cut (m : ℕ) (U : Finset (Fin (sites m))) (half : (Parity.inputs U).card=m+2) :
-    2^(m+1)≤(rowFrontier (formula m true) U).card ∧
-    2^(m+1)≤(residualFrontier (formula m true) U).card := by
+theorem colored_frontiers (m : ℕ) (F : LocalReferenceSpin.Formula n) (U : Finset (Fin n))
+    (tag : Bits (m+2)→Bool) (seed : Bits (m+2)→Bits n)
+    (yes : ∀u,decision F U (seed u) (seed u)=true)
+    (only : ∀x u v,tag u=tag v→decision F U x (seed u)=true→decision F U x (seed v)=true→u=v) :
+    2^(m+1)≤(rowFrontier F U).card ∧ 2^(m+1)≤(residualFrontier F U).card := by
   classical
-  let F := formula m true
-  obtain ⟨tag,seed,yes,only⟩ := marked_suffixes m U half
-  have count {A : Type} [DecidableEq A] (score : Bits (sites m)→Finset A)
+  have count {A : Type} [DecidableEq A] (score : Bits n→Finset A)
       (mono : ∀x z y,score x⊆score z→decision F U x y=true→decision F U z y=true) :
       2^(m+1)≤(maxLive score (decision F U)).card := by
     have cap := fibers tag (maxLive score (decision F U)).card (fun b=>
@@ -88,13 +88,19 @@ theorem frontier_cut (m : ℕ) (U : Finset (Fin (sites m))) (half : (Parity.inpu
     omega
   exact ⟨count _ (rows_mono F U),count _ (residual_mono F U)⟩
 
-theorem executed_cut (m : ℕ) (ks : List (Fin (sites m))) (nd : ks.Nodup)
-    (half : (Parity.inputs ks.toFinset).card=m+2) :
-    2^(m+1)≤(executed (formula m true) ks).length := by
+theorem frontier_cut (m : ℕ) (U : Finset (Fin (sites m))) (half : (Parity.inputs U).card=m+2) :
+    2^(m+1)≤(rowFrontier (formula m true) U).card ∧
+    2^(m+1)≤(residualFrontier (formula m true) U).card := by
+  obtain ⟨tag,seed,yes,only⟩ := marked_suffixes m U half
+  exact colored_frontiers m _ U tag seed yes only
+
+theorem colored_execution (m : ℕ) (F : LocalReferenceSpin.Formula n) (ks : List (Fin n)) (nd : ks.Nodup)
+    (tag : Bits (m+2)→Bool) (seed : Bits (m+2)→Bits n)
+    (yes : ∀u,decision F ks.toFinset (seed u) (seed u)=true)
+    (only : ∀x u v,tag u=tag v→decision F ks.toFinset x (seed u)=true→decision F ks.toFinset x (seed v)=true→u=v) :
+    2^(m+1)≤(executed F ks).length := by
   classical
-  let F := formula m true
   let fs := executed F ks
-  obtain ⟨tag,seed,yes,only⟩ := marked_suffixes m ks.toFinset half
   have hit (u : Bits (m+2)) : ∃G∈fs,G.eval (seed u)=true :=
     List.any_eq_true.mp (retains F ks nd _ _ (yes u))
   choose out mem ok using hit
@@ -111,6 +117,12 @@ theorem executed_cut (m : ℕ) (ks : List (Fin (sites m))) (nd : ks.Nodup)
   have s := List.toFinset_card_le fs
   change 2^(m+1)≤fs.length
   omega
+
+theorem executed_cut (m : ℕ) (ks : List (Fin (sites m))) (nd : ks.Nodup)
+    (half : (Parity.inputs ks.toFinset).card=m+2) :
+    2^(m+1)≤(executed (formula m true) ks).length := by
+  obtain ⟨tag,seed,yes,only⟩ := marked_suffixes m ks.toFinset half
+  exact colored_execution m _ ks nd tag seed yes only
 
 /-- Every public variable order has a cut where both maximal semantic counts
 and the actual ordinary no-merge list exceed this exponential threshold. -/
