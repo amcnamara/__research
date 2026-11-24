@@ -5,6 +5,7 @@ import PhysicalPnp.TourSwitchParityChannel
 import PhysicalPnp.TourSwitchRegularizationRaw
 import PhysicalPnp.TourSwitchLaneIndex
 import PhysicalPnp.TourSwitchLaneRoundTrips
+import PhysicalPnp.TourSwitchLaneWholeFile
 
 /-! Exhaust the small row files with an independent cyclic-order test. Then
 scramble actual three-lane instances and exercise the raw reader on both a
@@ -146,7 +147,30 @@ def checkAddressable : IO Unit := do
     let right := TourSwitchLaneChannel.half 1 r
     let report := TourSwitchLaneRoundTrips.packetReader 99 7 (by decide) first right
     ensure (report == (expected,200)) "100-lane packet count or tour decision is wrong"
+    let single := TourSwitchLaneWholeFile.report (first ++ right)
+    ensure (single.value == expected && single.work ≤ 64*(40000+1)) "100-lane whole-file reader failed"
   IO.println "Both 100-lane controls used 200 seven-bit transmissions."
+
+def checkTapeCuts : IO Unit := do
+  let mut checked := 0
+  for m in [0,1] do
+    let b := m+1
+    for u in List.range (2^b) do
+      let x (i : Fin b) := u.testBit i.val
+      for v in List.range (2^b) do
+        let y (i : Fin b) := v.testBit i.val
+        let w := TourSwitchLaneGap.input x y
+        ensure (w.length == 144*b^2) "wrong length on spaced adjacency file"
+        let expected := (List.finRange b).all fun i => !x i || !y i
+        let answer := TourSwitchLaneWholeFile.report w
+        ensure (answer.value == expected && answer.work ≤ 64*(w.length+1)) "whole-file decision or cost disagrees"
+        for j in List.range' (60*b^2+1) (12*b^2) do
+          let west := TourSwitchLaneGap.leftPart j x
+          let east := TourSwitchLaneGap.rightPart j y
+          ensure (west.length == j && west ++ east == w) "a separating cut changed the actual graph"
+          checked := checked+1
+  ensure (checked==816) "incomplete tape-cut census"
+  IO.println s!"Reconstructed the original raw word on all {checked} mask-pair and tape-cut combinations."
 
 def checks : IO Unit := do
   let results ← [3,4,5].mapM small
@@ -159,6 +183,7 @@ def checks : IO Unit := do
   checkCharts
   checkContractions
   checkAddressable
+  checkTapeCuts
   for m in [1,2,7,32] do
     for minus in [false,true] do checkRing m minus (m==1 && !minus)
 
