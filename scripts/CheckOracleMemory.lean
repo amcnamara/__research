@@ -2,6 +2,7 @@ import PhysicalPnp.PaddedOracleNative
 import PhysicalPnp.OraclePhysicalSeparation
 import PhysicalPnp.OracleDirectoryBuilder
 import PhysicalPnp.OracleEffectiveChecks
+import PhysicalPnp.OracleEffectiveCost
 import PhysicalPnp.OracleCantorSampler
 
 open PhysicalPnp
@@ -58,6 +59,19 @@ private def sparseProgram : IO Unit := do
     "The sparse program failed to preserve both observed marks"
   IO.println "The separating program left lengths zero through two empty, marked only 000 and 0000 at the next lengths, and preserved two observed marks in a separate run."
 
+private def clockSums : IO Unit := do
+  let marks : List Word := [[true,false]]
+  let mut tested := 0
+  let mut peak := 0
+  for n in List.range 7 do
+    for w in OracleDirectory.addresses n do
+      let (bit,ticks) := OracleEffective.measuredBit 2 marks w
+      check (bit==OracleEffective.effective 2 marks w && ticks + 2^(min 2 n+1) ≤ 2^(n+1))
+        "Bounded stage selection changed an address or exceeded its clock sum"
+      peak := max peak ticks
+      tested := tested+1
+  IO.println s!"The bounded evaluator agreed on {tested} addresses through six bits. Its largest sum of selected clock deadlines was {peak}."
+
 private def directory : IO Unit := do
   let marks : List Word := [[],[false,false],[true,false,true]]
   let base : Word → Bool := fun w => marks.contains w
@@ -92,5 +106,6 @@ def main : IO Unit := do
   verifyWord
   catalogMemory
   sparseProgram
+  clockSums
   directory
   precision
