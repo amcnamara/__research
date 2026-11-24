@@ -12,6 +12,7 @@ open ClauseEnergyPolynomial (Terms Term bit mono evaluate table coeff Width)
 open ClauseCubicGauge (pin curvature Submodular)
 open private members_set from PhysicalPnp.ClauseCubicCutFormula
 open private coeff_absent from PhysicalPnp.ClauseEnergyPolynomial
+open private coeff_good from PhysicalPnp.ClauseQuadratic
 
 private theorem mono_face (s : Finset (Fin n)) (x : Fin n→Bool) (i j : Fin n) (ne : i≠j) :
     curvature (mono s) i j x=if i∈s ∧ j∈s then mono ((s.erase i).erase j) x else 0 := by
@@ -160,6 +161,35 @@ private theorem term_charge (p : Terms n) (r : Term n) (i j : Fin n) (ne : i≠j
       · simp [faceTerm,both,rest,mono,extremal,known,canonical,positive,max_eq_right (le_of_not_gt positive)]
     · simp [faceTerm,both]
 
+private theorem term_le_charge (r : Term n) (i j : Fin n) (ne : i≠j)
+    (x : Fin n→Bool) (small : r.1.card≤3) : faceTerm r i j x≤chargeAt r {i,j} := by
+  cases h : triple? r with
+  | none=>
+    by_cases both : i∈r.1 ∧ j∈r.1
+    · have eq:=Finset.eq_of_subset_of_card_le (pair_subset.mpr both)
+        ((noncubic r h small).trans_eq (Finset.card_pair ne).symm)
+      simp [faceTerm,chargeAt,h,←eq,mono,ne,Ne.symm ne]
+    · have diff : r.1≠{i,j} := fun eq=>both (by rw [eq]; simp)
+      simp [faceTerm,chargeAt,h,both,diff]
+  | some t=>
+    obtain ⟨support,cost,ab,ac,bc⟩:=triple_spec r t h
+    simp only [chargeAt,h]
+    rw [triple_pair t i j ne ab ac bc,←support,←cost]
+    by_cases both : i∈r.1 ∧ j∈r.1
+    · simp only [faceTerm,if_pos both,mono]
+      split
+      · simpa only [mul_one] using le_max_left r.2 0
+      · simpa only [mul_zero] using le_max_right r.2 0
+    · simp [faceTerm,both]
+
+/-- This upper bound also holds on uncollected inputs. Distinct supports
+are needed to attain the sum of the separate positive contributions. -/
+theorem face_le (p : Terms n) (degreeThree : ∀t∈p,t.1.card≤3)
+    (i j : Fin n) (ne : i≠j) (x : Fin n→Bool) :
+    curvature (fun y=>evaluate y p) i j x≤coeff (adjusted (split p)) {i,j} := by
+  rw [summed_face _ i j ne,adjusted_coeff,split_charge]
+  exact List.sum_le_sum (fun r hr=>term_le_charge r i j ne x (degreeThree r hr))
+
 private theorem own_coeff (p : Terms n) (distinct : (p.map Prod.fst).Nodup) (r : Term n) (m : r∈p) :
     coeff p r.1=r.2 := by
   induction p with
@@ -220,6 +250,26 @@ theorem recognize_split_of_submodular (p : Terms n) (degreeThree : ∀t∈p,t.1.
   rw [eq,←adjusted_coeff,←extremal_face_terms p degreeThree distinct i j ne]
   exact sm i j ne _
 
+theorem recognize_split_iff (p : Terms n) (degreeThree : ∀t∈p,t.1.card≤3)
+    (distinct : (p.map Prod.fst).Nodup) :
+    recognize (split p)=true ↔ Submodular (fun x=>evaluate x p) := by
+  refine ⟨?_,recognize_split_of_submodular p degreeThree distinct⟩
+  intro ok i j ne x
+  exact (face_le p degreeThree i j ne x).trans
+    ((coeff_good _ (fun t m=>of_decide_eq_true (List.all_eq_true.mp ok t m)) _).2 (Finset.card_pair ne))
+
+/-- A rejected canonical cubic has a positive-curvature face, with every
+remaining bit given by the explicit coefficient-sign rule. -/
+theorem rejected_face (p : Terms n) (degreeThree : ∀t∈p,t.1.card≤3) (distinct : (p.map Prod.fst).Nodup)
+    (bad : recognize (split p)=false) :
+    ∃ i j, i≠j ∧ 0<curvature (fun x=>evaluate x p) i j (extremal p i j) := by
+  by_contra h
+  apply Bool.noConfusion ((recognize_split_of_submodular p degreeThree distinct ?_).symm.trans bad)
+  intro i j ne x
+  apply (face_le p degreeThree i j ne x).trans
+  rw [←extremal_face_terms p degreeThree distinct i j ne]
+  exact le_of_not_gt (fun pos=>h ⟨i,j,ne,pos⟩)
+
 theorem of_semantic (F : Formula n) (degreeThree : ∀t∈table F,t.1.card≤3)
     (sm : Submodular (fun x=>(EqualityChainCut.violations F x:ℤ))) : recognized F=true := by
   apply recognize_split_of_submodular _ degreeThree (ClauseEnergyPolynomial.distinct_supports F)
@@ -228,5 +278,12 @@ theorem of_semantic (F : Formula n) (degreeThree : ∀t∈table F,t.1.card≤3)
 theorem of_submodular (F : Formula n) (width : Width F 3)
     (sm : Submodular (fun x=>(EqualityChainCut.violations F x:ℤ))) : recognized F=true :=
   of_semantic F (fun r h=>(ClauseEnergyPolynomial.record_bounds F 3 width r.1 r.2 h).1) sm
+
+theorem recognized_iff (F : Formula n) (width : Width F 3) :
+    recognized F=true ↔ Submodular (fun x=>(EqualityChainCut.violations F x:ℤ)) := by
+  have h:=recognize_split_iff (table F)
+    (fun r m=>(ClauseEnergyPolynomial.record_bounds F 3 width r.1 r.2 m).1)
+    (ClauseEnergyPolynomial.distinct_supports F)
+  simpa only [ClauseEnergyPolynomial.table_exact] using h
 
 end PhysicalPnp.ClauseCubicCut
