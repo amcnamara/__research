@@ -60,6 +60,19 @@ theorem mem_group_length (active : Finset ℕ) (m : ℕ) (z : Word) (hz : z∈gr
   obtain ⟨s,_,rfl⟩ := List.mem_map.mp hz
   exact fill_length _ _
 
+theorem fixed_representative (active : Finset ℕ) (z : Word) :
+    ∃ v ∈ group active z.length, ∀ j∈active, v[j]?=z[j]? := by
+  let bit (j : ℕ) := z[j]?.getD false
+  let positive := ((bitsAt active z.length).filter bit).toFinset
+  refine ⟨fill z.length positive,List.mem_map.mpr ⟨positive,projected_mem _ bit,rfl⟩,?_⟩
+  intro j hj
+  by_cases present : j<z.length
+  · have on : j∈positive ↔ z[j]=true := by
+      simp [positive,bitsAt,bit,hj,present,List.getElem?_eq_getElem present]
+    simp [fill,List.getElem?_ofFn,present,List.getElem?_eq_getElem present,on]
+  · rw [List.getElem?_eq_none (by simpa using Nat.le_of_not_gt present),
+      List.getElem?_eq_none (Nat.le_of_not_gt present)]
+
 theorem trial_bound {active : Finset ℕ} {w : ℕ} (bound : ∀ j∈active,j<w) {z : Word}
     (member : z∈trials active) : z.length≤w := by
   obtain ⟨m,hm,hz⟩ := List.mem_flatMap.mp member
