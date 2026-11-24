@@ -3,6 +3,7 @@ import PhysicalPnp.VerifierMaskHornSharpReader
 import PhysicalPnp.VerifierMaskHornHybridBalance
 import PhysicalPnp.VerifierMaskHornNormalizeDominance
 import PhysicalPnp.VerifierMaskHornRepeatMass
+import PhysicalPnp.VerifierMaskMatchedFlagsNative
 import PhysicalPnp.ProjectionPaddingReaderPrefix
 
 open PhysicalPnp
@@ -106,7 +107,26 @@ private def controls : IO Unit := do
   ensure (ProjectionPaddingReaders.darkPrefix 126) "One of the first 128 indices has an unexpected clock"
   IO.println "Checked 12 tautology paddings with normalization, 4 native images, shared-sign counts 18 and 36, and the two languages at the first 128 catalogue indices."
 
+private def matchedFlags : IO Unit := do
+  let machine:=VerifierMaskMatchedFlagsNative.machine
+  for n in [0,1,5,20] do
+    let no:=VerifierMaskMatchedFlags.file n false
+    let yes:=VerifierMaskMatchedFlags.file n true
+    let changed:=(no.zip yes).zipIdx.filter (fun s=>s.1.1 != s.1.2)
+    ensure (changed.map Prod.snd==[14*(11+4*n)+(7+2*n)] && no.length==15*(11+4*n) && yes.length==no.length)
+      "Matched files did not differ at exactly the stated sign"
+    ensure (VerifierMaskSlots.slots .top no==VerifierMaskSlots.slots .top yes) "Matched preparations have different switch layouts"
+    for b in [false,true] do
+      let x:=VerifierMaskMatchedFlags.raw n b
+      let y:=VerifierMaskMatchedFlags.file n b
+      let M:=(VerifierMaskSlots.candidates x).length
+      ensure (M==b.toNat && (HistoryCNF.parse y).isSome) "A matched public file is malformed or has the wrong source fiber"
+      let result:=machine.run (machine.initial y []) (y.length+1)
+      ensure (result.control==.halt b) "One-pass native reader missed the changed sign"
+  IO.println "Ran the same native head on positive and negative valid files of 165, 225, 465 and 1,365 bits with identical private-switch layouts."
+
 def main : IO Unit := do
   graphs
   files
   controls
+  matchedFlags
