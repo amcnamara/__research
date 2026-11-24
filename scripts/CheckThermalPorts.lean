@@ -1,6 +1,8 @@
 import PhysicalPnp.ClauseBalancedPadReadout
 import PhysicalPnp.ClauseThermalTwin
 import PhysicalPnp.ClauseThermalPinSharp
+import PhysicalPnp.ClauseThermalPinReconstructionArray
+import PhysicalPnp.ClauseThermalHiddenTripleSharp
 import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseEvenPadWork
 
@@ -48,8 +50,34 @@ private def padding (b : Bool) : IO Unit := do
   check (atPort==96) "An actual host mean differs from 96"
   IO.println s!"SAT {b}, padded sizes {l0}, {l1}, {l2} bits. The occurrence-balanced file contains {balanced.length} clauses and its host reading is {atPort}."
 
+private def reconstruction : IO Unit := do
+  for b in [false,true] do
+    let f := ClauseThermalPinTomography.parityFile b
+    let noisy := fun s=>ClauseThermalPinReconstruction.reading f s + (if s.card%2==0 then 1/17 else -1/17)
+    let bank := ClauseThermalPinReconstruction.ArrayDecoder.sample noisy
+    let records := ClauseThermalPinReconstruction.ArrayDecoder.recover bank
+    for m in List.finRange 8 do
+      let x := fun j : Fin 3=>m.val.testBit j.val
+      check (ClauseThermalPinReconstruction.energy records x==EqualityChainCut.violations f x)
+        "Noisy three-pin data failed to reproduce the energy"
+  IO.println "Recovered the exact energy on all 16 assignments of the paired files with alternating errors of one seventeenth."
+
+private def hiddenTriples : IO Unit := do
+  let triples := ClauseThermalHiddenTriple.labels 5
+  let reader := ClauseThermalHiddenTriple.reader 5
+  check (triples.length==10) "The five-host sample has the wrong number of hidden triples"
+  for t in triples do
+    for b in [false,true] do
+      let file := ClauseThermalHiddenTriple.uniformFile t b
+      let read := ClauseThermalHiddenTriple.measure t b
+      check (file.length==3605 && reader.run read==b && (if b then reader.cost read≤10 else reader.cost read==10))
+        "The three-pin reader gave the wrong verdict, file length or cost"
+  IO.println "All 20 hidden-triple files had 3605 bits. Every negative file required exactly ten three-pin queries."
+
 def main : IO Unit := do
   singleBlock
   pairClamps
+  reconstruction
+  hiddenTriples
   padding false
   padding true
