@@ -121,4 +121,83 @@ theorem exact_relative {B : Board n} (D : Directory B) (e : Fin n ≃ Vertex m)
       (TourSwitchWeights.successor D (use ∘ naming D e spec)).IsCycleOn Set.univ := by
   rw [accepts_iff, TourSwitchWeights.Paired.relative_tour]
 
+/-- Read a returned chronological word at its physical switch address. -/
+def decode (flags : Array Bool) (k : Key m) : Bool :=
+  flags[((order m).symm k).val]?.getD false
+
+theorem decode_bits (use : Key m → Bool) : decode (bits use).toArray=use := by
+  funext k
+  simp only [decode,bits,ordered,List.getElem?_toArray,List.getElem?_ofFn,
+    dif_pos ((order m).symm k).isLt,Fin.eta,Equiv.apply_symm_apply,Option.getD_some]
+
+theorem bits_decode (flags : List Bool) (length : flags.length=(m+1)*2) :
+    bits (decode (m:=m) flags.toArray)=flags := by
+  apply List.ext_getElem (by rw [bits_length,length])
+  intro j _ bound
+  simp only [bits,ordered,List.getElem_ofFn,decode,Equiv.symm_apply_apply,
+    List.getElem?_toArray,List.getElem?_eq_getElem bound,Option.getD_some]
+
+/-- Gaussian basis search on the two-coordinate layers returns an actual
+switch word, including the orientation adjustments of the original cover. -/
+def search (base : Key m → Bool) : Option (List Bool) :=
+  TourSwitchBasis.solve seed (layers base) seed
+
+theorem search_sound (base : Key m → Bool) (flags : List Bool) (found : search base=some flags) :
+    flags.length=(m+1)*2 ∧ Allowed base (decode flags.toArray) := by
+  obtain ⟨v,runHit,one⟩ := TourSwitchBasis.sound seed (layers base) seed flags found
+  have len := (TourSwitchBasis.follow_length runHit).trans (layers_length base)
+  refine ⟨len,(accepts_iff base _).mp ?_⟩
+  rw [bits_decode flags len,runHit]
+  simp [one]
+
+theorem search_returns (base : Key m → Bool) : (search base).isSome=true := by
+  have legal : Allowed base base := by intro i; simp
+  apply (TourSwitchBasis.complete seed (layers base) seed).mpr
+  exact ⟨bits base,seed,by simpa only [legal,decide_true,seed] using run base base,read_state true⟩
+
+/-- Work of the generic solver on the two supplied matrices per layer,
+including reconstruction of its chronological history. -/
+theorem search_work (base : Key m → Bool) :
+    (TourSwitchBasis.report seed (layers base) seed).work ≤ 3780*((m+1)*2+1) := by
+  simpa only [layers_length] using TourSwitchBasis.work seed (layers base) seed
+
+/-- Materialize the selected word once before building the successor.
+The naming is induced by the public numbering and the directory's roots. -/
+def findTour {B : Board n} (D : Directory B) (e : Fin n ≃ Vertex m)
+    (spec : Represents B (TourSwitchPaired.matrix e)) : Option (Equiv.Perm (Fin n)) :=
+  (search (setting e B.base)).map fun flags =>
+    let stored := flags.toArray
+    TourSwitchWeights.successor D (decode stored ∘ naming D e spec)
+
+theorem findTour_sound {B : Board n} (D : Directory B) (e : Fin n ≃ Vertex m)
+    (spec : Represents B (TourSwitchPaired.matrix e)) (p : Equiv.Perm (Fin n))
+    (found : findTour D e spec=some p) :
+    TourSwitchParse.Cover (TourSwitchPaired.matrix e) p ∧ p.IsCycleOn Set.univ := by
+  obtain ⟨fs,hfs,rfl⟩ := Option.map_eq_some_iff.mp found
+  exact ⟨((D.coverEquiv spec).symm _).property,
+    (TourSwitchWeights.Paired.relative_tour D e spec _).mpr ((search_sound _ _ hfs).2)⟩
+
+theorem findTour_returns {B : Board n} (D : Directory B) (e : Fin n ≃ Vertex m)
+    (spec : Represents B (TourSwitchPaired.matrix e)) :
+    ∃ p, findTour D e spec=some p ∧ TourSwitchParse.Cover (TourSwitchPaired.matrix e) p ∧
+      p.IsCycleOn Set.univ := by
+  have existsWord := Option.isSome_iff_exists.mp (search_returns (setting e B.base))
+  obtain ⟨fs,hit⟩ := existsWord
+  have out : findTour D e spec=some (TourSwitchWeights.successor D (decode fs.toArray ∘ naming D e spec)) := by
+    simp [findTour,hit]
+  exact ⟨_,out,findTour_sound D e spec _ out⟩
+
+/-- Even the first cut of this order requires two coordinates for every
+binary-field factorization of the tour table across the cut. -/
+theorem first_cut_lower {S : Type*} [Fintype S]
+    (a : TourSwitchPaired.Pattern m → S → K) (d : S → TourSwitchPaired.Pattern m → K)
+    (factor : ∀ x y, (if (TourSwitchPaired.pairedOrder m 1).ok x y then (1:K) else 0)=
+      ∑ s,a x s*d s y) : 2 ≤ Fintype.card S := by
+  have nonempty : Nonempty (TourSwitchPaired.pairedOrder m 1).Shared :=
+    ⟨⟨0,by simp [TourSwitchPaired.pairedOrder]⟩⟩
+  have size := Fintype.card_pos_iff.mpr nonempty
+  have exactSize : Fintype.card (TourSwitchPaired.pairedOrder m 1).Shared=1 :=
+    Nat.le_antisymm (TourSwitchPaired.paired_card m 1) size
+  simpa only [exactSize,pow_one] using TourSwitchPaired.lower (TourSwitchPaired.pairedOrder m 1) a d factor
+
 end PhysicalPnp.TourSwitchPairedLinear
