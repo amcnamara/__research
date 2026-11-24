@@ -1,6 +1,7 @@
 import PhysicalPnp.DetectorPlacementNeighborhood
 import PhysicalPnp.DetectorPlacementAccuracy
 import PhysicalPnp.DetectorPlacementBalance
+import PhysicalPnp.DetectorPlacementWorkspace
 
 /-! A preloaded target and n initially zero auxiliary bits provide a
 reversible drive on the signed installation chart. Two local involutions
@@ -253,6 +254,77 @@ theorem balance_zero (g : Gate n) (p q : Hardware n) :
 theorem stationary_zero (g : Gate n) (q : Hardware n) :
     (∑ p, zeroWeight p * (kernel g).prob p q) = zeroWeight q :=
   Balance.stationary_of_balance _ _ (balance_zero g) q
+
+theorem bounded_gate (g : Gate n) : Environment.bounded (kernel g) 2 := by
+  intro p q positive
+  by_cases hit : q=hardwareStep g p
+  · subst q; exact hardware_local g p
+  · simp [kernel,hit] at positive
+
+theorem stable_gate (F : CNF (Fin n)) (g : Gate n) :
+    Environment.stable F 0 Workspace.uniform (kernel g) := by
+  have weights (p : Hardware n) : Environment.weight F 0 Workspace.uniform p =
+      zeroWeight p * (1/(Fintype.card (Signs n) : ℝ)) := by
+    simp [Environment.weight,Workspace.uniform,Locality.weight,Balance.weight,zeroWeight]
+  intro q
+  simp only [weights]
+  calc
+    _ = (∑ p, zeroWeight p*(kernel g).prob p q)*(1/(Fintype.card (Signs n) : ℝ)) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl (fun _ _ => mul_right_comm ..)
+    _ ≤ _ := (congrArg (fun t : ℝ => t*(1/(Fintype.card (Signs n) : ℝ))) (stationary_zero g q)).le
+
+def initial (n : ℕ) : Hardware n → ℝ :=
+  Workspace.joint n (fun _ a => if a=(fun _=>false) then 1 else 0)
+
+theorem initial_total (n : ℕ) : ∑ p, initial n p = 1 :=
+  Workspace.joint_total n _ (fun _ => by simp)
+
+private theorem initial_mass (f : Hardware n → ℝ) :
+    GibbsBarrier.mass (initial n) f =
+      GibbsBarrier.mass (Locality.start n) (fun S => f (S,fun _ => false)) := by
+  simp [GibbsBarrier.mass,initial,Workspace.joint,Fintype.sum_prod_type,mul_ite,ite_mul]
+
+def schedule (w : Signs n) := (program w).map kernel
+
+@[simp] theorem schedule_length (w : Signs n) : (schedule w).length = 2*n+1 := by simp [schedule,ticks]
+
+theorem schedule_properties (F : CNF (Fin n)) (w : Signs n) :
+    ∀ K ∈ schedule w, Environment.bounded K 2 ∧ Environment.stable F 0 Workspace.uniform K := by
+  intro K mem
+  obtain ⟨g,_,rfl⟩ := List.mem_map.mp mem
+  exact ⟨bounded_gate g,stable_gate F g⟩
+
+private theorem scheduled_final (goal : Hardware n→Prop) [DecidablePred goal]
+    (gs : List (Gate n)) (p : Hardware n) (final_ : goal (execute gs p)) :
+    DetectorPlacementGateway.scheduled goal (gs.map kernel) p=1 := by
+  induction gs generalizing p with
+  | nil =>
+    change goal p at final_
+    simp [DetectorPlacementGateway.scheduled,GibbsBarrier.mark,final_]
+  | cons g gs ih =>
+    have next := ih (hardwareStep g p) final_
+    by_cases reached : goal p
+    · simp [DetectorPlacementGateway.scheduled,reached]
+    · simp [DetectorPlacementGateway.scheduled,reached,GibbsBarrier.average,kernel,ite_mul,next]
+
+/-- In the same first-hit experiment used for the workspace bound, the
+uniform shelf with a clean auxiliary register reaches the supplied
+satisfying installation with probability one. -/
+theorem schedule_hit (F : CNF (Fin n)) (w : Signs n) (satisfies : F.eval w=true) :
+    Environment.scheduleHit F (initial n) (schedule w) = 1 := by
+  have ground : layout w∈Cooling.ground F := by
+    apply Finset.mem_filter.mpr
+    exact ⟨by simp [Cooling.allowed,layout_size],
+      (DetectorPlacementMeasurement.missed_zero_iff _ _).mpr
+        ((hit_padded F (layout w)).mpr ((layout_iff F w).mpr satisfies))⟩
+  have hit (x : Signs n) : DetectorPlacementGateway.scheduled
+      (fun p : Hardware n => p.1 ∈ Cooling.ground F) (schedule w) (spare x,fun _=>false)=1 := by
+    apply scheduled_final
+    rw [hardware_target]
+    exact ground
+  rw [Environment.scheduleHit,initial_mass,Locality.start_mass]
+  simp [hit,Signs,Fintype.card_fun]
 
 end
 
