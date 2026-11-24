@@ -1,4 +1,5 @@
-import PhysicalPnp.QuantumSearchPulseHamiltonian
+import PhysicalPnp.QuantumSearchPulseGenerator
+import PhysicalPnp.QuantumSearchPulseMixed
 import PhysicalPnp.QuantumSearchDecisionScale
 import PhysicalPnp.QuantumSearchDecisionBits
 
@@ -91,6 +92,36 @@ theorem hundred (d : Device Unit (Bits 100) K) (θ : ℕ→ℝ) (t : ℕ)
   have smallSq := pow_le_pow_left₀ (action_nonneg θ t) small 2
   norm_num at smallSq
   linarith
+
+/-- Matrix Born readout with any target-dependent PSD trace-one held
+advice that is shared between the marked and empty files of each pair. -/
+theorem density_file_bound {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℂ Y]
+    (d : Device A (Bits (n+1)) K) (θ : ℕ→ℝ) (t : ℕ)
+    (m : Measurement (State (Bits (n+1)) K) Y) (ρ : Bits (n+1)→QuantumSearchMixedAdvice.Density A)
+    (yes : ∀w,4/5≤born d θ (candidate (raw w (w 0))) t m (ρ w).op)
+    (no : ∀w,born d θ (candidate (raw w (!w 0))) t m (ρ w).op≤1/5) :
+    (2:ℝ)^(n+1)≤5*Fintype.card A*chordCost θ t^2 := by
+  simp only [marked_file] at yes
+  simp only [empty_file] at no
+  simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin,Nat.cast_pow,Nat.cast_ofNat] using
+    density_register d θ t m ρ yes no
+
+/-- The threshold depends only on the requested input-length polynomial.
+The apparatus, held advice, finite pulse count and angles may vary with width. -/
+theorem density_file_scale (C k : ℕ) : ∃threshold,∀n≥threshold,
+    ∀ (A K Y : Type*) [Fintype A] [DecidableEq A] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] (d : Device A (Bits (n+1)) K)
+    (θ : ℕ→ℝ) (t : ℕ) (m : Measurement (State (Bits (n+1)) K) Y)
+    (ρ : Bits (n+1)→QuantumSearchMixedAdvice.Density A),
+    (∀w,4/5≤born d θ (candidate (raw w (w 0))) t m (ρ w).op) →
+    (∀w,born d θ (candidate (raw w (!w 0))) t m (ρ w).op≤1/5) →
+    ∀(w : Bits (n+1)) (b : Bool),(C:ℝ)*((raw w b).length+1)^k<Fintype.card A*action θ t^2 := by
+  obtain ⟨start,past⟩ := file_scale C k
+  refine ⟨start,fun n large A K Y _ _ _ _ _ _ d θ t m ρ yes no w b=>?_⟩
+  apply past n large w b (Fintype.card A) (action θ t)
+  have source : ((2^(n+1):ℕ):ℝ)≤5*Fintype.card A*chordCost θ t^2 := by
+    simpa using density_file_bound d θ t m ρ yes no
+  simpa using action_bound θ t source
 
 theorem ordinary (w : Bits (n+1)) (b : Bool) :
     QuantumSearchDecisionBits.ordinary (raw w b)=HistoryCNF.binarySATLanguage (raw w b) :=
