@@ -293,6 +293,13 @@ import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TotalWitnessBitImage
 import PhysicalPnp.TourSwitchAffineChannel
 import PhysicalPnp.TourSwitchAffinePrimeWork
+import PhysicalPnp.TourSwitchClausePreparation
+import PhysicalPnp.TourSwitchClausePrimitiveSignal
+import PhysicalPnp.TourSwitchClauseReturns
+import PhysicalPnp.TourSwitchClauseShots
+import PhysicalPnp.TourSwitchClauseStationaryPrecision
+import PhysicalPnp.TourSwitchClauseTraceFirst
+import PhysicalPnp.TourSwitchClauseWord
 import PhysicalPnp.TourSwitchCutCeiling
 import PhysicalPnp.TourSwitchCutParityControl
 import PhysicalPnp.TourSwitchDetAverage
@@ -318,6 +325,9 @@ import PhysicalPnp.TourSwitchPermutationCeiling
 import PhysicalPnp.TourSwitchRawBranchCheck
 import PhysicalPnp.TourSwitchRawChartWork
 import PhysicalPnp.TourSwitchRegularizationWork
+import PhysicalPnp.TourSwitchRingAffineWork
+import PhysicalPnp.TourSwitchTargetControl
+import PhysicalPnp.TourSwitchTargetTables
 import PhysicalPnp.TourSwitchTranslationComparison
 import PhysicalPnp.TourSwitchTranslationGrowth
 import PhysicalPnp.TourSwitchWeightTriangle
