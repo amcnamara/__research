@@ -70,6 +70,38 @@ theorem first_difference (a b : Oracle) (k : ℕ)
     (1/3)^(k+1) ≤ |signal a-signal b| ∧ |signal a-signal b| ≤ (1/3)^k :=
   ⟨prefix_lower k _ _ earlier different,prefix_upper k _ _ earlier⟩
 
+/-- Read a digit by repeated comparisons with the middle of the Cantor gap.
+This is executable on rationals and models exact comparisons on real inputs. -/
+def decodeDigit {R : Type*} [LinearOrder R] [Field R] : ℕ → R → Bool
+  | 0,y => decide (1/2 ≤ y)
+  | k+1,y => decodeDigit k (3*y - (if 1/2 ≤ y then 2 else 0))
+
+private theorem leading (u : ℕ → Bool) : decide ((1/2:ℝ) ≤ value u) = u 0 := by
+  rw [shift u]
+  have bounds := interval (fun i => u (i+1))
+  cases h : u 0
+  · simp only [Bool.false_eq_true,if_false,decide_eq_false_iff_not]
+    linarith
+  · simp only [if_true,decide_eq_true_eq]
+    linarith
+
+private theorem decoding (k : ℕ) (u : ℕ → Bool) : decodeDigit k (value u) = u k := by
+  induction k generalizing u with
+  | zero => exact leading u
+  | succ k ih =>
+    rw [decodeDigit]
+    have rest : 3*value u - (if (1/2:ℝ) ≤ value u then 2 else 0) = value (fun i => u (i+1)) := by
+      have first := leading u
+      have eq := shift u
+      cases h : u 0 <;> simp only [h,Bool.false_eq_true,if_false,if_true,
+        decide_eq_false_iff_not,decide_eq_true_eq] at first eq
+      · rw [if_neg first]; linarith
+      · rw [if_pos first]; linarith
+    rw [rest,ih]
+
+theorem decode_address (a : Oracle) (w : Word) : decodeDigit (rank w) (signal a) = a w := by
+  simpa only [unrank_rank] using decoding (rank w) (fun i => a (unrank i))
+
 theorem signal_injective : Function.Injective signal := by
   intro a b equal
   by_contra distinct
