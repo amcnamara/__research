@@ -59,6 +59,16 @@ theorem parity_satisfiable (b : Bool) : ∃x,(ClauseWalsh.xorThree b).eval x=tru
   refine ⟨fun i=>if i=0 then b else false,?_⟩
   cases b <;> decide
 
+/-- All three pairs of a single positive OR admit opposite orientations; the
+three simultaneous pair requirements contradict each other. -/
+def positiveOr : Formula 3 := [[(0,true),(1,true),(2,true)]]
+
+theorem opposite_pairs (i j : Fin 3) (ne : i≠j) :
+    ceiling (ClauseWalshTemplate.records positiveOr) i j false true=0 ∧
+      ceiling (ClauseWalshTemplate.records positiveOr) i j false false=2 := by decide +revert
+
+theorem triangle_refused : optimize positiveOr=none ∧ positiveOr.eval (fun _=>true)=true := by decide +kernel
+
 theorem parity_bank_refused (b : Bool) (read : Support 3→ℚ) (close : Close (ClauseWalsh.xorThree b) read) :
     optimizeBank (sample read)=none := by
   have width : WidthAtMost (ClauseWalsh.xorThree b) 3 := (widthCheck_eq _).mp (by cases b <;> decide)
