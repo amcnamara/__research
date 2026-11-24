@@ -3,6 +3,8 @@ import PhysicalPnp.HistoryHornRaw
 import PhysicalPnp.HistoryBoundaryLinear
 import PhysicalPnp.HistoryBoundaryConjunction
 import PhysicalPnp.HistoryBoundaryOrderedLift
+import PhysicalPnp.HistoryBoundaryCodeCapacity
+import PhysicalPnp.HistoryBoundaryDegreeTrials
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -217,6 +219,34 @@ private def orderedSearch : IO Unit := do
     throw (IO.userError "The ordered gate lost a definite state or misreported the joined range")
   IO.println "The same increasing gate gave only zero for the definite XOR input and both bits for the joined boundary at depth eight."
 
+private def encodedCells : IO Unit := do
+  let code := HistoryBoundaryCodeCapacity.layout (q := 6) (b := 4) (by decide)
+  let table : Rule (Fin 6) := fun l m r => l + 2*m + 3*r
+  let gate := HistoryBoundaryCodeCapacity.transition code table
+  let detect := fun s : Fin 6 => decide (s.val % 2 = 0)
+  let readout := HistoryBoundaryCodeCapacity.read code detect
+  let states := List.finRange 6
+  for s in states do
+    unless (code s).card == 2 && readout (code s) == detect s do
+      throw (IO.userError "Incorrect word weight or readout for a middle-layer state")
+    for t in states do
+      for u in states do
+        unless gate (code s) (code t) (code u) == code (table s t u) do
+          throw (IO.userError "The increasing gate disagrees with the original six-state table")
+  unless Nat.fast_choose 103 51 < 2^100 && 2^100 ≤ Nat.fast_choose 104 52 do
+    throw (IO.userError "Unexpected middle-layer capacity near 100 logical bits")
+  IO.println "Four binary ports carried six states. All 216 encoded transitions agreed. The middle layer crosses the 100-logical-bit threshold at 104 ports."
+
+private def degreeSearch : IO Unit := do
+  let fixed := HistoryBoundaryDegree.words 10 2
+  let variableLength := HistoryBoundaryDegree.trials 10 2
+  let device := HistoryBoundaryDegree.lengthControl
+  unless fixed.length == 56 && variableLength.length == 231 &&
+      HistoryBoundaryDegree.findWord device [] 1 1 0 == some [false] &&
+      HistoryBoundaryDegree.evaluate device [] 1 1 0 == (true, 2) do
+    throw (IO.userError "Incorrect quadratic witness trials or degree-zero recovery across lengths")
+  IO.println "The quadratic search generated 56 ten-bit words and 231 words across all lengths through ten. The degree-zero control recovered a one-bit zero after the empty word failed."
+
 def main : IO Unit := do
   checked false
   checked true
@@ -226,3 +256,5 @@ def main : IO Unit := do
   correlated
   linearSearch
   orderedSearch
+  encodedCells
+  degreeSearch
