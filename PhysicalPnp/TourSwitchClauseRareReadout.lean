@@ -33,7 +33,7 @@ theorem bounded_response (n : ℕ) (score : Perm (labels n)→ℝ)
   obtain ⟨lo',hi'⟩:=bounded (action n false (target n))
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
-private theorem count_congr (e p : Perm V) [Fintype V] [DecidableEq V] (t : ℕ) :
+theorem return_count_congr (e p : Perm V) [Fintype V] [DecidableEq V] (t : ℕ) :
     (returnSites (e.permCongr p) t).card=(returnSites p t).card := by
   have step (i : ℕ) (x : V) : ((e.permCongr p)^i) (e x)=e ((p^i) x) := by
     induction i with
@@ -72,7 +72,7 @@ theorem all_raw_times (n t : ℕ) :
     unfold returnFraction
     exact ⟨by positivity,(div_le_one nonempty).2 (by exact_mod_cast Finset.card_le_univ (returnSites p t))⟩
   have small:=bounded_response n (returnFraction n t)
-    (fun e p=>by unfold returnFraction; rw [count_congr]) bound
+    (fun e p=>by unfold returnFraction; rw [return_count_congr]) bound
   simpa only [fraction_on_file,←sub_div,abs_div,abs_of_pos (by positivity : 0<(2:ℝ)^(n+1)*Fintype.card (labels n))] using small
 
 end PhysicalPnp.TourSwitchClauseRouter.RareSector
