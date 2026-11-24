@@ -10,7 +10,7 @@ import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
-import PhysicalPnp.FixedSearchCalibration
+import PhysicalPnp.FixedSearchCalibrationDistance
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -211,6 +211,11 @@ private def descriptionChecks : IO Unit := do
     2^193≤ClockedDescription.Calibration.dataBits 32768 32768)
     "A variable count or installed port count disagreed with the calibration"
   IO.println "The data segment sizes of the two individual settings were 658,446,234,196 and 10,024,396,086,540 ports."
+  let left := ClockedDescription.Units.question false
+  let right := ClockedDescription.Units.question true
+  let differences := ((left.zip right).zipIdx.filter (fun entry=>entry.1.1!=entry.1.2)).map Prod.snd
+  check (left.length==11 && right.length==11 && differences==[7])
+    "The two pinned unit questions differed outside their seventh-indexed bit"
 
 def main : IO Unit := do
   tapeChecks
