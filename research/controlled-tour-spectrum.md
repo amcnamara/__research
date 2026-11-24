@@ -39,6 +39,14 @@ An integer readout avoids complex amplitudes altogether. Let $R_t$ count all sta
 
 For short observation times every main orbit is still travelling. On any formula with $m$ clauses and $p$ phases, at each positive time $t<m+p$ the return total is exactly the sum of fixed unmarked slots across settings. For the two unit-clause families on $n\ge1$ variables, the traces agree through time $2n+2$. At time $2n+3$ the SAT trace exceeds the UNSAT trace by exactly $2n+3$. In normalized measurements the first contrast is $(2n+3)/[2^n\,3(2n+1)]$. [Per-setting orbit length](../PhysicalPnp/TourSwitchClauseEarlyTrace.lean) · [Complex power traces](../PhysicalPnp/TourSwitchClauseTraceBank.lean) · [First difference on the actual files](../PhysicalPnp/TourSwitchClauseTraceFirst.lean)
 
+## Can a later observation always give a strong signal?
+
+A second pair rules out that strategy for normalized power traces. Pin each of $m\ge1$ variables true. Add one clause containing every negated variable and one extra copy of the first variable. Its extra sign is positive in the SAT file and negative in the UNSAT file. The actual serializations have identical length and differ only in their third bit. Both verdicts are available by reading that bit on this family. [Files, polarity and verdicts](../PhysicalPnp/TourSwitchClauseRareSector.lean) · [Direct reader](../PhysicalPnp/TourSwitchClauseTracePrecision.lean)
+
+Away from the all-true assignment the extra clause is satisfied in both files. Its ring may turn by a different nonzero amount. Multiplication by a unit modulo the prime ring length relabels its slots and conjugates the complete permutations. Thus every bounded score in $[0,1]$ that is invariant under relabeling differs by at most $2^{-m}$ after uniform averaging over controls. In particular the two normalized power traces differ by at most $2^{-m}$ **at every observation time**, however late. Their pointwise midpoint gives one entire sequence of reports within $2^{-(m+1)}$ of both devices. Even an observer given that whole sequence cannot decide both verdicts under this absolute-error promise. This accuracy scale eventually falls below every inverse polynomial in the actual file length. [All-time bound](../PhysicalPnp/TourSwitchClauseRareReadout.lean) · [Common readings and file-length theorem](../PhysicalPnp/TourSwitchClauseTracePrecision.lean)
+
+At time $d$ the normalized difference is exactly $(1-(p-1)/d)\,2^{-m}$. On the all-true setting the SAT device returns all $d$ sites. The UNSAT device returns only the $p-1$ fixed sites of its stopped clause. This gives a concrete signal at the scale of the all-time bound. [Exact contrast](../PhysicalPnp/TourSwitchClauseTraceContrast.lean)
+
 ## Does an ordinary graph preserve the switches?
 
 The two formulas $(x)\land(x)$ and $(x)\land(\neg x)$ expose a problem with simply taking the union of the two choices. Their unsigned, unweighted sets of permitted local edges agree at every pair of vertices in the layered construction. An ordinary path could choose inconsistently. To enforce an equality, subdivide an edge of the first candidate permutation at one source, and an edge of the second at the other source, through the same new vertex. When the choices were independent, that operation links them. Choices already linked by a relative orbit require no new vertex. Iteration preserves the existence of exactly the constrained tours. [Two-row surgery](../PhysicalPnp/TourSwitchFlagSpliceTours.lean) · [Full equality compiler and work](../PhysicalPnp/TourSwitchFlagSync.lean) · [Same-edge counterexample](../PhysicalPnp/TourSwitchClauseWord.lean)
@@ -48,3 +56,15 @@ The executable writer translates every raw SAT file to a loop-free graph with ex
 ## Remaining transfer
 
 A uniform deterministic polynomial-time classical procedure for the frequency-presence verdict on all raw files would give P = NP. A uniform procedure preparing a large satisfying-sector weight and reading it with bounded-error quantum operations would have to be assessed in its own computational model. The passive-signal bounds apply under explicit preparation conditions. A lower bound implying P ≠ NP must also handle algorithms that inspect all clause signs and correlations. The integer decoder isolates an unresolved computational step. Can one obtain the informative later return counts from the public clauses in deterministic polynomial time, or obtain just enough information from them to decide whether the final count vanishes? A polynomial-time algorithm for all those exact counts would also count the satisfying assignments. [Native complexity equivalence](../PhysicalPnp/TourSwitchClauseRaw.lean) · [Filter trace](../PhysicalPnp/TourSwitchClauseFilter.lean) · [Integer readout](../PhysicalPnp/TourSwitchClauseReturns.lean)
+
+## Reproduce the checks
+
+The following commands build the proofs, audit their axioms, and exercise the executable experiments.
+
+```sh
+lake -KwarningAsError=true build
+lake env lean -DwarningAsError=true scripts/Audit.lean
+lake env lean -DwarningAsError=true --run scripts/CheckClauseRouter.lean
+lake env lean -DwarningAsError=true --run scripts/CheckFrequencyReadouts.lean
+lake env lean -DwarningAsError=true --run scripts/CheckRecoveredRings.lean
+```
