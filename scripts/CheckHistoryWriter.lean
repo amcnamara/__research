@@ -5,6 +5,7 @@ import PhysicalPnp.HistoryBoundaryConjunction
 import PhysicalPnp.HistoryBoundaryOrderedLift
 import PhysicalPnp.HistoryBoundaryCodeCapacity
 import PhysicalPnp.HistoryBoundaryDegreeTrials
+import PhysicalPnp.HistoryBoundaryFaultTolerant
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -247,6 +248,35 @@ private def degreeSearch : IO Unit := do
     throw (IO.userError "Incorrect quadratic witness trials or degree-zero recovery across lengths")
   IO.println "The quadratic search generated 56 ten-bit words and 231 words across all lengths through ten. The degree-zero control recovered a one-bit zero after the empty word failed."
 
+/-- Reverse one named port in each of the two repetition blocks. Every
+clean logical output thereby loses a one and gains a spurious one. -/
+private def damage (cell : Finset (Bool × Fin 3)) : Finset (Bool × Fin 3) :=
+  if (false, 0) ∈ cell then insert (true, 0) (cell.erase (false, 0))
+  else insert (false, 0) (cell.erase (true, 0))
+
+private def protectedXor : LocalDevice :=
+  @HistoryBoundaryFaultTolerant.device HistoryBoundaryCorrelations.device
+    (inferInstanceAs (DecidableEq Bool)) 1 1
+
+private def damagedTrajectories : IO Unit := do
+  for bit in [false,true] do
+    let clean := HistoryBoundaryFaultTolerant.block 1 1 bit
+    let dirty := damage clean
+    unless (clean \ dirty).card == 1 && (dirty \ clean).card == 1 do
+      throw (IO.userError "The injected fault did not change both ports")
+  let mut matchedRuns := 0
+  for d in [4,7,8] do
+    for w in wordsThrough 3 do
+      let original : ℤ → Bool := Verification.loadPair HistoryBoundaryCorrelations.device [false] w
+      let encoded := Verification.loadPair protectedXor [false] w
+      let clean := contract HistoryBoundaryCorrelations.xorRule d (segment original (-(d:ℤ)) (2*d+1))
+      let damaged := contract (fun l m r => damage (protectedXor.tick l m r)) d
+        (segment (fun i => damage (encoded i)) (-(d:ℤ)) (2*d+1))
+      unless damaged.1.map protectedXor.read == clean.1 && damaged.2 == clean.2 do
+        throw (IO.userError "A damaged local history disagrees with the clean XOR line")
+      matchedRuns := matchedRuns+1
+  IO.println s!"All {matchedRuns} noisy XOR trajectories matched the clean verdicts and update counts after one erasure and one insertion at every cell refresh, including loading."
+
 def main : IO Unit := do
   checked false
   checked true
@@ -258,3 +288,4 @@ def main : IO Unit := do
   orderedSearch
   encodedCells
   degreeSearch
+  damagedTrajectories
