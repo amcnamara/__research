@@ -72,6 +72,14 @@ theorem weights (F : CNF (Fin n)) (q : ℝ) (lo : 0≤q) (hi : q≤1) :
       from by exact_mod_cast size) lo
     exact bound.trans (by simpa using scaled)
 
+theorem unique_upper (F : CNF (Fin n)) (unique : (ClauseFrontierForest.models F).card=1)
+    (q : ℝ) (lo : 0≤q) (hi : q≤1) : success F q ≤ 1/(1+2^n*q) := by
+  have one := (ground_size F).trans unique
+  have low := (weights F q lo hi).1
+  rw [success,one,Nat.cast_one]
+  simp only [one,Nat.cast_one] at low
+  exact one_div_le_one_div_of_le (by positivity) low
+
 /-- Retaining half the equilibrium mass on a unique perfect design forces
 the single-miss Boltzmann factor to be at most 2^(-n). -/
 theorem necessary (F : CNF (Fin n)) (unique : (ClauseFrontierForest.models F).card=1)
@@ -116,6 +124,21 @@ theorem temperature (F : CNF (Fin n)) (unique : (ClauseFrontierForest.models F).
   have hi := factor_le_one F beta nonneg
   exact ⟨fun half=>(cost_iff F n beta).mp (necessary F unique _ lo hi half),fun cold=>
     sufficient F (by omega) _ lo hi ((cost_iff F _ beta).mpr cold)⟩
+
+theorem raw_sufficient (w : Word) (p : SpectralRawFormula.Packed) (parsed : SpectralRawFormula.parse w=some p)
+    (yes : 0<(ClauseFrontierForest.models p.formula).card) (beta : ℝ)
+    (cold : (4*(w.length:ℝ)+2)*((2*w.length+2)*Real.log 2) ≤ beta) :
+    1/2≤success p.formula (factor p.formula beta) := by
+  have M : ((padded p.formula).length:ℝ) ≤ 4*w.length+2 := by exact_mod_cast (raw_pulses w p parsed).1
+  have sizes := SpectralRawFormula.parse_budget w p parsed
+  have sites : ((2*p.names.length+2:ℕ):ℝ) ≤ 2*w.length+2 := by
+    exact_mod_cast (by omega : 2*p.names.length+2≤2*w.length+2)
+  have log2 : (0:ℝ)≤Real.log 2 := Real.log_nonneg (by norm_num)
+  have nonneg : 0≤beta := le_trans (by positivity) cold
+  apply sufficient _ yes _ (Real.exp_pos _).le (factor_le_one _ _ nonneg)
+  apply (cost_iff p.formula _ beta).mpr
+  apply le_trans _ cold
+  gcongr
 
 theorem addressed (k : ℕ) (beta : ℝ) (nonneg : 0≤beta) :
     let F := ClauseFrontierForestControl.formula k true

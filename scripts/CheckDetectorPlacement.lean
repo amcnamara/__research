@@ -1,5 +1,8 @@
 import PhysicalPnp.DetectorPlacementAccuracy
 import PhysicalPnp.DetectorPlacementAdaptive
+import PhysicalPnp.DetectorPlacementPreparationRaw
+import PhysicalPnp.DetectorPlacementFractional
+import PhysicalPnp.DetectorPlacementCooling
 
 /-! Exhaust physical layouts and compare their optimal distinguishability
 and number of perfect installations with independent SAT truth tables. -/
@@ -37,6 +40,44 @@ private def runCase (F : CNF (Fin n)) : IO ℕ := do
   check ((decides w) == decide (legal>0)) "raw SAT and sensor choice disagree"
   return choices.length
 
+private def siteNumber : Site n → ℕ
+  | .inr false => 0
+  | .inr true => 1
+  | .inl (i,b) => 2+2*i.val+b.toNat
+
+private def checkSource (w : Word) : IO ℕ := do
+  let some p := SpectralRawFormula.parse w | throw (IO.userError "example should parse")
+  for seed in Transmission.assignments (seedBits p.formula) do
+    let bits := List.ofFn seed
+    let actual := Preparation.raw w bits
+    let some pulse := actual.value | throw (IO.userError "address was rejected")
+    check (pulse.arity == p.names.length && pulse.sites.length == pulse.sites.toFinset.card)
+      "output pulse used the wrong names or repeated a site"
+    check ((pulse.sites.map siteNumber).toFinset == (emit p.formula seed).image siteNumber)
+      "materialized raw pulse differs from the addressed pattern"
+    check (actual.work≤180*(w.length+1)^3) "preparation exceeded the indexed bound"
+  check (((Preparation.raw w []).value.isNone) &&
+    ((Preparation.raw w (List.replicate (seedBits p.formula+1) false)).value.isNone))
+    "source accepted a short or overlong address"
+  return (padded p.formula).length
+
+private def equilibrium : IO Unit := do
+  let F : CNF (Fin 2) := [[(0,true)],[(1,true)]]
+  let ps := padded F
+  let candidates := ((sites 2).sublists.map List.toFinset).filter (fun S => S.card≤3)
+  let losses := candidates.map (missed ps)
+  check (losses.count 0 == 1 && losses.count 1 ≥ 4) "ground or first-loss population differs"
+  -- At q=1/D, multiplying all Boltzmann weights by D^M gives exact integers.
+  for D in [2,64] do
+    let total := (losses.map (fun u => D^(ps.length-u))).sum
+    let atLeastHalf := decide (total ≤ 2*D^ps.length)
+    check (atLeastHalf == (D == 64)) "thermal population disagrees with the certified thresholds"
+  let board := DetectorPlacementFractional.board
+  let bps := padded board
+  let minLoss := (candidates.map (missed bps)).foldl min bps.length
+  check (bps.length==8 && minLoss==1) "fractional board failed to attain its physical seven-eighths gap"
+  IO.println s!"The unique two-bit example has {losses.count 1} layouts missing one pulse. At single-miss weight 1/2 its equilibrium success is below one half, and at weight 1/64 it is at least one half."
+
 def main : IO Unit := do
   let rows : List (CNF.Clause (Fin 2)) :=
     [[(0,true)],[(0,false)],[(1,true)],[(1,false)],[(0,true),(1,true)],[(0,false),(1,false)],
@@ -54,6 +95,12 @@ def main : IO Unit := do
   layouts := layouts + (← runCase repeatRow)
   check (!decides []) "malformed input accepted"
   IO.println s!"Compared {layouts} installed-site subsets on {cases+1} formulas with independent truth tables. Checked optimal sites, best gaps, witness counts and fair binary addressing."
+  let mut addresses := 0
+  for F in ([[],[[]],rows,[(rows[0]!), (rows[0]!)]] : List (CNF (Fin 2))) do
+    addresses := addresses + (←checkSource (HistoryCNF.serialize F))
+  check ((Preparation.raw [] []).value.isNone) "source accepted a malformed file"
+  IO.println s!"Verified {addresses} raw fair-address pulses including padding and duplicates."
+  equilibrium
   for valence in [false,true] do
     let F : CNF (Fin 1) := [[(0,true)],[(0,valence)]]
     let file := HistoryCNF.serialize F
