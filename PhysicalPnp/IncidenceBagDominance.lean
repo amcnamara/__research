@@ -33,6 +33,16 @@ theorem maxima_cover (rows : Finset (Row v c)) : Covers (maxima rows) rows := by
   exact ⟨s,Finset.mem_filter.mpr ⟨inRows,fun t ht extends_ =>
     best t (Finset.mem_filter.mpr ⟨ht,through larger extends_⟩)⟩,larger⟩
 
+theorem maxima_rigid (rows : Finset (Row v c)) {r s : Row v c}
+    (hr : r ∈ maxima rows) (hs : s ∈ maxima rows) (more : Below r s) : r=s := by
+  let hits (p : Row v c) := Finset.univ.filter (fun i => p.2 i=true)
+  have sub : hits r ⊆ hits s := fun _ h => Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _,more.2 _ (Finset.mem_filter.mp h).2⟩
+  have eq : hits r=hits s := Finset.eq_of_subset_of_card_le sub
+    ((Finset.mem_filter.mp hr).2 s (Finset.mem_filter.mp hs).1 more)
+  refine Prod.ext more.1 (funext (fun i => Bool.eq_iff_iff.mpr ?_))
+  simpa [hits] using Finset.ext_iff.mp eq i
+
 private theorem compose {p q r : Finset (Row v c)} (a : Covers p q) (b : Covers q r) : Covers p r := by
   refine ⟨fun _ h => b.actual (a.actual h),fun x hx => ?_⟩
   obtain ⟨y,hy,xy⟩ := b.enough x hx
@@ -100,6 +110,12 @@ def Tree.pruned : Tree v c → Finset (Row v c)
   | .forgetClause t => maxima ((t.pruned.filter (fun r => r.2 0)).image (fun r => (r.1,tailBits r.2)))
   | .join l r => maxima (compatible l.pruned r.pruned)
   | .permute σ τ t => maxima (t.pruned.image (fun r => (r.1 ∘ σ,r.2 ∘ τ)))
+
+theorem pruned_rigid (t : Tree v c) {r s : Row v c} (hr : r ∈ t.pruned) (hs : s ∈ t.pruned)
+    (more : Below r s) : r=s := by
+  cases t with
+  | leaf => exact Subsingleton.elim ..
+  | _ => exact maxima_rigid _ hr hs more
 
 theorem pruned_cover (t : Tree v c) : Covers t.pruned t.table := by
   induction t with
