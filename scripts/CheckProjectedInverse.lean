@@ -5,6 +5,7 @@ import PhysicalPnp.VerifierMaskRepairAdvice
 import PhysicalPnp.VerifierMaskSingletonTest
 import PhysicalPnp.VerifierMaskHybrid
 import PhysicalPnp.ProjectionPaddingExperiment
+import PhysicalPnp.ProjectionPaddingCompactCensus
 import PhysicalPnp.ProjectionPaddingInverse
 
 open PhysicalPnp
@@ -165,6 +166,21 @@ private def catalogue : IO Unit := do
   check ((ProjectionPadding.Experiment.sample 1 2).isNone && prior==354303)
     "The bounded diagonal census stopped at an unexpected stage or length"
   IO.println "The first four catalogue counterexamples had 12, 40, 1467 and 354303 bits. All four inverted to their original source files."
+  let mut lastBits := 0
+  for stage in List.range 25 do
+    let some (some r) := ProjectionPadding.CompactCensus.probe (some 32) 3 stage
+      | throw (IO.userError "A compact catalogue checkpoint was unexpectedly deferred or empty")
+    check (ProjectionPaddingCompactRead.read stage.unpair.1 r.exponent r.source != HistoryCNF.binarySATLanguage r.source)
+      "The checked compact candidate no longer disagreed with its indexed reader"
+    if stage<4 then
+      check (some r.file == ProjectionPadding.Experiment.sample 3 stage) "Compact replay changed the original file"
+    lastBits := ProjectionPadding.CompactCensus.wireBits r.size
+    if stage==24 then
+      check (r.exponent==60563 && r.source==[false]) "The last compact error had a different physical spelling"
+  check (lastBits==95992 && (ProjectionPadding.CompactCensus.probe (some 0) 3 0).isNone &&
+    ProjectionPadding.CompactCensus.probe (some 32) 1 2 == some none)
+    "A physical length, deferred cone, or exhausted source budget was misreported"
+  IO.println "Replayed 25 permanent catalogue stages across five reader indices. The last physical file length needs 95992 binary digits; the run stored its source and exponent."
 
 def main : IO Unit := do
   exhaustive
