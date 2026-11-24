@@ -69,6 +69,25 @@ theorem opposite (F : CNF (Fin n)) (β : ℝ) (x : Fin n→Bool) :
     rw [Finset.card_compl,spare_size,site_count]; omega
   · simpa only [Neighborhood.distance,symmDiff_compl_self,Finset.top_eq_univ,Finset.card_univ] using site_count n
 
+theorem complement_spare (x : Fin n→Bool) :
+    (spare (fun i=> !x i))ᶜ=layout x := by
+  ext s
+  rcases s with ⟨i,b⟩|b
+  · cases b <;> cases h : x i <;> simp [layout,spare,signal,anchor,beacon,h]
+  · cases b <;> simp [layout,spare,signal,anchor,beacon]
+
+/-- For every actual satisfying assignment, one member of the initial
+ensemble has a positive one-step transition to its maximally distant ground
+layout. -/
+theorem opposite_ground (F : CNF (Fin n)) (β : ℝ) (x : Fin n→Bool) (model : F.eval x=true) :
+    layout x ∈ Cooling.ground F ∧
+    0<(refresh F β).prob (spare (fun i=> !x i)) (layout x) ∧
+    Neighborhood.distance (spare (fun i=> !x i)) (layout x)=2*n+2 := by
+  have both:=opposite F β (fun i=> !x i)
+  rw [complement_spare] at both
+  refine ⟨Finset.mem_filter.mpr ⟨by simp [Cooling.allowed,layout_size],?_⟩,both⟩
+  exact (DetectorPlacementMeasurement.missed_zero_iff ..).mpr ((hit_padded ..).mpr ((layout_iff ..).mpr model))
+
 /-- The least possible update-radius bound is the full number of sites,
 even when the starting layouts are taken from the feasible spare ensemble. -/
 theorem bounded_iff (F : CNF (Fin n)) (β : ℝ) (r : ℕ) :
