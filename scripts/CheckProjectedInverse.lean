@@ -1,7 +1,8 @@
 import PhysicalPnp.VerifierMaskMatched
 import PhysicalPnp.PlantedWitnessRare
 import PhysicalPnp.ProjectionPaddingNative
-import PhysicalPnp.VerifierMaskBoundedRepair
+import PhysicalPnp.VerifierMaskRepairAdvice
+import PhysicalPnp.VerifierMaskSingletonTest
 
 open PhysicalPnp
 open VerifierMaskSlots (slots candidates)
@@ -30,6 +31,7 @@ private def exhaustive : IO Unit := do
     for x in inputs do
       let masks := inputs.filter (BinarySATVerifier.accepts x)
       check (candidates x==masks) "The reduced search missed or duplicated a private configuration"
+      check (VerifierMaskSingletonTest.test x == (masks.length==1)) "The singleton scan disagreed on raw or malformed input"
       check (!masks.isEmpty == HistoryCNF.binarySATLanguage x) "The accepting image disagreed with raw SAT"
       check (masks.length≤2^(n/3)) "The entropy bound failed"
       replay x
@@ -49,6 +51,9 @@ private def trial (F : Std.Sat.CNF ℕ) : IO (ℕ × ℕ) := do
   let m := (candidates x).length
   let sat := (List.range 4).any (fun v => F.eval v.testBit)
   check ((m>0) == sat) "Physical multiplicity disagreed with the four semantic assignments"
+  let report := VerifierMaskSingletonTest.report x
+  check (report.value == (m==1) && report.work≤VerifierMaskSingletonTest.budget x.length)
+    "The exact singleton report or its resource charge disagreed with enumeration"
   if let some w := VerifierMaskSingletonReader.recover x then
     check (BinarySATVerifier.accepts x w) "Unit propagation emitted an invalid private mask"
   if m==1 then
@@ -92,6 +97,11 @@ private def structured : IO Unit := do
     let z := raw ((List.range m).map (fun i => [(i,true),(i,true)]))
     check ((candidates z).length==3^m && (VerifierMaskBoundedRepair.recover (m-1) z).isNone &&
       (VerifierMaskBoundedRepair.recover m z).isSome) "The independent doubled names violated the sharp depth threshold"
+    let hint := VerifierMaskRepairAdvice.encode (List.replicate m 0)
+    let some solution := VerifierMaskRepairAdvice.read z hint | throw (IO.userError "A valid first-occurrence repair hint was rejected")
+    check (hint.length==2*m+1 && BinarySATVerifier.accepts z solution) "The physical hint length or decoded mask was incorrect"
+    check ((VerifierMaskRepairAdvice.read z (VerifierMaskRepairAdvice.encode [2*m])).isNone &&
+      (VerifierMaskRepairAdvice.read z [true]).isNone) "An out-of-range or truncated hint was accepted"
   IO.println s!"Compared both recovery algorithms on {files} clause multisets over two names, including {singletons} singleton files. Checked a 25-variable reversed chain, a unique-model nonunit control and the exact repair depth through four doubled names."
 
 private def matched : IO Unit := do
