@@ -106,4 +106,65 @@ theorem plotkin (code : S → Cells b) {e s : ℕ} (h : Distance code e s) :
     _ ≤ b*q^2 := Nat.mul_le_mul_left b (Nat.div_mul_le_self _ _)
     _ = q*(q*b) := by ring
 
+/-- Above the relative-distance threshold the bound can be solved for the alphabet size. -/
+theorem above_threshold (code : S → Cells b) {e s : ℕ} (h : Distance code e s)
+    (large : b < 4*(e+s+1)) :
+    Fintype.card S ≤ 4*(e+s+1) / (4*(e+s+1) - b) := by
+  let q := Fintype.card S
+  let d := e+s+1
+  change b < 4*d at large
+  change q ≤ 4*d / (4*d-b)
+  by_cases empty : q=0
+  · simp [empty]
+  have one : 1 ≤ q := Nat.pos_of_ne_zero empty
+  have raw : 4*(q-1)*d ≤ q*b := plotkin code h
+  apply (Nat.le_div_iff_mul_le (Nat.sub_pos_of_lt large)).mpr
+  zify [one, large.le] at raw ⊢
+  nlinarith only [raw]
+
+/-- At or above a quarter of the cell width in errors, the number of logical
+states grows at most linearly in the width. -/
+theorem quarter_width (code : S → Cells b) {e s : ℕ} (h : Distance code e s)
+    (quarter : b ≤ 4*(e+s)) : Fintype.card S ≤ b/4 + 1 := by
+  let q := Fintype.card S
+  let d := e+s+1
+  change q ≤ b/4+1
+  by_cases empty : q=0
+  · simp [empty]
+  have one : 1 ≤ q := Nat.pos_of_ne_zero empty
+  have enough : b+4 ≤ 4*d := by dsimp [d]; omega
+  have count : (q-1)*(b+4) ≤ q*b := calc
+    _ ≤ (q-1)*(4*d) := Nat.mul_le_mul_left _ enough
+    _ = 4*(q-1)*d := by ring
+    _ ≤ q*b := plotkin code h
+  have remaining : (q-1)*4 ≤ b := by
+    zify [one] at count ⊢
+    nlinarith only [count]
+  have limit := (Nat.le_div_iff_mul_le (by decide : 0 < 4)).mpr remaining
+  omega
+
+theorem quarter_errors (code : S → Cells b) {e s : ℕ} (h : Distance code e s)
+    (quarter : b ≤ 4*(e+s)) : Fintype.card S ≤ e+s+1 :=
+  (quarter_width code h quarter).trans (by omega)
+
+/-- Two coordinates for each edge of the complete graph on four vertices.
+Each state turns on the coordinates of its incident edges. -/
+def four : Fin 4 → Cells 12
+  | 0 => {0, 1, 2, 3, 4, 5}
+  | 1 => {0, 1, 6, 7, 8, 9}
+  | 2 => {2, 3, 6, 7, 10, 11}
+  | _ => {4, 5, 8, 9, 10, 11}
+
+theorem four_universal {e s : ℕ} (budget : e+s=3) : Universal four e s := by
+  have distance : Distance four 2 1 := by unfold Distance; decide
+  apply (HistoryBoundaryCodeNoise.universal_iff four e s).mpr
+  intro i j different
+  rw [budget]
+  exact distance i j different
+
+/-- Four is the exact maximum at twelve coordinates and three errors of any fixed split. -/
+theorem twelve_max (code : S → Cells 12) {e s : ℕ} (budget : e+s=3) (h : Universal code e s) :
+    Fintype.card S ≤ 4 := by
+  exact quarter_width code ((HistoryBoundaryCodeNoise.universal_iff code e s).mp h) (by omega)
+
 end PhysicalPnp.HistoryBoundaryCodeFraction
