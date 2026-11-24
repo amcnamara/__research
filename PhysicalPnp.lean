@@ -290,9 +290,13 @@ import PhysicalPnp.ThermalObservations
 import PhysicalPnp.TotalWitnessBitImage
 import PhysicalPnp.TourSwitchAffineChannel
 import PhysicalPnp.TourSwitchAffinePrimeWork
+import PhysicalPnp.TourSwitchCutCeiling
 import PhysicalPnp.TourSwitchDetAverage
 import PhysicalPnp.TourSwitchHorizon
+import PhysicalPnp.TourSwitchHorizonReuse
 import PhysicalPnp.TourSwitchLaneRandomAccess
+import PhysicalPnp.TourSwitchLaneTapeTime
+import PhysicalPnp.TourSwitchLaneWholeFile
 import PhysicalPnp.TourSwitchLayerCountsRaw
 import PhysicalPnp.TourSwitchMergeCut
 import PhysicalPnp.TourSwitchParityChannel
