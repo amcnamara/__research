@@ -96,8 +96,11 @@ import PhysicalPnp.FixedSearchControls
 import PhysicalPnp.FixedSearchCrossingPrepared
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.FixedSearchDescriptionControl
+import PhysicalPnp.FixedSearchDotAverage
 import PhysicalPnp.FixedSearchDotExperiment
 import PhysicalPnp.FixedSearchDotFirstReader
+import PhysicalPnp.FixedSearchDotFirstReaderQuery
+import PhysicalPnp.FixedSearchDotProfile
 import PhysicalPnp.FixedSearchDotRadiusCeiling
 import PhysicalPnp.FixedSearchDotSpacerReader
 import PhysicalPnp.FixedSearchEscape
