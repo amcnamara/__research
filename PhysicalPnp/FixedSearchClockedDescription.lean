@@ -127,6 +127,15 @@ theorem hard_iff (ok : e+s≤239) :
   simp_rw [switch]
   simpa using categories
 
+theorem padded_cover : ∃k : ℕ, ∀ (d t : ℕ) (a : Fin d) (v : Fin d → Bool),
+    let x := Padded.file t a v
+    ∃c : Word,c.length≤k*(x.length+1).size ∧ (decode c x).isSome=true := by
+  let family (x : Word) := ∃ (d t : ℕ) (a : Fin d) (v : Fin d → Bool),x=Padded.file t a v
+  obtain ⟨p,solver⟩ := Padded.family_ceiling
+  have covers : StageCover family := ⟨p,fun _ ⟨d,t,a,v,eq⟩=>eq ▸ solver d t a v⟩
+  obtain ⟨k,short⟩ := (cover_iff family).mpr covers
+  exact ⟨k,fun d t a v=>short _ ⟨d,t,a,v,rfl⟩⟩
+
 /-- Arbitrarily long uniquely satisfiable files have shortest descriptions
 of logarithmic order for this decoder. Every successful c satisfies
 L ≤ 400·2^|c|, and one uniform logarithmic upper coefficient suffices. -/
@@ -135,13 +144,10 @@ theorem calibrated : ∃k : ℕ, ∀t : ℕ, ∃ (d : ℕ) (a : Fin d) (v : Fin 
     8*t≤x.length ∧ (∀z,(Padded.formula t a v).eval z=true ↔ z=v) ∧
     (∀c : Word,(decode c x).isSome=true → x.length≤400*2^c.length) ∧
     ∃c : Word,c.length≤k*(x.length+1).size ∧ (decode c x).isSome=true := by
-  let family (x : Word) := ∃ (d t : ℕ) (a : Fin d) (v : Fin d → Bool),x=Padded.file t a v
-  obtain ⟨p,solver⟩ := Padded.family_ceiling
-  have covers : StageCover family := ⟨p,fun _ ⟨d,t,a,v,eq⟩=>eq ▸ solver d t a v⟩
-  obtain ⟨k,short⟩ := (cover_iff family).mpr covers
+  obtain ⟨k,short⟩ := padded_cover
   refine ⟨k,fun t=>?_⟩
   obtain ⟨d,a,v,large,small,_,miss⟩ := Padded.linear_delay t
-  refine ⟨d,a,v,large,Padded.forced t a v,fun c yes=>?_,short _ ⟨d,t,a,v,rfl⟩⟩
+  refine ⟨d,a,v,large,Padded.forced t a v,fun c yes=>?_,short d t a v⟩
   have late : t<2^(c.length+1) := by
     by_contra! early
     have contradiction := persistent early _ (to_hit yes)
