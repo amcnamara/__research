@@ -298,6 +298,7 @@ import PhysicalPnp.TourSwitchClausePrimitiveSignal
 import PhysicalPnp.TourSwitchClauseReturns
 import PhysicalPnp.TourSwitchClauseShots
 import PhysicalPnp.TourSwitchClauseStationaryPrecision
+import PhysicalPnp.TourSwitchClauseTraceContrast
 import PhysicalPnp.TourSwitchClauseTraceFirst
 import PhysicalPnp.TourSwitchClauseWord
 import PhysicalPnp.TourSwitchCutCeiling
