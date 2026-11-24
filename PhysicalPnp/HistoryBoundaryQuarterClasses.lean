@@ -16,6 +16,29 @@ open private calibration from PhysicalPnp.AreaSimulation
 budget. The remainder is the maximum allowed number of spurious ports. -/
 abbrev Split := (r : ℕ) → Fin (r+1)
 
+/-- A cell represents all k-bit words with one universal code. At width
+4r it must tolerate the prescribed split of r physical port faults. -/
+def Room (split : Split) (k : ℕ) (planck face : ℝ) : Prop :=
+  ∃ (r : ℕ) (code : HistoryBoundaryQuarterCode.Bits k → HistoryBoundaryCodeCapacity.Cells (4*r)),
+    HistoryBoundaryCodeNoise.Universal code (r-(split r).val) (split r).val ∧
+    AreaSimulation.Budget (2^(4*r)) planck face
+
+theorem room_iff (split : Split) (k : ℕ) {planck face : ℝ} (hp : 0<planck) :
+    Room split k planck face ↔
+      HistoryBoundaryCodeCapacity.faceCost planck (HistoryBoundaryQuarterCode.width k) ≤ face := by
+  have total (r : ℕ) : r-(split r).val+(split r).val = r :=
+    Nat.sub_add_cancel (Nat.le_of_lt_succ (split r).isLt)
+  constructor
+  · rintro ⟨r,code,good,budget⟩
+    have least := HistoryBoundaryQuarterCode.least_width code good (by rw [total])
+    exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr least)
+      (Real.log_nonneg (by norm_num))) hp.le).trans
+      ((HistoryBoundaryCodeCapacity.port_budget _ hp).mp budget)
+  · intro area
+    let r := 2^k-1
+    exact ⟨r,HistoryBoundaryQuarterCode.code,HistoryBoundaryQuarterCode.universal k (total r).le,
+      (HistoryBoundaryCodeCapacity.port_budget _ hp).mpr area⟩
+
 def Hardware (split : Split) (planck : ℝ) (D : LocalDevice) : Prop :=
   ∃ (o : BitOrder D) (dec : DecidableEq o.Port) (r : ℕ) (a : ℝ),
     0<r ∧ @Fintype.card o.Port o.finite = 4*r ∧ 0<a ∧
