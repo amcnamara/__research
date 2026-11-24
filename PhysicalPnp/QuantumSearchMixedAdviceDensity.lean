@@ -117,5 +117,55 @@ theorem density_exact_dimension (d : Device A X K) (ρ : X → Density A)
     (perfect : ∀ i, born d (ρ i).op 1 i = 1) : Fintype.card X ≤ 4 * Fintype.card A :=
   exact_dimension d (fun i => spectral (ρ i)) (fun i => (born_spectral d (ρ i) 1 i) ▸ perfect i)
 
+omit [DecidableEq A] in
+theorem trace_projector (z : Memory A) : (outer z).trace = ((‖z‖^2 : ℝ) : ℂ) := by
+  calc
+    _ = ∑ a, ((‖z a‖^2 : ℝ) : ℂ) := Finset.sum_congr rfl (fun a _ => by
+      change z a * star (z a) = _
+      rw [Complex.sq_norm]; exact Complex.mul_conj _)
+    _ = _ := by rw [← Complex.ofReal_sum, ← PiLp.norm_sq_eq_of_L2]
+
+omit [DecidableEq A] in
+theorem matrix_positive (s : Ensemble A J) : (matrix s).PosSemidef := by
+  let C : Matrix A J ℂ := fun a j => (Real.sqrt (s.weight j) : ℂ) * s.ket j a
+  have eq : matrix s = C * C.conjTranspose := by
+    ext a b
+    rw [matrix, Matrix.sum_apply, Matrix.mul_apply]
+    apply Finset.sum_congr rfl
+    intro j _
+    change (s.weight j : ℂ) * (s.ket j a * star (s.ket j b)) =
+      ((Real.sqrt (s.weight j) : ℂ) * s.ket j a) * star ((Real.sqrt (s.weight j) : ℂ) * s.ket j b)
+    have sq : (Real.sqrt (s.weight j) : ℂ)^2 = (s.weight j : ℂ) := by
+      exact_mod_cast Real.sq_sqrt (s.nonneg j)
+    calc
+      _ = (Real.sqrt (s.weight j) : ℂ)^2 * (s.ket j a * star (s.ket j b)) :=
+        congrArg (fun t : ℂ => t * (s.ket j a * star (s.ket j b))) sq.symm
+      _ = _ := by simp only [star_mul, Complex.star_def, Complex.conj_ofReal]; ring
+  rw [eq]
+  exact Matrix.posSemidef_self_mul_conjTranspose C
+
+/-- Discarding the ensemble label produces a positive trace-one matrix on A. -/
+def density (s : Ensemble A J) : Density A where
+  op := matrix s
+  positive := matrix_positive s
+  trace_one := by
+    simp only [matrix, Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, trace_projector, s.unit,
+      one_pow, Complex.ofReal_one, mul_one, ← Complex.ofReal_sum, s.mass]
+
+theorem density_attainable (i : A × Fin 4) :
+    born (QuantumSearchRegisterFour.device A) (density (single (mode i.1) (mode_norm _))).op 1 i = 1 :=
+  (born_ensemble ..).trans (attainable i)
+
+theorem density_hundred : ∃ d : Device (QuantumSearchAdvice.Bits 98) (QuantumSearchAdvice.Bits 100) ℂ,
+    ∃ ρ : QuantumSearchAdvice.Bits 100 → Density (QuantumSearchAdvice.Bits 98),
+    ∀ i, born d (ρ i).op 1 i = 1 := by
+  refine ⟨QuantumSearchRegisterFour.binaryDevice 98,
+    fun i => density (single (mode (QuantumSearchOne.leading i)) (mode_norm _)), ?_⟩
+  intro i
+  change born (QuantumSearchRegisterFour.binaryDevice 98)
+    (matrix (single (mode (QuantumSearchOne.leading i)) (mode_norm _))) 1 i = 1
+  rw [born_ensemble, single_success, QuantumSearchRegisterFour.binary_final]
+  simp [mode, EuclideanSpace.single_apply]
+
 end
 end PhysicalPnp.QuantumSearchMixedAdvice
