@@ -1153,3 +1153,9 @@ This also lets us see exactly where the computation enters. Choosing the desired
 We gave a public witness reader the sizes of individual clause failures and their overlaps. On a five-variable file it found a spanning tree whose counts guaranteed that at least one assignment survived. Keeping that tree fixed while choosing the bits produced an accepted witness. On two other files, even the best tree gave the same zero bound. One file had a witness and the other had none.
 
 Fixing a bit changed the experiment. With the first bit pinned false, two clauses failed together once on one file and never on the other. The distinction persists with arbitrarily many independently chosen parity signs. A reader can extract all of them from conditioned observations. It helped to ask what the device could learn in its next measurement while the public clauses were still available. [Public inputs, checked masks and work](research/conditioned-clause-counts.md)
+
+## 2026-11-24 · How much can two current probes tell us?
+
+We compared two networks with the same number of junctions, wires and storage bits. At every junction the currents on its three wires must add to zero. Each network has 4,096 configurations obeying that conservation law. Choose any wire and read its current, or choose any two wires and read both. Under uniform sampling, the two networks give exactly the same probabilities for every outcome.
+
+Then ask for a configuration that carries current on every wire. The pentagonal prism has 30. The Petersen graph has none. A specified three-wire reading already separates the networks. This example puts a precise limit on the inference we can draw from pair measurements, even at perfect precision. The wiring is public, so we can also ask what a reader can deduce from the wiring itself. [Networks, counts and the distinguishing measurement](research/conserved-edge-currents.md)
