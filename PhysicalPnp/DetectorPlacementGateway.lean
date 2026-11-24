@@ -81,6 +81,16 @@ theorem flow_eq (K : Kernel A) (w : A→ℝ) (goal : A→Prop) [DecidablePred go
   intro x _ outer
   simp [entry_off K goal B edges x outer]
 
+/-- At the first update the boundary flow of the actual initial law is
+exact. This also counts entrances into a target containing several states. -/
+theorem first_flow (K : Kernel A) (μ : A→ℝ) (goal : A→Prop) [DecidablePred goal]
+    (initial : ∀x,goal x→μ x=0) (B : Finset A) (edges : Boundary K goal B) :
+    mass μ (GibbsBarrier.hit K goal 1)=cutFlow K μ goal B := by
+  rw [←flow_eq K μ goal B edges]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases h : goal x <;> simp [GibbsBarrier.hit,entry,outside,h,initial]
+
 theorem flow_le (K : Kernel A) (w : A→ℝ) (hw : ∀x,0≤w x) (goal : A→Prop) [DecidablePred goal]
     (B : Finset A) : cutFlow K w goal B ≤ ∑x∈B,w x := by
   apply Finset.sum_le_sum
@@ -151,15 +161,22 @@ theorem schedule_boundary (w μ : A→ℝ) (C : ℝ) (hC : 0≤C) (hw : ∀x,0�
   have base:=schedule_flow w μ C hC hw dom goal initial B ks inv edges
   exact (base.trans (mul_le_mul_of_nonneg_left (bound ks) hC)).trans_eq (by ring)
 
+theorem flow_hit (K : Kernel A) (w μ : A→ℝ) (C : ℝ) (hC : 0≤C) (hw : ∀x,0≤w x)
+    (dom : ∀x,μ x≤C*w x) (inv : Subinvariant K w) (goal : A→Prop) [DecidablePred goal]
+    (initial : ∀x,goal x→μ x=0) (B : Finset A) (edges : Boundary K goal B) (t : ℕ) :
+    mass μ (GibbsBarrier.hit K goal t)≤(t:ℝ)*C*cutFlow K w goal B := by
+  have same (J : Kernel A) (m : J∈List.replicate t K) : J=K := (List.mem_replicate.mp m).2
+  have h:=schedule_flow w μ C hC hw dom goal initial B (List.replicate t K)
+    (fun J m=>same J m ▸ inv) (fun J m=>same J m ▸ edges)
+  simpa only [fixed,List.map_replicate,List.sum_replicate,nsmul_eq_mul,mul_left_comm,mul_assoc] using h
+
 /-- A fixed-chain bound against the standard finite-time first-hit law. -/
 theorem boundary_hit (K : Kernel A) (w μ : A→ℝ) (C : ℝ) (hC : 0≤C) (hw : ∀x,0≤w x)
     (dom : ∀x,μ x≤C*w x) (inv : Subinvariant K w) (goal : A→Prop) [DecidablePred goal]
     (initial : ∀x,goal x→μ x=0) (B : Finset A) (edges : Boundary K goal B) (t : ℕ) :
-    mass μ (GibbsBarrier.hit K goal t)≤(t:ℝ)*C*(∑x∈B,w x) := by
-  have same (J : Kernel A) (m : J∈List.replicate t K) : J=K := (List.mem_replicate.mp m).2
-  simpa only [fixed,List.length_replicate] using
-    schedule_boundary w μ C hC hw dom goal initial B (List.replicate t K)
-      (fun J m=>same J m ▸ inv) (fun J m=>same J m ▸ edges)
+    mass μ (GibbsBarrier.hit K goal t)≤(t:ℝ)*C*(∑x∈B,w x) :=
+  (flow_hit K w μ C hC hw dom inv goal initial B edges t).trans
+    (mul_le_mul_of_nonneg_left (flow_le K w hw goal B) (mul_nonneg (Nat.cast_nonneg t) hC))
 
 end
 end PhysicalPnp.DetectorPlacementGateway
