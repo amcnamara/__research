@@ -1,7 +1,7 @@
 import PhysicalPnp.DetectorPlacement
 
-/-! An exact fair-bit source for the placement experiment. Padding repeats
-the compulsory anchor pattern, preserving the entire set of perfect designs.
+/-! An exact fair-bit source for the placement experiment. The padding pulse
+lights both reserved sites and preserves the entire set of perfect designs.
 Each binary address selects one listed pulse with its specified multiplicity. -/
 namespace PhysicalPnp.DetectorPlacement
 
@@ -9,8 +9,10 @@ open Std.Sat
 
 def seedBits (F : CNF (Fin n)) := (patterns F).length.log2+1
 
+def filler : Pattern n := {anchor,beacon}
+
 def padded (F : CNF (Fin n)) :=
-  patterns F ++ List.replicate (2^(seedBits F) - (patterns F).length) {anchor}
+  patterns F ++ List.replicate (2^(seedBits F) - (patterns F).length) filler
 
 theorem base_ne_nil (F : CNF (Fin n)) : patterns F ≠ [] := by
   intro e
@@ -38,27 +40,29 @@ theorem padded_ne_nil (F : CNF (Fin n)) : padded F≠[] := by
   rw [padded_length] at h
   simp at h
 
-theorem padded_mem (F : CNF (Fin n)) (p : Pattern n) : p ∈ padded F ↔ p ∈ patterns F := by
-  have shared : ({anchor} : Pattern n) ∈ patterns F := by simp [patterns]
-  constructor
-  · intro mem
-    rcases List.mem_append.mp mem with h|h
-    · exact h
-    · rw [List.mem_replicate] at h
-      exact h.2 ▸ shared
-  · exact List.mem_append_left _
+theorem padded_mem (F : CNF (Fin n)) (p : Pattern n) : p ∈ padded F ↔ p ∈ patterns F ∨ p=filler := by
+  have diff : 2^seedBits F-(patterns F).length≠0 := by have := (address_bounds F).1; omega
+  simp [padded,diff,List.mem_replicate]
 
 theorem hit_padded (F : CNF (Fin n)) (S : Pattern n) :
-    Hits (padded F) S ↔ Hits (patterns F) S := by simp only [Hits,padded_mem]
+    Hits (padded F) S ↔ Hits (patterns F) S := by
+  constructor
+  · intro all_ p h
+    exact all_ p ((padded_mem F p).mpr (Or.inl h))
+  · intro all_ p h
+    rcases (padded_mem F p).mp h with mem|rfl
+    · exact all_ p mem
+    · exact ⟨anchor,Finset.mem_inter.mpr ⟨Finset.mem_insert_self ..,((hits_iff F S).mp all_).1⟩⟩
 
 theorem all_lit (F : CNF (Fin n)) (p : Pattern n) (mem : p∈padded F) : p.Nonempty := by
-  have h := (padded_mem F p).mp mem
-  have alt : p={anchor} ∨ (∃ i, pair i=p) ∨ ∃ c∈F,row c=p := by
-    simpa [patterns,or_assoc] using h
-  rcases alt with rfl|⟨i,rfl⟩|⟨c,_,rfl⟩
-  · exact ⟨anchor,Finset.mem_singleton_self _⟩
-  · exact ⟨signal (i,false),Finset.mem_insert_self ..⟩
-  · exact ⟨beacon,Finset.mem_insert_self ..⟩
+  rcases (padded_mem F p).mp mem with h|rfl
+  · have alt : p={anchor} ∨ (∃ i, pair i=p) ∨ ∃ c∈F,row c=p := by
+      simpa [patterns,or_assoc] using h
+    rcases alt with rfl|⟨i,rfl⟩|⟨c,_,rfl⟩
+    · exact ⟨anchor,Finset.mem_singleton_self _⟩
+    · exact ⟨signal (i,false),Finset.mem_insert_self ..⟩
+    · exact ⟨beacon,Finset.mem_insert_self ..⟩
+  · exact ⟨anchor,Finset.mem_insert_self ..⟩
 
 def slotEquiv (F : CNF (Fin n)) :
     (Fin (seedBits F)→Bool) ≃ Fin (padded F).length :=
@@ -73,7 +77,7 @@ theorem unique_seed (F : CNF (Fin n)) (i : Fin (padded F).length) :
     ∃! seed, slot F seed=i := (slotEquiv F).bijective.existsUnique i
 
 theorem emitted (F : CNF (Fin n)) (p : Pattern n) :
-    (∃ seed,emit F seed=p) ↔ p∈patterns F := by
+    (∃ seed,emit F seed=p) ↔ p∈patterns F ∨ p=filler := by
   rw [←padded_mem]
   constructor
   · rintro ⟨seed,rfl⟩
