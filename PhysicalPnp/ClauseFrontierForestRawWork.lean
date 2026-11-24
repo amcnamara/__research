@@ -216,4 +216,120 @@ theorem validate_work (x bits : Word) (size : bits.length≤x.length) : (validat
   split <;> (try dsimp only) <;> nlinarith only [collect,tests,size,Nat.zero_le x.length,
     Nat.zero_le (x.length^2),Nat.zero_le (x.length^3)]
 
+private def finish (w : Word) (p : Packed) : Option (Data p.names.length)→Meter (Option Word)
+  | none => ⟨none,1⟩
+  | some v =>
+    let output := TourSwitchSAT.emitMask w p v
+    let valid := validate w output.value
+    ⟨if valid.value then some output.value else none,output.work+valid.work+3⟩
+
+private theorem finish_work (w : Word) (p : Packed) (parsed : SpectralRawFormula.parse w=some p)
+    (v : Option (Data p.names.length)) : (finish w p v).work≤11*w.length+100*(w.length+1)^3+7 := by
+  cases v with
+  | none => change 1≤_; omega
+  | some v =>
+    have written := VerifierMaskHornEmit.emit_work w p v parsed
+    have trueLength : (TourSwitchSAT.emitMask w p v).value.length=w.length := by
+      rw [TourSwitchSAT.emitMask_value,VerifierMaskHornEmit.emit_length]
+    have audited := validate_work w (TourSwitchSAT.emitMask w p v).value trueLength.le
+    change (TourSwitchSAT.emitMask w p v).work+(validate w (TourSwitchSAT.emitMask w p v).value).work+3≤_
+    rw [TourSwitchSAT.emitMask_work]
+    omega
+
+/-- The optional fallback is entered only after an uncertified zero estimate.
+Both paths send any resulting dense witness to the same raw mask validator. -/
+def report (w : Word) : Meter (Option Word) :=
+  let parsed := ClauseLocalBlocks.parsePacked w
+  match parsed.value with
+  | none => ⟨none,parsed.work+2⟩
+  | some p =>
+    let kernel := input p.formula
+    let v := select p.formula kernel.value.1 kernel.value.2
+    let written := finish w p v.value
+    ⟨written.value,parsed.work+kernel.work+v.work+written.work+5⟩
+
+theorem report_value (w : Word) : (report w).value=ClauseFrontierForest.raw w := by
+  cases parsed : SpectralRawFormula.parse w with
+  | none => simp [report,ClauseFrontierForest.raw,ClauseLocalBlocks.parsePacked_value,parsed]
+  | some p =>
+    simp only [report,ClauseFrontierForest.raw,ClauseLocalBlocks.parsePacked_value,parsed,input_value,select_value]
+    cases found : solve p.formula with
+    | none => simp [found,finish]
+    | some v =>
+      have yes := VerifierMaskHornEmit.emit_accepts w p v parsed (solve_sound p.formula v found)
+      have code := VerifierMaskHornEmit.emit_eq w p v parsed
+      rw [code] at yes
+      simp [finish,validate_value,TourSwitchSAT.emitMask_value,yes,TourSwitchClauseRouter.nativeMask,code,found]
+
+theorem verdict (w : Word) : (report w).value.isSome=HistoryCNF.binarySATLanguage w := by
+  rw [report_value,raw_verdict]
+
+theorem checked (w out : Word) (yes : (report w).value=some out) : BinarySATVerifier.accepts w out=true :=
+  ClauseFrontierForest.raw_checked w out ((report_value w).symm.trans yes)
+
+theorem malformed_work (w : Word) (bad : SpectralRawFormula.parse w=none) :
+    (report w).value=none ∧ (report w).work≤35*(w.length+1)^3+2 := by
+  simp only [report,ClauseLocalBlocks.parsePacked_value,bad,true_and]
+  exact Nat.add_le_add_right (ClauseLocalBlocks.parsePacked_work w) 2
+
+private theorem row_work (F : Formula n) (c : CNF.Clause (Fin n)) (inF : c∈F) :
+    c.length≤LocalCNF.records F := by
+  induction F with
+  | nil => cases inF
+  | cons a F ih =>
+    change c.length≤1+a.length+LocalCNF.records F
+    obtain rfl|tail := List.mem_cons.mp inF
+    · omega
+    · exact (ih tail).trans (Nat.le_add_left ..)
+
+open private earCost parentCost from PhysicalPnp.ClauseFrontierForestWork
+
+private theorem kernel_mono {m M n N e E w W : ℕ} (a:m≤M) (b:n≤N) (c:e≤E) (d:w≤W) :
+    Work.certifiedCost m n e w≤Work.certifiedCost M N E W := by
+  unfold Work.certifiedCost Work.prepareCost Work.walkCost Work.lowerCost Work.volumeCost parentCost earCost
+    Work.queryCost ClauseFrontierFlatCount.failureBound ClauseFrontierFlatCount.Rank.bound
+    ClauseLocalAffineWork.gaussianBound ClauseLocalAffineWork.pivotBound
+  gcongr
+
+def bound (L : ℕ) := 35*(L+1)^3+800000*(L+1)^4+Work.certifiedCost L L (8*L) L+
+  11*L+100*(L+1)^3+13
+
+theorem polynomial (L : ℕ) : bound L≤1000000000*(L+1)^7 := by
+  unfold bound Work.certifiedCost Work.prepareCost Work.walkCost Work.lowerCost Work.volumeCost parentCost earCost
+    Work.queryCost ClauseFrontierFlatCount.failureBound ClauseFrontierFlatCount.Rank.bound
+    ClauseLocalAffineWork.gaussianBound ClauseLocalAffineWork.pivotBound
+  ring_nf
+  omega
+
+theorem certified_bound (w : Word) (p : Packed) (parsed : SpectralRawFormula.parse w=some p)
+    (cert : (plan p.formula).certified=true) : (report w).work≤bound w.length := by
+  let F := p.formula
+  let es := constraints F
+  let cs := residual F
+  obtain ⟨n,r⟩ := sizes w p parsed
+  have size := (LocalCNF.counts_le_records F).1.trans r
+  have e := (ClauseFrontierAffine.constraints_size F).trans (Nat.mul_le_mul_left 8 size)
+  have small : cs.length≤w.length := (List.length_filter_le ..).trans size
+  have width (c) (h:c∈cs) : c.length≤w.length :=
+    (row_work F c ((ClauseFrontierAffine.residual_mem F c).mp h).1).trans r
+  have parser := ClauseLocalBlocks.parsePacked_work w
+  have setup := (input_work F).trans
+    ((ClauseFrontierSetup.allowance_mono n r).trans (ClauseFrontierSetup.quartic w.length))
+  have budget := (Work.certified_budget es cs w.length width).2.trans (kernel_mono small n e le_rfl)
+  have selected := (select_work F cert).trans (Nat.add_le_add_right budget 1)
+  let candidate := (select F es cs).value
+  have done := finish_work w p parsed candidate
+  simp only [report,ClauseLocalBlocks.parsePacked_value,parsed,input_value]
+  change (ClauseLocalBlocks.parsePacked w).work+(input F).work+(select F es cs).work+
+    (finish w p candidate).work+5≤bound w.length
+  unfold bound
+  dsimp only [es,cs] at *
+  omega
+
+/-- Complete indexed cost from the raw file to its independently validated
+occurrence mask, on every parsed instance with a certified forest. -/
+theorem certified_work (w : Word) (p : Packed) (parsed : SpectralRawFormula.parse w=some p)
+    (cert : (plan p.formula).certified=true) : (report w).work≤1000000000*(w.length+1)^7 :=
+  (certified_bound w p parsed cert).trans (polynomial w.length)
+
 end PhysicalPnp.ClauseFrontierForest.RawWork
