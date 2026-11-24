@@ -16,9 +16,8 @@ private theorem positive_miss {ι : Type*} [DecidableEq ι] (ps : List (Finset �
     (S p : Finset ι) (mem : p∈ps) (apart : Disjoint p S) : 1≤missed ps S := by
   by_contra! small
   have eq : missed ps S=0 := by omega
-  exact Finset.disjoint_left.mp apart
-    (Finset.mem_inter.mp ((missed_zero_iff ps S).mp eq p mem).choose_spec).1
-    (Finset.mem_inter.mp ((missed_zero_iff ps S).mp eq p mem).choose_spec).2
+  obtain ⟨_,both⟩ := (missed_zero_iff ps S).mp eq p mem
+  exact Finset.disjoint_left.mp apart (Finset.mem_inter.mp both).1 (Finset.mem_inter.mp both).2
 
 private def tailRows (F : CNF (Fin n)) :=
   ((List.finRange n).map pair ++ F.map row) ++ List.replicate (2^seedBits F - (patterns F).length) filler
