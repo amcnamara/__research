@@ -2,6 +2,7 @@ import PhysicalPnp.PaddedOracleNative
 import PhysicalPnp.OraclePhysicalSeparation
 import PhysicalPnp.OracleDirectoryBuilder
 import PhysicalPnp.OracleEffectiveChecks
+import PhysicalPnp.OracleCantorSampler
 
 open PhysicalPnp
 
@@ -72,9 +73,24 @@ private def directory : IO Unit := do
   check (offsets==[0,1,3,6] && reads==15) "Unexpected flag offsets or preparation cost"
   IO.println s!"Four slices used {data.length} bits with flags at {offsets}. Preparing them on empty memory took {reads} addressed reads."
 
+private def precision : IO Unit := do
+  let marks : List Word := [[],[true],[false,false,false]]
+  let signal : ℚ := (marks.map (fun w => 2 / (3:ℚ)^(OracleCantorCode.rank w+1))).sum
+  check (signal==4862/6561) "Unexpected exact finite-mark probability"
+  for i in List.range 24 do
+    check (OracleCantorCode.decodeDigit i signal==marks.contains (OracleCantorCode.unrank i))
+      "A decoded ternary digit differs from the original address"
+  let stopped := OracleCantorCode.Fair.hits Option.isNone 5 0
+  let samples := (OracleCantorCode.Fair.records 5).length
+  let hits := OracleCantorCode.Fair.hits (OracleCantorCode.Fair.yes marks.contains) 5 0
+  check (stopped==32 && samples==1024 && (hits:ℚ)/samples ≤ signal && signal ≤ (hits+stopped:ℚ)/samples)
+    "The enumerated fair-coin transcripts missed the exact probability interval"
+  IO.println s!"The probability {signal} returned the first 24 memory bits under exact digit decoding. Of {samples} five-pair fair-coin transcripts, {hits} saw a mark and {stopped} timed out."
+
 def main : IO Unit := do
   recursiveRead
   verifyWord
   catalogMemory
   sparseProgram
   directory
+  precision
