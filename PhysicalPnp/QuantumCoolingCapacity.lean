@@ -95,6 +95,17 @@ theorem cap (U : Joint S A) (seed : A) (good : Finset S) :
     success U seed good≤min 1 ((Fintype.card A:ℝ)*good.card/Fintype.card S) :=
   le_min (le_one U seed good) (capacity U seed good)
 
+/-- Additional maximally mixed workspace can have arbitrary finite positive
+dimension. Its final label is unrestricted and its dimension cancels. -/
+theorem mixed_workspace {M : Type*} [Fintype M] [DecidableEq M] [Nonempty M]
+    (U : Joint (S×M) A) (seed : A) (good : Finset S) :
+    success U seed (good ×ˢ (Finset.univ : Finset M))≤(Fintype.card A:ℝ)*good.card/Fintype.card S := by
+  have bound := capacity U seed (good ×ˢ (Finset.univ : Finset M))
+  simp only [Finset.card_product,Finset.card_univ,Fintype.card_prod,Nat.cast_mul] at bound
+  have dim : (Fintype.card M:ℝ)≠0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  rw [←mul_assoc,mul_div_mul_right _ _ dim] at bound
+  exact bound
+
 theorem four_fifths_dimension (U : Joint S A) (seed : A) (good : Finset S)
     (target : 4/5≤success U seed good) : 4*Fintype.card S≤5*Fintype.card A*good.card := by
   by_cases empty : Fintype.card S=0
