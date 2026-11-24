@@ -81,24 +81,34 @@ theorem native_verifier (a : Oracle) : InNP a (language a) := by
       simp [verify,bad,UniqueProbeTranscript.Tree.run] at hit
     exact ⟨w,size,hit⟩
 
-theorem sparse_separation_extending (seed : Prefix) :
-    ∃a : Oracle,Sparse a ∧ Extends seed a ∧ InNP a (language a) ∧ ¬InP a (language a) := by
-  classical
+abbrev Clocked := Code × Polynomial ℕ
+
+theorem enumerate_clocks : ∃e : ℕ→Clocked,Function.Surjective e := by
   letI : Countable (Polynomial ℕ) := by
     letI : Countable (AddMonoidAlgebra ℕ ℕ) := (inferInstance : Countable (ℕ→₀ℕ))
     exact (Polynomial.toFinsupp_injective (R:=ℕ)).countable
-  obtain ⟨codes,onto⟩:=exists_surjective_nat (Code × Polynomial ℕ)
-  let reader (i n : ℕ) := tree (codes i).1 ((codes i).2.eval n) (unary n) []
-  obtain ⟨a,sparse,frozen,hard⟩:=defeats_with_prefix seed reader
-  refine ⟨a,sparse,frozen,native_verifier a,?_⟩
+  exact exists_surjective_nat Clocked
+
+def unaryReader (m : Clocked) (n : ℕ) := tree m.1 (m.2.eval n) (unary n) []
+
+theorem excludes_clocks (a : Oracle) (codes : ℕ→Clocked) (onto : Function.Surjective codes)
+    (hard : ∀i (p : Polynomial ℕ) (lower : ℕ),∃n>lower,
+      (unaryReader (codes i) n).run a≠language a (unary n) ∨ p.eval n<(unaryReader (codes i) n).cost a) :
+    ¬InP a (language a) := by
   rintro ⟨M,p,decides⟩
   obtain ⟨i,hi⟩:=onto (M,p)
   obtain ⟨n,_,failure⟩:=hard i p 0
-  simp only [reader,hi] at failure
+  simp only [unaryReader,hi] at failure
   rcases failure with mistake|cost
   · apply mistake
     simpa only [unary,List.length_replicate] using decides (unary n)
   · exact Nat.not_lt_of_ge (tree_cost M (p.eval n) (unary n) [] a) cost
+
+theorem sparse_separation_extending (seed : Prefix) :
+    ∃a : Oracle,Sparse a ∧ Extends seed a ∧ InNP a (language a) ∧ ¬InP a (language a) := by
+  obtain ⟨codes,onto⟩:=enumerate_clocks
+  obtain ⟨a,sparse,frozen,hard⟩:=defeats_with_prefix seed (fun i=>unaryReader (codes i))
+  exact ⟨a,sparse,frozen,native_verifier a,excludes_clocks a codes onto hard⟩
 
 theorem sparse_separation_after (B : ℕ) :
     ∃a : Oracle,Sparse a ∧ (∀w : Word,w.length≤B → a w=false) ∧
