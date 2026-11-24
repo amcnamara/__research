@@ -8,6 +8,7 @@ import PhysicalPnp.FixedMirrorClock
 import PhysicalPnp.SpectralRawSearch
 import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
+import PhysicalPnp.FixedSearchPortLog
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -132,6 +133,20 @@ private def deadlineChecks : IO Unit := do
         cases := cases+1
   IO.println s!"All {cases} timed ordinary-machine runs reproduced the guest's exact response at the requested horizon."
 
+private def portChecks : IO Unit := do
+  let observed : PhysicalRace.Board := fun t i =>
+    {⟨(10*t+(i+3).toNat)%956,Nat.mod_lt _ (by decide)⟩}
+  let cells := PhysicalRace.cone observed 3
+  check (cells.length==16 && (PhysicalRace.contents cells).length==15296 &&
+    cells[0]?==some (observed 0 (-3)) && cells[7]?==some (observed 1 (-2)) &&
+    cells.getLast?==some (observed 3 0)) "Physical record length or row ordering was incorrect"
+  let board := PhysicalRace.clean 0 0
+  for t in List.range 4 do
+    check (PhysicalRace.log board t (BinarySATRaw.code [])==(some [],[]) &&
+      PhysicalRace.log board t (BinarySATRaw.code [[]])==(none,[]))
+      "A zero-variable formula had an unexpected decision or physical query"
+  IO.println "The three-tick cone contained 15,296 port bits. Two valid zero-variable formulas gave empty guest records and opposite answers."
+
 def main : IO Unit := do
   tapeChecks
   raceChecks
@@ -141,3 +156,4 @@ def main : IO Unit := do
   lineChecks
   positiveChecks
   deadlineChecks
+  portChecks
