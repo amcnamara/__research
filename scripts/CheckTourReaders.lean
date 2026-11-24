@@ -6,6 +6,7 @@ import PhysicalPnp.TourSwitchRegularizationRaw
 import PhysicalPnp.TourSwitchLaneIndex
 import PhysicalPnp.TourSwitchLaneRoundTrips
 import PhysicalPnp.TourSwitchLaneWholeFile
+import PhysicalPnp.TourSwitchCutFactors
 
 /-! Exhaust the small row files with an independent cyclic-order test. Then
 scramble actual three-lane instances and exercise the raw reader on both a
@@ -172,6 +173,28 @@ def checkTapeCuts : IO Unit := do
   ensure (checked==816) "incomplete tape-cut census"
   IO.println s!"Reconstructed the original raw word on all {checked} mask-pair and tape-cut combinations."
 
+def checkColorParity : IO Unit := do
+  let mut checked := 0
+  let mut positive := 0
+  for table in (List.range 4).permutations do
+    let dest := table.toArray
+    let w := TourSwitchWord.encode (fun i j : Fin 4 => decide (dest[i.val]? = some j.val))
+    let (last,visited) := orbit dest 4
+    let tour := last == 0 && visited.Nodup
+    for cut in List.range 17 do
+      let left := w.take cut
+      let right := w.drop cut
+      let parity := (List.range 8).foldl (fun total mask =>
+        let color (i : Fin 3) := mask.testBit i.val
+        let a := TourSwitchCutFactors.leftFactor cut left color
+        let b := TourSwitchCutFactors.rightFactor cut right color
+        total ^^ decide (a*b=1)) false
+      ensure (parity==tour) s!"root-fixed cut parity disagrees on {table} at {cut}"
+      checked := checked+1
+      if parity then positive := positive+1
+  ensure (checked==408 && positive==102) "incomplete permutation and cut census"
+  IO.println "Root-fixed coloring parity agreed with orbit tracing at all 408 four-vertex file splits."
+
 def checks : IO Unit := do
   let results ← [3,4,5].mapM small
   ensure (results==[(1,1,1),(81,9,9),(7776,216,156)]) s!"unexpected census {results}"
@@ -184,6 +207,7 @@ def checks : IO Unit := do
   checkContractions
   checkAddressable
   checkTapeCuts
+  checkColorParity
   for m in [1,2,7,32] do
     for minus in [false,true] do checkRing m minus (m==1 && !minus)
 
