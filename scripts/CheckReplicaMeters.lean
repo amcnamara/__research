@@ -1,0 +1,50 @@
+import PhysicalPnp.ClauseTwoTerminalReplicaMeter
+import PhysicalPnp.ClauseSyndromeReplicaPrecision
+
+/-! An independent integer-mask transfer table for every possible target.
+It reads neither the Walsh transform nor the difference recurrence when
+generating the physical count at a replica level. -/
+namespace CheckReplicaMeters
+
+open PhysicalPnp ClauseSyndrome Replica
+
+private def sites (r mask : ℕ) : Signal r := Finset.univ.filter fun i=>mask.testBit i.val
+
+private def histogram (r : ℕ) (pairs : List (ℕ×ℕ)) (k : ℕ) : Array ℕ := Id.run do
+  let labels:=Array.range (2^r)
+  let mut counts:=labels.map fun i=>if i=0 then 1 else 0
+  for _ in [:k] do
+    for (left,right) in pairs do
+      let old:=counts
+      counts:=labels.map fun i=>old[i]!+old[i ^^^ left]!+old[i ^^^ right]!
+  return counts
+
+private def inspect (r : ℕ) (pairs : List (ℕ×ℕ)) : IO Unit := do
+  let m:=pairs.length
+  let cs : List (Cell r):=pairs.map fun (a,b)=>⟨sites r a,sites r b⟩
+  let wanted:=(Recovery.levels m ++ Meter.schedule m).eraseDups
+  let readings:=wanted.map fun k=>(k,histogram r pairs k)
+  for t in [:2^r] do
+    let base:=count cs (sites r t)
+    let read (k : ℕ) := ((readings.lookup k).getD #[])[t]!
+    let scaled:=Recovery.score m (fun k=>(read k:ℤ))
+    unless scaled==(Recovery.nodes m).prod*base do throw (IO.userError "difference table")
+    unless Meter.recover m (fun p=>read p%p)==base do throw (IO.userError "Chinese remainder reading")
+    unless Meter.detect m (fun p=>read p%p != 0)==(base != 0) do throw (IO.userError "one-bit decision")
+    for p in Meter.schedule m do
+      unless read p%p==base%p do throw (IO.userError "prime residue")
+  IO.println s!"{m} switches, {2^r} targets and {wanted.length} replica levels agreed."
+
+def main : IO Unit := do
+  for (r,ps) in ([(0,[]),(1,[(0,0),(1,1)]),(3,[(3,6)]),(4,[(3,12)]),
+      (4,[(3,6),(5,10),(3,12)]),(5,[(3,12),(12,24),(17,6),(9,10)])] : List (ℕ × List (ℕ×ℕ))) do
+    inspect r ps
+  let one : List (ℕ×ℕ) := [(3,6)]
+  let b3:=histogram 3 one 3
+  let b5:=histogram 3 one 5
+  unless (b3[3]!,b5[3]!,b3[5]!,b5[5]!)==(7,61,6,60) do throw (IO.userError "two-terminal control")
+  IO.println "Three and five copies gave 7 and 61 on the reachable edge, 6 and 60 on the missing edge."
+
+end CheckReplicaMeters
+
+def main := CheckReplicaMeters.main
