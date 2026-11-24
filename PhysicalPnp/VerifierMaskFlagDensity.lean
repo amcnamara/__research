@@ -1,4 +1,5 @@
 import PhysicalPnp.VerifierMaskSlotSuperposition
+import PhysicalPnp.QuantumSearchMixedAdviceDensity
 
 /-! The partial trace keeps the flag bit at the origin. Its environment contains
 the alphabet component at the origin and every other cell. The environment
@@ -13,7 +14,7 @@ open VerifierMaskSlotSuperposition (coeff born)
 open private record from PhysicalPnp.VerifierProjectionLineClean
 open private label label_injective from PhysicalPnp.VerifierProjectionLineSuperposition
 open private mode_at from PhysicalPnp.VerifierMaskSlotSuperposition
-open scoped BigOperators ComplexConjugate
+open scoped BigOperators ComplexConjugate ComplexOrder
 
 attribute [local irreducible] BinarySATMembership.verifier VerifierProjectionLine.Superposition.unitary
 attribute [local instance] VerifierProjectionLine.Superposition.instDecidableEqProdAlphabetBool
@@ -174,6 +175,25 @@ theorem matrix_eq (x : Word) : matrix x=Matrix.diagonal (fun b : Bool=>
   apply congrArg Matrix.diagonal
   funext b
   cases b <;> simp [no,yes]
+
+theorem matrix_positive (x : Word) : (matrix x).PosSemidef := by
+  change (partialTrace _ (evolved x (coeff x))).PosSemidef
+  rw [trace_evolved,Matrix.posSemidef_diagonal_iff]
+  intro b
+  apply Complex.nonneg_iff.mpr
+  constructor
+  · change 0≤mass x (coeff x) b
+    apply Finset.sum_nonneg
+    intro m _
+    split <;> positivity
+  · rfl
+
+theorem trace_one (x : Word) : (matrix x).trace=1 := by
+  rw [matrix_eq,Matrix.trace_diagonal,Fintype.sum_bool]
+  simp
+
+def density (x : Word) : QuantumSearchMixedAdvice.Density Bool :=
+  ⟨matrix x,matrix_positive x,trace_one x⟩
 
 end
 end PhysicalPnp.VerifierMaskFlagDensity
