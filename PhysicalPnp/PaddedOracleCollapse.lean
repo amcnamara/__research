@@ -34,24 +34,31 @@ theorem accept_iff (V : Verifiers) (s : Budgets) (i : ℕ) (x : Word) (O : Memor
 
 def cut (cap : ℕ) (O : Memory) (w : Word) : Bool := if w.length ≤ cap then O w else false
 
-def oracle (V : Verifiers) (q cert : Budgets) (w : Word) : Bool :=
+def withBackground (V : Verifiers) (q cert : Budgets) (base : Memory) (w : Word) : Bool :=
   let (i,x) := decode w
   if w = address q i x then
     accept V cert i x (fun t => if _h : t.length < w.length ∧ t.length ≤ (q i).eval x.length
-      then oracle V q cert t else false)
-  else false
+      then withBackground V q cert base t else false)
+  else base w
 termination_by w.length
 
-theorem answers (V : Verifiers) (q cert : Budgets) (i : ℕ) (x : Word) :
-    oracle V q cert (address q i x) =
-      accept V cert i x (cut ((q i).eval x.length) (oracle V q cert)) := by
-  rw [oracle.eq_1, decode_address]
+def oracle (V : Verifiers) (q cert : Budgets) := withBackground V q cert (fun _ => false)
+
+theorem background_answers (V : Verifiers) (q cert : Budgets) (base : Memory) (i : ℕ) (x : Word) :
+    withBackground V q cert base (address q i x) =
+      accept V cert i x (cut ((q i).eval x.length) (withBackground V q cert base)) := by
+  rw [withBackground.eq_1, decode_address]
   simp only [if_true]
   congr 1
   funext t
   by_cases allowed : t.length ≤ (q i).eval x.length
   · simp [cut, allowed, shorter q i x t allowed]
   · simp [cut, allowed]
+
+theorem answers (V : Verifiers) (q cert : Budgets) (i : ℕ) (x : Word) :
+    oracle V q cert (address q i x) =
+      accept V cert i x (cut ((q i).eval x.length) (oracle V q cert)) :=
+  background_answers V q cert _ i x
 
 def Within (tree : Tree Word Bool) (cap : ℕ) : Prop :=
   ∀ (O : Memory) (w : Word) (r : Bool), (w,r) ∈ tree.trace O → w.length ≤ cap
@@ -62,15 +69,22 @@ theorem cut_transparent (tree : Tree Word Bool) (cap : ℕ) (O : Memory) (within
 
 def fetch (q : Budgets) (i : ℕ) (x : Word) : Tree Word Bool := .ask (address q i x) (fun r => .leaf r)
 
+theorem with_background_read (V : Verifiers) (q s : Budgets) (base : Memory) (i : ℕ) (x : Word)
+    (bounded : ∀ w, w.length ≤ (s i).eval x.length → Within (V i x w) ((q i).eval x.length)) :
+    let O := withBackground V q s base
+    (fetch q i x).cost O = 1 ∧ ((fetch q i x).run O = true ↔
+      ∃ w : Word, w.length ≤ (s i).eval x.length ∧ (V i x w).run O = true) := by
+  refine ⟨rfl, ?_⟩
+  change withBackground V q s base (address q i x) = true ↔ _
+  rw [background_answers, accept_iff]
+  exact exists_congr (fun w => and_congr_right (fun hw => by rw [cut_transparent _ _ _ (bounded w hw)]))
+
 theorem one_read (V : Verifiers) (q s : Budgets) (i : ℕ) (x : Word)
     (bounded : ∀ w, w.length ≤ (s i).eval x.length → Within (V i x w) ((q i).eval x.length)) :
     let O := oracle V q s
     (fetch q i x).cost O = 1 ∧ ((fetch q i x).run O = true ↔
-      ∃ w : Word, w.length ≤ (s i).eval x.length ∧ (V i x w).run O = true) := by
-  refine ⟨rfl, ?_⟩
-  change oracle V q s (address q i x) = true ↔ _
-  rw [answers, accept_iff]
-  exact exists_congr (fun w => and_congr_right (fun hw => by rw [cut_transparent _ _ _ (bounded w hw)]))
+      ∃ w : Word, w.length ≤ (s i).eval x.length ∧ (V i x w).run O = true) :=
+  with_background_read V q s (fun _ => false) i x bounded
 
 /-- Quantifier order fixes one memory before choosing a verifier, input,
 certificate, or adaptive verifier transcript. All request writers are native. -/
