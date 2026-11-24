@@ -241,6 +241,9 @@ import PhysicalPnp.ProductFieldBudget
 import PhysicalPnp.ProductFieldCyclic
 import PhysicalPnp.ProductFieldSelection
 import PhysicalPnp.ProductFieldWideClause
+import PhysicalPnp.ProjectionPaddingCompactCensus
+import PhysicalPnp.ProjectionPaddingExperiment
+import PhysicalPnp.ProjectionPaddingHorizon
 import PhysicalPnp.ProjectionPaddingInverse
 import PhysicalPnp.ProjectionPaddingReadout
 import PhysicalPnp.QuantumCausalOriginEffect
@@ -287,13 +290,16 @@ import PhysicalPnp.TotalWitnessBitImage
 import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
+import PhysicalPnp.VerifierMaskHybrid
 import PhysicalPnp.VerifierMaskMatched
 import PhysicalPnp.VerifierMaskParityBlocksDepth
 import PhysicalPnp.VerifierMaskParityRepairRaw
+import PhysicalPnp.VerifierMaskParityTemplate
 import PhysicalPnp.VerifierMaskParityWriter
 import PhysicalPnp.VerifierMaskRepairAdvice
 import PhysicalPnp.VerifierMaskRigidityModels
 import PhysicalPnp.VerifierMaskSingletonTest
+import PhysicalPnp.VerifierMaskSlotHardware
 import PhysicalPnp.VerifierProjectionLineSuperpositionReverse
 import PhysicalPnp.VerifierProjectionLineSuperpositionTrials
 import PhysicalPnp.VerifierSparseMask
