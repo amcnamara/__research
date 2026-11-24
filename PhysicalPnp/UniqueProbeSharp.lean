@@ -2,9 +2,9 @@ import PhysicalPnp.UniqueProbeTranscript
 import Mathlib.Data.Matrix.Notation
 
 /-! Matching controls when every label has an individually readable query.
-The algorithms receive a public enumeration of the labels and perform
-ordinary, short-circuiting scans. A fair three-way seed suffices for both
-sharp bounds, with different choices of its three adaptive branches. -/
+The reader splits a public enumeration into two halves and can halt at
+the first positive test. A single fair three-way seed attains both the
+expected baseline bound and the worst-case query bound. -/
 namespace PhysicalPnp.UniqueProbeTranscript
 
 variable {T Q R 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
@@ -106,5 +106,43 @@ theorem cap_attained [DecidableEq T] (query : T→Q) (read : T→R→Bool) (keys
       apply (scan_cost query read right oracle).trans
       simp only [right,List.length_drop]
       omega
+
+/-- An exact response can be compared with its publicly calibrated baseline. -/
+def changed [DecidableEq R] (query : T→Q) (base : Q→R) (j : T) (r : R) : Bool :=
+  decide (r≠base (query j))
+
+theorem changes [DecidableEq T] [DecidableEq R] (query : T→Q) (base : Q→R) (yes : T→Q→R)
+    (hit : ∀i,yes i (query i)≠base (query i)) (away : ∀i j,j≠i → yes i (query j)=base (query j)) :
+    (∀j,changed query base j (base (query j))=false) ∧
+    ∀i j,changed query base j (yes i (query j))=decide (j=i) := by
+  refine ⟨fun _=>by simp [changed],fun i j=>?_⟩
+  by_cases eq : j=i
+  · subst j; simp [changed,hit i]
+  · simp [changed,away i j eq,eq]
+
+noncomputable def changedReader [Fintype T] [DecidableEq R] (query : T→Q) (base : Q→R) :
+    Mixture (Fin 3) Q R 𝕜 :=
+  capReader query (changed query base) Finset.univ.toList
+
+theorem changed_attained [Fintype T] [DecidableEq T] [DecidableEq R]
+    (query : T→Q) (base : Q→R) (yes : T→Q→R)
+    (hit : ∀i,yes i (query i)≠base (query i)) (away : ∀i j,j≠i → yes i (query j)=base (query j)) :
+    let M : Mixture (Fin 3) Q R 𝕜 := changedReader query base
+    M.accept base=1/3 ∧ (∀i,M.accept (yes i)=2/3) ∧ M.expected base=Fintype.card T/3 ∧
+      ∀s oracle,(M.tree s).cost oracle≤(Fintype.card T+1)/2 := by
+  obtain ⟨neg,check⟩ := changes query base yes hit away
+  simpa only [changedReader,Finset.length_toList,Finset.card_univ] using
+    cap_attained (𝕜:=𝕜) query (changed query base) Finset.univ.toList (by simp) (Finset.nodup_toList _)
+      base yes neg check
+
+theorem changed_exact [Fintype T] [DecidableEq T] [DecidableEq R]
+    (query : T→Q) (base : Q→R) (yes : T→Q→R)
+    (hit : ∀i,yes i (query i)≠base (query i)) (away : ∀i j,j≠i → yes i (query j)=base (query j)) :
+    let tree := scan query (changed query base) Finset.univ.toList
+    tree.run base=false ∧ (∀i,tree.run (yes i)=true) ∧ tree.cost base=Fintype.card T := by
+  obtain ⟨neg,check⟩ := changes query base yes hit away
+  obtain ⟨no,cost⟩ := scan_no query (changed query base) Finset.univ.toList base neg
+  exact ⟨no,fun i=>by simpa using scan_result query (changed query base) Finset.univ.toList yes check i,
+    by simpa only [Finset.length_toList,Finset.card_univ] using cost⟩
 
 end PhysicalPnp.UniqueProbeTranscript
