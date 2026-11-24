@@ -1,4 +1,4 @@
-import PhysicalPnp.ClauseTwoTerminalReplicaData
+import PhysicalPnp.ClauseTwoTerminalReplicaInformation
 import PhysicalPnp.ClauseSyndromeReplicaPrecision
 import PhysicalPnp.ClauseTwoTerminalReplicaColor
 
@@ -72,6 +72,16 @@ private def colors (es : List (Fin r × Fin r × Fin r)) (expected : ℕ) : IO U
   unless (sign*2^r*ways[0]!)%3==good%3 do throw (IO.userError "even pair choices")
   IO.println s!"{r} sites and {es.length} triples gave {good} proper colorings, {actual} successful switch tapes."
 
+open ClauseTwoTerminal.ReplicaFiles in
+private def threshold : IO Unit := do
+  for (side,want) in [(true,15),(false,0)] do
+    let x:=Blind.Budget.word [3,5] side
+    let some p:=SpectralRawFormula.parse x | throw (IO.userError "threshold source")
+    let found:=(List.range (2^p.names.length)).countP fun w=>p.formula.eval fun i=>w.testBit i.val
+    unless x.length==93 && p.names.length==4 && found==want && DataMeter.schedule x==[3,5,7] do
+      throw (IO.userError "four-variable collision or prime cutoff")
+    IO.println s!"The 93-bit control had {found} models and four original variables."
+
 def main : IO Unit := do
   for (r,ps) in ([(0,[]),(1,[(0,0),(1,1)]),(3,[(3,6)]),(4,[(3,12)]),
       (4,[(3,6),(5,10),(3,12)]),(5,[(3,12),(12,24),(17,6),(9,10)])] : List (ℕ × List (ℕ×ℕ))) do
@@ -96,6 +106,7 @@ def main : IO Unit := do
   colors (r:=4) [(0,1,2),(0,1,3)] 10
   colors (r:=3) [(0,1,0)] 4
   colors (r:=7) [(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)] 0
+  threshold
 
 end CheckReplicaMeters
 
