@@ -149,4 +149,30 @@ theorem fixed_complete (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d :
     have len := mem_group_length keep z.length v mem
     exact ⟨v,mem,(same_on D x v z _ d len.le le_rfl eq).trans yes⟩
 
+theorem fixed_sound (D : LocalDevice) [DecidableEq D.State] (x z : Word) (w d : ℕ)
+    (found : (execute D.load D.tick D.read x w d true).witness=some z) :
+    z.length=w ∧ result D x z d=true := by
+  let keep := active D x w d
+  change (scan (fun v => (HistoryBoundaryDegree.trajectory D x v d).1) (group keep w)).1=some z at found
+  rw [scan_find] at found
+  have yes := List.find?_some (p:=fun v => (HistoryBoundaryDegree.trajectory D x v d).1) found
+  exact ⟨mem_group_length _ _ z (List.mem_of_find?_eq_some found),
+    by simpa only [HistoryBoundaryDegree.trajectory_eq] using yes⟩
+
+theorem fixed_count (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : ℕ) :
+    (execute D.load D.tick D.read x w d true).trajectories ≤ 2^(active D x w d).card := by
+  let keep := active D x w d
+  change (scan _ (group keep w)).2≤2^keep.card
+  apply (scan_le _ _).trans
+  rw [group_count]
+  apply Nat.pow_le_pow_right (by decide)
+  simpa [bitsAt] using (List.length_filter_le (fun i : ℕ => decide (i<w)) (keep.sort (·≤·)))
+
+theorem fixed_visits (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : ℕ) :
+    (execute D.load D.tick D.read x w d true).trajectories=
+    (scan (fun v => (HistoryBoundaryDegree.trajectory D x v d).1) (group (active D x w d) w)).2 := rfl
+
+theorem fixed_relevant (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : ℕ) :
+    (execute D.load D.tick D.read x w d true).relevant=(active D x w d).card := rfl
+
 end PhysicalPnp.HistoryBoundaryDepend.Typed
