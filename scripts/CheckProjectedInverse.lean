@@ -1,6 +1,7 @@
 import PhysicalPnp.VerifierMaskMatched
 import PhysicalPnp.PlantedWitnessRare
 import PhysicalPnp.ProjectionPaddingNative
+import PhysicalPnp.VerifierMaskBoundedRepair
 
 open PhysicalPnp
 open VerifierMaskSlots (slots candidates)
@@ -40,6 +41,59 @@ private def exhaustive : IO Unit := do
       trials := trials+inputs.length
   IO.println s!"Compared all {trials} raw file/mask pairs through seven bits, replayed the native writer on {files} files, and checked {3*files} padded records."
 
+private def raw (F : Std.Sat.CNF ℕ) : Word :=
+  BinarySATRaw.code (F.map (fun c => c.map (fun l => (l.1.bits,l.2))))
+
+private def trial (F : Std.Sat.CNF ℕ) : IO (ℕ × ℕ) := do
+  let x := raw F
+  let m := (candidates x).length
+  let sat := (List.range 4).any (fun v => F.eval v.testBit)
+  check ((m>0) == sat) "Physical multiplicity disagreed with the four semantic assignments"
+  if let some w := VerifierMaskSingletonReader.recover x then
+    check (BinarySATVerifier.accepts x w) "Unit propagation emitted an invalid private mask"
+  if m==1 then
+    check ((VerifierMaskSingletonReader.recover x).isSome) "A singleton file stalled during unit propagation"
+  for t in List.range 3 do
+    let outcome := VerifierMaskBoundedRepair.recover t x
+    if let some w := outcome then
+      check (BinarySATVerifier.accepts x w) "A parity repair emitted an invalid private mask"
+    if m<3^(t+1) then
+      check (outcome.isSome == sat) "The bounded repair missed a file under its physical threshold"
+  return (1,if m==1 then 1 else 0)
+
+private def structured : IO Unit := do
+  let lits : List (ℕ×Bool) := [(0,false),(0,true),(1,false),(1,true)]
+  let pairs := lits.zipIdx.flatMap (fun (l,i) => (lits.drop i).map (fun k => [l,k]))
+  let rows := [[]] ++ lits.map (fun l => [l]) ++ pairs
+  let mut files := 0
+  let mut singletons := 0
+  let mut formulas : List (Std.Sat.CNF ℕ) := [[]]
+  for (c,i) in rows.zipIdx do
+    formulas := [c] :: formulas
+    for (d,j) in (rows.drop i).zipIdx do
+      formulas := [c,d] :: formulas
+      for e in rows.drop (i+j) do
+        formulas := [c,d,e] :: formulas
+  for F in formulas do
+    let (n,s) ← trial F
+    files := files+n
+    singletons := singletons+s
+  let unique : Std.Sat.CNF ℕ := [[(0,true),(1,true)],[(0,false),(1,true)],[(0,true),(1,false)]]
+  let x := raw unique
+  check ((List.range 4).countP (fun a => unique.eval a.testBit) == 1 && (candidates x).length==3)
+    "The uniquely satisfiable control had the wrong model or private-state counts"
+  check ((VerifierMaskSingletonReader.recover x).isNone && (VerifierMaskBoundedRepair.recover 0 x).isNone &&
+    (VerifierMaskBoundedRepair.recover 1 x).isSome) "Unexpected propagation or affine behavior on the three-clause control"
+  let chain : Std.Sat.CNF ℕ := ((List.range 24).reverse.map (fun i => [(i,false),(i+1,true)])) ++ [[(0,true)]]
+  let y := raw chain
+  let some w := VerifierMaskSingletonReader.recover y | throw (IO.userError "The reversed implication chain stalled")
+  check (BinarySATVerifier.accepts y w) "The reversed chain generated an invalid mask"
+  for m in List.range' 1 4 do
+    let z := raw ((List.range m).map (fun i => [(i,true),(i,true)]))
+    check ((candidates z).length==3^m && (VerifierMaskBoundedRepair.recover (m-1) z).isNone &&
+      (VerifierMaskBoundedRepair.recover m z).isSome) "The independent doubled names violated the sharp depth threshold"
+  IO.println s!"Compared both recovery algorithms on {files} clause multisets over two names, including {singletons} singleton files. Checked a 25-variable reversed chain, a unique-model nonunit control and the exact repair depth through four doubled names."
+
 private def matched : IO Unit := do
   for j in List.range 3 do
     let low := VerifierMaskMatched.units (3*j+1)
@@ -72,3 +126,4 @@ def main : IO Unit := do
   exhaustive
   matched
   planted
+  structured
