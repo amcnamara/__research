@@ -1,5 +1,4 @@
-import PhysicalPnp.TourSwitchTranslationResult
-import PhysicalPnp.TourSwitchTranslationPolynomial
+import PhysicalPnp.TourSwitchTranslationHybrid
 import PhysicalPnp.TourSwitchTranslationWidths
 import PhysicalPnp.TourSwitchOddRingFailure
 import PhysicalPnp.OrderedWidthLimits
@@ -48,6 +47,32 @@ theorem sixty_five (hint : Option (List ℕ)) :
     2700*(rawReport w).work < (TourSwitchHybrid.reportWith hint w).work := by
   have arithmetic : 2700*rawBudget (65^4) (65^2) < TourSwitchBranch.failureFloor (65^2) 65 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left 2700 (matched_work 31 false))
+    (lt_of_lt_of_le arithmetic (reflection_work 31 hint))
+
+/-- Both executable readers here decide the same language on every word. -/
+theorem combined_cofinal (C d : ℕ) : ∃ threshold,∀ m≥threshold,∀ hint : Option (List ℕ),
+    let w:=word (matched m false)
+    C*(w.length+1)^d < (TourSwitchHybrid.reportWith hint w).work ∧
+      (TourSwitchTranslationHybrid.reportWith hint w).work≤2800*(w.length+1)^3 ∧
+      TourSwitchTranslationHybrid.solveWith hint w=none := by
+  obtain ⟨threshold,big⟩ := cofinal_work C d
+  refine ⟨threshold,?_⟩
+  intro m hm hint
+  have result:=(big m hm hint)
+  have hit:=result.2.2
+  rw [rawReport_value] at hit
+  exact ⟨result.1,TourSwitchTranslationHybrid.linked_work hint _ (matched_linked m false),
+    (TourSwitchTranslationHybrid.chart_no hint _ hit).1⟩
+
+theorem combined_sixty_five (hint : Option (List ℕ)) :
+    let w:=word (matched 31 false)
+    2700*(TourSwitchTranslationHybrid.reportWith hint w).work < (TourSwitchHybrid.reportWith hint w).work := by
+  let w:=word (matched 31 false)
+  have hit : read w=some none := (rawReport_value w).symm.trans (matched_no 31)
+  change 2700*(TourSwitchTranslationHybrid.reportWith hint w).work < _
+  rw [(TourSwitchTranslationHybrid.chart_no hint w hit).2]
+  have arithmetic : 2700*(rawBudget (65^4) (65^2)+3) < TourSwitchBranch.failureFloor (65^2) 65 := by decide
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left 2700 (Nat.add_le_add_right (matched_work 31 false) 3))
     (lt_of_lt_of_le arithmetic (reflection_work 31 hint))
 
 end PhysicalPnp.TourSwitchTranslation
