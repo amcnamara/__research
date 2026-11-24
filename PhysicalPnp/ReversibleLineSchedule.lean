@@ -125,6 +125,12 @@ theorem length_advice (bit : ℕ→Bool) (x : Word) :
   rw [install_out,install_depth]
   simp [empty,Family.out,install]
 
+theorem length_born (bit : ℕ→Bool) (x : Word) :
+    let Q := Quantum.lift (install empty bit)
+    Q.born x = (if bit x.length then 1 else 0) ∧ (Q.program x.length).length=2 := by
+  exact ⟨by rw [Quantum.lift_born,(length_advice bit x).1],
+    (Quantum.layers_depth ..).trans (length_advice bit x).2.1⟩
+
 private theorem all_zero_inP : InP (fun x => x.all (!·)) := by
   let next (good b : Bool) := good && !b
   have fold (x : Word) (good : Bool) : x.foldl next good=(good && x.all (!·)) := by
@@ -135,10 +141,21 @@ private theorem all_zero_inP : InP (fun x => x.all (!·)) := by
 
 /-- One uniform base circuit checks the unary spelling for every advice
 sequence. The two final operations determine membership of each unary length. -/
+theorem uniform_tally_base : ∃ C : Uniform.Description,
+    let F := family C.device (fun n => evalClock n C.clock)
+    F.Bounded ∧ ∀ bit : ℕ→Bool,
+      (install F bit).Bounded ∧ ∀ x, (install F bit).out x=BackgroundAdvice.tally bit x := by
+  obtain ⟨C,recognizes⟩ := (Uniform.inP_iff _).mp all_zero_inP
+  let F := family C.device (fun n => evalClock n C.clock)
+  have cap : F.Bounded := family_bounds _ _ C.clock.output (fun n => evalClock_eq n C.clock)
+  have correct (x : Word) : F.out x=x.all (!·) :=
+    (family_out ..).trans ((C.verdict_eq x).symm.trans ((C.decides_iff _).mp recognizes x))
+  exact ⟨C,cap,fun b => ⟨install_bounded F b cap,fun x => by rw [install_out,correct]; rfl⟩⟩
+
 theorem all_tallies : ∃ F : Family, F.Bounded ∧ ∀ (bit : ℕ→Bool),
     (install F bit).Bounded ∧ ∀ x, (install F bit).out x=BackgroundAdvice.tally bit x := by
-  obtain ⟨F,cap,ok⟩ := p_subset_reversible all_zero_inP
-  exact ⟨F,cap,fun b => ⟨install_bounded F b cap,fun x => by rw [install_out,ok]; rfl⟩⟩
+  obtain ⟨C,h⟩ := uniform_tally_base
+  exact ⟨_,h⟩
 
 theorem tally_reversible (bit : ℕ→Bool) : InReversibleP (BackgroundAdvice.tally bit) := by
   obtain ⟨F,_,h⟩ := all_tallies
