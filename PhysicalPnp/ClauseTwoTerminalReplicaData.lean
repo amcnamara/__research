@@ -34,6 +34,17 @@ theorem flag_iff (x : Word) (p : ℕ) (pr : p.Prime) (odd : 2<p) :
   rw [←Nat.dvd_iff_mod_eq_zero,pr.dvd_mul]
   simp [scale_avoids x p pr odd]
 
+def unscale (p factor residue : ℕ) := ((factor:ZMod p)⁻¹*(residue:ZMod p)).val
+
+theorem model_residue (x : Word) (p : ℕ) (pr : p.Prime) (odd : 2<p) :
+    unscale p (scale x) (volume (file x p)%p)=models x%p := by
+  letI : Fact p.Prime:=⟨pr⟩
+  have nz : (scale x:ZMod p)≠0 := fun h=>scale_avoids x p pr odd ((ZMod.natCast_zmod_eq_zero_iff_dvd ..).mp h)
+  have rem (a : ℕ) : ((a%p:ℕ):ZMod p)=(a:ZMod p) :=
+    (ZMod.natCast_eq_natCast_iff' ..).mpr (Nat.mod_mod ..)
+  rw [unscale,volume_file,prime_residue _ _ p pr odd,source_count,rem,Nat.cast_mul,
+    ←mul_assoc,inv_mul_cancel₀ nz,one_mul,ZMod.val_natCast]
+
 /-- Stop building as soon as the running product exceeds the source range. -/
 def untilCovered (limit gain : ℕ) : List ℕ→List ℕ
   | []=>[]
@@ -77,6 +88,28 @@ theorem range_covered (x : Word) : 2^namesCount x<(schedule x).prod := by
     (Nat.pow_le_pow_left (by decide : 2≤3) v).trans_lt all
   simpa [schedule,v] using covers (2^v) 1 (Meter.schedule v) (by simpa using enough)
 
+private theorem coprime (x : Word) : (schedule x).Pairwise (Nat.Coprime on id) := by
+  have nd : (schedule x).Nodup :=
+    ((PrimeBudget.selected (namesCount x)).sort_nodup (·≤·)).sublist (schedulePrefix ..).sublist
+  exact nd.pairwise_of_forall_ne
+    fun a ha b hb ne=>(Nat.coprime_primes (scheduled x a ha).1 (scheduled x b hb).1).mpr ne
+
+def decode (x : Word) (read : ℕ→Word→ℕ) : ℕ :=
+  (Nat.chineseRemainderOfList (fun p=>unscale p (scale x) (read p (file x p))) id (schedule x) (coprime x)).val
+
+theorem decode_exact (x : Word) (read : ℕ→Word→ℕ)
+    (valid : ∀p∈schedule x,read p (file x p)=volume (file x p)%p) : decode x read=models x := by
+  let a p:=unscale p (scale x) (read p (file x p))
+  have fit (p : ℕ) (hp : p∈schedule x) : models x ≡ a p [MOD id p] := by
+    obtain ⟨pr,odd,_⟩:=scheduled x p hp
+    rw [show a p=models x%p by unfold a; rw [valid p hp,model_residue _ _ pr odd]]
+    exact (Nat.mod_modEq _ _).symm
+  have eq:=Nat.chineseRemainderOfList_modEq_unique a id _ (coprime x) fit
+  have below : models x<((schedule x).map id).prod := by
+    simpa only [List.map_id] using (model_bound x).trans_lt (range_covered x)
+  exact (eq.eq_of_lt_of_lt below (Nat.chineseRemainderOfList_lt_prod a id _ (coprime x)
+    (fun p hp=>(scheduled x p hp).1.ne_zero))).symm
+
 def verdict (x : Word) (bit : ℕ→Word→Bool) :=
   (schedule x).any fun p=>bit p (file x p)
 
@@ -98,11 +131,8 @@ theorem raw (x : Word) (bit : ℕ→Word→Bool)
       by_contra absent
       have:= (flag _ hp).mpr absent
       simp [no p hp] at this
-    have nd : (schedule x).Nodup := ((PrimeBudget.selected (namesCount x)).sort_nodup (·≤·)).sublist (schedulePrefix ..).sublist
-    have co : (schedule x).Pairwise (Nat.Coprime on id) := nd.pairwise_of_forall_ne
-      fun a ha b hb ne=>(Nat.coprime_primes (scheduled x a ha).1 (scheduled x b hb).1).mpr ne
     have joint : models x ≡ 0 [MOD ((schedule x).map id).prod] :=
-      (Nat.modEq_list_prod_iff' co).mpr fun p hp=>Nat.modEq_zero_iff_dvd.mpr (divides _ hp)
+      (Nat.modEq_list_prod_iff' (coprime x)).mpr fun p hp=>Nat.modEq_zero_iff_dvd.mpr (divides _ hp)
     have le : (schedule x).prod≤models x := by
       simpa only [List.map_id] using Nat.le_of_dvd positive (Nat.modEq_zero_iff_dvd.mp joint)
     exact (not_lt_of_ge (le.trans (model_bound x))) (range_covered x)

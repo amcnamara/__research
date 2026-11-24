@@ -47,7 +47,8 @@ private def raw (x : Word) (expected : ℕ) : IO Unit := do
   unless readings.all (fun q=>q.2>0) do throw (IO.userError "promised raw query has zero volume")
   let residue (p : ℕ) (w : Word) := ((readings.lookup (p,w)).getD 0)%p
   let bit (p : ℕ) (w : Word) := residue p w != 0
-  unless Pulse.reconstruct x residue == expected && Pulse.yes x bit == (expected != 0) &&
+  unless Pulse.reconstruct x residue == expected && DataMeter.decode x residue == expected &&
+      Pulse.yes x bit == (expected != 0) &&
       DataMeter.verdict x bit == (expected != 0) do throw (IO.userError "raw modular reconstruction")
   IO.println s!"{expected} models, {readings.length} switch-based primes, source primes {DataMeter.schedule x}."
 
