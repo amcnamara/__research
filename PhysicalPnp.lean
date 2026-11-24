@@ -98,7 +98,10 @@ import PhysicalPnp.Cooling
 import PhysicalPnp.CyclicUnitFormula
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.DetectorPlacementAdaptive
+import PhysicalPnp.DetectorPlacementCooling
+import PhysicalPnp.DetectorPlacementFractional
 import PhysicalPnp.DetectorPlacementPreparation
+import PhysicalPnp.DetectorPlacementPreparationRaw
 import PhysicalPnp.DetectorPlacementThreshold
 import PhysicalPnp.EqualityChainCutTable
 import PhysicalPnp.EqualityChainEnergyParity
