@@ -245,6 +245,7 @@ import PhysicalPnp.ProjectionPaddingCompactCensus
 import PhysicalPnp.ProjectionPaddingExperiment
 import PhysicalPnp.ProjectionPaddingHorizon
 import PhysicalPnp.ProjectionPaddingInverse
+import PhysicalPnp.ProjectionPaddingReaderPrefix
 import PhysicalPnp.ProjectionPaddingReadout
 import PhysicalPnp.QuantumCausalOriginEffect
 import PhysicalPnp.QuantumCausalRoutingVector
@@ -290,6 +291,14 @@ import PhysicalPnp.TotalWitnessBitImage
 import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
+import PhysicalPnp.VerifierMaskFlagMeasurement
+import PhysicalPnp.VerifierMaskHornAdaptive
+import PhysicalPnp.VerifierMaskHornHybridBalance
+import PhysicalPnp.VerifierMaskHornNormalizeDominance
+import PhysicalPnp.VerifierMaskHornPaddingMassDistinct
+import PhysicalPnp.VerifierMaskHornPaddingMassNative
+import PhysicalPnp.VerifierMaskHornRecoveryParityNative
+import PhysicalPnp.VerifierMaskHornSharpReader
 import PhysicalPnp.VerifierMaskHybrid
 import PhysicalPnp.VerifierMaskMatched
 import PhysicalPnp.VerifierMaskParityBlocksDepth
