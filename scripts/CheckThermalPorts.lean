@@ -5,6 +5,7 @@ import PhysicalPnp.ClauseThermalPinReconstructionArray
 import PhysicalPnp.ClauseThermalHiddenTripleSharp
 import PhysicalPnp.ClauseThermalHiddenTripleScan
 import PhysicalPnp.ClauseThermalPinCoverLarge
+import PhysicalPnp.ClauseThermalHiddenCalibration
 import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseEvenPadWork
 
@@ -86,10 +87,50 @@ private def hiddenTriples : IO Unit := do
         "A covering-design reader disagrees"
   IO.println "All 20 hidden-triple files had 3605 bits. Three-, four- and five-host pin limits took 10, 4 and 1 readings on every negative. Indexed bit 248 and the sequential scanner gave the same verdicts."
 
+/-- Independently average over each sector of a physical nine-site block.
+Combine conditional variances of the disjoint blocks, then average over the
+eight host assignments of the hidden parity. -/
+private def fluctuation : IO Unit := do
+  let blockStats (host : Bool) : ℚ × ℚ := Id.run do
+    let mut one : ℚ := 0
+    let mut two : ℚ := 0
+    for m in List.finRange 256 do
+      let x := Fin.cases host (fun j : Fin 8 => m.val.testBit j.val)
+      let e : ℚ := EqualityChainCut.violations ClauseRegularPad.block x
+      one := one+e
+      two := two+e^2
+    return (one/256,two/256)
+  let (m₀,s₀) := blockStats false
+  let (m₁,s₁) := blockStats true
+  let avg := (m₀+m₁)/2
+  let var := (s₀+s₁)/2-avg^2
+  let t : ClauseThermalHiddenTriple.Triple 100 :=
+    ⟨{0,1,2}, Finset.mem_powersetCard_univ.mpr (by decide)⟩
+  for b in [false,true] do
+    let file := ClauseThermalHiddenTriple.uniformFile t b
+    check (file.length==93017 && file[360]?==some b && ClauseThermalHiddenTriple.scanVerdict file==b)
+      "The 100-host file or its public bit disagrees"
+    let mut mu : ℚ := 0
+    let mut moment : ℚ := 0
+    for mask in List.finRange 8 do
+      let host := fun j : Fin 3 => mask.val.testBit j.val
+      let mut conditionalMean : ℚ := 97*avg + EqualityChainCut.violations (ClauseThermalPinTomography.parityFile b) host
+      let mut conditionalVariance : ℚ := 97*var
+      for j in List.finRange 3 do
+        let (m,s) := if host j then (m₁,s₁) else (m₀,s₀)
+        conditionalMean := conditionalMean+m
+        conditionalVariance := conditionalVariance+s-m^2
+      mu := mu + conditionalMean/8
+      moment := moment + (conditionalVariance+conditionalMean^2)/8
+    check (mu==151 && moment-mu^2==(if b then 76 else 75))
+      "The independently assembled unpinned energy moments disagree"
+    IO.println s!"100 hosts, SAT {b}, mean {mu}, variance {moment-mu^2}, second moment {moment}. Bit 360 and the tape scan agree on the {file.length}-bit file."
+
 def main : IO Unit := do
   singleBlock
   pairClamps
   reconstruction
   hiddenTriples
+  fluctuation
   padding false
   padding true
