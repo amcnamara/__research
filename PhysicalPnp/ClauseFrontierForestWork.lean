@@ -257,14 +257,14 @@ theorem volume_budget (es : List (Equation n)) (ls : List (Row n × Option (Row 
 def lowerReport (P : Plan (Row n)) (es : List (Equation n)) : Job ℕ :=
   let all := failureReport es []
   let bad := volumeReport es P.links
-  ⟨all.value-bad.value,all.fits+bad.fits,all.work+bad.work+n+P.links.length+5⟩
+  ⟨all.value-bad.value,all.fits+bad.fits,all.work+bad.work+n+2*P.links.length+8⟩
 
 theorem lower_value (P : Plan (Row n)) (es : List (Equation n)) :
     (lowerReport P es).value=lower P es := by
   simp [lowerReport,lower,volume_value,(ClauseFrontierFlatCount.failure_report ..).1,
     failureCount,ClauseFrontierFlatCount.failedPins,ClauseFrontierFlatCount.pinned]
 
-def lowerCost (m n e w : ℕ) := queryCost n e w 0+volumeCost m n e w+n+m+5
+def lowerCost (m n e w : ℕ) := queryCost n e w 0+volumeCost m n e w+n+2*m+8
 
 theorem lower_budget (P : Plan (Row n)) (es : List (Equation n)) (w : ℕ) (ok : Width P.links w) :
     (lowerReport P es).fits≤1+2*P.links.length ∧ (lowerReport P es).work≤lowerCost P.links.length n es.length w := by
@@ -273,5 +273,105 @@ theorem lower_budget (P : Plan (Row n)) (es : List (Equation n)) (w : ℕ) (ok :
   obtain ⟨v,c⟩ := volume_budget es P.links w ok
   simp only [lowerReport,lowerCost]
   omega
+
+private theorem fit_length (es : List (Equation n)) (i : Fin n) (b : Bool) : (fit es i b).length=es.length+1 := by
+  simp [fit,ClauseFrontierFlatCount.pinned]
+
+private theorem lower_mono (m n w : ℕ) {e E : ℕ} (grow : e≤E) :
+    lowerCost m n e w≤lowerCost m n E w := by
+  unfold lowerCost volumeCost queryCost failureBound ClauseFrontierFlatCount.Rank.bound ClauseLocalAffineWork.pivotBound
+  gcongr
+
+def walkReport (P : Plan (Row n)) : List (Fin n)→List (Equation n)→Job (Option (ClauseFrontierAffine.Data n))
+  | [],es =>
+    let last := ClauseLocalAffineWork.candidateReport es
+    ⟨last.value,1,last.work+1⟩
+  | i::ks,es =>
+    let left := fit es i false
+    let check := lowerReport P left
+    let child := walkReport P ks (if 0<check.value then left else fit es i true)
+    ⟨child.value,check.fits+child.fits,check.work+child.work+4*es.length+12⟩
+
+theorem walk_value (P : Plan (Row n)) (ks : List (Fin n)) (es : List (Equation n)) :
+    (walkReport P ks es).value=walk P ks es := by
+  induction ks generalizing es with
+  | nil => rfl
+  | cons i ks ih =>
+    by_cases yes : 0<lower P (fit es i false) <;> simp [walkReport,walk,ih,lower_value,yes]
+
+def walkCost (m n E w k : ℕ) := ClauseLocalAffineWork.gaussianBound n E+1+k*(lowerCost m n E w+4*E+12)
+
+theorem walk_budget (P : Plan (Row n)) (ks : List (Fin n)) (es : List (Equation n)) (w E : ℕ)
+    (width : Width P.links w) (size : es.length+ks.length≤E) :
+    (walkReport P ks es).fits≤1+ks.length*(1+2*P.links.length) ∧
+    (walkReport P ks es).work≤walkCost P.links.length n E w ks.length := by
+  induction ks generalizing es with
+  | nil =>
+    have g := (ClauseLocalAffineWork.gaussian_work es).trans (ClauseLocalAffineWork.gaussian_mono n (by simpa using size))
+    simpa [walkReport,walkCost] using g
+  | cons i ks ih =>
+    let left := fit es i false
+    let next := if 0<(lowerReport P left).value then left else fit es i true
+    have len : next.length=es.length+1 := by dsimp only [next,left]; split <;> apply fit_length
+    have lim : es.length+1+ks.length≤E := by simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using size
+    obtain ⟨cf,cw⟩ := ih next (by rw [len]; exact lim)
+    obtain ⟨pf,pw⟩ := lower_budget P left w width
+    have maxRow : left.length≤E := by rw [show left.length=es.length+1 from fit_length ..]; omega
+    have cost := pw.trans (lower_mono _ _ w maxRow)
+    change (lowerReport P left).fits+(walkReport P ks next).fits≤1+(ks.length+1)*(1+2*P.links.length) ∧
+      (lowerReport P left).work+(walkReport P ks next).work+4*es.length+12≤walkCost _ _ _ _ (ks.length+1)
+    unfold walkCost at cw ⊢
+    simp only [Nat.add_mul,one_mul]
+    omega
+
+/-- The count-only part of the classifier: a positive lower reading triggers
+the greedy walk, while zero yields no candidate. Certification makes the
+latter conclusive and makes this result agree with the full solver. -/
+def certifiedReport (es : List (Equation n)) (cs : List (Row n)) : Job (Option (ClauseFrontierAffine.Data n)) :=
+  let plan := prepareReport es cs
+  let check := lowerReport plan.value es
+  if 0<check.value then
+    let child := walkReport plan.value (List.finRange n) es
+    ⟨child.value,plan.fits+check.fits+child.fits,plan.work+check.work+child.work+4*n+6⟩
+  else ⟨none,plan.fits+check.fits,plan.work+check.work+3⟩
+
+theorem certified_value (F : CNF (Fin n)) (ok : (plan F).certified=true) :
+    (certifiedReport (ClauseFrontierAffine.constraints F) (ClauseFrontierAffine.residual F)).value=solve F := by
+  unfold plan at ok
+  simp only [certifiedReport,prepare_value,lower_value,solve,plan]
+  split <;> simp [walk_value,ok]
+
+def certifiedCost (m n e w : ℕ) :=
+  prepareCost m n e w+lowerCost m n e w+walkCost m n (e+n) w n+4*n+6
+
+/-- After the initial classification, each greedy coordinate uses one
+one-sided conditional lower reading. The final Gaussian fit emits the
+assignment. The bounds start at the extracted equations and residual CNF. -/
+theorem certified_budget (es : List (Equation n)) (cs : List (Row n)) (w : ℕ) (width : ∀c∈cs,c.length≤w) :
+    (certifiedReport es cs).fits≤2*cs.length^3+(n+1)*(1+2*cs.length)+1 ∧
+      (certifiedReport es cs).work≤certifiedCost cs.length n es.length w := by
+  let P := (prepareReport es cs).value
+  have len : P.links.length=cs.length := by simp only [P,prepare_value,plan_size]
+  have good : Width P.links w := by
+    rw [show P=prepare (failureCount es) cs from prepare_value es cs]
+    exact plan_width es cs w width
+  obtain ⟨pf,pw⟩ := prepare_budget es cs w width
+  obtain ⟨lf,lw⟩ := lower_budget P es w good
+  obtain ⟨cf,cw⟩ := walk_budget P (List.finRange n) es w (es.length+n) good (by simp)
+  rw [len] at lf lw
+  simp only [len,List.length_finRange] at cf cw
+  unfold certifiedCost
+  have hP : (prepareReport es cs).value=P := rfl
+  simp only [certifiedReport,hP]
+  split <;> simp only [Nat.add_mul,one_mul] <;> omega
+
+theorem certified_solver (F : CNF (Fin n)) (ok : (plan F).certified=true) (w : ℕ)
+    (width : ∀c∈ClauseFrontierAffine.residual F,c.length≤w) :
+    let es := ClauseFrontierAffine.constraints F
+    let cs := ClauseFrontierAffine.residual F
+    let run := certifiedReport es cs
+    run.value=solve F ∧ run.fits≤2*cs.length^3+(n+1)*(1+2*cs.length)+1 ∧
+      run.work≤certifiedCost cs.length n es.length w :=
+  ⟨certified_value F ok,certified_budget _ _ w width⟩
 
 end PhysicalPnp.ClauseFrontierForest.Work
