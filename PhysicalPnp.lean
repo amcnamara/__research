@@ -110,6 +110,7 @@ import PhysicalPnp.HistoryBoundaryDegreeGrowth
 import PhysicalPnp.HistoryBoundaryFaultClasses
 import PhysicalPnp.HistoryBoundaryLinear
 import PhysicalPnp.HistoryBoundaryNoiseArea
+import PhysicalPnp.HistoryBoundaryQuarterClasses
 import PhysicalPnp.HistoryBoundaryUnknownNoise
 import PhysicalPnp.HistoryHornBranches
 import PhysicalPnp.HistoryHornSlow
