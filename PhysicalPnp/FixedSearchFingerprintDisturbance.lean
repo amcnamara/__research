@@ -1,0 +1,142 @@
+import PhysicalPnp.FixedSearchFingerprintComparison
+
+/-! Successive binary projective measurements of one complex state.
+The first instrument puts its two unnormalized output vectors in orthogonal
+detector records. A second measurement uses the same projector in both records. -/
+namespace PhysicalPnp.FixedSearchFingerprint.Disturbance
+
+open scoped InnerProductSpace
+
+noncomputable section
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+/-- The orthogonal projector with codomain the original Hilbert space. -/
+def project (S : Submodule ℂ H) [S.HasOrthogonalProjection] : H →L[ℂ] H :=
+  S.subtypeL.comp S.orthogonalProjection
+
+/-- The two detector outcomes occupy distinct components of a Hilbert direct sum. -/
+abbrev Record (H : Type*) [NormedAddCommGroup H] := PiLp 2 (fun _ : Bool => H)
+
+private def split (S : Submodule ℂ H) [S.HasOrthogonalProjection] (v : H) : Record H :=
+  (WithLp.equiv 2 _).symm (fun bit => if bit then project S v else project Sᗮ v)
+
+/-- The ideal binary projective instrument records its outcome without losing total mass. -/
+def instrument (S : Submodule ℂ H) [S.HasOrthogonalProjection] : H →ₗᵢ[ℂ] Record H where
+  toFun := split S
+  map_add' v w := by ext bit; cases bit <;> simp [split]
+  map_smul' c v := by ext bit; cases bit <;> simp [split]
+  norm_map' v := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [PiLp.norm_sq_eq_of_L2, Fintype.sum_bool]
+    exact (Submodule.norm_sq_eq_add_norm_sq_projection v S).symm
+
+/-- Use the second projector on the measured system in each possible detector record. -/
+def filterRecord (T : Submodule ℂ H) [T.HasOrthogonalProjection] : Record H →ₗ[ℂ] Record H where
+  toFun z := (WithLp.equiv 2 _).symm (fun bit => project T (z bit))
+  map_add' z w := by ext bit; simp
+  map_smul' c z := by ext bit; simp
+
+/-- The joint yes event allows either detector record and requires the system to lie in `T`. -/
+def recordSpace (T : Submodule ℂ H) : Submodule ℂ (Record H) where
+  carrier := {z | ∀ bit, z bit ∈ T}
+  zero_mem' _ := T.zero_mem
+  add_mem' h k bit := T.add_mem (h bit) (k bit)
+  smul_mem' c _ h bit := T.smul_mem c (h bit)
+
+private theorem record_orthogonal (T : Submodule ℂ H) [T.HasOrthogonalProjection]
+    (z : Record H) : z - filterRecord T z ∈ (recordSpace T)ᗮ := by
+  apply ((recordSpace T).mem_orthogonal' _).mpr
+  intro w hw
+  rw [PiLp.inner_apply]
+  exact Finset.sum_eq_zero (fun bit _ => T.orthogonalProjection_inner_eq_zero (z bit) _ (hw bit))
+
+instance (T : Submodule ℂ H) [T.HasOrthogonalProjection] : (recordSpace T).HasOrthogonalProjection where
+  exists_orthogonal z := ⟨filterRecord T z, fun bit => (T.orthogonalProjection (z bit)).2,
+    record_orthogonal T z⟩
+
+theorem record_project (T : Submodule ℂ H) [T.HasOrthogonalProjection] (z : Record H) :
+    project (recordSpace T) z = filterRecord T z :=
+  Submodule.eq_orthogonalProjection_of_mem_orthogonal (fun bit => (T.orthogonalProjection (z bit)).2)
+    (record_orthogonal T z)
+
+/-- Retain both first outcomes and ask only whether the second test succeeds. -/
+def acceptAfter (S T : Submodule ℂ H) [S.HasOrthogonalProjection] [T.HasOrthogonalProjection]
+    (v : H) : ℝ := ‖filterRecord T (instrument S v)‖ ^ 2
+
+theorem record_born (S T : Submodule ℂ H) [S.HasOrthogonalProjection] [T.HasOrthogonalProjection]
+    (v : H) : acceptAfter S T v = QuantumReadout.yesProbability (recordSpace T) (instrument S v) := by
+  change _ = ‖project (recordSpace T) (instrument S v)‖ ^ 2
+  rw [record_project]
+  rfl
+
+theorem branch_sum (S T : Submodule ℂ H) [S.HasOrthogonalProjection] [T.HasOrthogonalProjection]
+    (v : H) : acceptAfter S T v =
+      QuantumReadout.yesProbability T (project S v) +
+      QuantumReadout.yesProbability T (project Sᗮ v) := by
+  rw [acceptAfter, PiLp.norm_sq_eq_of_L2, Fintype.sum_bool]
+  rfl
+
+/-- The projector testing whether the initial pure state is recovered. -/
+abbrev own (v : H) := Submodule.span ℂ ({v} : Set H)
+
+theorem own_fixed (v : H) : project (own v) v = v := by
+  exact congrArg Subtype.val ((own v).orthogonalProjection_mem_subspace_eq_self
+    ⟨v, Submodule.subset_span (Set.mem_singleton v)⟩)
+
+theorem own_certain (v : H) (unit : ‖v‖ = 1) : QuantumReadout.yesProbability (own v) v = 1 := by
+  change ‖project (own v) v‖ ^ 2 = 1
+  rw [own_fixed, unit, one_pow]
+
+private theorem branch_return (S : Submodule ℂ H) [S.HasOrthogonalProjection]
+    (v : H) (unit : ‖v‖ = 1) :
+    QuantumReadout.yesProbability (own v) (project S v) = (QuantumReadout.yesProbability S v) ^ 2 := by
+  rw [QuantumReadout.yesProbability, ← Submodule.norm_coe,
+    Submodule.orthogonalProjection_unit_singleton ℂ unit, norm_smul, unit, mul_one]
+  change ‖⟪v, (S.orthogonalProjection v : H)⟫_ℂ‖ ^ 2 = (‖S.orthogonalProjection v‖ ^ 2) ^ 2
+  rw [← S.inner_orthogonalProjection_eq_of_mem_right (S.orthogonalProjection v) v,
+    inner_self_eq_norm_sq_to_K, norm_pow]
+  simp
+
+/-- The probability of recovering the original state after an unselected projective read. -/
+theorem retention (S : Submodule ℂ H) [S.HasOrthogonalProjection] (v : H) (unit : ‖v‖ = 1) :
+    let p := QuantumReadout.yesProbability S v
+    acceptAfter S (own v) v = p ^ 2 + (1 - p) ^ 2 := by
+  dsimp only
+  rw [branch_sum, branch_return S v unit, branch_return Sᗮ v unit]
+  have h := Submodule.norm_sq_eq_add_norm_sq_projection v S
+  rw [unit, one_pow] at h
+  have complement : QuantumReadout.yesProbability Sᗮ v = 1 - QuantumReadout.yesProbability S v := by
+    unfold QuantumReadout.yesProbability
+    linarith
+  rw [complement]
+
+/-- On a normalized state the variance of a binary zero/one read is `p*(1-p)`. -/
+def variance (S : Submodule ℂ H) [S.HasOrthogonalProjection] (v : H) : ℝ :=
+  let p := QuantumReadout.yesProbability S v
+  p * (1 - p)
+
+theorem own_variance (v : H) (unit : ‖v‖ = 1) : variance (own v) v = 0 := by
+  simp [variance, own_certain v unit]
+
+theorem loss_eq_twice_variance (S : Submodule ℂ H) [S.HasOrthogonalProjection]
+    (v : H) (unit : ‖v‖ = 1) : 1 - acceptAfter S (own v) v = 2 * variance S v := by
+  dsimp [variance]
+  rw [retention S v unit]
+  ring
+
+/-- A strictly intermediate first probability witnesses failure of the two projectors to commute. -/
+theorem noncommute (S : Submodule ℂ H) [S.HasOrthogonalProjection] (v : H) (unit : ‖v‖ = 1)
+    (pos : 0 < QuantumReadout.yesProbability S v) (lt : QuantumReadout.yesProbability S v < 1) :
+    ¬ Function.Commute (project (own v)) (project S) := by
+  intro commute
+  have same := commute v
+  rw [own_fixed] at same
+  have h := branch_return S v unit
+  change ‖project (own v) (project S v)‖ ^ 2 = _ at h
+  rw [same] at h
+  change QuantumReadout.yesProbability S v = (QuantumReadout.yesProbability S v) ^ 2 at h
+  nlinarith [mul_pos pos (sub_pos.mpr lt)]
+
+end
+end PhysicalPnp.FixedSearchFingerprint.Disturbance
