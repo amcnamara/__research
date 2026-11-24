@@ -107,4 +107,34 @@ of natural numbers defined by the specified physical search protocol. -/
 theorem separates (slow : ∀k : ℕ, ∃N : ℕ,radius (k*(N+1).size)≤N) : ¬PEqualsNP :=
   separates_common (fun k=>by obtain ⟨N,bound⟩ := slow k; exact ⟨N,(radius_le _ _).mp bound⟩)
 
+/-- The cutoff can be eliminated. The same separation test asks whether
+the bit budget divided by the binary size of its radius is unbounded. -/
+theorem growth_iff :
+    (∀k : ℕ, ∃N : ℕ,radius (k*(N+1).size)≤N) ↔
+    (∀k : ℕ, ∃m : ℕ,k*(radius m+1).size≤m) := by
+  constructor
+  · intro small k
+    obtain ⟨N,within⟩ := small k
+    exact ⟨_,Nat.mul_le_mul_left k (Nat.size_le_size (Nat.succ_le_succ within))⟩
+  · intro slow k
+    obtain ⟨m,bits⟩ := slow k
+    exact ⟨radius m,monotone bits⟩
+
+/-- Equality forces at least exponential growth at a fixed rescaling of
+the description budget, uniformly at every dyadic input cutoff. -/
+theorem exponential_of_equality (equal : PEqualsNP) :
+    ∃k : ℕ,0<k ∧ ∀j : ℕ,2^j<radius (k*(j+2)) := by
+  obtain ⟨M,p,k,covers⟩ := common_of_equality equal
+  refine ⟨k+1,Nat.zero_lt_succ _,fun j=>?_⟩
+  obtain ⟨short,works⟩ := covers (2^j)
+  have bits : (2^j+1).size≤j+2 := by
+    rw [Nat.size_le,pow_succ,pow_succ]
+    have pos := Nat.two_pow_pos j
+    omega
+  by_contra! within
+  obtain ⟨x,fits,yes,miss⟩ :=
+    (radius_le _ _).mp within _ (short.trans (Nat.mul_le_mul (Nat.le_succ k) bits))
+  have hit := (works x fits).mpr yes
+  simp [miss] at hit
+
 end PhysicalPnp.FixedSearch.ClockedDescription.FailureRadius
