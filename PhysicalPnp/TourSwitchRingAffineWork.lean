@@ -195,4 +195,63 @@ theorem solveReport_work (w : Word) : (solveReport w).work ≤ 5200*(w.length+1)
     simp only
     nlinarith [Nat.zero_le (w.length^2),Nat.zero_le (w.length^3),Nat.zero_le (w.length^4)]
 
+private theorem vertices_work (w : Word) :
+    (solveReport w).work ≤ 20*(side w.length+1)*(w.length+1)+5200*(side w.length+1)^4 := by
+  let L := w.length
+  let v := side L
+  have before : (report w).steps≤12*(L+1)+1500*(v+1)^3+14 := by
+    have raw := at_steps v w
+    change 8*(L+1)+(reportAt v w).steps+2≤_
+    omega
+  have each : trialCost L v v v ≤ 16*(L+1)+3600*(v+1)^3 := by
+    unfold trialCost metadata fitCost writeCost TourSwitchFrontier.verifyCost TourSwitchRawBranch.sideAllowance
+    change 24*(v+v+3)+120*(v+2)*(v+2)^2+64*(v+1)*(v+2)+66*(v+1)*(v+1)+180*(v+2)^3+
+      (16*(v+1)*(v+2)+8*(v+2))+(8*(L+1)+8*(L+1)+256*(v+1)^3)+12 ≤ _
+    nlinarith [Nat.zero_le (v^2),Nat.zero_le (v^3)]
+  change (solveReport w).work ≤ 20*(v+1)*(L+1)+5200*(v+1)^4
+  unfold solveReport
+  dsimp only
+  cases hit : (report w).value with
+  | none =>
+    dsimp only
+    nlinarith [Nat.zero_le (v^2),Nat.zero_le (v^3),Nat.zero_le (v^4),Nat.zero_le (v*L)]
+  | some o =>
+    obtain ⟨_,_,_,ok⟩ := read_sound w o hit
+    have len : o.layers.length≤v := by simpa only [Fintype.card_fin] using ok.distinct.length_le_card
+    have run := scanRoots_work w o _ (Nat.le_trans (Nat.sub_le _ 1) len) o.layers
+    have mul := Nat.mul_le_mul len (Nat.add_le_add_right each 5)
+    have sum := run.trans (Nat.add_le_add_right mul 1)
+    dsimp only
+    nlinarith [Nat.zero_le (v^2),Nat.zero_le (v^3),Nat.zero_le (v^4),Nat.zero_le (v*L)]
+
+/-- A nonsquare has inferred dimension zero. On a square, bounding the
+fourth power of its side by the square of its bit length tightens the
+all-input ledger to quadratic raw-length work. -/
+theorem quadratic_work (w : Word) : (solveReport w).work ≤ 20820*(w.length+1)^2 := by
+  let L := w.length
+  let v := side L
+  have squareBound : v^2≤L := by
+    change ((TourSwitchWord.square L).getD 0)^2≤L
+    cases h : TourSwitchWord.square L with
+    | none => exact Nat.zero_le L
+    | some z => simpa only [Option.getD_some,pow_two] using ((TourSwitchWord.square_iff L z).mp h).le
+  have plus : (v+1)^2≤2*(L+1) := by
+    have basic (t : ℕ) : (t+1)^2≤2*(t^2+1) := by
+      cases t with
+      | zero => decide
+      | succ t => nlinarith [Nat.zero_le (t^2)]
+    exact (basic v).trans (Nat.mul_le_mul_left 2 (Nat.succ_le_succ squareBound))
+  have fourth : (v+1)^4 ≤ 4*(L+1)^2 := by
+    calc
+      (v+1)^4 = ((v+1)^2)^2 := by ring
+      _ ≤ (2*(L+1))^2 := Nat.pow_le_pow_left plus _
+      _ = _ := by ring
+  have product : (v+1)*(L+1)≤(L+1)^2 := by
+    rw [sq]
+    exact Nat.mul_le_mul_right _ (Nat.succ_le_succ (TourSwitchWord.side_le L))
+  have full := vertices_work w
+  change (solveReport w).work ≤ 20*(v+1)*(L+1)+5200*(v+1)^4 at full
+  change (solveReport w).work ≤ 20820*(L+1)^2
+  nlinarith only [full,fourth,product]
+
 end PhysicalPnp.TourSwitchRingDiscovery
