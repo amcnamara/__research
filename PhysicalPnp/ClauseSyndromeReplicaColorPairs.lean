@@ -69,6 +69,21 @@ theorem odd_copy (cs : List (Cell r)) (t : Signal r) (k : ℕ) (odd : Odd k) :
   intro x _
   rw [copies_spin,Int.cast_pow,odd_power _ k odd]
 
+/-- Every positive even level gives the same translated fiber as two copies. -/
+theorem even_copy (cs : List (Cell r)) (t : Signal r) (k : ℕ) (even : Even k) (pos : 0 < k) :
+    (count (copies cs k) t : ZMod 3) = (-1:ZMod 3)^cs.length * (count cs (offset cs ∆ t) : ZMod 3) := by
+  rw [← double_shift]
+  apply mul_left_cancel₀ (two_unit r)
+  rw [field_spectrum,field_spectrum]
+  apply Finset.sum_congr rfl
+  intro x _
+  have previous : Odd (k-1) := by
+    obtain ⟨j,eq⟩ := even
+    exact ⟨j-1,by omega⟩
+  rw [copies_spin,copies_spin,Int.cast_pow,Int.cast_pow]
+  conv_lhs => rw [show k = (k-1)+1 by omega,pow_succ,odd_power _ _ previous]
+  rw [pow_two]
+
 /-- The three choices are distinct incidence labels even when their resulting
 syndromes coincide. For a path on a,b,c they pick (a,c), (b,c), (a,b). -/
 def selected (c : Cell r) : Choice → Signal r
@@ -210,5 +225,31 @@ theorem proper_count (es : List (Triple r)) :
       (-1:ZMod 3)^es.length * 2^r * (Nat.card (EvenChoices es) : ZMod 3) := by
   rw [even_card]
   simpa using signed_count es ∅
+
+/-- A star with one central vertex and three labeled leaves. An occupied
+external leg deletes its leaf from the internal matching. A subset of the
+three spokes matches the center exactly once and every undeleted leaf once. -/
+def starMatchings (occupied : Finset (Fin 3)) : Finset (Finset (Fin 3)) :=
+  Finset.univ.filter fun spokes => spokes.card = 1 ∧ ∀ i, (i ∈ spokes ↔ i ∉ occupied)
+
+theorem star_count (occupied : Finset (Fin 3)) :
+    (starMatchings occupied).card = if occupied.card = 2 then 1 else 0 := by
+  revert occupied
+  decide +kernel
+
+theorem star_pairs (occupied : Finset (Fin 3)) :
+    (starMatchings occupied).card = 1 ↔
+      occupied = {0,2} ∨ occupied = {1,2} ∨ occupied = {0,1} := by
+  revert occupied
+  decide +kernel
+
+/-- Three distinct pair labels can all contribute even parity at the same
+physical junction. With only two addresses equal there is one such label. -/
+theorem repeated_addresses :
+    let self : List (Triple 1) := [(0,0,0)]
+    let twice : List (Triple 2) := [(0,0,1)]
+    (Color.properColors self).card = 0 ∧ pairCount (Color.triples self) ∅ = 3 ∧
+      (Color.properColors twice).card = 2 ∧ pairCount (Color.triples twice) ∅ = 1 := by
+  decide +kernel
 
 end PhysicalPnp.ClauseSyndrome.Replica.ColorPairs
