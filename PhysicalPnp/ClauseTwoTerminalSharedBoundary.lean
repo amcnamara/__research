@@ -40,15 +40,19 @@ theorem width (P : Public) (zs : List Row) (hit : Common P zs) : zs.length=P.swi
   have shape:=size_read _ _ _ ready
   simpa [Public.board,(local_iff ..).mp ok] using shape
 
-theorem raw_size (w : Word) (p : SpectralRawFormula.Packed) (parsed : SpectralRawFormula.parse w=some p)
-    (zs : List Row) (hit : Common (publish p.formula) zs) : 4*zs.length≤4*w.length := by
-  have rows:=width _ _ hit
+theorem raw_width (w : Word) (p : SpectralRawFormula.Packed) (parsed : SpectralRawFormula.parse w=some p) :
+    4*(publish p.formula).switches.length≤4*w.length := by
   have board:=congrArg List.length (published_board p.formula)
   simp only [Public.board,List.length_map] at board
   have slots:=(geometry p.formula).1
   have room:=SpectralRawFormula.parse_budget w p parsed
   unfold LocalReferenceSpin.literalCount at *
   omega
+
+theorem raw_size (w : Word) (p : SpectralRawFormula.Packed) (parsed : SpectralRawFormula.parse w=some p)
+    (zs : List Row) (hit : Common (publish p.formula) zs) : 4*zs.length≤4*w.length := by
+  rw [width _ _ hit]
+  exact raw_width w p parsed
 
 private def code : Choice→Fin 3 | .off=>0 | .left=>1 | .right=>2
 private def symbol : Fin 3→Choice := Fin.cases .off (Fin.cases .left (fun _=>.right))
