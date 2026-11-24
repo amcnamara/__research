@@ -52,6 +52,8 @@ The [investigation log](INVESTIGATION.md) tells the story in chronological order
 
 A line of finite-state cells with a radius-one update rule has **exactly the tape machine’s classes P and NP** when one fixed observer reads the origin at a polynomial deadline. In one direction a machine's answer reaches the origin within $2t+1$ ticks. In the other, one tape head starts with the original input and optional certificate, computes the deadline, and evaluates the observer in polynomial time. P ≠ NP is equivalent to finding one NP language for which every local device and polynomial deadline gives a wrong answer on some input. The separation remains open. [Local equivalences and physical interpretation](research/cone-loader.md) · [Official problem statement](https://www.claymath.org/millennium/p-vs-np/)
 
+There is also an exact uniform description in terms of reversible neighboring quantum gates. One fixed finite device and one finite clock program generate the circuit for every input length. Its answer at site zero agrees with the tape computation. The order of just two externally supplied gates, on the other hand, can encode an arbitrary answer for each length. Finite cells and a speed limit leave uniformity as an essential part of a physical separation argument. [Uniform and nonuniform circuit results](research/coherent-search-records.md#which-depth-lower-bound-would-separate-p-from-np)
+
 The simulation can also satisfy a **surface-area information cap on every finite region** of a cubic grid, including irregular and disconnected regions. Put the tape on one line. Every mutable cell in a region accounts for four distinct exposed faces. For an alphabet of q symbols, face area of at least the Planck area times ln q is necessary and sufficient for this encoding to obey the prescribed cap everywhere. One finite cell size per device suffices at every input length. Both P and NP survive with their original tape-line deadlines. [Area simulation and physical assumptions](research/area-simulation.md)
 
 ## Which physical restrictions produce a bound?
@@ -86,3 +88,6 @@ lake env lean scripts/Audit.lean
 ```
 
 On this workstation Elan is available under `$HOME/.elan/bin`. Once the dependencies are present, the last two commands suffice. The audit traverses every imported project theorem and its dependencies, detecting admitted proofs and axioms beyond Lean's standard foundations. Physical assumptions such as the horizon entropy cap appear as theorem hypotheses.
+
+
+The executable comparisons use the same public files as the proofs. Run `lake env lean --run scripts/CheckCoherentSearch.lean` for the quantum-query and physical-gate examples, or `lake env lean --run scripts/CheckThermalPorts.lean` for the padded formulas and conditional energy readings.
