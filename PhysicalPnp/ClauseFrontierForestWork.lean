@@ -1,0 +1,169 @@
+import PhysicalPnp.ClauseFrontierForestSearch
+
+/-! Each attempted parent is tested on every remaining clause. This eager
+variant gives the same first acceptable parent as the short-circuit reader.
+A counted intersection uses one Gaussian fit. -/
+namespace PhysicalPnp.ClauseFrontierForest.Work
+
+open Std.Sat (CNF)
+open ClauseLocalAffine (Equation)
+open ClauseFrontierFlatCount (failureCount failureReport failureBound)
+
+abbrev Row (n : ℕ) := CNF.Clause (Fin n)
+
+structure Job (α : Type*) where
+  value : α
+  fits : ℕ
+  work : ℕ
+
+private def batch (f : α→Job β) : List α→Job (List β)
+  | [] => ⟨[],0,1⟩
+  | a::xs =>
+    let v := f a
+    let tail := batch f xs
+    ⟨v.value::tail.value,v.fits+tail.fits,v.work+tail.work+3⟩
+
+private theorem batch_value (f : α→Job β) (xs : List α) : (batch f xs).value=xs.map (fun a=>(f a).value) := by
+  induction xs with | nil => rfl | cons a xs ih => simp [batch,ih]
+
+private theorem batch_bound (f : α→Job β) (xs : List α) (K C : ℕ)
+    (cap : ∀a∈xs,(f a).fits≤K ∧ (f a).work≤C) :
+    (batch f xs).fits≤xs.length*K ∧ (batch f xs).work≤1+xs.length*(C+3) := by
+  induction xs with
+  | nil => simp [batch]
+  | cons a xs ih =>
+    obtain ⟨hf,hw⟩ := cap a List.mem_cons_self
+    obtain ⟨tf,tw⟩ := ih (fun b hb=>cap b (List.mem_cons_of_mem _ hb))
+    simp only [batch,List.length_cons,Nat.succ_mul]
+    omega
+
+/-- Maximum work of one query on at most k failed clauses of width w.
+Repeated clause or literal occurrences are charged separately. -/
+def queryCost (n e w k : ℕ) := failureBound n e k (k*w)
+
+private theorem fail_mono (n : ℕ) {e E c C a A : ℕ} (eqs : e≤E) (rows : c≤C) (lits : a≤A) :
+    failureBound n e c a≤failureBound n E C A := by
+  unfold failureBound ClauseFrontierFlatCount.Rank.bound ClauseLocalAffineWork.pivotBound
+  gcongr
+
+private theorem query_work (es : List (Equation n)) (cs : List (Row n)) (w k : ℕ)
+    (count : cs.length≤k) (width : ∀c∈cs,c.length≤w) : (failureReport es cs).work≤queryCost n es.length w k := by
+  have size : (cs.map List.length).sum≤cs.length*w := by
+    induction cs with
+    | nil => simp
+    | cons c cs ih =>
+      have ht := ih (by simp_all; omega) (fun d hd=>width d (List.mem_cons_of_mem _ hd))
+      have hc := width c List.mem_cons_self
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Nat.succ_mul]
+      omega
+  exact (ClauseFrontierFlatCount.failure_report es cs).2.2.trans
+    (fail_mono n le_rfl count (size.trans (Nat.mul_le_mul_right _ count)))
+
+private def compare (es : List (Equation n)) (a p j : Row n) : Job Bool :=
+  let pair := failureReport es [a,j]
+  let triple := failureReport es [a,j,p]
+  ⟨decide (pair.value=triple.value),pair.fits+triple.fits,pair.work+triple.work+n+10⟩
+
+private def earReport (es : List (Equation n)) (a p : Row n) (rest : List (Row n)) : Job Bool :=
+  let trials := batch (compare es a p) rest
+  ⟨trials.value.all id,trials.fits,trials.work+2*rest.length+3⟩
+
+private theorem ear_value (es : List (Equation n)) (a p : Row n) (rest : List (Row n)) :
+    (earReport es a p rest).value=ear (failureCount es) a p rest := by
+  simp [earReport,ear,batch_value,compare,List.all_map,Function.comp_def,
+    (ClauseFrontierFlatCount.failure_report ..).1]
+
+private def earCost (m n e w : ℕ) := 4+m*(2*queryCost n e w 3+n+15)
+
+private theorem ear_bound (es : List (Equation n)) (a p : Row n) (rs : List (Row n)) (w : ℕ)
+    (ha:a.length≤w) (hp:p.length≤w) (width:∀c∈rs,c.length≤w) :
+    (earReport es a p rs).fits≤2*rs.length ∧ (earReport es a p rs).work≤earCost rs.length n es.length w := by
+  let Q := queryCost n es.length w 3
+  have b := batch_bound (compare es a p) rs 2 (2*Q+n+10) (fun j hj=>by
+    have h := width j hj
+    have p2 := query_work es [a,j] w 3 (by simp) (by simp [ha,h])
+    have p3 := query_work es [a,j,p] w 3 (by simp) (by simp [ha,h,hp])
+    have f2 := (ClauseFrontierFlatCount.failure_report es [a,j]).2.1
+    have f3 := (ClauseFrontierFlatCount.failure_report es [a,j,p]).2.1
+    change (failureReport es [a,j]).fits+(failureReport es [a,j,p]).fits≤2 ∧ _≤_
+    change _ ∧ (failureReport es [a,j]).work+(failureReport es [a,j,p]).work+n+10≤_
+    dsimp only [Q]
+    omega)
+  constructor
+  · simpa only [earReport,Nat.mul_comm 2] using b.1
+  · change (batch (compare es a p) rs).work+2*rs.length+3≤_
+    unfold earCost
+    dsimp only [Q] at b
+    nlinarith only [b.2]
+
+private def first : List (α×Bool)→Option α
+  | [] => none
+  | (a,yes)::xs => if yes then some a else first xs
+
+private theorem first_map (f : α→Bool) (xs : List α) :
+    first (xs.map (fun x=>(x,f x)))=xs.find? f := by
+  induction xs with | nil => rfl | cons x xs ih => cases e:f x <;> simp [first,e,ih]
+
+private def candidate (es : List (Equation n)) (a : Row n) (rs : List (Row n)) (p : Row n) :=
+  let t := earReport es a p rs
+  Job.mk (p,t.value) t.fits (t.work+1)
+
+private def parents (es : List (Equation n)) (a : Row n) (rs : List (Row n)) : Job (Option (Row n)) :=
+  let tests := batch (candidate es a rs) rs
+  ⟨first tests.value,tests.fits,tests.work+3*rs.length+3⟩
+
+private theorem parents_value (es : List (Equation n)) (a : Row n) (rs : List (Row n)) :
+    (parents es a rs).value=parent (failureCount es) a rs := by
+  simp only [parents,batch_value,candidate,ear_value,first_map,parent]
+
+private def parentCost (m n e w : ℕ) := 4+m*(earCost m n e w+7)
+
+private theorem parent_bound (es : List (Equation n)) (a : Row n) (rs : List (Row n)) (w : ℕ)
+    (ha:a.length≤w) (width:∀c∈rs,c.length≤w) :
+    (parents es a rs).fits≤2*rs.length^2 ∧ (parents es a rs).work≤parentCost rs.length n es.length w := by
+  have b := batch_bound (candidate es a rs) rs (2*rs.length) (earCost rs.length n es.length w+1)
+    (fun p hp=>by
+      obtain ⟨f,c⟩ := ear_bound es a p rs w ha (width p hp) width
+      exact ⟨f,Nat.add_le_add_right c 1⟩)
+  constructor
+  · change (batch _ rs).fits≤_
+    exact b.1.trans_eq (by ring)
+  · change (batch _ rs).work+3*rs.length+3≤_
+    unfold parentCost
+    nlinarith only [b.2]
+
+def prepareReport (es : List (Equation n)) : List (Row n)→Job (Plan (Row n))
+  | [] => ⟨⟨[],true⟩,0,1⟩
+  | a::rs =>
+    let tail := prepareReport es rs
+    let p := parents es a rs
+    ⟨⟨(a,p.value)::tail.value.links,(rs.isEmpty || p.value.isSome) && tail.value.certified⟩,
+      tail.fits+p.fits,tail.work+p.work+7⟩
+
+theorem prepare_value (es : List (Equation n)) (cs : List (Row n)) :
+    (prepareReport es cs).value=prepare (failureCount es) cs := by
+  induction cs with | nil => rfl | cons c cs ih => simp only [prepareReport,prepare,parents_value,ih]
+
+def prepareCost (m n e w : ℕ) := 1+m*(parentCost m n e w+7)
+
+theorem prepare_budget (es : List (Equation n)) (cs : List (Row n)) (w : ℕ) (width : ∀c∈cs,c.length≤w) :
+    (prepareReport es cs).fits≤2*cs.length^3 ∧ (prepareReport es cs).work≤prepareCost cs.length n es.length w := by
+  have aux (m : ℕ) (rs : List (Row n)) (len : rs.length≤m) (small : ∀c∈rs,c.length≤w) :
+      (prepareReport es rs).fits≤rs.length*(2*m^2) ∧
+      (prepareReport es rs).work≤1+rs.length*(parentCost m n es.length w+7) := by
+    induction rs with
+    | nil => simp [prepareReport]
+    | cons a rs ih =>
+      have fit : rs.length≤m := (Nat.le_succ _).trans len
+      have narrow := fun c hc=>small c (List.mem_cons_of_mem a hc)
+      obtain ⟨tf,tw⟩ := ih fit narrow
+      obtain ⟨pf,pw⟩ := parent_bound es a rs w (small a List.mem_cons_self) narrow
+      have pf' := pf.trans (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left fit 2))
+      have pw' := pw.trans (show parentCost rs.length n es.length w≤parentCost m n es.length w by
+        unfold parentCost earCost; gcongr)
+      simp only [prepareReport,List.length_cons,Nat.add_mul,one_mul]
+      omega
+  obtain ⟨f,c⟩ := aux cs.length cs le_rfl width
+  exact ⟨f.trans_eq (by ring),c⟩
+
+end PhysicalPnp.ClauseFrontierForest.Work
