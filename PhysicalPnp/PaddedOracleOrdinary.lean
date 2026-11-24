@@ -43,6 +43,27 @@ theorem no_reads (M : PhysicalPnp.Machine) (x w : Word) (t : ℕ) :
     Native.tree (silent M) t x w = .leaf (Native.outcome (M.run (M.initial x w) t).control) :=
   silent_run M x w t (M.initial x w)
 
+open private run_halted from PhysicalPnp.OraclePhysicalMachine
+
+private theorem same_control (M : PhysicalPnp.Machine) (a : Memory) (x w : Word) (t : ℕ) (c : M.Config) :
+    (Native.run (silent M) a t (lift M x w c)).control = (M.run c t).control := by
+  induction t generalizing c with
+  | zero => rfl
+  | succ t ih =>
+    rcases c with ⟨pos,ctrl,tape⟩
+    cases ctrl with
+    | halt b =>
+      rw [run_halted _ _ _ _ (b:=b) rfl,M.halt_persists _ (t:=0) (u:=t+1) (by omega) rfl]
+      rfl
+    | live q =>
+      change (Native.run (silent M) a t (lift M x w (M.step ⟨pos,.live q,tape⟩))).control = _
+      rw [ih,first_step]
+
+/-- This identifies an actual halt, including a rejecting halt, at any time. -/
+theorem silent_control (M : PhysicalPnp.Machine) (a : Memory) (x w : Word) (t : ℕ) :
+    (Native.run (silent M) a t (Native.initial (silent M) x w)).control =
+      (M.run (M.initial x w) t).control := same_control M a x w t (M.initial x w)
+
 theorem ordinary_p (a : Memory) {L : Language} (p : PhysicalPnp.InP L) : Native.InP a L := by
   obtain ⟨M,clock,decides⟩ := p
   refine ⟨silent M,clock, fun x => ?_⟩
