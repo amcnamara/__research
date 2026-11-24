@@ -1,6 +1,6 @@
 import PhysicalPnp.FixedSearchDotDialogue
 import PhysicalPnp.FixedSearchDotWitnessFiles
-import PhysicalPnp.FixedSearchDotWitnessSize
+import PhysicalPnp.FixedSearchDotWitnessExtract
 import PhysicalPnp.FixedSearchSharedTests
 
 /-! Distributional failure of checked witness search on the unpadded raw
@@ -114,5 +114,96 @@ theorem list_certificate (n m : ℕ) (limited : ∀ c : Word, c.length≤m → �
   intro c short
   obtain ⟨h,small,lim⟩ := limited c short
   exact frequent n h c small lim
+
+/-- All the input pairs are different raw strings even when only the literal
+signs change. This version counts actual binary files. -/
+def population (n : ℕ) : Finset Word := Finset.univ.image (@raw n)
+def failedFiles (n : ℕ) (c : Word) : Finset Word :=
+  (population n).filter (fun w => (decode c w).isNone)
+
+theorem raw_injective (n : ℕ) : Function.Injective (@raw n) := DotWitness.file_injective n
+
+theorem population_card (n : ℕ) : (population n).card = 2^(2*n) := by
+  rw [population,Finset.card_image_of_injective _ (raw_injective n)]
+  simp [Bits,Fintype.card_fun,pow_mul',pow_two]
+
+theorem frequent_files (n h : ℕ) (c : Word) (small : h+2 ≤ n) (limited : Limited n h c) :
+    (population n).card ≤ 4*(failedFiles n c).card := by
+  have eq : failedFiles n c = (misses (@raw n) c).image (@raw n) := by
+    ext w
+    simp only [failedFiles,population,misses,Finset.mem_filter,Finset.mem_image,Finset.mem_univ,
+      true_and]
+    constructor
+    · rintro ⟨⟨p,rfl⟩,bad⟩; exact ⟨p,bad,rfl⟩
+    · rintro ⟨p,bad,rfl⟩; exact ⟨⟨p,rfl⟩,bad⟩
+  rw [eq,population,Finset.card_image_of_injective _ (raw_injective n),
+    Finset.card_image_of_injective _ (raw_injective n),Finset.card_univ]
+  exact frequent n h c small limited
+
+/-- The public n fixes a legitimate opposite half that carries only zeros.
+These total decoders read the supplied raw word using the actual sign parser. -/
+def left (n : ℕ) (l : Word) : Bits n :=
+  assignment (DotWitness.payloads (l ++ suffix (fun _ : Fin n => false))).1
+
+def right (n : ℕ) (r : Word) : Bits n :=
+  assignment (DotWitness.payloads (DotWitness.filePrefix (fun _ : Fin n => false) ++ r)).2
+
+theorem left_correct (a : Bits n) : left n (DotWitness.filePrefix a)=a := by
+  rw [left,←DotWitness.file_split,DotWitness.payloads_file]
+  exact assignment_full a
+
+theorem right_correct (b : Bits n) : right n (suffix b)=b := by
+  rw [right,←DotWitness.file_split,DotWitness.payloads_file]
+  exact assignment_full b
+
+/-- On the first false-pin query, remove its five public framing bits before
+reading the original left half. -/
+def readLeft (n : ℕ) (pinned : Bool) (w : Word) : Bits n := left n (if pinned then w.drop 5 else w)
+
+def sourceHalf (pinned : Bool) (a : Bits n) : Word :=
+  if pinned then prefixBits a else DotWitness.filePrefix a
+
+theorem readLeft_correct (pinned : Bool) (a : Bits n) :
+    readLeft n pinned (sourceHalf pinned a) = a := by
+  cases pinned with
+  | false => exact left_correct a
+  | true => rw [readLeft,sourceHalf,if_pos rfl,if_pos rfl,DotWitness.pin_spelling]; exact left_correct a
+
+def sendBits (n : ℕ) (pinned : Bool) : Dialog Word n :=
+  Crossing.Preparation.send (fun i w => readLeft n pinned w i)
+
+def receiveWitness (n : ℕ) (r : Word) (ticket : Bits n) : Bits (DotWitness.width n) :=
+  DotWitness.witness ticket (right n r)
+
+/-- The same n one-way bits suffice for the unpinned file and its actual
+first query. On both, the receiver can reconstruct all 2n+1 witness bits. -/
+theorem recovers (pinned : Bool) (a b : Bits n) :
+    receiveWitness n (suffix b) (transcript (sendBits n pinned) (sourceHalf pinned a) (suffix b)) =
+      DotWitness.witness a b := by
+  rw [receiveWitness,sendBits,Crossing.Preparation.send_transcript,right_correct,readLeft_correct]
+
+theorem checks (pinned : Bool) (a b : Bits n) :
+    (DotWitness.formula a b).eval
+      (receiveWitness n (suffix b) (transcript (sendBits n pinned) (sourceHalf pinned a) (suffix b)))=true :=
+  (DotWitness.forced a b _).mpr (recovers pinned a b)
+
+theorem first_decision (a b : Bits n) :
+    (!(receiveWitness n (suffix b) (transcript (sendBits n true) (prefixBits a) (suffix b)) 0)) =
+      HistoryCNF.binarySATLanguage (query a b) := by
+  rw [←show sourceHalf true a = prefixBits a from rfl,recovers,DotWitness.witness_zero,
+    Bool.not_not,DotWitness.query_decision]
+
+/-- Even with unlimited local work, a protocol that always supplies a full
+model on the two actual raw pieces must transmit at least n bits. -/
+theorem recovery_needs (pinned : Bool) (D : Dialog Word h)
+    (read : Word → Bits h → Bits (DotWitness.width n))
+    (models : ∀ a b : Bits n, (DotWitness.formula a b).eval
+      (read (suffix b) (transcript D (sourceHalf pinned a) (suffix b)))=true) : n≤h := by
+  apply (DotDialogue.exact_iff n h).mp
+  refine ⟨pull (sourceHalf pinned) (@suffix n) D,fun b z => !(read (suffix b) z 0),?_⟩
+  intro a b
+  change (!(read (suffix b) (transcript (pull (sourceHalf pinned) (@suffix n) D) a b) 0)) = DotDialogue.dot a b
+  rw [pull_transcript,(DotWitness.forced a b _).mp (models a b),DotWitness.witness_zero,Bool.not_not]
+  rfl
 
 end PhysicalPnp.FixedSearch.DotExperiment
