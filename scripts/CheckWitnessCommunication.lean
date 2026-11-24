@@ -3,6 +3,7 @@ import PhysicalPnp.FixedSearchDotSpacer
 import PhysicalPnp.FixedSearchDotRadiusScale
 import PhysicalPnp.FixedSearchDotWitnessMeter
 import PhysicalPnp.FixedSearchDotSpacerReader
+import PhysicalPnp.FixedSearchDotGreedyReaderQuery
 import PhysicalPnp.TransmissionGather
 
 open PhysicalPnp FixedSearch
@@ -96,6 +97,26 @@ private def lineChecks : IO Unit := do
       check (got == List.ofFn x && sent.sum == n*(n+1)/2) "Nearest-neighbor gathering lost a bit or overcounted a wire"
   IO.println "The receiver recovered all 511 words through length eight with the predicted traffic at every width."
 
+private def greedyChecks : IO Unit := do
+  let mut files := 0
+  let mut rounds := 0
+  for n in List.range 5 do
+    for g in [0,1,7,31] do
+      for i in List.range (2^n) do
+        for j in List.range (2^n) do
+          let a := bits n i
+          let b := bits n j
+          let input := DotSpacer.file g a b
+          let target := DotWitness.witness a b
+          let questions := Disagreement.questions target (DotSpacer.formula g a b) (List.finRange (DotWitness.width n))
+          for (q,v) in questions do
+            check (q.length ≤ 2*input.length && DotGreedyReader.answer q == v)
+              "The four-cursor native predictor missed a packed witness bit or the question exceeded twice the file length"
+            rounds := rounds+1
+          check (trial DotGreedyReader.answer input == some (List.ofFn target)) "The full four-cursor search lost a witness"
+          files := files+1
+  IO.println s!"One native predictor answered all {rounds} pin queries and returned the unique witness on all {files} spaced files."
+
 private def cutoffChecks : IO Unit := do
   let mut count := 0
   for j in List.range 3 do
@@ -119,3 +140,4 @@ def main : IO Unit := do
   splitChecks
   lineChecks
   cutoffChecks
+  greedyChecks
