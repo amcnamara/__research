@@ -9,6 +9,7 @@ import PhysicalPnp.SpectralRawSearch
 import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
+import PhysicalPnp.FixedSearchCrossingPrepared
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -96,10 +97,19 @@ private def hardwareChecks : IO Unit := do
 private def lineChecks : IO Unit := do
   let mut cases := 0
   for n in List.range 4 do
+    let sender := Crossing.Preparation.send (fun (i : Fin n) (a : Crossing.Files.Payload n)=>a i)
     for u in List.range (2^n) do
       for v in List.range (2^n) do
-        let raw := Crossing.Files.file (fun i : Fin n => u.testBit i.val) (fun i => v.testBit i.val)
+        let a (i : Fin n) := u.testBit i.val
+        let b (i : Fin n) := v.testBit i.val
+        let raw := Crossing.Files.file a b
         let verdict := SpectralRawSearch.fullSolve raw
+        let load (own message : Crossing.Files.Payload n) := [List.ofFn own != List.ofFn message]
+        let reader := Crossing.CacheTape.reader
+        let ready := Crossing.Preparation.prepared reader sender load a b
+        check ((reader.run ready (raw.length+1)).control==.live 1 &&
+          (reader.run ready (raw.length+2)).control==.halt verdict)
+          "The distributed preparation or the first native output time was incorrect"
         let scheduled := Crossing.Parallel.run raw
         let t := 3*Crossing.Parallel.width n+3
         let direct := FixedMirror.finiteOutput FixedMirror.device raw t
@@ -108,7 +118,18 @@ private def lineChecks : IO Unit := do
           linear==(verdict,(3*raw.length+3)^2) && verdict==(u != v))
           "A local comparison reader disagreed with the raw SAT file or its work count"
         cases := cases+1
-  IO.println s!"All {cases} canonical file pairs through three payload bits agreed across raw SAT and the three local readers."
+  IO.println s!"All {cases} canonical files agreed across raw SAT, three local readers, and a tape reading a distributed preparation."
+
+private def feedbackChecks : IO Unit := do
+  let dialog : Crossing.Preparation.Dialog (Crossing.Files.Payload 2) 2 :=
+    .right (fun b=>b 0) (fun select=>.left (fun a=>a (if select then 1 else 0)) (fun _=>.done))
+  for u in List.range 4 do
+    for v in List.range 4 do
+      let spoken := Crossing.Preparation.transcript dialog (fun i=>u.testBit i.val) (fun i=>v.testBit i.val)
+      let select := v.testBit 0
+      check (List.ofFn spoken==[select,u.testBit (if select then 1 else 0)])
+        "The second sender did not follow the receiver's first bit"
+  IO.println "All 16 two-bit name pairs followed the adaptive two-message preparation."
 
 private def positiveChecks : IO Unit := do
   let mut cases := 0
@@ -154,6 +175,7 @@ def main : IO Unit := do
   nameChecks
   hardwareChecks
   lineChecks
+  feedbackChecks
   positiveChecks
   deadlineChecks
   portChecks
