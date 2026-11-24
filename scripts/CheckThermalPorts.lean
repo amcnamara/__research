@@ -3,6 +3,8 @@ import PhysicalPnp.ClauseThermalTwin
 import PhysicalPnp.ClauseThermalPinSharp
 import PhysicalPnp.ClauseThermalPinReconstructionArray
 import PhysicalPnp.ClauseThermalHiddenTripleSharp
+import PhysicalPnp.ClauseThermalHiddenTripleScan
+import PhysicalPnp.ClauseThermalPinCoverLarge
 import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseEvenPadWork
 
@@ -72,7 +74,17 @@ private def hiddenTriples : IO Unit := do
       let read := ClauseThermalHiddenTriple.measure t b
       check (file.length==3605 && reader.run read==b && (if b then reader.cost read≤10 else reader.cost read==10))
         "The three-pin reader gave the wrong verdict, file length or cost"
-  IO.println "All 20 hidden-triple files had 3605 bits. Every negative file required exactly ten three-pin queries."
+      check (file[248]?==some b && ClauseThermalHiddenTriple.scanVerdict file==b)
+        "The indexed file bit or sequential sign reader disagrees"
+      let broad := ClauseThermalHiddenTriple.PinCover.scan [ClauseThermalHiddenTriple.PinCover.allHosts 5]
+      let measured := ClauseThermalHiddenTriple.PinCover.reading t b
+      check (broad.run measured==b && broad.cost measured==1) "The five-host measurement disagrees"
+      let blocks := ClauseThermalHiddenTriple.PinCover.fourBlocks (n:=5) (by decide)
+      let four := ClauseThermalHiddenTriple.PinCover.scan blocks
+      let readFour := ClauseThermalHiddenTriple.PinCover.reading t b
+      check (four.run readFour==b && (if b then four.cost readFour≤4 else four.cost readFour==4))
+        "A covering-design reader disagrees"
+  IO.println "All 20 hidden-triple files had 3605 bits. Three-, four- and five-host pin limits took 10, 4 and 1 readings on every negative. Indexed bit 248 and the sequential scanner gave the same verdicts."
 
 def main : IO Unit := do
   singleBlock
