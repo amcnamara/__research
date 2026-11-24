@@ -10,8 +10,16 @@ open LocalReferenceSpin (Formula)
 open ClauseEnergyPolynomial (Terms Term bit mono evaluate coeff table collect Answer)
 open private mono_insert keys live from PhysicalPnp.ClauseEnergyPolynomial
 
+/-- Ascending dense addresses of the support. The scan visits n addresses
+per canonical monomial and avoids enumerating a powerset. -/
+def members (s : Finset (Fin n)) := (List.finRange n).filter (fun i=>decide (i∈s))
+
+private theorem members_set (s : Finset (Fin n)) : (members s).toFinset=s := by
+  ext i
+  simp [members]
+
 def triple? (r : Term n) : Option (Triple n) :=
-  match r.1.sort (·≤·) with
+  match members r.1 with
   | [i,j,k]=>some ⟨i,j,k,r.2⟩
   | _=>none
 
@@ -21,8 +29,8 @@ theorem triple_spec (r : Term n) (t : Triple n) (hit : triple? r=some t) :
   split at hit
   · rename_i i j k eq
     obtain rfl := Option.some.inj hit
-    have support := Finset.sort_toFinset (·≤·) r.1
-    have fresh := Finset.sort_nodup (·≤·) r.1
+    have support := members_set r.1
+    have fresh : (members r.1).Nodup := (List.nodup_finRange _).filter _
     simp [eq] at support fresh
     exact ⟨support.symm,rfl,fresh.1.1,fresh.1.2,fresh.2⟩
   · contradiction
