@@ -1,3 +1,4 @@
+import PhysicalPnp.TourSwitchSATMaskScan
 import PhysicalPnp.TourSwitchSATSuccessor
 import PhysicalPnp.VerifierMaskHornEmit
 import PhysicalPnp.ClauseLocalBlocksPack
@@ -81,14 +82,14 @@ def emitRaw (x : Word) (T : Table n) : Meter Word :=
   match src.value with
   | none => ⟨[],src.work+1⟩
   | some p =>
-    let bits := VerifierMaskHornEmit.emit x p (assign T p)
+    let bits := emitMask x p (assign T p)
     ⟨bits.value,src.work+12*p.names.length+bits.work+4⟩
 
 theorem emitRaw_value (x : Word) (T : Table n) (F : Std.Sat.CNF ℕ) (parsed : HistoryCNF.parse x=some F) :
     (emitRaw x T).value=VerifierMaskRigidity.fullMask x (label T) := by
   let p := SpectralRawFormula.pack F
   have src : SpectralRawFormula.parse x=some p := by simp [SpectralRawFormula.parse,parsed,p]
-  simp only [emitRaw,ClauseLocalBlocks.parsePacked_value,src,VerifierMaskHornEmit.emit_eq x p _ src]
+  simp only [emitRaw,ClauseLocalBlocks.parsePacked_value,src,emitMask_value,VerifierMaskHornEmit.emit_eq x p _ src]
   apply (VerifierMaskRigidity.fullMask_eq_iff x F parsed _ _).mpr
   intro i mem
   obtain ⟨j,hj⟩ := List.mem_iff_get.mp (show i∈p.names from mem)
@@ -97,14 +98,14 @@ theorem emitRaw_value (x : Word) (T : Table n) (F : Std.Sat.CNF ℕ) (parsed : H
   exact agrees.trans (assign_get ..)
 
 theorem emitRaw_work (x : Word) (T : Table n) :
-    (emitRaw x T).work≤35*(x.length+1)^3+21*x.length+7 := by
+    (emitRaw x T).work≤35*(x.length+1)^3+23*x.length+8 := by
   have parse := ClauseLocalBlocks.parsePacked_work x
   cases src : SpectralRawFormula.parse x with
   | none => simp only [emitRaw,ClauseLocalBlocks.parsePacked_value,src]; omega
   | some p =>
     have names := (SpectralRawFormula.parameter_bounds x p src).1
     have write := VerifierMaskHornEmit.emit_work x p (assign T p) src
-    simp only [emitRaw,ClauseLocalBlocks.parsePacked_value,src]
+    simp only [emitRaw,ClauseLocalBlocks.parsePacked_value,src,emitMask_work]
     omega
 
 /-- The inputs are the public SAT bytes, the public successor table and its root. -/
@@ -126,7 +127,7 @@ theorem write_accepts (A : Board n) (T : Table n) (p : Equiv.Perm (Fin n)) (r : 
   exact successor_mask A p r tour valid
 
 theorem write_work (x : Word) (T : Table n) (r : Fin n) :
-    (write x T r).work≤35*(x.length+1)^3+21*x.length+4*n+11 := by
+    (write x T r).work≤35*(x.length+1)^3+23*x.length+4*n+12 := by
   have work := emitRaw_work x (makeOrder T r).value
   change (makeOrder T r).work+(emitRaw x _).work+1≤_
   rw [makeOrder_work]
