@@ -71,6 +71,7 @@ import PhysicalPnp.ClausePairFrequency
 import PhysicalPnp.ClausePairProbePin
 import PhysicalPnp.ClauseParityTrellis
 import PhysicalPnp.ClauseParityWork
+import PhysicalPnp.ClausePinMatchgateSum
 import PhysicalPnp.ClausePinMemoryArea
 import PhysicalPnp.ClausePinQuantumBasis
 import PhysicalPnp.ClausePinScan
@@ -105,6 +106,8 @@ import PhysicalPnp.ClauseSyndromeQuotientForkCount
 import PhysicalPnp.ClauseSyndromeQuotientSpan
 import PhysicalPnp.ClauseSyndromeQuotientStar
 import PhysicalPnp.ClauseSyndromeQuotientTagsWork
+import PhysicalPnp.ClauseSyndromeReplicaPrecision
+import PhysicalPnp.ClauseSyndromeReplicaSharpTerminals
 import PhysicalPnp.ClauseSyndromeTile
 import PhysicalPnp.ClauseSyndromeTransversalExamples
 import PhysicalPnp.ClauseThermalHiddenFluctuation
@@ -116,9 +119,14 @@ import PhysicalPnp.ClauseThermalPortSpectrum
 import PhysicalPnp.ClauseThermalTwinReal
 import PhysicalPnp.ClauseTriangleRepairWork
 import PhysicalPnp.ClauseTwoTerminalAveraging
+import PhysicalPnp.ClauseTwoTerminalBalancedReadout
+import PhysicalPnp.ClauseTwoTerminalConflictRaw
+import PhysicalPnp.ClauseTwoTerminalConflictStrip
+import PhysicalPnp.ClauseTwoTerminalConflictTrace
 import PhysicalPnp.ClauseTwoTerminalConstruction
 import PhysicalPnp.ClauseTwoTerminalPinControls
 import PhysicalPnp.ClauseTwoTerminalRankTrials
+import PhysicalPnp.ClauseTwoTerminalReplicaMeter
 import PhysicalPnp.ClauseTwoTerminalTicket
 import PhysicalPnp.ClauseWalshCliqueNative
 import PhysicalPnp.ClauseWalshStarMatched
