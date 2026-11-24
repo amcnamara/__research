@@ -1,6 +1,7 @@
 import PhysicalPnp.TourSwitchClauseReturns
 import PhysicalPnp.TourSwitchClauseWord
 import PhysicalPnp.TourSwitchClausePreparation
+import PhysicalPnp.TourSwitchClauseRareSector
 
 /-! Audit integer return reconstruction by explicit trajectories. An
 independent finite-field clock also checks every projector column on the
@@ -68,11 +69,22 @@ def run : IO Unit := do
   ensure (positive.extract 1 5==negative.extract 1 5 && positive != negative) "early or full traces gave wrong comparison"
   for n in [:6] do
     let _←measured (pinned (fun i : Fin n=>i.val%2==1))
+  for n in [:5] do
+    let y:=RareSector.formula n true
+    let z:=RareSector.formula n false
+    let py←measured y
+    let pz←measured z
+    let d:=D y
+    ensure ((RareSector.file n true).length==(RareSector.file n false).length &&
+      (RareSector.file n true).drop 3==(RareSector.file n false).drop 3) "public sign control changed shape"
+    for t in [:d+1] do
+      ensure (py[t]!≤pz[t]!+d && pz[t]!≤py[t]!+d) "normalized return contrast exceeds a sector"
+    ensure (py[d]! == pz[d]!+(d-slots y)) "trace at the clock period has the wrong contrast"
   filterChecks yes
   filterChecks no
   let packed:=Preparation.prepare (HistoryCNF.serialize yes)
   ensure (packed.value.isSome && packed.work≤400*(11+1)^3) "public bank preparation failed"
-  IO.println "Integer traces recover counts on eight controls. All 36 nine-site projector columns pass exact arithmetic checks."
+  IO.println "Integer traces recover counts on eighteen controls. All 36 nine-site projector columns and five one-sign pairs pass exact arithmetic checks."
 
 end FrequencyReadoutChecks
 
