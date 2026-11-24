@@ -2,7 +2,7 @@ import PhysicalPnp.DetectorPlacementAccuracy
 import PhysicalPnp.DetectorPlacementAdaptive
 import PhysicalPnp.DetectorPlacementPreparationRaw
 import PhysicalPnp.DetectorPlacementFractional
-import PhysicalPnp.DetectorPlacementCooling
+import PhysicalPnp.DetectorPlacementKinetics
 
 /-! Exhaust physical layouts and compare their optimal distinguishability
 and number of perfect installations with independent SAT truth tables. -/
@@ -72,6 +72,16 @@ private def equilibrium : IO Unit := do
     let total := (losses.map (fun u => D^(ps.length-u))).sum
     let atLeastHalf := decide (total ≤ 2*D^ps.length)
     check (atLeastHalf == (D == 64)) "thermal population disagrees with the certified thresholds"
+  let stuck := spare (fun _ : Fin 2=>false)
+  let before := missed ps stuck
+  let lossesAfter := (sites 2).filterMap (fun i=>
+    let next := Trap.toggle stuck i
+    if next.card≤3 then some (missed ps next) else none)
+  check (before==1 && lossesAfter.length==3 && lossesAfter.count 2==2 && lossesAfter.count 6==1)
+    "unexpected exits from the one-site trap"
+  let moveChance : ℚ := (lossesAfter.map (fun u=>(1/64 : ℚ)^(u-before))).sum / (sites 2).length
+  check (moveChance==(2*(1/64 : ℚ)+(1/64)^5)/6) "uniform Metropolis proposal has the wrong escape probability"
+  IO.println "The six possible single-site proposals give exact one-step escape probability (2/64 + 1/64^5)/6 from the wrong beacon layout at single-miss weight 1/64."
   let board := DetectorPlacementFractional.board
   let bps := padded board
   let minLoss := (candidates.map (missed bps)).foldl min bps.length
