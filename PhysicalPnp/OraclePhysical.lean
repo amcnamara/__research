@@ -98,29 +98,35 @@ private theorem unseen (r : Reader) (a : Oracle) (n : ℕ) (few : r.cost a<2^n) 
   rw [words_card] at lower
   omega
 
-/-- Every extension of the new finite prefix gives the same complete
-transcript and the opposite existential answer. -/
-theorem extend_stage (p : Prefix) (r : ℕ→Reader) (short : Short r) :
-    ∃t : Prefix,p.limit<t.limit ∧ Extends p t.read ∧
-      ∃n>p.limit,n≤t.limit ∧ ∀a : Oracle,Extends t a →
-        (r n).trace a=(r n).trace p.read ∧ (r n).run a≠slice a n := by
-  obtain ⟨n,fresh,small⟩:=short p.limit
-  let machine:=r n
+/-- Add a diagonal slice while reserving every address on the earlier transcript. -/
+def extendAt (p : Prefix) (machine : Reader) (n : ℕ) (z : Word) : Prefix :=
+  ⟨max n ((visited machine p.read).sup List.length),fun k =>
+    if k=n then (if machine.run p.read then none else some z) else
+      if k≤p.limit then p.mark k else none⟩
+
+theorem extendAt_spec (p : Prefix) (machine : Reader) (n : ℕ) (fresh : p.limit < n)
+    (z : Word) (length : z.length=n) (unqueried : ∀b,(z,b)∉machine.trace p.read) :
+    let t := extendAt p machine n z
+    n≤t.limit ∧ Extends p t.read ∧ ∀a : Oracle,Extends t a →
+      machine.trace a=machine.trace p.read ∧ machine.run a≠slice a n := by
   let queries:=visited machine p.read
-  obtain ⟨z,hz,unused⟩:=unseen machine p.read n (small _)
-  have length: z.length=n := (mem_words ..).mp hz
-  let L:=max n (queries.sup List.length)
+  have unused : z∉queries := by
+    intro h
+    obtain ⟨⟨q,b⟩,mem,eq⟩ := List.mem_map.mp (List.mem_toFinset.mp h)
+    exact unqueried b (eq ▸ mem)
   let answer:=machine.run p.read
-  let t : Prefix := ⟨L,fun k=>
+  let t : Prefix := ⟨max n (queries.sup List.length),fun k=>
     if k=n then (if answer then none else some z) else
       if k≤p.limit then p.mark k else none⟩
+  change n≤t.limit ∧ Extends p t.read ∧ ∀a : Oracle,Extends t a →
+    machine.trace a=machine.trace p.read ∧ machine.run a≠slice a n
   have above : n≤t.limit := le_max_left ..
   have old : Extends p t.read := by
     intro w bound
     have keep : w.length≤t.limit := bound.trans (fresh.le.trans above)
     have diff : w.length≠n := by omega
     simp [Prefix.read,t,diff,bound,keep]
-  refine ⟨t,fresh.trans_le above,old,n,fresh,above,?_⟩
+  refine ⟨above,old,?_⟩
   intro a agree
   have replay:=machine.replay p.read a (by
     intro q b mem
@@ -149,5 +155,17 @@ theorem extend_stage (p : Prefix) (r : ℕ→Reader) (short : Short r) :
     obtain ⟨w,hw,hit⟩:=(slice_iff a n).mp eq.symm
     rw [agree w (hw ▸ above)] at hit
     simp [Prefix.read,t,hw,v,above] at hit
+
+/-- Every extension of the new finite prefix gives the same complete
+transcript and the opposite existential answer. -/
+theorem extend_stage (p : Prefix) (r : ℕ→Reader) (short : Short r) :
+    ∃t : Prefix,p.limit<t.limit ∧ Extends p t.read ∧
+      ∃n>p.limit,n≤t.limit ∧ ∀a : Oracle,Extends t a →
+        (r n).trace a=(r n).trace p.read ∧ (r n).run a≠slice a n := by
+  obtain ⟨n,fresh,small⟩:=short p.limit
+  obtain ⟨z,hz,unused⟩:=unseen (r n) p.read n (small _)
+  obtain ⟨above,old,hard⟩:=extendAt_spec p (r n) n fresh z ((mem_words ..).mp hz)
+    (fun _ h=>unused (seen h))
+  exact ⟨_,fresh.trans_le above,old,n,fresh,above,hard⟩
 
 end PhysicalPnp.OraclePhysical
