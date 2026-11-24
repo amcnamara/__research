@@ -33,10 +33,11 @@ theorem direct_mem (i : Fin m) : Source.literal i false∈QuantumRawParity.layou
     (List.mem_flatMap.mpr ⟨i,List.mem_finRange i,by simp [edges,c]⟩))
   exact in_layout row (l:=(i.succ,.literal i false)) (by simp [c])
 
-private theorem false_mem (m : ℕ) : Source.fixed false∈QuantumRawParity.layout m := by
-  have bit : ([(0,Source.fixed false)] : List (Fin (m+1)×Source m))∈rows m :=
-    List.mem_append_left _ (List.mem_append_left _ List.mem_cons_self)
-  exact in_layout bit (l:=(0,.fixed false)) List.mem_cons_self
+/-- Zero-based address three terminates the empty binary name of the
+first endpoint's site zero. It is a framing bit, even when m=0. -/
+theorem framing_zero (m : ℕ) : (QuantumRawParity.layout m)[3]?=some (.fixed false) := by
+  change (writeFrame (writeFrame literal) ([(0,.fixed false)]::_))[3]?=_
+  simp [writeFrame,literal]
 
 private theorem true_mem (m : ℕ) : Source.fixed true∈QuantumRawParity.layout m := List.mem_cons_self
 
@@ -47,7 +48,11 @@ theorem offset_get (s : Source m) (mem : s∈QuantumRawParity.layout m) : (Quant
   List.idxOf_get (offset s mem).isLt
 
 def data (i : Fin m) : Address m := offset (.literal i false) (direct_mem i)
-def zero (m : ℕ) : Address m := offset (.fixed false) (false_mem m)
+def zero (m : ℕ) : Address m :=
+  ⟨3,List.getElem?_eq_some_iff.mp (framing_zero m) |>.1⟩
+
+theorem zero_tag (m : ℕ) : (QuantumRawParity.layout m).get (zero m)=Source.fixed false :=
+  (List.getElem?_eq_some_iff.mp (framing_zero m)).2
 def one (m : ℕ) : Address m := offset (.fixed true) (true_mem m)
 
 private theorem tags {s u : Source m} (hs : s∈QuantumRawParity.layout m) (hu : u∈QuantumRawParity.layout m)
@@ -59,15 +64,21 @@ theorem data_read (x : Bits m) (i : Fin m) : rawBit x (data i)=x i := by
   simp [Source.read]
 
 theorem zero_read (x : Bits m) : rawBit x (zero m)=false := by
-  rw [QuantumRawParity.rawBit_eq,physical,zero,offset_get]
+  rw [QuantumRawParity.rawBit_eq,physical,zero_tag]
   rfl
 
 /-- Two distinct public addresses are available even for a zero-edge file. -/
 def framing (m : ℕ) : Ports (Address m) :=
-  ⟨one m,zero m,fun h=>by exact Bool.noConfusion (Source.fixed.inj (tags (true_mem m) (false_mem m) h))⟩
+  ⟨one m,zero m,fun h=>by
+    have seen := congrArg (QuantumRawParity.layout m).get h
+    rw [one,offset_get,zero_tag] at seen
+    exact Bool.noConfusion (Source.fixed.inj seen)⟩
 
 private def oddPair (i : Fin m) : Ports (Address m) :=
-  ⟨data i,zero m,fun h=>by have := tags (direct_mem i) (false_mem m) h; contradiction⟩
+  ⟨data i,zero m,fun h=>by
+    have seen := congrArg (QuantumRawParity.layout m).get h
+    rw [data,offset_get,zero_tag] at seen
+    contradiction⟩
 
 private def pair (i j : Fin m) : Ports (Address m) :=
   if h : i=j then oddPair i else
