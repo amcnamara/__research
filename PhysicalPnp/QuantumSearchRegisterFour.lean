@@ -117,5 +117,65 @@ theorem perfectAt (e : A × B ≃ X) (four : Fintype.card B = 4) (a : A) (b : B)
   rw [← QuantumSearchRegister.final_eq, final_modeAt]
   simp [mode, EuclideanSpace.single_apply]
 
+/-- One fixed device on four addresses per retained basis mode. -/
+def device (A : Type*) [Fintype A] : Device A (A × Fin 4) ℂ :=
+  deviceAt (Equiv.refl _) (by simp)
+
+theorem final_mode (i : A × Fin 4) :
+    finalState (device A) 1 i (mode i.1) = mode i :=
+  final_modeAt (Equiv.refl _) (by simp) i.1 i.2
+
+theorem perfect (i : A × Fin 4) :
+    success (QuantumSearchRegister.reader (device A) (mode i.1) (mode_norm i.1)) 1 i = 1 :=
+  perfectAt (Equiv.refl _) (by simp) i.1 i.2
+
+theorem targets (A : Type*) [Fintype A] : Fintype.card (A × Fin 4) = 4 * Fintype.card A := by
+  simp [Nat.mul_comm]
+
+private theorem suffix_size : Fintype.card (Bits 2) = 4 := by
+  simp [Bits, Fintype.card_fun]
+
+/-- The public address permutation concatenates the advice prefix and two suffix bits. -/
+def binaryDevice (n : ℕ) : Device (Bits n) (Bits (n+2)) ℂ :=
+  deviceAt (Fin.appendEquiv n 2) suffix_size
+
+private theorem leading_append (a : Bits n) (b : Bits 2) :
+    QuantumSearchOne.leading (Fin.appendEquiv n 2 (a,b)) = a :=
+  funext (Fin.append_left a b)
+
+/-- Each prefix amplitude is divided equally among its four suffixes. -/
+theorem binary_load (n : ℕ) (z : Memory (Bits n)) (x : Bits (n+2)) :
+    (binaryDevice n).load z x = z (QuantumSearchOne.leading x) / 2 := by
+  let e := Fin.appendEquiv (α:=Bool) n 2
+  obtain ⟨⟨a,b⟩,rfl⟩ := e.surjective x
+  rw [binaryDevice, load_at]
+  rw [show QuantumSearchOne.leading (e (a,b)) = a from leading_append a b]
+  simp [QuantumSearchOne.uniform, pack, div_eq_mul_inv]
+
+set_option maxRecDepth 4096 in
+private theorem address_mode (e : A × B ≃ X) (four : Fintype.card B = 4) (i : X) :
+    finalState (deviceAt e four) 1 i (mode (e.symm i).1) = mode i := by
+  obtain ⟨⟨a,b⟩,rfl⟩ := e.surjective i
+  rw [e.symm_apply_apply]
+  exact final_modeAt e four a b
+
+set_option maxRecDepth 4096 in
+theorem binary_final (n : ℕ) (x : Bits (n+2)) :
+    finalState (binaryDevice n) 1 x (mode (QuantumSearchOne.leading x)) = mode x :=
+  address_mode (A:=Bits n) (B:=Bits 2) (X:=Bits (n+2)) (Fin.appendEquiv n 2) suffix_size x
+
+theorem binary_perfect (n : ℕ) (x : Bits (n+2)) :
+    success (QuantumSearchRegister.reader (binaryDevice n) (mode (QuantumSearchOne.leading x))
+      (mode_norm _)) 1 x = 1 := by
+  unfold success
+  rw [← QuantumSearchRegister.final_eq, binary_final]
+  simp [mode, EuclideanSpace.single_apply]
+
+/-- One device on 100 address qubits uses the computational basis ket of the first 98 bits. -/
+theorem hundred : ∃ D : Device (Bits 98) (Bits 100) ℂ, ∀ x : Bits 100,
+    success (QuantumSearchRegister.reader D (mode (QuantumSearchOne.leading x))
+      (mode_norm _)) 1 x = 1 :=
+  ⟨binaryDevice 98, binary_perfect 98⟩
+
 end
 end PhysicalPnp.QuantumSearchRegisterFour
