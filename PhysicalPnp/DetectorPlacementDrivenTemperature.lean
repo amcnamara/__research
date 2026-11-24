@@ -130,6 +130,50 @@ theorem schedule_at (F : CNF (Fin n)) (z : Pattern n) (one : ground F={z})
       _ = _ := by simp [B]; ring
   exact measure.trans (by rw [Finset.mul_sum]; exact Finset.sum_le_sum (fun j mem=>bound j (Finset.mem_range.mp mem)))
 
+theorem variation_mono (β : ℕ→ℝ) : Monotone (variation β) := by
+  apply monotone_nat_of_le_succ
+  intro j
+  rw [variation,variation,Finset.sum_range_succ]
+  exact le_add_of_nonneg_right (le_max_right _ _)
+
+theorem width_nonneg (F : CNF (Fin n)) : 0≤width F := by
+  have hm : (1:ℝ)≤(padded F).length := by
+    exact_mod_cast List.length_pos_iff.mpr (padded_ne_nil F)
+  exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr hm)
+
+/-- Bounding all prefix costs by the one at the last actual update gives a
+single variation parameter. This is valid for the empty schedule as well. -/
+theorem total_bound (F : CNF (Fin n)) (z : Pattern n) (one : ground F={z})
+    (β : ℕ→ℝ) (K : ℕ→Kernel (Pattern n)) (t r : ℕ)
+    (hβ : ∀j,j<t→0≤β j) (localMoves : ∀j,j<t→Locality.bounded (K j) r)
+    (stable : ∀j,j<t→Locality.stable F (β j) (K j)) :
+    Locality.scheduleHit F (window K 0 t) ≤
+      ((t:ℝ)*(((punctured z r).card:ℝ)/(2:ℝ)^n))*multiplier F β (t-1) := by
+  have growth : Monotone (multiplier F β) := fun _ _ h=>Real.exp_le_exp.mpr
+    (mul_le_mul_of_nonneg_left (variation_mono β h) (width_nonneg F))
+  have cap := Finset.sum_le_sum (s:=Finset.range t) (g:=fun _=>multiplier F β (t-1))
+    (fun j hj=>growth (Nat.le_pred_of_lt (Finset.mem_range.mp hj)))
+  have hit := schedule_at F z one β K t r hβ localMoves stable
+  apply hit.trans
+  calc
+    _ ≤ _ := mul_le_mul_of_nonneg_left cap (by positivity)
+    _ = _ := by simp; ring
+
+/-- Positive hit probability forces enough inverse-temperature variation to
+cover the deficit between that probability and the fixed-temperature
+boundary count. The logarithm is only taken at a strictly positive argument. -/
+theorem required_variation (F : CNF (Fin n)) (z : Pattern n) (one : ground F={z})
+    (β : ℕ→ℝ) (K : ℕ→Kernel (Pattern n)) (t r : ℕ)
+    (hβ : ∀j,j<t→0≤β j) (localMoves : ∀j,j<t→Locality.bounded (K j) r)
+    (stable : ∀j,j<t→Locality.stable F (β j) (K j))
+    (p : ℝ) (hp : 0<p) (success : p≤Locality.scheduleHit F (window K 0 t)) :
+    Real.log (p / ((t:ℝ)*(((punctured z r).card:ℝ)/(2:ℝ)^n))) ≤ width F*variation β (t-1) := by
+  have paid := success.trans (total_bound F z one β K t r hβ localMoves stable)
+  have rate := pos_of_mul_pos_left (lt_of_lt_of_le hp paid) (Real.exp_pos _).le
+  have ratio : p / ((t:ℝ)*(((punctured z r).card:ℝ)/(2:ℝ)^n)) ≤ multiplier F β (t-1) :=
+    (div_le_iff₀ rate).mpr (by simpa only [mul_comm (multiplier F β (t-1))] using paid)
+  exact (Real.log_le_log (div_pos hp rate) ratio).trans_eq (Real.log_exp _)
+
 theorem no_cooling (F : CNF (Fin n)) (z : Pattern n) (one : ground F={z})
     (β : ℕ→ℝ) (K : ℕ→Kernel (Pattern n)) (t r : ℕ)
     (down : Antitone β) (hβ : ∀j,j<t→0≤β j)
