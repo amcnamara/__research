@@ -6,6 +6,7 @@ import PhysicalPnp.HistoryBoundaryOrderedLift
 import PhysicalPnp.HistoryBoundaryCodeCapacity
 import PhysicalPnp.HistoryBoundaryDegreeTrials
 import PhysicalPnp.HistoryBoundaryFaultTolerant
+import PhysicalPnp.HistoryBoundaryQuarterCode
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -277,6 +278,22 @@ private def damagedTrajectories : IO Unit := do
       matchedRuns := matchedRuns+1
   IO.println s!"All {matchedRuns} noisy XOR trajectories matched the clean verdicts and update counts after one erasure and one insertion at every cell refresh, including loading."
 
+private def quarterReceipts : IO Unit := do
+  let table := Vector.ofFn (HistoryBoundaryQuarterCode.numberedCode (k := 2) (q := 4) (by decide))
+  let code : Fin 4 → Finset (Fin 12) := fun i => table[i.val]
+  let mut checkedReceipts := 0
+  for bits in List.range (2^12) do
+    let received : Finset (Fin 12) := Finset.univ.filter (fun i => bits.testBit i.val)
+    for state in List.finRange 4 do
+      let sent := code state
+      if (sent \ received).card ≤ 1 && (received \ sent).card ≤ 2 then
+        unless HistoryBoundaryCodeNoise.candidates code 1 received == {state} do
+          throw (IO.userError "A quarter-budget receipt decoded to the wrong logical state")
+        checkedReceipts := checkedReceipts+1
+  unless checkedReceipts == 616 do
+    throw (IO.userError "Unexpected number of admissible state and receipt pairs")
+  IO.println "Among all 4,096 patterns of 12 ports, the four-state code correctly decoded every one of 616 state–receipt pairs with at most one loss and two insertions."
+
 def main : IO Unit := do
   checked false
   checked true
@@ -289,3 +306,4 @@ def main : IO Unit := do
   encodedCells
   degreeSearch
   damagedTrajectories
+  quarterReceipts
