@@ -83,6 +83,25 @@ theorem cell_value (x : Bits m) (i : ℤ) (writes : List (ℤ × ℕ)) :
     · simp [cell, Program.readCell, eq, Cell.value]
     · simpa only [cell, Program.readCell, eq, if_false] using ih
 
+/-- With the current write log fixed, a sign is listed exactly when toggling it
+changes the numerical symbol the guest would read from this tape square. -/
+theorem cell_sensitive (x : Bits m) (j : Fin m) (i : ℤ) (writes : List (ℤ × ℕ)) :
+    j ∈ (cell m i writes).sites ↔
+      Program.readCell (word (ClauseOverlapLadder.toggle x j)) i writes ≠ Program.readCell (word x) i writes := by
+  rw [← cell_value, ← cell_value]
+  cases cell m i writes with
+  | known k => simp [Cell.sites, Cell.value]
+  | sign site inv =>
+    by_cases same : site = j
+    · subst site
+      have inj : Function.Injective (fun b : Bool => mark (.bit b)) :=
+        fun _ _ h => Mark.bit.inj (ConeLoader.markIndex.injective (Fin.ext h))
+      simp only [Cell.sites, Finset.mem_singleton, true_iff, Cell.value, ClauseOverlapLadder.toggle, if_pos rfl]
+      intro h
+      have bits := inj h
+      cases hbit : x j <;> cases inv <;> simp [hbit] at bits
+    · simp [Cell.sites, Cell.value, ClauseOverlapLadder.toggle, same, Ne.symm same]
+
 /-- Execute one transition and retain the source of its read, if it was an input sign. -/
 def tick (tab : Program.Table) (x : Bits m) (s : Program.State) : Program.State × Finset (Fin m) :=
   match s.pc with
@@ -150,5 +169,24 @@ theorem stable (tab : Program.Table) (u : ℕ) (x y : Bits m)
   refine ⟨congrArg Prod.snd same, ?_⟩
   simp only [Program.answer, ← state_eq]
   rw [same]
+
+/-- When the guest is the catalog image of an ordinary machine, its full
+native timed control also replays, including live controls at the timeout. -/
+theorem native_replay (M : Machine) (u : ℕ) (x y : Bits m)
+    (agree : ∀ i ∈ observed (Program.source M) u x, y i = x i) :
+    (M.run (M.initial (word y) []) u).control = (M.run (M.initial (word x) []) u).control := by
+  have h := congrArg (fun s => s.1.pc) (replay (Program.source M) u x y agree)
+  simp only [state_eq, Program.native] at h
+  have inj : Function.Injective (Program.label (q:=M.extraStates)) := by
+    intro c d same
+    cases c with
+    | halt a => cases d with
+      | halt b => cases a <;> cases b <;> simp_all [Program.label]
+      | live j => cases a <;> simp [Program.label] at same
+    | live i => cases d with
+      | halt b => cases b <;> simp [Program.label] at same
+      | live j =>
+        exact congrArg Control.live (Fin.ext (Nat.add_right_cancel same))
+  exact inj h
 
 end PhysicalPnp.FixedSearch.ParityProbe
