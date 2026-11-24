@@ -166,5 +166,48 @@ theorem rank_sum (d : Device A X K) (ρ : X → Density A) (perfect : ∀ i, bor
   rw [Fintype.card_sigma] at total
   simpa only [← Matrix.IsHermitian.rank_eq_card_non_zero_eigs] using total
 
+theorem rank_positive (ρ : Density A) : 1 ≤ ρ.op.rank := by
+  obtain ⟨j,live,_⟩ := supported (spectral ρ) (fun _ => 0)
+  rw [ρ.positive.1.rank_eq_card_non_zero_eigs]
+  exact Fintype.card_pos_iff.mpr ⟨⟨j, live.ne'⟩⟩
+
+theorem rank_one_of_saturation (d : Device A X K) (ρ : X → Density A)
+    (perfect : ∀ i, born d (ρ i).op 1 i = 1) (full : Fintype.card X = 4 * Fintype.card A)
+    (i : X) : (ρ i).op.rank = 1 := by
+  have lower (j : X) (_ : j ∈ Finset.univ) := rank_positive (ρ j)
+  have count : (∑ _ : X, (1:ℕ)) = 4 * Fintype.card A := by simpa using full
+  have equal : (∑ _ : X, (1:ℕ)) = ∑ j, (ρ j).op.rank :=
+    le_antisymm (Finset.sum_le_sum lower) ((rank_sum d ρ perfect).trans_eq count.symm)
+  exact ((Finset.sum_eq_sum_iff_of_le lower).mp equal i (Finset.mem_univ _)).symm
+
+/-- A trace-one operator of rank one is the projector onto a normalized ket. -/
+theorem ket_of_rank_one (ρ : Density A) (one : ρ.op.rank = 1) :
+    ∃ z : Memory A, ‖z‖=1 ∧ ρ.op = outer z := by
+  obtain ⟨j,live,_⟩ := supported (spectral ρ) (fun _ => 0)
+  have unique : Fintype.card (Active ρ) ≤ 1 := by
+    rw [← ρ.positive.1.rank_eq_card_non_zero_eigs, one]
+  have zero (k : A) (hk : k ≠ j) : (spectral ρ).weight k = 0 := by
+    by_contra nz
+    exact hk (congrArg Subtype.val ((Fintype.card_le_one_iff.mp unique) ⟨k,nz⟩ ⟨j,live.ne'⟩))
+  have mass := (spectral ρ).mass
+  rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ _) (fun k _ hk => zero k hk)] at mass
+  refine ⟨(spectral ρ).ket j, (spectral ρ).unit j, ?_⟩
+  rw [← spectral_matrix ρ, matrix, Finset.sum_eq_single_of_mem j (Finset.mem_univ _)
+    (fun k _ hk => by rw [zero k hk]; simp), mass]
+  simp
+
+theorem pure_at_capacity (d : Device A X K) (ρ : X → Density A)
+    (perfect : ∀ i, born d (ρ i).op 1 i = 1) (full : Fintype.card X = 4 * Fintype.card A)
+    (i : X) : ∃ z : Memory A, ‖z‖=1 ∧ (ρ i).op = outer z :=
+  ket_of_rank_one (ρ i) (rank_one_of_saturation d ρ perfect full i)
+
+/-- If every advice matrix has full rank, a single query can return at most four targets. -/
+theorem full_rank_four [Nonempty A] (d : Device A X K) (ρ : X → Density A)
+    (perfect : ∀ i, born d (ρ i).op 1 i = 1) (full : ∀ i, (ρ i).op.rank = Fintype.card A) :
+    Fintype.card X ≤ 4 := by
+  have bound := rank_sum d ρ perfect
+  simp only [full, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at bound
+  exact Nat.le_of_mul_le_mul_right bound Fintype.card_pos
+
 end
 end PhysicalPnp.QuantumSearchMixedAdvice
