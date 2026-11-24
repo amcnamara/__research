@@ -1,0 +1,55 @@
+import PhysicalPnp.ClauseBalancedPadReadout
+import PhysicalPnp.ClauseThermalTwin
+import PhysicalPnp.ClauseThermalPinSharp
+import PhysicalPnp.ClauseLinearWord
+import PhysicalPnp.ClauseEvenPadWork
+
+open PhysicalPnp
+
+private def check (ok : Bool) (message : String) : IO Unit :=
+  unless ok do throw (IO.userError message)
+
+private def singleBlock : IO Unit := do
+  let counts := [false,true].map (fun b => ((List.finRange 256).filter (fun idx =>
+    ClauseRegularPad.block.eval (Fin.cases b (fun j : Fin 8=>idx.val.testBit j.val)))).length)
+  check (counts==[27,24]) "Unexpected ground degeneracies on the two host sectors"
+  let left := ClauseThermalTwin.localWeight (1/2:ℚ) false
+  let right := ClauseThermalTwin.localWeight (1/2:ℚ) true
+  check (left != right && (ClauseThermalTwin.factor (0:ℕ))==648)
+    "The single-block or twin-block partition disagrees"
+  IO.println s!"Single-block ground counts {counts}. At z=1/2 the two weights are {left} and {right}. Each twin sector has 648 ground extensions."
+
+private def pairClamps : IO Unit := do
+  for b in [false,true] do
+    let f := ClauseThermalPinTomography.parityFile b
+    let mut count := 0
+    for mask in List.finRange 8 do
+      let s := (Finset.univ : Finset (Fin 3)).filter (fun j=>mask.val.testBit j.val)
+      if s.card≤2 then
+        for m in List.finRange 8 do
+          let a := fun j : Fin 3=>m.val.testBit j.val
+          check (ClauseThermalPinTomography.observed f s a==1) "A two-port parity control disagrees"
+          count := count+1
+    let reading := ClauseThermalPinTomography.observed f Finset.univ (![true,false,false])
+    check (reading==(if b then 0 else 1) && count==56) "The three-port reading disagrees"
+    IO.println s!"SAT {b}, {count} checks across seven pin sets agreed at one. Pinning all three sites to 100 gave {reading}."
+
+private def padding (b : Bool) : IO Unit := do
+  let f := ClauseLinearWord.cube b
+  let even := (ClauseEvenPad.report f).value
+  let balanced := ClauseBalancedPad.formula f
+  let regular := ClauseBalancedPad.regular f
+  let l0 := SerializedCNFSize.length even
+  let l1 := SerializedCNFSize.length balanced
+  let l2 := SerializedCNFSize.length regular
+  check (even.length==558 && l0==33535 && balanced.length==768 && l1==47485 &&
+    regular.length==13284 && l2==1119993) "Padding clause counts or binary lengths disagree"
+  let atPort := ClauseProductMean.mean balanced (ClauseThermalPort.pinned (ClauseBalancedPad.data f 0) b)
+  check (atPort==96) "An actual host mean differs from 96"
+  IO.println s!"SAT {b}, padded sizes {l0}, {l1}, {l2} bits. The occurrence-balanced file contains {balanced.length} clauses and its host reading is {atPort}."
+
+def main : IO Unit := do
+  singleBlock
+  pairClamps
+  padding false
+  padding true

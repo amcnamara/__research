@@ -3,6 +3,8 @@ import PhysicalPnp.QuantumSearchClassical
 import PhysicalPnp.QuantumCausalRoutingVector
 import PhysicalPnp.QuantumRawParityPairsSetup
 import PhysicalPnp.QuantumRawParityMachine
+import PhysicalPnp.ReversibleLineComplexity
+import PhysicalPnp.LastSymbolMachine
 
 open PhysicalPnp
 
@@ -69,7 +71,30 @@ private def signedChain : IO Unit := do
     require (answer==expected) "The relative phase on the final pair is wrong"
   IO.println s!"Both 6237-bit parity controls agreed with the one-pass reader using {schedule.length} coherent pairs and {work} public offset comparisons."
 
+private def nativeCircuit (x : Word) (expected : Bool) (size count : ℕ) : IO Unit := do
+  let machine := LastSymbolControl.verifier
+  let ticks := 2*(x.length+1)+1
+  let cells := ReversibleLine.space x.length ticks
+  let gates := ReversibleLine.program x.length ticks
+  require (cells==size && gates.length==count) "Wrong physical resource count for the native circuit"
+  let mut row := (Array.range cells).map (ReversibleLine.input machine.device x)
+  for g in gates do
+    let i := g.pos
+    if hi : i<row.size then
+      if hj : i+1<row.size then
+        let table := (ReversibleLine.decode (machine.device.load false .blank) machine.device.tick g).table
+        let pair := table (row[i],row[i+1])
+        row := (row.set i pair.1).setIfInBounds (i+1) pair.2
+      else throw (IO.userError "Right gate endpoint beyond the allocated line")
+    else throw (IO.userError "Left gate endpoint beyond the allocated line")
+  let some cell := row[0]? | throw (IO.userError "Missing origin")
+  require (machine.device.read cell.value==expected) "Circuit output at the origin disagrees with the last bit"
+
 def main : IO Unit := do
   diffusion
   rawDecision
   signedChain
+  nativeCircuit [true,false] false 60 2740
+  nativeCircuit [false,true] true 60 2740
+  nativeCircuit [false,false,true] true 95 5810
+  IO.println "Native last-bit circuit recovered both answers at length two with 2740 gates on 60 cells. The length-three control used 5810 gates on 95 cells."
