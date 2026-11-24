@@ -214,6 +214,20 @@ theorem separates (ok : e+s≤239) (obstruction : ¬Covered e s) : ¬PEqualsNP :
 theorem width_separates (ok : e+s≤239) (obstruction : ¬CoversAt e s imageBits) : ¬PEqualsNP :=
   separates ok (fun cover=>obstruction ((installed_iff ok).mpr cover))
 
+/-- A different failing file and fault history may witness each
+affordable setting, provided all the files fit the common cutoff. -/
+theorem data_separates (ok : e+s≤239) (misses : ∀r : Polynomial ℕ,∃N : ℕ,
+    ∀i u : ℕ,i≤u → dataBits i u≤r.eval N → ∃x : Word,x.length≤N ∧ HistoryCNF.BinarySAT x ∧
+    ∃b : Bench e s,(attemptLog b i u x).1=none) : ¬PEqualsNP := by
+  apply separates ok
+  intro covered
+  obtain ⟨r,works⟩ := (data_iff ok).mpr covered
+  obtain ⟨N,fail⟩ := misses r
+  obtain ⟨i,u,listed,within,all⟩ := works N
+  obtain ⟨x,short,yes,b,miss⟩ := fail i u listed within
+  have hit := all b x short yes
+  simp [miss] at hit
+
 theorem data_mono {i u j v : ℕ} (index : i≤j) (deadline : u≤v) : dataBits i u≤dataBits j v := by
   have prod : (u+1)*(i+5)≤(v+1)*(j+5) := Nat.mul_le_mul (by omega) (by omega)
   have state : states i u≤states j v := by
@@ -223,25 +237,29 @@ theorem data_mono {i u j v : ℕ} (index : i≤j) (deadline : u≤v) : dataBits 
   unfold dataBits FixedProgram.Table.size
   gcongr
 
+theorem unit_index (ok : e+s≤239) (b : Bool→Bench e s) (i u : ℕ) (listed : i≤u)
+    (both : ∀v : Bool,(attemptLog (b v) i u (Units.file v)).1.isSome=true) :
+    32768 ≤ i := by
+  apply Nat.le_of_not_gt
+  intro small
+  have same := same_prediction i u small
+  cases reply : Program.answer (catalog i) u (Units.question false) with
+  | false =>
+    have found := both false
+    rw [answer ok _ _ _ listed,read_code i u listed,unit_trial,reply] at found
+    contradiction
+  | true =>
+    have found := both true
+    rw [answer ok _ _ _ listed,read_code i u listed,unit_trial,same.symm.trans reply] at found
+    contradiction
+
 /-- Every eligible setting that solves both six-bit units reserves this
 many ports in the data image alone. The bound is a property of this
 particular table spelling and compiler. -/
 theorem unit_floor (ok : e+s≤239) (b : Bool→Bench e s) (i u : ℕ) (listed : i≤u)
     (both : ∀v : Bool,(attemptLog (b v) i u (Units.file v)).1.isSome=true) :
     2^193≤dataBits i u := by
-  have indexBound : 32768 ≤ i := by
-    apply Nat.le_of_not_gt
-    intro small
-    have same := same_prediction i u small
-    cases reply : Program.answer (catalog i) u (Units.question false) with
-    | false =>
-      have found := both false
-      rw [answer ok _ _ _ listed,read_code i u listed,unit_trial,reply] at found
-      contradiction
-    | true =>
-      have found := both true
-      rw [answer ok _ _ _ listed,read_code i u listed,unit_trial,same.symm.trans reply] at found
-      contradiction
+  have indexBound := unit_index ok b i u listed both
   exact (show 2^193≤dataBits 32768 32768 by decide).trans (data_mono indexBound (indexBound.trans listed))
 
 end PhysicalPnp.FixedSearch.ClockedDescription.Calibration
