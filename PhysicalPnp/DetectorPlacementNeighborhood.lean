@@ -124,4 +124,47 @@ theorem one_site_predecessors (valid : Finset I → Prop) [DecidablePred valid] 
     (β : ℝ) (T : Finset I) : (predecessors (chain valid E β) T).card ≤ Fintype.card I := by
   simpa using predecessor_count (chain valid E β) 1 T (fun _ pos => chain_support valid E β pos)
 
+theorem legal_toggle_positive (valid : Finset I → Prop) [DecidablePred valid]
+    (E : Finset I → ℝ) (β : ℝ) (S : Finset I) (i : I) (start : valid S) (dest : valid (toggle S i)) :
+    0 < (chain valid E β).prob S (toggle S i) := by
+  let law := WarmScanCoupling.uniform I
+  let update := DetectorPlacementMetropolis.site valid E β
+  have coin : 0 < law.p i := by
+    change 0 < 1/(Fintype.card I : ℝ)
+    positivity
+  have moves : 0 < (update i).prob S (toggle S i) := by
+    simp [update,DetectorPlacementMetropolis.site,DetectorPlacementMetropolis.toggle_ne,
+      DetectorPlacementMetropolis.acceptance,start,dest,Real.exp_pos]
+  exact (mul_pos coin moves).trans_le (Finset.single_le_sum (s:=Finset.univ)
+    (fun j _ => mul_nonneg (law.nonneg j) ((update j).nonneg S (toggle S i))) (Finset.mem_univ i))
+
+/-- At a saturated budget, every incoming one-site move is a repair of
+exactly one absent installed site. Each such repair has positive probability
+at finite inverse temperature. -/
+theorem saturated_predecessors (E : Finset I → ℝ) (β : ℝ) (k : ℕ) (T : Finset I) (full : T.card=k) :
+    (predecessors (chain (fun S : Finset I => S.card≤k) E β) T).card = k := by
+  let valid := fun S : Finset I => S.card≤k
+  have eq : predecessors (chain valid E β) T = T.image T.erase := by
+    ext S
+    simp only [predecessors,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_image]
+    constructor
+    · rintro ⟨different,positive⟩
+      rcases DetectorPlacementMetropolis.local_step valid E β positive with same|⟨i,moved,ok,_⟩
+      · exact (different same.symm).elim
+      · have sourceEq : S=toggle T i := by rw [moved,DetectorPlacementMetropolis.toggle_twice]
+        have belongs : i∈T := by
+          by_contra missing
+          change S.card≤k at ok
+          simp [sourceEq,toggle,missing,full] at ok
+        exact ⟨i,belongs,by simp [sourceEq,toggle,belongs]⟩
+    · rintro ⟨i,belongs,rfl⟩
+      have recovered : toggle (T.erase i) i=T := by simp [toggle,Finset.insert_erase belongs]
+      refine ⟨fun equal => Finset.not_mem_erase i T (by rwa [equal]),?_⟩
+      have old : valid (T.erase i) := (Finset.card_le_card (T.erase_subset i)).trans full.le
+      have new_ : valid (toggle (T.erase i) i) := recovered.symm ▸ full.le
+      have positive := legal_toggle_positive valid E β (T.erase i) i old new_
+      rwa [recovered] at positive
+  rw [show predecessors (chain (fun S : Finset I => S.card≤k) E β) T = T.image T.erase from eq,
+    Finset.card_image_of_injOn T.erase_injOn,full]
+
 end PhysicalPnp.DetectorPlacement.Neighborhood
