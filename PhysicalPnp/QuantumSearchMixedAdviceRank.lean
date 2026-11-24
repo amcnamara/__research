@@ -209,5 +209,20 @@ theorem full_rank_four [Nonempty A] (d : Device A X K) (ρ : X → Density A)
   simp only [full, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at bound
   exact Nat.le_of_mul_le_mul_right bound Fintype.card_pos
 
+theorem binary_advice_floor {a n : ℕ}
+    (d : Device (QuantumSearchAdvice.Bits a) (QuantumSearchAdvice.Bits (n+2)) K)
+    (ρ : QuantumSearchAdvice.Bits (n+2) → Density (QuantumSearchAdvice.Bits a))
+    (perfect : ∀ i, born d (ρ i).op 1 i = 1) : n ≤ a := by
+  have bound := density_exact_dimension d ρ perfect
+  simp only [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, pow_add] at bound
+  apply (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
+  omega
+
+theorem hundred_pure (d : Device (QuantumSearchAdvice.Bits 98) (QuantumSearchAdvice.Bits 100) K)
+    (ρ : QuantumSearchAdvice.Bits 100 → Density (QuantumSearchAdvice.Bits 98))
+    (perfect : ∀ i, born d (ρ i).op 1 i = 1) (i : QuantumSearchAdvice.Bits 100) :
+    ∃ z : Memory (QuantumSearchAdvice.Bits 98), ‖z‖ = 1 ∧ (ρ i).op = outer z :=
+  pure_at_capacity d ρ perfect (by norm_num [QuantumSearchAdvice.Bits, Fintype.card_fun]) i
+
 end
 end PhysicalPnp.QuantumSearchMixedAdvice
