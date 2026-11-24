@@ -23,6 +23,11 @@ theorem word_count (b : ℕ) : Fintype.card (Word b)=2^(5*b) := by
 theorem site_count (b : ℕ) : Fintype.card (Site b)=5*b := by
   simp [Site, Nat.mul_comm]
 
+/-- Number the five positions of each pentagon consecutively in an ordinary bit word. -/
+def bits (b : ℕ) : Word b ≃ (Fin (5*b) → Bool) :=
+  (Equiv.curry (Fin b) (Fin 5) Bool).symm.trans
+    (Equiv.arrowCongr (finProdFinEquiv.trans (finCongr (Nat.mul_comm b 5))) (Equiv.refl Bool))
+
 theorem amp_sq (m x : Word b) : amp m x * amp m x=1 := by
   simp only [amp, ← Finset.prod_mul_distrib, PairHiddenQuantumBlock.amp_sq, Finset.prod_const_one]
 
@@ -55,5 +60,15 @@ def read (prepared outcome : Word b) : ℚ := ((overlap prepared outcome:ℚ)/32
 
 theorem read_eq (m n : Word b) : read m n=if m=n then 1 else 0 := by
   by_cases h : m=n <;> simp [read, overlap_eq, h]
+
+/-- The normalized complex tensor ket in the computational basis. -/
+noncomputable def ket (m x : Word b) : ℂ := ∏ s, PairHiddenQuantumBlock.ket (m s) (x s)
+
+theorem ket_overlap (m n : Word b) :
+    (∑x : Word b, starRingEnd ℂ (ket m x) * ket n x) = if m=n then 1 else 0 := by
+  simp only [ket, map_prod, ← Finset.prod_mul_distrib]
+  rw [← Fintype.prod_sum (fun s (v : PairHiddenQuantumBlock.Word) =>
+    starRingEnd ℂ (PairHiddenQuantumBlock.ket (m s) v) * PairHiddenQuantumBlock.ket (n s) v)]
+  simp [PairHiddenQuantumBlock.ket_overlap, Fintype.prod_ite_zero, funext_iff]
 
 end PhysicalPnp.PairHiddenQuantumTensor
