@@ -133,4 +133,71 @@ theorem reads_iff [Fintype S] (code : S → Cells b) (e s : ℕ) :
     AllReads code e s ↔ Distance code e s :=
   ⟨distance_of_reads code e s, fun h f => ⟨read code s f, upward_read code s f, read_received code h f⟩⟩
 
+/-- For each compatible triple, turn on every coordinate of its output codeword. -/
+def transition [Fintype S] [DecidableEq S] (code : S → Cells b) (s : ℕ) (R : Rule S)
+    (l m r : Cells b) : Cells b :=
+  (HistoryBoundaryOrderedLift.step R
+    (candidates code s l) (candidates code s m) (candidates code s r)).biUnion code
+
+theorem increasing_transition [Fintype S] [DecidableEq S] (code : S → Cells b) (s : ℕ)
+    (R : Rule S) : Increasing (transition code s R) := by
+  intro l m r l' m' r' hl hm hr k hk
+  obtain ⟨q, possible, emits⟩ := Finset.mem_biUnion.mp hk
+  exact Finset.mem_biUnion.mpr ⟨q, HistoryBoundaryOrderedLift.ordered_step R
+    (candidates_mono code s hl) (candidates_mono code s hm) (candidates_mono code s hr) possible, emits⟩
+
+theorem transition_received [Fintype S] [DecidableEq S] (code : S → Cells b) {e s : ℕ}
+    (sep : Distance code e s) (R : Rule S) (i j k : S) (x y z : Cells b)
+    (rx : Received e s (code i) x) (ry : Received e s (code j) y) (rz : Received e s (code k) z) :
+    transition code s R x y z = code (R i j k) := by
+  simp [transition, candidates_received code sep i x rx, candidates_received code sep j y ry,
+    candidates_received code sep k z rz, HistoryBoundaryOrderedLift.step]
+
+theorem universal_iff [Fintype S] (code : S → Cells b) (e s : ℕ) :
+    Universal code e s ↔ Distance code e s := by
+  classical
+  refine ⟨fun h => distance_of_reads code e s h.1, fun sep => ⟨(reads_iff code e s).mpr sep, ?_⟩⟩
+  exact fun R => ⟨transition code s R, increasing_transition code s R, transition_received code sep R⟩
+
+theorem same_budget [Fintype S] (code : S → Cells b) {e s e' s' : ℕ} (h : e + s = e' + s') :
+    Universal code e s ↔ Universal code e' s' := by
+  simp only [universal_iff, Distance, h]
+
+theorem zero_errors [Fintype S] (code : S → Cells b) :
+    Universal code 0 0 ↔ HistoryBoundaryCodeCapacity.Universal code := by
+  rw [universal_iff, HistoryBoundaryCodeCapacity.universal_iff]
+  have zero (u v : Cells b) : directed u v = 0 ↔ u ⊆ v := by
+    simp [directed, Finset.sdiff_eq_empty_iff_subset]
+  constructor
+  · intro d i j sub
+    by_contra different
+    exact (Nat.ne_of_gt (d i j different)) ((zero _ _).mpr sub)
+  · intro sep i j different
+    exact Nat.pos_of_ne_zero (fun h => different (sep i j ((zero _ _).mp h)))
+
+/-- An adversary may perturb every stored cell after loading and after every tick. -/
+def Trajectory (e s : ℕ) (start : ℤ → Cells b) (step : Rule (Cells b))
+    (observed : ℕ → ℤ → Cells b) : Prop :=
+  (∀ i, Received e s (start i) (observed 0 i)) ∧
+  ∀ t i, Received e s (tickLine step (observed t) i) (observed (t + 1) i)
+
+theorem tracks [Fintype S] [DecidableEq S] (code : S → Cells b) {e s : ℕ}
+    (sep : Distance code e s) (R : Rule S) (start : ℤ → S) (observed : ℕ → ℤ → Cells b)
+    (h : Trajectory e s (code ∘ start) (transition code s R) observed) (t : ℕ) (i : ℤ) :
+    Received e s (code (evolve R start t i)) (observed t i) := by
+  induction t generalizing i with
+  | zero => exact h.1 i
+  | succ t ih =>
+    have exactStep : tickLine (transition code s R) (observed t) i = code (evolve R start (t+1) i) :=
+      transition_received code sep R _ _ _ _ _ _ (ih (i-1)) (ih i) (ih (i+1))
+    rw [← exactStep]
+    exact h.2 t i
+
+/-- Every allowed history gives the prescribed Boolean answer at every time and site. -/
+theorem observed_evolution [Fintype S] [DecidableEq S] (code : S → Cells b) {e s : ℕ}
+    (sep : Distance code e s) (R : Rule S) (start : ℤ → S) (observed : ℕ → ℤ → Cells b)
+    (h : Trajectory e s (code ∘ start) (transition code s R) observed) (f : S → Bool) (t : ℕ) (i : ℤ) :
+    read code s f (observed t i) = f (evolve R start t i) :=
+  read_received code sep f _ _ (tracks code sep R start observed h t i)
+
 end PhysicalPnp.HistoryBoundaryCodeNoise
