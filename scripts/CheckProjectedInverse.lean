@@ -3,6 +3,9 @@ import PhysicalPnp.PlantedWitnessRare
 import PhysicalPnp.ProjectionPaddingNative
 import PhysicalPnp.VerifierMaskRepairAdvice
 import PhysicalPnp.VerifierMaskSingletonTest
+import PhysicalPnp.VerifierMaskHybrid
+import PhysicalPnp.ProjectionPaddingExperiment
+import PhysicalPnp.ProjectionPaddingInverse
 
 open PhysicalPnp
 open VerifierMaskSlots (slots candidates)
@@ -132,8 +135,41 @@ private def planted : IO Unit := do
     total := total+2^d
   IO.println s!"Checked {total} planted seeds at eight dimensions, with exactly one missed seed at each dimension."
 
+private def trials : IO Unit := do
+  let x := VerifierMaskMultiplicity.file 2
+  let samples := VerifierMaskSlots.masks (slots .top x)
+  let mut failed := 0
+  let mut total := 0
+  for a in samples.attach do
+    for b in samples.attach do
+      let draws (i : Fin 2) : VerifierMaskHybrid.pool x :=
+        if i.val=0 then ⟨a.val,List.mem_toFinset.mpr a.property⟩
+        else ⟨b.val,List.mem_toFinset.mpr b.property⟩
+      match VerifierMaskHybrid.run 0 x draws with
+      | some w => check (BinarySATVerifier.accepts x w) "Hybrid sampling returned an invalid raw mask"
+      | none => failed := failed+1
+      total := total+1
+  check (total==16 && failed==1) "Two independent shots on the four-point slot register had the wrong failure count"
+  IO.println "The first accepting slot trial returned a checked witness in 15 of 16 two-draw histories."
+
+private def catalogue : IO Unit := do
+  let mut prior := 0
+  for (n,source) in [([] : Word),[],[false],[false]].zipIdx.map Prod.swap do
+    let some x := ProjectionPadding.Experiment.sample 2 n | throw (IO.userError "A bounded catalogue stage lost its earlier witness")
+    let d := max (n+1) prior.size
+    check (x==ProjectionPadding.record d source && ProjectionPadding.strip x==source)
+      "The stage altered its raw counterexample or its padding exponent"
+    check (prior<x.length && ProjectionPaddingReaders.reader n.unpair.1 x != HistoryCNF.binarySATLanguage source)
+      "The printed counterexample did not defeat its numbered reader"
+    prior := x.length
+  check ((ProjectionPadding.Experiment.sample 1 2).isNone && prior==354303)
+    "The bounded diagonal census stopped at an unexpected stage or length"
+  IO.println "The first four catalogue counterexamples had 12, 40, 1467 and 354303 bits. All four inverted to their original source files."
+
 def main : IO Unit := do
   exhaustive
   matched
   planted
   structured
+  trials
+  catalogue
