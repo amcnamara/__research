@@ -12,6 +12,7 @@ import PhysicalPnp.BinarySATTape
 import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
+import PhysicalPnp.ClauseBalancedPadShape
 import PhysicalPnp.ClauseCoverSearchBudget
 import PhysicalPnp.ClauseCoverSearchIndependent
 import PhysicalPnp.ClauseCoverSearchMatching
@@ -19,6 +20,7 @@ import PhysicalPnp.ClauseCoverSearchOrder
 import PhysicalPnp.ClauseCoverSearchOrderBalanced
 import PhysicalPnp.ClauseCoverSearchOrderFamily
 import PhysicalPnp.ClauseEnergyPolynomialCost
+import PhysicalPnp.ClauseEvenPadWork
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseLinearFoldInverseCNF
 import PhysicalPnp.ClauseLinearFoldRawWork
@@ -45,11 +47,15 @@ import PhysicalPnp.ClausePureRepairWork
 import PhysicalPnp.ClauseQuadraticRaw
 import PhysicalPnp.ClauseQuotientCoverLinear
 import PhysicalPnp.ClauseQuotientCoverSearch
+import PhysicalPnp.ClauseRegularPadWord
 import PhysicalPnp.ClauseRepairCube
 import PhysicalPnp.ClauseReversibleControl
+import PhysicalPnp.ClauseSparseEliminateRaw
 import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
+import PhysicalPnp.ClauseThermalPortSpectrum
+import PhysicalPnp.ClauseThermalTwinReal
 import PhysicalPnp.ClauseTriangleRepairWork
 import PhysicalPnp.ClauseWalshCliqueNative
 import PhysicalPnp.ClauseWalshStarMatched
@@ -144,6 +150,8 @@ import PhysicalPnp.ProductFieldBudget
 import PhysicalPnp.ProductFieldCyclic
 import PhysicalPnp.ProductFieldSelection
 import PhysicalPnp.ProductFieldWideClause
+import PhysicalPnp.QuantumCausalOriginEffect
+import PhysicalPnp.QuantumCausalRoutingVector
 import PhysicalPnp.QuantumCausalSweep
 import PhysicalPnp.QuantumCoolingPinnedCircuit
 import PhysicalPnp.QuantumRawParityPairs
@@ -155,9 +163,11 @@ import PhysicalPnp.QuantumSearchFrameQubit
 import PhysicalPnp.QuantumSearchLeakage
 import PhysicalPnp.QuantumSearchMixedAdvice
 import PhysicalPnp.QuantumSearchMixedAdviceNoise
+import PhysicalPnp.QuantumSearchPulseRaw
 import PhysicalPnp.QuantumSearchSaturation
 import PhysicalPnp.QuantumSiteAlgebraUnitary
 import PhysicalPnp.ReferenceChain
+import PhysicalPnp.ReversibleLineUniform
 import PhysicalPnp.SharedSparseWitness
 import PhysicalPnp.SignedCutConcaveResponse
 import PhysicalPnp.SignedCutFlowAuto
