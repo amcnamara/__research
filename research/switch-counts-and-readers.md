@@ -1,0 +1,23 @@
+# How many boundary words represent one SAT model?
+
+Each legal position of a switch specifies its four boundary pins. A word accepted by both the switch and junction readers specifies one successful physical setting. On the two-terminal panel of a CNF $F$, let $c$ count clauses and let $T_F(a)$ count true literal **occurrences** under assignment $a$, including repetitions. A clause with $t>0$ true occurrences admits exactly $2^{t-1}$ odd subsets. These choices are independent once the variable roots are fixed, and the dummy root has two settings. The exact joint count is therefore
+
+$$
+2\sum_{a\models F} 2^{T_F(a)-c}.
+$$
+
+The first pin of each variable root reads out its value. For $X\lor X\lor Y$, the assignments $00,01,10,11$ yield $0,2,4,8$ words. The unequal weights persist even with perfect detectors. [Bijection and counting theorem](../PhysicalPnp/ClauseTwoTerminalMultiplicity.lean) · [Visible root fibers](../PhysicalPnp/ClauseTwoTerminalMultiplicityRoots.lean) · [Physical census](../scripts/CheckTwoTerminalMultiplicity.lean)
+
+## A uniform count on the original variables
+
+For each source occurrence $l$, append the tautology $(\neg l\lor l\lor\neg l)$. That occurrence and its new clause always contribute exactly two true occurrences. With $q$ source occurrences the new formula has $c+q$ clauses and $4q$ occurrences. Its truth value under **each** original assignment is preserved. Every satisfying assignment now has the same number of common words, $2\cdot2^{q-c}$, using natural subtraction. This convention also covers a formula containing an empty clause, whose total count is zero. Dividing by this strictly positive scale recovers the ordinary model count. Thus uniform sampling from the common words, whenever they exist, induces uniform sampling from the original models. Acquiring such samples is a separate algorithmic task. [Balancing construction](../PhysicalPnp/ClauseTwoTerminalBalance.lean) · [File size and total count](../PhysicalPnp/ClauseTwoTerminalBalancedCount.lean) · [Each fixed readout and exact division](../PhysicalPnp/ClauseTwoTerminalBalancedReadout.lean)
+
+## Finding one common word by following the rails
+
+Relax the switch exclusivity rule and find a vertex-simple path between the prescribed terminals in the undirected rail graph. A path using at most one rail of each contact gives a legal tape immediately. When it uses both rails of a contact, search the two cases that delete one of those rails. Every legal solution survives at least one case. The returned witness can be replayed on the original binary SAT file. This is related to the path-with-forbidden-pairs problem. Kolman and Pangrác study forbidden pairs of vertices and restricted graph families. Here the conflict pairs label the two indexed edges of each physical switch. [Actual path and conflict](../PhysicalPnp/ClauseTwoTerminalConflictTrace.lean) · [Raw witness](../PhysicalPnp/ClauseTwoTerminalConflictRaw.lean) · [Kolman and Pangrác](https://kam.mff.cuni.cz/~kolman/papers/fpath3.pdf)
+
+Let $m$ be the switch count and $d$ the nullity of the binary rail-incidence matrix. The number of path searches plus one is at most $4\,2^{\min(m,d)}$. Each visited node costs at most $200(r+1)^2(m+1)^3$ indexed operations for $r$ junctions. A strip with arbitrarily many switches needs at most three searches for every pair of terminals. The open step is a worst-case polynomial bound on a complete search procedure for public SAT panels. [Rank and work](../PhysicalPnp/ClauseTwoTerminalConflictRank.lean) · [Strip control](../PhysicalPnp/ClauseTwoTerminalConflictStrip.lean) · [Executable census](../scripts/CheckTwoTerminalConflict.lean)
+
+## Replacing a single switch by a matching computation
+
+A physical switch admits just 0000, 1100 and 0011. Each cyclic ordering of its four terminals has a contiguous cut where its matrix of entries has rank three. The signed matchgate identities exclude that rank over any field. Independent invertible basis changes on the four pins preserve the obstruction. Exactly **two** additive matching signatures suffice. One permits all four combinations of two independent pairs. The second cancels the 1111 term. Both come from explicit six-vertex weighted graphs. Expanding this identity at $m$ switches can produce $2^m$ terms. Finding a contraction that combines them more efficiently remains open. [Rank obstruction](../PhysicalPnp/ClausePinMatchgateIdentities.lean) · [Two matching graphs](../PhysicalPnp/ClausePinMatchgateSum.lean) · [Cai and Gorenstein](https://theoryofcomputing.org/articles/v010a007/) · [Chen](https://arxiv.org/abs/1511.00778)
