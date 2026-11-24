@@ -291,6 +291,7 @@ import PhysicalPnp.TotalWitnessBitImage
 import PhysicalPnp.TourSwitchAffineChannel
 import PhysicalPnp.TourSwitchAffinePrimeWork
 import PhysicalPnp.TourSwitchCutCeiling
+import PhysicalPnp.TourSwitchCutParityControl
 import PhysicalPnp.TourSwitchDetAverage
 import PhysicalPnp.TourSwitchHorizon
 import PhysicalPnp.TourSwitchHorizonReuse
@@ -302,6 +303,7 @@ import PhysicalPnp.TourSwitchMergeCut
 import PhysicalPnp.TourSwitchParityChannel
 import PhysicalPnp.TourSwitchParseCount
 import PhysicalPnp.TourSwitchParseRelabel
+import PhysicalPnp.TourSwitchPermutationCeiling
 import PhysicalPnp.TourSwitchRawBranchCheck
 import PhysicalPnp.TourSwitchRawChartWork
 import PhysicalPnp.TourSwitchRegularizationWork
