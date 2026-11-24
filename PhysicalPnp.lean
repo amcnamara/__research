@@ -105,10 +105,13 @@ import PhysicalPnp.GroundReadoutGatePolarity
 import PhysicalPnp.GroundReadoutGateSoundUpper
 import PhysicalPnp.GroundReadoutGateTradeoff
 import PhysicalPnp.GroundReadoutTernary
+import PhysicalPnp.HistoryHornBranches
 import PhysicalPnp.HistoryWriterAddress
 import PhysicalPnp.HistoryWriterComposition
 import PhysicalPnp.HistoryWriterConstant
 import PhysicalPnp.HistoryWriterFamily
+import PhysicalPnp.HistoryWriterHornGeometry
+import PhysicalPnp.HistoryWriterHornReduction
 import PhysicalPnp.HistoryWriterNameWidth
 import PhysicalPnp.HistoryWriterNested
 import PhysicalPnp.HistoryWriterSlotKinds
@@ -146,6 +149,7 @@ import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.OracleCantorCode
 import PhysicalPnp.OracleCantorComparison
 import PhysicalPnp.OracleCantorDuration
+import PhysicalPnp.OracleCertificateEnumeration
 import PhysicalPnp.OracleCertificateEnumerationCounter
 import PhysicalPnp.OracleCertificateTransferReplay
 import PhysicalPnp.OracleCoherentExactProbability
