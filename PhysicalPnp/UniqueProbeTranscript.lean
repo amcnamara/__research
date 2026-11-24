@@ -35,17 +35,23 @@ theorem reject_le_expected (M : Mixture S Q R 𝕜) (base : Q→R) : M.rejectCos
   apply mul_le_mul_of_nonneg_left _ (M.nonneg s)
   cases (M.tree s).run base <;> simp
 
-theorem reject_le_cap (M : Mixture S Q R 𝕜) (base : Q→R) (cap : ℕ)
-    (limit : ∀s,(M.tree s).cost base≤cap) : M.rejectCost base≤(1-M.accept base)*cap := by
+theorem reject_le_supported_cap (M : Mixture S Q R 𝕜) (base : Q→R) (cap : ℕ)
+    (limit : ∀s,0<M.weight s → (M.tree s).cost base≤cap) : M.rejectCost base≤(1-M.accept base)*cap := by
   have mass : (∑s,M.weight s*(1-indicator ((M.tree s).run base)))=1-M.accept base := by
     simp only [mul_sub,mul_one,Finset.sum_sub_distrib,M.mass,accept]
   rw [←mass,Finset.sum_mul]
   apply Finset.sum_le_sum
   intro s _
-  cases h : (M.tree s).run base
-  · simp only [h,indicator,Bool.false_eq_true,if_false,sub_zero,mul_one]
-    exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (limit s)) (M.nonneg s)
-  · simp [h,indicator]
+  by_cases pos : 0<M.weight s
+  · cases h : (M.tree s).run base
+    · simp only [h,indicator,Bool.false_eq_true,if_false,sub_zero,mul_one]
+      exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (limit s pos)) (M.nonneg s)
+    · simp [h,indicator]
+  · simp [le_antisymm (le_of_not_gt pos) (M.nonneg s)]
+
+theorem reject_le_cap (M : Mixture S Q R 𝕜) (base : Q→R) (cap : ℕ)
+    (limit : ∀s,(M.tree s).cost base≤cap) : M.rejectCost base≤(1-M.accept base)*cap :=
+  M.reject_le_supported_cap base cap (fun s _=>limit s)
 
 end Mixture
 
@@ -106,11 +112,11 @@ theorem mixed_count (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
 
 /-- A cap on each seed's baseline path is enough. The worst case over all
 inputs and random seeds is at least this large. -/
-theorem worst_count (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
+theorem supported_worst_count (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
     (same : ∀i q,i∉cover q → yes i q=base q) (one : ∀q,(cover q).card≤1) (M : Mixture S Q R 𝕜)
     (no : M.accept base≤1/3) (good : ∀i,2/3≤M.accept (yes i)) (cap : ℕ)
-    (limit : ∀s,(M.tree s).cost base≤cap) : Fintype.card T≤2*cap := by
-  have budget := (charged cover base yes same one M (2/3) good).trans (M.reject_le_cap base cap limit)
+    (limit : ∀s,0<M.weight s → (M.tree s).cost base≤cap) : Fintype.card T≤2*cap := by
+  have budget := (charged cover base yes same one M (2/3) good).trans (M.reject_le_supported_cap base cap limit)
   have factor : 1-M.accept base≤2*(2/3-M.accept base) := by linarith
   have scaled := mul_le_mul_of_nonneg_left factor (Nat.cast_nonneg (Fintype.card T) : (0:𝕜)≤_)
   have pos : 0<1-M.accept base := by linarith
@@ -118,5 +124,29 @@ theorem worst_count (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
   by_contra! small
   have strict := mul_lt_mul_of_pos_right small pos
   nlinarith only [scaled,budget,strict]
+
+theorem worst_count (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
+    (same : ∀i q,i∉cover q → yes i q=base q) (one : ∀q,(cover q).card≤1) (M : Mixture S Q R 𝕜)
+    (no : M.accept base≤1/3) (good : ∀i,2/3≤M.accept (yes i)) (cap : ℕ)
+    (limit : ∀s,(M.tree s).cost base≤cap) : Fintype.card T≤2*cap :=
+  supported_worst_count cover base yes same one M no good cap (fun s _=>limit s)
+
+theorem positive_seed (cover : Q→Finset T) (base : Q→R) (yes : T→Q→R)
+    (same : ∀i q,i∉cover q → yes i q=base q) (one : ∀q,(cover q).card≤1) (M : Mixture S Q R 𝕜)
+    (no : M.accept base≤1/3) (good : ∀i,2/3≤M.accept (yes i)) :
+    ∃s,0<M.weight s ∧ (Fintype.card T+1)/2≤(M.tree s).cost base := by
+  by_contra! small
+  by_cases zero : Fintype.card T=0
+  · have someWeight : ∃s,0<M.weight s := by
+      by_contra! none
+      have allZero : ∀s,M.weight s=0 := fun s=>le_antisymm (none s) (M.nonneg s)
+      have total := M.mass
+      simp [allZero] at total
+    obtain ⟨s,pos⟩ := someWeight
+    have h := small s pos
+    omega
+  · have impossible := supported_worst_count cover base yes same one M no good
+      ((Fintype.card T+1)/2-1) (fun s pos=>by have h := small s pos; omega)
+    omega
 
 end PhysicalPnp.UniqueProbeTranscript
