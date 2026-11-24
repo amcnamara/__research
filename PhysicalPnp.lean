@@ -96,6 +96,7 @@ import PhysicalPnp.FixedSearchCrossingPrepared
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.FixedSearchDescriptionControl
 import PhysicalPnp.FixedSearchEscape
+import PhysicalPnp.FixedSearchFailureRadius
 import PhysicalPnp.FixedSearchFingerprintComparison
 import PhysicalPnp.FixedSearchFingerprintDisturbance
 import PhysicalPnp.FixedSearchMaskReadout
