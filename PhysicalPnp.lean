@@ -122,6 +122,7 @@ import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.GibbsPatternMean
+import PhysicalPnp.GridWitnessOrderRank
 import PhysicalPnp.GroundReadoutChoiceCapacity
 import PhysicalPnp.GroundReadoutDensitySharp
 import PhysicalPnp.GroundReadoutFlowBudget
@@ -293,6 +294,7 @@ import PhysicalPnp.TourSwitchAffinePrimeWork
 import PhysicalPnp.TourSwitchCutCeiling
 import PhysicalPnp.TourSwitchCutParityControl
 import PhysicalPnp.TourSwitchDetAverage
+import PhysicalPnp.TourSwitchExactRows
 import PhysicalPnp.TourSwitchHorizon
 import PhysicalPnp.TourSwitchHorizonReuse
 import PhysicalPnp.TourSwitchLaneRandomAccess
@@ -300,6 +302,10 @@ import PhysicalPnp.TourSwitchLaneTapeTime
 import PhysicalPnp.TourSwitchLaneWholeFile
 import PhysicalPnp.TourSwitchLayerCountsRaw
 import PhysicalPnp.TourSwitchMergeCut
+import PhysicalPnp.TourSwitchPairedDiscoveryTables
+import PhysicalPnp.TourSwitchPairedLinearOptimal
+import PhysicalPnp.TourSwitchPairedOrderRaw
+import PhysicalPnp.TourSwitchPairedPrunedBits
 import PhysicalPnp.TourSwitchParityChannel
 import PhysicalPnp.TourSwitchParseCount
 import PhysicalPnp.TourSwitchParseRelabel
@@ -307,6 +313,7 @@ import PhysicalPnp.TourSwitchPermutationCeiling
 import PhysicalPnp.TourSwitchRawBranchCheck
 import PhysicalPnp.TourSwitchRawChartWork
 import PhysicalPnp.TourSwitchRegularizationWork
+import PhysicalPnp.TourSwitchWeightTriangle
 import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
