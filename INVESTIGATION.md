@@ -1193,3 +1193,21 @@ I cut the four wires at each switch and wrote a bit on each loose end. Someone s
 We tried the two smallest files in a growing family. One says “the variable is true” twice. The other says it is true and also false. Among all 65,536 patterns on each panel, the switch side accepted exactly 81 and the junction side accepted exactly 512. On the first panel two patterns belonged to both sets, and we replayed both. On the second panel the sets missed each other entirely. Lean shows that the two separate counts stay identical as we add variables, even though the answers stay opposite. Knowing exactly how many states fit on either side still leaves us with the question of which states agree across the wires. [The paired files and the proof for every size](research/boundary-word-counts.md)
 
 The same cut also exposed a trap in the opposite direction. A different panel appeared to need a table with over 282 billion rows. Its switches acted on disjoint groups of four wires. We held the order and cut fixed, tested the four wires at each of its 24 switches, and recovered both halves of a history in 96 probes. A long list of possible readings can still have a short rule that answers every query about membership. [The fixed-cut experiment](research/boundary-word-counts.md#an-exponential-table-with-a-short-exact-description)
+
+## 2026-11-24 · Why does one satisfying assignment get four times the weight of another?
+
+Take the clause “X or X or Y.” The panel has two legal boundary words when only Y is true, four when only X is true, and eight when both are true. Each clause chooses an odd subset of its true occurrences. Writing X twice gives the hardware two distinct places to choose it. This matters if we hope to learn about assignments by counting or sampling physical states.
+
+For each occurrence I added a clause that is true under either value of that variable. The old occurrence and the new clause together have two true occurrences under either assignment. Lean checks that every original satisfying assignment now has exactly the same number of boundary words. Reading the variable pins recovers the original assignment, and dividing the total count by the common weight gives the number of SAT models. [Counting and balancing](research/switch-counts-and-readers.md)
+
+## 2026-11-24 · Can panels that always work tell us why the original failed?
+
+A switch can take the left rail or the right rail. Give it a second independently operated copy on the same junctions and the two can take both. In fact two copies already realize every target allowed by ordinary parity equations. This looked like a loss of the SAT information. The count of ways to reach the target still carries it.
+
+On a switch joining three junctions in a chain, the first edge is reachable and the two outer ends together are unreachable. Three copies give seven and six settings for the two requests. Five copies give 61 and 60. Every enlarged panel succeeds. Those four numbers let us recover the original answers. With any number of switches there is an exact version of this calculation. Lean checks the arithmetic, all the way back to the model count of an ordinary binary SAT file. [Replica construction and worked method](research/positive-replica-readouts.md)
+
+## 2026-11-24 · How informative can a one-bit measurement be?
+
+Choose an odd prime, make that many copies, and ask whether the number of successful settings leaves a nonzero remainder when divided by the prime. The answer is the same as for the original board. With enough small primes, a positive count must give at least one “yes.” Lean verifies that one more prime than the number of switches suffices, with each experiment using polynomially many copies.
+
+This locates a very specific physical question. A detector can send just one bit and still be answering something as hard to usefully obtain as a SAT verdict across the full schedule. The visible terminal lights say only that a particular setting succeeded. We still need to account for the work of learning a property of the number of all successful settings. [One-bit readout and its assumptions](research/positive-replica-readouts.md)
