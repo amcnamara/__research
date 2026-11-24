@@ -69,9 +69,11 @@ noncomputable def tapeEquiv (W : Wiring v c q) : Physical W ≃
     exact ⟨⟨x,Option.some.inj hit⟩,Subtype.ext e⟩⟩
 
 noncomputable def wordEquiv (F : LocalReferenceSpin.Formula n) : Physical (wiring F) ≃ Words (publish F) :=
-  (tapeEquiv (wiring F)).trans (by
-    change Tapes (panel F) (demand F) ≃ _
-    rw [←published_board,←published_target]
-    exact rowsEquiv _)
+  (tapeEquiv (wiring F)).trans ((Equiv.subtypeEquivRight (fun ks=>show
+    reading (panel F) ks=some (demand F) ↔ reading (publish F).board ks=some (publish F).target by
+    rw [published_board,published_target])).trans (rowsEquiv _))
+
+theorem word_rows (F : LocalReferenceSpin.Formula n) (s : Physical (wiring F)) :
+    ((wordEquiv F) s).val=(tape s.val).map mark := rfl
 
 end PhysicalPnp.ClauseTwoTerminal.Multiplicity
