@@ -1,5 +1,6 @@
 import PhysicalPnp.PaddedOracleCollapse
 import PhysicalPnp.OraclePhysicalSeparation
+import PhysicalPnp.OracleDirectoryBuilder
 
 open PhysicalPnp
 
@@ -35,6 +36,22 @@ private def verifyWord : IO Unit := do
     "The reject path or address length check disagrees"
   IO.println "The same finite verifier checked a marked and unmarked three-bit witness with one address read each. It rejected a nonunary input and a short witness before querying."
 
+private def directory : IO Unit := do
+  let marks : List Word := [[],[false,false],[true,false,true]]
+  let base : Word → Bool := fun w => marks.contains w
+  let builder := OracleDirectory.construct 3
+  let data := builder.data base
+  let expected := [true,false,false,true,false,false,true,true,false,true]
+  check (data==expected && data==OracleDirectory.file base 3) "Unexpected serialized sparse directory"
+  for n in List.range 4 do
+    for w in OracleDirectory.addresses n do
+      check (OracleDirectory.membership data w==base w) "Directory membership differs from the source"
+  let offsets := (List.range 4).map OracleDirectory.offset
+  let reads := (builder.visits OracleDirectory.empty).length
+  check (offsets==[0,1,3,6] && reads==15) "Unexpected flag offsets or preparation cost"
+  IO.println s!"Four slices used {data.length} bits with flags at {offsets}. Preparing them on empty memory took {reads} addressed reads."
+
 def main : IO Unit := do
   recursiveRead
   verifyWord
+  directory
