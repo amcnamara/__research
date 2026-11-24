@@ -1,0 +1,130 @@
+import PhysicalPnp.HistoryWriterNative
+import PhysicalPnp.SpectralRawFormula
+
+/-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
+The same finite table writes both files. The two-state local rule copies
+its central input and accepts state one. The example has one input bit,
+one transition row and no witness slots. Three initial cursor increments
+supply those public bounds. The general polynomial preamble and the native
+verifier reduction are proved by HistoryWriter.Native.verifier. -/
+
+open PhysicalPnp PhysicalPnp.HistoryWriter PhysicalPnp.ConeLoader
+open PhysicalPnp.HistoryWriter.Stream PhysicalPnp.HistoryWriter.RecordProgram
+open PhysicalPnp.HistoryWriter.Transitions
+
+private def device : LocalDevice where
+  State := Fin 2
+  load _ m := if m=.bit true then 1 else 0
+  tick _ center _ := center
+  read q := decide (q=1)
+  quiescent := rfl
+
+private def setBounds : Graph (Option Reg) (Fin 3) := fun i=>
+  .point (some (![Reg.depth,.interior,.input] i)) (fun _=>.bump (
+    if h : i.val+1<3 then some ⟨i.val+1,h⟩ else none))
+
+/-- A whole rightward seek retains its target. Avoid reinterpreting the
+same clause program at every site of a scan. An unchanged tape cell
+requires no array update. Both optimizations still count each head step. -/
+private structure Step (Q R : Type) where
+  move : Direction
+  state : Tape.Mode Q R ⊕ Bool
+  write : Option (Tape.Cell R)
+  cache : Option (Option R)
+
+private def micro [DecidableEq R] (G : Graph R Q) (start : Option Q) (q : Tape.Mode Q R)
+    (c : Tape.Cell R) (cache : Option (Option R)) : Step Q R :=
+  match q with
+  | .seek p =>
+    let addr := match cache with | some used=>used | none=>Tape.target G p
+    if Tape.busy c addr then ⟨.right,.inl (.seek p),none,some addr⟩
+    else
+      let action := Tape.found G p c
+      ⟨action.move,action.next,some action.write,none⟩
+  | .home _ =>
+    let action := (Tape.table G start).act q c
+    ⟨action.move,action.next,none,none⟩
+  | _ =>
+    let action := (Tape.table G start).act q c
+    ⟨action.move,action.next,some action.write,none⟩
+
+private def Step.instruction (step : Step Q R) (c : Tape.Cell R) : Instr (Tape.Mode Q R) (Tape.Cell R) :=
+  ⟨step.move,step.state,step.write.getD c⟩
+
+private theorem same_instruction [DecidableEq R] (G : Graph R Q) (start : Option Q)
+    (q : Tape.Mode Q R) (c : Tape.Cell R) (cache : Option (Option R))
+    (valid : ∀ p addr,q=.seek p → cache=some addr → addr=Tape.target G p) :
+    (micro G start q c cache).instruction c=(Tape.table G start).act q c := by
+  cases q with
+  | boot=>rfl
+  | erase r p=>simp only [micro,Tape.table,Step.instruction]; split <;> rfl
+  | home p=>simp only [micro,Tape.table,Step.instruction]; split <;> rfl
+  | seek p=>
+    cases cache with
+    | none=>simp only [micro,Tape.table,Step.instruction]; split <;> rfl
+    | some addr=>obtain rfl:=valid _ _ rfl rfl; simp only [micro,Tape.table,Step.instruction]; split <;> rfl
+
+/-- A cached address is retained only on the same seek. At every other
+transition the next source instruction will choose its own address. -/
+private theorem next_cache [DecidableEq R] (G : Graph R Q) (start : Option Q)
+    (q : Tape.Mode Q R) (c : Tape.Cell R) (cache : Option (Option R))
+    (valid : ∀ p addr,q=.seek p → cache=some addr → addr=Tape.target G p) :
+    let step:=micro G start q c cache
+    ∀ p addr,step.state=.inl (.seek p) → step.cache=some addr → addr=Tape.target G p := by
+  cases q with
+  | boot | erase | home=>simp [micro]
+  | seek p=>
+    cases cache with
+    | none=>simp only [micro]; split <;> simp_all
+    | some addr=>obtain rfl:=valid _ _ rfl rfl; simp only [micro]; split <;> simp_all
+
+private structure Observation where
+  steps : ℕ
+  pos : ℤ
+  marks : List Mark
+
+private def simulate (G : Graph (Option Reg) Q) (start : Option Q) (x : Word) : Option Observation := Id.run do
+  let table := Tape.table G start
+  let mut cells := Array.ofFn (fun j : Fin 512=>table.input (layout x [] j.val))
+  let mut pos : ℤ := 0
+  let mut pc : Tape.Mode Q (Option Reg) ⊕ Bool := .inl table.start
+  let mut cache := none
+  for tick in [0:250000] do
+    match pc with
+    | .inr halted => return if halted then some ⟨tick,pos,cells.toList.map Tape.Cell.out⟩ else none
+    | .inl q =>
+      let address := pos.toNat
+      let mem := cells
+      if pos<0 then return none
+      if h : address<mem.size then
+        let step := micro G start q mem[address] cache
+        if let some value := step.write then cells := mem.set address value h
+        cache := step.cache
+        pc := step.state
+        pos := pos+step.move.offset
+      else return none
+  return none
+
+private def checked (b : Bool) : IO Unit := do
+  let x := [b]
+  let clauses := Loader.program device (Equiv.refl (Fin 2))
+  let body := Nested.Script.seq clauses.program (RecordCode.text [false])
+  let code := Compose.seq setBounds body.code body.start
+  let start := Compose.toSecond body.start (some (0 : Fin 3))
+  let some result := simulate code start x | throw (IO.userError "Tape escaped its test budget or failed to halt")
+  let rawMarks := result.marks.takeWhile (·!=.delimiter)
+  let some raw := rawMarks.mapM (fun | .bit v=>some v | _=>none) | throw (IO.userError "Invalid output mark")
+  let expected := Logical.file device (Equiv.refl (Fin 2)) x 0 1 0
+  unless result.pos==0 && raw==expected &&
+      (result.marks.drop raw.length)==.delimiter::List.replicate (511-raw.length) .blank do
+    throw (IO.userError "Incorrect head position, serialized record, or trailing tape")
+  let some packed := SpectralRawFormula.parse raw | throw (IO.userError "Parser rejected the emitted file")
+  let sat := (List.range (2^packed.names.length)).any (fun mask=>packed.formula.eval (fun i=>mask.testBit i.val))
+  let (ticks,length) := if b then (208607,455) else (206785,453)
+  unless result.steps==ticks && raw.length==length && packed.formula.length==12 && sat==b do
+    throw (IO.userError "Unexpected native steps, file size, clause count, or SAT verdict")
+  IO.println s!"Input {b}, SAT {sat}. The head halted at the origin after {result.steps} steps. The parsed file has {raw.length} bits, {packed.formula.length} clauses, and {packed.names.length} variables."
+
+def main : IO Unit := do
+  checked false
+  checked true
