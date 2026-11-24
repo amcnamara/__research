@@ -106,6 +106,7 @@ import PhysicalPnp.GroundReadoutGateSoundUpper
 import PhysicalPnp.GroundReadoutGateTradeoff
 import PhysicalPnp.GroundReadoutTernary
 import PhysicalPnp.HistoryHornBranches
+import PhysicalPnp.HistoryHornSlow
 import PhysicalPnp.HistoryWriterAddress
 import PhysicalPnp.HistoryWriterComposition
 import PhysicalPnp.HistoryWriterConstant
