@@ -1,5 +1,8 @@
 import PhysicalPnp.QuantumSearchDecisionLight
 import PhysicalPnp.QuantumSearchClassical
+import PhysicalPnp.QuantumCausalRoutingVector
+import PhysicalPnp.QuantumRawParityPairsSetup
+import PhysicalPnp.QuantumRawParityMachine
 
 open PhysicalPnp
 
@@ -26,6 +29,12 @@ private def rawDecision : IO Unit := do
   let t := yes.length-4
   let line := QuantumSearchDecisionLight.line
   for (file,verdict) in [(yes,true),(no,false)] do
+    if large : 6≤file.length then
+      let first : Fin file.length := ⟨2,by omega⟩
+      let last : Fin file.length := ⟨file.length-4,by omega⟩
+      let moved := QuantumCausalRouting.vectorMove first last.val last.isLt ⟨file.toArray,by simp⟩
+      require ((!moved.get ⟨0,by omega⟩)==verdict) "The reversible sweep failed at the origin"
+    else throw (IO.userError "The two-port file is too short")
     let initial := segment (line.start file) (-(t:ℤ)) (2*t+1)
     let (observed,work) := contract line.tick t initial
     require ((observed.map line.read)==[verdict] && work==t*t) "Local signal or finite cone cost disagrees"
@@ -44,6 +53,23 @@ private def rawDecision : IO Unit := do
           "A small public verdict disagreed with exhaustive SAT"
   IO.println s!"100 sites, {yes.length} bits per file, flipped offsets {flips}, verdicts yes and no. Eight small files agreed with exhaustive SAT."
 
+private def signedChain : IO Unit := do
+  let m := 100
+  let (offsets,work) := QuantumRawParityPairs.directory m
+  let schedule := QuantumRawParityPairs.schedule m
+  require (work==281690 && schedule.length==50) "Unexpected parity schedule cost"
+  for flip in [false,true] do
+    let signs := fun i : Fin m=>if i.val==0 then flip else i.val%3==0
+    let file := QuantumRawParity.word signs
+    let bytes := file.toArray
+    let expected := (List.ofFn signs).foldr Bool.xor false
+    require (file.length==6237 && QuantumRawParity.ordinary file==expected) "Sequential parity check disagrees"
+    require ((List.finRange m).all (fun i=>(bytes[offsets.get i]!)==signs i)) "A public sign offset is incorrect"
+    let answer := QuantumRawParityPairs.parity (fun i=>bytes[i.val]!) schedule
+    require (answer==expected) "The relative phase on the final pair is wrong"
+  IO.println s!"Both 6237-bit parity controls agreed with the one-pass reader using {schedule.length} coherent pairs and {work} public offset comparisons."
+
 def main : IO Unit := do
   diffusion
   rawDecision
+  signedChain
