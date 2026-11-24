@@ -1,5 +1,6 @@
 import PhysicalPnp.DetectorPlacementNeighborhood
 import PhysicalPnp.DetectorPlacementAccuracy
+import PhysicalPnp.DetectorPlacementBalance
 
 /-! A preloaded target and n initially zero auxiliary bits provide a
 reversible drive on the signed installation chart. Two local involutions
@@ -149,5 +150,110 @@ theorem all_inputs (F : CNF (Fin n)) (w : Signs n) (satisfies : F.eval w=true) :
   have hits := (hit_padded F (layout w)).mpr ((layout_iff F w).mpr satisfies)
   have misses := (DetectorPlacementMeasurement.missed_zero_iff _ _).mpr hits
   simp [physical_target,misses]
+
+private theorem preimage_size {A : Type*} [Fintype A] [DecidableEq A] (e : A ≃ A) (event : Finset A) :
+    (Finset.univ.filter (fun s => e s ∈ event)).card=event.card := by
+  have eq : Finset.univ.filter (fun s => e s ∈ event)=event.image e.symm := by
+    ext s
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_image]
+    constructor
+    · intro mem; exact ⟨e s,mem,e.symm_apply_apply s⟩
+    · rintro ⟨u,mem,rfl⟩; simpa using mem
+  rw [eq,Finset.card_image_of_injective _ e.symm.injective]
+
+theorem chart_uniform (g : Gate n) (event : Finset (State n)) :
+    (Finset.univ.filter (fun s => act g s ∈ event)).card=event.card := preimage_size (stage g) event
+
+abbrev Hardware (n : ℕ) := Pattern n × Signs n
+
+def pack (s : State n) : Hardware n := (visible s,s.2.2)
+
+def unpack (p : Hardware n) : State n :=
+  (decide (anchor ∈ p.1),value p.1,p.2)
+
+@[simp] theorem unpack_pack (s : State n) : unpack (pack s)=s := by
+  rcases s with ⟨c,x,a⟩
+  change (decide ((Sum.inr false : Site n) ∈ mounted c x),value (mounted c x),a)=(c,x,a)
+  cases c <;> simp
+
+/-- Extend the chart gate by the identity to all other physical layouts.
+The chart program above needs no chart test on its promised representation. -/
+def hardwareStep (g : Gate n) (p : Hardware n) : Hardware n :=
+  if pack (unpack p)=p then pack (act g (unpack p)) else p
+
+@[simp] theorem hardware_on_chart (g : Gate n) (s : State n) :
+    hardwareStep g (pack s) = pack (act g s) := by simp [hardwareStep]
+
+theorem hardware_twice (g : Gate n) : Function.Involutive (hardwareStep g) := by
+  intro p
+  by_cases image : ∃s,pack s=p
+  · obtain ⟨s,rfl⟩ := image
+    simp only [hardware_on_chart,act_twice g s]
+  · have outside : pack (unpack p)≠p := fun eq => image ⟨_,eq⟩
+    simp [hardwareStep,outside]
+
+theorem hardware_budget (g : Gate n) (p : Hardware n) :
+    (hardwareStep g p).1.card=p.1.card := by
+  by_cases image : ∃s,pack s=p
+  · obtain ⟨s,rfl⟩ := image
+    rw [hardware_on_chart]
+    simp [pack,visible]
+  · have outside : pack (unpack p)≠p := fun eq => image ⟨_,eq⟩
+    simp [hardwareStep,outside]
+
+theorem hardware_local (g : Gate n) (p : Hardware n) :
+    distance p.1 (hardwareStep g p).1 ≤ 2 := by
+  by_cases image : ∃s,pack s=p
+  · obtain ⟨s,rfl⟩ := image
+    rw [hardware_on_chart]
+    exact local_stage g s
+  · have outside : pack (unpack p)≠p := fun eq => image ⟨_,eq⟩
+    simp [hardwareStep,outside]
+
+theorem hardware_uniform (g : Gate n) (event : Finset (Hardware n)) :
+    (Finset.univ.filter (fun p => hardwareStep g p ∈ event)).card=event.card :=
+  preimage_size ((hardware_twice g).toPerm _) event
+
+def execute (gs : List (Gate n)) (p : Hardware n) := gs.foldl (fun u g => hardwareStep g u) p
+
+theorem execute_pack (gs : List (Gate n)) (s : State n) : execute gs (pack s)=pack (run gs s) := by
+  induction gs generalizing s with
+  | nil => rfl
+  | cons g gs ih =>
+    change execute gs (hardwareStep g (pack s))=pack (run gs (act g s))
+    rw [hardware_on_chart,ih]
+
+theorem hardware_target (w x : Signs n) :
+    execute (program w) (spare x,fun _ => false)=(layout w,x) := by
+  change execute (program w) (pack (clean x))=_
+  rw [execute_pack,clean_target]
+  rfl
+
+noncomputable section
+
+def kernel (g : Gate n) : GibbsBarrier.Kernel (Hardware n) where
+  prob p q := if q=hardwareStep g p then 1 else 0
+  nonneg _ _ := by split <;> norm_num
+  total _ := by simp
+
+/-- At infinite temperature every budget-admissible layout and every
+auxiliary string have the same Boltzmann weight. -/
+def zeroWeight (p : Hardware n) : ℝ := if p.1.card≤n+1 then 1 else 0
+
+theorem balance_zero (g : Gate n) (p q : Hardware n) :
+    zeroWeight p * (kernel g).prob p q = zeroWeight q * (kernel g).prob q p := by
+  by_cases hit : q=hardwareStep g p
+  · subst q
+    simp [kernel,zeroWeight,hardware_budget,hardware_twice g p]
+  · have back : p≠hardwareStep g q := by
+      intro b
+      exact hit (by rw [b,hardware_twice g])
+    simp [kernel,hit,back]
+
+theorem stationary_zero (g : Gate n) (q : Hardware n) :
+    (∑ p, zeroWeight p * (kernel g).prob p q) = zeroWeight q :=
+  Balance.stationary_of_balance _ _ (balance_zero g) q
+
+end
 
 end PhysicalPnp.DetectorPlacement.Reversible
