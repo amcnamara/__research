@@ -74,20 +74,40 @@ theorem writes (d : ℕ) : MachineReduction.Writes (record d) := by
   rw [installed]
   exact ⟨t,by simpa [Polynomial.eval_comp] using ht,_,ran,by simp [value_eq,record,k]⟩
 
+/-- Any ordinarily materialized file has length bounded by a single power of
+the input length plus two. The head must visit its new output delimiter. -/
+theorem writes_length {f : Word→Word} (writer : MachineReduction.Writes f) :
+    ∃K : ℕ,∀x,(f x).length≤(x.length+2)^K := by
+  obtain ⟨E,out,p,blank,writesAll⟩:=writer
+  obtain ⟨K,cap⟩:=power_bound (Polynomial.X+p)
+  refine ⟨K,fun x=>?_⟩
+  obtain ⟨t,ht,_,_,finished⟩:=writesAll x
+  have bound:=cap x.length
+  simp only [Polynomial.eval_add,Polynomial.eval_X] at bound
+  have used:=MachineReduction.output_length E out blank _ _ t finished
+  omega
+
+/-- A schedule that ever exceeds each fixed exponent cannot be an ordinary
+polynomial-time writer of these records, even on an arbitrarily sparse set
+of input lengths. -/
+theorem schedule_bounded (degree : ℕ→ℕ)
+    (writer : MachineReduction.Writes (fun x=>record (degree x.length) x)) :
+    ∃K : ℕ,∀n,degree n≤K := by
+  obtain ⟨K,cap⟩:=writes_length writer
+  refine ⟨K,fun n=>?_⟩
+  let y:=List.replicate n false
+  have size : y.length=n := List.length_replicate
+  have low:=private_width (degree y.length) y
+  have high:=cap y
+  rw [←size]
+  exact (pow_le_pow_iff_right₀ (by omega : 1<y.length+2)).mp (low.trans high)
+
 /-- Choosing the degree as the current input length still preserves SAT but
 cannot be materialized by an ordinary polynomial-clock head. -/
 theorem no_diagonal_writer : ¬MachineReduction.Writes (fun x=>record x.length x) := by
-  rintro ⟨E,out,p,blank,writesAll⟩
-  obtain ⟨k,hk⟩:=power_bound p
-  let n:=k+2
-  let x:=List.replicate n false
-  have len : x.length=n := List.length_replicate
-  obtain ⟨t,ht,_,_,finished⟩:=writesAll x
-  have work:=MachineReduction.output_length E out blank _ _ t finished
-  rw [record_length,len] at work
-  rw [len] at ht
-  have step_ : (n+2)^k < (n+2)^n := Nat.pow_lt_pow_right (by omega) (by dsimp [n]; omega)
-  have cap:=hk n
+  intro writer
+  obtain ⟨K,cap⟩:=schedule_bounded id writer
+  have h : K+1≤K:=cap (K+1)
   omega
 
 end PhysicalPnp.ProjectionPadding
