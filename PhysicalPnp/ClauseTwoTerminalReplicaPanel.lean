@@ -7,7 +7,6 @@ the emitted binary file counts words of four real pin values per contact. -/
 namespace PhysicalPnp.ClauseTwoTerminal.ReplicaFiles
 
 open ClauseSyndrome
-open scoped symmDiff
 
 def replicate (P : Public) (k : ℕ) : Public :=
   {P with switches:=(List.replicate k P.switches).flatten}
@@ -55,13 +54,7 @@ theorem common_copy (P : Public) (k : ℕ) (room : 2≤k) (connected : P.target�
   rw [Pins.compatible,board,target]
   exact Replica.feasible P.board P.target k room connected
 
-theorem reply_bound (cs : List (Cell r)) (t : Signal r) : Replica.count cs t≤3^cs.length := by
-  induction cs generalizing t with
-  | nil=>by_cases e : t=∅ <;> simp [Replica.count,e]
-  | cons c cs ih=>
-    have left:=ih (c.left ∆ t)
-    have right:=ih (c.right ∆ t)
-    have off:=ih t
-    simp only [Replica.count,List.length_cons,pow_succ]; omega
+theorem reply_bound (cs : List (Cell r)) (t : Signal r) : Replica.count cs t≤3^cs.length :=
+  Replica.count_bound cs t
 
 end PhysicalPnp.ClauseTwoTerminal.ReplicaFiles
