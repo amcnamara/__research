@@ -1,0 +1,82 @@
+import PhysicalPnp.QuantumRawParityChain
+import PhysicalPnp.QuantumCoolingPinned
+import PhysicalPnp.FiniteObservation
+
+/-! A fixed finite-state tape machine decides the chain promise in one
+sequential pass. Four literal polarities describe each signed edge. The
+second of them is its independent program sign. Framing distinguishes these
+polarity bits from the variable names without knowing the width in advance. -/
+namespace PhysicalPnp.QuantumRawParity
+open QuantumCoolingPinned (Phase scan)
+open ClauseOverlapLadder (total)
+open Std.Sat (CNF)
+open private signs from PhysicalPnp.QuantumCoolingPinned
+open private emitFormula from PhysicalPnp.HistoryCNF
+
+def edgeSigns (b : Bool) : Word := [true,b,false,!b]
+
+theorem signed_stream (x : Bits m) :
+    (scan .top (word x)).1=[false]++(List.ofFn x).flatMap edgeSigns++[true] := by
+  have values (F : Symbolic m (m+1)) : ((instantiate x F).relabel Fin.val).flatMap (List.map Prod.snd)=
+      F.flatMap (fun c=>c.map (fun l=>l.2.read x)) := by
+    simp [instantiate,CNF.relabel,CNF.Clause.relabel,List.flatMap_map,List.map_map,Function.comp_def]
+  have one (i : Fin m) : (edges i).flatMap (fun c=>c.map (fun l=>l.2.read x))=edgeSigns (x i) := by
+    simp [edges,Source.read,edgeSigns]
+  have inner (is : List (Fin m)) : (is.flatMap edges).flatMap (fun c=>c.map (fun l=>l.2.read x))=
+      (is.map x).flatMap edgeSigns := by
+    induction is with
+    | nil => rfl
+    | cons i is ih =>
+      simp only [List.flatMap_cons,List.flatMap_append,List.map_cons,one,ih]
+  rw [word,HistoryCNF.serialize,signs,chain,values]
+  simp only [rows,List.flatMap_append,inner,List.ofFn_eq_map]
+  rfl
+
+abbrev Counter := Fin 4 × Bool
+
+def signStep (q : Counter) (b : Bool) : Counter := (q.1+1,if q.1=2 then q.2 ^^ b else q.2)
+
+def step (q : Phase × Counter) (b : Bool) : Phase × Counter :=
+  (QuantumCoolingPinned.next q.1 b,if q.1=.sign then signStep q.2 b else q.2)
+
+def ordinary (src : Word) := (src.foldl step (.top,0,false)).2.2
+
+private theorem tracked (src : Word) (p : Phase) (q : Counter) :
+    (src.foldl step (p,q)).2=((scan p src).1).foldl signStep q := by
+  induction src generalizing p q with
+  | nil => rfl
+  | cons b bs ih => by_cases hit : p=.sign <;> simp [step,scan,List.foldl,hit,ih]
+
+private theorem period (acc b : Bool) : (edgeSigns b).foldl signStep (1,acc)=(1,acc ^^ b) := by
+  cases acc <;> cases b <;> rfl
+
+private theorem edge_stream (bs : Word) (acc : Bool) :
+    (bs.flatMap edgeSigns).foldl signStep (1,acc)=(1,acc ^^ bs.foldr Bool.xor false) := by
+  induction bs generalizing acc with
+  | nil => cases acc <;> rfl
+  | cons b bs ih => rw [List.flatMap_cons,List.foldl_append,period,ih,List.foldr_cons,Bool.xor_assoc]
+
+private theorem total_eq (x : Bits m) : (List.ofFn x).foldr Bool.xor false=total x := by
+  induction m with
+  | zero => rfl
+  | succ m ih => rw [List.ofFn_succ,List.foldr_cons,ClauseOverlapLadder.total,ih]; rfl
+
+theorem one_pass (x : Bits m) : ordinary (word x)=HistoryCNF.binarySATLanguage (word x) := by
+  rw [decision]
+  change ((List.foldl step (.top,0,false) (word x)).2).2=_
+  rw [tracked,signed_stream,List.foldl_append,List.foldl_append]
+  change (signStep (((List.ofFn x).flatMap edgeSigns).foldl signStep (1,false)) true).2=_
+  rw [edge_stream,total_eq]
+  cases total x <;> rfl
+
+private instance : Fintype Phase :=
+  ⟨{.top,.clause,.sign,.tag,.digit,.done},fun p=>by cases p <;> decide⟩
+
+/-- The single fixed machine works for every m, including the contradictory
+pair of endpoints with no intermediate signs. -/
+theorem native : ∃M : Machine,∀(m : ℕ) (x : Bits m),
+    (M.run (M.initial (word x) []) ((word x).length+1)).control=.halt (HistoryCNF.binarySATLanguage (word x)) := by
+  obtain ⟨M,ok⟩ := FiniteObservation.linear_scanner (Phase.top,(0:Fin 4),false) step (fun q=>q.2.2)
+  exact ⟨M,fun _ x=>(ok (word x)).trans (congrArg Control.halt (one_pass x))⟩
+
+end PhysicalPnp.QuantumRawParity
