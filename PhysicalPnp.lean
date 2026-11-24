@@ -122,6 +122,8 @@ import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.GibbsPatternMean
+import PhysicalPnp.GridWitnessOrderLinear
+import PhysicalPnp.GridWitnessOrderPhysical
 import PhysicalPnp.GridWitnessOrderRank
 import PhysicalPnp.GroundReadoutChoiceCapacity
 import PhysicalPnp.GroundReadoutDensitySharp
@@ -302,6 +304,8 @@ import PhysicalPnp.TourSwitchLaneTapeTime
 import PhysicalPnp.TourSwitchLaneWholeFile
 import PhysicalPnp.TourSwitchLayerCountsRaw
 import PhysicalPnp.TourSwitchMergeCut
+import PhysicalPnp.TourSwitchPairedChannel
+import PhysicalPnp.TourSwitchPairedDiscoveryReader
 import PhysicalPnp.TourSwitchPairedDiscoveryTables
 import PhysicalPnp.TourSwitchPairedLinearOptimal
 import PhysicalPnp.TourSwitchPairedOrderRaw
@@ -313,6 +317,8 @@ import PhysicalPnp.TourSwitchPermutationCeiling
 import PhysicalPnp.TourSwitchRawBranchCheck
 import PhysicalPnp.TourSwitchRawChartWork
 import PhysicalPnp.TourSwitchRegularizationWork
+import PhysicalPnp.TourSwitchTranslationComparison
+import PhysicalPnp.TourSwitchTranslationGrowth
 import PhysicalPnp.TourSwitchWeightTriangle
 import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
