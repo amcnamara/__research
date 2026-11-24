@@ -23,6 +23,8 @@ structure Profile (M : Machine) (n : ℕ) where
 
 def radius (M : Machine) (n h : ℕ) := (n-h-1)/bits M
 
+/-- Reserved transcript capacity summed over spatial cuts, in bit-distance
+units. Actual variable-length communication needs an encoding of its history. -/
 def preparation (P : Profile M n) := ∑k∈P.cuts,P.width k
 
 private theorem cardinal (n : ℕ) : Fintype.card (Payload n)=2^n := by
@@ -94,39 +96,148 @@ theorem total_time (P : Profile M n) (time : Payload n→ℕ)
       simp only [Finset.mul_sum]
     _ ≤ _ := Nat.mul_le_mul_left 2 (integral P time no yes r)
 
-private theorem local_value (M : Machine) (n h : ℕ) : n≤h+bits M+bits M*radius M n h := by
-  have pos : 0<bits M := Nat.size_pos.mpr (Fintype.card_pos (α:=Option (Control M.extraStates)))
-  have div := Nat.mod_add_div (n-h-1) (bits M)
-  have rem := Nat.mod_lt (n-h-1) pos
-  unfold radius
-  omega
+/-- The outer Option distinguishes unused positions beyond the chosen cut
+level. The inner Option pads an already-ended crossing record up to it. -/
+private def slot (xs : List C) (level i : ℕ) : Option (Option C) :=
+  if i<level then some xs[i]? else none
 
-private theorem account (P : Profile M n) :
-    n*P.cuts.card ≤ preparation P + bits M*P.cuts.card + bits M*∑k∈P.cuts,radius M n (P.width k) := calc
-  _ = ∑_k∈P.cuts,n := by simp [Nat.mul_comm]
-  _ ≤ ∑k∈P.cuts,(P.width k+bits M + bits M*radius M n (P.width k)) :=
-    Finset.sum_le_sum (fun k _=>local_value M n (P.width k))
-  _ = _ := by simp [preparation,Finset.sum_add_distrib,Finset.mul_sum,Nat.mul_comm]
+private theorem level_of_slot (xs : List C) (level i : ℕ) :
+    (slot xs level i).isSome = decide (i<level) := by
+  by_cases h : i<level <;> simp [slot,h]
 
-/-- The uniform-average amortized tradeoff with no division or rounding
-of the elapsed time. Cutting an overlong label never makes a negative charge. -/
-theorem additive_total (P : Profile M n) (time : Payload n→ℕ)
+private theorem data_of_slot (xs : List C) (level i : ℕ) (room : xs.length≤level) :
+    (slot xs level i).join = xs[i]? := by
+  by_cases h : i<level
+  · simp [slot,h]
+  · simp [slot,h,List.getElem?_eq_none (by omega : xs.length≤i)]
+
+/-- An input with record length l receives a ticket for every integer level
+between l and r. The public label and r symbols with two distinct padding
+values recover both the actual input and which ticket was selected. -/
+private theorem shortfall {A C : Type} [Fintype A] [Fintype C] (f : A→List C) (label : A→Payload h)
+    (inj : Function.Injective (fun a=>(label a,f a))) (r : ℕ) :
+    (∑a : A,(r+1-(f a).length)) ≤ 2^h*(Fintype.card (Option (Option C)))^r := by
+  classical
+  let Ticket := (a : A) × Fin (r+1-(f a).length)
+  let level (p : Ticket) := (f p.1).length + p.2.val
+  have room (p : Ticket) : (f p.1).length≤level p := Nat.le_add_right ..
+  have capacity (p : Ticket) : level p≤r := by
+    have below := p.2.isLt
+    dsimp [level]
+    omega
+  let pack (p : Ticket) : Payload h × (Fin r→Option (Option C)) :=
+    (label p.1,fun j=>slot (f p.1) (level p) j.val)
+  have injective : Function.Injective pack := by
+    intro p q same
+    have atIndex (i : Fin r) : slot (f p.1) (level p) i.val = slot (f q.1) (level q) i.val :=
+      congrFun (congrArg Prod.snd same) i
+    have mask (i : Fin r) : i.val < level p ↔ i.val < level q := by
+      have eq := congrArg Option.isSome (atIndex i)
+      simpa only [level_of_slot,decide_eq_true_eq] using Bool.eq_iff_iff.mp eq
+    have left (i j : ℕ) (upper : i≤r) (take : ∀k : Fin r,k.val < i → k.val < j) : i≤j := by
+      by_contra! smaller
+      exact Nat.lt_irrefl j (take ⟨j,by omega⟩ smaller)
+    have equal := le_antisymm (left _ _ (capacity p) (fun i=>(mask i).mp))
+      (left _ _ (capacity q) (fun i=>(mask i).mpr))
+    have data : f p.1=f q.1 := by
+      apply List.ext_getElem?
+      intro i
+      by_cases hi : i<r
+      · simpa only [data_of_slot _ _ _ (room p),data_of_slot _ _ _ (room q)] using
+          congrArg Option.join (atIndex ⟨i,hi⟩)
+      · rw [List.getElem?_eq_none (le_trans (room p) (by have := capacity p; omega)),
+          List.getElem?_eq_none (le_trans (room q) (by have := capacity q; omega))]
+    have labels : label p.1=label q.1 :=
+      congrArg (fun v : Payload h × (Fin r→Option (Option C))=>v.1) same
+    have name : p.1=q.1 := inj (Prod.ext labels data)
+    obtain ⟨a,u⟩ := p
+    obtain ⟨b,v⟩ := q
+    change a=b at name
+    subst b
+    change (f a).length+u.val=(f a).length+v.val at equal
+    have eq : u=v := Fin.ext (by omega)
+    cases eq
+    rfl
+  simpa only [Ticket,Fintype.card_sigma,Fintype.card_fin,Fintype.card_prod,Fintype.card_fun,
+    Fintype.card_bool,Payload] using Fintype.card_le_of_injective pack injective
+
+private theorem remainder_credit (s b : ℕ) (lt : s<b) : b≤(b-s)*2^s := calc
+  _ = (b-s)+s := by omega
+  _ ≤ (b-s)+(b-s)*s := Nat.add_le_add_left (by
+    have h := Nat.mul_le_mul_right s (show 1≤b-s by omega)
+    simpa only [Nat.one_mul] using h) _
+  _ = (b-s)*(s+1) := by ring
+  _ ≤ _ := Nat.mul_le_mul_left _ (show s+1≤2^s from Nat.lt_two_pow_self)
+
+/-- For a power-of-two uniform payload, the two pad symbols fit in the
+repository's existing head-bit width. The preparation plus expected head
+record then carries all n payload bits, with no rounding surcharge. -/
+theorem expected_bits {C : Type} [Fintype C] (b : ℕ) (positive : 0<b)
+    (alphabet_fits : Fintype.card (Option (Option C))≤2^b)
+    (f : Payload n→List C) (label : Payload n→Payload h)
+    (inj : Function.Injective (fun a=>(label a,f a))) :
+    2^n*n ≤ 2^n*h + b*∑a,(f a).length := by
+  by_cases small : n≤h
+  · exact (Nat.mul_le_mul_left _ small).trans (Nat.le_add_right ..)
+  let r := (n-h)/b
+  let s := (n-h)%b
+  let Q := 2^(h+b*r)
+  let N := 2^n
+  let L := ∑a,(f a).length
+  have residue : s<b := Nat.mod_lt _ positive
+  have split : n=h+b*r+s := by
+    have rem := Nat.mod_add_div (n-h) b
+    dsimp only [r,s]
+    omega
+  have power : N=Q*2^s := by dsimp [N,Q]; rw [←pow_add,←split]
+  have tails : (∑a : Payload n,(r+1-(f a).length)) ≤ Q := calc
+    _ ≤ _ := shortfall f label inj r
+    _ ≤ 2^h*(2^b)^r := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left alphabet_fits r)
+    _ = _ := by dsimp [Q]; rw [←pow_mul,←pow_add]
+  have counted : N*(r+1)≤L+Q := calc
+    _ = ∑_a : Payload n,(r+1) := by simp [N,cardinal]
+    _ ≤ ∑a : Payload n,((f a).length+(r+1-(f a).length)) := Finset.sum_le_sum (fun a _=>by omega)
+    _ ≤ _ := by rw [Finset.sum_add_distrib]; exact Nat.add_le_add_left tails _
+  have overhead : b*Q≤N*(b-s) := calc
+    _ ≤ ((b-s)*2^s)*Q := Nat.mul_le_mul_right _ (remainder_credit s b residue)
+    _ = _ := by rw [power]; ring
+  have restored : b*r+s+(b-s)=b*(r+1) := by rw [Nat.add_assoc,Nat.add_sub_of_le residue.le]; ring
+  have fixed : N*(b*r+s)+(N*(b-s))≤b*L+(N*(b-s)) := calc
+    _ = b*(N*(r+1)) := by rw [←Nat.mul_add,restored]; ring
+    _ ≤ b*(L+Q) := Nat.mul_le_mul_left b counted
+    _ ≤ _ := by rw [Nat.mul_add]; exact Nat.add_le_add_left overhead _
+  have encoded := Nat.le_of_add_le_add_right fixed
+  change N*n ≤ N*h+b*L
+  calc
+    _ = N*(h+b*r+s) := congrArg (fun j=>N*j) split
+    _ = N*h+N*(b*r+s) := by ring
+    _ ≤ _ := Nat.add_le_add_left encoded _
+
+/-- Uniform preparation bit-distance plus head bit-distance pays the full
+payload at every cut. This sharpens the threshold bound by charging all
+short-record levels together, including levels with a partial final bit group. -/
+theorem exact_total (P : Profile M n) (time : Payload n→ℕ)
     (no : ∀a,(M.run (P.start a a) (time a)).control=.halt false)
     (yes : ∀a b,a≠b → ∃t,(M.run (P.start a b) t).control=.halt true) :
-    2^n*(n*P.cuts.card) ≤ 2^n*(preparation P + bits M*P.cuts.card) + 2*bits M*∑a,time a := by
+    2^n*(n*P.cuts.card) ≤ 2^n*preparation P + bits M*∑a,time a := by
+  let trace (k : ℤ) (a : Payload n) := record M k (P.start a a) (time a)
+  have positive : 0<bits M := Nat.size_pos.mpr (Fintype.card_pos (α:=Option (Control M.extraStates)))
+  have room : Fintype.card (Option (Option (Control M.extraStates)))≤2^(bits M) := by
+    rw [Fintype.card_option]
+    exact Nat.lt_size_self (alphabet M)
   calc
-    _ ≤ 2^n*(preparation P + bits M*P.cuts.card + bits M*∑k∈P.cuts,radius M n (P.width k)) :=
-      Nat.mul_le_mul_left _ (account P)
-    _ = 2^n*(preparation P + bits M*P.cuts.card) + bits M*(2^n*∑k∈P.cuts,radius M n (P.width k)) := by ring
-    _ ≤ _ := by
-      apply Nat.add_le_add_left
-      have paid := Nat.mul_le_mul_left (bits M) (total_time P time no yes)
-      simpa only [←Nat.mul_assoc,Nat.mul_comm (bits M) 2] using paid
+    _ = ∑_k∈P.cuts, 2^n*n := by simp; ring
+    _ ≤ ∑k∈P.cuts,(2^n*P.width k+bits M*∑a,(trace k a).length) := Finset.sum_le_sum (fun k hk=>
+      expected_bits (bits M) positive room (trace k) (P.label k) (at_cut M P.start (P.label k) k (P.localAt k hk) time no yes))
+    _ = 2^n*preparation P+bits M*∑a,∑k∈P.cuts,(trace k a).length := by
+      rw [Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,Finset.sum_comm (s:=P.cuts) (t:=Finset.univ)]
+      rfl
+    _ ≤ _ := Nat.add_le_add_left (Nat.mul_le_mul_left _ (Finset.sum_le_sum (fun a _=>total_crossings M _ _ _))) _
 
-theorem worst_case (P : Profile M n)
+theorem exact_worst (P : Profile M n)
     (works : ∀a b,∃t,(M.run (P.start a b) t).control=.halt (decide (a≠b))) :
     ∃a,∀t,(M.run (P.start a a) t).control=.halt false →
-      n*P.cuts.card ≤ preparation P + bits M*P.cuts.card + 2*bits M*t := by
+      n*P.cuts.card ≤ preparation P + bits M*t := by
   classical
   have no (a : Payload n) : ∃t,(M.run (P.start a a) t).control=.halt false := by simpa using works a a
   let time (a : Payload n) := Nat.find (no a)
@@ -134,28 +245,53 @@ theorem worst_case (P : Profile M n)
   have ceiling : (∑v,time v)≤2^n*time a := calc
     _ ≤ ∑_v : Payload n,time a := Finset.sum_le_sum (fun v hv=>maximum v hv)
     _ = _ := by simp [cardinal]
-  have all := additive_total P time (fun a=>Nat.find_spec (no a))
+  have all := exact_total P time (fun a=>Nat.find_spec (no a))
     (fun a b ne=>by simpa [ne] using works a b)
   refine ⟨a,fun t halt=>?_⟩
   have bound := ceiling.trans (Nat.mul_le_mul_left (2^n) (Nat.find_min' (no a) halt))
   apply Nat.le_of_mul_le_mul_left (c:=2^n) _ (Nat.pow_pos (by decide : 0<2))
   calc
     _ ≤ _ := all
-    _ ≤ 2^n*(preparation P+bits M*P.cuts.card) + 2*bits M*(2^n*t) :=
-      Nat.add_le_add_left (Nat.mul_le_mul_left _ bound) _
+    _ ≤ 2^n*preparation P + bits M*(2^n*t) := Nat.add_le_add_left (Nat.mul_le_mul_left _ bound) _
     _ = _ := by ring
 
-/-- On the canonical files of length 8n+11 there are n spatial cuts
-between the names. All transcripts concern the same public raw-word loader. -/
+theorem raw_exact (M : Machine) (prepare : Word→M.Config)
+    (decides : ∀x,∃t,(M.run (prepare x) t).control=.halt (HistoryCNF.binarySATLanguage x))
+    (n : ℕ) (h : ℤ→ℕ) (label : (k : ℤ) → Payload n → Payload (h k))
+    (locality : ∀k∈Files.cuts n,Synopsis.LocalAt M (fun a b=>prepare (Files.file a b)) (label k) k) :
+    ∃a : Payload n,∀t,(M.run (prepare (Files.file a a)) t).control=.halt false →
+      n*n ≤ (∑k∈Files.cuts n,h k) + bits M*t := by
+  let P : Profile M n := ⟨fun a b=>prepare (Files.file a b),Files.cuts n,h,label,locality⟩
+  have control (a b : Payload n) : ∃t,(M.run (P.start a b) t).control=.halt (decide (a≠b)) := by
+    simpa only [P,Files.sat] using decides (Files.file a b)
+  simpa only [P,preparation,Files.cut_count] using exact_worst P control
+
+/-- The integral threshold comparison also holds with a per-cut allowance
+of one control symbol and a twofold charge to head time. -/
+theorem additive_total (P : Profile M n) (time : Payload n→ℕ)
+    (no : ∀a,(M.run (P.start a a) (time a)).control=.halt false)
+    (yes : ∀a b,a≠b → ∃t,(M.run (P.start a b) t).control=.halt true) :
+    2^n*(n*P.cuts.card) ≤ 2^n*(preparation P + bits M*P.cuts.card) + 2*bits M*∑a,time a :=
+  (exact_total P time no yes).trans (Nat.add_le_add
+    (Nat.mul_le_mul_left _ (Nat.le_add_right ..)) (Nat.mul_le_mul_right _ (by omega)))
+
+private theorem allowance (h b D t : ℕ) : h+b*t≤h+b*D+2*b*t :=
+  Nat.add_le_add (Nat.le_add_right ..) (Nat.mul_le_mul_right _ (by omega))
+
+theorem worst_case (P : Profile M n)
+    (works : ∀a b,∃t,(M.run (P.start a b) t).control=.halt (decide (a≠b))) :
+    ∃a,∀t,(M.run (P.start a a) t).control=.halt false →
+      n*P.cuts.card ≤ preparation P + bits M*P.cuts.card + 2*bits M*t := by
+  obtain ⟨a,pays⟩ := exact_worst P works
+  exact ⟨a,fun t halt=>(pays t halt).trans (allowance ..)⟩
+
 theorem raw_sat (M : Machine) (prepare : Word→M.Config)
     (decides : ∀x,∃t,(M.run (prepare x) t).control=.halt (HistoryCNF.binarySATLanguage x))
     (n : ℕ) (h : ℤ→ℕ) (label : (k : ℤ) → Payload n → Payload (h k))
     (locality : ∀k∈Files.cuts n,Synopsis.LocalAt M (fun a b=>prepare (Files.file a b)) (label k) k) :
     ∃a : Payload n,∀t,(M.run (prepare (Files.file a a)) t).control=.halt false →
       n*n ≤ (∑k∈Files.cuts n,h k) + bits M*n + 2*bits M*t := by
-  let P : Profile M n := ⟨fun a b=>prepare (Files.file a b),Files.cuts n,h,label,locality⟩
-  have control (a b : Payload n) : ∃t,(M.run (P.start a b) t).control=.halt (decide (a≠b)) := by
-    simpa only [P,Files.sat] using decides (Files.file a b)
-  simpa only [P,preparation,Files.cut_count] using worst_case P control
+  obtain ⟨a,pays⟩ := raw_exact M prepare decides n h label locality
+  exact ⟨a,fun t halt=>(pays t halt).trans (allowance ..)⟩
 
 end PhysicalPnp.FixedSearch.Crossing.Traffic
