@@ -69,16 +69,19 @@ theorem commute (s : ℕ) (F : CNF (Fin n)) (i j : Fin n) (v w : Bool) :
   unfold Commute SemiconjBy
   simp only [rotate_add,add_comm]
 
+theorem row_active (s : ℕ) (F : CNF (Fin n)) (a : Fin n→Bool) (j : Fin F.length)
+    (large : (F.get j).length<s+1) : countRow s F a j.succ≠0 ↔ (F.get j).eval a=true := by
+  have bound : hits (F.get j) a<s+1 := (List.countP_le_length ..).trans_lt large
+  rw [←hits_pos]
+  change ((hits (F.get j) a : ℕ) : Fin (s+1))≠0 ↔ _
+  rw [←Fin.val_ne_iff,Fin.val_natCast,Nat.mod_eq_of_lt bound]
+  simp [Nat.pos_iff_ne_zero]
+
 theorem program_iff (s : ℕ) (F : CNF (Fin n)) (a : Fin n→Bool)
     (prime : Nat.Prime (s+1)) (big : ∀c∈F,c.length<s+1) :
     (program s F a).IsCycleOn Set.univ ↔ F.eval a=true := by
   rw [program_eq,prime_iff _ prime,CNF.eval,List.all_eq_true]
-  have row (j : Fin F.length) : countRow s F a j.succ≠0 ↔ (F.get j).eval a=true := by
-    have bound : hits (F.get j) a<s+1 := (List.countP_le_length ..).trans_lt (big _ (List.get_mem ..))
-    rw [←hits_pos]
-    change ((hits (F.get j) a : ℕ) : Fin (s+1))≠0 ↔ _
-    rw [←Fin.val_ne_iff,Fin.val_natCast,Nat.mod_eq_of_lt bound]
-    simp [Nat.pos_iff_ne_zero]
+  have row (j : Fin F.length) := row_active s F a j (big _ (List.get_mem ..))
   constructor
   · intro ok c hc
     obtain ⟨j,rfl⟩:=List.mem_iff_get.mp hc
