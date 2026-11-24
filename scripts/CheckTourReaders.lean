@@ -3,6 +3,7 @@ import PhysicalPnp.TourSwitchLayerCountsRaw
 import PhysicalPnp.TourSwitchDetControl
 import PhysicalPnp.TourSwitchParityChannel
 import PhysicalPnp.TourSwitchRegularizationRaw
+import PhysicalPnp.TourSwitchLaneIndex
 
 /-! Exhaust the small row files with an independent cyclic-order test. Then
 scramble actual three-lane instances and exercise the raw reader on both a
@@ -122,6 +123,16 @@ def checkContractions : IO Unit := do
     "the two implementations of the SAT verifier disagreed"
   IO.println s!"512 source words contracted to regular boards, {yes} positive."
 
+def checkAddressable : IO Unit := do
+  for mask in List.range 32 do
+    let bits (i : Fin 5) := mask.testBit i.val
+    let p := TourSwitchLaneIndex.sender (m := 4) bits
+    for i in List.finRange 5 do
+      let r := TourSwitchLaneIndex.suffix (m := 4) i
+      let scan := TourSwitchLaneChannel.scan 15 (TourSwitchLaneChannel.half 0 p) (TourSwitchLaneChannel.half 1 r)
+      ensure (scan.value == !bits i) "suffix failed to read the selected prefix bit"
+  IO.println "All 160 address queries on 15 lanes recovered the selected bit."
+
 def checks : IO Unit := do
   let results ← [3,4,5].mapM small
   ensure (results==[(1,1,1),(81,9,9),(7776,216,156)]) s!"unexpected census {results}"
@@ -132,6 +143,7 @@ def checks : IO Unit := do
     "correlated five-vertex control accepted"
   checkCharts
   checkContractions
+  checkAddressable
   for m in [1,2,7,32] do
     for minus in [false,true] do checkRing m minus (m==1 && !minus)
 
