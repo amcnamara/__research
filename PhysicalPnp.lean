@@ -21,7 +21,11 @@ import PhysicalPnp.ClauseCoverSearchOrder
 import PhysicalPnp.ClauseCoverSearchOrderBalanced
 import PhysicalPnp.ClauseCoverSearchOrderFamily
 import PhysicalPnp.ClauseCubicCutBudget
+import PhysicalPnp.ClauseCubicCutControls
 import PhysicalPnp.ClauseCubicGauge
+import PhysicalPnp.ClauseCubicGaugeAcquisition
+import PhysicalPnp.ClauseCubicGaugeBudget
+import PhysicalPnp.ClauseCubicGaugeControls
 import PhysicalPnp.ClauseCubicGaugeFormula
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseEvenPadWork
@@ -59,6 +63,7 @@ import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
 import PhysicalPnp.ClauseThermalHiddenFluctuation
+import PhysicalPnp.ClauseThermalHiddenShots
 import PhysicalPnp.ClauseThermalHiddenTripleScan
 import PhysicalPnp.ClauseThermalPinCoverLarge
 import PhysicalPnp.ClauseThermalPinReconstructionPrecision
@@ -75,6 +80,7 @@ import PhysicalPnp.Cooling
 import PhysicalPnp.CyclicUnitFormula
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.EqualityChainCutTable
+import PhysicalPnp.EqualityChainEnergyParity
 import PhysicalPnp.EqualityChainMoments
 import PhysicalPnp.EqualityChainObservers
 import PhysicalPnp.FermionParity
@@ -98,7 +104,11 @@ import PhysicalPnp.GroundReadoutGatePolarity
 import PhysicalPnp.GroundReadoutGateSoundUpper
 import PhysicalPnp.GroundReadoutGateTradeoff
 import PhysicalPnp.GroundReadoutTernary
+import PhysicalPnp.HistoryWriterAddress
 import PhysicalPnp.HistoryWriterComposition
+import PhysicalPnp.HistoryWriterConstant
+import PhysicalPnp.HistoryWriterFamily
+import PhysicalPnp.HistoryWriterStreamLoops
 import PhysicalPnp.HistoryWriterTemplate
 import PhysicalPnp.HotChain
 import PhysicalPnp.IndependentBathCopies
@@ -127,6 +137,11 @@ import PhysicalPnp.Metropolis
 import PhysicalPnp.NoisyOutput
 import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
+import PhysicalPnp.OracleDirectoryAccess
+import PhysicalPnp.OracleDirectoryQueries
+import PhysicalPnp.OraclePhysicalAdvice
+import PhysicalPnp.PaddedOracleBarrier
+import PhysicalPnp.PaddedOracleOrdinary
 import PhysicalPnp.Padding
 import PhysicalPnp.PairHiddenArea
 import PhysicalPnp.PairHiddenCapacity
