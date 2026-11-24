@@ -108,4 +108,118 @@ theorem test_iff (x : Word) : test x=true ↔ Nat.card (VerifierProjectionLine.F
       simp only [test,parsed,done_]
       exact (final_iff F ls).mpr ⟨rows _ sat,forced_covered done_ (fun u hu=>unique u _ hu sat)⟩
 
+private theorem length_bound {F : CNF ℕ} {ls : List Lit} {t : ℕ} (done_ : propagate t F=some ls) :
+    ls.length≤t := by
+  induction t generalizing F ls with
+  | zero => cases F <;> simp_all [propagate]
+  | succ t ih =>
+    cases F with
+    | nil=>simp_all [propagate]
+    | cons c cs=>
+      cases pick : firstUnit (c::cs) with
+      | none=>simp [propagate,pick] at done_
+      | some l=>
+        cases rec_ : propagate t (residual (c::cs) l) with
+        | none=>simp [propagate,pick,rec_] at done_
+        | some tail=>
+          have eq : l::tail=ls:=by simpa [propagate,pick,rec_] using done_
+          exact eq ▸ Nat.succ_le_succ (ih rec_)
+
+open ClauseEnergyPolynomial (Meter)
+
+private def findValue (i : ℕ) : List Lit→Meter (Option Bool)
+  | []=>⟨none,1⟩
+  | l::ls=>if i=l.1 then ⟨some l.2,1⟩ else
+      let t:=findValue i ls; ⟨t.value,t.work+1⟩
+
+private theorem find_eq (ls : List Lit) (i : ℕ) :
+    ((findValue i ls).value.getD false=valuation ls i) ∧ ((findValue i ls).value.isSome=seen ls i) ∧
+      (findValue i ls).work≤ls.length+1 := by
+  induction ls with
+  | nil=>simp [findValue,valuation,seen]
+  | cons l ls ih=>
+    by_cases h : i=l.1
+    · simp [findValue,valuation,seen,h]
+    · simp [findValue,valuation,seen,ih.1,ih.2.1,h,Ne.symm h]
+      exact ih.2.2
+
+private def scanRow (ls : List Lit) : CNF.Clause ℕ→Meter (ℕ×Bool)
+  | []=>⟨(0,true),1⟩
+  | l::c=>
+    let p:=findValue l.1 ls
+    let r:=scanRow ls c
+    ⟨(r.value.1+(if p.value.getD false == l.2 then 1 else 0),p.value.isSome && r.value.2),p.work+r.work+4⟩
+
+private theorem scan_row (ls : List Lit) (c : CNF.Clause ℕ) :
+    (scanRow ls c).value=(c.countP (fun l=>valuation ls l.1 == l.2),c.all (fun l=>seen ls l.1)) ∧
+      (scanRow ls c).work≤(ls.length+5)*c.length+1 := by
+  induction c with
+  | nil=>simp [scanRow]
+  | cons l c ih=>
+    obtain ⟨v,s,h⟩:=find_eq ls l.1
+    refine ⟨by simp [scanRow,ih.1,v,s,List.countP_cons],?_⟩
+    simp only [scanRow,List.length_cons,Nat.mul_succ]
+    omega
+
+private def scanRows (ls : List Lit) : CNF ℕ→Meter Bool
+  | []=>⟨true,1⟩
+  | c::cs=>
+    let r:=scanRow ls c
+    let t:=scanRows ls cs
+    ⟨(r.value.1==1 && r.value.2) && t.value,r.work+t.work+2⟩
+
+private theorem scan_rows (ls : List Lit) (F : CNF ℕ) :
+    (scanRows ls F).value=finalCheck F ls ∧
+      (scanRows ls F).work≤(ls.length+5)*literals F+3*F.length+1 := by
+  induction F with
+  | nil => simp [scanRows,finalCheck,literals]
+  | cons c cs ih=>
+    obtain ⟨row,h⟩:=scan_row ls c
+    refine ⟨by simp [scanRows,finalCheck,row,ih.1],?_⟩
+    change (scanRow ls c).work+(scanRows ls cs).work+2≤(ls.length+5)*(c.length+literals cs)+3*(cs.length+1)+1
+    rw [Nat.mul_add,Nat.mul_succ]
+    omega
+
+/-- The parsed-name comparisons for propagation are charged by its visits
+recurrence. The last pass looks up each occurrence once and checks both its
+truth value and its presence among the forced names. -/
+def report (x : Word) : Meter Bool :=
+  let r:=ClauseLocalBlocks.parseNames x
+  match r.value with
+  | none=>⟨false,r.work+1⟩
+  | some F=>
+    let work:=r.work+visits F.length F+2
+    match solve F with
+    | none=>⟨false,work⟩
+    | some ls=>let scan:=scanRows ls F; ⟨scan.value,work+scan.work⟩
+
+theorem report_value (x : Word) : (report x).value=test x := by
+  cases hp : HistoryCNF.parse x with
+  | none=>simp [report,test,ClauseLocalBlocks.parseNames_value,hp]
+  | some F=>
+    cases hs : solve F <;> simp [report,test,ClauseLocalBlocks.parseNames_value,hp,hs,scan_rows]
+
+def budget (L : ℕ) := 18*(L+1)^3+14*(L+1)^2+3
+
+theorem report_work (x : Word) : (report x).work≤budget x.length := by
+  have parsed:=ClauseLocalBlocks.parseNames_work x
+  cases hp : HistoryCNF.parse x with
+  | none=>simp only [report,ClauseLocalBlocks.parseNames_value,hp,budget]; omega
+  | some F=>
+    have visits_:=raw_visits hp
+    have raw:=(SpectralRawFormula.parse_budget x (SpectralRawFormula.pack F) (by simp [SpectralRawFormula.parse,hp])).2
+    rw [SpectralRawFormula.clause_shape] at raw
+    change 1+2*(List.map _ F).length+3*literals F≤x.length at raw
+    rw [List.length_map] at raw
+    have p : (x.length+1)*(3*(x.length+1)+2*x.length)≤5*(x.length+1)^2 := by nlinarith
+    cases hs : solve F with
+    | none=>simp only [report,ClauseLocalBlocks.parseNames_value,hp,hs,budget]; omega
+    | some ls=>
+      have len:=length_bound hs
+      have scan:=(scan_rows ls F).2
+      have mul_ : (ls.length+5)*literals F≤(x.length+5)*x.length := Nat.mul_le_mul (by omega) (by omega)
+      have q : (x.length+5)*x.length+3*x.length+1≤9*(x.length+1)^2 := by nlinarith
+      simp only [report,ClauseLocalBlocks.parseNames_value,hp,hs,budget]
+      omega
+
 end PhysicalPnp.VerifierMaskSingletonTest
