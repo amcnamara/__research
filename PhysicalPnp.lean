@@ -14,6 +14,9 @@ import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseBalancedPadShape
 import PhysicalPnp.ClauseBalancedPadWord
+import PhysicalPnp.ClauseConditionedLocal
+import PhysicalPnp.ClauseConditionedProductCounts
+import PhysicalPnp.ClauseConditionedProductPin
 import PhysicalPnp.ClauseCoverSearchBudget
 import PhysicalPnp.ClauseCoverSearchIndependent
 import PhysicalPnp.ClauseCoverSearchMatching
@@ -27,6 +30,7 @@ import PhysicalPnp.ClauseCubicGaugeAcquisition
 import PhysicalPnp.ClauseCubicGaugeBudget
 import PhysicalPnp.ClauseCubicGaugeControls
 import PhysicalPnp.ClauseCubicGaugeFormula
+import PhysicalPnp.ClauseCurrentReadings
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseEvenPadWork
 import PhysicalPnp.ClauseFrontierAffineCliqueRaw
@@ -47,6 +51,7 @@ import PhysicalPnp.ClauseFrontierSetupScopes
 import PhysicalPnp.ClauseFrontierSupportPulseAccuracy
 import PhysicalPnp.ClauseFrontierSupportPulseRamsey
 import PhysicalPnp.ClauseFrontierSupportStability
+import PhysicalPnp.ClauseHunterRawWork
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseLinearFoldInverseCNF
 import PhysicalPnp.ClauseLinearFoldRawWork
@@ -55,6 +60,7 @@ import PhysicalPnp.ClauseLinearTwoProbe
 import PhysicalPnp.ClauseLinearTwoProbeControls
 import PhysicalPnp.ClauseLinearTwoProbeWork
 import PhysicalPnp.ClauseLinearWord
+import PhysicalPnp.ClauseMatchedPairsSyndromeGrouping
 import PhysicalPnp.ClauseMixedCoverCost
 import PhysicalPnp.ClauseMomentSamples
 import PhysicalPnp.ClauseOccurrenceQuotientRaw
@@ -80,6 +86,10 @@ import PhysicalPnp.ClauseSparseEliminateRaw
 import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
+import PhysicalPnp.ClauseSyndromeAxis
+import PhysicalPnp.ClauseSyndromeFallbackPublic
+import PhysicalPnp.ClauseSyndromeGroupingGeneration
+import PhysicalPnp.ClauseSyndromeTile
 import PhysicalPnp.ClauseThermalHiddenFluctuation
 import PhysicalPnp.ClauseThermalHiddenShots
 import PhysicalPnp.ClauseThermalHiddenTripleScan
@@ -99,12 +109,14 @@ import PhysicalPnp.CyclicUnitFormula
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.DetectorPlacementAdaptive
 import PhysicalPnp.DetectorPlacementCooling
+import PhysicalPnp.DetectorPlacementDrivenJointRaw
 import PhysicalPnp.DetectorPlacementEnvironmentRaw
 import PhysicalPnp.DetectorPlacementFractional
 import PhysicalPnp.DetectorPlacementGatewayLinearRaw
 import PhysicalPnp.DetectorPlacementKinetics
 import PhysicalPnp.DetectorPlacementPreparation
 import PhysicalPnp.DetectorPlacementPreparationRaw
+import PhysicalPnp.DetectorPlacementQuenchWitness
 import PhysicalPnp.DetectorPlacementRefresh
 import PhysicalPnp.DetectorPlacementReversible
 import PhysicalPnp.DetectorPlacementThreshold
