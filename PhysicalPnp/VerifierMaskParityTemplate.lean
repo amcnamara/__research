@@ -125,4 +125,40 @@ theorem native (S : Shape) (s : Occ S→Bool) :
   simpa only [budget,word,List.length_map] using
     VerifierMaskParityWriter.native (matrix (outputs S)) (offsets (outputs S)) (word S s)
 
+/-- The initial native state is in addition to these extra control labels.
+The 64 work symbols are added to the four source input marks. -/
+theorem machine_size (S : Shape) :
+    let L:=(tags S).length
+    (machine S).extraStates=3*(2*L*(L+1)+2*L)+5 ∧ (machine S).workSymbols=64 := by
+  let L:=(tags S).length
+  let Q:=VerifierMaskParityWriter.Phase L L
+  let mode : HistoryWriter.Stream.Tape.Mode Q Unit ≃
+      (Unit ⊕ (Option Q ⊕ (Option (Option Q) ⊕ Option Q))) :=
+    ⟨fun | .boot=>.inl () | .seek q=>.inr (.inl q) | .home c=>.inr (.inr (.inl c))
+         | .erase _ q=>.inr (.inr (.inr q)),
+     fun | .inl _=>.boot | .inr (.inl q)=>.seek q | .inr (.inr (.inl c))=>.home c
+         | .inr (.inr (.inr q))=>.erase () q,
+     fun x=>by cases x <;> rfl,
+     fun x=>by rcases x with ⟨⟩ | (_ | (_ | _)) <;> rfl⟩
+  constructor
+  · change Fintype.card (HistoryWriter.Stream.Tape.Mode Q Unit)=_
+    rw [Fintype.card_congr mode]
+    simp only [Fintype.card_sum,Fintype.card_unit,Fintype.card_option,Q,VerifierMaskParityWriter.phase_count]
+    dsimp [L]
+    ring
+  · change Fintype.card (HistoryWriter.Stream.Tape.Cell Unit)=64
+    decide
+
+/-- The same finite tape run both writes the fresh stream and supplies an
+accepting witness to the original raw verifier on the singleton promise. -/
+theorem native_singleton (S : Shape) (s : Occ S→Bool)
+    (single : Nat.card (VerifierProjectionLine.Fiber (word S s) true)=1) :
+    let x:=word S s
+    ∃u≤budget x.length, ∃w,
+      let c:=(machine S).run ((machine S).initial x []) u
+      c.control=.halt true ∧ MachineReduction.Fresh (machine S) (display S) w c ∧
+        BinarySATVerifier.accepts x w=true := by
+  obtain ⟨u,clock,flag,fresh⟩:=native S s
+  exact ⟨u,clock,_,flag,fresh,on_singleton S s single⟩
+
 end PhysicalPnp.VerifierMaskParityTemplate
