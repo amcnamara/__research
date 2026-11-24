@@ -6,6 +6,7 @@ import PhysicalPnp.ClauseThermalHiddenTripleSharp
 import PhysicalPnp.ClauseThermalHiddenTripleScan
 import PhysicalPnp.ClauseThermalPinCoverLarge
 import PhysicalPnp.ClauseThermalHiddenCalibration
+import PhysicalPnp.ClauseCubicGaugeControls
 import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseEvenPadWork
 
@@ -126,11 +127,33 @@ private def fluctuation : IO Unit := do
       "The independently assembled unpinned energy moments disagree"
     IO.println s!"100 hosts, SAT {b}, mean {mu}, variance {moment-mu^2}, second moment {moment}. Bit 360 and the tape scan agree on the {file.length}-bit file."
 
+private def minimizeMeasured : IO Unit := do
+  let controls : List (String × LocalReferenceSpin.Formula 3 × Option Int) := [
+    ("signed cubic", ClauseCubicGauge.Controls.mixed, some 0),
+    ("conflicting unit", ClauseCubicGauge.Controls.conflicting, some 8),
+    ("three-bit parity", ClauseWalsh.xorThree true, none),
+    ("positive OR", ClauseCubicGauge.Controls.positiveOr, none)]
+  for (name,f,expected) in controls do
+    let withError := fun s => ClauseThermalPinReconstruction.reading f s + (if s.card%2==0 then 1/17 else -1/17)
+    let bank := ClauseThermalPinReconstruction.ArrayDecoder.sample withError
+    let measured := ClauseCubicGauge.optimizeBank bank
+    let publicResult := ClauseCubicGauge.optimize f
+    check (measured.map (·.score)==expected && publicResult.map (·.score)==expected)
+      "The measured and public cubic optimizer controls disagree"
+    match measured with
+    | none => IO.println s!"{name} has no admissible coordinate orientation."
+    | some r =>
+      let e := EqualityChainCut.violations f (fun j => r.assignment[j])
+      check (r.score==8*(e:Int) && (name != "signed cubic" || r.assignment.toList==[true,false,true]))
+        "The returned assignment does not attain the reported score"
+      IO.println s!"{name} produced {r.assignment.toList} with {e} violations."
+
 def main : IO Unit := do
   singleBlock
   pairClamps
   reconstruction
   hiddenTriples
   fluctuation
+  minimizeMeasured
   padding false
   padding true
