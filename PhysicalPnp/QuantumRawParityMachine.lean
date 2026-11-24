@@ -11,6 +11,7 @@ open QuantumCoolingPinned (Phase scan)
 open ClauseOverlapLadder (total)
 open Std.Sat (CNF)
 open private signs from PhysicalPnp.QuantumCoolingPinned
+open private scanMachine scan_prefix scan_result from PhysicalPnp.FiniteObservation
 open private emitFormula from PhysicalPnp.HistoryCNF
 
 def edgeSigns (b : Bool) : Word := [true,b,false,!b]
@@ -69,14 +70,62 @@ theorem one_pass (x : Bits m) : ordinary (word x)=HistoryCNF.binarySATLanguage (
   rw [edge_stream,total_eq]
   cases total x <;> rfl
 
-private instance : Fintype Phase :=
-  ⟨{.top,.clause,.sign,.tag,.digit,.done},fun p=>by cases p <;> decide⟩
+private def phaseIndex : Phase ≃ Fin 6 where
+  toFun
+    | .top=>0 | .clause=>1 | .sign=>2 | .tag=>3 | .digit=>4 | .done=>5
+  invFun i := match i.val with
+    | 0=>.top | 1=>.clause | 2=>.sign | 3=>.tag | 4=>.digit | _=>.done
+  left_inv p := by cases p <;> rfl
+  right_inv i := by fin_cases i <;> rfl
+
+private def code : Phase×Counter ≃ Fin 48 :=
+  (phaseIndex.prodCongr (((Equiv.refl (Fin 4)).prodCongr finTwoEquiv.symm).trans finProdFinEquiv)).trans finProdFinEquiv
+
+private def advance (i : Fin 48) (b : Bool) := code (step (code.symm i) b)
+private def answer (i : Fin 48) := (code.symm i).2.2
+
+/-- This finite table has 48 live states and uses no auxiliary tape symbols. -/
+def machine := scanMachine (q:=47) advance answer
+
+theorem machine_size : machine.extraStates+1=48 ∧ machine.workSymbols=0 := ⟨rfl,rfl⟩
+
+private theorem simulate (src : Word) (i : Fin 48) :
+    code.symm (src.foldl advance i)=src.foldl step (code.symm i) := by
+  induction src generalizing i with
+  | nil => rfl
+  | cons b bs ih => simp [List.foldl,advance,ih]
+
+theorem halts (src : Word) :
+    (machine.run (machine.initial src []) (src.length+1)).control=.halt (ordinary src) := by
+  have sim := congrArg (fun q : Phase×Counter=>q.2.2) (simulate src 0)
+  exact (scan_result (q:=47) advance answer src).trans (congrArg Control.halt sim)
+
+theorem scanning (src : Word) (t : ℕ) (before : t≤src.length) :
+    ∃q,(machine.run (machine.initial src []) t).control=.live q ∧
+      (machine.run (machine.initial src []) t).pos=(t:ℤ) := by
+  have same := scan_prefix (q:=47) advance answer src t before
+  change machine.run (machine.initial src []) t=_ at same
+  rw [same]
+  exact ⟨_,rfl,rfl⟩
+
+theorem first_halt (x : Bits m) (t : ℕ) (b : Bool) :
+    (machine.run (machine.initial (word x) []) t).control=.halt b ↔
+      (word x).length+1≤t ∧ HistoryCNF.binarySATLanguage (word x)=b := by
+  have done := (halts (word x)).trans (congrArg Control.halt (one_pass x))
+  constructor
+  · intro hit
+    by_cases early : t≤(word x).length
+    · obtain ⟨q,hq,_⟩ := scanning _ _ early
+      rw [hq] at hit
+      contradiction
+    · exact ⟨by omega,machine.halt_unique _ done hit⟩
+  · rintro ⟨enough,rfl⟩
+    exact machine.halt_persists _ enough done
 
 /-- The single fixed machine works for every m, including the contradictory
 pair of endpoints with no intermediate signs. -/
 theorem native : ∃M : Machine,∀(m : ℕ) (x : Bits m),
-    (M.run (M.initial (word x) []) ((word x).length+1)).control=.halt (HistoryCNF.binarySATLanguage (word x)) := by
-  obtain ⟨M,ok⟩ := FiniteObservation.linear_scanner (Phase.top,(0:Fin 4),false) step (fun q=>q.2.2)
-  exact ⟨M,fun _ x=>(ok (word x)).trans (congrArg Control.halt (one_pass x))⟩
+    (M.run (M.initial (word x) []) ((word x).length+1)).control=.halt (HistoryCNF.binarySATLanguage (word x)) :=
+  ⟨machine,fun _ x=>(first_halt x _ _).mpr ⟨le_rfl,rfl⟩⟩
 
 end PhysicalPnp.QuantumRawParity
