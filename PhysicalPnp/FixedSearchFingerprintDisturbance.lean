@@ -138,5 +138,63 @@ theorem noncommute (S : Submodule ℂ H) [S.HasOrthogonalProjection] (v : H) (un
   change QuantumReadout.yesProbability S v = (QuantumReadout.yesProbability S v) ^ 2 at h
   nlinarith [mul_pos pos (sub_pos.mpr lt)]
 
+open FixedSearch.Crossing.Files (Payload)
+
+/-- Born probability for the original name after the same message has been tested against `b`. -/
+def reread (q : ℕ) [NeZero q] (a b : Payload n) : ℝ :=
+  acceptAfter (receiver (evaluations q b)) (receiver (evaluations q a)) (state (evaluations q a))
+
+theorem name_probability (q : ℕ) [NeZero q] (a b : Payload n) :
+    equalityProbability (evaluations q a) (evaluations q b) =
+      ‖⟪state (evaluations q b), state (evaluations q a)⟫_ℂ‖ ^ 2 := by
+  let v := state (evaluations q b)
+  have unit : ‖v‖ = 1 := normalized _
+  change QuantumReadout.yesProbability (own v) _ = ‖⟪v, _⟫_ℂ‖ ^ 2
+  rw [QuantumReadout.yesProbability, ← Submodule.norm_coe,
+    Submodule.orthogonalProjection_unit_singleton ℂ unit, norm_smul, unit, mul_one]
+
+theorem name_retention (q : ℕ) [NeZero q] (a b : Payload n) :
+    let p := equalityProbability (evaluations q a) (evaluations q b)
+    reread q a b = p ^ 2 + (1 - p) ^ 2 :=
+  retention _ _ (normalized _)
+
+/-- Each name preparation supplies a unit eigenstate of its own yes projector. -/
+theorem name_eigenstate (q : ℕ) [NeZero q] (a : Payload n) :
+    let f := evaluations q a
+    project (receiver f) (state f) = state f ∧ equalityProbability f f = 1 ∧
+      variance (receiver f) (state f) = 0 :=
+  ⟨own_fixed _, own_certain _ (normalized _), own_variance _ (normalized _)⟩
+
+theorem name_noncommute (q : ℕ) [NeZero q] (a b : Payload n)
+    (pos : 0 < equalityProbability (evaluations q a) (evaluations q b))
+    (lt : equalityProbability (evaluations q a) (evaluations q b) < 1) :
+    ¬ Function.Commute (project (receiver (evaluations q a))) (project (receiver (evaluations q b))) :=
+  noncommute _ _ (normalized _) pos lt
+
+/-- For the names representing 1 and z over the five-element field, both detector
+records are kept. The initially certain test loses exactly 48/625 on the same system. -/
+theorem two_bit_disturbance :
+    let a : Payload 2 := fun i => i.val == 0
+    let b : Payload 2 := fun i => i.val == 1
+    let f := evaluations 5 a
+    let g := evaluations 5 b
+    equalityProbability f f = 1 ∧ equalityProbability f g = 1/25 ∧
+      reread 5 a b = 577/625 ∧ 1 - reread 5 a b = 48/625 ∧
+      ¬ Function.Commute (project (receiver f)) (project (receiver g)) := by
+  let a : Payload 2 := fun i => i.val == 0
+  let b : Payload 2 := fun i => i.val == 1
+  let f := evaluations 5 a
+  let g := evaluations 5 b
+  have sat : 1 - equalityProbability f g = 24/25 := two_bit.1
+  have cross : equalityProbability f g = 1/25 := by linarith
+  have after : reread 5 a b = 577/625 := by
+    rw [name_retention]
+    change (equalityProbability f g) ^ 2 + (1 - equalityProbability f g) ^ 2 = _
+    rw [cross]
+    norm_num
+  exact ⟨(name_eigenstate 5 a).2.1, cross, after, by rw [after]; norm_num,
+    name_noncommute 5 a b (by change 0 < equalityProbability f g; rw [cross]; norm_num)
+      (by change equalityProbability f g < 1; rw [cross]; norm_num)⟩
+
 end
 end PhysicalPnp.FixedSearchFingerprint.Disturbance
