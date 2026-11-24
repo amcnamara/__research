@@ -109,6 +109,7 @@ import PhysicalPnp.HistoryWriterAddress
 import PhysicalPnp.HistoryWriterComposition
 import PhysicalPnp.HistoryWriterConstant
 import PhysicalPnp.HistoryWriterFamily
+import PhysicalPnp.HistoryWriterNameWidth
 import PhysicalPnp.HistoryWriterNested
 import PhysicalPnp.HistoryWriterSlotKinds
 import PhysicalPnp.HistoryWriterStreamLoops
@@ -143,12 +144,16 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.OracleCantorCode
+import PhysicalPnp.OracleCantorComparison
+import PhysicalPnp.OracleCantorDuration
+import PhysicalPnp.OracleCertificateEnumerationCounter
 import PhysicalPnp.OracleCertificateTransferReplay
 import PhysicalPnp.OracleCoherentExactProbability
 import PhysicalPnp.OracleDirectoryAccess
 import PhysicalPnp.OracleDirectoryBuilder
 import PhysicalPnp.OracleDirectoryQueries
 import PhysicalPnp.OracleEffectiveChecks
+import PhysicalPnp.OracleEffectiveCost
 import PhysicalPnp.OraclePhysicalAdvice
 import PhysicalPnp.OracleUntimedOrdinary
 import PhysicalPnp.PaddedOracleBarrier
@@ -205,6 +210,7 @@ import PhysicalPnp.QuantumSearchPulseRaw
 import PhysicalPnp.QuantumSearchSaturation
 import PhysicalPnp.QuantumSiteAlgebraUnitary
 import PhysicalPnp.ReferenceChain
+import PhysicalPnp.ReversibleLineRawSAT
 import PhysicalPnp.ReversibleLineScheduleGap
 import PhysicalPnp.ReversibleLineUniform
 import PhysicalPnp.SharedSparseWitness
