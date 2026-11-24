@@ -15,6 +15,8 @@ import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseLinearTwoProbe
+import PhysicalPnp.ClauseLinearTwoProbeControls
+import PhysicalPnp.ClauseLinearTwoProbeWork
 import PhysicalPnp.ClauseLinearWord
 import PhysicalPnp.ClauseMomentSamples
 import PhysicalPnp.ClauseOccurrenceQuotientRaw
@@ -97,7 +99,10 @@ import PhysicalPnp.NoisyOutput
 import PhysicalPnp.OnsiteIsolation
 import PhysicalPnp.OptimalCertificates
 import PhysicalPnp.Padding
+import PhysicalPnp.PairHiddenArea
 import PhysicalPnp.PairHiddenCapacity
+import PhysicalPnp.PairHiddenQuantumDimension
+import PhysicalPnp.PairHiddenQuantumThermalReadout
 import PhysicalPnp.PairShareBoard
 import PhysicalPnp.ParallelWitnessReadout
 import PhysicalPnp.ParityBasisCutMessages
