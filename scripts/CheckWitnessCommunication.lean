@@ -2,6 +2,7 @@ import PhysicalPnp.FixedSearchParityExperiment
 import PhysicalPnp.FixedSearchDotSpacer
 import PhysicalPnp.FixedSearchDotRadiusScale
 import PhysicalPnp.FixedSearchDotWitnessMeter
+import PhysicalPnp.FixedSearchDotSpacerReader
 import PhysicalPnp.TransmissionGather
 
 open PhysicalPnp FixedSearch
@@ -61,6 +62,9 @@ private def splitChecks : IO Unit := do
       let work := DotWitness.report unpadded
       check (work.1 == List.ofFn target && work.2 ≤ 4*unpadded.length+10)
         "Raw data recovery lost a witness bit or exceeded its cursor budget"
+      let spacedWork := DotSpacerReader.report input
+      check (DotSpacerReader.unspace input == unpadded && spacedWork.1 == List.ofFn target &&
+        spacedWork.2 ≤ 9*input.length+26) "Removing the spacer changed a byte, a witness bit, or the work bound"
       check (first == DotWitness.prefixBits a ++ DotSpacer.gap n g ++ DotWitness.suffix b &&
         questions.head? == some (first,DotWitness.dot a b)) "Moving the two data blocks altered the first witness test"
       check (input.length == (DotWitness.file a b).length+8*g &&
@@ -76,6 +80,11 @@ private def splitChecks : IO Unit := do
       count := count+1
       paddedLength := input.length
   check (count == 256 && wrong == 96) "Two communicated bits gave the wrong four-coordinate error count"
+  for gap in [0,1,7,31] do
+    let empty := bits 0 0
+    check (DotSpacerReader.solve (DotSpacer.file gap empty empty) == [true] &&
+      DotSpacerReader.unspace (DotSpacer.file gap empty empty) == DotWitness.file empty empty)
+      "The filter mistook the zero-width terminal directory for spacer clauses"
   IO.println s!"Two sent bits and an exact continuation missed {wrong} of {count} split files. Each padded positive file was {paddedLength} bits long."
 
 private def lineChecks : IO Unit := do
