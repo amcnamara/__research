@@ -10,7 +10,7 @@ import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
-import PhysicalPnp.FixedSearchFailureRadius
+import PhysicalPnp.FixedSearchCalibration
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -204,6 +204,13 @@ private def descriptionChecks : IO Unit := do
     check (!ClockedDescription.FailureRadius.test m 5 && ClockedDescription.FailureRadius.test m 6)
       "Exhausting short files and descriptions gave the wrong first failing cutoff"
   IO.println "All raw files through six bits located the first failing cutoff at six for each of four description budgets."
+  check (ClockedDescription.Calibration.names positiveUnit==1 && ClockedDescription.Calibration.names negativeUnit==1 &&
+    ClockedDescription.Calibration.names (HistoryCNF.serialize base)==3 &&
+    ClockedDescription.Calibration.dataBits 0 0==658446234196 &&
+    ClockedDescription.Calibration.dataBits 1 1==10024396086540 &&
+    2^193≤ClockedDescription.Calibration.dataBits 32768 32768)
+    "A variable count or installed port count disagreed with the calibration"
+  IO.println "The data segment sizes of the two individual settings were 658,446,234,196 and 10,024,396,086,540 ports."
 
 def main : IO Unit := do
   tapeChecks
