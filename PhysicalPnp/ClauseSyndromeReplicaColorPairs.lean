@@ -1,4 +1,4 @@
-import PhysicalPnp.ClauseSyndromeReplicaResidue
+import PhysicalPnp.ClauseSyndromeReplicaColor
 
 /-! Modulo three, the square of a switch factor is a signed character times
 the original factor. Translating each legal choice by the sum of its two
@@ -116,5 +116,99 @@ def pairCount (cs : List (Cell r)) (t : Signal r) := count cs (offset cs ∆ t)
 theorem pair_card (cs : List (Cell r)) (t : Signal r) :
     Nat.card {ks : List Choice // pairRead cs ks=some t} = pairCount cs t :=
   (Nat.card_congr (Equiv.subtypeEquivRight (fun ks => pair_read_iff cs ks t))).trans (card cs _)
+
+
+abbrev Triple (r : ℕ) := Fin r × Fin r × Fin r
+
+def ports (e : Triple r) : Choice → Fin r × Fin r
+  | .off => (e.1,e.2.2)
+  | .left => (e.2.1,e.2.2)
+  | .right => (e.1,e.2.1)
+
+theorem path_ports (e : Triple r) (k : Choice) :
+    selected (Color.path e) k = ClauseTwoTerminal.edge (ports e k).1 (ports e k).2 := by
+  cases k <;> simp [ports,selected,Color.path,ClauseTwoTerminal.edge,symmDiff_assoc]
+
+/-- Each selected pair contributes two entries, even when both name the same junction. -/
+def incidences : List (Triple r) → List Choice → List (Fin r)
+  | e::es,k::ks => (ports e k).1 :: (ports e k).2 :: incidences es ks
+  | _,_ => []
+
+private def boundary : List (Fin r) → Signal r
+  | [] => ∅
+  | v::vs => {v} ∆ boundary vs
+
+private theorem boundary_odd (vs : List (Fin r)) (v : Fin r) :
+    v ∈ boundary vs ↔ Odd (vs.count v) := by
+  induction vs with
+  | nil => simp [boundary]
+  | cons a vs ih =>
+    by_cases same : v = a
+    · subst a; simp [boundary,Finset.mem_symmDiff,ih,Nat.odd_add_one]
+    · simp [boundary,Finset.mem_symmDiff,ih,same,Ne.symm same,List.count_cons]
+
+private theorem boundary_zero (vs : List (Fin r)) :
+    boundary vs = ∅ ↔ ∀ v, Even (vs.count v) := by
+  rw [Finset.eq_empty_iff_forall_not_mem]
+  simp only [boundary_odd,Nat.not_odd_iff_even]
+
+theorem pair_incidence (es : List (Triple r)) (ks : List Choice) :
+    pairRead (Color.triples es) ks =
+      if ks.length = es.length then some (boundary (incidences es ks)) else none := by
+  induction es generalizing ks with
+  | nil => cases ks <;> simp [pairRead,Color.triples,incidences,boundary]
+  | cons e es ih =>
+    cases ks with
+    | nil => simp [pairRead,Color.triples]
+    | cons k ks =>
+      change (pairRead (Color.triples es) ks).map (fun s=>selected (Color.path e) k ∆ s) = _
+      rw [ih,path_ports]
+      by_cases same : ks.length=es.length <;>
+        simp [same,incidences,boundary,ClauseTwoTerminal.edge,symmDiff_assoc]
+
+abbrev EvenChoices (es : List (Triple r)) :=
+  {ks : List Choice // ks.length = es.length ∧ ∀ v, Even ((incidences es ks).count v)}
+
+theorem even_iff (es : List (Triple r)) (ks : List Choice) :
+    pairRead (Color.triples es) ks = some ∅ ↔
+      ks.length = es.length ∧ ∀ v, Even ((incidences es ks).count v) := by
+  rw [pair_incidence]
+  by_cases same : ks.length=es.length <;> simp [same,boundary_zero]
+
+theorem even_card (es : List (Triple r)) :
+    Nat.card (EvenChoices es) = pairCount (Color.triples es) ∅ :=
+  (Nat.card_congr (Equiv.subtypeEquivRight (fun ks => (even_iff es ks).symm))).trans (pair_card ..)
+
+/-- The exact local NAE indicator in characteristic three. The three terms
+refer to the three pairs of positions, including coincident addresses. -/
+theorem local_expansion (e : Triple r) (x : Fin r → Bool) :
+    (if Color.mixed e x then (1:ZMod 3) else 0) =
+      -((character (ClauseTwoTerminal.edge e.1 e.2.1) x : ZMod 3) +
+        (character (ClauseTwoTerminal.edge e.2.1 e.2.2) x : ZMod 3) +
+        (character (ClauseTwoTerminal.edge e.1 e.2.2) x : ZMod 3)) := by
+  simp only [Color.mixed,ClauseTwoTerminal.edge,ClauseWalsh.character,
+    ClauseWalsh.parity_symmDiff,ClauseWalsh.parity_singleton]
+  let sig (a b : Bool) : ZMod 3 := ((if a.xor b then (-1:ℤ) else 1 : ℤ) : ZMod 3)
+  have table (a b c : Bool) : (if (a != b) || (b != c) then (1:ZMod 3) else 0) =
+      -(sig a b + sig b c + sig a c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  exact table (x e.1) (x e.2.1) (x e.2.2)
+
+/-- At arbitrary target the color-character sum is a single signed multiple
+of an ordinary, nonnegative count. The labels themselves have unit weight. -/
+theorem signed_count (es : List (Triple r)) (t : Signal r) :
+    (∑ x ∈ Color.properColors es, (character t x : ZMod 3)) =
+      (-1:ZMod 3)^es.length * 2^r * (pairCount (Color.triples es) t : ZMod 3) := by
+  have same : Color.cuts (Color.triples es) = Color.properColors es := by
+    simp [Color.cuts,Color.triples,Color.properColors,List.all_map,Function.comp_def,Color.path_crosses]
+  rw [←same,←Color.two_copy,double_shift,pairCount]
+  simp only [Color.triples,List.length_map]
+  ring
+
+theorem proper_count (es : List (Triple r)) :
+    ((Color.properColors es).card : ZMod 3) =
+      (-1:ZMod 3)^es.length * 2^r * (Nat.card (EvenChoices es) : ZMod 3) := by
+  rw [even_card]
+  simpa using signed_count es ∅
 
 end PhysicalPnp.ClauseSyndrome.Replica.ColorPairs
