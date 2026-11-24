@@ -123,5 +123,68 @@ theorem noisy_success (e : A × B ≃ X) (four : Fintype.card B = 4) (a : A) (b 
   rw [marked_born, noisy_diagonal, Matrix.diagonal_apply_eq, Complex.ofReal_re]
   simp [noisyWeight]
 
+/-- At fixed d > 1 the exact threshold for this device is η ≤ d/(5(d−1)). -/
+theorem noisy_four_fifths_iff (e : A × B ≃ X) (four : Fintype.card B = 4) (a : A) (b : B)
+    (η : ℝ) (hz : 0 ≤ η) (ho : η ≤ 1) (dim : 1 < Fintype.card A) :
+    4/5 ≤ born (deviceAt e four) (depolarized a η hz ho).op 1 (e (a,b)) ↔
+      η ≤ (Fintype.card A : ℝ) / (5*((Fintype.card A : ℝ)-1)) := by
+  let D : ℝ := Fintype.card A
+  have big : 1 < D := by dsimp [D]; exact_mod_cast dim
+  have pos : 0 < D := by linarith
+  rw [noisy_success]
+  change 4/5 ≤ 1-η+η/D ↔ η ≤ D/(5*(D-1))
+  rw [le_div_iff₀ (mul_pos (by norm_num : 0 < (5:ℝ)) (sub_pos.mpr big))]
+  rw [← mul_le_mul_iff_of_pos_right pos]
+  have cancel := div_mul_cancel₀ η pos.ne'
+  constructor <;> intro h <;> nlinarith only [h,cancel]
+
+theorem noisy_imperfect (e : A × B ≃ X) (four : Fintype.card B = 4) (a : A) (b : B)
+    (η : ℝ) (hz : 0 < η) (ho : η ≤ 1) (dim : 1 < Fintype.card A) :
+    born (deviceAt e four) (depolarized a η hz.le ho).op 1 (e (a,b)) < 1 := by
+  rw [noisy_success]
+  have big : 1 < (Fintype.card A : ℝ) := by exact_mod_cast dim
+  linarith [div_lt_self hz big]
+
+theorem singleton_noise (e : A × B ≃ X) (four : Fintype.card B = 4) (a : A) (b : B)
+    (η : ℝ) (hz : 0 ≤ η) (ho : η ≤ 1) (dim : Fintype.card A = 1) :
+    born (deviceAt e four) (depolarized a η hz ho).op 1 (e (a,b)) = 1 := by
+  rw [noisy_success, dim]; push_cast; ring
+
+private theorem raw_address (e : A × B ≃ X) (four : Fintype.card B = 4) (x : X)
+    (η : ℝ) (hz : 0 ≤ η) (ho : η ≤ 1) :
+    born (deviceAt e four) (depolarized (e.symm x).1 η hz ho).op 1 x =
+      1-η+η/Fintype.card A := by
+  obtain ⟨⟨a,b⟩,rfl⟩ := e.surjective x
+  rw [e.symm_apply_apply]
+  exact noisy_success e four a b η hz ho
+
+set_option maxRecDepth 4096 in
+theorem noisy_binary (n : ℕ) (x : QuantumSearchAdvice.Bits (n+2)) (η : ℝ) (hz : 0≤η) (ho : η≤1) :
+    born (QuantumSearchRegisterFour.binaryDevice n)
+      (depolarized (QuantumSearchOne.leading x) η hz ho).op 1 x = 1-η+η/(2:ℝ)^n := by
+  have eq := raw_address (A:=QuantumSearchAdvice.Bits n) (B:=QuantumSearchAdvice.Bits 2)
+    (X:=QuantumSearchAdvice.Bits (n+2)) (Fin.appendEquiv n 2)
+    (by simp [QuantumSearchAdvice.Bits, Fintype.card_fun]) x η hz ho
+  change born (QuantumSearchRegisterFour.binaryDevice n)
+    (depolarized (QuantumSearchOne.leading x) η hz ho).op 1 x =
+      1-η+η/Fintype.card (QuantumSearchAdvice.Bits n) at eq
+  simpa only [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat] using eq
+
+set_option maxRecDepth 4096 in
+/-- With twenty percent depolarization the 98-qubit register has full rank and
+still returns the entire 100-bit target with probability strictly above 4/5. -/
+theorem hundred_noisy (x : QuantumSearchAdvice.Bits 100) :
+    let ρ := depolarized (QuantumSearchOne.leading x) (1/5) (by norm_num) (by norm_num)
+    ρ.op.rank = 2^98 ∧ born (QuantumSearchRegisterFour.binaryDevice 98) ρ.op 1 x =
+      4/5+1/(5*(2:ℝ)^98) ∧ 4/5 < born (QuantumSearchRegisterFour.binaryDevice 98) ρ.op 1 x := by
+  dsimp only
+  constructor
+  · calc
+      _ = Fintype.card (QuantumSearchAdvice.Bits 98) :=
+        noisy_rank (A:=QuantumSearchAdvice.Bits 98) (QuantumSearchOne.leading x) (1/5) (by norm_num) (by norm_num)
+      _ = 2^98 := by simp [QuantumSearchAdvice.Bits, Fintype.card_fun]
+  · rw [noisy_binary]
+    norm_num
+
 end
 end PhysicalPnp.QuantumSearchMixedAdvice
