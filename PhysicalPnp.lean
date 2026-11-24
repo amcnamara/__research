@@ -305,6 +305,7 @@ import PhysicalPnp.VerifierMaskParityBlocksDepth
 import PhysicalPnp.VerifierMaskParityRepairRaw
 import PhysicalPnp.VerifierMaskParityTemplate
 import PhysicalPnp.VerifierMaskParityWriter
+import PhysicalPnp.VerifierMaskReadoutControl
 import PhysicalPnp.VerifierMaskRepairAdvice
 import PhysicalPnp.VerifierMaskRigidityModels
 import PhysicalPnp.VerifierMaskSingletonTest
