@@ -12,6 +12,10 @@ import PhysicalPnp.BinarySATTape
 import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
+import PhysicalPnp.ClauseCoverSearchBudget
+import PhysicalPnp.ClauseCoverSearchMatching
+import PhysicalPnp.ClauseCoverSearchOrder
+import PhysicalPnp.ClauseCoverSearchOrderFamily
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseLinearTwoProbe
@@ -32,6 +36,7 @@ import PhysicalPnp.ClausePinScan
 import PhysicalPnp.ClauseProductMeanIntegerDecode
 import PhysicalPnp.ClauseProductTrap
 import PhysicalPnp.ClauseQuadraticRaw
+import PhysicalPnp.ClauseQuotientCoverSearch
 import PhysicalPnp.ClauseRepairCube
 import PhysicalPnp.ClauseReversibleControl
 import PhysicalPnp.ClauseSpectralControls
@@ -131,6 +136,7 @@ import PhysicalPnp.ProductFieldBudget
 import PhysicalPnp.ProductFieldCyclic
 import PhysicalPnp.ProductFieldSelection
 import PhysicalPnp.ProductFieldWideClause
+import PhysicalPnp.QuantumCoolingPinnedCircuit
 import PhysicalPnp.QuantumReadout
 import PhysicalPnp.ReferenceChain
 import PhysicalPnp.SharedSparseWitness
