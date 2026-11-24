@@ -1,6 +1,8 @@
 import PhysicalPnp.HistoryWriterNative
 import PhysicalPnp.HistoryHornRaw
 import PhysicalPnp.HistoryBoundaryLinear
+import PhysicalPnp.HistoryBoundaryConjunction
+import PhysicalPnp.HistoryBoundaryOrderedLift
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -195,6 +197,26 @@ private def linearSearch : IO Unit := do
       throw (IO.userError "The linear trajectory basis disagrees with exhaustive witness evolution")
     IO.println s!"At depth {d}, seven trajectories gave SAT {yes} in {calls} local updates. Exactly {accepted} of all {allWords.length} allowed words accepted."
 
+private def orderedSearch : IO Unit := do
+  let C := HistoryBoundaryConjunction.device
+  let words := wordsThrough 6
+  for (x,d,wanted) in [([],6,true),([false],7,false)] do
+    let (yes,calls) := HistoryBoundaryMonotone.evaluate C x 6 d
+    let accepted := words.filter fun z =>
+      let window := segment (Verification.loadPair C x z) (-(d:ℤ)) (2*d+1)
+      (contract HistoryBoundaryConjunction.rule d window).1==[true]
+    unless yes==wanted && calls==d^2 && accepted==(if wanted then [List.replicate 6 true] else []) do
+      throw (IO.userError "The top trajectory disagrees with exhaustive conjunction verification")
+    IO.println s!"At conjunction depth {d}, one extremal run gave SAT {yes} in {calls} updates. Of 127 legal words, {accepted.length} accepted."
+  let d := 8
+  let exact := fun i => ({HistoryBoundaryCorrelations.seed i} : Finset Bool)
+  let mixed := fun i => HistoryBoundaryOrderedLift.range (HistoryBoundaryCorrelations.seed i)
+  let update := HistoryBoundaryOrderedLift.step HistoryBoundaryCorrelations.xorRule
+  let result := fun row => (contract update d (segment row (-(d:ℤ)) (2*d+1))).1
+  unless result exact==[{false}] && result mixed==[{false,true}] do
+    throw (IO.userError "The ordered gate lost a definite state or misreported the joined range")
+  IO.println "The same increasing gate gave only zero for the definite XOR input and both bits for the joined boundary at depth eight."
+
 def main : IO Unit := do
   checked false
   checked true
@@ -203,3 +225,4 @@ def main : IO Unit := do
   idleWitnesses
   correlated
   linearSearch
+  orderedSearch
