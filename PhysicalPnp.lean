@@ -88,12 +88,15 @@ import PhysicalPnp.FilterComposition
 import PhysicalPnp.FiniteFilterCNF
 import PhysicalPnp.FirstSymbolControl
 import PhysicalPnp.FixedBathTickets
+import PhysicalPnp.FixedMirrorRobustMixed
 import PhysicalPnp.FixedProcessorThreshold
 import PhysicalPnp.FixedSearchControls
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.FixedSearchEscape
+import PhysicalPnp.FixedSearchFingerprintComparison
 import PhysicalPnp.FixedSearchMaskReadout
 import PhysicalPnp.FixedSearchNativeLookup
+import PhysicalPnp.FixedSearchPositiveRecord
 import PhysicalPnp.FixedSearchQuantumReadout
 import PhysicalPnp.FixedSearchRawClock
 import PhysicalPnp.FlaggedQubitOutcomeCount
