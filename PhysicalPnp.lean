@@ -304,6 +304,7 @@ import PhysicalPnp.TourSwitchLaneTapeTime
 import PhysicalPnp.TourSwitchLaneWholeFile
 import PhysicalPnp.TourSwitchLayerCountsRaw
 import PhysicalPnp.TourSwitchMergeCut
+import PhysicalPnp.TourSwitchOddRingEvenReader
 import PhysicalPnp.TourSwitchPairedChannel
 import PhysicalPnp.TourSwitchPairedDiscoveryReader
 import PhysicalPnp.TourSwitchPairedDiscoveryTables
