@@ -4,6 +4,8 @@ import PhysicalPnp.FixedSearchLast
 import PhysicalPnp.FixedSearchMaskReadout
 import PhysicalPnp.FixedSearchRawClock
 import PhysicalPnp.FixedProcessorThreshold
+import PhysicalPnp.FixedMirrorClock
+import PhysicalPnp.SpectralRawSearch
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -88,9 +90,27 @@ private def hardwareChecks : IO Unit := do
     HistoryBoundaryCodeNoise.directed on off==240) "Unexpected directed distance at width 956"
   IO.println "A four-tick copy preserved both control bits. Two codewords lit 478 ports each, differing in 240 ports each way."
 
+private def lineChecks : IO Unit := do
+  let mut cases := 0
+  for n in List.range 4 do
+    for u in List.range (2^n) do
+      for v in List.range (2^n) do
+        let raw := Crossing.Files.file (fun i : Fin n => u.testBit i.val) (fun i => v.testBit i.val)
+        let verdict := SpectralRawSearch.fullSolve raw
+        let scheduled := Crossing.Parallel.run raw
+        let t := 3*Crossing.Parallel.width n+3
+        let direct := FixedMirror.finiteOutput FixedMirror.device raw t
+        let linear := FixedMirror.finiteOutput (FixedMirror.twice FixedMirror.device) raw (3*raw.length+3)
+        check (direct==(verdict,t^2) && scheduled==(verdict,raw.length^2) &&
+          linear==(verdict,(3*raw.length+3)^2) && verdict==(u != v))
+          "A local comparison reader disagreed with the raw SAT file or its work count"
+        cases := cases+1
+  IO.println s!"All {cases} canonical file pairs through three payload bits agreed across raw SAT and the three local readers."
+
 def main : IO Unit := do
   tapeChecks
   raceChecks
   choicesCheck
   nameChecks
   hardwareChecks
+  lineChecks
