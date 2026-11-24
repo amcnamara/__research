@@ -36,18 +36,18 @@ private theorem occurrences_units (v : Fin d → Bool) :
     occurrences ((units v).relabel Fin.val) = List.range d := by
   simp [occurrences,units,CNF.relabel,CNF.Clause.relabel,List.flatMap_map,Function.comp_def,←List.map_eq_flatMap]
 
-private theorem names_formula (t : ℕ) (a : Fin d) (v : Fin d → Bool) :
-    names ((formula t a v).relabel Fin.val) = List.range d := by
-  have small : occurrences ((pad t a).relabel Fin.val) ⊆ List.range d := by
+private theorem names_units (pre : CNF (Fin d)) (v : Fin d → Bool) :
+    names ((pre++units v).relabel Fin.val) = List.range d := by
+  have small : occurrences (pre.relabel Fin.val) ⊆ List.range d := by
     intro n hn
     obtain ⟨c,hc,hit⟩ := List.mem_flatMap.mp hn
     obtain ⟨c',_,rfl⟩ := List.mem_map.mp hc
     obtain ⟨l,hl,rfl⟩ := List.mem_map.mp hit
     obtain ⟨j,_,rfl⟩ := List.mem_map.mp hl
     exact List.mem_range.mpr j.1.isLt
-  have split : occurrences ((formula t a v).relabel Fin.val) =
-      occurrences ((pad t a).relabel Fin.val) ++ occurrences ((units v).relabel Fin.val) := by
-    simp [occurrences,formula,CNF.relabel,List.flatMap_append]
+  have split : occurrences ((pre++units v).relabel Fin.val) =
+      occurrences (pre.relabel Fin.val) ++ occurrences ((units v).relabel Fin.val) := by
+    simp [occurrences,CNF.relabel,List.flatMap_append]
   rw [names,split,occurrences_units,List.Subset.dedup_append_right small,List.nodup_range.dedup]
 
 def coordinate (i : Fin d) : Fin (List.range d).length := ⟨i.val,by simp⟩
@@ -66,15 +66,19 @@ private theorem row_coordinate (c : CNF.Clause (Fin d)) :
   | nil => rfl
   | cons l ls ih => simpa [row,CNF.Clause.relabel,slot_coordinate] using ih
 
-theorem parsed (t : ℕ) (a : Fin d) (v : Fin d → Bool) :
-    parse (file t a v) = some ⟨List.range d,dense (formula t a v)⟩ := by
-  rw [parse,file,HistoryCNF.parse_serialize]
+theorem parsed_units (pre : CNF (Fin d)) (v : Fin d → Bool) :
+    parse (HistoryCNF.serialize (pre++units v)) = some ⟨List.range d,dense (pre++units v)⟩ := by
+  rw [parse,HistoryCNF.parse_serialize]
   apply congrArg some
   unfold pack
   dsimp only
-  rw [names_formula]
+  rw [names_units]
   apply congrArg (Packed.mk (List.range d))
   simp [dense,CNF.relabel,List.map_map,Function.comp_def,row_coordinate]
+
+theorem parsed (t : ℕ) (a : Fin d) (v : Fin d → Bool) :
+    parse (file t a v) = some ⟨List.range d,dense (formula t a v)⟩ :=
+  parsed_units (pad t a) v
 
 def bits (tab : Program.Table) (u t : ℕ) (a : Fin d) (v : Fin d → Bool) : Word :=
   (choose (Program.answer tab u) (dense (formula t a v)) (List.finRange (List.range d).length)).bits

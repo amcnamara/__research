@@ -43,17 +43,20 @@ private theorem inside (i : Fin (List.range d).length) : i ∈ ids d := by
   let j : Fin d := ⟨i.val,by simpa using i.isLt⟩
   exact List.mem_map.mpr ⟨j,List.mem_finRange _,Fin.ext rfl⟩
 
-private theorem packed_form (t : ℕ) (a : Fin d) (v : Fin d → Bool) :
-    dense (formula t a v) = dense (pad t a) ++ (ids d).map (fun j=>[(j,value v j)]) := by
-  simp [formula,dense,ids,units,CNF.relabel,CNF.Clause.relabel,List.map_map,Function.comp_def]
+private theorem packed_form (pre : CNF (Fin d)) (v : Fin d → Bool) :
+    dense (pre++units v) = dense pre ++ (ids d).map (fun j=>[(j,value v j)]) := by
+  simp [dense,ids,units,CNF.relabel,CNF.Clause.relabel,List.map_map,Function.comp_def]
 
-theorem polynomial_hit (t : ℕ) (a : Fin d) (v : Fin d → Bool) (u : ℕ)
-    (late : (deadline Last.machine Last.clock).eval (file t a v).length ≤ u) :
-    (search u (file t a v)).isSome = true := by
-  let x := file t a v
+/-- Any prefix on these variables is allowed. The final units cover every
+coordinate, and their assignment must satisfy the complete formula. -/
+theorem units_hit (pre : CNF (Fin d)) (v : Fin d → Bool)
+    (valid : (pre++units v).eval v=true) (u : ℕ)
+    (late : (deadline Last.machine Last.clock).eval (HistoryCNF.serialize (pre++units v)).length ≤ u) :
+    (search u (HistoryCNF.serialize (pre++units v))).isSome = true := by
+  let x := HistoryCNF.serialize (pre++units v)
   let m := (List.range d).length
-  let F := dense (formula t a v)
-  have parseOK := parsed t a v
+  let F := dense (pre++units v)
+  have parseOK := parsed_units pre v
   have enough := input_bound x _ parseOK
   rw [deadline_eval] at late
   have ready (q : Word) (issued : q ∈ (choose (ask u) F (List.finRange m)).queries) :
@@ -65,17 +68,21 @@ theorem polynomial_hit (t : ℕ) (a : Fin d) (v : Fin d → Bool) (u : ℕ)
     dsimp only [F] at ready ⊢
     rw [packed_form] at ready ⊢
     rw [List.ofFn_eq_map]
-    exact guesses u (ids d) (value v) (dense (pad t a)) (List.finRange m) (fun j _=>inside j) ready
+    exact guesses u (ids d) (value v) (dense pre) (List.finRange m) (fun j _=>inside j) ready
   have good : F.eval (value v) = true := by
-    change (CNF.relabel coordinate (formula t a v)).eval (value v) = true
-    rw [CNF.eval_relabel,forced]
-    rfl
+    change (CNF.relabel coordinate (pre++units v)).eval (value v) = true
+    simpa only [CNF.eval_relabel] using valid
   apply (search_hits u x).mpr
   refine ⟨u,le_rfl,(stage_hits u x).mpr ⟨index Last.machine,by omega,?_⟩⟩
   rw [catalog_index,trial,parseOK]
   change (if F.eval (assignment (choose (ask u) F (List.finRange m)).bits) then
     some (choose (ask u) F (List.finRange m)).bits else none).isSome = true
   simp only [path,assignment_full,good,if_true,Option.isSome_some]
+
+theorem polynomial_hit (t : ℕ) (a : Fin d) (v : Fin d → Bool) (u : ℕ)
+    (late : (deadline Last.machine Last.clock).eval (file t a v).length ≤ u) :
+    (search u (file t a v)).isSome = true :=
+  units_hit (pad t a) v ((forced t a v v).mpr rfl) u late
 
 /-- A single polynomial catches every member of this family, without any
 assumption on P versus NP. -/
