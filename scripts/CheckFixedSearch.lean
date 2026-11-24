@@ -10,7 +10,7 @@ import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
-import PhysicalPnp.FixedSearchCommonUnits
+import PhysicalPnp.FixedSearchFailureRadius
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -200,6 +200,10 @@ private def descriptionChecks : IO Unit := do
     check (!(ClockedDescription.decode c positiveUnit).isSome || !(ClockedDescription.decode c negativeUnit).isSome)
       "A common five-bit description unexpectedly solved both signed units"
   IO.println "Two six-bit yes files used separate zero- and two-bit codes. All 63 shared codes through five bits missed one."
+  for m in List.range 4 do
+    check (!ClockedDescription.FailureRadius.test m 5 && ClockedDescription.FailureRadius.test m 6)
+      "Exhausting short files and descriptions gave the wrong first failing cutoff"
+  IO.println "All raw files through six bits located the first failing cutoff at six for each of four description budgets."
 
 def main : IO Unit := do
   tapeChecks
