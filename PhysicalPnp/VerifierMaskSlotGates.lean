@@ -1,4 +1,5 @@
 import PhysicalPnp.VerifierMaskSlotPreparation
+import PhysicalPnp.QuantumSiteAlgebraUnitary
 import Mathlib.Data.Matrix.Block
 
 /-! A two-level unitary acts on a selected Boolean pair of local symbols
@@ -7,6 +8,8 @@ namespace PhysicalPnp.VerifierMaskSlotPreparation
 
 open QuantumSearchRegister (mode)
 open QuantumSiteAlgebra (site)
+open private rows rows_apply from PhysicalPnp.QuantumSearchRegisterFour
+open private matrix_norm from PhysicalPnp.QuantumSiteAlgebraUnitary
 open scoped BigOperators Matrix
 noncomputable section
 
@@ -76,6 +79,47 @@ theorem two_level_mode {I A : Type*} [Fintype I] [DecidableEq I] [Fintype A] [De
   simp only [entry,block,Matrix.fromBlocks_apply₁₁,Matrix.fromBlocks_apply₂₁,Matrix.zero_apply,
     zero_smul,Finset.sum_const_zero,add_zero]
   rfl
+
+private def slices {I A : Type*} [DecidableEq I] (i : I) :
+    (({j : I // j≠i}→A) × A) ≃ (I→A) where
+  toFun p j:=if h : j=i then p.2 else p.1 ⟨j,h⟩
+  invFun f:=(fun j=>f j.val,f i)
+  left_inv p:=by
+    apply Prod.ext
+    · funext j
+      simp [j.property]
+    · simp
+  right_inv f:=by
+    funext j
+    by_cases same : j=i <;> simp [same]
+
+private theorem slice_at {I A : Type*} [DecidableEq I] (i : I) (w : {j : I // j≠i}→A) (q v : A) :
+    Function.update (slices i (w,q)) i v=slices i (w,v) := by
+  funext j
+  by_cases same : j=i
+  · subst j; simp [slices]
+  · simp [Function.update_of_ne same,slices,same]
+
+/-- A unitary one-site matrix preserves the norm of every joint state,
+including states entangled with the other cells. -/
+theorem site_norm {I A : Type*} [Fintype I] [DecidableEq I] [Fintype A] [DecidableEq A]
+    (i : I) (U : Matrix.unitaryGroup A ℂ) (ψ : QuantumSiteAlgebra.H I A) :
+    ‖site i U.val ψ‖=‖ψ‖ := by
+  classical
+  have row (w : {j : I // j≠i}→A) :
+      rows (slices i) (site i U.val ψ) w=Matrix.toEuclideanLin U.val (rows (slices i) ψ w) := by
+    ext1 q
+    rw [rows_apply,QuantumSiteAlgebra.site_apply]
+    change (∑v : A,U.val (slices i (w,q) i) v * ψ (Function.update (slices i (w,q)) i v))=
+        ∑v : A,U.val q v * ψ (slices i (w,v))
+    rw [show slices i (w,q) i=q by simp [slices]]
+    apply Finset.sum_congr rfl
+    intro v _
+    rw [slice_at i w q v]
+  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  rw [←(rows (slices i)).norm_map (site i U.val ψ),←(rows (slices i)).norm_map ψ,
+    PiLp.norm_sq_eq_of_L2,PiLp.norm_sq_eq_of_L2]
+  exact Finset.sum_congr rfl (fun w _=>by rw [row,matrix_norm])
 
 end
 end PhysicalPnp.VerifierMaskSlotPreparation
