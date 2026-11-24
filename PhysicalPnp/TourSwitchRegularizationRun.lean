@@ -1,4 +1,4 @@
-import PhysicalPnp.TourSwitchRegularizationPorts
+import PhysicalPnp.TourSwitchRegularizationInspect
 import PhysicalPnp.TourSwitchDetControl
 import PhysicalPnp.TourSwitchWord
 
@@ -59,10 +59,10 @@ def run : (n : ℕ) → Board n → Instance
   | k+2,A =>
     let table := tabulate (clean A)
     let G := lookup table
-    if validate G (census G) then ⟨k+2,G⟩ else
-    match chooseEdge G with
-    | none => no
-    | some (i,j) =>
+    match (inspect G).value with
+    | .ready => ⟨k+2,G⟩
+    | .stop => no
+    | .force i j =>
       match finSuccEquiv' j i with
       | none => no
       | some u => run (k+1) (shrink G j u)
@@ -92,7 +92,7 @@ theorem run_spec (n : ℕ) (A : Board n) (bound : Bounded A) : Specification A (
       have bounded := clean_bounded A bound
       have transparent := clean_iff A
       have diagonal (i) : clean A i i=false := by simp [clean]
-      rw [run,lookup_tabulate]
+      rw [run,lookup_tabulate,inspect_value,action]
       by_cases good : validate (clean A) (census (clean A))=true
       · rw [if_pos good]
         exact ⟨(TourSwitchParse.validate_iff _).mp good,transparent,le_max_right ..⟩
