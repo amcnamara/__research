@@ -45,6 +45,32 @@ theorem hit_geometric [Fintype A] (K : Kernel A) (s : A) (goal : A→Prop) [Deci
       (K.nonneg s s)
     rw [pow_succ]; linarith [mul_comm (K.prob s s) ((K.prob s s)^t)]
 
+/-- Exact time to the first departure. This event includes a later return
+to s provided the path had already left. -/
+theorem first_departure [Fintype A] [DecidableEq A] (K : Kernel A) (s : A) (t : ℕ) :
+    hit K (fun u=>u≠s) t s=1-(K.prob s s)^t := by
+  have other (u : A) (ne : u≠s) (k : ℕ) : hit K (fun y=>y≠s) k u=1 := by
+    cases k <;> simp [hit,mark,ne]
+  induction t with
+  | zero=>simp [hit,mark]
+  | succ t ih=>
+    have atState (y : A) : hit K (fun u=>u≠s) t y=1-(if y=s then (K.prob s s)^t else 0) := by
+      by_cases eq : y=s
+      · subst y; simpa using ih
+      · simp [eq,other y eq t]
+    simp only [hit,ne_eq,not_true_eq_false,if_false,average]
+    simp only [atState,mul_sub,mul_one,mul_ite,mul_zero,Finset.sum_sub_distrib,K.total,
+      Finset.sum_ite_eq',Finset.mem_univ,if_true,pow_succ,mul_comm (K.prob s s)]
+
+theorem hit_geometric_of_escape [Fintype A] (K : Kernel A) (s : A) (goal : A→Prop)
+    [DecidablePred goal] (excluded : ¬goal s) (q : ℝ) (upper : q≤1)
+    (exit_le : escape K s≤q) (t : ℕ) : hit K goal t s≤1-(1-q)^t := by
+  apply (hit_geometric K s goal excluded t).trans
+  apply sub_le_sub_left
+  apply pow_le_pow_left₀ (sub_nonneg.mpr upper)
+  unfold escape at exit_le
+  linarith
+
 /-- On an arbitrary finite time-homogeneous Markov chain, this bound uses
 only the one-step probability of leaving s. The event includes all visits
 up to and including tick t. -/
@@ -154,6 +180,24 @@ theorem trap_hit (valid : Finset I→Prop) [DecidablePred valid] (E : Finset I�
     (goal : Finset I→Prop) [DecidablePred goal] (excluded : ¬goal s) (t : ℕ) :
     hit (chain valid E β) goal t s≤(t:ℝ)*Real.exp (-β*δ) :=
   hit_bound _ s goal excluded _ (trap_escape valid E β hβ s δ uphill) t
+
+/-- A physical two-layout control attains the geometric bound. Every
+proposal flips its single site. Occupying the site raises the energy by
+exactly δ. No asymptotic or independent-trial approximation is used. -/
+theorem one_site (β δ : ℝ) (hβ : 0≤β) (hδ : 0≤δ) (t : ℕ) :
+    let E : Finset Unit→ℝ := fun u=>if ()∈u then δ else 0
+    hit (chain (fun _=>True) E β) (fun u=>u≠∅) t ∅=1-(1-Real.exp (-β*δ))^t := by
+  let E : Finset Unit→ℝ := fun u=>if ()∈u then δ else 0
+  let K := chain (fun _=>True) E β
+  change hit K (fun u=>u≠∅) t ∅=_
+  rw [first_departure]
+  have cap : Real.exp (-β*δ)≤1 := Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) hδ)
+  have coin : acceptance (fun _=>True) E β ∅ ()=Real.exp (-β*δ) := by
+    simp [acceptance,E,toggle,min_eq_right cap,mul_nonneg hβ hδ]
+  have row := escape_eq (fun _=>True) E β ∅
+  have rate : escape K ∅=Real.exp (-β*δ) := by simpa [K,coin] using row
+  unfold escape at rate
+  rw [show K.prob ∅ ∅=1-Real.exp (-β*δ) by linarith]
 
 end
 end PhysicalPnp.DetectorPlacementMetropolis
