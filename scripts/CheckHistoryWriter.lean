@@ -1,4 +1,5 @@
 import PhysicalPnp.HistoryWriterNative
+import PhysicalPnp.HistoryWriterHorn
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -125,6 +126,16 @@ private def checked (b : Bool) : IO Unit := do
     throw (IO.userError "Unexpected native steps, file size, clause count, or SAT verdict")
   IO.println s!"Input {b}, SAT {sat}. The head halted at the origin after {result.steps} steps. The parsed file has {raw.length} bits, {packed.formula.length} clauses, and {packed.names.length} variables."
 
+private def hornBoundary : IO Unit := do
+  for (d,expected) in [(2,56),(4,236)] do
+    let word := Logical.file device (Equiv.refl (Fin 2)) [] 1 d (d-1)
+    let some clauses := HistoryCNF.parse word | throw (IO.userError "Malformed one-witness history")
+    let count := Horn.exceptions clauses
+    unless clauses.length==expected && count==2 && clauses.all (fun c=>c.length≤4) do
+      throw (IO.userError "Unexpected number of certificate exceptions or width of an emitted clause")
+    IO.println s!"With one witness slot and depth {d}, {count} of {clauses.length} clauses were non-Horn."
+
 def main : IO Unit := do
   checked false
   checked true
+  hornBoundary
