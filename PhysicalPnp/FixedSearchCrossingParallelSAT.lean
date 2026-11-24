@@ -130,4 +130,18 @@ theorem accounting (a b : Payload n) :
   rw [length] at layers
   rw [layers,pow_two]
 
+/-- Match the depth and the one-head time bounds on a single concrete
+diagonal input selected for the proposed native decider. -/
+theorem matched (M : Machine) (n : ℕ) (positive : 0<n)
+    (decides : ∀ a b : Payload n, ∃t,(M.run (M.initial (file a b) []) t).control=.halt (decide (a≠b))) :
+    ∃a : Payload n, let x := file a a
+      (run x)=(false,x.length^2) ∧ (schedule x.length).length=x.length ∧
+      ∀t,(M.run (M.initial x []) t).control=.halt false → n*((n-1)/bits M)≤2*t := by
+  obtain ⟨a,hard⟩ := quadratic M n positive decides
+  have size := Files.file_length a a
+  have stats := accounting a a
+  have answer : (run (file a a)).1=false := by simp [correct,Files.sat]
+  have cost : (run (file a a)).2=(file a a).length^2 := size.symm ▸ stats.2.2.2.2.2
+  exact ⟨a,Prod.ext answer cost,stats.2.2.2.1.trans size.symm,hard⟩
+
 end PhysicalPnp.FixedSearch.Crossing.Parallel
