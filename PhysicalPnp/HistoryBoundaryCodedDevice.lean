@@ -94,4 +94,34 @@ theorem protection :
   intro x w states run t i
   exact (paired_verdict D code sep x w states run t i).trans (paired_ideal D code sep x w t i).symm
 
+/-- The straight-axis embedding measures the same ideal decision at the origin. -/
+theorem spatial_verdict (x w : Word) (t : ℕ) :
+    AreaSimulation.observe (device D code sep) (Verification.loadPair (device D code sep) x w) t =
+      D.read (evolve D.tick (Verification.loadPair D x w) t 0) :=
+  (AreaSimulation.observation _ _ _).trans (paired_ideal D code sep x w t 0)
+
+/-- The area budget counts all physical states of the port bank, including damaged words. -/
+theorem budget_iff {planck face : ℝ} (hp : 0 < planck) :
+    AreaSimulation.Budget (Fintype.card (device D code sep).State) planck face ↔
+      faceCost planck b ≤ face := by
+  rw [alphabet]
+  exact HistoryBoundaryCodeCapacity.port_budget b hp
+
+/-- Choose the sharp face for a nonempty bank and a positive face for a zero-port bank. -/
+theorem calibration {planck : ℝ} (hp : 0 < planck) :
+    0 < faceCost planck (max b 1) ∧
+    AreaSimulation.Budget (Fintype.card (device D code sep).State) planck (faceCost planck (max b 1)) := by
+  have positive : 0 < max b 1 := lt_of_lt_of_le Nat.zero_lt_one (le_max_right b 1)
+  have logPos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  constructor
+  · exact mul_pos hp (mul_pos (by exact_mod_cast positive) logPos)
+  · apply (budget_iff D code sep hp).mpr
+    exact mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (le_max_left b 1)) logPos.le) hp.le
+
+theorem physical {planck : ℝ} (hp : 0 < planck) : Physical (device D code sep) planck s e := by
+  obtain ⟨positive, budget⟩ := calibration D code sep hp
+  exact ⟨bitOrder D code sep, inferInstanceAs (DecidableEq (Fin b)), faceCost planck (max b 1),
+    positive, budget, protection D code sep⟩
+
 end PhysicalPnp.HistoryBoundaryCodedDevice
