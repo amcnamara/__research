@@ -191,6 +191,25 @@ theorem dimensionAt_pow (hint : Option (List ℕ)) (v : ℕ) (w : Word) :
   | zero=>rfl
   | succ n=>cases h:parse (n+1) w <;> simp [dimensionAt,widthAt,dimension,h]
 
+theorem widthAt_chosen (w : Word) (found : parse (n+1) w=some B) (order : List (Fin (n+1)))
+    (ord : order.Perm B.directory.roots) :
+    widthAt (some (order.map Fin.val)) (side w.length) w=width (groups B.directory order) := by
+  have pair:=(TourSwitchParse.parse_isSome (n+1) w).mp (Option.isSome_iff_exists.mpr ⟨B,found⟩)
+  have h : side w.length=n+1 := pair.1 ▸ TourSwitchWord.side_square _
+  simp [h,widthAt,found,orderFor_named _ _ ord]
+
+theorem rawBound_mono_dimension (len h : ℕ) {d e : ℕ} (le : d≤e) :
+    rawBound len d h≤rawBound len e h := by
+  unfold rawBound atBudget boardBudget assemblyBound stageBudget tableBudget layoutBudget
+  gcongr
+
+theorem reportWith_width (hint : Option (List ℕ)) (w : Word) (k : ℕ)
+    (narrow : widthAt hint (side w.length) w≤k) :
+    (reportWith hint w).work≤rawBound w.length (2^k) (hintLength hint) := by
+  apply (reportWith_work hint w).trans (rawBound_mono_dimension _ _ _)
+  rw [dimensionAt_pow]
+  exact Nat.pow_le_pow_right (by decide) narrow
+
 theorem report_logarithmic (w : Word) (k : ℕ)
     (narrow : widthAt none (side w.length) w≤(w.length+1).log2*k) :
     (report w).work≤rawBound w.length ((w.length+1)^k) 0 := by
@@ -199,8 +218,6 @@ theorem report_logarithmic (w : Word) (k : ℕ)
     _ ≤ 2^((w.length+1).log2*k) := Nat.pow_le_pow_right (by decide) narrow
     _ = (2^(w.length+1).log2)^k := pow_mul _ _ _
     _ ≤ (w.length+1)^k := Nat.pow_le_pow_left (Nat.log2_self_le (Nat.succ_ne_zero _)) k
-  apply (report_work w).trans
-  unfold rawBound atBudget boardBudget assemblyBound stageBudget tableBudget layoutBudget
-  gcongr
+  exact (report_work w).trans (rawBound_mono_dimension _ _ dim)
 
 end PhysicalPnp.TourSwitchFrontier

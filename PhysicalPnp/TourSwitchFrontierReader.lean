@@ -85,6 +85,16 @@ theorem orderFor_perm (D : Directory B) (hint : Option (List ℕ)) : (orderFor D
       · rfl
     · rfl
 
+@[simp] theorem named_map (v : ℕ) (xs : List (Fin v)) : named v (xs.map Fin.val)=xs := by
+  induction xs with
+  | nil=>rfl
+  | cons x xs ih=>simpa [named,x.isLt] using ih
+
+/-- A numeric presentation of a valid chosen order installs that order. -/
+theorem orderFor_named (D : Directory B) (order : List (Fin (n+1))) (ord : order.Perm D.roots) :
+    orderFor D (some (order.map Fin.val))=order := by
+  simp [orderFor,named_map,ord.length_eq,ord]
+
 def atSize (hint : Option (List ℕ)) : ℕ→Word→Option (List ℕ)
   | 0,_=>none
   | n+1,w=> (parse (n+1) w).bind (fun B=>
