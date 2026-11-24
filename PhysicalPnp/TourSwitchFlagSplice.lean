@@ -1,3 +1,4 @@
+import PhysicalPnp.TourSwitchRegularization
 import Mathlib.GroupTheory.Perm.Cycle.Factors
 import Mathlib.Logic.Equiv.Option
 import Mathlib.Data.Fintype.Option
@@ -13,17 +14,17 @@ open Equiv Equiv.Perm
 
 variable {V : Type*} [DecidableEq V]
 def insert (p : Perm V) (a : V) : Perm (Option V) :=
-  p.optionCongr * Equiv.swap (some a) none
+  TourSwitchRegularization.splice a p
 
 @[simp] theorem insert_none (p : Perm V) (a : V) : insert p a none = some (p a) := by
-  simp [insert,mul_apply,Equiv.optionCongr]
+  exact TourSwitchRegularization.splice_none a p
 
 @[simp] theorem insert_at (p : Perm V) (a : V) : insert p a (some a) = none := by
-  simp [insert,mul_apply,Equiv.optionCongr]
+  exact TourSwitchRegularization.splice_start a p
 
 theorem insert_else (p : Perm V) {a u : V} (ne : u≠a) :
     insert p a (some u) = some (p u) := by
-  rw [insert,mul_apply,Equiv.swap_apply_of_ne_of_ne (by simpa using ne) (by simp)]; rfl
+  exact TourSwitchRegularization.splice_else a u p ne
 
 def relative (A B : Perm V) := A⁻¹ * B
 
@@ -35,7 +36,7 @@ theorem relative_insert (A B : Perm V) (a b : V) :
     relative (insert A a) (insert B b) = splice (relative A B) a b := by
   have hh : (A.optionCongr)⁻¹ * B.optionCongr = (relative A B).optionCongr := by
     ext x; cases x <;> rfl
-  simp only [relative,insert,mul_inv_rev,swap_inv,splice]
+  simp only [relative,insert,TourSwitchRegularization.splice,mul_inv_rev,swap_inv,splice]
   rw [show A⁻¹ * B = relative A B by rfl,←hh]
   group
 
@@ -91,18 +92,8 @@ theorem insert_orbits [Finite V] (p : Perm V) (a x y : V) :
 
 theorem insert_tour [Finite V] (p : Perm V) (a : V) :
     (insert p a).IsCycleOn Set.univ ↔ p.IsCycleOn Set.univ := by
-  constructor
-  · intro h
-    exact ⟨p.bijective.bijOn_univ,fun x _ y _ => (insert_orbits p a x y).1
-      (h.2 (Set.mem_univ _) (Set.mem_univ _))⟩
-  · intro h
-    have reach (u : V) := (insert_orbits p a a u).2 (h.2 (Set.mem_univ a) (Set.mem_univ u))
-    have all_ (u : Option V) : (insert p a).SameCycle (some a) u := by
-      cases u with
-      | some v => exact reach v
-      | none => simpa using (SameCycle.rfl.apply_right :
-          (insert p a).SameCycle (some a) (insert p a (some a)))
-    exact ⟨(insert p a).bijective.bijOn_univ,fun x _ y _ => (all_ x).symm.trans (all_ y)⟩
+  letI := Fintype.ofFinite V
+  exact TourSwitchRegularization.splice_cycle a p
 
 def Stable {U W : Type*} (h : Perm U) (f : U → W) := ∀ x, f (h x)=f x
 
