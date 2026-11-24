@@ -9,6 +9,7 @@ open FixedSearchFingerprint (Effect)
 open VerifierMaskFlagDensity (matrix matrix_eq)
 open VerifierMaskFlagMeasurement (Transcript probability fromResponse response probability_eq)
 open private normalized from PhysicalPnp.VerifierMaskFlagOptimum
+open private input_bit from PhysicalPnp.FiniteObservation
 
 /-- For each value of the public observation, the detector may choose any
 joint binary effect on all flags. One detector serves both files. -/
@@ -93,5 +94,68 @@ theorem prefix_and_flags (n t q : ℕ) :
     have site := congrArg (fun w : Word => w[address]?) same
     simp only [List.getElem?_take_of_lt inside, address, file_at_sign] at site
     cases site
+
+/-- A two-state line carries every public bit one cell to the left per tick. -/
+def wire : LocalDevice where
+  State := Bool
+  load _ mark := match mark with | .bit b => b | _ => false
+  tick _ _ right := right
+  read value := value
+  quiescent := rfl
+
+private theorem wire_at (x : Word) (t : ℕ) (i : ℤ) :
+    evolve wire.tick (wire.start x) t i = wire.load false (layout x [] (i+t)) := by
+  induction t generalizing i with
+  | zero => simp [wire, LocalDevice.start, evolve]
+  | succ t ih =>
+    change evolve wire.tick (wire.start x) t (i+1) = _
+    rw [ih]
+    congr 2
+    omega
+
+/-- A single fixed physical rule attains the first tick permitted by the
+light cone. Both files are observed at the same public clock. -/
+theorem wire_verdict (n : ℕ) (b : Bool) :
+    wire.output (file n b) (161 + 58*n) = b := by
+  have site := file_at_sign n b
+  rw [show 14*(11+4*n)+(7+2*n) = 161+58*n by omega] at site
+  obtain ⟨inside, value⟩ := List.getElem?_eq_some_iff.mp site
+  have mark := (input_bit (file n b) _ inside).trans (congrArg Mark.bit value)
+  change evolve wire.tick (wire.start (file n b)) _ 0 = b
+  rw [wire_at, zero_add, mark]
+  rfl
+
+def arrivalFromLength (bits : ℕ) := 161 + 58*((bits-165)/60)
+
+theorem wire_from_length (n : ℕ) (b : Bool) :
+    wire.output (file n b) (arrivalFromLength (file n b).length) = b := by
+  have clock : arrivalFromLength (file n b).length = 161+58*n := by
+    rw [file_length]
+    unfold arrivalFromLength
+    omega
+  rw [clock, wire_verdict]
+
+/-- A binary reading at the origin on one public tick by `deadline` may
+guide a joint flag measurement. The observation time is common to both files. -/
+def OriginAndFlags (n deadline q : ℕ) : Prop :=
+  ∃ D : LocalDevice, ∃ t ≤ deadline, GuidedBy n q (fun x => D.output x t)
+
+theorem origin_and_flags (n deadline q : ℕ) :
+    OriginAndFlags n deadline q ↔ 161 + 58*n ≤ deadline ∨ FlagsDistinguish n q := by
+  constructor
+  · rintro ⟨D, t, ht, guided⟩
+    rcases (guidedBy_iff ..).1 guided with different | enough
+    · have reached := origin_lower n D t different
+      exact Or.inl (by omega)
+    · exact Or.inr enough
+  · rintro (time | enough)
+    · refine ⟨wire, 161+58*n, time, (guidedBy_iff ..).2 (Or.inl ?_)⟩
+      simp [wire_verdict]
+    · exact ⟨wire, 0, Nat.zero_le _, (guidedBy_iff ..).2 (Or.inr enough)⟩
+
+theorem origin_165 (deadline q : ℕ) : OriginAndFlags 0 deadline q ↔
+    161 ≤ deadline ∨ 275341364 ≤ q := by
+  simpa only [Nat.mul_zero, Nat.add_zero] using
+    (origin_and_flags 0 deadline q).trans (or_congr Iff.rfl (physical_threshold q))
 
 end PhysicalPnp.VerifierMaskMatchedFlags
