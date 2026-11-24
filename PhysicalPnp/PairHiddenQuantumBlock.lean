@@ -1,6 +1,7 @@
 import PhysicalPnp.ClauseWalshCharacters
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Sqrt
 
 /-! Five-qubit cycle graph states with message-dependent local Z signs.
 Integer amplitudes share the normalization factor 1/√32. All reduced
@@ -104,5 +105,119 @@ theorem character_update (m x : Word) (i : Fin 5) (c : Bool) :
     intro j h
     have diff : j≠i := by rintro rfl; exact mem h
     exact Function.update_of_ne diff _ _
+
+/-- The index x ranges once over completions of the left local row. Overwriting
+the observed sites gives the right row with the same unobserved coordinates. -/
+def one (m : Word) (i : Fin 5) (a c : Bool) : ℤ :=
+  ∑x : Word,if x i=a then amp m x*amp m (Function.update x i c) else 0
+
+def two (m : Word) (i j : Fin 5) (a b c d : Bool) : ℤ :=
+  ∑x : Word,if x i=a ∧ x j=b then amp m x*amp m (Function.update (Function.update x i c) j d) else 0
+
+private def baseOne (i : Fin 5) (a c : Bool) : ℤ :=
+  ∑x : Word,if x i=a then sign (cycle x)*sign (cycle (Function.update x i c)) else 0
+
+private def baseTwo (i j : Fin 5) (a b c d : Bool) : ℤ :=
+  ∑x : Word,if x i=a ∧ x j=b then sign (cycle x)*sign (cycle (Function.update (Function.update x i c) j d)) else 0
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 3500000 in
+private theorem base_one : ∀(i : Fin 5) (a c : Bool),baseOne i a c=if a=c then 16 else 0 := by decide +kernel
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 3500000 in
+private theorem base_two : ∀(i j : Fin 5),i≠j→∀a b c d,baseTwo i j a b c d=if a=c ∧ b=d then 8 else 0 := by
+  decide +kernel
+
+private theorem char_sq (m x : Word) : character (mask m) x*character (mask m) x=1 :=
+  sign_sq (parity (mask m) x)
+
+private theorem one_product (m x : Word) (i : Fin 5) (c : Bool) :
+    amp m x*amp m (Function.update x i c)=
+      sign (m i && (x i ^^ c))*(sign (cycle x)*sign (cycle (Function.update x i c))) := by
+  simp only [amp,character_update]
+  calc _=sign (m i && (x i ^^ c))*(sign (cycle x)*sign (cycle (Function.update x i c)))*
+      (character (mask m) x*character (mask m) x) := by ring
+       _=_ := by rw [char_sq,mul_one]
+
+private theorem two_product (m x : Word) (i j : Fin 5) (ne : i≠j) (c d : Bool) :
+    amp m x*amp m (Function.update (Function.update x i c) j d)=
+      (sign (m i && (x i ^^ c))*sign (m j && (x j ^^ d)))*
+        (sign (cycle x)*sign (cycle (Function.update (Function.update x i c) j d))) := by
+  simp only [amp,character_update,Function.update_of_ne (Ne.symm ne)]
+  calc _=(sign (m i && (x i ^^ c))*sign (m j && (x j ^^ d)))*
+        (sign (cycle x)*sign (cycle (Function.update (Function.update x i c) j d)))*
+        (character (mask m) x*character (mask m) x) := by ring
+       _=_ := by rw [char_sq,mul_one]
+
+theorem one_eq (m : Word) (i : Fin 5) (a c : Bool) : one m i a c=if a=c then 16 else 0 := by
+  calc _=sign (m i && (a ^^ c))*baseOne i a c := by
+         simp only [one,baseOne,Finset.mul_sum]
+         apply Finset.sum_congr rfl
+         intro x _
+         by_cases hit : x i=a <;> simp [hit,one_product]
+       _=_ := by rw [base_one]; by_cases equal : a=c <;> simp [equal,sign]
+
+theorem two_eq (m : Word) (i j : Fin 5) (ne : i≠j) (a b c d : Bool) :
+    two m i j a b c d=if a=c ∧ b=d then 8 else 0 := by
+  calc _=(sign (m i && (a ^^ c))*sign (m j && (b ^^ d)))*baseTwo i j a b c d := by
+         simp only [two,baseTwo,Finset.mul_sum]
+         apply Finset.sum_congr rfl
+         intro x _
+         by_cases hit : x i=a ∧ x j=b
+         · simp [hit.1,hit.2,two_product m x i j ne]
+         · simp [hit]
+       _=_ := by
+         rw [base_two i j ne]
+         by_cases equal : a=c ∧ b=d
+         · simp [equal.1,equal.2,sign]
+         · simp [equal]
+
+/-- The normalized complex pure-state density entries retain conjugation,
+although the chosen computational amplitudes happen to be real integers. -/
+noncomputable def density (m x y : Word) : ℂ := (amp m x:ℂ)*starRingEnd ℂ (amp m y:ℂ)/32
+
+theorem density_entry (m x y : Word) : density m x y=((amp m x*amp m y:ℤ):ℂ)/32 := by
+  simp [density]
+
+noncomputable def ket (m x : Word) : ℂ := (amp m x:ℂ)/(Real.sqrt 32:ℂ)
+
+private theorem norm_sq : ((Real.sqrt 32:ℝ):ℂ)*((Real.sqrt 32:ℝ):ℂ)=32 := by
+  rw [←Complex.ofReal_mul,Real.mul_self_sqrt (by norm_num : (0:ℝ)≤32)]
+  norm_num
+
+theorem ket_outer (m x y : Word) : ket m x*starRingEnd ℂ (ket m y)=density m x y := by
+  simp [ket,density,div_mul_div_comm,norm_sq]
+
+theorem ket_overlap (m n : Word) : (∑x : Word,starRingEnd ℂ (ket m x)*ket n x)=if m=n then 1 else 0 := by
+  have sum : (∑x : Word,(amp m x:ℂ)*(amp n x:ℂ))=if m=n then 32 else 0 := by
+    have h := congrArg (fun z : ℤ=>(z:ℂ)) (overlap_eq m n)
+    simp only [overlap] at h
+    push_cast at h
+    exact h
+  simp [ket,div_mul_div_comm,norm_sq,←Finset.sum_div,sum]
+  split <;> norm_num
+
+theorem trace_one (m : Word) (i : Fin 5) (a c : Bool) :
+    (∑x : Word,if x i=a then density m x (Function.update x i c) else 0)=if a=c then (1/2:ℂ) else 0 := by
+  have term : (∑x : Word,if x i=a then density m x (Function.update x i c) else 0)=(one m i a c:ℂ)/32 := by
+    simp only [one,Int.cast_sum,Finset.sum_div,density_entry]
+    apply Finset.sum_congr rfl
+    intro x _
+    by_cases hit : x i=a <;> simp [hit]
+  rw [term,one_eq]
+  by_cases equal : a=c <;> norm_num [equal]
+
+theorem trace_two (m : Word) (i j : Fin 5) (ne : i≠j) (a b c d : Bool) :
+    (∑x : Word,if x i=a ∧ x j=b then density m x (Function.update (Function.update x i c) j d) else 0)=
+      if a=c ∧ b=d then (1/4:ℂ) else 0 := by
+  have term : (∑x : Word,if x i=a ∧ x j=b then density m x (Function.update (Function.update x i c) j d) else 0)=
+      (two m i j a b c d:ℂ)/32 := by
+    simp only [two,Int.cast_sum,Finset.sum_div,density_entry]
+    apply Finset.sum_congr rfl
+    intro x _
+    by_cases hit : x i=a ∧ x j=b <;> simp [hit]
+  rw [term,two_eq m i j ne]
+  by_cases equal : a=c ∧ b=d <;> norm_num [equal]
 
 end PhysicalPnp.PairHiddenQuantumBlock
