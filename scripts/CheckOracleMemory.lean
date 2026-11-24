@@ -1,6 +1,7 @@
-import PhysicalPnp.PaddedOracleCollapse
+import PhysicalPnp.PaddedOracleNative
 import PhysicalPnp.OraclePhysicalSeparation
 import PhysicalPnp.OracleDirectoryBuilder
+import PhysicalPnp.OracleEffectiveChecks
 
 open PhysicalPnp
 
@@ -36,6 +37,26 @@ private def verifyWord : IO Unit := do
     "The reject path or address length check disagrees"
   IO.println "The same finite verifier checked a marked and unmarked three-bit witness with one address read each. It rejected a nonunary input and a short witness before querying."
 
+private def catalogMemory : IO Unit := do
+  let table := PaddedOracle.effective 1 [[true]]
+  let yes := PaddedOracle.requestAt 2 0 []
+  let no := PaddedOracle.requestAt 2 1 []
+  check (!table [] && table [true] && !table [false]) "The effective memory lost its finite prefix"
+  check (yes.length==81 && no.length==257 && table yes && !table no)
+    "The first two machines in the complete effective catalog should have opposite answers"
+  IO.println s!"The full catalog program preserved its one-bit prefix and computed opposite answers at address lengths {yes.length} and {no.length}."
+
+private def sparseProgram : IO Unit := do
+  let negative := OracleEffective.effective 0 []
+  for (n,expected) in [(0,[]),(1,[]),(2,[]),(3,[[false,false,false]]),(4,[[false,false,false,false]])] do
+    check (((OracleDirectory.addresses n).filter negative)==expected) "The sparse program disagrees with the short slices"
+  let marks : List Word := [[false,true],[true,false]]
+  let extended := OracleEffective.effective 2 marks
+  check (((OracleDirectory.addresses 2).filter extended)==marks &&
+    ((OracleDirectory.addresses 3).filter extended).isEmpty && ((OracleDirectory.addresses 4).filter extended).isEmpty)
+    "The sparse program failed to preserve both observed marks"
+  IO.println "The separating program left lengths zero through two empty, marked only 000 and 0000 at the next lengths, and preserved two observed marks in a separate run."
+
 private def directory : IO Unit := do
   let marks : List Word := [[],[false,false],[true,false,true]]
   let base : Word → Bool := fun w => marks.contains w
@@ -54,4 +75,6 @@ private def directory : IO Unit := do
 def main : IO Unit := do
   recursiveRead
   verifyWord
+  catalogMemory
+  sparseProgram
   directory
