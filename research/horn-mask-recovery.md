@@ -41,6 +41,23 @@ The joint readout has an exact optimum. For $q$ copies of a flag with rate $p$, 
 
 To isolate a failure of the Horn reader itself, put the same tautology on $r$ distinct names. Every deletion set now contains all $r$ names because either orientation leaves two positive occurrences in that name’s row. The raw search at $k<r$ always misses, including on positive inputs. A second implemented reader drops syntactically tautological rows throughout the input, solves the remaining packed formula and verifies its output on the original file. Its success at each fixed $k$ is invariant under all such prefixes and includes every success of the original algorithm. It needs no indication of where the padding ends. [Failure of the first reader](../PhysicalPnp/VerifierMaskHornPaddingFailure.lean) · [Cleanup and dominance](../PhysicalPnp/VerifierMaskHornNormalizeDominance.lean)
 
+## What changes when the silent file is also a valid formula?
+
+Start with two unit clauses on one variable. The first requires $z$ to be true. The second requires $z$ to be true on one file and false on the other. Give the name zero $n$ redundant binary digits in each clause. Both source files have $L=11+4n$ bits. Apply the same native prefix writer to each. The resulting files have $15L$ bits, identical private-switch positions and identical public bits except at zero-based address $A=14L+7+2n$. On the positive input each of the $L$ padding clauses has three possible nonempty mark patterns consistent with $z$ being true. The two units force their marks. The positive file therefore has exactly $3^L$ accepted preparations out of $2^{4L+2}$. The negative file has zero. [Raw spelling, counts and probabilities](../PhysicalPnp/VerifierMaskMatchedFlags.lean)
+
+For any ordinary single tape head that correctly decides the pair, **both** halting times are at least $A+1$, even when the program chooses its stopping time from what it has read. Before reaching $A$, it has the same control on both inputs. One fixed read-only head attains $A+1=162+58n$ for every $n$. It recognizes the first one-literal clause and returns the sign of the next one. A radius-one processor distinguishing the inputs at the origin needs at least $A$ ticks for the sign to reach the origin. An observer given $q$ independently prepared output flags can achieve both errors at most $1/3$ exactly when $(1-(3/16)^L/4)^q\le 1/2$. The flag experiment permits an arbitrary collective binary quantum measurement. [Causal lower bounds](../PhysicalPnp/VerifierMaskMatchedFlagsBounds.lean) · [Optimal native head](../PhysicalPnp/VerifierMaskMatchedFlagsFastHead.lean) · [Both access models](../PhysicalPnp/VerifierMaskMatchedFlagsComparison.lean)
+
+| Quantity for the two 165-bit inputs | Exact value |
+| --- | ---: |
+| Address of the only changed bit, counting from zero | 161 |
+| Private switches on either file | 46 |
+| Accepted preparations on the positive file | 177,147 |
+| Accepted preparations on the negative file | 0 |
+| Minimum public-head transitions for exact decision | 162 |
+| Minimum independent flags for both errors at most one third | 275,341,364 |
+
+For the last row, the probability of seeing only zeros is strictly above one half at 275,341,363 copies and below one half at the next copy. Lean checks both inequalities by repeated squaring. Each product is rounded outwards between integers with common denominator $2^{100}$. The resulting intervals lie on opposite sides of one half. This certifies the minimum without sampling the apparatus or trusting floating-point logarithms. The same formulas furnish both measurements. The cost changes with the information made available to the observer. [Integer certificate](../PhysicalPnp/VerifierMaskMatchedFlagsNumeric.lean) · [Executable public-head checks](../scripts/CheckHornMasks.lean)
+
 ## Which test would bear on P versus NP?
 
 The independent-flag lower bound survives increasing the number of physical preparations. An unrestricted reader can identify and discard redundant clauses. A separation needs a growing obstruction for every native polynomial-time full-file reader, including those that change the representation. A route toward equality would be a native polynomial procedure that takes every raw file into a tractable witness-recovery regime while preserving the SAT answer, with a polynomial rejection clock. The results above establish these requirements and solve the low-multiplicity promise in the indexed model. The unrestricted native decision remains open. [Full-file decision target](../PhysicalPnp/ProjectedWitnessInverse.lean)
