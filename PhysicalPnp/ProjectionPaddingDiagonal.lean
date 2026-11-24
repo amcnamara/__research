@@ -1,41 +1,21 @@
 import PhysicalPnp.ProjectionPaddingReadout
 import PhysicalPnp.VerifierSparseMask
-import PhysicalPnp.FiniteObservation
+import PhysicalPnp.ProjectionPaddingReaders
 
 /-! A single promise with subpolynomially many open sign ports. The
 exponent varies between examples selected against different readers.
 No variable-exponent polynomial-time many-one reduction is assumed. -/
 namespace PhysicalPnp.ProjectionPadding.Diagonal
 
-open private countable_machines from PhysicalPnp.FiniteObservation
-
 def Width (x : Word) := (ports x).count true
 def Subpower (files : ℕ → Word) := ∀ d : ℕ, ∃ K, ∀ n≥K, (Width (files n))^d≤(files n).length
 def Agrees (L : Language) (files : ℕ → Word) := ∀ n, L (files n)=HistoryCNF.binarySATLanguage (files n)
 
 private theorem catalogue : ∃ R : ℕ → {L : Language // InP L}, Function.Surjective R := by
-  classical
-  letI := countable_machines
-  letI : Countable (Polynomial ℕ) := by
-    letI : Countable (AddMonoidAlgebra ℕ ℕ) := (inferInstance : Countable (ℕ →₀ ℕ))
-    exact (Polynomial.toFinsupp_injective (R:=ℕ)).countable
-  letI : Nonempty {L : Language // InP L} := ⟨⟨_,FiniteObservation.truncated_inP (fun _ => false) 0⟩⟩
-  let representation (L : {L : Language // InP L}) : ∃ c : Machine × Polynomial ℕ,
-      ∀ x, (c.1.run (c.1.initial x []) (c.2.eval x.length)).control=.halt (L.val x) := by
-    obtain ⟨M,p,ok⟩ := L.property
-    exact ⟨(M,p),ok⟩
-  let code (L : {L : Language // InP L}) := Classical.choose (representation L)
-  have inject : Function.Injective code := by
-    intro A B eq
-    apply Subtype.ext
-    funext x
-    have hA : ((code A).1.run ((code A).1.initial x []) ((code A).2.eval x.length)).control=.halt (A.val x) :=
-      Classical.choose_spec (representation A) x
-    have hB := Classical.choose_spec (representation B) x
-    rw [eq] at hA
-    exact Control.halt.inj (hA.symm.trans hB)
-  letI : Countable {L : Language // InP L} := inject.countable
-  exact exists_surjective_nat _
+  refine ⟨fun i => ⟨ProjectionPaddingReaders.reader i,ProjectionPaddingReaders.reader_inP i⟩,?_⟩
+  intro L
+  obtain ⟨i,hi⟩ := ProjectionPaddingReaders.covers L.val L.property
+  exact ⟨i,Subtype.ext hi⟩
 
 /-- Any one ordinary polynomial reader misses an actual padded file at
 every fixed exponent if P and NP differ. Both labels are native raw SAT. -/
