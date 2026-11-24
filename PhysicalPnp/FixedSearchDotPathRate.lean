@@ -1,4 +1,5 @@
 import PhysicalPnp.FixedSearchDotPathCover
+import Mathlib.Topology.Instances.Real.Lemmas
 
 /-! Length of a shortest common description for the entire spaced family at
 a raw cutoff. Existence at each finite cutoff follows from checked search and
@@ -87,5 +88,44 @@ theorem rate (predicts : Predicts M K) (a b c d : ℕ)
       _ < (4*d)*S+S := Nat.add_lt_add_left atUpper _
       _ = (4*d+1)*S := by ring
       _ ≤ c*S := Nat.mul_le_mul_right _ above
+
+/-- Along the explicit cutoffs, the actual shortest common description length
+divided by the bit length of the cutoff tends to four. -/
+theorem tendsto_rate (predicts : Predicts M K) :
+    Filter.Tendsto (fun j : ℕ =>
+      (least (DotRadius.cutoff j):ℝ) / ((DotRadius.cutoff j+1).size:ℝ))
+      Filter.atTop (nhds 4) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε pos
+  obtain ⟨k,fine⟩ := exists_nat_one_div_lt pos
+  have scale : (0:ℝ)<k+1 := by positivity
+  have eps := (div_lt_iff₀ scale).mp fine
+  obtain ⟨J,eventual⟩ := rate predicts (4*k+3) (k+1) (4*k+5) (k+1) (by omega) (by omega)
+  refine ⟨J,fun j large => ?_⟩
+  let X : ℝ := least (DotRadius.cutoff j)
+  let S : ℝ := (DotRadius.cutoff j+1).size
+  let R := X/S
+  have sizePos : (0:ℝ) < ((DotRadius.cutoff j+1).size:ℝ) :=
+    by exact_mod_cast (Nat.zero_lt_of_lt (cutoff_bits j))
+  have positive : 0<S := sizePos
+  have cancel : R*S=X := div_mul_cancel₀ X positive.ne'
+  obtain ⟨low,high⟩ := eventual j large
+  have lowerReal : (4*(k:ℝ)+3)*S < ((k:ℝ)+1)*X := by
+    dsimp only [S,X]; exact_mod_cast low
+  have upperReal : ((k:ℝ)+1)*X < (4*(k:ℝ)+5)*S := by
+    dsimp only [S,X]; exact_mod_cast high
+  have lo : 4*(k:ℝ)+3 < ((k:ℝ)+1)*R := by
+    apply (mul_lt_mul_iff_of_pos_right positive).mp
+    simpa only [mul_assoc,cancel] using lowerReal
+  have hi : ((k:ℝ)+1)*R < 4*(k:ℝ)+5 := by
+    apply (mul_lt_mul_iff_of_pos_right positive).mp
+    simpa only [mul_assoc,cancel] using upperReal
+  rw [Real.dist_eq,abs_lt]
+  change -ε < R-4 ∧ R-4 < ε
+  constructor
+  · apply (mul_lt_mul_iff_of_pos_right scale).mp
+    nlinarith only [lo,eps]
+  · apply (mul_lt_mul_iff_of_pos_right scale).mp
+    nlinarith only [hi,eps]
 
 end PhysicalPnp.FixedSearch.DotPath
