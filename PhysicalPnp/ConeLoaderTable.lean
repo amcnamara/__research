@@ -46,6 +46,16 @@ def initialPair (x w : Word) : Frame Q A := ⟨0,.inl P.start,P.input ∘ layout
 
 private def readState (e : Q ≃ Fin q) : Fin (q+1) → Q := Fin.cases P.start e.symm
 
+/-- Test the start tag directly. The other tags can be large even when
+the guest has executed a single transition. -/
+private def directState (e : Q ≃ Fin q) : Fin (q+1) → Q
+  | ⟨0,_⟩ => P.start
+  | ⟨j+1,h⟩ => e.symm ⟨j,Nat.lt_of_succ_lt_succ h⟩
+
+@[csimp] private theorem readState_direct : @readState = @directState := by
+  funext Q A P q e i
+  exact Fin.cases rfl (fun _=>rfl) i
+
 private def readControl (e : Q ≃ Fin q) : Control q → Q ⊕ Bool
   | .live i => .inl (P.readState e i)
   | .halt b => .inr b
