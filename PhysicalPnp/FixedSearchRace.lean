@@ -120,4 +120,30 @@ theorem finite_horizon (n : ℕ) : ∃ t : ℕ, ∀ x : Word, x.length ≤ n →
   have ok := M.halt_persists _ (show y.length+1 ≤ t by dsimp [t]; omega) (exactTable y)
   simpa [FiniteObservation.truncated,small] using ok
 
+/-- A hypothetical obstruction survives deleting all words below any
+chosen length. A finite table catches all the discarded words at once. -/
+theorem cofinal_misses_iff :
+    (∀ p : Polynomial ℕ, ∃ x : Word, HistoryCNF.BinarySAT x ∧ search (p.eval x.length) x = none) ↔
+    (∀ p : Polynomial ℕ, ∀ B : ℕ, ∃ x : Word, B < x.length ∧ HistoryCNF.BinarySAT x ∧
+      search (p.eval x.length) x = none) := by
+  constructor
+  · intro misses p B
+    obtain ⟨t,small⟩ := finite_horizon B
+    obtain ⟨x,yes,late⟩ := misses (p + Polynomial.C t)
+    simp only [Polynomial.eval_add,Polynomial.eval_C] at late
+    have absent : (search (p.eval x.length + t) x).isSome = false := by simp [late]
+    have excludes (s : ℕ) (le : s ≤ p.eval x.length + t) : search s x = none := by
+      cases h : search s x with
+      | none => rfl
+      | some w =>
+        have h' := persistent le x (by simp [h])
+        simp [absent] at h'
+    refine ⟨x,?_,yes,excludes _ (by omega)⟩
+    by_contra! short
+    have hit := (small x short).mpr yes
+    simp [excludes t (by omega)] at hit
+  · intro misses p
+    obtain ⟨x,_,yes,late⟩ := misses p 0
+    exact ⟨x,yes,late⟩
+
 end PhysicalPnp.FixedSearch
