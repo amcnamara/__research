@@ -75,10 +75,11 @@ theorem atom (μ : Law V K) (flat : SamePairs μ (uniform V K)) (z : Bits V) :
 
 /-- Arbitrary correlated real or rational preparations, with one public
 decoder correct on every state that has positive weight. -/
-theorem packing (n : ℕ) (prepare : Bits (Fin n)→Law V K)
+theorem records (n : ℕ) (prepare : Bits (Fin n)→Law V K)
     (flat : ∀m,SamePairs (prepare m) (uniform V K)) (read : Bits V→Bits (Fin n))
-    (correct : ∀m x,0<(prepare m).mass x → read x=m) :
-    2^n*(Fintype.card V+1)≤2^Fintype.card V := by
+    (correct : ∀m x,0<(prepare m).mass x → read x=m)
+    (S : Finset (Bits V)) (allowed : ∀m x,0<(prepare m).mass x → x∈S) :
+    2^n*(Fintype.card V+1)≤S.card := by
   let width : K := Fintype.card V+1
   have one (x : Bits V) : (∑m,(prepare m).mass x*width)≤1 := by
     rw [Finset.sum_eq_single (read x)]
@@ -88,14 +89,27 @@ theorem packing (n : ℕ) (prepare : Bits (Fin n)→Law V K)
         (le_of_not_gt fun pos=>other (correct m x pos).symm) ((prepare m).nonneg x)
       rw [zero,zero_mul]
     · simp
-  have bound : ((2:K)^n)*width≤2^(Fintype.card V) := calc
+  have bound : ((2:K)^n)*width≤(S.card:K) := calc
     _=∑ m : Bits (Fin n),∑x,(prepare m).mass x*width := by
       simp [←Finset.sum_mul,(prepare _).total,Fintype.card_fun,nsmul_eq_mul]
     _=∑ x,∑m,(prepare m).mass x*width := Finset.sum_comm
-    _≤∑ _ : Bits V,(1:K) := Finset.sum_le_sum (fun x _=>one x)
-    _=_ := by simp [Fintype.card_fun]
+    _≤∑ x,if x∈S then (1:K) else 0 := by
+      apply Finset.sum_le_sum
+      intro x _
+      by_cases present : x∈S
+      · simpa [present] using one x
+      · have zero (m) : (prepare m).mass x=0 := le_antisymm
+          (le_of_not_gt fun pos=>present (allowed m x pos)) ((prepare m).nonneg x)
+        simp [zero,present]
+    _=_ := by simp
   dsimp [width] at bound
   exact_mod_cast bound
+
+theorem packing (n : ℕ) (prepare : Bits (Fin n)→Law V K)
+    (flat : ∀m,SamePairs (prepare m) (uniform V K)) (read : Bits V→Bits (Fin n))
+    (correct : ∀m x,0<(prepare m).mass x → read x=m) :
+    2^n*(Fintype.card V+1)≤2^Fintype.card V := by
+  simpa [Fintype.card_fun] using records n prepare flat read correct Finset.univ (fun _ x _=>Finset.mem_univ x)
 
 theorem hundred_lower (N : ℕ) (bound : 2^100*(N+1)≤2^N) : 107≤N := by
   by_contra! short
