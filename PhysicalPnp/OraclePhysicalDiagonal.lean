@@ -113,8 +113,8 @@ theorem polynomial_short (r : ℕ→Reader) (p : Polynomial ℕ) : Short (fun n=
 /-- Codes may perform arbitrary computation between reads. The price here
 is the number of one-word queries. A correct reader for this memory must
 exceed each fixed polynomial at arbitrarily large unary lengths. -/
-theorem defeats_enumeration (reader : ℕ→ℕ→Reader) :
-    ∃a : Oracle,Sparse a ∧ ∀i (p : Polynomial ℕ) (lower : ℕ),∃n>lower,
+theorem defeats_with_prefix (seed : Prefix) (reader : ℕ→ℕ→Reader) :
+    ∃a : Oracle,Sparse a ∧ Extends seed a ∧ ∀i (p : Polynomial ℕ) (lower : ℕ),∃n>lower,
       (reader i n).run a≠language a (unary n) ∨ p.eval n<(reader i n).cost a := by
   classical
   letI : Countable (Polynomial ℕ) := by
@@ -122,9 +122,9 @@ theorem defeats_enumeration (reader : ℕ→ℕ→Reader) :
     exact (Polynomial.toFinsupp_injective (R:=ℕ)).countable
   obtain ⟨clocks,allClocks⟩:=exists_surjective_nat (Polynomial ℕ)
   let timed (j n : ℕ) := clip ((clocks (Nat.unpair j).2).eval n) (reader (Nat.unpair j).1 n)
-  obtain ⟨a,sparse,_,against⟩:=fixed_extension ⟨0,fun _=>none⟩ timed
+  obtain ⟨a,sparse,frozen,against⟩:=fixed_extension seed timed
     (fun j=>polynomial_short _ (clocks (Nat.unpair j).2))
-  refine ⟨a,sparse,?_⟩
+  refine ⟨a,sparse,frozen,?_⟩
   intro i p lower
   obtain ⟨c,hc⟩:=allClocks p
   obtain ⟨n,hn,mistake⟩:=against (Nat.pair i c) lower
@@ -133,5 +133,11 @@ theorem defeats_enumeration (reader : ℕ→ℕ→Reader) :
   by_cases small : (reader i n).cost a≤p.eval n
   · exact Or.inl (clip_run _ _ _ small ▸ mistake)
   · exact Or.inr (Nat.lt_of_not_ge small)
+
+theorem defeats_enumeration (reader : ℕ→ℕ→Reader) :
+    ∃a : Oracle,Sparse a ∧ ∀i (p : Polynomial ℕ) (lower : ℕ),∃n>lower,
+      (reader i n).run a≠language a (unary n) ∨ p.eval n<(reader i n).cost a := by
+  obtain ⟨a,sparse,_,hard⟩:=defeats_with_prefix ⟨0,fun _=>none⟩ reader
+  exact ⟨a,sparse,hard⟩
 
 end PhysicalPnp.OraclePhysical
