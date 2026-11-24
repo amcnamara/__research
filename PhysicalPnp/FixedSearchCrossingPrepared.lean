@@ -1,4 +1,5 @@
 import PhysicalPnp.FixedSearchCrossingProtocol
+import PhysicalPnp.FixedSearchCrossingTraffic
 import PhysicalPnp.FixedSearchCrossingCacheTape
 import PhysicalPnp.FixedSearchPortCompression
 
@@ -34,29 +35,42 @@ theorem prepared_lower (M : Machine) (D : Dialog (Payload n) h) (load : Payload 
   simpa only [Files.cut_count] using Synopsis.worst_case M (prepared M D load) (fun a=>transcript D a a)
     (Files.cuts n) (local_at_cut M D load) shorter (by simpa only [Files.sat] using works)
 
-/-- A linear post-preparation clock leaves only a length-independent
-number of bits that the preparation can save. -/
+/-- Charging the label once at each cut and each ordinary head step once
+removes the averaging and rounding losses from the preceding estimate. -/
+theorem prepared_exact (M : Machine) (D : Dialog (Payload n) h) (load : Payload n → Payload h → Word)
+    (works : ∀a b, ∃t,(M.run (prepared M D load a b) t).control=.halt (HistoryCNF.binarySATLanguage (file a b))) :
+    ∃a, ∀t,(M.run (prepared M D load a a) t).control=.halt false → n*n≤n*h+bits M*t := by
+  let profile : Traffic.Profile M n := ⟨prepared M D load,Files.cuts n,fun _=>h,
+    fun _ a=>transcript D a a,local_at_cut M D load⟩
+  have exactBound := Traffic.exact_worst profile (by simpa [profile,Files.sat] using works)
+  simpa [profile,Traffic.preparation,Files.cut_count] using exactBound
+
+/-- A linear post-preparation clock can save at most 9K times the
+control-record bit width in communication, independently of n. -/
+theorem linear_savings (M : Machine) (D : Dialog (Payload n) h) (load : Payload n → Payload h → Word)
+    (large : 11≤n) (K : ℕ)
+    (fast : ∀a b, ∃t≤K*(file a b).length,
+      (M.run (prepared M D load a b) t).control=.halt (HistoryCNF.binarySATLanguage (file a b))) :
+    n≤h+9*K*bits M := by
+  obtain ⟨a,lower⟩ := prepared_exact M D load (fun x y=>by
+    obtain ⟨t,_,halt⟩ := fast x y
+    exact ⟨t,halt⟩)
+  obtain ⟨t,short,halt⟩ := fast a a
+  have paid := lower t (by simpa only [Files.sat,ne_self_iff_false,decide_false] using halt)
+  rw [Files.file_length] at short
+  have late := short.trans (Nat.mul_le_mul_left K (show 8*n+11≤9*n by omega))
+  apply Nat.le_of_mul_le_mul_left (c:=n) _ (by omega)
+  calc
+    _ ≤ n*h+bits M*t := paid
+    _ ≤ n*h+bits M*(K*(9*n)) := Nat.add_le_add_left (Nat.mul_le_mul_left _ late) _
+    _ = _ := by ring
+
 theorem linear_needs_bits (M : Machine) (D : Dialog (Payload n) h) (load : Payload n → Payload h → Word)
     (large : 11≤n) (K : ℕ)
     (fast : ∀a b, ∃t≤K*(file a b).length,
       (M.run (prepared M D load a b) t).control=.halt (HistoryCNF.binarySATLanguage (file a b))) :
-    n≤h+(18*K+1)*bits M := by
-  by_cases enough : n≤h
-  · omega
-  have short : h<n := by omega
-  obtain ⟨a,lower⟩ := prepared_lower M D load short (fun x y=>by
-    obtain ⟨t,_,yes⟩ := fast x y
-    exact ⟨t,yes⟩)
-  obtain ⟨t,small,halt⟩ := fast a a
-  have paid := lower t (by simpa only [Files.sat,ne_self_iff_false,decide_false] using halt)
-  rw [Files.file_length] at small
-  have high : 2*t≤n*(18*K) := calc
-    _ ≤ 2*(K*(9*n)) := Nat.mul_le_mul_left 2 (small.trans (Nat.mul_le_mul_left K (by omega)))
-    _ = n*(18*K) := by ring
-  have div := Nat.le_of_mul_le_mul_left (paid.trans high) (show 0<n by omega)
-  have pos : 0<bits M := Nat.size_pos.mpr (Fintype.card_pos (α:=Option (Control M.extraStates)))
-  have rest := (Nat.div_lt_iff_lt_mul pos).mp (show (n-h-1)/bits M<18*K+1 by omega)
-  omega
+    n≤h+(18*K+1)*bits M :=
+  (linear_savings M D load large K fast).trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _)
 
 /-- At h=n there is an explicit communication protocol and one fixed
 native reader achieving L+2 for SAT and the minimum physical record code. -/
