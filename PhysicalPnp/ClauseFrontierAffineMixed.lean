@@ -84,7 +84,7 @@ def tail (n : ℕ) (answer : Bool) : Formula (width n) :=
 
 def formula (n : ℕ) (answer : Bool) := core n ++ tail n answer
 
-private theorem block_names (n : ℕ) (u : Bits 4) : (block n u).map Prod.fst=ports n := by
+theorem block_names (n : ℕ) (u : Bits 4) : (block n u).map Prod.fst=ports n := by
   rw [block,List.map_ofFn]
   change List.ofFn (ports n).get=ports n
   exact List.ofFn_get _
@@ -114,7 +114,7 @@ theorem tail_eval (n : ℕ) (ans : Bool) (x : Bits (width n)) :
     | false => exact (all_ _ e rfl).elim
   · intro yes u no same; rw [←same,yes] at no; contradiction
 
-private theorem gate_scope (n : ℕ) (c : CNF.Clause (Fin (width n))) (hc : c∈core n) : c.length=3 := by
+theorem gate_scope (n : ℕ) (c : CNF.Clause (Fin (width n))) (hc : c∈core n) : c.length=3 := by
   obtain ⟨g,_,h⟩ := List.mem_flatMap.mp hc
   simp only [ClauseOverlapLadder.Group.emit,List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with rfl|rfl|rfl|rfl <;> rfl
@@ -127,19 +127,19 @@ theorem residual_eq (n : ℕ) (ans : Bool) : residual (formula n ans)=tail n ans
     rw [scope,block_names,List.toFinset_card_of_nodup (port_distinct n)]
     exact Nat.lt_succ_self 3
 
-theorem leaf_bound (n : ℕ) (ans : Bool) : (projected (formula n ans)).tested≤16 := by
-  apply (exposed_budget _).trans
-  have size : (exposed (formula n ans)).length≤4 := by
-    have nd : (exposed (formula n ans)).Nodup := List.nodup_dedup _
-    rw [←List.toFinset_card_of_nodup nd]
-    have sub : (exposed (formula n ans)).toFinset⊆(ports n).toFinset := by
-      intro j hj
-      simp only [List.mem_toFinset,exposed,List.mem_dedup,residual_eq,List.mem_flatMap] at hj
-      obtain ⟨c,hc,where_⟩ := hj
-      obtain ⟨u,_,rfl⟩ := List.mem_map.mp hc
-      simpa [block_names] using where_
-    exact (Finset.card_le_card sub).trans_eq (List.toFinset_card_of_nodup (port_distinct n))
-  exact Nat.pow_le_pow_right (by decide : 0<2) size
+theorem exposed_length (n : ℕ) (ans : Bool) : (exposed (formula n ans)).length≤4 := by
+  have nd : (exposed (formula n ans)).Nodup := List.nodup_dedup _
+  rw [←List.toFinset_card_of_nodup nd]
+  have sub : (exposed (formula n ans)).toFinset⊆(ports n).toFinset := by
+    intro j hj
+    simp only [List.mem_toFinset,exposed,List.mem_dedup,residual_eq,List.mem_flatMap] at hj
+    obtain ⟨c,hc,where_⟩ := hj
+    obtain ⟨u,_,rfl⟩ := List.mem_map.mp hc
+    simpa [block_names] using where_
+  exact (Finset.card_le_card sub).trans_eq (List.toFinset_card_of_nodup (port_distinct n))
+
+theorem leaf_bound (n : ℕ) (ans : Bool) : (projected (formula n ans)).tested≤16 :=
+  (exposed_budget _).trans (Nat.pow_le_pow_right (by decide) (exposed_length n ans))
 
 theorem models (n : ℕ) (ans : Bool) (x : Bits (width n)) :
     (formula n ans).eval x=true ↔
@@ -176,6 +176,39 @@ theorem verdict (n : ℕ) (ans : Bool) : (projected (formula n ans)).result.isSo
 
 theorem raw (n : ℕ) (ans : Bool) : read (HistoryCNF.serialize (formula n ans))=ans := by
   rw [Bool.eq_iff_iff,read_iff,HistoryCNF.serialize_sat_iff,exists_iff]
+
+theorem sizes (n : ℕ) (ans : Bool) :
+    (formula n ans).length=4*(n+2)+10 ∧ LocalCNF.records (formula n ans)=16*(n+2)+50 := by
+  have coreLen (gs : List (ClauseOverlapLadder.Group (width n))) :
+      (ClauseOverlapLadder.compile gs).length=4*gs.length := by
+    induction gs with
+    | nil => rfl
+    | cons g gs ih =>
+      change (g.emit ++ ClauseOverlapLadder.compile gs).length=_
+      rw [List.length_append,ih]; change 4+4*gs.length=4*(gs.length+1); omega
+  have publicSize : (core n).length=4*(n+2) := by simpa [core,gates] using coreLen (gates n)
+  have tailSize : (tail n ans).length=10 := by
+    change (List.map _ _).length=10
+    rw [List.length_map]
+    cases ans <;> decide +kernel
+  have records (cs : Formula (width n)) (k : ℕ) (same : ∀c∈cs,c.length=k) :
+      LocalCNF.records cs=(k+1)*cs.length := by
+    induction cs with
+    | nil => simp [LocalCNF.records]
+    | cons c cs ih =>
+      have h := same c List.mem_cons_self
+      have t := ih (fun c h=>same c (List.mem_cons_of_mem _ h))
+      change 1+c.length+LocalCNF.records cs=(k+1)*(cs.length+1)
+      rw [h,t,Nat.mul_succ]; omega
+  have tailRecords := records (tail n ans) 4 (by intro c hc; obtain ⟨u,_,rfl⟩ := List.mem_map.mp hc
+                                                 simp [block])
+  have append (a b : Formula (width n)) : LocalCNF.records (a++b)=LocalCNF.records a+LocalCNF.records b := by
+    simp [LocalCNF.records,List.map_append,List.sum_append]
+  constructor
+  · simp only [formula,List.length_append,publicSize,tailSize]
+  · change LocalCNF.records (core n++tail n ans)=_
+    rw [append,records (core n) 3 (gate_scope n),tailRecords,publicSize,tailSize]
+    omega
 
 /-- Neither programmed four-site residual is itself affine. -/
 theorem nonlinear (ans : Bool) : ¬Closed (allowed ans) := by
