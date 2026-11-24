@@ -45,4 +45,28 @@ theorem emitMask_work (x : Word) (p : Packed) (v : Vector Bool p.names.length) :
   simp only [emitMask,VerifierMaskHornEmit.emit,(accumulated ..).2,Nat.zero_add]
   omega
 
+/-- Copy the public verifier's selected literals in a left-to-right pass. -/
+private def selectedRev : Word → Word → List BinarySATVerifier.Lit → List BinarySATVerifier.Lit
+  | a::xs, f::fs, acc =>
+    selectedRev xs fs (if f then (BinarySATGrammar.address xs,a)::acc else acc)
+  | _, _, acc => acc.reverse
+
+private theorem selectedRev_spec (x flags : Word) (acc : List BinarySATVerifier.Lit) :
+    selectedRev x flags acc=acc.reverse++BinarySATGrammar.selected x flags := by
+  induction x generalizing flags acc with
+  | nil => cases flags <;> simp [selectedRev,BinarySATGrammar.selected]
+  | cons a xs ih =>
+    cases flags with
+    | nil => simp [selectedRev,BinarySATGrammar.selected]
+    | cons f fs => cases f <;> simp [selectedRev,BinarySATGrammar.selected,ih]
+
+/-- The public SAT acceptance test with stack-safe collection of marked signs. -/
+def acceptsMask (x flags : Word) : Bool :=
+  BinarySATVerifier.pass .top x flags &&
+    let chosen := selectedRev x flags []
+    BinarySATVerifier.agree chosen chosen
+
+theorem acceptsMask_eq (x flags : Word) : acceptsMask x flags=BinarySATVerifier.accepts x flags := by
+  simp [acceptsMask,BinarySATVerifier.accepts,selectedRev_spec]
+
 end PhysicalPnp.TourSwitchSAT
