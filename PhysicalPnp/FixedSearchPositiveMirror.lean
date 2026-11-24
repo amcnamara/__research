@@ -107,4 +107,59 @@ theorem matched (M : Machine) (decides : ∀x,∃t,(M.run (M.initial x []) t).co
   obtain ⟨a,lower⟩ := slow_yes M n pos (fun a b => by simpa only [mirror,sat] using decides (file a b))
   exact ⟨a,by simp [mirror,sat],candidate_eq a a,lower⟩
 
+/-- Check the guessed assignment against every original signed clause,
+including on arbitrary words outside the comparison family. -/
+def checkCandidate (x : Word) : Bool :=
+  (HistoryCNF.parse x).any (fun f => f.eval (fun i => (candidate x)[i]?.getD false))
+
+theorem check_sound (x : Word) (yes : checkCandidate x=true) : HistoryCNF.BinarySAT x := by
+  cases h : HistoryCNF.parse x with
+  | none => simp [checkCandidate,h] at yes
+  | some f => exact ⟨f,h,_,by simpa [checkCandidate,h] using yes⟩
+
+theorem check_complete (a b : Payload n) :
+    checkCandidate (file a b)=HistoryCNF.binarySATLanguage (file a b) := by
+  rw [checkCandidate,candidate_eq,sat,file,HistoryCNF.parse_serialize]
+  have decode : (fun i : Fin n => (List.ofFn b)[i.val]?.getD false)=b := by
+    funext i
+    simp [List.getElem?_ofFn,i.isLt]
+  change ((formula a b).relabel Fin.val).eval _=_
+  rw [Std.Sat.CNF.eval_relabel]
+  change (formula a b).eval (fun i : Fin n => (List.ofFn b)[i.val]?.getD false)=_
+  rw [decode]
+  apply Bool.eq_iff_iff.mpr
+  rw [model_iff,decide_eq_true_eq]
+  exact ⟨fun h => h.1.symm,fun e => ⟨e.symm,rfl⟩⟩
+
+/-- For any proposed constant multiplier and any finite observation
+cutoff there is a longer, positively verified file on which every native
+acceptance takes more than that multiplier times the physical bit length. -/
+theorem past_linear (M : Machine)
+    (decides : ∀x,∃t,(M.run (M.initial x []) t).control=.halt (HistoryCNF.binarySATLanguage x))
+    (multiplier cutoff : ℕ) : ∃x : Word, cutoff<x.length ∧ checkCandidate x=true ∧
+      ∀t,(M.run (M.initial x []) t).control=.halt true → multiplier*x.length<t := by
+  let q := 12*(multiplier+1)
+  let b := Crossing.bits M
+  let n := q*b+cutoff+1
+  have bpos : 0<b := Nat.size_pos.mpr (Fintype.card_pos (α:=Option (Control M.extraStates)))
+  have npos : 0<n := by dsimp [n]; omega
+  have rate : q≤(n-1)/b := (Nat.le_div_iff_mul_le bpos).mpr (by dsimp [n]; omega)
+  obtain ⟨a,hard⟩ := slow_yes M n npos (fun a b => by simpa only [sat] using decides (file a b))
+  have big : cutoff<(file a a).length := by rw [file_length]; dsimp [length,n]; omega
+  have g : 0<gapWidth n := by dsimp [gapWidth]; omega
+  have size : (file a a).length≤5*gapWidth n := by
+    rw [file_length]
+    have h := (bounds n).2
+    omega
+  refine ⟨file a a,big,by simp [check_complete,sat],?_⟩
+  intro t done
+  have pay := hard t done
+  have charge : 2*(multiplier*(file a a).length)<2*t := calc
+    _ ≤ 2*(multiplier*(5*gapWidth n)) := Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ size)
+    _ = gapWidth n*(10*multiplier) := by ring
+    _ < gapWidth n*q := Nat.mul_lt_mul_of_pos_left (by dsimp [q]; omega) g
+    _ ≤ gapWidth n*((n-1)/b) := Nat.mul_le_mul_left _ rate
+    _ ≤ _ := pay
+  omega
+
 end PhysicalPnp.FixedSearch.Positive
