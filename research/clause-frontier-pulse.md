@@ -1,6 +1,6 @@
 # Coherent interrogation of the visible guard bit
 
-When every satisfying completion has equal weight, the NO instance leaves the guard true with certainty. The matched YES instance has one completion with a false guard and $2^{n+1}$ with a true guard. The normalized false population is $p=1/$2^{n+1}+1$$. These are partial traces of the two actual guarded formulas. [Marginal calculation](../PhysicalPnp/ClauseFrontierSupportExperiment.lean)
+When every satisfying completion has equal weight, the NO instance leaves the guard true with certainty. The matched YES instance has one completion with a false guard and $2^{n+1}$ with a true guard. The normalized false population is $p=1/(2^{n+1}+1)$. These are partial traces of the two actual guarded formulas. [Marginal calculation](../PhysicalPnp/ClauseFrontierSupportExperiment.lean)
 
 Suppose an apparatus supplies the unknown visible density `ρ` directly as a Hamiltonian on an independently prepared probe qubit, with coupling strength one and ℏ = 1. Evolving for signed duration $t$ then implements `exp(−itρ)`. A schedule may insert arbitrary common isometries, vary the ancillary dimension at every step and project jointly at the end. The resource is total exposure $T=\sum_j |t_j|$. This model assumes coherent Hamiltonian access. Its budget starts after that generator is available. [Generator and hybrid bound](../PhysicalPnp/ClauseFrontierSupportPulse.lean)
 
