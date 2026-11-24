@@ -61,4 +61,30 @@ theorem prepare_count (test : Fin D→Bool) (seed : Fin A) :
     hitCount (prepare test seed) seed (Finset.univ.filter (fun i=>test i))=
       min D ((Finset.univ.filter (fun i=>test i)).card*A) := hit_count _ _
 
+/-- Tabulate a supplied test, charging one query on each visited label.
+Numeric sorting, simplification of the resulting permutation into gates,
+and the cost internal to a predicate call are separate resources. -/
+private def tabulate (test : Fin D→Bool) : List (Fin D) → List (Fin D) × ℕ
+  | [] => ([],0)
+  | i::is =>
+    let tail := tabulate test is
+    (if test i then i::tail.1 else tail.1,tail.2+1)
+
+private theorem tabulate_eq (test : Fin D→Bool) (is : List (Fin D)) :
+    tabulate test is=(is.filter test,is.length) := by
+  induction is with
+  | nil => rfl
+  | cons i is ih => cases yes : test i <;> simp [tabulate,ih,yes]
+
+def prepareCounted (test : Fin D→Bool) (seed : Fin A) : Equiv.Perm (Fin D×Fin A) × ℕ :=
+  let table := tabulate test (List.finRange D)
+  (arrange table.1.toFinset seed,table.2)
+
+theorem setup_cost (test : Fin D→Bool) (seed : Fin A) :
+    prepareCounted test seed=(prepare test seed,D) := by
+  have same : ((List.finRange D).filter test).toFinset=Finset.univ.filter (fun i=>test i) := by
+    ext i
+    simp
+  simp [prepareCounted,prepare,tabulate_eq,same]
+
 end PhysicalPnp.QuantumCoolingPermutation
