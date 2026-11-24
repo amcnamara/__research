@@ -1,4 +1,5 @@
 import PhysicalPnp.OracleCertificateTransfer
+import Mathlib.Data.Nat.Log
 
 /-! A fresh positive slice of the separating memory has a second kind
 of witness. It identifies the stage that introduced the mark. Only n
@@ -101,6 +102,34 @@ theorem stage_certificate (B : ℕ) (marks : List Word) (n : ℕ) (long : B < n)
   · rintro ⟨j,hit,_⟩
     obtain ⟨len,bit⟩ := (ticket_iff ..).mp hit
     rw [←len,fresh_slice,bit]
+    rfl
+
+/-- A fixed-width binary register for the candidate stage. Unused bit
+patterns above the largest candidate are rejected. -/
+def binaryTicket (B : ℕ) (marks : List Word) (n : ℕ) (bits : BitVec (Nat.clog 2 n)) : Bool :=
+  decide (bits.toNat < n) && ticket B marks n bits.toNat
+
+theorem binary_certificate (B : ℕ) (marks : List Word) (n : ℕ) (long : B < n) :
+    slice (effective B marks) n = true ↔
+      ∃! bits : BitVec (Nat.clog 2 n), binaryTicket B marks n bits = true := by
+  constructor
+  · intro yes
+    obtain ⟨j,ok,only⟩ := (stage_certificate B marks n long).mp yes
+    let bits := BitVec.ofNat (Nat.clog 2 n) j.val
+    have fits := j.isLt.trans_le (Nat.le_pow_clog (b:=2) (by decide) n)
+    have value : bits.toNat = j.val := by simp [bits,Nat.mod_eq_of_lt fits]
+    refine ⟨bits,by simp only [binaryTicket,value,decide_eq_true j.isLt,Bool.true_and,ok],?_⟩
+    intro other hit
+    have valid : other.toNat < n ∧ ticket B marks n other.toNat = true := by
+      simpa only [binaryTicket,Bool.and_eq_true,decide_eq_true_eq] using hit
+    apply BitVec.eq_of_toNat_eq
+    rw [value]
+    exact congrArg Fin.val (only ⟨other.toNat,valid.1⟩ valid.2)
+  · rintro ⟨bits,hit,_⟩
+    have valid : bits.toNat < n ∧ ticket B marks n bits.toNat = true := by
+      simpa only [binaryTicket,Bool.and_eq_true,decide_eq_true_eq] using hit
+    obtain ⟨length,verdict⟩ := (ticket_iff ..).mp valid.2
+    rw [←length,fresh_slice,verdict]
     rfl
 
 /-- Total ordinary Lean evaluation from the finite prefix and stage
