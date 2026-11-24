@@ -169,4 +169,32 @@ theorem separates_reads_after (B : ℕ) (base : Oracle) :
   obtain ⟨t,halts,fast⟩:=decides (unary n)
   exact Nat.not_lt_of_ge (by simpa [unary] using fast) (difficult t halts)
 
+/-- A single globally sparse memory has arbitrarily large YES and NO
+unary inputs. Every concrete code and every fixed query clock fails on
+an unbounded sequence, even allowing unlimited work between reads. -/
+theorem fixed_sparse_memory :
+    ∃a : Oracle,Sparse a ∧ (∀b : Bool,∀lower : ℕ,∃n>lower,language a (unary n)=b) ∧
+      InNP a (language a) ∧ ∀(M : Code) (p : Polynomial ℕ) (lower : ℕ),∃n>lower,
+      ∀t,(run M a t (initial M (unary n) [])).control=.halt (language a (unary n)) →
+        p.eval n<(tree M t (unary n) []).cost a := by
+  obtain ⟨a,fixed,above,verified,hard⟩:=no_read_clock_after 0 (fun _=>false)
+  refine ⟨a,?_,?_,verified,hard⟩
+  · intro u v len hit seen
+    by_cases long : 0<u.length
+    · exact above u v long len hit seen
+    · rw [fixed u (Nat.le_of_not_gt long)] at hit
+      contradiction
+  · intro b lower
+    let constant : Code:=⟨0,0,fun _ _ _ _=>.done (!b)⟩
+    obtain ⟨n,long,budget⟩:=hard constant 0 lower
+    refine ⟨n,long,?_⟩
+    by_contra mismatch
+    have opposite : language a (unary n)=(!b) := by
+      cases b <;> cases value : language a (unary n) <;> simp_all
+    have halt : (run constant a 1 (initial constant (unary n) [])).control=.halt (language a (unary n)) := by
+      rw [opposite]; rfl
+    have impossible:=budget 1 halt
+    change (0 : Polynomial ℕ).eval n < 0 at impossible
+    simp at impossible
+
 end PhysicalPnp.OraclePhysical.Native
