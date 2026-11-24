@@ -34,21 +34,26 @@ theorem accept_iff (V : Verifiers) (s : Budgets) (i : ℕ) (x : Word) (O : Memor
 
 def cut (cap : ℕ) (O : Memory) (w : Word) : Bool := if w.length ≤ cap then O w else false
 
-def withBackground (V : Verifiers) (q cert : Budgets) (base : Memory) (w : Word) : Bool :=
+/-- Evaluate the length recursion using ordinary natural-number budget functions. -/
+def assembleMemory (V : Verifiers) (q cert : ℕ → ℕ → ℕ) (base : Memory) (w : Word) : Bool :=
   let (i,x) := decode w
-  if w = address q i x then
-    accept V cert i x (fun t => if _h : t.length < w.length ∧ t.length ≤ (q i).eval x.length
-      then withBackground V q cert base t else false)
+  if w = requestAt (q i x.length) i x then
+    (witnesses (cert i x.length)).any (fun z => (V i x z).run (fun t =>
+      if _h : t.length < w.length ∧ t.length ≤ q i x.length then assembleMemory V q cert base t else false))
   else base w
 termination_by w.length
+
+def withBackground (V : Verifiers) (q cert : Budgets) (base : Memory) : Memory :=
+  assembleMemory V (fun i n => (q i).eval n) (fun i n => (cert i).eval n) base
 
 def oracle (V : Verifiers) (q cert : Budgets) := withBackground V q cert (fun _ => false)
 
 theorem background_answers (V : Verifiers) (q cert : Budgets) (base : Memory) (i : ℕ) (x : Word) :
     withBackground V q cert base (address q i x) =
       accept V cert i x (cut ((q i).eval x.length) (withBackground V q cert base)) := by
-  rw [withBackground.eq_1, decode_address]
-  simp only [if_true]
+  rw [withBackground, assembleMemory.eq_1, decode_address]
+  simp only [requestAt_eq, if_true]
+  change accept V cert i x _ = accept V cert i x _
   congr 1
   funext t
   by_cases allowed : t.length ≤ (q i).eval x.length

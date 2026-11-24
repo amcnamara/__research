@@ -39,6 +39,14 @@ theorem eval_address (q : Budgets) (i n : ℕ) : (addressPolynomial q i).eval n 
 def address (q : Budgets) (i : ℕ) (x : Word) : Word :=
   x ++ List.replicate (size q i x.length - x.length) false
 
+/-- Evaluate a request once the numerical query budget has been computed. -/
+def requestAt (bound i : ℕ) (x : Word) : Word :=
+  let n := x.length
+  x ++ List.replicate (Nat.pair i (Nat.pair n (bound+n+i+1)) - n) false
+
+theorem requestAt_eq (q : Budgets) (i : ℕ) (x : Word) :
+    requestAt ((q i).eval x.length) i x = address q i x := rfl
+
 theorem length_address (q : Budgets) (i : ℕ) (x : Word) : (address q i x).length = size q i x.length := by
   simp [address, Nat.add_sub_of_le (fits q i x.length).1]
 

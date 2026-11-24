@@ -16,9 +16,9 @@ theorem unchanged (V : Verifiers) (q s : Budgets) (B : ℕ) (base : Memory) (w :
     have bound := (fits (later q B) i x.length).2
     rw [later_eval, ← length_address, ← eq] at bound
     omega
-  rw [withBackground.eq_1]
+  rw [withBackground, assembleMemory.eq_1]
   rcases e : decode w with ⟨i,x⟩
-  simp [away]
+  simp [requestAt_eq, away]
 
 theorem extending_read (V : Verifiers) (q s : Budgets) (B : ℕ) (base : Memory) (i : ℕ) (x : Word)
     (bounded : ∀ w, w.length ≤ (s i).eval x.length → Within (V i x w) ((q i).eval x.length)) :
