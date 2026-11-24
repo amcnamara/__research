@@ -96,12 +96,19 @@ import PhysicalPnp.FixedSearchControls
 import PhysicalPnp.FixedSearchCrossingPrepared
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.FixedSearchDescriptionControl
+import PhysicalPnp.FixedSearchDotExperiment
+import PhysicalPnp.FixedSearchDotFirstReader
+import PhysicalPnp.FixedSearchDotRadiusCeiling
+import PhysicalPnp.FixedSearchDotSpacerReader
 import PhysicalPnp.FixedSearchEscape
 import PhysicalPnp.FixedSearchFailureRadius
 import PhysicalPnp.FixedSearchFingerprintComparison
 import PhysicalPnp.FixedSearchFingerprintDisturbance
 import PhysicalPnp.FixedSearchMaskReadout
 import PhysicalPnp.FixedSearchNativeLookup
+import PhysicalPnp.FixedSearchParityBlindWork
+import PhysicalPnp.FixedSearchParityExperiment
+import PhysicalPnp.FixedSearchParityReadout
 import PhysicalPnp.FixedSearchPortClock
 import PhysicalPnp.FixedSearchPortCompression
 import PhysicalPnp.FixedSearchPortLog
@@ -268,6 +275,7 @@ import PhysicalPnp.SpectralRawCount
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
+import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
 import PhysicalPnp.WarmAdaptivePatches
