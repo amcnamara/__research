@@ -1,8 +1,9 @@
 import PhysicalPnp.TourSwitchLaneChannel
 
-/-! A suffix can read a chosen bit of a prefix even when it does not know
-the other bits. Each bit uses three lanes. Changing the local cyclic order
-at the queried block turns a selected rotation into a fixed point. -/
+/-! Each bit uses three lanes. A receiver can independently change their
+local order at every block. A common true bit creates a fixed point;
+disjoint masks compose to a conjugate of the original full cycle. A
+single queried block recovers INDEX on the same ordinary graph words. -/
 namespace PhysicalPnp.TourSwitchLaneIndex
 
 open Equiv Equiv.Perm
@@ -47,54 +48,81 @@ private theorem at_site_inv (v : Bits m) (a : Fin 3) (i : Block m) :
 private theorem write (x : Bits m) (a : Fin 3) (i : Block m) : prefixPerm x (a,i)=(twist (x i) a,i) := rfl
 private theorem home (b : Bool) : turn b 0=0 := (by decide : ∀ c : Bool, turn c 0=0) b
 
-theorem recovered_route (x : Bits m) (j : Block m) (zero : x j=false) :
-    result x j=route (fun i => x i ^^ decide (i=j)) := by
+theorem disjoint_route (x y : Bits m) (apart : ∀i,x i=true → y i=false) :
+    route y * prefixPerm x=route (fun i => x i ^^ y i) := by
   apply Equiv.ext
   rintro ⟨a,i⟩
-  by_cases here : i=j
-  · subst i
+  cases hx : x i <;> cases hy : y i
+  case true.true => have bad:=apart i hx; simp [hy] at bad
+  all_goals
     fin_cases a <;>
-      simp [result,queryPerm,route,mul_apply,write,at_site_inv,at_site,zero,twist,
-        turn,step0,step1,step2,home,Equiv.swap_apply_def]
-    split <;> split <;> decide
-  · cases bit : x i <;> fin_cases a <;>
-      simp [result,queryPerm,route,mul_apply,write,at_site_inv,at_site,bit,here,
-        twist,turn,step0,step1,step2,home,Equiv.swap_apply_def] <;> split <;> split <;> decide
+      simp [route,mul_apply,write,at_site_inv,at_site,hx,hy,twist,turn,
+        step0,step1,step2,home,Equiv.swap_apply_def]
+  all_goals split <;> split <;> decide
 
-theorem fixed (x : Bits m) (j : Block m) (one : x j=true) : result x j (1,j)=(1,j) := by
-  simp [result,queryPerm,route,mul_apply,write,at_site_inv,at_site,one,twist,turn,
+theorem common_fixed (x y : Bits m) (j : Block m) (hx : x j=true) (hy : y j=true) :
+    (route y * prefixPerm x) (1,j)=(1,j) := by
+  simp [route,mul_apply,write,at_site_inv,at_site,hx,hy,twist,turn,
     step0,step1,step2,Equiv.swap_apply_def]
 
-theorem reads_bit (x : Bits m) (j : Block m) : (result x j).IsCycleOn Set.univ ↔ x j=false := by
+theorem route_iff_disjoint (x y : Bits m) :
+    (route y * prefixPerm x).IsCycleOn Set.univ ↔ ∀i,x i=true → y i=false := by
   constructor
-  · intro full
-    cases h : x j with
+  · intro full j hx
+    cases hy : y j with
     | false => rfl
     | true =>
-      have stuck := fixed x j h
       have other := full.2 (Set.mem_univ (1,j)) (Set.mem_univ (0,j))
-      obtain ⟨k,hk⟩ := other
-      have same : ((result x j)^k) (1,j)=(1,j) := by
-        rw [Equiv.Perm.zpow_apply_eq_self_of_apply_eq_self stuck]
-      exact False.elim (by simpa using congrArg Prod.fst (same.symm.trans hk))
-  · intro h; rw [recovered_route x j h]; exact route_full _
+      have equal:=other.eq_of_left (common_fixed x y j hx hy)
+      exact False.elim (by simpa using congrArg Prod.fst equal)
+  · intro apart; rw [disjoint_route x y apart]; exact route_full _
+
+private theorem singleton_iff (x : Bits m) (j : Block m) :
+    (∀i,x i=true → decide (i=j)=false) ↔ x j=false := by
+  constructor
+  · intro h
+    cases bit : x j with
+    | false=>rfl
+    | true=>have no:=h j bit; simp at no
+  · intro zero i hx
+    by_cases same : i=j
+    · subst i; simp [zero] at hx
+    · exact decide_eq_false same
+
+theorem recovered_route (x : Bits m) (j : Block m) (zero : x j=false) :
+    result x j=route (fun i => x i ^^ decide (i=j)) :=
+  disjoint_route x _ ((singleton_iff x j).2 zero)
+
+theorem fixed (x : Bits m) (j : Block m) (one : x j=true) : result x j (1,j)=(1,j) :=
+  common_fixed x _ j one (decide_eq_true rfl)
+
+theorem reads_bit (x : Bits m) (j : Block m) : (result x j).IsCycleOn Set.univ ↔ x j=false :=
+  (route_iff_disjoint x _).trans (singleton_iff x j)
 
 def sender (x : Bits m) : TourSwitchLaneChannel.LanePerm (3*(m+1)) :=
   finProdFinEquiv.permCongr (prefixPerm x)
 
+def receiver (y : Bits m) : TourSwitchLaneChannel.LanePerm (3*(m+1)) :=
+  finProdFinEquiv.permCongr (route y)
+
 def suffix (j : Block m) : TourSwitchLaneChannel.LanePerm (3*(m+1)) :=
-  finProdFinEquiv.permCongr (queryPerm j)
+  receiver (fun i=>decide (i=j))
+
+theorem raw_disjoint (x y : Bits m) :
+    TourSwitchRawBranch.Hamiltonian (TourSwitchParse.matrix (2*(3*(m+1)))
+      (TourSwitchLaneChannel.file (sender x) (receiver y))) ↔ ∀i,x i=true → y i=false := by
+  rw [TourSwitchLaneChannel.file_tour,TourSwitchLaneChannel.Tour,←route_iff_disjoint]
+  have eq : receiver y*sender x=finProdFinEquiv.permCongr (route y*prefixPerm x) := by
+    apply Equiv.ext
+    intro u
+    simp [receiver,sender,Equiv.permCongr_apply,mul_apply]
+  rw [eq]
+  exact TourSwitchPresentation.conjugate_tour _ _
 
 theorem raw_index (x : Bits m) (j : Block m) :
     TourSwitchRawBranch.Hamiltonian (TourSwitchParse.matrix (2*(3*(m+1)))
-      (TourSwitchLaneChannel.file (sender x) (suffix j))) ↔ x j=false := by
-  rw [TourSwitchLaneChannel.file_tour,TourSwitchLaneChannel.Tour,←reads_bit]
-  have eq : suffix j*sender x=finProdFinEquiv.permCongr (result x j) := by
-    apply Equiv.ext
-    intro u
-    simp [suffix,sender,result,Equiv.permCongr_apply,mul_apply]
-  rw [eq]
-  exact TourSwitchPresentation.conjugate_tour _ _
+      (TourSwitchLaneChannel.file (sender x) (suffix j))) ↔ x j=false :=
+  (raw_disjoint x _).trans (singleton_iff x j)
 
 /-- An arbitrary device prepares a message from the first raw half. Its
 suffix-dependent probability of saying yes may come from a classical or a
