@@ -16,6 +16,51 @@ def draw (w : Bits n) (r : Tape n d) : Bits n := fun i => emit (w i) (r i)
 theorem fair_bits (n d : ℕ) : Fintype.card (Tape n d)=2^(n*d) := by
   simp [Tape, Bits, Fintype.card_fun, pow_mul, Nat.mul_comm n d]
 
+private def probe : Word → Bool × ℕ
+  | [] => (true,0)
+  | b::bs => let tail := probe bs; ((!b) && tail.1,tail.2+1)
+
+private theorem probe_count (bs : Word) : (probe bs).2=bs.length := by
+  induction bs with
+  | nil => rfl
+  | cons b bs ih => simp [probe,ih]
+
+private theorem probe_all (bs : Word) : (probe bs).1=true ↔ ∀ b∈bs,b=false := by
+  induction bs with
+  | nil => simp [probe]
+  | cons b bs ih => cases b <;> simp [probe,ih]
+
+/-- Sequential reader on a list of signed sites with their individual coin words.
+It emits one result per site and counts every coin inspection. -/
+def sweep : List (Bool×Word) → Word × ℕ
+  | [] => ([],0)
+  | (want,coins)::sites =>
+    let ticket := probe coins
+    let tail := sweep sites
+    ((if ticket.1 then !want else want)::tail.1,ticket.2+tail.2)
+
+private theorem sweep_count (sites : List (Bool×Word)) :
+    (sweep sites).2=(sites.map (fun p => p.2.length)).sum := by
+  induction sites with
+  | nil => rfl
+  | cons p sites ih => rcases p with ⟨w,r⟩; simp [sweep,probe_count,ih]
+
+private theorem sweep_word (sites : List (Bool×Word)) :
+    (sweep sites).1=sites.map (fun p => if (probe p.2).1 then !p.1 else p.1) := by
+  induction sites with
+  | nil => rfl
+  | cons p sites ih => rcases p with ⟨w,r⟩; simp [sweep,ih]
+
+theorem sweep_tape (w : Bits n) (r : Tape n d) :
+    sweep (List.ofFn fun i => (w i,List.ofFn (r i)))=(List.ofFn (draw w r), n*d) := by
+  have ticket (u : Bits d) : (probe (List.ofFn u)).1=decide (u=(fun _ => false)) := by
+    apply Bool.eq_iff_iff.mpr
+    simp [probe_all,funext_iff]
+  apply Prod.ext
+  · simp [sweep_word,List.map_ofFn,Function.comp_def,ticket]
+    rfl
+  · simp [sweep_count,List.map_ofFn,Function.comp_def,List.ofFn_const,Nat.mul_comm]
+
 private theorem one_count (w y : Bool) (d : ℕ) :
     (∑ r : Bits d, if emit w r=y then (1:ℚ) else 0) =
       if y=w then (2:ℚ)^d-1 else 1 := by
@@ -86,5 +131,14 @@ theorem four_fifths (w : Bits n) : 4/5≤probability w w (depth n) := by
   calc
     (4/5:ℚ) ≤ 1+(n:ℚ)*(-(1/D)) := by rw [mul_neg,identity]; linarith
     _ ≤ _ := bern
+
+theorem hundred_bath (w : Bits 100) : depth 100=9 ∧ 100*depth 100=900 ∧ fugacity 9=1/511 ∧
+    4/5≤probability w w 9 ∧ probability w w 9=(511/512)^100 := by
+  have lo : 8≤(5*100).log2 := (Nat.le_log2 (by decide)).mpr (by decide)
+  have hi : (5*100).log2<9 := (Nat.log2_lt (by decide)).mpr (by decide)
+  have d : depth 100=9 := by unfold depth; omega
+  refine ⟨d, by rw [d], by norm_num [fugacity], d ▸ four_fifths w, ?_⟩
+  rw [success]
+  norm_num
 
 end PhysicalPnp.QuantumCoolingPinned
