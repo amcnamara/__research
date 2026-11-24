@@ -4,7 +4,7 @@ import PhysicalPnp.TourSwitchFullFrontier
 import PhysicalPnp.TourSwitchPairedDiscoveryReader
 import PhysicalPnp.TourSwitchHybridWork
 import PhysicalPnp.TourSwitchOddRing
-import PhysicalPnp.TourSwitchTranslationResult
+import PhysicalPnp.TourSwitchTranslationHybrid
 
 /-! Evaluate original files, masks and graph-reader orders. Compute small
 grid cut ranks by independent bit-packed elimination on the complete matrix. -/
@@ -146,7 +146,20 @@ private def affineFiles : IO Unit := do
       let some out:= (TourSwitchTranslation.rawReport w).value | throw (IO.userError "matched signed chart was missed")
       ensure (out.isSome==yes) "residue history gave the wrong matched decision"
       if let some candidate:=out then ensure (checkTour w candidate) "matched residue witness was invalid"
+      let general:=TourSwitchTranslationHybrid.solve w
+      ensure (general.isSome==yes) "general reader with chart recognition missed the matched verdict"
+      if let some candidate:=general then ensure (checkTour w candidate) "checked chart returned an invalid successor"
     IO.println s!"The chart reader recovered both verdicts on the same {s^4}-bit words with {s} long switches."
+
+private def fallback : IO Unit := do
+  ensure ((TourSwitchTranslation.read [true]).join.isSome && (TourSwitchTranslationHybrid.solve [true]).isNone)
+    "a degree-one chart tour passed the two-regular guard"
+  let p:=(Equiv.swap (0 : Fin 5) 1).permCongr (finRotate 5)
+  let q:=p*p
+  let w:=TourSwitchWord.encode (fun i j=>decide (j=p i ∨ j=q i))
+  ensure ((TourSwitchTranslation.read w).isNone) "the fallback test unexpectedly fitted a chart"
+  let some tour:=TourSwitchTranslationHybrid.solve w | throw (IO.userError "fallback missed a five-vertex tour")
+  ensure (checkTour w tour) "fallback returned an invalid tour"
 
 end OrderLimitChecks
 
@@ -157,3 +170,4 @@ def main : IO Unit := do
   OrderLimitChecks.circulants
   OrderLimitChecks.oddRings
   OrderLimitChecks.affineFiles
+  OrderLimitChecks.fallback
