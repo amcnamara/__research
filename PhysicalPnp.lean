@@ -13,8 +13,10 @@ import PhysicalPnp.CenterDefectFamily
 import PhysicalPnp.ClauseAffineBlindWord
 import PhysicalPnp.ClauseAffinePartitionHistogram
 import PhysicalPnp.ClauseCoverSearchBudget
+import PhysicalPnp.ClauseCoverSearchIndependent
 import PhysicalPnp.ClauseCoverSearchMatching
 import PhysicalPnp.ClauseCoverSearchOrder
+import PhysicalPnp.ClauseCoverSearchOrderBalanced
 import PhysicalPnp.ClauseCoverSearchOrderFamily
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
@@ -22,6 +24,7 @@ import PhysicalPnp.ClauseLinearTwoProbe
 import PhysicalPnp.ClauseLinearTwoProbeControls
 import PhysicalPnp.ClauseLinearTwoProbeWork
 import PhysicalPnp.ClauseLinearWord
+import PhysicalPnp.ClauseMixedCoverCost
 import PhysicalPnp.ClauseMomentSamples
 import PhysicalPnp.ClauseOccurrenceQuotientRaw
 import PhysicalPnp.ClauseOverlapWeights
@@ -35,7 +38,9 @@ import PhysicalPnp.ClausePinQuantumBasis
 import PhysicalPnp.ClausePinScan
 import PhysicalPnp.ClauseProductMeanIntegerDecode
 import PhysicalPnp.ClauseProductTrap
+import PhysicalPnp.ClausePureRepairWork
 import PhysicalPnp.ClauseQuadraticRaw
+import PhysicalPnp.ClauseQuotientCoverLinear
 import PhysicalPnp.ClauseQuotientCoverSearch
 import PhysicalPnp.ClauseRepairCube
 import PhysicalPnp.ClauseReversibleControl
@@ -138,6 +143,9 @@ import PhysicalPnp.ProductFieldSelection
 import PhysicalPnp.ProductFieldWideClause
 import PhysicalPnp.QuantumCoolingPinnedCircuit
 import PhysicalPnp.QuantumReadout
+import PhysicalPnp.QuantumSearchClassical
+import PhysicalPnp.QuantumSearchDecisionScale
+import PhysicalPnp.QuantumSearchMixedAdvice
 import PhysicalPnp.ReferenceChain
 import PhysicalPnp.SharedSparseWitness
 import PhysicalPnp.SignedCutConcaveResponse
