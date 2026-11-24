@@ -4,7 +4,7 @@ import PhysicalPnp.VerifierMaskHornHybridBalance
 import PhysicalPnp.VerifierMaskHornNormalizeDominance
 import PhysicalPnp.VerifierMaskHornRepeatMass
 import PhysicalPnp.VerifierMaskMatchedFlagsNative
-import PhysicalPnp.VerifierMaskMatchedFlagsFastHead
+import PhysicalPnp.VerifierMaskMatchedFlagsGuided
 import PhysicalPnp.ProjectionPaddingReaderPrefix
 
 open PhysicalPnp
@@ -130,6 +130,14 @@ private def matchedFlags : IO Unit := do
       ensure (poised.pos == (address:ℤ) && poised.control == .live 12) "Early reader missed the sign address or halted too soon"
       ensure ((fast.step poised).control == .halt b) "Early reader gave the wrong verdict at the first possible tick"
   IO.println "Checked both valid files at 165, 225, 465 and 1,365 bits. The faster head first halts at 162, 220, 452 and 1,322 ticks."
+  let wire:=VerifierMaskMatchedFlags.wire
+  let origin : Bool → ℕ → List Bool × ℕ := fun b t =>
+    let row:=wire.start (VerifierMaskMatchedFlags.file 0 b)
+    contract wire.tick t (segment row (-(t:ℤ)) (2*t+1))
+  ensure (origin false 160 == origin true 160) "The origin distinguished the pair before the sign could reach it"
+  for b in [false,true] do
+    ensure (origin b 161 == ([b],161^2)) "The radius-one wire missed the sign on its first possible tick"
+  IO.println "Evolved the two-state wire on both 165-bit files. The origin readings agree at 160 ticks and give both verdicts at 161."
 
 def main : IO Unit := do
   graphs
