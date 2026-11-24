@@ -6,6 +6,8 @@ import PhysicalPnp.FixedSearchRawClock
 import PhysicalPnp.FixedProcessorThreshold
 import PhysicalPnp.FixedMirrorClock
 import PhysicalPnp.SpectralRawSearch
+import PhysicalPnp.FixedSearchPositiveMirror
+import PhysicalPnp.FixedSearchTimedGuest
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -107,6 +109,29 @@ private def lineChecks : IO Unit := do
         cases := cases+1
   IO.println s!"All {cases} canonical file pairs through three payload bits agreed across raw SAT and the three local readers."
 
+private def positiveChecks : IO Unit := do
+  let mut cases := 0
+  for n in List.range 3 do
+    for u in List.range (2^n) do
+      for v in List.range (2^n) do
+        let raw := Positive.file (fun i : Fin n => u.testBit i.val) (fun i => v.testBit i.val)
+        let verdict := HistoryCNF.binarySATLanguage raw
+        check (Positive.checkCandidate raw==verdict && Positive.simulate raw==(verdict,(3*raw.length+3)^2) &&
+          verdict==(u==v)) "Positive-file mirror or assignment check disagreed with the original clauses"
+        cases := cases+1
+  IO.println s!"All {cases} signed assignment pairs through two variables agreed across raw SAT, the witness check and the autonomous line."
+
+private def deadlineChecks : IO Unit := do
+  let mut cases := 0
+  for i in [0,1,2,3,17,index firstBit] do
+    for u in List.range 5 do
+      let timed := TimedGuest.machine i u
+      for raw in [[],[false],[true],[false,true]] do
+        let got := (timed.run (timed.initial raw []) (u+1)).control
+        check (got==.halt (Program.answer (catalog i) u raw)) "A timed native guest mishandled its deadline"
+        cases := cases+1
+  IO.println s!"All {cases} timed ordinary-machine runs reproduced the guest's exact response at the requested horizon."
+
 def main : IO Unit := do
   tapeChecks
   raceChecks
@@ -114,3 +139,5 @@ def main : IO Unit := do
   nameChecks
   hardwareChecks
   lineChecks
+  positiveChecks
+  deadlineChecks
