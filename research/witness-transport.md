@@ -46,6 +46,10 @@ where $\operatorname{size}$ counts binary digits. At most $8(m+1)$ positive file
 
 These are upper cutoffs. The actual first failure can be much shorter. [Digit counts proved in Lean](../PhysicalPnp/FixedSearchDotRadiusScale.lean)
 
+The same fraction applies to distinct padded file spellings and to the calibrated physical apparatus. An eligible setting that finds a witness on the whole population needs at least $2^{4j+4}$ installed data ports in this compiler. Every cheaper setting misses at least one eighth of the files, with independent choices of admissible faults on each. This counts allocated binary port positions. Inferring a thermodynamic entropy from the count would require a separate estimate of independently distinguishable configurations. [Distinct files, allowed faults and installed ports](../PhysicalPnp/FixedSearchDotRadiusPorts.lean)
+
+A raw decoder can remove the middle tautologies without being told $g$ or $n$. The trailing variable directory survives byte for byte, including on the zero-variable-pair case with its single terminal node. It returns the entire verified assignment within $9L+26$ charged list and cursor operations. A separate fixed, single-head program computes the first reply on every spaced file within $4(Q+2)^2$ native transitions on a question of length $Q$. [Full output and cursor meter](../PhysicalPnp/FixedSearchDotSpacerReader.lean) · [Native first answer](../PhysicalPnp/FixedSearchDotFirstReaderQuery.lean)
+
 ## What would have to change to get past four?
 
 The two sufficient inequalities for this spacer proof require $4(u+1)\le L(L+1)$ on a file of length at most $L$. At every cutoff there is already an eligible word of length at most $4\operatorname{size}(L+1)$ with a clock outside these inequalities for **every** spacer file through $L$. That word can still fail for other reasons. Enlarging this same spacer and reapplying the inequalities cannot certify its failure. [Ceiling for this proof method](../PhysicalPnp/FixedSearchDotRadiusCeiling.lean)
