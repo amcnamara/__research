@@ -51,6 +51,7 @@ import PhysicalPnp.ClauseFrontierSetupScopes
 import PhysicalPnp.ClauseFrontierSupportPulseAccuracy
 import PhysicalPnp.ClauseFrontierSupportPulseRamsey
 import PhysicalPnp.ClauseFrontierSupportStability
+import PhysicalPnp.ClauseHunterFiveRaw
 import PhysicalPnp.ClauseHunterRawWork
 import PhysicalPnp.ClauseImplicationTernaryCoverRepair
 import PhysicalPnp.ClauseLinearFoldInverseCNF
@@ -87,8 +88,16 @@ import PhysicalPnp.ClauseSpectralControls
 import PhysicalPnp.ClauseSpectralVerifier
 import PhysicalPnp.ClauseSpectralWork
 import PhysicalPnp.ClauseSyndromeAxis
+import PhysicalPnp.ClauseSyndromeAxisShortage
 import PhysicalPnp.ClauseSyndromeFallbackPublic
+import PhysicalPnp.ClauseSyndromeFiberCollision
+import PhysicalPnp.ClauseSyndromeFiberIndexed
+import PhysicalPnp.ClauseSyndromeFiberRaw
+import PhysicalPnp.ClauseSyndromeFiberStar
 import PhysicalPnp.ClauseSyndromeGroupingGeneration
+import PhysicalPnp.ClauseSyndromeIndependentExample
+import PhysicalPnp.ClauseSyndromeIndependentRaw
+import PhysicalPnp.ClauseSyndromeIndependentRouting
 import PhysicalPnp.ClauseSyndromeTile
 import PhysicalPnp.ClauseThermalHiddenFluctuation
 import PhysicalPnp.ClauseThermalHiddenShots
