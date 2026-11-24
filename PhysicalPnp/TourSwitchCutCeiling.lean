@@ -1,5 +1,6 @@
 import PhysicalPnp.FixedSearchCutLimit
 import PhysicalPnp.TourSwitchLaneDialogue
+import Mathlib.Data.List.Forall2
 
 /-! The information charge from embedding disjointness into static cuts of
 one binary file. Each cut is counted once. The bound concerns the number of
@@ -99,5 +100,58 @@ theorem raw_tour (v : ℕ) (cuts : Finset (Fin (v*v+1))) (bits : Fin (v*v+1) →
       (bits j) j.val (v*v-j.val))) :
     ∑ j ∈ cuts, bits j ≤ (v*v/2)*((v*v+1)/2) :=
   sum_bound cuts bits _ embed
+
+/-- One fixed executable raw predicate witnesses geometric sharpness. It
+accepts precisely when no two reflected positions both carry a true bit. -/
+def mirror (w : Word) : Bool :=
+  decide (List.Forall₂ (fun a b : Bool => a = true → b = false) w w.reverse)
+
+private theorem list_apart (x y : Mask b) :
+    List.Forall₂ (fun a b : Bool => a = true → b = false) (List.ofFn x) (List.ofFn y) ↔
+      apart x y := by
+  rw [List.forall₂_iff_get]
+  constructor
+  · rintro ⟨_, h⟩ i
+    simpa using h i.val (by simp) (by simp)
+  · intro h
+    refine ⟨by simp, fun i hi _ => ?_⟩
+    simpa using h ⟨i, by simpa using hi⟩
+
+private theorem mirror_spelling (x y : Mask b) (padding : ℕ) :
+    mirror (List.ofFn x ++ (List.replicate padding false ++ (List.ofFn y).reverse)) = true ↔
+      apart x y := by
+  simp only [mirror, decide_eq_true_eq, List.reverse_append, List.reverse_reverse,
+    List.reverse_replicate, List.append_assoc]
+  constructor
+  · intro h
+    have head (a : Mask b) (tail : Word) : (List.ofFn a ++ tail).take b = List.ofFn a := by
+      simpa only [List.length_ofFn] using (List.take_left (l₁ := List.ofFn a) (l₂ := tail))
+    exact (list_apart x y).mp (by simpa only [head] using List.forall₂_take b h)
+  · intro h
+    have zeros : List.Forall₂ (fun a b : Bool => a = true → b = false)
+        (List.replicate padding false) (List.replicate padding false) := by
+      apply List.forall₂_same.2
+      intro bit mem
+      simp [(List.mem_replicate.mp mem).2]
+    exact List.rel_append ((list_apart x y).2 h)
+      (List.rel_append zeros (List.rel_reverse ((list_apart y x).2 (apart_swap h))))
+
+/-- Place the left payload at the front, the reversed right payload at the
+back, and fill the unused middle positions with zeros. -/
+def mirror_split (u v b : ℕ) (left : b ≤ u) (right : b ≤ v) :
+    Split (fun w => mirror w = true) b u v where
+  left x := pack (List.ofFn x ++ List.replicate (u-b) false) (by simp; omega)
+  right y := pack (List.replicate (v-b) false ++ (List.ofFn y).reverse) (by simp; omega)
+  correct x y := by
+    simp only [ofFn_pack]
+    simpa only [List.replicate_add, List.append_assoc] using mirror_spelling x y ((u-b)+(v-b))
+
+/-- The same predicate and file length attain the full information ceiling
+simultaneously, with the independently encoded words allowed to vary by cut. -/
+theorem attained (L : ℕ) : ∃ bits : Fin (L+1) → ℕ,
+    (∀ j, Nonempty (Split (fun w => mirror w = true) (bits j) j.val (L-j.val))) ∧
+    (∑ j, bits j) = (L/2)*((L+1)/2) :=
+  ⟨fun j => min j.val (L-j.val),
+   fun _ => ⟨mirror_split _ _ _ (min_le_left _ _) (min_le_right _ _)⟩, all_positions L⟩
 
 end PhysicalPnp.TourSwitchCutCeiling
