@@ -10,6 +10,7 @@ import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
+import PhysicalPnp.FixedSearchClockedDescription
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -168,6 +169,29 @@ private def portChecks : IO Unit := do
       "A zero-variable formula had an unexpected decision or physical query"
   IO.println "The three-tick cone contained 15,296 port bits. Two valid zero-variable formulas gave empty guest records and opposite answers."
 
+private def descriptionChecks : IO Unit := do
+  let base : CNF (Fin 3) := [[(0,true)],[(1,false)],[(2,true)],[(0,true),(2,false)]]
+  let target (i : Fin 3) := i.val != 1
+  let qs := Disagreement.questions target base (List.finRange 3)
+  check (qs.length==3) "The three-variable witness did not issue three questions"
+  for (z,i) in qs.zipIdx do
+    check (WitnessView.view z.1==some (i,base.relabel Fin.val) && z.2==(i==1))
+      "The query lost its base formula or decoded an earlier pin as an original unit"
+  let anything : CNF (Fin 1) := [[(0,true),(0,false)]]
+  let yes := HistoryCNF.serialize anything
+  let zeros := Disagreement.questions (fun _=>false) anything (List.finRange 1)
+  check (zeros.any (fun z=>Program.answer (catalog 0) 0 z.1 != z.2) && search 0 yes==some [true])
+    "One missed witness incorrectly excluded a second satisfying assignment"
+  let mut cases := 0
+  for i in List.range 4 do
+    for u in List.range 5 do
+      for x in [yes,HistoryCNF.serialize base,BinarySATRaw.code [[]],BinarySATRaw.code []] do
+        let want := if i≤u then trial (Program.answer (catalog i) u) x else none
+        check (ClockedDescription.decode (ClockedDescription.code i u) x==want)
+          "The binary description changed the guest, timeout or witness"
+        cases := cases+1
+  IO.println s!"All {cases} binary descriptions obeyed their guest and timeout. All three pins recovered the original formula."
+
 def main : IO Unit := do
   tapeChecks
   raceChecks
@@ -179,3 +203,4 @@ def main : IO Unit := do
   positiveChecks
   deadlineChecks
   portChecks
+  descriptionChecks
