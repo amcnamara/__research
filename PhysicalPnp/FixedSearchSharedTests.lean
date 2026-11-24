@@ -10,6 +10,39 @@ namespace PhysicalPnp.FixedSearch.ClockedDescription.SharedTests
 def misses [Fintype S] (file : S→Word) (c : Word) : Finset S :=
   Finset.univ.filter fun a=>(decode c (file a)).isNone
 
+/-- Check a stored list of examples against all descriptions of at most
+m bits. Only the supplied files need be examined. -/
+def verify (m N : ℕ) (files : List Word) : Bool :=
+  files.all (fun x=>decide (x.length≤N) && HistoryCNF.binarySATLanguage x) &&
+  (PaddedOracle.witnesses m).all (fun c=>files.any (fun x=>(decode c x).isNone))
+
+theorem verify_iff (m N : ℕ) (files : List Word) : verify m N files=true ↔
+    (∀x∈files,x.length≤N ∧ HistoryCNF.BinarySAT x) ∧
+    ∀c : Word,c.length≤m → ∃x∈files,decode c x=none := by
+  simp [verify,List.all_eq_true,List.any_eq_true,PaddedOracle.mem_witnesses,HistoryCNF.binarySATLanguage_correct]
+
+theorem verified_radius {m N : ℕ} {files : List Word} (passed : verify m N files=true) :
+    FailureRadius.radius m≤N := by
+  obtain ⟨valid,miss⟩ := (verify_iff m N files).mp passed
+  apply (FailureRadius.radius_le m N).mpr
+  intro c small
+  obtain ⟨x,entry,failed⟩ := miss c small
+  exact ⟨x,(valid x entry).1,(valid x entry).2,failed⟩
+
+theorem two_units {m : ℕ} (limited : m≤29) :
+    verify m 6 [Units.file false,Units.file true]=true := by
+  apply (verify_iff ..).mpr
+  have valid (v : Bool) : (Units.file v).length≤6 ∧ HistoryCNF.BinarySAT (Units.file v) := by
+    obtain ⟨size,c,_,found⟩ := Units.separate_and_common.1 v
+    exact ⟨size.le,decoded_sound (c:=c) (by simp [found])⟩
+  refine ⟨fun x hx=>?_,fun c small=>?_⟩
+  · rcases List.mem_cons.mp hx with rfl | tail
+    · exact valid false
+    · obtain rfl := List.mem_singleton.mp tail
+      exact valid true
+  · obtain ⟨v,_,fail⟩ := Units.separate_and_common.2 c (small.trans limited)
+    exact ⟨_,by cases v <;> simp,fail⟩
+
 private theorem population (m : ℕ) : (PaddedOracle.witnesses m).length+1=2^(m+1) := by
   have twice (xs : List Word) : (xs.flatMap fun x=>[false::x,true::x]).length=2*xs.length := by
     induction xs with
@@ -51,6 +84,19 @@ theorem radius_from_density [Fintype S] [Nonempty S] [DecidableEq S] (file : S�
   intro c small
   obtain ⟨j,miss⟩ := all c ((mem c).mpr small)
   exact ⟨_,(valid (suite j)).1,(valid (suite j)).2,miss⟩
+
+theorem list_certificate [Fintype S] [Nonempty S] [DecidableEq S] (file : S→Word)
+    (m B N : ℕ) (positive : 0<B) (valid : ∀a,(file a).length≤N ∧ HistoryCNF.BinarySAT (file a))
+    (frequent : ∀c : Word,c.length≤m → Fintype.card S≤B*(misses file c).card) :
+    ∃files : List Word,files.length=B*(m+1) ∧ verify m N files=true := by
+  obtain ⟨suite,all,_⟩ := radius_from_density file m B N positive valid frequent
+  refine ⟨List.ofFn (fun j=>file (suite j)),by simp,(verify_iff ..).mpr ⟨?_,?_⟩⟩
+  · intro x member
+    obtain ⟨j,rfl⟩ := List.mem_ofFn.mp member
+    exact valid _
+  · intro c small
+    obtain ⟨j,found⟩ := all c small
+    exact ⟨_,List.mem_ofFn.mpr ⟨j,rfl⟩,found⟩
 
 /-- Encode h+1 independent signs as unit clauses. -/
 def units (h : ℕ) (v : Fin (h+1)→Bool) := Padded.file 0 0 v
@@ -95,5 +141,18 @@ theorem limited_suite (h m : ℕ) (catalogue : Finset Word) (short : ∀c∈cata
     (limited : ∀c∈catalogue,Limited h c) :
     ∃suite : Fin (2*(m+1))→(Fin (h+1)→Bool),∀c∈catalogue,∃j,decode c (units h (suite j))=none :=
   small_suite _ catalogue m 2 (by decide) short (fun c hc=>half h c (limited c hc))
+
+/-- The storage restriction excludes actual clocked descriptions, even
+on this same family of positive files. -/
+theorem escape (h : ℕ) : ∃c : Word,(∀v,decode c (units h v)=some (List.ofFn v)) ∧ ¬Limited h c := by
+  obtain ⟨c,works⟩ := common_at_cutoff (1+(2*(h+1).size+3)*(2*(h+1)))
+  have all (v : Fin (h+1)→Bool) : decode c (units h v)=some (List.ofFn v) := by
+    obtain ⟨short,yes⟩ := units_valid h v
+    obtain ⟨w,found⟩ := Option.isSome_iff_exists.mp ((works _ short).mpr yes)
+    exact found.trans (congrArg some (padded_output 0 0 v found))
+  refine ⟨c,all,fun storage=>?_⟩
+  have bound := half h c storage
+  have empty : misses (units h) c=∅ := by ext v; simp [misses,all v]
+  simp [empty,Fintype.card_fun] at bound
 
 end PhysicalPnp.FixedSearch.ClockedDescription.SharedTests

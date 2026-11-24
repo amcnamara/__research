@@ -11,6 +11,7 @@ import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
 import PhysicalPnp.FixedSearchCalibrationDistance
+import PhysicalPnp.FixedSearchSharedTests
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -216,6 +217,13 @@ private def descriptionChecks : IO Unit := do
   let differences := ((left.zip right).zipIdx.filter (fun entry=>entry.1.1!=entry.1.2)).map Prod.snd
   check (left.length==11 && right.length==11 && differences==[7])
     "The two pinned unit questions differed outside their seventh-indexed bit"
+  let suite := [negativeUnit,positiveUnit]
+  check (ClockedDescription.SharedTests.verify 3 6 suite &&
+    !ClockedDescription.SharedTests.verify 3 5 suite &&
+    !ClockedDescription.SharedTests.verify 3 6 [negativeUnit] &&
+    !ClockedDescription.SharedTests.verify 3 6 (BinarySATRaw.code [[]]::suite))
+    "A counterexample list passed with insufficient coverage, a short cutoff or an unsatisfiable example"
+  IO.println "The two-file list verified directly. Removing a file, lowering the cutoff or including a no file failed."
 
 def main : IO Unit := do
   tapeChecks
