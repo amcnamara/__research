@@ -292,6 +292,7 @@ import PhysicalPnp.TransmissionGather
 import PhysicalPnp.TripleIsotropic
 import PhysicalPnp.UniformCertificateReadout
 import PhysicalPnp.VerifierMaskFlagMeasurement
+import PhysicalPnp.VerifierMaskFlagOptimum
 import PhysicalPnp.VerifierMaskHornAdaptive
 import PhysicalPnp.VerifierMaskHornHybridBalance
 import PhysicalPnp.VerifierMaskHornNormalizeDominance
