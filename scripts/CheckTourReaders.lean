@@ -4,6 +4,7 @@ import PhysicalPnp.TourSwitchDetControl
 import PhysicalPnp.TourSwitchParityChannel
 import PhysicalPnp.TourSwitchRegularizationRaw
 import PhysicalPnp.TourSwitchLaneIndex
+import PhysicalPnp.TourSwitchLaneRoundTrips
 
 /-! Exhaust the small row files with an independent cyclic-order test. Then
 scramble actual three-lane instances and exercise the raw reader on both a
@@ -127,11 +128,25 @@ def checkAddressable : IO Unit := do
   for mask in List.range 32 do
     let bits (i : Fin 5) := mask.testBit i.val
     let p := TourSwitchLaneIndex.sender (m := 4) bits
+    let left := TourSwitchLaneChannel.half 0 p
     for i in List.finRange 5 do
       let r := TourSwitchLaneIndex.suffix (m := 4) i
-      let scan := TourSwitchLaneChannel.scan 15 (TourSwitchLaneChannel.half 0 p) (TourSwitchLaneChannel.half 1 r)
+      let scan := TourSwitchLaneChannel.scan 15 left (TourSwitchLaneChannel.half 1 r)
       ensure (scan.value == !bits i) "suffix failed to read the selected prefix bit"
+    for mask₂ in List.range 32 do
+      let other (i : Fin 5) := mask₂.testBit i.val
+      let right := TourSwitchLaneChannel.half 1 (TourSwitchLaneIndex.receiver (m := 4) other)
+      let expected := (List.finRange 5).all fun i => !bits i || !other i
+      let report := TourSwitchLaneRoundTrips.packetReader 14 4 (by decide) left right
+      ensure (report == (expected,30)) s!"packet reader disagrees with set disjointness at {mask}, {mask₂}"
   IO.println "All 160 address queries on 15 lanes recovered the selected bit."
+  IO.println "All 1,024 pairs of five-bit sets agreed with 30 four-bit transmissions on 15 lanes."
+  let first := TourSwitchLaneChannel.half 0 (1 : Equiv.Perm (Fin 100))
+  for (r,expected) in [(finRotate 100,true),(1,false)] do
+    let right := TourSwitchLaneChannel.half 1 r
+    let report := TourSwitchLaneRoundTrips.packetReader 99 7 (by decide) first right
+    ensure (report == (expected,200)) "100-lane packet count or tour decision is wrong"
+  IO.println "Both 100-lane controls used 200 seven-bit transmissions."
 
 def checks : IO Unit := do
   let results ← [3,4,5].mapM small
