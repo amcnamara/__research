@@ -90,6 +90,7 @@ import PhysicalPnp.ClauseSpectralWork
 import PhysicalPnp.ClauseSyndromeAxis
 import PhysicalPnp.ClauseSyndromeAxisShortage
 import PhysicalPnp.ClauseSyndromeCutOrder
+import PhysicalPnp.ClauseSyndromeCutProductDirectory
 import PhysicalPnp.ClauseSyndromeFallbackPublic
 import PhysicalPnp.ClauseSyndromeFiberCollision
 import PhysicalPnp.ClauseSyndromeFiberIndexed
@@ -116,6 +117,7 @@ import PhysicalPnp.ClauseThermalTwinReal
 import PhysicalPnp.ClauseTriangleRepairWork
 import PhysicalPnp.ClauseTwoTerminalAveraging
 import PhysicalPnp.ClauseTwoTerminalConstruction
+import PhysicalPnp.ClauseTwoTerminalPinControls
 import PhysicalPnp.ClauseTwoTerminalRankTrials
 import PhysicalPnp.ClauseTwoTerminalTicket
 import PhysicalPnp.ClauseWalshCliqueNative
