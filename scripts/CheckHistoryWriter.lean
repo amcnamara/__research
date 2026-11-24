@@ -1,5 +1,6 @@
 import PhysicalPnp.HistoryWriterNative
 import PhysicalPnp.HistoryHornRaw
+import PhysicalPnp.HistoryBoundaryLinear
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -166,9 +167,39 @@ private def idleWitnesses : IO Unit := do
       throw (IO.userError "Incorrect leaf count or propagation cost for unused witness slots")
     IO.println s!"The rejecting control with {w} unused witness slots generated {leaves} Horn leaves and made {scans} propagation scans."
 
+private def correlated : IO Unit := do
+  let C := HistoryBoundaryCorrelations.device
+  let witnesses : List Word := [[],[false],[true]]
+  for t in [4,8,16,32] do
+    let exact : List (List Bool × ℕ) := witnesses.map fun w =>
+      contract C.tick t (segment (Verification.loadPair C [false] w) (-(t:ℤ)) (2*t+1))
+    let possible := contract HistoryBoundaryCorrelations.possibleRule t
+      (segment HistoryBoundaryCorrelations.seed (-(t:ℤ)) (2*t+1))
+    unless exact.all (fun row => row==([false],t^2)) && possible==([true],t^2) do
+      throw (IO.userError "Incorrect exact XOR history or independent-site range")
+    IO.println s!"At {t} ticks all three legal witnesses gave zero. The site-range model admitted one after {possible.2} local updates."
+
+private def wordsThrough : ℕ → List Word
+  | 0 => [[]]
+  | n+1 => [] :: (wordsThrough n).flatMap (fun z => [false::z,true::z])
+
+private def linearSearch : IO Unit := do
+  let C := HistoryBoundaryCorrelations.device
+  let allWords := wordsThrough 6
+  for (d,wanted,hits) in [(7,true,62),(8,false,0)] do
+    let (yes,calls) := HistoryBoundaryCorrelations.evaluate [false] 6 d
+    let accepted := allWords.countP fun z =>
+      let window := segment (Verification.loadPair C [false] z) (-(d:ℤ)) (2*d+1)
+      (contract HistoryBoundaryCorrelations.xorRule d window).1==[true]
+    unless allWords.length==127 && accepted==hits && yes==wanted && calls==7*d^2 do
+      throw (IO.userError "The linear trajectory basis disagrees with exhaustive witness evolution")
+    IO.println s!"At depth {d}, seven trajectories gave SAT {yes} in {calls} local updates. Exactly {accepted} of all {allWords.length} allowed words accepted."
+
 def main : IO Unit := do
   checked false
   checked true
   hornBoundary
   signedBranches
   idleWitnesses
+  correlated
+  linearSearch
