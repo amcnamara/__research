@@ -38,13 +38,14 @@ theorem verdict_regular (b : Bool) : Regular (verdict b).board := by
 theorem verdict_iff (b : Bool) : HasTour (verdict b).board ↔ b=true := by
   cases b <;> simp [verdict,yes_tour,no_tour]
 
-/-- Cache once per stage to prevent successive reindexings from changing
-the cost of random access to the public adjacency table. -/
-def cache (A : Board n) : Board n :=
-  let tab : Vector Bool (n*n) := Vector.ofFn (fun k => let ij := finProdFinEquiv.symm k; A ij.1 ij.2)
-  fun i j => tab.get (finProdFinEquiv (i,j))
+/-- Allocate a concrete dense table before handing its two-index accessor
+to another routine. A partially applied function cannot rebuild this array. -/
+def tabulate (A : Board n) : Vector Bool (n*n) :=
+  Vector.ofFn (fun k => let ij := finProdFinEquiv.symm k; A ij.1 ij.2)
 
-@[simp] theorem cache_eq (A : Board n) : cache A=A := by
+def lookup (tab : Vector Bool (n*n)) (i j : Fin n) : Bool := tab.get (finProdFinEquiv (i,j))
+
+@[simp] theorem lookup_tabulate (A : Board n) : lookup (tabulate A)=A := by
   funext i j
   let k := finProdFinEquiv (i,j)
   change (Vector.ofFn (fun a : Fin (n*n) => A (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2))[k.val]=_
@@ -56,7 +57,8 @@ def run : (n : ℕ) → Board n → Instance
   | 0,_ => yes
   | 1,A => verdict (A 0 0)
   | k+2,A =>
-    let G := cache (clean A)
+    let table := tabulate (clean A)
+    let G := lookup table
     if validate G (census G) then ⟨k+2,G⟩ else
     match chooseEdge G with
     | none => no
@@ -90,7 +92,7 @@ theorem run_spec (n : ℕ) (A : Board n) (bound : Bounded A) : Specification A (
       have bounded := clean_bounded A bound
       have transparent := clean_iff A
       have diagonal (i) : clean A i i=false := by simp [clean]
-      rw [run,cache_eq]
+      rw [run,lookup_tabulate]
       by_cases good : validate (clean A) (census (clean A))=true
       · rw [if_pos good]
         exact ⟨(TourSwitchParse.validate_iff _).mp good,transparent,le_max_right ..⟩
