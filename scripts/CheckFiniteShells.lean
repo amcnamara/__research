@@ -2,6 +2,9 @@ import PhysicalPnp.ShellCursorTape
 import PhysicalPnp.ShellReadoutSAT
 import PhysicalPnp.ShellShapeAdvice
 import PhysicalPnp.ShellSerial
+import PhysicalPnp.ShellFullCompiler
+import PhysicalPnp.ShellFullPortTable
+import PhysicalPnp.ShellMeasuredInputPair
 
 /-! Compare complete small surface records and raw SAT spellings with the
 geometric detectors. Exercise the physical single-head cursor interpreter on
@@ -65,6 +68,94 @@ private def checkMesh (d m : ℕ) (x w : Word) : IO Unit := do
     unless listed.work ≤ 1+t*ShellSerial.sweepAllowance (d+1) m do
       throw (IO.userError "serial sweep exceeds its proved budget")
 
+private def runCursor [DecidableEq R] (P : ShellCursor.Program R A Q) (x w : Word) :
+    ℕ → Q ⊕ Bool → ShellCursor.Bank R A → Option Bool
+  | _, .inr b, _ => some b
+  | 0, .inl _, _ => none
+  | u+1, .inl q, bank =>
+    let next := ShellCursor.step P x w q bank
+    runCursor P x w u next.1 next.2
+
+private def checkWriterAndSweep (t : ℕ) : IO Unit := do
+  let D := diffusion 1
+  let P := ShellGridWriter.program D (ShellSerial.Native.program D)
+  let x : Word := [false,false,true]
+  let g := ShellSerial.Native.grid 2 1
+  let pos := ShellSerial.Native.positions g t 0 0 (fun _ => 0)
+  let bank := ShellCursor.Sizing.pack (ShellGridWriter.positions 1 1)
+    (⟨pos,fun _ => none⟩ : ShellCursor.Bank _ (ShellGridWriter.Square 2 Bool))
+  let limit := ShellGridWriter.allowance 1 1 + ShellSerial.Native.ticks 2 1 t
+  let out := runCursor P x [] limit (.inl P.start) bank
+  unless out == some (decide (t ≥ 2)) && out == some (ShellSerial.answer D 1 t x []) do
+    throw (IO.userError "constructed shell output differs from its physical corner")
+
+private def selector : Machine where
+  extraStates := 2
+  workSymbols := 0
+  transition q s :=
+    if q=0 then ⟨.left,.live 1,s⟩ else if q=1 then ⟨.right,.live 2,.inl (.bit false)⟩ else
+      ⟨if s=.inl (.bit true) then .right else .stay,.halt true,s⟩
+
+private def checkSelector (bit : Bool) : IO Unit := do
+  let test : ShellCursor.Program Bool Unit Unit :=
+    ⟨(),(),fun _ => false,fun _ v => ⟨(),.stay,.inr (!v.zero)⟩⟩
+  let P := ShellMeasuredInput.pairProgram selector selector false true test
+  unless runCursor P [bit] [true] 7 (.inl P.start) (ShellCursor.initial P) == some bit do
+    throw (IO.userError "input-dependent selector or negative private tape crossing failed")
+
+namespace CornerPort
+
+open PhysicalPnp.ShellSerial
+open private vector_lookup from PhysicalPnp.ShellSerial
+open ShellFullPort.Corner
+
+def D : Device 2 Bool where
+  load tags mark := (mark==.bit true) ^^ tags (1,true)
+  tick _ a ports := a ^^ (ports (0,true)).getD false ^^ (ports (0,false)).getD false ^^
+    (ports (1,true)).getD false ^^ (ports (1,false)).getD false
+  read := id
+
+def materialize (m : ℕ) (r : Site 2 m→State Bool) : Vector (Option (State Bool)) (volume 2 m) :=
+  Vector.ofFn fun j=>(site? ((number m 2).symm j)).map r
+
+def inspect (m : ℕ) (s : Vector (Option (State Bool)) (volume 2 m)) (p : Site 2 m) :=
+  (s.get (number m 2 p.val)).getD blank
+
+theorem get_mat (m : ℕ) (r : Site 2 m→State Bool) (p : Site 2 m) :
+    inspect m (materialize m r) p=r p := by
+  simp only [inspect,materialize,vector_lookup,Equiv.symm_apply_apply,site_on]
+  rfl
+
+def sim (m : ℕ) (c : ℕ→Command) : ℕ→Vector (Option (State Bool)) (volume 2 m)
+  | 0=>materialize m (fun _=>blank)
+  | t+1=>let old:=sim m c t
+         materialize m (fun p=>table D (walls p.val) (drive p (c t)) (inspect m old p)
+           (fun z=>(neighbor p z).map (inspect m old)))
+
+theorem same (m : ℕ) (c : ℕ→Command) (t : ℕ) : inspect m (sim m c t)=physical D m c t := by
+  induction t with
+  | zero => funext p; exact get_mat ..
+  | succ t ih => funext p; rw [sim,get_mat,ih]; rfl
+
+def words : ℕ→List Word
+  | 0=>[[]]
+  | k+1=>(words k).flatMap (fun w=>[false::w,true::w])
+
+def report (m : ℕ) (L W : ℕ) : Nat×Nat := Id.run do
+  let mut good:=0
+  let mut total:=0
+  for x in words L do
+    for w in words W do
+      for t in [0,1,2,3] do
+        let u:=2*(L+1+W)
+        let c:=commands x w u
+        let obs:=ShellFullPort.Wave.visible ((inspect m (sim m c (u+1+3*t)) (origin 1 m)).2)
+        if obs==some (answer D m t x w) then good:=good+1
+        total:=total+1
+  return (good,total)
+
+end CornerPort
+
 def run : IO Unit := do
   unless (decoded false 0, decoded true 0, decoded true 1) == (256,128,256) do
     throw (IO.userError "cube readout census")
@@ -73,11 +164,16 @@ def run : IO Unit := do
   for ab in signs do checkPair ab.1 ab.2
   for d in [1,2,3] do
     for m in [0,1] do checkMesh d m [false,true] [true]
+  for t in [0,1,2] do checkWriterAndSweep t
+  for b in [false,true] do checkSelector b
+  for m in [0,1,2,3,4] do
+    unless CornerPort.report m 2 2 == (64,64) do
+      throw (IO.userError "single-corner serial loading disagrees with the installed shell")
   for t in [2,3,4] do
     unless ShellSerial.answer ShellShapeAdvice.device 0 t [] [] &&
         !ShellSerial.answer ShellShapeAdvice.device 1 t [] [] do
       throw (IO.userError "uniform shape sensor")
-  IO.println "Checked 256 surface records, eight raw SAT files, four paired tape runs and six cubical meshes."
+  IO.println "Checked 256 surface records, eight SAT files, four paired tape runs, six meshes, three complete write-and-sweep runs, two input-dependent selectors, and 320 single-corner installations."
 
 end CheckFiniteShells
 
