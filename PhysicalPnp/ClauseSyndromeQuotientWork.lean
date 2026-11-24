@@ -123,4 +123,13 @@ theorem bound (cs : List (Cell r)) (t : Signal r) :
   simp only [measure,present_value,prepare]
   exact Nat.add_le_add (plan_cost ..) (remainder_cost _ _).2
 
+theorem empty_bound (cs : List (Cell r)) (t : Signal r) (gone : (prepare cs t).leaf.1=[]) :
+    (measure cs t).work≤64*(r+1)^2*(cs.length+1)^2 := by
+  have w:=bound cs t
+  rw [gone] at w
+  change (measure cs t).work≤(cs.length+1)*stage r cs.length+0 at w
+  rw [Nat.add_zero] at w
+  apply w.trans_eq
+  unfold stage; ring
+
 end PhysicalPnp.ClauseSyndrome.Quotient.Work
