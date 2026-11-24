@@ -60,6 +60,8 @@ Two finite programs now compute every bit of external memories with opposite rel
 
 The simulation can also satisfy a **surface-area information cap on every finite region** of a cubic grid, including irregular and disconnected regions. Put the tape on one line. Every mutable cell in a region accounts for four distinct exposed faces. For an alphabet of q symbols, face area of at least the Planck area times ln q is necessary and sufficient for this encoding to obey the prescribed cap everywhere. One finite cell size per device suffices at every input length. Both P and NP survive with their original tape-line deadlines. [Area simulation and physical assumptions](research/area-simulation.md)
 
+Even with this area cap, gates whose outputs can only increase as more ports turn on still support ordinary P and NP. The encoding can assign distinct input symbols to incomparable port configurations. If loading a one must also dominate loading either a zero or a blank, the longest all-ones certificate decides every instance in this model. A native tape machine prepares that certificate and checks it in polynomial time. [The input condition that changes the result](research/ordered-boundary.md)
+
 ## Which physical restrictions produce a bound?
 
 | Resource | Result | What drives it |
