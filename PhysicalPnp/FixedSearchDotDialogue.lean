@@ -25,15 +25,20 @@ def rightSet [DecidableEq L] (label : Sign n → Sign n → L) (z : L) : Finset 
 def fiber [DecidableEq L] (label : Sign n → Sign n → L) (z : L) : Finset (Sign n × Sign n) :=
   Finset.univ.filter (fun p => label p.1 p.2=z)
 
-theorem fiber_product [DecidableEq L] (label : Sign n → Sign n → L)
-    (rect : Rectangular label) (z : L) :
+theorem fiber_product_at [DecidableEq L] (label : Sign n → Sign n → L) (z : L)
+    (cross : ∀ {a b c d}, label a b=z → label c d=z → label a d=z) :
     fiber label z = leftSet label z ×ˢ rightSet label z := by
   ext ⟨a,b⟩
   simp only [fiber,leftSet,rightSet,Finset.mem_product,Finset.mem_filter,Finset.mem_univ,true_and]
   constructor
   · intro eq; exact ⟨⟨b,eq⟩,⟨a,eq⟩⟩
   · rintro ⟨⟨b',hb⟩,⟨a',ha⟩⟩
-    exact (rect (a:=a) (d:=b) (hb.trans ha.symm)).trans hb
+    exact cross hb ha
+
+theorem fiber_product [DecidableEq L] (label : Sign n → Sign n → L)
+    (rect : Rectangular label) (z : L) :
+    fiber label z = leftSet label z ×ˢ rightSet label z :=
+  fiber_product_at label z (fun ab cd => (rect (ab.trans cd.symm)).trans ab)
 
 private theorem fiber_sum [Fintype L] [DecidableEq L] (label : Sign n → Sign n → L)
     (f : L → Sign n × Sign n → ℤ) :
@@ -66,7 +71,7 @@ private theorem area_sum [Fintype L] [DecidableEq L] (label : Sign n → Sign n 
   simp_rw [fiber_product label rect] at eq
   simpa [Sign,Fintype.card_fun,pow_two] using eq
 
-private theorem correlation_product (A B : Finset (Sign n)) (reply : Sign n → Bool) :
+theorem correlation_product (A B : Finset (Sign n)) (reply : Sign n → Bool) :
     correlation A B reply = ∑ p ∈ A ×ˢ B, sign (reply p.2) * sign (dot p.1 p.2) := by
   simp only [correlation,Finset.mul_sum,Finset.sum_product]
   rw [Finset.sum_comm]
