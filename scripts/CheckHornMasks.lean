@@ -1,0 +1,98 @@
+import PhysicalPnp.VerifierMaskHornAdaptive
+import PhysicalPnp.VerifierMaskHornSharpReader
+import PhysicalPnp.VerifierMaskHornHybridBalance
+import PhysicalPnp.VerifierMaskHornPadding
+import PhysicalPnp.ProjectionPaddingReaderPrefix
+
+open PhysicalPnp
+open VerifierCoverRelax (Edges Pins Half)
+
+private def ensure (b : Bool) (msg : String) : IO Unit := unless b do throw (IO.userError msg)
+
+private def two (a b : α) (i : Fin 2) := if i.val=0 then a else b
+
+private def halfCandidates : List (Half 2) := do
+  let a ← List.finRange 3
+  let b ← List.finRange 3
+  return two a b
+
+private def pinCandidates : List (Pins 2) := do
+  let a ← [none,some false,some true]
+  let b ← [none,some false,some true]
+  return two a b
+
+private def weight (u : Half 2) := (u 0).val+(u 1).val
+
+private def allowed (u : Half 2) (E : Edges 2) (p : Pins 2) :=
+  E.all (fun (i,j)=>decide (2≤(u i).val+(u j).val)) &&
+    (List.finRange 2).all (fun i=>(p i).all (fun b=>(u i).val == 2*b.toNat))
+
+private def graphs : IO Unit := do
+  let pairs : List (Fin 2 × Fin 2) := [(0,0),(0,1),(1,1)]
+  for g in List.range 8 do
+    let E := (pairs.zipIdx.filter (fun e=>g.testBit e.2)).map Prod.fst
+    for p in pinCandidates do
+      let all := halfCandidates.filter (fun u=>allowed u E p)
+      let optimum := (all.map weight).min?
+      let report := VerifierCoverRelax.report E p
+      ensure (report.assignment.map (fun v=>weight v.get) == optimum) "Cut optimum disagrees with fractional enumeration"
+      if let some u := report.assignment then ensure (allowed u.get E p) "Cut returned an infeasible labeling"
+      ensure (decide (report.work≤VerifierCoverRelax.workBound 2 E.length)) "Cut exceeded its charge"
+    for B in List.range 5 do
+      let integral := (List.range 4).any (fun a=>
+        E.all (fun (i,j)=>a.testBit i.val || a.testBit j.val) &&
+        decide (2*((List.finRange 2).countP (fun i=>a.testBit i.val))≤B))
+      let measured := VerifierCoverSearch.measured (VerifierCoverSearch.cutQuery E) B
+      ensure (measured.value.isSome==integral) "Branch search disagrees with integral enumeration"
+  IO.println "Checked all 72 pinned two-vertex relaxations and 40 integral budgets, including self-loops."
+
+private def raw (F : Std.Sat.CNF ℕ) : Word :=
+  BinarySATRaw.code (F.map (fun c=>c.map (fun l=>(l.1.bits,l.2))))
+
+private def one (x : Word) (k : ℕ) (expected : Bool) : IO Unit := do
+  let ans := VerifierMaskHornSelect.rawMeter k x
+  ensure (ans.value.isSome==expected) s!"Unexpected raw answer at length {x.length} and depth {k}"
+  ensure (decide (ans.work≤VerifierMaskHornSelect.rawScale x.length*4^k)) "Raw report exceeded its clock"
+  if let some w := ans.value then
+    ensure (w.length==x.length && BinarySATVerifier.accepts x w) "Returned mask failed on the original tape"
+
+private def files : IO Unit := do
+  one [] 0 false
+  one [false] 0 true
+  one (raw [[]]) 0 false
+  one (raw [[(0,true)],[(0,false)]]) 0 false
+  for m in List.range' 1 3 do
+    one (raw ((List.range m).map (fun i=>[(i,true),(i,true)]))) 0 true
+  let aliasFile := BinarySATRaw.code [[([],true),([false,false],true)],[([true],false),([true,false,false],false)]]
+  one aliasFile 0 true
+  for m in List.range' 1 3 do
+    let x:=VerifierMaskHornSharp.file m
+    let M := (VerifierMaskSlots.candidates x).length
+    ensure (M==2^m-1) "Physical preparation count disagrees on the wide-clause control"
+    if m>1 then one x (m-2) false
+    one x (m-1) true
+  for x in [[],[false],raw [[]],raw [[(0,true),(0,true)]]] do
+    let r:=VerifierMaskHornSelect.adaptive x
+    ensure (r.value.isSome==HistoryCNF.binarySATLanguage x) "Adaptive search disagrees with independent raw decision"
+    if let some w := r.value then ensure (BinarySATVerifier.accepts x w) "Adaptive search returned a bad mask"
+  IO.println "Checked malformed, empty, aliased and contradictory inputs, duplicated rows, adaptive search and the exact threshold at depths 0, 1 and 2."
+
+private def controls : IO Unit := do
+  for x in [[],[false],raw [[(0,true)]],raw [[(0,true)],[(0,false)]]] do
+    let M:=(VerifierMaskSlots.candidates x).length
+    for r in List.range 3 do
+      let y:=VerifierMaskHornPadding.pad r x
+      ensure (HistoryCNF.binarySATLanguage y==HistoryCNF.binarySATLanguage x && y.drop (y.length-x.length)==x)
+        "The tautology prefix changed the public answer or suffix"
+      let count:=(VerifierMaskSlots.candidates y).length
+      ensure (decide (count≤6^r*M) && (!HistoryCNF.binarySATLanguage x || decide (3^r≤count)))
+        "Physical count outside the padding bounds"
+      ensure (VerifierMaskSlotSuperposition.h y==4*r+VerifierMaskSlotSuperposition.h x) "Unexpected sign-slot count"
+      if r>0 then one y (r-1) false
+  ensure (ProjectionPaddingReaders.darkPrefix 126) "One of the first 128 indices has an unexpected clock"
+  IO.println "Checked 12 tautology paddings, the two possible answers in the first 128 catalogue entries and the physical density bounds."
+
+def main : IO Unit := do
+  graphs
+  files
+  controls
