@@ -1,5 +1,5 @@
 import PhysicalPnp.HistoryWriterNative
-import PhysicalPnp.HistoryWriterHorn
+import PhysicalPnp.HistoryHornRaw
 import PhysicalPnp.SpectralRawFormula
 
 /-! Run with `lake env lean -DwarningAsError=true --run scripts/CheckHistoryWriter.lean`.
@@ -121,10 +121,11 @@ private def checked (b : Bool) : IO Unit := do
     throw (IO.userError "Incorrect head position, serialized record, or trailing tape")
   let some packed := SpectralRawFormula.parse raw | throw (IO.userError "Parser rejected the emitted file")
   let sat := (List.range (2^packed.names.length)).any (fun mask=>packed.formula.eval (fun i=>mask.testBit i.val))
+  let (horn,scans) := Horn.read raw
   let (ticks,length) := if b then (208607,455) else (206785,453)
-  unless result.steps==ticks && raw.length==length && packed.formula.length==12 && sat==b do
+  unless result.steps==ticks && raw.length==length && packed.formula.length==12 && sat==b && horn==sat do
     throw (IO.userError "Unexpected native steps, file size, clause count, or SAT verdict")
-  IO.println s!"Input {b}, SAT {sat}. The head halted at the origin after {result.steps} steps. The parsed file has {raw.length} bits, {packed.formula.length} clauses, and {packed.names.length} variables."
+  IO.println s!"Input {b}, SAT {sat}. The head halted at the origin after {result.steps} steps. The parsed file has {raw.length} bits, {packed.formula.length} clauses, and {packed.names.length} variables. Horn propagation took {scans} scans."
 
 private def hornBoundary : IO Unit := do
   for (d,expected) in [(2,56),(4,236)] do
@@ -135,7 +136,21 @@ private def hornBoundary : IO Unit := do
       throw (IO.userError "Unexpected number of certificate exceptions or width of an emitted clause")
     IO.println s!"With one witness slot and depth {d}, {count} of {clauses.length} clauses were non-Horn."
 
+private def signedBranches : IO Unit := do
+  let p : Word := [true]
+  let q : Word := [false,true]
+  let choice := [(p,true),(q,true)]
+  let pinP := [(p,false)]
+  let pinQ := [(q,false)]
+  let no := Horn.read (BinarySATRaw.code [choice,pinP,pinQ])
+  let yes := Horn.read (BinarySATRaw.code [choice,pinP])
+  unless no==(false,4) && yes==(true,4) && Horn.read []==(false,0) &&
+      Horn.read (BinarySATRaw.code [])==(true,1) && Horn.read (BinarySATRaw.code [[]])==(false,1) do
+    throw (IO.userError "Unexpected propagation result or scan count on the signed or empty files")
+  IO.println s!"A two-variable choice with both variables pinned false was unsatisfiable in {no.2} scans. Removing the second pin made it satisfiable in {yes.2}."
+
 def main : IO Unit := do
   checked false
   checked true
   hornBoundary
+  signedBranches

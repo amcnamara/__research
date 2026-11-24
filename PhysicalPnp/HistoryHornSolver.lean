@@ -54,22 +54,51 @@ private theorem positive_single {c : CNF.Clause α} (short : (positives c).lengt
       rfl
     | cons _ _ => simp [l] at short
 
-def propagate (F : CNF (Fin n)) : ℕ → Finset (Fin n) → Option (Finset (Fin n))
-  | 0,_ => none
+/-- Count one scan each time the propagation procedure looks for a false
+clause. A scan can stop at its first false clause. -/
+def counted (F : CNF (Fin n)) : ℕ → Finset (Fin n) → Option (Finset (Fin n)) × ℕ
+  | 0,_ => (none,0)
   | t+1,s =>
     match F.find? (fun c => !c.eval (bits s)) with
-    | none => some s
+    | none => (some s,1)
     | some row =>
       match (positives row).head? with
-      | none => none
-      | some i => propagate F t (insert i s)
+      | none => (none,1)
+      | some i =>
+        let rest := counted F t (insert i s)
+        (rest.1,rest.2+1)
+
+def propagate (F : CNF (Fin n)) (t : ℕ) (s : Finset (Fin n)) := (counted F t s).1
+
+private theorem step (F : CNF (Fin n)) (t : ℕ) (s : Finset (Fin n)) :
+    propagate F (t+1) s = match F.find? (fun c => !c.eval (bits s)) with
+      | none => some s
+      | some c => match (positives c).head? with
+        | none => none
+        | some i => propagate F t (insert i s) := by
+  unfold propagate
+  rw [counted]
+  cases F.find? (fun c => !c.eval (bits s)) with
+  | none => rfl
+  | some c => dsimp only; cases (positives c).head? <;> rfl
+
+theorem scan_bound (F : CNF (Fin n)) (t : ℕ) (s : Finset (Fin n)) : (counted F t s).2 ≤ t := by
+  induction t generalizing s with
+  | zero => rfl
+  | succ t ih =>
+    rw [counted]
+    split
+    · exact Nat.succ_le_succ (Nat.zero_le _)
+    · split
+      · exact Nat.succ_le_succ (Nat.zero_le _)
+      · exact Nat.succ_le_succ (ih _)
 
 private theorem sound (F : CNF (Fin n)) (s out : Finset (Fin n)) (t : ℕ)
     (run : propagate F t s = some out) : F.eval (bits out) = true := by
   induction t generalizing s with
   | zero => contradiction
   | succ t ih =>
-    rw [propagate] at run
+    rw [step] at run
     cases hit : F.find? (fun c => !c.eval (bits s)) with
     | none => simp only [hit,Option.some.injEq] at run; exact run ▸ no_failure F s hit
     | some c =>
@@ -86,7 +115,7 @@ private theorem complete (F : CNF (Fin n)) (horn : exceptions F = 0) (s model : 
     have cap : s.card ≤ n := by simpa using Finset.card_le_univ s
     omega
   | succ t ih =>
-    rw [propagate]
+    rw [step]
     cases found : F.find? (fun c => !c.eval (bits s)) with
     | none => exact ⟨_,rfl⟩
     | some c =>
