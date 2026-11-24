@@ -62,6 +62,8 @@ The simulation can also satisfy a **surface-area information cap on every finite
 
 Even with this area cap, gates whose outputs can only increase as more ports turn on still support ordinary P and NP. The encoding can assign distinct input symbols to incomparable port configurations. If loading a one must also dominate loading either a zero or a blank, the longest all-ones certificate decides every instance in this model. A native tape machine prepares that certificate and checks it in polynomial time. [The input condition that changes the result](research/ordered-boundary.md)
 
+Faults that recur at every cell and tick can dramatically lower the information density. When the allowed losses and spurious activations add to a quarter of the ports, storing $k$ logical bits in one cell that supports every readout takes exactly $4(2^k-1)$ ports. A noise-free 100-bit cell needs only 104. Finite-alphabet simulations still preserve ordinary P and NP at the quarter-error budget, including the area cap on every region. [Sharp density and its consequence for SAT](research/ordered-boundary.md#when-the-error-budget-grows-with-the-cell)
+
 ## Which physical restrictions produce a bound?
 
 | Resource | Result | What drives it |
