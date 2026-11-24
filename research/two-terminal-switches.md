@@ -12,8 +12,59 @@ The standalone file stores a width, two terminal addresses and four endpoint add
 
 With one changed coordinate per active setting, a bipartite matching finds the requested switch settings in polynomial indexed work. Two changed coordinates suffice for the full SAT construction. The count measures the number of addresses per setting. Cable length, spacing and the time for a signal to travel between its endpoints are additional geometric quantities. [One-coordinate reader](../PhysicalPnp/ClauseSyndromeAxisWork.lean) · [Two-coordinate controls](../scripts/CheckTwoTerminal.lean)
 
+## Feasibility at a panel boundary
+
+Split the switches into two lists $F$ and $G$, keeping each switch and its three legal settings together. Let $S_F$ and $S_G$ be the junctions touched by each list. Their intersection $B$ is the boundary. Fix the desired final pattern $t$. A query supplies a set $b\subseteq B$ of lights that $F$ must toggle an odd number of times. The Boolean answer $R_F(b)$ is yes when some setting of $F$ produces exactly $p=(t\setminus S_G)\cup b$. The junctions beyond $G$ already need their final values. The two pieces fit when $G$ can produce $p\mathbin{\triangle}t$, where $\triangle$ is XOR. Thus the decision for the whole panel is an OR over compatible boundary patterns. If a requested light lies beyond both pieces, every query fails. [Reachable switch settings](../PhysicalPnp/ClauseSyndrome.lean) · [Composition of two pieces](../PhysicalPnp/ClauseSyndromeReader.lean) · [Support at a cut](../PhysicalPnp/ClauseSyndromeCutLayout.lean)
+
+<details>
+<summary>Lean proof for arbitrary switch lists, targets and empty boundaries</summary>
+
+```lean
+import PhysicalPnp.ClauseSyndromeCutLayout
+open PhysicalPnp.ClauseSyndrome PhysicalPnp.ClauseSyndrome.Cut
+open scoped symmDiff
+
+example (F G : List (Cell r)) (t : Signal r) :
+    t ∈ outputs (F ++ G) ↔ ∃ b ⊆ bag F G,
+      let p := (t \ support G) ∪ b
+      p ∈ outputs F ∧ p ∆ t ∈ outputs G := by
+  rw [outputs_split]
+  constructor
+  · rintro ⟨p, hp, hq⟩
+    refine ⟨p ∩ support G, Finset.inter_subset_inter (output_subset _ _ hp) (by rfl), ?_⟩
+    have eq : (t \ support G) ∪ (p ∩ support G) = p := by
+      ext i
+      have reach := @output_subset _ G (p ∆ t) hq i
+      simp only [Finset.mem_union, Finset.mem_sdiff, Finset.mem_inter, Finset.mem_symmDiff] at *
+      tauto
+    simpa only [eq] using And.intro hp hq
+  · rintro ⟨b, _, hp, hq⟩
+    exact ⟨_, hp, hq⟩
+```
+
+</details>
+
+### First experiments
+
+1. **Hold the cut fixed and replace its table.** In the two-round board, the existing reader stores exactly $3^m$ patterns halfway through for the all-even target. Pairing identical switches brings the same reader down to at most 16 rows at every cut. At the original large cut, each four-junction block allows zero, the left pair, or the right pair. The next Lean target is a reader that answers every boundary query with at most $m$ four-bit tests and reconstructs a legal first-round setting on yes. Run it against the explicit table on both outcomes. Charge separately for discovering the blocks from shuffled public addresses. This tests whether a large table can have a small, usable description even before reordering. [Identical switches and exact row counts](../PhysicalPnp/ClauseSyndromeCutOrder.lean) · [Time and retained records of the table reader](../PhysicalPnp/ClauseSyndromeCutStream.lean)
+2. **Introduce switches that serve either a variable route or a clause.** Start with the four clauses on two variables with all four sign combinations. Flip one literal in the fourth clause so it duplicates the second. The original board rejects and the modified board accepts, with the same numbers of switches and junctions. Compare the reader with direct switch search on this pair, then on growing panels compiled from raw SAT. Replay each accepted setting on the panel, decode its assignment and check it against the original SAT file. Measure the cost of rejection on the corresponding no inputs. [Four-clause control](../PhysicalPnp/ClauseTwoTerminalAveraging.lean) · [Raw decision and witness checks](../PhysicalPnp/ClauseTwoTerminalRaw.lean)
+
+Dechter's bucket elimination gives a comparison algorithm for explicit constraints. Its time and space bounds depend on the width induced by the chosen order. Count the work from the raw file to the final answer, including choosing cuts, constructing and combining summaries, and answering queries. A reader can inspect both fragments, reread the input and decide which pattern to try next. [Bucket elimination](https://ics.uci.edu/~dechter/publications/r76A.pdf)
+
+A uniform polynomial time bound for the composed decision on every raw SAT word would give P = NP. A lower bound for an enumerated table or an ordered reader describes that model. To infer P ≠ NP, prove that every ordinary polynomial-time SAT decider would yield an evaluator subject to the same lower bound with polynomial overhead. This includes solvers that never construct the full boundary function. [Raw decision equivalence](../PhysicalPnp/ClauseTwoTerminalRaw.lean) · [Standalone encoder premise](../PhysicalPnp/ClauseTwoTerminalTicket.lean)
+
+### What to carry over from VP versus VNP
+
+OpenAI and Anthropic use geometric communication costs and a computation that counts accepting runs. Adding one accepting run always changes a count. It leaves a positive existence answer unchanged. In OpenAI's wire metric, $k$ one-bit inputs within unit distance can all reach a central table for cost at most $k$. An arbitrary Boolean truth table there can occupy $2^k$ entries. For the panel, measure local storage and computation alongside transmission. The secondary algebraic question is whether a finite tensor identity over a field can shorten the wires after paying to distribute the choice of wiring. OpenAI's conditional theorem would then give a $2^{n^\sigma}$ lower bound for its universal counting polynomial in that characteristic for some $\sigma>0$. [OpenAI's wire model](https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/build/Paper.tex#L132-L191) · [Conditional lower bound](https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/build/Paper.tex#L252-L260) · [Anthropic's comparison, §2](https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/paper.pdf)
+
 ## What an exact mean current can miss
 
 Orient each route from entrance to exit. Suppose every clause has at least two literal occurrences. In a first frame, use the first position on every variable and occurrence switch. In a second frame, use the other variable route, use the clause position on the first two occurrence switches of each clause, and turn the remaining occurrence switches off. Both frames use legal local positions. Over the two frames each variable route carries one unit and each clause carries two units. Adding the signed currents gives $-2$ at the source, $+2$ at the sink and zero at every interior junction. Dividing by two gives exactly one unit of mean current. [Signed readout on actual contacts](../PhysicalPnp/ClauseTwoTerminalCurrent.lean) · [General two-frame theorem](../PhysicalPnp/ClauseTwoTerminalAveraging.lean)
 
-Take all four possible two-literal disjunctions on two variables, one for each sign combination. Every assignment falsifies one of the four clauses. The emitted panel has 16 junctions, 11 switches and 364 file bits. Its mean passes every conservation test above. No individual legal switch setting achieves the requested terminal parity. A measurement can therefore have exact first moments everywhere while missing the simultaneous constraints that determine the answer. The theorem models additive signed readings averaged over two frames. It makes no assumption about a physical relaxation time or quantum uncertainty. [Formal counterexample](../PhysicalPnp/ClauseTwoTerminalAveraging.lean) · [Independent file, witness and mean-current checks](../scripts/CheckTwoTerminal.lean)
+Take all four possible two-literal disjunctions on two variables, one for each sign combination. Every assignment falsifies one of the four clauses. The emitted panel has 16 junctions, 11 switches and 364 file bits. Its mean passes every conservation test above. No individual legal switch setting achieves the requested terminal parity. A measurement can therefore have exact first moments everywhere while missing the simultaneous constraints that determine the answer. [Formal counterexample](../PhysicalPnp/ClauseTwoTerminalAveraging.lean) · [Independent file, witness and mean-current checks](../scripts/CheckTwoTerminal.lean)
+
+## How many possibilities does the wiring actually leave?
+
+Give each distinct nonzero flip pattern a binary label indicating whether an odd number of selected switches use it. The measurements give linear equations in those labels. When the typed formula has $n$ variable slots, $u$ variables that actually occur, $q$ occurrences and $a$ nonempty clauses, the panel has $n+1+u+q+a$ labels. Their rank is $n+1+q+a$. Each occurrence adds a private junction. Eliminating it recovers the older stage wiring and contributes one independent equation. Each occupied clause adds one independent stage direction. A variable that occurs has two distinct initial segments, and the two complete routes end at the same junction. This leaves exactly one free binary choice per occurring variable. [Dictionary and distinct edges](../PhysicalPnp/ClauseTwoTerminalRankDictionary.lean) · [Independent directions](../PhysicalPnp/ClauseTwoTerminalRankSpan.lean) · [Formula and raw nullity](../PhysicalPnp/ClauseTwoTerminalRankFormula.lean)
+
+The target asks for an odd crossing of every stage. An empty clause has no crossing, so the binary equations immediately reject it. Otherwise, on the independently parsed panel from an ordinary file with $u$ distinct variable names, the enumeration writes exactly $2^u$ binary proposals. On every unsatisfiable such file the matching decoder actually tests all $2^u$. For a particularly simple family, require each variable to be true and add a second unit clause on the first variable. Giving that last clause the opposite sign makes two units contradict each other. Both sign choices produce the same candidate count. This shows exactly how a decoder can spend exponential work on files that another reader can settle by checking their units. [Raw candidate count](../PhysicalPnp/ClauseTwoTerminalRankDemand.lean) · [Exact failed attempts and paired family](../PhysicalPnp/ClauseTwoTerminalRankTrials.lean) · [Decoded-file checks](../scripts/CheckTwoTerminalRank.lean)
