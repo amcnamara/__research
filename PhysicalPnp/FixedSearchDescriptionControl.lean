@@ -31,6 +31,29 @@ theorem standalone (d : ℕ) (read : Word → Option (Fin d → Bool)) :
   simp only [Fintype.card_fun,Fintype.card_fin,Fintype.card_bool] at impossible
   omega
 
+/-- Any clocked description that succeeds on the signed-unit family
+returns its unique assignment in the original coordinate order. -/
+theorem padded_output (t : ℕ) (a : Fin d) (v : Fin d → Bool) {c w : Word}
+    (reported : decode c (Padded.file t a v)=some w) : w=List.ofFn v := by
+  let i := (rank c).unpair.1
+  let u := (rank c).unpair.2
+  change (if i≤u then trial (Program.answer (catalog i) u) (Padded.file t a v) else none)=some w at reported
+  split at reported
+  next =>
+    obtain ⟨p,parsed,len,valid⟩ := sound _ reported
+    rw [Padded.parsed] at parsed
+    cases parsed
+    have dense : (Padded.formula t a v).eval (assignment w ∘ Padded.coordinate)=true := by
+      simpa [Padded.dense,Std.Sat.CNF.eval_relabel] using valid
+    have fixed := (Padded.forced t a v _).mp dense
+    apply List.ext_getElem
+    · simpa using len
+    · intro j hj hv
+      let index : Fin d := ⟨j,by simpa using hv⟩
+      have val := congrFun fixed index
+      simpa [index,Padded.coordinate,assignment,List.getElem?_eq_getElem hj] using val
+  next => contradiction
+
 /-- On one and the same polynomial-length raw file, the standalone lower
 bound coexists with a short clocked witness description using the file. -/
 theorem same_assignment : ∃ k : ℕ, ∀ d (pos : 0<d) (read : Word → Option (Fin d → Bool)),
@@ -45,25 +68,6 @@ theorem same_assignment : ∃ k : ℕ, ∀ d (pos : 0<d) (read : Word → Option
   obtain ⟨c,small,hit⟩ := short d 0 a v
   refine ⟨v,by simpa using (Padded.file_length 0 a rfl v).2,Padded.forced 0 a v,hard,c,small,?_⟩
   obtain ⟨w,reported⟩ := Option.isSome_iff_exists.mp hit
-  rw [reported]
-  apply congrArg some
-  let i := (rank c).unpair.1
-  let u := (rank c).unpair.2
-  change (if i≤u then trial (Program.answer (catalog i) u) (Padded.file 0 a v) else none)=some w at reported
-  split at reported
-  next =>
-    obtain ⟨p,parsed,len,valid⟩ := sound _ reported
-    rw [Padded.parsed] at parsed
-    cases parsed
-    have dense : (Padded.formula 0 a v).eval (assignment w ∘ Padded.coordinate)=true := by
-      simpa [Padded.dense,Std.Sat.CNF.eval_relabel] using valid
-    have fixed := (Padded.forced 0 a v _).mp dense
-    apply List.ext_getElem
-    · simpa using len
-    · intro j hj hv
-      let index : Fin d := ⟨j,by simpa using hv⟩
-      have val := congrFun fixed index
-      simpa [index,Padded.coordinate,assignment,List.getElem?_eq_getElem hj] using val
-  next => contradiction
+  rw [reported,padded_output 0 a v reported]
 
 end PhysicalPnp.FixedSearch.ClockedDescription
