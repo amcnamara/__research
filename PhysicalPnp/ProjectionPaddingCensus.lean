@@ -38,7 +38,7 @@ private def degree (i prior : ℕ) := max (i+1) prior.size
 private def output (i prior code : ℕ) := record (degree i prior) (unrank code)
 private def fails (R : ℕ → Language) (i prior code : ℕ) :=
   let x:=output i prior code
-  R i.unpair.1 x != HistoryCNF.binarySATLanguage x
+  R i.unpair.1 x != HistoryCNF.binarySATLanguage (unrank code)
 
 def next? (R : ℕ → Language) (b i prior : ℕ) : Option Word :=
   (firstHit (fails R i prior) b).map (output i prior)
@@ -71,14 +71,18 @@ private theorem next_facts {R : ℕ → Language} {b i prior : ℕ} {x : Word} (
       0<Width x ∧ prior<x.length := by
   obtain ⟨j,found,rfl⟩ := Option.map_eq_some_iff.mp yes
   let d:=degree i prior
-  have miss := hit_sound found
+  have raw : HistoryCNF.binarySATLanguage (output i prior j)=HistoryCNF.binarySATLanguage (unrank j) :=
+    sat_prepend _ _
+  have miss : R i.unpair.1 (output i prior j) ≠ HistoryCNF.binarySATLanguage (output i prior j) := by
+    rw [raw]
+    exact bne_iff_ne.mp (hit_sound found)
   have pos : 0<Width (output i prior j) := by simp only [output,Width,port_count]; omega
   have exp : prior<(output i prior j).length := calc
     prior < 2^prior.size := Nat.lt_size_self _
     _ ≤ 2^d := Nat.pow_le_pow_right (by decide) (le_max_right ..)
     _ ≤ ((unrank j).length+2)^d := Nat.pow_le_pow_left (by omega) d
     _ ≤ _ := private_width _ _
-  exact ⟨bne_iff_ne.mp miss,(Nat.pow_le_pow_right pos (le_max_left ..)).trans (powered_bound d _),
+  exact ⟨miss,(Nat.pow_le_pow_right pos (le_max_left ..)).trans (powered_bound d _),
     pos,exp⟩
 
 theorem report {R : ℕ → Language} {b i : ℕ} {x : Word} (yes : sample R b i=some x) :
@@ -130,6 +134,9 @@ theorem reaches {R : ℕ → Language} (fast : ∀ i,InP (R i)) (apart : ¬PEqua
     ∃ b x, sample R b i=some x := by
   have next (j prior : ℕ) : ∃ b x, next? R b j prior=some x := by
     obtain ⟨source,wrong⟩ := Diagonal.missed apart _ (fast j.unpair.1) (degree j prior)
+    have raw : HistoryCNF.binarySATLanguage (record (degree j prior) source)=HistoryCNF.binarySATLanguage source :=
+      sat_prepend _ _
+    rw [raw] at wrong
     have hit : fails R j prior (rank source)=true := by simp [fails,output,OracleCantorCode.unrank_rank,wrong]
     obtain ⟨k,found⟩ := appears _ hit
     exact ⟨rank source+1,output j prior k,by simp [next?,found]⟩

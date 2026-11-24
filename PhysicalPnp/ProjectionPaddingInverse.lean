@@ -66,7 +66,22 @@ private def step : Stage→Bool→Stage×Option Bool
   | .second,_ => (.polarity,none) | .polarity,_ => (.nameEnd,none) | .nameEnd,_ => (.clauseEnd,none)
   | .clauseEnd,_ => (.copy,none) | .copy,b => (.copy,some b)
 
-def strip (y : Word) : Word := act step .begin y
+/-- Walk arbitrarily long padding in tail position, then return the intact
+suffix when the finite scanner enters its copying state. -/
+private def skipHeader : Stage → Word → Word
+  | .copy, xs => xs
+  | _, [] => []
+  | q, b::xs => skipHeader (step q b).1 xs
+
+private theorem skip_correct (q : Stage) (xs : Word) : skipHeader q xs=act step q xs := by
+  induction xs generalizing q with
+  | nil => cases q <;> rfl
+  | cons b xs ih =>
+    have copy_short : skipHeader .copy xs=xs := by cases xs <;> rfl
+    have copied : xs=act step .copy xs := copy_short.symm.trans (ih .copy)
+    cases q <;> cases b <;> simp [skipHeader,act,step,ih,copied.symm]
+
+def strip (y : Word) : Word := skipHeader .begin y
 
 theorem strip_prepend (k : ℕ) (x : Word) : strip (prepend k x)=x := by
   have cp (xs : Word) : act step .copy xs=xs := by induction xs <;> simp_all [act,step]
@@ -76,6 +91,7 @@ theorem strip_prepend (k : ℕ) (x : Word) : strip (prepend k x)=x := by
     | succ n ih =>
       rw [show blank (n+1)=[true,false]++blank n by simp [blank,tokens,List.replicate_succ]]
       exact ih
+  rw [strip,skip_correct]
   change act step .begin (header k++x)=x
   simp only [header,List.append_assoc,List.cons_append,List.nil_append,act,step,Option.toList_none]
   rw [skip]
@@ -86,6 +102,6 @@ theorem strip_record (d : ℕ) (x : Word) : strip (record d x)=x := strip_prepen
 theorem writes_strip : MachineReduction.Writes strip := by
   apply Stream.writes (graph step) (some (.scan .begin)) _ (2*Polynomial.X+1)
   intro y
-  simpa [zero,bank,strip] using sweep step .begin [] y []
+  simpa [zero,bank,strip,skip_correct] using sweep step .begin [] y []
 
 end PhysicalPnp.ProjectionPadding
