@@ -100,6 +100,7 @@ import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.DetectorPlacementAdaptive
 import PhysicalPnp.DetectorPlacementCooling
 import PhysicalPnp.DetectorPlacementFractional
+import PhysicalPnp.DetectorPlacementKinetics
 import PhysicalPnp.DetectorPlacementPreparation
 import PhysicalPnp.DetectorPlacementPreparationRaw
 import PhysicalPnp.DetectorPlacementThreshold
