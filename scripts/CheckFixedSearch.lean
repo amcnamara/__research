@@ -1,7 +1,9 @@
 import PhysicalPnp.FixedSearchWork
 import PhysicalPnp.FixedSearchPadded
 import PhysicalPnp.FixedSearchLast
-import PhysicalPnp.FixedSearchNativeRounds
+import PhysicalPnp.FixedSearchMaskReadout
+import PhysicalPnp.FixedSearchRawClock
+import PhysicalPnp.FixedProcessorThreshold
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -57,7 +59,38 @@ private def choicesCheck : IO Unit := do
           "False-first prefix recovery produced an invalid selection mask"
   IO.println "All 31 signed unit patterns through four variables produced checked assignments."
 
+private def nameChecks : IO Unit := do
+  let a : Crossing.Files.Payload 2 := fun i=>i.val=0
+  let b : Crossing.Files.Payload 2 := fun i=>i.val=1
+  let same := Crossing.Files.file a a
+  let different := Crossing.Files.file a b
+  check (same.length==27 && different.length==27 && !HistoryCNF.binarySATLanguage same &&
+    HistoryCNF.binarySATLanguage different) "Canonical files did not distinguish the two names"
+  for t in List.range 9 do
+    check (Work.measured t same==Work.measured t NameCost.equal &&
+      Work.measured t different==Work.measured t NameCost.separate)
+      "Metered guest work changed under consistent numeric renaming"
+  for x in [[],[false],[true],BinarySATRaw.code [[([],true)]]] do
+    check (FixedSearchNative.firstZero (FixedSearchNative.mask x)==HistoryCNF.binarySATLanguage x)
+      "The first canonical mask bit disagrees with raw SAT"
+  IO.println "The 27-bit comparison files produced the same guest traces as their shortest representatives."
+
+private def hardwareChecks : IO Unit := do
+  let commands : List FixedProgram.Cmd := [⟨.right,.load⟩,⟨.stay,.store⟩]
+  let rom := FixedProgram.tapeImage (FixedProgram.program commands) 0
+  for b in [false,true] do
+    let start : FixedProgram.Config := ⟨0,false,fun j => decide (j=0) && b⟩
+    let data := evolve FixedProgram.rule (FixedProgram.line true rom start) 4
+    check ((data 1).2.1==b) "The four-tick local copy failed"
+  let off := FixedProcessorExact.portCode (FixedProgram.idle,false,none)
+  let on := FixedProcessorExact.portCode (FixedProgram.idle,true,none)
+  check (off.card==478 && on.card==478 && HistoryBoundaryCodeNoise.directed off on==240 &&
+    HistoryBoundaryCodeNoise.directed on off==240) "Unexpected directed distance at width 956"
+  IO.println "A four-tick copy preserved both control bits. Two codewords lit 478 ports each, differing in 240 ports each way."
+
 def main : IO Unit := do
   tapeChecks
   raceChecks
   choicesCheck
+  nameChecks
+  hardwareChecks
