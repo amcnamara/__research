@@ -3,6 +3,8 @@ import PhysicalPnp.DetectorPlacementAdaptive
 import PhysicalPnp.DetectorPlacementPreparationRaw
 import PhysicalPnp.DetectorPlacementFractional
 import PhysicalPnp.DetectorPlacementKinetics
+import PhysicalPnp.DetectorPlacementNeighborhood
+import PhysicalPnp.DetectorPlacementReversible
 
 /-! Exhaust physical layouts and compare their optimal distinguishability
 and number of perfect installations with independent SAT truth tables. -/
@@ -88,6 +90,30 @@ private def equilibrium : IO Unit := do
   check (bps.length==8 && minLoss==1) "fractional board failed to attain its physical seven-eighths gap"
   IO.println s!"The unique two-bit example has {losses.count 1} layouts missing one pulse. At single-miss weight 1/2 its equilibrium success is below one half, and at weight 1/64 it is at least one half."
 
+private def checkWorkspace : IO Unit := do
+  let mut runs := 0
+  for target in Transmission.assignments 4 do
+    let gates := Reversible.program target
+    check (gates.length == 9) "known-target drive has the wrong length"
+    for x in Transmission.assignments 4 do
+      let mut state := Reversible.clean x
+      for gate in gates do
+        let next := Reversible.act gate state
+        check (Neighborhood.distance (Reversible.visible state) (Reversible.visible next) ≤ 2)
+          "a reversible gate changed too many sensors"
+        state := next
+      check (state.1 && List.ofFn state.2.1==List.ofFn target && List.ofFn state.2.2==List.ofFn x)
+        "reversible drive lost the target or the initial signs"
+      runs := runs+1
+  let reference : Pattern 3 := layout (fun i=>i.val==1)
+  let all := (sites 3).sublists.map List.toFinset
+  let near := all.countP fun S => S != reference && Neighborhood.distance S reference≤2
+  check (near==8+Nat.choose 8 2) "punctured sensor neighborhood has the wrong size"
+  let gateCount := 202+Nat.choose 202 2
+  let bits := (List.range 101).find? (fun b=>decide (2^99≤2^b*1000000*gateCount))
+  check (gateCount==20503 && bits==some 65) "100-variable hidden-memory calibration failed"
+  IO.println s!"Replayed {runs} reversible nine-stage drives, including the stored initial signs. The 100-variable two-site boundary has {gateCount} candidate predecessors and its million-update memory threshold is {bits.getD 0} bits."
+
 def main : IO Unit := do
   let rows : List (CNF.Clause (Fin 2)) :=
     [[(0,true)],[(0,false)],[(1,true)],[(1,false)],[(0,true),(1,true)],[(0,false),(1,false)],
@@ -111,6 +137,7 @@ def main : IO Unit := do
   check ((Preparation.raw [] []).value.isNone) "source accepted a malformed file"
   IO.println s!"Verified {addresses} raw fair-address pulses including padding and duplicates."
   equilibrium
+  checkWorkspace
   for valence in [false,true] do
     let F : CNF (Fin 1) := [[(0,true)],[(0,valence)]]
     let file := HistoryCNF.serialize F
