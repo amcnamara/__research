@@ -59,7 +59,7 @@ theorem parity_satisfiable (b : Bool) : ∃x,(ClauseWalsh.xorThree b).eval x=tru
   refine ⟨fun i=>if i=0 then b else false,?_⟩
   cases b <;> decide
 
-/-- All three pairs of a single positive OR admit opposite orientations; the
+/-- All three pairs of a single positive OR permit opposite orientations; the
 three simultaneous pair requirements contradict each other. -/
 def positiveOr : Formula 3 := [[(0,true),(1,true),(2,true)]]
 
