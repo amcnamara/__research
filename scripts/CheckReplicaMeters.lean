@@ -1,4 +1,4 @@
-import PhysicalPnp.ClauseTwoTerminalReplicaMeter
+import PhysicalPnp.ClauseTwoTerminalReplicaData
 import PhysicalPnp.ClauseSyndromeReplicaPrecision
 
 /-! An independent integer-mask transfer table for every possible target.
@@ -35,6 +35,22 @@ private def inspect (r : ℕ) (pairs : List (ℕ×ℕ)) : IO Unit := do
       unless read p%p==base%p do throw (IO.userError "prime residue")
   IO.println s!"{m} switches, {2^r} targets and {wanted.length} replica levels agreed."
 
+private def fileCount (w : Word) : ℕ := Id.run do
+  let some P:=ClauseTwoTerminal.Codec.parse w | return 0
+  let edge (i j : Fin P.width) := (2^i.val:ℕ) ^^^ 2^j.val
+  let pairs:=P.switches.map fun c=>(edge c.left.src c.left.dst,edge c.right.src c.right.dst)
+  return (histogram P.width pairs 1)[edge P.source P.sink]!
+
+open ClauseTwoTerminal.ReplicaFiles in
+private def raw (x : Word) (expected : ℕ) : IO Unit := do
+  let readings:=(Pulse.queries x).map fun (p,w)=>((p,w),fileCount w)
+  unless readings.all (fun q=>q.2>0) do throw (IO.userError "promised raw query has zero volume")
+  let residue (p : ℕ) (w : Word) := ((readings.lookup (p,w)).getD 0)%p
+  let bit (p : ℕ) (w : Word) := residue p w != 0
+  unless Pulse.reconstruct x residue == expected && Pulse.yes x bit == (expected != 0) &&
+      DataMeter.verdict x bit == (expected != 0) do throw (IO.userError "raw modular reconstruction")
+  IO.println s!"{expected} models, {readings.length} switch-based primes, source primes {DataMeter.schedule x}."
+
 def main : IO Unit := do
   for (r,ps) in ([(0,[]),(1,[(0,0),(1,1)]),(3,[(3,6)]),(4,[(3,12)]),
       (4,[(3,6),(5,10),(3,12)]),(5,[(3,12),(12,24),(17,6),(9,10)])] : List (ℕ × List (ℕ×ℕ))) do
@@ -44,6 +60,16 @@ def main : IO Unit := do
   let b5:=histogram 3 one 5
   unless (b3[3]!,b5[3]!,b3[5]!,b5[5]!)==(7,61,6,60) do throw (IO.userError "two-terminal control")
   IO.println "Three and five copies gave 7 and 61 on the reachable edge, 6 and 60 on the missing edge."
+  raw (BinarySATRaw.code []) 1
+  raw [] 0
+  raw (BinarySATRaw.code [[]]) 0
+  raw (BinarySATRaw.code [[([],true)]]) 1
+  let positive := BinarySATRaw.code [[([],true),([],false)]]
+  let schedule:=ClauseTwoTerminal.ReplicaFiles.DataMeter.schedule positive
+  unless schedule==[3] do throw (IO.userError "single original variable")
+  let p:=schedule.headD 0
+  let w:=ClauseTwoTerminal.ReplicaFiles.file positive p
+  unless fileCount w%p != 0 do throw (IO.userError "two models survive the three-copy test")
 
 end CheckReplicaMeters
 
