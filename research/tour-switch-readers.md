@@ -1,6 +1,6 @@
 # How much information does a tour decision need?
 
-A cycle cover chooses one successor and one predecessor for every vertex. It may consist of several disjoint cycles. A Hamiltonian tour is a cover with exactly one cycle. Throughout the raw experiment the public input is the complete row-major Boolean adjacency matrix, with the dimension inferred from the word length. A positive answer includes a successor list indexed by the original vertex names. [Raw input convention](../PhysicalPnp/TourSwitchWord.lean) · [Independent output checker](../PhysicalPnp/TourSwitchRawBranchCheck.lean)
+A cycle cover chooses one successor and one predecessor for every vertex. It may consist of several disjoint cycles. A Hamiltonian tour is a cover with exactly one cycle. Throughout the raw experiment the public input is the complete row-major Boolean adjacency matrix, with the dimension inferred from the word length. On a positive input the graph search routine returns a successor list indexed by the original vertex names. The communication and tape experiments measure the work of answering the single Boolean question of whether a tour exists. [Raw input convention](../PhysicalPnp/TourSwitchWord.lean) · [Independent output checker](../PhysicalPnp/TourSwitchRawBranchCheck.lean)
 
 ## Two tests among exponentially many covers
 
