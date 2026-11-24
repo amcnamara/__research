@@ -201,4 +201,76 @@ theorem paired_three (m : ℕ) : messages (TourSwitchPaired.pairedOrder (m+1) 3)
   change messages J=3 ∧ bitsNeeded J=2
   simp [messages,bitsNeeded,shared,west]
 
+/-- Unowned switch positions are replaced by a public zero in either local fragment. -/
+def west (J : Layout m) (a : Pattern m) : Pattern m := J.join a (fun _ => false,fun _ => false)
+def east (J : Layout m) (b : Pattern m) : Pattern m := J.join (fun _ => false,fun _ => false) b
+
+private theorem join_east (J : Layout m) (a b : Pattern m) : J.join a (east J b)=J.join a b := by
+  apply Prod.ext <;> funext i
+  · cases h : J.first i <;> simp [east,Layout.join,h]
+  · cases h : J.second i <;> simp [east,Layout.join,h]
+
+theorem join_fragments (J : Layout m) (a b : Pattern m) : J.join (west J a) (east J b)=J.join a b := by
+  rw [join_east]
+  apply Prod.ext <;> funext i
+  · cases h : J.first i <;> simp [west,Layout.join,h]
+  · cases h : J.second i <;> simp [west,Layout.join,h]
+
+theorem raw_fragments (e : Fin n ≃ Vertex m) (J : Layout m) (a b : Pattern m) :
+    raw e J (west J a) (east J b)=raw e J a b := by simp only [raw,join_fragments]
+
+theorem classical_fragments (e : Fin n ≃ Vertex m) (J : Layout m) (Γ : Type*) [Fintype Γ] :
+    (∃ (send : Pattern m → Γ) (read : Γ → Pattern m → Bool), ∀ a b,
+      read (send (west J a)) (east J b)=raw e J a b) ↔ messages J≤Fintype.card Γ := by
+  rw [←raw_classical_iff e J Γ]
+  constructor
+  · rintro ⟨send,read,ok⟩
+    exact ⟨send ∘ west J,fun g b => read g (east J b),ok⟩
+  · rintro ⟨send,read,ok⟩
+    exact ⟨send,read,fun a b => (ok (west J a) (east J b)).trans (raw_fragments e J a b)⟩
+
+theorem mixed_fragments (e : Fin n ≃ Vertex m) (J : Layout m) (H : Type*) [Fintype H] [DecidableEq H] :
+    (∃ (send : Pattern m → QuantumSearchMixedAdvice.Density H)
+      (read : Pattern m → FixedSearchFingerprint.Effect H), ∀ a b,
+      FixedSearchFingerprint.mixedProbability (read (east J b)) (send (west J a))=
+        if raw e J a b then 1 else 0) ↔ messages J≤Fintype.card H := by
+  rw [←raw_mixed_iff e J H]
+  constructor
+  · rintro ⟨send,read,ok⟩
+    exact ⟨send ∘ west J,read ∘ east J,ok⟩
+  · rintro ⟨send,read,ok⟩
+    exact ⟨send,read,fun a b => by rw [ok,raw_fragments]⟩
+
+/-- After removing the unowned cells, this distinguishing suffix has exactly
+one true physical switch: the receiver's member of the chosen shared pair. -/
+def markedSuffix (J : Layout m) (i : J.Shared) := east J (probe J i)
+
+theorem marked_read (J : Layout m) (s : J.Shared → Bool) (i : J.Shared) :
+    response J (.inl s) (markedSuffix J i) = !s i := by
+  rw [←probe_bit J s i]
+  simp only [response,markedSuffix,Layout.ok,join_east]
+
+theorem marked_sites (J : Layout m) (i : J.Shared) (j : Block m) :
+    ((markedSuffix J i).1 j,(markedSuffix J i).2 j)=
+      if j=i.val then (!J.first j,!J.second j) else (false,false) := by
+  have digit : J.extend (fun k => decide (k=i)) j=decide (j=i.val) := by
+    by_cases same : j=i.val
+    · subst j
+      simp [Layout.extend,i.property]
+    · simp only [Layout.extend,decide_eq_false same]
+      split
+      · exact decide_eq_false (fun equal => same (congrArg Subtype.val equal))
+      · rfl
+  simp only [markedSuffix,east,probe,Layout.join,Layout.duplicate,digit]
+  by_cases same : j=i.val <;> cases l : J.first j <;> cases r : J.second j <;> simp [same]
+
+theorem marked_single (J : Layout m) (i : J.Shared) :
+    (markedSuffix J i).1 i.val ≠ (markedSuffix J i).2 i.val ∧
+      ∀ j, j≠i.val → ((markedSuffix J i).1 j,(markedSuffix J i).2 j)=(false,false) := by
+  have atSite := marked_sites J i i.val
+  rw [if_pos rfl,Prod.mk.injEq] at atSite
+  refine ⟨?_,fun j different => (marked_sites J i j).trans (if_neg different)⟩
+  rw [atSite.1,atSite.2]
+  exact fun eq => i.property (by simpa only [Bool.not_not] using congrArg Bool.not eq)
+
 end PhysicalPnp.TourSwitchPairedChannel
