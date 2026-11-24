@@ -3,6 +3,7 @@ import PhysicalPnp.VerifierMaskHornSharpReader
 import PhysicalPnp.VerifierMaskHornHybridBalance
 import PhysicalPnp.VerifierMaskHornNormalizeDominance
 import PhysicalPnp.VerifierMaskHornRepeatMass
+import PhysicalPnp.VerifierMaskHornRepeatEventual
 import PhysicalPnp.VerifierMaskMatchedFlagsNative
 import PhysicalPnp.VerifierMaskMatchedFlagsGuided
 import PhysicalPnp.ProjectionPaddingReaderPrefix
@@ -101,12 +102,17 @@ private def controls : IO Unit := do
     let count:=(VerifierMaskSlots.candidates y).length
     ensure ((count>0)==HistoryCNF.binarySATLanguage x && decide (count≤2*3^x.length*(VerifierMaskSlots.candidates x).length))
       "Same-name count or native source answer disagreed"
+  for cutoff in [0,1,7] do
+    for x in [[],[true],[false],raw [[]],raw [[(0,true)],[(0,false)]]] do
+      let y:=VerifierMaskHornRepeat.pastCutoff cutoff x
+      ensure (y.length==15*(8+2*cutoff+x.length) && HistoryCNF.binarySATLanguage y==HistoryCNF.binarySATLanguage x)
+        "Moving a short input past the fixed cutoff changed its raw size or SAT verdict"
   let sameName:=BinarySATRaw.code (List.replicate 2 (VerifierMaskHornPadding.block ([]:Word)))
   let twoNames:=VerifierMaskHornPadding.pad 2 [false]
   ensure ((VerifierMaskSlots.candidates sameName).length==18 && (VerifierMaskSlots.candidates twoNames).length==36)
     "Shared-sign consistency failed on two otherwise identical four-switch rows"
   ensure (ProjectionPaddingReaders.darkPrefix 126) "One of the first 128 indices has an unexpected clock"
-  IO.println "Checked 12 tautology paddings with normalization, 4 native images, shared-sign counts 18 and 36, and the two languages at the first 128 catalogue indices."
+  IO.println "Checked 12 tautology paddings with normalization, 4 native images, 15 cutoff rewrites, shared-sign counts 18 and 36, and the two languages at the first 128 catalogue indices."
 
 private def matchedFlags : IO Unit := do
   let machine:=VerifierMaskMatchedFlagsNative.machine
