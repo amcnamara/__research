@@ -130,6 +130,7 @@ import PhysicalPnp.ClauseTwoTerminalConstruction
 import PhysicalPnp.ClauseTwoTerminalPinControls
 import PhysicalPnp.ClauseTwoTerminalRankTrials
 import PhysicalPnp.ClauseTwoTerminalReplicaColor
+import PhysicalPnp.ClauseTwoTerminalReplicaColorCSP
 import PhysicalPnp.ClauseTwoTerminalReplicaInformation
 import PhysicalPnp.ClauseTwoTerminalReplicaMeter
 import PhysicalPnp.ClauseTwoTerminalReplicaSampling
