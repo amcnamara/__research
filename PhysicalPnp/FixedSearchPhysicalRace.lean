@@ -62,43 +62,52 @@ theorem ask_eq (ok : e+s≤239) (b : Bench e s) (i u : ℕ) (q : Word) :
   rw [Verification.machine_load_pair]
   exact M.origin_output q [] (u+1) _ (TimedGuest.native i u q)
 
-def attempt (b : Bench e s) (i u : ℕ) (x : Word) : Option Word × ℕ :=
+def attemptAt (price : ℕ→ℕ→ℕ) (b : Bench e s) (i u : ℕ) (x : Word) : Option Word × ℕ :=
   (trial (ask b i u) x, match SpectralRawFormula.parse x with
     | none => 0
-    | some p => p.names.length*ticks i u)
+    | some p => p.names.length*price i u)
 
-theorem attempt_charge (b : Bench e s) (i u : ℕ) (x : Word) {p : SpectralRawFormula.Packed}
+theorem attempt_charge (price : ℕ→ℕ→ℕ) (b : Bench e s) (i u : ℕ) (x : Word) {p : SpectralRawFormula.Packed}
     (parsed : SpectralRawFormula.parse x=some p) :
-    (attempt b i u x).2 = (choose (ask b i u) p.formula (List.finRange p.names.length)).queries.length*ticks i u := by
-  simp only [attempt,parsed,(counts ..).2,List.length_finRange]
+    (attemptAt price b i u x).2 = (choose (ask b i u) p.formula (List.finRange p.names.length)).queries.length*price i u := by
+  simp only [attemptAt,parsed,(counts ..).2,List.length_finRange]
 
 /-- Stop the instant the original assignment check succeeds. -/
-def measured (b : Bench e s) (t : ℕ) (x : Word) :=
-  Work.seek (fun u=>Work.seek (fun i=>attempt b i u x) (List.range (u+1))) (List.range (t+1))
+def measure (price : ℕ→ℕ→ℕ) (b : Bench e s) (t : ℕ) (x : Word) :=
+  Work.seek (fun u=>Work.seek (fun i=>attemptAt price b i u x) (List.range (u+1))) (List.range (t+1))
+
+def measured (b : Bench e s) (t : ℕ) (x : Word) := measure ticks b t x
+
+theorem measure_agrees (price : ℕ→ℕ→ℕ) (ok : e+s≤239) (b : Bench e s) (t : ℕ) (x : Word) :
+    (measure price b t x).1=search t x := by
+  have same (i u : ℕ) : ask b i u=Program.answer (catalog i) u := funext (ask_eq ok b i u)
+  simp [measure,Work.seek_result,attemptAt,same,search,stage]
 
 theorem agrees (ok : e+s≤239) (b : Bench e s) (t : ℕ) (x : Word) :
-    (measured b t x).1=search t x := by
-  have same (i u : ℕ) : ask b i u=Program.answer (catalog i) u := funext (ask_eq ok b i u)
-  simp [measured,Work.seek_result,attempt,same,search,stage]
+    (measured b t x).1=search t x := measure_agrees ticks ok b t x
 
-/-- This bounds serial board ticks through the requested horizon for every
-legal damaged trajectory. Each individual loaded instruction rail also fits
-the per-call bound. Rail installation and query assembly are external here. -/
-theorem board_ticks (b : Bench e s) (t : ℕ) (x : Word) :
-    (measured b t x).2 ≤ (t+1)^2*x.length*bound t := by
+theorem measure_bound (b : Bench e s) (t : ℕ) (x : Word) (price : ℕ→ℕ→ℕ) (cap : ℕ)
+    (room : ∀i u, i≤u → u≤t → price i u≤cap) :
+    (measure price b t x).2 ≤ (t+1)^2*x.length*cap := by
   have round (u : ℕ) (hu : u∈List.range (t+1)) :
-      (Work.seek (fun i=>attempt b i u x) (List.range (u+1))).2 ≤ (t+1)*(x.length*bound t) := by
+      (Work.seek (fun i=>attemptAt price b i u x) (List.range (u+1))).2 ≤ (t+1)*(x.length*cap) := by
     have time := Nat.le_of_lt_succ (List.mem_range.mp hu)
-    have one (i : ℕ) (hi : i∈List.range (u+1)) : (attempt b i u x).2 ≤ x.length*bound t := by
+    have one (i : ℕ) (hi : i∈List.range (u+1)) : (attemptAt price b i u x).2 ≤ x.length*cap := by
       cases h : SpectralRawFormula.parse x with
-      | none => simp [attempt,h]
+      | none => simp [attemptAt,h]
       | some p =>
-        simp only [attempt,h]
+        simp only [attemptAt,h]
         exact Nat.mul_le_mul (SpectralRawFormula.parameter_bounds x p h).1
-          (resources (Nat.le_of_lt_succ (List.mem_range.mp hi)) time).1
+          (room i u (Nat.le_of_lt_succ (List.mem_range.mp hi)) time)
     exact (Work.seek_bound _ _ _ one).trans (Nat.mul_le_mul_right _ (by simpa using time))
   have worked := Work.seek_bound _ _ _ round
-  simpa [measured,pow_two,Nat.mul_assoc] using worked
+  simpa [measure,pow_two,Nat.mul_assoc] using worked
+
+/-- Board ticks begin on the loaded image. Rail installation and query
+assembly are external to this clock. -/
+theorem board_ticks (b : Bench e s) (t : ℕ) (x : Word) :
+    (measured b t x).2 ≤ (t+1)^2*x.length*bound t :=
+  measure_bound b t x _ _ (fun _ _ hi hu=>(resources hi hu).1)
 
 /-- A clock-by-clock witness failure on the specified noisy processor would
 transfer to an ordinary class separation, even if the fault history varies
