@@ -1,5 +1,6 @@
 import PhysicalPnp.ClauseSyndromeQuotientFork
 import PhysicalPnp.ClauseSyndromeQuotientStar
+import PhysicalPnp.ClauseSyndromeQuotientTagsWork
 
 /-! Exhaust every two-cell board on two parity readings. Each positive answer
 must replay the target on the actual cells. Also check the two-center example
@@ -45,3 +46,13 @@ def main : IO Unit := do
         (witness.map (BinarySATVerifier.accepts w)).getD false==expected do
       throw (IO.userError "raw file decision or native verifier failed")
   IO.println "Both raw verdicts checked"
+
+  let original : List (Cell 1):=[⟨{0},∅⟩]
+  let tag:=Quotient.Tags.write original {0}
+  let (wired,request):=tag.value
+  let legal:=reading wired [.left,.left]
+  let mismatched:=reading wired [.left,.off]
+  unless tag.calls == 5 && (Quotient.locate wired).isNone &&
+      legal == some request && mismatched != some request do
+    throw (IO.userError "tagged compilation or shared-tag replay failed")
+  IO.println "Tagged cell has zero admissible pivots and requires matching actions"
