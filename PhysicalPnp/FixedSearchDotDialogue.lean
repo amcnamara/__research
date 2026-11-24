@@ -111,32 +111,113 @@ theorem bias_sq (D : Dialog (Sign n) h) (reply : Sign n → Sign h → Bool) :
   rw [signed_count] at bound
   simpa [Sign,Crossing.Files.Payload,Fintype.card_fun] using bound
 
+/-- Each two-bit increase in the gap between word length and communication
+halves the upper bound on the absolute success bias. -/
+theorem dyadic (D : Dialog (Sign n) h) (reply : Sign n → Sign h → Bool)
+    (r : ℕ) (small : h+2*r ≤ n) :
+    (2^r-1)*2^(2*n) ≤ 2^(r+1)*(errors D reply).card := by
+  let N := (2:ℤ)^n
+  let scale := (2:ℤ)^r
+  let E : ℤ := (errors D reply).card
+  have hpow : scale^2*(2:ℤ)^h ≤ N := by
+    calc
+      _ = (2:ℤ)^(h+2*r) := by rw [pow_add,pow_mul']; dsimp [scale]; ring
+      _ ≤ _ := pow_le_pow_right₀ (by norm_num) small
+  have limited : (scale*(N^2-2*E))^2 ≤ (N^2)^2 := by
+    calc
+      _ = scale^2*(N^2-2*E)^2 := mul_pow ..
+      _ ≤ scale^2*((2:ℤ)^h*N^3) := mul_le_mul_of_nonneg_left (bias_sq D reply) (sq_nonneg _)
+      _ = (scale^2*(2:ℤ)^h)*N^3 := by ring
+      _ ≤ N*N^3 := mul_le_mul_of_nonneg_right hpow (by positivity)
+      _ = _ := by ring
+  have enough : (scale-1)*N^2 ≤ 2*scale*E := by
+    by_contra no
+    have lt := lt_of_not_ge no
+    have short : N^2 < scale*(N^2-2*E) := by linarith only [lt]
+    exact (not_lt_of_ge limited) (pow_lt_pow_left₀ short (sq_nonneg N) (by decide : 2≠0))
+  have z : ((2:ℤ)^r-1)*(2:ℤ)^(2*n) ≤ (2:ℤ)^(r+1)*((errors D reply).card:ℤ) := by
+    simpa only [scale,N,E,pow_mul',pow_succ,mul_comm (2^r:ℤ) 2] using enough
+  have one : 1≤(2:ℕ)^r := Nat.one_le_pow _ _ (by decide)
+  exact_mod_cast z
+
 /-- With at least two fewer communicated bits than local input bits,
 at least one quarter of all ordered word pairs give the wrong reply. -/
 theorem quarter (D : Dialog (Sign n) h) (reply : Sign n → Sign h → Bool) (small : h+2 ≤ n) :
     2^(2*n) ≤ 4*(errors D reply).card := by
-  have hpow : 4*(2:ℤ)^h ≤ (2:ℤ)^n := by
-    have le := (pow_le_pow_right₀ (by norm_num : (1:ℤ)≤2) small)
-    rw [pow_add] at le
-    norm_num at le
-    simpa only [mul_comm (4:ℤ)] using le
-  let N := (2:ℤ)^n
-  let E : ℤ := (errors D reply).card
-  have bound : (N^2-2*E)^2 ≤ (2:ℤ)^h*N^3 := bias_sq D reply
-  have limited : 4*(N^2-2*E)^2 ≤ N^2*N^2 := by
-    calc
-      _ ≤ 4*((2:ℤ)^h*N^3) := by linarith
-      _ = (4*(2:ℤ)^h)*N^3 := by ring
-      _ ≤ N*N^3 := mul_le_mul_of_nonneg_right hpow (by positivity)
-      _ = _ := by ring
-  have enough : N^2 ≤ 4*E := by
-    by_contra short
-    have lt : 4*E < N^2 := lt_of_not_ge short
-    have small' : N^2 < 2*(N^2-2*E) := by linarith only [lt]
-    have sq := pow_lt_pow_left₀ small' (sq_nonneg N) (by decide : 2≠0)
-    nlinarith only [sq,limited]
-  have result : (2:ℤ)^(2*n) ≤ 4*((errors D reply).card:ℤ) := by
-    simpa only [N,E,pow_mul'] using enough
-  exact_mod_cast result
+  simpa using dyadic D reply 1 small
+
+/-- At a four-bit shortfall, at least three eighths of pairs give a wrong
+answer. Thus two-thirds success requires at least `n-3` exchanged bits. -/
+theorem three_eighths (D : Dialog (Sign n) h) (reply : Sign n → Sign h → Bool)
+    (small : h+4 ≤ n) : 3*2^(2*n) ≤ 8*(errors D reply).card := by
+  simpa using dyadic D reply 2 small
+
+/-- Public randomness is sampled independently of the words. Any uniform
+error bound for each deterministic seed gives a fixed pair on which the
+mixture has at least the same failure probability. -/
+theorem mixed [Fintype S] (D : S → Dialog (Sign n) h)
+    (reply : S → Sign n → Sign h → Bool) (weight : S → ℝ)
+    (positive : ∀ s, 0 ≤ weight s) (normalized : ∑ s, weight s=1)
+    (k l : ℕ) (bound : ∀ s, k*2^(2*n) ≤ l*(errors (D s) (reply s)).card) :
+    ∃ a b : Sign n, (k:ℝ) ≤ l * ∑ s,
+      if reply s b (transcript (D s) a b) ≠ dot a b then weight s else 0 := by
+  let fail (s : S) (p : Sign n × Sign n) : ℝ :=
+    if reply s p.2 (transcript (D s) p.1 p.2) ≠ dot p.1 p.2 then weight s else 0
+  have mass (s : S) : (∑ p, fail s p) = ((errors (D s) (reply s)).card:ℝ)*weight s := by
+    unfold fail
+    rw [←Finset.sum_filter]
+    simp [wrong]
+  have total : (∑ p : Sign n × Sign n, (k:ℝ)) =
+      ∑ s, ((k:ℝ)*2^(2*n))*weight s := by
+    rw [←Finset.mul_sum,normalized,mul_one,Finset.sum_const,Finset.card_univ]
+    simp only [Sign,Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,Fintype.card_bool,
+      nsmul_eq_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,pow_mul']
+    ring
+  have average : (∑ p : Sign n × Sign n, (k:ℝ)) ≤ ∑ p, (l:ℝ)*∑ s,fail s p := by
+    rw [total]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm (s:=Finset.univ) (t:=(Finset.univ:Finset S))]
+    apply Finset.sum_le_sum
+    intro s _
+    rw [←Finset.mul_sum,mass,←mul_assoc]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast bound s) (positive s)
+  by_contra no
+  push_neg at no
+  have each (p : Sign n × Sign n) : (l:ℝ)*(∑ s, fail s p)<k := no p.1 p.2
+  exact (not_lt_of_ge average) (Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
+    fun p _ => each p)
+
+/-- A finite public-coin dialogue with four fewer bits than the word
+length fails with probability at least three eighths on some fixed pair. -/
+theorem mixed_three_eighths [Fintype S] (D : S → Dialog (Sign n) h)
+    (reply : S → Sign n → Sign h → Bool) (weight : S → ℝ)
+    (positive : ∀ s, 0 ≤ weight s) (normalized : ∑ s, weight s=1)
+    (small : h+4≤n) : ∃ a b : Sign n, (3:ℝ) ≤ 8 * ∑ s,
+      if reply s b (transcript (D s) a b) ≠ dot a b then weight s else 0 :=
+  mixed D reply weight positive normalized 3 8 (fun s => three_eighths (D s) (reply s) small)
+
+/-- All pairs can be answered exactly as soon as the whole left word fits
+in the transcript, and every exact dialogue must meet that budget. -/
+theorem exact_iff (n h : ℕ) :
+    (∃ (D : Dialog (Sign n) h) (reply : Sign n → Sign h → Bool),
+      ∀ a b, reply b (transcript D a b) = dot a b) ↔ n ≤ h := by
+  constructor
+  · rintro ⟨D,reply,works⟩
+    have no : errors D reply = ∅ := by ext p; simp [errors,wrong,works]
+    have bound := bias_sq D reply
+    rw [no] at bound
+    simp only [Finset.card_empty,Nat.cast_zero,mul_zero,sub_zero] at bound
+    have prod : (2:ℤ)^n*((2:ℤ)^n)^3 ≤ 2^h*((2:ℤ)^n)^3 := by
+      calc _ = (((2:ℤ)^n)^2)^2 := by ring
+           _ ≤ _ := bound
+    exact (pow_le_pow_iff_right₀ (by norm_num : (1:ℤ)<2)).mp
+      ((le_of_mul_le_mul_right prod (by positivity)))
+  · intro room
+    let bit (i : Fin h) (a : Sign n) := if hy : i.val<n then a ⟨i.val,hy⟩ else false
+    let read (v : Sign h) (i : Fin n) := v ⟨i.val,i.isLt.trans_le room⟩
+    refine ⟨Crossing.Preparation.send bit, (fun b v => dot (read v) b), fun a b => ?_⟩
+    rw [Crossing.Preparation.send_transcript]
+    have back : read (fun i => bit i a) = a := by funext i; simp [read,bit,i.isLt]
+    exact congrArg (dot · b) back
 
 end PhysicalPnp.FixedSearch.DotDialogue
