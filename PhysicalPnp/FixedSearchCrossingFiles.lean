@@ -1,18 +1,19 @@
 import PhysicalPnp.FixedSearchLastRaw
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Nat.Size
 
 /-! Two opposite unit clauses with independently chosen binary names.
-Redundant high zero digits create a genuine common gap in the public word.
+Common high one digits create a genuine gap with canonical binary names.
 The existing quadratic-clock last-name machine decides SAT on this family. -/
 namespace PhysicalPnp.FixedSearch.Crossing.Files
 
 open BinarySATRaw
-open private frame from PhysicalPnp.HistoryCNF
+open private frame emitFormula emitLiteral from PhysicalPnp.HistoryCNF
 
 abbrev Payload (n : ℕ) := Fin n → Bool
 
-def name (a : Payload n) := List.ofFn a ++ List.replicate n false
+def name (a : Payload n) := List.ofFn a ++ List.replicate n true
 
 def value (a : Payload n) := (name a).foldr Nat.bit 0
 
@@ -39,6 +40,34 @@ theorem name_injective (n : ℕ) : Function.Injective (@name n) := by
 theorem value_injective (n : ℕ) : Function.Injective (@value n) := by
   intro a b same
   exact name_injective n (numeral _ _ (by simp [name]) same)
+
+private theorem high_one (w : Word) : let ds := w++[true]
+    ds.foldr Nat.bit 0≠0 ∧ (ds.foldr Nat.bit 0).bits=ds := by
+  induction w with
+  | nil => simp [Nat.bit_true]
+  | cons b w ih =>
+    let v := (w++[true]).foldr Nat.bit 0
+    change Nat.bit b v≠0 ∧ (Nat.bit b v).bits=b::(w++[true])
+    exact ⟨Nat.bit_ne_zero b ih.1,(Nat.bits_append_bit v b (fun h => (ih.1 h).elim)).trans (congrArg (List.cons b) ih.2)⟩
+
+theorem canonical (a : Payload n) : (value a).bits=name a := by
+  cases n with
+  | zero => simp [name,value,List.ofFn_zero]
+  | succ n =>
+    have spell : name a=(List.ofFn a++List.replicate n true)++[true] := by
+      simp [name,List.replicate_succ',List.append_assoc]
+    rw [value,spell]
+    exact (high_one _).2
+
+theorem value_bound (a : Payload n) : value a<2^(2*n) := by
+  simpa [←Nat.size_eq_bits_len,canonical,name,Nat.two_mul] using Nat.lt_size_self (value a)
+
+def typed (a b : Payload n) : Std.Sat.CNF (Fin (2^(2*n))) :=
+  [[(⟨value a,value_bound a⟩,false)],[(⟨value b,value_bound b⟩,true)]]
+
+theorem serialized (a b : Payload n) : HistoryCNF.serialize (typed a b)=file a b := by
+  simp [typed,HistoryCNF.serialize,emitFormula,emitLiteral,Std.Sat.CNF.relabel,Std.Sat.CNF.Clause.relabel,
+    file,formula,code,clauseCode,literalCode,digitsCode,frame,canonical]
 
 private theorem eval (a b : Payload n) (x : ℕ → Bool) :
     (meaning (formula a b)).eval x = ((!x (value a)) && x (value b)) := by
@@ -85,7 +114,7 @@ private theorem digit_shape (w : Word) : digitsCode w=lanes w ++ [false] := by
   | cons a w ih => exact congrArg (fun z => true::a::z) ih
 
 def left (a : Payload n) := [true,true,false]++lanes (List.ofFn a)
-def gap (n : ℕ) := lanes (List.replicate n false)++[false,false,true,true,true]
+def gap (n : ℕ) := lanes (List.replicate n true)++[false,false,true,true,true]
 def right (b : Payload n) := lanes (name b)++[false,false,false]
 
 theorem shape (a b : Payload n) : file a b=left a++gap n++right b := by
@@ -103,6 +132,15 @@ theorem lengths (a b : Payload n) : (left a).length=2*n+3 ∧ (gap n).length=2*n
 theorem file_length (a b : Payload n) : (file a b).length=8*n+11 := by
   obtain ⟨l,g,r⟩ := lengths a b
   simp only [shape,List.length_append,l,g,r]; omega
+
+theorem quadratic_upper (a b : Payload n) :
+    (Last.machine.run (Last.machine.initial (file a b) []) (4*(8*n+13)^2)).control=
+      .halt (HistoryCNF.binarySATLanguage (file a b)) := by
+  obtain ⟨ans,halt⟩ := Last.halts_all (file a b)
+  have answer : easy (file a b)=ans := by cases ans <;> simp [easy,halt]
+  rw [←answer,easy_file] at halt
+  rw [Last.clock_eval,file_length,show 8*n+11+2=8*n+13 by omega] at halt
+  simpa only [sat] using halt
 
 /-- The chosen boundaries are strictly to the right of the starting head. -/
 def cuts (n : ℕ) : Finset ℤ := Finset.Ico (2*(n:ℤ)+3) (3*(n:ℤ)+3)
