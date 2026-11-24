@@ -4,6 +4,7 @@ import PhysicalPnp.TourSwitchFullFrontier
 import PhysicalPnp.TourSwitchPairedDiscoveryReader
 import PhysicalPnp.TourSwitchHybridWork
 import PhysicalPnp.TourSwitchOddRing
+import PhysicalPnp.TourSwitchTranslationResult
 
 /-! Evaluate original files, masks and graph-reader orders. Compute small
 grid cut ranks by independent bit-packed elimination on the complete matrix. -/
@@ -50,7 +51,7 @@ private def grids : IO Unit := do
   let chess := (List.range 16).filter (fun v=>(v/4+v%4)%2==0)
   let irregular := [0,1,3,4,7,10,12,13]
   let ranks := [row,col,chess,irregular].map (numericRank table)
-  ensure (ranks[0]?==ranks[1]? && ranks.all (·≥2) && ranks.toFinset.card>1) "grid cut rank calibration failed"
+  ensure (ranks==[8,8,42,24]) "grid cut rank calibration failed"
   IO.println s!"{assignments} complete grid assignments agree with the native verifier. The four 4×4 midpoint ranks are {ranks}."
 
 private def channels : IO Unit := do
@@ -111,11 +112,41 @@ private def oddRings : IO Unit := do
     for yes in [false,true] do
       let w:=TourSwitchOddRing.word m yes
       let some p := (TourSwitchHybrid.measure w).value | throw (IO.userError "wide odd ring was missed")
-      ensure (p.long==s && p.frontier≥2*s-1 && p.exponent==s) "hybrid missed a wide odd ring"
+      ensure (p.long==s && p.frontier≥3*s-1 && p.exponent==s) "hybrid missed a wide odd ring"
       let answer:=TourSwitchHybrid.solve w
       ensure (answer.isSome==yes) "sign-controlled graph got the wrong decision"
       if let some out:=answer then ensure (checkTour w out) "invalid odd-ring witness"
     IO.println s!"Both {s}×{s} odd rings have a hybrid exponent of {s}."
+
+private def directSix (w : Word) : Bool :=
+  let raw := w.toArray
+  ((List.range 5).map (·+1)).permutations.any fun middle =>
+    ((0::middle).zip (middle++[0])).all fun (i,j)=>raw[i*6+j]?.getD false
+
+private def affineFiles : IO Unit := do
+  let layers := TourSwitchTranslation.candidates 2
+  let mut positives := 0
+  for a in layers do
+    for b in layers do
+      let w := TourSwitchTranslation.word (fun i : Fin 2=>if i=0 then a else b)
+      let some out := TourSwitchTranslation.read w | throw (IO.userError "a signed six-vertex graph was missed")
+      let brute := directSix w
+      ensure (out.isSome==brute) "signed chart disagreed with exhaustive tour orders"
+      if let some p:=out then
+        ensure (checkTour w p) "six-vertex residue witness was invalid"
+        positives:=positives+1
+  ensure ((TourSwitchTranslation.read [true,false]).isNone) "a nonsquare word acquired a chart"
+  IO.println s!"All {layers.length^2} signed two-layer files agree with exhaustive six-vertex tour orders, including {positives} positive parameter choices."
+  for m in [0,1,2] do
+    let s:=TourSwitchOddRing.side m
+    for yes in [false,true] do
+      let w:=TourSwitchTranslation.word (TourSwitchTranslation.matched m yes)
+      let some p:= (TourSwitchHybrid.measure w).value | throw (IO.userError "signed file did not parse")
+      ensure (p.long==s && p.frontier≥3*s-1) "signed file did not force the expected generic widths"
+      let some out:= (TourSwitchTranslation.rawReport w).value | throw (IO.userError "matched signed chart was missed")
+      ensure (out.isSome==yes) "residue history gave the wrong matched decision"
+      if let some candidate:=out then ensure (checkTour w candidate) "matched residue witness was invalid"
+    IO.println s!"The chart reader recovered both verdicts on the same {s^4}-bit words with {s} long switches."
 
 end OrderLimitChecks
 
@@ -125,3 +156,4 @@ def main : IO Unit := do
   OrderLimitChecks.discovered
   OrderLimitChecks.circulants
   OrderLimitChecks.oddRings
+  OrderLimitChecks.affineFiles
