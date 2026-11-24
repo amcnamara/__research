@@ -108,6 +108,7 @@ import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchPositiveRecord
 import PhysicalPnp.FixedSearchQuantumReadout
 import PhysicalPnp.FixedSearchRawClock
+import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.GibbsPatternMean
