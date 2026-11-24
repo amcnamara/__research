@@ -1,4 +1,4 @@
-import PhysicalPnp.QuantumSearchDecisionRaw
+import PhysicalPnp.QuantumSearchDecisionLight
 import PhysicalPnp.QuantumSearchClassical
 
 open PhysicalPnp
@@ -23,6 +23,13 @@ private def rawDecision : IO Unit := do
   let flips := ((yes.zip no).zipIdx).filterMap (fun ((a,b),i)=>if a==b then none else some i)
   require (yes.length==1652 && no.length==1652 && flips==[1648]) "Unexpected signed-word geometry"
   require (QuantumSearchDecisionRaw.read yes && !QuantumSearchDecisionRaw.read no) "Native scanner simulation failed"
+  let t := yes.length-4
+  let line := QuantumSearchDecisionLight.line
+  for (file,verdict) in [(yes,true),(no,false)] do
+    let initial := segment (line.start file) (-(t:ℤ)) (2*t+1)
+    let (observed,work) := contract line.tick t initial
+    require ((observed.map line.read)==[verdict] && work==t*t) "Local signal or finite cone cost disagrees"
+  IO.println s!"24-state local line reached the correct answer after {t} ticks, {t*t} local updates per simulated cone."
   let recovered := QuantumSearchClassical.recover (QuantumSearchClassical.leading w)
     (decide (QuantumSearchClassical.ask (QuantumSearchClassical.leading w)=w))
   require (List.ofFn recovered==List.ofFn w) "One classical equality reply failed"
