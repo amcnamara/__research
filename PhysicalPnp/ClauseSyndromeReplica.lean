@@ -14,6 +14,15 @@ def count : List (Cell r)→Signal r→ℕ
   | [],t=>if t=∅ then 1 else 0
   | c::cs,t=>count cs t+count cs (c.left ∆ t)+count cs (c.right ∆ t)
 
+theorem count_bound (cs : List (Cell r)) (t : Signal r) : count cs t≤3^cs.length := by
+  induction cs generalizing t with
+  | nil=>by_cases h : t=∅ <;> simp [count,h]
+  | cons c cs ih=>
+    have off:=ih t
+    have left:=ih (c.left ∆ t)
+    have right:=ih (c.right ∆ t)
+    simp only [count,List.length_cons,pow_succ]; omega
+
 private def prepend (k : Choice) (s : Finset (List Choice)) :=
   s.map ⟨List.cons k,fun _ _ e=>(List.cons.inj e).2⟩
 
