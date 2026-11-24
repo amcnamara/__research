@@ -73,6 +73,25 @@ theorem decide_raw (x : Word) (read : Word→ℕ) (valid : ∀w∈queries x,read
   simp only [decision,decide_eq_true_eq,score_exact x read valid,mul_pos_iff_of_pos_left (normalization_positive x)]
   exact (show (0:ℤ)<(models x:ℤ) ↔ 0<models x by exact_mod_cast Iff.rfl).trans (models_positive x)
 
+/-- A promised counter need only give the cardinal of the common-word
+fiber when the four-address records are proper and the fiber is nonempty. -/
+def PositiveCounts (read : Word→ℕ) : Prop := ∀P : Public,P.proper=true →
+  (∃zs,Pins.Common P zs) → read (Codec.encode P)=Nat.card (Multiplicity.Words P)
+
+theorem on_queries (read : Word→ℕ) (exactOn : PositiveCounts read) (x w : Word) (member : w∈queries x) :
+    read w=volume w := by
+  obtain ⟨j,_,rfl⟩:=(query_iff x w).mp member
+  let k:=2*j+3
+  let P:=replicate (source x) k
+  exact (exactOn P (proper _ _ (source_proper x)) (common_copy _ k (by dsimp [k]; omega) (source_span x))).trans
+    (common_volume P)
+
+theorem recover_positive (x : Word) (read : Word→ℕ) (exactOn : PositiveCounts read) : recover x read=models x :=
+  recover_exact x read (on_queries read exactOn x)
+
+theorem decision_positive (x : Word) (read : Word→ℕ) (exactOn : PositiveCounts read) :
+    decision x read=true ↔ HistoryCNF.BinarySAT x := decide_raw x read (on_queries read exactOn x)
+
 theorem raw_count_bound (x : Word) : (queries x).length≤5*(x.length+1) := by
   rw [query_count,width]; have dims:=dimensions x; omega
 
