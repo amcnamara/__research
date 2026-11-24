@@ -166,4 +166,112 @@ theorem prepare_budget (es : List (Equation n)) (cs : List (Row n)) (w : ℕ) (w
   obtain ⟨f,c⟩ := aux cs.length cs le_rfl width
   exact ⟨f.trans_eq (by ring),c⟩
 
+def Width (links : List (Row n × Option (Row n))) (w : ℕ) : Prop :=
+  ∀l∈links,l.1.length≤w ∧ ∀p,l.2=some p → p.length≤w
+
+theorem plan_size (es : List (Equation n)) (cs : List (Row n)) :
+    (prepare (failureCount es) cs).links.length=cs.length := by
+  induction cs with | nil => rfl | cons a rs ih => simp [prepare,ih]
+
+theorem plan_width (es : List (Equation n)) (cs : List (Row n)) (w : ℕ) (width : ∀c∈cs,c.length≤w) :
+    Width (prepare (failureCount es) cs).links w := by
+  induction cs with
+  | nil => intro l h; cases h
+  | cons a rs ih =>
+    have ht := fun c hc=>width c (List.mem_cons_of_mem a hc)
+    intro l mem
+    obtain rfl|tail := List.mem_cons.mp mem
+    · exact ⟨width _ List.mem_cons_self,fun p hp=>ht p (parent_spec _ _ _ _ hp).1⟩
+    · exact ih ht l tail
+
+private def mass (es : List (Equation n)) (l : Row n × Option (Row n)) : Job ℕ :=
+  let one := failureReport es [l.1]
+  match l.2 with
+  | none => ⟨one.value,one.fits,one.work+3⟩
+  | some p =>
+    let two := failureReport es [l.1,p]
+    ⟨one.value-two.value,one.fits+two.fits,one.work+two.work+n+7⟩
+
+private theorem mass_value (es : List (Equation n)) (a : Row n) (p : Option (Row n)) :
+    (mass es (a,p)).value=failureCount es [a] - p.elim 0 (fun b=>failureCount es [a,b]) := by
+  cases p <;> simp [mass,(ClauseFrontierFlatCount.failure_report ..).1]
+
+theorem volume_max (es : List (Equation n)) (ls : List (Row n × Option (Row n))) :
+    volume (failureCount es) ls≤ls.length*2^n := by
+  induction ls with
+  | nil => simp [volume]
+  | cons l ls ih =>
+    have cap : failureCount es [l.1]≤2^n := ClauseFrontierFlatCount.affineCount_le _
+    obtain ⟨a,p⟩ := l
+    change _+(_-_)≤(ls.length+1)*2^n
+    rw [Nat.add_mul,one_mul]
+    exact Nat.add_le_add ih ((Nat.sub_le ..).trans cap)
+
+theorem volume_bits (es : List (Equation n)) (ls : List (Row n × Option (Row n))) :
+    (volume (failureCount es) ls).size≤ls.length+n := by
+  apply Nat.size_le.mpr
+  rw [pow_add]
+  exact (volume_max es ls).trans_lt (Nat.mul_lt_mul_of_pos_right ls.length.lt_two_pow_self (by positivity))
+
+/-- The summation charge covers even an uncertified plan that overcounts
+by a factor of its length. Every partial sum fits in n+length bits. -/
+def volumeReport (es : List (Equation n)) (ls : List (Row n × Option (Row n))) : Job ℕ :=
+  let masses := batch (mass es) ls
+  ⟨masses.value.sum,masses.fits,masses.work+(n+ls.length+4)*(2*ls.length+2)⟩
+
+theorem volume_value (es : List (Equation n)) (ls : List (Row n × Option (Row n))) :
+    (volumeReport es ls).value=volume (failureCount es) ls := by
+  simp only [volumeReport,batch_value]
+  induction ls with
+  | nil => rfl
+  | cons l ls ih =>
+    obtain ⟨a,p⟩ := l
+    simp only [List.map_cons,List.sum_cons,mass_value,volume,ih]
+    exact Nat.add_comm ..
+
+def volumeCost (m n e w : ℕ) :=
+  1+m*(2*queryCost n e w 2+n+10)+(n+m+4)*(2*m+2)
+
+theorem volume_budget (es : List (Equation n)) (ls : List (Row n × Option (Row n))) (w : ℕ)
+    (ok : Width ls w) :
+    (volumeReport es ls).fits≤2*ls.length ∧ (volumeReport es ls).work≤volumeCost ls.length n es.length w := by
+  let Q := queryCost n es.length w 2
+  have cap := batch_bound (mass es) ls 2 (2*Q+n+7) (fun l hl=>by
+    obtain ⟨a,p⟩ := l
+    obtain ⟨ha,hp⟩ := ok (a,p) hl
+    have oh := query_work es [a] w 2 (by simp) (by simpa using ha)
+    have ofit := (ClauseFrontierFlatCount.failure_report es [a]).2.1
+    cases p with
+    | none =>
+      change (failureReport es [a]).fits≤2 ∧ (failureReport es [a]).work+3≤_
+      dsimp only [Q]; omega
+    | some b =>
+      have hb := hp b rfl
+      have th := query_work es [a,b] w 2 (by simp) (by simp [ha,hb])
+      have tfit := (ClauseFrontierFlatCount.failure_report es [a,b]).2.1
+      change (failureReport es [a]).fits+(failureReport es [a,b]).fits≤2 ∧
+        (failureReport es [a]).work+(failureReport es [a,b]).work+n+7≤_
+      dsimp only [Q]; omega)
+  exact ⟨cap.1.trans_eq (Nat.mul_comm ..),Nat.add_le_add_right cap.2 _⟩
+
+def lowerReport (P : Plan (Row n)) (es : List (Equation n)) : Job ℕ :=
+  let all := failureReport es []
+  let bad := volumeReport es P.links
+  ⟨all.value-bad.value,all.fits+bad.fits,all.work+bad.work+n+P.links.length+5⟩
+
+theorem lower_value (P : Plan (Row n)) (es : List (Equation n)) :
+    (lowerReport P es).value=lower P es := by
+  simp [lowerReport,lower,volume_value,(ClauseFrontierFlatCount.failure_report ..).1,
+    failureCount,ClauseFrontierFlatCount.failedPins,ClauseFrontierFlatCount.pinned]
+
+def lowerCost (m n e w : ℕ) := queryCost n e w 0+volumeCost m n e w+n+m+5
+
+theorem lower_budget (P : Plan (Row n)) (es : List (Equation n)) (w : ℕ) (ok : Width P.links w) :
+    (lowerReport P es).fits≤1+2*P.links.length ∧ (lowerReport P es).work≤lowerCost P.links.length n es.length w := by
+  have all := query_work es [] w 0 (by simp) (by simp)
+  have one := (ClauseFrontierFlatCount.failure_report es []).2.1
+  obtain ⟨v,c⟩ := volume_budget es P.links w ok
+  simp only [lowerReport,lowerCost]
+  omega
+
 end PhysicalPnp.ClauseFrontierForest.Work
