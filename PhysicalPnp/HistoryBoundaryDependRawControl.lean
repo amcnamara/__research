@@ -1,5 +1,6 @@
 import PhysicalPnp.HistoryBoundaryDependRaw
 import PhysicalPnp.HistoryBoundaryDependUnits
+import PhysicalPnp.OraclePhysicalDiagonal
 
 /-! The ordinary input consists of repeated copies of the same positive unit.
 Checking the all-true assignment already solves every member. Even the
@@ -146,6 +147,22 @@ theorem units_all_true (n : ℕ) : testAllTrue (Units.input n)=true := by
   induction n with
   | zero => rfl
   | succ n ih => exact ih
+
+/-- Beyond every requested file length, this particular solver exceeds any
+given polynomial cap on trajectory requests, even after exact-length pruning. -/
+theorem units_exceed (p : Polynomial ℕ) (minimumLength : ℕ) :
+    ∃ n : ℕ, let x := Units.input (n+1)
+      minimumLength<x.length ∧ p.eval x.length<(run x).trajectories := by
+  let lengthPolynomial : Polynomial ℕ := 5*Polynomial.X+6
+  obtain ⟨n,large,faster⟩ := OraclePhysical.fresh_length (p.comp lengthPolynomial) minimumLength
+  let x := Units.input (n+1)
+  have size : x.length=5*n+6 := (Units.length (n+1)).1.trans (by omega)
+  have measured : p.eval x.length<2^n := by
+    simpa [Polynomial.eval_comp,lengthPolynomial,size] using faster
+  have cost := (units_slow n).2
+  have compare : n≤x.length-3 := by omega
+  have far : minimumLength<x.length := by omega
+  exact ⟨n,far,measured.trans_le ((Nat.pow_le_pow_right (by decide) compare).trans cost)⟩
 
 end Raw
 end PhysicalPnp.HistoryBoundaryDepend

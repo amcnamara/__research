@@ -175,4 +175,10 @@ theorem fixed_visits (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : �
 theorem fixed_relevant (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : ℕ) :
     (execute D.load D.tick D.read x w d true).relevant=(active D x w d).card := rfl
 
+theorem fixed_work (D : LocalDevice) [DecidableEq D.State] (x : Word) (w d : ℕ) :
+    let r := execute D.load D.tick D.read x w d true
+    r.rangeCells=d^2 ∧ r.sensitivityCells≤d^2 ∧ r.ruleCalls=r.trajectories*d^2 := by
+  have prep := work D.tick D.read d (boundary D x w)
+  exact ⟨prep.1,prep.2,rfl⟩
+
 end PhysicalPnp.HistoryBoundaryDepend.Typed

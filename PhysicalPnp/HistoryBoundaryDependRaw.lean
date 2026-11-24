@@ -82,6 +82,12 @@ theorem trial_bound (x : Word) : (run x).trajectories ≤ 2^(run x).relevant := 
   rw [relevant]
   exact Typed.fixed_count source x x.length _
 
+theorem work (x : Word) :
+    let d := horizon x.length
+    let r := run x
+    r.rangeCells=d^2 ∧ r.sensitivityCells≤d^2 ∧ r.ruleCalls=r.trajectories*d^2 :=
+  Typed.fixed_work source x x.length _
+
 theorem native_criterion : InP (fun x => (run x).witness.isSome) ↔ PEqualsNP := by
   rw [show (fun x => (run x).witness.isSome)=HistoryCNF.binarySATLanguage from funext correct]
   exact HistoryWriter.Reduction.raw_sat_iff
