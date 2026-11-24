@@ -1,4 +1,4 @@
-import PhysicalPnp.VerifierMaskHornRepeatSAT
+import PhysicalPnp.VerifierMaskMatchedFlags
 import PhysicalPnp.FiniteObservation
 import PhysicalPnp.VerifierMaskHornRecoveryParityNative
 
@@ -89,5 +89,19 @@ theorem native_units (ds es : Word) (b : Bool) :
     let y:=VerifierMaskHornRepeat.pad (code [[(ds,true)],[(es,b)]])
     (machine.run (machine.initial y []) (y.length+1)).control=.halt b :=
   (halts _).trans (congrArg Control.halt ((pad_read _).trans (two_units ds es b)))
+
+theorem raw_read (n : ℕ) (b : Bool) : read (VerifierMaskMatchedFlags.raw n b)=b :=
+  two_units _ _ _
+
+/-- The same numerical machine handles either valid flag without n as input. -/
+theorem native (n : ℕ) (b : Bool) :
+    let y:=VerifierMaskMatchedFlags.file n b
+    (machine.run (machine.initial y []) (y.length+1)).control=.halt b :=
+  native_units _ _ _
+
+theorem native_ticks (n : ℕ) (b : Bool) :
+    let y:=VerifierMaskMatchedFlags.file n b
+    (machine.run (machine.initial y []) (15*(11+4*n)+1)).control=.halt (HistoryCNF.binarySATLanguage y) := by
+  simpa only [VerifierMaskMatchedFlags.file_length,VerifierMaskMatchedFlags.answer] using native n b
 
 end PhysicalPnp.VerifierMaskMatchedFlagsNative
