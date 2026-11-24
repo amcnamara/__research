@@ -231,4 +231,37 @@ theorem two_reports (ok : e+s≤239) : ∃t : ℕ, ∀b : Bench e s,
     · exact Or.inl eq
     · exact Or.inr eq
 
+private theorem collect_empty (f : ℕ→Report) (items : List ℕ) (out : Option Word)
+    (all : ∀i,f i=(out,[])) (present : items≠[]) : collect f items=(out,[]) := by
+  cases out with
+  | some w =>
+    cases items with
+    | nil => contradiction
+    | cons i rest => simp [collect,all]
+  | none =>
+    have empty (xs : List ℕ) : collect f xs=(none,[]) := by
+      induction xs with
+      | nil => rfl
+      | cons i xs ih => simp [collect,all,ih]
+    exact empty items
+
+/-- Both files are well formed. The empty conjunction accepts, one empty
+clause rejects, and neither case sends a single physical guest query. -/
+theorem zero_variable_reports (b : Bench e s) (t : ℕ) :
+    log b t (BinarySATRaw.code [])=(some [],[]) ∧
+    log b t (BinarySATRaw.code [[]])=(none,[]) := by
+  constructor <;>
+    apply collect_empty _ _ _ _ (by simp) <;>
+    intro u <;> apply collect_empty _ _ _ _ (by simp) <;> intro i <;> rfl
+
+theorem no_port_only_decoder (b : Bench e s) (t : ℕ) :
+    ¬ ∃D : Word→Bool, ∀x, D (contents (log b t x).2)=HistoryCNF.binarySATLanguage x := by
+  rintro ⟨D,valid⟩
+  obtain ⟨a,c⟩ := zero_variable_reports b t
+  have yes := valid (BinarySATRaw.code [])
+  have no := valid (BinarySATRaw.code [[]])
+  rw [a] at yes
+  rw [c] at no
+  exact Bool.false_ne_true ((show D []=false from no).symm.trans (show D []=true from yes))
+
 end PhysicalPnp.FixedSearch.PhysicalRace
