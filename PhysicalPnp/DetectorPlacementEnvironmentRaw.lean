@@ -1,4 +1,5 @@
 import PhysicalPnp.DetectorPlacementGatewayRaw
+import PhysicalPnp.DetectorPlacementWorkspace
 
 /-! Clean hidden bits as a resource for bounded visible detector moves on serialized
 unique-solution CNFs. The same files have a metered, independently checked witness. -/
@@ -88,5 +89,86 @@ private theorem small_fraction (r d h : ℕ) (pos : 0<h) (ε : ℝ) (positive : 
   apply (div_lt_div_iff₀ (by positivity : (0:ℝ)<2^(k+5)) (by positivity : (0:ℝ)<a+1)).mpr
   change ((2^b*V:ℕ):ℝ)*((a:ℝ)+1)<1*(2:ℝ)^(k+5)
   simpa only [one_mul,mul_comm] using realBound
+
+/-- Each positive joint transition may alter the hidden bits without any distance
+restriction. Its visible detector move has radius at most r. The initial workspace
+law can depend on the visible spare-sign arrangement. -/
+structure Run {n : ℕ} (F : Std.Sat.CNF (Fin n)) (b r : ℕ) where
+  β : ℝ
+  nonnegative : 0≤β
+  cond : Pattern n→(Fin b→Bool)→ℝ
+  prob_nonneg : ∀ S a, 0≤cond S a
+  normalized : ∀ S, ∑ a,cond S a=1
+  steps : List (GibbsBarrier.Kernel (Environment.Joint n (Fin b→Bool)))
+  localMoves : ∀ K∈steps, Environment.bounded K r
+  invariant : ∀ K∈steps, Environment.stable F β Workspace.uniform K
+
+noncomputable def Run.hit {F : Std.Sat.CNF (Fin n)} (R : Run F b r) :=
+  Environment.scheduleHit F (Workspace.joint n R.cond) R.steps
+
+theorem Run.bound {F : Std.Sat.CNF (Fin n)} (R : Run F b r)
+    (unique : (ClauseFrontierForest.models F).card=1) : R.hit≤upper n b r R.steps.length := by
+  have h := Workspace.dimension_bound F unique R.β R.nonnegative R.cond R.prob_nonneg
+    R.normalized R.steps r R.localMoves R.invariant
+  simpa only [Run.hit,upper,Fintype.card_fun,Fintype.card_bool,Fintype.card_fin,
+    Nat.cast_mul,Nat.cast_add,Nat.cast_pow,Nat.cast_ofNat,mul_assoc] using h
+
+/-- On these specific words, success of at least 2⁻ᵃ forces the clean workspace
+to be within a logarithmic additive deficit of the original k+5 dense variables.
+The same instance returns a public, independently accepted raw witness. -/
+theorem necessary_bits (k a d r : ℕ) : ∃ p, Instance k p ∧
+    ∀ (b : ℕ) (R : Run p.formula b r), R.steps.length≤2^d*((file k).length+1)^d →
+      1/(2:ℝ)^a≤R.hit → k+5≤b+allowance a d r (file k).length := by
+  obtain ⟨p,I⟩ := GatewayRaw.instance_exists k
+  refine ⟨p,I,?_⟩
+  intro b R time worked
+  have h := worked.trans (R.bound I.unique)
+  apply bit_cost (k+5) b r _ _ a d (GatewayRaw.original_length k).1 time
+  simpa only [I.dimension] using h
+
+/-- A single additive-deficit allowance for a chosen polynomial clock at every
+raw input in the family. In particular, setting a=1 covers success of one half. -/
+theorem necessary_polynomial (a r : ℕ) (clock : Polynomial ℕ) : ∃ d : ℕ, ∀ k : ℕ,
+    ∃ p, Instance k p ∧ ∀ (b : ℕ) (R : Run p.formula b r),
+      R.steps.length≤clock.eval (file k).length → 1/(2:ℝ)^a≤R.hit →
+      k+5≤b+allowance a d r (file k).length := by
+  obtain ⟨d,major⟩ := GatewayRaw.clock_majorant clock
+  refine ⟨d,?_⟩
+  intro k
+  obtain ⟨p,I,bits⟩ := necessary_bits k a d r
+  exact ⟨p,I,fun b R time worked=>bits b R (time.trans (major _)) worked⟩
+
+/-- Every fixed positive missing fraction suffices for a vanishing chance of hitting
+the layout. The original-bit-length cutoff works simultaneously for all hidden
+initializations, nonnegative temperatures, and eligible preset schedules. -/
+theorem cofinal_polynomial (r h : ℕ) (fraction : 0<h) (clock : Polynomial ℕ) (ε : ℝ)
+    (positive : 0<ε) : ∃ L₀ : ℕ, ∀ k : ℕ, L₀≤(file k).length → ∃ p, Instance k p ∧
+      ∀ (b : ℕ) (R : Run p.formula b r), p.names.length≤h*(p.names.length-b) →
+        R.steps.length≤clock.eval (file k).length → R.hit<ε := by
+  obtain ⟨d,major⟩ := GatewayRaw.clock_majorant clock
+  obtain ⟨N,eventual⟩ := small_fraction r d h fraction ε positive
+  refine ⟨64*(N+6)^3,?_⟩
+  intro k long
+  have after : N≤k := by
+    by_contra! before
+    have h := (GatewayRaw.original_length k).2.trans
+      (Nat.mul_le_mul_left 64 (Nat.pow_le_pow_left (by omega : k+6≤N+6) 3))
+    omega
+  obtain ⟨p,I⟩ := GatewayRaw.instance_exists k
+  refine ⟨p,I,?_⟩
+  intro b R lost time
+  apply (R.bound I.unique).trans_lt
+  have gap : k+5≤h*(k+5-b) := by simpa only [I.dimension] using lost
+  simpa only [I.dimension] using eventual k after b _ gap (time.trans (major _))
+
+theorem half_workspace (r : ℕ) (clock : Polynomial ℕ) (ε : ℝ) (positive : 0<ε) :
+    ∃ L₀ : ℕ, ∀ k : ℕ, L₀≤(file k).length → ∃ p, Instance k p ∧
+      ∀ (b : ℕ) (R : Run p.formula b r), b≤p.names.length/2 →
+        R.steps.length≤clock.eval (file k).length → R.hit<ε := by
+  obtain ⟨L₀,result⟩ := cofinal_polynomial r 2 (by decide) clock ε positive
+  refine ⟨L₀,?_⟩
+  intro k large
+  obtain ⟨p,I,limit⟩ := result k large
+  exact ⟨p,I,fun b R half time=>limit b R (by omega) time⟩
 
 end PhysicalPnp.DetectorPlacement.EnvironmentRaw
