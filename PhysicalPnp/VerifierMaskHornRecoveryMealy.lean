@@ -67,19 +67,17 @@ private theorem home (C : Code Q) (x : Word) (k : ℕ) :
     change (table C).run ((table C).step (live (k+1) .home x)) _=_
     rwa [moved]
 
-noncomputable def machine [Fintype Q] (C : Code Q) : Machine :=
-  (table C).machine (Fintype.equivFin _) (Fintype.equivFin _)
+def machineWith (C : Code Q) (qs : Mode Q ≃ Fin q) (chars : (Bool×Mark) ≃ Fin a) : Machine :=
+  (table C).machine qs chars
 
-noncomputable def display [Fintype Q] (C : Code Q) : Symbol (machine C).workSymbols→Mark :=
-  Prod.snd ∘ readSymbol (table C) (Fintype.equivFin _)
+def displayWith (C : Code Q) (qs : Mode Q ≃ Fin q) (chars : (Bool×Mark) ≃ Fin a) :
+    Symbol (machineWith C qs chars).workSymbols→Mark := Prod.snd ∘ readSymbol (table C) chars
 
-theorem native [Fintype Q] (C : Code Q) (x : Word) :
-    let M:=machine C
+theorem nativeWith (C : Code Q) (qs : Mode Q ≃ Fin q) (as_ : (Bool×Mark) ≃ Fin a) (x : Word) :
+    let M:=machineWith C qs as_
     let z:=M.run (M.initial x []) (2*x.length+3)
-    z.control=.halt true ∧ MachineReduction.Fresh M (display C) (output C x) z := by
+    z.control=.halt true ∧ MachineReduction.Fresh M (displayWith C qs as_) (output C x) z := by
   let T:=table C
-  let qs:=Fintype.equivFin (Mode Q)
-  let as_:=Fintype.equivFin (Bool×Mark)
   have boot : T.step (T.initial x)=live 0 (.read C.first) x := by
     simp only [T,Table.step,Table.initial,table,live,memory,Function.comp_apply,Nat.cast_zero,Direction.offset,zero_add]
     congr 1
@@ -97,6 +95,18 @@ theorem native [Fintype Q] (C : Code Q) (x : Word) :
   exact ⟨T.machine_halts qs as_ x _ _ (congrArg Frame.ctrl finish),
     (T.machine_pos qs as_ x _).trans (congrArg Frame.pos finish),
     funext (fun j=>congrArg (fun c=>(Frame.tape c j).2) view)⟩
+
+noncomputable def machine [Fintype Q] (C : Code Q) : Machine :=
+  machineWith C (Fintype.equivFin _) (Fintype.equivFin _)
+
+noncomputable def display [Fintype Q] (C : Code Q) : Symbol (machine C).workSymbols→Mark :=
+  displayWith C (Fintype.equivFin _) (Fintype.equivFin _)
+
+theorem native [Fintype Q] (C : Code Q) (x : Word) :
+    let M:=machine C
+    let z:=M.run (M.initial x []) (2*x.length+3)
+    z.control=.halt true ∧ MachineReduction.Fresh M (display C) (output C x) z :=
+  nativeWith C _ _ x
 
 theorem writes [Fintype Q] (C : Code Q) : MachineReduction.Writes (output C) :=
   ⟨machine C,display C,2*Polynomial.X+3,rfl,fun x=>⟨2*x.length+3,by simp,true,native C x⟩⟩
