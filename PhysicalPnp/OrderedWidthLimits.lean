@@ -1,5 +1,6 @@
 import PhysicalPnp.GridWitnessOrderFiles
 import PhysicalPnp.TourSwitchFullFrontier
+import PhysicalPnp.TourSwitchOddRingRaw
 import PhysicalPnp.IsingLocalHierarchy
 
 /-! Two cofinal failures of compact representations measured in the original
@@ -66,5 +67,29 @@ theorem circulants (C d : ℕ) : ∃ threshold,∀ m≥threshold,∀ yes (hint :
        _ = (C*145^d)*m^(2*d) := by rw [mul_pow,pow_mul,mul_assoc]
        _ < 2^m := big m (by omega)
        _ ≤ _ := Nat.pow_le_pow_right (by decide) wide
+
+/-- On the connected odd rings even the smaller of the two public exponents
+makes the hybrid's exponential parameter superpolynomial in the raw length.
+The family-specific decision readout is correct on the same words. -/
+theorem connected_hybrid (C d : ℕ) : ∃ threshold,∀ m≥threshold,∀ yes (hint : Option (List ℕ)),
+    let w:=TourSwitchOddRing.word m yes
+    C*(w.length+1)^d < 2^TourSwitchHybrid.exponent (TourSwitchHybrid.measureWith hint w).value ∧
+      TourSwitchOddRing.read w=yes := by
+  obtain ⟨N,big⟩ := Filter.eventually_atTop.mp (pow_dominates (C*2^d) (4*d))
+  refine ⟨N,?_⟩
+  intro m hm yes hint
+  let s:=TourSwitchOddRing.side m
+  have pos : 0<s := by dsimp [s,TourSwitchOddRing.side]; omega
+  have len : (TourSwitchOddRing.word m yes).length+1≤2*s^4 := by
+    rw [TourSwitchOddRing.word_length]
+    change s^4+1≤2*s^4
+    have bound := pow_pos pos 4
+    omega
+  refine ⟨?_,TourSwitchOddRing.read_word m yes⟩
+  rw [TourSwitchOddRing.hybrid_exponent]
+  calc C*((TourSwitchOddRing.word m yes).length+1)^d ≤ C*(2*s^4)^d :=
+        Nat.mul_le_mul_left _ (Nat.pow_le_pow_left len _)
+       _ = (C*2^d)*s^(4*d) := by rw [mul_pow,pow_mul,mul_assoc]
+       _ < 2^s := big _ (by dsimp [s,TourSwitchOddRing.side]; omega)
 
 end PhysicalPnp.OrderedWidthLimits
