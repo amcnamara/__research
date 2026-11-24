@@ -4,6 +4,7 @@ import PhysicalPnp.VerifierMaskHornHybridBalance
 import PhysicalPnp.VerifierMaskHornNormalizeDominance
 import PhysicalPnp.VerifierMaskHornRepeatMass
 import PhysicalPnp.VerifierMaskMatchedFlagsNative
+import PhysicalPnp.VerifierMaskMatchedFlagsFastHead
 import PhysicalPnp.ProjectionPaddingReaderPrefix
 
 open PhysicalPnp
@@ -109,6 +110,7 @@ private def controls : IO Unit := do
 
 private def matchedFlags : IO Unit := do
   let machine:=VerifierMaskMatchedFlagsNative.machine
+  let fast:=VerifierMaskMatchedFlagsFastHead.machine
   for n in [0,1,5,20] do
     let no:=VerifierMaskMatchedFlags.file n false
     let yes:=VerifierMaskMatchedFlags.file n true
@@ -123,7 +125,11 @@ private def matchedFlags : IO Unit := do
       ensure (M==b.toNat && (HistoryCNF.parse y).isSome) "A matched public file is malformed or has the wrong source fiber"
       let result:=machine.run (machine.initial y []) (y.length+1)
       ensure (result.control==.halt b) "One-pass native reader missed the changed sign"
-  IO.println "Ran the same native head on positive and negative valid files of 165, 225, 465 and 1,365 bits with identical private-switch layouts."
+      let address:=14*(11+4*n)+(7+2*n)
+      let poised:=fast.run (fast.initial y []) address
+      ensure (poised.pos == (address:ℤ) && poised.control == .live 12) "Early reader missed the sign address or halted too soon"
+      ensure ((fast.step poised).control == .halt b) "Early reader gave the wrong verdict at the first possible tick"
+  IO.println "Checked both valid files at 165, 225, 465 and 1,365 bits. The faster head first halts at 162, 220, 452 and 1,322 ticks."
 
 def main : IO Unit := do
   graphs
