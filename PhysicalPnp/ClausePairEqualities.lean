@@ -19,12 +19,18 @@ open private forces from PhysicalPnp.ClauseImplicationTriangles
 def paired (F : Formula n) (i j : Fin n) :=
   impossible F i false j true && impossible F i true j false
 
+def pairs (n : ℕ) : List (Fin n×Fin n) :=
+  (List.finRange n).flatMap fun i => (List.finRange n).map (i,·)
+
 def ties (F : Formula n) : List (Fin n×Fin n) :=
-  (List.finRange n).flatMap fun i => ((List.finRange n).filter (paired F i)).map (i,·)
+  (pairs n).filter (fun p=>paired F p.1 p.2)
+
+theorem pair_count (n : ℕ) : (pairs n).length=n*n := by
+  simp [pairs,List.length_flatMap]
 
 theorem mem_ties (F : Formula n) (i j : Fin n) :
     (i,j) ∈ ties F ↔ impossible F i false j true=true ∧ impossible F i true j false=true := by
-  simp [ties,paired]
+  simp [ties,pairs,paired]
 
 theorem entailed (F : Formula n) (x : Fin n→Bool) (sat : F.eval x=true) :
     ClauseEqualityQuotient.Agrees (ties F) x := by
