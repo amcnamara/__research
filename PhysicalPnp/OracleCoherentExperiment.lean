@@ -5,7 +5,9 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 /-! A coherent membership query on all finite words, with an XOR reply qubit
 and an arbitrary entangled complex workspace. The register is an ℓ² direct
 sum, so a single state can have nonzero amplitude at unbounded lengths.
-The length budget is imposed only on pre-query states of the reference run. -/
+The length budget is imposed only on pre-query states of the reference run.
+The telescoping step follows the oracle hybrid method of Bennett, Bernstein,
+Brassard and Vazirani, https://arxiv.org/abs/quant-ph/9701001. -/
 namespace PhysicalPnp.OracleCoherentExperiment
 
 open OraclePhysical (Oracle)
@@ -43,6 +45,14 @@ def query (a : Oracle) : State K →ₗᵢ[ℂ] State K where
 theorem query_apply (a : Oracle) (x : State K) (w : Word) (b : Bool) :
     query a x w b = x w (b ^^ a w) := by
   cases h : a w <;> cases b <;> simp [query, applyQuery, reply, h, complement] <;> rfl
+
+theorem query_word_norm (a : Oracle) (x : State K) (w : Word) :
+    ‖query a x w‖ = ‖x w‖ := (reply (a w)).norm_map _
+
+theorem query_word_congr (a base : Oracle) (x : State K) (w : Word) (same : a w = base w) :
+    query a x w = query base x w := by
+  change reply (a w) (x w) = reply (base w) (x w)
+  rw [same]
 
 /-- Every finite partial sum of the nonnegative length expectation fits the
 budget. This definition remains meaningful when the length moment diverges. -/
