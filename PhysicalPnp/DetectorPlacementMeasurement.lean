@@ -173,5 +173,45 @@ theorem perfect_born_iff (ps : List (Finset I)) (S : Finset I) (h : ps≠[]) :
     refine ⟨anyLit S,anyLit_reference S,?_⟩
     simpa [gap,anyLit_reference,miss] using optimal_gap ps S h
 
+private theorem other_response (E : Effect J) (j : J) :
+    response (TourSwitchLaneQuantum.other E) j = 1-response E j := by
+  simp [response,TourSwitchLaneQuantum.other]
+
+omit [Fintype I] in
+private theorem other_sum (ps : List (Finset I)) (S : Finset I) (E : Effect (Observation S)) :
+    (ps.map (fun p => response (TourSwitchLaneQuantum.other E) (observe S p) -
+      response (TourSwitchLaneQuantum.other E) (dark S))).sum =
+    -(ps.map (fun p => response E (observe S p) - response E (dark S))).sum := by
+  induction ps with
+  | nil => simp
+  | cons p ps ih =>
+    simp only [List.map_cons,List.sum_cons]
+    rw [ih,other_response,other_response]
+    ring
+
+theorem abs_gap_le (ps : List (Finset I)) (S : Finset I) (h : ps≠[]) (E : Effect (Observation S)) :
+    |gap ps S E| ≤ 1-(missed ps S : ℝ)/ps.length := by
+  have other := gap_le ps S h (TourSwitchLaneQuantum.other E)
+  rw [gap_read ps S h (TourSwitchLaneQuantum.other E),other_sum,neg_div,←gap_read ps S h E] at other
+  exact abs_le.mpr ⟨by linarith, gap_le ps S h E⟩
+
+theorem no_sensors (ps : List (Finset I)) (h : ps≠[]) (E : Effect (Observation (∅ : Finset I))) :
+    gap ps ∅ E = 0 := by
+  have bound := abs_gap_le ps ∅ h E
+  have hn : (ps.length : ℝ) ≠ 0 := by exact_mod_cast fun h' => h (List.length_eq_zero_iff.mp h')
+  have allMissed : missed ps (∅ : Finset I)=ps.length := by simp [missed]
+  rw [allMissed,div_self hn,sub_self] at bound
+  exact abs_nonpos_iff.mp bound
+
+omit [Fintype I] in
+theorem basis_size (S : Finset I) : Fintype.card (Observation S)=2^S.card := by
+  simp [Observation,Fintype.card_fun]
+
+theorem threshold_iff (ps : List (Finset I)) (S : Finset I) (h : ps≠[]) (t : ℝ) :
+    (∃ E, t ≤ gap ps S E) ↔ t ≤ 1-(missed ps S : ℝ)/ps.length := by
+  constructor
+  · rintro ⟨E,bound⟩; exact bound.trans (gap_le ps S h E)
+  · intro bound; exact ⟨anyLit S,(optimal_gap ps S h) ▸ bound⟩
+
 end
 end PhysicalPnp.DetectorPlacementMeasurement
