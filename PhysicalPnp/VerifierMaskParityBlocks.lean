@@ -111,4 +111,62 @@ theorem pins_needed (m : ℕ) (pins : List (Literal ℕ)) (a : ℕ→Bool)
     exact (Nat.not_even_iff_odd.mpr (odd _ remains)) (even_row i a)
   simpa using ((Finset.card_le_card cover).trans (List.toFinset_card_le (pins.map Prod.fst)))
 
+theorem mem_names (m i : ℕ) : i∈SpectralRawFormula.names (formula m) ↔ i<m := by
+  simp [SpectralRawFormula.names,SpectralRawFormula.occurrences,formula,blocks,row,List.mem_flatMap]
+
+open VerifierMaskRigidity (full full_ext mem_fixed accepts_iff_fixed fixedMasks fixed_accepted fixed_count truth)
+
+/-- Every compatible mask already belongs to the all-true model. -/
+theorem candidates_fixed (m : ℕ) :
+    (VerifierMaskSlots.candidates (file m)).toFinset=fixedMasks (raw m) (fun _=>true) := by
+  ext w
+  rw [List.mem_toFinset,VerifierMaskSlots.mem_iff]
+  refine ⟨fun hit=>?_,fixed_accepted (raw m) _ w⟩
+  obtain ⟨a,sat,member⟩:=(accepts_iff_fixed (raw m) w).mp hit
+  obtain ⟨flags,good,marked⟩:=(mem_fixed _ _ _).mp member
+  have eq : full (raw m) a=full (raw m) (fun _=>true) := by
+    apply (full_ext ..).mpr
+    rw [meaning_raw] at sat ⊢
+    intro i hi
+    exact (models_iff m a).mp sat i ((mem_names m i).mp hi)
+  apply (mem_fixed ..).mpr
+  exact ⟨flags,⟨good.1,fun j i sel=>by rw [←eq]; exact good.2 j i sel⟩,marked⟩
+
+/-- Distinct full binary witness tapes, with every framing and sign position
+included. Each pair allows selecting the left, the right, or both occurrences. -/
+theorem fiber_card (m : ℕ) : Nat.card (VerifierProjectionLine.Fiber (file m) true)=3^m := by
+  rw [VerifierMaskEntropy.card_fiber,←List.toFinset_card_of_nodup (VerifierMaskSlots.candidates_nodup _),
+    candidates_fixed,fixed_count,meaning_raw]
+  have products (is : List ℕ) : ((blocks is).map (fun c=>2^c.countP (truth (fun _=>true))-1)).prod=3^is.length := by
+    induction is with
+    | nil=>rfl
+    | cons i is ih=>
+      change (2^(row i).countP (truth (fun _=>true))-1) *
+        ((blocks is).map (fun c=>2^c.countP (truth (fun _=>true))-1)).prod=3^(is.length+1)
+      have three : 2^(row i).countP (truth (fun _=>true))-1=3 := rfl
+      rw [three,ih,pow_succ,Nat.mul_comm]
+  simpa [formula] using products (List.range m)
+
+theorem candidate_count (m : ℕ) : (VerifierMaskSlots.candidates (file m)).length=3^m :=
+  (VerifierMaskEntropy.card_fiber (file m)).symm.trans (fiber_card m)
+
+private theorem clear (is : List ℕ) (nodup : is.Nodup) :
+    residuals (is.map (fun i=>(i,true))) (blocks is)=[] := by
+  induction is with
+  | nil=>rfl
+  | cons i is ih=>
+    have parts:=List.nodup_cons.mp nodup
+    change residuals _ (VerifierMaskPropagation.residual (blocks (i::is)) (i,true))=[]
+    rw [residual_true]
+    have rest : is.filter (· != i)=is := List.filter_eq_self.mpr (fun j hj=>by
+      have ne : j≠i := fun eq=>parts.1 (eq ▸ hj)
+      simp [ne])
+    simpa [List.filter_cons,rest] using ih parts.2
+
+/-- The lower bound on residual decisions is attained by pinning each occurring
+name once to its satisfying value. -/
+theorem pins_suffice (m : ℕ) :
+    ∃pins : List (Literal ℕ), pins.length=m ∧ residuals pins (formula m)=[] := by
+  exact ⟨(List.range m).map (fun i=>(i,true)),by simp,clear _ List.nodup_range⟩
+
 end PhysicalPnp.VerifierMaskParityBlocks
