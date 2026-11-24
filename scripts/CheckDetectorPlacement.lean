@@ -1,0 +1,64 @@
+import PhysicalPnp.DetectorPlacementAccuracy
+import PhysicalPnp.DetectorPlacementAdaptive
+
+/-! Exhaust physical layouts and compare their optimal distinguishability
+and number of perfect installations with independent SAT truth tables. -/
+namespace PlacementChecks
+
+open PhysicalPnp Std.Sat DetectorPlacement DetectorPlacementMeasurement
+
+private def check (passed : Bool) (reason : String) : IO Unit :=
+  unless passed do throw (IO.userError reason)
+
+private def sites (n : ℕ) : List (Site n) :=
+  [anchor,beacon] ++ (List.finRange n).flatMap (fun i=>[signal (i,false),signal (i,true)])
+
+private def runCase (F : CNF (Fin n)) : IO ℕ := do
+  let pulses := padded F
+  let legal := (List.range (2^n)).countP (fun z=>F.eval fun i=>z.testBit i.val)
+  let choices := (sites n).sublists.map List.toFinset
+  let mut minimum := 2*n+3
+  let mut leastMissed := pulses.length
+  let mut perfect := 0
+  for S in choices do
+    let lost := missed pulses S
+    if lost=0 then minimum := min minimum S.card
+    if S.card≤n+1 then
+      leastMissed := min leastMissed lost
+      if lost=0 then perfect := perfect+1
+  check (perfect == legal) "perfect sensor layouts and witnesses differ"
+  check (minimum == n+(if legal>0 then 1 else 2)) "incorrect installation cost"
+  check (leastMissed == (if legal>0 then 0 else 1)) "best detector has incorrect acceptance gap"
+  check ((List.ofFn (fun i : Fin pulses.length=>emit F ((slotEquiv F).symm i))) == pulses)
+    "fair addresses and physical pulses disagree"
+  check ((pulses.all (fun p=>decide p.Nonempty)) && pulses.length≤2*(patterns F).length)
+    "empty light pulse or excessive source size"
+  let w := HistoryCNF.serialize F
+  check ((decides w) == decide (legal>0)) "raw SAT and sensor choice disagree"
+  return choices.length
+
+def main : IO Unit := do
+  let rows : List (CNF.Clause (Fin 2)) :=
+    [[(0,true)],[(0,false)],[(1,true)],[(1,false)],[(0,true),(1,true)],[(0,false),(1,false)],
+     [(0,false),(0,true)],[(1,false),(1,false)]]
+  let mut cases := 0
+  let mut layouts := 0
+  for mask in [:256] do
+    let F := rows.zipIdx.filterMap (fun (r,i)=>if mask.testBit i then some r else none)
+    layouts := layouts + (← runCase F)
+    cases := cases+1
+  for F in ([[],[[]],[[],[]]] : List (CNF (Fin 0))) do
+    layouts := layouts + (← runCase F)
+    cases := cases+1
+  let repeatRow : CNF (Fin 1) := [[(0,true)],[(0,true)],[(0,false)]]
+  layouts := layouts + (← runCase repeatRow)
+  check (!decides []) "malformed input accepted"
+  IO.println s!"Compared {layouts} installed-site subsets on {cases+1} formulas with independent truth tables. Checked optimal sites, best gaps, witness counts and fair binary addressing."
+  for valence in [false,true] do
+    let F : CNF (Fin 1) := [[(0,true)],[(0,valence)]]
+    let file := HistoryCNF.serialize F
+    IO.println s!"Example {valence}: {file.length} input bits, {(padded F).length} source pulses, {if decides file then 2 else 3} sensors for certainty."
+
+end PlacementChecks
+
+def main := PlacementChecks.main
