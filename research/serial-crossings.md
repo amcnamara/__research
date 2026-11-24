@@ -37,7 +37,7 @@ The autonomous reader declares 4,096 local states. Encoding one state on 16,380 
 
 ## Making the hard inputs satisfiable
 
-In the two-name example, the difficult computation ends in rejection. We also wanted the cost to land on an input with a witness. Use variables numbered $0,\ldots,n-1$ and write two blocks of signed units. The left block forces assignment $a$, the right block forces $b$, and each block is preceded by the same fixed sequence of tautologies. Their conjunction is satisfiable exactly when $a=b$. A matching file has one assignment on its declared variables. Reading the first unit block recovers it even before the reader checks it against the second. [Canonical files, exact lengths and recovery](../PhysicalPnp/FixedSearchPositiveFiles.lean)
+In the two-name example, the difficult computation ends in rejection. We also wanted the cost to land on an input with a witness. Use variables numbered $0,\ldots,n-1$ and write two blocks of signed units. The left block forces assignment $a$, the right block forces $b$, and each block is preceded by the same fixed sequence of tautologies. Their conjunction is satisfiable exactly when $a=b$. A matching file has one assignment on its declared variables. Either unit block spells it. The executable checker extracts the last block and evaluates the candidate against every clause of the original file. [Canonical files, exact lengths and recovery](../PhysicalPnp/FixedSearchPositiveFiles.lean)
 
 For every deterministic single-head SAT decider $M$ there are arbitrarily long matching files of length $L$ whose accepting time $T$ obeys
 
