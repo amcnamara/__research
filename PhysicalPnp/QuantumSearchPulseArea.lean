@@ -54,5 +54,46 @@ theorem density_area_time (d : Device A (Bits (n+1)) K) (energy duration : ℕ�
   apply area_of_budget _ area planckArea Fintype.card_pos ((chordCost_nonneg θ t).trans phase) scale _ entropy
   exact limited.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (chordCost_nonneg θ t) phase 2) (by positivity))
 
+theorem halving_budget (n : ℕ) (planckArea S : ℝ) (positive : 0 < S) :
+    4*planckArea*(n*Real.log 2-Real.log 5-2*Real.log (S/2)) =
+      4*planckArea*(n*Real.log 2-Real.log 5-2*Real.log S) + 8*planckArea*Real.log 2 := by
+  rw [Real.log_div positive.ne' (by norm_num)]
+  ring
+
+/-- An advice region of at most b bits of horizon capacity leaves the
+square-root search exponent on every remaining bit, even for a mixed register. -/
+theorem unheld_bits (u b d : ℕ) (area planckArea S : ℝ) (scale : 0 < planckArea)
+    (dimension : 0 < d)
+    (entropy : Real.log (d:ℝ) ≤ area/(4*planckArea))
+    (available : area ≤ 4*planckArea*(b*Real.log 2))
+    (budget : (2:ℝ)^(u+b) ≤ 5*d*S^2) : (2:ℝ)^u ≤ 5*S^2 := by
+  have size : (d:ℝ) ≤ 2^b := by
+    apply (Real.log_le_log_iff (by exact_mod_cast dimension) (by positivity)).mp
+    rw [Real.log_pow]
+    apply entropy.trans
+    apply (div_le_iff₀ (by positivity : 0 < 4*planckArea)).mpr
+    linarith
+  rw [pow_add] at budget
+  have larger : (2:ℝ)^u * 2^b ≤ (5*S^2)*2^b := by
+    calc
+      _ ≤ 5*d*S^2 := budget
+      _ = (5*S^2)*d := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left size (by positivity)
+  exact le_of_mul_le_mul_right larger (by positivity)
+
+theorem twenty_of_hundred (d : Device A (Bits 100) K) (θ : ℕ → ℝ) (t : ℕ)
+    (m : Measurement (State (Bits 100) K) Y) (ρ : Bits 100 → QuantumSearchMixedAdvice.Density A)
+    (yes : ∀ w, 4/5 ≤ born d θ (candidate (raw w (w 0))) t m (ρ w).op)
+    (no : ∀ w, born d θ (candidate (raw w (!w 0))) t m (ρ w).op ≤ 1/5)
+    (area planckArea : ℝ) (scale : 0 < planckArea)
+    (entropy : Real.log (Fintype.card A:ℝ) ≤ area/(4*planckArea))
+    (available : area ≤ 4*planckArea*(20*Real.log 2)) : 490000000000 < action θ t := by
+  have bound := unheld_bits 80 20 (Fintype.card A) area planckArea (chordCost θ t) scale
+    Fintype.card_pos entropy (by simpa using available) (density_file_bound (n:=99) d θ t m ρ yes no)
+  by_contra! small
+  have sq := pow_le_pow_left₀ (chordCost_nonneg θ t) ((chordCost_le_action θ t).trans small) 2
+  norm_num at bound sq
+  linarith
+
 end
 end PhysicalPnp.QuantumSearchPulse
