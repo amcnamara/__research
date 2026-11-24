@@ -1,7 +1,8 @@
 import PhysicalPnp.VerifierMaskHornAdaptive
 import PhysicalPnp.VerifierMaskHornSharpReader
 import PhysicalPnp.VerifierMaskHornHybridBalance
-import PhysicalPnp.VerifierMaskHornPadding
+import PhysicalPnp.VerifierMaskHornNormalizeDominance
+import PhysicalPnp.VerifierMaskHornRepeatMass
 import PhysicalPnp.ProjectionPaddingReaderPrefix
 
 open PhysicalPnp
@@ -89,8 +90,21 @@ private def controls : IO Unit := do
         "Physical count outside the padding bounds"
       ensure (VerifierMaskSlotSuperposition.h y==4*r+VerifierMaskSlotSuperposition.h x) "Unexpected sign-slot count"
       if r>0 then one y (r-1) false
+      let clean:=VerifierMaskHornNormalize.recover 0 y
+      ensure (clean.isSome==(VerifierMaskHornNormalize.recover 0 x).isSome) "Cleanup changed success under padding"
+      if let some w:=clean then ensure (BinarySATVerifier.accepts y w) "Cleaned reader returned an invalid original mask"
+  for x in [[],[false],[true],raw [[]]] do
+    let y:=VerifierMaskHornRepeat.pad x
+    ensure (y.length==15*x.length && VerifierMaskHornRepeat.strip y==x) "Native packet spelling failed to round trip"
+    let count:=(VerifierMaskSlots.candidates y).length
+    ensure ((count>0)==HistoryCNF.binarySATLanguage x && decide (count≤2*3^x.length*(VerifierMaskSlots.candidates x).length))
+      "Same-name count or native source answer disagreed"
+  let sameName:=BinarySATRaw.code (List.replicate 2 (VerifierMaskHornPadding.block ([]:Word)))
+  let twoNames:=VerifierMaskHornPadding.pad 2 [false]
+  ensure ((VerifierMaskSlots.candidates sameName).length==18 && (VerifierMaskSlots.candidates twoNames).length==36)
+    "Shared-sign consistency failed on two otherwise identical four-switch rows"
   ensure (ProjectionPaddingReaders.darkPrefix 126) "One of the first 128 indices has an unexpected clock"
-  IO.println "Checked 12 tautology paddings, the two possible answers in the first 128 catalogue entries and the physical density bounds."
+  IO.println "Checked 12 tautology paddings with normalization, 4 native images, shared-sign counts 18 and 36, and the two languages at the first 128 catalogue indices."
 
 def main : IO Unit := do
   graphs
