@@ -96,4 +96,4 @@ On this workstation Elan is available under `$HOME/.elan/bin`. Once the dependen
 
 The executable comparisons use the same public files as the proofs. Run `lake env lean --run scripts/CheckOracleMemory.lean` to compute bits of the two oracle programs, build a sparse directory, decode the example probability as an exact rational, and enumerate the capped fair-coin experiment. Run `lake env lean --run scripts/CheckCoherentSearch.lean` for the quantum-query and physical-gate examples, or `lake env lean --run scripts/CheckThermalPorts.lean` for the padded formulas and conditional energy readings.
 
-Run `lake env lean --run scripts/CheckHistoryWriter.lean` to execute the native SAT writer on a rejecting and an accepting input, parse both files, and check their satisfiability over eight variables.
+Run `lake env lean --run scripts/CheckHistoryWriter.lean` to execute the native SAT writer on a rejecting and an accepting input, check both files over eight variables, and measure how the Horn reader responds to unused witness slots.

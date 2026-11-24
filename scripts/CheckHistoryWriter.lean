@@ -149,8 +149,26 @@ private def signedBranches : IO Unit := do
     throw (IO.userError "Unexpected propagation result or scan count on the signed or empty files")
   IO.println s!"A two-variable choice with both variables pinned false was unsatisfiable in {no.2} scans. Removing the second pin made it satisfiable in {yes.2}."
 
+private def idleDevice : LocalDevice where
+  State := Fin 1
+  load _ _ := 0
+  tick _ _ _ := 0
+  read _ := false
+  quiescent := rfl
+
+private def idleWitnesses : IO Unit := do
+  for w in List.range 4 do
+    let word := Logical.file idleDevice (Equiv.refl (Fin 1)) [] w w 0
+    let some packed := SpectralRawFormula.parse word | throw (IO.userError "Malformed rejecting history")
+    let leaves := (Horn.branches packed.formula).length
+    let (yes,scans) := Horn.read word
+    unless !yes && leaves==6^w && leaves≤scans do
+      throw (IO.userError "Incorrect leaf count or propagation cost for unused witness slots")
+    IO.println s!"The rejecting control with {w} unused witness slots generated {leaves} Horn leaves and made {scans} propagation scans."
+
 def main : IO Unit := do
   checked false
   checked true
   hornBoundary
   signedBranches
+  idleWitnesses
