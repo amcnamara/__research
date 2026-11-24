@@ -1,4 +1,5 @@
 import PhysicalPnp.VerifierMaskMatchedFlagsComparison
+import PhysicalPnp.VerifierMaskFlagStability
 
 /-! A public observation may select the joint measurement on independent
 flags. Specialize first to any observation and then to the finite control
@@ -6,9 +7,8 @@ of an actual tape head after a prescribed number of transitions. -/
 namespace PhysicalPnp.VerifierMaskMatchedFlags
 
 open FixedSearchFingerprint (Effect)
-open VerifierMaskFlagDensity (matrix matrix_eq)
-open VerifierMaskFlagMeasurement (Transcript probability fromResponse response probability_eq)
-open private normalized from PhysicalPnp.VerifierMaskFlagOptimum
+open VerifierMaskFlagDensity (matrix)
+open VerifierMaskFlagMeasurement (Transcript probability constantVerdict constant_physical)
 open private input_bit from PhysicalPnp.FiniteObservation
 
 /-- For each value of the public observation, the detector may choose any
@@ -17,16 +17,6 @@ def GuidedBy {α : Type*} (n q : ℕ) (view : Word → α) : Prop :=
   ∃ measure : α → Effect (Transcript q),
     probability (measure (view (file n false))) (matrix (file n false)) ≤ 1/3 ∧
     2/3 ≤ probability (measure (view (file n true))) (matrix (file n true))
-
-private noncomputable def declareBit (q : ℕ) (b : Bool) : Effect (Transcript q) :=
-  fromResponse (fun _ => ⟨if b then 1 else 0, by cases b <;> simp⟩)
-
-private theorem declareBit_rate (q : ℕ) (b : Bool) (x : Word) :
-    probability (declareBit q b) (matrix x) = if b then 1 else 0 := by
-  rw [matrix_eq]
-  change probability _ (VerifierMaskFlagMeasurement.qubit (VerifierMaskSlotSuperposition.born x)) = _
-  rw [probability_eq]
-  cases b <;> simp [declareBit, response, fromResponse, normalized]
 
 theorem guidedBy_iff {α : Type*} (n q : ℕ) (view : Word → α) :
     GuidedBy n q view ↔ view (file n false) ≠ view (file n true) ∨ FlagsDistinguish n q := by
@@ -37,9 +27,9 @@ theorem guidedBy_iff {α : Type*} (n q : ℕ) (view : Word → α) :
     · exact Or.inr ⟨measure (view (file n true)), same ▸ no, yes⟩
     · exact Or.inl same
   · rintro (different | ⟨E, no, yes⟩)
-    · refine ⟨fun seen => declareBit q (decide (seen = view (file n true))), ?_, ?_⟩
-      · simp [different, declareBit_rate]
-      · norm_num [declareBit_rate]
+    · refine ⟨fun seen => constantVerdict q (decide (seen = view (file n true))), ?_, ?_⟩
+      · simp [different, constant_physical]
+      · norm_num [constant_physical]
     · exact ⟨fun _ => E, no, yes⟩
 
 /-- The head gets the public input, makes `t` ordinary transitions, and

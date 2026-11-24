@@ -46,4 +46,9 @@ theorem constant_rate (q : ℕ) (b : Bool) (p : ℝ) :
   rw [probability_eq]
   cases b <;> simp [constantVerdict,response,fromResponse,normalized]
 
+theorem constant_physical (q : ℕ) (b : Bool) (y : Word) :
+    probability (constantVerdict q b) (VerifierMaskFlagDensity.matrix y) = if b then 1 else 0 := by
+  rw [VerifierMaskFlagDensity.matrix_eq]
+  exact constant_rate q b (VerifierMaskSlotSuperposition.born y)
+
 end PhysicalPnp.VerifierMaskFlagMeasurement
