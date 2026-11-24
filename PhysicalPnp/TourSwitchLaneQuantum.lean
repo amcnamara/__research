@@ -104,5 +104,126 @@ theorem support_orthogonal (hk : 2≤k) {send : LanePerm k→Density J} {read : 
     (one_mode _ _ ((ok p r).trans (verdict_yes _ _ yes)) a ha)
     (zero_mode _ _ ((ok q r).trans (verdict_no _ _ no_)) b hb)
 
+
+theorem rank_sum (hk : 2≤k) {send : LanePerm k→Density J} {read : LanePerm k→Effect J}
+    (ok : ExactMixed send read) : (∑p,(send p).op.rank)≤Fintype.card J := by
+  classical
+  let S := (p : LanePerm k) × {j : J // (send p).positive.1.eigenvalues j≠0}
+  let v : S→Memory J := fun s=>(spectral (send s.1)).ket s.2.1
+  have ortho : Orthonormal ℂ v := by
+    refine ⟨fun s=>(spectral (send s.1)).unit _,?_⟩
+    rintro ⟨p,a⟩ ⟨q,b⟩ ne
+    by_cases same : p=q
+    · subst q
+      have ab : a.val≠b.val := fun h=>ne (by rw [Subtype.ext h])
+      exact (send p).positive.1.eigenvectorBasis.orthonormal.2 ab
+    · exact support_orthogonal hk ok same a.val b.val
+        (lt_of_le_of_ne ((spectral (send p)).nonneg _) a.property.symm)
+        (lt_of_le_of_ne ((spectral (send q)).nonneg _) b.property.symm)
+  have count := ortho.linearIndependent.fintype_card_le_finrank
+  change Fintype.card ((p : LanePerm k) × {j : J // (send p).positive.1.eigenvalues j≠0})≤_ at count
+  simpa only [Fintype.card_sigma,finrank_euclideanSpace,← Matrix.IsHermitian.rank_eq_card_non_zero_eigs] using count
+
+theorem mixed_lower (hk : 2≤k) {send : LanePerm k→Density J} {read : LanePerm k→Effect J}
+    (ok : ExactMixed send read) : k.factorial≤Fintype.card J := by
+  have count := Finset.sum_le_sum (s:=Finset.univ) (fun (p : LanePerm k) _=>QuantumSearchMixedAdvice.rank_positive (send p))
+  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,Fintype.card_perm,Fintype.card_fin] using
+    count.trans (rank_sum hk ok)
+
+theorem pure_at_saturation (hk : 2≤k) {send : LanePerm k→Density J} {read : LanePerm k→Effect J}
+    (ok : ExactMixed send read) (full : Fintype.card J=k.factorial) (p : LanePerm k) :
+    (send p).op.rank=1 := by
+  have low (q : LanePerm k) (_ : q∈Finset.univ) := QuantumSearchMixedAdvice.rank_positive (send q)
+  have dim : (∑_ : LanePerm k,(1:ℕ))=Fintype.card J := by simp [full,Fintype.card_perm]
+  have total := le_antisymm (Finset.sum_le_sum low) ((rank_sum hk ok).trans_eq dim.symm)
+  exact ((Finset.sum_eq_sum_iff_of_le low).mp total p (Finset.mem_univ _)).symm
+
+private def entry (b : Bool) : ℂ := if b then 1 else 0
+
+def detector (f : J→Bool) : Effect J where
+  op := Matrix.diagonal (fun i=>entry (f i))
+  positive := Matrix.PosSemidef.diagonal (fun i=>by cases h:f i <;> simp [entry,h])
+  complement := by
+    rw [←Matrix.diagonal_one,Matrix.diagonal_sub]
+    exact Matrix.PosSemidef.diagonal (fun i=>by cases h:f i <;> simp [entry,h])
+
+def basisState (i : J) : Density J where
+  op := Matrix.diagonal (fun j=>if j=i then 1 else 0)
+  positive := Matrix.PosSemidef.diagonal (fun j=>by split <;> simp)
+  trace_one := by simp [Matrix.trace_diagonal]
+
+theorem basis_read (f : J→Bool) (i : J) :
+    mixedProbability (detector f) (basisState i)=if f i then 1 else 0 := by
+  simp only [mixedProbability,detector,basisState,Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal,ite_mul,
+    one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  cases h:f i <;> simp [entry,h]
+
+theorem mode_read (f : J→Bool) (i : J) :
+    ketProbability (detector f) (mode i)=if f i then 1 else 0 := by
+  cases h:f i <;> simp [ketProbability,detector,mode,EuclideanSpace.single_apply,
+    dotProduct,Matrix.mulVec_diagonal,entry,h]
+
+/-- Each classical message labels an orthogonal basis vector. The suffix
+accepts the corresponding subset by a diagonal projector. -/
+theorem pure_iff (hk : 2≤k) :
+    (∃(send : LanePerm k→Memory J) (read : LanePerm k→Effect J),ExactPure send read) ↔
+      k.factorial≤Fintype.card J := by
+  constructor
+  · rintro ⟨s,r,ok⟩; exact pure_lower hk ok
+  · intro room
+    obtain ⟨s,a,ok⟩ := (TourSwitchLaneChannel.alphabet_iff J hk).mpr room
+    refine ⟨mode ∘ s,fun r=>detector (fun j=>a j r),fun p=>QuantumSearchRegister.mode_norm _,?_⟩
+    intro p r
+    have bit := Bool.eq_iff_iff.mpr ((ok p r).trans (TourSwitchLaneChannel.direct_exact k p r).symm)
+    simp only [Function.comp_apply,mode_read,verdict]
+    rw [bit]; rfl
+
+theorem mixed_iff (hk : 2≤k) :
+    (∃(send : LanePerm k→Density J) (read : LanePerm k→Effect J),ExactMixed send read) ↔
+      k.factorial≤Fintype.card J := by
+  constructor
+  · rintro ⟨s,r,ok⟩; exact mixed_lower hk ok
+  · intro room
+    obtain ⟨s,a,ok⟩ := (TourSwitchLaneChannel.alphabet_iff J hk).mpr room
+    refine ⟨basisState ∘ s,fun r=>detector (fun j=>a j r),?_⟩
+    intro p r
+    have bit := Bool.eq_iff_iff.mpr ((ok p r).trans (TourSwitchLaneChannel.direct_exact k p r).symm)
+    simp only [Function.comp_apply,basis_read,verdict]
+    rw [bit]; rfl
+
+/-- Senders and effects may use their entire row-major half words. -/
+def ExactFiles (k : ℕ) (send : Word→Density J) (read : Word→Effect J) : Prop :=
+  ∀p r : LanePerm k,
+    let yes := TourSwitchRawBranch.Hamiltonian (TourSwitchParse.matrix (2*k) (TourSwitchLaneChannel.file p r))
+    let prob := mixedProbability (read (TourSwitchLaneChannel.half 1 r)) (send (TourSwitchLaneChannel.half 0 p))
+    (yes → prob=1) ∧ (¬yes → prob=0)
+
+theorem raw_mixed_iff (hk : 2≤k) :
+    (∃(send : Word→Density J) (read : Word→Effect J),ExactFiles k send read) ↔ k.factorial≤Fintype.card J := by
+  constructor
+  · rintro ⟨s,a,ok⟩
+    apply mixed_lower hk (send:=fun p=>s (TourSwitchLaneChannel.half 0 p))
+      (read:=fun r=>a (TourSwitchLaneChannel.half 1 r))
+    intro p r
+    by_cases h : Tour p r
+    · rw [verdict_yes _ _ h]
+      exact (ok p r).1 ((TourSwitchLaneChannel.file_tour p r).mpr h)
+    · rw [verdict_no _ _ h]
+      exact (ok p r).2 (fun yes=>h ((TourSwitchLaneChannel.file_tour p r).mp yes))
+  · intro room
+    obtain ⟨s,a,ok⟩ := (mixed_iff (J:=J) hk).mpr room
+    refine ⟨s ∘ TourSwitchLaneChannel.unpack k 0,a ∘ TourSwitchLaneChannel.unpack k 1,?_⟩
+    intro p r
+    dsimp only
+    simp only [Function.comp_apply,TourSwitchLaneChannel.unpack_half,TourSwitchLaneChannel.file_tour,ok p r]
+    exact ⟨verdict_yes p r,verdict_no p r⟩
+
+theorem hundred_qubits (h : ℕ) :
+    (∃(send : LanePerm 100→Density (Fin h→Bool)) (read : LanePerm 100→Effect (Fin h→Bool)),
+      ExactMixed send read) ↔ 525≤h := by
+  rw [mixed_iff (by decide : 2≤100),←TourSwitchLaneChannel.hundred_bits h,
+    TourSwitchLaneChannel.bits_iff (by decide : 2≤100)]
+  simp
+
 end
 end PhysicalPnp.TourSwitchLaneQuantum
