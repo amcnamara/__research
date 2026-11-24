@@ -1,6 +1,8 @@
 import PhysicalPnp.TourSwitchSATSuccessor
 import PhysicalPnp.TourSwitchMergeWalk
 import PhysicalPnp.TourSwitchLayers
+import PhysicalPnp.TourSwitchRawBranch
+import PhysicalPnp.TourSwitchPresentation
 import Mathlib.Data.Fintype.Perm
 
 /-! One deterministic message crosses the cut between two fixed layers. Its
@@ -104,5 +106,79 @@ def layers (p r : LanePerm k) : Fin 2→LanePerm k := ![p,r]
 theorem graph_iff (p r : LanePerm k) : (TourSwitchLayers.lift (layers p r)).IsCycleOn Set.univ ↔ Tour p r := by
   rw [TourSwitchLayers.tour_iff,TourSwitchLayers.lap_list]
   simp [layers,List.ofFn_succ,TourSwitchLayers.runList,Tour]
+
+
+/-- Split the actual row-major square immediately after the first k rows. -/
+def half (layer : Fin 2) (p : LanePerm k) : Word :=
+  List.ofFn (fun z : Fin (k*(2*k)) =>
+    let ij : Fin k × Fin (2*k) := finProdFinEquiv.symm z
+    decide (ij.2=finProdFinEquiv (finRotate 2 layer,p ij.1)))
+
+def file (p r : LanePerm k) : Word := half 0 p ++ half 1 r
+
+@[simp] theorem half_length (l : Fin 2) (p : LanePerm k) : (half l p).length=2*k^2 := by
+  simp [half]; ring
+
+theorem file_length (p r : LanePerm k) : (file p r).length=4*k^2 := by simp [file]; ring
+
+def matrix (p r : LanePerm k) : TourSwitchParse.Matrix (2*k) := fun i j=>
+  decide (j=finProdFinEquiv (TourSwitchLayers.lift (layers p r) (finProdFinEquiv.symm i)))
+
+private theorem ofPairs (f : Fin u × Fin v→α) :
+    List.ofFn (fun t : Fin (u*v)=>f (finProdFinEquiv.symm t)) =
+    (List.ofFn (fun i : Fin u=>List.ofFn (fun j : Fin v=>f (i,j)))).flatten := by
+  rw [List.ofFn_mul]
+  apply congrArg List.flatten
+  apply congrArg List.ofFn
+  funext i
+  apply congrArg List.ofFn
+  funext j
+  have addr {h : i.val*v+j.val<u*v} : (⟨i.val*v+j.val,h⟩ : Fin (u*v))=finProdFinEquiv (i,j) := by
+    apply Fin.ext
+    change i.val*v+j.val=j.val+v*i.val
+    ac_rfl
+  rw [addr,Equiv.symm_apply_apply]
+
+theorem file_spelling (p r : LanePerm k) : TourSwitchWord.encode (matrix p r)=file p r := by
+  unfold TourSwitchWord.encode file half
+  rw [ofPairs (fun ij=>matrix p r ij.1 ij.2)]
+  have group := ofPairs (fun ij : Fin 2 × Fin k=>List.ofFn (fun j=>matrix p r (finProdFinEquiv ij) j))
+  simp only [Equiv.apply_symm_apply] at group
+  rw [group]
+  simp only [List.ofFn_succ,List.ofFn_zero,List.flatten_cons,List.flatten_nil,List.append_nil,
+    List.flatten_append]
+  simp only [matrix,Equiv.symm_apply_apply,TourSwitchLayers.lift,layers,Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  exact congrArg₂ List.append
+    (ofPairs (fun z : Fin k × Fin (2*k)=>decide (z.2=finProdFinEquiv (finRotate 2 0,p z.1)))).symm
+    (ofPairs (fun z : Fin k × Fin (2*k)=>decide (z.2=finProdFinEquiv (finRotate 2 1,r z.1)))).symm
+
+theorem file_tour (p r : LanePerm k) :
+    TourSwitchRawBranch.Hamiltonian (TourSwitchParse.matrix (2*k) (file p r)) ↔ Tour p r := by
+  rw [←file_spelling,TourSwitchWord.matrix_encode]
+  let e : (Fin 2×Fin k) ≃ Fin (2*k) := finProdFinEquiv
+  let s := TourSwitchLayers.lift (layers p r)
+  have forced (v : LanePerm (2*k)) : TourSwitchParse.Cover (matrix p r) v ↔ v=e.permCongr s := by
+    constructor
+    · intro hv
+      exact Equiv.ext fun i=>of_decide_eq_true (hv i)
+    · rintro rfl i
+      exact decide_eq_true rfl
+  constructor
+  · rintro ⟨v,ok,connected⟩
+    rw [(forced v).mp ok] at connected
+    exact (graph_iff p r).mp ((TourSwitchPresentation.conjugate_tour e s).mp connected)
+  · intro good
+    exact ⟨e.permCongr s,(forced _).mpr rfl,(TourSwitchPresentation.conjugate_tour e s).mpr
+      ((graph_iff p r).mpr good)⟩
+
+/-- The halves may be read with unrestricted local computation. The only
+information supplied to the suffix side about the prefix is the message. -/
+theorem raw_lower (hk : 2≤k) [Fintype Γ] (send : Word→Γ) (read : Γ→Word→Bool)
+    (works : ∀p r : LanePerm k,read (send (half 0 p)) (half 1 r)=true ↔
+      TourSwitchRawBranch.Hamiltonian (TourSwitchParse.matrix (2*k) (file p r))) :
+    k.factorial≤Fintype.card Γ :=
+  alphabet_lower hk (send:=fun p=>send (half 0 p)) (read:=fun g r=>read g (half 1 r))
+    (fun p r=>(works p r).trans (file_tour p r))
 
 end PhysicalPnp.TourSwitchLaneChannel
