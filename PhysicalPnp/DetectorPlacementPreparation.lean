@@ -88,7 +88,7 @@ private theorem base_lookup (F : CNF (Fin n)) (j : ℕ) :
     · rw [List.getElem?_append_right (by simpa using Nat.le_of_not_gt h)]
       simp [selected,h,clauseAt_set]
 
-/-- Lookup correctness, including every padding ticket; out-of-range numeric lookups
+/-- Lookup correctness includes every padding ticket. Out-of-range numeric lookups
 also default to the same filler. The finite fair-bit reader only uses in-range slots. -/
 theorem selected_set (F : CNF (Fin n)) (j : ℕ) :
     (selected F j).value.toFinset=(padded F)[j]?.getD filler := by
