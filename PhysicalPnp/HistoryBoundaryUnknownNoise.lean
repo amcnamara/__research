@@ -103,10 +103,51 @@ theorem observed [Fintype S] [DecidableEq S] (code : S → Cells b) (r : ℕ) (w
   exact HistoryBoundaryCodeNoise.observed_evolution code good R start rows
     ⟨fun j => received (load j),fun u j => received (faults u j)⟩ f t i
 
-private theorem exclusive_total (x y : Cells b) : directed x y + directed y x ≤ b := by
+open scoped symmDiff
+
+private theorem flips (x y : Cells b) : directed x y + directed y x = (x ∆ y).card := by
   have disj : Disjoint (x \ y) (y \ x) := Finset.disjoint_left.mpr
     (fun i hx hy => (Finset.mem_sdiff.mp hx).2 (Finset.mem_sdiff.mp hy).1)
-  simpa [directed,Finset.card_union_of_disjoint disj] using Finset.card_le_univ ((x \ y) ∪ (y \ x))
+  exact (Finset.card_union_of_disjoint disj).symm
+
+private theorem exclusive_total (x y : Cells b) : directed x y + directed y x ≤ b := by
+  simpa only [flips,Fintype.card_fin] using Finset.card_le_univ (x ∆ y)
+
+/-- Different codewords have disjoint sets of t-flip neighbors, even for
+t between the allowed physical radius r and the packing radius 2r. -/
+theorem packing {q b : ℕ} (code : Fin q → Cells b) (r t : ℕ) (works : Universal code r)
+    (radius : t ≤ 2*r) : q*b.choose t ≤ 2^b := by
+  let visit (p : Fin q × ClauseTriplePins.Position b t) := code p.1 ∆ p.2.val
+  have cost (i : Fin q) (s : ClauseTriplePins.Position b t) :
+      directed (code i) (visit (i,s)) + directed (visit (i,s)) (code i) = t := by
+    simpa only [flips,visit,symmDiff_symmDiff_cancel_left] using s.property
+  have injective : Function.Injective visit := by
+    rintro ⟨i,s⟩ ⟨j,u⟩ equal
+    have same : i=j := by
+      by_contra ij
+      have dist := (universal_iff code r).mp works
+      have f := dist i j ij
+      have g := dist j i (Ne.symm ij)
+      have left := cost i s
+      have right := cost j u
+      rw [←equal] at right
+      have forward := HistoryBoundaryCodeNoise.directed_triangle (code i) (visit (i,s)) (code j)
+      have reverse := HistoryBoundaryCodeNoise.directed_triangle (code j) (visit (i,s)) (code i)
+      omega
+    subst j
+    exact Prod.ext rfl (Subtype.ext (symmDiff_right_injective (code i) equal))
+  simpa [ClauseTriplePins.position_count] using Fintype.card_le_of_injective visit injective
+
+/-- The same 100-bit logical alphabet already needs more than 111 ports
+when the direction of a single flip is unknown. -/
+theorem hundred_lower (code : Fin (2^100) → Cells b) (works : Universal code 1) : 113≤b := by
+  have bits : 100≤b := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
+    (by simpa using packing code 1 0 works (by decide))
+  by_contra! below
+  have volume := (Nat.mul_le_mul_left (2^100) (Nat.choose_le_choose 2 bits)).trans
+    ((packing code 1 2 works (by decide)).trans (Nat.pow_le_pow_right (by decide) (by omega : b≤112)))
+  have numerical : 2^112 < 2^100*(Nat.choose 100 2) := by rw [Nat.choose_eq_fast_choose]; decide
+  exact Nat.not_le_of_lt numerical volume
 
 /-- The two words use complementary sets of ports. The first t coordinates
 form one word, and all remaining coordinates form the other. -/
