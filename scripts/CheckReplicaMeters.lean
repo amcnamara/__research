@@ -1,5 +1,6 @@
 import PhysicalPnp.ClauseTwoTerminalReplicaData
 import PhysicalPnp.ClauseSyndromeReplicaPrecision
+import PhysicalPnp.ClauseTwoTerminalReplicaColor
 
 /-! An independent integer-mask transfer table for every possible target.
 It reads neither the Walsh transform nor the difference recurrence when
@@ -52,6 +53,25 @@ private def raw (x : Word) (expected : ℕ) : IO Unit := do
       DataMeter.verdict x bit == (expected != 0) do throw (IO.userError "raw modular reconstruction")
   IO.println s!"{expected} models, {readings.length} switch-based primes, source primes {DataMeter.schedule x}."
 
+private def colors (es : List (Fin r × Fin r × Fin r)) (expected : ℕ) : IO Unit := do
+  let mixed (word : ℕ) (e : Fin r × Fin r × Fin r) :=
+    (word.testBit e.1.val != word.testBit e.2.1.val) || (word.testBit e.2.1.val != word.testBit e.2.2.val)
+  let good:=(List.range (2^r)).countP fun w=>es.all (mixed w)
+  let actual:=fileCount (ClauseTwoTerminal.ReplicaColor.file es)
+  unless good==expected && 0<actual && (2^r*actual)%3==good%3 do
+    throw (IO.userError "public coloring panel")
+  let labels:=Array.range (2^r)
+  let mut ways:=labels.map fun i=>if i=0 then 1 else 0
+  for (u,v,w) in es do
+    let old:=ways
+    let a:ℕ:=2^u.val
+    let b:ℕ:=2^v.val
+    let c:ℕ:=2^w.val
+    ways:=labels.map fun t=>old[t ^^^ a ^^^ b]!+old[t ^^^ b ^^^ c]!+old[t ^^^ a ^^^ c]!
+  let sign:=if es.length%2==0 then 1 else 2
+  unless (sign*2^r*ways[0]!)%3==good%3 do throw (IO.userError "even pair choices")
+  IO.println s!"{r} sites and {es.length} triples gave {good} proper colorings, {actual} successful switch tapes."
+
 def main : IO Unit := do
   for (r,ps) in ([(0,[]),(1,[(0,0),(1,1)]),(3,[(3,6)]),(4,[(3,12)]),
       (4,[(3,6),(5,10),(3,12)]),(5,[(3,12),(12,24),(17,6),(9,10)])] : List (ℕ × List (ℕ×ℕ))) do
@@ -71,6 +91,11 @@ def main : IO Unit := do
   let p:=schedule.headD 0
   let w:=ClauseTwoTerminal.ReplicaFiles.file positive p
   unless fileCount w%p != 0 do throw (IO.userError "two models survive the three-copy test")
+  colors (r:=0) [] 1
+  colors (r:=3) [(0,1,2)] 6
+  colors (r:=4) [(0,1,2),(0,1,3)] 10
+  colors (r:=3) [(0,1,0)] 4
+  colors (r:=7) [(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)] 0
 
 end CheckReplicaMeters
 
