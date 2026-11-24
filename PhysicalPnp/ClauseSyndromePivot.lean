@@ -31,7 +31,7 @@ theorem fiber (a : Signal r) (p : Fin r) (pivot : p∈a) (s t : Signal r) :
     · rfl
     · by_cases ht : p∈t <;> simp [reduceAt,Finset.mem_symmDiff,pivot,ht]
 
-theorem map_span (f : Signal r → Signal r) (zero : f ∅=∅) (add : ∀ a b,f (a ∆ b)=f a ∆ f b)
+theorem map_span {r d : ℕ} (f : Signal r → Signal d) (zero : f ∅=∅) (add : ∀ a b,f (a ∆ b)=f a ∆ f b)
     (xs : List (Signal r)) : span (xs.map f)=(span xs).image f := by
   induction xs with
   | nil=>simp [span,zero]
