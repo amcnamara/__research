@@ -1,6 +1,6 @@
 import PhysicalPnp.ClauseTwoTerminalReplicaInformation
 import PhysicalPnp.ClauseSyndromeReplicaPrecision
-import PhysicalPnp.ClauseTwoTerminalReplicaColor
+import PhysicalPnp.ClauseTwoTerminalReplicaColorCSP
 
 /-! An independent integer-mask transfer table for every possible target.
 It reads neither the Walsh transform nor the difference recurrence when
@@ -82,6 +82,17 @@ private def threshold : IO Unit := do
       throw (IO.userError "four-variable collision or prime cutoff")
     IO.println s!"The 93-bit control had {found} models and four original variables."
 
+private def pathInputs : IO Unit := do
+  let vs:=List.finRange 3
+  let triples:=vs.flatMap fun u=>vs.flatMap fun v=>vs.map fun w=>(u,v,w)
+  let cases:=[]::(triples.map ([·]) ++ triples.flatMap fun e=>triples.map fun f=>[e,f])
+  for es in cases do
+    let word:=ClauseTwoTerminal.ReplicaColor.CSP.emit es
+    let some panel:=ClauseTwoTerminal.Codec.parse word | throw (IO.userError "normalized constraint file")
+    let good:=(List.range 8).countP fun n=>es.all (fun e=>Color.mixed e (fun i=>n.testBit i.val))
+    unless panel.proper && (8*fileCount word)%3==good%3 do throw (IO.userError "repeated input coordinates")
+  IO.println s!"All {cases.length} ordered constraint lists on three vertices normalized to proper panels."
+
 def main : IO Unit := do
   for (r,ps) in ([(0,[]),(1,[(0,0),(1,1)]),(3,[(3,6)]),(4,[(3,12)]),
       (4,[(3,6),(5,10),(3,12)]),(5,[(3,12),(12,24),(17,6),(9,10)])] : List (ℕ × List (ℕ×ℕ))) do
@@ -107,6 +118,7 @@ def main : IO Unit := do
   colors (r:=3) [(0,1,0)] 4
   colors (r:=7) [(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)] 0
   threshold
+  pathInputs
 
 end CheckReplicaMeters
 
