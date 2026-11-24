@@ -119,5 +119,75 @@ theorem quantum_iff (r : ℕ) (p : ℝ) (hp : p∈Set.Icc (0:ℝ) 1) :
       dsimp only [a]
       linarith
 
+theorem classical_iff (r : ℕ) (p : ℝ) (hp : p∈Set.Icc (0:ℝ) 1) :
+    (∃f : Transcript r→Probability,accept f 0≤1/3 ∧ 2/3≤accept f p) ↔ (1-p)^r≤1/2 := by
+  rw [←quantum_iff r p hp]
+  constructor
+  · rintro ⟨f,no,yes⟩
+    refine ⟨fromResponse f,?_,?_⟩
+    · simpa only [probability_eq,diagonal_response,accept,sub_zero] using no
+    · simpa only [probability_eq,diagonal_response,accept] using yes
+  · rintro ⟨E,no,yes⟩
+    exact ⟨response E,by simpa only [accept,sub_zero,probability_eq] using no,by rwa [←born]⟩
+
+/-- One rare false configuration and `2^n` true configurations. -/
+def rare (n : ℕ) : ℝ := 1/((2:ℝ)^n+1)
+
+theorem rare_mem (n : ℕ) : rare n∈Set.Icc (0:ℝ) 1 := by
+  constructor
+  · unfold rare; positivity
+  · unfold rare
+    apply (div_le_one (by positivity)).mpr
+    linarith only [show 0≤(2:ℝ)^n by positivity]
+
+theorem true_mass (n : ℕ) : 1-rare n=2^n/((2:ℝ)^n+1) := by
+  unfold rare
+  field_simp
+
+/-- A reliable decision changes its rate enough that at least half the
+YES transcript mass must contain a false bit. -/
+theorem quantum_budget (n : ℕ) (E : Effect (Transcript r))
+    (no : probability E (qubit 1)≤1/3)
+    (yes : 2/3≤probability E (qubit (1-rare n))) : 2^n+1≤2*r := by
+  have miss := (quantum_iff r (rare n) (rare_mem n)).mp ⟨E,no,yes⟩
+  have seen := VerifierMaskFlagMeasurement.hit_probability_le r (rare n) (rare_mem n)
+  have needed : 1/2≤(r:ℝ)*rare n := by linarith
+  rw [rare,mul_one_div] at needed
+  have scaled := (le_div_iff₀ (by positivity : (0:ℝ)<2^n+1)).mp needed
+  exact_mod_cast (show (2:ℝ)^n+1≤2*(r:ℝ) by linarith only [scaled])
+
+theorem three_budget (n : ℕ) (E : Effect (Transcript r))
+    (no : probability E (qubit 1)≤1/3)
+    (yes : 2/3≤probability E (qubit (1-rare n))) : 2^n+1≤3*r := by
+  have := quantum_budget n E no yes
+  omega
+
+/-- `2^n` copies suffice: Bernoulli's inequality gives
+`(1+1/2^n)^(2^n) ≥ 2`, the reciprocal of the all-true record mass. -/
+theorem enough (n : ℕ) :
+    ∃E : Effect (Transcript (2^n)),probability E (qubit 1)≤1/3 ∧
+      2/3≤probability E (qubit (1-rare n)) := by
+  apply (quantum_iff _ _ (rare_mem n)).mpr
+  let M : ℝ:=2^n
+  have pos : 0<M := by dsimp [M]; positivity
+  have lower : -1≤(1:ℝ)+1/M := by linarith only [show 0≤1/M by positivity]
+  have ber:=one_add_mul_sub_le_pow (a:=1+1/M) lower (2^n)
+  have base : (1-rare n)*(1+1/M)=1 := by
+    rw [true_mass]; change (M/(M+1))*(1+1/M)=1
+    field_simp
+  have boost : 2≤(1+1/M)^(2^n) := by
+    simpa only [Nat.cast_pow,Nat.cast_ofNat,add_sub_cancel_left,
+      mul_one_div,show (2:ℝ)^n/M=1 from div_self pos.ne',one_add_one_eq_two] using ber
+  have product : (1-rare n)^(2^n)*(1+1/M)^(2^n)=1 := by rw [←mul_pow,base,one_pow]
+  have amplified:=mul_le_mul_of_nonneg_left boost (pow_nonneg (sub_nonneg.mpr (rare_mem n).2) (2^n))
+  linarith only [product,amplified]
+
+/-- With no copies the all-true record has probability one under both inputs. -/
+theorem zero_copies (p : ℝ) (hp : p∈Set.Icc (0:ℝ) 1) :
+    ¬∃E : Effect (Transcript 0), probability E (qubit 1)≤1/3 ∧
+      2/3≤probability E (qubit (1-p)) := by
+  rw [quantum_iff 0 p hp]
+  norm_num
+
 end
 end PhysicalPnp.ClauseFrontierSupportCopies
