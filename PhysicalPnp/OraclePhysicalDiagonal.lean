@@ -27,39 +27,49 @@ private theorem step_spec (seed : Prefix) (r : ℕ→ℕ→Reader) (small : ∀i
       (machine n).trace a=(machine n).trace p.read ∧ (machine n).run a≠slice a n :=
   Classical.choose_spec (extend_stage (stages seed r small j) (r (Nat.unpair j).1) (small _))
 
+/-- After as many strict prefix extensions as an address has bits, that
+address is fixed. This evaluator uses only the supplied finite stages. -/
+def limitRead (s : ℕ→Prefix) (w : Word) := (s w.length).read w
+
+theorem stage_number_le (s : ℕ→Prefix) (grow : ∀j,(s j).limit<(s (j+1)).limit) (j : ℕ) :
+    j≤(s j).limit := by
+  induction j with
+  | zero=>exact Nat.zero_le _
+  | succ j ih=>exact Nat.succ_le_of_lt (ih.trans_lt (grow j))
+
+theorem limit_frozen (s : ℕ→Prefix) (grow : ∀j,(s j).limit<(s (j+1)).limit)
+    (preserve : ∀j,Extends (s j) (s (j+1)).read) (j : ℕ) : Extends (s j) (limitRead s) := by
+  have strict : StrictMono (fun i=>(s i).limit) := strictMono_nat_of_lt_succ grow
+  have later (i m : ℕ) (h : i≤m) : Extends (s i) (s m).read := by
+    induction m,h using Nat.le_induction with
+    | base=>intro w hw; rfl
+    | succ m h ih=>
+      intro w hw
+      exact (preserve m w (hw.trans (strict.monotone h))).trans (ih w hw)
+  intro w hw
+  rcases le_total j w.length with h|h
+  · exact later j w.length h w hw
+  · exact (later w.length j h w (stage_number_le s grow _)).symm
+
+theorem limit_sparse (s : ℕ→Prefix) : Sparse (limitRead s) := by
+  intro u v eq hu hv
+  change (s u.length).read u=true at hu
+  change (s v.length).read v=true at hv
+  rw [eq] at hu
+  exact (s v.length).sparse u v eq hu hv
+
 theorem fixed_extension (seed : Prefix) (r : ℕ→ℕ→Reader) (small : ∀i,Short (r i)) :
     ∃a : Oracle,Sparse a ∧ Extends seed a ∧
       ∀i lower : ℕ,∃n>lower,(r i n).run a≠language a (unary n) := by
   let s:=stages seed r small
-  have strict : StrictMono (fun j=>(s j).limit) := strictMono_nat_of_lt_succ (fun j=>(step_spec seed r small j).1)
-  have grows (j : ℕ) : j≤(s j).limit := by
-    induction j with
-    | zero=>exact Nat.zero_le _
-    | succ j ih=>exact Nat.succ_le_of_lt (ih.trans_lt (strict (Nat.lt_succ_self j)))
-  have later (i j : ℕ) (h : i≤j) : Extends (s i) (s j).read := by
-    induction j,h using Nat.le_induction with
-    | base=>intro w hw; rfl
-    | succ j h ih=>
-      intro w hw
-      exact ((step_spec seed r small j).2.1 w (hw.trans (strict.monotone h))).trans (ih w hw)
-  let a : Oracle := fun w=>(s w.length).read w
-  have frozen (j : ℕ) : Extends (s j) a := by
-    intro w hw
-    rcases le_total j w.length with h|h
-    · exact later j w.length h w hw
-    · exact (later w.length j h w (grows _)).symm
-  have sparse : Sparse a := by
-    intro u v eq hu hv
-    change (s u.length).read u=true at hu
-    change (s v.length).read v=true at hv
-    rw [eq] at hu
-    exact (s v.length).sparse u v eq hu hv
-  refine ⟨a,sparse,frozen 0,?_⟩
+  have grow (j : ℕ) : (s j).limit<(s (j+1)).limit := (step_spec seed r small j).1
+  have frozen:=limit_frozen s grow (fun j=>(step_spec seed r small j).2.1)
+  refine ⟨limitRead s,limit_sparse s,frozen 0,?_⟩
   intro i lower
   let j:=Nat.pair i lower
   obtain ⟨n,hn,_,preserve⟩ := (step_spec seed r small j).2.2
-  have hit:=(preserve a (frozen (j+1))).2
-  refine ⟨n,((Nat.right_le_pair i lower).trans (grows j)).trans_lt hn,?_⟩
+  have hit:=(preserve _ (frozen (j+1))).2
+  refine ⟨n,((Nat.right_le_pair i lower).trans (stage_number_le s grow j)).trans_lt hn,?_⟩
   simpa [j] using hit
 
 /-- Fuel is spent only on addressed reads. A leaf at exactly the budget
@@ -91,7 +101,7 @@ theorem clip_run (k : ℕ) (r : Reader) (a : Oracle) (fits : r.cost a≤k) : (cl
     | ask q child=>
       exact ih (child (a q)) (Nat.le_of_succ_le_succ fits)
 
-theorem polynomial_short (r : ℕ→Reader) (p : Polynomial ℕ) : Short (fun n=>clip (p.eval n) (r n)) := by
+theorem fresh_length (p : Polynomial ℕ) (lower : ℕ) : ∃n>lower,p.eval n<2^n := by
   have growth : ∃C d : ℕ,∀n : ℕ,1≤n → p.eval n≤C*n^d := by
     induction p using Polynomial.induction_on' with
     | monomial k c=>exact ⟨c,k,fun n _=>by simp⟩
@@ -104,11 +114,15 @@ theorem polynomial_short (r : ℕ→Reader) (p : Polynomial ℕ) : Short (fun n=
         ((bq n hn).trans (Nat.mul_le_mul_left D (Nat.pow_le_pow_right hn (le_max_right ..))))
   obtain ⟨C,d,cap⟩:=growth
   obtain ⟨N,big⟩:=Filter.eventually_atTop.mp (pow_dominates C d)
-  intro lower
   let n:=max lower N+1
   have previous : lower<n := (le_max_left ..).trans_lt (Nat.lt_succ_self _)
   have grown : N≤n := (le_max_right ..).trans (Nat.le_succ _)
-  exact ⟨n,previous,fun a=>(clip_cost _ _ a).trans_lt ((cap n (Nat.succ_pos _)).trans_lt (big n grown))⟩
+  exact ⟨n,previous,(cap n (Nat.succ_pos _)).trans_lt (big n grown)⟩
+
+theorem polynomial_short (r : ℕ→Reader) (p : Polynomial ℕ) : Short (fun n=>clip (p.eval n) (r n)) := by
+  intro lower
+  obtain ⟨n,fresh,larger⟩:=fresh_length p lower
+  exact ⟨n,fresh,fun a=>(clip_cost _ _ a).trans_lt larger⟩
 
 /-- Codes may perform arbitrary computation between reads. The price here
 is the number of one-word queries. A correct reader for this memory must
