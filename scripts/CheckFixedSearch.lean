@@ -10,7 +10,7 @@ import PhysicalPnp.FixedSearchPositiveMirror
 import PhysicalPnp.FixedSearchTimedGuest
 import PhysicalPnp.FixedSearchPortLog
 import PhysicalPnp.FixedSearchCrossingPrepared
-import PhysicalPnp.FixedSearchClockedDescription
+import PhysicalPnp.FixedSearchCommonUnits
 
 open PhysicalPnp FixedSearch Std.Sat
 
@@ -191,6 +191,15 @@ private def descriptionChecks : IO Unit := do
           "The binary description changed the guest, timeout or witness"
         cases := cases+1
   IO.println s!"All {cases} binary descriptions obeyed their guest and timeout. All three pins recovered the original formula."
+  let positiveUnit := ClockedDescription.Units.file true
+  let negativeUnit := ClockedDescription.Units.file false
+  check (positiveUnit.length==6 && negativeUnit.length==6 && ClockedDescription.decode [] positiveUnit==some [true] &&
+    ClockedDescription.decode [false,false] negativeUnit==some [false]) "The individual unit descriptions failed"
+  for j in List.range 63 do
+    let c := OracleCantorCode.unrank j
+    check (!(ClockedDescription.decode c positiveUnit).isSome || !(ClockedDescription.decode c negativeUnit).isSome)
+      "A common five-bit description unexpectedly solved both signed units"
+  IO.println "Two six-bit yes files used separate zero- and two-bit codes. All 63 shared codes through five bits missed one."
 
 def main : IO Unit := do
   tapeChecks
