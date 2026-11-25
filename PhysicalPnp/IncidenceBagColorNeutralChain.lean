@@ -93,12 +93,13 @@ def update (z : Cell) : Change→Cell
   | .inl b=>(b,z.2)
   | .inr (i,v)=>(z.1,Function.update z.2 i v)
 
-def step (s : State m) (o : Op m) : State m := Function.update s o.1 (update (s o.1) o.2)
+def step (s : State m) (o : Op m) (i : Fin m) : Cell :=
+  if i=o.1 then update (s i) o.2 else s i
 
 @[simp] theorem step_here (s : State m) (j : Fin m) (op : Change) : step s (j,op) j=update (s j) op :=
-  Function.update_self ..
+  by simp [step]
 @[simp] theorem step_other (s : State m) (j l : Fin m) (op : Change) (apart:l≠j) :
-    step s (j,op) l=s l := Function.update_of_ne apart ..
+    step s (j,op) l=s l := by simp [step,apart]
 
 def finish (s : State m) : List (Op m)→State m
   | []=>s

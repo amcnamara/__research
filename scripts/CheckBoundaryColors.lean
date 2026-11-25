@@ -1,11 +1,12 @@
 import PhysicalPnp.IncidenceBagColorSATBits
 import PhysicalPnp.IncidenceBagColorFileReadGuardWork
 import PhysicalPnp.IncidenceBagColorFileReadNative
+import PhysicalPnp.IncidenceBagColorNeutralChain
 import PhysicalPnp.IncidenceBagColorNeutralEnergyRaw
 import PhysicalPnp.IncidenceBagColorNeutralFibers
-import PhysicalPnp.IncidenceBagColorPoolRead
+import PhysicalPnp.IncidenceBagColorPoolExactTips
 import PhysicalPnp.IncidenceBagColorSATMenuChannel
-import PhysicalPnp.IncidenceBagColorSATMenuMass
+import PhysicalPnp.IncidenceBagColorSATMenuIndex
 import PhysicalPnp.IncidenceBagColorLists
 import PhysicalPnp.IncidenceBagColorStream
 import PhysicalPnp.IncidenceBagColorTwoThirdWheel
@@ -151,6 +152,16 @@ private def physicalStates : IO Unit := do
       let energeticallyGood:=(Finset.univ.filter (fun h : SAT.Local c.length → SAT.Palette =>
         SAT.Neutral.Energy.row c a h==0)).card
       require (energeticallyGood==1) "local energy correction"
+  for m in List.range 7 do
+    let ops:=SAT.Neutral.Barrier.route m
+    let initial:=SAT.Neutral.Barrier.base m false
+    let chain:=SAT.Neutral.Chain.route m
+    let start:=SAT.Neutral.Chain.ground m false
+    require (chain.length==9*m && SAT.Neutral.Chain.peak start chain≤3 &&
+      decide (SAT.Neutral.Chain.finish start chain=SAT.Neutral.Chain.ground m true))
+      "finite-degree single-site energy route"
+    require (ops.length==8*m+1 && SAT.Neutral.Barrier.peak initial ops==(if m==0 then 0 else m+1) &&
+      decide (SAT.Neutral.Barrier.finish initial ops=SAT.Neutral.Barrier.base m true)) "single-site energy barrier"
   for (x,yes) in [([],false),([false],true),(BinarySATRaw.code [[]],false),
       (BinarySATRaw.code [[([],true)],[([],false)]],false)] do
     require (SAT.Neutral.Energy.zeroDecision x==yes) "finite-state energy search on original file"
@@ -170,6 +181,21 @@ private def channels : IO Unit := do
       let colors:=List.ofFn (SAT.fromModel (SAT.Menu.source s) s)
       require (((List.finRange 3).map colors.count)==[6*k+1,4*k+1,3*k+1] &&
         (PoolRead.clip board.sites tips).card==3*k+1) "exact class population"
+      for i in List.finRange k do
+        for b in [true,false] do
+          let full:=SAT.Menu.Index.word s i b
+          require (full==SAT.Menu.Index.stored s ++ SAT.Menu.Index.request i b &&
+            SAT.Menu.Index.reader full == (s i==b)) "same physical prefix with a late yes/no request"
+      let supplied:=PoolExact.Tips.propose x
+      require (supplied.value==tips && supplied.work ≤ PoolExact.Tips.setup x.length)
+        "raw proposal generation and charge"
+      let w:=SAT.Menu.Native.mask x
+      let writer:=SAT.Menu.Native.machine
+      let z:=writer.run (writer.initial x []) (2*x.length+3)
+      let tape:=SAT.Menu.Native.display ∘ z.tape
+      require (BinarySATVerifier.accepts x w && w.count true==2*k && z.control == .halt true && z.pos==0 &&
+        (List.range x.length).all (fun i=>tape i == .bit (w[i]?.getD false)) &&
+        tape (-1) == .blank && tape x.length == .delimiter) "physical signed-file witness tape"
       if k≤1 then
         require ((PoolRead.run x ⟨tips,0⟩).value && !(PoolRead.run x ⟨tips.drop 1,0⟩).value)
           "minimum pool versus dropping one site"
@@ -193,7 +219,7 @@ def run : IO Unit := do
   channels
   physicalStates
   rowCopy
-  IO.println "Checked eight encoded SAT graphs, 32 loop/triangle/duplicate-edge demands, 64 twin-triangle streams and guarded raw files, two actual one-head executions, false-positive and false-negative controls, six wheel decisions, 192 tripartite and 16 original-file cross-checks, pool clipping, 1,365 independent helper-mask checks, nine occurrence-order comparisons, actual bond and corrected energies, four communication budgets, 15 color histograms, and zero-width table delimiters."
+  IO.println "Checked eight encoded SAT graphs, 32 loop/triangle/duplicate-edge demands, 64 twin-triangle streams and guarded raw files, two actual one-head executions, false-positive and false-negative controls, six wheel decisions, 192 tripartite and 16 original-file cross-checks, pool clipping, 1,365 independent helper-mask checks, nine occurrence-order comparisons, actual bond and corrected energies, four communication budgets, 15 color histograms and physical witness tapes, paired high-fanout and chain energies, 68 late SAT queries, and zero-width table delimiters."
 
 end CheckBoundaryColors
 
