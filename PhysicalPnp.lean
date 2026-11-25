@@ -1,9 +1,13 @@
 import PhysicalPnp.AnchoredGridSearch
+import PhysicalPnp.AnchoredWordCNFLower
 import PhysicalPnp.AnchoredWordCNFSize
 import PhysicalPnp.AnchoredWordCNFWork
 import PhysicalPnp.AnchoredWordControlRaw
 import PhysicalPnp.AnchoredWordControlSpelling
 import PhysicalPnp.AnchoredWordGrid
+import PhysicalPnp.AnchoredWordProjectionComparison
+import PhysicalPnp.AnchoredWordRawCost
+import PhysicalPnp.AnchoredWordSensor
 import PhysicalPnp.BackgroundAdvice
 import PhysicalPnp.BackgroundLocal
 import PhysicalPnp.BackgroundNative
@@ -170,6 +174,7 @@ import PhysicalPnp.EqualityChainCutTable
 import PhysicalPnp.EqualityChainEnergyParity
 import PhysicalPnp.EqualityChainMoments
 import PhysicalPnp.EqualityChainObservers
+import PhysicalPnp.ExplicitZeroCompiler
 import PhysicalPnp.FermionParity
 import PhysicalPnp.FilterComposition
 import PhysicalPnp.FiniteFilterCNF
