@@ -92,6 +92,46 @@ theorem incident_bound (e p : Order n) (i : Fin n) : (incident e p i).card ≤ 6
   rw [incident_eq]
   exact (around e p i).toFinset_card_le
 
+/-- Distinct port-pair occurrences inducing one specified unordered coupling. -/
+def bonds (e p : Order n) (u v : Fin n) : Finset (Pair n) :=
+  Finset.univ.filter (fun t => endpoints e p t=(u,v) ∨ endpoints e p t=(v,u))
+
+def Proper (e p : Order n) := ∀ i, i≠e i ∧ i≠p i ∧ e i≠p i
+
+private theorem one_bond (e p : Order n) (proper : Proper e p) (u v i : Fin n) (s t : Fin 3)
+    (a : (i,s)∈bonds e p u v) (b : (i,t)∈bonds e p u v) : s=t := by
+  obtain ⟨h1,h2,h3⟩ := proper i
+  simp only [bonds,Finset.mem_filter,Finset.mem_univ,true_and,Prod.mk.injEq] at a b
+  fin_cases s <;> fin_cases t <;> first | rfl |
+    (simp [endpoints,Prod.ext_iff] at a b
+     rcases a with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> simp_all [Ne.symm])
+
+/-- In three distinct ports, the pair appears at most once per row. Each
+site occurs in at most three different rows, so its pair coefficient is at most six. -/
+theorem proper_coupling (e p : Order n) (proper : Proper e p) (u v : Fin n) :
+    2*(bonds e p u v).card ≤ 6 := by
+  let rows : Finset (Fin n) := [u,e.symm u,p.symm u].toFinset
+  have sizes : rows.card≤3 := List.toFinset_card_le [u,e.symm u,p.symm u]
+  have injection : Set.InjOn Prod.fst (bonds e p u v : Set (Pair n)) := by
+    rintro ⟨i,s⟩ a ⟨j,t⟩ b eq
+    change i=j at eq
+    subst j
+    exact congrArg (Prod.mk i) (one_bond e p proper u v i s t a b)
+  have subset : (bonds e p u v).image Prod.fst ⊆ rows := by
+    rintro i h
+    obtain ⟨⟨j,k⟩,a,rfl⟩:=Finset.mem_image.mp h
+    obtain a := (Finset.mem_filter.mp a).2
+    fin_cases k <;> simp [endpoints,Prod.ext_iff] at a <;>
+      rcases a with ⟨a,b⟩|⟨a,b⟩ <;>
+      simp only [rows,List.mem_toFinset,List.mem_cons,List.not_mem_nil,or_false] <;>
+      simp_all [e.apply_eq_iff_eq_symm_apply,p.apply_eq_iff_eq_symm_apply]
+  have bound := (Finset.card_le_card subset).trans sizes
+  rw [Finset.card_image_of_injOn injection] at bound
+  omega
+
+theorem coupling_six : 2*(bonds (SharingCircle.rot 3) (SharingCircle.rot 3).symm 0 1).card=6 := by
+  decide
+
 /-- Removing an endpoint of one active port-pair removes at least that
 occurrence, including when the other endpoint denotes the very same site. -/
 theorem erase_decreases (e p : Order n) (S : Finset (Fin n)) (t : Pair n) (hit : t∈active e p S) :
@@ -171,6 +211,12 @@ theorem ground_eq (e p : Order n) : ground e p=(n:ℤ)-2*(alpha e p:ℤ) := by
     have h := (repair_size e p (support a)).trans
       (Nat.add_le_add_right (pack_le _ _ _ (repair_free e p (support a))) _)
     omega
+
+theorem packed_ground (e p : Order n) : ∃ S : Finset (Fin n),
+    Free e p S ∧ S.card=alpha e p ∧ energy e p (bits (selected S))=ground e p := by
+  obtain ⟨S,free,size⟩ := max_pack e p
+  have zero : collisions e p S=0 := Finset.card_eq_zero.mpr free
+  exact ⟨S,free,size,by simp [energy_set,ground_eq,size,zero]⟩
 
 theorem sat_iff (e p : Order n) :
     3*ground e p=(n:ℤ) ↔ HistoryCNF.BinarySAT (word e p) := by
