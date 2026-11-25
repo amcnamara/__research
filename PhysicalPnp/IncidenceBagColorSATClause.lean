@@ -77,6 +77,21 @@ def extendRow (c : CNF.Clause (Fin n)) (a : Bits n) : Local c.length→Palette :
     let uv:=helpers (seen c a j.val) (a (c.get j).1 == (c.get j).2)
     if q=0 then uv.1 else uv.2)
 
+/-- The forward certificate uses the prefix disjunction for each carry. -/
+theorem extendRow_proper (c : CNF.Clause (Fin n)) (a : Bits n) (yes : c.eval a=true) :
+    Proper (rowLinks c) (Sum.elim (commonColor a) (extendRow c a)) := by
+  refine (row_spec c _).mpr ⟨by change (0 : Fin 3)≠1; decide,?_,?_,?_⟩
+  · change bitColor (seen c a c.length)≠0
+    simp [seen,yes,bitColor]
+  · intro j
+    change bitColor _≠2
+    cases seen c a j.val <;> decide
+  · intro j
+    change Fits (bitColor (seen c a j.val)) (commonColor a (literal _))
+      (bitColor (seen c a (j.val+1))) _ _
+    rw [literal_color,seen_step]
+    exact gadget_or _ _
+
 theorem row_iff (c : CNF.Clause (Fin n)) (a : Bits n) :
     (row c).Admits (commonColor a) ↔ c.eval a=true := by
   rw [row_named]
@@ -100,18 +115,7 @@ theorem row_iff (c : CNF.Clause (Fin n)) (a : Bits n) :
         rw [ih,absent] at fit
         exact equal_inputs _ _ _ _ fit
     exact finish (zero (Fin.last c.length))
-  · intro yes
-    refine ⟨extendRow c a,(row_spec c _).mpr ⟨by change (0 : Fin 3)≠1; decide,?_,?_,?_⟩⟩
-    · change bitColor (seen c a c.length)≠0
-      simp [seen,yes,bitColor]
-    · intro j
-      change bitColor _≠2
-      cases seen c a j.val <;> decide
-    · intro j
-      change Fits (bitColor (seen c a j.val)) (commonColor a (literal _))
-        (bitColor (seen c a (j.val+1))) _ _
-      rw [literal_color,seen_step]
-      exact gadget_or _ _
+  · exact fun yes=>⟨extendRow c a,extendRow_proper c a yes⟩
 
 theorem row_sizes (c : CNF.Clause (Fin n)) :
     (row c).fresh=1+3*c.length ∧ (row c).wires.length=3+6*c.length := by
