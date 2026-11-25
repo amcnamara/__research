@@ -10,7 +10,7 @@ namespace PhysicalPnp.IncidenceBag.Color.SAT.Menu.Index
 
 open Std.Sat
 open VerifierMaskHornRecovery
-open private spelled written from PhysicalPnp.FixedSearchLast
+open private spelled spelling written from PhysicalPnp.FixedSearchLast
 open private trace from PhysicalPnp.IncidenceBagColorSATMenuNative
 
 def formula (s : Bits k) (i : Fin k) (b : Bool) : CNF (Fin k) := source s ++ [unit i b]
@@ -81,6 +81,53 @@ theorem matched (s : Bits k) (i : Fin k) :
   refine ⟨(binary ..).mpr rfl,?_,stored s++[true,true],BinarySATRaw.digitsCode i.val.bits++[false,false],?_⟩
   · rw [binary]; cases s i <;> decide
   · intro b; rw [split,request_bits,List.append_assoc]
+
+private def recordBytes (F : CNF (Fin k)) := VerifierMaskHornPadding.records (spelled F)
+
+private theorem record_append (F G : CNF (Fin k)) : recordBytes (F++G)=recordBytes F++recordBytes G := by
+  simp [recordBytes,spelled,VerifierMaskHornPadding.records]
+
+private theorem unit_record (i : Fin k) (b : Bool) :
+    recordBytes [unit i b]=[true,true]++b::(BinarySATRaw.digitsCode i.val.bits++[false]) := by
+  change true::true::b::((BinarySATRaw.digitsCode i.val.bits++[false])++[])=_
+  simp
+
+private theorem untouched (ls : List (Fin k)) (s : Bits k) (i : Fin k) (b : Bool) (absent : i∉ls) :
+    groups ls (Function.update s i b)=groups ls s := by
+  apply List.flatMap_congr
+  intro j hit
+  have different : j≠i := fun e=>absent (e ▸ hit)
+  simp [Function.update_of_ne different]
+
+/-- With any chosen query held fixed, switching its one stored sign changes
+exactly one original raw bit. Both surrounding byte strings are identical. -/
+theorem stored_bit (s : Bits k) (i : Fin k) :
+    ∃ pre post : Word,∀b,stored (Function.update s i b)=pre++b::post := by
+  obtain ⟨l,r,parts⟩:=List.append_of_mem (List.mem_finRange i)
+  have nd:=List.nodup_finRange k
+  rw [parts] at nd
+  have left : i∉l := fun h=>(List.nodup_append.mp nd).2.2 h List.mem_cons_self
+  have right : i∉r := (List.nodup_cons.mp (List.nodup_append.mp nd).2.1).1
+  refine ⟨recordBytes (groups l s)++[true,true],
+    (BinarySATRaw.digitsCode i.val.bits++[false])++recordBytes (taut i::groups r s),?_⟩
+  intro b
+  have separate (a : Bits k) : groups (l++i::r) a=groups l a++([unit i (a i)]++(taut i::groups r a)) := by
+    simp [groups,List.flatMap_append]
+  change recordBytes (groups (List.finRange k) (Function.update s i b))=_
+  rw [parts,separate,Function.update_self,untouched _ _ _ _ left,untouched _ _ _ _ right,
+    record_append,record_append,unit_record]
+  simp [List.append_assoc]
+
+theorem fixed_request (s : Bits k) (i : Fin k) :
+    ∃ pre post : Word,∀a,word (Function.update s i a) i true=pre++a::post ∧
+      (HistoryCNF.BinarySAT (word (Function.update s i a) i true) ↔ a=true) := by
+  obtain ⟨l,r,aligned⟩:=stored_bit s i
+  refine ⟨l,r++request i true,fun a=>⟨?_,?_⟩⟩
+  · rw [split,aligned]; simp [List.append_assoc]
+  · rw [binary,Function.update_self]
+
+theorem original_index (s : Bits k) (i : Fin k) :
+    HistoryCNF.binarySATLanguage (stored s ++ request i true)=s i := by rw [←split,binary_value]; simp
 
 def reader (x : Word) := BinarySATVerifier.accepts x (Native.mask x)
 
