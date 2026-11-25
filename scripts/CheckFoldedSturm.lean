@@ -1,4 +1,4 @@
-import PhysicalPnp.FoldedPulseSturmBlocks
+import PhysicalPnp.FoldedPulseSturmSkip
 import PhysicalPnp.FoldedSATProbeFiles
 import PhysicalPnp.ClauseSpectralCompleteness
 
@@ -24,6 +24,8 @@ private def typed (n : ℕ) (tag : String) (words : List Word) (multiplicity : �
       let reference:=ClauseSpectralCompleteness.modelCount board.source
       check (board.names==n && reference==multiplicity) "Packed dimension or truth table disagreed"
       let stat:=raw word J
+      if J==c then
+        check (stat.changes==rawSkip word) s!"Geometric scan disagreed on {tag}/{n}"
       if J≤32 then
         let second:=blockCount (bond J) ((List.range J).map (diagonal board.source J)) 0
         check (stat.changes==second) s!"Rational factorization disagreed on {tag}/{n}/{J}"
@@ -47,7 +49,11 @@ private def controls (n : ℕ) : IO Unit := do
     typed (k+1) "opposed" (signs.map (fun s=>ProbeFiles.word s false)) 0
 
 def main : IO Unit := do
-  for a in [[0],[0,0],[0,3,2],[1,1],[-1,-1],[-1,0,1],[-2,1,0,1]] do
-    check ((run 1 a).changes==blockCount 1 a 0) "Exact-zero pivot controls disagreed"
+  let synthetic : List (List ℤ × ℕ) :=
+    [([0],0),([0,0],1),([0,3,2],1),([1,1],0),([-1,-1],1),([-1,0,1],1),([-2,1,0,1],2)]
+  for (rows, expected) in synthetic do
+    check ((run 1 rows).changes==expected && blockCount 1 rows 0==expected)
+      "Synthetic strict-inertia control disagreed"
+  check ((raw [true] 1).changes==0 && rawSkip [true]==0) "Malformed input accepted"
   IO.println "Cell-centered free-end grid, integer strict Sturm count at -1/2."
   for n in List.range 4 do controls n
