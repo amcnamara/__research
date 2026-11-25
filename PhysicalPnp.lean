@@ -31,6 +31,7 @@ import PhysicalPnp.ClauseCubicGaugeBudget
 import PhysicalPnp.ClauseCubicGaugeControls
 import PhysicalPnp.ClauseCubicGaugeFormula
 import PhysicalPnp.ClauseCurrentReadings
+import PhysicalPnp.ClauseDecisionMassDegree
 import PhysicalPnp.ClauseEnergyPolynomialCost
 import PhysicalPnp.ClauseEvenPadWork
 import PhysicalPnp.ClauseFrontierAffineCliqueRaw
@@ -200,6 +201,13 @@ import PhysicalPnp.FixedSearchQuantumReadout
 import PhysicalPnp.FixedSearchRawClock
 import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
+import PhysicalPnp.FoldedPulseIndexReaders
+import PhysicalPnp.FoldedPulseMixtureProbeBatches
+import PhysicalPnp.FoldedPulseNormNoise
+import PhysicalPnp.FoldedPulseSturmAlias
+import PhysicalPnp.FoldedPulseSturmBlocks
+import PhysicalPnp.FoldedPulseTrialDimensionEnergy
+import PhysicalPnp.FoldedPulseTrialDimensionPackets
 import PhysicalPnp.FoldedSAT
 import PhysicalPnp.FoldedSATEvaluatorVerifier
 import PhysicalPnp.FoldedSATProbeFileWork
@@ -409,6 +417,7 @@ import PhysicalPnp.SignedGroundTriangle
 import PhysicalPnp.SparseReferenceReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.SpectralRawCount
+import PhysicalPnp.SplitCubicTraceTorsion
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
 import PhysicalPnp.ThermalObservations
