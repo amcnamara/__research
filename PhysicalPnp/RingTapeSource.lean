@@ -97,7 +97,7 @@ theorem normalized (x : Word) : wellformed (normalize x)=true := by
 theorem normalize_length (x : Word) : (normalize x).length≤max 11 x.length := by
   unfold normalize
   split
-  · exact Nat.le_max_right .. 
+  · exact Nat.le_max_right ..
   · exact Nat.le_max_left ..
 
 private theorem empty_iff (F : List (List α)) : []∈F ↔ 0∈F.map List.length := by

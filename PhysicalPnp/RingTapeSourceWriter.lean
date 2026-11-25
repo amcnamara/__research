@@ -57,7 +57,7 @@ theorem emitEvent_out (w : Word) (s : Bank Reg) (zero : s.reg .zero=0) (inside :
   let c:=(classify .outer signSlot).run w s
   have z : c.reg .zero=0 := (class_zero ..).trans zero
   obtain ⟨value,out⟩:=classify_correct .outer signSlot w s
-  have ptr : c.reg (.ptr .outer)=s.reg (.ptr .outer) := class_ptr .. 
+  have ptr : c.reg (.ptr .outer)=s.reg (.ptr .outer) := class_ptr ..
   dsimp only
   rw [event_bits]
   change ((ifFlag .flag emitName emitControl).run w c).out=_

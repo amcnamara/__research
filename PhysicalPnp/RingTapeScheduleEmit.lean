@@ -37,7 +37,7 @@ def Addr.value (L : ℕ) (reg : R→ℕ) : Addr→ℕ
 theorem Addr.emits (v : Addr) (x : Word) (b : Bank R) :
     v.program.run x b=⟨Function.update b.reg (w .scratch) x.length,b.out++unary (v.value x.length b.reg)⟩ := by
   cases v with
-  | atBase arg k=>exact unaryField_run .. 
+  | atBase arg k=>exact unaryField_run ..
   | seam=>
     by_cases lt_:b.reg (w .after_)<b.reg (w .count) <;>
       simp [Addr.program,lt_run,lt_,unaryField_run,Addr.value]
