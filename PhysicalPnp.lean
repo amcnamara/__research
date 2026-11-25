@@ -142,6 +142,7 @@ import PhysicalPnp.ClauseWalshStarProjection
 import PhysicalPnp.ClauseWalshTemplateMinimal
 import PhysicalPnp.CliquePaddingSum
 import PhysicalPnp.Cooling
+import PhysicalPnp.CubeBooleanEquilibriaGrid
 import PhysicalPnp.CyclicUnitFormula
 import PhysicalPnp.DecoratedSampling
 import PhysicalPnp.DetectorPlacementAdaptive
@@ -198,6 +199,7 @@ import PhysicalPnp.FixedSearchQuantumReadout
 import PhysicalPnp.FixedSearchRawClock
 import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
+import PhysicalPnp.FoldedSAT
 import PhysicalPnp.FrontierClique
 import PhysicalPnp.GibbsPatternMean
 import PhysicalPnp.GridWitnessOrderLinear
@@ -368,7 +370,15 @@ import PhysicalPnp.ReferenceChain
 import PhysicalPnp.ReversibleLineRawSAT
 import PhysicalPnp.ReversibleLineScheduleGap
 import PhysicalPnp.ReversibleLineUniform
+import PhysicalPnp.RobustBoundaryCancellation
+import PhysicalPnp.RobustBoundaryPrism
+import PhysicalPnp.RobustBoundaryRaw
+import PhysicalPnp.RobustGridSamplerControl
+import PhysicalPnp.RobustGridSamplerNative
+import PhysicalPnp.RobustRibbonFiles
+import PhysicalPnp.RobustWitnessMeshRaw
 import PhysicalPnp.SharedSparseWitness
+import PhysicalPnp.SharingCircleSection
 import PhysicalPnp.ShellEdgePort
 import PhysicalPnp.ShellMeasuredClasses
 import PhysicalPnp.ShellMonotoneClasses
