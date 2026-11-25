@@ -3,9 +3,10 @@ import PhysicalPnp.ClauseEnergyPolynomialCost
 
 /-! Emit canonical station packets with a tail-recursive fold. The ledger
 charges a fixed allowance per packet for the twelve clause headers, 27
-literal occurrences, fixed-width coordinate operations and indexed rail
-and copy lookups. Each digit step, copied bit and list traversal is charged
-through the length of the actual packet. The final reversal is also charged. -/
+literal occurrences, station-index arithmetic and indexed rail and copy
+lookups. An index word can address any station on the current board. Each
+digit step, copied bit and list traversal is charged through the length of
+the actual packet. The final reversal is also charged. -/
 namespace PhysicalPnp.WiringSingleRail.Writer
 
 open Std.Sat (CNF)
