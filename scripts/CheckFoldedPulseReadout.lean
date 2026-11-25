@@ -2,6 +2,7 @@ import PhysicalPnp.FoldedPulseInteger
 import PhysicalPnp.FoldedPulseIndexReaders
 import PhysicalPnp.FoldedPulseNormNoise
 import PhysicalPnp.FoldedPulseMixtureProbeBatches
+import PhysicalPnp.FoldedPulseWaveWitness
 
 /-! Compare exact quadrature of the raw integer gates, direct Boolean
 enumeration, and signed clause contraction. The analytic equalities and
@@ -38,6 +39,13 @@ private def quadrature (w : Word) : IO Unit := do
       total := total + segment p samples[j]! samples[j+1]!
     let expected : ℚ := (count:ℚ)/((p+1)*4^b.names)
     check (total/m == expected) "Exact quadrature disagrees with accepted assignments."
+  for mask in [:2^b.names] do
+    let s (i : Fin b.names) := mask.testBit i.val
+    let center := 8*(Evaluator.Certificate.witness s).val
+    for j in [center-7,center,center+7] do
+      let measured := Pulse.measuredWord b.names j
+      check (measured == Vector.ofFn s && Pulse.checkBin w j == b.source.eval s)
+        "Quantized positions inside one chamber must recover its original assignment."
 
 private def sampleFiles : List Word := Id.run do
   let mut out := [[],[true],HistoryCNF.serialize ([] : RobustWitness.Formula 0),
