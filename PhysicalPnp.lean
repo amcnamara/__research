@@ -204,10 +204,12 @@ import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FoldedPulseIndexReaders
 import PhysicalPnp.FoldedPulseMixtureProbeBatches
 import PhysicalPnp.FoldedPulseNormNoise
+import PhysicalPnp.FoldedPulseSamplerSeeds
 import PhysicalPnp.FoldedPulseSturmAlias
 import PhysicalPnp.FoldedPulseSturmBlocks
 import PhysicalPnp.FoldedPulseTrialDimensionEnergy
 import PhysicalPnp.FoldedPulseTrialDimensionPackets
+import PhysicalPnp.FoldedPulseWalkDecision
 import PhysicalPnp.FoldedSAT
 import PhysicalPnp.FoldedSATEvaluatorVerifier
 import PhysicalPnp.FoldedSATProbeFileWork
@@ -417,6 +419,7 @@ import PhysicalPnp.SignedGroundTriangle
 import PhysicalPnp.SparseReferenceReadout
 import PhysicalPnp.SparseVerifier
 import PhysicalPnp.SpectralRawCount
+import PhysicalPnp.SplitCubicTraceClassification
 import PhysicalPnp.SplitCubicTraceTorsion
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.ThermalPinning
@@ -502,6 +505,12 @@ import PhysicalPnp.WarmMeasurement
 import PhysicalPnp.WarmOutputSectorsControls
 import PhysicalPnp.WarmPartitionRegister
 import PhysicalPnp.WarmPatchContactField
+import PhysicalPnp.WiringCurveDiscoveryWork
+import PhysicalPnp.WiringParityBasisCircle
+import PhysicalPnp.WiringParityBasisFields
+import PhysicalPnp.WiringResidueJunctions
+import PhysicalPnp.WiringResiduePrecision
+import PhysicalPnp.WiringResidueReader
 import PhysicalPnp.WitnessDetectorNoise
 import PhysicalPnp.WitnessHorizon
 import PhysicalPnp.WitnessQueries
