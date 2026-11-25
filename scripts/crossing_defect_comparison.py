@@ -165,6 +165,20 @@ def check_nine_elimination():
                     "Modular elimination disagreed with exhaustive enumeration")
 
 
+def boolean_conflict(rows):
+    """A repeated variable in a positive exact-one triple has to be false."""
+    off, on = set(), set()
+    for row in rows:
+        counts = Counter(row)
+        off.update(v for v, count in counts.items() if count > 1)
+        singles = [v for v, count in counts.items() if count == 1]
+        if not singles:
+            return True
+        if len(singles) == 1:
+            on.add(singles[0])
+    return bool(on & off)
+
+
 def width(rows):
     """Induced width of a computed minimum-degree order on the residual incidence graph."""
     names = {v: i for i, v in enumerate(sorted({v for row in rows for v in row}))}
@@ -201,7 +215,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     lake = shutil.which("lake") or str(Path.home() / ".elan/bin/lake")
     check_nine_elimination()
-    subprocess.run([lake, "-KwarningAsError=true", "build", "PhysicalPnp.WiringNinePhasePort"],
+    subprocess.run([lake, "-KwarningAsError=true", "build", "PhysicalPnp.WiringNinePhasePort",
+                    "PhysicalPnp.WiringIntegralControl"],
                    cwd=root, check=True, stdout=subprocess.DEVNULL)
     cmd = [lake, "env", "lean", "-s", "131072", "-DwarningAsError=true", "--run",
            "scripts/CrossingDefectWords.lean", str(args.last)]
@@ -209,7 +224,7 @@ def main():
     if emitted.returncode:
         raise RuntimeError(emitted.stdout[-2000:])
     data = emitted.stdout
-    print("family side decision spelling bits original_F3 pivots updates Z9 updates links residual_F3 pivots updates Z9 updates width")
+    print("family side decision spelling bits original_F3 pivots updates Z9 updates links residual_F3 pivots updates Z9 updates width local_conflict")
     for line in data.splitlines():
         family, size, truth, source = line.split("\t")
         for label, raw in (("canonical", source), ("scrambled", scrambled(source, 61 + int(size)))):
@@ -219,7 +234,8 @@ def main():
             small = eliminate(reduced)
             full_nine = modular_feasible([(Counter(r), 1) for r in original], 9)
             small_nine = modular_feasible([(Counter(r), 1) for r in reduced], 9)
-            require(full_nine[0] == small_nine[0] == (truth == "true"), "Wrong mod-nine feasibility")
+            expected_nine = truth == "true" or family == "integer"
+            require(full_nine[0] == small_nine[0] == expected_nine, "Wrong mod-nine feasibility")
             if truth == "false" and family == "three":
                 require(full[0] == small[0] == "refuted", "Affine contradiction was lost")
             elif truth == "false":
@@ -227,8 +243,13 @@ def main():
             else:
                 require("refuted" not in (full[0], small[0]), "Rejected a known positive input")
             require(links >= 6 * int(size)**2, "Expected every original equality link to contract")
+            conflict = boolean_conflict(reduced)
+            if family == "integer":
+                require(conflict == (truth == "false"), "Boolean pinning lost its two-row conflict")
+            if truth == "true":
+                require(not conflict, "A repeated-name check refuted a positive input")
             print(family, size, truth, label, len(raw), *full, *full_nine, links, *small,
-                  *small_nine, width(reduced), flush=True)
+                  *small_nine, width(reduced), conflict, flush=True)
 
 
 if __name__ == "__main__":
