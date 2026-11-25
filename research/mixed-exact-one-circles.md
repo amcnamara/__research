@@ -1,0 +1,15 @@
+# Does a third use of a Boolean variable make the physical decision hard?
+
+At each of $n$ stations arranged in a circle, one junction checks the triple $(X_i,X_{i+1},Z_{i+2})$. Two further junctions check $(X_i,A_i,B_i)$ and $(Z_i,A_i,B_i)$. Each junction requires exactly one true name. Its serialized CNF consists of the positive three-literal clause and three negative two-literal clauses. There are $n$ three-use names and $3n$ two-use names. The triples are distinct and the whole structure is connected for the tested circumferences. [Construction](../PhysicalPnp/SharingCircle.lean) · [Incidences](../PhysicalPnp/SharingCircleShape.lean) · [Exact count and fixed-marker readout](../PhysicalPnp/SharingCircleSection.lean)
+
+Subtract the two integer sum equations that share $A_i$ and $B_i$. This forces $X_i=Z_i$. The windows then require exactly one true name in each three successive data positions. The straight circle is satisfiable exactly when three divides $n$. At circumferences $3r+3$, rerouting just the last three copy connections destroys all periodic solutions while preserving the degree counts and the exact binary file length. The ordinary reader evaluates a fixed periodic assignment using the public numerical spelling of each variable. It takes exactly $L+1$ transitions on an $L$-bit file and gives the right SAT verdict on both promised families. Its completeness under arbitrary renaming is open. [Negative seam](../PhysicalPnp/SharingCircleSeam.lean) · [Matched lengths](../PhysicalPnp/SharingCircleSize.lean) · [Native reader](../PhysicalPnp/SharingCircleNative.lean)
+
+On the negative files with $n\ge12$, set the three-use name numbered 12 to true. Any sequence of CNF unit deductions from this setting stays within nine numerical names and can never derive a conflicting clause. The proof gives a partial assignment closed under every permissible deduction. [Raw propagation theorem](../PhysicalPnp/SharingCircleProbe.lean)
+
+The comparison solver can split disconnected components, fully propagate assignments and solve the residual matching problem once each remaining name occurs at most twice. On 20 actual files of circumference 3 through 30 and four branch orders, all 80 decisions agreed. Both circumference-30 files were 12,769 bits long. The yes file took 10 or 11 branching decisions, with 20 one-row matching completions. The no file took 11 branching decisions with no matching completions. These are finite measurements. The comparison gives no evidence that a search using these simplifications has exponential cost on this family. Reproduce it from the repository root with the command below. [Original-word generator](../scripts/SharingCircleWords.lean) · [Comparison implementation](../scripts/sharing_circle_baseline.py)
+
+~~~sh
+python3 scripts/sharing_circle_baseline.py
+~~~
+
+More general positive one-in-three systems with a cubic occurrence structure are an established hardness setting. These mixed circles isolate the effect of a third use on a tractable subfamily. [Moore and Robson](https://arxiv.org/abs/math/0003039)
