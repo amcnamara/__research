@@ -403,6 +403,9 @@ import PhysicalPnp.ReferenceChain
 import PhysicalPnp.ReversibleLineRawSAT
 import PhysicalPnp.ReversibleLineScheduleGap
 import PhysicalPnp.ReversibleLineUniform
+import PhysicalPnp.RingTapeInspect
+import PhysicalPnp.RingTapePacketsClock
+import PhysicalPnp.RingTapeSourceRun
 import PhysicalPnp.RobustBoundaryCancellation
 import PhysicalPnp.RobustBoundaryPrism
 import PhysicalPnp.RobustBoundaryRaw
@@ -414,6 +417,7 @@ import PhysicalPnp.RobustRibbonFiles
 import PhysicalPnp.RobustWitnessMeshRaw
 import PhysicalPnp.SharedSparseWitness
 import PhysicalPnp.SharingCircleSection
+import PhysicalPnp.SharingCircleTapeLengthContext
 import PhysicalPnp.ShellEdgePort
 import PhysicalPnp.ShellMeasuredClasses
 import PhysicalPnp.ShellMonotoneClasses
@@ -443,6 +447,7 @@ import PhysicalPnp.SplitCubicTraceClassification
 import PhysicalPnp.SplitCubicTraceTorsion
 import PhysicalPnp.TapeSweep
 import PhysicalPnp.TernaryGridLocks
+import PhysicalPnp.TernaryGridPCClauses
 import PhysicalPnp.TernaryGridRaw
 import PhysicalPnp.TernaryOrientationGreedy
 import PhysicalPnp.TernaryOrientationWork
@@ -532,6 +537,7 @@ import PhysicalPnp.WarmPatchContactField
 import PhysicalPnp.WiringAdaptiveProbeConnected
 import PhysicalPnp.WiringAdaptiveProbeReliability
 import PhysicalPnp.WiringBooleanScalarDepthBudget
+import PhysicalPnp.WiringContextualFamilyBit
 import PhysicalPnp.WiringCrossedBags
 import PhysicalPnp.WiringCrossedCalibration
 import PhysicalPnp.WiringCrossedNamesSpelling
@@ -555,6 +561,8 @@ import PhysicalPnp.WiringParityBasisFields
 import PhysicalPnp.WiringParityBasisFusedPatch
 import PhysicalPnp.WiringPrivatePairTerminal
 import PhysicalPnp.WiringProbeDecisionRaw
+import PhysicalPnp.WiringProjectiveDimension
+import PhysicalPnp.WiringProjectiveThetaContext
 import PhysicalPnp.WiringRectangularRead
 import PhysicalPnp.WiringResidueJunctions
 import PhysicalPnp.WiringResiduePrecision
