@@ -1,4 +1,4 @@
-import PhysicalPnp.AnchoredWordCNF
+import PhysicalPnp.AnchoredWordCNFRaw
 
 /-! Output-size controls. Two constrained endpoints and k free positions
 produce exactly 2^k anchored patterns in that order. A permutation placing
@@ -17,6 +17,44 @@ theorem all_covered (c : Clause n) : ScopeCovered n c := by
 
 theorem universal (π : Equiv.Perm (Fin n)) (F : CNF (Fin n)) : (compile n π F).isSome=true :=
   (compile_isSome_iff ..).mpr (fun _ _=>all_covered _)
+
+theorem clause_width (c : Clause n) (p : Ban) (mem : p ∈ bans c) : p.pattern.length ≤ n := by
+  obtain ⟨w, hw, rfl⟩ := List.mem_map.mp mem
+  simpa only [slots, positions, List.length_map, List.length_ofFn, span,
+    pattern_length (slots c) w hw] using (Nat.sub_le (hi c) (lo c)).trans (hi_le c)
+
+private theorem collect_width (h : ℕ) (F : CNF (Fin n)) (rs : List Ban)
+    (ok : collect h F = some rs) (p : Ban) (mem : p ∈ rs) : p.pattern.length ≤ n := by
+  induction F generalizing rs with
+  | nil => obtain rfl := Option.some.inj ok; simp at mem
+  | cons c cs ih =>
+    cases a : clause h c with
+    | none => simp [collect, a] at ok
+    | some first =>
+      cases b : collect h cs with
+      | none => simp [collect, a, b] at ok
+      | some rest =>
+        obtain rfl : first ++ rest = rs := by simpa [collect, a, b] using ok
+        rcases List.mem_append.mp mem with hf | hr
+        · exact clause_width c p (clause_eq h c first a ▸ hf)
+        · exact ih rest b hr
+
+theorem compile_width (h : ℕ) (order : Equiv.Perm (Fin n)) (F : CNF (Fin n)) (rs : List Ban)
+    (compiled : compile h order F = some rs) (p : Ban) (mem : p ∈ rs) : p.pattern.length ≤ n :=
+  collect_width h (F.relabel order.symm) rs compiled p mem
+
+theorem load_width (h : ℕ) (w : Word) (n : ℕ) (rs : List Ban)
+    (loaded : load h w = some ⟨n, rs⟩) (p : Ban) (mem : p ∈ rs) : p.pattern.length ≤ n := by
+  cases hx : SpectralRawFormula.parse w with
+  | none => simp [load, loadWith, hx] at loaded
+  | some packed =>
+    cases c : compile h 1 packed.formula with
+    | none => simp [load, loadWith, hx, c] at loaded
+    | some out =>
+      have eq : (⟨packed.names.length, out⟩ : Loaded) = ⟨n, rs⟩ := by
+        simpa [load, loadWith, hx, c] using loaded
+      cases eq
+      exact compile_width h 1 packed.formula _ c p mem
 
 def ends (k : ℕ) : Clause (k+2) := [(0,true),(Fin.last (k+1),false)]
 
