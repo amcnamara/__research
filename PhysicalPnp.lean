@@ -547,6 +547,7 @@ import PhysicalPnp.WiringParityBasisCircle
 import PhysicalPnp.WiringParityBasisFields
 import PhysicalPnp.WiringParityBasisFusedPatch
 import PhysicalPnp.WiringPrivatePairTerminal
+import PhysicalPnp.WiringProbeDecisionRaw
 import PhysicalPnp.WiringRectangularRead
 import PhysicalPnp.WiringResidueJunctions
 import PhysicalPnp.WiringResiduePrecision
