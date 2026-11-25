@@ -178,4 +178,90 @@ theorem positive (down : Order m) (mask : Fin m → Bool) :
     ∃ (G : CNF ℕ) (a : ℕ → Bool), HistoryCNF.parse (word (rot _) (wires down mask true))=some G ∧
       G.eval a=true ∧ Sums G (fun j => (a j).toNat) := spelling_positive down mask (canonical ..)
 
+/-- A raw row is selected using its actual arity and all its signs. -/
+def select (c : CNF.Clause α) : Bool := (c.length == 3) && c.all Prod.snd
+
+theorem select_iff (c : CNF.Clause α) : select c=true ↔ PositiveThree c := by
+  simp [select,PositiveThree]
+
+def equations (F : CNF α) : List (List α) := (F.filter select).map (List.map Prod.fst)
+
+def readRows (w : Word) : Option (List (List ℕ)) := (HistoryCNF.parse w).map equations
+
+/-- Every literal position is retained, including repetitions of the same name. -/
+theorem equations_iff [AddMonoid R] [One R] (F : CNF α) (a : α → R) :
+    (∀ c∈equations F,(c.map a).sum=1) ↔ Sums F a := by
+  simp only [equations,List.forall_mem_map,List.forall_mem_filter,select_iff,List.map_map,Sums,
+    rowSum,Function.comp_def]
+
+theorem readRows_iff [AddMonoid R] [One R] (w : Word) :
+    (∃ (cs : List (List ℕ)) (a : ℕ → R),readRows w=some cs ∧ ∀ c∈cs,(c.map a).sum=1) ↔
+      Feasible R w := by
+  constructor
+  · rintro ⟨cs,a,parsed,ok⟩
+    obtain ⟨G,raw_,rfl⟩ := Option.map_eq_some_iff.mp parsed
+    exact ⟨G,a,raw_,(equations_iff G a).mp ok⟩
+  · rintro ⟨G,a,raw_,ok⟩
+    exact ⟨equations G,a,by simp [readRows,raw_],(equations_iff G a).mpr ok⟩
+
+private theorem count_formula (e σ : Order n) : (formula e σ).countP select = 3*n := by
+  have packet_count (t : Triple (Site n)) : t.rows.countP select = 1 := rfl
+  have each (i : Fin n) : (block e σ i).countP select = 3 := by
+    simp [block,List.countP_append,packet_count]
+  have take_ (ids : List (Fin n)) : (ids.flatMap (block e σ)).countP select = 3*ids.length := by
+    induction ids with
+    | nil => rfl
+    | cons i ids ih => rw [List.flatMap_cons,List.countP_append,each,ih,List.length_cons]; omega
+  simpa only [formula,List.length_finRange] using take_ (List.finRange n)
+
+private theorem count_reordered {H G : CNF α} (scramble : List.Forall₂ List.Perm H G) :
+    H.countP select = G.countP select := by
+  induction scramble with
+  | nil => rfl
+  | @cons c d _ _ same _ ih =>
+    have chosen : select c=select d := Bool.eq_iff_iff.mpr (by
+      simp only [select_iff,PositiveThree,same.length_eq,same.mem_iff])
+    simp only [List.countP_cons,chosen,ih]
+
+theorem census {e σ : Order n} {name : Site n ↪ ℕ} {w : Word} (spells : Spells e σ name w) :
+    ∃ cs, readRows w=some cs ∧ cs.length=3*n ∧ ∀ c∈cs,c.length=3 := by
+  obtain ⟨G,H,raw_,rows,lits⟩ := spells
+  refine ⟨equations G,by simp [readRows,raw_],?_,?_⟩
+  · rw [equations,List.length_map,←List.countP_eq_length_filter,←count_reordered lits,
+      ←rows.countP_eq select,CNF.relabel,List.countP_map]
+    have named : select ∘ CNF.Clause.relabel name = select := funext (fun c => Bool.eq_iff_iff.mpr
+      ((select_iff _).trans ((named_positive name c).trans (select_iff c).symm)))
+    rw [named,count_formula]
+  · intro c member
+    obtain ⟨row,h,rfl⟩ := List.mem_map.mp member
+    exact (List.length_map ..).trans ((select_iff row).mp (List.mem_filter.mp h).2).1
+
+private theorem cast_sums (R : Type*) [AddMonoidWithOne R] {F : CNF α} {a : α → ℕ}
+    (ok : Sums F a) : Sums F (fun i => (a i : R)) := by
+  intro c hc yes
+  have h := congrArg (fun n : ℕ => (n:R)) (ok c hc yes)
+  simpa only [rowSum,Nat.cast_list_sum,List.map_map,Function.comp_def,Nat.cast_one] using h
+
+/-- The residue test is sound for any SAT assignment on a presented circle. -/
+theorem of_sat (R : Type*) [AddMonoidWithOne R] {e σ : Order n} {name : Site n ↪ ℕ} {w : Word}
+    (spells : Spells e σ name w) (sat : HistoryCNF.BinarySAT w) : Feasible R w := by
+  obtain ⟨G,raw_,a,ok⟩ := sat
+  exact ⟨G,_,raw_,cast_sums R ((boolean_exact spells raw_ a).mp ok)⟩
+
+/-- On the nine-phase family, feasibility over the nine-element residue ring
+decides SAT on the same original numerical word, for either selector sign. -/
+theorem nine_iff_sat (down : Order m) (mask : Fin m → Bool) (outside : ¬3∣m) (b : Bool)
+    {name : Site (m*6) ↪ ℕ} {w : Word} (spells : Spells (rot _) (wires down mask b) name w) :
+    Feasible (ZMod 9) w ↔ HistoryCNF.BinarySAT w := by
+  refine ⟨fun h => ?_,of_sat _ spells⟩
+  cases b with
+  | false => exact False.elim (spelling_no_nine down mask outside spells h)
+  | true =>
+    obtain ⟨G,a,parsed,yes,_⟩ := spelling_positive down mask spells
+    exact ⟨G,parsed,a,yes⟩
+
+theorem nine_verdict (down : Order m) (mask : Fin m → Bool) (outside : ¬3∣m) (b : Bool) :
+    Feasible (ZMod 9) (word (rot _) (wires down mask b)) ↔ b=true :=
+  (nine_iff_sat down mask outside b (canonical ..)).trans (WiringNinePhase.raw down mask outside b)
+
 end PhysicalPnp.WiringNinePhase.Raw
