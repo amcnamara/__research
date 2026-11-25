@@ -1,4 +1,5 @@
-import PhysicalPnp.WiringAdaptiveProbeScan
+import PhysicalPnp.WiringAdaptiveProbeConnected
+import PhysicalPnp.WiringAdaptiveProbeReliability
 
 /-! Run with `lake env lean --run scripts/CheckWiringAdaptiveProbe.lean`.
 Every physical sample below uses the parser on an actual binary input file. -/
@@ -41,6 +42,18 @@ def run : IO Unit := do
     throw (IO.userError "Unexpected three-station census.")
   IO.println s!"3 stations: {histories.length} permutations, 6 distinct four-reading histories, {smallSAT} SAT."
 
+  let dial : Setting := ⟨fun i => i,fun j => if j=WiringProbeExchange.DecisionCapacity.address 9 0 then 1 else 0⟩
+  let mut positions : List Digit := []
+  for j in List.finRange 9 do
+    let some r := read dial (SharingCircle.word (SharingCircle.rot 9) (Equiv.swap 0 j)) |
+      throw (IO.userError "A transposition produced no dial value.")
+    if !positions.contains r then positions := r :: positions
+  unless positions.length==9 do throw (IO.userError "One fixed nine-station pulse failed to reach every digit.")
+  IO.println "9 stations: a single fixed pulse reached all 9 digits on 9 transpositions."
+
+  let arbitrary : Setting := ⟨fun i => ((i*i+2*i+5)%9 : ℕ),fun j => ((j/3+j*j+1)%9 : ℕ)⟩
+  let offset := SingleRail.offset (Disjointness.rail 2) arbitrary
+  let mut connectedBits := 0
   let mut tested := 0
   let mut live := 0
   let mut digits : List Digit := []
@@ -54,11 +67,18 @@ def run : IO Unit := do
       for obs in (Disjointness.record 2 file).toList do
         let some d := obs | throw (IO.userError "The block pulse had no raw response.")
         if !digits.contains d then digits := d :: digits
+      let cyclic := Connected.file x y
+      if tested==0 then connectedBits := cyclic.length
+      unless cyclic.length == connectedBits && (Connected.reader 2).run (meter cyclic)==want do
+        throw (IO.userError "The cyclic pulse verdict or matched raw lengths disagree.")
+      unless read arbitrary cyclic == some (meter file (SingleRail.restrict 12 arbitrary)+offset) do
+        throw (IO.userError "The calibrated single-rail reading differs from its old-rail simulation.")
       tested := tested+1
       if want then live := live+1
   unless tested==16 && live==9 && digits.length==3 && [0,7,8].all (fun d => digits.contains d) do
     throw (IO.userError "Unexpected two-block disjointness census.")
   IO.println s!"12 stations, 2 independent blocks: {tested} files, {live} SAT, 7 UNSAT; block digits 7, 8, 0."
+  IO.println s!"84 stations, fixed cyclic rail: all {tested} files have {connectedBits} bits; 9 SAT, 7 UNSAT, all calibrated readings agree."
   for b in [false,true] do
     let w := WiringProbeExchange.file b
     unless decideWord (SharingCircle.rot 12) (k:=2) (by decide)
