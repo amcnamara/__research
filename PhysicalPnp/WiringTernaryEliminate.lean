@@ -11,6 +11,15 @@ open WiringResidue (Wiring formula)
 
 instance : Fact (Nat.Prime 3) := ⟨by decide⟩
 
+/-- Every ternary field element is its own multiplicative pseudoinverse. -/
+def reciprocal (a : Scalar) : Scalar := a
+
+@[simp] theorem reciprocal_eq (a : Scalar) : reciprocal a=a⁻¹ := by
+  change a=a⁻¹
+  by_cases h:a=0
+  · simp [h]
+  · exact (inv_eq_of_mul_eq_one_right ((by decide : ∀z:Scalar,z≠0→z*z=1) a h)).symm
+
 def constraint (C : Chart n d) (a : Triple (Fin n)) : Form d :=
   (((C.get a.a).add (C.get a.b)).add (C.get a.c)).add (.const (-1))
 
@@ -20,7 +29,7 @@ theorem constraint_eval (C : Chart n d) (a : Triple (Fin n)) (s : Point d) :
 def pivot (R : Form d) : Option (Fin d) := (List.finRange d).find? (fun j=>R.coef.get j != 0)
 
 def contract (C : Chart n d) (R : Form d) (j : Fin d) : Chart n d :=
-  C.map (fun A=>A.add (R.scale (-(A.coef.get j)/R.coef.get j)))
+  C.map (fun A=>A.add (R.scale (-(A.coef.get j)*reciprocal (R.coef.get j))))
 
 def repair (R : Form d) (j : Fin d) (s : Point d) :=
   Function.update s j (s j-R.eval s/R.coef.get j)
@@ -28,7 +37,7 @@ def repair (R : Form d) (j : Fin d) (s : Point d) :=
 theorem contract_realize (C : Chart n d) (R : Form d) (j : Fin d) (s : Point d) :
     realize (contract C R j) s=realize C (repair R j s) := by
   funext i
-  simp [realize,contract,repair,Vector.get,Form.update_eval]
+  simp [realize,contract,repair,Vector.get,Form.update_eval,div_eq_mul_inv]
   ring
 
 theorem repair_zero (R : Form d) (j : Fin d) (live : R.coef.get j≠0) (s : Point d) :

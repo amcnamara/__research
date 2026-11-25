@@ -9,7 +9,7 @@ namespace PhysicalPnp.WiringTernary
 open SharingCircle (Triple)
 open WiringResidue (Wiring formula)
 
-def monic (j : Fin d) (A : Form d) : Form d := A.scale (A.coef.get j)⁻¹
+def monic (j : Fin d) (A : Form d) : Form d := A.scale (reciprocal (A.coef.get j))
 def active (j : Fin d) (as : List (Form d)) :=
   ((as.filter (fun A=>A.coef.get j !=0)).map (monic j)).dedup
 def inactive (j : Fin d) (as : List (Form d)) := as.filter (fun A=>A.coef.get j==0)
@@ -37,7 +37,7 @@ theorem put_eq (x : Vector Scalar d) (j : Fin d) (v : Scalar) :
 theorem root_iff (j : Fin d) (x : Vector Scalar d) (A : Form d) (live : A.coef.get j≠0) (v : Scalar) :
     A.eval (put x j v).get=0 ↔ v=root j x (monic j A) := by
   have nz : (A.coef.get j)⁻¹≠0:=inv_ne_zero live
-  rw [←mul_eq_zero_iff_left nz,←Form.scale_eval,←show monic j A=A.scale (A.coef.get j)⁻¹ from rfl,
+  rw [←mul_eq_zero_iff_left nz,←Form.scale_eval,←show monic j A=A.scale (A.coef.get j)⁻¹ from by simp [monic],
     put_eq,Form.update_eval,monic_at _ _ live,one_mul,root]
   constructor <;> intro h <;> linear_combination h
 
