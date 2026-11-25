@@ -77,6 +77,24 @@ theorem reveal (p : SharingCircle.Order m) (mask : Fin m→Bool) (live : Bool) (
   rw [eq]
   cases live <;> cases mask c <;> decide
 
+/-- A common raw port probe witnesses failure of every eventual period on
+both verdicts, on every sufficiently large member of the growing family. -/
+theorem port_period_fails (start period : ℕ) (positive : 0<period) :
+    ∃ i : ℕ, start ≤ i ∧ ∃ J : ℕ, ∀ j ≥ J, ∃ h : i+period<cells j, ∀ b : Bool,
+      decide ((program j b (port ⟨i,by omega⟩ 0)).val%3=2) ≠
+      decide ((program j b (port ⟨i+period,h⟩ 0)).val%3=2) := by
+  obtain ⟨i,early,bad⟩ := not_eventually_periodic start period positive
+  refine ⟨i,early,i+period+1,?_⟩
+  intro j hj
+  have linear : j ≤ side j := by dsimp [side];omega
+  have square : side j ≤ cells j := by
+    change side j ≤ side j*side j
+    exact Nat.le_mul_of_pos_right _ (by simp [side])
+  have h : i+period<cells j := by omega
+  refine ⟨h,?_⟩
+  intro b
+  simpa only [program,reveal] using bad
+
 private theorem local_defects : ∀live s (d : Fin 3),
     3 ≤ ∑l : Lane,if (table live s l).val%3=(l.val+d.val)%3 then 0 else 1 := by decide
 
