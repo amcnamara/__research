@@ -544,6 +544,7 @@ import PhysicalPnp.WiringCurveNativeRoles
 import PhysicalPnp.WiringCurveNativeVerdict
 import PhysicalPnp.WiringDefectMinor
 import PhysicalPnp.WiringGroundLocalMove
+import PhysicalPnp.WiringGroundQuadraticTest
 import PhysicalPnp.WiringIntegralControl
 import PhysicalPnp.WiringNineCurve
 import PhysicalPnp.WiringNinePulseCapacity
