@@ -79,31 +79,42 @@ private theorem serialized (p : Fin 3) (F : BinarySATRaw.Formula) (q : Fin 24) (
     rw [List.foldl_append,clause,ih]
     simp [meaning,CNF.eval,CNF.Clause.eval,Bool.and_assoc,Function.comp_def,value,add_assoc,add_comm,add_left_comm]
 
-abbrev Bank := Fin 3→State
-def initial : Bank := fun _=>.top 0 true
-def tick (s : Bank) (b : Bool) : Bank := fun p=>step p (s p) b
+abbrev Bank := State × State × State
+private def pack (f : Fin 3→State) : Bank := (f 0,f 1,f 2)
+private def get (s : Bank) (p : Fin 3) := ![s.1,s.2.1,s.2.2] p
+private theorem get_pack (f : Fin 3→State) (p : Fin 3) : get (pack f) p=f p := by fin_cases p <;> rfl
+private theorem bank_ext (s t : Bank) (h : ∀p,get s p=get t p) : s=t :=
+  Prod.ext (h 0) (Prod.ext (h 1) (h 2))
+
+def initial : Bank := pack (fun _=>.top 0 true)
+def tick (s : Bank) (b : Bool) : Bank := pack (fun p=>step p (get s p) b)
 
 def fieldWeight (q : Fin 24) : Five.Scalar := if q.val<12 then 1 else 4
 
 def vote : State→Bool | .done _ a=>a | _=>false
 
-def finish (s : Bank) : Five.Scalar := match s 0 with
-  | .done q _=>fieldWeight q * ((Finset.univ.filter (fun p=>vote (s p))).card : ℕ)
+def finish (s : Bank) : Five.Scalar := match s.1 with
+  | .done q _=>fieldWeight q * ((Finset.univ.filter (fun p=>vote (get s p))).card : ℕ)
   | _=>0
+
+private theorem completed (q : Fin 24) (v : Fin 3→Bool) :
+    finish (pack (fun p=>.done q (v p)))=fieldWeight q * ((Finset.univ.filter (fun p=>v p)).card:ℕ) := by
+  change fieldWeight q * ((Finset.univ.filter (fun p=>vote (get (pack (fun j=>.done q (v j))) p))).card:ℕ)=_
+  simp only [get_pack,vote]
 
 def coefficient (x : Word) := finish (x.foldl tick initial)
 
-private theorem coord (x : Word) (s : Bank) (p : Fin 3) : (x.foldl tick s) p=x.foldl (step p) (s p) := by
+private theorem coord (x : Word) (s : Bank) (p : Fin 3) : get (x.foldl tick s) p=x.foldl (step p) (get s p) := by
   induction x generalizing s with
   | nil=>rfl
-  | cons b x ih=>exact ih (tick s b)
+  | cons b x ih=>simpa [tick,get_pack] using ih (tick s b)
 
 theorem parsed (x : Word) (F : CNF ℕ) (ok : HistoryCNF.parse x=some F) :
     coefficient x=fieldWeight F.length *((Finset.univ.filter (fun p : Fin 3=>F.eval (valuation p))).card : ℕ) := by
   obtain ⟨R,rfl,rfl⟩:=(BinarySATRaw.parse_iff ..).mp ok
-  have bank : (code R).foldl tick initial=fun p=>State.done R.length ((meaning R).eval (valuation p)):=by
-    funext p; rw [coord];simp [initial,serialized]
-  simp [coefficient,bank,finish,vote,meaning]
+  have bank : (code R).foldl tick initial=pack (fun p=>State.done R.length ((meaning R).eval (valuation p))):=by
+    apply bank_ext;intro p;rw [coord,get_pack];simp [initial,get_pack,serialized]
+  simp [coefficient,bank,completed,meaning]
 
 /-- A fixed machine for any requested Boolean readout of the field element. -/
 theorem native (observe : Five.Scalar→Bool) : ∃M : Machine,∀x : Word,
