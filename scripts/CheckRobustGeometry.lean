@@ -1,5 +1,6 @@
 import PhysicalPnp.FoldedSATEvaluatorVerifier
 import PhysicalPnp.FoldedSATMeshFiles
+import PhysicalPnp.FoldedSATProbeDecision
 import PhysicalPnp.CubeBooleanEquilibriaGrid
 import PhysicalPnp.RobustRibbonFiles
 import PhysicalPnp.RobustBoundaryRaw
@@ -83,6 +84,27 @@ private def files : IO Unit := do
     require (!((List.finRange (FoldedSAT.Evaluator.Certificate.modulus board.names)).any
       (FoldedSAT.Evaluator.Certificate.check board.source))) "A malformed file produced a false certificate."
 
+private def probes : IO Unit := do
+  let patterns := (List.range 8).map (bits 3)
+  for i in List.range 129 do
+    let q := (i : ℚ)/128
+    let background := FoldedSAT.Probe.base 3 q
+    let mut changed := 0
+    for s in patterns do
+      let yes := FoldedSAT.ProbeFiles.formula s true
+      let no := FoldedSAT.ProbeFiles.formula s false
+      require (FoldedSAT.Probe.signal no q == background) "A contradictory file leaked a sign into the background."
+      if FoldedSAT.Probe.signal yes q != background then changed := changed+1
+    require (changed ≤ 1) "An exact rational probe distinguished multiple hidden assignments."
+  for s in patterns do
+    let center := location (List.ofFn s) (1/2)
+    let detected := patterns.filter (fun t => FoldedSAT.Probe.signal (FoldedSAT.ProbeFiles.formula t true) center < 2)
+    require (detected == [s]) "A center probe failed to identify exactly its own assignment."
+    for b in [false,true] do
+      let w := FoldedSAT.ProbeFiles.word s b
+      require (FoldedSAT.ProbeFiles.read w == b && w.length == FoldedSAT.ProbeFiles.width 2)
+        "The equal-length raw probe files disagreed with their one-pass reader."
+
 def run : IO Unit := do
   trial ([] : RobustWitness.Formula 0)
   trial ([[]] : RobustWitness.Formula 0)
@@ -94,7 +116,8 @@ def run : IO Unit := do
       trial units
       trial (units ++ ids.map (fun i => [(i,!(bits n m i))]))
   files
-  IO.println "Boolean models, folded dyadic centers, rational fields, grid promises, and original equality files agree."
+  probes
+  IO.println "Boolean models, folded dyadic centers, rational fields, grid promises, original equality files, and exact clipped probes agree."
 
 end CheckRobustGeometry
 
