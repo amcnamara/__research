@@ -1,11 +1,14 @@
 import PhysicalPnp.AnchoredWordControlShape
 import PhysicalPnp.AnchoredWordCNFRaw
-import PhysicalPnp.AnchoredWordReach
+import PhysicalPnp.AnchoredWordRaw
 import PhysicalPnp.FixedSearchPadded
 
 /-! The last full prefix lists every original name in numeric order. The
 default raw loader therefore recognizes the intervals without a supplied
-ordering, on the original binary words. -/
+ordering, on the original binary words. The longest-prefix/suffix summary
+is the classical multiple-pattern construction of Aho and Corasick
+(1975, https://doi.org/10.1145/360825.360855). Here the search ranges over
+Boolean inputs and checks a pattern only at its declared end position. -/
 namespace PhysicalPnp.AnchoredWordControl
 
 open Std.Sat (CNF)
@@ -76,6 +79,64 @@ theorem default_search (t : Bits (n+3)) (live : Bool) :
   refine ⟨rs,loaded,Bool.eq_iff_iff.mpr ?_⟩
   simpa only [Bool.not_eq_true'] using (AnchoredWord.decision rs (n+3)).trans
     ((AnchoredWordCNF.raw_iff 0 (file t live) _ rs loaded).symm.trans (raw_iff t live))
+
+theorem read (t : Bits (n+3)) (live : Bool) : AnchoredWord.Raw.read 0 (file t live)=some live := by
+  obtain ⟨rs,loaded,verdict⟩ := default_search t live
+  simp [AnchoredWord.Raw.read,loaded,verdict]
+
+/-- Even with the existential folded-field readout, changing the public
+terminal polarity changes the answer for every prescribed target. -/
+theorem folded (t : Bits (n+3)) (live : Bool) :
+    CubeFaceZero.Robust 1 (FoldedSAT.device (RobustWitness.load (file t live)).source) ↔ live=true :=
+  (FoldedSAT.raw _).trans (raw_iff t live)
+
+private theorem pattern_bound (F : CNF (Fin d)) (rs : List AnchoredWord.Ban)
+    (ok : AnchoredWordCNF.collect h F=some rs) : ∀p∈rs,p.pattern.length≤d := by
+  induction F generalizing rs with
+  | nil => obtain rfl := Option.some.inj ok; simp
+  | cons c F ih =>
+    cases hp : AnchoredWordCNF.clause h c with
+    | none => simp [AnchoredWordCNF.collect,hp] at ok
+    | some front =>
+      cases hq : AnchoredWordCNF.collect h F with
+      | none => simp [AnchoredWordCNF.collect,hp,hq] at ok
+      | some rest =>
+        obtain rfl : front++rest=rs := by simpa [AnchoredWordCNF.collect,hp,hq] using ok
+        intro p mem
+        rcases List.mem_append.mp mem with a|a
+        · rw [AnchoredWordCNF.clause_eq _ _ _ hp] at a
+          obtain ⟨w,win,rfl⟩ := List.mem_map.mp a
+          have width := AnchoredWordCNF.pattern_length _ w win
+          simp only [AnchoredWordCNF.slots,AnchoredWordCNF.positions,List.length_map,List.length_ofFn] at width
+          exact width.trans_le ((Nat.sub_le ..).trans (AnchoredWordCNF.hi_le c))
+        · exact ih _ hq _ a
+
+/-- A common polynomial bound on every suffix-state layer, including
+duplicate dictionary entries in the actual list implementation. -/
+theorem state_budget (t : Bits (n+3)) (live : Bool) :
+    ∃rs,AnchoredWordCNF.load 0 (file t live)=some ⟨n+3,rs⟩ ∧
+      (AnchoredWord.states rs).length ≤ 1+2*(n+3)*(n+4) := by
+  let p := prepared t live
+  obtain ⟨rs,ok⟩ := Option.isSome_iff_exists.mp ((AnchoredWordCNF.compile_isSome_iff 0 1 p.formula).mpr (covered_default t live))
+  have loaded : AnchoredWordCNF.load 0 (file t live)=some ⟨n+3,rs⟩ := by
+    simpa only [p,prepared,List.length_range] using
+      (show AnchoredWordCNF.load 0 (file t live)=some ⟨p.names.length,rs⟩ by simp [AnchoredWordCNF.load,AnchoredWordCNF.loadWith,parsed,ok,p])
+  have num : rs.length≤2*(n+3) := by
+    simpa [p,prepared,Padded.dense,CNF.relabel,count] using AnchoredWordCNF.compile_count _ _ _ _ ok
+  have dim : p.names.length=n+3 := by simp [p,prepared]
+  have size : ∀b∈rs,b.pattern.length≤n+3 := fun b mem => (pattern_bound _ rs ok b mem).trans dim.le
+  have sum (xs : List AnchoredWord.Ban) (sizes : ∀b∈xs,b.pattern.length≤n+3) :
+      (xs.map (fun b => b.pattern.length)).sum≤xs.length*(n+3) := by
+    induction xs with
+    | nil => simp
+    | cons b bs ih =>
+      have e := sizes b (by simp)
+      have f := ih fun q hm => sizes q (by simp [hm])
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Nat.add_mul,one_mul]; omega
+  refine ⟨rs,loaded,?_⟩
+  rw [AnchoredWord.state_count]
+  have s := (sum rs size).trans (Nat.mul_le_mul_right (n+3) num)
+  nlinarith
 
 private theorem records_le (F : CNF α) (bound : ∀c∈F,c.length≤d) : LocalCNF.records F≤F.length*(d+1) := by
   induction F with
