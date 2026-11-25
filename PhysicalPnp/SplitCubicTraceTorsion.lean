@@ -130,8 +130,8 @@ theorem prime_residue (p : ℕ) [Fact p.Prime] (one : p%4=1) {a b c : ZMod p}
   omega
 
 theorem legendre_ne_zero (p : ℕ) [Fact p.Prime] (one : p%4=1) {parameter : ZMod p}
-    (nonzero : parameter≠0) (nonunit : parameter≠1) : trace (legendre parameter)≠0 := by
-  have h := prime_residue p one zero_ne_one nonzero.symm nonunit.symm
+    (ne_zero : parameter≠0) (ne_one : parameter≠1) : trace (legendre parameter)≠0 := by
+  have h := prime_residue p one zero_ne_one ne_zero.symm ne_one.symm
   change trace (cubic 0 1 parameter)≠0
   omega
 
