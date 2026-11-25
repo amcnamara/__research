@@ -202,6 +202,7 @@ import PhysicalPnp.FixedSearchSharedTests
 import PhysicalPnp.FlaggedQubitOutcomeCount
 import PhysicalPnp.FoldedSAT
 import PhysicalPnp.FoldedSATEvaluatorVerifier
+import PhysicalPnp.FoldedSATProbeFileWork
 import PhysicalPnp.FoldedSATTetrahedra
 import PhysicalPnp.FoldedSATTransfer
 import PhysicalPnp.FoldedSATVariation
