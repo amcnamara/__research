@@ -3,6 +3,7 @@ import PhysicalPnp.AnchoredWordControlRaw
 import PhysicalPnp.AnchoredGridSearch
 import PhysicalPnp.AnchoredWordGrid
 import PhysicalPnp.AnchoredWordLocation
+import PhysicalPnp.AnchoredWordProjectionGridPins
 
 /-! Check the integer mesh against independent SAT evaluation, including
 the measured setup and the order-independent grid certificates. -/
@@ -46,6 +47,17 @@ private def sensor (t : AnchoredWordControl.Bits (n+3)) (b : Bool) : IO Nat := d
   unless labels.contains true == b do throw (IO.userError "incorrect set of active cells")
   return 2*labels.length
 
+private def pins (m : ℕ) : IO Unit := do
+  let positive := AnchoredWordProjection.Pins.matched m true
+  let negative := AnchoredWordProjection.Pins.matched m false
+  let changes := (positive.zip negative).countP fun (a,b) => a != b
+  unless positive.length == negative.length && changes == 1 do
+    throw (IO.userError "pinned grid pair lost its one-bit difference")
+  unless AnchoredWordProjection.Pins.amplitudes 0 positive == some [2,-2,2] &&
+      AnchoredWordProjection.Pins.amplitudes 0 negative == some [2,2,2] do
+    throw (IO.userError "pinned grid mesh disagrees with edge compatibility")
+  IO.println s!"pinned side {m+4}: {positive.length} bits per file, one change, opposite three-knot fields"
+
 def main : IO Unit := do
   let mut passed := 0
   for n in [0:5] do
@@ -67,3 +79,4 @@ def main : IO Unit := do
   ordered "row" (GridWitnessOrder.number 18).symm
   ordered "column" ((GridWitnessOrder.number 18).symm.trans (Equiv.prodComm _ _))
   ordered "reversed" ((Fin.revPerm (n:=18*18)).trans (GridWitnessOrder.number 18).symm)
+  for m in [0:4] do pins m
