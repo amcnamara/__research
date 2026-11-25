@@ -2,6 +2,7 @@ import PhysicalPnp.AnchoredWordRawCost
 import PhysicalPnp.AnchoredWordControlRaw
 import PhysicalPnp.AnchoredGridSearch
 import PhysicalPnp.AnchoredWordGrid
+import PhysicalPnp.AnchoredWordLocation
 
 /-! Check the integer mesh against independent SAT evaluation, including
 the measured setup and the order-independent grid certificates. -/
@@ -33,6 +34,18 @@ private def ordered (name : String) (o : AnchoredGrid.Order 18) : IO Unit := do
       if decide (GridWitnessOrder.Adj (o i) (o j)) then throw (IO.userError "adjacent free sites")
   IO.println s!"grid {name}: span {c.right.val-c.left.val}, {free.length} free sites, at least {2^free.length} records on this edge"
 
+private def sensor (t : AnchoredWordControl.Bits (n+3)) (b : Bool) : IO Nat := do
+  let w := AnchoredWordControl.file t b
+  let some ⟨dim,rs⟩ := AnchoredWordCNF.load 0 w | throw (IO.userError "missing sensor fixture")
+  let labels := (flags rs dim).toList
+  for (on,i) in labels.zipIdx do
+    for offset in [3,5] do
+      let got := Location.candidate rs dim (16*i+offset) (16*labels.length)
+      unless got == (if on then some (List.ofFn t) else none) do
+        throw (IO.userError "rounded location failed to select the original witness")
+  unless labels.contains true == b do throw (IO.userError "incorrect set of active cells")
+  return 2*labels.length
+
 def main : IO Unit := do
   let mut passed := 0
   for n in [0:5] do
@@ -45,6 +58,12 @@ def main : IO Unit := do
   check 0 [false] (some true)
   check 0 [true,false,false] (some false)
   IO.println s!"checked {passed} signed control meshes and three syntax boundaries"
+  let mut readings := 0
+  for n in [0:5] do
+    let t : AnchoredWordControl.Bits (n+3) := fun i => i.val % 3 == 1
+    for b in [false,true] do
+      readings := readings + (← sensor t b)
+  IO.println s!"checked {readings} rounded sensor positions against the original hidden words"
   ordered "row" (GridWitnessOrder.number 18).symm
   ordered "column" ((GridWitnessOrder.number 18).symm.trans (Equiv.prodComm _ _))
   ordered "reversed" ((Fin.revPerm (n:=18*18)).trans (GridWitnessOrder.number 18).symm)
