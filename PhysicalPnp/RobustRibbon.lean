@@ -65,10 +65,11 @@ private theorem first_face (a b : Interval) (x : Cube 3) :
 
 /-- Two opposite scalar extremes suffice even when the perturbation couples
 all three components and varies inside the slab. -/
-theorem robust_of_extremes (f : Interval → ℝ) {α : ℝ} (top : α ≤ 1)
-    (a b : Interval) (low : f a ≤ -α) (high : α ≤ f b) : Robust α (field f) := by
-  intro g hg near
-  obtain ⟨x, zero⟩ := face_zero (fun x => g (slab a b x)) (hg.comp (continuous_slab a b))
+theorem root_in_slab (f : Interval → ℝ) {α : ℝ} (top : α ≤ 1)
+    (a b : Interval) (low : f a ≤ -α) (high : α ≤ f b)
+    (g : Cube 3 → Fin 3 → ℝ) (hg : Continuous g) (near : Within α g (field f)) :
+    ∃ x, g (slab a b x) = 0 := by
+  apply face_zero (fun x => g (slab a b x)) (hg.comp (continuous_slab a b))
     (by
       intro x i hi
       have err := (abs_le.mp (near (slab a b x) i)).2
@@ -101,6 +102,12 @@ theorem robust_of_extremes (f : Interval → ℝ) {α : ℝ} (top : α ≤ 1)
         change x.1 2 = 1 at hi
         change 0 ≤ g (slab a b x) 2
         linarith)
+
+
+theorem robust_of_extremes (f : Interval → ℝ) {α : ℝ} (top : α ≤ 1)
+    (a b : Interval) (low : f a ≤ -α) (high : α ≤ f b) : Robust α (field f) := by
+  intro g hg near
+  obtain ⟨x,zero⟩ := root_in_slab f top a b low high g hg near
   exact ⟨slab a b x, zero⟩
 
 private theorem shift {f : Interval → ℝ} {α δ : ℝ} (hδ : |δ| ≤ α) :
