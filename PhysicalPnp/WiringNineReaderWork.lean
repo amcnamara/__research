@@ -240,7 +240,7 @@ theorem decision_value (w : Word) : (decision w).value=verdict w := by
   | some F =>
     cases h : parse F with
     | none => simp [h,decideFormula]
-    | some ss => 
+    | some ss =>
       simp only [h,decideFormula,Bind.bind,Option.bind]
       split <;> rfl
 
