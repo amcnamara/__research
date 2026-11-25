@@ -48,7 +48,7 @@ theorem assignment_names (names : Vector ℕ n) (s : Bits n) (nd : names.toList.
 theorem chart_eval (chart : Chart) (f : CNF ℕ) (valid : accepts chart f=true) (a : ℕ→Bool) :
     f.eval a=(chart.tree.evaluate nilBits ((witnessEquiv chart.tree).symm (a∘chart.names.get))).1 := by
   rw [same_normal ((accepts_iff ..).mp valid).2 a]
-  have same : a∘(Fin.elim0 : Fin 0→ℕ)=nilBits := Subsingleton.elim .. 
+  have same : a∘(Fin.elim0 : Fin 0→ℕ)=nilBits := Subsingleton.elim ..
   simpa only [chartFormula,Fragment.read,witnessEquiv,same,Function.comp_assoc] using
     congrArg Prod.fst (fragment_eval chart.tree Fin.elim0 (chart.names.get∘index chart.tree) a)
 

@@ -93,7 +93,7 @@ def report : Term v c → Job (List (Packed v c))
 theorem report_distinct (t : Term v c) : (report t).value.Nodup := by
   cases t with
   | leaf=>simp [report]
-  | _=>exact compact_nodup .. 
+  | _=>exact compact_nodup ..
 
 private theorem unary_mem (old : Job (List (Packed u g))) (f : Row u g → List (Row v c)) (z : Row v c) :
     pack z ∈ (unary old f).value ↔ ∃a,pack a∈old.value ∧ z∈f a := by simp [unary,mem_one]

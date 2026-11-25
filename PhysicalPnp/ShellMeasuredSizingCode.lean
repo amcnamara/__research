@@ -107,7 +107,7 @@ theorem bank_update [DecidableEq R] (cs : List (Item R)) (m : ℕ) (b : Bank R A
     {bank cs m b with pos:=Function.update (bank cs m b).pos (app cs r) v} =
       bank cs m {b with pos:=Function.update b.pos r v} := by
   induction cs with
-  | nil=>exact pack_update ..  
+  | nil=>exact pack_update ..
   | cons i rest ih=>
     exact (pack_update (fun _ : Fin i.depth=>0) (bank rest m b) (app rest r) v).trans
       (congrArg (Sizing.pack (fun _ : Fin i.depth=>0)) ih)

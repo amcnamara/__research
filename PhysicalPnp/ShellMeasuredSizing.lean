@@ -92,7 +92,7 @@ theorem separate (req : List (R × Polynomial ℕ)) (r : R) : source req≠app r
   Code.separate (code req) r
 
 @[simp] theorem source_pos (req : List (R × Polynomial ℕ)) (m : ℕ) (b : Bank R A) :
-    (bank req m b).pos (source req)=m := Code.source_pos .. 
+    (bank req m b).pos (source req)=m := Code.source_pos ..
 
 @[simp] theorem app_pos (req : List (R × Polynomial ℕ)) (m : ℕ) (b : Bank R A) (r : R) :
     (bank req m b).pos (app req r)=b.pos r := Code.app_pos ..

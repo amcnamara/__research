@@ -140,7 +140,7 @@ def compile (t : Tree 0 0) : CNF (Fin (count t)) := (fragment t Fin.elim0 (index
 
 theorem compile_eval (t : Tree 0 0) (a : Bits (count t)) :
     (compile t).eval a=(t.evaluate nilBits ((witnessEquiv t).symm a)).1 := by
-  have same : a∘(Fin.elim0 : Fin 0→Fin (count t))=nilBits := Subsingleton.elim .. 
+  have same : a∘(Fin.elim0 : Fin 0→Fin (count t))=nilBits := Subsingleton.elim ..
   simpa only [compile,Fragment.read,same,witnessEquiv] using
     congrArg Prod.fst (fragment_eval t Fin.elim0 (index t) a)
 

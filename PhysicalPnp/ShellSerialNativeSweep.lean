@@ -23,7 +23,7 @@ theorem image_observe (D : Device d A) (g : Layout d) (side : Bool) (mem : ℕ�
 theorem image_write (D : Device d A) (g : Layout d) (side : Bool) (mem : ℕ→Square d A) (j : ℕ) :
     writeAt D g side j (image D g side mem j)=image D g side mem (j+1) := by
   have ns : neighbors g side (image D g side mem j) j=neighbors g side mem j := by
-    funext z; exact image_observe .. 
+    funext z; exact image_observe ..
   funext a
   by_cases eq:a=g.base+j
   · subst a

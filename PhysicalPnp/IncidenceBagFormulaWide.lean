@@ -53,7 +53,7 @@ private theorem all_closed (n : ℕ) (names : Fin n→α) (fresh : Hidden (allVa
 theorem rows_exact (f : CNF (Fin n)) (names : Fin n→α) (fresh : Hidden (rows n f)→α) :
     (fragment (rows n f) names fresh).closed=f.relabel names := by
   induction f with
-  | nil=>exact all_closed .. 
+  | nil=>exact all_closed ..
   | cons c f ih=>
     let t:=Tree.newClause (rows n f)
     obtain ⟨base,clause⟩:=row_parts c t names fresh
@@ -77,7 +77,7 @@ theorem close_exact (n : ℕ) (t : Tree n c) (names : Fin n→α) (fresh : Hidde
     fragment (closeVars n t) Fin.elim0 (closingNames n t names fresh)=fragment t names fresh := by
   induction n with
   | zero=>
-    have e : names=Fin.elim0 := Subsingleton.elim .. 
+    have e : names=Fin.elim0 := Subsingleton.elim ..
     subst names; rfl
   | succ n ih=>
     change fragment (closeVars n (.forgetVar t)) Fin.elim0 (closingNames n (.forgetVar t) _ _)=_
