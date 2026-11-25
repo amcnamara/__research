@@ -1,4 +1,4 @@
-import PhysicalPnp.AnchoredPhaseGridReadout
+import PhysicalPnp.AnchoredPhaseField
 
 /-! Exercise the raw reader and its actual certificate on square-grid files.
 The independent enumerator branches only on occurring numeric names. -/
@@ -64,6 +64,24 @@ private def census : IO Unit := do
   unless yes > 0 && no > 0 do throw (IO.userError "both pinned outcomes were required")
   IO.println s!"The side 2 census found {yes} yes and {no} no, each checked on two spellings."
 
+private def physicalPair (k : ℕ) : IO Unit := do
+  let left := Latency.late k false
+  let right := Latency.late k true
+  let differing := ((left.zip right).zipIdx.filter (fun (pair,_) => pair.1 != pair.2)).map Prod.snd
+  unless left.length == right.length && differing == [right.length-6] do
+    throw (IO.userError "wrong distance to the changed bit on the delayed files")
+  let mut costs := #[]
+  for b in [false,true] do
+    let canonical := Pins.matched k b
+    let report := AnchoredPhaseReader.Work.rawReport canonical
+    let field := Field.compile (Latency.late k b)
+    unless report.value.bit == some b && report.work ≤ 212*(canonical.length+1)^4 do
+      throw (IO.userError "wrong verdict or cost on the canonical files")
+    unless field.value == some [b] && field.work ≤ 212*(right.length+1)^4+2 do
+      throw (IO.userError "the delayed input failed to produce its physical flag")
+    costs := costs.push report.work
+  IO.println s!"Side {k+3} uses {costs[0]!} and {costs[1]!} indexed operations. Delayed bit at {right.length-6} of {right.length}."
+
 def main : IO Unit := do
   for m in [:5] do
     let F := AnchoredPhaseGrid.formula m
@@ -83,4 +101,5 @@ def main : IO Unit := do
       check (Readout.scramble (names ((k+3)*(k+3)+1)) F) b (k==0)
       check (alternate F) b (k==0)
     IO.println s!"Side {k+3} has one changed bit in its {positive.length}-bit canonical pair. Three spellings passed."
+    physicalPair k
   census
