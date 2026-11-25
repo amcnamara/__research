@@ -1395,3 +1395,7 @@ An instrument reporting the average energy faces a precise ambiguity. Two twelve
 ## 2026-11-25 · How accurately must the junctions be built?
 
 I let each junction give slightly different energies for its eight local settings, then minimized the modified energy. The lowest state can change. Even so, an error of at most $\delta$ at each of $N$ junctions can move the lowest total by at most $N\delta$. With a perfect final meter, keeping every local error below $1/N$ preserves the SAT answer. At the endpoint, opposite offsets on the two matched rings give exactly the same reading. This puts a number on the precision the device needs. Its ideal total can already be written in a number of bits that grows only logarithmically with the ring size. [Calibration proof and measurement examples](research/single-rail-integer-ground.md#measurement-and-preparation)
+
+## 2026-11-25 · What can a reader see in the wiring diagram?
+
+I went back to the two rings that a noisy meter confuses. On the unsatisfiable one, six junctions already contradict each other if every wire is a bit. One wire would have to be $1-2t$ and another $4t-1$, where $t$ is a third wire. Testing $t=0$ or $t=1$ leaves at least one wire outside the allowed range. The same six junctions survive as the ring grows. This gives us a control for any proposed physical limit: the energy reading can be ambiguous while the printed circuit still reveals the answer in a few equations. [Six-row argument](research/single-rail-integer-ground.md#what-would-settle-the-complexity-question)
