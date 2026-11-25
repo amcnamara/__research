@@ -11,12 +11,17 @@ namespace PhysicalPnp.FoldedSAT.Evaluator
 open RobustWitness (Formula Meter)
 variable {K : Type*} [Field K] [LinearOrder K]
 
-/-- The four public constants include one half. The fold uses one
+/-- The fold uses one
 subtraction, two small multiplications and two minima. The decoder uses
 one small multiplication, a subtraction, a minimum and a maximum. -/
-def stage (x : K) : Meter (K×K) := ⟨(select x,fold x),9⟩
+private def stageWithHalf (half x : K) : Meter (K×K) :=
+  ⟨(max 0 (min 1 (2*x-half)),fold x),9⟩
 
-def coordinates (n : ℕ) (x : K) : Bank K K n := scan stage n x n
+def stage (x : K) : Meter (K×K) := stageWithHalf (1/2) x
+
+def coordinates (n : ℕ) (x : K) : Bank K K n :=
+  let half : K := 1/2
+  scan (stageWithHalf half) n x n
 
 theorem tip (n : ℕ) (x : K) : (coordinates n x).tip=fold^[n] x := scan_tip ..
 
