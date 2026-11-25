@@ -1,4 +1,4 @@
-import PhysicalPnp.AnchoredPhaseReaderSearch
+import PhysicalPnp.AnchoredPhaseGridReadout
 import PhysicalPnp.ClauseOverlapCube
 import PhysicalPnp.FixedSearchLast
 import PhysicalPnp.VerifierMaskHornSharp
@@ -103,5 +103,117 @@ theorem one_bit :
   simp only [file_bytes]
   refine ⟨(bytes false).take 10,(bytes false).drop 11,?_⟩
   decide
+
+open ClausePairBlindRestriction (restrict)
+
+/-- Without units or empty rows, the reader tries the valuation setting
+every name with a positive occurrence true. This negative row defeats it. -/
+private def Blocked (F : CNF α) : Prop :=
+  (∀c∈F,2≤c.length) ∧ ∃c∈F,∀l∈c,l.2=false ∧ (l.1,true)∈F.flatten
+
+private theorem blocked_basic [DecidableEq α] (F : CNF α) (h : Blocked F) : basic F=.unknown := by
+  obtain ⟨width,c,member,force⟩ := h
+  have noUnits : singles F=[] := by
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    intro l pin
+    simpa using width [l] ((mem_singles ..).mp pin)
+  have same : F.filterMap (reduceRow ([] : List (Lit α)))=F := by
+    have row (v : CNF.Clause α) : reduceRow [] v=some v := by simp [reduceRow]
+    simpa only [show reduceRow ([] : List (Lit α))=some from funext row] using (List.filterMap_some (l:=F))
+  have nonempty : []∉F := by intro z; simpa using width [] z
+  have wrong : ¬F.eval (assignment (trueNames F.flatten))=true := by
+    intro good
+    obtain ⟨l,inside,on_⟩ := (eval_iff ..).mp good c member
+    obtain ⟨neg,positive⟩ := force l inside
+    have value : assignment (trueNames F.flatten) l.1=true := by
+      simpa [assignment] using (mem_trueNames ..).mpr positive
+    rw [value,neg] at on_; contradiction
+  have emp : trueNames ([] : List (Lit α))=[] := rfl
+  simp [basic,noUnits,Clash,same,nonempty,emp,wrong]
+
+private theorem blocked_named (f : α→β) (F : CNF α) (h : Blocked F) : Blocked (F.relabel f) := by
+  obtain ⟨width,c,member,force⟩ := h
+  constructor
+  · rintro d hd
+    obtain ⟨old,member,rfl⟩ := List.mem_map.mp hd
+    simpa only [CNF.Clause.relabel,List.length_map] using width old member
+  · refine ⟨c.relabel f,List.mem_map_of_mem member,?_⟩
+    intro v hv
+    obtain ⟨l,hl,rfl⟩ := List.mem_map.mp hv
+    obtain ⟨neg,pos⟩ := force l hl
+    obtain ⟨d,hd,hp⟩ := List.mem_flatten.mp pos
+    exact ⟨neg,List.mem_flatten.mpr ⟨CNF.Clause.relabel f d,List.mem_map_of_mem hd,List.mem_map_of_mem (f:=Prod.map f id) hp⟩⟩
+
+private theorem branches : ∀(spare : Bool),Blocked (formula spare) ∧
+    ∀(i : Fin 3) (b : Bool),Blocked (restrict (formula spare) i b) := by
+  unfold Blocked
+  decide
+
+private theorem scan_misses [DecidableEq α] (F : CNF α) (us : List α) (base : Blocked F)
+    (rest : ∀u∈us,∀b,Blocked (restrict F u b)) : scan F us=.unknown := by
+  induction us with
+  | nil => exact blocked_basic F base
+  | cons u us ih =>
+    have lost (b : Bool) := blocked_basic _ (rest u List.mem_cons_self b)
+    simp only [scan,splitOn,trial,lost,lift,combine]
+    exact ih (fun j hj=>rest j (List.mem_cons_of_mem _ hj))
+
+private def Covers (F G : CNF α) : Prop := ∀c∈F,∃d∈G,c.Perm d
+
+private theorem matched_rows {F G : CNF α} (h : List.Forall₂ List.Perm F G) : Covers F G ∧ Covers G F := by
+  have cons_ {F G : CNF α} {c d : CNF.Clause α} (row : c.Perm d) (tail : Covers F G) :
+      Covers (c::F) (d::G) := by
+    intro r m
+    rcases List.mem_cons.mp m with rfl|m
+    · exact ⟨_,List.mem_cons_self,row⟩
+    · obtain ⟨r',hm,perm⟩ := tail r m
+      exact ⟨r',List.mem_cons_of_mem _ hm,perm⟩
+  induction h with
+  | nil => simp [Covers]
+  | cons row _ ih => exact ⟨cons_ row ih.1,cons_ row.symm ih.2⟩
+
+private theorem blocked_cover {F G : CNF α} (forward : Covers F G) (back : Covers G F)
+    (h : Blocked F) : Blocked G := by
+  obtain ⟨width,c,hc,force⟩ := h
+  obtain ⟨d,hd,perm⟩ := forward c hc
+  refine ⟨fun r hr=>?_,d,hd,fun l hl=>?_⟩
+  · obtain ⟨r',hr',same⟩ := back r hr
+    exact same.length_eq ▸ width r' hr'
+  · obtain ⟨neg,pos⟩ := force l (perm.mem_iff.mpr hl)
+    obtain ⟨u,hu,inRow⟩ := List.mem_flatten.mp pos
+    obtain ⟨v,hv,same⟩ := forward u hu
+    exact ⟨neg,List.mem_flatten.mpr ⟨v,hv,same.mem_iff.mp inRow⟩⟩
+
+private theorem restrict_cover [DecidableEq α] {F G : CNF α} (forward : Covers F G) (u : α) (b : Bool) :
+    Covers (restrict F u b) (restrict G u b) := by
+  intro r hr
+  obtain ⟨c,hc,pick⟩ := List.mem_filterMap.mp hr
+  obtain ⟨d,hd,perm⟩ := forward c hc
+  obtain ⟨s,select,same⟩ := ClausePairBlindRestriction.row_perm c d r perm u b pick
+  exact ⟨s,List.mem_filterMap.mpr ⟨d,hd,select⟩,same⟩
+
+/-- The limit also holds after arbitrary numerical renaming, clause and
+literal reordering, and any raw address spelling with the same parsed names. -/
+theorem unknown_spelling (spare : Bool) (f : Fin 3 ↪ ℕ) (w : Word)
+    (spells : AnchoredPhaseGrid.Readout.Spells (formula spare) f w) : raw w=.unknown := by
+  obtain ⟨G,H,parsed_,outer,inner⟩ := spells
+  obtain ⟨hw,wh⟩ := matched_rows inner
+  have fw : Covers ((formula spare).relabel f) G := fun r hr=>hw r (outer.mem_iff.mp hr)
+  have bw : Covers G ((formula spare).relabel f) := by
+    intro r hr
+    obtain ⟨c,hc,same⟩ := wh r hr
+    exact ⟨c,outer.mem_iff.mpr hc,same⟩
+  rw [raw,parsed_]
+  apply scan_misses _ _ (blocked_cover fw bw (blocked_named f _ (branches spare).1))
+  intro u hu b
+  obtain ⟨l,hl,rfl⟩ := List.mem_map.mp hu
+  obtain ⟨row,hrow,inside⟩ := List.mem_flatten.mp hl
+  obtain ⟨c,hc,same⟩ := bw row hrow
+  obtain ⟨old,_,rfl⟩ := List.mem_map.mp hc
+  obtain ⟨v,_,rfl⟩ := List.mem_map.mp (same.mem_iff.mp inside)
+  apply blocked_cover (restrict_cover fw _ b) (restrict_cover bw _ b)
+  change Blocked (restrict ((formula spare).relabel f) (f v.1) b)
+  rw [ClausePairBlindRestriction.relabel]
+  exact blocked_named f _ ((branches spare).2 v.1 b)
 
 end PhysicalPnp.AnchoredPhaseReader.Limit
