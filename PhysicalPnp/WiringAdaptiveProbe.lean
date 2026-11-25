@@ -106,4 +106,23 @@ theorem decide_word (rail p : Order n) (cap : n ≤ 9^k) :
       HistoryCNF.BinarySAT (word rail p) :=
   decide_named rail p _ cap (canonical_parse rail p)
 
+theorem decide_false_named (rail p : Order n) (name : Site n ↪ ℕ) (cap : n ≤ 9^k) {w : Word}
+    (parsed : HistoryCNF.parse w = some ((SharingCircle.formula rail p).relabel name)) :
+    decideWord rail cap (fun i => name (data i)) w = some false ↔ ¬HistoryCNF.BinarySAT w := by
+  have total : (decideWord rail cap (fun i => name (data i)) w).isSome=true := by
+    simp [decideWord,observed_named rail p name cap parsed,
+      DecisionCapacity.decideSamples,Recovery.source_correct]
+  have positive := decide_named rail p name cap parsed
+  cases h : decideWord rail cap (fun i => name (data i)) w with
+  | none => simp [h] at total
+  | some b => cases b <;> simp_all
+
+/-- Choose the number of digit settings directly from the public row count. -/
+def automatic (rail : Order n) (address : Fin n → ℕ) (w : Word) : Option Bool :=
+  decideWord rail (Nat.le_pow_clog (b:=9) (by decide) n) address w
+
+theorem automatic_word (rail p : Order n) :
+    automatic rail (DecisionCapacity.address n) (word rail p) = some true ↔
+      HistoryCNF.BinarySAT (word rail p) := decide_word rail p _
+
 end PhysicalPnp.WiringAdaptiveProbe
