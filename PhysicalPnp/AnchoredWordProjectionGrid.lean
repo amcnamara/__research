@@ -47,23 +47,35 @@ private theorem compile_empties {n : ℕ} (h t : ℕ) :
   | zero=>rfl
   | succ t ih=>simp [List.replicate_succ,collect,one,ih]
 
-/-- Packing may move every name. Constant polarity and the number of empty
-clauses survive this change of coordinates. -/
-theorem raw_unate (h : ℕ) (w : Word) (F : CNF ℕ) (parsed : HistoryCNF.parse w=some F)
-    (v : ℕ → Bool) (signed : Unate v F) :
-    load h w=some ⟨(SpectralRawFormula.pack F).names.length,List.replicate (F.countP List.isEmpty) emptyBan⟩ := by
+/-- Entry point on parsed numeric rows. It uses the same dense packing,
+sparse sweep and compiler as the metered raw operation. -/
+def numeric (h : ℕ) (F : CNF ℕ) : Option Loaded :=
   let p := SpectralRawFormula.pack F
-  have packed : SpectralRawFormula.parse w=some p := by simp [SpectralRawFormula.parse,parsed,p]
-  have raw : (ClauseSparseEliminate.raw w).value=some (ClauseSparseEliminate.compiled p) := by
-    rw [ClauseSparseEliminate.raw_value,packed]; rfl
+  (collect h (ClauseSparseEliminate.prepare p.formula).residual).map (Sigma.mk p.names.length)
+
+theorem on_formula (h : ℕ) (w : Word) (F : CNF ℕ) (parsed : HistoryCNF.parse w=some F) :
+    load h w=numeric h F := by
+  simp only [load_eq,ClauseSparseEliminate.raw_value,SpectralRawFormula.parse,parsed,
+    Option.map_some,Option.bind_some,ClauseSparseEliminate.compiled];rfl
+
+/-- Packing can move every name. The sign assignment and the number of
+empty clauses survive the change of coordinates. -/
+theorem numeric_unate (h : ℕ) (F : CNF ℕ) (v : ℕ → Bool) (signed : Unate v F) :
+    numeric h F=some ⟨(SpectralRawFormula.pack F).names.length,List.replicate (F.countP List.isEmpty) emptyBan⟩ := by
+  let p := SpectralRawFormula.pack F
   have transport : p.formula.relabel p.names.get=F := SpectralRawFormula.restore F
   have good : Unate (v ∘ p.names.get) p.formula :=
     (unate_relabel ..).mp (transport ▸ signed)
   have residual : (ClauseSparseEliminate.prepare p.formula).residual = List.replicate (F.countP List.isEmpty) [] := by
     rw [ClauseSparseEliminate.prepare,full_sweep _ _ (fun _=>List.mem_finRange _) _ good,empty_rows]
     rw [←empty_count_relabel p.formula p.names.get,transport]
-  rw [load_eq,raw]; change (collect h (ClauseSparseEliminate.prepare p.formula).residual).map _ = _
+  change (collect h (ClauseSparseEliminate.prepare p.formula).residual).map _ = _
   rw [residual,compile_empties];rfl
+
+theorem raw_unate (h : ℕ) (w : Word) (F : CNF ℕ) (parsed : HistoryCNF.parse w=some F)
+    (v : ℕ → Bool) (signed : Unate v F) :
+    load h w=some ⟨(SpectralRawFormula.pack F).names.length,List.replicate (F.countP List.isEmpty) emptyBan⟩ :=
+  (on_formula h w F parsed).trans (numeric_unate h F v signed)
 
 theorem grid_unate (m : ℕ) : Unate (fun _=>false) (formula m) :=
   fun c mem=> (GridWitnessOrder.proper c mem).2.2
