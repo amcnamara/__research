@@ -27,7 +27,7 @@ def place (r : ℕ) (a : Fin (r+1)→Fin 3→ℤ) : State r := fun i=>
 def period (r : ℕ) (a : Fin 3→ℤ) : State r := place r (fun _=>a)
 
 @[simp] theorem period_pos (r : ℕ) (a : Fin 3→ℤ) (j : Fin (r+1)) (l : Fin 3) :
-    period r a (pos j l)=a l := place_pos .. 
+    period r a (pos j l)=a l := place_pos ..
 
 theorem lane_cases : ∀l : Fin 3,l=0 ∨ l=1 ∨ l=2 := by decide
 

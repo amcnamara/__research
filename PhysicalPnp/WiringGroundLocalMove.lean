@@ -112,4 +112,9 @@ theorem path_barrier (r t : ℕ) (bound : t≤2*(r+1)) :
     path_cost r t bound,path_cost r 1 (by omega)]
   split_ifs <;> omega
 
+set_option maxRecDepth 4096 in
+/-- Direct evaluation of both costs on the twelve-station ring. -/
+theorem four_blocks : (List.range 9).map (fun t=>(mismatch (path 3 t),energy (path 3 t)))=
+    [(0,12),(3,11),(2,10),(3,9),(2,8),(3,7),(2,6),(3,5),(0,4)] := by decide +kernel
+
 end PhysicalPnp.WiringGroundLocal
