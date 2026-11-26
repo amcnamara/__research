@@ -493,3 +493,16 @@ Uniform density estimation moved from bounded affine dimension to all affine sys
 | Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.988 | 5.0 | 0 | 4.97 |
 
 All 239 Python scripts in the suite snapshot passed in 21.98 seconds at concurrency four. Both C++ controls passed in 0.28 and 0.15 seconds. The two later syndrome and mixed-block checkers passed 1,844 additional checks. Other tests included 1,798 exterior normal forms, 100 entire compiled accepting tensors, 1,200 normalized contractions, 1,272 true cyclic word-mask comparisons, 432 relative field embeddings and 450 proof-row subsums. These figures measure finite computations. The asymptotic bounds and complexity statements rely on the written arguments and registered dependencies.
+
+## 28 · November 26, 2026
+
+The positive model met its fixed-interaction single-site objective and isolated the source-motion obstruction on the same architecture. The knot program has received little independent new work since the source simulations. Give the next exploration allocation to the positive compiler and actual cyclic synthesis. The sign branch retains momentum on both unrestricted decision equivalences and positive estimators.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.30 for additional coverage | 4.70 | carried | 4.984 | 4.6 | 0.30 | 4.48 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.05 for unrestricted synthesis | 4.95 | 5 | 4.978 | 5.0 | 0 | 4.97 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for remaining source update | 4.97 | 5 | 4.975 | 5.0 | 0 | 4.98 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.992 | 5.0 | 0 | 4.97 |
+
+All 249 Python scripts in the suite snapshot passed in 23.66 seconds at concurrency four. The two C++ controls passed in 0.27 and 0.15 seconds. Later direct runs covered 2,076 commuting-cut checks and 256 bridge/defect weights plus eight phase-mixture masses. Other comparisons included the full 65,536 four-site truth tables, 28,298 weighted random-matrix charts, 9,220 four-shear samples, 1,098 undirected input graphs, 336 physical bridge ratios and 2,728 private-unit charges. These checks certify their finite scopes; the asymptotic implications use the written proofs and cited results.

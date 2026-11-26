@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 28 results and next tests
+
+1. Estimate the ratio between active and default weights on the same strictly positive compiled ring for an unbounded-width nonlinear source. Determine whether polymer sampling plus an explicitly recognizable global source update can handle one such family. The physical and selector updates alone leave an exponential obstacle. [Named probability](branches/interior-selector-marginal.md) · [Source-motion price](branches/selector-dynamics-after-collapse.md)
+2. Exploit the structure of the actual sparse numerator on negative CE instances to produce the scalar H(α)/B(α) in fewer than generically necessary gates. Test annihilators that depend on the tag and compilers that have short propagated contradictions despite high scalar interpolation degree. [Global equivalence](branches/quotient-synthesis-at-one-point.md) · [Original masked proof transfer](branches/cyclic-ideal-certificates.md)
+3. For fine ordinary sign estimation, identify a checkable class covering all densities separated from one half, or a quantitative obstruction. Dense holes in a width-three DNF are hard to distinguish through easy affine search and sampling. Global cut rank supplies one positive case. [Easy-section hardness](branches/affine-section-density-hardness.md) · [Rank algorithm](branches/commuting-cut-signs.md)
+4. Can joint low-degree random bases estimate signs on more than three arbitrary centers, on polynomial lists, or on circuits admitting higher-order perturbations? Three centers use a single random Krylov chain; the next case can impose simultaneous nonscalar shifts. Keep the matrix-law problem connected to original source predicates. [Three-source geometry](branches/krylov-grassmann-pencils.md) · [Graph application](branches/bicluster-independent-signs.md)
+
 ## Iteration 27 results and next tests
 
 1. On the actual strictly positive spin compiler, can a single predetermined site carry a SAT gap with bounded degree, fixed weights and no physical boundary pins? Test the gap and the applicability of polynomial mixing on the same encoding. [Expander and sampler controls](branches/selector-block-mixing.md)
