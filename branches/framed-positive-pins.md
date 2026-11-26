@@ -1,0 +1,47 @@
+# A pendant edge retains the coordinate of a positive terminal under vertex-minors
+
+Iteration 13. Let G be an ordinary simple graph, T its specified terminals. We ask if some induced-even set contains T. Attach to each t in T a fresh pendant vertex l(t). Write G* for this graph. For any graph H on exactly T, write H* for the graph formed by adding the same named pendants. The following equivalence uses the standard **labelled vertex-minor** relation: local complementation is allowed anywhere, including at the retained terminals and pendants, while none of the retained names may be deleted or permuted.
+$$
+ G\text{ admits an induced-even set containing }T
+ \quad\Longleftrightarrow\quad
+ H^*\text{ is a labelled vertex-minor of }G^*
+ \text{ for some all-even }H\text{ on }T.
+$$
+For three pins the only targets are three disjoint named edges and a triangle with one pendant edge at each vertex. This gives an exact reduction from the unrestricted ordinary three-readout problem to **two particular six-vertex rooted tests**. A polynomial algorithm for those two tests on arbitrary graphs would settle that restricted SAT model. [Three-readout graph model](terminal-pfaffian-minors.md)
+
+## FR-PINS. Arbitrary three rows become three positive pins
+
+Choose an independent readout basis and row-reduce a consistent nonzero target to the first unit. For three independent rows, one homogeneous row m can be absorbed by complementing the subgraph on its support and marking those vertices. On an active support of even m-parity, the toggle changes exactly the degree parities of its active marked vertices. Conversely any feasible marked support has even marked intersection by handshaking. The other two readouts, with rows p,q and targets a,b, are retained. This is the earlier clique toggle used in both directions. [Marked and unmarked transforms](affine-tables.md)
+
+Now add three mandatory vertices with columns of adjacencies to the old vertices p,q,m+p+q. On their triangle choose internal edges giving degree parities a,b,a+b; the two edges from the third vertex suffice. With all three selected, the old guard marks are exactly m. The first two new guards impose the two desired rows. The last follows from those and the even marked intersection. Deleting the pins recovers precisely the original marked witness. In reverse, fixing any three positive pins gives the same marked-two problem by reading the sum of their three incidence columns as the marking. Smaller readout ranks already have the direct unmarked solver. A zero target has the empty witness. The transformation adds only three vertices and has polynomial bit cost.
+
+## FR-FRAME. Tracking a local coordinate through arbitrary operations
+
+At every site write its local pair as (x_i,p_i) where p=Ax is the parity of the selected neighbors. Feasibility excludes only the pair (1,1). If a vertex u with adjacency column a is locally complemented, the new matrix is A'=A+aa^T+diag(a). On all graph words the following affine bijection holds:
+$$
+ x'=x+e_u(p_u+1),\qquad p'=A'x'=p+a\odot x+a .
+$$
+At u the first coordinate is changed by p_u+1; at each neighbor the second is changed by x_i+1. Both operations permute the three allowed states and fix (1,1). On the centered pairs (x_i+1,p_i+1) they are invertible linear maps at each individual site. Deletion lifts in reverse by setting the deleted x to zero, preserving both old local coordinates at every remaining site. Consequently every reachable final graph word lifts to an initial graph word; on a retained site its original centered coordinates are a fixed invertible linear function of its final centered pair. This statement holds on all graph words, with feasibility preserved when the final word is legal.
+
+In the forward direction extend any original solution by zero on the pendants. Eliminate an ordinary nonterminal with x=0 by deletion. If it has x=1 then p=0; locally complement there to make x zero and delete. Other x bits are unchanged, and the pendant edges stay private since none of their ends is a pivot. The remaining graph is H* with all original terminals selected and all leaves zero. Hence H has even degrees.
+
+Conversely suppose a labelled vertex-minor sequence ends at H*. The original leaf relation x_t=p_l holds on every initial graph word. By the transport just proved, on every final graph word it gives equality of a nonzero binary linear functional of the centered pair at t and a nonzero functional of the centered pair at l. The first functional is the original x_t+1. In H* the four arguments of these functions are
+$$
+       1+x_t,\quad 1+x_l+\sum_{s\sim_H t} x_s,
+       \qquad 1+x_l,\quad 1+x_t .
+$$
+If t has any H-neighbor, varying that neighbor's x while keeping x_t,x_l fixed forces the coefficient of the second argument at t to vanish. Its first coefficient must be one. Thus choosing the final x_t=1 forces the original pin to be selected, irrespective of how often the minor sequence complemented at either end of its pendant edge.
+
+In a nontrivial component of H take every core terminal and no leaves. This is feasible because H has even degrees. At an isolated t the component in H* is a single edge. Choosing neither endpoint or just one realizes all three allowed states at t, hence all three nonzero centered pairs. The transported nonzero functional vanishes at one of them. Independently choose that word for each isolated component. The lifted word is feasible on G* with every original terminal selected. All original pendant bits must then be zero, by the degree guard at the pendant, and can be discarded. If a minor operation sequence is supplied this argument reconstructs a witness by explicit binary operations.
+
+Unframed rooted connected vertex-minors on three vertices have a different behavior: every connected target on three specified vertices is a vertex-minor of every connected host containing them, by Dahlberg, Helsen and Wehner. Already a path on the three named vertices has no all-positive induced-even word. In the November labelled full-immersion preprint, Corollary 7 fixes the apices of an apex-circle graph but explicitly forgets their mutual adjacencies. Applying it by declaring all the target vertices to be apices would forget the distinction this reduction needs. Those results do not on their own give a polynomial-time decision for the two framed rooted targets. [Published rooted three-vertex result](https://pure.tudelft.nl/ws/portalfiles/portal/87338401/Dahlberg_2020_Quantum_Sci._Technol._5_045016.pdf) · [Apex definition and Corollary 7](https://arxiv.org/pdf/2611.06776)
+
+## FR-BELL. One named matching target for every number of pins
+
+The disjunction of even terminal graphs is unnecessary. Pick one reference terminal r. For every unordered pair i,j of other terminals, add a separate auxiliary vertex adjacent exactly to r,i,j. These auxiliary vertices have no edges to one another or to any nonterminal. With all terminals selected every auxiliary vertex sees three selected neighbors and must be absent. Thus their addition preserves the original pin problem. Include the pendant edge at each terminal as before. Then the answer is yes **if and only if the disjoint union of the original named pendant edges is a vertex-minor**. At three pins only one auxiliary vertex is required.
+
+Indeed carry out the forward eliminations on the original nonterminals. The auxiliary vertices are never adjacent to their pivots and retain their three neighbors. The resulting terminal graph H has even degrees. For each off-reference edge ij of H, locally complement at its designated auxiliary vertex and delete it; plainly delete every other auxiliary vertex. Each such operation toggles exactly the three edges of triangle rij. Afterward every remaining core edge is incident to r and the core still has even degrees, so it is empty. Conversely lift from the matching by FR-FRAME on the enlarged graph. All original terminals are selected, forcing every auxiliary vertex and pendant absent in the lifted word. This gives the original witness. For one or two terminals no auxiliary vertices are required.
+
+For arbitrary rank k≥2 a consistent nonzero readout can be put in coordinates with one homogeneous row m and k−1 remaining rows. Perform the marking toggle for m. Use k pins: the first k−1 incidence rows are the remaining readouts and the last is their sum plus m. Prescribe a terminal core of degree parity equal to the k−1 targets and their sum, using edges to the last pin. The same conservation argument as in FR-PINS proves equivalence, then FR-BELL needs only (k−1)(k−2)/2 switches. This prices the number and names of the target edges in a reduction from unrestricted binary readouts on the induced-even model to labelled Bell-pair extraction. The starting graph already contains the requested pendant edges. Deciding whether *these same edges* can be separated as a vertex-minor remains a genuine task. Known NP-completeness of Bell-pair extraction concerns a growing number of desired pairs, so it does not classify three pairs. [Dahlberg, Helsen and Wehner, BellVM and complexity theorem](https://ir.cwi.nl/pub/30427/30427.pdf)
+
+The [checker](../experiments/framed_positive_pins.py) explores actual labelled local-complementation orbits, postponing deletions until the end. For the two-target statement it checked 104 input graphs and 5,806 visited graphs in those orbits, including all graphs on three and four vertices with the first three named.
