@@ -1,0 +1,53 @@
+# Lifting Boolean proofs to the ordinary cyclic quotient
+
+Iteration 25. For the actual sparse binary compiler, any characteristic-two circuit Ideal Proof System (IPS) refutation of the source gives a division-free arithmetic circuit for the **ordinary quotient** (f^{2^d−1}−1)/(X^L−1). The transformation is polynomial-time in input and proof size. There is also a direct transformation from a quotient for a contradictory subformula, with no source refutation needed. It survives new variables, a new tag and arbitrarily overlapping nonlinear added clauses. This settles the padding question for existing short proofs. It leaves open whether every negative input has such a quotient. [Original compiler](cyclic-euler-norms.md) · [Conditional verification frontier](../FRONTIER.md#cyclic-arithmetic-and-quotient-circuits)
+
+## IQ-EXTRACT. One ordinary quotient circuit per masked violation
+
+Use characteristic two throughout, writing plus for subtraction. Let B=X^L+1, q=2^d, H=1+f^{q−1}, Y=X^{L/r}, E=Σ_{a<r}Y^a and S=1+E. The published project construction provides reduced tap lists for each binary violation v_i, including the inactive-coordinate tests. On the nontrivial tag, f equals Σ_{i<m}Y^i v_i, while on the trivial tag f=1. All its values at the L-th roots belong to the small field of size q. All circuit sizes below charge binary exponents and the actual numerical sizes of r and d, both polynomial in the original formula size.
+
+We repeatedly use a sparse ordinary division rule. For an explicit list D=Σ c_e X^e reducing to zero by cyclic address reduction, the quotient by B is the sum over taps of c_e X^{e mod L} times Σ_{j<floor(e/L)}(X^L)^j. This follows termwise by subtracting its reduced monomial; all reduced terms cancel. Each geometric sum and power has a division-free circuit logarithmic in the exponent via doubling, maintaining the power and the partial sum. Thus this is a deterministic polynomial construction in sparse input length, including for exponents of exponential numerical value.
+
+Compute Q_f=(f^q+f)/B by this rule: taking q-th powers simply multiplies each old exponent by q, and the two lists cancel after reduction by separability. Compute Q_E=EH/B by first applying sparse division to E(1+f), then multiplying the resulting circuit by Σ_{i<q−1} f^i. The first numerator reduces to zero since E selects precisely the trivial tag.
+
+For each j<m compute coefficients a_{jk}(Y) for k=0,…,d−1 satisfying
+$$
+ \sum_{k<d} a_{jk}(Y) Y^{i2^k}=\delta_{ij}\pmod{\Phi_r(Y)}
+ \quad(0\le i<m),\qquad a_{jk}(1)=0.
+$$
+All irreducible factors of Φ_r have degree d. In each corresponding field the first m powers of its primitive tag are binary-linearly independent since m≤d, so their Moore matrix has full row rank (using the first m Frobenius powers already suffices). CRT gives simultaneous solutions. For explicit synthesis use ordinary binary Gaussian elimination with the r−1 coefficients per unknown, reducing tag powers modulo Φ_r. Choose representatives vanishing at one by adding Φ_r when necessary; Φ_r(1)=1. This takes polynomial time, with each coefficient polynomial having at most r taps. Define W_j=Σ_k a_{jk}(Y) f^{2^k}. On the primitive tags it equals v_j by the Moore equations and binary idempotence; at the trivial tag it is zero. Consequently D_j=(S v_j+W_j)/B is obtainable by sparse ordinary division: every Frobenius shift f^{2^k} is a sparse list, and each multiplier a_{jk} is sparse. We have the formal polynomial identity
+$$
+ \boxed{\frac{H v_j}{B}=
+    Q_E v_j+H D_j+Q_f\sum_{k<d} a_{jk}(Y) f^{2^k-1}.}
+$$
+Indeed H f=f^q+f and S+E=1. This produces the quotient even on satisfiable inputs, where H itself is not divisible. If the source violation polynomial is substituted literally into the coordinate masks before exponent reduction, its unreduced and reduced versions differ by a sparse multiple of B, since a bounded-width clause multiplies only boundedly many sparse tap lists. Multiply the known quotient of this difference by H to obtain the literal version as well. Each coordinate mask b_i has (b_i²+b_i)/B computed by the same sparse division. All divisions in these displayed mathematical identities have now been discharged by explicit quotient circuits.
+
+## IQ-IPS. Transfer arbitrary circuit proofs, including through added clauses
+
+Let u_i be the source bits, with generators its clause violations and Boolean axioms u_i²+u_i. A Hilbert-like IPS proof gives the ordinary polynomial identity 1=Σ_s A_s(u) g_s(u), with shared division-free circuits as coefficients. More generally a circuit IPS proof C(u,y) satisfies C(u,0)=0 and C(u,g(u))=1. It yields such a coefficient presentation with polynomial overhead. Telescope the changes on switching the placeholders from zero to their inputs one at a time. To divide a one-placeholder difference by that placeholder, propagate through the circuit the old value, new value and divided difference. For a product the difference is the difference of its first factor times the new second factor plus the old first factor times the difference of its second factor. This has bounded local overhead per gate per placeholder and preserves sharing. [Grochow–Pitassi, circuit IPS and Hilbert-like certificates](https://arxiv.org/abs/1404.3820)
+
+Substitute the explicit b_i(X) for the source bits in all these circuits. Multiply the identity by H, and for each term use IQ-EXTRACT's circuit for H g_s(b)/B. For a Boolean axiom use H times its sparse quotient. Their weighted sum is exactly H/B in the ordinary polynomial ring, with no division gates. The constructor never factors f, expands H or searches for solutions. In particular, for two contradictory unit clauses the literal violations add to one and the output can be the sum of just their two quotient circuits, with *all* additional constraints still present inside the new f and H. This works with arbitrary overlap or new variables, even when they change the tag r and every output exponent. It is stronger than the existence of the small cyclically factored inverse. A supplied refutation of any contradictory subset can likewise ignore the extra generators while the transfer uses the full new tag.
+
+By the established simulation of Extended Frege by IPS, short Extended Frege proofs of the original Boolean contradictions suffice as well, using the standard Boolean arithmetization (a clause falsity indicator is the product of its false literal indicators). In particular a Boolean proof that already gives such a refutation has a transfer route independent of any new search on the topology. A superpolynomial lower bound on unrestricted division-free circuit size of these quotients on an explicit negative family would imply a superpolynomial IPS lower bound on the corresponding Boolean contradictions. The known IPS lower-bound implications are significant arithmetic circuit consequences; this deduction alone would not separate P from NP. [Grochow–Pitassi, Theorems 3.1 and 4.1 and the EF-to-IPS simulation](https://arxiv.org/pdf/1404.3820)
+
+## IQ-EXTEND. A quotient for an old subformula is itself reusable
+
+Suppose the old formula has a supplied quotient circuit Q_o over the binary field for its own compiled polynomial f_o, modulus B_o=T^{L_o}+1 and tag degree d_o. Add arbitrary bounded-width clauses and append any new variables, retaining the old coordinate primes for the old variables. This agrees with the deterministic compiler when variables are appended in order; a common indexing is part of this transfer. The old tag r_o may be different from the new tag and may even coincide with a newly used coordinate prime. Write q_o=2^{d_o}. Construct the field K of degree d_o with a primitive r_o-th root γ, by factoring Φ_{r_o} over the fixed binary field, or deterministic Berlekamp splitting over that field. Its bit dimension is polynomial.
+
+For each old prime p use the new geometric coordinate z_p=X^{L/p}. Put
+$$
+ T=\gamma^{(L_o/r_o)^{-1}\bmod r_o}
+      \prod_{p\ {\rm old}} z_p^{(L_o/p)^{-1}\bmod p}.
+$$
+This is one scalar times one power of X. On every new L-th root its old tag is γ and every old coordinate is exactly z_p, by CRT. Consequently B_o(T)/B has a short sparse-division circuit. Also f_o(T), which remains sparse after this monomial substitution, agrees modulo B with the sum of γ^i times the corresponding old violations as read in the **new** list, including inactive old coordinates. Their sparse difference has a short ordinary quotient. Multiply that relation by H and apply IQ-EXTRACT to the relevant new violations to get a short circuit C_o for H f_o(T)/B.
+
+The old certificate identity now gives the new formal quotient in two terms:
+$$
+       \frac{H}{B}=H\,\frac{B_o(T)}B\, Q_o(T)
+                    + C_o f_o(T)^{q_o-2}.
+$$
+This follows by expanding B_o(T)Q_o(T)=1+f_o(T)^{q_o−1}. Simulate every K gate by its d_o binary coordinate circuits with the explicit field multiplication table and take the coefficient of one in a basis containing one. The resulting binary circuit computes the same quotient: H and B have binary coefficients, and uniqueness of polynomial division forces the quotient into the base field. The conversion is polynomial in the combined descriptions. This gives a native proof-extension theorem even if the origin of the old quotient is unknown.
+
+One further gluing rule covers a polynomial-size decision tree of restrictions. For each leaf retain the variables with the common prime indexing and express its branch tests as added unit clauses. Let C_leaf be the product of the old coordinate literal masks selecting that branch (true literal gives b_i or 1+b_i), as ordinary polynomials. Their sum over the leaves is exactly one formally by the split identity b_i+(1+b_i)=1. In the preceding argument replace H by H C_leaf. Original violations now have quotient C_leaf times IQ-EXTRACT's quotient. For each leaf-only contrary unit its product with C_leaf contains b_i(1+b_i), which has a short sparse quotient; other literal factors are carried as circuits. Thus a supplied leaf quotient transfers to H C_leaf/B, even if its own tag changed, and summing proves the root quotient. Field simulation happens separately per leaf. The overhead is polynomial in the *printed tree and leaf certificates*; a large implicit branch tree has not been eliminated.
+
+The checker recovered the finite-field coefficient masks in the tag algebra without selecting a root and tested 135 evaluations of the ordinary masked quotient expressions, including a contradictory unit pair with additional touching nonlinear clauses. The split-tag tests use conductors 7 and 17. [Checker](../experiments/cyclic_ideal_certificates.py)
