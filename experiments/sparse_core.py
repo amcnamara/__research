@@ -61,5 +61,31 @@ def main():
     print(f"{tested} small affine cores passed deterministic tagged-moment detection")
 
 
+def layered_check():
+    for layers in range(2, 6):
+        size = 1 << (2 * layers)
+        solutions = []
+        for y in range(size):
+            pairs = [(y >> (2 * i)) & 3 for i in range(layers)]
+            odd = [value in (1, 2) for value in pairs]
+            if odd[0] and all(not value or odd[(i + 1) % layers] for i, value in enumerate(pairs)):
+                solutions.append(y)
+        assert len(solutions) == 1 << layers
+        for monomial in range(size):
+            if monomial.bit_count() < layers:
+                assert sum((y & monomial) == monomial for y in solutions) % 2 == 0
+        # Use distinct tags p=2, q=3 within every layer. Their sum in F32 is 1.
+        total = 0
+        for y in solutions:
+            weight = 1
+            for i in range(2 * layers):
+                tag = 2 + i % 2
+                weight = times(weight, tag ^ (1 - (y >> i & 1)))
+            total ^= weight
+        assert total == 1
+    print("cyclic deficiency-one counterfamilies and distinct-tag repair passed for 2..5 layers")
+
+
 if __name__ == "__main__":
     main()
+    layered_check()
