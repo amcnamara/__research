@@ -301,3 +301,17 @@ A target-specific transfer replaces the three-readout graph problem by extractin
 | Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for arbitrary support counting | 4.60 | 5.0 | 4.977 | 4.9 | 0 | 4.78 |
 
 All 120 Python entry points passed in 15.68 wall seconds using four processes. The previously compiled independent C++ orbit and triple programs took 0.30 and 0.15 wall seconds. The run included 2,772 one/two-port targets, 396 seed extensions, 117 complete individual-target lists with 14,199 local-complementation and 2,197 pivot states, all 144 three-pin charts, 11,340 quaternary principal radicals, 12,192 principal fold comparisons, and 10,880 signed circle masks. These are finite implementation checks; all asymptotic results rely on the manuscript arguments and their registered dependencies. Timings exclude inference and source retrieval. [Dependency ledger](../graph/index.md#iteration-13-results-and-dependencies)
+
+## 14 · November 26, 2026
+
+The arithmetic restriction preserves the complete set of obstructing powers while bounding local inputs at fixed output count. On flat-supported search the parity primitive now has an exact parameterized complexity classification and a strict separation from existential completion. The one-way affine-flat equivalence and the reciprocal pin-cost obstruction define different costs of private witness reuse. These advances require a tactical review at the following checkpoint.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted witness construction | 4.65 | 5.0 | 4.992 | 4.9 | 0 | 4.81 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for arbitrary SAT compilation | 4.80 | 5.0 | 4.899 | 4.9 | 0 | 4.85 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.15 for the remaining shared three-direction choice | 4.75 | 4.9 | 4.955 | 4.95 | 0 | 4.85 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a global proof bound | 3.925 | 4.8 | 4.178 | 4.2 | 0 | 4.05 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.15 for bounded-core recognition | 4.65 | 5.0 | 4.986 | 4.9 | 0 | 4.81 |
+
+All 127 Python programs present at the start of verification passed in 14.15 wall seconds at concurrency four. The two unchanged C++ orbit and triple checkers ran in 0.26 and 0.15 seconds. The suite compared 1,410 prescribed normal-prefix parities, 748 cactus targets, 294 connected two-direction profiles, and 96 complete degree-at-most-three moment spans. It checked 150 path countercontexts, all 511 hyperplanes of a nine-input quadratic example and 374 single-high-row extensions. Infinite examples, hardness reductions and asymptotic bounds rely on the registered proofs. Times exclude inference and source retrieval. [Results and dependencies](../graph/index.md#iteration-14-results-and-dependencies)

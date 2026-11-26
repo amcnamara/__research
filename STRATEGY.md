@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 14 portfolio adjustment
+
+Use exact interface equivalence as the control experiment for broader SAT compilations. In a one-way guard arrangement all future affine readouts see precisely the low-codimension flats meeting the past. Reciprocal graph attachments can see more, yet a path already refutes uniform many-pin compression. On the total-search branch the parity primitive has a precise parameterized complexity price even when constructive search stays polynomial. The upcoming tactical review should test a materially different local-to-global consistency instrument on mixed SAT instances. [Affine equivalence](branches/guarded-cascade-moments.md) · [Attachment queries](branches/pin-broadcast.md) · [Parity complexity](branches/backward-normal-parity.md)
+
+Preserve two quantitative graph targets. In ordinary graphs, pursue the exact connected three-direction measurement table rather than the number of helpers in its shortest witness. In saturated-block graphs, use the cactus theorem and its explicit finite-field domains when a single articulation has large degree. On the quadratic transfer, fix the remaining local dimension before spending effort on fully coupled powers. The primary success condition remains a rigorous proof of P = NP or P ≠ NP. The next tactical review is iteration 15, with the full strategic review at iteration 20.
+
 ## Iteration 13 portfolio adjustment
 
 Concentrate the ordinary three-readout effort on two independent operations that reveal more than the previous linear tests. The first determines whether a particular common word extends to three compatible directions. The second counts the desired principal populations through integer Fourier inversion on fifteen binary probes. The former works on arbitrary input for a supplied word, and the latter already recognizes a strict class outside binary symmetric descent. A shared word or a justified count is required for a positive decision in either route. Seven separately chosen direction-pair witnesses and the unconstrained trivector kernel both overestimate feasibility. [Shared extension](branches/framed-boundary-rank.md) · [Probe counts](branches/symmetric-rank-one-detectors.md)
