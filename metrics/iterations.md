@@ -61,3 +61,29 @@ The other three branches were idle in this iteration. Their most recent measured
 The subsequent rainbow_readouts.py run took 0.02 s and checked 2,048 four-vertex readout targets and 2,336 feasible supports against the rainbow selection and diagonal minimality equivalences.
 
 Wall times in the table are individual elapsed times for local reruns initiated together. These finite checks exercise the original arguments. They do not verify external theorems or the asymptotic claims. Three assistants and a primary researcher developed the branches in parallel. A second reader checked the derivation of ISO-LABEL, ISO-CURVE and ISO-UNION and supplied a sparse first-order construction. No externally metered inference total was available.
+
+## 3 · November 26, 2026
+
+The previous goal turn was progress, verified from its committed proofs and experiments at 59070e1. The main question in this iteration was whether unaligned syndrome spaces on an exact flat could support arbitrarily many tetrahedral blocks at fixed surplus. The structural upper bound and its quasipolynomial search consequence resolve that question. A separate symbolic result limits weighted reductions with logarithmic surplus and supplies a uniform numerical algorithm without a field-size restriction. Classification is progress. The full P versus NP target remains open.
+
+| Direction | Potential components | Penalty and cause | P | Observed productivity | M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Deterministic affine-core evaluations and hidden geometry | 5,5,4.5,5,5 | 0.50 for hidden branching trees and nonlinear witness sets | 4.40 | 5.0 | 4.856 | 4.6 | 0 | 4.59 |
+| Visible Boolean syntax and weighted representation costs | 5,5,4.7,5,4.6 | 0.80 for arbitrary Boolean decision | 4.08 | 4.9 | 4.06 | 4.5 | 0 | 4.14 |
+| Directed and symmetric affine readouts | 5,4.5,4,5,5 | 0.80 for labelled routing and the disputed brace induction | 3.875 | 4.4 | 4.472 | 4.0 | 0 | 4.10 |
+
+The remaining tracks have no new independent productivity observation. Proof complexity remains at 3.35, scalar deformation at 3.53 and implicit fingerprints at 3.03. Low-surplus symbolic evaluation and its interaction with the conditional Hamiltonian cycle lower bound are credited to the two collaborating tracks above. The scores are scheduling estimates. F0 now has direct algorithms using either hidden topology or local clause differentials, but further refinements of the Ramsey constants alone have little leverage.
+
+| Reproducer in experiments/ | Observed wall seconds | Scope |
+|---|---:|---|
+| recurrent_k4.py | 0.09 | All 128 putative cuts in the homogeneous eight-state graph. 19,720 cut/map pairs failed support and all 2,424 remaining pairs failed forced linear equations. This finite exhaustive step is part of the proof. |
+| unaligned_minors.py | 0.77 | All 2,048 assignments of a 12-clause core and all 31 nonzero syndrome words. The sharp return bound uses 1,613 cut orbits and an explicit example requiring length four. |
+| branching_hits.py | 0.22 | All 864 tested three-leaf trees with regular baselines, including 162 misses before perturbation, and 128 samples of the ten-tag obstruction. |
+| symbolic_residue.py | 0.27 | The inverse/Jacobian identity agreed with 168 independent Boolean sums over a field of order 64, including 33 singular pivot interpolations. |
+| residue_stream.py | 0.19 | All coefficients of the uniform regularization agreed on 653 exhaustive binary inputs, 40 seeded binary inputs and 40 symbolic polynomial inputs. 440 had singular scalar-origin pivot blocks. |
+| visible_sharing.py | 0.03 | All 72 labelled-chart and 24 unlabelled two-round recoveries, 256 weighted affine syndromes and four cut-gadget matrix entries. |
+| circulation_labels.py | 0.07 | 97 component-label comparisons, 48 port-graph comparisons, 30 brace reductions, proof-step counterexamples, 16 component-count cases and the all-eight-sheet routing obstruction. |
+
+Both local replacement truth tables in SP-REALIZE were also checked on all eight possible input triples. The structural finite proofs used a second, independently written enumeration. A first SMT pilot suggested the recurrence lemma; the persisted proof verifier needs only enumeration and binary elimination. No computational search for the grid-minor threshold was run. The published width theorems justify termination of the parameter-only enumeration. Four assistants contributed across the iteration and three worked alongside the primary researcher at a time. Timings above cover local executables and exclude reasoning and source retrieval.
+
+The final repository-wide regression run passed all 23 default Python experiment entry points. Local Markdown targets were also checked. These checks provide reproducible evidence at their stated scope and do not settle unrestricted SAT.

@@ -20,3 +20,13 @@
 | Treat a fiberwise nonzero baseline as a nonzero joint contraction | A product with k independent odd-pair constraints forces k changes at the common baseline. Interpolation or sparse univariate perturbations can hit many independent factors simultaneously. [Construction](../branches/coupled.md) |
 | Infer constant proof degree on unrestricted boundary-readout counts from acyclicity or matching structure | A copy reduction from hard graph colouring gives degree Ω(k) and exponential size at k growing linearly with input size. The fixed three-readout case is open. [R6](../branches/readout-frontier.md) |
 | Exclude the Fano plane at deficiency one or deduce bounded width from exclusion of one nonplanar projective geometry | An actual matched core at δ=1 realizes the Fano plane. Planar graphic matroids can have arbitrarily large width. More specific restrictions on the syndrome space are required. [Sharpness example](../branches/orbit-geometry.md) |
+
+## Iteration 3
+
+| Attempt | Decisive evidence and scope |
+|---|---|
+| Extend the aligned bound of at most δ tetrahedral blocks verbatim to all exact flats | An explicit δ=1 core has two blocks. Finite-state recurrence still bounds their number for fixed δ. [Example](../branches/unaligned-minors.md) |
+| Bound hidden pathwidth by input surplus and invoke the polynomial path solver | Zero-surplus affine cores realize cone graphs over arbitrarily tall ternary trees. Their direction pathwidth grows linearly with height. [Construction](../branches/series-parallel-flats.md) |
+| Repair every series-parallel pole evaluation by giving sites independent labels over F₂ | A ten-leaf affine tree cancels identically at explicit linearly independent tags. Regular shifted baselines still work. [Example](../branches/branching-hits.md) |
+| Infer a general circle-graph solver from independent tight-cut sums, proper projections, one arbitrarily fixed cycle partition, or all translated voltage demands | A six-cycle loses its crossing-edge consistency; a two-edge matching misses a target despite full proper projections; a doubled triangle defeats both the fixed partition and voltage lifting. The supplied brace proof also has a failed centered evaluation. [Details and hypotheses](../branches/circulation-labels.md) |
+| Make a logarithmic-surplus decision reduction preserve a full Hamiltonian cycle enumerator through polynomial-size affine factors | The formal contraction has a 2^δ poly-size border circuit at bounded output degree. Under EXT-HC-PERM this excludes the proposed weighted preservation even for nonlinear supports. A decision-only reduction remains open. [Proof](../branches/symbolic-residue.md) |
