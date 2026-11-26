@@ -2,7 +2,7 @@
 
 Iteration 9. Write W for the set of ordinary principal supports witnessing one projective direction, including the unique parity extension by the apex when required. Multiplicity here counts ordinary principal supports. Bounding the number of induced-even words alone does not give the same promise. The modular formula for any restriction is still the sum of the five feasible counts minus four times the target-direction count, divided by four. To decide whether a restricted witness count is odd, each of the five residues is needed only modulo eight. We distinguish discovering a restriction from computing those residues. [Five-count formula](quaternary-descent.md) · [Low-width evaluator](modular-principal-isolation.md)
 
-## SP-CUBE. A conditional width-two obstruction for every input-independent coordinate test family
+## SP-CUBE. A treewidth-two obstruction for every input-independent coordinate test family
 
 Fix m public pairs of ordinary vertices and three anchor vertices a,b,c. Choose some pairs as mandatory, some as forbidden, and d as free. Make a cycle on the three anchors and all vertices in mandatory pairs, with a,b consecutive. In each free pair attach the two vertices as a path of length two starting at a. Make every forbidden vertex a separate leaf at a. All labels vanish except on the three anchors. Use three independent tests requiring all of a,b,c active, recoding this target to the first unit vector if needed. These are connected simple cactus graphs of treewidth at most two on the *same named ground* with the *same readouts*.
 
