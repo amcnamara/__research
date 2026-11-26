@@ -170,6 +170,18 @@ def mixed_tangle_tests():
         samples.append([[rng.choice((None,None,1,-3,2,5)) for _ in range(4)] for i in range(5)])
     for progs in samples:
         slopes=[slope(prog) for prog in progs]
+        extra_nonidentity=0
+        for p,count in ((2,30),(3,60),(5,120)):
+            if all(k%p for _,k in slopes) and sum(d*pow(k,-1,p) for d,k in slopes)%p==0:
+                extra_nonidentity+=count
+        z_identity=0
+        for mult,eigs in ((1,(2,4,8)),(4,(2,-1,-2)),(5,(-1,2,-2)),(5,(-1,-2,2))):
+            term=mult
+            for _,k in slopes:
+                term*=1+sum(v for p,v in zip((2,3,5),eigs) if k%p==0)
+            z_identity+=term
+        actual=cyclic_rational_count(progs)
+        assert actual==z_identity+extra_nonidentity
         if cyclic_rational_count(progs,2)!=2:continue
         nonunit=sum(gcd(k,30)>1 for _,k in slopes)
         e=[]
@@ -178,12 +190,28 @@ def mixed_tangle_tests():
             extra=r-1 if r else int(sum(d*pow(k,-1,p) for d,k in slopes)%p==0)
             assert cyclic_rational_count(progs,p)==p**(extra+1)
             e.append(extra)
-        positive=cyclic_rational_count(progs)>15
+        positive=actual>15
         assert positive==(nonunit>=3 or sum(e)>0)
         n_rich+=positive and not sum(e)
+        if not sum(e):assert actual in (15,135)
         n_pos+=positive;n_neg+=not positive
     assert n_rich and n_neg
     return n_pos,n_neg,n_rich
+
+
+def check_order_algebra():
+    pairs={(x,y):next(p for p in (1,2,3,5) if power(table[x][y],p)==0)
+           for x,y in product(C,repeat=2)}
+    triples=0
+    for x,y in product(C,repeat=2):
+        p=pairs[x,y]
+        def entry(i,j):return sum(pairs[x,z]==i and pairs[z,y]==j for z in C)
+        assert entry(2,2)==2*(p==1)+(p==2)
+        assert entry(2,3)==entry(3,2)==(p==5)
+        assert entry(3,3)==4*(p==1)+(p in (3,5))
+        if p==2:triples+=entry(5,3)
+    assert triples==120
+    return triples
 
 
 if __name__=='__main__':
@@ -225,3 +253,4 @@ if __name__=='__main__':
     print('cyclic unit census, five exact spectra; rational port checks',256*225)
     print('mixed rational knot criterion, positive / negative / positive with trivial Fox 3,5',
           mixed_tangle_tests())
+    print('full marked link spectra checked',402,'ordered 2,3,5 triples',check_order_algebra())
