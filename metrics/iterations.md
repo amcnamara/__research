@@ -111,3 +111,31 @@ The scores apply the established exponential momentum smoothing and heat weights
 | sidon_interfaces.py | 0.05 | 43,434 distinct cube-graph pair checks over seven fields, 9,600 union/sumset DAG nodes and 43,435 fooling-set pairs. |
 
 All 30 default Python experiment entry points passed on the local interpreter. The figures are measured elapsed executable times and exclude assistant reasoning, external source retrieval and finite-proof review. Three assistants contributed in parallel with the primary researcher. The projective search, tree formula and Sidon support bound received a second mathematical reading. The proofs give asymptotic statements; these finite computations check only their reported ranges. No external theorem was independently reconstructed. The next tactical review falls at iteration 5.
+
+## 5 · November 26, 2026 · tactical review
+
+The preceding iteration was progress, verified against checkpoint 8e087f0. This iteration asked which interactions remain after independently tractable SAT blocks are joined and whether decision-only preprocessing escapes reusable raw-port lower bounds. Classification is progress. The discoveries include exact private-group projection, a constructive Fano-free coloring theorem, a bound on raw parity realization, an algorithm on four-state permutation layouts, and a near-linear static proof-degree lower bound at one readout. No unconditional implication resolving unrestricted SAT follows.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and nonlinear modules | 5,5,4.5,5,5 | 0.45 for unaligned exceptional bits | 4.45 | 5.0 | 4.900 | 4.6 | 0 | 4.63 |
+| SAT compilation and Boolean input access | 5,5,5,5,5 | 0.50 for unrestricted instance-dependent reductions | 4.50 | 4.9 | 4.622 | 4.6 | 0 | 4.56 |
+| Directed and symmetric readouts | 5,4.5,4,5,5 | 0.65 for the strong-component exceptional case | 4.025 | 4.95 | 4.742 | 4.2 | 0 | 4.30 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for dynamic lower bounds | 3.925 | 4.7 | 3.08 | 4.6 | 0 | 3.73 |
+| Scalar decision deformation | 5,4,5,4,4 | 0.75 for remaining enumerations | 3.70 | 0 | 2.28 | 3.5 | 0.25 | 2.92 |
+
+The prior standalone fingerprint score was 3.03. The explicit-signature work is counted once in the affine-module direction. Further standalone investment requires a new succinct-input construction. Scheduling percentages and the five-iteration assessment are in [the tactical review](../STRATEGY.md).
+
+| New reproducer | Wall seconds | Scope of checks |
+|---|---:|---|
+| additive_blocks.py | 0.17 | 1,200 nonlinear block families, 6,088 pair-gluing cases and both Fano constructions. |
+| affine_offsets.py | 0.8–0.92 | 259 zero-deficiency and 86 deficiency-one heterogeneous systems. All 16,384 translated Fano words. 342 private-group rank identities and 1,284 local pebbling identities. |
+| critical_witnesses.py | 3.38 | 3,462 labelled Laman graphs through order six and four larger all-odd cores. 169 packings and 92,512 boundary comparisons. |
+| quaternary_offsets.py | 0.30 | 116,280 projective seven-sets, 17,408 offsets, 150 recognized charts plus one incompatible arrangement, and 303 graph decisions against exhaustive search. |
+| one_readout.py | 1.93 | All loopless directed graphs through order four. At order four, 983,040 marked readout inputs and 61,440 probe pairs. |
+| offset_markings.py | 3.04 | 65,853 minimal four-site directions and all their 2,107,296 cosets, plus smaller dimensions; paths and intrinsic coset signs checked. |
+| decision_compilation.py | 0.59 | 3,086 guard assignments, 525 minimality checks, 1,536 guarded threshold tests and 372 boundaries after signed-resource elimination. |
+| parity_ports.py | 0.30 | 28 unlabelled trivalent trees, 506 fibers and 74,312 triangle site subfamilies. |
+| adaptive_interfaces.py | 0.18 | 63,000 rectangles, 19,718 cumulative Sidon fiber bounds, 336 pinned 3-CNFs, 1,600 formula-tree decisions and 53,760 child-gluing tests. |
+
+All 39 default Python entry points passed, including the prior 30. Test times are local elapsed seconds, measured with up to four processes in parallel; they exclude reasoning and literature retrieval. Three researchers assisted the primary researcher. Independent mathematical readings covered the tripod, virtual-boundary coloring and private-projection arguments. The reported asymptotics depend on the written proofs and named external results. No priority or formal verification is claimed. The immediate next objective is a dynamic test of the exceptional bit or a module elimination that provably reduces the remaining SAT decision cost.
