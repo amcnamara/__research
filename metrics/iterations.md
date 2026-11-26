@@ -315,3 +315,17 @@ The arithmetic restriction preserves the complete set of obstructing powers whil
 | Arithmetic trace interfaces | 5,5,4,5,5 | 0.15 for bounded-core recognition | 4.65 | 5.0 | 4.986 | 4.9 | 0 | 4.81 |
 
 All 127 Python programs present at the start of verification passed in 14.15 wall seconds at concurrency four. The two unchanged C++ orbit and triple checkers ran in 0.26 and 0.15 seconds. The suite compared 1,410 prescribed normal-prefix parities, 748 cactus targets, 294 connected two-direction profiles, and 96 complete degree-at-most-three moment spans. It checked 150 path countercontexts, all 511 hyperplanes of a nine-input quadratic example and 374 single-high-row extensions. Infinite examples, hardness reductions and asymptotic bounds rely on the registered proofs. Times exclude inference and source retrieval. [Results and dependencies](../graph/index.md#iteration-14-results-and-dependencies)
+
+## 15 · November 26, 2026 · tactical review
+
+The strongest gains came from a finite-field tensor theorem applied to whole classes, a correction through conditioned signed conservation, and a subcubic cut simulation of verifier parity. The new cost classifications concern different input representations. The earlier biclique error reduces confidence in unconditioned analogies between local consistency tests. The next applications must preserve the actual pinning quantifiers. The independent proof-complexity budget is retained despite limited recent gains. [Tactical review](../STRATEGY.md#iteration-15-tactical-review)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted search | 4.65 | 4.7 | 4.875 | 4.9 | 0 | 4.77 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for unrestricted SAT | 4.80 | 5.0 | 4.939 | 4.9 | 0 | 4.86 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.15 for unstructured three-pin cases | 4.75 | 4.9 | 4.933 | 4.95 | 0 | 4.84 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a general proof bound | 3.925 | 3.5 | 3.907 | 4.2 | 0.10 | 3.86 |
+| Arithmetic trace interfaces | 5,5,5,5,5 | 0.20 for the Boolean transfer | 4.80 | 5.0 | 4.992 | 4.95 | 0 | 4.89 |
+
+All 135 Python programs present when verification started passed in 14.51 seconds at concurrency four, including the developing cubic kernel. The unchanged two C++ programs took 0.27 and 0.15 seconds. The Python suite covered 850 removed restriction coordinates, 175 avoider instances, 400 ordered scalar rules, 168 binary three-space identifications and 17,024 finite-field readout entries. The finite Fano projection and its single-edge deletion were checked explicitly. These times exclude inference and source retrieval. [Results, assumptions and sources](../graph/index.md#iteration-15-results-and-dependencies)

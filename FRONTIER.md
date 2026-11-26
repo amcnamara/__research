@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 15 results and next tests
+
+1. **All-power versus bounded-power certification.** The tensor restriction theorem bounds the dimension needed to witness robustness. Determine whether the first failing power is uniformly bounded as dimension grows, starting with cubic pairs. Price constructive search separately on rules whose robust fiber parity is certified. [Local dimension and direction of the chain](branches/bounded-degree-restrictions.md) · [Specific powers](branches/affine-avoider-cores.md)
+2. **Existence behind parity readouts.** The fully numeric subcubic cut evaluation is already parity-P-complete. Determine the cost of exposing an even witness set under bounded parity probes and randomness. Seek a route using actual verifier structure that survives black-box obstructions. [Parity compiler and its nullity](branches/diagonal-cut-projection.md) · [Exact projected-rule hierarchy](branches/projected-rule-hierarchy.md)
+3. **Search on guaranteed fibers.** Investigate witness maps preserving all solutions under reductions to the canonical total-search problem. Distinguish low-degree decoder limits and counting hardness from unrestricted witness construction. On mixed SAT, test representations of joint boundary conditions beyond a bounded number of cohomological consistency levels. [Projected escape and profiles](branches/projected-cohomological-agreement.md) · [Normal-prefix complexity](branches/backward-normal-parity.md)
+4. **Three pinned sites.** Two separated connected three-direction regions solve every named graph. Characterize the remainder outside that packing condition without a bounded-size certificate assumption. [Region compression](branches/connected-schur-profiles.md) · [Long witnesses](branches/prime-framed-routes.md)
+
 ## Iteration 14 results and next tests
 
 1. **Three directions in a single helper component.** Characterize the least set of symmetric terminal responses a connected component of rank three can supply. Test whether a bounded set of connected independent representatives survives helper-only elimination, and when two disjoint resources combine to give every target. Separate that goal from small-support Schur certificates, which can require linearly many helpers on split-prime hosts. [Two-direction profiles](branches/framed-port-components.md) · [Long witnesses](branches/prime-framed-routes.md)
