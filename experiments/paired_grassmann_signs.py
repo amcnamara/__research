@@ -103,6 +103,38 @@ def contraction_ranks(m):
     return ranks
 
 
+def doubled_holes():
+    results = []
+    for n in (2, 3):
+        clauses = [tuple(j+1 if value else -j-1 for j,value in enumerate(w))
+                   for w in product((0, 1), repeat=n)]
+        assert not solutions(n, clauses)
+        a, b, _ = compile_query(n, clauses)
+        groups = {}
+        for i, choices in enumerate(b):
+            for value, row in enumerate(choices):
+                groups.setdefault(row, []).append((i, value))
+        pairs = list(groups.values())
+        assert all(len(pair) == 2 for pair in pairs)
+        def extend(index, red, blue):
+            if index == len(pairs):
+                return red, blue
+            for first, second in (pairs[index], pairs[index][::-1]):
+                r, s = red+[first], blue+[second]
+                if all(full_rank([a[i][c] for i,c in color]) for color in (r,s)):
+                    result = extend(index+1,r,s)
+                    if result is not None:
+                        return result
+            return None
+        red, blue = extend(0, [], [])
+        assert len(set(red+blue)) == 2*len(a)
+        for color in (red,blue):
+            assert full_rank([b[i][c] for i,c in color])
+        results.append([len(a), len(red), len(blue)])
+    return results
+
+
 if __name__ == '__main__':
     print('compiled queries, complete slice matrices', query_checks(Random(3881)))
     print('actual contraction ranks', [contraction_ranks(m) for m in range(1, 4)])
+    print('two complementary common bases on empty coefficient', doubled_holes())
