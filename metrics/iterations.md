@@ -454,3 +454,16 @@ The topology route now has complete first-sheet-degree thresholds and an all-pri
 | Relative cyclotomic signs and integral faces | 5,5,5,5,5 | 0.10 for nonlinear agreement | 4.90 | 5.0 | 4.953 | 5.0 | 0 | 4.93 |
 
 All 217 Python scripts in the verification run passed in 20.63 seconds at concurrency four, and the two C++ programs passed in 0.27 and 0.15 seconds. New checks include six large layered slopes, 46,200 permutation powers, seven complete unipotent spans, 104 splice pairings, 824 exact readout transformations, 486 partial incidence fusions and 88 adjacent cycle cuts. Times apply to executable controls, not to mathematical inference or stable-action synthesis.
+
+## 25 · November 26, 2026 · tactical review
+
+The actual ordinary cyclic quotient is now closed under source IPS, overlapping additions and explicit decision-tree gluing. Two other univariate proof formats are equivalent to binary IPS, and even the physically printed genus-one EF route falls inside cyclic coverage. Generic traces and exact individual signs on disjoint equality factors incur formal obstructions. The next criterion is new coverage, deterministic construction, or a decision observable that circumvents both. [Tactical allocation](../STRATEGY.md#iteration-25-tactical-review) · [Dependency graph](../graph/index.md#iteration-25-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Actual knot proofs and other deterministic certificates | 5,5,5,5,5 | 0.25 for coverage now subsumed on the explicit systems | 4.75 | 5.0 | 4.984 | 4.75 | 0.15 | 4.68 |
+| Ordinary division and cyclic proof descent | 5,5,5,5,5 | 0.05 for unrestricted construction | 4.95 | 5.0 | 4.923 | 5.0 | 0 | 4.95 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.15 for the unsatisfied mixing-and-gap requirement | 4.85 | carried | 4.940 | 5.0 | 0.05 | 4.85 |
+| Primitive arithmetic, sign queries and local geometry | 5,5,5,5,5 | 0.10 for raw-to-source expansion | 4.90 | 5.0 | 4.972 | 5.0 | 0 | 4.94 |
+
+All 226 Python checkers in the verification run passed in 21.56 seconds at concurrency four. Both C++ controls passed in 0.27 and 0.15 seconds. New checks covered 135 ordinary quotient evaluations, 6,223 binomial roots on each of two formulas, 160 affine-linearized divisions, 3,648 complete graphic column choices, 101,250 signed cable blocks, 840 complete cable controls, 65,536 crossbar boundaries, 4,176 shifted slacks, 1,792 recovered Gram values and 352 optimized primitive minima/counts. Timings measure the finite checks. The infinite proof simulations, lower bounds and source reductions use the arguments and external dependencies in the linked notes.
