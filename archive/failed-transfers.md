@@ -119,3 +119,12 @@
 | Preserve an ordinary graph's entire rank-three readout in one unrestricted balanced graph. | A full-rank balanced three-bit image misses at most one point; an edge with a third isolated vertex can miss two ordinary outputs. Target-specific reductions remain possible. [Proof](../branches/balanced-three-completion.md) |
 | Once the leaf readouts are spanned, remaining leaves can always be removed without changing target feasibility. | A second leaf can recover the target even at join rank k−1. The actual deficit is at most one per provider, yielding the bounded-extra-leaf theorem. [Examples](../branches/near-threshold-stars.md) |
 | Find a witness in the positive flat-supported family by repeatedly querying polynomial-time feasibility with one bit fixed. | A single fixed normal bit already encodes graph coloring. Odd prefix parity and channel structure give separate search procedures. [Reduction](../branches/flat-normal-witnesses.md) · [Search](../branches/normal-channel-search.md) |
+
+## Iteration 13 counterexamples
+
+| Proposal | Exact failure |
+|---|---|
+| Apply a connected three-root vertex-minor theorem directly to three positive pins. | Root operations can change a positive triangle into a rejecting path. Each pendant retains its terminal coordinate, and the target matching on six named vertices retains all three constraints. [Framing](../branches/framed-positive-pins.md) |
+| Test the three-plane by solving its linear contraction equations, possibly after choosing the most favorable terminal chart. | The five-site fan with a triangle switch passes the equations. All 144 legitimate recodings of a single prime rejecting family do so as well. [Trivector counterexample](../branches/framed-trivectors.md) |
+| Use separate positive tests on all two-dimensional terminal quotients, or replace labelled local-complementation minors with pivot-minors on bipartite inputs. | An eight-site graph passes all seven projections with the same fixed terminal slopes and attains exactly the six noneven core graphs. A seven-site bipartite example reaches the named matching but has no pivot-minor realizing it. [Exact examples](../branches/framed-schur-targets.md) |
+| Binary-defined principal radicals imply a binary symmetric matrix with the same principal support. | A directed asymmetric four-site component has no such symmetric representative, yet fifteen circle parity lifts count the requested gains for both a yes and a no target. [Descent criterion](../branches/symmetric-rank-one-detectors.md) |

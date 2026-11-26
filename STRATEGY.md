@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 13 portfolio adjustment
+
+Concentrate the ordinary three-readout effort on two independent operations that reveal more than the previous linear tests. The first determines whether a particular common word extends to three compatible directions. The second counts the desired principal populations through integer Fourier inversion on fifteen binary probes. The former works on arbitrary input for a supplied word, and the latter already recognizes a strict class outside binary symmetric descent. A shared word or a justified count is required for a positive decision in either route. Seven separately chosen direction-pair witnesses and the unconstrained trivector kernel both overestimate feasibility. [Shared extension](branches/framed-boundary-rank.md) · [Probe counts](branches/symmetric-rank-one-detectors.md)
+
+Maintain independent resources on constructive flat-supported search and on the gap between an efficient restricted detector and an unrestricted SAT compilation. Identify which portion of a measured graph has to retain three independent directions, and whether useful aggregate relations persist when terminal count grows. The tactical and strategic reviews remain due at iterations 15 and 20.
+
 ## Iteration 12 portfolio adjustment
 
 Move the three-readout balanced graph decision into the completed column. Its full proof explains why the adjacent ordinary graph question requires extra information, since the attainable three-bit interfaces differ. Reallocate the matrix effort to the three-named-pin presentation, low-rank differences between actual tagged principal matrices, and compatibility information at cyclic block boundaries. Abandon raw symbolic preservation of three binary polar directions under arbitrary Schur elimination. [Balanced interface](branches/balanced-three-completion.md) · [Generic counterexample](branches/tagged-cut-interfaces.md)

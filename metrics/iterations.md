@@ -287,3 +287,17 @@ Classification is progress. Three-readout balanced graphs are solved at arbitrar
 | Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for general constructive composition | 4.60 | 5.0 | 4.961 | 4.9 | 0 | 4.77 |
 
 All 112 Python programs passed in 12.78 wall seconds at concurrency four. The two previously compiled C++ checkers ran in 0.26 and 0.14 seconds. The balanced solver constructed and compared 3,233 normalized and 480 raw cases. A complementary finite certificate exhausts 2,240 four-type graphs and all 21,504 five-type graphs. Bridge messages were checked against 406 component targets and 2,176 forbidden-flat counts. Other checks included actual witnesses through 20 independent readouts, 39,986 marked boundary planes, 1,248 prefix parities and 168 unrestricted complementary-support reconstructions. Durations exclude inference and source consultation. Exterior-span, infinite-family and asymptotic assertions rely on their individual proofs. [Dependencies and results](../graph/index.md#iteration-12-results-and-dependencies)
+
+## 13 · November 26, 2026
+
+A target-specific transfer replaces the three-readout graph problem by extracting three specified pendant edges. Two boundary directions are completely computable, and a supplied first word has a polynomial extension test at three. The independent matrix route now has a rank-one denominator, a binary support fold, and a single six-control detector for the fifteen Fourier characters. The multiple-projection and linear exterior failures constrain the next computational experiments. No unrestricted SAT compilation or separation follows.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.35 for dense unrecognized channels | 4.55 | idle | 4.986 | 4.9 | 0 | 4.76 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for unrestricted witness extraction | 4.80 | 4.6 | 4.832 | 4.9 | 0 | 4.83 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.15 for first-word selection | 4.75 | 5.0 | 4.992 | 4.95 | 0 | 4.86 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a global proof bound | 3.925 | 4.4 | 3.763 | 4.2 | 0 | 3.91 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for arbitrary support counting | 4.60 | 5.0 | 4.977 | 4.9 | 0 | 4.78 |
+
+All 120 Python entry points passed in 15.68 wall seconds using four processes. The previously compiled independent C++ orbit and triple programs took 0.30 and 0.15 wall seconds. The run included 2,772 one/two-port targets, 396 seed extensions, 117 complete individual-target lists with 14,199 local-complementation and 2,197 pivot states, all 144 three-pin charts, 11,340 quaternary principal radicals, 12,192 principal fold comparisons, and 10,880 signed circle masks. These are finite implementation checks; all asymptotic results rely on the manuscript arguments and their registered dependencies. Timings exclude inference and source retrieval. [Dependency ledger](../graph/index.md#iteration-13-results-and-dependencies)
