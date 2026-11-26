@@ -400,3 +400,18 @@ Tactical and strategic review completed. The primary operation has moved from as
 | Reversible local boundary representation | 5,4.5,5,4.5,4.5 | 0.45 for unbounded cut access | 4.275 | 4.3 | 4.300 | 4.9 | 0.05 | 4.33 |
 
 All 180 Python checkers present at verification passed in 18.71 seconds at concurrency four, including the concurrent cyclotomic baseline. Both unchanged C++ checks passed in 0.27 and 0.15 seconds. New checks include 516 full fixed-form slice matrices, two pairs of complementary common bases on negative targets, every one of 65,535 nonzero Pfaffian codewords in dimension five, 63 exact two-spinor densities, 72 overlapping parity-check cases, 480 assembled parity networks, 212 original product counts, 496 independently enumerated row images, 436 raw Gold compiler words, 402 Montesinos count comparisons, 268 quotient orbit comparisons, and 1,072 norm-four checks. The time figures cover finite programs and exclude mathematical inference and source retrieval. The asymptotic and numerical-precision results use the linked proofs.
+
+## 21 · November 26, 2026
+
+The arithmetic coefficient now has an elementary sparse cyclic representation, a deterministic factored inverse candidate and two topological realizations. Fixed arithmetic towers, low marking height and low lifted genus give actual algorithms. Each has a documented obstruction on the unrestricted compiler. The ordinary interval-pairing algorithm provides a possible destination for a conversion preserving just the decision. [Dependency graph](../graph/index.md#iteration-21-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Local Euler coefficient and sparse norm | 5,5,5,5,5 | 0.10 for product verification | 4.90 | 5.0 | 5.000 | 5.0 | 0 | 4.95 |
+| Marked topology and decision-only surface conversions | 5,5,5,5,5 | 0.15 for synthesis from binary markings | 4.85 | 5.0 | 4.880 | 5.0 | 0 | 4.88 |
+| Collective sign and quotient selectors | 5,5,5,5,5 | 0.25 for hidden component access | 4.75 | 4.8 | 4.917 | 4.8 | 0.05 | 4.77 |
+| Tower traces and positive aggregation | 5,5,5,5,5 | 0.25 for long traces | 4.75 | 4.9 | 4.900 | 5.0 | 0 | 4.84 |
+| Field and affine witness cores | 5,5,4.5,5,5 | 0.30 for arbitrary masks | 4.60 | carried | 4.885 | 4.7 | 0.10 | 4.61 |
+| Physical ports and reversible boundaries | 5,5,4.5,5,4.5 | 0.45 for surviving exception | 4.375 | carried | 4.920 | 4.5 | 0.25 | 4.33 |
+
+All 189 Python checkers included in the run passed in 19.27 seconds at concurrency four. The two C++ checks passed in 0.26 and 0.15 seconds. The new work included 2,048 Hensel-chart tests, 69 direct compiled binary gcds, 28 inverse flattenings, 720 digit-ordered character tests, 96 compatible determinants, 328 expanded lifted four-twist ranks, 19 two-primary Smith tests and 440 surface corrections, with both signs of the genus correction observed. Times measure the finite computation. Original arguments and external results are identified in their respective notes.
