@@ -1,6 +1,6 @@
 """Verify graph Jacobian transfers, cubic harmonic replacement and fixed-prime tower tests."""
 from itertools import combinations, product
-from math import gcd, prod
+from math import gcd
 from random import Random
 
 from cyclic_euler_norms import bits, compile_cyclic, gcdbin, times
@@ -151,7 +151,30 @@ def tower_tests(rng):
     return checked
 
 
+def generator_tests(rng):
+    cases=0
+    for N in range(5,70,2):
+        for _ in range(8):
+            labels=[rng.randrange(1,N) for _ in range(4)]
+            T=rng.randrange(1,N//2+1)
+            def fits(u):
+                return gcd(u,N)==1 and all(min((u*v)%N,(-u*v)%N)<=T for v in labels)
+            v=labels[0]
+            g=gcd(v,N)
+            h=N//g
+            candidates=set()
+            for signed_multiple in range(1,T//g+1):
+                for w in (signed_multiple,-signed_multiple):
+                    base=(w*pow(v//g,-1,h))%h
+                    candidates.update(base+h*j for j in range(g))
+            assert len(candidates)<=2*T
+            assert {u for u in candidates if fits(u)}=={u for u in range(N) if fits(u)}
+            cases+=1
+    return cases
+
+
 if __name__=='__main__':
     print('Cayley and bipartite nullities, subcubic splits, compiled guard tests',graph_tests())
     print('prism trees, harmonic boundary words',prism_tests())
     print('grouped tower divisions against direct gcd',tower_tests(Random(21211)))
+    print('unit generator filters',generator_tests(Random(26111)))
