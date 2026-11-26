@@ -1,0 +1,25 @@
+# Deterministic search for a missing finite-field slope using its power sums
+
+Iteration 9. The recognized quadratic SAT interface can leave one search problem over $K=\mathbb F_{2^s}$. Given a binary-linear map $C:K\to K$, find $x$ for which $C+M_x$ is invertible, with $M_x$ multiplication by x. Every missing finite slope supplies a point in the desired fiber after one binary linear solve. The set H of these x has odd size. The earlier SI-SLOPES formula computes $m_e=\sum_{x\in H}x^e$ with one principal determinant for every exponent $0\le e<2^s-1$. In particular $m_0=1$, using $x^0=1$ also at zero. This gives an algorithm with time polynomial in a bound on the number of missing slopes. Here is a different deterministic bound that does not require few slopes, accessible subfields or low rank errors. [Derivation of the moments and connection to SAT](singer-sat-interfaces.md)
+
+## SM-SLICE. An entropy bound for partial coordinate restrictions
+
+For any $0\le k<s/2$, one can find a missing slope deterministically in
+$$
+ \operatorname{poly}(s)\left(\sum_{j=0}^k\binom sj+2^{s-k}\right)
+$$
+bit operations in the binary polynomial-basis field presentation. Thus worst-case search takes $O^*(2^{0.773s})$ instead of enumeration of the full field. The asterisk suppresses a polynomial in the bit length. This result is also valid for any odd subset of the field with polynomial-time access to its individual power sums and membership.
+
+Choose k independent binary coordinate functionals. By nondegeneracy of the absolute trace pairing each can be written $\ell_i(x)=\operatorname{Tr}(a_i x)$ with $a_i$ computed by Gaussian elimination. An indicator of pinning the first i bits to a given pattern is
+$$
+                 P_i(X)=\prod_{j=1}^i(1+b_j+\operatorname{Tr}(a_j X)).
+$$
+Expand its terms as functions on the finite field. Positive exponents reduce into $1,\ldots,2^s-1$ modulo $2^s-1$, with the constant term kept distinct. Every exponent in $P_i$ is a sum of at most i binary powers. Repeated equal powers combine by carrying cyclically; doing so reduces the number of summands, including the carry from $2^{s-1}+2^{s-1}$ to one modulo $2^s-1$. A positive residue of zero would require all s digits one and cannot arise for $i<s$. Thus only the constant and exponents with binary weight at most i occur. Each intermediate table has at most the displayed binomial sum entries. Multiplying by another trace and collecting costs this size times a polynomial in s.
+
+Initially the total is odd. For each next coordinate compute the parity on its zero side by dotting the coefficients of the updated indicator against the corresponding $m_e$. Choose that side if odd, and the other side otherwise. Counts partition the old slice, so the new slice stays odd and nonempty. After k choices enumerate the remaining affine flat and directly rank-test its candidates. Choose k near $cs$ where $H_2(c)=1-c$ on $0<c<1/2$, giving $1-c<0.773$. Floors and small dimensions affect only polynomial factors. The witness is checked in the original binary equations. This is a deterministic improvement in a residual *search* exponent. The existence of a point for this reduced algebraic class was already known.
+
+## SM-COSET. A square-root bound when the multiplicative order splits
+
+Test zero directly first. If it succeeds, return it. Otherwise H is an odd subset of $K^\times$. Let an explicitly known positive divisor d of $q-1$, $q=2^s$, be supplied. Set $M=(q-1)/d$. In deterministic $\widetilde O((d^2+M)\operatorname{poly}(s))$ time one can compute the parity in every fiber of $x\mapsto x^M$ and find a missing slope. A faster implementation takes $\widetilde O((d+M)\operatorname{poly}(s))$, using fast polynomial multipoint evaluation. In particular even s allows $d=2^{s/2}-1$ and gives a deterministic square-root-size search bound. No factorization of the full group order is needed.
+
+Use Shoup's polynomial-size list containing a primitive element. For each candidate g test whether $h=g^M$ has order d, by testing the prime factors of d (trial division within the stated cost). Skip failures. The values $m_{jM}$, $j=0,\ldots,d-1$, are the Fourier transform of the binary fiber counts indexed by powers of h. The order d is odd, hence the inverse transform exists in K, with the factor $1/d$ equal to one. Evaluate the polynomial with these d coefficients at all $h^{-i}$ either directly or by a subproduct tree and remainder recursion. This finds a fiber $h^i$ of odd size in H. For a primitive g its preimages are $g^{i+dt},0\le t<M$. Try these, checking each candidate directly. A nonprimitive trial can miss points, so continue to the next g on failure. At least one valid trial succeeds. This computation distinguishes the linearized-field input from asking for a black-box witness of positive density without moment access. [Shoup, 1992](https://shoup.net/papers/primroots.pdf) · [Bostan and Schost on fast evaluation](https://cs.uwaterloo.ca/~eschost/publications/BostanSchost.pdf) · [Finite verifier](../experiments/slope_moment_search.py)
