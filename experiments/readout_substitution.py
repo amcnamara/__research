@@ -144,81 +144,93 @@ def planted():
     return checks
 
 
-def wedge_cloak(A, r=None):
-    n, b = len(A), 6
-    type1, type2 = [], []
-    for v in range(n*b):
-        block, j = divmod(v, b)
-        if r is None:
-            typ = (1, 2, 3)[j % 3]
-            type1.append(typ & 1)
-            type2.append(typ >> 1)
-        else:
-            type1.append(r >> block & 1)
-            type2.append(int(j % 3 == 0))
-    edges = []
-    for u, v in combinations(range(n*b), 2):
-        i, j = u//b, v//b
+def binary_rank(rows):
+    pivots = {}
+    for value in rows:
+        while value:
+            bit = value.bit_length() - 1
+            if bit not in pivots:
+                pivots[bit] = value
+                break
+            value ^= pivots[bit]
+    return len(pivots)
+
+
+def marked_host(A, block_size):
+    n = len(A)
+    blocks = [((1 << block_size) - 1) << (i * block_size) for i in range(n)]
+    marker = sum(1 << v for v in range(n * block_size) if v % block_size % 3 == 0)
+    rows = [0] * (n * block_size)
+    for u, v in combinations(range(n * block_size), 2):
+        i, j = u // block_size, v // block_size
         if i == j:
-            flag = (v-u) not in (1,b-1)
+            adjacent = v - u not in (1, block_size - 1)
         else:
-            flag = ((A[i] >> j & 1) ^ (type1[u] & type2[v]) ^
-                    (type1[v] & type2[u]))
-        if flag:
-            edges.append((u,v))
-    types = [sum(bit << v for v,bit in enumerate(a)) for a in (type1,type2)]
-    return graph(n*b, edges), types
+            adjacent = (A[i] >> j & 1) ^ ((marker >> u & 1) & (marker >> v & 1))
+        if adjacent:
+            rows[u] |= 1 << v
+            rows[v] |= 1 << u
+    return rows, blocks, marker
 
 
-def cloak_tests():
-    cases = 0
-    n = 2
-    for edge in ([], [(0,1)]):
-        A = graph(n, edge)
-        for r in (None, 1, 2, 3):
-            H, types = wedge_cloak(A, r)
-            target = {y for y in range(4) if legal(A,y) and
-                      (r is None or not parity(r & y))}
-            actual = {linear([63,63 << 6], x) for x in range(1 << 12)
-                      if legal(H,x) and not linear(types,x)}
-            assert actual == target
-            prime = all(not rank_one_ports(H,s) for s in range(2,4095,2)
-                        if 2 <= s.bit_count() <= 10)
-            assert prime == (r is None or r == 3)
-            cases += 1
-    # All three- and four-site graphs and every nonempty homogeneous row, testing
-    # all whole-block cuts against the component criterion without enumerating words.
-    cuts = 0
-    for n in (3,4):
+def marker_checks():
+    # Size six permits enumerating words and cuts. Size 24 is used for cancellation.
+    image_checks = rank_checks = split_checks = rotations = 0
+    for n in (1, 2, 3, 4):
         pairs = list(combinations(range(n), 2))
-        full = (1 << n)-1
-        for m in range(1 << len(pairs)):
-            A = graph(n,[pairs[i] for i in positions(m)])
-            for r in range(1, full+1):
-                H, _ = wedge_cloak(A,r)
-                unseen = full ^ r
-                good = True
-                while unseen:
-                    part = unseen & -unseen
-                    while True:
-                        extension = part
-                        for u in positions(part):
-                            extension |= A[u] & unseen
-                        if part == extension:
-                            break
-                        part = extension
-                    unseen ^= part
-                    good &= any(A[u] & r not in (0, r) for u in positions(part))
-                for s in range(1, full):
-                    shore = sum(63 << (6*i) for i in positions(s))
-                    rows = {H[v] & ~shore for v in positions(shore)} - {0}
-                    if len(rows) <= 1:
-                        assert not good
-                        break
-                else:
-                    assert good
-                cuts += 1
-    return cases, cuts
+        for edges in range(1 << len(pairs)):
+            A = graph(n, [pairs[i] for i in positions(edges)])
+            H, blocks, marker = marked_host(A, 6)
+            if n <= 3:
+                actual = [set(), set()]
+                for x in range(1 << len(H)):
+                    if legal(H, x):
+                        actual[parity(x & marker)].add(linear(blocks, x))
+                assert actual[0] == set(range(1 << n))
+                assert actual[1] == {y for y in range(1 << n) if legal(A, y)}
+                image_checks += 1
+            for side in range(1, (1 << n) - 1):
+                shore = sum(blocks[i] for i in positions(side))
+                host_rank = binary_rank(H[u] & ~shore for u in positions(shore))
+                src_rank = binary_rank(A[u] & ~side for u in positions(side))
+                assert host_rank == 1 + src_rank
+                rank_checks += 1
+            if n <= 2:
+                for side in range(2, (1 << len(H)) - 1, 2):
+                    if not 2 <= side.bit_count() <= len(H) - 2:
+                        continue
+                    rank = binary_rank(H[u] & ~side for u in positions(side))
+                    if rank < 2:
+                        assert n == 2 and not edges and side == blocks[1]
+                    split_checks += 1
+    for edges in range(8):
+        pairs = list(combinations(range(3), 2))
+        A = graph(3, [pairs[i] for i in positions(edges)])
+        H, blocks, marker = marked_host(A, 24)
+        for block in blocks:
+            points = list(positions(block))
+            turn = dict(zip(points, points[3:] + points[:3]))
+            rotation = [turn.get(v, v) for v in range(len(H))]
+            for u, v in combinations(range(len(H)), 2):
+                assert (H[u] >> v & 1) == (H[rotation[u]] >> rotation[v] & 1)
+            assert all((marker >> v & 1) == (marker >> rotation[v] & 1)
+                       for v in range(len(H)))
+            rotations += 1
+    return image_checks, rank_checks, split_checks, rotations
+
+
+def projected_marker_pair():
+    A = [26, 5, 2, 1, 1]
+    valid = [y for y in range(32) if legal(A, y)]
+    samples = []
+    for rows, forbidden in (([2, 8, 16], set()), ([3, 4, 8], {7})):
+        original = {linear(rows, y) for y in valid}
+        assert original == set(range(8)) - forbidden
+        samples.append(set(range(8)) | {s | 8 for s in original})
+    for kernel in range(1, 16):
+        quotients = [{min(v, v ^ kernel) for v in sample} for sample in samples]
+        assert quotients[0] == quotients[1] and len(quotients[0]) == 8
+    return 15
 
 
 def main():
@@ -234,7 +246,11 @@ def main():
                 count += 1
                 accepted += sound
     print(f"{count} affine maps ({accepted} sound), {crossing_test()} crossing split pairs, "
-          f"{planted()} exact mixed-column block projections, cloak checks {cloak_tests()}.")
+          f"{planted()} exact mixed-column block projections.")
+    images, ranks, splits, rotations = marker_checks()
+    print(f"Odd marker: {images} exact images, {ranks} cross-rank increments, "
+          f"{splits} cuts, {rotations} independent 24-cycle rotations, "
+          f"{projected_marker_pair()} identical rank-three quotients.")
 
 
 if __name__ == '__main__':
