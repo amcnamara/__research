@@ -343,3 +343,17 @@ The strongest new arithmetic target has both directions of an equivalence with P
 | Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for worst-case relative accuracy | 4.90 | 5.0 | 4.995 | 4.95 | 0 | 4.94 |
 
 All 142 Python programs present when verification began passed in 15.91 seconds at concurrency four. The C++ orbit and triple checks took 0.27 and 0.15 seconds. Finite evidence included 12 full Walsh transforms of compiled cubics, 40 independent radical counts, 24 restricted phase norm checks, 1,024 self perturbations on the five-bit cubic, 72,100 probe/seed pairs, 132 optimal modular degrees, 967 split-graph words, and 90 recovered sparse moment sets. The Sylow examples checked 168 prime/orbit identities and 3,038 small graph decks. Times exclude inference and retrieval. The written arguments, with the recorded outside theorems, supply the asymptotic statements.
+
+## 17 · November 26, 2026
+
+The finite homogeneous tensor parameters now directly encode SAT while the full support entropy profile, asymptotic subrank, and tensor-power growth rates of geometric and analytic rank can remain fixed. Dynamic proof comparisons and the exact port polytope supplied a separately productive direction. Typical evaluation and arithmetic genericity require different precision from the worst-case numerical queries. [Dependency ledger](../graph/index.md#iteration-17-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted search | 4.65 | 4.8 | 4.875 | 4.9 | 0 | 4.77 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.10 for relative accuracy | 4.90 | 5.0 | 4.978 | 4.95 | 0 | 4.93 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.10 for irreducible three-probe fibers | 4.80 | 5.0 | 4.976 | 4.95 | 0 | 4.88 |
+| Fixed-readout proof complexity | 5,5,4.5,5,5 | 0.40 for generalization of proof bounds | 4.50 | 5.0 | 4.510 | 4.8 | 0 | 4.55 |
+| Arithmetic trace interfaces | 5,5,5,5,5 | 0.05 for finite correction extraction | 4.95 | 5.0 | 4.997 | 4.95 | 0 | 4.97 |
+
+All 150 Python programs present when the run began passed in 16.41 seconds at concurrency four. The two unchanged C++ checkers took 0.28 and 0.16 seconds. Additional checks included 33,853 alternating tensors, 3,678 fiber counts, 30 literal homogeneous selector layers, 74 local-grid graph strata, 222 finite-field point polynomials, 32,832 exact charge port masks, 920 projected SA conditionals and 533 symplectic cuts. The rectangular-grid checker was run separately on 396 actual blow-ups and 96 axis estimates. Times exclude mathematical inference and source retrieval. [Proofs and dependencies](../graph/index.md#iteration-17-results-and-dependencies)

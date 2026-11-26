@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 17 portfolio adjustment
+
+The asymptotic-versus-finite comparison now has an exact control family. Every ordinary and asymptotic slice rank has the maximum possible value in the small direction, and the full support-functional profile depends only on size and regular degree. Geometric rank still recovers the maximum cut exactly and analytic rank distinguishes its gap on ordinary homogeneous tensors with bounded variable occurrences. Stop treating support entropies, the power growth rate of geometric rank, or a fixed-factor partition-rank comparison as candidate estimators for the finite correction. The new Chen–Ye theorem is compatible with the example. Concentrate on a quantitative extraction of the finite correction or a rigorous bridge from Boolean decision to arithmetic structure. [Proof and dependencies](branches/local-grid-ranks.md) · [Aspect-ratio filter](branches/rectangular-grid-leading-rank.md)
+
+Retain the proof-complexity alternative. Integral cuts and signed differences of LP optima can represent information inaccessible to a single compact linear formulation. The new weighted CSP compiler also gives a direct benchmark for any proposed relative estimator on sparse cubics. On the graph branch, pursue the single missing state of a three-logical-site table, which is the obstruction surviving the finite decomposition. The full strategic review remains due at iteration 20. [Charge-cut family](branches/charged-cut-proofs.md) · [Three-port tables](branches/finite-logical-representatives.md)
+
 ## Iteration 16 portfolio adjustment
 
 Promote cubic Fourier accuracy to the leading arithmetic target. It is now an equivalent P versus NP question on an explicit sparse subclass, with a gap stable under nearly exponential multiplicative errors. The positive algorithm on Gowers-uniform local rules supplies a control: additive sampling and verified small restrictions can construct witnesses while exact relative accuracy for much smaller moments encodes SAT. Investigate the distribution under lower-degree changes before invoking a homogeneous tensor invariant. [Gap construction](branches/cubic-fourier-accuracy.md) · [Sampling and derandomization](branches/uniform-cube-sections.md)
