@@ -170,3 +170,33 @@ The first combined rerun passed all 49 then-present Python entry points in 5.45 
 
 The optimal-face extension added 5,048 port-parity checks, 500 weighted optimum-face comparisons and 1,040 two-terminal weighted table checks. The modulo-four carry was also checked in 125 integer/permutation versus Boolean-cube cases.
 The final combined regression passed all **50** Python experiment entry points in 5.56 seconds at concurrency four, including cographic_parity.py in 0.40 seconds. Every local Markdown target existed, the diff passed whitespace checks and GOAL.md matched the iteration 5 checkpoint. The immediate continuation is to test a second simultaneous external parity, or eliminate it through a decision-preserving choice of objective on a mixed instance.
+
+## 7 · November 26, 2026
+
+**Classification: progress.** The initial objective was a second matching parity after iteration 6. Work on graph exchanges and weighted joins led to a different representation of the general three-readout problem. It now asks for a principal set gaining rank under one quaternary rank-two matrix update. The single-matrix proximity theorem, exact descent algorithms, and sharp whole-input terminal-filter obstruction distinguish stronger operations from ineffective ones. No primary resolution or inference to arbitrary SAT follows. [Dependency graph](../graph/index.md) · [Next obligations](../FRONTIER.md)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.45 for recognizing a general asymmetric chart | 4.45 | 4.9 | 4.924 | 4.8 | 0 | 4.67 |
+| SAT compilation and Boolean input access | 5,5,5,5,5 | 0.50 for efficient compilation at small nullity | 4.50 | 4.9 | 4.824 | 4.8 | 0 | 4.66 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.40 for isolating a single prescribed projective direction | 4.50 | 5.0 | 4.883 | 4.8 | 0 | 4.68 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for general dynamic proof bounds | 3.925 | 4.2 | 3.701 | 4.4 | 0 | 3.92 |
+
+Scoring uses the recorded potential weights, 60:40 momentum smoothing and the 0.50/0.35/0.15 heat formula. The sharp degree-two obstruction is about terminal filters with whole-input existence answers. There is no new dynamic polynomial-calculus lower bound at three readouts. Fixed scalar deformation remains at its prior heat of 2.92. The graph-specific and semantic-representation tests earn their observations in the first three rows.
+
+| Reproducer in experiments/ | Wall seconds, concurrency four | Selected finite evidence |
+|---|---:|---|
+| weighted_join_moments.py | 0.16 | 1,673 full threshold moment spaces, 2,070 optimum queries, 256 contraction lifts. |
+| surface_parity_flows.py | 0.09 | 1,792 planar port states and 298 optimal signature counts. |
+| parity_oracle_separation.py | 0.34 | 2,300 oracle queries, 258 improvements and 284 projected matchings. |
+| matching_two_probes.py | 0.28 | 960 polynomial queries, 627 shortcut applications, 2,539 bipartite slack tests, 4,072 strict circulant subfamilies. |
+| robust_normal_cores.py | 0.49 | 37,888 odd switches, 75,660 module candidates, 12,524 pinned-ring surviving frequencies, 165 adaptive supports. |
+| semantic_walsh_rank.py | 1.77 | 4,772 shift comparisons, 27,896 local scopes, 4,096 three-gate circuits and 20,736 syndrome words. |
+| signed_chord_parities.py | 0.30 | 19,056 lift signs, 288 determinants, 240 rank searches and 72 ribbon diagrams. |
+| balance_quotients.py | 0.25 | 7,472 even masks, 840 pair quotients and all 256 summaries on one module. |
+| pfaffian_proximity.py | 0.10 | 8,128 interpolation identities, 1,046 moment spaces, 112 optimal faces and six unbounded-radius family members. |
+| terminal_pfaffian_minors.py | 0.98 | 38,560 principal supports across 4,322 labelled matrices, all parity folds and a symmetric-exchange failure. |
+| terminal_pfaffian_filters.py | 0.02 | All 4,096 parity/quadratic queries on the indistinguishable pair. |
+| quaternary_descent.py | 0.13 | 150 directional count averages, 51 descents, 240 ordinary-basis comparisons and 48 lifted norm identities. |
+
+All 62 tracked experiment entry points passed in 6.75 wall seconds. Timings measure the final local checkers; they exclude original derivations, source reading and model inference. The checkers exhaust finite cases or sample explicit families. The polynomial algorithms rely on the cited matching, delta-matroid and principal-minor machinery at scale. Local Markdown link targets existed; the immutable goal and whitespace were checked against the sixth checkpoint. No external proof was independently audited. Tactical review remains scheduled for iteration 10 and strategic review for iteration 20.
