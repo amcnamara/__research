@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 27 results and next tests
+
+1. On the actual strictly positive spin compiler, can a single predetermined site carry a SAT gap with bounded degree, fixed weights and no physical boundary pins? Test the gap and the applicability of polynomial mixing on the same encoding. [Expander and sampler controls](branches/selector-block-mixing.md)
+2. Determine what is computationally special about the prescribed prime prefix in the exact cube-root character. Abstract reciprocity matrices may encode long directed path sums. An accessible evaluation on the original prefix would yield a parity probe, which still misses every even satisfying set. [Character recurrence and padding](branches/cube-root-word-masks.md)
+3. Can fixed-degree perturbations of multiple unrelated product terms be estimated on uniform matrices, or can fine estimation on ordinary CNF be placed in the polynomial hierarchy? The ordinary model permits direct membership tests on source words. Its accepting tensor has more structure than a parity-projected minor program. [Small degree](branches/bounded-degree-grassmann.md) · [Unrelated affine components](branches/mixed-block-densities.md) · [General program obstruction](branches/universal-exterior-resource.md)
+4. For ordinary cyclic quotient certificates, remove the fixed private field equations without applying a hard product coefficient functional to arbitrary intermediates. Explicitly distinguish a uniform construction from existence of another small binary proof. [Auxiliary field tests](branches/cyclotomic-field-tests.md) · [Limits of fixed descent](branches/field-coefficients-in-refutations.md)
+
 ## Iteration 26 results and next tests
 
 1. Compare IPS with its fixed cyclotomic field axioms on source-variable circuits, beyond sparse calculus and bounded interfaces. Is evaluation of a binary circuit in the normalized coprime-degree tensor field efficient without constructing the field? Keep point equality separate from single-basis coefficients and from the original split algebra. [Padding equivalence](branches/cyclotomic-ips-padding.md) · [Support descent](branches/field-blind-calculus.md)

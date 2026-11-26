@@ -480,3 +480,16 @@ The original cyclic quotient now has an exact proof-theoretic characterization o
 | Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for the general scalar estimator | 4.95 | 5.0 | 4.983 | 5.0 | 0 | 4.97 |
 
 The 232 Python scripts included in the suite run passed in 21.74 seconds at concurrency four and both C++ controls passed in 0.28 and 0.15 seconds. The disjoint-carry checker also ran directly on 5,920 coefficient words across 32 reductions. Tests included 3,318 literal cyclic addresses, 80 weighted traces, 5,280 subset transitions, 1,060 known-word/core comparisons, 888 block transitions, 48 FK rows, 936 conditioned density comparisons and 288 rational tensor reconstructions. All timings are executable evidence only.
+
+## 27 · November 26, 2026
+
+Uniform density estimation moved from bounded affine dimension to all affine systems and fixed unions of arbitrary flats. A dichotomy on general exterior minors specifies exactly why transporting the same estimator through unrestricted linear contractions has counting-class consequences. The other active computation distinguished coefficient extraction from identity in private fields and found a simultaneous bounded-order obstruction on the actual cyclic compiler. The new spin construction is being investigated in iteration 28.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.30 for coverage beyond IPS | 4.70 | carried | 4.984 | 4.6 | 0.25 | 4.53 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.05 for unrestricted synthesis | 4.95 | 5 | 4.968 | 5.0 | 0 | 4.96 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.10 for general mixing | 4.90 | carried | 4.964 | 5.0 | 0.05 | 4.89 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.988 | 5.0 | 0 | 4.97 |
+
+All 239 Python scripts in the suite snapshot passed in 21.98 seconds at concurrency four. Both C++ controls passed in 0.28 and 0.15 seconds. The two later syndrome and mixed-block checkers passed 1,844 additional checks. Other tests included 1,798 exterior normal forms, 100 entire compiled accepting tensors, 1,200 normalized contractions, 1,272 true cyclic word-mask comparisons, 432 relative field embeddings and 450 proof-row subsums. These figures measure finite computations. The asymptotic bounds and complexity statements rely on the written arguments and registered dependencies.
