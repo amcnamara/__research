@@ -87,3 +87,27 @@ The remaining tracks have no new independent productivity observation. Proof com
 Both local replacement truth tables in SP-REALIZE were also checked on all eight possible input triples. The structural finite proofs used a second, independently written enumeration. A first SMT pilot suggested the recurrence lemma; the persisted proof verifier needs only enumeration and binary elimination. No computational search for the grid-minor threshold was run. The published width theorems justify termination of the parameter-only enumeration. Four assistants contributed across the iteration and three worked alongside the primary researcher at a time. Timings above cover local executables and exclude reasoning and source retrieval.
 
 The final repository-wide regression run passed all 23 default Python experiment entry points. Local Markdown targets were also checked. These checks provide reproducible evidence at their stated scope and do not settle unrestricted SAT.
+
+## 4 · November 26, 2026
+
+The previous iteration at 6735f6f was progress, verified from its committed proofs and finite checks. The present iteration started with deterministic search on hidden branching directions and evidence that the formal transfer need not explain decision. Its main result is a deterministic $2^\Delta\operatorname{poly}(L)$ integer counting and witness algorithm for all raw networks with at most three allowed rows per site. A separate unconditional lower bound now applies to exact decision relations under distributed witness decoding. Classification is progress. Neither result decides unrestricted SAT.
+
+| Direction | Potential components | Penalty and cause | P | Observed productivity | M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Visible Boolean syntax and cost of SAT representations | 5,5,5,5,5 | 0.45 for per-instance decision preprocessing | 4.55 | 5.0 | 4.436 | 4.8 | 0 | 4.55 |
+| Deterministic affine-core search and hidden geometry | 5,5,4.5,5,5 | 0.55 for positive surplus and arbitrary nonlinear witness sets | 4.35 | 4.8 | 4.834 | 4.4 | 0 | 4.53 |
+| Directed and symmetric affine readouts | 5,4.5,4,5,5 | 0.70 for unrestricted principal-submatrix behavior | 3.975 | 4.8 | 4.603 | 4.2 | 0 | 4.23 |
+
+The scores apply the established exponential momentum smoothing and heat weights. Exact integer counting on the whole table model, the sharp local compilation cost, and the decision-support lower bounds changed the allocation. Shared-normal trees and projective search preserve routes on abstract inputs. The numerical, readout and representation tracks have several shared proofs; they receive one productivity observation per track. Proof complexity (3.35), scalar deformation (3.53) and implicit fingerprints (3.03) had no separate new momentum measurement.
+
+| Local rerun | Wall seconds | Evidence |
+|---|---:|---|
+| existential_encodings.py | 0.21 | 400 tree counts versus full row selection, 1,200 existential projections, 428 optimum quotient checks, 200 gadget deficiency checks, 252 OR patterns, 64 three-clause raw-table compilations and 126 permutation inputs. |
+| flat_identification.py | 0.27 | 157 complete flat recoveries, 1,180 feasible moment spans and 1,072 substitution-operator spans against exhaustive calculations. |
+| regularization.py | 0.15 | Two nine-clause constructions checked for essentiality and 46 small full-hull subsystems each. A 42-vertex literal graph has singleton strong components. One pole layer vanished in all 128 samples; a second recovered nonzero outputs in all 128. |
+| private_projections.py | 0.15 | 3,685 exact pair projections, 485 minor checks, 192 variable-pair equations, 714 pinned sections and 136,500 private code boundaries. |
+| projective_search.py | 0.06 | 900 matched core decisions and eight nonlinear path examples. Observed recursive depth reached six. |
+| shared_normal_trees.py | 0.06 | 400 independent signed count comparisons with 62 empty cases, 14 common-normal examples, and seven direct-sum-free cyclic constructions. |
+| sidon_interfaces.py | 0.05 | 43,434 distinct cube-graph pair checks over seven fields, 9,600 union/sumset DAG nodes and 43,435 fooling-set pairs. |
+
+All 30 default Python experiment entry points passed on the local interpreter. The figures are measured elapsed executable times and exclude assistant reasoning, external source retrieval and finite-proof review. Three assistants contributed in parallel with the primary researcher. The projective search, tree formula and Sidon support bound received a second mathematical reading. The proofs give asymptotic statements; these finite computations check only their reported ranges. No external theorem was independently reconstructed. The next tactical review falls at iteration 5.
