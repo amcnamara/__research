@@ -200,3 +200,32 @@ Scoring uses the recorded potential weights, 60:40 momentum smoothing and the 0.
 | quaternary_descent.py | 0.13 | 150 directional count averages, 51 descents, 240 ordinary-basis comparisons and 48 lifted norm identities. |
 
 All 62 tracked experiment entry points passed in 6.75 wall seconds. Timings measure the final local checkers; they exclude original derivations, source reading and model inference. The checkers exhaust finite cases or sample explicit families. The polynomial algorithms rely on the cited matching, delta-matroid and principal-minor machinery at scale. Local Markdown link targets existed; the immutable goal and whitespace were checked against the sixth checkpoint. No external proof was independently audited. Tactical review remains scheduled for iteration 10 and strategic review for iteration 20.
+
+## 8 · November 26, 2026
+
+**Classification: progress.** The three-readout reduction's five modular counts lose even numbers of witnesses. This iteration found ordinary vertex restrictions exposing oddness on every logarithmic-rank-width input. The algorithm computes the five counts separately and uses at most five masks for all five projective directions. The response table already has exact binary rank exponential in cut-rank; this identifies the cost of generalizing a linear summary. A second technique reaches a high-width class through regular matroid decomposition. Independently, nonlinear mixed private blocks now support agreement across arbitrarily many shared variables through Horn closure, even delta-matroids, or supplied arithmetic structure. No representation or width bound has been proved for arbitrary SAT. [Isolation and lower bound](../branches/modular-principal-isolation.md) · [Regular readouts](../branches/regular-cycle-cocycle.md) · [Arithmetic](../branches/artin-schreier-interfaces.md)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.45 for recognizing an arbitrary asymmetric core | 4.45 | 4.85 | 4.894 | 4.8 | 0 | 4.66 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.40 for finding a tractable joint presentation | 4.60 | 5.0 | 4.894 | 4.9 | 0 | 4.75 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.30 for choosing a useful restriction at high cut-rank | 4.60 | 5.0 | 4.930 | 4.9 | 0 | 4.76 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for general dynamic proof bounds | 3.925 | 3.0 | 3.421 | 4.2 | 0 | 3.79 |
+| Arithmetic trace interfaces (new) | 5,5,4,5,5 | 0.40 for finding a joint low-rank presentation | 4.40 | 4.7 | 4.700 | 4.7 | 0 | 4.55 |
+
+The arithmetic-interface row measures a new route to a common Boolean witness; the earlier fixed scalar deformation retains its score 2.92. Potential and heat use the original weights. The leading two rows by heat now have separately priced decision mechanisms. The proof-complexity branch received limited new evidence. Next tactical review at iteration 10, strategic review at iteration 20.
+
+| Initial reproducible evidence | Trials or outcome |
+|---|---|
+| Graphic and regular cycle/cocycle solvers | 18,036 even supports, 12,075 charged strands, signed and hypergraph cases; graphic, nonstar cographic and dual nonplanar ports verified. Examples attain the k-exception bound. |
+| Local complementation and CSS recognition | 24,786 affine move checks and 1,624 twin-apex decisions; 1,099 graphs and 29,642 CSS-transported words. |
+| Euler gain | 27,620 masks, 10,624 tours, 954 independent packings. The doubled square has undirected packing rank three and directed packing rank one. |
+| Quaternary and ordinary descent | 2,160 two-filter comparisons, 648 full-rank three-vertex cases, 135 ordinary updates, 2,475 basis subsets, all 512 Fano signings and 16 Eisenstein slope pairs. |
+| Graphic optimal face and nonlinear Boolean block interfaces | 640 optimum fibers, 320 joined even relations and 2,560 joint parity queries; 608 private Horn projections and 780 visible closure checks. |
+| Modular isolation | 64 ring residues, 848 signed joins, 40 whole-tree modular evaluations, 320 cut-matrix tests, 12,548 deletion masks. Large-tree module span and graph recognition use the proofs. |
+| Artin–Schreier interfaces | 246 Fourier bounds, 20 subfield lines and 12 mixed lines, 272 sparse univariate targets, 32 sparse multivariate decisions, 96 affine estimates, 28 inverse-power witnesses and 1,024 ordinary-clause evaluations. |
+| Split-prime cancellation | Exact counts agree across independent methods on 768 deletion masks; 144 pinned cyclic cases; 1,122,880 nonsingular principal subsets of the complement of the 24-cycle. The full high-width construction follows by factorization and expansion. |
+| Nonlinear projective neighborhoods | 6,404 complementary Pfaffian identities; all 46,656 four-pair phase configurations, and a sharp eight-vertex example without binary descent. |
+| Cohomological agreement | 210 pinned tests, two cubic graph presentations, 27 signed marginal tests. The growing-width lower bound uses the January 2026 external manuscript. |
+
+All 78 tracked experiment entry points passed in 7.74 wall seconds at concurrency four. The isolation checker additionally tested 8,312 power-of-two module systems and a fifteen-to-five generator reduction. The timings exclude mathematical derivation, model inference and source reading. External theorems were used as stated. All local Markdown link targets existed, whitespace checks passed and the immutable goal matched the seventh checkpoint. Substantial discoveries and failed routes have separate branch or archive entries. The next experiment is a compressed specification of many support restrictions at high rank, or a solver that extracts an unknown minimal support from its necessary nonlinear neighborhood conditions.
