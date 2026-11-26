@@ -467,3 +467,16 @@ The actual ordinary cyclic quotient is now closed under source IPS, overlapping 
 | Primitive arithmetic, sign queries and local geometry | 5,5,5,5,5 | 0.10 for raw-to-source expansion | 4.90 | 5.0 | 4.972 | 5.0 | 0 | 4.94 |
 
 All 226 Python checkers in the verification run passed in 21.56 seconds at concurrency four. Both C++ controls passed in 0.27 and 0.15 seconds. New checks covered 135 ordinary quotient evaluations, 6,223 binomial roots on each of two formulas, 160 affine-linearized divisions, 3,648 complete graphic column choices, 101,250 signed cable blocks, 840 complete cable controls, 65,536 crossbar boundaries, 4,176 shifted slacks, 1,792 recovered Gram values and 352 optimized primitive minima/counts. Timings measure the finite checks. The infinite proof simulations, lower bounds and source reductions use the arguments and external dependencies in the linked notes.
+
+## 26 · November 26, 2026
+
+The original cyclic quotient now has an exact proof-theoretic characterization over the binary field. Random probes and hard ordinary carries identify an alternative observable and the price of evaluating it. The independent spin branch now has a common mixing-and-gap control, and the classical binary density has sharp planted estimation thresholds. The sparse graphic sign encoding in iteration 25 was an independent recovery of the earlier PG-QUERY construction; credit the new extension-field interpolation only as a separate algorithmic consequence. [Research graph](../graph/index.md#iteration-26-results-and-dependencies) · [Original graphic reduction](../branches/paired-grassmann-signs.md)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.30 for actual coverage beyond IPS | 4.70 | carried | 4.984 | 4.6 | 0.20 | 4.58 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.05 for unrestricted synthesis | 4.95 | 5.0 | 4.954 | 5.0 | 0 | 4.96 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.10 for extending the collective sampler | 4.90 | 5.0 | 4.964 | 5.0 | 0 | 4.94 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for the general scalar estimator | 4.95 | 5.0 | 4.983 | 5.0 | 0 | 4.97 |
+
+The 232 Python scripts included in the suite run passed in 21.74 seconds at concurrency four and both C++ controls passed in 0.28 and 0.15 seconds. The disjoint-carry checker also ran directly on 5,920 coefficient words across 32 reductions. Tests included 3,318 literal cyclic addresses, 80 weighted traces, 5,280 subset transitions, 1,060 known-word/core comparisons, 888 block transitions, 48 FK rows, 936 conditioned density comparisons and 288 rational tensor reconstructions. All timings are executable evidence only.
