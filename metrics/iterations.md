@@ -37,3 +37,27 @@ The late deterministic hitting result and its deficiency-one counterfamily raise
 
 F0 subsequently achieved its first large-ambiguity subcase by interpolating a common curve through locally isolating evaluations (DEF-PRODUCT). The proof covers arbitrarily many independent hidden blocks with bounded affine dimension. The next discrimination is observable coupling between blocks.
 The product_curve.py test used two independent one-dimensional factors in a six-bit binary extension field. All 13 one-site probes missed the product. Their interpolated curve detected it at 51 of 64 field points. The curve proof supplies the bound for arbitrarily many factors.
+
+## 2 · November 26, 2026
+
+Objective investigated was deterministic discovery of a witness on an affine-clause core with exponentially many witnesses, starting at one shared parity between hidden factors. Classification is progress. The original coupled-block test is resolved. Two arguments now cover restrictions measured directly on input clauses, and on the pathwidth of the hidden flat, respectively. The fixed-surplus determinant expansion supplies an unconditional polynomial-time evaluation at fixed parameters. A new obstruction shows why affine isolation alone cannot handle arbitrary witness sets. An independent branch produced constructive readout algorithms and sharp proof-degree bounds.
+
+| Direction | Potential components | Penalty and cause | P | Observed productivity | M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Deterministic affine-core evaluations and hidden geometry | 5,5,4.5,5,5 | 0.55 for general witness geometry and the parameter-dependent exponent | 4.35 | 5.0 | 4.76 | 4.6 | 0 | 4.53 |
+| Directed and symmetric affine readouts | 5,4.5,4,5,5 | 0.65 for unrestricted three-readout topology | 4.025 | 4.7 | 4.52 | 4.2 | 0 | 4.22 |
+| Proof complexity of boundary readouts | 5,4.5,4,4.5,4.5 | 0.60 for fixed-k lower bounds or completeness | 3.925 | 5.0 | 2.00 | 4.6 | 0 | 3.35 |
+
+The other three branches were idle in this iteration. Their most recent measured heat values are 3.55 for visible-syntax tensor transfer, 3.53 for decision deformation, and 3.03 for implicit fingerprints. The last route shares its practical evaluation milestone with the new affine-core result. No zero-productivity observation was imputed to idle directions. The subsequent allocation favors an unaligned planar minor at fixed positive deficiency and hitting a hidden tree of unbounded depth. These are distinct open steps. The allocation also preserves effort beyond affine search.
+
+| Reproducer in experiments/ | Observed wall seconds | Evidence |
+|---|---:|---|
+| isotropic_flat.py | 0.44 | 24,422 affine relaxations through six sites, including all cases of dimension at most m for m≤3. All 12,765 nonempty affine witness sets passed. All 1,296 chart tuples for two repetition factors were hit by the sparse depth-two curve. |
+| fixed_surplus.py | 1.81 | Direct cube sums agree with determinants on 4,933 exhaustive binary and 261 seeded extension-field arrays. |
+| coupled.py | 0.07 | 60 group-algebra bases, 496 pin patterns, and 6,787 linked intervals. All qualifying intervals had a permutation specialization. |
+| orbit_slice.py | 0.04 | 72 charts/targets, 420 two-check examples, and 8,264 assignments of sharp projective-geometry examples. |
+| readout_frontier.py | 0.13 | 224 acyclic moment spans, 36 polynomial-calculus closures, three exact product degrees, 60 circle readouts and all tested signatures on 23 embedded instances, six spherical and 17 toroidal. |
+
+The subsequent rainbow_readouts.py run took 0.02 s and checked 2,048 four-vertex readout targets and 2,336 feasible supports against the rainbow selection and diagonal minimality equivalences.
+
+Wall times in the table are individual elapsed times for local reruns initiated together. These finite checks exercise the original arguments. They do not verify external theorems or the asymptotic claims. Three assistants and a primary researcher developed the branches in parallel. A second reader checked the derivation of ISO-LABEL, ISO-CURVE and ISO-UNION and supplied a sparse first-order construction. No externally metered inference total was available.

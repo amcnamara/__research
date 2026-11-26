@@ -11,3 +11,12 @@
 | Freely symmetrize directed dependencies | SYM-COST gives a linear rank loss on disjoint directed edges for affine lifts preserving the whole relaxation. | A witness-selective encoding or a justified low-rank factorization. |
 | Replace signed affine-clause evaluation with a worst-case constant-factor positive count | SYM-COUNT encodes Max Cut at zero rank deficiency. SYM-FOURIER excludes positive unit-activity pin amplification. | Direct decision signatures or different access to the signed sum. |
 | Bound cancellation order by rank deficiency for shared literal-position weights | DEF-LAYERS gives a d-flat invisible to all degree-below-d probes at deficiency one. | Distinct per-site weights or DEF-SPARSE when ambiguity is bounded. |
+
+## Iteration 2
+
+| Proposed transfer | Failure and surviving target |
+|---|---|
+| Infer a bounded-codimension affine isolating slice from bounded surplus and alternating rank | On b disjoint symmetric matching guards any such slice needs at least b equations even at δ=p=0. A product algorithm handles these examples. [Proof](../branches/isotropic-flat.md) |
+| Treat a fiberwise nonzero baseline as a nonzero joint contraction | A product with k independent odd-pair constraints forces k changes at the common baseline. Interpolation or sparse univariate perturbations can hit many independent factors simultaneously. [Construction](../branches/coupled.md) |
+| Infer constant proof degree on unrestricted boundary-readout counts from acyclicity or matching structure | A copy reduction from hard graph colouring gives degree Ω(k) and exponential size at k growing linearly with input size. The fixed three-readout case is open. [R6](../branches/readout-frontier.md) |
+| Exclude the Fano plane at deficiency one or deduce bounded width from exclusion of one nonplanar projective geometry | An actual matched core at δ=1 realizes the Fano plane. Planar graphic matroids can have arbitrarily large width. More specific restrictions on the syndrome space are required. [Sharpness example](../branches/orbit-geometry.md) |
