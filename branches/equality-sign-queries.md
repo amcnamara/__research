@@ -2,6 +2,8 @@
 
 Iteration 25. Take the easy formula E_N on 2N bits requiring x_i=y_i for i=1,…,N. Its support form is a product of N disjoint rank-four alternating two-forms. On a supplied binary matrix H with 2N rows and 4N columns (two literal choices per bit), the parity of its nonsingular satisfying transversals is ⊕P-complete. This holds when every column has at most two ones and every row at most three. The recognition and counting statement is finite algebra. The zeta-sign interpretation at 3/4 uses the separately registered AZ-DIR. [Component-to-sign identity and exterior form](cyclotomic-sign-density.md)
 
+The occurrence cycles, graphic-column construction and fixed equality formula are the earlier PG-QUERY reduction, independently rederived during iteration 25. Its original note also gives symbolic hardness and sparse slices. Here the row-degree and graphic support description, mixed-Pfaffian interpretation, and full-value extension-field interpolation record additional consequences. [Earlier PG-QUERY and PG-SLICE](paired-grassmann-signs.md)
+
 ## EQ-SIGN. Putting the clauses in the query
 
 Let F be a CNF; use width three for the complexity statement. Give each literal occurrence its own position, for a total N. Declare each source variable to occur, a harmless convention for the standard parsimonious reduction from circuit satisfiability. Handle empty clauses separately. Use 2N rows, in two disjoint blocks of N rows. At an occurrence i, the first chosen column is indexed by the value of x_i and the second by y_i. In an E_N witness their values coincide, so the determinant factors into the two N-row determinants, up to an immaterial ordering sign.
