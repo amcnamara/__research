@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 24 results and next tests
+
+1. Transfer an actual source certificate through the cyclic compiler. Can a Boolean ideal refutation express each tag-selected clause violation times the zero projector as a short multiple of the ordinary binomial denominator? Try coefficient extraction via Frobenius and sparse reduction. Check the padded contradiction under unrestricted additional clauses, then test the converse on the coordinate-masked Gold compiler. [Cyclic norm](branches/cyclic-euler-norms.md) · [Masked quotient](branches/gold-mask-refutations.md)
+2. Compare exact and weak linear formulations at one Boolean witness. A planar zero face already projects onto a large correlation polytope. Determine whether the same lower bound survives passage to an arbitrarily small neighborhood of that one witness and contrast the demand with ordinary Boolean evaluation. [Zero-face transfer](branches/walsh-zero-face-lifts.md)
+3. Recover hidden affine charts or alternative integral normalizations for zero of the quadratic Walsh energy. The convex hull of all codewords admits efficient optimization on a recognized class; all redundant dual checks together can still miss a single integer charge. [Polytope test](branches/walsh-code-polytope.md)
+4. On the topology controls, a first-cover test can remain hard with a contractible filling, and every classical boundary slope can miss a noncyclic exterior representation. Reopen geometric refinements when a new theorem supplies a global certificate or an actual decision procedure beyond the fixed-chart descent. [Sharp thresholds](branches/odd-permutation-cover-cutoffs.md) · [Representation charts](branches/icosahedral-cover-bending.md) · [All-slope obstruction](branches/slope-invisible-quotients.md)
+
 ## Iteration 23 results and next tests
 
 1. Decide zero of the scalar on relative primitive pairs past the tight Walsh lower bound. The recoverable sparse Walsh form gives a weighted system of affine sign preferences. Can a collective, computable dual certificate price growing incompatible weights and characterize its own exactness? [Support recovery and parity-certificate expansions](branches/cyclotomic-fourier-filters.md)

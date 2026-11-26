@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 24 portfolio adjustment
+
+The current knot compiler has achieved sharp fixed-cover thresholds, formal invisibility across all ordinary slopes in specific groups, and precise peripheral control. Further changes to the promised geometry have diminishing value for the unrestricted certificate question. Keep the existing families as controls and redirect the leading effort to recovering a short proof from a different formalism. In particular, study the ordinary division-free cyclic quotient requested in the live frontier: determine whether a source refutation constructs it after arbitrary unrelated nonlinear clauses have been added. A transferable positive theorem would distinguish certificate construction from the eventual identity test. [Source and target](branches/cyclic-euler-norms.md) · [Peripheral endpoint](branches/odd-permutation-cover-cutoffs.md)
+
+The exact cut-face constructions now justify a complementary test. Price the difference between exact marginal geometry near a known integral witness and an algorithm that accepts individual pinned inputs. Independently pursue recognition of hidden short integer or affine contradictions in localized modes. The one-apex family and its hidden graph are explicit tests for both routes. [Positive code conditions](branches/walsh-code-polytope.md) · [Correlation faces](branches/walsh-zero-face-lifts.md) · [Gauge defects](branches/one-in-three-matchgate-gauges.md)
+
 ## Iteration 23 portfolio adjustment
 
 The arithmetic route now has a nonnegative integer gap, a common smooth conductor and exact positive algorithms on numerical taps. Allocate the next effort to the first case beyond tight signed parity: recognize when a growing required weight of violated parity preferences is attainable, or certify a sharper lower bound than the sum of individual minima. Price any geometry or enumeration after the Walsh support is recovered. [Cyclotomic extraction](branches/cyclotomic-fourier-filters.md) · [Other positive criteria](branches/relative-cyclotomic-roots.md)

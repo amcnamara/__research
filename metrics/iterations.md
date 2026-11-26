@@ -441,3 +441,16 @@ The first nonconstant coloring now detects SAT on genus-one superslice knots, wi
 | Relative cyclotomic signs and Walsh selectors | 5,5,5,5,5 | 0.10 for growing target weight | 4.90 | 5.0 | 4.922 | 5.0 | 0 | 4.92 |
 
 All 208 Python checkers included in the final run passed in 20.36 seconds at concurrency four. The C++ programs passed in 0.34 and 0.14 seconds. New checks include 87,507 finite equivariant gate entries, 20,736 raw strand tables, 332 carry packets, 1,200 mixed-sign frame transports, 400 phase localizations, 1,152 primitive-root pairs, 405 local filter optima and 13,986 ternary segment entries. Asymptotic claims and existence of the fixed stable gates follow from the stated arguments and their published dependencies. Times exclude mathematical inference and source retrieval.
+
+## 24 · November 26, 2026
+
+The topology route now has complete first-sheet-degree thresholds and an all-primitive-slope obstruction. The next tactical review shifts emphasis to transferable source proofs, ordinary cyclic quotients and decision on raw numerical inputs. [Dependency graph](../graph/index.md#iteration-24-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Actual negative certificates and finite topology | 5,5,5,5,5 | 0.15 for unrestricted proof construction | 4.85 | 5.0 | 4.974 | 5.0 | 0.05 | 4.87 |
+| Positive local factor and cyclic quotient verification | 5,5,5,5,5 | 0.05 for the missing division witness | 4.95 | 4.8 | 4.872 | 4.95 | 0 | 4.92 |
+| Positive aggregation and boundary signals | 5,5,5,5,5 | 0.20 for contractive access on the hard family | 4.80 | carried | 4.940 | 4.9 | 0.05 | 4.81 |
+| Relative cyclotomic signs and integral faces | 5,5,5,5,5 | 0.10 for nonlinear agreement | 4.90 | 5.0 | 4.953 | 5.0 | 0 | 4.93 |
+
+All 217 Python scripts in the verification run passed in 20.63 seconds at concurrency four, and the two C++ programs passed in 0.27 and 0.15 seconds. New checks include six large layered slopes, 46,200 permutation powers, seven complete unipotent spans, 104 splice pairings, 824 exact readout transformations, 486 partial incidence fusions and 88 adjacent cycle cuts. Times apply to executable controls, not to mathematical inference or stable-action synthesis.
