@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 16 results and next tests
+
+1. **Cubic Fourier moment as an equivalent target.** Determine which information about the affine quadratic shift is lost when a cubic is replaced by its third derivative. Test whether bounds on typical quadratic shifts can estimate the exceptional shift encoding SAT; quantify the precision needed to subtract the unavoidable homogeneous zero contraction. [Equivalent accuracy problem](branches/cubic-fourier-accuracy.md)
+2. **Deterministic witness isolation using syntax.** A deterministic black-box compiler incurs exponential per-branch cost on general non-power-of-two multiplicity promises. Test whether a computable symmetry action can quotient exponentially many witnesses before the parity evaluation while preserving the intended answer. [Exact query lower bound](branches/witness-probe-isolation.md)
+3. **Recognizable private agreement.** Investigate low-degree proof systems on entire projected fibers, including integer cutting planes with rounding, and exact linear formulations of the valid projected cuts. On the geometric branch, isolate a terminal obstruction which survives both the three-element matroid reduction and split decomposition. [Mixed projection](branches/projected-cohomological-agreement.md) · [Median reduction](branches/binary-matroid-three-pins.md)
+4. **Constructive robustness.** Classify the bounded cubic remainder with no moment certificate or affine section. Polynomial witness construction for general canonical complementary support is still open despite the few-witness algorithm and odd-modulus counting hardness. [Cubic remainder](branches/cubic-pair-power-kernel.md) · [Normal search](branches/normal-search-signatures.md)
+
 ## Iteration 15 results and next tests
 
 1. **All-power versus bounded-power certification.** The tensor restriction theorem bounds the dimension needed to witness robustness. Determine whether the first failing power is uniformly bounded as dimension grows, starting with cubic pairs. Price constructive search separately on rules whose robust fiber parity is certified. [Local dimension and direction of the chain](branches/bounded-degree-restrictions.md) · [Specific powers](branches/affine-avoider-cores.md)

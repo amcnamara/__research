@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 16 portfolio adjustment
+
+Promote cubic Fourier accuracy to the leading arithmetic target. It is now an equivalent P versus NP question on an explicit sparse subclass, with a gap stable under nearly exponential multiplicative errors. The positive algorithm on Gowers-uniform local rules supplies a control: additive sampling and verified small restrictions can construct witnesses while exact relative accuracy for much smaller moments encodes SAT. Investigate the distribution under lower-degree changes before invoking a homogeneous tensor invariant. [Gap construction](branches/cubic-fourier-accuracy.md) · [Sampling and derandomization](branches/uniform-cube-sections.md)
+
+Continue syntax-aware isolation, conditional integer proof complexity, and recognition of a single defect-three graph region. Reroute work away from unrestricted deterministic black-box parity tests and graph catalogues covering only bounded helper support. The three-element matroid theorem handles long routes on all binary charts; the remaining target is a compatible chart for an arbitrary central region. Next tactical and strategic review at iteration 20. [Exact probe costs](branches/witness-probe-isolation.md) · [Matroid and split reduction](branches/binary-matroid-three-pins.md)
+
 ## Iteration 15 tactical review
 
 The most productive change was to regard restriction as an operation on whole classes of coupled rules. One published tensor theorem then handled every fixed degree and all powers at once. The remaining effective question concerns first failure times and actual witness construction. The strongest SAT result this round came from changing the representation of a rule: a bounded-degree promise gives small positive inclusion certificates even with private existential witnesses. The charged-biclique example failed a pinned conservation test. Record the specific dependency dispute, retain the independent projected replacement, and stop investing in that example. [Restriction and witness transfer](branches/bounded-degree-restrictions.md) · [Projected rules](branches/projected-rule-hierarchy.md) · [Conservation and replacement](branches/projected-cohomological-agreement.md)

@@ -329,3 +329,17 @@ The strongest gains came from a finite-field tensor theorem applied to whole cla
 | Arithmetic trace interfaces | 5,5,5,5,5 | 0.20 for the Boolean transfer | 4.80 | 5.0 | 4.992 | 4.95 | 0 | 4.89 |
 
 All 135 Python programs present when verification started passed in 14.51 seconds at concurrency four, including the developing cubic kernel. The unchanged two C++ programs took 0.27 and 0.15 seconds. The Python suite covered 850 removed restriction coordinates, 175 avoider instances, 400 ordered scalar rules, 168 binary three-space identifications and 17,024 finite-field readout entries. The finite Fano projection and its single-edge deletion were checked explicitly. These times exclude inference and source retrieval. [Results, assumptions and sources](../graph/index.md#iteration-15-results-and-dependencies)
+
+## 16 · November 26, 2026
+
+The strongest new arithmetic target has both directions of an equivalence with P=NP, including the bit precision and variable scaling. The positive search instrument separates uniformity sufficient for finding affine witnesses from estimating an exponentially small norm. The SAT branch now prices exact black-box isolation and exploits actual symmetry generators beyond that model. The matroid subroutine removes bounded width and bounded support assumptions from the three-pin chart. [Evidence and dependencies](../graph/index.md#iteration-16-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted search | 4.65 | 5.0 | 4.925 | 4.9 | 0 | 4.78 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for unrestricted compilation | 4.80 | 5.0 | 4.964 | 4.9 | 0 | 4.87 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.10 for the remaining median | 4.80 | 5.0 | 4.960 | 4.95 | 0 | 4.88 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a global proof bound | 3.925 | 4.6 | 4.184 | 4.2 | 0.03 | 4.03 |
+| Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for worst-case relative accuracy | 4.90 | 5.0 | 4.995 | 4.95 | 0 | 4.94 |
+
+All 142 Python programs present when verification began passed in 15.91 seconds at concurrency four. The C++ orbit and triple checks took 0.27 and 0.15 seconds. Finite evidence included 12 full Walsh transforms of compiled cubics, 40 independent radical counts, 24 restricted phase norm checks, 1,024 self perturbations on the five-bit cubic, 72,100 probe/seed pairs, 132 optimal modular degrees, 967 split-graph words, and 90 recovered sparse moment sets. The Sylow examples checked 168 prime/orbit identities and 3,038 small graph decks. Times exclude inference and retrieval. The written arguments, with the recorded outside theorems, supply the asymptotic statements.
