@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 10 tactical frontier
+
+1. The single-direction matrix problem now has a deterministic convex-hull solver and an additive separator learner. Both fail on the same expanded six-vertex input in every terminal chart. Seek an exact nonlinear statistic or a structural reduction on that input that extends beyond twin contraction. The unresolved unrestricted binary separator test is a tangent identity for rank-one determinants modulo four. Start with the easier parity of the support of one transversal determinant. [New trichotomies and shared obstruction](branches/projective-character-isolation.md)
+2. For the three exceptional six-bit quadratic pencils, decide whether coupled copies can ever omit a target. Start with the binary cross product. All powers pass the degree test when the top wedge is nonzero, while all three here have zero wedge and still pass two copies. A hole gives NP-completeness and requires an explicit affine coupling; a positive conclusion needs a certificate for every power. [Finite classification](branches/quadratic-triple-holes.md)
+3. Determine how small the algebraic degree of a fixed block can be while its first failing power grows unboundedly with output dimension. The current direct construction gives succinct Boolean circuits, a concrete planted hole, and polynomial witness construction below threshold. A compiler must retain the positive side under perturbations of all its private gates. [Delayed first failure](branches/power-obstruction.md)
+4. Seek common-witness mechanisms that survive high connectivity and unbounded coupling in both channels. A recognizable permutation in one channel settles all fixed probes. Test an extension against examples where no rank-bounded modification recovers that channel. [Constructive benchmark](branches/product-permutation.md)
+
 ## Iteration 9 results and open obligations
 
 1. Decide one requested projective direction when all sixteen paired competitors are large and their coordinate patterns overlap. Determine which noncoordinate partitions admit exact emptiness tests at large cut-rank. XOR-filtered Pfaffians return parity for a pair of directions. Success requires an existence or oddness certificate specific to the requested direction. Retain the split-prime cancellation examples in the tests. [Pair algorithm](branches/sparse-principal-isolation.md) · [Terminal actions and their limits](branches/terminal-signature-actions.md)

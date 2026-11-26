@@ -245,3 +245,17 @@ The matrix experiment priced polynomially sparse isolation on ordinary supports 
 All 87 experiment entry points passed in 10.09 wall seconds at concurrency four. This measures the reproducible local computations and excludes inference and source retrieval. New checks included 4,166 ordered polar pairs, 1,052,741 affine perturbations of local quadratic pairs, 2,880 actual terminal Pfaffian comparisons, 33,792 affine substitutions, 4,417 signed colorings, 582 reachable-target certificates, 3,984 slope moments and 2,664 subgroup parities. Exact scopes and random seeds appear in the individual checkers. The compact negative tests and proof statements are linked in the [research graph](../graph/index.md#iteration-9-instruments-and-dependencies).
 
 Classification is progress. The fifth-iteration cadence makes the next checkpoint a tactical review. Keep the single-direction matrix decision as first priority, test three quadratic outputs independently, and require any proposed route from arbitrary SAT to pay for obtaining its recognized presentation.
+
+## 10 · November 26, 2026 · Tactical review
+
+Classification is progress. The main matrix transfer gained exact high-width algorithms and an obstruction shared by all its additive charts. The adjacent SAT route identified an arbitrarily late first failure and a bounded-dimensional complete quadratic census. No unrestricted SAT upper or lower bound follows. The review in STRATEGY.md compares the five-iteration trajectory and redirects work away from additional bounded moment probes on the same family.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.40 for general two-channel coupling | 4.50 | 5.0 | 4.962 | 4.85 | 0 | 4.71 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for locating a compositional positive presentation | 4.80 | 5.0 | 4.962 | 4.9 | 0 | 4.87 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.30 for extracting an integral point under overlap | 4.60 | 5.0 | 4.963 | 4.9 | 0 | 4.77 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a dynamic Boolean proof bound | 3.925 | 3.4 | 3.360 | 4.2 | 0 | 3.77 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for constructing a general robust presentation | 4.60 | 5.0 | 4.892 | 4.9 | 0 | 4.75 |
+
+All 92 Python experiment entry points passed in 10.99 wall seconds at concurrency four. A fresh optimized C++17 census took 0.33 wall seconds after compilation. It examined 59,923 normalized quadratic triples and certified the three orbit representatives for all 312 surviving presentations. Separate checks included 1,395 candidate binary three-planes, 132 dense coupled solutions, 6,448 folded coefficient pairs, 32,240 modulo-four comparisons, 96 simultaneous chart obstructions, 15,488 permutation-channel readout decisions, 22,215 contraction containments, and 3,104 rotating obstruction windows. The delayed-power asymptotics and large-source extraction are analytical. Timings exclude inference, compilation, and source consultation. [Dependencies and result graph](../graph/index.md#iteration-10-dependencies-and-results)
