@@ -15,7 +15,7 @@ All scheduler quantities have range 0–5 before penalties. The five potential c
 | Implicit affine fingerprints | 4,4,3,4.5,4 | 0.80 for implicit contraction | 3.075 | 3.2 | 3.5 | 0.15 | 3.03 |
 | Proof complexity expansion | 5,4,4,4,3 | 0.65 for the missing degree bound | 3.45 | 0 | 5 | 0 | 2.48 |
 
-Affirmative readout algorithms, the exact cubic failure, and the Max Cut count reduction drove the first row. The next three rows receive credit for delimitations of specific proposed transfers, with penalties reflecting the remaining computation. The exploration allocation preserves an untested route.
+Affirmative readout algorithms, the exact cubic failure, and the Max Cut count reduction drove the symmetric-readout score. The tensor, deformation and fingerprint directions receive credit for delimitations of specific proposed transfers, with penalties reflecting the remaining computation. The exploration allocation preserves an untested route.
 
 The main four branches were developed concurrently by one primary researcher and three assistants during this invocation. The following are measured local wall times of representative single-process reruns; model inference and source-retrieval costs were not separately metered. No large proof search or external proof reconstruction was undertaken.
 
