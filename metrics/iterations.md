@@ -229,3 +229,19 @@ The arithmetic-interface row measures a new route to a common Boolean witness; t
 | Cohomological agreement | 210 pinned tests, two cubic graph presentations, 27 signed marginal tests. The growing-width lower bound uses the January 2026 external manuscript. |
 
 All 78 tracked experiment entry points passed in 7.74 wall seconds at concurrency four. The isolation checker additionally tested 8,312 power-of-two module systems and a fifteen-to-five generator reduction. The timings exclude mathematical derivation, model inference and source reading. External theorems were used as stated. All local Markdown link targets existed, whitespace checks passed and the immutable goal matched the seventh checkpoint. Substantial discoveries and failed routes have separate branch or archive entries. The next experiment is a compressed specification of many support restrictions at high rank, or a solver that extracts an unknown minimal support from its necessary nonlinear neighborhood conditions.
+
+## 9 · November 26, 2026
+
+The matrix experiment priced polynomially sparse isolation on ordinary supports and separated the costs of choosing and evaluating restrictions. On the private-block route, two complete classifications replaced sufficient tests for coupled quadratic maps. Neither classification supplies a cheap compiler from unrestricted SAT into its positive side. A single mixed readout can confine failure of a constructive test to one reachable target configuration.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.45 for finding the presentation | 4.45 | 5.0 | 4.936 | 4.8 | 0 | 4.67 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.25 for positive-side recognition beyond local structure | 4.75 | 5.0 | 4.936 | 4.9 | 0 | 4.84 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.30 for a single direction under overlap | 4.60 | 4.95 | 4.938 | 4.9 | 0 | 4.76 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a uniform proof bound | 3.925 | 3.2 | 3.333 | 4.2 | 0 | 3.76 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.25 for search in large field degree | 4.55 | 5.0 | 4.820 | 4.9 | 0 | 4.70 |
+
+All 87 experiment entry points passed in 10.09 wall seconds at concurrency four. This measures the reproducible local computations and excludes inference and source retrieval. New checks included 4,166 ordered polar pairs, 1,052,741 affine perturbations of local quadratic pairs, 2,880 actual terminal Pfaffian comparisons, 33,792 affine substitutions, 4,417 signed colorings, 582 reachable-target certificates, 3,984 slope moments and 2,664 subgroup parities. Exact scopes and random seeds appear in the individual checkers. The compact negative tests and proof statements are linked in the [research graph](../graph/index.md#iteration-9-instruments-and-dependencies).
+
+Classification is progress. The fifth-iteration cadence makes the next checkpoint a tactical review. Keep the single-direction matrix decision as first priority, test three quadratic outputs independently, and require any proposed route from arbitrary SAT to pay for obtaining its recognized presentation.
