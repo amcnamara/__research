@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 23 results and next tests
+
+1. Decide zero of the scalar on relative primitive pairs past the tight Walsh lower bound. The recoverable sparse Walsh form gives a weighted system of affine sign preferences. Can a collective, computable dual certificate price growing incompatible weights and characterize its own exactness? [Support recovery and parity-certificate expansions](branches/cyclotomic-fourier-filters.md)
+2. Control the first unmarked cover degree. The genus-one compiler gives an exact first-five-sheeted-cover threshold on closed homology spheres. In a cable exterior, test all permutations below a prime-power threshold using its cyclic exponent quotient, then classify the first surviving permutation types using the companion longitude and centralizer. Charge the output syntax separately for fixed and growing thresholds. [Longitude program](branches/longitude-phase-gates.md) · [Winding quotient](branches/cable-field-filters.md)
+3. What makes a negative certificate short on the *entire* hard family? The raw calculus has sharp planar worst-case size. Ordinary cutting planes are short on the expander controls when the final colors expose carries. Seek signatures that synthesize comparable integer equations beyond exposed parity constraints. [Locality](branches/local-knot-csp.md) · [Carries](branches/knot-width-and-carries.md)
+4. Determine whether any precise positive boundary observable above the proven contraction region has a uniform approximation theorem on its full input family. Sparse total bias permits deterministic approximation despite overlap; full pinning can make one physical marginal hard at constant precision. [Gibbs boundaries](branches/pinned-gibbs-clauses.md)
+
 ## Iteration 22 results and next tests
 
 1. Can another component of the integral knot-coloring equations be detected in polynomial bit time, or its emptiness always certified succinctly? Local lifting at the known component is exhausted by a global projector and a perfect kernel. Test the complexity of actual refutations on compiled negative knots. [Integral projector](branches/alexander-component-projector.md) · [All simple groups](branches/balanced-cable-gates.md)

@@ -428,3 +428,16 @@ The stable simple-group braid action survives restriction to the signed Laurent 
 | Collective sign and low-rank clause selectors | 5,5,5,5,5 | 0.25 for general clause rank | 4.75 | 4.8 | 4.870 | 4.8 | 0.05 | 4.75 |
 
 All 201 Python scripts included in the final run passed in 19.71 seconds at concurrency four. The unchanged C++ programs passed in 0.26 and 0.14 seconds. Tests included six exact Laurent identities under balanced cabling, 107 moved generating tuples with a non-inverse-closed class in PSL(2,7), 1,440 laminar Fox character evaluations, 125 tagwise Smith ranks, 384 finite-field winding cases and 900 finite wreath assignments. Times cover executable checks only. The stable universality and lifting claims use the cited proofs.
+
+## 23 · November 26, 2026
+
+The first nonconstant coloring now detects SAT on genus-one superslice knots, with an ordinary first cover on their closed branched covers. A sharp raw refutation lower bound admits a qualitatively different short proof on the same inputs. The arithmetic route gained a sparse complex relative-root presentation, output-sensitive extraction of its Walsh spectrum and new deterministic recognition algorithms. [Dependency graph](../graph/index.md#iteration-23-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Actual negative certificates and marked topology | 5,5,5,5,5 | 0.05 for general negative certificates | 4.95 | 5.0 | 4.957 | 5.0 | 0 | 4.96 |
+| Positive local factor and compressed cyclic topology | 5,5,5,5,5 | 0.10 for general cyclic tests | 4.90 | 4.8 | 4.920 | 4.9 | 0 | 4.91 |
+| Positive aggregation and boundary signals | 5,5,5,5,5 | 0.15 for the contraction threshold | 4.85 | 5.0 | 4.940 | 5.0 | 0 | 4.90 |
+| Relative cyclotomic signs and Walsh selectors | 5,5,5,5,5 | 0.10 for growing target weight | 4.90 | 5.0 | 4.922 | 5.0 | 0 | 4.92 |
+
+All 208 Python checkers included in the final run passed in 20.36 seconds at concurrency four. The C++ programs passed in 0.34 and 0.14 seconds. New checks include 87,507 finite equivariant gate entries, 20,736 raw strand tables, 332 carry packets, 1,200 mixed-sign frame transports, 400 phase localizations, 1,152 primitive-root pairs, 405 local filter optima and 13,986 ternary segment entries. Asymptotic claims and existence of the fixed stable gates follow from the stated arguments and their published dependencies. Times exclude mathematical inference and source retrieval.
