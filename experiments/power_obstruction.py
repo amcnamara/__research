@@ -80,6 +80,34 @@ def check_explicit():
     return len(counts)
 
 
+def check_delayed():
+    checked = 0
+    for t, size in [(2, 4), (4, 4), (8, 2)]:
+        visited = set()
+        for point in product(range(size), repeat=t):
+            if point in visited:
+                continue
+            orbit = []
+            next_point = point
+            while next_point not in visited:
+                orbit.append(next_point)
+                visited.add(next_point)
+                next_point = next_point[1:] + (next_point[0] ^ 1,)
+            assert next_point == point and len(orbit) == 2 * t
+            for i in range(t):
+                assert orbit[i] == point[i:] + tuple(a ^ 1 for a in point[:i])
+            for phase in range(t):
+                for start in range(2 * t):
+                    bad = sum((start + j) % t == phase for j in range(t))
+                    assert bad == 1
+                    checked += 1
+        r = 16 * t.bit_length()
+        h = (t - 1) * r
+        assert 2**r > 4 * t**5 * (h * (r + 1) + 2)
+        assert (t - 1) * (Fraction(1, t) + Fraction(1, 2*t*(t-1))) < 1
+    return checked
+
+
 def check_orbits():
     size = 128
     visited = set()
@@ -100,4 +128,5 @@ def check_orbits():
 
 if __name__ == "__main__":
     print(check_mixed(), "affine-graph tests;", check_spread(), "private kernel tests;",
-          check_orbits(), "order-four orbits;", check_explicit(), "quadric hyperplanes")
+          check_orbits(), "order-four orbits;", check_explicit(), "quadric hyperplanes;",
+          check_delayed(), "rotating obstruction windows")
