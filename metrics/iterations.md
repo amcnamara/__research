@@ -34,3 +34,5 @@ A further graph_activities.py run (0.02 s) checked 3,072 Fourier expansions on a
 The additional marked_quadratics.py calculation took under one second and checked exact annihilator ranks on the four- and six-vertex mixed examples.
 
 The late deterministic hitting result and its deficiency-one counterfamily raised F0 above F1. The sparse_core.py test took 0.05 s for 512 cores. The exponent guarantee uses EXT-EVAL, while the finite check exercises the new specializations by direct summation.
+
+F0 subsequently achieved its first large-ambiguity subcase by interpolating a common curve through locally isolating evaluations (DEF-PRODUCT). The proof covers arbitrarily many independent hidden blocks with bounded affine dimension. The next discrimination is observable coupling between blocks.
