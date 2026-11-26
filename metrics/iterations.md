@@ -385,3 +385,18 @@ The primary crossing experiment produced an asymptotically sharp result inside t
 | Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for general Boolean access | 4.90 | 5.0 | 4.999 | 4.95 | 0 | 4.94 |
 
 All 169 Python programs present at verification passed in 18.04 seconds at concurrency four. The two unchanged C++ orbit and triple programs took 0.29 and 0.20 seconds. New checks include the exact physical flattenings of all opposite-flag pieces through three lanes, shell decompositions through 14 lanes, all 12,012 factors in the small degree-two test, 142,932 traversed succinct-cycle vertices, 27,958 subspace-cover families, 667 physically extracted cuts and 57,600 rational-tangle boundary identities. Finite checks do not establish the asymptotic statements. Times exclude inference and source retrieval.
+
+## 20 · November 26, 2026
+
+Tactical and strategic review completed. The primary operation has moved from assembling many cheap local ranks to the positive or signed scalar of a succinct whole object. A fixed matching sign is VNP-complete symbolically, but its density on a specified rectangle gives a constant-gap SAT reduction. The square-subgroup quotient removes both the original exponential norm cutoff and the requirement for numerical cancellation. A single positive local factor suffices. Exact access on the succinct local algebra remains as hard as the original computation. [Review and allocations](../STRATEGY.md#iteration-20-tactical-and-strategic-review) · [Full dependency ledger](../graph/index.md#iteration-20-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Positive local and cyclotomic sign observables | 5,5,5,5,5 | 0.05 for succinct local access | 4.95 | 5.0 | 5.000 | 5.0 | 0 | 4.98 |
+| Specified-shift grouping and collective Pfaffian density | 5,5,5,5,5 | 0.10 for synthesis under shared literals | 4.90 | 5.0 | 4.995 | 5.0 | 0 | 4.95 |
+| Field and affine witness cores | 5,5,4.5,5,5 | 0.30 for arbitrary binary masks | 4.60 | 4.9 | 4.885 | 4.8 | 0.05 | 4.68 |
+| Negative proof certificates including topology | 5,5,5,5,4.5 | 0.35 for all compiled negatives | 4.575 | 4.8 | 4.800 | 4.8 | 0.05 | 4.64 |
+| Physical three-site and projected agreement | 5,5,4.5,5,4.5 | 0.35 for a surviving central exception | 4.475 | carried | 4.920 | 4.5 | 0.20 | 4.43 |
+| Reversible local boundary representation | 5,4.5,5,4.5,4.5 | 0.45 for unbounded cut access | 4.275 | 4.3 | 4.300 | 4.9 | 0.05 | 4.33 |
+
+All 180 Python checkers present at verification passed in 18.71 seconds at concurrency four, including the concurrent cyclotomic baseline. Both unchanged C++ checks passed in 0.27 and 0.15 seconds. New checks include 516 full fixed-form slice matrices, two pairs of complementary common bases on negative targets, every one of 65,535 nonzero Pfaffian codewords in dimension five, 63 exact two-spinor densities, 72 overlapping parity-check cases, 480 assembled parity networks, 212 original product counts, 496 independently enumerated row images, 436 raw Gold compiler words, 402 Montesinos count comparisons, 268 quotient orbit comparisons, and 1,072 norm-four checks. The time figures cover finite programs and exclude mathematical inference and source retrieval. The asymptotic and numerical-precision results use the linked proofs.
