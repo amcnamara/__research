@@ -102,7 +102,7 @@ class Formula:
         self.clauses.update(xor_clauses(vs, rhs))
 
 
-def parse(cnf, singleton=False):
+def parse(cnf, singleton=False, projected=False):
     remaining = set(cnf.clauses)
     gates = {}
     uses = defaultdict(set)
@@ -167,7 +167,10 @@ def parse(cnf, singleton=False):
     tensors = {}
     for e, eqs in by_edge.items():
         eqs = independent(eqs)
-        assert len(eqs) == d
+        if projected:
+            assert 1 <= len(eqs) <= d
+        else:
+            assert len(eqs) == d
         def column(v):
             return sum(((eq >> v)&1) << i for i,eq in enumerate(eqs))
         products = {(k,l):column(p) for p,(i,j,k,l) in endpoints.items() if (i,j)==e}
