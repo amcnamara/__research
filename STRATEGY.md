@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 12 portfolio adjustment
+
+Move the three-readout balanced graph decision into the completed column. Its full proof explains why the adjacent ordinary graph question requires extra information, since the attainable three-bit interfaces differ. Reallocate the matrix effort to the three-named-pin presentation, low-rank differences between actual tagged principal matrices, and compatibility information at cyclic block boundaries. Abandon raw symbolic preservation of three binary polar directions under arbitrary Schur elimination. [Balanced interface](branches/balanced-three-completion.md) · [Generic counterexample](branches/tagged-cut-interfaces.md)
+
+The independent constructive route now has a concrete small normal form, a faster-than-trivial unrestricted search bound, and two disjoint polynomial regimes. A decision query with one prescribed normal bit is already NP-complete, so ordinary black-box bit fixing does not supply its missing search algorithm. Keep the positive side and the private-agreement route independent of the primary matrix experiment. The next scheduled tactical and strategic reviews remain iterations 15 and 20. [Normal-form tests](branches/normal-channel-search.md)
+
 ## Iteration 11 evidence and allocation
 
 Maintain the leading matrix-to-arithmetic route. Actual graph tags now impose a stronger identity than abstract rank-two defects; it solves the full-mark separator and continues to hold under contractions. The prime obstruction shows that increasing moment degree by a fixed amount or decomposing graph splits will not recover the target. Neighborhood data and disjoint circuit packings each produce verifiable information on the original input. Seek a way to retain that information with many unmarked variables, or local parity blocks with many types and large external coupling ranks. [Tagged test](branches/tagged-terminal-parity.md) · [Raw recognition](branches/recognizing-type-ports.md) · [Circle packing](branches/two-port-circuit-packing.md)

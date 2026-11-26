@@ -110,3 +110,12 @@
 | A robust quadratic triple on seven inputs must restrict to one robust six-input triple. | Every hyperplane of the explicit eleven-monomial triple has a hole. Its four-dimensional translation code nevertheless yields a pivot on every coupled system. [Certificates](../branches/seven-variable-quadratic-core.md) |
 | The quartic private-lifting construction should keep row images at degree three under arbitrarily many private constraints at fixed output size. | A dense incomplete cubic row loses an attained value in bounded codimension by trilinear slice rank and a quadratic bias argument. This leaves other cubic mechanisms open. [Degree boundary](../branches/quartic-delayed-powers.md) |
 | A local affine right inverse is necessary for a fixed block to meet all affine couplings at all targets. | Flat-supported three-color maps can lack even an unperturbed affine section and have an odd weighted count in every coupled fiber. [Flat construction](../branches/graph-moment-certificates.md) |
+
+## Iteration 12 counterexamples
+
+| Proposed transfer | Failure and replacement |
+|---|---|
+| Carry the three binary polar directions through symbolic elimination of unmarked traversal sites. | Constant-parity actual inputs can generate arbitrarily many projective directions over the Schur field. Interface representatives or one-sided bipartite parity still give algorithms. [Counterexample](../branches/tagged-cut-interfaces.md) |
+| Preserve an ordinary graph's entire rank-three readout in one unrestricted balanced graph. | A full-rank balanced three-bit image misses at most one point; an edge with a third isolated vertex can miss two ordinary outputs. Target-specific reductions remain possible. [Proof](../branches/balanced-three-completion.md) |
+| Once the leaf readouts are spanned, remaining leaves can always be removed without changing target feasibility. | A second leaf can recover the target even at join rank k−1. The actual deficit is at most one per provider, yielding the bounded-extra-leaf theorem. [Examples](../branches/near-threshold-stars.md) |
+| Find a witness in the positive flat-supported family by repeatedly querying polynomial-time feasibility with one bit fixed. | A single fixed normal bit already encodes graph coloring. Odd prefix parity and channel structure give separate search procedures. [Reduction](../branches/flat-normal-witnesses.md) · [Search](../branches/normal-channel-search.md) |

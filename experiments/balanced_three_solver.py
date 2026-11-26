@@ -357,6 +357,19 @@ def verify():
     graph = make_graph(4,[(0,1),(0,2),(1,2),(1,3),(2,3)])
     assert accepts(graph,z)
     assert all(not accepts(*restrict_types(graph,z,set(ts))) for ts in combinations(z,3))
+    edge = make_graph(2,[(0,1)])
+    assert {t for t in range(8) if affine_witness(edge,[5,0],[4,2],t) is not None} == set(range(7))
+    for g,p,expected in ((make_graph(3,[(0,1)]),[1,2,4],{0,1,2,4,5,6}),
+                         (make_graph(4,[(0,3),(1,2)]),[1,1,2,4],set(range(7)))):
+        ordinary = {xor(p[i] for i in bits(x)) for x in range(1 << len(g))
+                    if all(not ((x >> i & 1) and (row & x).bit_count() % 2) for i,row in enumerate(g))}
+        assert ordinary == expected
+    matching = make_graph(4,[(0,3),(1,2)])
+    cols = [1,1,2,4]
+    for chart in combinations((1,2,4,7),3):
+        transformed = [sum(((r & z).bit_count()%2) << i for i,r in enumerate(chart))
+                       for z in cols]
+        assert normal_witness(matching,transformed) is not None
     print("constructed and compared", checked, "normalized and", raw, "raw cases; four-type counterexample")
 
 

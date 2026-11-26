@@ -273,3 +273,17 @@ Classification is progress. The highest-value changes were the end-to-end six-in
 | Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for extending local pivots | 4.60 | 5.0 | 4.935 | 4.9 | 0 | 4.76 |
 
 All 101 Python entry points passed in 11.48 wall seconds at concurrency four. The optimized C++ census and orbit-cycle checkers took 0.32 and 0.28 wall seconds after compilation. The latter verified all 23,058 remaining ordered two-cycle pairs and constructed 336 longer mixed cycles. Other runs checked all 127 seven-variable hyperplanes, 3,821 full-weight tagged charts, 101 experiments' declared assertions including 27,892 circle spins and 66 exact target lists, and raw permuted matrices through 330 vertices. The power, high-width, degree, and parameterized complexity statements depend on the linked proofs. Times exclude inference and literature retrieval. [Dependencies, proofs and status](../graph/index.md#iteration-11-dependencies-and-results)
+
+## 12 · November 26, 2026
+
+Classification is progress. Three-readout balanced graphs are solved at arbitrary support. The ordinary three-readout model has a different attainable interface. In the higher-dimensional model the join-rank threshold is sharp and constructive at growing readout rank. On the independent total-search route the first general deterministic bound below 2^t arises from expansion by surviving normal modes. No result supplies an unrestricted SAT algorithm or a separation.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.35 for dense unrecognized channels | 4.55 | 5.0 | 4.986 | 4.9 | 0 | 4.76 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for unrestricted witness extraction | 4.80 | 5.0 | 4.986 | 4.9 | 0 | 4.88 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.20 for the remaining target-specific reduction | 4.70 | 5.0 | 4.987 | 4.95 | 0 | 4.84 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a global proof bound | 3.925 | 3.4 | 3.338 | 4.2 | 0 | 3.76 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for general constructive composition | 4.60 | 5.0 | 4.961 | 4.9 | 0 | 4.77 |
+
+All 112 Python programs passed in 12.78 wall seconds at concurrency four. The two previously compiled C++ checkers ran in 0.26 and 0.14 seconds. The balanced solver constructed and compared 3,233 normalized and 480 raw cases. A complementary finite certificate exhausts 2,240 four-type graphs and all 21,504 five-type graphs. Bridge messages were checked against 406 component targets and 2,176 forbidden-flat counts. Other checks included actual witnesses through 20 independent readouts, 39,986 marked boundary planes, 1,248 prefix parities and 168 unrestricted complementary-support reconstructions. Durations exclude inference and source consultation. Exterior-span, infinite-family and asymptotic assertions rely on their individual proofs. [Dependencies and results](../graph/index.md#iteration-12-results-and-dependencies)
