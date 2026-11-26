@@ -249,6 +249,12 @@ def section_checks(rng):
 
 
 if __name__ == '__main__':
+    field = Field(3)
+    assert [field.power(x, 3) for x in range(8)] == [0, 1, 3, 4, 5, 6, 7, 2]
+    for x, y in product((0, 1), repeat=2):
+        gate = field.power(3*x+4*y, 3)
+        assert (gate >> 1) & 1 == (x & y) and (gate >> 2) & 1 == (x ^ y)
+        assert field.power(3*x+4, 3) & 1 == 1-x and field.power(2*x, 3) == 3*x
     rng = Random(204247)
     print('projected counts, raw selectors, row spaces', product_checks(rng))
     print('coordinate compiler', compiler_checks())
