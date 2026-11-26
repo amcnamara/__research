@@ -371,3 +371,17 @@ The priority test now has formula-selected groupings, actual counts and precise 
 | Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for Boolean data access | 4.90 | 5.0 | 4.998 | 4.95 | 0 | 4.94 |
 
 All 161 Python programs present when verification started passed in 17.02 wall seconds at concurrency four. The two unchanged C++ orbit and triple programs took 0.28 and 0.17 seconds. The new checks included 384 end-to-end recovered product counts, 728 masked rank-character tables, 128 complete small affine plane families, 21,310 truncated-ring strata, 36 hidden field charts, and 3,026 explicit port flats. Supplementary charged-profile equality/inclusion checks exhaust 57,600 coset pairs. Runtime excludes inference and literature access. The asymptotic and hardness claims rely on the linked arguments.
+
+## 19 · November 26, 2026
+
+The primary crossing experiment produced an asymptotically sharp result inside the tested algebra and an input-promise lower bound stable under squared error. Prior-art comparison located the stronger published Appendix B construction and the independently priced unrestricted benchmark. Whole-chain hardness, even with fully synthesized rank-two links, moves the live bottleneck to composition. The physical graph and marked topology routes now have constructive unbounded-width or unbounded-bridge families. [Dependency ledger](../graph/index.md#iteration-19-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted synthesis | 4.65 | 4.8 | 4.875 | 4.9 | 0 | 4.77 |
+| Specified-shift grouping and joint SAT agreement | 5,5,5,5,5 | 0.05 for global composition | 4.95 | 5.0 | 4.992 | 5.0 | 0 | 4.97 |
+| Directed and symmetric readouts | 5,5,5,5,5 | 0.10 for the last physical exception | 4.90 | 5.0 | 4.920 | 4.95 | 0 | 4.91 |
+| Negative certificates including marked topology | 5,5,5,5,5 | 0.25 for the hard marked compiler | 4.75 | 5.0 | 4.800 | 4.9 | 0 | 4.79 |
+| Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for general Boolean access | 4.90 | 5.0 | 4.999 | 4.95 | 0 | 4.94 |
+
+All 169 Python programs present at verification passed in 18.04 seconds at concurrency four. The two unchanged C++ orbit and triple programs took 0.29 and 0.20 seconds. New checks include the exact physical flattenings of all opposite-flag pieces through three lanes, shell decompositions through 14 lanes, all 12,012 factors in the small degree-two test, 142,932 traversed succinct-cycle vertices, 27,958 subspace-cover families, 667 physically extracted cuts and 57,600 rational-tangle boundary identities. Finite checks do not establish the asymptotic statements. Times exclude inference and source retrieval.

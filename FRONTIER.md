@@ -1,5 +1,11 @@
 # Research frontier
 
+## Iteration 19 results and next tests
+
+1. **Count a complete network from its clauses.** Independent cheap swaps, even when computable, leave the composition problem. Test Fourier orthogonality on shared group variables occurring in two face words, together with an explicit account of remaining matrix contractions, subgroup restrictions and recognition. Test growing-field central extensions where independent face charges might collapse to a single global field equation. [Hard rank-two chain](branches/local-swap-factors.md) · [Existing raw field charts](branches/singer-sat-interfaces.md)
+2. **Distinguish target feasibility from small deviations in a count.** Which additive terms in one binary field multiplication already encode the accepting count of an arbitrary verifier? Separate exact subtraction, positivity relative to the actual unsatisfiable baseline and approximate evaluation of the full positive total. [Reciprocal boundary](branches/truncated-reciprocal-groups.md) · [Specified cubic accuracy](branches/cubic-fourier-accuracy.md)
+3. **Test the residual graph and knot branches at review.** Seek physical evidence for the single exceptional three-port state still allowed outside recognized symmetries. On a parsed knot family, compare the possible numbers of full-image colourings with the parsimonious hardness theorem. Charge the recognition or certificate for the tangle parse. [Three-port structure](branches/physical-port-symmetries.md) · [Knot classification and inflation](branches/marked-twist-certificates.md)
+
 ## Iteration 18 results and next tests
 
 1. **Apply the actual swap grouping to restricted inputs.** Infer from the formula which pairs of words can enter a proposed swap. Determine the least cost of its row or column expansion on just those pairs. Price computing the local factors as well as their number. Matching supports and bounded-degree relations provide the first tests, and an implicit matching can still carry a hard final trace. [Affine-selector groups](branches/affine-selector-fourier-groups.md) · [Anthropic’s specified contraction](https://github.com/anthropics/formal-math/tree/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/eth)

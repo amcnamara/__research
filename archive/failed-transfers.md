@@ -172,3 +172,9 @@
 - Grouping invertible multipliers by rank or valuation misses the full circuit encoded in a reciprocal with coordinate pins. Nilpotent tails of fourth power zero suffice. [Fixed unit target](../branches/truncated-reciprocal-groups.md)
 - Separate low-rank approximations in a single balanced layout fail on the middle-layer identity extracted from a mixed grid. This supplies no lower bound for signed adaptive mixtures of layouts. [Rank obstruction](../branches/affine-selector-fourier-groups.md)
 - Summing identical block charge cuts can accept a nonextendible public bit even with arbitrarily large cut slack. Two logical graph probes also miss a deleted state when every accepted point lies on an accepted affine line. [Joint feasibility](../branches/charged-profile-packing.md) · [Port test](../branches/transverse-port-flats.md)
+
+## Iteration 19 · Local swap rank and marked presentations
+
+- The optimal symmetric singlet rank-product exponent is separated from Appendix B’s unrestricted crossing exponent. Further optimization inside that two-dimensional algebra cannot close the gap. [Two-flag lower bound](../branches/swap-shell-flags.md)
+- Discounting shared tag bits in an input-only promise can understate the mixed rank by an exponential factor in the word length. Adding output promises changes which entries must be correct. Minimum rank alone also says little about recovering the factors or contracting their chain. [Shared labels](../branches/promised-swap-rank.md) · [Optimal synthesis](../branches/shared-label-prices.md) · [Hard chain](../branches/local-swap-factors.md)
+- Small dual codimension after projective descent stops being an efficient feasibility criterion at codimension two. In knot diagrams, an independently certified large bridge number still coexists with the original hard colouring promise. [Projective chart compiler](../branches/projective-chart-covers.md) · [Bridge inflation](../branches/marked-twist-certificates.md)

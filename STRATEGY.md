@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 19 portfolio adjustment
+
+Shift the next primary experiment from independently reducing the ranks of swaps to computing the final contraction on correlated words. The symmetric single-lane method now has a sharp price and is weaker than the published alternative. Affine input and output restrictions give genuine further savings, while a fully explicit rank-two chain proves that small local factors alone cannot supply an unrestricted polynomial bound. Spend the next iteration on operations that combine all occurrences of a shared group or field element. Preserve the two-sided overlap algorithm as an actual positive benchmark. [Unpromised optimum](branches/swap-shell-flags.md) · [Promised costs](branches/promised-swap-rank.md) · [Final contraction](branches/two-sided-swap-promises.md)
+
+The iteration-20 review must compare the end-to-end algorithmic route with negative certificates on a marked knot, projected profile agreement and the remaining physical three-site exception. The non-torus certificate and exact bridge inflation now provide both an attainable operation and a family testing its limits. [Marked diagrams](branches/marked-twist-certificates.md) · [Physical coordinates](branches/physical-port-symmetries.md)
+
 ## Iteration 18 portfolio adjustment
 
 Give the next primary experiment to the swap itself. The formula now supplies positive polynomial groupings in several unbounded-width families, including nontrivial zero-versus-one controls. It also supplies deliberately hard inputs at the same syntactic width by changing a product target or an observation pattern. Measure what a swap costs on exactly the two words that can enter it, whether the formula computes the factors needed for the cheaper orientation, and what contraction still has to be evaluated afterward. The optimal static affine-selector exponent and the impossibility of low approximate rank across particular cuts delimit those methods. Neither bound covers Anthropic’s recursive signed mixture. [Selector costs](branches/affine-selector-fourier-groups.md) · [Product targets](branches/truncated-reciprocal-groups.md)
