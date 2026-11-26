@@ -342,6 +342,64 @@ def mask_counts(graph, labels):
     return residues, exact, counts
 
 
+def in_module(target, generators, modulus=8):
+    """Solve membership in a row module over Z/2^k by unit pivots and division."""
+    goal = list(target)
+    rows = [list(row) for row in generators]
+    while modulus > 1 and any(goal):
+        pivot = next(((i,j) for i,row in enumerate(rows)
+                      for j,x in enumerate(row) if x % 2), None)
+        if pivot is None:
+            if any(value % 2 for value in goal):
+                return False
+            modulus //= 2
+            goal = [value // 2 for value in goal]
+            rows = [[value // 2 for value in row] for row in rows]
+            continue
+        i,j = pivot
+        basis = rows.pop(i)
+        inv = pow(basis[j],-1,modulus)
+        def eliminate(row):
+            factor = row[j]*inv
+            return [(x-factor*y) % modulus for k,(x,y) in enumerate(zip(row,basis)) if k != j]
+        goal = eliminate(goal)
+        rows = [eliminate(row) for row in rows]
+    return True
+
+
+def five_mask_subset(masks, residues):
+    masks = masks.copy()
+    for mask in masks.copy():
+        if in_module(residues[mask],[residues[other] for other in masks if other != mask]):
+            masks.remove(mask)
+    assert len(masks) <= 5
+    return masks
+
+
+def check_modules():
+    rng = Random(84701)
+    trials = 0
+    for modulus in (2,4,8):
+        for _ in range(50):
+            d = rng.randrange(1,4)
+            rows = [tuple(rng.randrange(modulus) for _ in range(d))
+                    for _ in range(rng.randrange(6))]
+            span = {(0,)*d}
+            for row in rows:
+                span = {tuple((x+k*y) % modulus for x,y in zip(v,row))
+                        for v in span for k in range(modulus)}
+            for goal in product(range(modulus),repeat=d):
+                assert in_module(goal,rows,modulus) == (goal in span)
+                trials += 1
+    # Increasing generator orders force the greedy doubling method to retain
+    # fifteen actual vectors before the final deletion of redundant generators.
+    rows = [tuple(scale*int(i == j) for j in range(5))
+            for scale in (4,2,1) for i in range(5)]
+    assert all(not in_module(row,rows[:i]) for i,row in enumerate(rows))
+    assert five_mask_subset(list(range(15)),rows) == list(range(10,15))
+    return trials
+
+
 def generators(residues):
     span = {(0,)*5}
     chosen = []
@@ -351,7 +409,9 @@ def generators(residues):
         chosen.append(mask)
         span = {tuple((x+k*y) % 8 for x,y in zip(v,row)) for v in span for k in range(8)}
     assert len(chosen) <= 15 and set(residues) <= span
-    return chosen
+    reduced = five_mask_subset(chosen,residues)
+    assert all(in_module(residues[mask],[residues[i] for i in reduced]) for mask in chosen)
+    return reduced
 
 
 def add_paths(graph, labels, attach):
@@ -415,4 +475,5 @@ if __name__ == '__main__':
     print('individual joins, synchronized joins, zero-boundary checks:', check_joins())
     print('whole-tree synchronized pencil counts:', check_full_trees())
     print('cut-rank checks, attained cross ranks:', check_cut_ranks())
+    print('module linear systems and fifteen-to-five reduction:',check_modules())
     print('terminal instances, ordinary masks, largest retained list, accepting:', check_restrictions())

@@ -364,6 +364,50 @@ def coord_checks():
     return tested
 
 
+def mixed_vandermonde(rng):
+    from itertools import product
+    field = Field(3)
+    g = first_generator(field)
+    q = field.order
+    m = 3
+    canonical = lambda a: 1 + (a - 1) % (q - 1) if a else 0
+    queries = 0
+    for _ in range(8):
+        rows = [{tuple(rng.randrange(20) for _ in range(m)): rng.randrange(1, q)
+                 for h in range(rng.randrange(1, 4))} for i in range(2)]
+        truth = {sum(field.trace(evaluate_multi(field, row, xs)) << i
+                     for i, row in enumerate(rows)) for xs in product(range(q), repeat=m)}
+        for target in range(4):
+            indicator = {(0,) * m: 1}
+            for i, row in enumerate(rows):
+                char = {(0,) * m: 1 ^ ((target >> i) & 1)}
+                for e, c in row.items():
+                    for j in range(field.n):
+                        k = tuple(canonical(v << j) for v in e)
+                        char[k] = char.get(k, 0) ^ field.power(c, 1 << j)
+                temp = {}
+                for a, ca in indicator.items():
+                    for b, cb in char.items():
+                        ab = tuple(canonical(ai + bi) for ai, bi in zip(a, b))
+                        temp[ab] = temp.get(ab, 0) ^ field.mul(ca, cb)
+                indicator = {e: c for e, c in temp.items() if c}
+            assert bool(indicator) == (target in truth)
+            xs = []
+            while indicator and len(xs) < m:
+                tail = next(iter(indicator))[1:]
+                head = {e[0]: c for e, c in indicator.items() if e[1:] == tail}
+                candidates = [0] + [field.power(g, j) for j in range(len(head))]
+                value = next(v for v in candidates if field.value(head, v))
+                xs.append(value)
+                indicator = specialize(field, indicator, value)
+                assert indicator
+            if xs:
+                assert sum(field.trace(evaluate_multi(field, row, xs)) << i
+                           for i, row in enumerate(rows)) == target
+            queries += 1
+    return queries
+
+
 def main():
     rng = Random(2501948)
     instances, fibers, values = random_checks(rng)
@@ -379,13 +423,15 @@ def main():
     mixed, mt = mixed_checks(rng)
     powers, flats = power_and_flats(rng)
     coordinates = coord_checks()
+    mixed_power = mixed_vandermonde(rng)
     print(f"{instances} independent systems, {fibers} Fourier-count bounds, "
           f"{values} full-field reduction checks, {lines} constructed lines, "
           f"{targets} realized line targets with private witnesses, "
           f"{checked_clauses} sparse-clause boundary evaluations, "
           f"{mixed} mixed lines realizing {mt} target fibers, "
           f"{powers} sparse Vandermonde cases, {flats} affine Weil bounds, "
-          f"{coordinates} power-coordinate frequency lower bounds and witnesses")
+          f"{coordinates} power-coordinate frequency lower bounds and witnesses, "
+          f"{mixed_power} multivariate sparse witness decisions")
 
 
 if __name__ == '__main__':
