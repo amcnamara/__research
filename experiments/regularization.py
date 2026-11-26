@@ -62,6 +62,49 @@ def visible_checks():
     return local, n, len(feasible)
 
 
+def guard_checks():
+    # Three clusters, each guard followed by two auxiliary coordinates.
+    guards = [1 << j for j in (0, 3, 6)]
+    rows = []
+    for group, guard in enumerate(guards):
+        a, b = (1 << (3*group + j) for j in (1, 2))
+        disturbance = guards[0] ^ guards[1] if group == 2 else 0
+        rows.extend((guard, v) for v in (a, b, a ^ b ^ disturbance))
+    violations = [
+        sum(((((guard & y).bit_count() & 1) and not ((v & y).bit_count() & 1)) << i)
+            for i, (guard, v) in enumerate(rows))
+        for y in range(512)
+    ]
+    assert all(bool(failed) == any(y & guard for guard in guards)
+               for y, failed in enumerate(violations))
+    assert all((1 << i) in violations for i in range(len(rows)))
+    local = 0
+    for n in range(3):
+        for selected in combinations(range(len(rows)), n):
+            mask = sum(1 << i for i in selected)
+            assert rank(y for y, failed in enumerate(violations) if not (failed & mask)) == 9
+            local += 1
+    # Signed literals encode the affine constant in their low bit.
+    edges = {}
+    for guard, value in rows:
+        a, b = (guard << 1) | 1, value << 1
+        for left, right in combinations((a, b, a ^ b), 2):
+            edges.setdefault(left ^ 1, set()).add(right)
+            edges.setdefault(right ^ 1, set()).add(left)
+    nodes = set(edges) | {x for successors in edges.values() for x in successors}
+    reachable = {}
+    for v in nodes:
+        seen, todo = {v}, [v]
+        while todo:
+            for x in edges.get(todo.pop(), ()):
+                if x not in seen:
+                    seen.add(x)
+                    todo.append(x)
+        reachable[v] = seen
+    assert all(x == v or v not in reachable[x] for v in nodes for x in reachable[v])
+    return local, len(nodes), violations.count(0)
+
+
 def ten_message(xs, modulus):
     pairs = [
         fuse('parallel', (1 ^ xs[2*i], 1), (1 ^ xs[2*i+1], 1), modulus)
@@ -113,5 +156,7 @@ def two_layer_checks():
 if __name__ == '__main__':
     local, n, size = visible_checks()
     print(f'{local} local subsystems had full affine hull; {n} clauses essential; {size} global witnesses')
+    local, nodes, size = guard_checks()
+    print(f'guard construction: {local} local hulls full, {nodes} singleton implication components, {size} witnesses')
     recovered, projective = two_layer_checks()
     print(f'128 one-layer samples gave the zero vector; {recovered}/128 second-layer samples recovered a nonzero vector with {projective} distinct projective images')
