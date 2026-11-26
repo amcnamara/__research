@@ -1,0 +1,45 @@
+# Parity of finite first homology for cyclic branched covers of positive-twist braids
+
+Iteration 22. From an arbitrary Boolean circuit one can construct an explicit marked classical link and an odd squarefree cyclic degree $N$ in binary such that its cyclic branched cover $Y$ is a rational homology three-sphere. Its finite group $H_1(Y;\mathbb Z)$ has even order exactly on satisfiable inputs. Every component is an unknot and every meridian has full ramification index $N$. The link is the closure of a pure quasipositive braid given by **four positive Dehn twists**, one a full boundary twist. The unmarked braid can be fixed at each tap count. The corresponding quantitative count is the binary first Betti number $2C\#F_{\rm src}$ with the inverse-separating guard in the compiler. [Sparse binary compiler](cyclic-euler-norms.md) · [Guard under inversion](cyclic-graph-jacobians.md) · [Planar sheet and filling construction](cyclic-branched-link-homology.md)
+
+## CB-SPHERE. A stabilized scalar on every nonidentity deck character
+
+Write the sparse binary tap list as $\sum_{j=1}^s t^{k_j}$, with $f(1)=1$, and set $F(t)=h+\sum_j t^{k_j}$ for an even $h>s$ of size at most $s+2$. Its $m=h+s$ terms with multiplicity have addresses $u_j$, and $F$ has no complex unit-circle zero. In a disk draw two disjoint nested circles $a_1,a_2$ and a star-shaped simple closed curve $b$. Give $b$ a cyclic sequence of $m$ inward radial dips across the outer circle $a_2$. A single one goes far enough to cross the inner $a_1$. This gives $2m$ crossings with $a_2$, two with $a_1$, alternating in sign within each pair. Draw the original curves away from the outer boundary.
+
+Thicken the planar curve graph, puncture each bounded complementary face and add the spare puncture in the exterior collar as in CL-COVER. Assign offset zero on each $a_i$. On $b$ use offsets $u_j,u_j+1$ at the positive and negative $a_2$ crossings and $0,1$ at its two $a_1$ crossings. This is possible even in the deep dip, since these are different intersections. The voltages along successive edges of $b$ are the differences of the offsets. Each of the three curves consequently has gain zero. The two components of the signed equivariant intersection column, computed by following the sheets, are
+\[
+ H=\begin{pmatrix}1-t\\(1-t)F(t)\end{pmatrix}.
+\]
+Reversing a whole row or using the opposite convention for sheet translation leaves the calculation below invariant. Put the spare meridian value at the residue making the total equal one. Double the punctures locally to give both replacement meridians unit weights as in CL-COVER, using the supplied odd prime factorization. Write $r$ for the resulting number of punctures. The disk page $S$ branched upstairs has just one outer boundary circle.
+
+Use the product of four right twists $T_{\partial}T_{a_1}T_{a_2}T_b$, where $T_{\partial}$ is the full twist around all punctures. The two nested twists commute. The three interior zero-gain twists canonically lift to products of single twists on all their annular lifts. The full boundary twist acts on $H_1(S)$ by **one deck generator** $t^\epsilon$, $\epsilon\in\{1,-1\}$. In an angular coordinate of period one on the base collar the boundary twist adds a radial cutoff increasing from zero on the outer boundary to one on the inner end, up to simultaneous reversal of signs. The cyclic cover of that collar has angular period $N$ since the total gain is a generator. The lift fixing the outer boundary therefore agrees on the interior side with translation by one sheet or its inverse. The remainder of the surface outside a thin outer collar carries every first homology class. Thus its deck translation gives the stated homological map. The axis is unbranched with time voltage zero and the one outer boundary still gives the usual open-book filling. Hence $H_1(Y)$ is the cokernel of the lifted monodromy minus identity. The same explicit star-shaped polygon motion as CL-TWIST gives an ordinary polynomial-size braid diagram. Each twist about a disk enclosing a subset of punctures is conjugate in the braid group to a positive full twist of consecutive strands, establishing quasipositivity. Forgetting all but a single strand gives the trivial one-strand braid. Forgetting all but two gives a two-strand full twist for every factor enclosing both and the identity otherwise. The boundary twist always encloses both, so every two-component sublink is a torus link $T(2,2j)$ with $1\le j\le4$.
+
+Work over an algebraic closure of the rationals or of the binary field. The order $N$ is invertible, so the fiber chain complex decomposes into deck characters. On each nonidentity character with deck value $z$, the unbranched punctured disk retracts onto a lifted wedge of $r$ circles. Its boundary map has rank one. The branched disks covering the punctures add no relative two-chains in this character, since each fully ramified cap has full stabilizer and preserves orientation. Thus the capped page has first homology of dimension $r-1$ at every $z\ne1$. On the trivial character the punctured disk has dimension $r$, and each meridian filling kills its basis vector with coefficient $N$, a unit in either field. Thus the trivial character contributes zero to $H_1(S)$. This also proves the total page dimension $(r-1)(N-1)$.
+
+In the $z$-space let $A$ have the two lift-family columns for $a_1,a_2$, and let $B$ have the one for $b$. The stars denote the associated equivariant pairing maps. The twist operations are $T_A=I+AA^*$ and $T_B=I+BB^*$. In integral sheet coordinates the pairing is alternating, so $A^*A=0$, $B^*B=0$, $A^*B=H$, and $B^*A=-H^*$, where the last star transposes and sends $z$ to $z^{-1}$. These formulas only use disjointness within each side and the displayed intersections. Let $\lambda=z^\epsilon$ and $G=\lambda T_A-I$. For $z\ne1$ the square-zero property of $AA^*$ gives
+\[
+ \det G=(\lambda-1)^{r-1},\qquad
+ G^{-1}\lambda T_A=I+G^{-1}
+ =\frac{\lambda}{\lambda-1}I-
+     \frac{\lambda}{(\lambda-1)^2}AA^*.
+\]
+Now $\lambda T_AT_B-I=G(I+uB^*)$ with $u=G^{-1}\lambda T_A B$. After adding an identity diagonal summand, elementary block elimination identifies $I+uB^*$ with the scalar $1+B^*u$ plus identity summands. Explicitly both arise by taking the two different unit Schur complements of $\left(\begin{smallmatrix}I&u\\-B^*&1\end{smallmatrix}\right)$. Its scalar is
+\[
+ 1+\frac{\lambda}{(\lambda-1)^2}H^*H
+  = 1+\frac{\lambda(1-z^{-1})(1-z)}{(\lambda-1)^2}
+       \bigl(1+F(z^{-1})F(z)\bigr)
+  =-F(z^{-1})F(z).
+\]
+Indeed $\lambda/(\lambda-1)^2=z/(z-1)^2$ for either lift convention. The negative sign from the alternating pairing has already been included in $B^*A$. This sign calculation also holds before reduction in characteristic two. The scalar test is a cokernel equivalence, so its vanishing contributes exactly one dimension at the character, even when both factors vanish.
+
+All complex scalars are nonzero. Consequently the closed cover has finite integral first homology, and multiplying the complex determinants gives its **exact order**
+\[
+ |H_1(Y;\mathbb Z)| =
+ N^{r-1}
+ \left|\prod_{\substack{z^N=1\\z\ne1}}F(z)\right|^2 .
+\]
+Here $\prod_{z\ne1}|z-1|=N$ and inversion permutes the roots. Over the binary field the nullity equals the size of the union of the zero set of $f$ in $\mu_N$ and its inverse. For exact multiplicity add one new source bit pinned to one before applying CE-CYCLE. Inversion swaps the two square classes for its prime $p\equiv7\bmod 8$, so the two zero sets are disjoint. The known factor $C$ for the guarded input then gives the asserted $2C\#F_{\rm src}$. Without the guard the zero/nonzero decision still works. The constructed manifold can have extremely large odd homology on negative inputs. Parity removes the known odd factor and tests the two-primary contribution. The covers in CL-TWIST instead have two-component unlink sublinks, while the present positive full boundary twist supplies the rational-sphere guarantee. [Underlying braid-link model, McMullen §11](https://www.numdam.org/article/ASENS_2000_4_33_4_519_0.pdf)
+
+## Reproduction
+
+The [checker](../experiments/cyclic_positive_braid_spheres.py) uses the actual lifted planar graph. It represents homology before capping by nontree edge coordinates. For every fundamental cycle it shifts the complete directed cycle by one deck sheet and applies the three interior twist transvections. It then quotients by the face-boundary relations together with all monodromy-minus-identity images. The scalar formula enters only as the comparison value. The checker verifies 16 closed-cover Betti ranks over two fields. It also eliminates the integral face relations by a spanning tree in the dual graph and computes four full integer orders by fraction-free determinants. For $N=7$ and $f=1+t+t^3$ the fully ramified 36-component example has page rank 210 and order $7^{35}\cdot11816^2$. The two reciprocal root sets are disjoint and the binary Betti number is six. For $N=3$ and $f=1+t+t^2$ the two reciprocal root sets coincide, the binary Betti number is two, and the order is $3^{35}\cdot16^2$.
