@@ -1,5 +1,11 @@
 # Research frontier
 
+## Iteration 18 results and next tests
+
+1. **Apply the actual swap grouping to restricted inputs.** Infer from the formula which pairs of words can enter a proposed swap. Determine the least cost of its row or column expansion on just those pairs. Price computing the local factors as well as their number. Matching supports and bounded-degree relations provide the first tests, and an implicit matching can still carry a hard final trace. [Affine-selector groups](branches/affine-selector-fourier-groups.md) · [Anthropic’s specified contraction](https://github.com/anthropics/formal-math/tree/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/eth)
+2. **Retain decision when exact aggregation is expensive.** The field network uses 2-SAT in this regime. Extend the test to higher-dimensional projective changes of charts and measure the cost of avoiding their excluded subspaces. Truncated reciprocal constraints distinguish feasible and infeasible coordinate pins despite identical unit ranks. Test a precision-sensitive grouping against this explicit hard family. [Field grouping](branches/semilinear-shift-grouping.md) · [Ring grouping](branches/truncated-reciprocal-groups.md)
+3. **Probe the residual physical coordinates.** Two-probe tests through a full three-site logical port cannot single out a missing state. Search for a recoverable physical chart, or an exact one-state evaluation that makes use of access to the graph. Across charged SAT blocks, examine what changes when the two individually tractable profiles differ on the shared resources. [Cap obstruction](branches/transverse-port-flats.md) · [Profile packing](branches/charged-profile-packing.md)
+
 ## Iteration 17 results and next tests
 
 1. **From decision algorithms to arithmetic circuits.** Characterize whether an assumed Boolean SAT solver could be converted into a small arithmetic circuit for an existing explicit hard polynomial when its input values range over large extension fields. Charge the field precision, bit decoding, multiple roots and generic branch choices. Existing arithmetic lower bounds do not by themselves give Boolean lower bounds. [Homogeneous observation](branches/homogeneous-grid-bias.md) · [Known field compiler](branches/bipartite-cut-fields.md)

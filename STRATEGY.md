@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 18 portfolio adjustment
+
+Give the next primary experiment to the swap itself. The formula now supplies positive polynomial groupings in several unbounded-width families, including nontrivial zero-versus-one controls. It also supplies deliberately hard inputs at the same syntactic width by changing a product target or an observation pattern. Measure what a swap costs on exactly the two words that can enter it, whether the formula computes the factors needed for the cheaper orientation, and what contraction still has to be evaluated afterward. The optimal static affine-selector exponent and the impossibility of low approximate rank across particular cuts delimit those methods. Neither bound covers Anthropic’s recursive signed mixture. [Selector costs](branches/affine-selector-fourier-groups.md) · [Product targets](branches/truncated-reciprocal-groups.md)
+
+Keep the independent projected agreement and physical three-site work. The new joint flow method constructs the actual private extensions for identical charged profiles in its rooted class. Two-block four-colouring and the logical line obstruction rule out two broader transfers. Use those witnesses against proposed extensions. The tactical and strategic reviews remain due at iteration 20. [Flow and missing bit](branches/charged-profile-packing.md) · [Logical line obstruction](branches/transverse-port-flats.md)
+
 ## Iteration 17 portfolio adjustment
 
 The asymptotic-versus-finite comparison now has an exact control family. Every ordinary and asymptotic slice rank has the maximum possible value in the small direction, and the full support-functional profile depends only on size and regular degree. Geometric rank still recovers the maximum cut exactly and analytic rank distinguishes its gap on ordinary homogeneous tensors with bounded variable occurrences. Stop treating support entropies, the power growth rate of geometric rank, or a fixed-factor partition-rank comparison as candidate estimators for the finite correction. The new Chen–Ye theorem is compatible with the example. Concentrate on a quantitative extraction of the finite correction or a rigorous bridge from Boolean decision to arithmetic structure. [Proof and dependencies](branches/local-grid-ranks.md) · [Aspect-ratio filter](branches/rectangular-grid-leading-rank.md)

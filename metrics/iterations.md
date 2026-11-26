@@ -357,3 +357,17 @@ The finite homogeneous tensor parameters now directly encode SAT while the full 
 | Arithmetic trace interfaces | 5,5,5,5,5 | 0.05 for finite correction extraction | 4.95 | 5.0 | 4.997 | 4.95 | 0 | 4.97 |
 
 All 150 Python programs present when the run began passed in 16.41 seconds at concurrency four. The two unchanged C++ checkers took 0.28 and 0.16 seconds. Additional checks included 33,853 alternating tensors, 3,678 fiber counts, 30 literal homogeneous selector layers, 74 local-grid graph strata, 222 finite-field point polynomials, 32,832 exact charge port masks, 920 projected SA conditionals and 533 symplectic cuts. The rectangular-grid checker was run separately on 396 actual blow-ups and 96 axis estimates. Times exclude mathematical inference and source retrieval. [Proofs and dependencies](../graph/index.md#iteration-17-results-and-dependencies)
+
+## 18 · November 26, 2026
+
+The priority test now has formula-selected groupings, actual counts and precise decision obstructions on mixed families. Recognized algebraic structure yields polynomial bounds at unbounded ordinary width. A different target on the same truncated-product wiring can encode all of CircuitSAT with no change in the rank of any allowed unit multiplier. Restricted numerical field and tensor lower bounds identify specific primitives a general Boolean machine retains. [Results and sources](../graph/index.md#iteration-18-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.25 for unrestricted synthesis | 4.65 | 5.0 | 4.925 | 4.9 | 0 | 4.78 |
+| Specified-shift grouping and joint SAT agreement | 5,5,5,5,5 | 0.05 for grouping on arbitrary clauses | 4.95 | 5.0 | 4.987 | 5.0 | 0 | 4.97 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.10 for the physical three-site core | 4.80 | 4.7 | 4.866 | 4.9 | 0 | 4.84 |
+| Fixed-readout proof complexity | 5,5,4.5,5,5 | 0.40 for generalizing exact blockers | 4.50 | 4.9 | 4.666 | 4.8 | 0 | 4.60 |
+| Arithmetic trace interfaces | 5,5,5,5,5 | 0.10 for Boolean data access | 4.90 | 5.0 | 4.998 | 4.95 | 0 | 4.94 |
+
+All 161 Python programs present when verification started passed in 17.02 wall seconds at concurrency four. The two unchanged C++ orbit and triple programs took 0.28 and 0.17 seconds. The new checks included 384 end-to-end recovered product counts, 728 masked rank-character tables, 128 complete small affine plane families, 21,310 truncated-ring strata, 36 hidden field charts, and 3,026 explicit port flats. Supplementary charged-profile equality/inclusion checks exhaust 57,600 coset pairs. Runtime excludes inference and literature access. The asymptotic and hardness claims rely on the linked arguments.
