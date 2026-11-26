@@ -139,3 +139,34 @@ The prior standalone fingerprint score was 3.03. The explicit-signature work is 
 | adaptive_interfaces.py | 0.18 | 63,000 rectangles, 19,718 cumulative Sidon fiber bounds, 336 pinned 3-CNFs, 1,600 formula-tree decisions and 53,760 child-gluing tests. |
 
 All 39 default Python entry points passed, including the prior 30. Test times are local elapsed seconds, measured with up to four processes in parallel; they exclude reasoning and literature retrieval. Three researchers assisted the primary researcher. Independent mathematical readings covered the tripod, virtual-boundary coloring and private-projection arguments. The reported asymptotics depend on the written proofs and named external results. No priority or formal verification is claimed. The immediate next objective is a dynamic test of the exceptional bit or a module elimination that provably reduces the remaining SAT decision cost.
+
+## 6 · November 26, 2026
+
+The preceding checkpoint dc8631f was progress, verified from its persisted proofs and experiments. This iteration asked whether a tight split resolves the exceptional affine offset and where the algorithm can handle the remaining unsplit inputs. Classification is **progress**. Combining the split with matroid decomposition yielded four single-minor decision algorithms at first deficiency. One of the four promises also supports arbitrary-deficiency weighted optimization. Explicit six-site obstructions narrowed the remaining target. Positive-weight cancellation now connects the resulting decoders to decision-only SAT compilation. None gives an unrestricted SAT algorithm or circuit lower bound.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.40 for general mixed-minor cores | 4.50 | 5.0 | 4.940 | 4.8 | 0 | 4.70 |
+| SAT compilation and Boolean input access | 5,5,5,5,5 | 0.48 for selecting a usable objective on arbitrary formulas | 4.52 | 5.0 | 4.773 | 4.8 | 0 | 4.65 |
+| Directed and symmetric readouts | 5,4.5,4,5,5 | 0.60 for general fixed-parity search | 4.075 | 4.9 | 4.805 | 4.4 | 0 | 4.38 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for dynamic upper or lower bounds | 3.925 | 3.8 | 3.368 | 4.2 | 0 | 3.77 |
+
+Momentum uses 60% of the prior value and 40% of the observation. Heat uses the existing 0.50, 0.35 and 0.15 weights for potential, momentum and evidence, less stagnation. Fixed scalar deformation remains at its previous 2.92. The positive-weight mechanism changes an objective and is credited to compilation; it gives no independent positive observation for fixed jets. Excluded-minor recognition, public review status and conditional counting are separately indexed. Three researchers worked alongside the primary researcher. The regular-interface proof was obtained independently twice. The cographic optimum has an independent matching-table construction for its zero-cost decision case. No publication priority or formal certification is asserted.
+
+| New executable | Wall seconds in concurrent regression | Scope |
+|---|---:|---|
+| offset_determinants.py | 0.41 | 260 strict cores, 12,480 row-weight evaluations and 2,287 tight splits including 91 unsatisfiable parents. |
+| private_compilation.py | 0.44 | 2,674 private subsets, 300 guarded formulas (150 matching-tight), 404 joint formulas and hard-mode gadget tests. |
+| dynamic_readout.py | 0.46 | 4,232 triples, 270 affine slices and the degree-three example. |
+| witness_pencils.py | 0.20 | 10,524 mark evaluations, 1,198 bordered ranks, 250 reversible programs, 90 noncontiguous-tree programs and 4,096 reset-gadget assignments. |
+| graphic_offsets.py | 0.07 | 650 signed systems, all 16,384 Fano offsets, 21 single-site repairs and all subfamilies of five cyclic examples through order thirteen. |
+| cographic_local_normals.py | 0.14 | 1,584 flow decisions with 1,172 verified witnesses and 420 matching comparisons. |
+| cographic_energy.py | 0.09 | 680 optimizing flows and 13,940 exact cost comparisons. |
+| excluded_normal_minors.py | 0.50 | 1,840 Möbius prefix cuts, 32,183 interface states, 22,975 reconstructed valuations and 1,175 independent conditional optima. |
+| mixed_local_minors.py | 0.05 | 1,280 labelled minor subset ranks, 95 contractions, 16,312 core-subfamily ranks and 8,160 assignments. |
+| positive_walsh_compilation.py | 0.06 | 13,056 exact objective comparisons, positive support compression and all 16 gadget cases. |
+
+The first combined rerun passed all 49 then-present Python entry points in 5.45 seconds with at most four processes. Timings exclude mathematical work and literature retrieval. The small checkers use explicit enumerations in place of deep recognition or directed-cycle procedures where stated. Polynomial bounds rely on the cited algorithms. Next tactical review at iteration 10 and strategic review at 20.
+
+The optimal-face extension added 5,048 port-parity checks, 500 weighted optimum-face comparisons and 1,040 two-terminal weighted table checks. The modulo-four carry was also checked in 125 integer/permutation versus Boolean-cube cases.
+The final combined regression passed all **50** Python experiment entry points in 5.56 seconds at concurrency four, including cographic_parity.py in 0.40 seconds. Every local Markdown target existed, the diff passed whitespace checks and GOAL.md matched the iteration 5 checkpoint. The immediate continuation is to test a second simultaneous external parity, or eliminate it through a decision-preserving choice of objective on a mixed instance.
