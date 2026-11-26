@@ -252,6 +252,7 @@ import PhysicalPnp.GroundReadoutGatePolarity
 import PhysicalPnp.GroundReadoutGateSoundUpper
 import PhysicalPnp.GroundReadoutGateTradeoff
 import PhysicalPnp.GroundReadoutTernary
+import PhysicalPnp.HamiltonianDecisionControl
 import PhysicalPnp.HistoryBoundaryCodeFraction
 import PhysicalPnp.HistoryBoundaryDegreeGrowth
 import PhysicalPnp.HistoryBoundaryDependControls
@@ -278,6 +279,7 @@ import PhysicalPnp.HistoryWriterStreamPins
 import PhysicalPnp.HistoryWriterTemplate
 import PhysicalPnp.HistoryWriterTuple
 import PhysicalPnp.HotChain
+import PhysicalPnp.HypersphereTape
 import PhysicalPnp.IncidenceBagColorFileReadGuardWork
 import PhysicalPnp.IncidenceBagColorMenuIndexFiles
 import PhysicalPnp.IncidenceBagColorNativeEndpoint

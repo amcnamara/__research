@@ -58,3 +58,57 @@ Each term vanishes on a Boolean solution, giving a contradiction using the same 
 `SingleRailSAT.Spin.inP_iff` says that a deterministic polynomial-time tape decider for the one-bit threshold **from the original binary source** exists exactly when $P=NP$. The ring compiler has an explicit polynomial ledger for parsing, indexed lookups, routing and writing the actual bits. The ordinary tape writer now proves `MachineReduction.Writes SingleRailSAT.file`. A polynomial-time reader correct on every already mounted compiler output exists exactly when $P=NP$. A lower bound for all source deciders would settle the negative direction. A bound limited to local moves or to the aggregate dial constrains those protocols. [End-to-end criterion](../PhysicalPnp/SingleRailSpinDecision.lean) · [Indexed construction cost](../PhysicalPnp/SingleRailSATWork.lean) · [Completed tape clock and mounted criterion](single-rail-tape-clock.md) · [Adaptive measurements](weighted-wiring-probes.md)
 
 The underlying ideas have precedents. Lucas gives Ising encodings for exact cover and independent set. Moore and Robson prove hardness for planar cubic monotone 1-in-3 SAT. Pilz studies a planar incidence graph augmented by a cycle visiting the variables and then the clauses. Here the compilation supplies an alternating incidence cycle and allows crossed copy wires. The experimentally distinctive comparison is between integer, Boolean and continuous minima on exactly the same numerical wiring. [Lucas, 2014](https://doi.org/10.3389/fphy.2014.00005) · [Moore and Robson](https://arxiv.org/abs/math/0003039) · [Pilz, 2018](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SWAT.2018.31)
+
+## Moving a doubled cover on the original SAT variables
+
+The current move bound holds on a satisfiable family spelling the clause $(v\lor v)$ a total of $k+1$ times. Changing the common data weight forces at least $2(k+1)+1$ source-board weights to change in one step, even with signed intermediate weights. On the 801-bit file with 100 copies, every path from the prescribed starting cover to any split changes **at least 1,608 physical station weights at once**. Once repeated clauses and literals are removed, the input is the unit clause $v$. This measures the cost of maintaining the encoding and supplies a baseline for experiments that charge only distinct original variables. [Source family](../PhysicalPnp/BalancedCoverSource.lean) · [Source-board bound](../PhysicalPnp/BalancedCoverMoves.lean) · [Physical bound on every path](../PhysicalPnp/SingleRailCoverMovesDuplicate.lean)
+
+There are two different questions about a doubled cover. For a **specified weight on every wire**, splitting it into two satisfying covers is a graph two-colouring test. If only the original variables have specified weights and the auxiliary wires can be chosen, a split exists precisely when there are two source models whose bits add to those weights. Starting with weight one on each of the $n$ original variables, a given pair of models $u,v$ needs a change on exactly the names where they agree. On a satisfiable formula the minimum number of changed names at the endpoint is therefore $n-\max_{u,v}d_H(u,v)$. This identity concerns endpoints. A lower bound on one unavoidable move requires considering **every feasible path**. Finding far-apart satisfying assignments already has a substantial literature. Goswami and Srinivasan's September 2026 preprint even proves exact diameter NP-hard for bounded-degree SAT in a Lovász local lemma regime where it gives a polynomial-time approximation. [Splitting a specified cover](../PhysicalPnp/SingleRailDilation.lean) · [ICALP 2025 diversity algorithms](https://doi.org/10.4230/LIPIcs.ICALP.2025.14) · [Goswami and Srinivasan](https://arxiv.org/abs/2609.33156)
+
+The seven positive three-literal clauses of the Fano plane pass a test that repeated clauses cannot. They have three occurrences per name and no repeated literals or clauses. All seven variables set true satisfy them. No satisfying assignment has a satisfying complement, so arbitrary changes to auxiliary wires alone cannot split the all-one data profile. Two satisfying assignments agree on exactly one variable, so changing that one original weight suffices **if auxiliary values can be chosen freely**. This makes the example a control for the cost of choosing those values. [Fano incidence](../PhysicalPnp/IsingFano.lean) · [Anchor-corrected initial cover](../PhysicalPnp/BalancedCoverHalf.lean)
+
+<details>
+<summary>Lean check of the projection and seven-clause control</summary>
+
+~~~lean
+import PhysicalPnp.WiringSATTriples
+import PhysicalPnp.IsingFano
+
+namespace CoverFocusAudit
+open PhysicalPnp WiringSATTriples LocalReferenceSpin
+
+/-- A profile fixes only the weights on the original Boolean variables. -/
+theorem profile (F : Formula n) (z : Fin n → ℕ) :
+    (∃ a b : Site F → Bool, Checks (compile F) a ∧ Checks (compile F) b ∧
+      ∀ i, (project F a i).toNat + (project F b i).toNat = z i) ↔
+    ∃ u v : Fin n → Bool, F.eval u = true ∧ F.eval v = true ∧
+      ∀ i, (u i).toNat + (v i).toNat = z i := by
+  constructor
+  · rintro ⟨a, b, ha, hb, h⟩
+    exact ⟨project F a, project F b, (reconstruct F a ha).1, (reconstruct F b hb).1, h⟩
+  · rintro ⟨u, v, hu, hv, h⟩
+    refine ⟨extend F u, extend F v, extend_ok F u hu, extend_ok F v hv, ?_⟩
+    simpa only [project_extend] using h
+
+theorem changed (u v : Fin n → Bool) :
+    {i : Fin n | (u i).toNat + (v i).toNat ≠ 1} = {i : Fin n | u i = v i} := by
+  ext i
+  change ((u i).toNat + (v i).toNat ≠ 1) ↔ u i = v i
+  cases u i <;> cases v i <;> decide
+
+def fano : Formula 7 := (List.finRange 7).map fun l =>
+  (List.finRange 3).map fun j => (IsingFano.point l j, true)
+
+theorem all_true : fano.eval (fun _ => true) = true := by decide +kernel
+
+theorem no_complements : ∀ u : Fin 7 → Bool,
+    ¬(fano.eval u = true ∧ fano.eval (fun i => !(u i)) = true) := by decide +kernel
+
+theorem six_apart : ∃ u v : Fin 7 → Bool, fano.eval u = true ∧ fano.eval v = true ∧
+    ∀ i, (u i = v i ↔ i = 5) := by
+  refine ⟨![false,false,true,false,true,true,false], ![true,true,false,true,false,true,true], ?_⟩
+  decide +kernel
+end CoverFocusAudit
+~~~
+
+</details>

@@ -12,6 +12,52 @@ The standalone file stores a width, two terminal addresses and four endpoint add
 
 With one changed coordinate per active setting, a bipartite matching finds the requested switch settings in polynomial indexed work. Two changed coordinates suffice for the full SAT construction. The count measures the number of addresses per setting. Cable length, spacing and the time for a signal to travel between its endpoints are additional geometric quantities. [One-coordinate reader](../PhysicalPnp/ClauseSyndromeAxisWork.lean) · [Two-coordinate controls](../scripts/CheckTwoTerminal.lean)
 
+## Feasibility at a panel boundary
+
+Split the switches into two lists $F$ and $G$, keeping each switch and its three legal settings together. Let $S_F$ and $S_G$ be the junctions touched by each list. Their intersection $B$ is the boundary. Fix the desired final pattern $t$. A query supplies a set $b\subseteq B$ of lights that $F$ must toggle an odd number of times. The Boolean answer $R_F(b)$ is yes when some setting of $F$ produces exactly $p=(t\setminus S_G)\cup b$. The junctions beyond $G$ already need their final values. The two pieces fit when $G$ can produce $p\mathbin{\triangle}t$, where $\triangle$ is XOR. Thus the decision for the whole panel is an OR over compatible boundary patterns. If a requested light lies beyond both pieces, every query fails. [Reachable switch settings](../PhysicalPnp/ClauseSyndrome.lean) · [Composition of two pieces](../PhysicalPnp/ClauseSyndromeReader.lean) · [Support at a cut](../PhysicalPnp/ClauseSyndromeCutLayout.lean)
+
+<details>
+<summary>Lean proof for arbitrary switch lists, targets and empty boundaries</summary>
+
+```lean
+import PhysicalPnp.ClauseSyndromeCutLayout
+open PhysicalPnp.ClauseSyndrome PhysicalPnp.ClauseSyndrome.Cut
+open scoped symmDiff
+
+example (F G : List (Cell r)) (t : Signal r) :
+    t ∈ outputs (F ++ G) ↔ ∃ b ⊆ bag F G,
+      let p := (t \ support G) ∪ b
+      p ∈ outputs F ∧ p ∆ t ∈ outputs G := by
+  rw [outputs_split]
+  constructor
+  · rintro ⟨p, hp, hq⟩
+    refine ⟨p ∩ support G, Finset.inter_subset_inter (output_subset _ _ hp) (by rfl), ?_⟩
+    have eq : (t \ support G) ∪ (p ∩ support G) = p := by
+      ext i
+      have reach := @output_subset _ G (p ∆ t) hq i
+      simp only [Finset.mem_union, Finset.mem_sdiff, Finset.mem_inter, Finset.mem_symmDiff] at *
+      tauto
+    simpa only [eq] using And.intro hp hq
+  · rintro ⟨b, _, hp, hq⟩
+    exact ⟨_, hp, hq⟩
+```
+
+</details>
+
+### First experiments
+
+**The fixed-cut experiment is complete.** At the original cut with $3^m$ feasible patterns, each disjoint four-junction block admits three settings. At most $m$ four-bit tests decide a query, and a successful scan recovers a setting that replays on the full panel. All 256 queries at two switches agreed with the explicit table. At 24 switches the all-zero query used 96 bit probes with 282,429,536,481 possible rows. The survey of public endpoints also detects overlapping blocks. [Midpoint theorem and replay](../PhysicalPnp/ClauseSyndromeCutProductDirectory.lean) · [Executable comparison](../scripts/CheckSharedBoundary.lean)
+
+**The coupled panels remain a benchmark.** On two four-switch files, each had 81 locally legal patterns and 512 patterns with the required parity. Their intersections contained zero and two patterns respectively. The accepted patterns replayed on the physical switches and verified on the original SAT file. The general shared-pattern equivalence and the recovery of SAT from exact replica meters are proved. Finding a common pattern efficiently on every input, or paying for a sufficiently accurate meter from the public wiring, remains open. We have closed this route as the primary objective. It gives the surface investigation a concrete example where counting possible records greatly overstates the work of answering one query. [Original-word equivalence](../PhysicalPnp/ClauseTwoTerminalSharedBoundary.lean) · [Exact replica readouts](positive-replica-readouts.md) · [New geometric investigation](hypersphere-tape.md)
+
+Dechter's bucket elimination gives a comparison algorithm for explicit constraints. Its time and space bounds depend on the width induced by the chosen order. Count the work from the raw file to the final answer, including choosing cuts, constructing and combining summaries, and answering queries. A reader can inspect both fragments, reread the input and decide which pattern to try next. [Bucket elimination](https://ics.uci.edu/~dechter/publications/r76A.pdf)
+
+A uniform polynomial time bound for the composed decision on every raw SAT word would give P = NP. A lower bound for an enumerated table or an ordered reader describes that model. To infer P ≠ NP, prove that every ordinary polynomial-time SAT decider would yield an evaluator subject to the same lower bound with polynomial overhead. This includes solvers that never construct the full boundary function. [Raw decision equivalence](../PhysicalPnp/ClauseTwoTerminalRaw.lean) · [Standalone encoder premise](../PhysicalPnp/ClauseTwoTerminalTicket.lean)
+
+### What to carry over from VP versus VNP
+
+OpenAI and Anthropic use geometric communication costs and a computation that counts accepting runs. Adding one accepting run always changes a count. It leaves a positive existence answer unchanged. OpenAI charges for wire length and width while allowing free local computation. If $k$ one-bit inputs lie within unit distance of a central table, they can all reach it for cost at most $k$. An arbitrary Boolean truth table there can occupy $2^k$ entries. The hypersphere comparison carries over the accounting for local storage, computation and transmission. The panel study also identified an open algebraic comparison. Can a finite tensor identity over a field shorten the wires after charging for distribution of the wiring choice? OpenAI's conditional theorem would then give a $2^{n^\sigma}$ lower bound for its universal counting polynomial in that characteristic for some $\sigma>0$. [OpenAI's wire model](https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/build/Paper.tex#L132-L191) · [Conditional lower bound](https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/build/Paper.tex#L252-L260) · [Anthropic's comparison, §2](https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/paper.pdf)
+
 ## What an exact mean current can miss
 
 Orient each route from entrance to exit. Suppose every clause has at least two literal occurrences. In a first frame, use the first position on every variable and occurrence switch. In a second frame, use the other variable route, use the clause position on the first two occurrence switches of each clause, and turn the remaining occurrence switches off. Both frames use legal local positions. Over the two frames each variable route carries one unit and each clause carries two units. Adding the signed currents gives $-2$ at the source, $+2$ at the sink and zero at every interior junction. Dividing by two gives exactly one unit of mean current. [Signed readout on actual contacts](../PhysicalPnp/ClauseTwoTerminalCurrent.lean) · [General two-frame theorem](../PhysicalPnp/ClauseTwoTerminalAveraging.lean)

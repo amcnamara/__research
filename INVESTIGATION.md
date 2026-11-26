@@ -702,6 +702,12 @@ I put the SAT clause penalties into the ring states and asked what a measurement
 
 A closed reversible device starting from a completely mixed 100-qubit register needs 100 pure auxiliary qubits to put even slightly more than half its probability on one specified 100-bit outcome. I tested that bound against an easy SAT instance. Its 100 unit clauses spell out the unique witness, and a six-state reader emits that witness in one pass over the file. The very same purity bound applies. A device allowed to overwrite sites can sample the corresponding cold distribution with 900 fresh fair bits. This comparison identifies which resource a lower bound is charging before using it to draw a conclusion about running time. [Model, sharp bound and positive control](research/pair-hidden-storage.md#paying-for-a-cold-preparation)
 
+## 2026-11-23 · Can a thermometer tell one tour from several cycles?
+
+I tried the new arithmetic lower bound on a system where each site picks a label and repeated labels cost energy. When repeats are forbidden, the surviving configurations are exactly the terms of the permanent. Then I asked what this tells us about a yes-or-no question. I found two strongly connected five-vertex graphs with three cycle covers each. On one graph every cover makes a complete tour. On the other every cover splits in two. Even a perfect instrument that reports this system’s partition sum at every temperature gives identical answers for the two graphs. The input still records which edges meet at the same vertex. [Graphs and Lean proofs](research/permanent-and-cycle.md#what-even-a-perfect-thermometer-loses)
+
+I next tried repairing a split cover on an even circle. Every vertex can point one place or two places ahead. Changing one outgoing edge forces the preceding vertex to change its edge too, all the way around. Lean checked this for every even size from four up. With the circle drawn in order the tour is plain to see. The experiment now asks whether an algorithm can discover coordinated choices from the scrambled public edge list, and how much work that discovery takes. [Repair result and next experiment](research/permanent-and-cycle.md#which-repairs-to-test-next)
+
 ## 2026-11-23 · Which switches are worth fixing?
 
 The earlier two-switch tests gave identical answers on an opposite pair. This time I used the signed file to decide where to look next. Pick three names from a still-long clause, try both values of each, and check the binary clauses that remain after three rounds. The reader found the original 010 witness in 11,604,639 indexed operations. Rejecting its matched partner took 332,991,657. I then added independent clauses to see how far that idea could go. On the no files, just keeping $k$ disjoint long clauses alive forces the search to visit exactly $6^k$ leaves at depth $k$, under every ordering. This gives a reproducible test for techniques that claim to remove irrelevant branches. [Reader, measured outcomes and failure family](research/local-pair-observations.md#searching-the-signed-file-after-the-paired-tests-agree)
@@ -1180,6 +1186,14 @@ We kept the wiring fixed and changed the question we asked of it. On each switch
 
 On the smallest example we checked this way, each of the four assignments to two variables falsifies a different clause. Its 11 switches have no setting that lights just the two terminals. Yet the two-frame current balances exactly at all 16 junctions. More digits on that ammeter would give us the same answer. A measurement sensitive to which switches succeed together would be asking a different question. [Exact two-frame current on the emitted board](research/two-terminal-switches.md#what-an-exact-mean-current-can-miss)
 
+## 2026-11-24 · What must one side of a switch panel tell the other?
+
+The arithmetic proofs suggested a small change in the question I ask the panel. If I add another way for the switches to succeed, a counter registers the difference. A lamp that already says yes stays lit. I want to know how much work it takes to answer the lamp’s question when the reader has all the wiring in front of it.
+
+Imagine unplugging the panel at a few shared lights. If both halves flip the same light, their flips cancel. Once I specify what the first half contributes, the second half has one precise target. On a board of independent four-light blocks, the first half can leave $3^m$ different patterns. Yet I can inspect a proposed pattern four lights at a time. Each block can be dark, light its left pair, or light its right pair. That gives us a place to compare the cost of listing everything with the cost of answering one question on exactly the same wires.
+
+The next step after that control is to give a switch two jobs. It can close a gap on its variable’s route or serve its clause. Choosing either position rules out the other. We have a pair of equally sized panels where changing one literal sign turns a no into a yes. The test is whether a reader can explain both outcomes, including what it spent discovering which parts of the wiring it could treat independently. [Boundary proof and experiments](research/two-terminal-switches.md#feasibility-at-a-panel-boundary)
+
 ## 2026-11-24 · Which of the possible readings can the switches supply?
 
 I tried counting two different things on the same panel. First I counted every way the flip patterns could add up to the requested terminal lights. For any SAT file with no empty clause, there are exactly two choices per variable name, even if the clauses contradict each other. On a file that asks the first variable to be both true and false, our first reader tries every one. Two lines of the original file already settle that case. [The growing pair of examples](research/two-terminal-switches.md#how-many-possibilities-does-the-wiring-actually-leave)
@@ -1234,11 +1248,25 @@ Suppose the apparatus runs a fixed list of prime-sized experiments. Its observer
 
 Lean now proves the exact boundary for any variable limit. Multiply together the distinct primes in the apparatus. Its answers can decide all sources with at most v variables exactly when that product is greater than 2ᵛ. One bit from each experiment suffices above the boundary. Even sending every full remainder fails below it or at equality. A single sufficiently large prime could send the whole verdict in one bit, but its experiment would require more physical copies than there are possible assignments. This is a limit on a specified representation of SAT. The ordinary algorithm still has access to the formula itself. [Information threshold and its hypotheses](research/positive-replica-readouts.md#an-exact-threshold-for-what-a-fixed-menu-can-tell-us)
 
+## 2026-11-24 · How much of a world can its surface remember?
+
+The switch panel gave us a reason to change direction. A reader answered a query with 96 bit probes even though its table would have held more than 282 billion rows. A large space of possible states is weak evidence about the difficulty of a single yes-or-no question. We can put the distinction to a sharper test by giving a world a surface, placing the memory on it and specifying who has to reach which bit.
+
+Take a square with eight unit steps per side. Its 32 boundary sites cannot remember 49 independent interior bits at one bit per site. Turn that square into a cube with the same spacing and its 386 boundary sites can remember all 343 interior bits. Yet a head moving along one edge still needs one step per cell even if it is free to leave the edge. A different world in which every column repeats the bit at its base lets one face describe the whole volume. The next question is how long that description takes to use when the reader starts in one place.
+
+We also tried spending the extra dimensions outright. Put one verifier at every possible certificate address, give them all the input and let neighboring sites pass their answers back. With those resources a deterministic arrangement recognizes exactly the languages in ordinary NP. With 100 address bits the arrangement calls for $2^{100}$ processors before the first answer comes back. There is a published counterpart in a hyperbolic world where the number of reachable cells grows exponentially with distance. I want to compare those worlds with the same hardware allowance and a single copy of the input. That gives us a way to ask exactly where the apparent speedup comes from. [Models, proofs and next experiment](research/hypersphere-tape.md) · [Hyperbolic class theorem](https://globals.ieice.org/en_transactions/information/10.1587/e87-d_3_700/_p)
+
 ## 2026-11-24 · Where does this meet existing research?
 
 The coloring experiment reached a known classification. John Faben proved that, for Boolean constraints such as “the three bits are not all equal,” returning the number of satisfying assignments modulo three is complete for the class of modulo-three counting functions. We checked the interface carefully, including triples that repeat a variable. Every resulting physical file still has a setting we can supply in advance.
 
 This places a demanding computational task inside an apparatus whose feasibility is already settled. It also narrows the search for an asymmetric advantage. To use this detector efficiently, a promising place to look is a property of the particular wiring generated from SAT that general not-all-equal instances need not share. [Published classification and checked input adapter](research/three-valued-switch-counts.md#what-the-modular-counting-literature-already-classifies)
+
+## 2026-11-24 · What has to cross the boundary to decide SAT?
+
+The hyperbolic machine can spread one assignment to each of exponentially many sites. A flat tape can already answer what any one of those sites would say. It reads the formula and checks the specified assignment. The interesting step is bringing their answers together. For example, consider $(x\lor a)\land(\neg x\lor b)$. Setting $x$ false leaves the answer $a$. Setting it true leaves $b$. The two branches can send back the short record $a\lor b$.
+
+The project already has a reader that performs this kind of elimination exactly. The new test asks how large its records become and how long they take to build, starting with a formula whose variable–clause graph breaks into small overlapping pieces. That gives us a published comparison before we try wider boundaries on both satisfiable and unsatisfiable inputs. [SAT readout experiment](research/hypersphere-tape.md#next-transfer-test)
 
 ## 2026-11-24 · Does a bigger surface make checking into solving?
 
