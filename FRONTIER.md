@@ -1,5 +1,12 @@
 # Research frontier
 
+## Iteration 22 results and next tests
+
+1. Can another component of the integral knot-coloring equations be detected in polynomial bit time, or its emptiness always certified succinctly? Local lifting at the known component is exhausted by a global projector and a perfect kernel. Test the complexity of actual refutations on compiled negative knots. [Integral projector](branches/alexander-component-projector.md) · [All simple groups](branches/balanced-cable-gates.md)
+2. Can bounded Seifert genus make the second coloring accessible? Try winding-zero infection of a fixed colored knot with the highest-cardinality class of the simple group. On negatives every restriction to the companion should then be cyclic. An explicit constant-genus realization would distinguish surface genus from the complexity of its complement. [Peripheral filters](branches/cable-field-filters.md)
+3. What operation handles a single exceptional curve in the compressed rational-homology-sphere construction? Compute its contribution without listing the algebraic intersections or the sheets. Every pairwise disjoint instance has an exact gcd algorithm; its extension by one curve contains the full hard construction. [Laminar and bounded-band algorithms](branches/normal-satellite-algorithms.md)
+4. Can a single scalar decision reach the ordinary interval-orbit algorithm with polynomial cost? Maintaining the original word order or faithfully marking all assignments costs exponentially at a suitable split. Existence alone leaves the representation open. [Terminal restriction and shared-order obstruction](branches/interval-orbit-compilation.md)
+
 ## Iteration 21 results and next tests
 
 1. Verify the specified product of Frobenius shifts modulo its supplied cyclic binomial. The factors are deterministic, the product on geometric roots is Boolean, and any exact expanded inverse can have exponential support. Test a collective positive or local computation with the full cost of recognizing the input, including the precision needed to retain one witness. [Factored arithmetic target](branches/cyclic-euler-norms.md) · [Relative trace and coefficient algorithms](branches/cyclotomic-tower-transfers.md)

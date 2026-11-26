@@ -415,3 +415,16 @@ The arithmetic coefficient now has an elementary sparse cyclic representation, a
 | Physical ports and reversible boundaries | 5,5,4.5,5,4.5 | 0.45 for surviving exception | 4.375 | carried | 4.920 | 4.5 | 0.25 | 4.33 |
 
 All 189 Python checkers included in the run passed in 19.27 seconds at concurrency four. The two C++ checks passed in 0.26 and 0.15 seconds. The new work included 2,048 Hensel-chart tests, 69 direct compiled binary gcds, 28 inverse flattenings, 720 digit-ordered character tests, 96 compatible determinants, 328 expanded lifted four-twist ranks, 19 two-primary Smith tests and 440 surface corrections, with both signs of the genus correction observed. Times measure the finite computation. Original arguments and external results are identified in their respective notes.
+
+## 22 · November 26, 2026
+
+The stable simple-group braid action survives restriction to the signed Laurent kernel at every sufficiently large arity. This yields an argument for an open conjecture about the domain of the published compiler. The arithmetic topology program gained exact upper algorithms and a sharp one-exception obstruction. A global algorithm for locating the noncyclic representation, or for the compressed even-order decision, remains open. [Dependency graph](../graph/index.md#iteration-22-results-and-dependencies)
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Actual negative certificates and marked topology | 5,5,5,5,5 | 0.05 for the global component | 4.95 | 5.0 | 4.928 | 5.0 | 0 | 4.95 |
+| Positive local factor and compressed cyclic topology | 5,5,5,5,5 | 0.10 for the exceptional intersection | 4.90 | 5.0 | 5.000 | 5.0 | 0 | 4.95 |
+| Positive aggregation and finite-precision signals | 5,5,5,5,5 | 0.25 for unit precision | 4.75 | 4.9 | 4.900 | 5.0 | 0 | 4.84 |
+| Collective sign and low-rank clause selectors | 5,5,5,5,5 | 0.25 for general clause rank | 4.75 | 4.8 | 4.870 | 4.8 | 0.05 | 4.75 |
+
+All 201 Python scripts included in the final run passed in 19.71 seconds at concurrency four. The unchanged C++ programs passed in 0.26 and 0.14 seconds. Tests included six exact Laurent identities under balanced cabling, 107 moved generating tuples with a non-inverse-closed class in PSL(2,7), 1,440 laminar Fox character evaluations, 125 tagwise Smith ranks, 384 finite-field winding cases and 900 finite wreath assignments. Times cover executable checks only. The stable universality and lifting claims use the cited proofs.
