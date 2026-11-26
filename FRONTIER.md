@@ -1,5 +1,11 @@
 # Research frontier
 
+## Iteration 11 results and next tests
+
+1. On actual tagged graph masters, decide parity for arbitrary marked sets. Full marking and any fixed number of unmarked free sites now have a deterministic solver. Test the intrinsic polar restriction after symbolic Schur elimination; a proposed method must retain both tags of every target. Independently, extend the exact learned graph partition beyond a matching of mixed rectangles and the balanced circle solver beyond circle joins. [Terminal theorem](branches/tagged-terminal-parity.md) · [Raw recognition](branches/recognizing-type-ports.md) · [Full immersion](branches/two-port-circuit-packing.md)
+2. For three quadratic outputs beyond six active inputs, determine when all-power robustness admits a polynomial construction. A robust seven-input pencil has a hole on every six-dimensional restriction. Test dual rank-metric certificates or a constructive search theorem for the positive-wedge Hermitian case. [Seven inputs](branches/seven-variable-quadratic-core.md) · [Six-input witnesses](branches/quadratic-orbit-cycles.md)
+3. Extract witnesses for arbitrary affine coupling of flat-supported two-output maps with a common hull. The graph moment test distinguishes identically affirmative decisions from NP-completeness but a generic search procedure is missing. For late first obstructions, either build a growing cubic family by a new mechanism or show a global power horizon for that degree. The bounded-codimension cubic row obstruction addresses only the existing compiler. [Flat classification](branches/graph-moment-certificates.md) · [Delayed quartic maps](branches/quartic-delayed-powers.md)
+
 ## Iteration 10 tactical frontier
 
 1. The single-direction matrix problem now has a deterministic convex-hull solver and an additive separator learner. Both fail on the same expanded six-vertex input in every terminal chart. Seek an exact nonlinear statistic or a structural reduction on that input that extends beyond twin contraction. The unresolved unrestricted binary separator test is a tangent identity for rank-one determinants modulo four. Start with the easier parity of the support of one transversal determinant. [New trichotomies and shared obstruction](branches/projective-character-isolation.md)

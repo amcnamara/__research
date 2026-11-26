@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 11 evidence and allocation
+
+Maintain the leading matrix-to-arithmetic route. Actual graph tags now impose a stronger identity than abstract rank-two defects; it solves the full-mark separator and continues to hold under contractions. The prime obstruction shows that increasing moment degree by a fixed amount or decomposing graph splits will not recover the target. Neighborhood data and disjoint circuit packings each produce verifiable information on the original input. Seek a way to retain that information with many unmarked variables, or local parity blocks with many types and large external coupling ranks. [Tagged test](branches/tagged-terminal-parity.md) · [Raw recognition](branches/recognizing-type-ports.md) · [Circle packing](branches/two-port-circuit-packing.md)
+
+Move the six-input exceptional-orbit search to the archive of completed tests. Give its allocation to higher-dimensional rank-metric pivot tests and constructive extraction from graph moment certificates. The seven-input counterexample makes a robust smaller coordinate restriction an unsuitable necessary condition. Preserve independence of the private-agreement and proof branches and the iteration-10 allocation until the next scheduled tactical review at 15, adjusting individual tests to the new evidence. [All-orbit result](branches/quadratic-orbit-cycles.md) · [Rank-metric counterexample](branches/seven-variable-quadratic-core.md) · [Moment criterion](branches/graph-moment-certificates.md)
+
 ## Iteration 10 tactical review
 
 Across iterations six through ten the matrix route advanced from a terminal comparison to polynomial algorithms on high-width inputs with exponentially many competing witnesses. Its present cost is finding a target when all sixteen competitors overlap. The new determinant representation supports linear optimization. A common fractional point survives even a linear number of moment tests on a concrete rejecting family. Assign 35% to nonlinear information in, or internal structure of, the same represented input. Require an exact positive certificate or a verifiable structural cause for rejection. [Matrix evidence](branches/projective-character-isolation.md)

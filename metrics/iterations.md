@@ -259,3 +259,17 @@ Classification is progress. The main matrix transfer gained exact high-width alg
 | Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for constructing a general robust presentation | 4.60 | 5.0 | 4.892 | 4.9 | 0 | 4.75 |
 
 All 92 Python experiment entry points passed in 10.99 wall seconds at concurrency four. A fresh optimized C++17 census took 0.33 wall seconds after compilation. It examined 59,923 normalized quadratic triples and certified the three orbit representatives for all 312 surviving presentations. Separate checks included 1,395 candidate binary three-planes, 132 dense coupled solutions, 6,448 folded coefficient pairs, 32,240 modulo-four comparisons, 96 simultaneous chart obstructions, 15,488 permutation-channel readout decisions, 22,215 contraction containments, and 3,104 rotating obstruction windows. The delayed-power asymptotics and large-source extraction are analytical. Timings exclude inference, compilation, and source consultation. [Dependencies and result graph](../graph/index.md#iteration-10-dependencies-and-results)
+
+## 11 · November 26, 2026
+
+Classification is progress. The highest-value changes were the end-to-end six-input quadratic decision classification, an actual tagged-matrix parity algorithm after arbitrary ordinary pins, and reconstruction of a small exact parity problem on the split-prime moment obstruction. None supplies a general SAT decider or a separation. Potential component weights and smoothing are the ledger conventions from iteration 1; scores reflect observed mathematical leverage rather than theorem probabilities.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exceptional affine cores and weighted decoding | 5,5,4.5,5,5 | 0.40 for general dense channels | 4.50 | 5.0 | 4.977 | 4.85 | 0 | 4.72 |
+| SAT compilation and joint private agreement | 5,5,5,5,5 | 0.20 for recognition or constructive extraction | 4.80 | 5.0 | 4.977 | 4.9 | 0 | 4.88 |
+| Directed and symmetric readouts | 5,5,4.5,5,5 | 0.25 for unrestricted marking | 4.65 | 5.0 | 4.978 | 4.95 | 0 | 4.81 |
+| Fixed-readout proof complexity | 5,4.5,4,4.5,4.5 | 0.60 for a global proof bound | 3.925 | 3.2 | 3.296 | 4.2 | 0 | 3.75 |
+| Arithmetic trace interfaces | 5,5,4,5,5 | 0.20 for extending local pivots | 4.60 | 5.0 | 4.935 | 4.9 | 0 | 4.76 |
+
+All 101 Python entry points passed in 11.48 wall seconds at concurrency four. The optimized C++ census and orbit-cycle checkers took 0.32 and 0.28 wall seconds after compilation. The latter verified all 23,058 remaining ordered two-cycle pairs and constructed 336 longer mixed cycles. Other runs checked all 127 seven-variable hyperplanes, 3,821 full-weight tagged charts, 101 experiments' declared assertions including 27,892 circle spins and 66 exact target lists, and raw permuted matrices through 330 vertices. The power, high-width, degree, and parameterized complexity statements depend on the linked proofs. Times exclude inference and literature retrieval. [Dependencies, proofs and status](../graph/index.md#iteration-11-dependencies-and-results)
