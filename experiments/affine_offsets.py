@@ -117,6 +117,56 @@ def fano_check():
     return len(actual), len(code)
 
 
+def private_group_checks():
+    rng = Random(2118)
+    checked = 0
+    for _ in range(450):
+        shared_bits = 3
+        joint_sites = []
+        outer_sites = []
+        next_private = shared_bits
+        for _ in range(rng.randint(1, 3)):
+            private_bits = rng.randint(1, 3)
+            sites = [[rng.randrange(1 << private_bits) for _ in range(rng.randint(1, 3))]
+                     for _ in range(rng.randint(1, 3))]
+            d, indices = core(sites)
+            if d > 1:
+                break
+            interface = [[rng.randrange(1 << shared_bits) for _ in site] for site in sites]
+            joint_sites.extend([[(row << next_private) | ext for row, ext in zip(site, extra)]
+                                for site, extra in zip(sites, interface)])
+            next_private += private_bits
+            if indices:
+                private = [row for i in indices for row in sites[i]]
+                external = [row for i in indices for row in interface[i]]
+                directions = [evaluation(private, 1 << j) for j in range(private_bits)]
+                annihilators = basis(mask for mask in range(1 << len(private))
+                                     if not any(parity(mask & col) for col in directions))
+                outer_sites.append([sum(parity(mask & evaluation(external, 1 << j)) << j
+                                        for j in range(shared_bits)) for mask in annihilators])
+        else:
+            assert core(joint_sites)[0] == core(outer_sites)[0]
+            checked += 1
+    return checked
+
+
+def pebbling_sections():
+    checks = 0
+    for k in range(1, 7):
+        for values in product((0, 1), repeat=k):
+            for vertex in (0, 1):
+                previous = prefix = 1
+                for j, predecessor in enumerate(values, start=1):
+                    prefix &= predecessor
+                    current = vertex if j == k else vertex ^ ((1 ^ vertex) & prefix)
+                    violation = predecessor & (current ^ previous)
+                    assert violation == ((prefix & (1 ^ vertex)) if j == k else 0)
+                    previous = current
+                    checks += 1
+    return checks
+
+
 if __name__ == "__main__":
     print("zero deficit, full at one, one bad coset, proper one-cores:", random_checks())
     print("Fano feasible and infeasible affine words:", fano_check())
+    print("private projections and local pebbling identities:", private_group_checks(), pebbling_sections())
