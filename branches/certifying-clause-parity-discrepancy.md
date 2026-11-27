@@ -1,0 +1,23 @@
+# A verifiable bound on the difference between parity error and raw loss
+
+For every proper ternary formula let $v(x)$ be its failed fraction and $e(x)$ its preferred-parity error fraction. In deterministic polynomial time one can give a rational semidefinite certificate for
+$$
+        \max_x |v(x)-e(x)/4|\ \le C\ \le 2K_G\max_x |v(x)-e(x)/4|+\xi
+$$
+at inverse-polynomial or fixed positive precision $\xi$. Here $K_G<2$ is the real Grothendieck constant. The same certificate bounds the operator norm of the native symmetrized linear and quadratic energy for every dimension of Hermitian reflection variables.
+
+## Constructing the certificate
+
+By the [raw clause expansion](rounding-low-order-clause-energy.md), $v-e/4=(U+Q)/(8m)$. Homogenize a sign word by $x_i=s_0s_i$. Form the real symmetric matrix $J$ on the sites and the origin with zero diagonal and off-diagonals equal to the corresponding aggregated coefficients of $U+Q$ divided by $16m$. Then $v(x)-e(x)/4=s^\top J s$. Write $D=\max_{s\in\{\pm1\}^{n+1}}|s^\top Js|$. Solve both unit-diagonal Gram programs with respective objectives $\pm\langle J,G\rangle$. Their larger optimum $S$ is at least $D$ and at most the vector relaxation of the bipartite form with matrix $J$. The real Grothendieck inequality bounds this last relaxation by $K_G\max_{u,v\in\{\pm1\}^{n+1}} |u^\top Jv|$. [Alon and Naor, *Approximating the Cut-Norm via Grothendieck's Inequality*](https://web.math.princeton.edu/~nalon/PDFS/cutnorm3.pdf)
+
+For sign vectors $u,v$ set $a=(u+v)/2,b=(u-v)/2$. Symmetry gives $u^\top Jv=a^\top Ja-b^\top Jb$. Because $J$ has zero diagonal, each quadratic value at a point of $[-1,1]^{n+1}$ is its expected sign value rounded independently with those means. Hence the absolute values of both terms are at most $D$ and $S\le2K_G D$.
+
+The two duals return diagonal vectors $t^+,t^-$ with $\operatorname{diag}(t^\pm)\mp J\succeq0$. Take the larger coordinate sum as $C$. Weak duality is verified by exact rational positive-semidefiniteness testing. The Gram programs have a positive definite identity feasible point and the duals have strictly feasible constant diagonals. The optimum is attained. Feasible near-optimal diagonals have nonnegative entries because $J_{ii}=0$, and bounded sum by using any initial diagonal-dominant feasible choice. Standard weak optimization on these bounded sets gives rational certificates within $\xi$; perturbing all diagonals upwards gives room for the requested rational accuracy. The input entries are normalized with bounded total absolute mass.
+
+If $X_i$ are arbitrary Hermitian operators with $X_i^2=I$, then for any normalized $\psi$ the real vectors corresponding to $X_i\psi$ have unit length. Their real Gram is the expectation of $(X_iX_j+X_jX_i)/2$. With $X_0=I$, the absolute quadratic expectation is at most $C$ for every $\psi$, hence the symmetrized operator has norm at most $C$. This covers arbitrary finite dimensions even when different site operators fail to commute. It bounds the supplied coefficients of the unary and pair terms. Cubic observables and independently chosen coefficients require separate analysis.
+
+## Effect on the hard promise
+
+On the [prescribed-exception source](prescribed-exceptions-in-near-parity-sat.md) the two-sided Boolean discrepancy $D$ can be made arbitrarily small. Therefore for any fixed $\kappa>0$ the reduction can supply rational duals with $C<\kappa$, by starting with $\alpha$ and $\xi$ such that $2K_G\alpha+\xi<\kappa$. This gives a witness-independent, polynomially checkable hard-instance restriction. On any native instance with certified $C$ and NO threshold $\gamma$, it suffices to construct a word with $e<4(\gamma-C)$, since then $v\le e/4+C<\gamma$. When the dual bound is large it gives no such improvement. The explicit general gap-NO stop example has $v=e=1/8$ at the all-plus word, so every valid dual there has $C\ge3/32$. Small $C$ alone is compatible with both outcomes; locating a word correlated with the cubic targets remains essential.
+
+The [finite control](../experiments/certifying_clause_parity_discrepancy.py) verifies homogenization, both rational certificates and polarization on small formulas. A pair of opposite signed cliques gives a ratio $2-2/k$ between the bipartite sign optimum and the Boolean quadratic optimum for even clique size $k$. The quadratic value is the difference of two squared spin sums, of maximum absolute value $k^2$. The bipartite optimum attains the full absolute edge mass $2k(k-1)$ with different signs on one copy. Thus the factor two in this particular polarization step is approached even by clause-derived matrices.
