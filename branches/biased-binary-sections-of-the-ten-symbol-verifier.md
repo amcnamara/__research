@@ -23,3 +23,12 @@ On a YES the word partition sum is at least one. Therefore the target probabilit
 ## Coherent preparation has the same remaining cost
 
 The pure binary-section state with positive square-root amplitudes has a reversible local conversion to the pure word state proportional to $\sum_x a^{V_F(x)/2}|x\rangle$. Append the word in a fresh register by reading one port per variable. Conditional on that word, the clause registers are a tensor product of normalized ten-bit states, each described by the eight constant-size local tables. Unprepare each with its word as control. Conversely prepare all those factors conditional on a word superposition and erase the input word by reading the same ports. Both transformations have constant depth with bounded-fan-in ideal local gates at bounded occurrence, by scheduling overlapping controls with a constant number of colors. In a fixed fault-tolerant gate basis, compiling the constant-size rotations to inverse-polynomial error gives polynomial total size. The construction localizes the cost of the private conditional states. Preparing the common word or the conditioned binary section is the open global operation. [Exact partition and amplitude fibre checks](../experiments/biased_binary_sections_of_the_ten_symbol_verifier.py)
+
+## Exact cost of measuring the common syndrome directly
+
+First condition on odd mass at each clause separately, which takes constant expected time per clause for fixed bias. The three-bit vote of each clause is then independent, with probability $a/(7+a)$ for $000$ and $1/(7+a)$ for each other tuple. At every variable take one incidence as reference and record differences between the other votes and that reference, respecting literal signs. There are $3m-n$ binary differences. For any measured difference pattern $d$, fix its reference bits to a word $x$. This determines all incidence votes; the event that clause $C$ sees $000$ is one specified forbidden corner depending on $d$ and the original signs. Write $V_d(x)$ for the number of these corners hit. Consequently
+$$
+             \Pr[d]=(7+a)^{-m}\sum_x a^{V_d(x)}
+                    \le (2^{3/2}/(7+a))^m .
+$$
+The desired syndrome has $V_d=V_F$. Thus even after all private odd checks have been enforced, brute-force postselection on the common syndrome has exponentially small success on **every** input of this reduction. This bounds that preparation method. It leaves algorithms using the known syndrome inside their decoding circuit open.

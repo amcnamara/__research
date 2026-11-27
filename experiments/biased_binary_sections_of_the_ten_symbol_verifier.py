@@ -59,6 +59,15 @@ def global_check(t):
             native[px[i],px[j]] += joint
         assert native[x,y] == target
     assert len(native) == 16
+    for offsets in range(4):
+        weights = []
+        direct = 0
+        for x,y in product(range(8),repeat=2):
+            syndrome = ((x ^ (y >> 1)) & 1) | ((((x >> 2) ^ y) & 1) << 1)
+            if syndrome == offsets:
+                weights.append(a**(int(x==0)+int(y==0)))
+                direct += sum(odds[i] for i in rows[x])*sum(odds[j] for j in rows[y])
+        assert len(weights) == 16 and direct == normal**2*sum(weights)
     return 16*64**2
 
 
