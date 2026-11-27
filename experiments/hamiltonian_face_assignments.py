@@ -218,6 +218,132 @@ def check_prism_pole():
     return len(rug)
 
 
+def trade_data(p, holes, seed):
+    def sites(tile):
+        e, f = tile
+        return (*p.endpoints[e], ~f)
+    tiles = {(e, f) for e in range(len(p.endpoints)) for f in edge_faces(p, e) if f not in holes}
+    occupied = {s: t for t in seed for s in sites(t)}
+    across, single, cross = {}, {}, set()
+    for t in tiles - seed:
+        by_old = defaultdict(list)
+        for s in sites(t):
+            by_old[occupied[s]].append(s)
+        if len(by_old) == 3:
+            cross.add(t)
+            single[t] = sites(t)
+        else:
+            (host, pair), (_, lone) = sorted(by_old.items(), key=lambda entry: -len(entry[1]))
+            missing, = set(sites(host)) - set(pair)
+            assert (host, missing) not in across
+            across[host, missing] = t
+            single[t] = lone
+    return tiles, sites, occupied, across, single, cross
+
+
+def close_trade(data, seed, mark, sources, sinks):
+    _, sites, occupied, across, single, cross = data
+    if mark in cross and mark not in sources:
+        return None
+    todo = list(set(sources) | {mark})
+    used, changed, selected = set(), set(), set()
+    while todo:
+        t = todo.pop()
+        if t in selected:
+            continue
+        needed = sites(t)
+        if used.intersection(needed):
+            return None
+        selected.add(t)
+        used.update(needed)
+        changed.update(occupied[s] for s in needed)
+        for s in single[t]:
+            old = occupied[s]
+            if old not in sinks:
+                following = across.get((old, s))
+                if following is None:
+                    return None
+                todo.append(following)
+    result = selected | (seed - changed)
+    if len(result) == len(seed):
+        return result
+    return None
+
+
+def check_transversal_trades(p):
+    totals = Counter()
+    all_match = all_matchings(p)
+    for anchor in range(len(p.endpoints)):
+        holes = set(edge_faces(p, anchor))
+        full = [t for m in all_match for t in tile_profile(p, m, holes)[0]]
+        for seed in full:
+            data = trade_data(p, holes, seed)
+            tiles, sites, occupied, _, _, cross = data
+            for result in full:
+                old = set(seed - result)
+                # Group new/old match edges by vertex links, then connect by face links.
+                new = result - seed
+                at_new = {s: t for t in new for s in sites(t)}
+                vertex_part = {}
+                parts = []
+                for t in old:
+                    if t in vertex_part:
+                        continue
+                    part = {t}
+                    todo = [t]
+                    while todo:
+                        item = todo.pop()
+                        opposite = at_new if item in old else occupied
+                        for s in sites(item)[:2]:
+                            step = opposite[s]
+                            if step not in part:
+                                part.add(step)
+                                todo.append(step)
+                    for item in part:
+                        vertex_part[item] = len(parts)
+                    parts.append(part)
+                links = [set() for part in parts]
+                for t in new:
+                    i, j = vertex_part[t], vertex_part[occupied[sites(t)[2]]]
+                    links[i].add(j)
+                    links[j].add(i)
+                unseen = set(range(len(parts)))
+                while unseen:
+                    todo = [unseen.pop()]
+                    component = set(todo)
+                    while todo:
+                        reached = unseen & links[todo.pop()]
+                        unseen -= reached
+                        component |= reached
+                        todo.extend(reached)
+                    q = sum(len(parts[i]) > 2 for i in component)
+                    b = sum(len(parts[i] & cross) for i in component)
+                    assert q <= 1 or b >= q
+                    totals['multiple-cycle components'] += q >= 2
+            for mark in tiles - seed:
+                possible = [len(cross & t) for t in full if mark in t]
+                minimum = min(possible, default=len(seed)+1)
+                for budget in range(2):
+                    answer = None
+                    for b in range(budget+1):
+                        for sources in combinations(cross, b):
+                            for sinks in combinations(seed, b):
+                                answer = close_trade(data, seed, mark, sources, sinks)
+                                if answer is not None:
+                                    break
+                            if answer is not None:
+                                break
+                        if answer is not None:
+                            break
+                    assert (answer is not None) == (minimum <= budget)
+                    if answer is not None:
+                        assert answer in full and mark in answer and len(answer & cross) <= budget
+                    totals['marked budget tests'] += 1
+                totals['pure target trades'] += minimum == 0
+                totals['targets needing branching'] += 1 <= minimum <= len(seed)
+    return totals
+
+
 if __name__ == '__main__':
     boards = [prism(k) for k in range(3,7)]
     totals = [check_board(p) for p in boards]
@@ -226,3 +352,5 @@ if __name__ == '__main__':
     print('Region/face choices and one-tile repairs:', tuple(map(sum, zip(*totals))))
     print('First-endpoint maps on prisms 3 and 4:', [check_owner_maps(p) for p in boards[:2]])
     print('Rung-omitting prism paths and opposite internal parent choices:', check_prism_pole())
+    totals = sum((check_transversal_trades(p) for p in boards[:3]), Counter())
+    print('Face trades checked against every tiling on three prisms:', dict(totals))
