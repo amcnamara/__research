@@ -519,3 +519,17 @@ The named-marginal problem reached an exact accuracy classification, with an unc
 | Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.994 | 5.0 | 0 | 4.97 |
 
 The 258 Python checkers in the verification snapshot passed in 25.45 seconds at concurrency four. The two C++ controls passed in 0.27 and 0.16 seconds. Additional physical checks covered 2,540 frozen controls and 152 exact Boolean influences. The radius-six local accuracy calculation certifies the threshold to within 8.22×10⁻¹⁴. Other tests included 1,099 graph image degrees, 11,016 extension-chart comparisons, 5,184 wreath pairs, 1,296 normalized plat states and 987 matching low-order code projections. Finite evidence is distinct from the asymptotic proofs and their listed external dependencies.
+
+## 30 · November 26, 2026 · tactical review
+
+The largest new constructive advance is weighted proof synthesis on actual ordinary CE quotients. The spin representation yielded a deterministic scheme conditional on a new preprint and exact local restrictions on attempts to apply it generally. Return a small exploratory allocation to the original cubic grouping, where fresh algebraic tests had both nontrivial successes and parsimonious hard controls. The next allocation seeks a source decision or proof map instead of improving the finite precision of the already sharp physical threshold. The primary success condition is unchanged.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.02 for residual proof synthesis | 4.98 | 5 | 4.990 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for a general computable source reduction | 4.97 | 5 | 4.988 | 5.0 | 0 | 4.98 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for inverse structure on raw CNF | 4.95 | 5 | 4.996 | 5.0 | 0 | 4.97 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | 5 | 5.000 | 5.0 | 0 | 4.93 |
+
+All 264 Python checkers in the suite run passed in 25.32 seconds at concurrency four. The C++ controls passed in 0.28 and 0.14 seconds. The local tests include 2,368 matching deletion values, 38 off-cube weighted proofs, 1,177 finite-field minors, 1,887 small jet-learning comparisons and one remote 60-site example, 270 physical deconvolutions, 540 exact reconstructed soft clauses, and 30 complete physical reset rings. The polynomial-time guarantees use the proof and explicit dependencies; finite examples are controls.

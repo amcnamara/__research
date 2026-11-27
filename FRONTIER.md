@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 30 results and next tests
+
+1. For the eight residual edge delta-matroids, can an augmenting-path obstruction or a dual certificate be converted into a short ordinary source proof on all negative mixtures? A mathematical decision theorem without a verified algebraic proof map is insufficient. [Weighted-prefix boundary](branches/pfaffian-prefix-quotients.md)
+2. Test whether large classes of bounded-width graph or implication predicates either contain explicit high-density minors or admit bounded product charts. Can these charts be found from raw promises short of connectedness with a shown solution? [Representation theorem](branches/grassmann-border-charts.md) · [Recovery and unique-SAT boundary](branches/seeded-jet-learning.md)
+3. On the original cubic moment, go past fixed-order bare minors using coordinate multiples, the affine head constraints and algebraic elimination. Identify parasitic summands recoverable from scrambled equations and prove barriers that still hold after conditioning the head. [Raw grouping and hardness controls](branches/rank-one-intertwiner-groups.md)
+4. Test actual deterministic physical sampling on graph families passing the self-avoiding-walk criterion, and ask whether an arbitrary SAT compiler can change the underlying Boolean interaction geometry at tolerable energy cost. Per-clause star compression alone has a sharp near-unit cost for a strong penalty. [Positive lift](branches/positive-pairwise-lift.md) · [Optimal weak links](branches/optimal-positive-clause-stars.md) · [Occurrence scaling](branches/occurrence-and-marginal-accuracy.md)
+5. Temperature interpolation sees no differing derivative below linear order on an arbitrary coupled payload behind a parity cycle. Use the visible source equations if trying to bypass that conditioning obstruction; pinning the payload or adding more moderate-temperature queries does not resolve it. [Exact curve identity](branches/temperature-curve-hiding.md)
+
 ## Iteration 29 results and next tests
 
 1. Estimate the unconditioned physical marginal below e* on wider source classes than bounded field load, submodular stable cores, and bounded components. Can an estimator with a global algebraic observation bridge the locally indistinguishable SAT-gap controls? [Exact threshold](branches/sharp-positive-marginal-accuracy.md) · [Spin influences](branches/field-weighted-ring-mixing.md) · [Code cosets](branches/locally-indistinguishable-spin-rings.md)
