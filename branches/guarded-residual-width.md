@@ -1,0 +1,42 @@
+# Exact treewidth after fixing the common reference
+
+Let \(F\) be the bounded-occurrence gap-3SAT source with at least one clause on three distinct variables, and let \(P\) be its clause primal graph. In the square-guarded NAE compiler, fix every reference to zero and discard the synchronization tests, which then pass identically. Keep the two residual tests from every ternary OR, including the binary test obtained by substituting the fixed zero. Let \(R\) join two unfixed variables whenever they occur together in one residual test. The common-reference proof preserves the *unrestricted minimum* loss under this substitution. At the fixed reference the private optimum also agrees with the old loss at every specified old word. [Compiler and optimum](contextual-plane-relaxation.md#the-guard-and-the-classical-loss)
+
+For the resulting graph on all old, square, prefix and NAE variables,
+\[
+                    \operatorname{tw}(R)=\max\{\operatorname{tw}(P),8\}.
+\]
+The measurement representation and clause signs do not enter the identity.
+
+## The six terminals of a guarded disjunction
+
+Each six-literal row has three prefix variables \(h_j\) and four NAE variables \(s_j\). The subgraph on these seven private vertices is the path
+\[
+  s_1,h_1,s_2,h_2,s_3,h_3,s_4.
+\]
+Every one of the six external ports has a neighbor on the path, and the first two ports are adjacent via their first NAE test. Fix one of the six square contexts in an old clause block. All four forbidden patterns give the same six external ports and disjoint private paths. Keep the edge between the first two ports of any one row. Assign one of the four paths to each of the other four ports, contracting the whole path to its assigned port via an incident edge. Each assigned port then has an edge to every other port. We have obtained a rooted \(K_6\) minor in which the six external labels stay distinct. Paths from different contexts or old blocks are disjoint. Their contractions can therefore be performed simultaneously, even at shared external labels. This argument also permits a separate permutation of the six input literals in each row when using the same prefix and NAE wiring.
+
+Let \(J\) be the graph made by completing each such six-port set to a clique, with all path interiors discarded. It is a minor of \(R\). Conversely a tree decomposition of \(J\) has a bag containing each six-port clique. Attach there a chain of six new bags for each private path, putting all six ports and the two endpoints of one consecutive path edge in each bag. These bags cover every edge of \(R\) and preserve connectedness for every vertex. They have width seven. Thus \(\operatorname{tw}(J)\le\operatorname{tw}(R)\le\max\{\operatorname{tw}(J),7\}\).
+
+Within one old clause, \(J\) contains the three old variables as a clique joined to all nine private square vertices. Two square vertices are adjacent exactly when they share a row or column. This rook graph has treewidth five. Number its cells in row-major order from zero. Eliminating them in order \(0,1,3,4,2,5,6,7,8\) has maximum filled degree five. For the lower bound, suppose only filled degrees at most four could be used. The first site is equivalent by symmetry to \(0\). Each of its neighbors now has degree five, so the second must be off its row and column, equivalently \(4\). After those two steps the only remaining site of degree at most four is \(8\). Eliminating it leaves a six-clique. The finite checker verifies those degree lists and also optimizes over every subset of eliminated cells by the exact elimination recurrence.
+
+Adding a universal vertex raises treewidth by one. For the lower bound, restrict any decomposition to bags containing that vertex and remove it. Every edge of the old graph appears in this subtree since it forms a clique with the universal vertex. Old vertex occurrences stay connected as intersections of subtrees. The converse adds the new vertex to all bags. The square together with the joined old triangle therefore has width eight. The block meets the rest of \(J\) only on the old triangle. Tree decompositions of the blocks and of \(P\) can be glued at bags containing their common triangles. Each component is also a subgraph of \(J\), proving the identity.
+
+The interval-order target uses pathwidth. If \(p=\operatorname{pw}(P)\), the same reduction satisfies
+\[
+      \max\{p,8\}\ \le\ \operatorname{pw}(R)\ \le\ p+8 .
+\]
+The lower bound follows from the old graph minor and the treewidth result. For the upper bound, the rook graph has a path decomposition with bags of size six. Introduce its vertices in the order \(0,1,2,3,4,6,5,7,8\), keeping each introduced vertex until all its neighbors have appeared. Immediately before each introduction at most five such earlier vertices remain. At an old bag containing a clause's three variables, keep the whole old bag and insert this fixed sequence of square bags. Each three-port square context is contained in some square bag. There insert its private paths one at a time, keeping the square bag plus two consecutive path vertices. Multiple old clauses assigned to one old bag are processed successively. The result adds at most eight vertices per bag and preserves all running intervals.
+
+## Removing private sites or tests
+
+In the actual source-first literal order, every copy has the three tests on scopes \((x,y,s_1),(s_1,h_1),(h_1,z,s_2)\). Signs do not affect the scopes. They contain an edge \(xy\) and the connected set \(\{z,h_1,s_1\}\) adjacent to both \(x\) and \(y\). Thus **one intact copy out of the 24** suffices for a rooted minor of the old triangle. This uses no square sites and no private variables beyond these first prefix rows.
+
+Delete all other tests and all private sites unnecessary for these three-test witnesses if desired. Now delete \(s\) additional private variables or tests in total, discarding tests incident to deleted variables. Each deletion hits at most one of the 24 copies in one block. At most \(\lfloor s/24\rfloor\) blocks lose all their witnesses. One can also delete \(t\) old sites with all their incident tests. If the maximum old occurrence is \(D\), at most \(Dt\) clauses are incident to such sites. Remove the \(t\) old sites from \(P\); for each incident clause remove at most one surviving site to cover the remaining edge. For each fully damaged block with no deleted old variable, remove at most two old sites to cover its edges. The surviving induced old graph is a minor of the damaged residual, by the one-copy contractions on the intact blocks. To justify the induced graph claim, perform those contractions before dropping any extra old sites chosen for the edge covers. The contractions for distinct blocks have disjoint private interiors. Adding \(k\) vertices to every bag can raise treewidth by at most \(k\). Consequently
+\[
+ \operatorname{tw}(R_{\rm damaged})\ \ge\
+ \operatorname{tw}(P)-(D+1)t-2\lfloor s/24\rfloor .
+\]
+For a specified full gap reduction, first append the connected XOR-expander packets to the old source and then apply the square compiler. Its old primal graph contains the bounded-degree positive expander on linearly many vertices. Hence it has linear treewidth on every output, by the balanced-separator argument. The linear lower bound persists even after all synchronization and square sites and any further sublinear number of tests or sites are discarded as above. The parity packets have an exact extension for every old word. Eliminating their fresh outputs is a semantic operation that recovers the original constraints. The example locates the limit of graph-width arguments on the specified padded image; it supplies no lower bound for SAT decision. [Connected XOR padding](sampler-counterexamples.md#every-yes-output-of-an-explicit-gap-reduction) · [Expander width argument](measurement-interval-orders.md#when-the-native-word-can-be-recovered-without-finding-the-order)
+
+An alternative positive test is now exact: if the old source graph has logarithmic treewidth, so does the entire reference-fixed residual. Fixed-parameter treewidth approximation followed by Boolean bag optimization recovers a native optimal word in polynomial time under this promise. Proving this on a general reduction image requires simplifying the old constraints themselves. [Decision and extraction algorithm](measurement-interval-orders.md#when-the-native-word-can-be-recovered-without-finding-the-order) · [Finite contraction and decomposition checks](../experiments/guarded_residual_width.py)
