@@ -3,6 +3,8 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import product
+from math import sqrt
+from random import Random
 
 
 def push(point, rows):
@@ -54,6 +56,48 @@ def cross_setting_witnesses():
                 assert F(silence[i], 16) == F(1, 2**(active[a] & rows).bit_count())
                 silent_means += 1
     return collisions, silent_means
+
+
+def triangle_calibration():
+    # Each triangle guards the three bit positions of one forbidden left word.
+    # The planted version gives triangle zero an even target sign product.
+    rng = Random(2200)
+    for length in (6, 10, 12, 16):
+        sample_distances = [[], []]
+        for _ in range(12):
+            columns = [rng.randrange(1 << length) for _ in range(24)]
+            base, no, yes = Counter(), Counter(), Counter()
+            for a in range(8):
+                rows = [0] * 24
+                no_offset = yes_offset = 0
+                for triangle in range(8):
+                    for bit in range(3):
+                        if ((triangle ^ a) >> bit) & 1:
+                            continue
+                        edge = columns[3*triangle + bit]
+                        rows[3*triangle + bit] ^= edge
+                        rows[3*triangle + (bit+1)%3] ^= edge
+                        if bit == 0:
+                            no_offset ^= edge
+                            if triangle:
+                                yes_offset ^= edge
+                span = {0}
+                for row in rows:
+                    if row not in span:
+                        span.update([v ^ row for v in span])
+                mass = (1 << length) // len(span)
+                for v in span:
+                    base[v] += mass
+                    no[v ^ no_offset] += mass
+                    yes[v ^ yes_offset] += mass
+            normalizer = 8 << length
+            for i, other in enumerate((no, yes)):
+                assert sum(base.values()) == sum(other.values()) == normalizer
+                affinity = sum(sqrt(b*other[z]) for z, b in base.items()) / normalizer
+                assert -1e-12 <= affinity <= 1 + 1e-12
+                sample_distances[i].append(1-affinity)
+        print("Triangle sketch length and mean squared Hellinger distances (NO, YES):",
+              length, *(round(sum(distances)/len(distances), 6) for distances in sample_distances))
 
 
 def main():
@@ -109,6 +153,7 @@ def main():
     print("Tagged contrasts, hidden output masses, cross-setting collision tests:", tagged, hidden, mixed)
     print("Native cross-setting witnesses and exact silence probabilities:", *cross_setting_witnesses())
     print("Exact likelihood second moments:", second_moments)
+    triangle_calibration()
 
 
 if __name__ == "__main__":
