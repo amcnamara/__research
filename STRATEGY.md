@@ -1,5 +1,8 @@
 # Research strategy
 
+**Current test for a quantum sampler.** Evaluate whether it produces one classical word below the native rejection threshold. Exact commuting measurements within every tested triple and a common low-rank Gram can be constructed on every NO of a specified gap reduction. For a proposed sequence on the shared variables, charge intervening measurement disturbance, or bound the actual sequential loss. For explicit polynomial-dimensional instruments, test the induced word law by deterministic trace evaluation. The candidate requiring the quantum premise is a uniformly implementable succinct construction covering all YES inputs. [Sequential correlation and decision criteria](branches/local-gram-rank-rounding.md#a-quantum-measurement-order-that-produces-one-genuine-word)
+
+
 ## Current quantum research priority
 
 For a single native verifier, record whether a proposed marginal calculation accepts prefix evidence. This permits a direct word extraction with inverse-polynomial error in normalized probabilities, even when the chosen prefix is exponentially rare. On the ten-symbol reduction, sublinear total clause divergence from uniform on the zero-loss face still forces exponentially small success through Boolean reconciliation. The separator entropy criterion instead concerns divergence within pinned branches of a successful proposal. [Walk extraction](branches/verifier-walk-marginals.md#recovering-a-word-on-the-same-native-instance) · [Ten-symbol entropy bound](branches/balanced-forest-rounding.md#entropy-required-to-change-this-conclusion) · [Separator bound](branches/forest-gap-derandomization.md#dependent-proposals-and-boundary-information)

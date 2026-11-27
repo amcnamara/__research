@@ -1,5 +1,8 @@
 # Research frontier
 
+**Open construction on the native image.** Find a source-dependent rule that selects one of two signed edges per NAE triple and reaches the certified signed-graph SDP threshold on all YES inputs, or construct implementable measurements whose sequential word beats the same native budget. Report the original loss after decoding. A per-context convex certificate is available on NO as well, and a shared function of the supplied Gram vectors already fails on every YES of a padded version. [Two-edge selection](branches/two-plane-projection-choice.md#an-approximate-selector-and-its-decision-consequence) · [Quantum control](branches/contextual-plane-relaxation.md#what-convexification-loses) · [Measurement-order target](branches/local-gram-rank-rounding.md#a-quantum-measurement-order-that-produces-one-genuine-word)
+
+
 ## Leading questions across disciplines
 
 On the balanced clause-to-variable reduction, a candidate must coordinate the suggestions for a shared variable or bias them using the whole input. Test direct success after scoring the lifted word. For an evaluable independent proposal, an inverse-polynomial chance with a fixed margin below the NO threshold already suffices for deterministic polynomial-time search. On Dinur's own image, the missing evidence is which overlapping projections survive simplification and how those choices can be found. [Transfer and obstruction](branches/balanced-projection-residual.md)
