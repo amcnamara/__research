@@ -223,7 +223,36 @@ def check_sketch_bound():
     return checked
 
 
+def check_projection():
+    rng = Random(547)
+    n = 7
+    scopes = [sum(1 << i for i in sites) for sites in combinations(range(n), 3)]
+    tests = [(scope, (scope & -scope)) for scope in scopes]
+    checks = 0
+    for k in range(4):
+        for _ in range(16):
+            indicator = {0}
+            for _ in range(k):
+                # Vanishing at the origin fixes a known accepted word.
+                terms = {1 << i for i in range(n) if rng.randrange(3) == 0}
+                terms |= {(1 << i) | (1 << j) for i, j in combinations(range(n), 2)
+                          if rng.randrange(5) == 0}
+                indicator = times(indicator, terms ^ {0})
+            support = max(indicator, key=int.bit_count)
+            assert support.bit_count() <= 2*k
+            seen = set()
+            worst = 0
+            for word in range(1 << n):
+                if evaluate(indicator, word):
+                    seen.add(word & ~support)
+                    worst = max(worst, sum(word & scope == bad for scope, bad in tests))
+            assert len(seen) == 1 << (n-support.bit_count())
+            assert 8*worst >= sum(not (scope & support) for scope in scopes)
+            checks += len(seen)
+    return checks
+
+
 if __name__ == '__main__':
     print(f"{mask_checks()} mask counts and witness extractions, {check_pair_masks()} pair-mask rows, "
           f"{guarded()} raw guarded tests, {check_guard_flags()} square flag patterns, "
-          f"{check_sketch_bound()} linear sketches passed")
+          f"{check_sketch_bound()} linear sketches and {check_projection()} outside projections passed")
