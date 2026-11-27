@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Sequential measurement of a native word
+
+The normalized-trace pair identity and the three-pair NAE score give a one-sided word search from a uniform YES measurement guarantee. Orthogonal projections sharpen the intervening error to a root sum of squares and give a deterministic order under the aggregate squared-norm bound. Two- and four-reflection traces suffice to verify the disturbance certificate. An expansion into signed unitary products estimates unconditional outcome probabilities for the robust walk test. [Projection and order proof](../branches/sequential-projection-disturbance.md) · [Trace and representation hypotheses](../branches/sequential-trace-tests.md)
+
 ### Source projection on the guarded contextual reduction
 
 A common pure state gives one locally perfect Gram of rank at most four on both outcomes. Reordering the six literals isolates each old observable in the split contexts, so a rank-\(r\) anchored source correlation matrix has a locally perfect extension of rank at most \(4r\). Independently, four-atom odd-parity source laws give classically perfect whole-block marginals and a single Gram in the original order. A bounded-occurrence normalization permits full overlap agreement. The determinant test and padded-face obstruction restrict a successful constructor. [Proof and finite controls](../branches/contextual-source-projection.md)
