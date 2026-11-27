@@ -73,7 +73,42 @@ def simple_control(rows, L):
     return top, [strata[top,i] for i in range(2)]
 
 
+def finite_temperature_control():
+    # Vertices 0 and 1 are the apex and the marked endpoint.
+    old_edges = list(combinations(range(4), 2))
+    physical_edges = [old_edges[0]]
+    for i, (left, right) in enumerate(old_edges[1:]):
+        first = 4 + 2 * i
+        physical_edges.extend([(left, first), (first, first + 1), (first + 1, right)])
+
+    strata = Counter()
+    for free_spins in product(range(2), repeat=13):
+        spins = (0,) + free_spins
+        score = sum(spins[i] != spins[j] for i, j in physical_edges)
+        strata[score, spins[1]] += 1
+    assert max(score for score, _ in strata) == 14
+    assert (strata[14, 0], strata[14, 1]) == (3, 18)
+
+    for activity in (2, 3, 5):
+        equal = ((1 + activity)**3 + (1 - activity)**3) // 2
+        different = (1 + activity)**3 - equal
+        contracted = Counter()
+        for free_spins in product(range(2), repeat=3):
+            spins = (0,) + free_spins
+            path_mass = prod(different if spins[i] != spins[j] else equal
+                             for i, j in old_edges[1:])
+            contracted[spins[1]] += activity**spins[1] * path_mass
+        actual = Counter()
+        for (score, cut), count in strata.items():
+            actual[cut] += count * activity**score
+        assert actual == contracted
+        if activity == 2:
+            assert (actual[0], actual[1]) == (1798173, 3577392)
+    return sum(strata.values())
+
+
 if __name__=='__main__':
     print("odd fiber and unique perfect source lifts",code_control())
     for L in (3,5,7):
         print("odd path length, optimum and anchored sector multiplicities",L,simple_control([(0,1,2),(1,2,3)],L))
+    print("physical colorings checked at three finite activities", finite_temperature_control())

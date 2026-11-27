@@ -1,5 +1,7 @@
 # Research frontier
 
+On the guarded apex-cut graph, can one estimate the probability that the direct edge is uncut at reward $16L\,2^n$, where $L$ is the odd path length and $n$ is the number of old nonapex vertices? Additive error 1/4 suffices. A separate constructive target is to find an old optimum leaving that edge uncut whenever one exists. Every private path can be summed exactly, leaving the coupled colors of the old vertices as the outstanding test. [Finite-activity gap and obstruction](branches/apex-cuts-exact-one.md#how-cold-must-the-marked-edge-measurement-be)
+
 **Open construction on the native image.** Find a source-dependent rule that selects one of two signed edges per NAE triple and reaches the certified signed-graph SDP threshold on all YES inputs, or construct implementable measurements whose sequential word beats the same native budget. Report the original loss after decoding. A per-context convex certificate is available on NO as well, and a shared function of the supplied Gram vectors already fails on every YES of a padded version. [Two-edge selection](branches/two-plane-projection-choice.md#an-approximate-selector-and-its-decision-consequence) · [Quantum control](branches/contextual-plane-relaxation.md#what-convexification-loses) · [Measurement-order target](branches/local-gram-rank-rounding.md#a-quantum-measurement-order-that-produces-one-genuine-word)
 
 

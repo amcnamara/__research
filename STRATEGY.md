@@ -1,5 +1,7 @@
 # Research strategy
 
+For the marked maximum-cut construction, prioritize an estimator at the explicit cold activity or a procedure that constructs a marked optimum from the guarded input. A verified uniform estimate with additive error 1/4 on the reduced instances would justify pursuing the conditional decision algorithm. Retire the use of a fixed cut reward on long odd subdivisions at bounded occurrence. The exact path contraction shows its marked probability converges to the same value on YES and NO inputs. [Temperature calculation](branches/apex-cuts-exact-one.md#how-cold-must-the-marked-edge-measurement-be)
+
 **Current test for a quantum sampler.** Evaluate whether it produces one classical word below the native rejection threshold. Exact commuting measurements within every tested triple and a common low-rank Gram can be constructed on every NO of a specified gap reduction. For a proposed sequence on the shared variables, charge intervening measurement disturbance, or bound the actual sequential loss. For explicit polynomial-dimensional instruments, test the induced word law by deterministic trace evaluation. The candidate requiring the quantum premise is a uniformly implementable succinct construction covering all YES inputs. [Sequential correlation and decision criteria](branches/local-gram-rank-rounding.md#a-quantum-measurement-order-that-produces-one-genuine-word)
 
 

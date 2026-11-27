@@ -29,3 +29,27 @@ Each old optimum has exactly 2m uncut occurrences. It has L^(2m) lifts when the 
 For a prescribed polynomial odd L in the original input length choose q≥ceil(log₂ L)+4, before building the guarded circuit. The NO frequency is zero and the YES frequency exceeds 0.94. A polynomial-time bounded-error quantum additive-1/4 estimator on this explicit family, or a bounded-error quantum test for existence of an optimum with the marked edge uncut, would imply SAT in BQP. The conclusion P=NP would then use the external premise P=BQP. Efficiently selecting that second cut remains open.
 
 The maximum-cut SDP also has a simple exact expression on the unsplit construction. Its objective per clique is 4−||v_r+v_a+v_b+v_c||²/4 for unit vectors. At equality put u_i=(v_i+v_r)/2. For each clause the three u_i sum to v_r and are pairwise orthogonal: for example v_a+v_b=−(v_r+v_c) equates the antipodal pair inner products. Conversely any such orthogonal decomposition with common unit v_r gives unit v_i=2u_i−v_r saturating every clique. This identifies the specific feasibility and rounding test required after additionally pinning the marked edge. [Executable exact correspondence](../experiments/apex_cographic_source.py)
+
+## How cold must the marked-edge measurement be?
+
+Give every physical cut weight \(w^{\#\mathrm{cut}}\) for \(w>1\). Fix the apex color. Let \(L\) be the odd subdivision length and \(d\) the number of subdivided edge occurrences incident with the other endpoint of the direct mark. On the bounded-occurrence construction \(d\le8\). Summing one path with equal or different endpoint colors gives weights \(A\) and \(B\), respectively. The transfer matrix has rows \((1,w)\) and \((w,1)\). Taking its \(L\)-th power gives
+
+\[
+  \rho=\frac{w-1}{w+1},\qquad
+  R=\frac BA=\frac{1+\rho^L}{1-\rho^L}.
+\]
+
+Pair old colorings by flipping only the marked vertex. After the private paths have been summed, each of the \(d\) incident paths changes the weight ratio by \(R\) or \(1/R\). The direct edge contributes \(1/w\) in the uncut-to-cut direction. Summing these pointwise bounds gives
+
+\[
+  \frac{1}{wR^d}\ \le\ \frac{\Pr(\mathrm{uncut})}{\Pr(\mathrm{cut})}
+    \ \le\ \frac{R^d}{w}.
+\]
+
+At fixed \(w\) and bounded \(d\), the marked probability tends to \(1/(1+w)\) on both YES and NO as \(L\) grows. Even growing integer activity can lose the signal. Bernoulli's inequality gives \(R=1+2/((1+2/(w-1))^L-1)\le 1+(w-1)/L\). For \(w\le L\) the upper odds bound is at most \(2^8/w\). For \(w\ge L\) it is at most \(2^8w^7/L^8\). Thus any \(w\to\infty\) with \(w=o(L^{8/7})\) gives vanishing uncut probability on either kind of bounded-occurrence input.
+
+There is a finite-activity positive control with a short binary description. Let \(n\) count the old nonapex vertices. Write \(C\) for the old cut value including the mark, and \(b\) for its cut indicator. After removing the common path factor the weight is \(R^C(w/R)^b\), where \(1\le w/R\le L\). The lower bound follows from \(\rho^L\le\rho\). For the upper bound, every equal-endpoint path has an uncut edge. Flip the suffix after its first such edge. The resulting different-endpoint path has one extra cut edge, and specifying the flipped position recovers the preimage. Hence \(wA\le LB\).
+
+The known dummy contributes \(R^{4m}(w/R)\). The total weight of old colorings below \(4m\) is at most \(2^n R^{4m-1}(w/R)\). With \(w=16L\,2^n\) their probability is at most \(1/17\). Among the old optima the uncut probability is \(H/(H+w/R)\), where \(H=2^q\#\mathrm{SAT}\). Taking \(2^q\ge16L\) gives a marked-edge probability under the full Gibbs law of at least \((16/17)^2\) on YES and at most \(1/17\) on NO. A uniform additive-\(1/4\) quantum estimator at this explicit activity would decide SAT in BQP. Constructing it still requires handling the original coupled color choices. The calculation leaves intermediate activities and other readouts open.
+
+As an independent finite check, enumerate all 8,192 apex-fixed physical colorings of one tetrahedron with five length-three paths and one direct mark. Score 14 has 3 uncut and 18 cut colorings. At activity 2 the full partition sums in those sectors are 1,798,173 and 3,577,392. Direct enumeration agrees with the path factors \(A=13,\ B=14\). [Enumeration](../experiments/apex_cographic_source.py)
