@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 29 results and next tests
+
+1. Estimate the unconditioned physical marginal below e* on wider source classes than bounded field load, submodular stable cores, and bounded components. Can an estimator with a global algebraic observation bridge the locally indistinguishable SAT-gap controls? [Exact threshold](branches/sharp-positive-marginal-accuracy.md) · [Spin influences](branches/field-weighted-ring-mixing.md) · [Code cosets](branches/locally-indistinguishable-spin-rings.md)
+2. For fixed-width CNFs, can persistent sign bias force a bounded presentation that is verifiable from the raw clauses? Bounded Grassmann border rank yields such a presentation, even over the binary field. Investigate the missing implication, including sparse support and known-word inputs. [Certificate](branches/grassmann-border-charts.md) · [Extension-dependent examples](branches/extension-chart-bias.md)
+3. Investigate small *circuit* annihilators on clause-violation images and the ordinary identities needed for their cyclic lift. The tree example has large minimum Frobenius degree and a short circuit. Its generalization cannot merely invoke Boolean vanishing without pricing shared-variable multilinearization. [Image-to-quotient construction](branches/frobenius-image-quotients.md)
+4. For the cover compiler, separate geometric recognition and certificate coverage. Can actual hyperbolic cover data or its low-degree tower supply a negative proof not already given by source EF simulation? [High-distance transfer](branches/high-distance-cover-transfer.md) · [Source proof comparison](branches/raw-whitehead-refutations.md)
+5. Revisit the original cubic Fourier grouping with the source-motion distinction. Seek an anti-concentration bound or an overlap decomposition computable on the mixed Boolean source, and price the extraction from its moment. [Portfolio objectives](#current-objectives-for-cross-domain-transfers)
+
 ## Iteration 28 results and next tests
 
 1. Estimate the ratio between active and default weights on the same strictly positive compiled ring for an unbounded-width nonlinear source. Determine whether polymer sampling plus an explicitly recognizable global source update can handle one such family. The physical and selector updates alone leave an exponential obstacle. [Named probability](branches/interior-selector-marginal.md) · [Source-motion price](branches/selector-dynamics-after-collapse.md)

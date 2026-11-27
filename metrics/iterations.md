@@ -506,3 +506,16 @@ The positive model met its fixed-interaction single-site objective and isolated 
 | Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.992 | 5.0 | 0 | 4.97 |
 
 All 249 Python scripts in the suite snapshot passed in 23.66 seconds at concurrency four. The two C++ controls passed in 0.27 and 0.15 seconds. Later direct runs covered 2,076 commuting-cut checks and 256 bridge/defect weights plus eight phase-mixture masses. Other comparisons included the full 65,536 four-site truth tables, 28,298 weighted random-matrix charts, 9,220 four-shear samples, 1,098 undirected input graphs, 336 physical bridge ratios and 2,728 private-unit charges. These checks certify their finite scopes; the asymptotic implications use the written proofs and cited results.
+
+## 29 · November 26, 2026
+
+The named-marginal problem reached an exact accuracy classification, with an unconditional estimator at the boundary and equivalence to P=NP below it. Independent physical positive and negative tests now apply to high-width connected sources. The topology return produced a new geometric hardness restriction on the closed outputs. Image-annihilator synthesis and border-rank descent changed the constructive questions in two algebraic directions. None establishes a resolution of P versus NP.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | 5 | 4.989 | 4.8 | 0 | 4.89 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.05 for unrestricted synthesis | 4.95 | 5 | 4.985 | 5.0 | 0 | 4.97 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.02 for unrestricted estimation | 4.98 | 5 | 4.983 | 5.0 | 0 | 4.98 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.05 for general fine estimation | 4.95 | 5 | 4.994 | 5.0 | 0 | 4.97 |
+
+The 258 Python checkers in the verification snapshot passed in 25.45 seconds at concurrency four. The two C++ controls passed in 0.27 and 0.16 seconds. Additional physical checks covered 2,540 frozen controls and 152 exact Boolean influences. The radius-six local accuracy calculation certifies the threshold to within 8.22×10⁻¹⁴. Other tests included 1,099 graph image degrees, 11,016 extension-chart comparisons, 5,184 wreath pairs, 1,296 normalized plat states and 987 matching low-order code projections. Finite evidence is distinct from the asymptotic proofs and their listed external dependencies.
