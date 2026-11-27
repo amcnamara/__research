@@ -192,7 +192,39 @@ def run_table(Q, laws, mode, original):
     return degree,len(roots),ratio_numerator**2/energy
 
 
+def check_pullback_cover():
+    # Guards 1,2 read the first two old bits, guard 3 their XOR,
+    # and guard 4 the probe. Each clause prints a private negative triangle.
+    def forbid(pattern):
+        return tuple(-i if b else i for i, b in sorted(pattern.items()))
+
+    corners = [{1: a, 2: b, 4: 1} for a, b in product((0, 1), repeat=2)]
+    xor_conflicts = [{1: a, 2: b, 3: 1 ^ a ^ b} for a, b in product((0, 1), repeat=2)]
+    feasible = brute_right_oracle(cycle_compile([forbid(p) for p in corners + xor_conflicts]))
+    for pattern in corners + xor_conflicts:
+        assert not feasible(pattern)
+        assert all(feasible({j: v for j, v in pattern.items() if j != dropped})
+                   for dropped in pattern)
+
+    def extended(x, tag):
+        a, b = x & 1, (x >> 1) & 1
+        return {1: a, 2: b, 3: a ^ b, 4: tag}
+
+    for tag in (0, 1):
+        coverage = []
+        for x in range(4):
+            w = extended(x, tag)
+            assert all(any(w[i] != b for i, b in p.items()) for p in xor_conflicts)
+            coverage.append(sum(all(w[i] == b for i, b in p.items()) for p in corners))
+            assert feasible(w) == (tag == 0)
+        spectrum = [sum(y * (-1)**((x & t).bit_count()) for x, y in enumerate(coverage))
+                    for t in range(4)]
+        assert spectrum == [4 * tag, 0, 0, 0]
+    print('Four native conflict flats cover exactly the pinned bin; four XOR conflicts have empty pullback.')
+
+
 if __name__ == '__main__':
+    check_pullback_cover()
     original, laws = native_source(), genuine_records()
     for Q in (2,4):
         verify_operator(Q)
