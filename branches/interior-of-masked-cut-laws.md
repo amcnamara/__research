@@ -1,0 +1,37 @@
+# Global cut probabilities on well-conditioned interior instances
+
+The [affine section for prescribed clause failures](clause-loss-cut-section.md) gives a decision problem with an explicit positive margin even after removing all zero distances, tight triangles, and Gram singularities. Fix the box side $k\ge4$ and a perfect-completeness source with at least $\gamma m$ failed clauses on every NO word. On YES the new table contains an ambient maximum-norm ball of radius $\Omega(1/N)$ inside the cut polytope on $N$ labels. On NO its distance to that polytope is bounded below by a positive constant depending on $\gamma,k$. The order $1/N$ on YES is the largest possible for this norm. The entries can be computed without a witness.
+
+## A constructible region of prescribed losses
+
+First consider proper distinct unsigned clause scopes with at most $B$ occurrences per raw site. Color the clauses so triples of the same color are disjoint. Greedy coloring takes $r\le 3B-2$ colors. Every point of the loss cube $\|p-\mathbf1/8\|_\infty\le1/(8r)$ has an explicit efficient raw word sampler on any input. Choose a uniform color. On each of its disjoint triples sample a word $x$ with density relative to uniform equal to
+$$
+  1+8r(p_C-1/8)\chi(x)\chi(f_C),
+$$
+where $f_C$ is the forbidden assignment and $\chi$ is the three-bit parity sign. All proper marginals of this triple remain uniform. Sample different triples independently and other bits fairly. Every inactive triple meets each sampled triple in a proper subset by distinctness, so it is uniform. Averaging over the color proves the claim. Feeding a sample through the truthful box and path encoder realizes its complete table $D(p)$.
+
+On YES, mixing any witness with this region puts the whole loss cube of radius $t/r$ around $t\mathbf1$ inside the attainable polytope for $0<t\le1/8$. Use weight $8t$ on the explicit region. On gap-NO every attainable vector has mean coordinate at least $\gamma$, so this center has distance at least $\gamma-t$ when $t<\gamma$. The distinct-scope assumption for the sampler can be arranged while preserving the optimum violation count, multiplying the number of clauses by four and occurrences by at most a constant. [Private-pair extension](integral-guard-tables.md#a-private-pair-gives-the-exact-loss)
+
+## Interior in the space of all pair entries
+
+Write $D=D(t\mathbf1)$ on the original named sites, $t=\gamma/2\le1/8$, and $L=2+7000k^2$. Even without distinct scopes, $D$ lies in the cut polytope on YES by mixing a fixed witness with independent fair raw variables in proportions $1-8t$ and $8t$. On NO its distance to the polytope is at least $(\gamma-t)/L$ by the section's decoder. Let $U$ be the table with all off-diagonal entries $1/2$ and zeros on the diagonal. This is the law of independent fair labels. Pick a positive rational $\lambda\le (\gamma-t)/(2L)$ and give the solver
+$$
+                    D_\lambda=(1-\lambda)D+\lambda U .
+$$
+The distance on NO is at least $(\gamma-t)/L-\lambda/2$. On YES every full law within entry error $\eta$ of $D_\lambda$ has distance at most $\eta+\lambda/2$ from $D$, and its decoded expected old loss per clause is at most $t+L(\eta+\lambda/2)$. Thus a uniform quantum sampler sufficiently accurate at fixed positive error on every YES still gives SAT in BQP. For instance $\eta\le(\gamma-t)/(4L)$ suffices to beat the NO threshold with constant probability. Use a rational fixed $\gamma$ or any fixed rational lower bound on the gap.
+
+The inradius of the $N$-site cut polytope about $U$ in the space of off-diagonal entries is exactly $1/(2r_N)$, where $r_N=N-1$ for even $N$ and $r_N=N$ for odd $N$. Partition the pairs into $r_N$ matchings by the round-robin construction. For even $N$, fix one point, rotate the remaining odd cycle and in each round pair the fixed point to the center and the two sites at each opposite offset to one another. For odd $N$, add a dummy and remove its pairs afterwards. To realize $U+z$ for $\|z\|_\infty\le1/(2r_N)$, choose a random matching, independently generate fair marginal bits on each of its pairs with disagreement $1/2+r_N z_{ij}$, and give unmatched sites fair bits. Distinct pairs are independent in a round. For the upper bound every cut separates at most $\lfloor N^2/4\rfloor$ pairs, giving the claimed restriction on a uniform increase in all entries. No other center has a larger radius: switching any subset of label bits sends selected coordinates $x$ to $1-x$ and preserves the polytope and the norm. The average of all switched centers is $U$, and convexity preserves their common ball radius at this average.
+
+It follows that the YES table has an ambient feasible ball of radius $\lambda/(2r_N)$. On either input its distinct-site triangle slacks are at least $\lambda/2$ and every off-diagonal distance is between $\lambda/2$ and $1-\lambda/2$. The squared-distance Gram matrix anchored at one point is bounded below by $\lambda I/4$, since the anchored Gram at $U$ is $(I+\mathbf1\mathbf1^\top)/4$. All the earlier compatible local samplers still apply after an independent mixture with fair label bits. An inverse-polynomial membership procedure for general interior YES tables with the stated NO gap would also decide the original SAT gap. These interiors are for probability mixtures of cuts. The marks need not be perfectly separated after adding $U$.
+
+## Testing a Gaussian rounding algorithm
+
+Given a distance table $d$, exact rounding with the signs of a **single** centered joint Gaussian is possible precisely when the entrywise matrix $K_{ij}=\cos(\pi d_{ij})$ is positive semidefinite, with diagonal one. For any two unit vectors a rotationally invariant hyperplane separates them with probability equal to their angle divided by $\pi$. Taking a Gram factorization gives the converse. [Goemans and Williamson, 1995](https://math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf)
+
+On every example above take the four legal tuple indicators of any one masked path step. Their individual probabilities are $1/4$, since its preceding pad bit is fair and independent of its single share. They partition the outcomes. Their pair distances are therefore all $1/2$, even after smoothing. Their distances to $O$ become $(1+\lambda)/4$ and their distances to $I$ become $(3-\lambda)/4$. Set $a=\cos(\pi(1+\lambda)/4)$ and $c=\cos(\pi\lambda/2)$. The four-by-four block of $K$ is the identity, its two mark columns are $a\mathbf1,-a\mathbf1$, and the mark pair has inner product $-c$. Its Schur complement has eigenvalues $1-c$ and $1+c-8a^2$. Thus even these six sites permit a single Gaussian law only when
+$$
+                  \lambda\ \ge\ \frac4\pi\arctan(1-1/\sqrt2).
+$$
+There is a robust exclusion using only $O$ and the four flags. Test their matrix at the vector $(1,-a,-a,-a,-a)$ to obtain $1-4a^2$. A table within $\eta$ changes each cosine by at most $\pi\eta$. Any Gaussian sign law must therefore have maximum entry error at least $(4a^2-1)/(\pi(1+4a)^2)$ whenever this expression is positive. This is a fixed positive error for $0\le\lambda\le1/10$, including at the interior YES instances used for the SAT transfer. Mixtures of Gaussian laws can include deterministic cuts up to global bit flip. Constructing an adequate mixture or another global sampler at the required small error remains open.
+
+The [finite checks](../experiments/interior_masked_cut_laws.py) verify the exact loss-shift sampler on overlapping triples, the matching construction at both parities of $N$, and the six-point Gaussian threshold.
