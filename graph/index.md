@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The bundled fixed-activity probe gives a constant SAT gap. Two physical neighbor majorities imply slow stationary escape from the dummy and an exact-ground-state spectral obstruction. Exact contraction still leaves exponentially small acceptance for edgewise forest rejection. For supplied affine-port layouts, the group order constrains how many words one quotient image can cover. [Physical proof and scope](../branches/fixed-activity-probe-barrier.md) · [Counting obstruction](../branches/untyped-affine-ports.md#a-counting-obstruction-when-private-fillings-are-unique)
+
 Through iteration 8. A row's identifier labels the full statement, hypotheses, proof and limitations in its linked branch file. “And” joins prerequisites. “Or” denotes alternate sufficient routes. Project results have written derivations, with no claim of publication priority or formal verification. Source links in the branch files identify manuscript versions. Expenditure, value and heat for each row are inherited from the corresponding direction in [the iteration ledger](../metrics/iterations.md). Finite checks listed there cover only the specified instances. The outgoing F identifiers name the precise obligations in [the frontier](../FRONTIER.md).
 
 ## Target and dependencies
