@@ -110,7 +110,47 @@ def sharp_controls():
     return checks
 
 
+def original_clause_repairs():
+    """Test dense parity reads of the old word, including affine conditioning."""
+    n = 12
+    size = 1 << n
+    triples = [7 << (3 * i) for i in range(4)]
+    failures = [sum((word & mask) == 0 for mask in triples) for word in range(size)]
+    dictionary = [(size - 1) ^ (1 << i) for i in range(n)]
+    # The last three bits are prescribed affine functions of the first nine.
+    chart = []
+    for free in range(1 << 9):
+        word = free
+        for i, mask in enumerate((0b101010101, 0b110011001, 0b111000111)):
+            word |= (parity(free & mask) ^ (i % 2)) << (9 + i)
+        chart.append(word)
+
+    normals = {0}
+    checks = 0
+    for depth, expected_size in enumerate((1, 13, 79)):
+        if depth:
+            normals |= {a ^ b for a in normals for b in dictionary}
+        assert len(normals) == expected_size
+        spectrum = [0] * size
+        for a in normals:
+            spectrum[a] = (79 * a + 13 * depth) % 17 - 8
+        likelihood = [v * v for v in walsh(spectrum)]
+        for radius in range(3):
+            full_count = sum(v <= radius for v in failures)
+            assert full_count == sum(comb(4, j) * 7**(4-j) for j in range(radius + 1))
+            for words in (range(size), chart):
+                usable = [z for z in words if failures[z] <= radius]
+                mass = sum(likelihood[z] for z in words)
+                assert mass > 0
+                accepted = sum(likelihood[z] for z in usable)
+                assert len(words) * accepted <= expected_size * len(usable) * mass
+                assert len(usable) <= full_count
+                checks += 1
+    return checks
+
+
 if __name__ == '__main__':
     print('Physical crossover words:', actual_swap_boundaries())
     print('Quantum circuits and repaired posterior inequalities:', filtered_queries())
     print('Sharp fixed-exterior Hamming-ball masses:', sharp_controls())
+    print('Original-word posterior and repair checks:', original_clause_repairs())

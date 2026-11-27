@@ -40,3 +40,23 @@ For zero private edits the bound is attained on any one orbit with a genuine kno
 The circuit may instead discard the private proposal entirely and reconstruct its bits from the exterior by the explicit quadratic disk formulas. That uses unrestricted private writes. It leaves the original constructive question on the coupled exterior. These bounds apply to a filter of a presampled word, including conditioning and the specified repairs. A quantum algorithm that directly prepares a different correlated word has a different output law.
 
 The control enumerates the private edit distance on all 32 odd-parity words of a native swap across its four incoming boundaries. It checks Fourier degrees, fourth moments and 756 repaired posterior bounds for 42 explicit query circuits, and the sharp point mass in 44 Hamming-ball Fourier preparations. [Executable checks](../experiments/heralded_parity_queries.py)
+
+## After projecting out every routing disk
+
+Take an original 3-CNF with \(m\) clauses, three distinct variables per clause, and at most \(\Delta\) occurrences of any variable. Greedily select \(h\ge m/(3\Delta)\) clauses with disjoint variable sets. Each selected clause removes at most \(3\Delta\) candidates. On a uniform old word their failures are independent with probability \(1/8\) each. To return a satisfying word by editing at most \(r\) old bits, the candidate must start with at most \(r\) failures among these clauses. The fraction meeting that necessary condition is
+\[
+ F=\Pr[\operatorname{Bin}(h,1/8)\le r].
+\]
+This remains necessary with unlimited computation and unrestricted reconstruction of auxiliary variables. [Raw clause packing](native-defect-sketches.md#direct-histogram-on-both-sides-of-routing)
+
+Suppose the prior is uniform on any nonempty affine chart of the old word cube of codimension \(k\). Let a heralded filter make at most \(t\) queries on accepted transcripts to a fixed dictionary of \(M\) affine parity bits of the candidate. The dictionary, chart and circuit may depend on the whole formula. The oracle index may be in superposition. Write \(B_t\) for the set of XOR sums of at most \(t\) distinct dictionary normals, restricted to the chart directions. Its size is at most \(\sum_{j=0}^{\min(t,M)}\binom Mj\).
+
+Every accepted amplitude on the chart has Fourier support in \(B_t\). In the response register's sign basis a query multiplies an amplitude by a constant or by a single dictionary character with a known sign. Between-query operations only form linear combinations, and repeated copies of one normal cancel in a character product. For any such amplitude \(f\), Cauchy–Schwarz and Parseval give \(|f(z)|^2\le |B_t|\mathbb E_{\rm chart}|f|^2\) pointwise. Sum over accepted amplitudes and repairable candidates. The chart contains at most the total number of repairable candidates in the full cube, and is a fraction \(2^{-k}\) of that cube. Therefore, conditional on any positive-probability herald, the probability of returning a satisfying word after the permitted edits is at most
+\[
+                 \min(1,\;2^k |B_t| F).
+\]
+The bound also holds for a mixture of such charts and filters using common upper bounds on the parameters, by averaging over the chart conditional on the herald.
+
+For \(r\le h/16\), the binomial lower-tail bound gives \(F\le e^{-h/64}\). At fixed \(\Delta\), \(k=o(m)\), \(M=O(m)\) and \(t=o(m)\), the success probability is exponentially small in \(m\), since \(\log |B_t|=o(m)\). With a polynomial-size dictionary the same conclusion follows from \(t=o(m/\log m)\). This excludes sublinear-query filters of uniformly proposed old words even on satisfiable inputs with all routing disks removed, within the stated dictionary and edit bounds. With ordinary coordinate access a filter can read the at most \(3m\) occurring bits and herald exactly when the proposal satisfies all clauses. This attains conditional success one on YES, potentially with exponentially small herald probability. Direct preparation of a different correlated old word remains a separate operation.
+
+For four disjoint positive clauses the checker enumerates 4,096 words. The twelve parities reading all but one coordinate give full-cube \(|B_t|=1,13,79\) at depths zero, one and two. It checks the exact repairable masses, including \(2401/4096\) at radius zero, and the posterior inequalities at radii zero through two on the full cube and a codimension-three chart. [Executable checks](../experiments/heralded_parity_queries.py)
