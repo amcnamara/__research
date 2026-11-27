@@ -104,7 +104,59 @@ def forest_control():
     return checks
 
 
+def local_marginal_control():
+    # The points are K6 edges, and the lines are its perfect matchings.
+    points = list(combinations(range(6), 2))
+    lines = [edges for edges in combinations(points, 3)
+             if len(set().union(*edges)) == 6]
+    incidence = [(point, index) for index, line in enumerate(lines) for point in line]
+    row_sets = [{i for i, (p, _) in enumerate(incidence) if p == point} for point in points]
+    row_sets += [{i for i, (_, j) in enumerate(incidence) if j == index}
+                 for index in range(len(lines))]
+    n = len(incidence)
+    masks = [sum(1 << i for i in row) for row in row_sets]
+    assert n == 45 and len(masks) == 30 and all(len(row) == 3 for row in row_sets)
+    assert not fiber(n, masks, 1)  # Every raw bit occurs twice, but one row needs odd parity.
+
+    tables = {}
+    checks = 0
+    for size in range(4):
+        for seed in combinations(range(n), size):
+            closure = set(seed)
+            while True:
+                new_sites = set().union(*(r for r in row_sets if len(r & closure) >= 2))
+                if new_sites <= closure:
+                    break
+                closure.update(new_sites)
+            assert len(closure) <= 5
+            internal = [(j, row) for j, row in enumerate(row_sets) if row <= closure]
+            labels = sorted(closure)
+            rows = [sum(1 << labels.index(i) for i in row) for _, row in internal]
+            rhs = sum((j == 0) << index for index, (j, _) in enumerate(internal))
+            extensions = fiber(len(labels), rows, rhs)
+            assert extensions and 32 % len(extensions) == 0
+            counts = [0] * (1 << size)
+            for word in extensions:
+                assignment = sum(((word >> labels.index(v)) & 1) << j for j, v in enumerate(seed))
+                counts[assignment] += 32 // len(extensions)
+            assert size > 2 or all(x == 32 // (1 << size) for x in counts)
+            for j in range(size):
+                smaller = seed[:j] + seed[j+1:]
+                for value, count in enumerate(tables[smaller]):
+                    low = value & ((1 << j) - 1)
+                    with_zero = low | ((value ^ low) << 1)
+                    assert counts[with_zero] + counts[with_zero | (1 << j)] == count
+                    checks += 1
+            tables[seed] = counts
+    for j, row in enumerate(row_sets):
+        for assignment, count in enumerate(tables[tuple(sorted(row))]):
+            assert not count or assignment.bit_count() % 2 == (j == 0)
+    return len(tables), checks
+
+
 if __name__ == '__main__':
     rows, gauges, distance = cyclic_control()
     print(f'{rows} distinct clauses, {gauges} raw words and gauges, parity distance {distance}')
     print(f'{forest_control()} exact two-pin forest extensions')
+    tables, checks = local_marginal_control()
+    print(f'{tables} consistent local tables, {checks} exact marginal comparisons, globally inconsistent parity')
