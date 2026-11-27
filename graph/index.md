@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Short walks through the native tests
+
+A powered lazy Margulis walk and the native soundness gap separate YES and NO using logarithmic-order marginals of a genuine proposal, under inverse-polynomial success with fixed slack. Uniform deterministic marginal estimation implies P = NP. Bounded-error quantum marginal estimation implies SAT in BQP. Unit bounded residual loads and finite-energy local repair remove slack for the specified laws. Explicit positive forest tables also admit a constructive threshold repair. [Walk transfer](../branches/verifier-walk-marginals.md) · [Direct repair](../branches/product-repair-threshold.md)
+
 ### Direct search on a balanced projection verifier
 
 The bounded-occurrence gap source, a ten-symbol clause encoding and bounded differences give an exponential upper bound on direct success for independent, sufficiently balanced clause-root laws, on every YES of the specified reduction. Conditional expectations convert inverse-polynomial success with fixed slack for evaluable independent proposals into deterministic gap search. After one-way substitution, any per-root majority operations leave at least half the source clause count in individually unpreserved tests. The outstanding dependency for an equality proof is a uniform procedure meeting the success criterion across the reduction image. [Derivations and scope](../branches/balanced-projection-residual.md)
