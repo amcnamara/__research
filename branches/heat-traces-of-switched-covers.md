@@ -1,0 +1,37 @@
+# Short walk traces test distributions on graph switches
+
+For a setting \(a\) of the [switched double cover](switching-expander-covers-for-sat.md), let \(Q_a=(I+P_s(a))/2\) act on its \(N\)-dimensional antisymmetric sector. This matrix can have negative entries, but its spectrum lies in \([0,1]\). On a split YES setting its largest eigenvalue is one. On every NO setting it is at most \(1-c/2\), for the fixed native rejection constant \(c\) of the cover. Define \(T_t(a)=\operatorname{Tr}(Q_a^t)\). Thus a split has \(T_t\ge1\), every setting has \(0\le T_t\le N\), and NO has \(T_t\le N(1-c/2)^t\).
+
+Take any *genuine* distribution on the switch bits for which every YES has probability at least \(p\) of a setting with signed Laplacian eigenvalue at most \(c_0<c\). A useful special case is \(c_0=0\). No distributional assumption is needed on NO except that reported moments correspond to some law there, when deciding from the trace alone. The expected trace on YES is at least \(p(1-c_0/2)^t\). Choose an integer
+\[
+       t>\frac{\log(4N/p)}
+                    {\log((1-c_0/2)/(1-c/2))}.
+\]
+For fixed \(c-c_0>0\) and inverse-polynomial \(p\), the two expectations have an inverse-polynomial separation at \(t=O(\log N+\log(1/p))\).
+
+The expected trace is deterministically evaluable with only joint switch probabilities on at most \(t\) bits. Expand it over closed port walks, also allowing the extra lazy hold. At a native block port branch into its active move and inactive hold with their corresponding literal conditions. At a free scaffold port either branch on its bit with the corresponding sign, or keep its signed character as a factor. Each term is a rational signed coefficient times the probability of a partial assignment. Contradictory repeats contribute zero. For fixed degree the number of terms is \(N(2d+2)^{O(t)}\), and each unsigned coefficient is bounded by one. Inverse-polynomial additive joint-probability precision therefore suffices at logarithmic \(t\), including ordinary numerical summation with enough guard bits. An efficiently printed distribution of this kind on every reduction output thus gives deterministic gap decision if its marginals can be evaluated deterministically. A polynomial-time quantum estimator at this precision suffices for SAT in BQP under the same promise.
+
+To extract a word on this same native input, assume the marginal procedure also applies after any known positive prefix of switch evidence. Evaluate the conditional expected trace at the two next bits and select a positive-probability branch with larger expectation. The final trace exceeds \(N(1-c/2)^t\), forcing some eigenvalue of the signed Laplacian below \(c\). The eigenvector sign decoder supplies the original right word. Approximate evaluations can spend a small fraction of the expectation separation across all decisions. For example, if the initial advantage is at least \(s>0\) and there are \(b\) choices, one can discard a child of conditional probability below \(s/(16bN)\) at a cost at most \(s/(8b)\) in the parent expectation. The remaining conditional means and child probabilities require inverse-polynomial absolute error. The successive prefix itself can have exponentially small unconditional mass, so this premise requires a conditional inference procedure for such positive prefixes. Product switch laws with known biases admit all these computations directly. On the final word one can obtain an inverse-polynomial Rayleigh slack from a trace advantage \(s'\): some eigenvalue of \(Q_a\) exceeds \(1-c/2\) by at least \(s'/(Nt)\), since the power on \([0,1]\) is \(t\)-Lipschitz.
+
+Free scaffold signs must be counted in this distribution. Given an exactly balancing left setting, BFS on the *activated native* right graph produces right signs, and their scaffold products give a split with certainty. Starting with independently fair scaffold signs can instead give an exponentially small split probability even when the native part poses no difficulty. Efficient access to a promising **joint** law of the switches is open. The [native cycle construction](short-cycle-clauses-for-left-switches.md) gives a separate decision test without those auxiliary bits. [Exact trace controls](../experiments/heat_traces_of_switched_covers.py)
+
+## Locally consistent NO data reproduce the unsigned trace
+
+On the [high-girth annotated source](high-girth-near-parity-moments.md), let \(L\) be the degree-\(d_0\) positive Boolean moment functional satisfying every preferred parity. Take \(4t+6\le d_0\). Use its left signs for the native switches and substitute the formal product \(Y_jY_k\) of right signs for each scaffold switch, extending to dummy sites by independent fair signs. This induces nonnegative normalized, restriction-consistent tables on every set of at most \(t\) switches. A cylinder indicator in the switches has degree at most \(2t\) after substitution and equals its own square modulo Boolean squares. The source algorithm evaluates each table entry in polynomial time at supported logarithmic or smaller horizons, by expanding the cylinder into at most \(2^t\) monomials.
+
+Write \(B_a\) for the lazy **unsigned** base transition matrix at native left setting \(a\). At every supported horizon there is an exact identity
+\[
+            L[\operatorname{Tr} Q^t]
+             = \mathbb E_{a\ \mathrm{fair\ independent}}
+                       [\operatorname{Tr} B_a^t]\ \ge 1.
+\]
+To see the equality, expand by closed port walks. Keep the active/inactive left indicators along the walk and use the scaffold products directly as signed factors. At each active native move one may replace its sign \(\sigma_e\) by \(Y_jY_k\). Indeed the move's guard is \((1-F_e)/2\), and
+\[
+ (1-F_e)(1-\sigma_eY_jY_k)
+      =(1-F_e)(1+F_e\sigma_eY_jY_k)
+\]
+modulo Boolean squares. The last factor is a preferred parity equation. Its localized expectation vanishes after multiplication by the other walk factors. At any replacement there are at most \(t\) guard factors and \(2t\) endpoint signs, so the stated degree suffices. The products of successive endpoint signs cancel around the closed walk. All that survives is the unsigned weight times its left guard indicators.
+
+Every nonconstant **left-only** monomial of admissible degree has moment zero in this functional. A nonempty representing set of preferred rows with left-only boundary would have even right degree everywhere. Its right multigraph would contain a cycle, contradicting the incidence forest bound on every representing set used by the source moment oracle. Thus the remaining left factors have exactly their independent fair-word means. Each \(B_a\) is symmetric stochastic and lazy, with the constant eigenvector at eigenvalue one and nonnegative remaining eigenvalues. This proves the inequality for odd and even horizons alike.
+
+This identity holds on the deterministic growing-girth NO image through \(\Omega(\log\log m)\) steps, and at the supported constant multiple of \(\log m\) on successful logarithmic-girth lifts of the same bounded-occurrence blocks. It shows how short joint switch tables can give a split-scale trace even with every pure-left marginal exactly fair. The trace separation test above needs a specific, generally larger, multiple of \(\log N\). The identity alone gives no lower bound at that separation time. [Finite walk comparisons](../experiments/heat_traces_of_switched_covers.py) · [Girth of the lifts](high-girth-near-parity-gap.md)
