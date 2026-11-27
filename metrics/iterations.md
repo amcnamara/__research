@@ -561,3 +561,17 @@ The signed sign-density inverse reached every fixed-width input. The substantive
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 The 281 Python scripts present in the suite snapshot passed in 26.48 seconds at concurrency four. A subsequent constructor checker passed 900 maximal-cube status searches and 2,880 separator evaluations. The C++ controls passed in 0.33 and 0.15 seconds. Additional local tests included 49,842 three-line decoding perturbations, 22,368 ordered trace checks, 7,081 signed body slices, 5,224 individual forcing bounds, 3,440 exact covector evaluations, 16,384 rectangular cofactors, and 16 independent pinned ring-cover solver comparisons. The hard exact-cover checker also constructed connected satisfying lifts of 12 samples through degree seven; the unrestricted-degree statement is proved by the switching argument.
+
+## 33 · November 26, 2026
+
+The proof and geometric source lines now meet: a single supplied tangent direction suffices for unrestricted decision, and its exact first moments survive a nearly maximal SOS degree on high-girth negatives. Meanwhile an actual source refutation learner separates disjoint from odd-cover certificates in a numerically testable way. The fixed-width inverse is robust even to bounded chart perturbations and now provides model-count and oracle-complexity constraints on candidate source compilers. Keep effort on explicit SAT-equivalent tests and surviving proof systems. Numerical multi-center work advances but does not remove the model-search obligation on arbitrary input.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Ordinary division, source proofs and the true packing cone | 5,5,5,5,5 | 0.01 for unrestricted ray decision | 4.99 | 5 | 4.997 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted model search | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for unrestricted estimation | 4.97 | carried | 4.988 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 294 Python checkers in the snapshot passed in 27.47 seconds at concurrency four. The C++ controls passed in 0.28 and 0.14 seconds. Among the new checks were 65 independent SAT-to-near-color comparisons, 34 physical graph decisions including eight negatives, 20,163 additional wired rows, 512 exact face queries, 257 new cubes in 105 clause-source searches, 252 odd source identities, 1,099 finite cut-rank completions and 5,600 square corank-one identities. Proofs, numerical formulas, conditional field estimates and finite checks have separate scopes.

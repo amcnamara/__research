@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 33 results and next tests
+
+1. Exploit additional algebraic structure of the one-third direction and the three disjoint perfect packings on positive instances. Formulate the full-support finite-field condition and price the obstruction to changing a supplied near solution into an exact one. [Uniform ray](branches/uniform-thirds-packing.md)
+2. Identify a noncanonical odd or weighted clause selector on the hard exact-cover negative family. Every ordered or other disjoint bounded-width selector system has a saturated member there. Can a succinct arithmetic identity overcome this barrier even in characteristic two? [Clause-search theorem](branches/saturation-and-clause-search.md)
+3. Test ordinary quotient transfer on the original unpadded source by a proof-specific method that does not represent every new root in one finite algebra. The existing index barrier prices that simultaneous representation, not all possible proof transformations. [Relative rank](branches/relative-quotient-padding.md)
+4. For multi-center numerical estimation go beyond four arbitrary binary words or any number of unrestricted quadratic coefficient graphs. The exact quadratic cut-rank envelope prices one chart; the joint law across several such charts remains. [Quadratic envelope](branches/quadratic-jet-density-envelope.md) · [Quartet repair](branches/quartet-grassmann-centers.md)
+5. Determine whether a tractable feasibility search or independently verified estimable partition applies to the original positive physical ring on all Hamiltonian inputs under its actual threshold. Keep kinetic and finite-precision failures distinct from exact source obstructions. [Unrestricted marginal](branches/sharp-positive-marginal-accuracy.md)
+
 ## Iteration 32 results and next tests
 
 1. Can one find an independently checkable contradiction on every negative input to the one-defect high-girth exact cover problem? Every degree greater than one has a positive connected lift. Every genuine augmentation can replace almost the entire supplied packing. [Hard source](branches/one-defect-exact-covers.md) · [Distance and local boundary](branches/three-hole-augmentations.md)
