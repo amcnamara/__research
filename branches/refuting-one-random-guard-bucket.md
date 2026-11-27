@@ -1,0 +1,36 @@
+# One excluded group of random guard assignments suffices for search
+
+A guard search routine can make progress by reporting one impossible combination of $h$ marked bits. It need not identify any one of their true values. The following threshold compares the routine with a uniform guess; for $h$ growing, even a blind guess of an impossible combination is usually correct on an isolated input.
+
+Take an exact native word $w$ of length $n$, a uniform binary $h\times n$ matrix $R$, and $Q=2^h\le\operatorname{poly}(n)$. Print $h$ guard outputs spelling $Rw$ using the [random parity annotation](reading-witnesses-from-random-guard-parity-tests.md#realizing-the-masks-on-the-native-verifier). The projections and guarantees here are on the actual signed high-girth system. A routine can abstain or report one bucket $b$ in the image of $R$. Discard unreachable replies by elimination. Define $J$ to indicate a retained report. For each candidate $x$ let
+$$
+ d_x=\mathbb E\big[J(2^{-\operatorname{rank}R}-\mathbf1_{Rx=b})\big].
+$$
+The expectation includes report coins. The first term is the exact chance a uniform word hits the reported bucket of this same matrix. If the routine soundly refutes a reachable bucket with probability $p$ and $x$ is a genuine surviving word, then $d_x\ge p/Q$. With a noisy routine, a known inverse-polynomial $|d_x|$ suffices. The criterion refers to the same $x$ across fresh matrices.
+
+## Reconstructing the original word
+
+Given a query $s\ne0$, choose $v\in\mathbb F_2^h\setminus\{0\}$ uniformly. Generate $R$ conditioned on $R^Tv=s$: draw all rows freely except one at a pivot of $v$ and determine that row by XOR. Run the reporter on the compiled instance. Return zero on abstention and $-(-1)^{v\cdot b}$ otherwise. At $s=0$ always return zero. Call the mean response $f(s)$. It is bounded by one. For a uniform $s$, the construction amounts to uniform independent $v,R$ followed by setting the contribution at $R^T v=0$ to zero. Character orthogonality gives exactly
+$$
+ \widehat f(x)
+  =\frac{1}{Q-1}\mathbb E\big[J(2^{h-\operatorname{rank}R}-Q\mathbf1_{Rx=b})\big]
+  =\frac Q{Q-1}d_x .
+$$
+Indeed the full sum of $(-1)^{v\cdot(b+Rx)}$ over all $v$ is $Q\mathbf1_{Rx=b}$. Its sum on $\ker R^T$ is $2^{h-\operatorname{rank}R}$, since $b$ is reachable. Removing this kernel excludes exactly the responses at $s=0$, even for rank-deficient $R$. Very small cases can be enumerated directly; a capped rejection from $h$ fair bits samples a nonzero $v$ to arbitrarily small inverse-polynomial error.
+
+For any known inverse-polynomial threshold $\tau$, a classical polynomial-time reporter lists every $x$ with $|d_x|\ge\tau$ with high probability. For clarity, for a length-$j$ prefix $a$ of a Walsh label its squared Fourier mass is
+$$
+   \mathbb E_{s,u}(-1)^{a\cdot u}f(s)f(s+(u,0)),\qquad
+   u\text{ uniform on }\mathbb F_2^j .
+$$
+Estimate using two independent response calls. Keep prefixes of estimated mass at least $3\tau^2/4$ at additive error at most $\tau^2/4$. The squared masses sum to at most one, so at most $2/\tau^2$ prefixes survive per level on good estimates. Cap the list accordingly and bound the estimation failure over the polynomially many tests. Test each final word on the original signed verifier. A quantum reporter can be sampled for the same algorithm with fresh preparations. With coherent circuit access the [matrix extraction theorem](reading-witnesses-from-random-guard-parity-tests.md#one-coherent-comparison) also applies: in the $Q$ addresses indexed by $v$, use signs $(-1)^{v\cdot R x}$, apply Hadamards, and test the reported bucket. For each two distinct address labels the transformation of public bits now replaces a pivot mask row by $R^T(v+v')$ and keeps the other rows. It is still bijective. Excluding its zero value gives the same centering. The quantum bound for this binary effect is $4d_x^2/(Q-1)$ per word with one mask-independent side state.
+
+On a successful independent isolation, exactly one original raw word extends through the annotations. A polynomial-time routine that can refute even one reachable bucket on a noticeable fraction of fresh annotated instances for each such isolate would put SAT in RP (BQP for a quantum routine). One can also omit isolation if the guarantee already holds for a common word on every YES. A blind reachable-bucket guess has $d_x=0$ for every $x$, since it hits $Rx$ with probability $2^{-\operatorname{rank}R}$ conditional on $R$. Counting exclusions without this subtraction would give a false criterion.
+
+## Why restricting just the new guards does not certify a bucket
+
+There are two exact limitations on the same annotation. Write $g$ for its block-site incidence girth. Pin any $h$ guards with $4h<g$ and take all native blocks at these guards; relax the other guards separately at each occurrence. Every bucket passes the resulting raw 2-SAT check, including on NO. To see this, make a bipartite graph between the pinned guards and the right sites in their blocks. A guard meets each right site at most once by incidence girth greater than four. A shortest cycle in this bipartite graph would have at most $2h$ edges. Expand every guard-to-right adjacency through its incident native block; when two consecutive spokes use the same block, take the two-edge route between the rights through that block. This produces a simple native incidence cycle of length at most $4h$. Thus the bipartite graph is a forest. Expanding each guard star into its tree of actual test nodes and right leaves preserves acyclicity, so the retained right graph is a forest as well. Every active equality and every inactive NAND admits a child value at either given parent value. Rooting each tree supplies a satisfying right word for all retained tests. On any omitted block at least one left value is legal for every right pair.
+
+There is a stronger limitation under bounded-degree sum of squares. The [degree-$2d$ native parity moment functional](high-girth-near-parity-moments.md#a-feasible-moment-functional-on-either-outcome) satisfies all raw tests and has the fair moments on left-only monomials through that degree. A nonempty row set of the permitted size with purely left boundary would have even degree at all its right vertices, requiring a right cycle; the girth bound in that construction excludes one. For a pin pattern on $h\le d$ marked sites let $P_b$ be its multilinear indicator. Its pseudoexpectation is $2^{-h}$. Conditioning by $L_b(f)=2^h L(P_b f)$ yields a degree-$2(d-h)$ feasible functional for the **pinned** raw system. Boolean reduction gives $L(P_b q^2)=L((P_bq)^2)$ for $\deg q\le d-h$, and the original localized constraint equalities persist at the reduced degree. Each pin equality holds because its product with $P_b$ vanishes. Thus every named bucket of up to $h$ tags survives this refutation test, including buckets logically impossible on an isolated YES. One can take $h$ growing with $g$ while retaining growing refutation degree, subject to the stated degree bounds.
+
+The [exact checker](../experiments/refuting_one_random_guard_bucket.py) compares the centered response and its Walsh coefficients on singular and nonsingular matrices and tests the finite native conditioning calculations. A global method for producing informative exclusions on every YES remains open.
