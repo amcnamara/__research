@@ -22,9 +22,11 @@ Now multiply each of the three parts of $y$ by a common sign for that part. Use 
 $$
                m/8+(U(y)+Q(y))/16\ \le\ m\big((1-e)/8+\delta/16\big).
 $$
-Score the five explicitly.
+Score the five explicitly. The coefficient $1/2$ is optimal for this cancellation rule. If all six first and second moments of a three-sign law equal $c$ and the third moment is zero, Walsh inversion gives probability $(1-2c)/8$ at $(+,-,-)$, forcing $c\le1/2$.
 
 The independent parity branch seeks an ordinary table $a_i b_j c_{i+j}$ near $S$. On cyclic groups the [four-square decoder](decoding-even-latin-clause-phases.md) run in the ordinary sector produces one with error fraction at most $13e$, even for arbitrary $e$. For this use one must run the ordinary sector regardless of the inferred carry: the comparison in this argument is the Boolean witness. Try the four uniform sign flips of parts with product $+1$. In a cell with wrong parity the four words visit its four possible corners exactly once each, and cells of correct parity always pass. Thus one word has loss at most $13em/4$. The algorithm scores candidates from both branches without knowing $w$ or $e$. The maximum over $0\le e\le1$ of $\min(13e/4,(1-e)/8)$ is $13/108$, at $e=1/27$. Taking $\delta\le16\eta$ proves the cyclic claim.
+
+The same comparison quantifies the near-satisfiable case. For an optimal word of raw loss fraction $\tau$ and parity error $e$, the identity reads $(U+Q)/m=8\tau-2e$. The two bounds become $13e/4$ and $(1-e)/8+\tau/2+\eta$. Their intersection gives a raw loss fraction at most $13(1+4\tau)/108+\eta$. Taking the better of this output and deterministic conditional expectation under fair independent signs caps the loss at $1/8$. In particular the strict advantage extends to every fixed $\tau<1/104$ for small enough fixed $\eta$. Almost-satisfiable outputs can occur on either side of the exact cyclic reduction because the denominator is the full table size.
 
 For general finite abelian groups the ordinary-sector decoder gives error at most $27e$ if $e<1/288$. In this range its raw loss fraction is at most $27/(4\cdot288)$. Otherwise the dense branch gives at most $(1-1/288)/8+\delta/16$. This proves the stated uniform advantage without enumerating exponentially many doubling-coset signs. [Arbitrary-rank decoding](decoding-even-latin-clause-phases.md#a-robust-coboundary-decoder-at-arbitrary-two-rank)
 
