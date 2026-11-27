@@ -93,8 +93,22 @@ def main():
                     projected += sum(count*bw[z] for z, count in av.items())
                 assert F(projected, len(maps)*len(v)*len(w)) == probability + (1-probability)/2**length
                 mixed += 1
+    second_moments = 0
+    for length in (1, 2, 3):
+        for space in spaces:
+            for target in (0, 1, 4):
+                total = 0
+                count = 0
+                for rows in product(range(8), repeat=length):
+                    image = {push(x^target, rows) for x in space}
+                    scale = (1 << length) // len(image)
+                    total += sum((scale if z in image else 0)**2 for z in range(1 << length))
+                    count += 1 << length
+                assert F(total, count) == 1 + F((1 << length)-1, len(space))
+                second_moments += 1
     print("Tagged contrasts, hidden output masses, cross-setting collision tests:", tagged, hidden, mixed)
     print("Native cross-setting witnesses and exact silence probabilities:", *cross_setting_witnesses())
+    print("Exact likelihood second moments:", second_moments)
 
 
 if __name__ == "__main__":

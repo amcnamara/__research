@@ -36,3 +36,20 @@ $$
           \sqrt{\exp[-\Omega(M)]+2^{n_L+n_R-\ell}} .
 $$
 These are stopping tests for this specific pair with fair switches. At short lengths both distributions approach uniform on both sides of the promise. At long lengths their supports remain almost disjoint on both sides despite the split on YES. The intervening sketch lengths, different switch proposals and other signed samplers require separate tests.
+## Estimating the intermediate affinity by classical forward sampling
+
+For a fixed length $\ell$ define
+$$
+                 S=1+(2^\ell-1)\,\mathbb E_a2^{-\dim V_a}.
+$$
+Given a polynomial upper bound for $S$, the affinity between the two laws with a public sketch and hidden left word is **classically estimable to inverse-polynomial additive precision**. In particular this covers $\ell\le r_0+O(\log n)$. A polynomial-time verifiable uniform lower bound on the active rank, such as the one above, suffices to choose such a length. The algorithm can also use a stipulated polynomial sampling cap, with its guarantee conditional on the bound on $S$. This positive criterion permits sketch lengths at which closeness to uniform alone gives no decision.
+
+Draw a common fair matrix $\Pi$ and a uniform $\ell$-bit string $z$. For any sampled $a$ compute $R=\dim\Pi V_a$ and
+$$
+ L_c(\Pi,z,a)=2^{\ell-R}\mathbf1_{z\in\Pi(V_a+c_a)},\qquad c_a=0\ \text{or}\ b_a.
+$$
+These are binary linear solves on the printed data. The conditional mean over $a$ is the density of the appropriate sketched law at $z$ relative to uniform. Call the two conditional means $p,q$. The wanted affinity is $\mathbb E_{\Pi,z}\sqrt{pq}$. For each estimator $\mathbb E L_c=1$ and $\mathbb E L_c^2=S$. Indeed averaging over $z$ gives second moment $2^{\ell-R}$, the number of vectors in the annihilator of the projected space. For a rank-$r$ source every nonzero candidate there survives with probability $2^{-r}$ over $\Pi$, proving the formula.
+
+Independently average $K$ settings per side at the same $\Pi,z$ to obtain $\hat p,\hat q$. Each density estimate has mean squared error at most $S/K$ after averaging the public choices. Since $(\sqrt x-\sqrt y)^2\le|x-y|$, Cauchy–Schwarz twice bounds the absolute bias in $\sqrt{\hat p\hat q}$ by $2(S/K)^{1/4}$, using $\mathbb E\hat q=\mathbb E p=1$. Its second moment is $\mathbb E[pq]\le S$ by conditional independence, Jensen and Cauchy–Schwarz. Thus $K=O(S/\epsilon^4)$ and $O(S/\epsilon^2)$ independent outer trials give additive error $\epsilon$ with constant confidence. Medians amplify confidence. The likelihoods can be large on individual sketches, but their bit lengths are polynomial. Square roots can be approximated with the reserved additive precision.
+
+This makes a concrete decision test possible for any proposed native construction inside the stated budget. A guaranteed inverse-polynomial difference between YES and NO affinities about an efficiently known threshold would give SAT in BPP, hence in RP by self-reducing the original SAT formula and checking a witness. The external premise P=BQP would then give P=NP. No such uniform gap is proved here. A single small example exhibiting a gap would only calibrate the observable.
