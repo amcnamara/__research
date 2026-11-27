@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 31 results and next tests
+
+1. Determine whether the fresh randomness in the multi-center sign estimator can be removed on the exact binary charts supplied by the all-2-CNF inverse. The three-center repair works even for arbitrary subspaces. The new comparison handles any fixed list of product centers at order zero. The open case permits polynomially many derivative coefficients at more than three centers. [General 2-CNF result](branches/bijunctive-sign-density.md) · [Three-line comparison](branches/semantic-subcube-lifting.md)
+2. Test ternary languages in which feasibility under pins is tractable but existential projections can have essential constraints of unbounded arity. Which substitutes for binary consistency can recover a common section or a polynomial chart constructor? Unrestricted 3-CNF and rare disconnected models already have sharp barriers. [Existential fibers](branches/separated-grassmann-fibers.md) · [Learning boundary](branches/seeded-jet-learning.md)
+3. Search for a mechanism compiling arbitrary raw UNSAT instances into tractable cyclic quotient groups while preserving a source proof map. All ternary edge delta-matroids are now constructible. One succinct repetition hub already makes unrestricted source feasibility NP-complete, isolating a specific negative-certificate target. [Classification](branches/triangle-packing-quotients.md) · [Hard hub and syntax cost](branches/signed-dnf-parity-quotients.md)
+4. On headed rank-one source spaces, separate the structured graph-functional pigeonhole obstruction by a polynomial-time matcher or another combinatorial certificate before applying coordinate identities. The degree lower bound on all negatives rules out a uniform low-degree polynomial-calculus strategy even after eliminating low-degree affine consequences. [Construction](branches/weighted-minor-extraction.md)
+5. Keep the unrestricted positive physical marginal at its sharp accuracy as the separate direct decision target. Investigate a global source transformation or a contraction certificate for the compiled interaction on arbitrary inputs. [Occurrence boundary](branches/occurrence-and-marginal-accuracy.md)
+
 ## Iteration 30 results and next tests
 
 1. For the eight residual edge delta-matroids, can an augmenting-path obstruction or a dual certificate be converted into a short ordinary source proof on all negative mixtures? A mathematical decision theorem without a verified algebraic proof map is insufficient. [Weighted-prefix boundary](branches/pfaffian-prefix-quotients.md)

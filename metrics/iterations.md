@@ -533,3 +533,17 @@ The largest new constructive advance is weighted proof synthesis on actual ordin
 | Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | 5 | 5.000 | 5.0 | 0 | 4.93 |
 
 All 264 Python checkers in the suite run passed in 25.32 seconds at concurrency four. The C++ controls passed in 0.28 and 0.14 seconds. The local tests include 2,368 matching deletion values, 38 off-cube weighted proofs, 1,177 finite-field minors, 1,887 small jet-learning comparisons and one remote 60-site example, 270 physical deconvolutions, 540 exact reconstructed soft clauses, and 30 complete physical reset rings. The polynomial-time guarantees use the proof and explicit dependencies; finite examples are controls.
+
+## 31 · November 26, 2026
+
+The 2-CNF sign branch reached its full source-language target, with both a bounded-chart inverse and an independent numerical construction. The proof-construction branch closed the eight residual predicates and established a succinct hardness boundary on a simple star. Weighted minors extract scrambled blocks but parsimoniously hard sources survive every bounded-degree headed refutation mechanism tested. Preserve resources on raw source structure, deterministic scalar estimation and the succinct hub. No unrestricted decision algorithm or separation was obtained.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Ordinary division and field padding | 5,5,5,5,5 | 0.01 for unrestricted hubs | 4.99 | 5 | 4.993 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.02 for general ternary inverse | 4.98 | 5 | 4.997 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for unrestricted estimation | 4.97 | carried | 4.988 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | 5 | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 271 Python checkers in the suite snapshot passed in 25.42 seconds at concurrency four. A subsequently completed checker separately passed 320 nested term and 100 star controls. The C++ controls passed in 0.27 and 0.15 seconds. Local controls included 4,170 bijunctive tables and 40,683 ternary relation-space comparisons, 1,422 private alternating-polynomial checks, 270 signed cuts and 35 complete twelve-site reconstructions, 6,489 marked-graph decisions, 2,000 signed term/component equivalences, and 650 disjoint-pair comparisons. The unbounded assertions rely on the proofs and their named external dependencies.

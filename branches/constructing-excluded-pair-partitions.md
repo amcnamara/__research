@@ -1,0 +1,32 @@
+# Constructing independent shores for two excluded induced subgraphs
+
+Fix positive integers \(k,b,r\). In a graph with no induced matching of \(k\) edges and no induced complete \(r\)-partite graph with \(b\) vertices in each part, one can construct a partition into boundedly many independent sets and one set of bounded independence number. The bounds and the polynomial exponent are effective. The construction uses the one-vertex extension argument in Chudnovsky, Scott and Seymour. Its existential test for a partition can be replaced by searches for four fixed induced subgraphs. [Chudnovsky–Scott–Seymour, *Excluding pairs of graphs*, Lemma 2.1, JCTB 2014](https://web.math.princeton.edu/~mchudnov/cographs.pdf)
+
+## EP-PART. Parameters and running time
+
+Write \(H_k=kK_2\), and let \(J_r\) be the join of \(r\) independent \(b\)-sets. Set
+\[
+ M=\max(2\lceil k/2\rceil,b\lceil r/2\rceil),\qquad
+ P=2(M+1)^M,\qquad h=\lceil\log_2 k\rceil+\lceil\log_2 r\rceil .
+\]
+The output has at most \(P^h\) independent sets and one additional set \(X\) with \(\alpha(G[X])\le(b-1)P^h\). A conservative running time in the adjacency-matrix model is \(f(k,b,r)(n+1)^{2M+3}\). If desired, first test the two forbidden patterns by enumerating ordered vertex tuples. The same exponent suffices since \(2k,br\le2M\). Return the exhibited induced subgraph if either test succeeds. Empty shores may be discarded.
+
+If \(k=1\), all vertices form one independent set. If \(r=1\), the whole graph has independence number at most \(b-1\). Otherwise split the components of \(H_k\) into two groups of sizes \(\lfloor k/2\rfloor,\lceil k/2\rceil\), and split the \(r\) parts of \(J_r\) in the same way. Write the resulting graphs as \(H_1,H_2,J_1,J_2\) locally. The \(H\) pair is anticomplete and the \(J\) pair is complete. The following construction gives at most \(P\) classes, each a singleton or missing one specified member of this four-graph list. A singleton is independent. A class missing \(H_i\) still excludes the original \(J_r\), so recurse with the smaller matching parameter. A class missing \(J_i\) still excludes \(H_k\), so recurse with the smaller number of parts. Along every branch \(h\) drops by at least one. Each leaf is independent or has independence number at most \(b-1\). Union all leaves of the second kind. An independent set in their union has size at most the sum of their independence bounds, regardless of edges between leaves.
+
+## Implementing the one-vertex extension argument
+
+Put \(m=\max(|H_1|,|H_2|,|J_1|,|J_2|)\le M\). By interchanging the components or taking the complement of the host and interchanging the roles of \(H\) and \(J\), assume \(|H_1|=m\). Complementing also complements the four target patterns, so a missing-pattern certificate translates back. Choose \(z\in H_2\) and put \(H^*=H_1\cup\{z\}\). For \(T\subseteq V(H_1)\), an induced embedding \(g:H^*[T]\to G\), and \(s\in V(H^*)\setminus T\), let \(Y_s(g)\) be all unused host vertices that extend \(g\) to \(s\) with the prescribed adjacencies to \(T\). Labels \(s\) remain distinct even when two extension sets coincide.
+
+The subroutine returns **some** \(s\) and a partition of \(Y_s(g)\) with at most \(\phi(t)\) classes, each a singleton or explicitly missing one target, where \(t=|T|\), \(\phi(m)=1\), and \(\phi(t)=2(m+1)^{m-t}\) for \(t<m\). At \(t=m\) take \(s=z\). All candidates are anticomplete to the embedded \(H_1\), so their graph is \(H_2\)-free.
+
+At \(t<m\), choose any \(s\in V(H_1)\setminus T\). For every \(v\in Y_s(g)\), recurse after extending \(g(s)=v\). Store the returned label \(d\ne s\) and partition, and group \(v\) by this label in a set \(Z_d\). There are at most \(m-t\) groups. Test each group for induced copies of all four fixed target graphs by exhaustive tuples.
+
+* If each group misses some target, return \(s\) and these very groups, labelling each with a target it misses. This step also handles an empty \(Y_s(g)\).
+* Otherwise take a group \(Z_d\) containing all four. The returned label will be \(d\), and put \(A=Y_d(g)\). If \(s,d\) are nonadjacent in \(H^*\), choose an induced copy \(B\) of \(J_1\) inside \(Z_d\). Output \(A\cap B\) as singleton parts. The vertices of \(A\setminus B\) complete to \(B\) are \(J_2\)-free, since a copy there would join with \(B\) to give the forbidden \(J\). Assign each remaining vertex to the first \(v\in B\) to which it is nonadjacent. The assigned vertices form a subset of \(Y_d(g\cup\{s\mapsto v\})\), by the definition of an extension. Restrict the stored child partition for \(v\) to this subset.
+* If \(s,d\) are adjacent, take \(B\) inducing \(H_1\) inside \(Z_d\). After removing \(A\cap B\) as singletons, the vertices anticomplete to \(B\) are \(H_2\)-free. Assign each other vertex to its first neighbor in \(B\) and restrict that neighbor's stored child partition. These are the required adjacent extensions.
+
+In the last two cases \(B\) need not be contained in \(A\), which is why the singleton term uses the intersection. There are at most \(m\phi(t+1)+m+1\le\phi(t)\) classes. In the first case \(m-t\le\phi(t)\). Starting with the empty embedding gives \(Y_s(g)=V(G)\) for every label, proving the asserted split. In particular a putative oracle for deciding whether \(Y_s(g)\) admits a partition never enters this algorithm.
+
+The extension recursion has at most \(O_m((n+1)^m)\) calls. At each call one can find and record all required pattern witnesses in \(O_m((n+1)^m)\) adjacency probes and restrict the stored partitions using polynomial bookkeeping. The outer recursion has at most \(1+P+\cdots+P^h\) nodes since its child count is bounded independently of \(n\). These estimates yield the displayed time bound. Ties can use the given vertex order throughout. Checking the final bounded independence number by exhaustive search is optional and may have a larger parameter-dependent exponent. The construction already certifies the bound by its labelled leaves.
+
+Given these shores, one can enumerate the possible independent selections in \(X\), pin their neighbors, and apply the bipartite neighborhood-union expansion to each pair of remaining shores. There are boundedly many pairs. Their subcube sums multiply coefficientwise to give a polynomial-length product expansion at fixed parameters, hence exact evaluation at a prescribed determinant-sign query. This supplies the decomposition required by the direct route independently of jet learning. [Bipartite expansion and the density tests](independent-set-density-inverse.md)
