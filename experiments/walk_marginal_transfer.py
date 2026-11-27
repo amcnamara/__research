@@ -50,6 +50,61 @@ def intersection_from_marginals(visited):
     return total
 
 
+def check_prefix_extraction():
+    # A fresh uniform slot at each of 16 steps makes the pointwise walk
+    # statistic exactly acceptance**16. Use the same native weighted tests.
+    acceptance = {word: Fraction(sum((word[i], word[j]) in allowed
+                                     for i, j, allowed in (TESTS[s] for s in SLOTS)), 4)
+                  for word in product(range(2), repeat=4)}
+    statistic = {word: value**16 for word, value in acceptance.items()}
+    threshold = Fraction(1, 2)
+    z = (1 - threshold + Fraction(1, 16))**16
+    assert all(statistic[word] <= z for word, value in acceptance.items() if 1 - value >= threshold)
+    initial = sum(p * statistic[w] for w, p in LAW.items())
+    assert initial >= 4 * z
+
+    # The 96 leading fair bits do not occur in a test. Condition directly
+    # on their values, without dividing rounded estimates of their joint mass.
+    leading = 96
+    n = leading + 4
+    error = z / (8 * n)  # q = 2
+    evidence = Fraction(1)
+    surplus = initial - 3 * z
+    suffix = ()
+    rare = unsupported = 0
+    for i in range(n):
+        target = 3 * z - (i + 1) * z / n
+        compatible = [(w, p) for w, p in LAW.items() if w[:len(suffix)] == suffix]
+        total = sum(p for _, p in compatible)
+        scores = []
+        for bit in (0, 1):
+            if i < leading:
+                child = compatible
+                factor = Fraction(1, 2)
+            else:
+                child = [(w, p) for w, p in compatible if w[i - leading] == bit]
+                factor = Fraction(1)
+            chance = factor * sum(p for _, p in child) / total
+            signed = factor * sum(p * (statistic[w] - target) for w, p in child) / total
+            # An unsupported child may return a positive estimate within tolerance.
+            estimate = signed + (error if not chance or bit else -error)
+            scores.append((estimate, bit, chance, signed))
+            unsupported += chance == 0
+        estimate, bit, chance, signed = max(scores)
+        assert estimate > error and chance > 0
+        assert evidence * signed >= surplus / 2
+        surplus = evidence * signed
+        evidence *= chance
+        assert evidence >= z / 2**(i + 1)
+        rare += evidence < Fraction(1, 2**80)
+        if i >= leading:
+            suffix += (bit,)
+    assert suffix == (0, 0, 0, 0) and evidence == LAW[suffix] / 2**leading
+    assert rare == 20 and unsupported == 2
+    assert statistic[suffix] > 2 * z and 1 - acceptance[suffix] == Fraction(1, 4) < threshold
+    print("100 approximate prefix choices, 20 rare prefixes, 2 unsupported children and native loss 1/4 passed")
+
+
 def check_repairs():
     # Parity reweights a six-bit law. Each bit given all five others still
     # has both probabilities at least 1/3. Score the five path inequalities.
@@ -108,6 +163,7 @@ def main():
         assert direct == queried / sum(counts.values())
     print("80 two-sided survival bounds and 5 weighted joint scores passed on 1,364 walks")
     check_repairs()
+    check_prefix_extraction()
 
 
 if __name__ == "__main__":

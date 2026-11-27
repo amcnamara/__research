@@ -19,6 +19,36 @@ Put \(u=1-\gamma+\varepsilon-\eta\) and \(v=1-\gamma+2\eta\), so \(0<v<u\le1\). 
 
 Enumerate the polynomially many walks and average their all-pass probabilities. For each walk, enumerate assignments to its distinct residual labels and sum the joint masses of those passing every visited test. Repeated slots, shared endpoints, and a test with two occurrences of the same label use a single value for each distinct coordinate. With alphabet size \(q\), additive error at most \(v^t/(4q^{rt})\) per marginal atom gives total error at most \(v^t/4\) in the average. Compare with \(2v^t\). This decides SAT. A SAT witness follows by applying the decision procedure to the usual bit restrictions of the **original** SAT instance, rerunning the reduction each time. For the quantum variant amplify each numerical query to succeed simultaneously across the polynomial enumeration with bounded total failure probability. The proof uses neither a mixing assumption on the proposal nor a way to condition on a linear-length prefix.
 
+## Recovering a word on the same native instance
+
+Write \(z=v^t\), let \(n\) count the residual labels, and write \(H(\pi)=\mathbb E_Q[h_t\mid\pi]\) for a supported prefix in a fixed order. The pointwise walk bound applies to **every** word whose original loss is at least \(\gamma\), even on a YES instance. Thus any supported final word with \(h_t>z\) lifts to a native word of loss strictly below \(\gamma\). The initial guarantee is \(H(\varnothing)\ge4z\). With exact prefix evidence, at each site take a positive-probability child maximizing \(H\). Its value is at least the parent's by averaging. This produces the native word on this one instance. Recovering an original SAT assignment from such a low-loss word still depends on the upstream reduction's decoding guarantees.
+
+If support is known and supported child statistics have additive error at most \(z/(4n)\), maximizing their estimates loses at most \(z/(2n)\) per choice. For an oracle supplying only normalized approximate prefix marginals, the following choice also certifies positive support before entering a child. Handle \(n=0\) by scoring the empty word. At step \(i=1,\ldots,n\) set \(c_i=3z-iz/n\) and \(c_0=3z\). Using just the current prefix \(\pi\), estimate each signed score
+\[
+ D_b=\mathbb E_Q[(h_t-c_i)\mathbf1_{X_i=b}\mid\pi]
+\]
+within \(e=z/(4qn)\). For each walk, include the next site among the distinct queried coordinates and weight each assignment by \((\mathbf1_{\rm all\ pass}-c_i)\mathbf1_{X_i=b}\). Since \(4z\le1\), the coefficients have magnitude at most one. Marginal atom accuracy \(e/q^{rt+1}\) suffices after summation and averaging. Take the largest estimate, stopping with failure if it is at most \(e\). Whenever a child is selected under the approximation guarantee its true score is positive and hence its probability is positive.
+
+For the YES guarantee put \(S_i=Q(\pi_i)(H(\pi_i)-c_i)\) along the chosen path. Since \(S_0\ge z\) and the sum of the child scores is \(H(\pi_{i-1})-c_i\), the largest estimate exceeds \(e\) whenever \(S_{i-1}>0\). The chosen child's true score is at most \(2e\) below the largest true one. Thus
+\[
+ S_i\ge S_{i-1}/q+Q(\pi_{i-1})[z/(qn)-2e]\ge S_{i-1}/q .
+\]
+Every selected prefix has mass at least \(zq^{-i}\), since \(H-c_i\le1\). At completion \(h_t>2z\). Evaluate the actual native verifier on the lifted word. This last check also gives a YES-only version of the oracle hypothesis: a uniform polynomial-time routine accurate for the required prefixes on every YES suffices for deterministic gap decision if malformed outputs, invalid lifts and timeouts under the polynomial cap reject on all inputs.
+
+Normalized answers need only inverse-polynomial additive accuracy, including at prefixes with exponentially small probability. Dividing two unconditional estimates with merely inverse-polynomial additive error gives no such accuracy in general. Exact rational evidence, or joint and evidence estimates accurate relative to the prefix mass, suffices. The forest construction instead computes constant-arity pinned native test means. Its comparison bound charges \(\sum_s P(s)D_{\rm KL}(P(\cdot\mid s)\Vert Q(\cdot\mid s))\) and permits an arbitrarily large divergence between separator marginals, subject to positive proposal support on the comparison branches. [Separator and entropy proof](forest-gap-derandomization.md#dependent-proposals-and-boundary-information)
+
+The finite control makes 100 approximate choices, including 96 leading fair bits. The final evidence mass is \(2^{-96}/10\) and the original native loss is \(1/4\) against a threshold of \(1/2\). [Prefix evidence checker](../experiments/walk_marginal_transfer.py)
+
+### Finding a short pin with a low conditional native score
+
+There is an intermediate conclusion using only **unconditioned** logarithmic marginals on the current instance. Put \(\gamma'=\gamma-\varepsilon/2\) and \(w=1-\gamma'+2\eta<u\). Write \(L\) for normalized native loss and take \(t=O(\log N)\) large enough that \(N^{-k}(u/w)^t\ge4/\varepsilon\). The good YES words contribute at least \((\varepsilon/2)N^{-k}u^t\) to \(\mathbb E[(\gamma'-L)h_t]\). Negative contributions come only from words with \(L>\gamma'\), where the all-pass probability is at most \(w^t\). Hence the expected signed statistic is at least \(w^t\).
+
+Averaging over walks and summing over the passing endpoint assignments of each walk yields a walk and a pin event \(A\) on at most \(rt\) sites with
+\[
+ \gamma'Q(A)-\mathbb E[L\mathbf1_A]\ \ge\ \rho=w^t/q^{rt}.
+\]
+Enumerate those walk assignments and compute the left side by adding one original test's endpoints at a time, using at most \(rt+r\) unconditioned sites. Estimating each score to \(\rho/4\) is sufficient: the maximizing estimate gives a true score at least \(\rho/2\), so its pin has probability at least \(\rho/2\) and conditional mean loss below \(\gamma'\). This pin is a polynomial-mass starting point for an oracle that supports arbitrary initial pins followed by prefix evidence. Thereafter constant-arity native test expectations suffice. For example, apply the signed-score rule to the statistic \(1-L\), whose initial expectation exceeds \(1-\gamma+\varepsilon/2\), with thresholds decreasing to \(1-\gamma+\varepsilon/4\). A walk is no longer needed during this completion step. Constructing the short pin alone still leaves the unassigned native labels to be recovered.
+
 ## Removing slack with local repairs
 
 For this extension suppose original residual scores are sums of unit-weight, bounded-arity tests, each variable occurring in at most a fixed number \(D\). Hence the graph joining variables in a common test has degree at most a constant \(d\). Now assume only inverse-polynomial probability of loss **strictly below** the NO threshold \(T\) in unnormalized units. Suppose also that under the proposal the conditional probability of each allowed value at a site is at least a fixed \(b>0\) given any positive-probability assignment of the other sites. Each site's allowed domain here is an explicitly known fixed set, and words in the product of those domains have valid lifts. The logarithmic-marginal transfer still gives deterministic SAT decision.
