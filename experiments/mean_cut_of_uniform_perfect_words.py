@@ -124,9 +124,14 @@ def eliminate(factors, variable):
 
 def physical_totals(n, edges, copies):
     triples, groups = physical_graph(n, edges, copies)
+    occurrences = Counter(site for row in triples for site in row)
+    assert all(occurrences[u] >= 2 and occurrences[v] >= 2 and occurrences[leaf] == 1
+               for u, v, leaf in triples)
     table = {}
     for u, v, leaf in product((0, 1), repeat=3):
         weight = int(not (u == v == leaf))
+        if weight:
+            assert (u != v) + (u != leaf) + (v != leaf) == 2
         table[(u, v, leaf)] = weight, weight * (u != v)
     factors = [(scope, table) for scope in triples]
     for _, _, leaf in triples:
