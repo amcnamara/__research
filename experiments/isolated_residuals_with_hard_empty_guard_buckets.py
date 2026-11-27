@@ -47,6 +47,15 @@ def check_ports():
     return mux_tests
 
 
+def check_pad_section():
+    # Edge controls alternate between the pad's false-literal test and the
+    # mode's false-literal test. The only reversed endpoint belongs to a mode edge.
+    for pad in BITS:
+        edges = ((pad, 0, 0), (0, 0, 0), (pad, 0, 0), (0, 0, 1))
+        assert all(passes(*edge) for edge in edges)
+    return len(BITS)
+
+
 def test_hashed_gate_circuit():
     # XOR = (x OR y) AND NOT (x AND y). Hash x XOR y to a specified bit.
     # Include two synchronized data copies and count *every* internal extension.
@@ -107,6 +116,7 @@ def check_isolation():
 
 if __name__ == "__main__":
     print("Typed port, left/left wire and AND comparisons:", check_ports())
+    print("Unit pad directions with constant right choices:", check_pad_section())
     print("Two-layer XOR hash counts including auxiliary bits:", test_hashed_gate_circuit())
     checked, smallest = check_isolation()
     print("Nonempty three-bit witness sets checked:", checked)
