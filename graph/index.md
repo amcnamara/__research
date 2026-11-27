@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Direct search on a balanced projection verifier
+
+The bounded-occurrence gap source, a ten-symbol clause encoding and bounded differences give an exponential upper bound on direct success for independent, sufficiently balanced clause-root laws, on every YES of the specified reduction. Conditional expectations convert inverse-polynomial success with fixed slack for evaluable independent proposals into deterministic gap search. After one-way substitution, any per-root majority operations leave at least half the source clause count in individually unpreserved tests. The outstanding dependency for an equality proof is a uniform procedure meeting the success criterion across the reduction image. [Derivations and scope](../branches/balanced-projection-residual.md)
+
 ### Second moments of clause-dependent spin proposals
 
 | Result | Dependencies and scope | Remaining obligation |

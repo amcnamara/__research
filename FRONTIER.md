@@ -2,6 +2,8 @@
 
 ## Leading questions across disciplines
 
+On the balanced clause-to-variable reduction, a candidate must coordinate the suggestions for a shared variable or bias them using the whole input. Test direct success after scoring the lifted word. For an evaluable independent proposal, an inverse-polynomial chance with a fixed margin below the NO threshold already suffices for deterministic polynomial-time search. On Dinur's own image, the missing evidence is which overlapping projections survive simplification and how those choices can be found. [Transfer and obstruction](branches/balanced-projection-residual.md)
+
 **Active objective.** Find a clause-dependent sampler that reuses shared variables and handles many mutually dependent residual clauses on the gap-reduction image. The XOR example requires transmitting linearly many independent bits across every balanced cut in the stated product-mixture model. The signed-equality example requires sufficient sign information and sufficiently rare source defects. Test the full physical \(C\) for a specified proposal, or verify that it finds a low-violation word on each gap-YES input with inverse-polynomial probability. Revisit the arithmetic update when a concrete identity suggests how to construct it. [Connected counterexamples](branches/sampler-counterexamples.md) · [Direct gap-source criterion](branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
 
 ### Tests on connected sampler proposals
