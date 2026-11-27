@@ -140,6 +140,38 @@ def ordinary_candidates(g, preferred):
         yield from product(*parts)
 
 
+def sampled_response_controls(h, pair, optimum, words, rng):
+    """Use true signs on sampled sites and check the loss on each approximate response."""
+    d = len(h[0])
+    ab,ac,bc = pair[0,1],pair[0,2],pair[1,2]
+    a0,b0,c0 = optimum
+    nonoptimal = 0
+    for t in (1,2,3):
+        for _ in range(4):
+            bsites,csites,next_cs = [[rng.randrange(d) for _ in range(t)] for _ in range(3)]
+            exact_a = [h[0][i]+dot(ab[i],b0)+dot(ac[i],c0) for i in range(d)]
+            estimate_a = [t*h[0][i] + d*(sum(ab[i][j]*b0[j] for j in bsites)
+                                         +sum(ac[i][k]*c0[k] for k in csites)) for i in range(d)]
+            a = tuple(map(minimize,estimate_a))
+            err_a = sum(abs(ae-t*at) for ae,at in zip(estimate_a,exact_a))
+            assert t*dot(exact_a,a) <= t*min(dot(exact_a,x) for x in words)+2*err_a
+            exact_b = [h[1][j]+sum(a[i]*ab[i][j] for i in range(d))+dot(bc[j],c0)
+                       for j in range(d)]
+            estimate_b = [t*(h[1][j]+sum(a[i]*ab[i][j] for i in range(d)))
+                          +d*sum(bc[j][k]*c0[k] for k in next_cs) for j in range(d)]
+            b = tuple(map(minimize,estimate_b))
+            err_b = sum(abs(be-t*bt) for be,bt in zip(estimate_b,exact_b))
+            assert t*dot(exact_b,b) <= t*min(dot(exact_b,x) for x in words)+2*err_b
+            exact_c = [h[2][k]+sum(a[i]*ac[i][k]+b[i]*bc[i][k] for i in range(d))
+                       for k in range(d)]
+            c = tuple(map(minimize,exact_c))
+            assert dot(exact_c,c) == min(dot(exact_c,x) for x in words)
+            regret = energy(h,pair,(a,b,c))-energy(h,pair,(a0,b0,c0))
+            assert 0 <= t*regret <= 2*(err_a+err_b)
+            nonoptimal += regret > 0
+    return nonoptimal
+
+
 def solve_control(moduli, rng, planted):
     g = Group(moduli)
     d,m = g.n,g.n*g.n
@@ -159,7 +191,9 @@ def solve_control(moduli, rng, planted):
     for w in product(words,repeat=3):
         loss, e, low = raw(cells,w), errors(w), energy(h,pairs,w)
         assert 8*loss == low + 2*e
-        min_energy, min_loss, min_err = min(min_energy,low), min(min_loss,loss), min(min_err,e)
+        if low < min_energy:
+            min_energy, optimum = low, w
+        min_loss, min_err = min(min_loss,loss), min(min_err,e)
     dsites = range(d)
     full = [tuple(zip(dsites,v)) for v in words]
     census = list(reduction_candidates(h,pairs,full))
@@ -181,18 +215,19 @@ def solve_control(moduli, rng, planted):
         assert 16*sparse_raw <= 2*(m-e)+sampled_gap
         assert 108*min(quad,best_phase) <= 13*m
         assert 72*m*isolated <= 9*m*m-e*e
-    return len(words)**3, sampled_gap
+    return len(words)**3, sampled_response_controls(h,pairs,optimum,words,rng)
 
 
 if __name__ == '__main__':
     local = local_checks()
     matrices = row_certificates()
     rng = Random(824)
-    count = max_gap = 0
+    count = regret_cases = 0
     for moduli,repeats in [((2,),6),((3,),12),((4,),3),((2,2),2)]:
         for t in range(repeats):
-            n,gap = solve_control(moduli,rng,t != 0)
+            n,regrets = solve_control(moduli,rng,t != 0)
             count += n
-            max_gap = max(max_gap,gap)
+            regret_cases += regrets
     print('Local raw and flip cases, exhaustive signed matrices:', local, matrices)
-    print('Full-word expansions, largest one-sample energy excess:', count, max_gap)
+    assert regret_cases > 0
+    print('Full-word expansions, sampled responses with positive regret:', count, regret_cases)
