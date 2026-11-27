@@ -2,7 +2,7 @@
 
 Fix the [binary native verifier](switching-expander-covers-for-sat.md) with polynomially many bits, constant test arity $k$, perfect completeness and fixed NO loss threshold $\gamma>0$. A classical sampling circuit with output law $P$ specifies its *ideal coherent sample* $\sum_y\sqrt{P(y)}|y\rangle$. Preparing this normalized state may be computationally hard.
 
-The following are equivalent.
+Readout gates come from a fixed finite set with polynomial-time computable entries, or are uniformly specified to the requested polynomial precision. The following are equivalent.
 
 1. SAT belongs to statistical zero knowledge (SZK).
 2. There is a deterministic polynomial-time constructor of one classical sampling circuit and a constant-depth quantum readout with bounded gate arity. On every YES input, the ideal coherent sample followed by this readout produces a native word of loss at most $\gamma-\varepsilon$, with inverse-polynomial probability for some fixed $\varepsilon>0$.
