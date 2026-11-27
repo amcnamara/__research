@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### One-port sampling and the choice of two-port planes
+
+Fixed feasible tables with primary marginals in \([p,1-p]\), a pin gadget and an adaptive Bernoulli lower bound rule out one-port success on every YES of a constant-overhead extension. Affine-plane sampling with a known witness attains constant perfect success from two ports. Two weight-two normals encode signed NAE; weight-two and weight-three normals encode guarded inequalities on a private triangle. Both give bounded-occurrence gap-hard support selection. Requiring jointly uniform source marginals adds a separate constant total-variation gap even with a known word in every support. [Port proof](../branches/shared-port-rounding.md) · [NAE reduction](../branches/two-plane-projection-choice.md) · [Both menu types and the realization gap](../branches/uniform-plane-realization.md)
+
 ### Canonical forest failure on the doubled projection verifier
 
 The ten-symbol projection reduction, the two-switch correlation bound and bounded differences give exponentially small native forest success on every YES after optimal Boolean reconciliation. Conditioning on symmetric incidence flips preserves the bound. Coupling whole transition maps also permits \(o(m)\) total edge-table variation, including new positive mass on failed tests. For the additional clause-response step, acyclic incidence graphs have a zero-loss forest and explicit bounded-occurrence blocks force exponential failure at each fixed \(0<\gamma<1/8\). The latter family has no established outer-image provenance. [Canonical proof](../branches/balanced-forest-rounding.md) · [Noisy maps](../branches/noisy-projection-forests.md) · [Two responses](../branches/second-clause-response.md)
