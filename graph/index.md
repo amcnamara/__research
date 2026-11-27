@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Source projection on the guarded contextual reduction
+
+A common pure state gives one locally perfect Gram of rank at most four on both outcomes. Reordering the six literals isolates each old observable in the split contexts, so a rank-\(r\) anchored source correlation matrix has a locally perfect extension of rank at most \(4r\). Independently, four-atom odd-parity source laws give classically perfect whole-block marginals and a single Gram in the original order. A bounded-occurrence normalization permits full overlap agreement. The determinant test and padded-face obstruction restrict a successful constructor. [Proof and finite controls](../branches/contextual-source-projection.md)
+
 ### One-port sampling and the choice of two-port planes
 
 Fixed feasible tables with primary marginals in \([p,1-p]\), a pin gadget and an adaptive Bernoulli lower bound rule out one-port success on every YES of a constant-overhead extension. Affine-plane sampling with a known witness attains constant perfect success from two ports. Two weight-two normals encode signed NAE; weight-two and weight-three normals encode guarded inequalities on a private triangle. Both give bounded-occurrence gap-hard support selection. Requiring jointly uniform source marginals adds a separate constant total-variation gap even with a known word in every support. [Port proof](../branches/shared-port-rounding.md) · [NAE reduction](../branches/two-plane-projection-choice.md) · [Both menu types and the realization gap](../branches/uniform-plane-realization.md)
