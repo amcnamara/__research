@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 35 results and next tests
+
+1. Encode simplex slices by phase-dependent equalities of event probabilities on a one-edge-defective ternary choice system. Investigate linear minimum support and exponential replication denominators on the physical exact-cover family, while keeping the five-term signed explanation explicit. [Current exact and robust gaps](branches/sparse-uniform-packings.md)
+2. Give an unconditional side-circuit constructor for the shared affine-product target beyond disjoint blocks, or establish an intrinsic obstruction to normalizing its side coefficients. [Actual IPS equivalence](branches/local-dictionary-side-terms.md)
+3. Determine whether the fixed positive-spacer classification survives alternative hard input arrangements at bounded occurrence or leads to a tractable wider sampler. [Two-control boundary](branches/short-implication-spin-blocks.md)
+4. Transfer the completed deterministic estimator for quadratic charts to a source reconstruction algorithm where genuine witnesses are not yet given. For higher-order inputs target an actual joint cubic interaction. [Quadratic conclusion](branches/arbitrary-quadratic-jet-density.md)
+5. Use the local incomplete-packing estimator to price the precision needed for exact decisions, and seek a global perfect-face algorithm governed by a smaller invariant than the full incidence graph. [Incomplete estimator](branches/localizing-incomplete-packings.md)
+
 ## Iteration 34 results and next tests
 
 1. Determine precisely which fractional one-third points on one-overlap instances have a finite small equal-weight decomposition, and whether directions from a pair of known optimal vertices can be tested outside the low-homology regime. Distinguish fractional colorings from proper three-partitions on instances beyond the hard prism promise. [One overlap](branches/one-overlap-packing.md)

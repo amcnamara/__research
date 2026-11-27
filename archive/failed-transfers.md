@@ -307,3 +307,12 @@
 | One extra field bit repairs the supplied near flow wherever the critical exponent is at most three. | The three zero slacks form a dependent triple; no single additional bit can make them all nonzero. Two extra bits suffice for that prescribed projection. [Critical exponent](../branches/three-zero-flows.md) |
 | An odd subcube selector necessarily bypasses the prior disjoint Hitting obstruction. | Formal completion converts every such certificate to PCR; mod-three contradictions retain exponential lower bounds over characteristic two after the uniform-third compiler. [Odd proofs](../branches/odd-hitting-side-terms.md) |
 | The hard near coloring can be fixed by a sequence of ordinary Kempe switches. | Even before imposing the defective edge every proper coloring can have only global palette permutations in its Kempe class. [Frozen prism](../branches/square-homology-coloring.md) |
+
+## Iteration 35
+
+| Tested implication | Obstruction or replacement |
+|---|---|
+| A displayed positive mixture or a five-term signed mixture makes compressing its true perfect packings easy. | The Kneser lift requires logarithmically many positive atoms on negatives versus three on positives, even at fixed error. Pointwise rounding of the supplied masks fails on positives. [Support theorem](../branches/sparse-uniform-packings.md) |
+| The constant-error perfect-mixture obstruction extends to incomplete packings. | A random separating layer and a bounded local marginal LP give a deterministic fixed-error estimate. At high girth three local color classes suffice inside each shell. [Local patch](../branches/localizing-incomplete-packings.md) |
+| Tractable satisfiability and pinning of a physical implication body suffice to estimate its marginal. | Two nearby controlled edges implement a soft cut; every printed implication admits both uniform words, while fine marginal estimation is NP-hard. [Pair gadget](../branches/short-implication-spin-blocks.md) |
+| General affine factors can replace separated literal dictionaries without changing the proof-side synthesis cost. | Even one product of bounded shared-scope affine factors encodes IPS over the eight-element field. The separated case admits a prefix-space circuit. [Proof boundary](../branches/local-dictionary-side-terms.md) |

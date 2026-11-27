@@ -589,3 +589,17 @@ Two distinct exact thresholds for cubic covers expose the difference between con
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 All 300 Python checkers passed in 27.61 seconds at concurrency four. Both C++ orbit checks passed in 0.27 and 0.15 seconds. Controls included 17,880 scalar cubic rows, 16,680 three-zero rows, 1,697 separating inequalities, 4,096 interval-period comparisons, 258 formal signed identities with 6,046 explicit side terms, 2,400 restricted character averages and 96 repeated-packet snapshots. The completeness assertions and asymptotic lower bounds rely on the mathematical arguments and named dependencies.
+
+## 35 · November 26, 2026 · Tactical review
+
+The Kneser transfer distinguishes exact positive, exact signed and approximate partial explanations of a certified point. The full quadratic computation and shared-variable proof equivalence close narrower hypotheses. The previously carried physical direction earned a new observation from the sharp transition between separated and paired implication controls. The next allocation prioritizes marginal universality and algebraic proof synthesis, leaving the objective unchanged.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Ordinary division, source proofs and packing marginals | 5,5,5,5,5 | 0.01 for unrestricted construction | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted model search | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.02 for unrestricted estimation | 4.98 | 5 | 4.992 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 307 Python checkers present in the suite snapshot passed in 28.19 seconds, and the C++ controls passed in 0.27 and 0.15 seconds. New local checks covered 68,880 physical signed-cover rows, 2,716 exact shell marginals, 34,968 two-control determinant signs, 192 physical cut thresholds, 431 direct quadratic-cofactor comparisons, 216 independent word-frame checks and 81 sparse dictionary completions. Signed certificates, positive measures, approximate partial hulls and deterministic constructors are separately recorded in the proofs.
