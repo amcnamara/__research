@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 32 allocation
+
+The fixed-width analytic inverse and the entire numerical equivalence have now been proved; additional subclasses of fixed-width CNF have lower structural priority. The remaining decision obligation concentrates in synthesizing a witness or certifying its absence on arbitrary signed inputs. A small decision tree for the Boolean truth function alone does not provide a clause locating a contradiction at a negative leaf. Test whether the geometry gives a search relation stronger than an unsigned truth-value representation, and whether a sharply delimited source with a nearly perfect witness admits a deterministic global certificate. On negative exact-cover inputs every connected nontrivial lift can be positive, and on hard positives almost the entire displayed packing can need replacement. Routine local repair and linear-integer obstructions have been exhausted by those controls. [Integral chart construction](branches/cube-cover-synthesis.md) · [Hard cover family](branches/one-defect-exact-covers.md)
+
+On the numerical side, pursue unrestricted higher-order coefficient arrays, or a genuinely simpler uniform computation of the equivalent SAT-sensitive observable. Auxiliary variables change the actual uniform determinant query and cannot be discarded just because they are uniquely defined. A second strategic route is to distinguish hidden existential witnesses and a feasible pinned constraint problem from the tractable positive proof constructors. The next tactical review remains iteration 35; the next general strategic review remains iteration 40.
+
 ## Iteration 31 allocation
 
 Raise the allocation for standard binary sign density after a global inverse theorem on all bijunctive sources. Graph independent sets, implications, conflicts of either sign and repeated physical choices now fit one structural dichotomy. Two independent numerical routes draw on different parts of the argument, so testing further tractable ternary languages and deterministic multi-center estimation has higher payoff than extending the catalogue of special 2-CNF graphs. In the full width-three case a method must still address rare or empty fibers. [Signed inverse](branches/bijunctive-sign-density.md) · [Hidden-fiber tools](branches/separated-grassmann-fibers.md)

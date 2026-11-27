@@ -1,0 +1,17 @@
+# Ternary product tags with arbitrary correlated fibers
+
+Iteration 32. In SF-SEPARATE, every tag site may now use any of the **three** binary projective lines. Let $T=\sum_{i=1}^t e_{w_i}\wedge T_i$, where $w_i$ are ternary line words on the same sites, $e_{w_i}$ is their product, and the remaining tensors $T_i$ are arbitrary. Define $s(T)=1-2p_*D(T)/p_n$. For pairwise distances at least $L$ and $t\ge2$,
+\[
+ \left|s(T)-\prod_i s(T_i)\right|\le C(t-1)2^{-L/(2\cdot3^t)},\qquad C=5+4/p_*.
+\]
+No common gauge to literal tags, uniqueness of extension, or finite-jet assumption on the fibers is required. [Binary-tag theorem](separated-grassmann-fibers.md) · [Conditional averaging bound](affine-sign-estimator.md)
+
+On $j$ equal-pattern sites there are up to three branches of the form $X,Y,X+Y$ in the two fresh uniform $N$-by-$j$ column arrays. Expose the full array $H$ on the other $m=N-j$ sites. Each branch sign $f_i$ as a function of its chosen array is a $\{\pm1\}$-valued function invariant under right multiplication by $\mathrm{GL}_j(2)$: the determinant pairing on its $j$ columns is alternating and every invertible binary determinant is one. Any nonzero frequency of the additive group of $N$-by-$j$ matrices has right-action orbit of size at least $2^j-1$, since one nonzero row alone ranges over all nonzero row covectors. Thus by Parseval each nonconstant Fourier coefficient of $f_i$ has absolute value at most $(2^j-1)^{-1/2}$. Normalized additive Fourier expansion gives
+\[
+ \mathbb E_{X,Y} f_0(X)f_1(Y)f_2(X+Y)=\sum_\xi\widehat f_0(\xi)\widehat f_1(\xi)\widehat f_2(\xi).
+\]
+The nonzero frequencies together contribute at most $(2^j-1)^{-1/2}$ by Cauchy–Schwarz on two factors and the supremum bound on the third. If only two lines occur, their arrays are independent and this error is zero. The proof works after conditioning on every $H$.
+
+Write $a_i(H)=\mathbb E f_i$ for the conditional branch biases. The mean is $1-2p_N d(T_i)$ and its standard deviation is at most $2^{-j/2}$ by the full-row conditional averaging estimate AE-AVERAGE/AE-PARALLEL applied to its one selected line. Here $T_i$ denotes the residual after deleting these $j$ equal tags and may itself contain several original terms. With at most three biases in $[-1,1]$, telescoping the product costs at most $3\cdot2^{-j/2}$ when replacing the conditional biases by their ordinary means. The difference between $1-2p_N d$ and $1-2p_*d$ is at most $2^{-N}/p_*$ since $0\le d\le1/(2p_*)$ and $p_N-p_*\le2^{-N}$, also for a zero-arity residual. Apply this at most four times for the parent and children. This proves per-split normalized error at most $C2^{-j/2}$.
+
+At a node with at least two distinct words, select two and use the $L$ sites where they differ. At least $L/3^t$ carry one common nonconstant column pattern. Split there. Words in a child agreed on all removed sites, so their pairwise distances are preserved. Strip singletons by the independent-volume normalization. There are at most $t-1$ internal nodes, and multiplication by the other child normalized biases in $[0,1]$ never magnifies errors. This proves the displayed estimate. In particular, many separated nonzero projective-tag fibers force density near one half. For bounded lists with arbitrarily large hidden tensors whose individual densities are known, the same bound is a numerical product rule. [Finite Fourier check](../experiments/projective_tag_fibers.py)

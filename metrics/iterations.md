@@ -547,3 +547,17 @@ The 2-CNF sign branch reached its full source-language target, with both a bound
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 All 271 Python checkers in the suite snapshot passed in 25.42 seconds at concurrency four. A subsequently completed checker separately passed 320 nested term and 100 star controls. The C++ controls passed in 0.27 and 0.15 seconds. Local controls included 4,170 bijunctive tables and 40,683 ternary relation-space comparisons, 1,422 private alternating-polynomial checks, 270 signed cuts and 35 complete twelve-site reconstructions, 6,489 marked-graph decisions, 2,000 signed term/component equivalences, and 650 disjoint-pair comparisons. The unbounded assertions rely on the proofs and their named external dependencies.
+
+## 32 · November 26, 2026
+
+The signed sign-density inverse reached every fixed-width input. The substantive step was controlling the witnesses for pins of arbitrary maximal cubes simultaneously using only individual forcing probabilities. It yields a decision oracle transfer, integer model polynomials and a complete sharp error boundary. All-first-jet derandomization advances numerical computation on known charts. At the exact-cover hub a single integrality defect, three uncovered points, logarithmic girth, all graph lifts and a near-optimal starting packing now coexist with NP-completeness. Those promises shift the remaining allocation toward genuinely global source certificates.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted construction | 4.99 | 5 | 4.998 | 5.0 | 0 | 4.99 |
+| Ordinary division and field padding | 5,5,5,5,5 | 0.01 for global cover certificates | 4.99 | 5 | 4.995 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for unrestricted estimation | 4.97 | carried | 4.988 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+The 281 Python scripts present in the suite snapshot passed in 26.48 seconds at concurrency four. A subsequent constructor checker passed 900 maximal-cube status searches and 2,880 separator evaluations. The C++ controls passed in 0.33 and 0.15 seconds. Additional local tests included 49,842 three-line decoding perturbations, 22,368 ordered trace checks, 7,081 signed body slices, 5,224 individual forcing bounds, 3,440 exact covector evaluations, 16,384 rectangular cofactors, and 16 independent pinned ring-cover solver comparisons. The hard exact-cover checker also constructed connected satisfying lifts of 12 samples through degree seven; the unrestricted-degree statement is proved by the switching argument.

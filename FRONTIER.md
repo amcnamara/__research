@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 32 results and next tests
+
+1. Can one find an independently checkable contradiction on every negative input to the one-defect high-girth exact cover problem? Every degree greater than one has a positive connected lift. Every genuine augmentation can replace almost the entire supplied packing. [Hard source](branches/one-defect-exact-covers.md) · [Distance and local boundary](branches/three-hole-augmentations.md)
+2. Separate exact compact representations of a truth function from search for an original falsified clause on every negative leaf. Can the integral chart compiler or maximal-cube learning supply this latter information on a source beyond the known proof constructors? [Synthesis and limits](branches/cube-cover-synthesis.md)
+3. Determine the effect of bounded analytic perturbations of a fixed-width CNF, existential projection, and other representations on the fixed-width inverse. The sharp unrestricted 3-CNF equivalence is complete; the physical query after adding compiler auxiliaries differs from the source query. [Full inverse](branches/fixed-width-sign-inverse.md)
+4. Remove the coefficient-type restriction in deterministic high-order multi-center estimation, or produce a fixed-order obstruction. All first jets, all three-center jets, and bounded-type jets now have effective algorithms. [All first jets](branches/first-jet-density.md) · [Bounded type proof](branches/typed-jet-density.md)
+5. Test nonlocal aggregation or structural certificates on the original strictly positive ternary ring below its sharp marginal threshold. On cubic matrix spaces, develop recognition beyond bounded polynomial-calculus degree. [Physical threshold](branches/sharp-positive-marginal-accuracy.md) · [Cubic barrier](branches/weighted-minor-extraction.md)
+
 ## Iteration 31 results and next tests
 
 1. Determine whether the fresh randomness in the multi-center sign estimator can be removed on the exact binary charts supplied by the all-2-CNF inverse. The three-center repair works even for arbitrary subspaces. The new comparison handles any fixed list of product centers at order zero. The open case permits polynomially many derivative coefficients at more than three centers. [General 2-CNF result](branches/bijunctive-sign-density.md) · [Three-line comparison](branches/semantic-subcube-lifting.md)
