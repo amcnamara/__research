@@ -271,5 +271,36 @@ def run():
     return len(formula.word), len(formula.clauses), sorted(decoded)
 
 
+def fixed_layout_mixture_control():
+    # Two symbol bits, one local XOR gate, and one equality copy per block.
+    def pattern(value):
+        first, second = value & 1, value >> 1
+        return (first, second, first ^ second, first)
+
+    sites = [tuple(range(4)), tuple(range(4, 8)), (8,), (9,)]
+    rows = [[pattern(value) for value in range(4)] for _ in range(2)]
+    rows += [[(0,), (1,)] for _ in range(2)]
+    pairs = []
+    for support, patterns in zip(sites, rows):
+        block_pairs = []
+        for local_pattern in patterns:
+            inside = dict(zip(support, local_pattern))
+            block_pairs.append([
+                tuple(2 * inside.get(j, outside) - 1 for j in range(10))
+                for outside in (0, 1)
+            ])
+        pairs.append(block_pairs)
+    checked = 0
+    for selections in product(*(range(len(patterns)) for patterns in rows)):
+        target = [2 * value - 1 for r, choice in zip(rows, selections) for value in r[choice]]
+        experts = [word for block, choice in zip(pairs, selections) for word in block[choice]]
+        assert len(experts) == 8
+        assert [sum(column) for column in zip(*experts)] == [2 * sign for sign in target]
+        checked += 1
+    assert checked == 64 and sum(2 * len(block) for block in pairs) == 24
+    return checked
+
+
 if __name__ == '__main__':
     print('Critical sites, proper clauses and recovered messages:', run())
+    print('Fixed-layout compatible targets checked:', fixed_layout_mixture_control())
