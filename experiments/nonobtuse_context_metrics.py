@@ -1,7 +1,7 @@
 """Exact metric, contextual pair law, and marked nonsplittability checks."""
 
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 
 from contextual_plane_relaxation import BITS3, ZERO, add, mul, square_contexts, trace
 from planar_contextual_exact_one import A, base
@@ -42,6 +42,77 @@ def pair_laws(patterns, atoms, scopes):
                 comparisons += 1
     return comparisons
 
+
+
+def five_context_charts(tables):
+    scopes = [scope for scope, parity, observables, sectors in square_contexts()]
+    target = tuple(int(i == 5) for i in range(6))
+    legal = [[w for w in BITS3 if sum(w) % 2 == target[i]] for i in range(6)]
+    sizes = []
+    moment_checks = 0
+    for missing in range(6):
+        altered = [p ^ int(i == missing) for i,p in enumerate(target)]
+        words = [w for w in product((0,1), repeat=9)
+                 if all(sum(w[j] for j in scope) % 2 == p for scope,p in zip(scopes,altered))]
+        assert len(words) == 16
+        indicators = {}
+        for i in range(6):
+            if i == missing:
+                continue
+            for mask, matrix in enumerate(tables[i]):
+                column = 0
+                for k,w in enumerate(words):
+                    atom = legal[i].index(tuple(w[j] for j in scopes[i]))
+                    column |= ((mask >> atom) & 1) << k
+                assert indicators.setdefault(matrix, column) == column
+        assert len(indicators) == 60
+        for (p,u),(q,v) in combinations(indicators.items(),2):
+            # The columns have 16 entries; d(p,q) equals raw distance / 256.
+            assert 16*(u^v).bit_count() == sum((x-y)**2 for x,y in zip(p,q))
+            moment_checks += 1
+        sizes.append(len(indicators))
+    return sizes, moment_checks
+
+
+def six_label_laws(patterns, atoms, scopes):
+    # Collected entries equal 64 times the normalized squared distance.
+    distances = {}
+    for c1,c2 in combinations(range(6),2):
+        for a,b in product(range(4),repeat=2):
+            raw = sum((x-y)**2 for x,y in zip(atoms[c1][a],atoms[c2][b]))
+            assert raw % 4 == 0
+            distances[c1,c2,a,b] = raw // 4
+    pairs = list(combinations(range(6),2))
+    seen = {}
+    cases = 0
+    for chosen in product(range(4),repeat=6):
+        signs = []
+        for i,j in product(range(3),repeat=2):
+            common, = scopes[i] & scopes[j+3]
+            signs.append(patterns[i][chosen[i]][common] ^ patterns[j+3][chosen[j+3]][common])
+        key = tuple(signs)
+        want = tuple(distances[i,j,chosen[i],chosen[j]] for i,j in pairs)
+        assert seen.setdefault(key,want) == want
+        cases += 1
+    for mask, want in seen.items():
+        # The 16 common-sign draws contribute zero distances to the 64-trial law.
+        got = [0]*len(pairs)
+        for order in permutations(range(3)):
+            for row in product((0,1),repeat=3):
+                col = [0]*3
+                for i,j in enumerate(order):
+                    col[j] = row[i]^mask[3*i+j]
+                bits = row+tuple(col)
+                for k,(i,j) in enumerate(pairs):
+                    got[k] += int(bits[i] != bits[j])
+        assert tuple(got) == want
+    # All cross signs incompatible. With anchor 0 the events each have
+    # mass 1/4, and within-side mass 1/16 on each of three pairs.
+    assert seen[(1,)*9] == tuple(24 if i//3 == j//3 else 32 for i,j in pairs)
+    for c,row in enumerate(((1,1,0),(0,0,0),(0,0,0),(0,1,1),(0,1,1),(1,1,1))):
+        assert any(tuple(w[j] for j in sorted(w)) == row for w in patterns[c])
+    assert 2*(3*4-3)>16
+    return cases,len(seen),len(seen)*len(pairs)
 
 def tight_triangles(points):
     # Matrices are 8P, so these distances are 256 times normalized HS squared distance.
@@ -120,5 +191,8 @@ if __name__ == '__main__':
     print('Distinct locations, squared-distance triangle inequalities and tight ones:',
           len(points),all_count,len(tight))
     print('Pair marginals reproduced by the three-context laws:',pair_laws(patterns,atoms,scopes))
+    print('Five-context chart sizes and pairwise comparisons:',five_context_charts(blocks))
+    print('Six-atom choices, distinct compatibility patterns and checked distances:',
+          six_label_laws(patterns,atoms,scopes))
     print('Small strict metric labels, tight triples and rejected marked words:',small_mark_test(blocks))
     print('Prescribed right triangles in the compiled square control:',addition_control(blocks))
