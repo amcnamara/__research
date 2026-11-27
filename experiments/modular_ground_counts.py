@@ -19,27 +19,31 @@ def gauss_mod_five(edges, pins, n):
     def q(a):
         return (cut(a ^ fixed) - origin) % 4
 
+    return fourth_root_sum([1 << i for i in free], q, 5, 2, origin)
+
+
+def fourth_root_sum(basis, q, modulus, unit, origin):
     def polar(a, b):
         return ((q(a ^ b) - q(a) - q(b)) % 4) // 2
 
-    basis = [1 << i for i in free]
-    value = pow(2, origin, 5)
+    basis = list(basis)
+    value = pow(unit, origin, modulus)
     while basis:
         v = next((v for v in basis if q(v) % 2), None)
         if v is not None:
             basis.remove(v)
-            value *= 1 + pow(2, q(v), 5)
+            value *= 1 + pow(unit, q(v), modulus)
             basis = [w ^ (v if polar(v,w) else 0) for w in basis]
         else:
             v = basis.pop()
             w = next((a for a in basis if polar(a,v)), None)
             if w is None:
-                value *= 1 + pow(2, q(v), 5)
+                value *= 1 + pow(unit, q(v), modulus)
             else:
                 basis.remove(w)
-                value *= sum(pow(2, q(b), 5) for b in [0,v,w,v^w])
+                value *= sum(pow(unit, q(b), modulus) for b in [0,v,w,v^w])
                 basis = [a ^ (v if polar(a,w) else 0) ^ (w if polar(a,v) else 0) for a in basis]
-        value %= 5
+        value %= modulus
     return value
 
 
