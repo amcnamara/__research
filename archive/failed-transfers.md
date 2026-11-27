@@ -325,3 +325,11 @@
 | Computing the eventual replication period decides a specified binary target, or vice versa with one query. | Arbitrary binary coin monoids occur at bounded pathwidth, where a constructive large-target threshold and gcd are in P but a specified target is NP-complete. [Period distinction](../branches/packing-replication-semigroups.md) |
 | Substitution of a canonical multilinear form is harmless on any one coefficient of an easy affine-product proof. | Boolean gradients can force that coefficient slice to encode Hamiltonian cycle after normalization, while the unrestricted certificate remains small. [Normalization obstruction](../branches/affine-product-side-search.md) |
 | A small precompiled table suffices to infer all periodic costs of arbitrary marginal constraints. | A single source can encode the costs of every NP-verifiable word, with exact minimum recovering an adaptive oracle transcript. [Witness-cost compiler](../branches/witness-generated-replication.md) |
+
+## Iteration 37
+
+| Tested implication | Obstruction or replacement |
+|---|---|
+| Satisfying all high-order local quotient tests over small fields forces an ordinary polynomial quotient. | One circuit passes arbitrary finite jets over every field below the obstruction degree. The first obstructing field depends on the printed order; the least fixed substitution for all assignments costs another factor $2^n$. [Finite-ring calculation](../branches/finite-ring-quotient-jets.md) |
+| Cheap pointwise arithmetic with unlimited Frobenius shifts is an ordinary quotient certificate. | Inversion alone reaches the usual worst-case pointwise arithmetic scale with ordinary gates; a logarithmic tagged program can instead spend a linear total shift length. [Exact scales](../branches/finite-field-quotient-complexity.md) |
+| A known exact quotient becomes easy to update after the smallest possible raw coefficient perturbation. | Two flipped coefficients suffice for general source synthesis, even if two related queries share their easy certificate and all coordinate primes. [Proof transfer](../branches/two-tap-quotient-updates.md) |

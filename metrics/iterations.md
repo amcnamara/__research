@@ -617,3 +617,17 @@ Marginal compilation attained full NP-cost monoid representation, sharp determin
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 All 312 Python scripts in the suite snapshot passed in 28.44 seconds; one later checker passed 2,577 compact replication targets, 80 adaptive transcripts and 64 period decodings. The C++ orbit tests passed in 0.27 and 0.15 seconds. New checks included 1,845 integral clock replications, 9,764 marked subset totals, 19,683 candidate binary ternary polymorphisms, 61,575 Fourier physical rows, 4,096 small directed-graph rigidity controls, five Walsh circuits through dimension 32 and seven real-incidence nullity fixtures. The exponents use physical point count; printing every dense witness vector and rational weight still has polynomial but potentially larger bit length.
+
+## 37 · November 26, 2026 · Usage-limit checkpoint
+
+The actual quotient test now has three quantitative regimes: one point under a strict circuit budget, finite jets with a common wrong candidate, and an exact universal substitution of optimal dimension. The two-tap equivalence sharpens the proof synthesis target; fixed-width rounding and sparse-clock search remain distinct constructive results. The controller marked the autonomous goal usage-limited at 17,374,015 tokens and 62,061 active seconds. The original P versus NP decision is unresolved. The current frontier and completed proofs were saved before stopping.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Ordinary division, source proofs and packing marginals | 5,5,5,5,5 | 0.01 for unrestricted construction | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted model search | 4.99 | carried | 4.999 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.02 for unrestricted estimation | 4.98 | carried | 4.992 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 318 Python scripts passed in 28.77 seconds at concurrency four. Both C++ checks passed in 0.26 and 0.15 seconds. New controls included 300 formal quotient residuals, 1,000 irreducible-power tests, 1,060 matrix substitutions, 1,503 blocked scalar evaluations, 501 shift-priced inversions, 12 common-baseline tap changes and 31,240 conductor-neighborhood tests. The universal dimension and size bounds are mathematical derivations; the finite experiments cover the stated examples only.

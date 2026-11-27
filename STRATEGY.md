@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 37 allocation
+
+Prioritize ordinary source-dependent construction over evaluation identities at bounded residue degrees. Even one division-free circuit can simultaneously pass arbitrarily high finite jets at every small field point on a false input, at a cost linear in field degree and logarithmic in jet order. An exact universal substitution can recover the model count, but it needs actual dimension $2^nK$ regardless of nilpotent structure. The plausible positive route requires source information that reduces arithmetic cost or supplies a formal proof. The two-tap reduction offers an exact decision-preserving target and fixes the prime prefix under a pair of calls. Carry the constructive quotient results on the integer-lattice tail forward as worked positive examples. [Finite tests](branches/finite-ring-quotient-jets.md) · [Minimal perturbation](branches/two-tap-quotient-updates.md)
+
+Retain directed-clock search at low surface complexity and integer bag rounding as positive algorithms with explicit hypotheses. Their parameters need separate control on unstructured SAT sources. Resume with the first frontier item when autonomous execution resources are available. The primary success condition remains a rigorous resolution of P versus NP.
+
 ## Iteration 36 allocation
 
 The rational probability construction and its converse now price the arithmetic expressiveness of the one-overlap family. The least replication can carry an entire adaptive oracle transcript. The period under a supplied fine certificate carries parallel NP information. In bounded pathwidth, by contrast, the period has a constructive polynomial algorithm while individual binary replications and exact end-of-gap thresholds can remain hard. Shift attention from the size of numbers to which source obstructions the integer lattice and affine-product proof constructors actually certify. On high-girth inputs a small real nullity gives an exact enumeration algorithm in subexponential physical size. The existing growing-wire reduction has enough overhead that this does not yield a polynomial-time general SAT solver. [Arithmetic and witness laws](branches/witness-generated-replication.md) · [Rank algorithm](branches/walsh-packing-denominators.md)

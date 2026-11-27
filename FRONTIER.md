@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 37 results and next tests
+
+1. On the two-tap family, use a structural property of the actual source to construct its ordinary Fermat divided-difference quotient. The arbitrary-extension jet tests are now priced explicitly, and switching two pairs from one baseline removes any extra coordinate-field obligation. [Two-tap equivalence](branches/two-tap-quotient-updates.md)
+2. Seek a saving down to $\lfloor k/\log k\rfloor$ gates at a positive fraction of field points for the negative CE scalar, or an exact ordinary proof produced by other means. The general-purpose interpolation circuit nearly reaches this size even on false inputs; a successful improvement must exploit the source decision. [One-point threshold](branches/finite-field-quotient-complexity.md)
+3. Investigate the representation cost of reasoning about all components in the minimum universal test algebra without expanding its model-indexed rank. Dimension $2^nK$ is both necessary and sufficient for a clause-independent single substitution, and the compact presentation already expresses exact counting. [Universal dimension](branches/finite-ring-quotient-jets.md)
+4. For the clock period solver, establish which printed clock gadgets admit many private disjoint nonplanar subgraphs after all terminal identifications. At bounded genus and emitter count the actual coloring is already obtainable. [Sparse search and obstruction](branches/sparse-clock-periods.md)
+5. Address unrestricted coverage of arithmetic or knot proofs in the next strategic review. The next tactical and strategic reviews are both due at iteration 40.
+
 ## Iteration 36 results and next tests
 
 1. Exploit the constructive eventual lattice criterion on actual negative proof inputs. Determine which nonmembership claims before the guaranteed threshold admit a source proof, with explicit degree, size and uniformity on the original ordinary quotient. [Period algorithm](branches/packing-replication-semigroups.md) · [Ordinary affine product](branches/affine-product-side-search.md)
