@@ -84,6 +84,60 @@ def dense_cycles():
     return tested
 
 
+def trace_closure(rows, n, b, zeros):
+    out = defaultdict(list)
+    for h, u, v in rows:
+        out[h].append((u, v))
+    assert all(h in zeros or len(r) <= 1 for h, r in out.items())
+
+    def try_trace(trail, head):
+        if head in zeros:
+            return None
+        if head not in trail and out[head]:
+            for successor in out[head][0]:
+                found = try_trace(trail | {head}, successor)
+                if found is not None:
+                    return found
+            return None
+        ones = trail | {head}
+        changed = True
+        while changed:
+            old = len(ones)
+            for h, u, v in rows:
+                if u in ones and v in ones:
+                    ones.add(h)
+            changed = old != len(ones)
+        if ones & zeros:
+            return None
+        return tuple(int(i in ones) for i in range(n))
+
+    return try_trace(set(), b)
+
+
+def trace_controls():
+    rng = Random(737514)
+    checked = positive = 0
+    for n in range(4, 9):
+        for _ in range(100):
+            zeros = {0} if n == 4 else {0, 1}
+            b = n-1
+            rows = []
+            for h in range(n):
+                tails = [i for i in range(n) if i != h]
+                for _ in range(rng.randrange(1,5) if h in zeros else rng.randrange(2)):
+                    u, v = rng.sample(tails, 2)
+                    rows.append((h, u, v))
+            result = trace_closure(rows, n, b, zeros)
+            actual = any(w[b] and all(not w[i] for i in zeros) and accepts(rows, w)
+                         for w in product(range(2), repeat=n))
+            assert (result is not None) == actual
+            if result is not None:
+                assert accepts(rows,result) and result[b] and not any(result[i] for i in zeros)
+                positive += 1
+            checked += 1
+    return checked, positive
+
+
 def guarded_seed():
     checked = 0
     for a, b, c in product(range(2), repeat=3):
@@ -210,5 +264,6 @@ def kempe_checks():
 if __name__ == '__main__':
     print('Directed marked two-route vs native words:', check_graphs())
     print('Long-cycle mark pairs and guarded private seeds:', dense_cycles(), guarded_seed())
+    print('Trace closure vs full word search, positive witnesses:', trace_controls())
     print('One-exception literal selections:', reduction_checks())
     print('Target word pairs and Kempe moves:', kempe_checks())
