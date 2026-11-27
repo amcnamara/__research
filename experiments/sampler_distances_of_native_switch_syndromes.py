@@ -22,6 +22,40 @@ def hit_probability(rank, length):
     return sum(mass * F(2**j, 2**length) for j, mass in law.items())
 
 
+def cross_setting_witnesses():
+    # Each color is a matching, with one edge at each pole.
+    blocks = [(0, 0, 0, 1), (0, 1, 2, 3), (1, 0, 0, 2),
+              (1, 1, 1, 3), (2, 0, 0, 3), (2, 1, 1, 2)]
+    by_color = [sum(1 << e for e, row in enumerate(blocks) if row[0] == i) for i in range(3)]
+    active = [sum(1 << e for e, (i, b, _, _) in enumerate(blocks) if (a >> i) & 1 == b)
+              for a in range(8)]
+    parities = [sum(((((y >> j) ^ (y >> k)) & 1) << e)
+                    for e, (_, _, j, k) in enumerate(blocks)) for y in range(16)]
+    collisions = silent_means = 0
+    for target in range(64):
+        sources = {}
+        for a, y in product(range(8), range(16)):
+            shifted = active[a] & (parities[y] ^ target)
+            sources.setdefault(shifted, []).append((a, y))
+        for a in range(8):
+            silence = Counter()
+            for y in range(16):
+                z = active[a] & parities[y]
+                silent = [i for i, rows in enumerate(by_color) if rows & z == 0]
+                silence.update(silent)
+                for other, yprime in sources.get(z, []):
+                    errors = active[a] & (parities[y ^ yprime] ^ target)
+                    for i, rows in enumerate(by_color):
+                        if i not in silent:
+                            assert (a ^ other) & (1 << i) == 0 and rows & errors == 0
+                    assert errors.bit_count() <= sum(by_color[i].bit_count() for i in silent)
+                    collisions += 1
+            for i, rows in enumerate(by_color):
+                assert F(silence[i], 16) == F(1, 2**(active[a] & rows).bit_count())
+                silent_means += 1
+    return collisions, silent_means
+
+
 def main():
     spaces = ((0,), (0, 3), (0, 5), (0, 3, 5, 6))
     tagged = hidden = mixed = 0
@@ -60,6 +94,7 @@ def main():
                 assert F(projected, len(maps)*len(v)*len(w)) == probability + (1-probability)/2**length
                 mixed += 1
     print("Tagged contrasts, hidden output masses, cross-setting collision tests:", tagged, hidden, mixed)
+    print("Native cross-setting witnesses and exact silence probabilities:", *cross_setting_witnesses())
 
 
 if __name__ == "__main__":
