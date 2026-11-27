@@ -151,6 +151,40 @@ def two_frame_checks():
     return count
 
 
+def transport_covariance_checks():
+    vectors = [(1, 0), (0, 1), (F(3, 5), F(4, 5)), (F(-4, 5), F(3, 5))]
+    edges_by_color = [[(0, 1), (2, 3)], [(0, 2), (1, 3), (0, 3)]]
+    count = 0
+    for signs in product((-1, 1), repeat=5):
+        blocks = [(i, j, k, s) for (i, j, k), s in zip(
+            [(i, j, k) for i, edges in enumerate(edges_by_color) for j, k in edges], signs)]
+        masses = matrices_and_gram(blocks, vectors)
+        expected_residual = F(0)
+        covariance_bound = 0
+        for i, edges in enumerate(edges_by_color):
+            endpoints = [vectors[j] for edge in edges for j in edge]
+            probability = F(len(edges), len(blocks))
+            purity = sum(dot(v, w)**2 for v in endpoints for w in endpoints) / F(len(endpoints)**2)
+            covariance_bound += float(probability) * sqrt(purity)
+            residuals = []
+            for color, j, k, s in blocks:
+                if color != i:
+                    continue
+                for a, b in ((j, k), (k, j)):
+                    x, y = vectors[a]
+                    reflected = (x, -y) if i == 0 else (y, x)
+                    residuals.append(sum((u-s*v)**2 for u, v in zip(reflected, vectors[b])))
+            expected_residual += probability * sum(residuals) / len(residuals)
+        assert sum(sqrt(x) for _, x in masses) + sqrt(expected_residual) >= covariance_bound - 1e-12
+        count += 1
+    # With exact reflection transport even rank two attains the bound sharply.
+    axes = [(1, 0), (1, 0), (0, 1), (0, 1)]
+    blocks = [(0, 0, 1, 1), (0, 2, 3, -1)]
+    assert matrices_and_gram(blocks, axes) == [(0, F(1, 2))]
+    return count + 1
+
+
 if __name__ == "__main__":
     print("Clipped native word extractions, traceless forms, Gaussian and mixed Gram checks:",
           rounding_checks(), rank_controls(), gaussian_controls(), two_frame_checks())
+    print("Right transport and color covariance checks:", transport_covariance_checks())
