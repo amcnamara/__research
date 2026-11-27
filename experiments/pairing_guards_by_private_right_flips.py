@@ -175,6 +175,14 @@ def square_control():
 
 
 def overlay_controls():
+    group_cuts = 0
+    for k in range(1, 9):
+        rows = list(combinations(range(k+3), 2))
+        rows.remove((0,1))
+        assert len(rows) == (k+1)*(k+4)//2
+        for mask in range(1, 1 << (k+2)):
+            assert sum(((mask >> u) ^ (mask >> v)) & 1 for u, v in rows) >= k+1
+            group_cuts += 1
     cuts = extensions = binomials = 0
     for r in (2, 3, 4):
         edges = []
@@ -203,11 +211,11 @@ def overlay_controls():
                    for x in range(a+1) for y in range(b+1)) / (1 << (a+b))
         assert mean >= (a+b-abs(a-b)-sqrt(a+b))/4 - 1e-10
         binomials += 1
-    return cuts, extensions, binomials
+    return cuts, extensions, binomials, group_cuts
 
 
 if __name__ == "__main__":
     cases, words, strict = simultaneous_control()
     print(f"{cases} native tables, {words} simultaneous repairs, {strict} strict matching improvements")
     print(f"{square_control()} signed four-square price profiles")
-    print("Layer deletion, raw extension and binomial controls:", overlay_controls())
+    print("Layer deletion, raw extension, binomial and fixed-batch cut controls:", overlay_controls())
