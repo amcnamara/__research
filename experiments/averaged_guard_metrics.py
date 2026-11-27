@@ -265,3 +265,23 @@ if __name__ == '__main__':
     print('All one-clause and sampled 12-bit subtracted triangle checks:', triangles)
     print('Exhaustive group-symmetry cut slack checks, exact margin numerator /4096:', margin)
     print('Scalar character rank and total squared evaluation-kernel norm:',psd)
+
+
+def landmark_comparisons():
+    # Test every named location in the four-group control against all
+    # eight scalar pattern events in each of the other independent groups.
+    block, _ = compiled_group(range(1,8))
+    flags = [tuple(ONE if k == i else ZERO for k in range(8)) for i in range(8)]
+    named = points([block]*4)
+    comparisons = 0
+    for landmark in named:
+        for group in range(4):
+            if group == landmark[0]:
+                continue
+            assert len({distance((group, a), landmark) for a in flags}) == 1
+            comparisons += len(flags)
+    return comparisons
+
+
+if __name__ == '__main__':
+    print('Named-landmark distances to independent scalar flags:', landmark_comparisons())
