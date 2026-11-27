@@ -1,0 +1,79 @@
+# Extracting an exact word from weak overlap at a later tilt
+
+Let a source on \(n\) Boolean sites have directly verifiable clauses of width at most \(k\), where \(k\) is fixed. Write \(|\psi_b(t)\rangle=(|0\rangle+(-1)^b t|1\rangle)/\sqrt{1+t^2}\) and \(|\psi_w(t)\rangle=\bigotimes_i|\psi_{w_i}(t)\rangle\), for a known \(0<t\le1\). Suppose fresh copies of a state \(\rho\) are efficiently preparable and for **one** satisfying assignment \(w\),
+\[
+               \langle\psi_w(t)|\rho|\psi_w(t)\rangle\ \ge p .
+\]
+Both the state and \(w\) can depend on the whole input. At any fixed \(t>0\) and known inverse-polynomial lower bound on \(p\), there is a polynomial-time procedure returning a verified satisfying word with constant probability. No occurrence bound, estimator of the Hamiltonian gap, bound on the number of satisfying words, or purity of \(\rho\) is required. It uses the same single-site measurement on every copy, followed by classical processing. On an isolated satisfiable instance the span of all tilted solutions is a line, so a bound only on its total occupation suffices. A uniform quantum constructor meeting this guarantee on isolated YES inputs, polynomial-time capped on all inputs, would put SAT in BQP by parsimonious randomized isolation. A classical sampler of the same measured outcomes under the hypotheses below would give SAT in RP. [Isolation compiler](address-shift-reduction.md) · [Tilted basis](coherent-clause-response.md)
+
+## Partial words and compatibility
+
+Measure one qubit by first applying the successful filter \(K=\operatorname{diag}(t,1)\), measuring its successful output in the Walsh basis, and returning an erasure \(*\) for its complementary outcome. The erasure effect is \(M_*=(1-t^2)|0\rangle\langle0|\). A successful outcome on \(\psi_b\) returns \(b\) with certainty. Its probability there is \(2t^2/(1+t^2)\). This is the symmetric two-state unambiguous discrimination measurement. [Ivanovic, *How to differentiate between non-orthogonal states*](https://doi.org/10.1016/0375-9601(87)90222-2)
+
+Apply this measurement on every site of \(\rho\). Call a partial word good if each conclusive bit agrees with \(w\). Denote by \(Q\) the resulting law, and put \(s=t^2\). Two facts hold even for entangled \(\rho\).
+
+* The probability of a good partial word is at least \(p\). Its effect \(M_G\) has expectation one on \(\psi_w\). As \(0\le M_G\le I\), the target vector is an eigenvector of eigenvalue one and \(M_G\succeq|\psi_w\rangle\langle\psi_w|\).
+* For every specified site set \(J\), the probability that all of \(J\) are erased is at most \((1-s)^{|J|}\). The effect is \(\bigotimes_{i\in J}M_*\) tensored with identities. This bounds the joint erasure probabilities independently of the word and the state.
+
+The following classical reconstruction works for **any** law of partial words satisfying these two statements, with independent fresh draws. Choose an anchor partial word \(A\). Retain a fresh partial word \(Y\) if it agrees with \(A\) wherever both are conclusive. A good anchor has retention probability at least \(p\). Put \(R=\lceil s^{-1}\ln(8(n+1)/p^2)\rceil\). If a particular \(Y\) has more than \(R\) wrong conclusive bits and a good anchor retains it, the anchor erased all those sites. Averaging over independent \(A,Y\) bounds the probability of that joint event by \((1-s)^R\le p^2/(8(n+1))\). With probability at least \(p/2\) over anchors, the anchor is good and the conditional probability of retaining a draw with more than \(R\) errors, before normalizing for retention, is at most \(p/(4(n+1))\). At such an anchor, the mean number of wrong conclusive bits among retained draws is at most \(R+1/4\).
+
+There cannot be too many sites that are almost always erased after retention. For any \(J\) and \(z>0\), expansion of the product with nonnegative coefficients gives
+\[
+   \mathbb E_Q \exp\!\left(z\sum_{i\in J}\mathbf1_{Y_i=*}\right)
+               \le [s+(1-s)e^z]^{|J|}.
+\]
+If the acceptance event has probability at least \(p\), its conditional exponential moment is at most the same bound divided by \(p\). Take \(J\) to be the sites with conditional conclusive probability below \(s/2\). Jensen's inequality and optimization over \(z\) give \(|J|D_{\rm KL}(\operatorname{Bern}(s/2)\Vert\operatorname{Bern}(s))\le\ln(1/p)\). The relative entropy is at least \(s/8\), for example by the usual lower tail Chernoff bound for Bernoulli trials. At \(s=1\) there are no erasures. Thus \(|J|\le 8\ln(1/p)/s\).
+
+Estimate all site probabilities of the two **conclusive** outcomes under the retained law to additive error \(s/32\). Take the more frequent of zero and one at each site, breaking ties arbitrarily. On a site outside \(J\), an incorrect choice implies true wrong-conclusive probability at least \((s/2-s/16)/2\ge s/5\). At a qualifying anchor the resulting full word therefore has distance at most
+\[
+                 r=\left\lceil 8\ln(1/p)/s
+                              +5(R+1)/s \right\rceil
+\]
+from \(w\). Hoeffding's inequality uses \(O(s^{-2}\log(2n))\) retained samples for simultaneous estimates with constant high confidence. Cap the number of draws at a sufficiently large constant times this count divided by \(p\), and reject a failed quota. Try \(O(1/p)\) independent anchors to get a qualifying trial with constant probability. At each candidate, branch on one of the sites of a currently false clause for up to \(\min(n,r)\) flips, and verify successes directly. At least one branch approaches any satisfying word within that radius. The time is \(k^{O(\log((n+1)/p)/t^4)}\operatorname{poly}(N,1/p,1/t)\) on input length \(N\). For a bounded-occurrence gap image an existing fractional slack also permits scoring the initial rounded word without repair when \(Dr\) is smaller than the slack in raw tests.
+
+The same reasoning permits inverse-polynomial simulation errors in the prepared or sampled law with sufficiently high precision. For instance couple all the polynomially many draws to their ideal versions and choose total variation error per draw below the reciprocal of ten times the total query budget. At \(t=\Theta(1/\sqrt n)\), the all-zero computational state already has constant fidelity with **every** \(\psi_w(t)\). The initial-overlap condition at that tilt puts no restriction on the answer to SAT.
+
+## Recovering from the whole solution space when erasures can be filled
+
+Let \(P_{\rm sol}\) project onto the span of all satisfying tilted products. The event that the measured partial word extends to **some** actual solution has effect at least \(P_{\rm sol}\): it has probability one on each spanning product, hence on their linear span by the eigenvalue-one argument. If \(\operatorname{Tr}\rho P_{\rm sol}\ge p\), extension is possible with probability at least \(p\), without concentration on any individual word. Solving an arbitrary partial SAT instance remains necessary in general.
+
+Here are two instances where that completion is efficient. If the variable interaction graph has maximum degree \(\Delta\ge1\), each connected \(L\)-site set has a depth-first traversal of length \(2(L-1)\) from its first site. Thus the chance of an erased component of size at least \(L\) is at most \(n\Delta^{2(L-1)}(1-t^2)^L\). When \(\Delta^2(1-t^2)\le1-c\) for fixed \(c>0\), choose \(L=O_c(\log((n+1)/p))\) so this costs at most \(p/2\). Enumerate the erased variables independently in each component after conditioning on all reported bits. Every residual clause's erased variables lie in one component. Verification and \(O(1/p)\) trials recover an actual word, even if the ground space has exponentially many linearly independent products. This sufficient degree bound allows sharpening by any appropriate bound on the number of connected sets.
+
+Alternatively encode each old bit by \(L\) equal physical bits, keeping the old tests on any one representative and enforcing equality along each block. If \(n(1-t^2)^L\le p/2\), with probability at least \(p/2\) a partial output that extends to a physical solution contains at least one conclusive copy per old bit. Read the bits and verify directly, rejecting contradictions. The total kernel-occupation promise here concerns the **enlarged instance**. Its construction cost, the number of copies and the physical tilt must be accounted for together.
+
+## What the repetition code implements
+
+Write \(\lambda=(1-t^2)/(1+t^2)\). The two length-\(L\) tilted products for a repetition block have inner product \(\lambda^L\). Their span is exactly an encoded tilted qubit with effective tilt \(u=\sqrt{(1-\lambda^L)/(1+\lambda^L)}\). There is an isometry mapping \(\psi_b(u)\) to \(\psi_b(t)^{\otimes L}\) for both bits, preserving arbitrary superpositions. It is efficient: fuse one qubit at a time. The two products at a fusion have known real amplitudes on two qubits. Their normalized sum and difference are orthogonal, and a four-dimensional unitary sends these vectors to the even and odd logical basis states with a zero work qubit. At inverse-polynomial \(t\) these rotations can be computed to polynomial bit precision since \(1-\lambda^j\ge1-\lambda\). The equality-constrained subspace can thus be projected or encoded without tracking a slowly mixing physical equality chain.
+
+Write \(d_b(u)=(u|0\rangle+(-1)^b|1\rangle)/\sqrt{1+u^2}\), the unit vector orthogonal to \(\psi_{1-b}(u)\). On this code, a physical forbidden-literal projector touching one copy compresses exactly to
+\[
+       \frac{1-\lambda^2}{1-\lambda^{2L}}\,|d_b(u)\rangle\langle d_b(u)| .
+\]
+Both sides annihilate the allowed logical tilted bit, and their expectations on the forbidden tilted bit agree. Tensoring this identity gives the compressed projector for an old ternary using one site per block, with one factor per touched site between \(1/L\) and one. It gives a polynomial implementation of the effective old clause operator with the stated reweighting. The even cat of each block can be prepared by that isometry from logical \(|0\rangle\). This initialization is precisely a zero logical register at the effective tilt, so its overlap with a unique logical word can again be exponentially small.
+
+There is a one-copy price for coherently amplifying a word's tilt without information from its clauses. A physical transformation that on **every** \(\psi_w(t)\) heralds the exact product \(\psi_w(u)\), \(u\ge t\), with success probability at least \(a\), must satisfy
+\[
+                     a\le\left(\frac{1-\lambda(t)}{1-\lambda(u)}\right)^n .
+\]
+To see this, follow it by product unambiguous discrimination at \(u\), which identifies the entire word with probability \((1-\lambda(u))^n\). Any error-free whole-word identifier on equally likely \(\psi_w(t)\)'s with minimum success \(b\) has \(b\le(1-\lambda(t))^n\). Its success effect for each word must be a nonnegative multiple of that word's reciprocal-basis projector. If \(G\) is the matrix with the input columns then summing the effects gives \(I\succeq b(GG^\dagger)^{-1}\). The smallest eigenvalue of \(G^\dagger G\) is \((1-\lambda(t))^n\) by the tensor product Gram matrix. The upper bound for amplification is attained by applying a diagonal filter independently at each site with success Kraus operator \(\operatorname{diag}(t/u,1)\). Its successful normalized output is \(\psi_b(u)\) and the per-bit success is the stated ratio. This price covers one unknown input copy for every word. It allows different behavior when extra copies, verified source implications, or a state prepared from the clauses are available.
+
+[Exact filter and reconstruction controls](../experiments/tilted_word_readout.py)
+
+## Recovering all old bits from dense linear tags
+
+To control erasures without the extra logarithmic repetition per old bit, choose an \(M\times n\) binary matrix \(G\) with independent fair entries, and add one physical tag bit per row constrained to \(z_j=G_j w\) on the old word \(w\). Compute each parity with Boolean gates having a unique trace at fixed \(w\), fixing a zero row's tag to zero. Copy trees can bound fanout. This gives a polynomial-size, uniquely extending SAT instance for \(M=\operatorname{poly}(N_{\rm old})\), including \(O(Mn)\) elementary gates and copies. All old tests remain. In what follows \(P_{\rm sol}\) is the tilted solution-space projector of this **compiled** instance, including the physical tags and all gate wires. The state may depend arbitrarily on the chosen code.
+
+Put \(s=t^2\). For every state and after **any** previous sequence of tag outcomes of positive probability, the next tag is conclusive with conditional probability at least \(s\). Its conditional qubit state is normalized, and its erasure effect is at most \((1-s)I\). Consequently the conclusive index set contains, in a coupling, an independent Bernoulli-\(s\) subset \(J\). Indeed at step \(j\) draw independent uniform \(U_j\); report a conclusive outcome if \(U_j\) is below the conditional conclusive probability, then choose its sign by its conditional law. The comparison \(U_j\le s\) defines \(J\). This coupling is only for the proof. The actual decoder uses all reported tags. In particular, for each fixed code its rank-failure probability under **every** state is at most
+\[
+                     b_G=\Pr_J[\operatorname{rank}(G_J)<n].
+\]
+
+Here are explicit code parameters for \(n\ge1,\ 0<p\le1,\ 0<\eta<1\). Put \(\epsilon=\eta p/2\), \(r=n+\lceil\log_2(2/\epsilon)\rceil\), and take
+\[
+          M=\left\lceil s^{-1}\max\{2r,\ 8\ln(2/\epsilon)\}\right\rceil .
+\]
+For \(K=|J|\) the binomial lower-tail bound gives \(\Pr[K<r]\le e^{-Ms/8}\le\epsilon/2\). Conditional on the chosen \(K\) indices, the random code rows there are independent. The probability that they kill at least one nonzero binary vector is at most \((2^n-1)2^{-K}\), hence at most \(\epsilon/2\) for \(K\ge r\). Thus \(\mathbb E_G b_G\le\epsilon\), and with probability at least \(1-\eta\) the preselected code satisfies \(b_G\le p/2\), uniformly over all its states. No test of \(b_G\) is needed. At fixed confidence this costs \(O((n+\log(1/p))/t^2)\) tags.
+
+Measure the tags of a fresh prepared state using the unambiguous single-site measurement. If \(\operatorname{Tr}(\rho P_{\rm sol})\ge p\) on this compiled input, the event that the tag partial word is compatible with some satisfying physical word has probability at least \(p\), by the whole-span argument. On a code with \(b_G\le p/2\), this compatible event and full column rank occur together with probability at least \(p/2\), by subtraction alone. Use elimination on **all** the reported equations, reject inconsistency or deficient rank, and verify the unique resulting old word against the original tests. On this joint event it is a true word. Fresh trials amplify success on that fixed good code. Under a uniform preparation guarantee on all compiled YES inputs, a random code draw has the stated additional failure probability \(\eta\); a guarantee only on an unspecified rare set of codes does not imply the two promises coincide.
+
+The physical tilt matters. If the compiled instance has \(N\) physical sites and \(t=N^{-1/2}\), then \(Ms=M/N\le1\). On any YES the all-zero computational state already has kernel occupation at least \((1+1/N)^{-N}\ge e^{-1}\) by comparison with any one satisfying tilted word. Its tag flags are independent Bernoulli-\(1/N\), so its probability of at least \(n\) conclusive tags is at most \(\binom{M}{n}N^{-n}\le(e/n)^n\), with probability zero for \(M<n\). Thus the required rank guarantee cannot follow from occupancy alone at this self-dependent starting tilt for growing \(n\). At a supplied later physical tilt the overhead and preparation guarantee are charged on the same enlarged instance. [Exact tag and readout controls](../experiments/tilted_word_readout.py)
