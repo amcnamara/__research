@@ -1,0 +1,55 @@
+# Conditioning only the left moments of the signed parity verifier
+
+In the [one-sided Not-2 gap test](predicting-one-side-of-hard-parities.md), block $C$ reads one left spin $X_i$ and two distinct right spins $X_j,X_h$, and has preferred product $s_C$. All averages below are uniform over printed blocks; $\pi_i$ is the resulting distribution of left occurrences. For a proposed left word $a$, the publicly computable bipartite right Gram optimum is $B(a)$. On NO, $B(a)\le64\alpha$ for every $a$. If $B(a)\ge72\alpha$, randomized polynomial-time rounding supplies a verifiable word of raw clause loss below $1/8-\alpha$ with probability at least $5\alpha$ at the stated precision. The Gram test itself is deterministic. Use an additive-$\alpha$ approximation and accept at $73\alpha$: acceptance guarantees the rounding premise, and rejection implies $B(a)<74\alpha$.
+
+Suppose a normalized Boolean pseudoexpectation $L$ through degree $2d$ has mean preferred-parity error $\delta=\mathbb E_C L[(1-s_CX_iX_jX_h)/2]$. Its positive semidefinite moments involve both sides, but the following search reads only left moments. At every YES a satisfying point mass gives $\delta\le4\alpha$; the construction of a suitable evaluable table from the instance is open.
+
+## A tree on the left variables
+
+For an assignment prefix $P$ on left sites, put $I_P=\prod_{i\in P}(1+a_iX_i)/2$, $p_P=L(I_P)$, and for positive mass write $L_P(F)=L(I_PF)/p_P$. Let $\delta_P$ be the mean conditional parity error. Use at most $k$ splits and assume $d\ge k+3$. Conditional atoms on a block's three sites are nonnegative since the joint prefix/atom indicator is an idempotent of degree at most $k+3$. Also $G_{jh}=L_P(X_jX_h)$ is a unit-diagonal positive semidefinite right Gram: for a linear $H$ positivity follows from $L((I_P H)^2)\ge0$.
+
+On this conditional three-site law the signs $s_CX_jX_h$ and $X_i$ disagree with precisely the conditional block parity-error probability. Thus for **any** left proposal $a$,
+$$
+    B(a)\ \ge\ \mathbb E_C s_C a_i G_{jh}
+         \ \ge\ \sum_i\pi_i a_i L_P(X_i)-2\delta_P.
+$$
+Using the same right Gram for both sets of bipartite SDP vectors proves the first inequality. Neither $G$ nor $\delta_P$ is needed by the algorithm. Try the conditional majority word and, on rejection, split at the unpinned left site with largest conditional minority. On every rejected positive node with $\delta_P\le\tau$, that minority is at least $a_0=(1-74\alpha-2\tau)/2$: the weighted average of the minority probabilities is at least this number. Pinned sites have minority zero. All tested words and all pivot choices are determined by the left moments and the public signed instance.
+
+If $\delta<\tau$ and $a_0>0$, remove from the *analysis* the first prefixes with $\delta_P>\tau$. By conservation of unnormalized parity error, their total probability is at most $\delta/\tau$. If the algorithm has never accepted, the remaining depth-$k$ leaves have total mass at least $1-\delta/\tau$ and individual mass at most $(1-a_0)^k$. Their Boolean indicators have pairwise zero pseudo-inner product, as distinct paths disagree at their first different branch, and have squared norms equal to their positive masses. Their coefficient vectors use only left monomials of degree at most $k$. Hence extraction succeeds if
+$$
+      \operatorname{rank}M^{\rm left}_k < (1-\delta/\tau)(1-a_0)^{-k},
+      \qquad M^{\rm left}_k(S,T)=L(X_{S\triangle T}).
+$$
+For $\delta=0$ every positive child still has zero error and both children at every rejected node have positive mass. On NO this forces $2^k$ positive leaves and left rank at least $2^k$. Right-side rank is unrestricted throughout.
+
+**Noisy left oracle.** Choose $0<a'<a_0$, $2e<a_0-a'$, and $p_0=(a')^k$. Additive errors at most $p_0 e/8$ in left moments through degree $k+1$ suffice. The prefix masses and the masses with one more positive bit have Fourier coefficient $\ell_1$ norm one and inherit this error. Skip estimated prefix masses below $p_0/2$ and clip conditional ratios to $[0,1]$. On every true prefix of mass at least $p_0$ the ratios have additive error at most $e$. Try estimated majorities, with pinned bits set exactly. For each site its true probability of disagreeing with that proposal is at most its estimated minority plus $e$. The displayed Gram bound on a rejection then forces the largest estimated minority to be at least $a_0-e$. The selected pivot has true minority at least $a_0-2e>a'$. Thus all required good children survive the cutoff, and their depth-$k$ masses lie in $[p_0,(1-a')^k]$. If there is no positive estimated minority one can stop that path.
+
+The rank threshold becomes $Q'=(1-\delta/\tau)(1-a')^{-k}$. It also holds if a rank-$R<Q'$ Gram approximates the left $M_k$ entrywise to error $\nu<p_0/2^k$. Compress to the putative leaf indicators, whose coefficient $\ell_1$ norms are one. The resulting matrix differs from their diagonal true-mass matrix in operator norm by at most $2^k\nu<p_0$, so it must have full leaf rank. This gives the same contradiction. With $\delta=0$ the threshold $R<2^k$ also survives at these tolerances. Evaluating all adaptive prefixes costs $O(n_L4^k\operatorname{poly}(k))$ left moment operations and $O(2^k)$ polynomial-size right SDP tests. [Prefix mass and approximate-rank argument](decoding-low-rank-boolean-prefix-moments.md)
+
+For an explicit regime take $0<\alpha\le1/1024$, $\delta\le4\alpha$, $\tau=1/16$, $a'=3/8$, $e=1/128$. Then $a_0-2e>3/8$ and $Q'\ge(15/16)(8/5)^k$. For a promised left dimension bound $R\ge1$, $k=\lceil\log_{8/5}(2R)\rceil$ suffices, with inverse-polynomial tolerances in $R$. A polynomial-time classical oracle with these guarantees on every YES therefore gives deterministic SAT decision. A successful SDP test also gives a raw word via randomized rounding and verification. Uniform bounded-error quantum estimators for one common table give SAT in BQP by amplifying each adaptive estimate; deriving $P=NP$ in that case uses the external premise $P=BQP$.
+
+## Predicting from just the second left moments
+
+Write $C_{i\ell}=L(X_iX_\ell)$ on the used left sites, and define the trace-one Gram $W_{i\ell}=\sqrt{\pi_i\pi_\ell}C_{i\ell}$. For each left pivot $\ell$ try $a_i=\operatorname{sign}C_{i\ell}$, with arbitrary tie breaking. In the preceding Gram bound conditioned on $X_\ell=t$ use the proposal $ta$, whose public optimum is the same as that of $a$ by sign symmetry. Averaging over $t$ yields
+$$
+                   B(a)\ge\sum_i\pi_i|C_{i\ell}|-2\delta.
+$$
+The maximum pivot sum is at least $\lambda_{\max}(W)$, since $C\operatorname{diag}(\pi)$ is similar to $W$ and its maximum absolute row sum bounds its spectral radius. In particular it is at least $1/\operatorname{rank}W$. Pair estimates with entry error $u$ reduce the guarantee by at most $2u$. This test needs no prefix division or first moments.
+
+A stronger list uses arbitrary directions in the left Gram space. Let $T_r=\sum_{j\le r}\lambda_j(W)$ for $1\le r\le n_L$. From the second left moments alone, polynomially many sign proposals attain
+$$
+              \max_a B(a)\ \ge\ \frac{T_r/\sqrt3-2\sqrt\delta}{\sqrt r}.
+$$
+Here the maximum is over the generated list. To prove it, represent each left spin by its unit vector $z_i$ in the degree-two pseudo-inner-product space. The residual vector $u_C=X_i-s_CX_jX_h$ has squared norm four times its block parity-error probability. Use an $r$-dimensional subspace maximizing $\sum_i\pi_i\|\Pi z_i\|^2$, which equals $T_r$ by the common nonzero eigenvalues of the weighted Gram and covariance matrices. Enlarge the ambient space by zero-feature directions if needed. Choose a unit direction $g$ in that subspace using equally scaled four-wise independent signs in an orthonormal basis, and try $a_i=\operatorname{sign}\langle g,z_i\rangle$.
+
+Only the projection of $g$ on the left span is needed in the pseudo-space. Represent this projection by a linear polynomial $F$ in left spins of squared norm at most one. Feasible right SDP vectors are the classes of $FX_j$ and $X_h$. Their norms are at most one since $X_j^2=1$. Pad the first set in fresh orthogonal directions if necessary, and include both orders of $j,h$ as required for the symmetric coefficient matrix. Both inner products equal $L(FX_jX_h)$. Therefore the public objective for this proposal is at least
+$$
+        \sum_i\pi_i|\langle g,z_i\rangle| - \mathbb E_C|\langle g,u_C\rangle|,
+$$
+where the residual can equivalently be projected onto the left span. For a vector of projected norm $t$, the directional second moment is $t^2/r$, and the fourth is at most $3t^4/r^2$. Hölder interpolation gives first absolute moment at least $t/\sqrt{3r}$. Since $0\le\|\Pi z_i\|\le1$, the weighted sum of these norms is at least $T_r$. Conversely the average absolute residual is at most $\mathbb E_C\|u_C\|/\sqrt r\le2\sqrt{\delta/r}$. Enumerate all directions of a four-wise independent sign family (e.g. degree-three GF-polynomials evaluated at $r$ distinct points followed by one fixed nonzero output bit). Averaging proves the claim. Taking every pivot or every direction uses only the publicly computed score for selection.
+
+For example, at $\delta\le4\alpha$, a left Gram of rank $r$ gives a tested proposal above $74\alpha$ whenever $\sqrt r<(1/\sqrt3-4\sqrt\alpha)/(74\alpha)$. For fixed sufficiently small $\alpha$, this permits ranks of order $\alpha^{-2}$. On every NO, even with unrestricted right rank, a common table of parity error $\delta$ must have $T_r\le\sqrt3(64\alpha\sqrt r+2\sqrt\delta)$ for every $r$.
+
+The direction test is stable without an eigengap. If entries of $C$ have error at most $u$, the weighted Gram error has Frobenius norm at most $u$. Symmetrize and project its estimate to the PSD cone, producing $\widehat W$ with operator error at most $2u$. A top-$r$ subspace for $\widehat W$ captures at least $T_r-4ru$ trace mass for $W$. Use rows of $W^{1/2}$ as the true features $\sqrt{\pi_i}z_i$, and rows of $\widehat W^{1/2}$ for the proposal signs. For every unit direction the weighted signed-signal loss is at most $2\|(\widehat W^{1/2}-W^{1/2})g\|_2\le2\sqrt{2u}$, by Cauchy–Schwarz and the PSD square-root inequality. Thus the displayed bound holds with $T_r$ replaced by $T_r-4ru$ and a further subtraction of $2\sqrt{2u}$. Polynomial-precision diagonalization and square roots suffice at any given inverse-polynomial extra slack: an approximately diagonalizing subspace only needs near-optimal captured trace, and additional row-factor errors enter through the same weighted norm bound. The algorithm does not construct the abstract polynomial $F$ or inspect right moments.
+
+The checker verifies 16,272 conditional Gram comparisons, 160 single-pivot scores and 640 direction scores with exact arithmetic on star-shaped right graphs, whose public SDP values can be computed exactly. A separate zero-error example rejects through depth four and has all 16 predicted positive leaves. [Finite control](../experiments/conditioning_left_moments_for_gap_sat.py)
