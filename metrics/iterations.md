@@ -603,3 +603,17 @@ The Kneser transfer distinguishes exact positive, exact signed and approximate p
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 All 307 Python checkers present in the suite snapshot passed in 28.19 seconds, and the C++ controls passed in 0.27 and 0.15 seconds. New local checks covered 68,880 physical signed-cover rows, 2,716 exact shell marginals, 34,968 two-control determinant signs, 192 physical cut thresholds, 431 direct quadratic-cofactor comparisons, 216 independent word-frame checks and 81 sparse dictionary completions. Signed certificates, positive measures, approximate partial hulls and deterministic constructors are separately recorded in the proofs.
+
+## 36 · November 26, 2026
+
+Marginal compilation attained full NP-cost monoid representation, sharp determinant-scale denominators, and constructive positive algorithms at bounded width or small real nullity. This shortens the frontier to actual source proof construction, nonconstant clock search and exact-to-approximate rounding. The new Frobenius preprint is used only for the stated second-level hardness transfer.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|
+| Ordinary division, source proofs and packing marginals | 5,5,5,5,5 | 0.01 for unrestricted construction | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted model search | 4.99 | carried | 4.999 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.02 for unrestricted estimation | 4.98 | carried | 4.992 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 312 Python scripts in the suite snapshot passed in 28.44 seconds; one later checker passed 2,577 compact replication targets, 80 adaptive transcripts and 64 period decodings. The C++ orbit tests passed in 0.27 and 0.15 seconds. New checks included 1,845 integral clock replications, 9,764 marked subset totals, 19,683 candidate binary ternary polymorphisms, 61,575 Fourier physical rows, 4,096 small directed-graph rigidity controls, five Walsh circuits through dimension 32 and seven real-incidence nullity fixtures. The exponents use physical point count; printing every dense witness vector and rational weight still has polynomial but potentially larger bit length.

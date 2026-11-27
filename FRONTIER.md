@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 36 results and next tests
+
+1. Exploit the constructive eventual lattice criterion on actual negative proof inputs. Determine which nonmembership claims before the guaranteed threshold admit a source proof, with explicit degree, size and uniformity on the original ordinary quotient. [Period algorithm](branches/packing-replication-semigroups.md) · [Ordinary affine product](branches/affine-product-side-search.md)
+2. Find an output-sensitive certificate or rounding rule for nonconstant directed ternary clocks on strongly connected inputs where the two-tree obstruction passes. The universal clock compiler makes the unrestricted version a genuine SAT target. [Clock rigidity](branches/reflexive-clock-compiler.md)
+3. Compare exact uniform distributions to integer multicoloring with a bounded number of unused palette slots. Track how far the incomplete-packing localization extends to arbitrary binary demands on actual bounded-width sources. [Localized approximation](branches/localizing-incomplete-packings.md)
+4. At logarithmic girth bridge the remaining quantitative gap between the Walsh lower example and the universal $e^{O(N)}$ bound. Seek a structural solver or a transfer to the original source before treating a stronger denominator lower bound as progress on SAT. [Nullity and extensibility](branches/walsh-packing-denominators.md)
+5. Return to raw sign-chart recovery, stronger unrestricted proof synthesis, or a topologically different route before the strategic review at iteration 40. The representation of arbitrary witness costs has already made many further coding enhancements redundant. [Witness complexity](branches/witness-generated-replication.md)
+
 ## Iteration 35 results and next tests
 
 1. Encode simplex slices by phase-dependent equalities of event probabilities on a one-edge-defective ternary choice system. Investigate linear minimum support and exponential replication denominators on the physical exact-cover family, while keeping the five-term signed explanation explicit. [Current exact and robust gaps](branches/sparse-uniform-packings.md)

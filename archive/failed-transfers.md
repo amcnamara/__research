@@ -316,3 +316,12 @@
 | The constant-error perfect-mixture obstruction extends to incomplete packings. | A random separating layer and a bounded local marginal LP give a deterministic fixed-error estimate. At high girth three local color classes suffice inside each shell. [Local patch](../branches/localizing-incomplete-packings.md) |
 | Tractable satisfiability and pinning of a physical implication body suffice to estimate its marginal. | Two nearby controlled edges implement a soft cut; every printed implication admits both uniform words, while fine marginal estimation is NP-hard. [Pair gadget](../branches/short-implication-spin-blocks.md) |
 | General affine factors can replace separated literal dictionaries without changing the proof-side synthesis cost. | Even one product of bounded shared-scope affine factors encodes IPS over the eight-element field. The separated case admits a prefix-space circuit. [Proof boundary](../branches/local-dictionary-side-terms.md) |
+
+## Iteration 36
+
+| Tested implication | Obstruction or replacement |
+|---|---|
+| Positive uniform membership with a short rational certificate bounds its equal-weight realization by a small number. | A Walsh address circuit forces the sharp general scale $2^{\Theta(N\log N)}$ even with bounded source degree and well-distributed supplied atom masses. [Walsh construction](../branches/walsh-packing-denominators.md) |
+| Computing the eventual replication period decides a specified binary target, or vice versa with one query. | Arbitrary binary coin monoids occur at bounded pathwidth, where a constructive large-target threshold and gcd are in P but a specified target is NP-complete. [Period distinction](../branches/packing-replication-semigroups.md) |
+| Substitution of a canonical multilinear form is harmless on any one coefficient of an easy affine-product proof. | Boolean gradients can force that coefficient slice to encode Hamiltonian cycle after normalization, while the unrestricted certificate remains small. [Normalization obstruction](../branches/affine-product-side-search.md) |
+| A small precompiled table suffices to infer all periodic costs of arbitrary marginal constraints. | A single source can encode the costs of every NP-verifiable word, with exact minimum recovering an adaptive oracle transcript. [Witness-cost compiler](../branches/witness-generated-replication.md) |
