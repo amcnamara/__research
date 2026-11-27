@@ -1,5 +1,18 @@
 # Research frontier
 
+## Leading questions across disciplines
+
+**Active objective.** Find a clause-dependent sampler that reuses shared variables and handles many mutually dependent residual clauses on the gap-reduction image. The XOR example requires transmitting linearly many independent bits across every balanced cut in the stated product-mixture model. The signed-equality example requires sufficient sign information and sufficiently rare source defects. Test the full physical \(C\) for a specified proposal, or verify that it finds a low-violation word on each gap-YES input with inverse-polynomial probability. Revisit the arithmetic update when a concrete identity suggests how to construct it. [Connected counterexamples](branches/sampler-counterexamples.md) · [Direct gap-source criterion](branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
+
+### Tests on connected sampler proposals
+
+| Proposal property | Verified consequence and next test |
+|---|---|
+| A globally clause-informed candidate factors through a polynomial-size smooth decomposable nonnegative circuit, or a polynomial mixture of balanced products. | The XOR-expander bound is exponential even with component-specific cuts, including on every YES of an explicit padded gap reduction. Conditional generation of its new outputs preserves the old active source's moment exactly. Test the sampler on the remaining shared constraints. [Exact scope](branches/sampler-counterexamples.md#which-globally-informed-samplers-this-covers) · [Reduction image](branches/sampler-counterexamples.md#every-yes-output-of-an-explicit-gap-reduction) |
+| A candidate uses bounded-overlap sign neighborhoods, or it enforces a \(1/32\) probability floor on each source-bit value. | Apply the signed-expander bounds, respectively on some signing for the proposed library and on every signing. A globally recovered phase with sufficiently rare bit errors passes these two restrictions. The joined-expander test below then checks correlated defects. [Local, sequential and phase-recovery tests](branches/sampler-counterexamples.md#local-clause-access-on-signed-expanders) |
+| A proposal recovers the signed phases and updates the bits once in greedy-color order from one global solution. | A connected pair of expanders gives exponential physical second moment. Try sampling both interiors modulo complementation and drawing their relative orientation from the crossing clauses. For a linear matching, bound the second moment after reweighting the interiors by \(t^j+t^{b-j}\), where \(b\) counts crossing edges and \(j\) counts their disagreements before the relative flip. [Counterexample and exact conditional law](branches/sampler-counterexamples.md#one-color-sweep-misses-opposite-phases-in-two-connected-regions) |
+| A supplied partition has logarithmically many signed regions with a certified internal margin exceeding twice the per-variable residual load. | The constructive thread gives exact full-ring samples at sufficiently strong fixed parameters. Test a residual family beyond the certified margin while tracking the reweighted interior law. [Certified regional sampler](branches/frustrated-spin-charts.md#several-independently-oriented-source-regions) |
+
 ## Iteration 37 results and next tests
 
 1. On the two-tap family, use a structural property of the actual source to construct its ordinary Fermat divided-difference quotient. The arbitrary-extension jet tests are now priced explicitly, and switching two pairs from one baseline removes any extra coordinate-field obligation. [Two-tap equivalence](branches/two-tap-quotient-updates.md)

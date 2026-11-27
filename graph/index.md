@@ -23,6 +23,15 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Second moments of clause-dependent spin proposals
+
+| Result | Dependencies and scope | Remaining obligation |
+|---|---|---|
+| Balanced cuts of XOR sources | Output-first XOR packets, expander cuts, affinity with the uniform diagonal and IS bridge comparison. An \(R\)-component mixture of balanced product laws has physical \(C\ge2^{n/64}/(16R)\) on the free-input family, even with a different clause-informed cut per component. [Proof and specified reduction image](../branches/sampler-counterexamples.md#globally-clause-dependent-proposals-with-a-small-interface) | Retain and reuse the shared input values while sampling dependent residual checks. |
+| XOR attachment to arbitrary gap instances | One packet per old variable connects the source to \(n\) new expander inputs. The constant row sum preserves the old homogeneous active law. Every YES output of the specified padded SAT reduction has physical \(C\ge2^{n/100}/(16R)\) for the same class on the appended expander marginal. [Reduction and transfer](../branches/sampler-counterexamples.md#every-yes-output-of-an-explicit-gap-reduction) | Exact conditional regeneration of the attachment leaves the original source proposal's homogeneous active second moment. |
+| Signed source neighborhoods | Summed equality gates, the IS selector comparison, Margulis expansion, read-\(k\) concentration and event Cauchy–Schwarz. Bounded-overlap rules fail on some signings. The adaptive \(1/32\) probability floor fails on every signing. [Proofs and exact control](../branches/sampler-counterexamples.md#local-clause-access-on-signed-expanders) | A global preprocessing or conditional update needs a bound on its joint output probabilities. |
+| Mixed regional orientations | Two expanders joined by a matching, the finite-temperature equality weight and the first greedy color imply \(C>2^{14n}/4\) for one sweep from either global phase. Conditioning on relative orientations gives exact multiplication of homogeneous active regional moments at a single joining edge. [Proof and conditional law](../branches/sampler-counterexamples.md#one-color-sweep-misses-opposite-phases-in-two-connected-regions) | Control the reweighting of relative words on long boundaries and the completion to physical variables. |
+
 | ID | Inputs | Result and outgoing obligation |
 |---|---|---|
 | TENSOR-2READ | EXT-GRID and coefficient extraction and clause-splitting identity | Conditional superpolynomial arithmetic lower bound for canonical multilinear representatives of read-twice monotone width-three formulas. Read-once formulas or width-two/read-two CNFs have small lifts. Controls F3. [Proof](../branches/tensor.md) |

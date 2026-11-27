@@ -1,0 +1,228 @@
+# Connected SAT counterexamples for clause-dependent spin samplers
+
+We measure the relative second moment of importance weights for the positive ring law at the fixed compiler strengths. Each theorem states which information its proposal may use. The source formulas enter at the bounded-occurrence gap-source interface. [Ring compiler](interior-selector-marginal.md) · [Proposal weights and the SAT objective](gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
+
+## Globally clause-dependent proposals with a small interface
+
+**Theorem.** There is an explicit connected family of satisfiable 3-CNFs with \(n=s^2\) free vertex bits, \(s\ge2\), bounded variable occurrence and linear source treewidth. Write \(\pi\) for the **full** normalized physical law of the IS compiler with its original fixed parameters. Let \(q\) be any proposal whose marginal on all original source variables is a mixture of \(R\) probability distributions. Each component must factor across some partition \(A,B\) of those variables, with between \(n/3\) and \(2n/3\) **vertex bits** in \(A\). The partition may differ for every component. The edge bits may be assigned to either side. Each side's distribution, the partition, and the mixture weights may use the whole signed formula. Then
+\[
+ C(\pi,q)=\sum_\omega \frac{\pi(\omega)^2}{q(\omega)}
+ \ \ge\ \frac{2^{n/64}}{16R}.
+\]
+A positive target atom assigned probability zero gives \(C=\infty\). With fixed parameters the printed model has \(O(n)\) local factors and \(O(n\log n)\) bits in an indexed encoding. Polynomial \(R\) therefore gives superpolynomial relative second moment even in printed bit length. The theorem applies to every choice of the completion on selector, private Boolean and physical spin variables.
+
+### The source formula and the information shared across a cut
+
+Take the Margulis–Gabber–Galil multigraph on \((\mathbb Z/s\mathbb Z)^2\). From \((i,j)\) insert one undirected edge to each of \((i+2j,j),(i+2j+1,j),(i,j+2i),(i,j+2i+1)\), reducing coordinates modulo \(s\). Omit loops and keep each printed nonloop edge, including parallel copies. For each edge \(e=vw\) introduce its own bit \(o_e\). Enforce \(o_e=x_v\mathbin\oplus x_w\) with four clauses, one forbidding the incorrect output at each input pair. Put the output literal first in every clause. This has \(m=4|E|\) clauses and exactly \(2^n\) satisfying source words. Each vertex bit occurs at most 32 times and each edge bit occurs four times. The incidence graph is connected. The source primal graph contains the underlying expander on the vertex bits. Denote by \(\mu\) the uniform law on the satisfying words. [Expander definition and verified eigenvalue bound](https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html)
+
+The degree-eight graph with loops included has second adjacency eigenvalue at most \(5\sqrt2\). Applying the spectral bound to the centered indicator of a vertex set \(S\) gives \(|\partial S|\ge(8-5\sqrt2)|S|(1-|S|/n)\). Deleting loops preserves every cut. In particular \(|\partial S|>(2/5)|S|\) for \(0<|S|\le n/2\). This also gives linear treewidth. Indeed a graph of treewidth \(w\) has a bag of size at most \(w+1\) whose removal leaves components of size at most \(n/2\), by taking a weighted centroid in a tree decomposition of the vertex graph. If the bag uses fewer than \(n/4\) vertices, some union of components has between \(n/4\) and \(n/2\) vertices (take a single such component or accumulate smaller ones). Its boundary runs into the bag, which therefore has size at least \(n/80\) by the degree bound.
+
+Fix any partition in the theorem and take \(S\) to be the smaller vertex side. For each crossing edge mark the endpoint on the side **opposite** the edge bit \(o_e\). At most eight marks land at one vertex. There are consequently
+\[
+ k\ \ge\ |\partial S|/8\ >\ n/60
+\]
+distinct marked vertices. Retain one incident crossing edge per marked vertex. Under \(\mu\), both sides can recover the same \(k\)-bit vector. One side reads a marked vertex directly and the other reads its neighbor and the edge bit, whose XOR equals the marked vertex. This holds simultaneously even when some retained edges share a neighbor. The vector is uniform because the marked vertices are distinct free inputs.
+
+For probability laws \(P,Q\), set \(H(P,Q)=\sum_z\sqrt{P(z)Q(z)}\). Grouping outcomes increases this affinity by Cauchy–Schwarz. Applying the two side-specific decoders to a product component \(q_j\) gives a product of two laws \(a,b\) on \(k\)-bit vectors. Applying them to \(\mu\) gives the uniform diagonal. Thus
+\[
+ H(\mu,q_j)\le 2^{-k/2}\sum_z\sqrt{a(z)b(z)}\le 2^{-n/120}.
+\]
+For the full source mixture \(Q=\sum_j w_jq_j\), subadditivity of the square root and \(\sum_j\sqrt{w_j}\le\sqrt R\) give \(H(\mu,Q)\le\sqrt R\,2^{-n/120}\). The decoders are used separately inside each component's proof. The sampler can choose its cuts after reading every clause.
+
+### Transferring the uniform code to the physical ring
+
+Write \(V\) for a complete Boolean word's body violation count, \(a\) for private-edge repetitions per body clause, and \(U\) for its integrated bridge factor. The read-only probe contributes the same isolated normalizer at either control. Ignore the common isolated edge and bridge scales, so the Boolean weight is \(\lambda^V U\). On every word with all selectors active, every work clause satisfied and all source gates correct, every private body control and the probe control are true. Hence all these words have the **same** \(U_*>0\), including all choices of the free rewards. In an arbitrary Boolean word, exactly \(aV\) body controls and at most one probe control differ from that pattern. The bridge deletion comparison gives
+\[
+ \lambda^V U\ \le\ \rho^2 U_* u^V,\qquad u=\lambda\rho^{2a}.
+\]
+This comparison holds on every satisfiable source of the compiler. It charges the bridges incident to changed controls. The fixed parameter inequalities give \(\rho^2\le2\) and \(\rho^{2a}\le2\). The source gap parameter satisfies \(0<\gamma\le1\), so \(4\lambda^{\gamma/16}\le1/16\) implies \(u\le 2^{-95}\). [IS-BRIDGE and IS-PHASE](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector)
+
+Let \(N\) be the selector count and \(Z_b(u)\) the isolated partition for homogeneous selectors \(b\) with penalty \(u\). At fixed other bits, changing a minority set of size \(j\) from its majority word incurs at least \((Jh-B)j\ge j\) additional violations, using selector expansion and the work-occurrence bound. Summing \(u^V\) over all selectors thus costs at most \((1+u)^N[Z_0(u)+Z_1(u)]\), with either deterministic tie convention. At zero selectors each nonzero source bit, auxiliary gate bit and reward bit incurs a distinct violation, giving \(Z_0(u)\le(1+u)^{2N}\le2^N\).
+
+At active selectors, fix an edge's input pair. Three of its four clauses have a true tail and each contributes \(1+u\) on summing its private auxiliary. The fourth contributes \(1+u^2\) for the correct output and \(2u\) for the incorrect output. This follows from the four rows enforcing \(s_C=t\land\neg\ell_1\) and the final clause \(\neg s_C\lor\ell_2\lor\ell_3\). Summing the two outputs gives \((1+u)^5\). The inputs are shared consistently and all edge outputs are private to their four clauses, so \(Z_1(u)=2^{N+n}(1+u)^{5|E|}\). [Gate packet identity](gate-packet-spin-proposals.md#the-clause-weights-and-a-connected-circuit-proposal)
+
+Let the clean event mean all selectors are active and \(V=0\), with arbitrary physical spins. It has weight \(2^{N+n}U_*\). Conditional on it the original source law is exactly \(\mu\). Its physical mass \(\alpha\) satisfies
+\[
+ \alpha\ge \frac1{2\rho^2(1+u)^{N+5|E|}}
+ \ge \frac1{4(1+2^{-95})^{276n}},
+\]
+because \(N\le16m=64|E|\) and \(|E|\le4n\). In particular the source marginal \(\pi_{\rm src}\) dominates the subprobability \(\alpha\mu\) at every word. Cauchy–Schwarz on each projection fiber and Jensen's inequality for \(t\mapsto t^{-2}\) give
+\[
+ C(\pi,q)\ \ge C(\pi_{\rm src},Q)\ \ge\
+ \alpha^2\mathbb E_\mu\!\left[\left(\sqrt{Q/\mu}\right)^{-2}\right]
+ \ \ge\ \alpha^2/H(\mu,Q)^2 .
+\]
+The expectation is over the support of \(\mu\). Since \(\log_2(1+u)\le 2u\) and \(1/60-1104\cdot2^{-95}>1/64\), this proves the theorem.
+
+### Which globally informed samplers this covers
+
+- A component with a balanced cut of nonnegative rank \(r\) counts as \(r\) products. This includes sampling the two sides independently given an \(r\)-valued interface, even with the partitions and both conditional laws tailored to the full formula. A mixture of such models uses the sum of their component ranks as \(R\).
+- A one-pass generator in a clause-chosen **fixed** output order counts by the number of states retained when half the vertex bits have been emitted, provided future outputs are conditionally independent of past outputs given that state. A nonnegative binary tree tensor network with source variables on leaves counts by the dimension of a bond separating a balanced vertex set. Such an edge exists by the vertex-weighted centroid property on a degree-three tree. Mixtures can use different orders and trees.
+- A smooth decomposable probability circuit of \(S\) gates with nonnegative unary tables, nonnegative weighted sums on identical scopes, and binary products on disjoint scopes counts as at most \(S\) products. The circuit may share gates and choose its structure from all clauses. Starting at the root, expand every sum and follow the child containing more vertex bits at each product, accumulating the other child in an outside factor. Stop when the count first falls to at most \(2n/3\). It then exceeds \(n/3\), as the preceding product had more than \(2n/3\) bits. All paths stopping at the same gate multiply its function by a sum of nonnegative functions on its complement. Grouping by stopping gate and normalizing each nonzero product gives the mixture. Auxiliary variables in a joint circuit can first be summed out at their unary leaves by smoothness and decomposability. This proves \(C\ge2^{n/64}/(16S)\) even for unstructured circuits. The argument uses the standard balanced-product decomposition, here with weight only on vertex bits. [de Colnet and Mengel, Theorem 2](https://proceedings.kr.org/2021/20/kr2021-0020-de-colnet-et-al.pdf)
+
+**A sampler that carries the shared inputs.** On the homogeneous active isolated source, draw \(x_v\) independently fair, then set each \(o_e=x_v\oplus x_w\) with an independent flip of probability \(p=2\lambda/(1+\lambda)^2\). This gives the exact source law and has an \(O(n)\)-factor evaluable probability. Reusing the sampled vertices conveys linearly many bits across the cuts above. The full physical guarantee additionally requires the selector and bridge analysis appropriate to the chosen strengths. The counterexample concerns the indicated second-moment guarantee at the gap-source interface. A guarantee only on a specified outer PCP image, or a variance claim for the single named observable, requires further evidence. [Constructive physical proposals](gate-packet-spin-proposals.md)
+
+### Every YES output of an explicit gap reduction
+
+The cut bound also holds on the image of a specified reduction from arbitrary SAT. Start with any perfect-completeness bounded-occurrence gap-3SAT reduction, remove unused variables and handle empty clauses in the usual fixed trivial instances. Let its output \(F\) have \(m\ge1\) nonempty clauses, \(v\le3m\) variables \(z_i\), and NO gap \(\gamma\). Keep every old clause. Choose \(n=\lceil\sqrt{1024m}\rceil^2\) fresh vertex bits, append the expander packets above and, for each old variable \(z_i\), append one four-clause XOR packet with parents \(z_i,x_i\) and a fresh output. Use distinct vertices \(x_i\). Thus \(1024m\le n\le1089m\), and \(m'=m+4(|E|+v)\le16n+13m\le17437m\). Each old variable gains four occurrences. All components are joined through genuine constraints to the expander. An old word has a unique consistent vector of new outputs for each value of the \(n\) free bits. Every satisfying old word therefore has \(2^n\) satisfying extensions. An old gap-NO gives at least \(\gamma m\) violations on every extended word, a fraction at least \(\gamma/17437\). Choose the compiler constants once for this gap. [Bounded-occurrence gap source and fixed spin parameters](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector)
+
+**Bound on every YES.** If the proposal marginal on the new expander vertices and their edge bits belongs to the \(R\)-component class above, then
+\[
+                         C(\pi,q)\ge 2^{n/100}/(16R).
+\]
+In particular the conclusion holds for every smooth decomposable nonnegative circuit of \(R\) gates on the entire instance, by marginalizing the old variables and the attachment outputs. No assumption on the number or arrangement of old solutions is needed.
+
+In the clean event the expander codeword has law \(\mu\), since the number of possible old satisfying words is independent of the new input. The clean weight is at least \(2^{N+n}U_*\). At penalty \(u\) each old clause contributes at most \(1+u\) when its private gate is summed at active selectors. The summed new packet contributes exactly \((1+u)^5\) for every pair of parents. Consequently
+\[
+ Z_1(u)\le 2^{N+n+v}(1+u)^{m+5(|E|+v)},\qquad
+ \alpha\ge\frac{2^{-v}}{4(1+2^{-95})^{293n}} .
+\]
+Here \(N\le16m'\le272n\), \(m+5(|E|+v)\le21n\), and the passive and minority bounds are those proved above. Applying the affinity estimate loses at most \(2v\le 6n/1024\) bits in the exponent from this additional factor in \(\alpha^2\). The inequality \(1/60-6/1024-1172\cdot2^{-95}>1/100\) proves the claim. This covers the stated postcomposition of any such outer reduction. Membership in the original reduction's unmodified image remains a separate question.
+
+There is a direct proposal for the new homogeneous active variables given any proposal for the old ones. Sum all appended outputs analytically, draw the \(n\) independent fair vertices, then generate every edge and attachment output with the exact independent flip probability \(p\). The constant row sums preserve the old normalized active source law on \(z\). The conditional draws are exact under that law, so the combined relative second moment equals the old source proposal's relative second moment by cancellation of the common conditional distribution. This gives a way to remove the cost of the appended constraints while retaining the actual residual SAT sampling problem.
+
+### Reproducing the XOR-expander examples
+
+Run these commands from the repository root. The second prints the ordered clauses in DIMACS. Variable IDs \(1,\ldots,n\) are vertex bits and the remaining IDs follow the printed edge order.
+
+    python3 -B experiments/sampler_cut_mixtures.py
+    python3 -B experiments/sampler_cut_mixtures.py --dimacs 2
+    python3 -B experiments/sampler_cut_mixtures.py --augmented-example yes
+    python3 -B experiments/sampler_cut_mixtures.py --augmented-example no
+
+Side two has 12 source variables, 32 clauses and 16 satisfying words. The checker exhausts all 1,536 balanced choices of vertex and edge sides and checks both decoders on every model. It also checks all 420 balanced vertex cuts at side three, all eight selected finite gate identities, and 64 physical bridge comparisons using integer matrices for the actual 341/342 interactions. At side 64 the generator prints 20,224 variables and 64,512 clauses. With \(R=64\), the physical theorem gives **\(C\ge 2^{54}\)** there. This last number is a bound from the proof. [Generator and exact checks](../experiments/sampler_cut_mixtures.py)
+
+The two augmented commands apply the stated \(n=\lceil\sqrt{1024m}\rceil^2\) rule to two-clause sources. Their headers give 10,400 variables and 33,130 clauses on YES, and 10,398 variables and 33,126 clauses on NO. At side two the checker independently enumerates the same attachment on all assignments, finding 32 and zero models respectively. For every old word and every expander input it also checks an extension that attains the original violation count.
+
+One explicit clause-dependent product proposal samples the inputs fairly, uses the correct noisy XOR on every edge internal to either side, and draws a fair output on every crossing edge, independently. If \(b\) edges cross, its exact second moment against the homogeneous active source is \([2((1-p)^2+p^2)]^b\), by summing each edge error conditional on the input. At side two a horizontal bisection has \(b=4\). At the illustrative penalty \(\lambda=1/8\), enumeration gives \((8962/6561)^4\). Mixing the horizontal and vertical proposals with equal weights gives moment \(688747536/17850625\) **against the uniform clean law**. These two finite computations use different explicitly specified targets. The theorem above supplies the full physical bound at the compiler strengths for both proposals.
+
+## Local clause access on signed expanders
+
+On the fixed positive IS spin ring there are connected, bounded-occurrence, satisfiable sources of growing treewidth for which even a clause-dependent proposal has exponentially large relative second moment. There are two obstructions. The first charges how widely the literal signs used by different outputs overlap. The second applies to a proposal that has recovered both global satisfying assignments but adds too much noise to its source bits. Both bounds hold for the full physical law, including all selectors, private gates and ternary spins. [Physical compiler](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector) · [Full-law second moment and projection](#transferring-the-uniform-code-to-the-physical-ring)
+
+### A connected source with two concentrated phases
+
+Let \(G\) be the degree-eight Margulis–Gabber–Galil multigraph on the \(n=s^2\) vertices of a square torus, \(s\ge4\). Omit loops and retain parallel edges with their multiplicities. Fix vertex identifiers, clause order, selector allocation and physical wiring independently of the signs. Choose \(h\in\{0,1\}^n\). Each edge \(ij\) carries the sign \(\sigma_{ij}=h_i\oplus h_j\). Put \(b=x_j\oplus\sigma_{ij}\) and print the two clauses
+\[
+ (\neg x_i\lor b\lor b),\qquad (x_i\lor\neg b\lor\neg b).
+\]
+Here \(b\) is a literal on \(x_j\). Connectivity leaves exactly the two source models \(h,\bar h\). The degree and raw literal occurrence count are bounded uniformly. The adjacency bound \(5\sqrt2\) gives \(|\partial D|\ge\beta |D|\) for \(|D|\le n/2\), with \(\beta=(8-5\sqrt2)/2>9/20\), by applying the Laplacian bound to the centered indicator of \(D\). Dropping loops preserves cuts. Every balanced separator has linear size by expansion and bounded degree, and the clause incidence graph contains the underlying expander as a minor. The source itself therefore has growing treewidth. [Formalized construction and spectral bound](https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html)
+
+Let \(\lambda\) denote the compiler's soft penalty for one violated body clause. After summing the private gate bit of a padded clause with literal values \((u,v,v)\) at homogeneous selector \(a\), its factor is
+\[
+ G_a(u,v)=\sum_{z=0}^1\lambda^{[z\ne(a\land\neg u)]+[z=1,\ v=0]}.
+\]
+At \(a=1\) it is \(1+\lambda\) when \(v=1\), \(1+\lambda^2\) when \(v=0,u=1\), and \(2\lambda\) when \(v=u=0\). At \(a=0\) it is \(1+\lambda\) when \(v=1\) and \(1+\lambda^2\) otherwise. The two clauses on an edge consequently have constant passive factor \(A=(1+\lambda)(1+\lambda^2)\). Their active factor is \(A\) on agreement and \(A t\) on disagreement, where
+\[
+                       t=\frac{2\lambda}{1+\lambda^2}.
+\]
+This calculation includes both private gates at finite temperature. In the isolated active sector, with the rewards also summed, the weight of \(x\) is exactly \(2^N A^{|E(G)|}t^{|\partial D|}\), where \(D=\{i:x_i\ne h_i\}\). In particular a single leaf copy disagrees with its parent with conditional probability \(t/(1+t)=2\lambda/(1+\lambda)^2\).
+
+Let \(\pi_h\) be the normalized *physical* law and \(X\) its original source word. Define
+\[
+ E_h=\{\min(d_H(X,h),d_H(X,\bar h))\le n/64\}.
+\]
+For the original fixed compiler parameters,
+\[
+             \pi_h(E_h)\ \ge\ 1-\tfrac1{32}-2(7/8)^n\ >\ \tfrac12 .
+\]
+To prove it, remove the common physical edge and bridge scales. At each \(x\) the active-majority weight is at most \((1+\zeta)^N b_+^M\) times its isolated homogeneous active weight. The denominator includes at least \(b_-^M2^N A^{|E(G)|}\) from the single source word \(h\) at homogeneous active selectors. These bounds follow by the compiler's selector comparison at fixed nonselector values and then summing. The passive-majority probability on any YES is at most \(1/32\). With at most \(8n\) source clauses choose the compiler's square selector count \(N=\lceil\sqrt{n+m}\rceil^2\le16n\). Write \(R=1.01(1+1/400)\), so \((1+\zeta)^N(b_+/b_-)^M\le R^N\). From \(4\lambda^{\gamma/16}\le1/16\) and \(0<\gamma\le1\), we have \(\lambda\le2^{-96}\), hence \(t\le2^{-95}\). [Selector, bridge and penalty bounds](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector)
+
+Use the nearer of \(h,\bar h\) to count the bad words, allowing both in a tie. For each distance \(j>n/64\), insert the factor \(2^{32j-n/2}\ge1\). Expansion now bounds the total bad active-majority probability by
+\[
+ 2R^{16n}\sum_{n/64<j\le n/2}\binom nj t^{\beta j}
+ \ \le\ 2\left[\frac{R^{16}(1+2^{32}t^\beta)}{\sqrt2}\right]^n
+ \ <\ 2(7/8)^n .
+\]
+Indeed \(95\beta>42\) and \(R^{16}(1+2^{-10})/\sqrt2<7/8\). This argument uses the original bridge strength and includes nonhomogeneous selectors.
+
+### A bound for samplers that read nearby signs
+
+Fix one proposal rule. It may use the whole unsigned wiring, all vertex identifiers and arbitrary shared random coins independent of \(h\). After fixing these coins, the output \(X_v\) may use any edge signs whose two endpoints lie in a specified vertex set \(P_v\) containing \(v\). The sets can depend on the wiring and coins. They are chosen independently of \(h\), and each source vertex belongs to at most \(k\) sets. Signs can be queried adaptively within a set. The rest of the proposed physical configuration can be generated arbitrarily. Now allow a library of \(L\) such rules. The sampler may use **all the clauses** to select a rule or choose its mixture weights.
+
+For some signing \(h\) the full relative second moment satisfies
+\[
+ C(\pi_h,q_h)=\sum_\omega\frac{\pi_h(\omega)^2}{q_h(\omega)}
+ \ \ge\ \frac{2^{(1-H_2(1/64))n/k}}{8L},
+\]
+where \(H_2\) is binary entropy in bits. A missing positive-weight outcome gives infinite \(C\). The finite event proof also applies to full-support proposals.
+
+Draw all \(h_i\) independently and uniformly. At fixed coins the error indicator \(B_v=X_v\oplus h_v\) is fair. Complementing all hidden bits in \(P_v\) preserves every edge sign read by \(v\) and reverses that indicator. Each independent hidden bit enters at most \(k\) indicators. For nonnegative functions \(f_v\) of their respective sets, iterated Hölder gives \(\mathbb E\prod_v f_v\le\prod_v(\mathbb E f_v^k)^{1/k}\). At each independent coordinate apply Hölder to its at most \(k\) incident factors, padding with ones, then integrate the next coordinate. Applied to \(f_v=\exp(zB_v)\) and optimized over \(z<0\), this gives
+\[
+ \Pr\!\left[\sum_v B_v\le\delta n\right]\le
+ \inf_{z<0} e^{-z\delta n}\big[(1+e^{kz})/2\big]^{n/k}
+ =2^{-(1-H_2(\delta))n/k}
+ \quad (0<\delta<1/2).
+\]
+The complemented indicators give the other tail. The estimate persists after averaging the shared coins. Sum over the \(L\) rules before selecting \(h\). Some \(h\) has total probability assigned to \(E_h\) at most \(2L\,2^{-(1-H_2(1/64))n/k}\), and every clause-selected mixture is bounded by this sum. Finally Cauchy–Schwarz on the full configurations gives \(C\ge\pi_h(E_h)^2/q_h(E_h)\). The concentration tool is the established read-\(k\) inequality. Its application here uses the literal-sign symmetry and the independently proved physical mass of \(E_h\). [Gavinsky, Lovett, Saks and Srinivasan, *A Tail Bound for Read-k Families of Functions*](https://arxiv.org/abs/1205.1478)
+
+Reading all signed clauses incident to a source radius-\(r\) ball permits \(P_v\) to be the radius-\((r+1)\) ball. Thus \(k\le1+8\sum_{j=0}^r7^j\). On the fixed physical wiring an analogous radius bound holds with \(k=O(D^{r+1})\) for a constant \(D>1\). Each edge sign is printed at a bounded number of physical slots, each slot lies in boundedly many radius-\(r\) balls up to the factor \(D^{r+1}\), and each hidden vertex is incident to at most eight signed edges. Include \(v\) itself in each footprint. Consequently polynomial libraries have exponential cost at constant radius and superpolynomial cost whenever \(n/k\gg\log n\). The signing may depend on the rule library. A global traversal can recover the offsets from the very same clauses.
+
+### A bound for global proposals with a minimum bit probability
+
+For **every** signing, allow a proposal to preprocess all clauses and choose the order in which it commits source bits adaptively. Suppose that, given the past and the next index, each bit value always has conditional probability at least \(1/32\). Then
+\[
+                         C(\pi_h,q_h)\ge e^{n/256}/8 .
+\]
+For either fixed target \(h\) or \(\bar h\), every next bit disagrees with the target with conditional probability at least \(p=1/32\). The mismatch count stochastically dominates \(\mathrm{Bin}(n,p)\), by drawing a fresh uniform variable at each step and coupling the mismatch to an event of probability \(p\). The multiplicative Chernoff bound at \(np/2=n/64\) is \(\exp(-np/8)\). Sum the two tails and apply the physical event bound. Mixtures of kernels with that probability floor inherit the bound. In particular it applies to the proposed global choice of an exact satisfying phase followed by independent \(1/32\) bit errors. Even a sampler that knows the solutions must model how rarely some defects occur.
+
+### A proposal using the recovered phases
+
+Integrate the signed edges along a spanning tree and check the other edges. This recovers \(h\) up to one common complement in linear graph time. In the homogeneous active sector initialize the bits at either recovered solution with a fair coin. Greedily color the loopless graph with at most nine colors. Sweep the colors once, drawing each bit by its exact active conditional against the current neighbors. In coordinates measured from the chosen reference, the probability of a one at degree \(d\), with \(j\) current ones among its neighbors counted with multiplicity, is
+\[
+                             \frac{t^{d-j}}{t^j+t^{d-j}} .
+\]
+Every output word has positive probability. For each choice of reference its probability is a product of known transitions, since each bit is drawn exactly once. Summing over the two references gives an evaluable density.
+
+This candidate passes the event test. Every final one has an ancestor in an earlier color that was one, or was itself drawn as one with all neighbors zero. In the latter case its conditional probability is at most \(t\). Tracing at most eight edges back gives fewer than \(8^9\) possible sites for such a draw, so the expected fraction of defects is at most \(8^9 t\). Markov gives active proposal mass at least \(1-64\cdot8^9t\) on \(E_h\). The global preprocessing bypasses the local-view bound, and the conditionals at an aligned neighborhood can be much smaller than \(1/32\).
+
+For an explicit full-support trial, mix the active proposal and the passive source product law with equal weights. In the latter each source bit has probability \(\lambda/(1+\lambda)\) of one. Draw selector defects about the chosen phase with fixed positive odds \(\lambda\). Given the resulting source and selectors, draw private gates and rewards from their isolated conditional factors. Given the complete Boolean word, sample the physical ternary ring exactly by conditioning on its first spin and using three-state transfer matrices. The marginal proposal probability sums the passive and two active contributions. All weights have polynomial bit length and exact rational draws use expected polynomial time. This is a candidate for measuring the full second moment. The bound above only tests the mass of \(E_h\). The dependence between multiple defects and the physical selector probabilities are still open at fixed strength. The known polymer sampler for a recognized source proves a variation-distance guarantee under its own parameter choices. [Signed-core sampler](signed-source-core-sampling.md#sc-gas-two-types-of-boolean-defects)
+
+### Reproducing the signed source
+
+On the \(4\times4\) torus set \(h_{ij}=[i<2]\). With probability \(3/4\), a local rule chooses a single fair bit \(b\) and outputs \(X_v=b\oplus\sigma_{v,f(v)}\), where \(f(i,j)=(i+2j+1,j)\pmod4\). With probability \(1/4\) it outputs a uniform source word. The map \(f\) permutes the vertices, so the first component disagrees with each solution on exactly eight sites. Here \(E_h=\{h,\bar h\}\), the proposal mass is exactly \(1/131072\), and the physical bound gives **\(C\ge32768\)** for any completion to a full proposal. The same rule and balanced half-torus signing work at every even side length. The checker generates the clauses, verifies the gate factors, tests the gauge and read-overlap calculations, and checks the example exactly. [Reproducer](../experiments/sampler_local_views.py)
+
+    python3 experiments/sampler_local_views.py
+    python3 experiments/sampler_local_views.py --dimacs 4
+
+The results concern the inner spin compiler on valid YES sources. Whether a particular outer PCP transformation prints this family is a separate question. The lower bounds charge the second moment of full-law importance weights. The efficiency of an estimator specialized to the named probe, and the project's conditional P versus NP implication, remain open.
+
+## One color sweep misses opposite phases in two connected regions
+
+The preceding sweep can recover the signed offsets exactly and pass the test for concentration near the two solutions. Its full importance weights nevertheless have exponential relative second moment on a family that still has uniform edge expansion. The obstruction is a particular low-weight physical configuration which the proposal makes much rarer still.
+
+Choose a multiple \(s\) of eight. Take two copies of the Margulis graph above with \(m=s^2\) vertices each and \(n=2m\) vertices in total. Connect them by a matching of \(b=m/64=n/128\) edges. For definiteness connect vertex \(64i\) in one copy to vertex \(64i\) in the other, \(0\le i<b\), using the torus indices \(xs+y\). Put the two padded equality clauses on every edge with sign zero. The source has exactly two models. Degrees in each original copy lie between four and eight after loops are removed. In each coordinate at least one of the two forward moves by \(2j\) or \(2j+1\) is nonzero modulo \(s\), and it also has a reverse incidence. The matching raises the maximum degree to at most nine. The new graph stays an expander. For a vertex set of size at most \(m\), when both intersections are minorities the internal edges already give expansion \(\beta\). Otherwise let \(d\) be its symmetric-difference distance to the nearer whole copy. Its internal boundary is at least \(\beta d\), and at least \(\max(0,b-d)\) matching edges still cross. The boundary is at least \(\beta b\), hence at least \((\beta/64)\) times the size of the set. In particular the connected sources have linear treewidth.
+
+**Theorem.** Initialize at either exact global solution and greedily assign each vertex the smallest available color in any vertex order. Update the color classes in increasing order once, using the exact active homogeneous conditional given the present neighbors at every vertex, with fresh independent draws within a color. Allow arbitrary clause-dependent mixtures over these orders and initial solutions, and allow the passive source product with one-bit odds \(\lambda\) as another component. The completion to physical variables is arbitrary. Every such proposal has
+\[
+                                  C(\pi,q)>2^{14n}/4.
+\]
+
+Let \(x_*\) be identically zero in the first copy and identically one in the other. It disagrees on exactly the \(b\) joining edges. At active homogeneous selectors, its isolated weight is \(2^N A^{|E|}t^b\). Every active source word contributes at most \(2^N A^{|E|}\), and the full passive homogeneous partition is at most \((1+\lambda)^{2N}\le2^N\). Apply the physical bridge bounds and sum the selector minorities as above. Here the source has at most \(9n\) clauses and \(N=\lceil\sqrt{n+\#\mathrm{clauses}}\rceil^2\le16n\). Thus
+\[
+                         \pi(X=x_*)\ \ge\ \frac{t^b}{2(2R^{16})^n}.
+\]
+The bound includes all thermal gate extensions of this word.
+
+The first greedy color is a maximal independent set. In the copy opposite the initialization, every vertex except possibly the \(b\) matching endpoints is covered by the closed neighborhood of a first-color vertex **in that copy**. Each such neighborhood covers at most ten vertices. At least \((m-b)/10\) first-color vertices must therefore flip. Every neighbor still equals the reference when these draws are made. Each required flip has probability at most \(t^4\), and a subsequent color never revisits a bit. The passive product gives the same mixed word probability at most \(\lambda^m\). All components consequently assign it probability at most \(t^{2(m-b)/5}\). Using this single source event,
+\[
+ C\ \ge\ \frac{t^{2b-2(m-b)/5}}{4(2R^{16})^{2n}}
+   =\frac14\left[\frac{t^{-29/160}}{4R^{32}}\right]^n
+   >\frac{2^{14n}}4 .
+\]
+The last inequality uses \(t\le2^{-95}\). It holds for every choice of mixture weights. The proof charges a single pass in greedy-color order from a uniform global orientation. Additional passes, different initial region orientations or a new ordering rule have their own probability laws.
+
+### Sampling the relative orientation of two regions
+
+Sample each region's internal word modulo global complementation, using a canonical representative with one named bit zero. These proposals may depend on all clauses and should have evaluable probabilities. Given both representatives, let \(j\) of the \(b\) crossing signed equalities disagree when the representatives are used as they stand. Choose the first region's absolute orientation fairly. Give the two possible relative orientations probabilities proportional to \(t^j\) and \(t^{b-j}\). This takes \(O(b)\) work and is exactly the conditional orientation law of the homogeneous active source. For the two perfectly aligned interiors of the example the mixed orientation has probability \(t^b/(1+t^b)\).
+
+Write \(p_A,p_B\) for the isolated active laws on the two relative words *before* inserting the crossing edges. Their product is tilted by \(w=t^j+t^{b-j}\) to give the coupled relative-word law \(p_{AB}\). Matching the orientation conditional exactly cancels its contribution to the importance weights. For independent proposals \(q_A,q_B\) on relative words this gives
+\[
+ C_{\rm active}=C(p_{AB},q_A q_B)
+ \ \le\ 4t^{-2\lfloor b/2\rfloor}\,C(p_A,q_A)\,C(p_B,q_B).
+\]
+Indeed \(t^{\lfloor b/2\rfloor}\le w\le2\), so the density of \(p_{AB}\) relative to \(p_Ap_B\) is at most \(2t^{-\lfloor b/2\rfloor}\). For one joining edge \(w=1+t\) is constant and the exact second moment is the **product** of the two regional second moments. For \(b=O(\log n)\) at fixed strength the worst-case overhead is polynomial. For the linear matching in the counterexample the outstanding cost is sampling the reweighted interiors. The full positive physical law also requires the selector and bridge completion.
+
+The checker constructs the joined graphs, counts the violated clauses of the mixed word, checks the first-color bound and the original numerical constants, and enumerates the two-orientation law on joined triangles with one and two crossing edges. It prints a complete growing-width example with the following command. [Reproducer](../experiments/sampler_local_views.py)
+
+    python3 experiments/sampler_local_views.py --joined-dimacs 16
