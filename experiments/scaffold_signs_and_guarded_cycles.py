@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations, product
-from math import comb
+from math import comb, isqrt
 from random import Random
 
 from projecting_native_parity_errors import affine, reducer, xor_columns
@@ -226,8 +226,25 @@ def cactus_controls():
     return 51
 
 
+def planted_triangles():
+    total = 0
+    for k in range(1, 6):
+        roots = [(5*i + 3) % 8 for i in range(k)]
+        forbidden = [set(range(8)) - {root} for root in roots]
+        hist = Counter(sum(word[i] == row for i, rows in enumerate(forbidden) for row in rows)
+                       for word in product(range(8), repeat=k))
+        assert hist == {j: comb(k, j) * 7**j for j in range(k+1)}
+        total += sum(hist.values())
+    for k in range(32, 512):
+        padded = (1 + isqrt(21*k - 1))**2
+        assert 6*padded <= 7*21*k
+        assert 32*F(4*k, 5) > padded
+    return total
+
+
 if __name__ == '__main__':
     print('Margulis sign settings and radius-one scaffold settings:',*scaffold())
     print('Native guarded triangle word checks:',triangle())
     print('Branching comparisons, dimension caps tried, split instances:',*eliminate())
     print('Cactus matching and conditional-expectation systems:', cactus_controls())
+    print('Fair left words on planted triangle systems:', planted_triangles())
