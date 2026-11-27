@@ -162,6 +162,62 @@ def physical_barrier():
     raise AssertionError("The checked physical shell misses every path")
 
 
+def closed_grid(r):
+    from collections import Counter, defaultdict
+    from selecting_nonseparating_matchings import edge, matchings, neighbors
+
+    def port(i,j,d):
+        return 4*(i*r+j)+d
+    squares, bans, zero, one = [], set(), set(), set()
+    graph = set()
+    for i,j in product(range(r),repeat=2):
+        rim = [edge(port(i,j,d),port(i,j,(d+1)%4)) for d in range(4)]
+        # The corner of each tiled 2x2 block fixes the two perimeter directions.
+        pair = {2 if i%2==0 else 0, 1 if j%2==0 else 3}
+        choice = next(d%2 for d in range(4) if {d,(d+1)%4} == pair)
+        zero.update(rim[choice::2])
+        bans.add(rim[1-choice])
+        squares.append(set(rim))
+        graph.update(rim)
+        if i+1<r:
+            one.add(edge(port(i,j,2),port(i+1,j,0)))
+        if j+1<r:
+            one.add(edge(port(i,j,1),port(i,j+1,3)))
+    border = ([port(0,j,0) for j in range(r)] + [port(i,r-1,1) for i in range(r)] +
+              [port(r-1,j,2) for j in reversed(range(r))] + [port(i,0,3) for i in reversed(range(r))])
+    for i in range(0,len(border),2):
+        u,v,w,z = [4*r*r+2*i+k for k in range(4)]
+        graph.update([edge(u,w),edge(u,z),edge(v,w),edge(v,z),edge(w,z)])
+        bans.add(edge(u,w))
+        zero.update([edge(u,z),edge(v,w)])
+        one.update([edge(border[i],u),edge(border[i+1],v),edge(w,z)])
+    graph |= one | zero
+    sites = {v for e in graph for v in e}
+    assert set(Counter(v for e in graph for v in e).values()) == {3}
+    for word in (zero,one):
+        assert len(word)*2 == len(sites) and not (word&bans)
+        assert len({v for e in word for v in e}) == len(sites)
+        assert all(len(word & sq)%2 == 0 for sq in squares)
+    if r == 2:
+        actual = {frozenset(m) for m in matchings(neighbors(graph-bans,sites),sites)
+                  if all(len(m & sq)%2 == 0 for sq in squares)}
+        assert actual == {frozenset(zero),frozenset(one)}
+    diff = defaultdict(set)
+    for u,v in zero ^ one:
+        diff[u].add(v)
+        diff[v].add(u)
+    assert all(len(x)==2 for x in diff.values())
+    for i,j in product(range(0,r,2),repeat=2):
+        start = port(i,j,1)
+        group, todo = {start}, [start]
+        while todo:
+            new = diff[todo.pop()]-group
+            todo.extend(new)
+            group |= new
+        assert len(group) == 8 and {v//4 for v in group} == {i*r+j,i*r+j+1,(i+1)*r+j,(i+1)*r+j+1}
+    return len(sites), (r//2)**2
+
+
 if __name__ == "__main__":
     floors = port_tables()
     print("square minimum raw violations at masks 0..15", floors)
@@ -171,3 +227,5 @@ if __name__ == "__main__":
         print("side, minimum balanced cut, near-balanced cut profile", r, *boundary_profile(r))
     print("free 2x2 exterior words, projected one-link minimax", *projected_barrier(floors))
     print("full 2x2 one-bit minimax, raw shell size, ground component size", *physical_barrier())
+    for r in (2,4,6):
+        print("closed grid sites and private eight-edge differences", *closed_grid(r))
