@@ -99,9 +99,43 @@ def equal_image():
         assert all(not p or x == dot(h,ell) for (x,ell,_),p in law.items())
 
 
+def offset_comparisons():
+    # Compare seed-offset record laws independently on each disclosed challenge.
+    from itertools import product
+
+    known = {(s,u): ((u ^ (3 if s else 0)) % 3, dot(2, u ^ (3 if s else 0)) ^ s)
+             for s in range(2) for u in range(4)}
+    tested = 0
+    for fault in (False, True):
+        table = known.copy()
+        if fault:
+            table[1,1] = (7,0)
+        for t in (0,1):
+            overlaps = []
+            for challenges in product(table.keys(), repeat=2):
+                laws = [Counter(), Counter()]
+                for b in (0,1):
+                    for z in range(4):
+                        record = []
+                        for s,u in challenges:
+                            y,c = table[s ^ b, u ^ z]
+                            record.append((y,c ^ (b*t)))
+                        laws[b][tuple(record)] += F(1,4)
+                overlaps.append(sum(min(p,laws[1][x]) for x,p in laws[0].items()))
+            overlap = sum(overlaps)/len(overlaps)
+            agreements = [F(sum(table[s,u] == (table[s^1,u^v][0],table[s^1,u^v][1]^t)
+                                for s,u in table), len(table)) for v in range(4)]
+            assert max(agreements)**2 <= overlap <= min(1,16*max(agreements)**2)
+            if not fault and t == 1:
+                assert overlap == 1
+            tested += len(overlaps)
+    return tested
+
+
 if __name__ == '__main__':
     examples = [check(j) for j in range(48)]
     equal_image()
     print("Exact and perturbed shears:", len(examples))
     print("Fourier collision comparisons and finite elimination laws:", 4*len(examples), len(examples))
     print("Equal-image alignments and separate hidden-shift controls:", 16, 16)
+    print("Signed challenge and offset support comparisons:", offset_comparisons())
