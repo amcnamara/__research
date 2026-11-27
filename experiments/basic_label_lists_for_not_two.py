@@ -166,9 +166,38 @@ def check_games():
     return n_dictionary, n_best, n_lists, n_lp
 
 
+def check_gram_anchors():
+    # Enumerate all balanced pairs of partitions of a six-atom probability space.
+    # The two question families use separate copies of each basic partition
+    # on the right with identity projection, an exactly feasible Gram.
+    labels = range(3)
+    atoms = range(6)
+    fixed = (0, 0, 1, 1, 2, 2)
+    checked = 0
+    for other in set(permutations(fixed)):
+        partitions = (fixed, other)
+        gram = {(q, b, u, a): Fraction(sum(partitions[q][t] == b
+                                            and partitions[u][t] == a for t in atoms), 6)
+                for q, b, u, a in product(range(2), labels, range(2), labels)}
+        # In the probability space each column is an indicator / sqrt(6).
+        H = [[Fraction(sum(p[t] == p[s] for p in partitions), 12)
+              for t in atoms] for s in atoms]
+        purity = sum(H[i][j] ** 2 for i, j in product(atoms, repeat=2))
+        categorized, score = 0, 0
+        for q, b, u in product(range(2), labels, range(2)):
+            conditional = [3 * gram[q, b, u, a] for a in labels]
+            assert sum(conditional) == 1
+            categorized += sum(x * x for x in conditional) / 12
+            score += rad(conditional) / 12
+        assert score >= categorized == 3 * purity
+        checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     verifier, outcomes = check_extended_tests()
     dictionaries, responses, lists, marginals = check_games()
+    anchors = check_gram_anchors()
     print(f"{outcomes:,} full inner-test outcomes, {verifier} folded raw/parity identities")
     print(f"{dictionaries} dictionary optima, {responses:,} public best responses, "
-          f"{lists:,} list comparisons, {marginals} consistent LP marginals")
+          f"{lists:,} list comparisons, {marginals} consistent LP marginals, {anchors} uniform Gram-anchor checks")

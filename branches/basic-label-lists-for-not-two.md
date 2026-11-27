@@ -45,3 +45,25 @@ $$
 The best response therefore achieves at least this score. Among LP marginals supported on domains of size $k_u$, convexity and permutation invariance of $K$ imply $K(x_u)\ge\beta_{k_u}$. A polynomial-time conditional LP test can strengthen domain propagation. On every pinned branch solve LP feasibility, exclude each label whose maximum feasible mass is zero, and round any feasible solution. A correct branch retains every planted label. Any discovered marginals with score above (2) suffice. Regularity of the projections makes the uniform question marginals feasible in the unpinned LP. Maximizing the sum of their entropies always returns these uniform marginals. The symmetric tie average then has ideal score $\beta_{M_0}$ against each fixed dictionary on every input, including genuine NO. Choosing a different best dictionary for each individual tie template can improve the score. Producing sufficiently concentrated lists or marginals on every YES remains open.
 
 The [finite checker](../experiments/basic_label_lists_for_not_two.py) enumerates folded tables, an extended projection test, basic dictionary optima and list responses with exact arithmetic.
+
+## Conditioning a basic projection Gram
+
+Take a feasible vector relaxation of the basic game. At each question its label vectors are pairwise orthogonal and sum to a common unit vector $z$. All cross-question inner products are nonnegative. Each projection edge satisfies $w_{u,a}=\sum_{b:\pi b=a} w_{v,b}$. These are linear Gram conditions, writing the vector equalities as zero squared distances. On every YES the integral strategy gives a feasible Gram. Uniform marginals are an additional condition here.
+
+For every basic left anchor $(q,b)$ of positive mass $p_{qb}=\|w_{q,b}\|^2$, calculate
+$$
+          x_u(a)=\langle w_{q,b},w_{u,a}\rangle/p_{qb}
+$$
+and define the right marginals the same way. Orthogonality gives $\langle w_{q,b},z\rangle=p_{qb}$. Nonnegativity and the projection equalities make these distributions a feasible basic LP solution. Try all resulting weighted-majority templates and compute each one's best right dictionary. Write
+$$
+ H=\mathbb E_u\sum_a w_{u,a}w_{u,a}^{\mathsf T},\qquad
+ P=\mathbb E_q\operatorname{Proj}\operatorname{span}\{w_{q,b}:b\in[M_0]\}.
+$$
+Both question averages are the basic left marginal. Some tested word has $A\ge\operatorname{tr}(HP)$. Indeed $K(x)\ge\max_a x_a\ge\sum_a x_a^2$. Average this last sum over $u$ and over anchors drawn with weights $\Pr[q]p_{qb}$. The resulting sum is
+$$
+ \mathbb E_{q,u}\sum_{a,b:p_{qb}>0}
+           \langle w_{u,a},w_{q,b}\rangle^2/p_{qb}=\operatorname{tr}(HP).
+$$
+In particular, when the basic left label masses are all $1/M_0$, orthogonality gives $P=M_0H$ and $\operatorname{tr}H=1$. The achieved score is at least $M_0\operatorname{tr}(H^2)=M_0/r_{\rm eff}$ with $r_{\rm eff}=1/\operatorname{tr}(H^2)$. Every such feasible Gram on a genuine NO must have $M_0/r_{\rm eff}\le t_\alpha$. More generally $P\succeq H/p_{\max}$ with $p_{\max}=\max_{q,b}p_{qb}$, giving the score lower bound $\operatorname{tr}(H^2)/p_{\max}$.
+
+The algorithm only reads the left-left cross entries of this Gram. They may be supplied to entrywise precision $\nu$ from a feasible Gram. Build the majority weights from the unnormalized cross entries, including every anchor. For one anchor and one question the loss against its true unnormalized linear functional is at most $2M_0\nu$: the approximate signed sum is within $M_0\nu$ of the true sum for every spin word, and maximizing its sign costs at most twice that discrepancy. Odd tie-breaking still works. Summing over anchor labels and averaging over question names gives a loss of at most $2M_0^2\nu$. A tested word therefore succeeds whenever $\operatorname{tr}(HP)-2M_0^2\nu>t_\alpha$. This extraction avoids dividing approximate entries by small anchor masses. Constructing a high-overlap Gram uniformly remains open.
