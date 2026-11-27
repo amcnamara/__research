@@ -967,3 +967,7 @@ For the separate modulo-seven target, the componentwise basis test covered all 1
 On the nonregular ladder the true omitted rank remained four from one through 16 rungs; the raw affine rank rose from four to 19. The checker tested 2,048 raw words in the smallest instance and all 144 named pin/objective cases. The open target is constructing low-rank pieces after Boolean simplification or finding an actual unit circuit by another global method. [Residual clause rank](../branches/rank-of-omitted-clauses.md)
 
 At faa8ff7 all 526 archived Python controls passed in 68.28s, and both C++ controls passed. The shared tree passed 528 Python controls in 68.05s and both C++ controls. Two additional Python scripts belonged to the shared worktree.
+
+## Hourly audit of coherent sampling and marked search · November 27, 18:00 UTC
+
+Reviewed cf32542 through 4140a62. All 20 changed Python experiments passed in an archive of the reviewed revision. New checks tested the inverse physical-state preparation against a changed interior phase, all 1,024 spin words over the 64 four-site simple graphs for the prefix-count construction, 1,080 pinned matching systems, and 18 filter and repair bounds on the original clause bits. Maintain heat 4.999 on acquiring the opposite logical word or the independent uniform modular test. Reduce priority for improving the conditional physical filling overhead. The next rank measurement belongs on the residual after eliminating palette slacks. [Audit findings](../STATE.md#hourly-research-audit--november-27-2026-1800-utc)
