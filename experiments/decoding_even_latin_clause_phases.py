@@ -146,6 +146,36 @@ def square_marginals(group):
         assert len(count) == group.n**2 and set(count.values()) == {group.n}
 
 
+def square_trial(group, S, row_seed, col_seed):
+    """Enumerate the quotient offsets for one pair of seeds and the detected sector."""
+    sites, add, neg = group.sites, group.add, group.neg
+    alpha = syndrome(group, S)
+    received = [[S[i][j] ^ group.sector(i, j, alpha) for j in sites] for i in sites]
+    halves = {add[i][i]: i for i in sites}
+    rep = [min(add[x][h] for h in halves) for x in sites]
+    parts = []
+    for part, (seed, z) in enumerate(((row_seed, col_seed), (col_seed, row_seed),
+                                      (add[row_seed][col_seed], row_seed))):
+        relative = []
+        for x in sites:
+            anchor = add[seed][rep[add[x][neg[seed]]]]
+            step = halves[add[anchor][neg[x]]]
+            left = z
+            right = add[x][neg[z]]
+            bit = 0
+            for r, s in ((left, right), (add[left][step], right),
+                         (left, add[right][step]), (add[left][step], add[right][step])):
+                i, j = ((add[r][s], neg[s]), (neg[s], add[r][s]), (r, s))[part]
+                bit ^= received[i][j]
+            relative.append(bit)
+        gauges = []
+        toggle = {v: j for j, v in enumerate(sorted(set(rep)))}
+        for mask in range(1 << len(toggle)):
+            gauges.append([v ^ ((mask >> toggle[rep[x]]) & 1) for x, v in enumerate(relative)])
+        parts.append(gauges)
+    return min(distance(S, sample(group, alpha, factors)) for factors in product(*parts))
+
+
 def main():
     rng = Random(61)
     total_sectors = 0
@@ -168,6 +198,13 @@ def main():
         distance_to_input, recovered = min((trial(group, S, t) for t in group.sites),
                                             key=lambda entry: entry[0])
         assert distance_to_input == 1 and recovered == T
+
+    group = Group((6,))
+    factors = [[rng.randrange(2) for _ in group.sites] for _ in range(3)]
+    original = sample(group, (1,), factors)
+    noisy = [row[:] for row in original]
+    noisy[1][5] ^= 1
+    assert min(square_trial(group, noisy, i, j) for i in group.sites for j in group.sites) == 1
 
     group = Group((24,))
     factors = [[rng.randrange(2) for _ in group.sites] for _ in range(3)]
@@ -200,7 +237,7 @@ def main():
     assert all(h[x] ^ h[y] ^ h[group.add[x][y]] == F[x][y]
                for x in retained for y in retained if group.add[x][y] in retained)
     print(f"{total_sectors} exact phase sectors; 5 square-marginal counts; "
-          "12 noisy cyclic recoveries; 24 corrupted rows and columns; 64-site six-carry recovery with 8 flips; "
+          "one cyclic coset-square recovery; 12 noisy cyclic recoveries; 24 corrupted rows and columns; 64-site six-carry recovery with 8 flips; "
           "one corrupted offset removed")
 
 
