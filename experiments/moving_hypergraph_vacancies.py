@@ -168,9 +168,31 @@ def attachment_control():
         assert completions == int(guard == copy == port)
 
 
+def marked_nearby():
+    rows = [(0,1,2), (3,2,4), (3,5,6)]
+    start = {0,3}
+    valid = lambda w: all(len(w.intersection(r)) == 1 for r in rows)
+    actual = [set(v for v,b in enumerate(bits) if b) for bits in product(range(2), repeat=7)]
+    actual = [w for w in actual if valid(w)]
+    near = [{u for r in rows if i in r for u in r if u != i} for i in range(7)]
+    cases = 0
+    for g in range(7):
+        # A spanning-tree walk generates exactly these connected rooted sets
+        # within the size bound; keep just one copy of each here.
+        sets = {frozenset([g])}
+        found = False
+        for k in range(1,6):
+            found |= any(valid(start ^ sites) for sites in sets)
+            assert found == any(g in (w ^ start) and len(w ^ start) <= k for w in actual)
+            sets = {sites | {new} for sites in sets for v in sites for new in near[v]-sites}
+            cases += 1
+    return cases
+
+
 if __name__ == '__main__':
     print('Edge-disk physical fillings:', pin_table(), 'valid packings out of 64 words')
     attachment_control()
+    print("Marked small-support comparisons:", marked_nearby())
     # Parallel overlay rows, a common selected site, and fixed private sites.
     edges = [(i,(i+1)%6) for i in range(6)] + [(0,1)]
     rows, fixed = native(6,edges)
