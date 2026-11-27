@@ -23,6 +23,10 @@ The provisional dependencies initially used in iteration 1 came from four public
 
 ## Project results and instruments
 
+### Canonical forest failure on the doubled projection verifier
+
+The ten-symbol projection reduction, the two-switch correlation bound and bounded differences give exponentially small native forest success on every YES after optimal Boolean reconciliation. Conditioning on symmetric incidence flips preserves the bound. Coupling whole transition maps also permits \(o(m)\) total edge-table variation, including new positive mass on failed tests. For the additional clause-response step, acyclic incidence graphs have a zero-loss forest and explicit bounded-occurrence blocks force exponential failure at each fixed \(0<\gamma<1/8\). The latter family has no established outer-image provenance. [Canonical proof](../branches/balanced-forest-rounding.md) · [Noisy maps](../branches/noisy-projection-forests.md) · [Two responses](../branches/second-clause-response.md)
+
 ### Short walks through the native tests
 
 A powered lazy Margulis walk and the native soundness gap separate YES and NO using logarithmic-order marginals of a genuine proposal, under inverse-polynomial success with fixed slack. Uniform deterministic marginal estimation implies P = NP. Bounded-error quantum marginal estimation implies SAT in BQP. Unit bounded residual loads and finite-energy local repair remove slack for the specified laws. Explicit positive forest tables also admit a constructive threshold repair. [Walk transfer](../branches/verifier-walk-marginals.md) · [Direct repair](../branches/product-repair-threshold.md)
