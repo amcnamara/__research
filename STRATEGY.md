@@ -1,5 +1,11 @@
 # Research strategy
 
+## Iteration 34 allocation
+
+Give the next tactical review two concrete targets. The positive direction now has a local perturbation of two perfect integer solutions: a single shared triple changes a trivial complement calculation into a full SAT-equivalent marginal test. On arbitrary instances the distinction between fractional and three-partition witnesses is consequential. Treat the square-period lattice as an actual positive solver at bounded residual rank. On the negative direction sparse signed functional identities have unexpectedly cheap formal completions, ruling out a whole characteristic-two source strategy on mod-three contradictions. Price the cost of shared circuit representations and genuinely different coefficient languages rather than extending the ruled-out odd-cover search. [Single shared triple](branches/one-overlap-packing.md) · [Proof-system comparison](branches/odd-hitting-side-terms.md)
+
+The separated quadratic product law permits renewed work on mixed clusters. Restart work on the positive physical marginal with the specific test of whether source pin feasibility ever suffices there; bias reconstruction for the sign statistic has a different measure. Tactical review is due at iteration 35 and strategic review at 40.
+
 ## Iteration 33 allocation
 
 The positive direction now has three distinct exact targets: a decision-sensitive positive physical marginal, an ordinary polynomial quotient constructor on the hard succinct hub, and a single explicit tangent direction to the true packing hull. The last has a simpler geometry than testing feasibility anywhere in a projected face. It is separated by an inverse-polynomial gap from the negative hull while very high SOS levels still misclassify its exact specified first moments. Prioritize algebraic and combinatorial tests outside ordinary local moments, especially the three disjoint color classes on the positive side and what their absence looks like on an instance with one signed defect. [Specified direction](branches/uniform-thirds-packing.md)

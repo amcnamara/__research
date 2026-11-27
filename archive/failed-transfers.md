@@ -298,3 +298,12 @@
 | A canonical disjoint low-density violation partition suffices for all negative exact-cover sources. | Hitting-hard negatives force a saturated region in every such polynomially printed fixed-width partition; odd selectors can behave differently. [Search obstruction](../branches/saturation-and-clause-search.md) |
 | An exact affine solution, all positive graph lifts and high local moments resolve a prescribed one-third direction in the packing hull. | The one-third question is NP-complete with these witnesses, and actual first moments at that point survive nearly full SOS degree on negatives. Half-integral perfect endpoints already have an exact theta test. [Specified ray](../branches/uniform-thirds-packing.md) |
 | Padding can always be removed by constructing a small algebra supporting all compiler roots simultaneously. | The required dimension is at least the actual relative index; this can jump stretched-exponentially under constant-factor padding. A proof-specific route is still open. [Relative orders](../branches/relative-quotient-padding.md) |
+
+## Iteration 34
+
+| Tested implication | Obstruction or replacement |
+|---|---|
+| A known perfect cover close to a second color class can be kept in a uniform three-decomposition. | On the one-overlap prism both supplied classes fail the polynomial fixed-class completion test, even on positive instances admitting three other classes. [Obstruction](../branches/one-overlap-packing.md) |
+| One extra field bit repairs the supplied near flow wherever the critical exponent is at most three. | The three zero slacks form a dependent triple; no single additional bit can make them all nonzero. Two extra bits suffice for that prescribed projection. [Critical exponent](../branches/three-zero-flows.md) |
+| An odd subcube selector necessarily bypasses the prior disjoint Hitting obstruction. | Formal completion converts every such certificate to PCR; mod-three contradictions retain exponential lower bounds over characteristic two after the uniform-third compiler. [Odd proofs](../branches/odd-hitting-side-terms.md) |
+| The hard near coloring can be fixed by a sequence of ordinary Kempe switches. | Even before imposing the defective edge every proper coloring can have only global palette permutations in its Kempe class. [Frozen prism](../branches/square-homology-coloring.md) |

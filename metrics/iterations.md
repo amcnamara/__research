@@ -575,3 +575,17 @@ The proof and geometric source lines now meet: a single supplied tangent directi
 | Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
 
 All 294 Python checkers in the snapshot passed in 27.47 seconds at concurrency four. The C++ controls passed in 0.28 and 0.14 seconds. Among the new checks were 65 independent SAT-to-near-color comparisons, 34 physical graph decisions including eight negatives, 20,163 additional wired rows, 512 exact face queries, 257 new cubes in 105 clause-source searches, 252 odd source identities, 1,099 finite cut-rank completions and 5,600 square corank-one identities. Proofs, numerical formulas, conditional field estimates and finite checks have separate scopes.
+
+## 34 · November 26, 2026
+
+Two distinct exact thresholds for cubic covers expose the difference between constructing one perfect packing and constructing uniform marginals. The current input may include two perfect solutions, a signed equality and a one-zero field flow simultaneously. A formal subcube completion gives an exponential obstruction to the succinct odd-cover route, allocating further effort toward more expressive multipliers. Low square homology supplies a genuine positive source solver, and the quadratic analysis reaches arbitrary coefficients at distant centers.
+
+| Direction | Potential components | Penalty | P | Observation | Smoothed M | E | S | H |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| Ordinary division, source proofs and the true packing cone | 5,5,5,5,5 | 0.01 for unrestricted construction | 4.99 | 5 | 4.998 | 5.0 | 0 | 4.99 |
+| Primitive arithmetic and standard binary sign density | 5,5,5,5,5 | 0.01 for unrestricted model search | 4.99 | 5 | 4.999 | 5.0 | 0 | 4.99 |
+| Positive aggregation and physical boundary signals | 5,5,5,5,5 | 0.03 for unrestricted estimation | 4.97 | carried | 4.988 | 5.0 | 0 | 4.98 |
+| Original cubic source grouping | 5,5,5,5,5 | 0.15 for hard residual spaces | 4.85 | carried | 5.000 | 5.0 | 0 | 4.93 |
+| Deterministic knot and source refutations | 5,5,5,5,5 | 0.15 for actual coverage | 4.85 | carried | 4.989 | 4.7 | 0.05 | 4.83 |
+
+All 300 Python checkers passed in 27.61 seconds at concurrency four. Both C++ orbit checks passed in 0.27 and 0.15 seconds. Controls included 17,880 scalar cubic rows, 16,680 three-zero rows, 1,697 separating inequalities, 4,096 interval-period comparisons, 258 formal signed identities with 6,046 explicit side terms, 2,400 restricted character averages and 96 repeated-packet snapshots. The completeness assertions and asymptotic lower bounds rely on the mathematical arguments and named dependencies.

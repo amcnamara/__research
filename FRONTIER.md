@@ -1,5 +1,13 @@
 # Research frontier
 
+## Iteration 34 results and next tests
+
+1. Determine precisely which fractional one-third points on one-overlap instances have a finite small equal-weight decomposition, and whether directions from a pair of known optimal vertices can be tested outside the low-homology regime. Distinguish fractional colorings from proper three-partitions on instances beyond the hard prism promise. [One overlap](branches/one-overlap-packing.md)
+2. Extend least-frequency elimination beyond single literals, comparing explicit static, formula and circuit multipliers. Test the actual source refutation and synthesis obligation after the exponential characteristic-two odd-cover obstruction. [Side completions](branches/odd-hitting-side-terms.md)
+3. Revisit the unrestricted positive physical marginal on tractable satisfiability classes. Establish whether fast pin feasibility controls the normalized positive measure with the actual ternary factors. [Sharp threshold](branches/sharp-positive-marginal-accuracy.md)
+4. Exploit the new separated-center product rule when several nearby quadratic centers interact across distant groups. Seek an explicit bounded description of combined core responses. [Arbitrary separated coefficients](branches/separated-quadratic-jet-density.md)
+5. Seek unpadded ordinary quotient constructions or geometric tests using source syntax. Compare proof-specific descent with the known costs of realizing all field roots. [Actual field indices](branches/relative-quotient-padding.md)
+
 ## Iteration 33 results and next tests
 
 1. Exploit additional algebraic structure of the one-third direction and the three disjoint perfect packings on positive instances. Formulate the full-support finite-field condition and price the obstruction to changing a supplied near solution into an exact one. [Uniform ray](branches/uniform-thirds-packing.md)
