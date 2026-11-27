@@ -1,6 +1,6 @@
 """Exact controls of disjoint opposite-pole tests and sign-orbit overlap."""
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from math import comb
 from collections import Counter
 
@@ -105,9 +105,99 @@ def orbit(n,t,passing):
     return checks
 
 
+def compressed_native_control():
+    from cmath import exp
+    from math import atan2, cos, sin, sqrt
+
+    n, t = 5, 20
+    checks = [((0, 1, 1), (2, 3, 1)), ((0, 1, -1), (2, 4, 1)),
+              ((0, 3, 1), (1, 4, -1)), ((0, 2, 1), (3, 4, 1)),
+              ((1, 2, -1), (3, 4, -1))]
+    words = [(1,) + word for word in product((1, -1), repeat=n - 1)]
+    count = len(words)
+    all_words = range(count)
+
+    def amplitude(word, test):
+        (i, j, a), (k, l, b) = test
+        return F((word[i] - a * word[j]) * (word[k] - b * word[l]), 4)
+
+    amplitudes = [[amplitude(w, test) for test in checks] for w in words]
+    gram = [[F(sum(x*y for x, y in zip(w, v)), n) for v in words] for w in words]
+    energy = [[gram[i][j] ** (t - 2) *
+               sum(x*y for x, y in zip(amplitudes[i], amplitudes[j])) / len(checks)
+               for j in all_words] for i in all_words]
+    cost = [energy[i][i] for i in all_words]
+    assert sum(cost) / count == F(1, 4)
+    assert all(abs(energy[i][j]) <= abs(gram[i][j]) ** (t - 2)
+               for i, j in product(all_words, repeat=2))
+    assert any(energy[i][j] for i in all_words for j in range(i))
+    eta = sum(abs(x) ** t for x in gram[0][1:])
+    eta2 = sum(abs(x) ** (t - 2) for x in gram[0][1:])
+    xi = float((eta + eta2) / (1 - eta))
+
+    # The Gram is a group convolution. Its normalized Walsh vectors give the
+    # inverse square root without a floating-point eigendecomposition.
+    def character(a, b):
+        return (-1) ** ((a & b).bit_count() % 2)
+    eigenvalues = [sum(character(a, j) * gram[0][j] ** t for j in all_words)
+                   for a in all_words]
+    inverse_root = [sum(character(a, j) / sqrt(float(eigenvalues[a])) for a in all_words) / count
+                    for j in all_words]
+    scaled = [[sum(inverse_root[i ^ p] * float(energy[p][q]) * inverse_root[q ^ j]
+                   for p, q in product(all_words, repeat=2))
+               for j in all_words] for i in all_words]
+    # Diagonalize the small real symmetric compression with plane rotations.
+    mat = [row[:] for row in scaled]
+    vecs = [[float(i == j) for j in all_words] for i in all_words]
+    for _ in range(20 * count ** 2):
+        p, q = max(combinations(all_words, 2), key=lambda ij: abs(mat[ij[0]][ij[1]]))
+        if abs(mat[p][q]) < 1e-14:
+            break
+        angle = atan2(2 * mat[p][q], mat[p][p] - mat[q][q]) / 2
+        c, s = cos(angle), sin(angle)
+        a, h, b = mat[p][p], mat[p][q], mat[q][q]
+        mat[p][p], mat[q][q] = c*c*a + 2*c*s*h + s*s*b, s*s*a - 2*c*s*h + c*c*b
+        mat[p][q] = mat[q][p] = 0.0
+        for j in all_words:
+            if j != p and j != q:
+                x, y = mat[j][p], mat[j][q]
+                mat[p][j] = mat[j][p] = c*x + s*y
+                mat[q][j] = mat[j][q] = -s*x + c*y
+            x, y = vecs[j][p], vecs[j][q]
+            vecs[j][p], vecs[j][q] = c*x + s*y, -s*x + c*y
+    residual = max(abs(sum(scaled[i][h] * vecs[h][j] for h in all_words) -
+                       mat[j][j] * vecs[i][j]) for i, j in product(all_words, repeat=2))
+    assert residual < 1e-12
+    a, slack = 0.22, 0.02
+    below = [k for k in all_words if mat[k][k] <= a]
+    good = [j for j in all_words if float(cost[j]) <= a + slack]
+    assert len(below) > sum(x == 0 for x in cost) and len(good) < count
+    leakage = sum(vecs[j][k] ** 2 for j in all_words if j not in good for k in below)
+    # Here even the easier-to-compute Frobenius norm fits the operator bound.
+    assert 0 < leakage <= (xi / slack) ** 2
+    # Group-averaging a projector gives a convolution. Each eigenvalue of
+    # that average is the original projector probability in a Walsh vector.
+    for char in all_words:
+        projected = sum(sum(character(char, j) * vecs[j][k] for j in all_words) ** 2
+                        for k in below) / count
+        assert projected <= (sqrt(len(good) / count) + xi / slack) ** 2
+        modes = [sum(character(char, j) * vecs[j][k] for j in all_words) / sqrt(count)
+                 for k in all_words]
+        for time in (1, 5, 11):
+            evolved = [sum(vecs[j][k] * exp(-1j * time * mat[k][k]) * modes[k]
+                           for k in all_words) for j in all_words]
+            diagonal = [exp(-1j * time * float(cost[j])) * character(char, j) / sqrt(count)
+                        for j in all_words]
+            assert sum(abs(x-y)**2 for x, y in zip(evolved, diagonal)) <= (time * xi)**2
+            assert sum(abs(evolved[j])**2 for j in good) <= (sqrt(len(good)/count) + time*xi)**2
+    return count ** 2, len(below), count, 3 * count
+
+
 if __name__ == "__main__":
     print(f"{incidence_mean()} exact conditional native losses")
     settings = count_tests()
     checks = orbit(4, 12, [0,1,4]) + orbit(5, 16, [0,2,3,5])
     print(f"{settings} right words with exact binomial failures and {checks} "
           "rational coherent-state projection probabilities")
+    print("matrix elements, low-energy levels, average eigenvalues, coherent evolutions:",
+          compressed_native_control())
