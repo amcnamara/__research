@@ -198,12 +198,17 @@ def main():
     row_masks = [sum(1 << i for i in row) for row in rows]
     words = [w for w in range(1 << sites) if all(w & m not in (0, m) for m in row_masks)]
     assert len(words) == 2 and words[0] ^ words[1] == (1 << sites) - 1
+    functionals = [f for f in product(range(3), repeat=6) if sum(f) % 3 == 1]
     for profile in product(range(3), repeat=6):
-        killed = sum((a + b) % 3 == 0 for a, b in combinations(profile, 2))
-        if 0 not in profile and profile.count(2) % 2:
-            assert killed >= 5
-        if profile.count(0) >= 2:
-            assert killed >= 1
+        sign_profile = 0 not in profile and profile.count(2) % 2
+        if sign_profile:
+            killed = sum((sum(profile) - 2 * (a + b)) % 3 == 0
+                         for a, b in combinations(profile, 2))
+            assert killed >= 9
+        if sign_profile or 0 in profile:
+            killed = sum(sum(a * b for a, b in zip(f, profile)) % 3 == 0
+                         for f in functionals)
+            assert killed == (len(functionals) if not any(profile) else len(functionals) // 3)
     count = boundary_counts()
     print(f"Six exact local matchings; 1,296 product matchings with signs on {len(vertex_masks)} vertices.")
     print(f"Three-edge connectivity verified on both graphs; two native words on {sites} sites.")
