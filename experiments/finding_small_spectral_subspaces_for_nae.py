@@ -346,6 +346,93 @@ def signed_comparator(scopes, switch, rng):
     return draws
 
 
+def private_padding():
+    n = 3
+    total = 4*n
+    blocks = [(i, n+3*i, n+3*i+1, n+3*i+2) for i in range(n)]
+    padding = [tuple(v+1 for v in face) for block in blocks for face in combinations(block, 3)]
+    for block in blocks:
+        # Index each actual row by its omitted corner.
+        local = [row for row in padding if all(v-1 in block for v in row)]
+        incidence = [[int(j+1 in next(row for row in local if i+1 not in row)) for j in block]
+                     for i in block]
+        assert incidence == [[int(i != j) for j in range(4)] for i in range(4)]
+        assert inverse(incidence) == [[Q(1, 3)-(i == j) for j in range(4)] for i in range(4)]
+    pinned = defaultdict(list)
+    for x in range(1 << total):
+        balances = [sum((x >> v) & 1 for v in block) for block in blocks]
+        assert (loss(x, padding) == 0) == all(h == 2 for h in balances)
+        if all(h == 2 for h in balances):
+            pinned[x % (1 << n)].append(x)
+
+    projector = matrix(total)
+    for block in blocks:
+        for i in block[1:]:
+            for j in block[1:]:
+                projector[i][j] = (i == j) - Q(1, 3)
+    assert inertia(projector) == (0, total-2*n, 2*n)
+    for source, words in pinned.items():
+        assert len(words) == 3**n
+        samples = [signs(x, total) for x in words]
+        mu = [Q(sum(w[i] for w in samples), len(samples)) for i in range(total)]
+        assert mu[:n] == signs(source, n)
+        for i, block in enumerate(blocks):
+            assert all(mu[v] == -mu[i]/3 for v in block[1:])
+        cov = [[Q(sum(w[i]*w[j] for w in samples), len(samples))-mu[i]*mu[j]
+                for j in range(total)] for i in range(total)]
+        assert cov == [[Q(4, 3)*z for z in row] for row in projector]
+
+    planting = 6
+    stiff = scaffold([(0, 1, 2)], planting, (1, 2, 4)) * 2
+    neutral = scaffold([(0, 1, 2)], planting, (0, 1, 2, 4))
+    for original in (stiff, stiff+neutral):
+        m = len(original)
+        padded = original + padding
+        original_degree = max(sum(any(abs(v) == i+1 for v in row) for row in original) for i in range(n))
+        degree = max(sum(any(abs(v) == i+1 for v in row) for row in padded) for i in range(total))
+        assert n <= 3*m <= n*original_degree and len(padded) == m + 4*n <= 13*m
+        assert degree == original_degree+3
+        original_cost = [loss(x, original) for x in range(1 << n)]
+        data = [loss(x, padded) for x in range(1 << total)]
+        for x, old in enumerate(original_cost):
+            fiber = data[x::1 << n]
+            assert min(fiber) == old and fiber.count(old) == 3**n
+        assert min(data) == min(original_cost) == int(original != stiff)
+    rows = stiff + padding
+    perfect = [x for x in range(1 << total) if loss(x, rows) == 0]
+    assert len(perfect) == 2*3**n
+
+    # With all t=1 the padding contributes one J4 per block to the slack.
+    # Each original site also gets its shift from the signed stiff anchor.
+    s = native_matrix(total, rows)
+    for i in range(total):
+        s[i][i] += 1 + 2*(i < n)
+    assert semidefinite(s) and len(nullspace(s)) == 2*n+1
+    e = Q(7, 2)
+    s = shifted(s, e/total)
+    assert -len(rows)+sum(s[i][i] for i in range(total)) == e < 4
+    for i, j in combinations(range(n), 2):
+        for polarity in (-1, 1):
+            v = [int(h == i)-polarity*int(h == j) for h in range(total)]
+            cert = [[s[h][l]-v[h]*v[l] for l in range(total)] for h in range(total)]
+            expected = (-1)**((planting >> i ^ planting >> j) & 1) == polarity
+            assert semidefinite(cert) == expected
+            for x in perfect:
+                w = signs(x, total)
+                assert quadratic(s, w) == e
+                if expected:
+                    assert gram_dot(v, w)**2 <= e and w[i] == polarity*w[j]
+
+    # At allowance four the same domination can hold while the relation fails.
+    i, j = blocks[0][1:3]
+    v = [int(h == i)-int(h == j) for h in range(total)]
+    boundary = matrix(total)
+    boundary[i][i] = boundary[j][j] = Q(2)
+    assert semidefinite([[v0-v[h]*v[l] for l, v0 in enumerate(row)] for h, row in enumerate(boundary)])
+    assert any(gram_dot(v, signs(x, total))**2 == 4 for x in perfect)
+    return len(pinned), len(perfect), total, 2*n
+
+
 def main():
     rng = Random(391247)
     blocks = [(0, 1, 2), (3, 4, 5), (6, 7, 8)]
@@ -371,6 +458,7 @@ def main():
     deficit = comparator(comparator_scopes, planted)
     selected, extra, decoded = weighted_anchors(blocks, planted, links, reps, rng)
     draws = signed_comparator(comparator_scopes, planted, rng)
+    pins, perfect, sites, cov_rank = private_padding()
     print(f"Signed stiff fixtures=14, exhaustive native scores={14 * (1 << n)}; "
           f"arbitrary-link perfect words checked={sum(random_counts)}")
     print(f"Disconnected exact band dimension={base_dim}; connected dimension={dim}, "
@@ -379,6 +467,8 @@ def main():
           f"exact and perturbed anchors recover all {decoded} perfect words")
     print(f"Signed-weight comparator samples={draws}, signed feasible diagonal tests=16")
     print(f"Three-color YES comparator exact necessary dual allowance={deficit} on {len(comparator_scopes)} clauses")
+    print(f"Private padding: {2*(1 << sites)} physical scores, {pins} pinned covariance matrices of "
+          f"rank {cov_rank}, {perfect} perfect words obeying the certified anchor relations")
 
 
 if __name__ == "__main__":
