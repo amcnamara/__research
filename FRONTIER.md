@@ -34,6 +34,8 @@ Can a uniform sampler starting from the exact passive-majority draw generate a p
 
 ## Retaining the old checks on the XOR postcomposition · November 28, 2026
 
+Can the original clause structure supply a generator of passing words with a uniform inverse-polynomial success guarantee on every YES? That guarantee now implies an exact expected-polynomial quantum sampler on every positive rational physical layout, including arbitrary resizing and ordering, when the generator can be called on new reductions. For draws available only on the same input, the exact padding transfer is established on the buffered common-square pairs. [Exact sampling equivalence and oracle simulation](branches/exact-physical-sampling-from-a-bounded-error-sat-decision.md) · [Buffered transfer](branches/exact-xor-padding-from-an-unpadded-sampler.md)
+
 Can one generate the unpadded source word with polynomial second moment? On buffered paired layouts a rare active-phase correction transfers such a generator to the full padded law on both promises. The same family admits superpolynomial pointwise distortion before correction on NO. For arbitrary layouts that resize the selector square, the effect within the two normalized phases remains open. [Marginal transfer and explicit NO word](branches/comparing-the-old-word-before-and-after-xor-padding.md)
 
 ## Choosing the four-class terminal order · November 28, 2026
