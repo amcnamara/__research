@@ -1317,3 +1317,7 @@ For one full-graph cluster sweep on the joined Margulis expanders, the former ob
 ## Cluster updates on the active periodic ladder · November 28, 2026 UTC
 
 Logarithmically many ordinary Swendsen–Wang sweeps give pointwise domination by factor two and bounded reverse importance moment on the active ladder at every fixed odds. The exact output density takes $k\exp(O(s))$ arithmetic operations. At $t=1/3$ on three rungs the zero-start six-sweep moment is 1.00019002. Clean-archive controls passed 85 exact densities at one through three sweeps, 4,096 doubled-time ratios, 2,544 pinned transfer comparisons and 4,080 single-cycle transitions. [Proof](../branches/sampler-counterexamples.md#cluster-burn-in-on-the-active-ladder) · [Exact code](../experiments/ladder_cluster_burn_in.py)
+
+## Thermal sign queries on an equality path · November 28, 2026 UTC
+
+At `c9095091`, 9,216 adaptive input traces and 768 symmetrized atoms passed. At 512 edges and defect rate $1/4$ the exhibited proposal has relative second moment 1.9498246 with 256 unread signs and $2.4879556\,10^{19}$ with 384 unread. The proof gives bounded and polynomial minima up to the stated thresholds for the homogeneous active source. [Theorem](../branches/thermal-query-threshold-on-a-signed-equality-path.md) · [Checker](../experiments/signed_path_thermal_query_threshold.py)

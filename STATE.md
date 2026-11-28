@@ -1,5 +1,9 @@
 # Research state
 
+## Thermal sign queries on an equality path · November 28, 2026
+
+At fixed active error rate $p$ on $n$ independently signed path edges, an adaptive sampler can leave $2pn+O(\sqrt n)$ signs unread and retain bounded worst-signing importance cost on the entire source word. An excess over $2pn$ larger than $O(\sqrt{n\log n})$ precludes polynomial cost. The exact minimax reduction and a proposal attaining the order bounds cover all thermal error counts. [Theorem and query model](branches/thermal-query-threshold-on-a-signed-equality-path.md)
+
 ## A small removable addition on every gap-YES · November 28, 2026
 
 An explicit connected gap reduction appends $O(\log^2 M)$ XOR clauses to a connected $M$-clause source while preserving its minimum violation count. On every YES the full fixed-strength ring then has superpolynomial importance second moment against polynomial smooth decomposable proposals even after $n/100$ global source edits, where $n=\lceil\log_2(M+2)\rceil^2$ is the number of new vertices. The physical estimate charges minority components meeting the new selectors and new packet defects at each fixed exterior, uniformly in old losses and witness multiplicity. The additional bits have an exact clean sampler from their printed XORs. [Reduction and finite controls](branches/local-clean-xor-padding.md)
