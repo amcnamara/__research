@@ -1,6 +1,6 @@
 # Iteration ledger
 
-**Ordered clause packets in planar faces, November 28, 2026.** Signed `6edd5430` and `a1889dde` give the ordered compiler, exact positive disk error, native grid decision and connected square sampling obstruction. The tests covered 300 optimal-disk comparisons, 112 independent Pfaffians, 24 pinned masses, 12 full draws, 50,200 literal word checks and both 1,603-row cold contractions. [Proof and reproducible calculations](../branches/ordered-clause-packets-on-planar-faces.md)
+**Ordered clause packets in planar faces, November 28, 2026.** Signed `6edd5430` and `a1889dde` give the ordered compiler, exact positive disk error, native grid decision and connected square sampling obstruction. The tests covered 300 optimal-disk comparisons, 112 independent Pfaffians, 24 pinned masses, 12 full draws, 51,200 literal word checks and both 1,603-row cold contractions. [Proof and reproducible calculations](../branches/ordered-clause-packets-on-planar-faces.md)
 
 **Straight winding repair, November 28, 2026.** Signed `4597a7a7` computes the limiting moment rate from three positive strip transfers and extends the obstruction to every adaptive $(1+t/4)w$-edit policy. The clean archive reproduced 8,421,376 literal representatives, 560 four-word concatenations, 32 weighted row bounds, 192 winding repairs and the original Pfaffian suite. The two small cold moments exceed $2^{512}$ and $2^{1027}$. [Proof and exact evaluator](../branches/straight-walls-on-the-cold-four-row-torus.md)
 
