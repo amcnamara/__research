@@ -4,6 +4,8 @@ On the connected zero-sign equality cycle with \(n\) raw sites, a deterministic 
 
 The certificate consists of the labeled ordering rule, a threshold on the orientation of opposite-valued source pairs, and the scalar inequalities below. The earlier probabilistic generator covers every permitted fixed set of strengths. The deterministic construction here covers a specified short-spacer regime with sufficiently large fixed selector multiplicity. [Random-order theorem](generating-adverse-orders-on-the-physical-cycle.md) · [Earlier bulk and weighted-average bounds](permuted-private-edges-on-the-physical-cycle.md) · [Grouped private copies on diamonds](unequal-wings-in-the-physical-diamond.md)
 
+A subsequent construction may choose the selector roles as well as the private-edge order. It covers every fixed strength for wall/ones, every fixed cyclic-pattern length, and a small logarithmic range. [Two-patch covariance certificate](a-deterministic-cycle-layout-at-every-original-strength.md)
+
 ## The order uses existing selector equality copies as buffers
 
 Write \(A=341,\ W=1024,\ \Delta=8\), and take a fixed rational selector expansion bound \(h>0\). Use the standard two equality implications into each trailing site \(i\), with literal pairs \((\neg x_{i-1},x_i)\) and \((x_{i-1},\neg x_i)\) and the trailing literal repeated. Their allotted selector sites may be any distinct legal locations. Form \(\lfloor n/8\rfloor\) disjoint consecutive eight-site cells, indexing sites from zero. Mark \(v=8j+2\) in each complete cell and pair it with the ordinary site \(w=8j+5\).

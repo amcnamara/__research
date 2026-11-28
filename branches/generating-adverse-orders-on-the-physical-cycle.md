@@ -6,6 +6,8 @@ The generator uses the printed Boolean clauses, their scalar penalties and three
 
 A subsequent construction certifies a deterministic order for the wall/ones observable at the least legal spacer of a specified fixed-strength regime. The construction works for any legal allocation. A deterministic certificate covering every fixed strength or the growing pattern observables remains open. [Doubled trailing clause certificate](a-deterministic-adverse-order-on-the-physical-cycle.md)
 
+When the constructor may also choose the selector roles, an all-strength deterministic result now covers wall/ones, every fixed pattern length, and a small explicit logarithmic range. The random generator here still accepts an arbitrary role allocation. [Deterministic construction with chosen roles](a-deterministic-cycle-layout-at-every-original-strength.md)
+
 ## Choosing one computable scalar model
 
 Write \(y\) for the whole Boolean word, including gates and rewards. A uniform order \(\sigma\) of the \(M\) labeled body edges gives it weight \(h_\sigma(y)=\operatorname{tr}\prod_i P_{c_{\sigma(i)}(y)}\) before the read-only probe is appended. There are \(j=aV(y)\) false letters when \(V(y)\) printed clauses fail before repetition. Put \(G_j=\mathbb E_\sigma h_\sigma(y)\) and \(Z_A=\sum_y G_{aV(y)}\). The joint probability \(\mathcal A(y,\sigma)=h_\sigma(y)/(M!Z_A)\) has Boolean marginal \(G_j/Z_A\). Including the actual probe and its shifted outgoing bridge changes the **joint normalized density** by factors bounded above and below by positive constants. The preceding transfer proof gives these bounds uniformly in \(y,\sigma,n\). [Probe and positive matrices](permuted-private-edges-on-the-physical-cycle.md#the-two-positive-transfer-matrices)
