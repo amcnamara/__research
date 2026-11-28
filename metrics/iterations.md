@@ -1455,3 +1455,7 @@ The signed `7bfc103a` archive checked eight separated block laws on 544 reachabl
 The signed `b7edab56` archive checked the 138-site rational primal, 9,591 symmetric dual coefficients and the sharp \(1/76\) selected mean. It verified 256 switched Boolean witnesses, both Fano loss polynomials, and witness recovery on sixteen shuffled, switched and relabeled one- and three-block inputs. [Proof](../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md) · [Exact checker](../experiments/gram_on_a_linear_nae_core.py)
 
 The signed `121f7eca` archive reproduced 144 true-run matrix inequalities, nine microscopic marked-to-ordinary orientation comparisons and 2,036 equal-histogram comparisons. The deterministic cycle order forces exponential full importance cost at the chosen least legal spacer. [Proof and reproducer](../branches/a-deterministic-adverse-order-on-the-physical-cycle.md)
+
+## Signed quotient lookahead and native NAE loss · November 28, 2026 UTC
+
+The clean archive of `99414233` verified 10,184 candidate choices, 2,438 skipped tautologies and 1,006 independent truth-table tests on 30 rail cases and 36 connected port cases. On the Euler-split ten-port cycle the exact risk count \(M(r)\) drops from 15 to three at radius four and to zero at radius six. A growing guarded port family has matching logarithmic orders for the exponential physical lower bound and certain perfect completion. [Proof and reproducer](../branches/signed-quotient-lookahead-on-nae-prefixes.md)

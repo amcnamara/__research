@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A signed pair prefix contracts only within each decision group. A coarse forest then extends every live candidate, while the connected port graph supplies a visible equality path at larger radius. Pruning vertex-disjoint short cycles preserves port expansion, so the lower and upper logarithmic radii apply to one family. [Quotient lookahead theorem](../branches/signed-quotient-lookahead-on-nae-prefixes.md)
+
 Two adjacent false transfers have a strictly positive excess over the square of their single-copy Perron weight. Under true equality buffers this changes the location of an isolated zero at fixed wall and ones counts. The inverse-polynomial signal at the least legal spacer dominates exponentially small selector and buffer losses as multiplicity grows. [Deterministic full physical test](../branches/a-deterministic-adverse-order-on-the-physical-cycle.md)
 
 A six-row Fano relation penalizes disagreement of its three port vectors by an exact quadratic form. Four overlapping copies synchronize the four replicas of a variable in the global Gram optimum. The shifted linear NAE rows then force four disjoint odd cycles, giving selected-edge mean error at least \(1/76\). The literal Boolean port tables separately give a computable witness after contraction. [Primal, dual and decoder](../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
