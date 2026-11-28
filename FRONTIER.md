@@ -2,7 +2,7 @@
 
 ## State-informed switch crossings and microscopic completion
 
-Which head-edit radius permits a genuinely invariant, state-informed update to cross the original quartet evidence and return a verified word? On the physical law every exogenous invariant kernel with at most $7n/40$ head edits per switch crossing has exponentially small success. For a fixed joint block in one homogeneous reference, slightly more than $3n/4$ released heads are needed. A separate full-generation question asks for microscopic samples at these same coupled observations. Sampling the complete compatible homogeneous syndrome is already exact. [Physical flow](branches/switch-crossings-under-the-physical-affine-evidence-law.md) · [Fixed and selected blocks](branches/how-many-heads-must-cross-with-the-affine-switch.md) · [Reference syndrome sampler](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md)
+On guarded quartets, invariant updates from the fair cold initializer fail throughout polynomial time at head radius $0.35n$. A single update from fair still fails at $3n/8$, while a reversible four-chart update at $\lfloor0.3775n\rfloor$ passes in one step with exponentially high probability. What physical cold-shell or switch-one tail estimate closes the remaining interval for polynomial horizons? The homogeneous threshold is known exactly. Full physical sampling of this registered family is also available. [Sharp reference and physical radius bounds](branches/invariant-head-moves-on-the-guarded-quartets.md) · [Full quartet sampler](branches/sampling-the-guarded-quartet-physical-path.md)
 
 ## Alignment · November 28, 2026, 15:30 UTC
 

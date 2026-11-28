@@ -2,7 +2,7 @@
 
 ## Crossing the guarded affine switch
 
-Retire the helper-summed one-site heat bath from a fair old word as a universal verified generator. On the quartet evidence, isolate both the number and the selection rule for heads released with the switch. The exact fixed-set threshold in the homogeneous reference lies between $3/4$ and $19/25$. A state-informed one-shot conditional has a lower threshold but adapting the set changes its invariant law. Test a reversible direction-aware move with its reverse selection probability included. [One-site failure and literal reordering](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Block conditionals](branches/how-many-heads-must-cross-with-the-affine-switch.md)
+Retire the helper-summed one-site heat bath from a fair old word as a universal verified generator. On guarded quartets, choosing false heads and accounting for their reverse selection halves the required reference block fraction. The full physical Barker update passes at a radius of $37.75\%$ using exact choices between two weighted old words. Use this family to check a candidate's update and its cost. Extending the move to residual clauses requires both a recognizable set of beneficial simultaneous edits and an efficient comparison of the two candidate masses. [One-site failure and literal reordering](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Reversible crossing](branches/invariant-head-moves-on-the-guarded-quartets.md)
 
 ## Using all three signs of a clause packet
 
