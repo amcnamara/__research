@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## A consistent prefix above the passing threshold at linear radius
+
+On two connected rails of \(3L\) columns, uniform feasible opposed pairs with incidence radius \(2L+3\) always reach the tested prefix. Its minimum ordinary loss is zero with probability \((2/3)^L\) and \(4L\) otherwise, above the maximal passing threshold \((21L-4)/8\). Fair fallback and polynomial retries leave exponential physical cost. Erasing two rail equations permits a one-loss repair. A second source survives any \(\lfloor q/54\rfloor\) erased prefix equations at logarithmic radius with exponentially high probability, with all prefix components on at most five sites. [Proof and exact radius law](a-gap-robust-incidence-lookahead-obstruction.md) · [Executable checks](../experiments/gap_robust_nae_neighborhoods.py)
+
 ## Incidence lookahead on the wired NAE chain
 
 With arm length \(L\), uniform opposed-pair choices that must extend to a common word for all nearby future clauses complete with probability \((8/27)^k\) below radius \(4L\), \((5/9)^k\) at \(4L,4L+1\), and one from \(4L+2\). Polynomial retries and fair dead-end fallback retain superpolynomial full physical cost even for radius of order \(m/(\log m)^2\) on a chosen sequence. Repairing at most one leaf per core row preserves all its chosen equations and guarantees a passing word at long arm lengths. [Proof and exact checks](incidence-lookahead-on-wired-nae-clauses.md)
