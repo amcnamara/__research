@@ -50,8 +50,8 @@ def dyadic_weights(masses, tolerance):
     return [v.numerator*(scale//v.denominator) for v in roots]
 
 
-def residual_cdf(masses, steps, rare_bits, output_bits):
-    """Approximate the residual CDF, with certified uniform radius <= 2^(-output_bits-2)."""
+def residual_cdf(masses, steps, rare_bits, output_bits, weight_conversion=dyadic_weights):
+    """Enclose the residual CDF. Use weight_conversion=None for exact rational target weights."""
     count = len(masses)
     free = (count-1).bit_length()
     if count < 2 or count != 1 << free or min(steps, rare_bits, output_bits) < 0:
@@ -59,7 +59,9 @@ def residual_cdf(masses, steps, rare_bits, output_bits):
     errors = 1+steps*(count+6)
     precision = max(free, rare_bits+output_bits+2+(errors-1).bit_length())
     scale = 1 << precision
-    weights = dyadic_weights(masses, F(1, scale))
+    if min(masses) <= 0:
+        raise ValueError("the residual needs strictly positive masses")
+    weights = masses if weight_conversion is None else weight_conversion(masses, F(1, scale))
     total_weight = sum(weights)
     pairs = []
     for site in range(free):
@@ -88,11 +90,11 @@ def residual_cdf(masses, steps, rare_bits, output_bits):
     return cumulative, F(errors*correction, scale)
 
 
-def draw_residual(masses, steps, rare_bits, rng):
+def draw_residual(masses, steps, rare_bits, rng, weight_conversion=dyadic_weights):
     bits = (len(masses)-1).bit_length()+4
     position = rng.getrandbits(bits)
     while True:
-        cumulative, error = residual_cdf(masses, steps, rare_bits, bits)
+        cumulative, error = residual_cdf(masses, steps, rare_bits, bits, weight_conversion)
         lower, upper = F(position, 1 << bits), F(position+1, 1 << bits)
         left = F(0)
         for i, threshold in enumerate(cumulative):
