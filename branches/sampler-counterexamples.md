@@ -174,6 +174,10 @@ Directly rounding the minimum-Frobenius optimal Gram fails the registered ordina
 
 On bridgeless cubic contacts a constructed optimal Gram has perfect-word probability at least \(1/(5\sqrt{k})\), and a deterministic matching coordinate passes every row. On the same sources any tie-free optimal-Gram readout always passes every helper. At all original strengths and layouts, selecting among \(T\) such draws or arbitrary-core, independently fair-private fallbacks gives full \(C\ge(1-o(1))^2 3^k/T\). The physical event is a passing word with at least one failed helper. [Cubic construction and full-moment proof](hyperplane-words-on-cubic-nae-contacts.md)
 
+## Weight-dependent selection of consistent NAE representatives
+
+On a connected proper linear parent of occurrence at most three, every maximum-weight forest lift fails $2k$ printed rows and every optimal consistent pseudoforest lift fails $k$. On the same signed quotient, a fixed collection of matroids or matched subformulas needs at least $2^k$ members to optimize every set of prices. Exact row-order optimization solves the chain directly. These are native-word results. [Prices, algorithms and literal tests](choosing-parity-consistent-pseudoforest-representatives.md)
+
 ## A consistent prefix above the passing threshold at linear radius
 
 On two connected rails of \(3L\) columns, uniform feasible opposed pairs with incidence radius \(2L+3\) always reach the tested prefix. Its minimum ordinary loss is zero with probability \((2/3)^L\) and \(4L\) otherwise, above the maximal passing threshold \((21L-4)/8\). Fair fallback and polynomial retries leave exponential physical cost. Erasing two rail equations permits a one-loss repair. A second source survives any \(\lfloor q/54\rfloor\) erased prefix equations at logarithmic radius with exponentially high probability, with all prefix components on at most five sites. [Proof and exact radius law](a-gap-robust-incidence-lookahead-obstruction.md) · [Executable checks](../experiments/gap_robust_nae_neighborhoods.py)
