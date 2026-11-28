@@ -13,9 +13,10 @@ from thermal_fano_released_ports import BITS, ternary_products
 
 
 def pinned_graph(n, edges, matching, signs, pin_ordinary=True):
-    """Put the rare companion pin on the matching packet at each vertex."""
-    matching = {frozenset(edge) for edge in matching}
-    slots = [iter((5, 6)) for _ in range(n)]
+    """Use matching packets, or a uniform companion and shifted body field with matching=None."""
+    uniform = matching is None
+    matching = set() if uniform else {frozenset(edge) for edge in matching}
+    slots = [iter((4, 5, 6) if uniform else (5, 6)) for _ in range(n)]
     connections = []
     for (u, v), sign in zip(edges, signs):
         if frozenset((u, v)) in matching:
@@ -28,13 +29,14 @@ def pinned_graph(n, edges, matching, signs, pin_ordinary=True):
     groups, body_rows, degree, body = native_star(rows, set(released))
     fixed = dict.fromkeys(body-set(released), 0)
     for i in range(n):
-        for j in (3, 4):
+        for j in ((4,) if uniform else (3, 4)):
             fixed[137*i+copy(j, 0)] = 1
     active = {v for packets in groups.values() for p in packets for v in p.outside}
     pins = {v: v % 2 for v in degree.keys()-active} if pin_ordinary else {}
     ends = {}
     for i, v in enumerate(released):
-        assert all(not fails(r, fixed | {v: b}) for r in body_rows[v] for b in BITS)
+        losses = tuple(sum(fails(r, fixed | {v: b}) for r in body_rows[v]) for b in BITS)
+        assert losses == ((1, 0) if uniform else (0, 0))
         for p in groups[v]:
             x, = (u for u in p.outside if degree[u] == 2)
             ends.setdefault(x, []).append(i)
