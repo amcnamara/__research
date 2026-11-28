@@ -1,5 +1,9 @@
 # Research state
 
+## Optimal mean reads for an exact signed cycle sample · November 28, 2026
+
+On an $n$-edge hidden signed cycle at thermal error probability $p$, the least worst-signing expected read count for an exact full active sample is $n(u-u^{2n-1})/(1-u^{2n})$, where $u=1-2p$. The sampler copies every sign it reads and fills a nonempty random unread set subject to even difference parity. It simultaneously minimizes every positive weighted read cost for unequal edge odds. [Proof, exact count linear programs and all-signing checks](branches/exact-mean-reads-on-a-hidden-signed-cycle.md)
+
 ## Source edits on stars with shared centers · November 28, 2026
 
 For a balanced cut of a connected chain of $k$ three-leaf XOR stars, $\lfloor k/2\rfloor$ actual center edits suffice for exact clean sampling with at most eight product components. Placing the leaf and internal bridge outputs on the leaf side makes the output-only threshold $2k+o(k)$. Polynomial cost with arbitrary edits is possible exactly when $(k/2-r)_+=O(\sqrt{k\log k})$. At $r\le k/3$ the lower bound also gives exponential cost on the original physical ring. [Sharp edit bounds and physical transfer](branches/source-edits-on-a-chain-of-xor-stars.md)

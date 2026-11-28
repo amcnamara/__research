@@ -10,7 +10,7 @@ At the original fixed strengths, the full physical 24-copy XOR path has a polyno
 
 ## Hidden sign parity on a thermal cycle
 
-On the signed equality cycle with $n$ edges and fixed defect probability $p$, the bounded and polynomial minimax moment thresholds for $k$ unread signs remain $(k-2pn)_+=O(\sqrt n)$ and $O(\sqrt{n\log n})$. For exact sampling one sign may always remain unread. Choosing an odd random unread set gives the exact distribution on every signing and leaves $2p(1-p)n+o(n)$ signs unread on average. Two unread signs on every draw are impossible. [Parity comparison, exact sampler and checks](thermal-queries-on-a-signed-equality-cycle.md)
+On the signed equality cycle with $n$ edges and fixed defect probability $p$, the bounded and polynomial minimax moment thresholds for $k$ unread signs remain $(k-2pn)_+=O(\sqrt n)$ and $O(\sqrt{n\log n})$. For exact sampling one sign may always remain unread. With $u=1-2p$, the exact minimum worst-signing mean number of reads is $n(u-u^{2n-1})/(1-u^{2n})$. The optimal sampler copies every queried sign and has the same read cost on every signing. Two unread signs on every draw are impossible. [Parity comparison](thermal-queries-on-a-signed-equality-cycle.md) · [Optimal variable stopping and rational LPs](exact-mean-reads-on-a-hidden-signed-cycle.md)
 
 ## Thermal query threshold on a signed path
 

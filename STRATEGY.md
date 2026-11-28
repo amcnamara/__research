@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+For exact thermal sign sampling with variable read counts, each unread edge contributes half an error on a uniformly random hidden signing. On a cycle a nonnegative expansion in fair unread bits attains every edge's lower bound simultaneously. For overlapping cycles, the uniform completion must accommodate all independent parity constraints. [Finite optimum and construction](branches/exact-mean-reads-on-a-hidden-signed-cycle.md)
+
 Compare a restricted menu of starting defects with the joint law of their final positions. On a chain of frustrated triangles, a global match score and a truncated endpoint likelihood give the same leading seed rate at the faster cluster burn-in. To obtain an efficient initialization at this rate, the remaining step is a succinctly generated list with comparable reverse moment. [Lower bound and random-code construction](branches/seeded-defects-on-frustrated-triangles.md)
 
 For the complete physical reduction, direct the construction effort to the raw source word. Its unnormalized score and the complete conditional law at any proposed word are computable at sufficiently strong fixed constants. Test a candidate by its actual clause loss on every YES. A source-only forward entropy guarantee of $0.57N$ suffices and is equivalent to SAT in BQP for uniform quantum draws. Full physical conditioning or a sharper score evaluator at a chosen word cannot by itself select the word. [Raw-word theorem](branches/completing-raw-words-on-the-full-spin-reduction.md)
