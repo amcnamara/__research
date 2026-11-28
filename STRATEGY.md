@@ -20,6 +20,10 @@ Use fixed-word physical counts to compare candidate global truth assignments on 
 
 A method that searches only by Hamming weight gives tied sectors on the equal-weight binary construction. Test its estimate against the exact sector counts and the physical first-bit margin on both eight-corner fixtures. The compact cases have identical fixed rounds at 252,320 parities apiece. [Boolean multiplicities and simple cubic variant](branches/sat-from-equal-weight-words-in-three-binary-matchings.md)
 
+## What the cold single-edge walk reads
+
+At the decoding penalty, a coherent initialization can stay in the wrong switch majority for exponential time on satisfiable inputs, even though the first raw parity can visit its correct value during polynomially many updates. The warm contraction proof and the cold shell bound thus concern different penalty ranges. A decision procedure using only the final first parity still needs a fixed-time marginal bound or a different method of computing that marginal. Starting from wrong-sector equilibrium gives such a bound, while sampling that initial law is a separate operation. [Cold walk from the explicit word](branches/a-cold-parity-walk-on-positive-expander-copies.md)
+
 ## Joint inference on the two-round path · November 28, 16:00 UTC
 
 For a transition that needs a fresh draw at a printed prefix, test how it selects the matched parity word. The remaining formula tables already have an exact full physical sampler at any supplied prefix value. Generating the right word at a three-quarters cut gives the SAT readout, while the first bit at a $9/65$ cut is exponentially close to zero on either proper-clause promise. [Tail contraction and two cut fractions](branches/the-first-physical-parity-at-a-proper-matching-prefix.md)

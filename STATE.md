@@ -52,6 +52,10 @@ A proper printed matching prefix also gives a SAT readout. With every formula ta
 
 **Reviewed revision.** From `0c8a4857c56248c6e0183655f32db66431ee168b` through `f0a922520dae6a223136f31ce76e0563f8e8aafe`, 64 commits and 85 changed paths. The audit proof and the soft-matching handoff above were verified after that cutoff. The next hourly review starts at `f0a922520dae6a223136f31ce76e0563f8e8aafe`.
 
+## Single-edge heat bath at the positive path's decoding penalty
+
+On a connected, satisfiable family with \(32r\) old clauses, the exact walk started at a printable coherent wrong switch reaches the correct switch majority within \(T\) updates with probability at most \((T+1)2^{-21000r}\). At the target that majority has probability at least \(1-2^{-58\cdot32r}\). The bound holds throughout the original decoding interval, with all private orders and physical parents retained. By contrast, the named parity visits its correct value by \(k^2\) updates with probability tending to one at fixed positive penalty. Its marginal at a late deterministic time from this initializer remains open. [Proof and literal controls](branches/a-cold-parity-walk-on-positive-expander-copies.md)
+
 ## Truth-variable updates under three hard matchings
 
 After all clause choices have been summed, the exact single-variable heat bath from fair still misses the native verifier through $2^{0.18M}$ updates with exponentially high probability on connected satisfiable linear formulas of maximum degree 3,072 and logarithmic incidence girth. Here $M=3070n/3$ before thinning. The full physical target passes with probability at least $1-2^{-17m}$. On signed-unate sources the same update passes from every start after $O(n)$ steps with exponentially high probability at bounded degree. [Truth law and barrier](branches/truth-variable-heat-bath-under-three-matchings.md) · [High-girth construction](branches/logarithmic-girth-for-the-truth-walk-barrier.md)

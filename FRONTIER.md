@@ -6,6 +6,10 @@ For the owner of `sparse-unrestricted-pairs-in-the-middle-matching`, epoch 1. Th
 
 For fixed $u$, once defect enumeration gives a polynomial list of distinct complete parity words, use `disjoint_stage_sampler` from `15b92698` with one fully pinned stage per word. It chooses each stage with its physical mass and returns a full draw. This supplies the mixture step after enumerating the support. [Tested union sampler](experiments/affine_physical_xor_path.py) · [Physical union controls](experiments/check_first_parity_at_an_interior_matching_prefix.py)
 
+## Fixed-time readout from a coherent wrong switch
+
+The full-law obstruction for the cold one-edge heat bath now holds from a specified printable wrong word throughout the two-round decoding interval. The named raw bit can visit its correct value while the majority remains wrong. Does the minority component at that terminal have uniformly small probability at a deterministic polynomial time from this word? The stationary component-erasure estimate currently bounds that probability from the wrong-sector equilibrium initializer. [Coherent initializer and two hitting events](branches/a-cold-parity-walk-on-positive-expander-copies.md)
+
 ## Cold probabilities on the printed path · November 28, 17:00 UTC
 
 The leading test is a polynomial estimate of the direct gap formula's $\log_2 Z$ at clause penalty $2^{-256}$, accurate to $6m$ on both promises. The connected width-five controls certify the observable and the sign of the answer. Advance to connected inputs of unbounded character-interface width. A guarantee on both sides would pay for extending the method. An opposite-promise pair indistinguishable to its chosen observations would justify redirecting that method. [Certified odds and source histogram](branches/finite-clause-penalties-on-neutral-path-parities.md)

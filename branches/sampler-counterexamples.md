@@ -34,6 +34,10 @@ Exact joint physical sampling and randomized relative counting hold for any none
 
 For $2^{-44}\le\eta\le1$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $2^{42k}$ at $\eta=2^{-43}$. [Exact joint sampler and OR-cycle control](exact-sampling-for-two-positive-path-rounds.md)
 
+## Local parity updates on the cold positive path
+
+On a connected family of \(32r\)-clause YES inputs, begin at the printed coherent wrong switch and run the exact one-edge heat bath for at most \(T\) updates. The probability of any iterate attaining the correct switch majority is at most \((T+1)2^{-21000r}\). Choosing an iterate adaptively, editing at most \(8r\) parities and completing all microscopic variables gives reverse second moment at least \((1-2^{-58\cdot32r})^2 2^{3900r}/(T+1)\). Polynomial expected time also leaves exponential moment. The first raw bit is more mobile and visits its correct value with high probability by \(k^2\) updates for fixed strengths and penalty. [Shell comparison, stopped trajectories and physical controls](a-cold-parity-walk-on-positive-expander-copies.md)
+
 ## Edited individual-round proposals for the positive joint path
 
 A typical joint nonpadding odd count has incoming probability below $2^{-30t}$ even after $k/10$ parity edits to a draw from any disjoint selection of the two rounds. Adaptive choice of the returned candidate from $T$ attempts costs the factor $\mathbb E T$. Full support, arbitrary target microscopic completion and heterogeneous hard or soft incoming table weights are included. [Exact radius, physical moment and near-threshold count control](editing-single-round-draws-on-the-positive-joint-path.md)
