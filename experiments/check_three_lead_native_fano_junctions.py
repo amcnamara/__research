@@ -92,6 +92,9 @@ def influence_checks():
         r, s, w = [tuple((1-x)/(1+x) for x in pair) for pair in intervals]
         if den == 84:
             assert 3*r[0]**2*(s[0]+w[0]) < F(9998, 10000)
+            cavity_lower = 2 * r[1]**2 * (s[1] + w[1])
+            cavity_upper = 2 * r[0]**2 * (s[0] + w[0])
+            assert F(5, 8) < cavity_lower <= cavity_upper < F(2, 3)
         else:
             assert 3*r[1]**2*(s[1]+w[1]) > 1
     count = 0
