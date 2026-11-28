@@ -34,6 +34,10 @@ With public scopes and hidden signs, a full proposal choosing its old word from 
 
 Even with arbitrary entangled processing, one coherent old-bit query per warm record or two specified old qubits with coherent total loss gives exponential full completion cost on some consistent XOR signing for lists retaining the selected word. On a bounded-degree ternary tree the local record states and one-query channels agree exactly among all signings at every temperature, including joint labelled-failure weights with hard zeros. Two coherent queries can read a triple parity on one fresh word. [Trace norm, indexed queries and exact tree hiding](quantum-access-to-warm-clause-loss-records.md)
 
+## Global Fourier records and translated old words
+
+Measuring the whole warm word after projecting on its scalar loss removes every witness-translation phase from the probabilities. Even unlimited such records leave a polynomial candidate list exponentially unlikely to pass on some consistent signing. The same observations decide a growing consistent versus odd-far pair in $O(r)$ expected records by reading the parity of the loss at a balanced private-leaf outcome. [Balanced leaf Fourier readout and exact spectra](core-sign-parity-from-a-balanced-leaf-fourier-outcome.md)
+
 ## Filtering on enforced crossings between hard triples
 
 In a connected six-band family, the full native law of the first hard round and all warm tests passes the $b$ remaining hard links with probability at most $(200\lambda)^b$. Joint support contains $2^b$ tied words. Exact component updates sample the full target for $\eta\ge4/5$ at all original strengths and orders, and deterministic counts cover $\eta\ge99/100$. [Paired hard-block sampler, scores and rejection bound](sampling-across-paired-hard-parity-blocks.md)
