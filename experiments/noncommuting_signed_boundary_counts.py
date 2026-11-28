@@ -76,7 +76,7 @@ def order_fixture(side, grouped):
     core, marks, v0, extra = planar_core(side)
     k = len(marks)
     law, order = ordered_packets(core, marks, grouped)
-    assert not law.commuting
+    assert not law.commuting and law.trace_witness is not None
     assert 3*k-len(core) == 3*v0+extra-3 >= 32
     assert len(law.clauses) == len(core)+13*k <= 16*(k-2)
     counts = Counter(abs(v) for row in law.clauses for v in row)
@@ -137,7 +137,7 @@ def controls():
         try:
             bad.histogram()
         except ValueError as exc:
-            assert "do not commute" in str(exc)
+            assert "depends on cyclic order" in str(exc)
         else:
             raise AssertionError("a noncommuting cycle used the count-only contraction")
         results.append((side, k, m, n, 256*n-len(no), 256*(high-low)-2*k))

@@ -9,7 +9,7 @@ from affine_orbit_tests_for_native_pair_merges import insert
 from check_affine_xor_path_evidence import direct_loss
 from check_planar_cold_clause_partition import grid, grid_rows, pair_rows
 from counted_boundaries_on_a_private_clause_cycle import (
-    BITS, COLD, CountedClauseCycle, CyclePacket, edge_count_histogram, polynomial_counts,
+    BITS, COLD, IDENTITY, CountedClauseCycle, CyclePacket, matrix_product, trace_order_witness,
 )
 from planar_cold_clause_partition import characters
 from semilinear_shift_grouping import xor_clauses
@@ -19,7 +19,7 @@ def forbidden(names, bits):
     return tuple(-v if b else v for v, b in zip(names, bits))
 
 
-def positive_packets(core, marks, flips=None):
+def positive_packets(core, marks, flips=None, reset=False):
     fresh = 1+max(abs(v) for r in core for v in r)
     n = len(marks)
     packets = []
@@ -27,6 +27,8 @@ def positive_packets(core, marks, flips=None):
         left, right, z = fresh+i, fresh+(i+1)%n, fresh+n+i
         rows = tuple(sorted(xor_clauses((u, v, z), 0)))
         rows += tuple(forbidden((z, left, right), (1, x, 1-x)) for x in BITS)
+        if reset:
+            rows += tuple(forbidden((z, left, right), (0, x, 1)) for x in BITS)
         packets.append(CyclePacket((u, v), left, right, (z,), rows))
     if flips is None:
         return tuple(core), tuple(packets)
@@ -51,21 +53,36 @@ def common_rank(core, packets):
     return rank(a)+rank(b)-rank(a+b)
 
 
-def small_native(rng):
+def small_native(rng, reset):
     edges = ((1, 2), (2, 3), (3, 4), (1, 4))
     core = tuple(r for i, (a, b) in enumerate(edges) for z in ((0, 1), (1, 0))
                  for r in pair_rows(a, b, z, 5+i))
-    controls = words = draws = empty = 0
+    controls = words = draws = empty = ranks = 0
     for flips in (None, {1, 4, 6, 9, 11, 12}):
-        printed, packs = positive_packets(core, edges[:3], flips)
+        printed, packs = positive_packets(core, edges[:3], flips, reset)
         law = CountedClauseCycle(printed, packs)
-        assert law.commuting and common_rank(printed, packs) == 3
+        assert law.commuting == (not reset) and law.trace_witness is None and common_rank(printed, packs) == 3
         active = (1, 2, 3, 4, *(p.left for p in packs), *(p.helpers[0] for p in packs))
         atoms = []
         for bits in product(BITS, repeat=len(active)):
             x = dict(zip(active, bits)) | dict.fromkeys(range(5, 9), 0)
             atoms.append((x, direct_loss(law.clauses, x)))
         words += len(atoms)
+        for bits in product(BITS, repeat=4):
+            core_word = dict(zip(range(1, 5), bits)) | dict.fromkeys(range(5, 9), 0)
+            suffix = law.suffixes(core_word)
+            groups = {}
+            for x, score in atoms:
+                if core_word.items() <= x.items():
+                    level = score-direct_loss(printed, x)
+                    groups.setdefault(level, set()).add(tuple(x[v] for v in active[4:]))
+            for level, wanted in groups.items():
+                decoded = set()
+                for j in range(len(wanted)):
+                    x = law.at_private_rank(core_word, level, j, suffix)
+                    decoded.add(tuple(x[v] for v in active[4:]))
+                assert decoded == wanted
+                ranks += len(wanted)
         for j in range(14):
             pins = {i: rng.randrange(2) for i in rng.sample(range(len(law.core.edges)), j % 5)}
             def matches(x):
@@ -84,19 +101,20 @@ def small_native(rng):
                 assert law.partition(eta, max_loss=cutoff, pins=pins) == sum(
                     n*eta**d for d, n in expected.items() if cutoff is None or d <= cutoff)
                 draws += 1
-    return words, controls, draws, empty
+    return words, controls, draws, empty, ranks
 
 
-def grid_checks(rng):
+def grid_checks(rng, reset):
     checked = []
     for side in (2, 3, 6):
         edges = grid(side)[0]
         n = len(edges)//2
         for no in BITS:
-            core, packs = positive_packets(grid_rows(side, no, False), edges[:n])
+            core, packs = positive_packets(grid_rows(side, no, False), edges[:n], reset=reset)
             law = CountedClauseCycle(core, packs)
-            assert common_rank(core, packs) == n and len(law.types) == 1 and law.commuting
-            assert len(law.clauses) == 15*len(edges)
+            assert common_rank(core, packs) == n and len(law.types) == 1 and law.trace_witness is None
+            assert law.commuting == (not reset)
+            assert len(law.clauses) == (15+reset)*len(edges)
             assert max(Counter(abs(v) for row in law.clauses for v in row).values()) <= 64
             if side == 2:
                 grid_seen = Counter()
@@ -111,7 +129,8 @@ def grid_checks(rng):
                     hs = Counter()
                     b = [int(i < c) for i in range(n)]
                     for z in product(BITS, repeat=len(private)):
-                        score = sum((z[n+i] != b[i])+z[n+i]*(z[i] != z[(i+1)%n]) for i in range(n))
+                        score = sum((z[n+i] != b[i])+z[n+i]*(z[i] != z[(i+1)%n])+
+                                    reset*(1-z[n+i])*z[(i+1)%n] for i in range(n))
                         hs[score] += 1
                     by_count.append(hs)
                 for (g, c), ways in grid_seen.items():
@@ -136,8 +155,43 @@ def grid_checks(rng):
     return checked
 
 
+def trace_checks(rng):
+    a, b = (2, 1, 1, 1), (1, 1, 1, 2)
+    word, _, _ = trace_order_witness((a, b))
+    assert len(word) == 2
+    ab, ba = matrix_product(a, b), matrix_product(b, a)
+    abab, abba = matrix_product(ab, ab), matrix_product(ab, ba)
+    assert (abab[0]+abab[3], abba[0]+abba[3]) == (34, 38)
+    tests = passing = 0
+    for j in range(32):
+        matrices = []
+        for _ in range(3):
+            if j % 2:
+                a, b = rng.randrange(1, 10), rng.randrange(1, 10)
+                matrices.append((a, 12-a, b, 12-b))
+            else:
+                matrices.append(tuple(rng.randrange(1, 10) for _ in range(4)))
+        witness = trace_order_witness(matrices)
+        by_counts = {}
+        changed = False
+        for length in range(1, 7):
+            for word in product(range(3), repeat=length):
+                value = IDENTITY
+                for i in word:
+                    value = matrix_product(value, matrices[i])
+                tr = value[0]+value[3]
+                changed |= tr != by_counts.setdefault(tuple(word.count(x) for x in range(3)), tr)
+                tests += 1
+        assert changed == (witness is not None)
+        passing += int(witness is None)
+    assert passing >= 16
+    return tests, passing
+
+
 if __name__ == "__main__":
     rng = Random(64100)
-    print("Literal old words, signed pinned histograms, conditional draws and empty fibers",
-          small_native(rng), flush=True)
-    print("Native grid rows, independent common rank and NO flag", grid_checks(rng), flush=True)
+    print("Trace words and order-independent alphabets", trace_checks(rng), flush=True)
+    for reset in (False, True):
+        print("Reset, literal words, signed pinned histograms, full draws, empty fibers and private ranks",
+              reset, small_native(rng, reset), flush=True)
+        print("Native grid rows, independent common rank and NO flag", grid_checks(rng, reset), flush=True)

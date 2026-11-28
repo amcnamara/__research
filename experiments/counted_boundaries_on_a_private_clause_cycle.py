@@ -33,6 +33,29 @@ def matrix_power(a, n):
     return value
 
 
+def trace_order_witness(matrices):
+    """Find an adjacent swap changing a trace, with at most two other letters."""
+    differences = []
+    for i, a in enumerate(matrices):
+        for j in range(i):
+            b = matrices[j]
+            ab, ba = matrix_product(a, b), matrix_product(b, a)
+            if ab != ba:
+                differences.append((i, j, tuple(x-y for x, y in zip(ab, ba))))
+    if not differences:
+        return None
+    layer = [((), IDENTITY)]
+    for depth in range(3):
+        for word, c in layer:
+            for i, j, (d00, d01, d10, d11) in differences:
+                if c[0]*d00+c[1]*d10+c[2]*d01+c[3]*d11:
+                    return word, i, j
+        if depth < 2:
+            layer = [(word+(j,), matrix_product(c, a))
+                     for word, c in layer for j, a in enumerate(matrices)]
+    return None
+
+
 def polynomial_counts(encoded, digit):
     mask = (1 << digit)-1
     degree = 0
@@ -135,7 +158,7 @@ class CountedClauseCycle:
         marked = [tuple(sorted(p.edge)) for p in packets]
         if len(set(marked)) != len(marked) or any(e not in self.core.terms or e not in edges for e in marked):
             raise ValueError("each cycle packet must mark a distinct retained core pair")
-        self.digit = max(len(private)+1, 2*max(len(p.helpers) for p in packets)+2)
+        self.digit = max(len(private)+1, 4*(max(len(p.helpers) for p in packets)+1)+1)
         self.transfers, self.groups, self.types = [], [], []
         types = {}
         for p, e in zip(packets, marked):
@@ -152,13 +175,14 @@ class CountedClauseCycle:
             # The larger matrix in this canonical ordering defines the counted orientation.
             marked_value = int(transfer.matrices == pair)
             self.groups[types[pair]].append((edges[e], marked_value))
-        matrices = {a for pair in self.types for a in pair}
+        matrices = sorted({a for pair in self.types for a in pair})
         self.commuting = all(matrix_product(a, b) == matrix_product(b, a) for a in matrices for b in matrices)
+        self.trace_witness = trace_order_witness(matrices)
         self.private_counts = {}
 
     def residual_histogram(self, counts):
-        if not self.commuting:
-            raise ValueError("the literal polynomial matrices do not commute")
+        if self.trace_witness is not None:
+            raise ValueError("the literal trace depends on cyclic order")
         if len(counts) != len(self.groups) or any(c not in range(len(g)+1) for c, g in zip(counts, self.groups)):
             raise ValueError("edge count outside its type range")
         counts = tuple(counts)
@@ -171,8 +195,8 @@ class CountedClauseCycle:
         return self.private_counts[counts]
 
     def histogram(self, pins=None):
-        if not self.commuting:
-            raise ValueError("the literal polynomial matrices do not commute")
+        if self.trace_witness is not None:
+            raise ValueError("the literal trace depends on cyclic order")
         result = Counter()
         for (a, counts), core_n in edge_count_histogram(self.core, self.groups, pins).items():
             for b, private_n in self.residual_histogram(counts).items():
@@ -192,35 +216,52 @@ class CountedClauseCycle:
             suffix.append(matrix_product(f.matrices[a ^ b], suffix[-1]))
         return list(reversed(suffix))
 
-    def complete(self, core_word, eta, max_loss, rng):
-        """Restore the named cycle and helpers at the actual ordered boundary."""
-        eta = F(eta)
-        if eta < 0:
-            raise ValueError("clause activity must be nonnegative")
-        suffix = self.suffixes(core_word)
-        left = None if max_loss is None else max_loss-loss(self.core_rows, core_word)
-        def mass(packed, cap):
-            return scalar_mass(polynomial_counts(packed, self.digit), eta, cap)
-        choices = [mass(suffix[0][3*s], left) for s in BITS]
-        if not sum(choices):
-            raise ValueError("the requested private support is empty")
-        root = state = exact_choice(BITS, choices, rng)
+    def at_private_rank(self, core_word, level, index, suffix=None):
+        """Decode one index among the named private words at exactly this native loss."""
+        if type(level) is not int or level < 0 or type(index) is not int or index < 0:
+            raise ValueError("a loss and a zero-based private rank must be nonnegative integers")
+        suffix = self.suffixes(core_word) if suffix is None else suffix
+        mask = (1 << self.digit)-1
+        def coefficient(packed, degree):
+            return (packed >> (degree*self.digit)) & mask if degree >= 0 else 0
+        def pick(options):
+            nonlocal index
+            for option, count in options:
+                if index < count:
+                    return option
+                index -= count
+            raise ValueError("the private rank exceeds the selected loss fiber")
+        root = state = pick((s, coefficient(suffix[0][3*s], level)) for s in BITS)
         word = dict(core_word)
         for i, f in enumerate(self.transfers):
             p = f.packet
             a, b = (word[v] for v in p.edge)
-            options, weights = [], []
+            options = []
             for new in BITS:
                 for z, d in zip(f.helper_words, f.costs[a, b, state, new]):
-                    options.append((new, z, d))
-                    weights.append(eta**d*mass(suffix[i+1][2*new+root], None if left is None else left-d))
+                    count = coefficient(suffix[i+1][2*new+root], level-d)
+                    options.append(((new, z, d), count))
             word[p.left] = state
-            state, z, spent = exact_choice(options, weights, rng)
+            state, z, spent = pick(options)
             word.update(zip(p.helpers, z))
-            if left is not None:
-                left -= spent
-        assert state == root
+            level -= spent
+        assert state == root and level == index == 0
         return word
+
+    def complete(self, core_word, eta, max_loss, rng):
+        """Choose the exact private loss and index, then restore the supplied ordered boundary."""
+        eta = F(eta)
+        if eta < 0:
+            raise ValueError("clause activity must be nonnegative")
+        suffix = self.suffixes(core_word)
+        trace = suffix[0][0]+suffix[0][3]
+        cap = None if max_loss is None else max_loss-loss(self.core_rows, core_word)
+        sizes = {d: count for d, count in polynomial_counts(trace, self.digit) if cap is None or d <= cap}
+        weights = [n*eta**d for d, n in sizes.items()]
+        if not sum(weights):
+            raise ValueError("the requested private support is empty")
+        level = exact_choice(tuple(sizes), weights, rng)
+        return self.at_private_rank(core_word, level, rng.randrange(sizes[level]), suffix)
 
     def draw(self, eta=COLD, rng=None, *, max_loss=None, pins=None):
         rng = SystemRandom() if rng is None else rng
