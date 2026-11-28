@@ -218,6 +218,8 @@ The bundled fixed-activity probe gives a constant SAT gap. Two physical neighbor
 
 Through iteration 8. A row's identifier labels the full statement, hypotheses, proof and limitations in its linked branch file. “And” joins prerequisites. “Or” denotes alternate sufficient routes. Project results have written derivations, with no claim of publication priority or formal verification. Source links in the branch files identify manuscript versions. Expenditure, value and heat for each row are inherited from the corresponding direction in [the iteration ledger](../metrics/iterations.md). Finite checks listed there cover only the specified instances. The outgoing F identifiers name the precise obligations in [the frontier](../FRONTIER.md).
 
+**Defective guarded boundary pairs.** Four helper-summed weights per switch give a product of disjoint pair laws. The exact color contraction costs at most $(2/5)^{|T|}$ for the opened spacers. The resulting rooted host bounds give both an exact full sampler and a uniform determinant bound against conditional product writes. [Proof and physical control](../branches/paired-boundaries-on-defective-guarded-quartets.md)
+
 ## Target and dependencies
 
 | ID | Status and precise result used | Downstream |

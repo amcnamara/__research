@@ -26,6 +26,10 @@ On the changed 24-output path, balanced degree-three occurrence expanders preser
 
 On a connected degree-16 old NO family, the hard first parity overwhelmingly equals one. Every fixed positive penalty for a broken matching pair makes its one probability smaller than $1/4$ for all sufficiently long calibration prefixes, at every original strength and private order. The same soft readout favors zero on YES. A single physical output toggle per equal variable-side copy also gives a positive, size-independent floor. [Actual odds, transfer and finite controls](a-finite-copy-penalty-erases-the-first-path-readout.md)
 
+## Independent writes on defective boundary pairs
+
+On the connected guarded quartet cycle with every second suffix table defective, a mixture of components with weights $w_i$ that writes at most $\ell$ pairs jointly per trajectory has full $C\ge(100/99)^{n/2-\ell}/(\sum_i\sqrt{w_i})^2$ when its other pair writes are conditional products. Both biases, the order and the exceptions may depend on earlier complete pairs. Drawing the actual joint pairs restores exact expected-polynomial physical sampling at all original fixed strengths and private orders. The full fair-root cost on the 455-edge grouped control exceeds 2.56199193448. [Physical conditional tables, full sampler and literal transfer](paired-boundaries-on-defective-guarded-quartets.md)
+
 ## Full sampling on the guarded quartet obstruction
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)

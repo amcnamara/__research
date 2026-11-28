@@ -26,7 +26,7 @@ Native counts and uniform verified draws now cost $2^w\operatorname{poly}(m)$ fo
 
 ## When the shared boundary changes the guard weight
 
-For the guarded quartets, the complete physical sampler remains exact after independently permuting the three literal positions in each quartet. A duplicated suffix can make its packet weight depend on the shared boundary. Which such boundary interactions still admit an exact physical correction at the original strengths? The general guarded first-edge inference problem remains open. [Proof, sampler and literal contraction](branches/sampling-the-guarded-quartet-physical-path.md)
+Alternating duplicated suffixes and intact quartets admit an exact full physical sampler at every original strength. Every polynomial mixture with polynomial moment must allow joint writes on all but $O(\log n)$ pairs in its worst-case budget. What happens when consecutive defective quartets share boundary variables and their homogeneous reference becomes a cyclic two-state transfer? The general guarded first-edge inference problem remains open. [Paired boundaries and physical moment](branches/paired-boundaries-on-defective-guarded-quartets.md) · [Equal-histogram control](branches/sampling-the-guarded-quartet-physical-path.md)
 
 ## State-informed switch crossings and microscopic completion
 
