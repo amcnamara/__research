@@ -38,6 +38,10 @@ Allow a joint law for the retained bonds and independent fair recoloring of thei
 
 For all permitted fixed spacers, exponential physical importance cost persists on an adverse layout through pattern length $\lfloor\log_2 n\rfloor-B$. At sufficiently large constant times $\log n$, the physical histogram weights with uniform reconstruction give $C\le n+1$ on every layout. The upper bound uses the actual single-site probability floor and charges the entire expected number of reconstructions. The cost of obtaining the histogram weights remains separate at arbitrary original strengths. [Theorem and exact within-fiber draw](branches/growing-pattern-histograms-on-the-physical-cycle.md)
 
+## Signed neighborhoods in a global raw move · November 28, 2026
+
+On the balanced signed expander at original strengths, a global mask may use the incident signs in a radius-\(d\) neighborhood of each coordinate. A polynomial menu still has a signing on which any invariant schedule from zero hits a passing word by time \(T\) with probability at most \(T2^{-n}\), throughout \(8^d\log n=o(n)\). Consequently the full moment is at least \(2^{n-2}/T\). Opposite matched gauge bits enforce exact balance, and overlapping local views give bounded-read concentration. The proof constructs the signing deterministically in polynomial time at fixed radius and bounds the first gap on the same transition support. [Theorem, finite controls and construction](branches/global-flips-from-local-signs.md)
+
 ## Global physical moves chosen from the unsigned graph · November 28, 2026
 
 For every fixed library of at most $2^{n/9}$ flip masks of arbitrary sizes there is a balanced signed equality expander on which invariant physical raw updates from zero have passing probability at most $T2^{-n}$. The signing can be constructed in polynomial time for a polynomial explicit library. A signing-independent state-dependent transition graph of polynomial outdegree also fails, with hit probability at most $T2^{-2n/3}$. The weights selecting the moves may use all signs. [Proof and exact controls](branches/unsigned-move-menus-on-a-hidden-gauge.md)
