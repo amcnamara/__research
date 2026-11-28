@@ -1,5 +1,9 @@
 # Research strategy
 
+## Testing a single conditional parity on a fixed layout
+
+The first edge of the unsigned 24-copy path now supplies a fixed SAT decision observable on every original private-edge order. Test a proposed inference procedure on compatible affine observations of width and degree three. Within either homogeneous selector reference the loss gap is already enough to read the switch, so the initial constructive test can use independent biased syndrome bits conditioned on the supplied binary linear system. A uniform response within total variation $1/4$ on both promises suffices. For a coarse score of the full observations, row width two admits signed-component sums and column degree two admits a minimum join. The case when both are three already encodes the SAT gap. [Construction and scope](branches/sat-from-affine-observations-on-the-physical-xor-path.md)
+
 ## November 28, 14:00 UTC
 
 Prioritize construction of a verifiable old center word on the complete doubled SAT image. At the specified fixed-strength packet order the passive sector is exactly samplable on both promises and the full physical law is exactly samplable on NO. The true YES center distribution passes the old test with probability $1-o(1)$. A generator can spend almost all its probability elsewhere provided it returns loss below $gs$ with known inverse-polynomial probability on every YES. Uniform polynomial time, a literal old-clause check and independent repetition then suffice for SAT in BQP. P = BQP would supply the separate final inclusion. Keep the alternative additive $N/64$ full log-partition test only for methods that return values on both promises. [Free centers and partition contrast](branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md)

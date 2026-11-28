@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Håstad's perfect-completeness E3-SAT gap, the seven nonconstant clause parities, and the pointwise two-chart physical estimate give a SAT-hard evidence probability on an unsigned XOR path. The switch fixes the measured parity at edge one. Signed components and the Edmonds–Johnson minimum join give polynomial coarse physical scores when either incidence limit drops to two. On the separate all-odd evidence the same physical estimate transfers the fair shared half parity lower bound to every original layout. [Reduction and dependencies](../branches/sat-from-affine-observations-on-the-physical-xor-path.md) · [Shared-parity bound](../branches/independent-writes-under-observed-path-parities.md)
+
 Even copy count makes the likelihood of an observed output parity independent of the two reference parents. A two-state output recursion retains dependence inside the block, and private-right elimination keeps the enlarged host rate below $1/64$. The resulting sampler draws the full observed law at all original strengths. [Parent and output reconstruction](../branches/observing-the-parity-of-the-physical-xor-outputs.md)
 
 Summing the private right endpoints reduces the rate of each marked spacer by a factor greater than 1,024. At raw incidence up to 8,900 this controls a joint gas of raw bits, selectors and spacers on every printed layout. Exact passive generation plus a rare full enumeration gives the full gap-NO law. [Degree and phase bounds](../branches/passive-and-no-sampling-at-every-private-edge-order.md)

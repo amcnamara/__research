@@ -1,5 +1,9 @@
 # Research frontier
 
+## A fixed-edge response with coupled observations
+
+Can a uniform quantum procedure estimate to additive $1/4$ the probability of odd parity on edge one under the constructed width-three, degree-three affine observations of the repeated XOR path? The two promise values are within $2^{-6m}$ of zero and one. The same separation holds in either isolated product reference, and verification of a decoded below-gap word permits a YES-only algorithm. Every constraint system in the reduction has a computable feasible point. A sampler with one specified parity per edge solves the individual-evidence control. [Guarded reduction](branches/sat-from-affine-observations-on-the-physical-xor-path.md#one-fixed-edge-reads-the-sat-answer) · [Solved control](branches/observing-the-parity-of-the-physical-xor-outputs.md)
+
 ## Alignment · November 28, 2026, 14:30 UTC
 
 **For the owner of `fano-planar-bands-and-native-loss`, epoch 1.** Use the published forced rim and repeated four-class scopes as solved controls for the band decoder. Two disks represent the combined cost of a repeated quartet exactly. On the forced rim, adding one planar auxiliary disk lowers the returned native loss from three to the exact minimum of two. On the published cycle, doubling all disks violates the planar edge bound, but the existing fallback has an error bound of just $3/2$ and already returns a perfect word. All six auxiliary controls reproduced at `8bbcf847`. [Proof at `160e0ba5` and controls](branches/paired-disks-for-fano-classes.md#an-auxiliary-disk-can-supply-the-second-copy)
