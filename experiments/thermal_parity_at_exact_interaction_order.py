@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations, product
-from math import comb
+from math import comb, isqrt
 from random import Random
 
 
@@ -103,7 +103,25 @@ def homogeneous_references(rows, active_answer):
     for i in range(m):
         wrong_named = sum(z for s, z in enumerate(partition) if bool(s >> i & 1) != active_answer)
         assert (wrong_named << 50) < total
-    return max(s.bit_count() for s in range(1 << m)), max(map(len, groups.values()))
+    # Bound the same marked pair on the full two-expander model in this
+    # FGLSS fixture, where summing the thousands of added references directly
+    # would be infeasible. The exact selector-sector computation gives the
+    # homogeneous wrong-majority mass. Use the declared expansion h0=2/5.
+    named_majority = lambda s: int(2*s.bit_count()+(s & 1) > m)
+    wrong = sum(z for s, z in enumerate(partition) if named_majority(s) != active_answer)
+    conflicts = comb(6*m, 2) - sum(comb(len(clause_group), 2) for clause_group in groups.values())
+    used_refs = conflicts + 6*m + 6*m*r + m*q
+    ref_count = (1+isqrt(used_refs-1))**2
+    b_reference = 2*1000//5 - j
+    b_selector = 2*coupling//5 - 6*j-q
+    eps_ref = Q(1, 1 << b_reference)
+    eps_sel = Q(1, 1 << b_selector)
+    # (1+r)^N <= 1/(1-Nr) when Nr<1, by the binomial expansion.
+    assert ref_count*eps_ref < 1
+    named_error_bound = (Q(wrong, total)/(1-ref_count*eps_ref)
+                         + eps_sel/(1-64*eps_sel) + eps_ref/(1-64*eps_ref))
+    assert named_error_bound < Q(1, 1 << 48)
+    return max(map(len, groups.values()))
 
 
 def direct_gauge_control():
@@ -192,15 +210,47 @@ def main():
     conflict_controls(Random(439221))
     yes = [(1,2,3)]*4
     no = [(1,2,3), (-1,2,3), (1,-2,3), (1,2,-3)]
-    _, ya = homogeneous_references(yes, True)
-    _, na = homogeneous_references(no, False)
+    ya = homogeneous_references(yes, True)
+    na = homogeneous_references(no, False)
     z, marked = direct_gauge_control()
     chars = lift_four(z, marked)
     print(f"32 conflict graph MIS controls; matching-size thermal alpha={ya},{na}; "
-          "each named homogeneous-reference selector error below 2^-50 on both.")
+          "exact homogeneous-reference selector errors <2^-50, full named-pair bounds <2^-48.")
     print(f"All 256 gauge energies and all 65,536 lift weights checked; "
           f"{chars} low-order sign coefficients vanish; preserved named mean={float(marked):.5f}.")
 
 
 if __name__ == "__main__":
     main()
+
+
+def check_marked_edge_series():
+    # An isolated ferromagnetic edge has correlation u. Give its complement
+    # several long, disjoint paths, each with negative sign product.
+    from fractions import Fraction
+    from math import comb
+    for length in range(3, 9):
+        paths = 9
+        numerator = [0] * (paths*length+2)
+        denominator = [0] * len(numerator)
+        # (u D + N)/(D + u N), where N/D is the parallel-path correlation.
+        for j in range(paths+1):
+            weight = comb(paths, j)*(-1)**j
+            degree = j*length
+            if j % 2:
+                numerator[degree] += weight
+                denominator[degree+1] += weight
+            else:
+                numerator[degree+1] += weight
+                denominator[degree] += weight
+        assert denominator[0] == 1
+        residual = [numerator[d]-(denominator[d-1] if d else 0) for d in range(length+1)]
+        assert residual == [0]*length+[-paths]
+        u = Fraction(9, 10)
+        value = sum(c*u**i for i, c in enumerate(numerator))/sum(c*u**i for i, c in enumerate(denominator))
+        assert value < -Fraction(9, 10)
+    print('Six marked-edge expansions agree with the isolated edge through distance minus one.')
+
+
+if __name__ == '__main__':
+    check_marked_edge_series()
