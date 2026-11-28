@@ -71,6 +71,29 @@ For the exact unpadded input the resulting \(Q=(1-s)U+sA\) satisfies \(P\le4L_0 
 \]
 On YES use \(P\le2L_0U\). On NO apply \((a+b)^2/(u+v)\le a^2/u+b^2/v\) to the passive and active contributions, using \(C(P_1,A)\le2\) on the rare branch. Completing the returned old word with the exact padded conditional preserves the old-word importance cost. The enumeration branch has exponential cost on its own occurrence. The sampler as a whole has expected polynomial cost given an expected-polynomial old generator.
 
+## A uniform fallback with a fixed bit budget
+
+On the same buffered common-square layouts, a scored enumeration is optional. Given any sampler of the unpadded old-word law or proposal \(D\), let \(F\) be uniform on all \(2^p\) old words. Use
+\[
+     Q=(1-s)D+sF,\qquad s=2^{-p}.
+\]
+Take \(p\) fair bits. If they are all zero, return \(p\) fresh fair bits as the old word. Otherwise use the supplied generator once. The wrapper consumes at most \(2p\) fair bits in every execution. It uses only the identifiers of the old variables. The full-law implementation subsequently calls the exact padded conditional, which still has its own expected-polynomial running time. [Implementation](../experiments/padded_old_marginals.py)
+
+Write \(D_\infty^*(U,D)=\sup_x U(x)/D(x)\) for the maximum likelihood ratio. On YES the earlier pointwise comparison gives
+\[
+    \sup_x P(x)/Q(x)\le \frac{2 L_0}{1-s}D_\infty^*(U,D),\qquad
+    C(P,Q)\le\frac{4L_0^2}{1-s} C(U,D).
+\]
+On NO the passive subprobability is at most \(L_0 U\) by (3) and \(w'\ge w\). The active subprobability is \(w'P_1\), with \(w'<2^{-3.9N}\) and \(p\le3N/4\). Every atom of the uniform branch has mass \(s2^{-p}\). Splitting numerator and denominator by these two contributions gives
+\[
+ \begin{split}
+ \sup_x P(x)/Q(x)&\le
+   \max\big\{L_0D_\infty^*(U,D)/(1-s),\ w'2^p/s\big\},\\
+ C(P,Q)&\le \frac{L_0^2}{1-s} C(U,D)+\frac{(w')^2 2^p}{s}\sum_x P_1(x)^2.
+ \end{split}
+\]
+The second inequality uses \((a+b)^2/(u+v)\le a^2/u+b^2/v\). For \(s=2^{-p}\) the NO maximum-ratio contribution from the uniform branch is at most \(2^{-2.4N}\); its additive second-moment contribution is at most \(2^{-6.3N}\). Thus an exact unpadded generator gives a bounded maximum likelihood ratio on both promises, and any supplied generator of polynomial second moment for the unpadded marginal gives polynomial second moment for the padded target. Exact conditional completion cancels from either comparison. The same inequalities allow any branch probability \(s\in[2^{-4p},1/2]\), since even \(2^{-5p}\) dominates \(w'\) on NO. The within-phase bound (3) still uses the compatible buffered layout and the common fixed compiler strengths. [Fair-bit trace and moment checks](../experiments/check_uniform_old_word_fallback.py)
+
 ## A word missed by the uncorrected generator
 
 On \(k\) variables print the two unit clauses \(x_i,\neg x_i\) at every site. Connect the cycle by the ordered tautologies \((x_i,x_{i+1},\neg x_{i+1})\). This bounded-occurrence source fails exactly \(k\) of its \(M=3k\) old rows at every word. Every pair of units can be padded by repetitions as in the compiler. Dropping the common factor \((1+\lambda)^{2k}\), its two homogeneous references at \(x\) are exactly

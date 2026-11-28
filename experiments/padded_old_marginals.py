@@ -167,3 +167,15 @@ def corrected_sampler(pair, spacer, unpadded_draw):
     def draw(rng=None):
         return corrected_draw(pair.old_ids, unpadded_draw, active_score, rng)
     return draw
+
+
+def uniform_fallback_draw(old_ids, unpadded_draw, rng=None):
+    """Use the supplied old-word generator or a rare uniformly random old word.
+
+    For p old identifiers the uniform branch has probability 2**(-p).
+    The wrapper consumes at most 2*p fair bits and calls unpadded_draw at most once.
+    """
+    rng = SystemRandom() if rng is None else rng
+    if rng.getrandbits(len(old_ids)):
+        return unpadded_draw(rng)
+    return {v: rng.getrandbits(1) for v in old_ids}
