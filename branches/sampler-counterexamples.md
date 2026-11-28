@@ -38,6 +38,10 @@ On the connected guarded quartet cycle with every second suffix table defective,
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)
 
+## A full physical sampler on the same expander that obstructs sequential writes
+
+Both wildcard signings admit exact full physical draws with relative second moment one. A polynomial mixture of polynomial-dimensional classical or quantum memories that emits the complete syndrome across its layout cut still has exponential full moment. Simply replacing the physical transfer of a complementary pair by a fixed product order changes every tested switch mass on a 73,174,860,001-letter control. [Constructive sampler, memory inequality and direct contraction](full-physical-draws-on-the-wildcard-expander.md)
+
 ## Memory for the already verified character word
 
 On the connected residual-character expander the uniform strict-verifier target has shared bits of maximum string probability at most $(547/548)^{\lfloor n/720\rfloor}$ across a cut in every layout. Polynomial mixtures of polynomial-dimensional classical or quantum crossing states incur exponential full-word moment. Another family has exact width-four verified draws and an eight-state homogeneous switch sampler despite linear guarded syndrome width in every layout. [Verified-law bound](memory-for-the-uniform-native-verifier-law.md) · [Width separation](when-remote-literals-survive-native-loss-summation.md)
