@@ -79,6 +79,16 @@ when the denominator is positive. Indeed $\binom nj a^j(1-a)^{n-j}\le1$, and the
 
 For polynomial $d_n$ take $a=1/64$. The inequality $64^{64}<2^8 63^{63}$ gives $H_2(a)<1/8$. The list test succeeds and the passive exponent exceeds $2/3$. For $d_n\le2^{n/32}$ take $a=1/96$. Here $96^{96}<2^9 95^{95}$ gives $H_2(a)<3/32$, so $H_2(a)+1/32<1/8$ and the passive exponent exceeds $1/5$. The same first-exit argument proves both hit bounds and yields the corresponding exponential importance moments for physical completions.
 
+## Ground-state gaps for a signing-independent transition graph
+
+Take any of the fixed-menu or state-dependent support bounds above. Choose its hard signing and inner ball \(A\), and let \(E\subset A^c\) be the guard containing all allowed exits from \(A\). Write \(\pi_X(E)/\pi_X(0)\le 2^{-\alpha n}\). The proved exponents \(\alpha\) are \(1\) for the fixed menu of at most \(2^{n/9}\) flips, \(2/3\) for polynomial outdegree, and \(1/5\) for outdegree at most \(2^{n/32}\), for sufficiently large \(n\). Every word in \(A\) fails the passing test on this YES instance, so \(\pi_X(A)\le 0.55^N\). [Physical passing mass](completing-raw-words-on-the-full-spin-reduction.md)
+
+Let \(H\) be a finite-dimensional Hermitian Hamiltonian with normalized ground state \(\Psi\), ground energy \(E_0\), and raw measurement law \(Q\). Allow arbitrary ancillary registers. Assume that every nonzero matrix element changing the raw word follows the prescribed support graph, after taking the union over ancillary indices. The matrix entries may depend on the signing. If \(\pi_X/B\le Q\le B\pi_X\) pointwise and \(B\,0.55^N<1\), its first gap, counting multiplicity, satisfies
+\[
+ E_1-E_0\le \frac{\|H\|\,B\,2^{-\alpha n/2}}{1-B\,0.55^N}.
+\]
+Indeed, write \(P_S\) for projection onto raw event \(S\), acting identically on the ancillas. The centered vector \((P_A-Q(A)I)\Psi\) has squared norm \(Q(A)(1-Q(A))\) and is orthogonal to \(\Psi\). Its energy numerator for \(H-E_0I\) equals \(-\langle P_A\Psi,H P_E\Psi\rangle\) by the ground-state equation and the exit support. Its magnitude is at most \(\|H\|\sqrt{Q(A)Q(E)}\). Divide by the squared norm, use \(Q(A)\ge\pi_X(0)/B\) because \(0\in A\), and apply the guard ratio and the upper bound on \(Q(A)\). Rayleigh's principle gives the displayed gap estimate. Thus even raw flips of arbitrary size face an exponentially small first gap for polynomial norm and distortion when their allowed support is signing-independent as specified. [Centered cut-vector calculation and its scope](passive-start-raw-word-chains.md#what-the-shell-implies-for-a-quantum-ground-state-readout)
+
 ## Preprocessing and a sign-derived move
 
 If the signing supplies $b$ bits used to select one of $2^b$ precomputed libraries of at most $m_0$ masks, their union has size at most $2^b m_0$. The fixed-menu theorem applies whenever $2^b m_0\le2^{n/9}$. In particular polynomial-size libraries require linear signing information to escape on every instance in polynomial time under these invariant dynamics.
