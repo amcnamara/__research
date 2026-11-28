@@ -148,13 +148,12 @@ def add_matrices(options):
     return [[sum(m[i][j] for m in options) for j in range(3)] for i in range(3)]
 
 
-def literal_ring(spacer, parent):
+def literal_block_transfers(spacer, parent):
     # Three free pin selectors, a path of native equalities, four clamped clause
     # selectors per output, all their free gates and the three free pin rewards.
     # Each row has two repetitions. Each individual letter gets a true donor edge.
     letters = [mul(private(bit), bridge(spacer)) for bit in BITS]
     unit = [power(mul(letter, letters[1]), 2) for letter in letters]
-    probe = mul(private(1, probe=True), bridge(spacer, demand=1))
     terms = {}
     for output, pin in ROWS:
         packet = mul(unit[int(bool(pin or not output))], add_matrices([unit[1], unit[pin]]))
@@ -168,14 +167,24 @@ def literal_ring(spacer, parent):
             packet = mul(packet, add_matrices(options))
         terms[output, pin] = packet
     equality = {(x, y): mul(unit[int(x <= y)], unit[int(y <= x)]) for x, y in ROWS}
-    weights = {}
+    transfers = {}
     for outputs in product(BITS, repeat=3):
-        total = 0
+        options = []
         for pins in product(BITS, repeat=3):
             factors = [terms[o, t] for o, t in zip(outputs, pins)]
             factors.extend(equality[x, y] for x, y in zip(pins, pins[1:]))
-            total += trace_chain(factors+[probe])
-        weights[outputs] = total
+            body = IDENTITY
+            for factor in factors:
+                body = mul(body, factor)
+            options.append(body)
+        transfers[outputs] = add_matrices(options)
+    return transfers
+
+
+def literal_ring(spacer, parent):
+    probe = mul(private(1, probe=True), bridge(spacer, demand=1))
+    weights = {word: trace_chain([body, probe])
+               for word, body in literal_block_transfers(spacer, parent).items()}
     covariances = []
     for i in range(2):
         table = [sum(w for word, w in weights.items() if word[i:i+2] == pair) for pair in ROWS]
