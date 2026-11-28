@@ -180,9 +180,29 @@ def half_rounding_loads(tables):
     return loads
 
 
-def round_raw_word(model, word):
-    """Round broken participating classes by conditional expectations and price the lift."""
-    tables = packet_tables(model)
+def common_rounding_loads(tables):
+    """Return twice the common fair-bit budget and the integer best-response budget per class."""
+    incident = defaultdict(list)
+    for table in tables:
+        for v in table.sites:
+            incident[v].append(table)
+    fair_twice, best_response = {}, {}
+    for v, group in incident.items():
+        neighbors = sorted({u for table in group for u in table.sites if u != v})
+        fair, best = 0, 0
+        for bits in product(range(2), repeat=len(neighbors)):
+            fixed = dict(zip(neighbors, bits))
+            costs = []
+            for b in range(2):
+                fixed[v] = b
+                costs.append(sum(table.value(fixed) for table in group))
+            fair = max(fair, sum(costs))
+            best = max(best, min(costs))
+        fair_twice[v], best_response[v] = fair, best
+    return fair_twice, best_response
+
+
+def intact_classes(model, word, tables):
     sites = {v for t in tables for v in t.sites}
     observed = {v: set() for v in sites}
     for v in model.dsu.parent:
@@ -190,7 +210,13 @@ def round_raw_word(model, word):
         if root in observed:
             observed[root].add(word[v] ^ offset)
     fixed = {r: next(iter(values)) for r, values in observed.items() if len(values) == 1}
-    inconsistent = sorted(sites - fixed.keys())
+    return fixed, sorted(sites - fixed.keys())
+
+
+def round_raw_word(model, word):
+    """Round broken participating classes by conditional expectations and price the lift."""
+    tables = packet_tables(model)
+    fixed, inconsistent = intact_classes(model, word, tables)
 
     def expected_eighths(table):
         free = [v for v in table.sites if v not in fixed]
@@ -212,6 +238,30 @@ def round_raw_word(model, word):
     return rounded, loss, len(inconsistent), excess_twice
 
 
+def round_by_last_class(model, word):
+    """Repair a broken class by minimizing the costs that just became fully determined."""
+    tables = packet_tables(model)
+    fixed, inconsistent = intact_classes(model, word, tables)
+    position = {v: i for i, v in enumerate(inconsistent)}
+    charged = defaultdict(list)
+    for table in tables:
+        broken = [v for v in table.sites if v in position]
+        if broken:
+            charged[max(broken, key=position.get)].append(table)
+    excess_twice = 0
+    for v in inconsistent:
+        scores = []
+        for bit in range(2):
+            fixed[v] = bit
+            scores.append(sum(t.value(fixed) for t in charged[v]))
+        fixed[v] = int(scores[1] < scores[0])
+        excess_twice += 2 * max(0, min(scores) - 3)
+    rounded, loss = model.complete(fixed)
+    original = sum(fails(row, word) for row in model.rows)
+    assert 2 * (loss - original) <= excess_twice
+    return rounded, loss, len(inconsistent), excess_twice
+
+
 def decode(model):
     tables = packet_tables(model)
     identity = Parities(model.cores)
@@ -229,11 +279,14 @@ def decode(model):
     word, loss = model.complete(bits)
     assert loss == min(soft["loss"], hard["loss"] if hard is not None else soft["loss"])
     excess_twice = sum(max(0, load - 6) for load in half_rounding_loads(tables).values())
-    native_lower = max(min(3, coherent_lower), coherent_lower - excess_twice // 2)
+    _, budgets = common_rounding_loads(tables)
+    conditional_excess = sum(max(0, v-3) for v in budgets.values())
+    native_lower = max(min(3, coherent_lower), coherent_lower - conditional_excess)
     assert 0 <= native_lower <= coherent_lower <= loss
     return {"word": word, "native_loss": loss, "coherent_lower": coherent_lower,
             "native_lower": native_lower, "parity_merges": merges, "face_escape_cost": escape,
-            "rounding_excess_twice": excess_twice, "soft": soft, "contracted": hard}
+            "rounding_excess_twice": excess_twice, "conditional_rounding_excess": conditional_excess,
+            "soft": soft, "contracted": hard}
 
 
 if __name__ == "__main__":
