@@ -54,6 +54,10 @@ On the frustrated proper four-row NO torus, draw the exact trivial defect sector
 
 On the satisfiable Walsh-expander signing, the normalized field-and-pair marginal draws uniform independent core bits. Even after choosing every edge bit with full sign information, it passes the strict $3s/32$ source test with probability at most $\exp(-49n/512)$, for $n$ base vertices and $s=6144n$ clauses. Selecting among $J$ fair-core candidates, applying up to $n/8$ informed core edits and completing every microscopic bit arbitrarily still costs $C\ge(1-2^{-47578n})^2 2^{n/2}/J$. A rectangle test of the signed cubic coefficients identifies a source minimum on both promised signings and gives the native log to error below $9s$. [Proof and literal controls](which-source-cuts-fit-the-nine-bit-junction-budget.md)
 
+## Starting the projected heat bath on padded equality sources
+
+On the padded equality source, any return through the first source pass from $R$ fair starts has full printed reverse moment at least $(1-2^{-15s})^2e^{n/32}/R$ for fixed $d\ge2$, $c\ge d/2$. The projected heat bath passes by $704n$ core updates with exponentially high probability. At $d=32,c=16,\lambda_2\le12$ the same process from zero passes by $T$ with probability at most $(T+1)2^{-35n}$. A two-sweep return from fair, even with $n/128$ edits, also has exponential full cost on that family and the high-degree signed extension. [Literal proof and hitting probabilities](fair-and-zero-starts-at-biased-equality-junctions.md)
+
 ## Sampling a signed five-row junction after deleting its cubic term
 
 On the positive source chain $(x_{i-1},x_i,y_i)$, let the proposal sample the exact normalized planar log weight containing all source fields and pairs. At $t=2^{-256}$ its native reverse second moment exceeds $2^{56s-2}$ for $s$ clauses, even with arbitrary auxiliary completion. Its summed partition exceeds the true one by more than $27s-1$ bits. Retaining the full three-bit tables gives a deterministic $9s$-bit log estimate for every planar source. [Source marginal proof and literal two-state transfer](counting-planar-source-triples-at-five-row-junctions.md)
