@@ -16,10 +16,12 @@ ROOT = HERE.parent
 HTML = HERE / "research-tree.html"
 LEDGER = HERE / "research-tree.jsonl"
 MARK = '<script type="application/json" id="research-history">'
-PATHS = ["branches", "experiments", "archive", "metrics", "graph/index.md",
-         "STATE.md", "STRATEGY.md", "FRONTIER.md"]
+# Include every era and directory, including files subsequently renamed or deleted.
+# Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
+PATHS = [".", ":(exclude)graph/research-tree.html", ":(exclude)graph/research-tree.jsonl",
+         ":(exclude)graph/update_research_tree.py"]
 FAMILIES = set("WSJTDBGPAKFM")
-STATUSES = {"direction", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}
+STATUSES = {"direction", "record", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}
 LEGACY_DIGEST = "9196836738983bea17d237228a22ec44c7d260544f4fedcb5e9cab5c0e2b8ad9"
 LEGACY_REV = "e8452e3c565e750bec0821198d2f402492a59690"
 
@@ -148,13 +150,21 @@ def update(through, check):
         prefix(saved["entries"], rows, "Committed decisions")
         git("merge-base", "--is-ancestor", saved["through"], old)
     validate_entries(rows, through, legacy)
-    new = history(f"{old}..{through}" if old else through)
+    backfill = model.get("coverage") != "repository-v1"
+    new = history(through if backfill or not old else f"{old}..{through}")
     archived = {r["rev"] for r in model["commits"]}
     additions = [r for r in new if r["rev"] not in archived]
     cutoff = through if additions or rows != model["entries"] or not old else old
     refs, blobs = pinned_sources(rows, model)
     records = model["commits"] + additions
-    contents = ('{"through":' + js_json(cutoff) + ',"entries":[\n' +
+    if backfill:
+        order = [r["rev"] for r in new]
+        # A pre-existing record remains available even if Git now presents a different lineage.
+        known = set(order)
+        order = [r["rev"] for r in records if r["rev"] not in known] + order
+    else:
+        order = model["order"] + [r["rev"] for r in additions]
+    contents = ('{"coverage":"repository-v1","order":' + js_json(order) + ',"through":' + js_json(cutoff) + ',"entries":[\n' +
                 ',\n'.join(map(js_json, rows)) + '\n],"commits":[\n' +
                 ',\n'.join(map(js_json, records)) + '\n],"refs":' + js_json(refs) +
                 ',"blobs":' + js_json(blobs) + '}')
