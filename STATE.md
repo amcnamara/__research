@@ -2,7 +2,9 @@
 
 ## Loss moments on the original parity fiber · November 28, 2026, 21:15 UTC
 
-Three exact moments of ordinary-clause loss give a polynomial witness search on the signed five-row source. It returned zero loss on connected inputs of supported ranks 99 and 331 where both prior pin tests missed. On another connected bounded-occurrence family, opposite promises share every loss moment through $c\log s$ on the actual intact fiber. Their native log partitions differ by more than $18s$ bits. The general conditional implication remains open. [Witness algorithm and moment obstruction](branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+A negative direction of the quadratic moment matrix suffices to extract a strict passing word on the signed five-row source. It returned zero loss on connected inputs of supported ranks 99 and 331 where both prior pin tests missed. On another connected bounded-occurrence family, opposite promises share every loss moment through $c\log s$ on the actual intact fiber. Their native log partitions differ by more than $18s$ bits. The general conditional implication remains open. [Witness algorithm and moment obstruction](branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+
+The first three loss moments now have an exact test for whether they force a strict pass over integer loss values. When they do, conditional extraction returns a source word. Otherwise up to four failing loss values with rational weights reproduce all three moments. The new test found zero loss on an 85-row source with an intact parity equation where the earlier pin and square tests missed. [Integer certificate and literal comparison](branches/what-three-integer-loss-moments-certify.md)
 
 ## Arbitrary free helper signs on the dense frustrated laps · November 28, 2026, 20:58 UTC
 
