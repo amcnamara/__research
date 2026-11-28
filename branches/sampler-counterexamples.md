@@ -693,9 +693,40 @@ $$
  \ <\ 8\,2^{-m/8}.
 $$
 
-Thus an explicit pair of near-whole-region moves passes this particular event test. The exponent for the smaller-block class is uniform over time schedules and depends on the number of updates. The full second moment for the larger-move candidate is open.
+Thus an explicit pair of near-whole-region moves passes this particular event test. The exponent for the smaller-block class is uniform over time schedules and depends on the number of updates. The following source-marginal test determines the full candidate's failure.
 
 The checker verifies the cut inequality on 66,064 subsets, follows twelve exact block heat baths from each start on two four-site tori, and checks the split transition on all 256 source words there. On the actual family, regions of size 4,096 and 16,384 have intermediate and final cut sizes $(70,64)$ and $(274,256)$ for its selected held sets. The same checker verifies both exponent comparisons with integer arithmetic. [Reproducer](../experiments/regional_dynamics_barrier.py)
 
     python3 -B experiments/regional_dynamics_barrier.py
     python3 -B experiments/sampler_local_views.py --joined-dimacs 8
+
+### The source moment after two regional flips
+
+Write $\pi_X$ for the physical source marginal on the joined expanders, $n=2m$, $R=40501/40000$, $B=R^{16}(1+t^{9/20})$ and $L=(1+\lambda)/\lambda$. For the equal mixture $Q'$ of the two-step update from zero and the passive product specified above,
+$$
+       \frac{2}{25}\left(\frac{L}{B^2}\right)^n
+       \ \le\ C(\pi_X,Q')\ \le\ 2L^n.
+$$
+More generally, consider any mixture with the same passive product in which **every active output has at least one monochromatic region**. Active runs may start from either phase, choose either region, randomize the held set and use any updates inside the chosen region. At the original fixed strengths and every size of the published test, $n\ge8192$, the source and every physical completion satisfy
+$$
+             C(\pi,Q)\ \ge\ C(\pi_X,Q_X)\
+             \ge\ \frac{\lambda^2 t^{32}}{25}\left(\frac{L}{B^2}\right)^n
+             \ \ge\ \frac{2^{94n}}{25}.
+$$
+
+To transfer the source weights, let $P=\sum_x p(x)\le1$ be the homogeneous passive partition in the active normalization. Keeping the homogeneous active numerator for any $x$ and bounding the entire physical denominator as in the mixed-word calculation gives
+$$
+   \pi_X(x)\ \ge\ \frac{w(x)}{R^{16n}(W+P)}
+               \ \ge\ \frac{t^{E(x)}}{5B^n}.
+$$
+The second inequality uses $W\le4(1+t^{9/20})^n$. All selector, gate and physical spin extensions are included in this bound. [Physical partition comparison](#the-mixed-word-in-the-full-physical-law)
+
+From the zero start, the untouched region stays zero, so only the passive half supplies the all-ones word. Its proposal probability is $L^{-n}/2$ and its active energy is zero. Its single contribution gives the first lower bound. Every word has passive probability at least $L^{-n}$, and $\sum_x\pi_X(x)^2\le1$ gives the upper bound.
+
+For the larger class, take all ones except at one unmatched site of each region. Both regions now contain both bits. Each zero has at most eight incident edges, so $E(x)\le16$. Only the passive part can supply the word, with probability at most $\lambda^{-2}L^{-n}$. The preceding physical bound and Cauchy–Schwarz give the second display, including infinite cost if the proposal omits the word. For the numerical exponent, $t=2\lambda/(1+\lambda^2)\ge\lambda$, $\lambda\le2^{-96}$ and $B^2\le R^{32}(1+2^{-42})^2<2$. Thus the bound is at least $2^{96(n-34)-n}/25$.
+
+An event with many thermally populated words also detects the failure. Let $D$ consist of sources with at least $n/2$ ones and both bit values present in each region. Under the normalized active law $\mu=w/W$, complement symmetry gives probability at least $1/2$ to the weight condition. The maximum degree is nine, so either value of any bit has probability at least $\theta=t^9/(1+t^9)$ conditional on every other bit, hence also on any prefix. Sequential exposure bounds the probability of either region being monochromatic by $4(1-\theta)^m$ in total. Consequently $\mu(D)\ge1/2-4(1-\theta)^m$. Since $W\ge2$ and $P\le1$, the physical comparison gives $\pi_X(D)\ge R^{-16n}/6$ for all sufficiently large $m$ at fixed strengths. The active proposal gives $D$ zero mass and the passive probability is at most $2^n\lambda^{n/2}$. This event alone gives full $C\ge 2^{46n}/36$ eventually. Updates that generate defects in both regions fall outside this support obstruction.
+
+The checker sums all 256 words on two four-site tori. It compares the published update and a mixture over both starts, both regions and three held sites, at four penalties with two bounded reweightings of the homogeneous sources. All 16 exact second-moment comparisons pass. On the original 8,192- and 32,768-site graphs the two-defect witness has cut 12. [Source control](../experiments/joined_paired_flip_moment.py) · [Original bridge and selector controls](../experiments/interior_selector_marginal.py)
+
+    python3 -B experiments/joined_paired_flip_moment.py
