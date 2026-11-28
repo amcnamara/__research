@@ -137,8 +137,40 @@ def check_recent_opponents():
     return rows
 
 
+def check_core_rates():
+    mu, error = F(1334, 10000), F(6, 10000)
+    free_spoil, free_repair = held_upper(1), held_upper(-1)
+    assert free_spoil < -mu+error and free_repair < mu+error
+    assert 4*(free_spoil+free_repair) < F(452, 100000)
+    assert 2*free_repair < F(268, 1000)
+    squared = tuple((1+h*h)*UNIT for h in SCORE)
+    assert F(max(propagate(squared, None, 16)), UNIT)-1 < F(401, 1000)
+    proxy = F(406, 1000)
+    assert F(401, 1000)*F(100, 99) < proxy
+    strict = (2-F(2, 3))*mu-(8+F(5, 3))*(error+proxy/682)
+    assert strict > F(166, 1000)
+    results = []
+    for min_a, slope, work in ((338000, F(35, 1000), F(27, 100)),
+                               (169000*3500, F(7, 1000), F(28, 100))):
+        minimum = 3*min_a
+        strict_rate = (F(166, 1000)-slope-work/3)/342
+        slack = slope-F(452, 100000)
+        assert work >= F(268, 1000)
+        assert slack/((8+F(5, 3))*proxy) <= F(1, 100)
+        overload_rate = slack**2/(2*(8+F(5, 3))*proxy)
+        # exp(-rate*X) times the pattern, rounding and probe factors is
+        # <= exp(-85)/X. The exponent minus log X increases from here.
+        rate = min(strict_rate, overload_rate)
+        assert rate*minimum > 85 + F(7, 10)*minimum.bit_length() + 15
+        assert strict_rate*minimum > 70+34+15
+        assert slope+work/3 <= F(1, 8)
+        results.append((min_a, float(rate*minimum)))
+    return results
+
+
 if __name__ == "__main__":
     print("cold transient bounds across jump counts and outer colors", check_entire_transient())
     for held, k, d, score in check_recent_opponents():
         print("hold", held, "aged opposing incidences", k, "degree", d,
               "maximum tied equality score per J", f"{float(score):.9f}")
+    print("three-core rate exponents at minimum strengths", check_core_rates())
