@@ -48,16 +48,35 @@ Starting from all-positive helper rows, changing one endpoint literal can cancel
 
 There is a simple reason to distinguish absolute flow from flow divided by the smaller basin. On the first closed lap choose $s_i=-(-1)^i$, with the two incident forbidden signs agreeing. Set $s_i=0$ on the other laps. Such a signing is realized by choosing the two endpoint signs of each clause separately. At first-lap count $k$ the closed ratio of either crossing flip is $r^{n-2k}$. Thus from the strict lower side the closed crossing chance is at least $1/2$, and on the printed ring it is at least $1/(1+D^2)$. Flow divided by the smaller basin mass is bounded below by this constant. Here $m_*=n$, so absolute stationary flow is exponentially small. The strict lower basin itself is exponentially rare.
 
+## A bijection of complete native words
+
+With every helper free there is a move on the original variables for every signing. Choose one of the four group elements uniformly. Complement its private laps and the corresponding coordinates in every geometric record. Keep the first geometric spin and all geometric pads, then reconstruct the triangle path from the new differences. Feasibility follows from the even number of flipped coordinates at each triangle.
+
+For a private word $h$, order **all** helper positions by listing first the forbidden corners presently matched on the closed laps, in index order, and then the remaining positions in index order. Call the first list $E(h)$. Transport the helper bits by rank in the entire list of length $3n$ from $h$ to $gh$. Rank transport composes under successive flips even when $|E(h)|\ne|E(gh)|$. Together with geometric reconstruction this gives a group action on the full original words.
+
+The closed nonhelper loss is exactly invariant. If $|E(gh)|>|E(h)|$, only the added helper ranks can now cause extra losses. Under the conditional native closed law given $h$, or even given $h$ and the geometry, these helper bits were independently fair. Averaging literal Metropolis acceptance over them gives $[(1+t)/2]^{|E(gh)|-|E(h)|}$. If the list shrinks, helpers can only remove failures, so acceptance is one. In either direction the result is exactly $\min(1,W_c(gh)/W_c(h))$. Thus the full-word involution realizes the collapsed Metropolis flow across every paired set of private words at closed equilibrium. If the signed incidences cancel, it preserves literal closed loss on every individual word.
+
+On the actual printed ring accept the same proposal with probability $t^{\max(0,\Delta\mathrm{loss})}$ from its two literal scores. The symmetric involution preserves the actual full law by detailed balance. There is a useful bound on the cost of the three joins. Let $e_j$ be the departing seam geometry bit and $v_j$ the first private bit of closed lap $j$. The actual-minus-closed nonhelper loss is $Q=\sum_j e_j(v_j-v_{j+1})$. For a flip of laps 1 and 2, with lap 3 fixed, the change in $Q$ is
+
+$$
+(1/2-e_3)(1-2v_1)+(1/2-e_2)(1-2v_3),
+$$
+
+of absolute value at most one. Cyclic relabeling handles the other flips. For either of the two words, at most two seam helper rows have different successors. If both starting triples of private bits are nonconstant and the flipped laps are 1 and 2, then $v_1\ne v_2$. The 1-to-2 join has different binary successors in both words, and its departing private bit is complemented in the flip. It can match its forbidden left bit in at most one of them. Thus at most three seam helper discrepancies over the two words can be nonzero. If either starting triple is constant, that triple contributes none. The extra printed loss change, compared with the closed move, has absolute value at most four.
+
+Consequently the accept probability on every complete word for a prescribed flip is at least $t^{4+|\{i\in I_g:s_i\ne0\}|}$. For incidence-balanced signings it is at least $t^4$ for every flip. Two of the four group elements cross from every strict lower-side word, giving a lower bound $t^4/2$ on that exit probability. The worst-case exponent four for a prescribed flip is sharp. On a 204-row signing, one tested full word crosses the cut with literal loss changing from 24 to 28. The uniform lower bound is independent of size and is numerically small at $t=2^{-256}$. A phase move samples only among the images of its starting word. Generating the equilibrium fluctuations across these orbits is a separate problem. [Full-word implementation and checks](../experiments/balanced_helper_phase_move.py)
+
 ## Partial pins
 
 The incidence identity also treats a helper pinned to one by deleting that edge's two terms. The remaining coefficients can be half-integers. For free edges with the original positive helper signs, the number of nonzero coefficients is between the number of free edges and twice that number on each closed lap. The same proof applies with $\sqrt r-1/\sqrt r$ replaced by $r^{1/4}-r^{-1/4}$ in the affinity bound. This gives the matching scale for **absolute** stationary flip probability under partial pins. The normalized basin-flow result on the original stratified family uses additional information about its smaller basin. [Original all-positive and pinned helper results](stationary-flow-of-whole-lap-private-orbits.md)
 
 ## Reproduction
 
-With NetworkX available, run the program from the repository root.
+With NetworkX available, run both programs from the repository root.
 
 ~~~sh
 python3 -B experiments/signed_helper_lap_orbits.py
+python3 -B experiments/balanced_helper_phase_move.py
 ~~~
 
-The marginal tests compare 40,960 printed masses and 40,960 closed masses against direct native sums, including five helper signings at two temperatures. They check 2,560 strict lower-side comparisons on the staggered signing and 65,536 exponent identities with partial helper pins. The 204-row signings retain minimum loss 18. [Orbit scores and finite controls](../experiments/signed_helper_lap_orbits.py)
+The marginal tests compare 40,960 printed masses and 40,960 closed masses against direct native sums, including five helper signings at two temperatures. They check 2,560 strict lower-side comparisons on the staggered signing and 65,536 exponent identities with partial helper pins. The microscopic checker covers 49,152 helper permutations, 3,840 group products, 960 detailed-balance pairs, 12,288 signed seam cases, and 64 conditional acceptance averages on unbalanced signings. The 204-row signings retain minimum loss 18. [Orbit scores and finite controls](../experiments/signed_helper_lap_orbits.py)
