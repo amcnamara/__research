@@ -48,6 +48,8 @@ Each incident factor therefore contributes at most \(r^2(s+w)\) to the row sum a
 \]
 The exact numerical right-hand expression before the rational bound is approximately \(0.929434\). The third lead remains free in this estimate.
 
+Keeping the same native pins, the sampler also works at every fixed rational \(1/84\le t<1\). To see the monotonicity of \(s,w\), observe that \(A/B\) has derivative \((t-1)(3t+5)/B^2\), and \(C^2/(AB)\) has negative logarithmic derivative since \(2/C<3/B\) on this interval. The endpoint coefficient \(r\) also decreases, and \(C\ge A\ge B\) gives \(s\ge w\). Integer square-root enclosures give \(3r^2(s+w)<0.9998\) at \(1/84\) and a value greater than one at \(1/85\). The latter locates the limit of this sufficient bound. The exact row-sum test can still succeed for individual colder instances.
+
 On an incidence tree the two-child factor-to-port odds message is the ratio of the two weighted sums of (1) over its other ports. Its partial derivative in either child's log odds is bounded by the corresponding \(r^2s\) or \(r^2w\), also with the other child carrying an arbitrary message. Going up one whole generation after removing the parent factor uses at most two factors. The maximum change of a cavity log odds contracts by \(2r^2(s+w)<5/8\). Any fixed Boolean boundary yields finite messages one generation inward by positivity. Each free port in the interior has absolute log odds at most \(14\log(1/t)\), since it touches at most fourteen native rows, also when its parent packet is removed. This gives uniform exponential decay of the root response to arbitrary signed outer boundary conditions.
 
 ## Exact draws on cyclic graphs

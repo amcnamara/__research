@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
+from math import isqrt
 from random import Random
 
 from check_cubic_fano_port_marginal import check_random_maps
@@ -80,6 +81,19 @@ def influence_checks():
     assert c*c*(1-strong)**2 < a*b*(1+strong)**2
     assert a*(1-weak)**2 < b*(1+weak)**2
     assert 3*F(49, 81)*(strong+weak) < F(14, 15)
+    for den in (84, 85):
+        t = F(1, den)
+        a0, b0, c0 = balanced_h(0, 0, 0, t), balanced_h(0, 0, 1, t), balanced_h(0, 1, 0, t)
+        scale = 1 << 32
+        def enclosure(x):
+            k = isqrt((x*scale**2).__floor__())
+            return F(k, scale), F(k+1, scale)
+        intervals = [enclosure(x) for x in (t, a0*b0/c0**2, b0/a0)]
+        r, s, w = [tuple((1-x)/(1+x) for x in pair) for pair in intervals]
+        if den == 84:
+            assert 3*r[0]**2*(s[0]+w[0]) < F(9998, 10000)
+        else:
+            assert 3*r[1]**2*(s[1]+w[1]) > 1
     count = 0
     for i, j, h in permutations(range(3)):
         for gauge in TRIPLES:
