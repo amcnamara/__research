@@ -52,6 +52,10 @@ On the connected guarded quartet cycle with every second suffix table defective,
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)
 
+## Single-variable truth refreshes in the three-matching path
+
+In either fixed homogeneous chart, fair-start one-variable resampling fails to hit a passing word through exponential time on a connected degree-3,072 linear family of logarithmic incidence girth. The estimator pays exponential full physical second moment even with optimal completion of a visited word. On signed-unate instances a linear number of updates suffices from every start. [Multiplicity-aware heat bath and initializer](truth-variable-heat-bath-under-three-matchings.md) · [Spectral gap and girth](logarithmic-girth-for-the-truth-walk-barrier.md)
+
 ## A full physical sampler on the same expander that obstructs sequential writes
 
 Both wildcard signings admit exact full physical draws with relative second moment one. A polynomial mixture of polynomial-dimensional classical or quantum memories that emits the complete syndrome across its layout cut still has exponential full moment. Simply replacing the physical transfer of a complementary pair by a fixed product order changes every tested switch mass on a 73,174,860,001-letter control. [Constructive sampler, memory inequality and direct contraction](full-physical-draws-on-the-wildcard-expander.md)

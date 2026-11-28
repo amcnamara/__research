@@ -28,6 +28,10 @@ Test a direct joint marginal algorithm on the two finite-penalty wirings. The sw
 
 For planar ternary parity checks, price the choice between equal-weight joins under the physical law. At an extensive charged boundary the homogeneous dimer proposal pays exponential full moment on a grid-minor family. A correction can begin by summing the two possible orientations on each isolated charged square before drawing the other edges. [Uniform square-odds test](branches/planar-joins-on-the-physical-xor-path.md)
 
+## Testing proposals that update decoded truth variables
+
+For the three hard binary matchings, summing all legal clause selections gives the old-word factor $d_j+q^4$ for $d_j$ true literals. On a connected high-girth test, every chart-invariant move changing at most $n/64$ truth variables stays below the passing density throughout polynomial time from fair with exponentially high probability. A global proposal can use the planted orientation on this control. Use signed-unate instances to check a single-variable implementation against the last-update bound. [Actual kernel and two controls](branches/truth-variable-heat-bath-under-three-matchings.md) · [Girth and time scale](branches/logarithmic-girth-for-the-truth-walk-barrier.md)
+
 ## Solving the projected ternary tests together
 
 After exact small-component elimination, check the whole set of projected clauses for a Horn renaming and restore the resulting word when it succeeds. Every whole-table forest can lose the native gap even if all interior minimizer counts are included. Arbitrary proper ternary SAT embeds through two-site interiors with an explicit loss bound for damaged occurrence words. [Passing class and obstruction](branches/forests-of-jointly-projected-ternary-tests.md) · [Embedding and decoding bound](branches/encoding-sat-in-jointly-projected-ternary-tests.md)

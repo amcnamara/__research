@@ -42,6 +42,10 @@ A proper printed matching prefix also gives a SAT readout. With every formula ta
 
 **Reviewed revision.** From `0c8a4857c56248c6e0183655f32db66431ee168b` through `f0a922520dae6a223136f31ce76e0563f8e8aafe`, 64 commits and 85 changed paths. The audit proof and the soft-matching handoff above were verified after that cutoff. The next hourly review starts at `f0a922520dae6a223136f31ce76e0563f8e8aafe`.
 
+## Truth-variable updates under three hard matchings
+
+After all clause choices have been summed, the exact single-variable heat bath from fair still misses the native verifier through $2^{0.18M}$ updates with exponentially high probability on connected satisfiable linear formulas of maximum degree 3,072 and logarithmic incidence girth. Here $M=3070n/3$ before thinning. The full physical target passes with probability at least $1-2^{-17m}$. On signed-unate sources the same update passes from every start after $O(n)$ steps with exponentially high probability at bounded degree. [Truth law and barrier](branches/truth-variable-heat-bath-under-three-matchings.md) · [High-girth construction](branches/logarithmic-girth-for-the-truth-walk-barrier.md)
+
 ## Joint elimination before a clause forest
 
 Exact minimization over two-site components can leave ternary tests for which every maximal forest misses the printed verifier with exponentially high probability. The obstruction survives sampling with the full interior-minimizer counts. On the same degree-four inputs a Horn renaming supplies a perfect word. On general inputs in this component class deciding perfect feasibility is NP-complete. [Forest probability and decoder](branches/forests-of-jointly-projected-ternary-tests.md) · [Exact source embedding](branches/encoding-sat-in-jointly-projected-ternary-tests.md)
