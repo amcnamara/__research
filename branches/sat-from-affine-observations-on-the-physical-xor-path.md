@@ -55,3 +55,21 @@ Let \(j\) be the minimum weight and \(d\) the nullity of the evidence matrix, ob
 Run `python3 -B experiments/check_affine_xor_path_evidence.py`. The checker enumerates 68,608 syndrome candidates over 28 formulas, verifies the loss identity and both incidence bounds, and expands the rows onto a dispersed printed fixture with 336 actual outputs. It also compares odd/even syndrome atoms with an independent signed transfer calculation on a two-copy miniature. [Reduction and finite controls](../experiments/check_affine_xor_path_evidence.py)
 
 The signed-component and minimum-join scorer accepts rational chart weights, odd probabilities and the binary evidence matrix. Its controls compare 338 component scores and 115 join bounds against 57,538 enumerated words. Run `python3 -B experiments/scoring_sparse_xor_path_evidence.py` with NetworkX available for matching. [Scorer and controls](../experiments/scoring_sparse_xor_path_evidence.py)
+
+## One fixed edge reads the SAT answer
+
+The affine observations can also put the answer into the parity of the **first** edge, with every individual parent and output still free of pins. Take a gap formula with \(m\) clauses, duplicating the list 32 times if necessary so that \(m\) is divisible by 32. Put \(r=m/32\). Add a switch \(y\) and one free helper \(d_c\) for each old clause \(c=(u,v,w)\). For each such clause print two triples
+\[
+                 (\neg y\vee u\vee d_c),\qquad(\neg d_c\vee v\vee w).
+\]
+Include \(r\) additional copies of \((y,y,y)\), with one of these clauses first. At \(y=0\), all helper pairs can pass by choosing \(d_c=0\) and the \(r\) additional clauses all fail. At \(y=1\), minimizing each pair over its helper gives exactly the original clause loss, and all the additional clauses pass. The resulting list has \(M'=2m+r\) triples and at most \(4m+1\) variables. Repeated literal positions have distinct syndrome sites and the previous occurrence chains identify their decoded values. Apply the seven-syndrome construction to this list. The first edge is the first singleton for \(y\), so \(z_1=1-y\). Every constraint still has width at most three and every coordinate still has degree at most three.
+
+On YES the desired switch value \(y=1\) has a configuration with loss zero and \(y=0\) always loses at least \(r\). On NO the desired \(y=0\) attains loss \(r\) and \(y=1\) always loses at least \(m/16=2r\). Thus in each case every wrong switch costs at least \(4r\) extra odd syndromes compared with **one** correct configuration. Each homogeneous chart pays this penalty relative to that same word. Summing before applying the uniform physical upper bound gives
+\[
+  \Pr_\pi(\text{wrong switch}\mid A)
+      \le F\,2^{4m+1}(2^{-89})^{4r}
+      < 2^{-6m},\qquad k=7(2m+r),\quad m\ge32 .
+\]
+Here \(F<2^{k/200}\) and all hidden variables and actual printed colors are summed in the physical measure. The first 24-bit parity is therefore zero on YES and one on NO with the indicated error. A uniform bounded-error estimator to additive \(1/4\) of this *one* conditional marginal, or a procedure that returns the bit within total variation \(1/4\), decides SAT. The fixed-edge statistic uses guarantees on both promises. A verifier for a complete below-threshold word can instead use a YES-only guarantee. Computing the fixed-edge response efficiently on these coupled observations remains open.
+
+The switch checker enumerates the signed helper controls and sums the 32 distinct helpers analytically on two exact examples, one on either promise. The evidence matrices have 455 syndromes and rank 419. It also checks their incidence bounds using the actual 10,920 output positions per example. Run `python3 -B experiments/reading_one_affine_path_syndrome.py`. [Switch controls](../experiments/reading_one_affine_path_syndrome.py)
