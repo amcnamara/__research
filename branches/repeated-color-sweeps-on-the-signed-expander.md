@@ -44,3 +44,18 @@ Split \(2l\) sweeps into kernels \(K_1,K_2\). Each independent color block is re
      \ \ge\ 1-2n\theta^l .
 \]
 The first inequality follows by multiplying the two densities truncated at one. Choose \(l\ge\log(4n)/\log(1/\theta)\) to get \(Q(y)\ge P(y)/2\) on every word, also after mixing schedules or starts. This proves bounded reverse moment; the sampler itself requires only the stated local updates. The density of a multistep proposal on a general graph need not be available from the sampled trajectory, so an evaluable likelihood remains a separate requirement when the application needs one.
+
+## Transfer to the physical low-temperature expander
+
+Take the balanced signing and compiler penalty of the single-sweep construction, so \(t\le2^{-95}\). Allow a mixture of the active sweeps and the original passive product on raw source bits, with arbitrary conditional completion of all other variables. Let \(B\) be the two radius-\(n/64\) phase balls. Expansion gives \(P(B^c)\le e^{-c n}\) and the passive product gives \(Q_{\rm pas}(B)\le e^{-c n}\) for some fixed \(c>0\) and all large \(n\). Splitting the affinity over \(B,B^c\) shows \(H(P,Q_{\rm pas})\le2e^{-c n/2}\). Write
+\[
+ z_s=\frac{n b^2\kappa^{4s}}{B_\Delta(2ks+2)},\qquad
+ d_n=\rho^{-M}(1+\lambda^{Jh_{\rm sel}-B_{\rm work}})^{-N}
+       \frac{Z_1}{Z_0+Z_1}.
+\]
+The active-source comparison in the single-sweep proof gives \(\pi_{\rm src}(x)\ge d_n P(x)\) for every source word. Observing only the source and using the active and passive affinity bounds therefore gives
+\[
+ C(\pi_{\rm full},Q_{\rm full})\ \ge\
+       d_n^2\left(\sqrt2\,e^{-z_s/2}+2e^{-c n/2}\right)^{-2}.
+\]
+For **each fixed sweep budget**, \(z_s\) is linear in \(n\). Choose \(J\) and then \(K\) sufficiently large, fixed as \(n\) grows but possibly depending on that budget, to retain an exponential physical obstruction. For a **growing budget**, the logarithmically strengthened compiler permits \(\rho^M\le2\) and \(\lambda^{Jh_{\rm sel}-B_{\rm work}}\le1/N\); on this YES family \(Z_1/(Z_0+Z_1)\ge1/2\). Its \(d_n\ge1/(4e)\) preserves the logarithmic necessary burn-in even with arbitrary conditional completions and a passive mixture. A single fixed pair \(J,K\) in this argument has a comparison cost exponential in \(n\); the estimate alone does not establish the growing-budget conclusion for arbitrary completions at that pair. Separate induced-matching bounds apply to product selector conditionals. [Phase-ball and physical estimates](first-color-defects-on-a-single-expander.md#transfer-at-sufficiently-strong-fixed-compiler-parameters) · [Product selector restriction](physical-burn-in-on-the-equality-cycle.md#independent-flips-at-the-original-strengths)
