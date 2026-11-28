@@ -1,0 +1,190 @@
+"""Original source-gap decisions on the affine fiber of signed five-row packets."""
+
+from collections import Counter
+from dataclasses import dataclass
+from fractions import Fraction as F
+
+from affine_product_side_search import solve_rows
+from conditional_implication_moments import solve_gf2
+from equality_sign_queries import rank
+from parity_scores_at_five_row_junctions import with_native_scale
+
+
+def parity(mask):
+    return mask.bit_count() % 2
+
+
+@dataclass
+class AffineResidual:
+    origin: int
+    directions: tuple
+    table: dict
+    local_ranks: tuple
+
+    @classmethod
+    def from_source(cls, source):
+        result = solve_rows(source.equations, len(source.names))
+        if result is None:
+            return None
+        origin, basis = result
+        directions = tuple(d for d in basis if d)
+        forms = {v: (sum(((d >> i) & 1) << j for j, d in enumerate(directions)),
+                     (origin >> i) & 1) for i, v in enumerate(source.names)}
+        table, ranks = Counter(), []
+        for clause in source.ordinary:
+            expansion = [(0, 1)]
+            local = []
+            for literal in clause:
+                form, offset = forms[abs(literal)]
+                local.append(form)
+                sign = -1 if offset ^ (literal < 0) else 1
+                expansion += [(h ^ form, sign*c) for h, c in expansion]
+            ranks.append(rank(local))
+            for h, c in expansion:
+                table[h] += c
+        return cls(origin, directions, {h: c for h, c in table.items() if c}, tuple(ranks))
+
+    def lift(self, free):
+        word = self.origin
+        for i, direction in enumerate(self.directions):
+            if free >> i & 1:
+                word ^= direction
+        return word
+
+
+def scaled_loss(table, word):
+    return sum(-c if parity(h & word) else c for h, c in table.items())
+
+
+def pin(table, h, bit):
+    """Substitute the highest variable of h using h.z=bit."""
+    pivot = 1 << (h.bit_length()-1)
+    merged = Counter()
+    for g, c in table.items():
+        if g & pivot:
+            merged[g ^ h] += -c if bit else c
+        else:
+            merged[g] += c
+    return {g: c for g, c in merged.items() if c}
+
+
+def unpin(word, h, bit):
+    return word ^ (1 << (h.bit_length()-1)) if parity(word & h) != bit else word
+
+
+def finish_by_mean(table):
+    pins = []
+    while any(table):
+        h = next(h for h in table if h)
+        bit = int(table[h] > 0)
+        pins.append((h, bit))
+        table = pin(table, h, bit)
+    word = 0
+    for h, bit in reversed(pins):
+        word = unpin(word, h, bit)
+    return word
+
+
+def independent_pins(table):
+    """Find basis characters whose span supports only their individual weights."""
+    basis = []
+    pivots = {}
+    extra = []
+    for h in table:
+        if not h:
+            continue
+        reduced, expression = h, 0
+        while reduced:
+            top = reduced.bit_length()-1
+            if top not in pivots:
+                pivots[top] = (reduced, expression ^ (1 << len(basis)))
+                basis.append(h)
+                break
+            row, coords = pivots[top]
+            reduced ^= row
+            expression ^= coords
+        if not reduced:
+            extra.append(expression)
+    graph = {i: set() for i in range(len(basis))}
+    for expr in extra:
+        first = expr & -expr
+        tail = expr ^ first
+        i, j = first.bit_length()-1, (tail & -tail).bit_length()-1
+        graph[i].add(j)
+        graph[j].add(i)
+    chosen = []
+    while graph:
+        i = min(graph, key=lambda v: (len(graph[v]), -abs(table[basis[v]]), v))
+        chosen.append(basis[i])
+        removed = graph[i] | {i}
+        for v in removed:
+            del graph[v]
+        for neighbors in graph.values():
+            neighbors.difference_update(removed)
+    return basis, chosen
+
+
+def under_threshold(table, s):
+    """Return a free word of scaled loss < 3s/4, or None if none exists.
+
+    The search depth is at most max(0, floor(E[8V]-3s/4)+1). Each child pins
+    a favorable independent character and lowers the exact mean by at least one.
+    """
+    target = 3*s
+    if 4*table.get(0, 0) < target:
+        return finish_by_mean(table)
+    basis, chosen = independent_pins(table)
+    if not basis:
+        return None
+    largest = max((h for h in table if h), key=lambda h: abs(table[h]))
+    if abs(table[largest]) > sum(abs(table[h]) for h in chosen):
+        chosen = [largest]
+    # Simultaneous favorable pins leave every unchosen character mean zero.
+    good = [(h, int(table[h] > 0)) for h in chosen]
+    if 4*(table.get(0, 0)-sum(abs(table[h]) for h in chosen)) < target:
+        return complete_pins(table, good)
+    # The unfavorable basis assignment fixes every character value. Any
+    # other successful assignment must enter at least one favorable child.
+    bad = solve_gf2((h, int(table[h] < 0)) for h in basis)
+    if 4*scaled_loss(table, bad) < target:
+        return bad
+    for h in basis:
+        bit = int(table[h] > 0)
+        child = under_threshold(pin(table, h, bit), s)
+        if child is not None:
+            return unpin(child, h, bit)
+    return None
+
+
+def complete_pins(table, constraints):
+    """Condition on independent parities, then construct a word at or below the mean."""
+    reduced = list(constraints)
+    pins = []
+    while reduced:
+        h, bit = reduced.pop()
+        pins.append((h, bit))
+        pivot = 1 << (h.bit_length()-1)
+        table = pin(table, h, bit)
+        reduced = [(g ^ h, b ^ bit) if g & pivot else (g, b) for g, b in reduced]
+    word = finish_by_mean(table)
+    for h, bit in reversed(pins):
+        word = unpin(word, h, bit)
+    return word
+
+
+def original_promise_score(source, decorated):
+    """Return a passing source word on YES and a complete log-partition enclosure."""
+    m, e = len(source.equations), len(source.ordinary)
+    s, n = 4*m+e, len(source.names)
+    if not s:
+        raise ValueError("expected a nonempty source")
+    fiber = AffineResidual.from_source(source)
+    free = None if fiber is None else under_threshold(fiber.table, s)
+    if free is not None:
+        word = fiber.lift(free)
+        lo, hi = 0, n+3*e
+    else:
+        word = None
+        lo = n-F(253, 2)*m-32*e
+        hi = n+3*e-F(189, 8)*s
+    return word, with_native_scale(lo, hi, m, e, decorated)
