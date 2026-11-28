@@ -1,5 +1,13 @@
 # Research strategy
 
+## November 28, 14:00 UTC
+
+Prioritize construction of a verifiable old center word on the complete doubled SAT image. At the specified fixed-strength packet order the passive sector is exactly samplable on both promises and the full physical law is exactly samplable on NO. The true YES center distribution passes the old test with probability $1-o(1)$. A generator can spend almost all its probability elsewhere provided it returns loss below $gs$ with known inverse-polynomial probability on every YES. Uniform polynomial time, a literal old-clause check and independent repetition then suffice for SAT in BQP. P = BQP would supply the separate final inclusion. Keep the alternative additive $N/64$ full log-partition test only for methods that return values on both promises. [Free centers and partition contrast](branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md)
+
+Retire supplying an exact first mask and completing with the passive center conditional. Its success bound $2^{1-125m}$ holds for every mask. Keep the exact passive draw as an initial distribution for a different update law. Test original failed-clause repair and a separately generated random clause forest against the same native threshold. Continue a rule if it gives a uniform lower bound on actual passing. Move on from a rule if a connected YES family traps it above the threshold throughout every polynomial budget. An obstruction to finding a *perfect* word alone leaves this decision open. [Passive residual](branches/passive-completion-after-supplying-the-entire-port-mask.md)
+
+Keep the calibrated Fano family as the structural control. At a supplied body word optimize the exteriors exactly by weighted matching, including mixed physical port triples. Planar disk choices and common-neighbor repair certify coherent constructions where their measured budgets pass. Evaluate any proposed body generator on the optimized literal loss. Gap search on an arbitrary body and positive-temperature conditional sampling require separate evidence. [Mixed-port completion](branches/minimum-exterior-loss-at-mixed-fano-ports.md)
+
 ## November 28, 13:00 UTC
 
 Use the three-class Fano chain as a calibrated test of native word construction. It carries a complete SAT gap from a fixed degree-D signed NAE source with NO fraction g. Exact reconstruction can be tested against the original work rows, and a verified loss below the explicit passing fraction g/(32832D) of ordinary clauses is sufficient. A proof of exact feasibility hardness alone is too weak here because the same family admits exact-NO examples of vanishing failure fraction. Keep both as controls. [Gap reduction and decoding](branches/a-calibrated-gap-on-three-class-fano-chains.md)
