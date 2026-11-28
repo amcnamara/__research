@@ -245,6 +245,76 @@ def quadratic_control(rows, public):
     return len(costs),len(words)
 
 
+def contracted_holes(rows):
+    """Return the leaf scope and both excluded words of an eligible row tree."""
+    incidence = defaultdict(list)
+    for i,row in enumerate(rows):
+        for literal in row:
+            incidence[abs(literal)-1].append((i, literal < 0))
+    if any(len(ends)>2 for ends in incidence.values()) or not connected(rows):
+        return None
+    adj = [[] for _ in rows]
+    for ends in incidence.values():
+        if len(ends) == 2:
+            (i,neg_i),(j,neg_j) = ends
+            switch = neg_i == neg_j
+            adj[i].append((j,switch))
+            adj[j].append((i,switch))
+    flip = {0:False}
+    order = [0]
+    for i in order:
+        for j,switch in adj[i]:
+            if j not in flip:
+                flip[j] = flip[i] ^ switch
+                order.append(j)
+            assert flip[j] == flip[i] ^ switch
+    mask = negative = 0
+    for v,ends in incidence.items():
+        if len(ends) == 1:
+            (i,neg), = ends
+            mask |= 1 << v
+            negative |= int(neg ^ flip[i]) << v
+    assert mask.bit_count() == len(rows)+2
+    return mask,negative
+
+
+def low_arity_controls(rng):
+    forests = [
+        [(1,2,3),(1,4,5),(1,6,7)],                         # branching site 1
+        [(1,2,3),(1,4,5),(2,6,7),(3,8,9)],                 # branching clause
+        [(1,2,3),(1,4,5),(1,6,7),(5,8,9)],                 # branching site with tail
+        [(1,2,3),(3,4,5),(6,7,8)],                         # two components
+    ]
+    checked = rejected = wide_only = branching_pin = widest = 0
+    for scopes in forests:
+        rows = signed(scopes,rng)
+        assert forest(rows)
+        n = max(abs(v) for row in rows for v in row)
+        models = [w for w in range(1 << n) if all(not fails(row,w) for row in rows)]
+        holes = [hole for size in range(1,len(rows)+1) for part in combinations(rows,size)
+                 if (hole := contracted_holes(part)) is not None]
+        widest = max(widest, max(mask.bit_count() for mask,_ in holes))
+        branching = {v for v,count in Counter(v for row in rows for v in sites(row)).items() if count>2}
+        for pinmask in range(1 << n):
+            if pinmask.bit_count() > 6:
+                continue
+            projection = {w & pinmask for w in models}
+            active = [(m,a) for m,a in holes if m & pinmask == m]
+            w = pinmask
+            while True:
+                failed = [m.bit_count() for m,a in active if w&m in (a,m^a)]
+                assert (w in projection) == (not failed)
+                checked += 1
+                rejected += bool(failed)
+                wide_only += bool(failed) and min(failed) >= 4
+                branching_pin += bool(failed) and any(pinmask >> v & 1 for v in branching)
+                if w == 0:
+                    break
+                w = (w-1) & pinmask
+    assert 0 < rejected < checked and wide_only and branching_pin and widest >= 4
+    return checked, rejected, wide_only, widest
+
+
 def main():
     rng = Random(1117)
     # The Fano incidence graph has girth six. Every eligible set partition is tested.
@@ -276,6 +346,9 @@ def main():
           f"{sum(n for n,_,_ in info)} affine-plane layouts, selected-edge lower bound up to {info[0][2]}")
     print(f"mixed-private cyclic wiring checked, {total} exact quadratic bounds, "
           "eight biased-product means and eight pairwise-independent 16-seed means")
+    checked,rejected,wide_only,widest = low_arity_controls(rng)
+    print(f"{checked} partial signed pins; {rejected} infeasible, {wide_only} needing a merged row, "
+          f"largest contracted width {widest}")
 
 
 if __name__ == '__main__':
