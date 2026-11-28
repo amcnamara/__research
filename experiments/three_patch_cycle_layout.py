@@ -100,7 +100,13 @@ def cycle_layout(n, repeat, coupling, radius, buffer):
         if role not in slots:
             slots[role] = next(available)
 
-    local = [[] for _ in patches]
+    order = buffered_order(roles, edges, count, slots, region, donors, repeat, coupling, donors_per_run)
+    return slots, triples, patches, donors, order
+
+
+def buffered_order(roles, edges, count, slots, region, donors, repeat, coupling, donors_per_run):
+    """Emit original labels in the patch lists, donor runs and final remainder."""
+    local = [[] for _ in donors]
     remaining = []
 
     def place(keys, hosts):
@@ -122,7 +128,7 @@ def cycle_layout(n, repeat, coupling, radius, buffer):
 
     order, used = [], set()
     for labels, reserved in zip(local, donors):
-        assert len(labels) <= edge_cap
+        assert (len(labels)+1)*donors_per_run <= len(reserved)
         stream = iter(reserved)
         for pos in range(len(labels)+1):
             for _ in range(donors_per_run):
@@ -133,4 +139,4 @@ def cycle_layout(n, repeat, coupling, radius, buffer):
                 order.append(labels[pos])
     order.extend(e for e in remaining if e[0] != "pin" or e[1] not in used)
     order.append(("probe",))
-    return slots, triples, patches, donors, order
+    return order
