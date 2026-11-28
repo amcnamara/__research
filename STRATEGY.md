@@ -150,6 +150,10 @@ At a stopping time in the equal-rate walk, count the $Q$ sites having at least o
 
 Use the fixed pinned-site weight as a positive native control. At $w=1506$ it finds an exact printed word in linear expected work; the proof supplies the full generator and a bounded stopping charge. An independently resolved single row changes an old variable with probability proportional to its inverse fiber length. Late equal-rate tests must account for outside rows acting during that resolution. [Weighted drift](branches/site-dependent-failed-row-rates-on-the-split-expander.md) · [Local hitting law](branches/resolving-one-failed-row-on-the-split-expander.md)
 
+## Core activity in the re-split native walk
+
+A drop to \(\delta(\beta)k\) active core sites is now sufficient for high-probability native passage in a further linear number of equal-rate printed updates. The guard drift also handles histories with intermittent core activity using the observed arc failures, core descents and two first pin failures. For a positive result from the passive law it suffices to show access to this sparse region. A proof of rare passage still needs to control the larger set of possible passing states with fewer than \(b\) active sites per shore. [Exact drift and two density scales](branches/passage-after-core-activity-drops-in-the-split-expander.md)
+
 ## Clause repair after passive initialization
 
 Use the projected work and consistency scores for mandatory splitting. With at most two original occurrences, failures move or disappear and a sum of Green functions bounds the total repair time. On the re-split paired expander a static field cannot cover even a subset with zero row deficit. An estimate for this remaining case must use more information about the visited words. [Exact transition](branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Total-deficit bound](branches/partial-distance-certificates-on-split-clauses.md)
