@@ -8,7 +8,7 @@ On a second three-round path every jointly feasible word has weight $K/2$. Each 
 
 ## Reading the cold wrong-start walk at a deterministic time
 
-For the printed one-edge heat bath on the connected YES corner family, a deterministic first-parity readout is correct with probability below $2^{-332000}$ for the first $10^6 k$ updates. On prime-side switch clouds its probability is at most $2^{-20}+2^{-98}+o(1)$ at every $k^{4+\epsilon}\le t\le\operatorname{poly}(k)$, with at most $O(k^2)$ times above $1/3$ over such a polynomial run from time zero. The bounds allow every legal private order and original admissible strength at its fixed cold penalty. [Local conditional tests](fixed-time-local-errors-in-the-cold-parity-walk.md) · [Prime-side comparison and exact checks](prime-side-switch-clouds-in-the-cold-parity-walk.md)
+For the printed one-edge heat bath on the connected YES corner family, a deterministic first-parity readout is correct with probability below $2^{-332000}$ for the first $10^6 k$ updates. On the full growing family its probability is at most $2^{-20}+2^{-98}+o(1)$ at every $k^{4+\epsilon}\le t\le\operatorname{poly}(k)$, with at most $O(k^2)$ times above $1/3$ over a polynomial run from time zero. The bounds allow every legal private order and original admissible strength at its fixed cold penalty. [Local conditional tests](fixed-time-local-errors-in-the-cold-parity-walk.md) · [All-grid comparison and exact checks](low-order-shear-orbits-and-cold-terminal-readouts.md)
 
 ## Forgetting the signed attachments of a private clause cycle
 

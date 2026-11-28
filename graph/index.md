@@ -1,6 +1,6 @@
 # Mathematical dependency graph
 
-The two actual shear layers, their prime-field stabilizers and the half-spin cuts give a time-uniform upper bound on interior errors from the coherent cold word. Binomial thinning of the scan and conditional entropy then control the terminal alone at a sufficiently late deterministic time. [Prime-side geometry](../branches/prime-side-switch-clouds-in-the-cold-parity-walk.md) · [Conditional redraw proof](../branches/fixed-time-local-errors-in-the-cold-parity-walk.md)
+The additive orders of two translated shear coordinates separate the exceptional grid vertices. The resulting small-set edge bound and native half-spin cuts control interior errors from the coherent cold word on every switch grid. Binomial thinning of the scan and conditional entropy then bound the probability of a correct terminal at a late deterministic time. [Grid estimate](../branches/low-order-shear-orbits-and-cold-terminal-readouts.md) · [Conditional redraw proof](../branches/fixed-time-local-errors-in-the-cold-parity-walk.md)
 
 The perfect-completeness E3-SAT gap, a one-switch guard, and the uniform physical syndrome comparison give a large-margin first-bit reduction to three perfect binary matchings. The two-state transfer decides the same promise with two rounds. Four-edge block sampling supplies the full fixed-prefix law, and lower-weight proper-prefix witnesses bound all final-round rejection probabilities. [Three-matching proof](../branches/the-first-path-bit-from-three-binary-matchings.md)
 
