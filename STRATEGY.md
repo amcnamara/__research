@@ -1,5 +1,9 @@
 # Research strategy
 
+## Conditioning on close frustrated marks · November 28, 20:16 UTC
+
+Apply private-state evidence before measuring distances along the native transfer chain. A pinned state splits its run exactly. On the remaining runs use the four-position test and cover any violating pairs by endpoints of a maximal matching. For a logarithmic cover, count each conditional branch and use the native trace ratio to draw its correct weight. This removes the need to obtain exact branch normalizers and leaves a concrete test for inputs with many nearby records. [Native transfer proof and exact restoration](branches/private-evidence-and-four-position-frustrated-records.md)
+
 ## Counting by private conditionals · November 28, 19:55 UTC
 
 Compile exact conditionals after summing private bits. Where a threshold update has too many expected reads, multiply the read matrix by its row-sum vector. A two-generation total bounded below one, with a fixed margin, suffices for deterministic relative counting under further retained-site pins. For full-law proposals on inputs with several cold regions, keep the shared orientation variables and decode the actual spins. Even a polynomial menu of contractive laws with hidden bits pays exponential cost if the old spins must themselves be sites. The block-chain comparator supplies an exact calibration for that distinction. [Counting certificate](branches/deterministic-counting-from-subcritical-update-histories.md) · [Connected positive and negative controls](branches/cold-phase-blocks-against-subcritical-heat-bath-mixtures.md)

@@ -1,5 +1,9 @@
 # Research frontier
 
+## Dense frustrated locations after private evidence · November 28, 20:16 UTC
+
+Can one sum or sample an extensive set of close frustrated records collectively with arbitrary private preferences? Mark distance four in each remaining run, or a logarithmic vertex cover of closer pairs, already gives exact native sampling and deterministic relative counting. At full density a specified one-site private heat bath is exponentially slow on a connected gap-NO family. The open test is an algorithm for the joint record law across those close pairs. [Positive and negative scopes](branches/private-evidence-and-four-position-frustrated-records.md) · [Dense cut and collective move](branches/a-wall-barrier-for-the-all-frustrated-triangle-heat-bath.md)
+
 ## Which original bits require a common orientation? · November 28, 19:55 UTC
 
 Can a polynomial algorithm identify the collective choices in a general native YES input well enough to produce a word below the original rejection threshold? On the connected chain of equality expanders, summing logarithmic-size blocks and decoding one relative orientation per bridge gives exact full samples. A polynomial mixture of contractive Gibbs laws exposing the original spins as sites incurs exponential second moment even after $N/8$ informed edits. This closes that full-law proposal class. The benchmark already has an elementary passing word, so witness search on unrestricted inputs is a separate test. [Connected source, obstruction and exact comparator](branches/cold-phase-blocks-against-subcritical-heat-bath-mixtures.md)
