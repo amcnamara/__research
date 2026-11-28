@@ -135,27 +135,32 @@ class WindingJunctions:
         return self.complete(sources, rng)
 
     def complete(self, sources, rng):
-        """Draw every path, private helper, retained decoration and pad in printer order."""
-        if set(sources) != self.names or any(b not in BITS for b in sources.values()):
-            raise ValueError("expected a Boolean value for each source junction")
-        if any(sources[v] != b for v, b in self.pins.items()):
+        if any(sources.get(v) != b for v, b in self.pins.items()):
             raise ValueError("the source assignment violates a supplied pin")
-        word = dict(sources)
-        cursor = max(self.names)+1
-        root = word[cursor] = rng.randrange(2)
-        for row in self.clauses:
-            truth = tuple(sources[abs(lit)] ^ (lit < 0) for lit in row)
-            diffs = exact_choice(TRIPLES, difference_weights(truth, self.t, self.decorated), rng)
-            v = root
-            for a, d in zip(truth, diffs):
-                nxt = v ^ d
-                pair = exact_choice(tuple(product(BITS, repeat=2)), helper_weights(a, d, self.t), rng)
-                word[cursor+1], word[cursor+2], word[cursor+3] = nxt, pair[0], pair[1]
-                cursor += 3
-                if self.decorated:
-                    cursor += 1
-                    word[cursor] = exact_choice(BITS, [self.t**(v == nxt == y) for y in BITS], rng)
-                v = nxt
-            cursor += 1
-            word[cursor] = rng.randrange(2)
-        return word
+        return complete_source_word(self.clauses, self.decorated, self.t, sources, rng)
+
+
+def complete_source_word(clauses, decorated, t, sources, rng):
+    """Draw every native path, private helper, retained decoration and pad given the named sources."""
+    names = {abs(v) for row in clauses for v in row}
+    if set(sources) != names or any(b not in BITS for b in sources.values()):
+        raise ValueError("expected a Boolean value for each source junction")
+    word = dict(sources)
+    cursor = max(sources)+1
+    root = word[cursor] = rng.randrange(2)
+    for row in clauses:
+        truth = tuple(sources[abs(lit)] ^ (lit < 0) for lit in row)
+        diffs = exact_choice(TRIPLES, difference_weights(truth, t, decorated), rng)
+        v = root
+        for a, d in zip(truth, diffs):
+            nxt = v ^ d
+            pair = exact_choice(tuple(product(BITS, repeat=2)), helper_weights(a, d, t), rng)
+            word[cursor+1], word[cursor+2], word[cursor+3] = nxt, pair[0], pair[1]
+            cursor += 3
+            if decorated:
+                cursor += 1
+                word[cursor] = exact_choice(BITS, [t**(v == nxt == y) for y in BITS], rng)
+            v = nxt
+        cursor += 1
+        word[cursor] = rng.randrange(2)
+    return word
