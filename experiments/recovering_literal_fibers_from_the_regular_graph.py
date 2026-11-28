@@ -1,11 +1,12 @@
 """Integer adjacency filter on permuted finite regular signed-rail fixtures."""
 
+from collections import Counter
 from itertools import combinations, product
 from math import comb
 from random import Random
 
 
-def fixture(clauses, strength, seed):
+def fixture(clauses, strength, seed, copies):
     rng = Random(seed)
     owners = {}
     for c, row in enumerate(clauses):
@@ -13,8 +14,8 @@ def fixture(clauses, strength, seed):
             owners[c,j] = abs(lit)-1
     count = [list(owners.values()).count(i) for i in sorted(set(owners.values()))]
     assert len(set(count)) == 1
-    k = strength//count[0]
-    assert k*count[0] == strength
+    k = (strength*copies)//count[0]
+    assert k*count[0] == strength*copies
     vertices = [(c,j,rail,h) for c,j in owners for rail in (-1,1) for h in range(k)]
     rng.shuffle(vertices)
     by_id = {v:i for i,v in enumerate(vertices)}
@@ -33,14 +34,16 @@ def fixture(clauses, strength, seed):
             for flip in (-1,1):
                 match = list(range(k))
                 rng.shuffle(match)
-                for h,t in enumerate(match):
-                    insert((c,j,flip*(1 if row[j]>0 else -1),h),
-                           (c,l,flip*(1 if row[l]>0 else -1),t))
+                for h in range(k):
+                    for offset in range(copies):
+                        target = match[(h+offset)%k]
+                        insert((c,j,flip*(1 if row[j]>0 else -1),h),
+                               (c,l,flip*(1 if row[l]>0 else -1),target))
     adj = [set() for _ in vertices]
     for u,v in edges:
         adj[u].add(v)
         adj[v].add(u)
-    assert all(len(nbrs) == strength+2 for nbrs in adj)
+    assert all(len(nbrs) == (strength+2)*copies for nbrs in adj)
     return adj, [(owners[c,j],r) for c,j,r,_ in vertices], edges
 
 
@@ -60,9 +63,8 @@ def filtered_row(adj, source, length):
     return result
 
 
-def control(clauses, seed):
-    strength = 12
-    adj, planted, edges = fixture(clauses, strength, seed)
+def control(clauses, seed, strength=12, copies=1):
+    adj, planted, edges = fixture(clauses, strength, seed, copies)
     n = len(adj)
     decoder = {}
     groups = []
@@ -88,6 +90,34 @@ def control(clauses, seed):
         m = len(clauses)
         assert 4*loss*len(edges) == m*((3*strength+4)*len(edges)-3*(strength+2)*cut)
         checked += 1
+    if copies >= 2:
+        def key(row):
+            signs = tuple(sorted(row))
+            return min(signs, tuple((i,-s) for i,s in signs))
+        unseen = set(range(n))
+        components = Counter()
+        while unseen:
+            start = unseen.pop()
+            stack = [start]
+            by_site = {}
+            while stack:
+                v = stack.pop()
+                i,s = decoder[v]
+                assert by_site.setdefault(i,s) == s
+                new = {u for u in adj[v] if decoder[u][0] != i and u in unseen}
+                unseen.difference_update(new)
+                stack.extend(new)
+            assert len(by_site) == 3
+            components[key(by_site.items())] += 1
+        base_id = {old:(i,r) for i,(old,r) in enumerate(groups)}
+        expected = Counter()
+        for row in clauses:
+            signed = []
+            for lit in row:
+                owner, root_sign = base_id[abs(lit)-1]
+                signed.append((owner,root_sign*(1 if lit>0 else -1)))
+            expected[key(signed)] += 2
+        assert components == expected
     return n*n,checked
 
 
@@ -98,5 +128,7 @@ if __name__ == "__main__":
         ([tuple((j+k)%7+1 for k in (0,1,3)) for j in range(7)],37),
     ]
     results = [control(rows,seed) for rows,seed in cases]
-    print(f"{sum(r[0] for r in results)} exact filter entries on three relabelled regular graphs")
+    results.append(control([(1,-2,3),(-1,2,4),(1,3,-4),(2,-3,4)], 15, strength=6, copies=2))
+    print(f"{sum(r[0] for r in results)} exact filter entries on four relabelled regular graphs")
+    print("four signed triples recovered by splitting eight connected components")
     print(f"{sum(r[1] for r in results)} gauge-aligned native energy identities, including Fano")
