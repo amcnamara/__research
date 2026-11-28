@@ -12,6 +12,10 @@ On connected degree-four YES inputs, every maximal forest of the projected terna
 
 For $m$ opposed pairs on the unsigned physical path, each side of the optimal single cut product draws $q(u)\propto p(u)^{2/3}$ independently, with the complement convention on the other side. The complete physical proposal can now both draw exactly in expected polynomial time and price its own exponential second moment $C_1=(\sum p^{2/3})^3$ deterministically to any relative accuracy. The results cover every original fixed strength, private order, perfect pairing and physical parent pin. A shared affine bin of logarithmic rank also has deterministic complete output scores. [Full-law draw and influence bound](drawing-fractional-powers-of-physical-matching-orientations.md) · [Deterministic scores and controls](deterministic-scores-for-fractional-matching-orientations.md)
 
+## Exact joint draws at moderate positive penalties
+
+For $2^{-44}\le\eta\le1$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $2^{42k}$ at $\eta=2^{-43}$. [Exact joint sampler and OR-cycle control](exact-sampling-for-two-positive-path-rounds.md)
+
 ## Edited individual-round proposals for the positive joint path
 
 A typical joint nonpadding odd count has incoming probability below $2^{-30t}$ even after $k/10$ parity edits to a draw from any disjoint selection of the two rounds. Adaptive choice of the returned candidate from $T$ attempts costs the factor $\mathbb E T$. Full support, arbitrary target microscopic completion and heterogeneous hard or soft incoming table weights are included. [Exact radius, physical moment and near-threshold count control](editing-single-round-draws-on-the-positive-joint-path.md)

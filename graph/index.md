@@ -24,6 +24,8 @@ Summing marked output words jointly in each allowed parity block determines whic
 
 The one-bit conditional probability bounds on the tilt give a witness cylinder exponentially more mass than the fixed zero word. Putting both in the same clause-defined bin reduces SAT to two factor-two scores at one common physical completion.
 
+The active chart dominates every complete unsigned parity word, and the rooted marked expansion bounds the sum of its mixed log responses. Combining this with four possible table neighbors gives rapid mixing, an exact conditional coin and exact full sampling for two overlapping positive rounds at $\eta\ge2^{-44}$. [Exact joint sampler and OR-cycle control](../branches/exact-sampling-for-two-positive-path-rounds.md)
+
 The joint defect generating function concentrates the nonpadding odd count near or above the coherent baseline. The independent single-round block moment and the literal signed helper minima then give a ten-percent adaptive edit obstruction, including disjoint hybrids of both rounds. [Parity count, edit radius and full physical moment](branches/editing-single-round-draws-on-the-positive-joint-path.md)
 
 Splitting each signed cloud table into the actual incident parity bits gives a weighted cut with expansion at least $1/1563$. The 42 affine clause coordinates count each failed triple once. These two facts extend the named-port repair to every parity word. The one-edge chart ratio bounds the useful weight scale from above. [Two positive rounds, the temperature bound and full single-round draws](branches/two-positive-rounds-on-the-first-physical-path-parity.md)
