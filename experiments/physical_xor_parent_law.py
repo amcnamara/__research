@@ -132,9 +132,15 @@ class ParentStage:
         tau, opened, groups, parents, lefts = self.local(b, component)
         drawn = self.draw_reference(b, parents, rng)
         h = {**self.pins, **drawn}
-        scalar = self.local_ratio(b, tau, groups, h, {}, ())
-        if not coin(scalar / self.base.penalty**defects, rng):
+        if not self.accept_physical_marks(b, tau, opened, groups, lefts, h, self.base.penalty**defects, rng):
             return None
+        return drawn
+
+    def accept_physical_marks(self, b, tau, opened, groups, lefts, h, selector_envelope, rng):
+        """Thin the isolated group ratios and spacer marks at supplied parent values."""
+        scalar = self.local_ratio(b, tau, groups, h, {}, ())
+        if not coin(scalar / selector_envelope, rng):
+            return False
         colors, controls = {}, {}
         needed = set(lefts)
         for g in groups:
@@ -150,8 +156,8 @@ class ParentStage:
             f = open_factor(controls[j], colors[j], colors[(j+1) % len(self.base.letters)],
                             int(j == self.base.demand_after))
             if not coin(f, rng):
-                return None
-        return drawn
+                return False
+        return True
 
     def gas(self, b):
         # The one-selector finite control forbids every selector defect by the cap.
