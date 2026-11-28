@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import product
+from math import isqrt
 from random import Random
 
 from check_affine_xor_path_evidence import direct_loss, encode, evidence_rows, image_cases, satisfies
@@ -94,6 +95,37 @@ def support_tests():
     return counts
 
 
+def check_overlap(common, formula_only, matching_only):
+    # Each exclusive region can be collapsed to one point; keep all common atoms.
+    left = common + [formula_only, 0]
+    right = common + [0, matching_only]
+    left_mass, right_mass = sum(left), sum(right)
+    p = [Fraction(w, left_mass) for w in left]
+    q = [Fraction(w, right_mass) for w in right]
+    diagonal = [min(x, y) for x, y in zip(p, q)]
+    agreement = sum(diagonal)
+    assert agreement == sum(common) / max(left_mass, right_mass)
+    # Complete the optimal diagonal by coupling the two disjoint residuals.
+    coupling = []
+    for i, x in enumerate(p):
+        row = [(x - diagonal[i]) * (y - diagonal[j]) / (1 - agreement)
+               for j, y in enumerate(q)]
+        row[i] += diagonal[i]
+        coupling.append(row)
+    assert list(map(sum, coupling)) == p and list(map(sum, zip(*coupling))) == q
+    assert sum(coupling[i][i] for i in range(len(p))) == agreement
+    assert [d / agreement for d in diagonal[:len(common)]] == [w / sum(common) for w in common]
+
+    squared_affinity = Fraction(0)
+    products = [a*b for a, b in zip(p, q)]
+    for x, y in product(products, repeat=2):
+        term = x*y
+        root = Fraction(isqrt(term.numerator), isqrt(term.denominator))
+        assert root**2 == term
+        squared_affinity += root
+    assert squared_affinity == sum(common)**2 / (left_mass * right_mass)
+
+
 def bayes_costs():
     # An independent three-syndrome control enumerates *all* 18-bit path words.
     old_rows = [(7, 1), (3, 0)]
@@ -121,11 +153,13 @@ def bayes_costs():
         for mask, rhs in checks:
             w = mask.bit_count()
             formula_mass *= ((1 + ratio)**w + (-1)**rhs * (1 - ratio)**w) / 2
-        joint = sum(ratio**word.bit_count() for word in eligible)
+        common = [ratio**word.bit_count() for word in eligible]
+        joint = sum(common)
         assert sum(masses.values()) == (1 + ratio)**edges
         assert formula_mass == masses[True, False] + masses[True, True]
         assert match_mass == masses[False, True] + masses[True, True]
         assert joint == masses[True, True]
+        check_overlap(common, masses[True, False], masses[False, True])
         for base, cost in ((match_mass, 0), (formula_mass, sum(rhs for _, rhs in checks))):
             assert 0 < joint / base <= len(eligible) * ratio**(minimum - cost)
             tests += 1
@@ -164,6 +198,10 @@ def switch_tests():
             # integer_masses weights source loss j by its argument to the power 4j.
             masses = integer_masses(hist, ratio**6)
             f_bits = (edges + 199) // 200
+            # The matching contains zero. Every formula-only word needs at
+            # least one odd bit in each of four disjoint checks per clause.
+            assert ratio <= Fraction(1, 2**89)
+            assert f_bits + edges + 313 * len(guarded) < 89 * 4 * len(guarded)
             assert f_bits + 4 * m + 1 + 62 * m < 89 * 24 * (m // 32)
             assert (masses[no] << (f_bits + 62 * m)) < sum(masses)
             phase_tests += 1
@@ -176,4 +214,5 @@ if __name__ == '__main__':
     edges, atoms, phases = switch_tests()
     print(f"{counts['candidates']:,} copy-consistent candidates on {counts['formulas']} signed formulas.")
     print(f"{words:,} full path words and {cost_tests} exact layer acceptance inequalities.")
+    print("3 exact squared affinities and maximal couplings on the enumerated layer masses.")
     print(f"{edges:,} guarded path edges per promise, {atoms} first-edge assignments and {phases} switch masses.")

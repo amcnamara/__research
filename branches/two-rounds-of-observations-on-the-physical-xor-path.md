@@ -42,6 +42,22 @@ Use any list of \(t\) clauses as above, including the guarded lists. Write \(s\l
 \]
 The two bounds hold on either promise and all layouts. Thus even exact draws under either single round have exponentially small chance of satisfying the other by rejection. They also have exponentially large importance cost for the joint conditional, since that cost for an exact incoming law equals the reciprocal of the acceptance probability. A procedure that modifies the emitted syndromes can change this conclusion.
 
+## Overlap of two individually samplable physical laws
+
+Round \(A\) consists of nonempty disjoint tables on at most three edge parities, and \(M\) is a disjoint collection of two-edge equality tables. The disjoint-table algorithm therefore draws each **full microscopic** law \(P_A=\pi(\cdot\mid A)\) and \(P_M=\pi(\cdot\mid M)\) exactly in expected polynomial time at the same fixed strengths and private order. It also computes deterministic relative enclosures of the two round probabilities and of any supplied full atom. Thus the preceding rejection bounds apply to two executable samplers for this very path. [Single-round sampler and scorer](sampling-disjoint-tables-of-physical-path-parities.md)
+
+Let \(p_A=\pi(A)\), \(p_M=\pi(M)\) and \(s=\pi(A\cap M)\). For these two normalized laws the Hellinger affinity \(H\) and the largest probability \(\omega\) with which a coupling can return identical full configurations satisfy
+\[
+ H=\sum_x\sqrt{P_A(x)P_M(x)}=\frac{s}{\sqrt{p_Ap_M}},
+ \qquad
+ \omega=\sum_x\min(P_A(x),P_M(x))=\frac{s}{\max(p_A,p_M)} .
+\]
+Only the intersection contributes, and there the two densities are the same base weight divided by their respective normalizers. In any coupling the diagonal mass at each \(x\) is at most the smaller atom. Attain all these upper bounds by putting each minimum on the diagonal, then coupling the two residuals, which have disjoint supports. Conditional on agreement the resulting common configuration has exactly the full joint-evidence law. This establishes the optimal agreement probability without assuming an efficient implementation of the maximizing coupling.
+
+In this construction \(p_M>p_A\) on both promises. In fact \(M\) contains the zero word, whereas every word in \(A\) has at least \(4t\) odd edges. Bounding its size by \(2^{42t}\) gives \(p_A/p_M\le F2^{42t-356t}<2^{-313t}\). Thus even optimal coupling agrees with probability \(\omega=\Pr(A\mid M)<2^{-1598t}\). The affinity is the geometric mean of the two conditional acceptance probabilities, so \(H<2^{-1288t}\).
+
+Estimating either \(\log_2 H\) or \(\log_2\omega\) within **one bit per edge** is SAT-hard. On the unguarded reduction \(t=m,\ K=42m\). Recover a log estimate of \(s\) by adding \((\log_2 p_A+\log_2 p_M)/2\) or \(\log_2 p_M\), respectively. Deterministic single-round enclosures and rounding compute these corrections to within one bit. The YES/NO test against \(\log_2 G(18m)-65m\) above still has more than one bit of slack after the \(K\)-bit error. This is hardness for a *logarithmic* overlap estimate. At constant additive accuracy the affinity itself can already be approximated by zero on these constructed inputs.
+
 ## Binary tables in both rounds
 
 With at most two coordinates per table, the union of both rounds is a graph of maximum degree two, counting multiplicity. Fold unary tables into site weights, intersect repeated pair tables, and process each isolated vertex, path or cycle separately. In each homogeneous chart sum the two-state transfer along each component, closing a cycle by conditioning on its first bit. Multiply the component sums and combine the two chart masses. This gives the exact rational reference probability \(G(E)\) of arbitrary binary-table evidence \(E\) in polynomial bit time. Empty support is detected exactly. Applying the physical envelope gives \(\lvert\log_2\Pr(E)-\log_2 G(E)\rvert<K/200\) on nonempty support.
@@ -53,3 +69,5 @@ Applying the same transfer with the first bit fixed to either value gives its re
 Run `python3 -B experiments/check_two_layers_of_path_observations.py`. The checker constructs both layers, exhausts their joint support on short examples, compares both orders of conditioning, and decodes the first edge on guarded YES and NO fixtures. On the guarded 32-clause examples it uses 2,730 path edges and 65,520 named output positions. [Construction and exact controls](../experiments/check_two_layers_of_path_observations.py)
 
 Run `python3 -B experiments/scoring_two_binary_observation_layers.py` for the binary-table transfer. Its scorer accepts the two lists of tables, chart weights and odd probabilities, and optional pins. The controls compare 1,293 exact scores against enumeration on 324 layer pairs, including parallel constraints, cycles and isolated sites. [Transfer scorer and checks](../experiments/scoring_two_binary_observation_layers.py)
+
+On the 262,144-word enumeration, the checker also computes the squared affinity for three rational choices of the base law. It constructs a maximal coupling, verifies both marginal laws and checks that agreement gives exactly the joint-evidence law. Four guarded phase comparisons certify the single-round mass ratio at the original strength bound.
