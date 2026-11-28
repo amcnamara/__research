@@ -4,6 +4,10 @@
 
 On the unaugmented complete SAT image of raw incidence at most 8,900, every original strength and every order permit exact passive-majority sampling in expected polynomial time. A clipped active branch gives the full physical law on every gap-NO. On YES it has full second moment at least $(1-0.52^N)^2 2^{p+m+2N}$, which is optimal at its active-probability cap. Sufficiently many repeated positive units make even one raw defect heavier than its zero reference. [Proof, exact law and numerical checks](passive-and-no-sampling-at-every-private-edge-order.md)
 
+## Clause forests after binary implication contraction
+
+A cycle of cells with complementary uses of forty shared bits defeats the forest even after all binary literal equivalences are contracted and equal scopes are grouped. Every order has passing probability below \((4/5)^k\) on \(767k\) printed old clauses. The exact conditional zero-hub probability is at least \(65536/73921\), and each such cell forces forty failed work rows on disjoint printed sites. Mixing in a full-support uniform center draw preserves the exponential full-law moment. The degree-four input variant has success below \((99/100)^k\). [Proof, exact distribution and positive elimination control](sampling-clause-forests-after-signed-implication-contraction.md)
+
 ## Uniform satisfying words of random clause forests
 
 The proper directed-copy and padding image of a signed equality cycle has \(12k\) old rows. Every greedy whole-clause incidence forest keeps \(4k-1\) and its uniform satisfying word passes the native threshold with probability below \((7/10)^k\). A proposal for the full augmented ring using these second-copy centers therefore has exponential relative second moment under arbitrary completion. The printed complementary-pair and implication solver recovers a perfect word. [Proof, exact tree sampler and gauge controls](sampling-a-forest-of-printed-sat-clauses.md)
