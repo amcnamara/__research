@@ -535,6 +535,8 @@ Attach a Margulis XOR graph of $n=\lceil\log_2(M+2)\rceil^2$ fresh vertices to o
 
 The same padding has an exact expected-polynomial physical conditional given any original SAT word. Both the crossing XOR and the old failed-clause weights enter the phase calculation, on arbitrary printed private-edge orders at all original strengths. An arbitrary old-word proposal followed by this sampler has full moment exactly equal to its old-word moment. [Completion and clamped-mass counter](completing-the-padded-physical-ring-from-its-old-sat-word.md)
 
+On compatible buffered layouts the exact unpadded old law has bounded second moment against the padded old law on both promises. A connected contradictory-unit cycle nevertheless has an all-one atom with padded-to-unpadded likelihood ratio at least $2^{0.99n}/4$. The active phase is common at that atom and exponentially rare overall. One $2^{-p}$ branch enumerating the padded active weights corrects the pointwise loss at expected polynomial cost for $p$ old bits. [Construction, two-word matrix test and correction](comparing-the-old-word-before-and-after-xor-padding.md)
+
 ## Born proposals on the connected XOR expander
 
 On the Margulis XOR source above, even local quantum measurements of a shared entangled state can give an exponentially large importance second moment. The entanglement order matters. Every fixed Rényi order below one gives an obstruction at sublinear entropy. At order one there is a full-support proposal with entropy tending to zero and polynomial second moment.

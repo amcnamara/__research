@@ -24,7 +24,7 @@ Can a finite-time calculation for a typical neighborhood decide whether the expe
 
 ## Retaining the old checks on the XOR postcomposition · November 28, 2026
 
-Can one generate the old SAT word with polynomial second moment on the padded reduction? Fixing that word now gives an exact expected-polynomial draw of the rest, including the crossing XOR, at every original strength and order. A scorer can compare the unnormalized masses of candidate old words. [Conditional sampler and counting bounds](branches/completing-the-padded-physical-ring-from-its-old-sat-word.md)
+Can one generate the unpadded source word with polynomial second moment? On buffered paired layouts a rare active-phase correction transfers such a generator to the full padded law on both promises. The same family admits superpolynomial pointwise distortion before correction on NO. For arbitrary layouts that resize the selector square, the effect within the two normalized phases remains open. [Marginal transfer and explicit NO word](branches/comparing-the-old-word-before-and-after-xor-padding.md)
 
 ## Choosing the four-class terminal order · November 28, 2026
 

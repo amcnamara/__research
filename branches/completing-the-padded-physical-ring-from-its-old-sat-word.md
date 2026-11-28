@@ -4,6 +4,8 @@ Let \(x\) specify every raw Boolean variable of the original connected gap formu
 
 The algorithms accept the cyclic signed private controls, the names and values in \(x\), the spacer length and the position of the exceptional demand. Additional pins on any new input vertices are allowed. The returned assignment includes the new vertices and all edge outputs, the old and new clause gates, the selectors, the rewards, and the entire cyclic ternary spin word. In particular the cost bound is uniform in the number of old clauses violated by \(x\).
 
+On compatible layouts the old-word generator can instead target the unpadded ring. A rare correction transfers polynomial second moment and gives pointwise domination when the unpadded draw is exact. [Comparing the two marginals](comparing-the-old-word-before-and-after-xor-padding.md)
+
 ## The two reference weights
 
 Write \(N\) for the selector count, \(a\) for the body repetition and \(\lambda=(2559/2560)^a\). Close every spacer in the expansion and fix all selectors to \(b\). In one old clause let \(l\) be the truth of its first literal at \(x\) and \(v\) the disjunction of its two remaining literals. For a gate bit \(s\) there are exactly \({\bf1}[s\ne b(1-l)]+{\bf1}[s=1,\ v=0]\) failed rows. Summing its two possible values gives

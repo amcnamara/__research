@@ -44,6 +44,10 @@
 
 **Reviewed revision.** From the 12:00 reviewed revision `428cefd1e7f18520f8ba698ba0c67bb1e47c83fd` through the pinned opening `8f6226fc991ef5066c1467a5ac756e996330b981`. All 47 changed experimental programs passed in a clean archive spanning 81 commits and 102 changed paths. The ticket board recorded 26 closures in the scheduled hour. Noon findings already reported during the previous audit were counted once. Audit proofs `df3f09ee` and `f55be2ec` and four input or concurrent controls were replayed in a separate clean archive at `f55be2ec`. The next hourly comparison starts at `8f6226fc`. [Iteration ledger](metrics/iterations.md)
 
+## Transferring an old-word proposal through XOR padding · November 28, 2026
+
+On paired layouts at every common original strength, the log-squared XOR addition changes the physical phase odds by roughly two per new vertex. Its normalized old-word laws within each phase differ by a bounded factor. The exact unpadded sampler has bounded second moment on both promises, even on a connected negative family where it underweights the all-one word by a superpolynomial factor. A rare enumeration of the padded active weights gives pointwise domination in expected polynomial time. More generally it transfers any polynomial-moment unpadded generator to the full padded ring. [Paired layouts and correction](branches/comparing-the-old-word-before-and-after-xor-padding.md)
+
 ## Physical completion from the old SAT word · November 28, 2026
 
 Given any raw word of the original connected gap formula, all remaining variables on the log-squared XOR extension can be sampled exactly in expected polynomial time. Its unnormalized mass has a deterministic relative approximation scheme. Both results hold at every original strength and every private-edge order, including on the unpadded reduction. The exact completion preserves the full importance cost of the old-word proposal. [Proof and printed-ring checks](branches/completing-the-padded-physical-ring-from-its-old-sat-word.md)
