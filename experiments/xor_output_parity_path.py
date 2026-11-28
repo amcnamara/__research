@@ -192,7 +192,7 @@ class ParityStage(ParentStage):
         joint = self.prepare_joint_sampler()
         return lambda rng=None: joint(rng)[0]
 
-    def prepare_full_sampler(self):
+    def prepare_full_sampler(self, *, ring_type=DispersedRing):
         joint = self.prepare_joint_sampler()
 
         def draw(rng=None):
@@ -203,8 +203,8 @@ class ParityStage(ParentStage):
             for g, y in outputs.items():
                 group = groups[g]
                 groups[g] = replace(group, words=tuple(w for w in group.words if w[0] == y))
-            ring = DispersedRing(self.base.n, groups, self.base.letters, self.base.demand_after,
-                                 self.base.spacer, self.base.penalty, self.base.demand_step)
+            ring = ring_type(self.base.n, groups, self.base.letters, self.base.demand_after,
+                             self.base.spacer, self.base.penalty, self.base.demand_step)
             return parents, ring.prepare_sampler()(rng)
         return draw
 
