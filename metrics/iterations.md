@@ -1385,3 +1385,7 @@ The correlated-bond extension gives a full physical lower bound of order \(n/B\)
 ## Passive escape on a signed expander · November 28, 2026 UTC
 
 The signed `e4ce20ea` archive verified the radial minimum over 262,400 words, summed 4,096 Boolean extensions with literal ternary transfers, and checked two orbit heat baths and twelve alternating updates. At original strengths the radius-$7n/16$ hit probability is at most $T2^{-n}$. Fixed clamped-sampling constants permit a radius-$n/2$ exact orbit update with near-unit passing probability. [Theorem](../branches/passive-escape-on-a-signed-expander.md) · [Checker](../experiments/signed_expander_passive_escape.py)
+
+## Expected sign reads on a thermal theta graph · November 28, 2026 UTC
+
+The signed `8e175a36` archive reproduced 139,264 spin probabilities across all signings and 1,724 stopping-dual inequalities. On 48 edges at $p=1/8$ the finite cutoff repaired 13 negative rank-two count triples and verified 4,913 joint error layers. The six-edge $p=1/4$ mean parity $-1/38$ was independently confirmed. [Proof](../branches/exact-sign-reads-on-a-theta-graph.md) · [Checker](../experiments/theta_sign_queries.py)
