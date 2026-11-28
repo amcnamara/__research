@@ -72,3 +72,61 @@ It is a valid rational probability because \(e^{1/4}<2\). Accepted port words ha
 On signed four- and eight-block graphs, 810 exact prefix odds agreed with enumeration, and all 816 scored atoms obeyed their pointwise envelopes. Two of the six measured depths truncated before exhausting the graph. All 272 atom scores on those two instances differed from the exact probabilities, and the rational rejection envelope still enclosed every atom. [Deletion, relative counting and exact rejection](../experiments/counting_cubic_fano_port_words.py) · [Prefix and envelope checks](../experiments/check_fano_port_deletion.py)
 
     python3 -B experiments/check_fano_port_deletion.py
+
+## A signed family with persistent boundary effects at lower temperature
+
+The nine published private pins give an explicit antiferromagnetic two-spin law. Take a connected simple cubic graph with a perfect matching. At each vertex let its matching edge use the packet whose companion \(y\) is pinned to zero. The other two packets have companion one. Identify every shared exterior across its edge with the opposite sign. Keep the published supplied body values, which make the eight body rows pass for either port. All ordinary packet exteriors may remain free.
+
+In local positive literal coordinates, the two rows headed by the released \(p\) are \((p,x,y),(p,z,w)\) with \(z=0,w=1\). The two other heads are zero. Their four rows charge exactly \([x=0]+[y=0]\) violations. Thus up to a constant independent of both exposed bits the endpoint matrices, with rows \(p=0,1\) and columns \(x=0,1\), are
+\[
+       M_0=\begin{pmatrix}t^2&1\\t&1\end{pmatrix},\qquad
+       M_1=\begin{pmatrix}t&1\\t&t\end{pmatrix}.
+\]
+On an edge of type \(i\), its two endpoints have the same type and sum opposite local exterior values. Their interaction is a constant times \(g_i^{p+q}\lambda^{[p=q]}\), where \(s=\sqrt t\), \(g_0=1/s\), \(g_1=s\), and \(\lambda=2s/(1+t)\). Multiplying the three incident unary factors leaves the uniform field \(s\). Hence (1) is exactly proportional to
+\[
+                       s^{\sum_v p_v}\lambda^{\#\{vw:p_v=p_w\}}.        \tag{3}
+\]
+
+For arbitrarily large regular tree neighborhoods, take two copies of the finite degree-three rooted tree of radius \(R\). Index their equally many leaves cyclically. Join leaf \(i\) in the first copy to leaves \(i,i+1\) in the second. The result is simple, connected and cubic for \(R\ge1\). Build the same matching from the root downward in both copies, assigning one child to each internally unmatched vertex. Match the remaining corresponding leaf pairs across the copies. The printed Fano block chain and all 228 rows per block are retained. Pinning the released ports at distance \(R\) from the first root screens its interior from the rest of this graph.
+
+For equal boundary messages, the message odds of an interior vertex with two children satisfy
+\[
+           f(x)=s\left(\frac{1+\lambda x}{\lambda+x}\right)^2 .
+\]
+The root has the same expression with exponent three. The decreasing map \(f\) sends zero and infinity to finite positive values. Alternating its action on the two extremal endpoints gives nested intervals converging to its extremal two-cycle. Any nonconstant two-cycle lies within every interval. Conversely, distinct limiting endpoints supply a nonconstant two-cycle. All boundary words are bracketed by the two homogeneous leaf assignments because each update decreases in each child's message.
+
+Write the two candidate odds as \(a^2,b^2\), and \(c=\sqrt s\). They obey \(b(\lambda+a^2)=c(1+\lambda a^2)\) and the exchanged equation. Subtract, divide by \(a-b\) when distinct, and add the equations. This gives
+\[
+ a+b=\frac{c(1-\lambda^2)}{\lambda(1+s\lambda)},\qquad
+ ab=\frac{\lambda+s}{1+s\lambda}.
+\]
+Conversely these two positive symmetric functions solve the two equations whenever the quadratic has distinct real roots. Its discriminant has the sign of
+\[
+        (1-t)^4-16t(1+3t)(3+t).
+\]
+Consequently the extremal root probabilities have a persistent positive difference precisely for \(0<t<t_*\) on these tree balls, where \(t_*+t_*^{-1}=26+8\sqrt{13}\) and \(0<t_*<1\). This follows by dividing the polynomial by \(t^2\). At equality the extremal limits agree. For the concrete penalty \(t=1/64\), \(f(1/6)\ge15/19\) and \(f(15/19)\le1/6\). Applying the root's three-child formula to these two endpoints gives a difference **greater than one half** after conversion to probabilities, at every radius. This concerns sensitivity to distant pins on this family. The exact-sampling and counting results above cover \(t=1/8\).
+
+## The cost of separating two lists of released ports at one eighth
+
+Even at \(1/8\), conditional dependence across the shared edges matters for a proposal. In any graph of (3) choose an induced matching by greedily taking an edge and discarding every edge incident to either endpoint or any of their neighbors. Each choice removes at most 18 of the \(3k/2\) edges. Thus there are \(m\ge k/12\) disjoint pairs whose induced graph consists of just the chosen edges. Condition on all other released ports. Equation (3) makes the target a product of two-port tables. If the two endpoints respectively see \(i,j\) ones among their two exterior neighbors, the unnormalized table after dividing by its 00 entry is
+\[
+  \begin{pmatrix}1&b_j\\ b_i&\lambda^2 b_i b_j\end{pmatrix},
+  \qquad b_i=\frac{(1+t)^3}{8t}(\lambda^2)^i .
+\]
+For the normalized table \(P_{ij}\) let \(V_{ij}\) be its entrywise square root. Its squared singular values sum to one and their product is
+\[
+ (\det V_{ij})^2 =
+ \frac{(1-\lambda)^2 b_i b_j}{(1+b_i+b_j+\lambda^2b_i b_j)^2}.
+\]
+At \(1/8\), \(\lambda^2=32/81\) and \(1-\lambda>1/3\). Using \(1/9\) in the numerator and taking the minimum of the nine rational cases gives \(236196/92256025>399/160000\). Hence \(\|V_{ij}\|_2^2\le399/400\).
+
+Place one endpoint of every chosen edge in each of two lists. Within a chart, assume these entire lists are independent after conditioning on the other released ports. The chart may have arbitrary dependence inside each list, any exterior marginal and any completion to the native sites. Conditional affinity is at most the spectral norm of the tensor product of the \(V_{ij}\), since the two chart square-root marginals are unit vectors. Summing over the exterior and using Cauchy–Schwarz retains the bound \((399/400)^{m/2}\). For chart weights \(w_j\), the square-root triangle inequality and \(C\ge H^{-2}\) now give
+\[
+                C_{\rm native}\ge
+                \frac{(400/399)^{k/12}}{(\sum_j\sqrt{w_j})^2}.
+\]
+Polynomial menus with this common conditional separation therefore have exponential cost on a family where the correlated exact sampler has cost one.
+
+The checker uses only the nine private pins per block on the colder examples. It verifies the closed port weight for 2,084 assignments on actual doubled trees of radii one through three, both root probabilities at each radius, and 121 rational discriminant identities. It also checks all nine two-port bounds at \(1/8\) and induced matchings on seven graphs. [Native tree balls, port weights and matching controls](../experiments/cold_boundaries_on_cubic_fano_ports.py)
+
+    python3 -B experiments/cold_boundaries_on_cubic_fano_ports.py

@@ -12,7 +12,7 @@ from shared_fano_nae_exteriors import fails, wire_packets
 from thermal_fano_released_ports import BITS, ternary_products
 
 
-def pinned_graph(n, edges, matching, signs):
+def pinned_graph(n, edges, matching, signs, pin_ordinary=True):
     """Put the rare companion pin on the matching packet at each vertex."""
     matching = {frozenset(edge) for edge in matching}
     slots = [iter((5, 6)) for _ in range(n)]
@@ -31,7 +31,7 @@ def pinned_graph(n, edges, matching, signs):
         for j in (3, 4):
             fixed[137*i+copy(j, 0)] = 1
     active = {v for packets in groups.values() for p in packets for v in p.outside}
-    pins = {v: v % 2 for v in degree.keys()-active}
+    pins = {v: v % 2 for v in degree.keys()-active} if pin_ordinary else {}
     ends = {}
     for i, v in enumerate(released):
         assert all(not fails(r, fixed | {v: b}) for r in body_rows[v] for b in BITS)
