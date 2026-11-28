@@ -16,7 +16,7 @@ Can one eliminate the new physical XOR variables conditional on just the old SAT
 
 ## Choosing the four-class terminal order · November 28, 2026
 
-The four-class disk test is complete for every supplied rotation. The same connected component has smallest uniform error 3/2 in alternating order and zero in grouped order. A rim of four ordinary packet interactions can force the adverse order and strictly change which boundary minimizes the cost. Can a constructor choose a global plane embedding with total error below the passing allowance, or combine an exact treatment of some crossing cells with the planar solver on the rest? Compare the lifted word with the original rows, including on forced rims. [Proof, literal fixtures and constructor](branches/four-class-fano-costs-in-a-planar-disk.md)
+The four-class disk test is complete for every supplied rotation. The same connected component has smallest uniform error 3/2 in alternating order and zero in grouped order. A rim of four ordinary packet interactions can force the adverse order and strictly change which boundary minimizes the cost. The minimum summed disk error over all common embeddings is now computable in polynomial time. Incompatible exact local orders give positive global error on both two-cell fixtures and arbitrarily long cycles. When the optimum \(2D\) certificate exceeds the passing allowance, can exact treatment of selected crossing cells or cancellation in the combined boundary objective certify a better native word? [Local disk theorem](branches/four-class-fano-costs-in-a-planar-disk.md) · [Global embedding optimizer](branches/choosing-compatible-four-terminal-boundary-orders.md)
 
 ## A port-pinned complete SAT query · November 28, 2026
 

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The SPQR embedding tree at a four-valent cell has one four-slot node or two trivalent nodes. The relative flips for the latter lie on a cactus, making its cycle conditions disjoint after identifying shared changes. Wheel tests recover the cheapest compatible orders for the four-class disk reductions; planar matching and true packet completion then return a scored native word. [Common boundary orders](../branches/choosing-compatible-four-terminal-boundary-orders.md)
+
 A budget for the best of two orientations at common neighboring values bounds the cost of repairing any subset of broken Fano classes. Each affected component is charged once. An explicit connected cycle separates the resulting certificate from the fair-bit budget. [Sharp native repair bound](../branches/repairing-fano-classes-with-common-neighbor-values.md)
 
 Three-class orientation costs give zero-set parities and exact weighted NAE rows. A maximum-weight incidence matching supplies an attainable word and a numerical bound on uncovered rows. Three native failures per broken quartet give a separate sufficient condition for equality of coherent and unrestricted optima. Oppositely signed fully shared articulation pairs attain coherent loss eight and unrestricted loss three per four-block cell. [Proof and reconstruction](../branches/decoding-ternary-fano-component-costs.md)
