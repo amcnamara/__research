@@ -12,22 +12,23 @@ from known_parent_xor_gas import BITS, Group
 from physical_xor_parent_law import decode_gate_body
 
 
-def evidence_rows(clauses):
-    """Masks address seven path-edge syndromes per old clause, in subset order."""
-    rows, previous = [], {}
+def evidence_scopes(clauses):
+    """Yield signed checks on sparse indices in the printed seven-syndrome order."""
+    previous = {}
     for c, clause in enumerate(clauses):
-        def edge(subset):
-            return 1 << (7*c + subset - 1)
-
-        for first, second, third in ((3, 5, 6), (1, 6, 7), (2, 5, 7), (4, 3, 7)):
-            rows.append((edge(first) | edge(second) | edge(third), 1))
+        for subsets in ((3, 5, 6), (1, 6, 7), (2, 5, 7), (4, 3, 7)):
+            yield tuple(7*c + subset - 1 for subset in subsets), 1
         for j, literal in enumerate(clause):
-            single = edge(1 << j)
+            single = 7*c + (1 << j) - 1
             if abs(literal) in previous:
                 other, other_neg = previous[abs(literal)]
-                rows.append((other | single, other_neg ^ (literal < 0)))
+                yield (other, single), other_neg ^ (literal < 0)
             previous[abs(literal)] = (single, literal < 0)
-    return rows
+
+
+def evidence_rows(clauses):
+    """Masks address seven path-edge syndromes per old clause, in subset order."""
+    return [(sum(1 << i for i in scope), rhs) for scope, rhs in evidence_scopes(clauses)]
 
 
 def encode(clauses, assignment):

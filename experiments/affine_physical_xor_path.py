@@ -36,6 +36,24 @@ def write_parity(bits, entries, target, rng):
         target ^= bits[v]
 
 
+def disjoint_stage_sampler(body, stages):
+    """Draw the physical union of pairwise disjoint events, each supplied as a stage of the same body."""
+    charts = [(stage, b, stage.gas(b)) for stage in stages for b in BITS]
+    choose = chart_selector([gas for _, _, gas in charts], [st.reference(b) for st, b, _ in charts])
+    samplers = {}
+
+    def draw(rng):
+        while True:
+            stage, phase, gas = charts[choose(rng)]
+            parts = gas.sample(gas.host, rng)
+            tau, _ = stage.base.objects(phase, frozenset().union(*parts))
+            if phase == int(2*sum(tau) > stage.base.n):
+                if stage not in samplers:
+                    samplers[stage] = stage.prepare_full_sampler()
+                return body.named_draw(*samplers[stage](rng))
+    return draw
+
+
 def local_interval(stage, epsilon):
     if stage.base.n != 1:
         return stage.count_interval(epsilon)
@@ -271,24 +289,8 @@ class AffineParityPath:
         return entries
 
     def _enumeration_sampler(self):
-        charts = []
-        for word in self.system.solutions():
-            stage = self.stage_at(self.system.mask, word)
-            for b in BITS:
-                charts.append((stage, b, stage.gas(b)))
-        choose = chart_selector([gas for _, _, gas in charts], [st.reference(b) for st, b, _ in charts])
-        samplers = {}
-
-        def draw(rng):
-            while True:
-                stage, phase, gas = charts[choose(rng)]
-                parts = gas.sample(gas.host, rng)
-                tau, _ = stage.base.objects(phase, frozenset().union(*parts))
-                if phase == int(2*sum(tau) > stage.base.n):
-                    if stage not in samplers:
-                        samplers[stage] = stage.prepare_full_sampler()
-                    return self.local.body.named_draw(*samplers[stage](rng))
-        return draw
+        stages = (self.stage_at(self.system.mask, word) for word in self.system.solutions())
+        return disjoint_stage_sampler(self.local.body, stages)
 
     def prepare_sampler(self, method='auto', disjoint_bases=()):
         system = self.system

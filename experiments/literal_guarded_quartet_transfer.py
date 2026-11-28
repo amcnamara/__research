@@ -69,13 +69,50 @@ def boundary_matrix(words, clause, dim):
     return matrix, blocks
 
 
-def fixture(rounding, repeat=180000, spacer=4, alternating=False):
-    n, k, copies = 8, 455, 24
-    nletters = (21*copies*k+k+2)*repeat+1
+def literal_path_blocks(k, copies, repeat, spacer, phase, closed):
+    """One physical edge parity pair and the parent, reward and shifted-probe tail."""
     template, private_rows = small(2, {0: 0, 1: 0})
     keyed = dict(zip(template.stage.base.letters, private_rows))
     copy_rows = [keyed[0, s] for s in range(21)]
     out, *helpers = template.work_ids[0]
+
+    @cache
+    def letter(control, probe=False):
+        table = private(control, probe)
+        if closed:
+            scale = D(W**(spacer+1)-1)/D(3*W)
+            mat = [[D(sum(map(sum, table)))*scale]]
+        else:
+            connector = [[v//3 for v in row] for row in bridge(spacer, int(probe))]
+            mat = [[D(v) for v in row] for row in mul(table, connector)]
+        return mat if probe else matrix_power(mat, repeat)
+
+    fixed = {1: 0, 2: 0, 3: phase}
+    output = []
+    for y in (0, 1):
+        assignment = fixed | {out: y}
+        factors = [letter(holds(copy_rows[0], assignment))]
+        for j, h in enumerate(helpers):
+            group = copy_rows[1+5*j:6+5*j]
+            choices = [chain([letter(holds(row, assignment | {h: v})) for row in group]) for v in (0, 1)]
+            factors.append(add(*choices))
+        output.append(chain(factors))
+    dim = len(output[0])
+    even, odd = identity(dim), [[D(0)]*dim for _ in range(dim)]
+    for _ in range(copies):
+        even, odd = (add(mul(even, output[0]), mul(odd, output[1])),
+                     add(mul(even, output[1]), mul(odd, output[0])))
+    parity = (even, odd)
+    parent_pins = matrix_power(letter(1), k+1)
+    reward = add(letter(1), letter(phase))
+    tail = chain([parent_pins, reward, letter(phase, True)])
+
+    return parity, tail
+
+
+def fixture(rounding, repeat=180000, spacer=4, alternating=False):
+    n, k, copies = 8, 455, 24
+    nletters = (21*copies*k+k+2)*repeat+1
     old = [(1, 2*a, 3*b) for a, b in product((-1, 1), repeat=2)]
     local_rows = guarded(old, 3, 0)
     defective_rows = guarded([(1, 2, -3), *old[1:]], 3, 0)
@@ -83,37 +120,10 @@ def fixture(rounding, repeat=180000, spacer=4, alternating=False):
     with localcontext() as ctx:
         ctx.prec, ctx.Emax, ctx.Emin, ctx.rounding = 65, MAX_EMAX, MIN_EMIN, rounding
         for closed in (False, True):
-            @cache
-            def letter(control, probe=False):
-                table = private(control, probe)
-                if closed:
-                    scale = D(W**(spacer+1)-1)/D(3*W)
-                    mat = [[D(sum(map(sum, table)))*scale]]
-                else:
-                    connector = [[v//3 for v in row] for row in bridge(spacer, int(probe))]
-                    mat = [[D(v) for v in row] for row in mul(table, connector)]
-                return mat if probe else matrix_power(mat, repeat)
-
             for phase in (0, 1):
-                fixed = {1: 0, 2: 0, 3: phase}
-                output = []
-                for y in (0, 1):
-                    assignment = fixed | {out: y}
-                    factors = [letter(holds(copy_rows[0], assignment))]
-                    for j, h in enumerate(helpers):
-                        group = copy_rows[1+5*j:6+5*j]
-                        choices = [chain([letter(holds(row, assignment | {h: v})) for row in group]) for v in (0, 1)]
-                        factors.append(add(*choices))
-                    output.append(chain(factors))
-                dim = len(output[0])
-                even, odd = identity(dim), [[D(0)]*dim for _ in range(dim)]
-                for _ in range(copies):
-                    even, odd = (add(mul(even, output[0]), mul(odd, output[1])),
-                                 add(mul(even, output[1]), mul(odd, output[0])))
-                parity = (even, odd)
-                parent_pins = matrix_power(letter(1), k+1)
-                reward = add(letter(1), letter(phase))
-                tail = chain([parent_pins, reward, letter(phase, True)])
+                parity, tail = literal_path_blocks(k, copies, repeat, spacer, phase, closed)
+                even, odd = parity
+                dim = len(even)
 
                 @cache
                 def clause(word):
