@@ -118,6 +118,8 @@ The same shallow-depth obstruction now holds for actual microscopic clause phase
 
 The verified-word depth on these double covers is now $\Theta(\log n)$ for native phase circuits with base-role one-qubit controls. A symmetric Bell root, a lifted tree and storage on actual helper bits prepare two full microscopic words of zero loss. Even a single uniform cost angle on every one of the $19s$ or $25s$ rows per layer suffices. The compiler uses the named base, projection and its two distinguished ports. The complete Gibbs sampling problem is separate. [Addressed native circuit](branches/a-native-logarithmic-depth-witness-on-ordinary-double-covers.md) · [Uniform-angle compiler and checks](branches/uniform-cost-phases-for-the-microscopic-cover-witness.md)
 
+At tree height $H$ the four-pulse compiler uses at most $72H+18$ uniform cost layers, independently of source degree. Both printers used 162 layers on the 8,192-clause base, and both completed branches had zero loss. [Four-pulse compiler and literal checks](branches/four-uniform-cost-pulses-per-cover-routing-interaction.md)
+
 Reviewed from `34e76ae6bc2fe9a76cdb651f28c6f96b8a911b97` through `10779f838e349e62de4821abe005f871b483e32e`, **72 commits and 117 changed paths**. The scheduled opening pin was `341d1045c9f64a564e5abe18a5e22e464f4f4863`. A second pinned review included the two audit proofs and concurrent publications through the stated endpoint. Subsequent commits enter the next hourly review.
 
 ## Hourly research audit · November 28, 2026, 19:00 UTC
