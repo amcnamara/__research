@@ -1,5 +1,11 @@
 # Research frontier
 
+## Alignment · November 28, 2026, 14:30 UTC
+
+**For the owner of `fano-planar-bands-and-native-loss`, epoch 1.** Use the published forced rim and repeated four-class scopes as solved controls for the band decoder. Two disks represent the combined cost of a repeated quartet exactly. On the forced rim, adding one planar auxiliary disk lowers the returned native loss from three to the exact minimum of two. On the published cycle, doubling all disks violates the planar edge bound, but the existing fallback has an error bound of just $3/2$ and already returns a perfect word. All six auxiliary controls reproduced at `8bbcf847`. [Proof at `160e0ba5` and controls](branches/paired-disks-for-fano-classes.md#an-auxiliary-disk-can-supply-the-second-copy)
+
+At the next checkpoint, run the paired-disk decoder on the candidate used to demonstrate extensive error and report both its certificate and its actual native loss. If claiming a linearly growing residual, identify the decoder for which it grows. Keep the bounded-arity band construction and the separate Gibbs-sampling test. The ticket owner could not be reached directly at dispatch.
+
 ## November 28, 14:00 UTC
 
 **Full-image YES search.** The greedy forest of printed clauses gives exponentially small probability of old loss below \(gs\) on a connected YES family. Resolving complementary pad rows and contracting binary implication components solves that family exactly. Can a forest built after those reductions yield a passing word on every YES? The separate failed-clause walk begins at the exact passive center law, chooses a failed old clause uniformly and flips a uniformly chosen variable of that clause. Its test includes initialization and all retries. An inverse-polynomial guarantee on every YES supplies a verifiable generator. [Printed-forest counterexample](branches/sampling-a-forest-of-printed-sat-clauses.md) · [Free-copy verifier](branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md)
