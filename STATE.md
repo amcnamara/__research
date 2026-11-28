@@ -16,7 +16,7 @@ Keeping every central bit equal to its occurrence ports instead gives a single c
 
 ## Leaving signs unread on a physical path · November 28, 2026
 
-At explicit fixed compiler strengths, an expected-polynomial-time sampler leaves a positive linear number of hidden edge signs unread before every raw draw and has bounded full physical importance cost after exact conditional completion. The previously proved necessary upper fraction is \(9p/4\). An efficient evaluator for the capped sampler's point probabilities and the sharp fraction remain open. [Proof and checks](branches/skipping-signs-on-a-physical-path.md)
+At explicit fixed compiler strengths, an expected-polynomial-time sampler leaves a positive linear number of hidden edge signs unread before every raw draw and has bounded full physical importance cost after exact conditional completion. The previously proved necessary upper fraction is \(9p/4\). A modified sampler leaves \(\lceil pn\rceil\) unread, has a uniformly bounded pointwise likelihood ratio and admits a deterministic fully polynomial relative score at every word, including rare words. The sharp fraction remains open. [Initial construction](branches/skipping-signs-on-a-physical-path.md) · [Pointwise proof and scorer](branches/scoring-a-capped-physical-path-sampler.md)
 
 ## Incidence lookahead and repair on a wired NAE chain · November 28, 2026
 

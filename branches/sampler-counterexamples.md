@@ -6,7 +6,7 @@ With arm length \(L\), uniform opposed-pair choices that must extend to a common
 
 ## Hidden signs on the full physical path
 
-At explicit sufficiently strong fixed parameters a source sampler on the signed equality path leaves at least \(\lceil c(p)n\rceil\) signs unread on every draw, uniformly over signings. Finishing with the true conditional gives bounded full relative second moment. Recursive vacancy tests sample the corrections using local signs and a guessed-sign branch pays for rare words lost at the hard cap. Exact expected-polynomial generation and physical conditional sampling are available. The capped proposal's own point density currently has a finite exact evaluator without a polynomial bound. [Construction and finite checks](skipping-signs-on-a-physical-path.md)
+At explicit sufficiently strong fixed parameters a source sampler on the signed equality path leaves at least \(\lceil c(p)n\rceil\) signs unread on every draw, uniformly over signings. Finishing with the true conditional gives bounded full relative second moment. Recursive vacancy tests sample the corrections using local signs and a guessed-sign branch pays for rare words lost at the hard cap. Exact expected-polynomial generation and physical conditional sampling are available. At the same strengths, replacing the guessed-sign branch by an atom and conditioning overflow on each raw word yields \(\lceil pn\rceil\) unread signs, uniformly bounded target-to-proposal ratio, and a deterministic fully polynomial relative score for every raw or completed word. [First construction](skipping-signs-on-a-physical-path.md) · [Scored sampler and finite checks](scoring-a-capped-physical-path-sampler.md)
 
 ## Microscopic cold start on the positive triple cycle
 
