@@ -24,6 +24,8 @@ On a connected family with $r$ proper ternary XOR packets, a retained word chose
 
 With public scopes and hidden signs, a full proposal choosing its old word from polynomially many fresh warm scalar-loss samples has exponential reverse second moment on some consistent signing. Each query may adaptively pin two variables and choose a weight in $[7/8,1]$. Microscopic completion and selection among previously generated candidates may use the signs. Three pins recover all signs at unit weight and yield a perfect old word by elimination. [Scalar samples, physical event and pin boundary](warm-scalar-loss-samples-with-local-pins.md)
 
+Even with arbitrary entangled processing, one coherent old-bit query per warm record or two specified old qubits with coherent total loss gives exponential full completion cost on some consistent XOR signing for lists retaining the selected word. On a bounded-degree ternary tree the local record states and one-query channels agree exactly among all signings at every temperature, including joint labelled-failure weights with hard zeros. Two coherent queries can read a triple parity on one fresh word. [Trace norm, indexed queries and exact tree hiding](quantum-access-to-warm-clause-loss-records.md)
+
 ## A hard round crossed by positive tables
 
 Exact joint physical sampling and randomized relative counting hold for any nonempty disjoint hard ternary tables and a disjoint crossing ternary layer with $\eta\ge3/4$. Whole-block updates have total influence below $3\log(1/\eta)+1/40$. On the connected opposed-pair cycle, direct rejection from hard-only physical draws is exponentially costly at $\eta=99/100$. [Exact hard-block sampler and tied-cycle test](a-positive-round-across-hard-path-parity-tables.md)
