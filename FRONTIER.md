@@ -16,7 +16,7 @@
 
 A rare branch of weight \(1/M\) achieves the minimum order \(k/M\) of private label entropy for a polynomial full physical moment on the repeated XOR path. An efficient construction would need to generate a suitable output label and complete the other spins at the compiler's original strengths. The new upper comparison with a noisy active law can also test proposals on thermally defective words. [Physical entropy tradeoff](branches/shannon-cost-of-terminal-choices.md)
 
-On the connected XOR path, adaptive terminal labels now have a sharp order of segment count. For a constructive advance, derive small-chunk conditionals from the printed factor weights with a cumulative likelihood or moment bound. Compare the resulting full physical moment with the exact-conditional benchmark \(C\le2\). [Adaptive schedule theorem](branches/refreshing-terminal-laws-on-the-xor-path.md)
+On the connected XOR path the finite-menu segment count and the failure of a one-copy physical prefix evaluator are proved. Can a computable rule retain all earlier copies and account for inhomogeneous selectors and bridges at every original strength? Pinned strip counts solve the strengthened-parameter version. A fully pinned run at legal \(J=15\) violates that method's scalar component estimate. [Prefix calculations](branches/evaluating-chunks-on-the-xor-path.md) · [Segment count](branches/refreshing-terminal-laws-on-the-xor-path.md)
 
 ## November 28, 09:00 UTC
 
