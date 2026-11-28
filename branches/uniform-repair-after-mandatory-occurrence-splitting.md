@@ -4,6 +4,8 @@ Start from a connected proper ternary source with arbitrary literal signs, split
 
 On the split version of the paired-expander obstruction, the transition kernel below is exact and the larger printed row budget changes the score. The linear distance argument that proves the quadratic control cannot certify this expander. Its asymptotic hitting probability after mandatory splitting remains open.
 
+For the actual four-lane paired expander, the exact minimum at each active-set pair and a time-uniform work-factor bound now separate a calibrated native pass from several possible trajectories. The conditional two-level experiment also retains all repeated arrivals from one root. [Native minimum and repeated-transmission comparison](active-core-sets-in-the-resplit-paired-expander.md)
+
 Summing a nonnegative Green function cost over surviving pairs sharpens the general two-occurrence bound to $O(q^3)$ and to $O(q^2)$ at constant graph gap. A partial weighted certificate also tolerates a linear number of uncovered native rows on a degree-eight mixed family. [Faster hitting bound](meeting-and-deletion-in-the-split-clause-walk.md) · [Coverage at the native threshold](partial-distance-certificates-on-split-clauses.md)
 
 ## The projected transition and the score on all printed rows

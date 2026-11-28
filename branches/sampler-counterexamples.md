@@ -30,6 +30,10 @@ On a connected degree-eight family with $8g$ old clauses the random column basis
 
 Rejection costs exponentially many attempts when every adjacent pair of path parities must differ, yet the two compatible syndrome words permit an exact positive chart choice at every original strength. More generally either logarithmic global dimension gives full sampling and relative scoring. In a dispersed finite control two single-odd orientations have identical homogeneous masses in both phases and measurably unequal physical weights. [Exact sampler and signed comparisons](conditioning-the-physical-xor-path-on-coupled-parities.md)
 
+## Work steps after mandatory splitting on the paired expander
+
+On the canonical layout the exact minimum with active core sites $A\subseteq P,B\subseteq Q$ is $|A|+|\{j\in B:N^+(j)\not\subseteq A\}|$. From the actual passive initialization a martingale bounds the probability of ever passing while a measured product of work-flip ratios stays small at passage. All intervening consistency steps are included. A single incoming clone on an isolated outward exploration with repeated inputs to each child seeds fewer than $0.7$ distinct grandchildren in expectation. The full polynomial-horizon question remains open. [Proof and literal checks](active-core-sets-in-the-resplit-paired-expander.md)
+
 ## Uniform repair from passive centers
 
 Mandatory occurrence splitting changes the walk. From every start all connected signed width-three sources of original occurrence at most two reach a perfect word in expected $O(q^3)$ flips. Original units and binaries also reach their exact optimum. Connected degree-eight complementary ternaries, including a family with linearly many uncovered rows, have quadratic expected passage. On the re-split paired expander every signed field on the full printed word has total adverse imbalance at least $\|y\|_1/351$. The actual asymptotic hitting probability there remains open. [Projection](uniform-repair-after-mandatory-occurrence-splitting.md) · [Cubic refinement](meeting-and-deletion-in-the-split-clause-walk.md) · [Partial fields](partial-distance-certificates-on-split-clauses.md)
