@@ -7,7 +7,48 @@ from random import SystemRandom
 from thermal_fano_exterior_sampling import ceil_log2
 
 
-class PortDeletion:
+class CountedPortProposal:
+    """Turn certified sequential probabilities into a relative count or exact full draw."""
+
+    def reference_word(self):
+        return dict.fromkeys(self.law.ports, 0)
+
+    def depth(self, total_log_error):
+        """Depth making the sum of the conditional log errors small on every word."""
+        if total_log_error <= 0:
+            raise ValueError("a positive error budget is required")
+        n = len(self.initial)
+        error = self.initial_error
+        depth = 0
+        while error > total_log_error and depth < n:
+            error *= self.rate
+            depth += 1
+        return depth
+
+    def partition(self, relative_error):
+        eps = F(relative_error)
+        if not 0 < eps <= 1:
+            raise ValueError("relative error must lie in (0,1]")
+        zero = self.reference_word()
+        _, qzero = self.word_probability(self.depth(eps/2), zero)
+        return self.law.weight(zero)/qzero
+
+    def sample(self, rng=None):
+        rng = SystemRandom() if rng is None else rng
+        depth = self.depth(F(1, 8))
+        zero = self.reference_word()
+        _, qzero = self.word_probability(depth, zero)
+        envelope = 2*self.law.weight(zero)/qzero
+        while True:
+            word, q = self.word_probability(depth, rng=rng)
+            acceptance = self.law.weight(word)/(envelope*q)
+            if not 0 < acceptance <= 1:
+                raise ArithmeticError("the port proposal exceeded its certified envelope")
+            if rng.randrange(acceptance.denominator) < acceptance.numerator:
+                return self.law.restore(word, rng)
+
+
+class PortDeletion(CountedPortProposal):
     def __init__(self, law, *, measured_bonds=False):
         self.law = law
         self.initial = {v: weights[1]/weights[0] for v, weights in law.fields.items()}
@@ -51,18 +92,6 @@ class PortDeletion:
             precision *= 2
         self.initial_error = 21*len(self.initial)*ceil_log2(1/self.law.t)
 
-    def depth(self, total_log_error):
-        """Depth making the sum of the conditional log errors small on every word."""
-        if total_log_error <= 0:
-            raise ValueError("a positive error budget is required")
-        n = len(self.initial)
-        error = self.initial_error
-        depth = 0
-        while error > total_log_error and depth < n:
-            error *= self.rate
-            depth += 1
-        return depth
-
     def conditional_odds(self, v, fields, depth):
         links = [(w, mat) for w, mat in self.law.neighbors[v].items() if w in fields]
         if not links:
@@ -101,25 +130,3 @@ class PortDeletion:
             mass *= one if b else 1-one
             self.pin(v, b, fields)
         return result, mass
-
-    def partition(self, relative_error):
-        eps = F(relative_error)
-        if not 0 < eps <= 1:
-            raise ValueError("relative error must lie in (0,1]")
-        zero = dict.fromkeys(self.law.ports, 0)
-        _, qzero = self.word_probability(self.depth(eps/2), zero)
-        return self.law.weight(zero)/qzero
-
-    def sample(self, rng=None):
-        rng = SystemRandom() if rng is None else rng
-        depth = self.depth(F(1, 8))
-        zero = dict.fromkeys(self.law.ports, 0)
-        _, qzero = self.word_probability(depth, zero)
-        envelope = 2*self.law.weight(zero)/qzero
-        while True:
-            word, q = self.word_probability(depth, rng=rng)
-            acceptance = self.law.weight(word)/(envelope*q)
-            if not 0 < acceptance <= 1:
-                raise ArithmeticError("the port proposal exceeded its certified envelope")
-            if rng.randrange(acceptance.denominator) < acceptance.numerator:
-                return self.law.restore(word, rng)

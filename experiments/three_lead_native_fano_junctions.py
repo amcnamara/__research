@@ -109,9 +109,13 @@ class JunctionNetwork(ReleasedPortFactors, BinaryHeatBaths):
 
     def sample(self, rng=None, port_pins=None):
         if self.alpha >= 1:
-            raise ValueError("the measured heat-bath influences do not certify contraction")
+            from deleting_three_port_fano_junctions import JunctionDeletion
+            return JunctionDeletion(self, port_pins).sample(rng)
         rng = SystemRandom() if rng is None else rng
         ports = self.perfect_ports(rng, port_pins)
+        return self.restore(ports, rng)
+
+    def restore(self, ports, rng):
         word = self.fixed | self.pins | ports
         for f in self.junctions:
             word.update(f.restore(ports, rng))
@@ -127,7 +131,7 @@ class JunctionNetwork(ReleasedPortFactors, BinaryHeatBaths):
         if n <= 10:
             return sum(self.weight(dict(zip(self.ports, bits))) for bits in product(BITS, repeat=n))
         if self.alpha >= 1:
-            raise ValueError("the measured heat-bath influences do not certify contraction")
+            return self.deterministic_partition(eps)
         rng = SystemRandom() if rng is None else rng
         error = eps/(16*n)
         samples = ceil((ceil_log2(2*n/delta)+1)/(2*error**2))
@@ -137,3 +141,7 @@ class JunctionNetwork(ReleasedPortFactors, BinaryHeatBaths):
             prefix[v] = int(2*ones >= samples)
             probability *= F(max(ones, samples-ones), samples)
         return self.weight(prefix)/probability
+
+    def deterministic_partition(self, epsilon, port_pins=None):
+        from deleting_three_port_fano_junctions import JunctionDeletion
+        return JunctionDeletion(self, port_pins).partition(epsilon)

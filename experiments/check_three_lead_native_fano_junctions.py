@@ -17,11 +17,13 @@ T = F(1, 64)
 TRIPLES = tuple(product(BITS, repeat=3))
 
 
-def printed_network(n, signed=False, heterogeneous=False, pin_leads=False):
+def printed_network(n, signed=False, heterogeneous=False, pin_leads=False, junction_ones=None,
+                    links=None, body_changes=None):
     rng = Random(23017+n)
     offsets = (0, 1, 2) if n == 4 else (0, 1, 3)
-    links = [((n+i, (4, 4, 5)[j]), ((i+s)%n, 4+j), rng.choice((-1, 1)) if signed else 1)
-             for i in range(n) for j, s in enumerate(offsets)]
+    if links is None:
+        links = [((n+i, (4, 4, 5)[j]), ((i+s)%n, 4+j), rng.choice((-1, 1)) if signed else 1)
+                 for i in range(n) for j, s in enumerate(offsets)]
     rows = wire_packets(2*n, links)
     ports = [137*i+copy(1, 0) for i in range(2*n)]
     groups, touches, degree, body = native_star(rows, set(ports))
@@ -36,7 +38,10 @@ def printed_network(n, signed=False, heterogeneous=False, pin_leads=False):
                 private = [x for x in packet.outside if degree[x] == 1]
                 for x in private:
                     pins.pop(x)
-                values = (0, 0, 1, 1) if len(private) == 4 else (0, 1)
+                values = (0, 1)
+                if len(private) == 4:
+                    ones = 2 if junction_ones is None else junction_ones[i-n]
+                    values = (0,) * (4-ones) + (1,) * ones
                 pins.update(zip(private, values))
             continue
         assert [sum(fails(r, fixed | {p: b}) for r in touches[p]) for b in BITS] == [1, 0]
@@ -56,6 +61,7 @@ def printed_network(n, signed=False, heterogeneous=False, pin_leads=False):
     if pin_leads:
         pins.update({v: rng.randrange(2) for j, v in enumerate(sorted(degree))
                      if degree[v] == 2 and j%4 == 0})
+    fixed.update(body_changes or {})
     if signed:
         # Relabel every literal, including the incidence signs, independently of row order.
         sites = sorted(body | degree.keys())
