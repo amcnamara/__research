@@ -6,6 +6,9 @@ from itertools import combinations
 from math import sqrt
 from random import Random
 
+from learning_pfaffian_signs_on_actual_matchings import mul8
+from optimizing_parity_joins_on_nonplanar_comparisons import Group, pfaffian, power
+
 
 def score_row(word, sites, gauge):
     local = sum(((word >> v) & 1) << i for i, v in enumerate(sites)) ^ gauge
@@ -266,17 +269,125 @@ def coefficient_check(rng):
                     clusters[size][i] = j//size
             layers.append((signs, clusters))
         error = 0
+        bad = [0]*n
+        norms2 = [0]*n
         for i, j in combinations(range(n), 2):
             predicted = 0
             for signs, clusters in layers:
                 for size, labels in clusters.items():
                     if labels[i] == labels[j]:
                         predicted += signs[i]*signs[j]*(3 if size == 3 else 1)
-            error += abs(edges.get((i, j), 0)*4-predicted)
+            scaled_residual = edges.get((i, j), 0)*4-predicted
+            error += abs(scaled_residual)
+            for v in (i, j):
+                norms2[v] += scaled_residual**2
+                bad[v] += 3*abs(scaled_residual) >= 4
         assert error/4 >= len(edges)-29*n/8
+        degrees = Counter(i for pair in edges for i in pair)
+        d = max(degrees.values())
+        u = {i for i in range(n) if bad[i] <= d}
+        assert sum(i in u and j in u for i, j in edges) <= 29*len(u)/8+sum(bad[i] for i in u)
+        assert len(edges)-29*n/8 <= sqrt(d)*sum(sqrt(v) for v in bad)
+        assert sum(sqrt(v) for v in bad) <= 3*sum(sqrt(v) for v in norms2)/4
         trials += 1
     assert all(1+sqrt(4*s-3)/2-s/4 <= 29/16 for s in range(1, n+1))
     return len(edges)//3, trials
+
+
+def oscillation_controls(rng):
+    comparisons = 0
+    for n in range(2, 8):
+        for _ in range(6):
+            e = {(i, j): rng.randrange(-8, 9) for i, j in combinations(range(n), 2)}
+            grams = {i: sum(v*v for edge, v in e.items() if i in edge) for i in range(n)}
+            words = [[1-2*((w >> i) & 1) for i in range(n)] for w in range(1 << n)]
+            quadratic = [2*sum(v*x[i]*x[j] for (i, j), v in e.items()) for x in words]
+            best_bilinear = max(sum(abs(sum(e.get(tuple(sorted((i, j))), 0)*x[j]
+                                           for j in range(n))) for i in range(n)) for x in words)
+            assert sum(sqrt(t) for t in grams.values())/sqrt(3) <= best_bilinear + 1e-12
+            assert best_bilinear <= max(quadratic)-min(quadratic)
+            linear = [rng.randrange(-15, 16) for _ in range(n)]
+            values = [v+sum(a*b for a, b in zip(linear, x)) for x, v in zip(words, quadratic)]
+            assert max(values)-min(values) >= max(quadratic)-min(quadratic)
+            comparisons += len(words)
+    return comparisons
+
+
+def marked_matching(rng):
+    # Three data decisions, two singleton-root count profiles, with both types
+    # of token. Edges carry (cost, first count, second count).
+    n = 3
+    flips = [(0, 1), (0, 0), (1, 1)]
+    steps = [[0, 2, 4], [1, 2, 3]]
+    slots = [list(range(3)), list(range(3, 6))]
+    edges, next_free = [], 6
+    def add(u, v, price, i=None, label=0):
+        t = int(i in (0, 1) and label == 1)
+        h = int(i in (1, 2) and label == int(i == 1))
+        edges.append((u, v, (price, t, h)))
+    for i, (a, b) in enumerate(flips):
+        token = next_free
+        next_free += 1
+        if a == b:
+            other = next_free
+            next_free += 1
+            add(token, other, 0, i, a)
+            for j in range(n):
+                add(token, slots[0][j], steps[0][j], i, 1-a)
+                add(other, slots[1][j], steps[1][j])
+        else:
+            for side in (0, 1):
+                for j in range(n):
+                    add(token, slots[side][j], steps[side][j], i, 1-flips[i][side])
+    optional = slots[0]+slots[1]
+    if next_free % 2:
+        optional.append(next_free)
+        next_free += 1
+    for u, v in combinations(optional, 2):
+        add(u, v, 0)
+    direct = {}
+    for word in range(1 << n):
+        counts = [sum(((word >> i) & 1) ^ flips[i][side] for i in range(n)) for side in (0, 1)]
+        key = ((word & 3).bit_count(), ((word ^ 4) & 6).bit_count())
+        direct[key] = min(direct.get(key, 99), sum(sum(s[:k]) for s, k in zip(steps, counts)))
+    seen = set()
+    mats = Group(0)
+    for _ in range(4):
+        activities = [rng.randrange(1, 256) for _ in edges]
+        adjacency = [[] for _ in range(next_free)]
+        for (u, v, d), weight in zip(edges, activities):
+            adjacency[u].append((v, d, weight))
+            adjacency[v].append((u, d, weight))
+        @lru_cache(None)
+        def polynomial(mask):
+            if not mask:
+                return {(0, 0, 0): 1}
+            u = (mask & -mask).bit_length()-1
+            terms = {}
+            for v, deg, weight in adjacency[u]:
+                if mask >> v & 1:
+                    for tail, coeff in polynomial(mask ^ (1 << u) ^ (1 << v)).items():
+                        key = tuple(a+b for a, b in zip(deg, tail))
+                        terms[key] = terms.get(key, 0) ^ mul8(coeff, weight)
+            return {key: val for key, val in terms.items() if val}
+        coeffs = polynomial((1 << next_free)-1)
+        seen.update(coeffs)
+        for _ in range(3):
+            point = [rng.randrange(1, 256) for j in range(3)]
+            def monomial(d):
+                return mul8(power(point[0], d[0]), mul8(power(point[1], d[1]), power(point[2], d[2])))
+            mat = [[mats.zero]*next_free for j in range(next_free)]
+            for (u, v, d), a in zip(edges, activities):
+                mat[u][v] = mat[v][u] = (mul8(a, monomial(d)),)
+            val = 0
+            for d, coeff in coeffs.items():
+                val ^= mul8(coeff, monomial(d))
+            assert pfaffian(mats, mat) == (val,)
+    decoded = {}
+    for value, a, b in seen:
+        decoded[a, b] = min(decoded.get((a, b), 99), value)
+    assert decoded == direct
+    return len(direct), len(seen)
 
 
 if __name__ == '__main__':
@@ -285,3 +396,5 @@ if __name__ == '__main__':
     print('K3,3 packet recovery:', native_fixture(random), 'native words')
     print('three-layer compiler:', three_layers(), 'cloned words and majority repairs')
     print('C4-free obstruction (rows, full hidden models):', coefficient_check(random))
+    print('actual quadratic oscillation:', oscillation_controls(random), 'full-sign evaluations')
+    print('marked Pfaffian (count slices, joint coefficients):', marked_matching(random))
