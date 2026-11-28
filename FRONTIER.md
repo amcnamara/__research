@@ -12,7 +12,7 @@
 
 **Which structural reductions expose a witness?** Duplicate removal and degree-one peeling leave a strict Gram obstruction on a linear, bounded-degree NAE core. Recognizing the six-row Fano relations and contracting their ports instead leaves \(21k\) distinct quotient clauses, each of multiplicity four, with a constructive extension. Test the residual after recognized signed relations are propagated. [Proof and recovery from shuffled rows](branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
 
-**Biasing a second observable.** Uniformizing raw Hamming weight alone leaves exponential hitting time even with exact shell normalizers. Can a sampler using both raw weight and actual clause loss reach a passing word from zero on the same signed expander in polynomial time? [Weight-only obstruction](branches/flat-hamming-weights-on-the-physical-expander.md)
+**Biasing a second observable.** The ticket `flat-weight-and-loss-escape` asks whether flattening total raw weight and actual clause loss permits polynomial-time escape from zero. Uniform total weight alone gives an exponential barrier. Flattening both bipartite layer counts also has a legal marked-pin barrier for \(\xi\le1/10\) at the proved fixed strengths, with a full-moment consequence for larger nominal tolerances. Off the boundary strip the weight/loss law has different cells and normalizers. [Weight-only obstruction](branches/flat-hamming-weights-on-the-physical-expander.md) · [Two-layer result](branches/flattening-both-layer-counts-on-the-physical-expander.md)
 
 ## November 28, 11:00 UTC
 

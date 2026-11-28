@@ -18,6 +18,10 @@
 
 On a connected hidden-switch family of unbounded treewidth, an explicit signed-clause stabilizer test makes one extensible choice per graph edge and solves the other rows by parity, with no guesses. On a tagged connected YES chain, the same rule with uniform guesses at asymmetric decisions and a fair dead-end draw has exponentially small passing probability. General bounded search needs only \(2^b\) leaves for \(b\) unresolved choices on viable paths. [Proof and executable](branches/orbit-certified-pairs-in-signed-nae-sources.md)
 
+## Flattening both layer occupancies on the signed expander · November 28, 2026
+
+A legal order of existing pin repetitions distinguishes the passive and active distributions of marked ones within the same count cell. For fixed sufficiently large \(J\) and a specified admissible range of \(K\), any single-bit invariant walk from zero hits \(f<9n/20\) with probability at most \((T+1)e^{-c_a1024^{-2K}n}\) through time \(T\). This bounds search at tolerances \(\xi\le1/10\). The event has exponentially high physical mass at the original strengths, giving a full-moment obstruction even when a larger tolerance is scored. The unmarked scalar strip has quadratic mean hitting time. [Proof and exact controls](branches/flattening-both-layer-counts-on-the-physical-expander.md)
+
 ## Flattening the raw weights on a balanced signed expander · November 28, 2026
 
 At the original compiler strengths, a uniform raw Hamming-weight histogram has stationary full moment at most \(n+1\) with physical conditional completion. Even granting the exact shell normalizers, single-bit Metropolis from zero takes exponential time to reach either a passing word or weight \(\lceil23n/50\rceil\). [Two crossing events and finite checks](branches/flat-hamming-weights-on-the-physical-expander.md)

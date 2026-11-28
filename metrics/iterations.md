@@ -1459,3 +1459,7 @@ The signed `121f7eca` archive reproduced 144 true-run matrix inequalities, nine 
 ## Signed quotient lookahead and native NAE loss · November 28, 2026 UTC
 
 The clean archive of `99414233` verified 10,184 candidate choices, 2,438 skipped tautologies and 1,006 independent truth-table tests on 30 rail cases and 36 connected port cases. On the Euler-split ten-port cycle the exact risk count \(M(r)\) drops from 15 to three at radius four and to zero at radius six. A growing guarded port family has matching logarithmic orders for the exponential physical lower bound and certain perfect completion. [Proof and reproducer](../branches/signed-quotient-lookahead-on-nae-prefixes.md)
+
+## Two flattened layer counts on the physical expander · November 28, 2026 UTC
+
+The signed `46379c3e` archive reproduced 18 literal marked/ordinary comparisons, 357 conditional orientation identities, 9,216 word/mark comparisons across all 25 finite count cells, and 209 exact strip-walk hitting equations. The largest count graph searched had 130,321 states. [Theorem](../branches/flattening-both-layer-counts-on-the-physical-expander.md) · [Checker](../experiments/two_flat_layer_counts.py)
