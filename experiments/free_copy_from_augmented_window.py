@@ -132,6 +132,25 @@ def constants():
     assert F(72, 100)*F(1001, 1000) < F(721, 1000)
     assert (1+F(1, 128*W))**3 < 2
     assert F(721, 1000)**64 < F(1, 8)
+    assert Ca/2 < F(2021, 1000)
+    assert F(2021, 4000)*F(1001, 1000) < F(721, 1000)
+    assert F(2*4, 96) == F(1, 12)
+    assert F(1, 12) + F(7, 8) == F(23, 24)
+    # For N >= 1024, one bit of passive-reference error and log2(6) < 3
+    # leave the threshold 3N/128 strictly between both estimated free energies.
+    n = 1024
+    assert 2 + F(n, 64) < F(3*n, 128) < F(3*n, 64) - 4 - F(n, 64)
+
+
+def central_word_edits():
+    rows = ((1, -2, 3), (-1, 3, 4), (1, 2, -4))
+    degrees = [sum(abs(lit) == i for row in rows for lit in row) for i in range(1, 5)]
+    words = list(product(BITS, repeat=len(degrees)))
+    scores = {z: loss(z, rows) for z in words}
+    for y, z in product(words, repeat=2):
+        changes = sum(d for d, a, b in zip(degrees, y, z) if a != b)
+        assert abs(scores[y]-scores[z]) <= changes
+    return len(words)**2
 
 
 if __name__ == '__main__':
@@ -140,3 +159,4 @@ if __name__ == '__main__':
     print(f"Verified {old} old raw words, {direct} independent spliced free-copy "
           f"event words, {odds} conditional-odds spans, {cells} exact accepted-law "
           "event cells, and the original-strength failure exponents.")
+    print(f"Verified {central_word_edits()} occurrence-weighted center edits and the partition threshold.")
