@@ -40,6 +40,33 @@ For a bridge of \(O(\log k)\) blocks, enumerate its shared bits and use the abov
 
 For a cubic simple example with a free third contact on every midpoint, subdivide each edge of an arbitrary simple cubic graph once. Connect the spare midpoint edge to the degree-two site obtained by subdividing one edge of a separate \(K_4\). Give every new vertex the two-contact geometry. There are six new blocks per edge and exactly one tenth of all blocks are dispersed. This realizes any cubic base, with no pins required on any of the sharing edges. The result leaves mixed layouts with three or more leads in a component of two-contact blocks as a separate question.
 
+## Independent dispersed ports on the same law
+
+Use this midpoint-and-lobe graph with positive identifications. At every two-contact block use the balanced native body and private pins giving the complementary-symmetric table \(H(x,y,z)\) of the earlier construction. A simultaneous flip of all lobe edge bits preserves every factor and interchanges the two values on its attachment. Thus the lobe contributes the same positive scalar to both values of the midpoint's third contact. Summing that contact gives a matrix proportional to
+\[
+               (3+t)\begin{pmatrix}1+t&2\\2&1+t\end{pmatrix}
+\]
+on the two midpoint leads. Use the cold dispersed pins at the original vertices, giving field \((t,1)\) and the matrix \(M=((t,1),(t,t))\) in row order. At \(t=1/64\), multiplying on both sides by these actual endpoint matrices gives, up to its computable scalar,
+\[
+     K=\begin{pmatrix}282689&12545\\12545&386\end{pmatrix},\qquad
+     d(K)=565378/815425.
+\]
+All sharing bits remain free. [Balanced native tables](two-exterior-contacts-in-one-released-fano-packet.md#the-exact-cost-of-true-one-edge-marginals) · [Dispersed native pins](cold-counting-hardness-on-dispersed-cubic-fano-ports.md#the-field-from-one-pinned-body-row)
+
+Choose an induced matching of at least \(n/12\) base edges by greedily discarding at most 18 edges per choice. Pin the remaining dispersed ports. The native conditional on the matched ports factors into two-port tables, each proportional to \(((1,a_j),(a_i,d(K)a_i a_j))\), where \(i,j\in\{0,1,2\}\) count ones among the other neighbors and \(a_i=64(12545/282689)^{3-i}(386/12545)^i\). For the entrywise square root \(S\) of the normalized table,
+\[
+  (\det S)^2=
+   \frac{(1-\sqrt{d(K)})^2a_i a_j}{(1+a_i+a_j+d(K)a_i a_j)^2}
+   >1/5100000 .
+\]
+Use \(d(K)<25/36\) and compare the nine rational bounds with numerator \(a_i a_j/36\). The squared singular values sum to one, so \(\|S\|^2<1-1/5100000\). For a proposal that makes the two lists of matched endpoints independent given the pins, its conditional affinity to the target is bounded by the norm of the tensor product of these matrices. Cauchy–Schwarz over the pins and marginalization over any native completion preserve the bound on full affinity. For mixture weights \(w_j\), apply square-root subadditivity and \(C\ge H^{-2}\) to obtain
+\[
+ C_{\rm native}\ge\frac{(1-1/5100000)^{-n/12}}{(\sum_j\sqrt{w_j})^2}.
+\]
+In particular a polynomial mixture of arbitrary single-port products, including the true one-port marginals, incurs exponential cost on these connected outputs. The complete joint sampler has cost one.
+
+On an even cycle plus antipodes the discrepancy is small at moderate sizes. Let \(u=(1,64)\), let \(K\) be the displayed integer matrix and set \(T_{ab,cd}=K_{ac}K_{bd}K_{cd}u_cu_d\) on the four column states. The seam swaps the two rails, so \(Z=\operatorname{tr}(T^{n/2}S)\) with \(S(a,b)=(b,a)\). Its restricted diagonal sums give the two true one-port probabilities \(p_c\). Replace each transfer entry by \(T_{ab,cd}^2/(p_c p_d)\), take the same twisted trace and divide by \(Z^2\). This is the complete reverse moment of the independent true marginals with exact conditional filling. Directed decimal interval arithmetic encloses it in \((1.00055123,1.00055124)\) at \(n=128\) and \((91.32697,91.32699)\) at \(n=1{,}048{,}576\).
+
 ## Exact sampling with arbitrarily large bridges
 
 At \(t=1/64\) the exact expected-polynomial native sampler also works without a size bound on the edge replacements. The partition then has an FPRAS. The bridge samplers and the following common update require no exact bridge partition.
@@ -68,3 +95,13 @@ Indeed each factor is in \([1-1/m,1+t^{-8}/m]\). Use independent baseline propos
 For each realized common array, its scores are rational. If every \(G_e\) has smaller cross odds at least \(3/25\), the binary deletion and rational rejection algorithm draws the baseline exactly with a fixed contraction margin below one. Each row ratio at a fixed neighboring port is still between \(t^2\) and \(t^{-2}\), by the pointwise single-endpoint comparison before averaging. Otherwise enumerate the \(2^n\) port words for the baseline. The actual smaller cross odds are at least \(((1-(7/9)^3)/(1+(7/9)^3))^2\). Multiplying this by \((99/101)^2\) still exceeds \(3/25\). Hoeffding's inequality with range at most \(t^{-4}\) and mean at least \(t^4\) gives probability at most \(8d\exp[-(m-1)t^{16}/5000]\) that any empirical score misses its mean by a relative \(1/100\). This pays for exhaustive enumeration when needed, even after conditioning the first map mark to miss, since the flag is independent of its arrays. Polynomial bit lengths follow from the constant-size rational endpoint tables at fixed \(t\). The winding draws can take random time; their unconditional mean cost is polynomial for every deterministic bridge and pin word. Restore fresh bridge words conditional on the final port word, then draw all named port and private fillings inside the bridges.
 
 For the partition, use the winding FPRAS on each bridge with its two dispersed ports pinned to each of the four words. Request relative accuracy \(\varepsilon/(100(d+1))\) with failure budget divided among the \(4d\) calls. On their joint success every table passes the same contraction test and their product on every port word has relative error at most \(\varepsilon/20\). Use binary deletion at relative accuracy \(\varepsilon/4\) for the estimated port model and include the exact ordinary and body constants. A failed contraction test can return any fixed positive value within the allowed failure event. For this estimated model the leaf log-odds bound gains at most a constant per incident edge, since each approximate row ratio differs by a factor at most \(101/99\) on the joint success event. Using the computable largest realized row-ratio bound gives polynomial time at every outcome, with score enclosures clipped to the trivial native partition bounds if necessary.
+
+## Logarithmically many exceptional stars on arbitrary cubic wirings
+
+There is a separate positive case at every fixed \(0<t<1\) that permits arbitrary contacts between stars. Evaluate the eight native boundary entries per cubic star and test its four complementary products. Choose a set of \(h\) free shared bits incident to every star failing the winding test, by taking one bit from each still-uncovered failing star. Pin these bits to zero. Every affected star has at most two remaining free contacts or was already certified and remains windable after pinning. The clamped law on complete native words therefore has an exact expected-polynomial draw.
+
+Take such a draw \(x_0\) and replace the selected shared bits by \(h\) independent fair bits to get \(x\). This map from \((x_0,b)\) to unpinned words is a bijection. Each changed bit touches at most three native rows per endpoint. For the native unnormalized weight \(W\), accept with probability \(t^{6h}W(x)/W(x_0)\), in \([t^{12h},1]\). The returned complete word has the exact native law. For \(h=O(\log k)\) the expected cost is polynomial. The acceptance probability is \(t^{6h}Z/(2^h Z_0)\); its polynomial lower bound and the clamped winding FPRAS give an FPRAS for \(Z\) as well. This argument permits components with arbitrarily many leads when the number of selected pins is logarithmic.
+
+## Reproducible controls
+
+The executable takes the printed rows, fixed body, exterior pins, temperature and the physical dispersed port labels. It recovers the two-terminal components from packet incidences. The checker uses cyclic diamond replacements and free midpoint lobes on an actual cubic base, including a signed, gauge-switched, partially pinned presentation. Across 21,888 printed rows it checks 72 edge entries, sums 8,192 native hidden words directly, compares 45 conditional port odds and scores six complete draws against every literal row. It also checks 6,144 double-crossing orbits, 16 reversible augmented flows, 128 common-map conditional laws, and all 1,024 words in a three-pin repair. The theoretical worst-case reference pool at \(t=1/64\) is large. The finite tests exercise its conditional law with two-element arrays and compare the exact flows, while the full literal draws use the enumerated-bridge implementation. [Bridge sampler and counting driver](../experiments/sampling_two_terminal_fano_bridges.py) · [Rows, common maps and moment intervals](../experiments/check_two_terminal_fano_bridges.py)

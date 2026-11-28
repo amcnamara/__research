@@ -8,8 +8,36 @@ from thermal_fano_exterior_sampling import ceil_log2
 
 
 class PortDeletion:
-    def __init__(self, law):
+    def __init__(self, law, *, measured_bonds=False):
         self.law = law
+        self.initial = {v: weights[1]/weights[0] for v, weights in law.fields.items()}
+        if measured_bonds:
+            # The actual decorated bonds can contract even below the dispersed thermal threshold.
+            floor = F(1)
+            radius = 0
+            for v, odds in self.initial.items():
+                links = law.neighbors[v]
+                if len(links) > 3:
+                    raise ValueError("the port deletion requires degree at most three")
+                width = ceil_log2(max(odds, 1/odds))
+                for mat in links.values():
+                    cross = mat[0][0]*mat[1][1]/(mat[0][1]*mat[1][0])
+                    floor = min(floor, cross, 1/cross)
+                    ratios = [mat[b][j]/mat[1-b][j] for b in (0, 1) for j in (0, 1)]
+                    width += ceil_log2(max(ratios))
+                radius = max(radius, width)
+            if floor <= F(1, 9):
+                raise ValueError("a measured port bond exceeds the two-child contraction range")
+            precision = 16
+            while True:
+                scale = 1 << precision
+                root = F(isqrt(floor.numerator*scale**2//floor.denominator), scale)
+                self.rate = 2*(1-root)/(1+root)
+                if self.rate < 1:
+                    break
+                precision *= 2
+            self.initial_error = F(3, 2)*len(self.initial)*radius
+            return
         t = law.t
         if (1+t)**2 >= 36*t:
             raise ValueError("the uniform binary-tree contraction requires (1+t)^2 < 36t")
@@ -21,14 +49,14 @@ class PortDeletion:
             if self.rate < 1:
                 break
             precision *= 2
-        self.initial = {v: weights[1]/weights[0] for v, weights in law.fields.items()}
+        self.initial_error = 21*len(self.initial)*ceil_log2(1/self.law.t)
 
     def depth(self, total_log_error):
         """Depth making the sum of the conditional log errors small on every word."""
         if total_log_error <= 0:
             raise ValueError("a positive error budget is required")
         n = len(self.initial)
-        error = 21*n*ceil_log2(1/self.law.t)
+        error = self.initial_error
         depth = 0
         while error > total_log_error and depth < n:
             error *= self.rate
