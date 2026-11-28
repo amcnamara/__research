@@ -75,6 +75,14 @@ The estimate uses \(aJ\kappa\le1/700\), \(a>96\) and \(\theta<\kappa/1024\). To 
 
 From the OR-only law, the probability of passing \(A\) is below \(2^{-706t}\). A word of weight \(18t\) satisfies \(B\) by choosing one endpoint from each OR, and every joint word costs at least \(8t\) more. Apply the same counting argument. From the exactly samplable \(A\) law the reverse acceptance is below \(2^{-1774t}\). For these two distributions the largest possible probability of identical full draws in any coupling is \(\pi(E)/\max\{\pi(A),\pi(B)\}<2^{-1774t}\). Their Hellinger affinity is the geometric mean of the two conditional acceptance probabilities, below \(2^{-1240t}\). Both identities follow by summing the common density on \(E\). Thus two full physical samplers can be supplied to an algorithm for the joint first bit. The cost of enforcing their intersection is exponential for rejection and for waiting for agreement.
 
+### Hamming repairs of the incoming samples
+
+Even a repair chosen after seeing the full draw must supply the missing odd parities. Start with an exact draw from any two rounds. Its support contains at most \(2^{18t}\) syndromes, since it includes a fixed matching with two allowed patterns per pair. It has a witness of weight at most \(24t\). Reaching the joint support after at most \(\lfloor7t/4\rfloor\) parity edits requires an initial weight of at least \(26t-7t/4=24t+t/4\). Its probability is below
+\[
+       \Phi\,2^{18t-89t/4}<2^{-4t}.
+\]
+For the two executable inputs \(A,B\), allow as many as \(\lfloor15t/2\rfloor\) edits. The required starting weight is at least \(18t+t/2\). The OR matching has \(3^{18t}<2^{29t}\) syndromes and an \(18t\)-weight witness. The fixed quartet law has \(2^{9t}\) syndromes and a \(6t\)-weight witness. Hence the success probability on either incoming law is less than \(\Phi\,2^{29t-89t/2}<2^{-15t}\). This covers all choices of which coordinates to edit, including exhaustive search for the best repair. A union bound multiplies these probabilities by the number of attempts when a fresh draw from the chosen input law is available at each attempt. Arbitrary microscopic completion preserves the syndrome obstruction.
+
 ## Executable checks
 
 The four-edge checker rebuilds two interleaved four-edge tables from 28,874 relabeled, dispersed printed rows, with all 24 outputs per edge, and checks 29,898 actual host neighborhoods. A smaller two-copy path with all parents free exercises 12 opened-spacer coefficients, two count enclosures against separate parity-pinned sums, and six complete draws with independent literal atom-weight comparisons. [Four-edge physical checks](../experiments/check_four_edge_parity_blocks.py)

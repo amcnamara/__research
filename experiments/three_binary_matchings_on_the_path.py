@@ -256,11 +256,16 @@ def guarded_controls():
 
 def two_round_controls():
     # Enumerate over one matching's pairs and test the other matching.
-    layers = matchings([(-1, 2, -3)])
+    rows = [(-1, 2, -3)]
+    layers = matchings(rows)
+    joint = {encode(rows, x, [selected]) for x in range(8)
+             for selected in [None] + [i for i, v in enumerate(rows[0]) if truth(v, x)]}
+    repairable = joint | {word ^ (1 << site) for word in joint for site in range(36)}
     probability = Fraction(1, 2)
-    totals = []
+    totals, repairs = [], []
     for i, j in combinations(range(3), 2):
         counts = Counter()
+        weights, successful = Counter(), Counter()
         alternatives = []
         for (a, b), mask in layers[i]:
             alternatives.append([((x << a) | (y << b)) for x, y in product(range(2), repeat=2)
@@ -269,10 +274,22 @@ def two_round_controls():
             word = sum(pieces)
             if accepts(layers[j], word):
                 counts[word & 1] += 1
+                weights[word.bit_count()] += 1
+                if word in repairable:
+                    successful[word.bit_count()] += 1
         for bit in range(2):
             assert score(36, (layers[i], layers[j]), [(1, probability)], {0: bit}) == Fraction(counts[bit], 2**36)
         totals.append(sum(counts.values()))
-    return totals
+        # At q=2^-89 this bounds every one-site repair, using the exact
+        # total mass of the prefix and the physical distortion <2 for t=1.
+        total = sum(n << (89*(36-w)) for w, n in weights.items())
+        hits = sum(n << (89*(36-w)) for w, n in successful.items())
+        assert 0 < 32*hits < total
+        repairs.append(sum(successful.values()))
+    assert 3**18 < 2**29
+    assert Fraction(36, 200) + 18 - Fraction(89, 4) < -4
+    assert Fraction(36, 200) + 29 - Fraction(89, 2) < -15
+    return totals, repairs
 
 
 def main():
@@ -291,7 +308,7 @@ def main():
     print("Fixed-round words and accepted encodings:", support_controls())
     print("Exact local helper sums:", local_mass_controls())
     print("Guarded (old optimum, edges, floor log2 correct odds), output roles:", guarded_controls())
-    print("Two-round fair-reference support counts:", two_round_controls())
+    print("Two-round support and one-edit repair counts:", two_round_controls())
 
 
 if __name__ == "__main__":
