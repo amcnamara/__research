@@ -6,6 +6,10 @@ Invariant truth updates of radius $n/4$ on a connected signed YES family have ex
 
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $1-2^{-K/160}$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $2^{-K/200}$ error. [Full physical repair bounds](sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
+## Reading the cold wrong-start walk at a deterministic time
+
+For the printed one-edge heat bath on the connected YES corner family, a deterministic first-parity readout is correct with probability below $2^{-332000}$ for the first $10^6 k$ updates. On prime-side switch clouds its probability is at most $2^{-20}+2^{-98}+o(1)$ at every $k^{4+\epsilon}\le t\le\operatorname{poly}(k)$, with at most $O(k^2)$ times above $1/3$ over such a polynomial run from time zero. The bounds allow every legal private order and original admissible strength at its fixed cold penalty. [Local conditional tests](fixed-time-local-errors-in-the-cold-parity-walk.md) · [Prime-side comparison and exact checks](prime-side-switch-clouds-in-the-cold-parity-walk.md)
+
 ## Forgetting the signed attachments of a private clause cycle
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
