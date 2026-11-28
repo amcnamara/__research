@@ -1,5 +1,9 @@
 # Research state
 
+## Cluster recoloring on a connected equality cycle · November 28, 2026
+
+For the homogeneous active source at fixed wall odds $t$, Swendsen–Wang recoloring from either monochromatic solution has polynomial relative second moment exactly when $n((1-t)/2)^{2s}=O(\log n)$ after $s$ sweeps. The proof controls each final wall pattern despite the cycle's parity constraint. Exact enumeration verified 4,080 transition probabilities. A count recurrence gives evaluable proposal densities and a logarithmic-sweep benchmark for cluster proposals. Extension to the full physical ring requires control of selector and bridge weights. [Proof and checker](branches/swendsen-wang-burn-in-on-an-equality-cycle.md)
+
 ## Hourly research audit · November 28, 2026, 09:00 UTC
 
 **What changed.** A constant-gap SAT instance can now be encoded by connected, bounded-occurrence signed ternary not-all-equal (NAE) clauses so that on every YES instance the satisfying assignments affinely span the entire Boolean cube, auxiliary sites included. Every nonconstant parity varies across witnesses. The reduction preserves the exact minimum *number* of violations and loses only a fixed factor in the fraction. The 08:00 program of contracting certified equalities can help on structured inputs. Even knowing every affine equality shared by all global witnesses gives it no reduction on this complete image. Choosing a restriction that preserves at least one witness remains a different and consequential operation. Earlier robust-satisfiability work establishes hardness with two-site flexibility. The contribution here is the all-parity promise on the raw ternary variables together with bounded degree and quantitative soundness. [Reduction and prior work](branches/full-affine-hull-on-a-native-gap-image.md)
