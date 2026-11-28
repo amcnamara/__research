@@ -22,6 +22,10 @@ At the next checkpoint use this restriction to transfer a grid width lower bound
 
 The expander memory bound also holds for adaptive address choices, arbitrary transcript postselection and expected work. Linear occupied-address feedback attains the information bound for exact generation on sign-balanced homogeneous references. Can a uniform sampler perform the microscopic correction within the same logarithmic internal space and linear feedback budget on these expanders? [Controlled resource tradeoff](branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
+## Nonzero parity demands after the homogeneous grid case
+
+The actual physical law under sparse homogeneous checks can be sampled exactly even on large grids. For a feasible nonzero syndrome, how does the cost depend on the smallest support producing that syndrome? One test is to translate a homogeneous full draw by flipping one actual output on every edge of a known short support and price the physical weight ratio. Long supports with many nearly optimal alternatives remain the test for unrestricted planar joins. [Solved homogeneous and overlapping-exclusion cases](branches/overlapping-parity-exclusions-on-the-physical-xor-path.md)
+
 ## One conditional bit under two disjoint rounds
 
 A fixed positive soft penalty on the displayed matching erases the first-bit separation on a connected degree-16 NO family at every original strength. Can a bounded-degree expander enforcing consistency protect a specified readout while keeping both observation rounds disjoint? The hard-matching estimator remains open. [Calibration transfer and exponential recovery scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)

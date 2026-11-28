@@ -16,6 +16,10 @@ Retire the helper-summed one-site heat bath from a fair old word as a universal 
 
 A singleton vote succeeds on the seven-corner controls. A connected family of four-clause XOR packets hides the native verifier from every one- and two-position sign histogram, even when the sampler can supplement them by nearly half as many classical parity reads as there are packets. Read the four forbidden corners together on repeated scopes. When they form a parity class, several packets can be solved together by binary elimination. General signed inputs can contain residual clauses outside such a subsystem. [Exact read budget and physical comparison](branches/signed-pair-summaries-on-affine-sat.md)
 
+## Testing observations against the all-even syndrome
+
+Use the exact physical sampler for sparse tables that accept the all-even syndrome. Both rounds of overlapping binary exclusions can be handled together at the original strengths. For parity joins, the homogeneous demand now supplies a growing grid control. A general affine method must handle the prescribed nonzero right sides of the guarded construction as well as its local incidence. [Physical algorithm and sequential-rejection bound](branches/overlapping-parity-exclusions-on-the-physical-xor-path.md)
+
 ## Composing two rounds of disjoint observations
 
 Keep the hard matching in the fixed first-edge SAT readout. A constant disagreement penalty admits a single break between calibration and guard, and the full prefix transfer makes the actual first parity favor zero on both promises. For a finite-temperature readout, an alternative copy construction must control the cost of long disagreements. [Local physical comparison and penalty scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
