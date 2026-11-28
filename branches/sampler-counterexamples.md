@@ -24,6 +24,10 @@ On two rails, radius two on the signed quotient gives a perfect word with certai
 
 With at most two occurrences per variable, a consistent signed pair prefix always has a perfect extension. At three occurrences, even with a previous perfect completion supplied, a specific next pair on an all-positive linear parent can encode the exact minimum loss of an arbitrary signed NAE input. For a distinct representative in every original row, the number of choices omitting the representative bounds the additive error in the computed minimum loss. [Proof and checks](extending-opposed-pairs-at-three-occurrences.md)
 
+## Dense pairwise Gibbs proposals
+
+On the connected joined equality expanders at each original strength, one legal private-edge order gives linearly many three-site interactions after observing the full raw exterior. The full second moment of every single complete-graph pairwise source with arbitrary conditional completion is exponential. Comparing two products with identical pair marginals handles couplings between different triples. Each local wired law admits an exact three-body fit. Polynomial mixtures of dense laws are open. [Proof](a-three-body-obstruction-to-dense-pairwise-source-laws.md) · [Physical traces and finite information tests](../experiments/dense_pairwise_three_site_obstruction.py)
+
 ## Gibbs proposals on learned raw graphs
 
 One sequence of joined-expander layouts at each original strength forces exponential full physical cost for polynomial mixtures on learned graphs of bounded Hall ratio. This includes bounded degree and dense bipartite graphs. Protected groups of increasing size also give a stretched-exponential bound for a small positive power of \(\log n\) in the Hall ratio. A normalized linear-edge clique trial passes all the named covariance floors and fails the physical cut test. [Proof](learned-raw-graphs-on-joined-expanders.md) · [Exact controls](../experiments/learned_joined_raw_graphs.py)
