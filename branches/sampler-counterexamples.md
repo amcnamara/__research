@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Product parents after rare physical XOR observations
+
+On a connected 24-copy path of 2s−1 edges, fix 23 ones and one zero on each odd edge and leave the even edges free. Under the full physical law this event has probability at most (2λ exp(.006))ˢ at every original strength and private order. Conditional on the event, any mixture of T product laws on the 2s parent bits has full relative second moment at least (19/10)ˢ/(4T), with arbitrary access to the observations and arbitrary completion given the sampled parents. A two-parent transfer and exact physical completion on this very mask give C=1. General balanced observed edges, short informative runs and logarithmically many additional parent cuts also admit exact normalized draws. [Proof, sampler and literal controls](physical-xor-output-pins-between-parent-resets.md)
+
 ## Repairing broken classes in the Fano lift
 
 On connected eight-diamond cycles the unrestricted native minimum is one failed row per cell. A conditional choice of each broken class attains the three-row damage budget even though its common fair-bit cost can be four. With the budget raised to four, two oppositely signed eleven-edge sharing components have optimal coherent loss four and unrestricted loss three per cell. [Theorem and checked native words](repairing-fano-classes-with-common-neighbor-values.md)
