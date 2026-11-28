@@ -8,6 +8,8 @@ A subsequent construction certifies a deterministic order for the wall/ones obse
 
 When the constructor may also choose the selector roles, an all-strength deterministic result now covers wall/ones, every fixed pattern length, and a small explicit logarithmic range. The random generator here still accepts an arbitrary role allocation. [Deterministic construction with chosen roles](a-deterministic-cycle-layout-at-every-original-strength.md)
 
+The same supplied allocations now admit a deterministic adverse ordering for wall/ones, fixed cyclic lengths and a small explicit coefficient times $\log n$. Reaching the full randomized logarithmic range with a deterministic order remains open. [Prescribed-role construction](adverse-cycle-orders-with-prescribed-selector-roles.md)
+
 ## Choosing one computable scalar model
 
 Write \(y\) for the whole Boolean word, including gates and rewards. A uniform order \(\sigma\) of the \(M\) labeled body edges gives it weight \(h_\sigma(y)=\operatorname{tr}\prod_i P_{c_{\sigma(i)}(y)}\) before the read-only probe is appended. There are \(j=aV(y)\) false letters when \(V(y)\) printed clauses fail before repetition. Put \(G_j=\mathbb E_\sigma h_\sigma(y)\) and \(Z_A=\sum_y G_{aV(y)}\). The joint probability \(\mathcal A(y,\sigma)=h_\sigma(y)/(M!Z_A)\) has Boolean marginal \(G_j/Z_A\). Including the actual probe and its shifted outgoing bridge changes the **joint normalized density** by factors bounded above and below by positive constants. The preceding transfer proof gives these bounds uniformly in \(y,\sigma,n\). [Probe and positive matrices](permuted-private-edges-on-the-physical-cycle.md#the-two-positive-transfer-matrices)
