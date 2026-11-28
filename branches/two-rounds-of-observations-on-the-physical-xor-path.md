@@ -51,3 +51,5 @@ Applying the same transfer with the first bit fixed to either value gives its re
 ## Verification
 
 Run `python3 -B experiments/check_two_layers_of_path_observations.py`. The checker constructs both layers, exhausts their joint support on short examples, compares both orders of conditioning, and decodes the first edge on guarded YES and NO fixtures. On the guarded 32-clause examples it uses 2,730 path edges and 65,520 named output positions. [Construction and exact controls](../experiments/check_two_layers_of_path_observations.py)
+
+Run `python3 -B experiments/scoring_two_binary_observation_layers.py` for the binary-table transfer. Its scorer accepts the two lists of tables, chart weights and odd probabilities, and optional pins. The controls compare 1,293 exact scores against enumeration on 324 layer pairs, including parallel constraints, cycles and isolated sites. [Transfer scorer and checks](../experiments/scoring_two_binary_observation_layers.py)
