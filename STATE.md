@@ -26,7 +26,7 @@ On the two joined equality expanders with \(n\) source sites, one ordinary clust
 
 ## Thermal sign queries on an equality path · November 28, 2026
 
-At fixed active error rate $p$ on $n$ independently signed path edges, an adaptive sampler can leave $2pn+O(\sqrt n)$ signs unread and retain bounded worst-signing importance cost on the entire source word. An excess over $2pn$ larger than $O(\sqrt{n\log n})$ precludes polynomial cost. The exact minimax reduction and a proposal attaining the order bounds cover all thermal error counts. [Theorem and query model](branches/thermal-query-threshold-on-a-signed-equality-path.md)
+At fixed active error rate $p$ on $n$ independently signed path edges, an adaptive sampler can leave $2pn+O(\sqrt n)$ signs unread and retain bounded worst-signing importance cost on the entire source word. An excess over $2pn$ larger than $O(\sqrt{n\log n})$ precludes polynomial cost. The exact minimax reduction and a proposal attaining the order bounds cover all thermal error counts. A signed cycle with unknown parity has the same bounded and polynomial thresholds. An exact cycle sampler always leaves at least one edge unread and leaves $2p(1-p)n+o(n)$ unread on average. Exactness on every signing is impossible if two edges must always remain unread. [Cycle theorem and sampler](branches/thermal-queries-on-a-signed-equality-cycle.md) [Theorem and query model](branches/thermal-query-threshold-on-a-signed-equality-path.md)
 
 ## A small removable addition on every gap-YES · November 28, 2026
 
