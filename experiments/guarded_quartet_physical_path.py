@@ -1,0 +1,390 @@
+"""Exact full conditioning of the printed XOR path on the registered guarded quartet evidence."""
+
+from collections import defaultdict
+from copy import copy
+from dataclasses import dataclass
+from fractions import Fraction as F
+from functools import lru_cache
+from itertools import product
+from math import prod
+from random import SystemRandom
+
+from affine_path_uniform_filter import guarded
+from affine_physical_xor_path import from_affine_clauses, local_interval, sites
+from compressing_native_right_extension_messages import reduce_equations
+from helper_summed_affine_switch_walk import quartet_rows
+from known_parent_xor_gas import BITS, WeightedGas, chart_factors, chart_selector
+from passive_packet_perfect_sample import weighted_index
+from reading_one_affine_path_syndrome import evidence, syndrome_word
+from xor_output_parity_path import parity_suffix
+from xor_output_pin_resets import ordered_path
+
+
+def scatter(word, edges):
+    return sum(((word >> j) & 1) << edge for j, edge in enumerate(edges))
+
+
+def gather(word, edges):
+    return sum(((word >> edge) & 1) << j for j, edge in enumerate(edges))
+
+
+@dataclass(frozen=True)
+class Cell:
+    roots: tuple
+    edges: tuple
+    # At each switch and each boundary assignment, all distinct private output patterns.
+    patterns: tuple
+
+
+class PacketCode:
+    def __init__(self, width, fixed, cells):
+        self.width, self.fixed, self.cells = width, fixed, tuple(cells)
+        self.roots = tuple(sorted({v for cell in self.cells for v in cell.roots}))
+        covered = set(fixed[0])
+        if covered != set(fixed[1]) or not any(fixed[0][j] != fixed[1][j] for j in covered):
+            raise ValueError("fixed coordinates must distinguish the switch sectors")
+        if any(bit not in BITS for sector in fixed for bit in sector.values()):
+            raise ValueError("invalid fixed syndrome")
+        self.position = {}
+        self.inverse = []
+        for i, cell in enumerate(self.cells):
+            if len(set(cell.roots)) != len(cell.roots) or len(set(cell.edges)) != len(cell.edges):
+                raise ValueError("duplicate cell boundary or edge")
+            if covered.intersection(cell.edges):
+                raise ValueError("a physical syndrome belongs to two packets")
+            covered.update(cell.edges)
+            self.position.update({edge: (i, j) for j, edge in enumerate(cell.edges)})
+            inverse = []
+            for layer in cell.patterns:
+                if len(layer) != 1 << len(cell.roots) or not all(layer):
+                    raise ValueError("each local boundary needs a nonempty table")
+                row = {}
+                for boundary, options in enumerate(layer):
+                    for word in options:
+                        if word < 0 or word >> len(cell.edges) or word in row:
+                            raise ValueError("each local syndrome must identify its boundary and private word")
+                        row[word] = boundary
+                inverse.append(row)
+            if len(inverse) != 2:
+                raise ValueError("expected two switch sectors")
+            self.inverse.append(inverse)
+        if covered != set(range(width)):
+            raise ValueError("the packets must cover the physical path")
+
+    def fixed_word(self, switch):
+        return sum(bit << j for j, bit in self.fixed[switch].items())
+
+    def decode(self, word):
+        if word < 0 or word >> self.width:
+            return None
+        for y in BITS:
+            if all(((word >> j) & 1) == v for j, v in self.fixed[y].items()):
+                break
+        else:
+            return None
+        roots, packets = {}, {}
+        for i, cell in enumerate(self.cells):
+            local = gather(word, cell.edges)
+            boundary = self.inverse[i][y].get(local)
+            if boundary is None:
+                return None
+            for j, v in enumerate(cell.roots):
+                value = (boundary >> j) & 1
+                if roots.setdefault(v, value) != value:
+                    return None
+            packets[i] = local
+        return y, roots, packets
+
+    def full_words(self, switch):
+        for values in product(BITS, repeat=len(self.roots)):
+            roots = dict(zip(self.roots, values))
+            options = [cell.patterns[switch][boundary_word(cell, roots)] for cell in self.cells]
+            for words in product(*options):
+                yield self.fixed_word(switch) | sum(scatter(w, cell.edges) for w, cell in zip(words, self.cells))
+
+
+def boundary_word(cell, roots):
+    return sum(roots[v] << j for j, v in enumerate(cell.roots))
+
+
+def quartet_code(path_order):
+    k = len(path_order)
+    if k == 0 or k % 455 or set(path_order) != set(range(k)):
+        raise ValueError("expected 455 syndrome coordinates per eight quartets")
+    n = 8*k//455
+    local_rows = guarded([(1, 2*s, 3*t) for s, t in product((-1, 1), repeat=2)], 3, 0)
+    tables = tuple(tuple(tuple(syndrome_word(local_rows, (u & 1) | (z << 1) | (y << 3) | ((u >> 1) << 4))
+                               for u in range(32)) for z in range(4)) for y in BITS)
+    calibrators = 7*(n//8)
+    fixed = tuple({path_order[j]: (syndrome_word([(1, 1, 1)], y) >> (j % 7)) & 1
+                   for j in range(calibrators)} for y in BITS)
+    cells = [Cell((i, (i+1) % n), tuple(path_order[calibrators+56*i:calibrators+56*(i+1)]), tables)
+             for i in range(n)]
+    return PacketCode(k, fixed, cells)
+
+
+def recognize_quartet(path_order, rows):
+    """Recognize the registered affine row space in either physical path traversal."""
+    k = len(path_order)
+    if not k or k % 455:
+        raise ValueError("the length does not encode an integral guarded quartet cycle")
+    n = 8*k//455
+    canonical = evidence(guarded(quartet_rows(n), 2*n, n//8))
+    basis = reduce_equations(rows)
+    for order in (tuple(path_order), tuple(reversed(path_order))):
+        if reduce_equations((sum(1 << order[j] for j in sites(mask)), rhs) for mask, rhs in canonical) == basis:
+            return quartet_code(order)
+    raise ValueError("the supplied affine observations do not match the registered quartet cycle")
+
+
+def host_bound(coupling):
+    if coupling < 3:
+        raise ValueError("the selector strip requires J >= 3")
+    selectors = 1204+336*120
+    spacers = 8072+max(2016, 32*coupling+1010+F(2, 96))+336*1008
+    return F(selectors, 2**96) + spacers/(102400*(F(63, 8)*coupling+F(9, 2)))
+
+
+class PhysicalPacketPath:
+    def __init__(self, local, code):
+        self.local, self.stage, self.code = local, local.stage, code
+        st = self.stage
+        if len(st.edge_groups) != code.width or st.syndromes:
+            raise ValueError("expected one originally free physical parity per code coordinate")
+        self.edges = tuple(range(code.width))
+        self.copies = len(st.edge_groups[0])
+        self.signs = sum((sum(st.base.groups[g].table[0] for g in groups) % 2) << i
+                         for i, groups in enumerate(st.edge_groups))
+        self.reference_pairs = []
+        for b in BITS:
+            lam = st.base.penalty
+            p = 2*lam/(1+lam)**2 if b else lam/(1+lam)
+            mean = (1-2*p)**self.copies
+            self.reference_pairs.append(((1+mean)/2, (1-mean)/2))
+        self.free_reference = tuple(st.source.reference(b) for b in BITS)
+        self._edge_reference = lru_cache(maxsize=10*code.width)(self.edge_reference)
+        self._table = lru_cache(maxsize=16*len(code.cells)+1)(self.table)
+        self._ports = None
+
+    def ports(self):
+        if self._ports is None:
+            st = self.stage
+            zones = [frozenset().union(*(st.zones[j] for j in cell.edges)) for cell in self.code.cells]
+            neighbors = defaultdict(set)
+            for cell, zone in zip(self.code.cells, zones):
+                for root in cell.roots:
+                    neighbors[root].update(zone)
+            joined = [zone.union(*(neighbors[v] for v in cell.roots)) for cell, zone in zip(self.code.cells, zones)]
+            ports = []
+            for v, physical in enumerate(st.at):
+                indices = {self.code.position[j][0] for j in physical if j in self.code.position}
+                ports.append(st.port(v).union(*(joined[i] for i in indices))-{v})
+            self._ports = tuple(ports)
+        return self._ports
+
+    def table(self, phase, switch, index, boundary):
+        cell = self.code.cells[index]
+        even, odd = self.reference_pairs[phase]
+        offset = gather(self.signs, cell.edges) if phase else 0
+        options = cell.patterns[switch][boundary]
+        weights = tuple((odd/even)**(word ^ offset).bit_count() for word in options)
+        return options, weights, sum(weights)
+
+    def edge_reference(self, i, phase, inputs):
+        st = self.stage
+        h = dict(zip(st.scopes[i], inputs))
+        tables = st.tables(i, (phase,)*st.base.n, h, {}, ())
+        return parity_suffix(st.pairs(i, tables))[0]
+
+    def clamped(self, edges, word):
+        """A view with fresh target-dependent denominators and the ordinary one-edge host."""
+        st = self.stage
+        view = copy(st)
+        targets = [None]*len(st.members)
+        for i in edges:
+            targets[i] = (word >> i) & 1
+        view.targets = tuple(targets)
+
+        def denominator(i, b, inputs):
+            if targets[i] is None:
+                return st._block_ref(i, b, inputs)
+            return self._edge_reference(i, b, inputs)[targets[i]]
+
+        view._block_ref = denominator
+        return view
+
+    def label(self, candidates, rng):
+        """Erase the auxiliary phase after choosing the candidate by its canonical physical mass."""
+        if len(candidates) == 1:
+            return candidates[0][0]
+        charts = [(label, PacketChart(self, b, y, roots, packets))
+                  for label, y, roots, packets in candidates for b in BITS]
+        gases = [chart.gas() for _, chart in charts]
+        choose = chart_selector(gases, [chart.reference for _, chart in charts])
+        while True:
+            j = choose(rng)
+            label, chart = charts[j]
+            parts = gases[j].sample(gases[j].host, rng)
+            tau, _ = self.stage.base.objects(chart.phase, frozenset().union(*parts))
+            if chart.phase == int(2*sum(tau) > self.stage.base.n):
+                return label
+
+    def prepare_sampler(self):
+        code = self.code
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            y = self.label([(y, y, {}, {}) for y in BITS], rng)
+            roots, packets = {}, {}
+            for v in code.roots:
+                roots[v] = self.label([(bit, y, roots | {v: bit}, {}) for bit in BITS], rng)
+            word = code.fixed_word(y)
+            for i, cell in enumerate(code.cells):
+                options = cell.patterns[y][boundary_word(cell, roots)]
+                packets[i] = self.label([(u, y, roots, packets | {i: u}) for u in options], rng)
+                word |= scatter(packets[i], cell.edges)
+            full = self.clamped(self.edges, word).prepare_full_sampler()
+            return self.local.body.named_draw(*full(rng))
+        return draw
+
+    def count_interval(self, epsilon, switch=None):
+        epsilon = F(epsilon)
+        if not 0 < epsilon <= 1 or switch not in (None, 0, 1):
+            raise ValueError("invalid relative error or switch")
+        switches = BITS if switch is None else (switch,)
+        n = self.stage.base.n
+        if n > 1 and epsilon < F(4, 1 << n):
+            value = sum(self.clamped(self.edges, word).exact_count()
+                        for y in switches for word in self.code.full_words(y))
+            return value, value
+        lo = hi = 0
+        for y, b in product(switches, BITS):
+            chart = PacketChart(self, b, y, {}, {})
+            gas = chart.gas()
+            left = right = chart.reference
+            for _, _, a, d in chart_factors(gas, epsilon/(8*len(gas.host))):
+                left *= a
+                right *= d
+            lo += left
+            hi += right
+        retained = F(1) if n == 1 else 1-F(1, 1 << n)
+        return self.stage.scale*lo*retained, self.stage.scale*hi
+
+    def observation_probability(self, epsilon):
+        lo, hi = self.count_interval(F(epsilon)/4)
+        base_lo, base_hi = local_interval(self.stage, F(epsilon)/4)
+        return F(lo, base_hi), min(F(1), F(hi, base_lo))
+
+    def switch_probability(self, value, epsilon):
+        lo, hi = self.count_interval(F(epsilon)/4, value)
+        base_lo, base_hi = self.count_interval(F(epsilon)/4)
+        return F(lo, base_hi), min(F(1), F(hi, base_lo))
+
+    def atom_probability(self, parents, completion, epsilon):
+        weight = self.stage.atom_weight(parents, completion)
+        if not weight:
+            return F(0), F(0)
+        word = sum((sum(completion[1][g][0] for g in gs) % 2) << i
+                   for i, gs in enumerate(self.stage.edge_groups))
+        if self.code.decode(word) is None:
+            return F(0), F(0)
+        lo, hi = self.count_interval(epsilon)
+        return F(weight, hi), min(F(1), F(weight, lo))
+
+
+class PacketChart:
+    def __init__(self, path, phase, switch, roots, packets):
+        self.path, self.phase, self.switch = path, phase, switch
+        self.roots, self.packets = dict(roots), dict(packets)
+        code = path.code
+        if not self.roots.keys() <= set(code.roots) or any(v not in BITS for v in self.roots.values()):
+            raise ValueError("invalid boundary pin")
+        if not self.packets.keys() <= set(range(len(code.cells))):
+            raise ValueError("invalid packet pin")
+        even, odd = path.reference_pairs[phase]
+        mask = sum(1 << e for e in code.fixed[switch])
+        distance = ((code.fixed_word(switch) ^ (path.signs if phase else 0)) & mask).bit_count()
+        mass = path.free_reference[phase]*even**code.width*(odd/even)**distance
+        mass *= 1 << (len(code.roots)-len(roots))
+        for i, cell in enumerate(code.cells):
+            totals = set()
+            for z in range(1 << len(cell.roots)):
+                if any(self.roots.get(v, (z >> j) & 1) != (z >> j) & 1 for j, v in enumerate(cell.roots)):
+                    continue
+                options, weights, total = path._table(phase, switch, i, z)
+                if i in self.packets:
+                    if not set(cell.roots) <= self.roots.keys():
+                        raise ValueError("fix the two boundary bits before choosing a packet")
+                    total = weights[options.index(self.packets[i])]
+                totals.add(total)
+            if len(totals) != 1:
+                raise ValueError("the reference packet mass depends on a free boundary bit")
+            mass *= totals.pop()
+        self.reference = mass
+
+    def reads(self, component):
+        st, code = self.path.stage, self.path.code
+        edges = sorted({i for v in component for i in st.at[v] if i < code.width})
+        cells = defaultdict(list)
+        for edge in edges:
+            if edge in code.position:
+                i, slot = code.position[edge]
+                cells[i].append((edge, slot))
+        roots = sorted({v for i in cells for v in code.cells[i].roots} - self.roots.keys())
+        return edges, cells, roots
+
+    def projected(self, i, slots, roots):
+        cell = self.path.code.cells[i]
+        options, weights, total = self.path._table(self.phase, self.switch, i, boundary_word(cell, roots))
+        if i in self.packets:
+            options, weights, total = (self.packets[i],), (1,), 1
+        probabilities = defaultdict(F)
+        for word, weight in zip(options, weights):
+            projection = sum(((word >> slot) & 1) << edge for edge, slot in slots)
+            probabilities[projection] += F(weight, total)
+        return tuple(probabilities.items())
+
+    def activity(self, component):
+        st = self.path.stage
+        if 2*sum(v < st.base.n for v in component) > st.base.n:
+            return F(0)
+        edges, cells, free = self.reads(component)
+        mixtures = defaultdict(F)
+        for assignment in product(BITS, repeat=len(free)):
+            roots = self.roots | dict(zip(free, assignment))
+            tables = [self.projected(i, slots, roots) for i, slots in cells.items()]
+            for choices in product(*tables):
+                word = self.path.code.fixed_word(self.switch) | sum(z for z, _ in choices)
+                mixtures[word] += prod(p for _, p in choices)/F(1 << len(free))
+        return sum(p*self.path.clamped(edges, w).activity(self.phase, component) for w, p in mixtures.items())
+
+    def thin(self, component, rng):
+        edges, cells, free = self.reads(component)
+        roots = self.roots | {v: rng.randrange(2) for v in free}
+        word = self.path.code.fixed_word(self.switch)
+        for i, slots in cells.items():
+            choices = self.projected(i, slots, roots)
+            z, _ = choices[weighted_index([p for _, p in choices], rng)]
+            word |= z
+        return self.path.clamped(edges, word).trial(self.phase, component, rng) is not None
+
+    def gas(self):
+        st = self.path.stage
+        rate = min(st.base.penalty, F(1, 2**96)) if st.base.n == 1 else st.base.penalty
+        rates = [rate]*st.base.n+[st.theta]*len(st.base.letters)
+        return WeightedGas(self.path.ports(), rates, self.activity, self.thin)
+
+
+def from_quartet_clauses(clauses, spacer, demand_after, equations, parent_pins=None, demand_step=None):
+    target = from_affine_clauses(clauses, spacer, demand_after, {}, equations, parent_pins, demand_step)
+    st = target.local.stage
+    if not target.system.consistent:
+        raise ValueError("the supplied observations are inconsistent")
+    by_edge = {st.scopes[i]: i for i in range(len(st.edge_groups))}
+    walk = ordered_path(st.count, by_edge)
+    order = [by_edge[tuple(sorted(e))] for e in zip(walk, walk[1:])]
+    code = recognize_quartet(order, target.system.basis)
+    path = PhysicalPacketPath(target.local, code)
+    if path.signs:
+        raise ValueError("the registered reference requires unsigned aggregate XORs")
+    return path
