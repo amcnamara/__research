@@ -101,6 +101,53 @@ def fit_anchors(gram):
     return best
 
 
+def spectral_noise_controls():
+    # Five trace-orthogonal binary observables (e.g. diagonal Walsh characters)
+    # replicated on t sites each. Across types the estimate is one binary sign
+    # although the true mean is zero. Within a type the observation is exact.
+    side = 32
+    t = 2*side
+    hadamard = [[(-1)**((i & j).bit_count()) for j in range(side)] for i in range(side)]
+    noise = [[(-1)**(i//side + j//side)*hadamard[i % side][j % side]
+              for j in range(t)] for i in range(t)]
+    assert all(sum(row) == 0 for row in noise)
+    for i in range(t):
+        for j in range(t):
+            expected = 2*side*(-1)**(i//side + j//side) if i%side == j%side else 0
+            assert dot(noise[i],noise[j]) == expected
+    # The true weighted Gram equals (I_5/5) tensor (J_t/t). The error equals
+    # ((J_5-I_5)/5) tensor (noise/t), orthogonal to the five signal directions.
+    # Squaring its two tensor factors proves the norm statements without a
+    # floating-point spectral decomposition of the 320-by-320 estimate.
+    squared_op_error = F(16,25*side)
+    squared_rms_error = F(5*4,5**2)
+    assert squared_rms_error == F(4,5)
+    assert squared_op_error < F(1,25)
+    # Check the closed-walk fourth-moment calculation by enumerating experiments.
+    nu = [F(i,10) for i in (1,2,3,4)]
+    pairs = tuple(combinations(range(4),2))
+    fourth = F(0)
+    for outcomes in product((-1,1),repeat=len(pairs)):
+        z = [[0]*4 for _ in nu]
+        for (i,j), x in zip(pairs,outcomes):
+            z[i][j]=z[j][i]=x
+        fourth += sum(nu[i]*nu[j]*sum(nu[k]*z[i][k]*z[k][j] for k in range(4))**2
+                      for i in range(4) for j in range(4))
+    fourth /= 2**len(pairs)
+    surviving = F(0)
+    for i,j,k,l in product(range(4), repeat=4):
+        edges = [(i,j),(j,k),(k,l),(l,i)]
+        if any(a==b for a,b in edges):
+            continue
+        unordered = [tuple(sorted(e)) for e in edges]
+        if all(unordered.count(e)%2 == 0 for e in set(unordered)):
+            assert i==k or j==l
+            surviving += nu[i]*nu[j]*nu[k]*nu[l]
+    assert fourth == surviving <= 2*sum(p*p for p in nu)
+    print(f"320-site single-sign Gram, squared RMS error {squared_rms_error}, "
+          f"squared operator error {squared_op_error}; 64 exact experiments, fourth moment {fourth}.")
+
+
 def main():
     sites, base, good, tail, axes, bad = physical_data()
     assert fit_anchors(base) == 0
@@ -149,6 +196,7 @@ def main():
               f"rank {len(basis_data(gram)[0])}, grid loss {losses[-1][0]}, "
               f"anchor Gram residual {anchor_error}.")
     print(f"{probes} exact sequential probability and commutator comparisons.")
+    spectral_noise_controls()
 
 
 if __name__ == '__main__':

@@ -90,3 +90,5 @@ If the constructor supplies an independent tracial two-measurement circuit for e
       \le32\max_i\nu_i .
 \]
 Markov's inequality proves \(o(1)\) operator error in probability. Bounded occurrence with unweighted native tests gives the required spreading of endpoint weights. The assumptions still require a common tuple of measurements with the stated local accuracy and concentrated true spectral mass, uniformly available on YES. No such construction on the entire gap image is known.
+
+The spectral control uses five equally weighted trace-orthogonal observables, with 64 clones per site type. A symmetric binary estimator on all 320 sites has squared endpoint-weighted RMS error \(4/5\), squared operator error \(1/50\), and preserves the five leading coordinate directions exactly. On four sites with unequal endpoint weights the checker separately enumerates all 64 binary observation experiments and the surviving fourth-moment walks. [Exact spectral controls](../experiments/robust_extraction_from_five_tracial_coordinates.py)
