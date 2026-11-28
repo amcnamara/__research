@@ -228,6 +228,10 @@ On that same joined-expander layout the full physical cost is exponential for mi
 
 For a product of positive binary triples the best single complete-graph pairwise law factors across triples. Its minimum second moment is the product of eight-atom scalar optima. On the protected-triple physical layout, even one law with factors of unbounded arity has exponential cost if at least a sixteenth of eligible triples on each typical exterior lack a factor containing all three sites. For the exact product, \(O(r(4/3)^r)\) positive pairwise components suffice for \(C\le5/3\). [Single-proposal formula](branches/optimal-pairwise-moment-on-triple-products.md) · [Mixture construction](branches/pairwise-menus-for-positive-triples.md)
 
+## Four-site interactions on joined equality expanders · November 28, 2026
+
+A layout with four adjacent private trailing clauses has positive alternating log odds on linearly many raw quartets after their complements are observed. At every original strength every single visible Gibbs law with arbitrary three-site factors has exponential full second moment even with unrestricted hidden completion. Two comparison laws match all marginals through order three, including across quartets. [Four-site coefficient and single-law bound](branches/four-adjacent-gates-against-three-body-source-laws.md)
+
 ## Learned interaction graphs for the physical source · November 28, 2026
 
 At every original strength a single joined-expander layout sequence excludes polynomial mixtures of raw Gibbs laws on arbitrary learned graphs of bounded Hall ratio. Each component may choose its graph and factors after reading the full layout. The full second moment remains at least \(e^{\sqrt n}/\operatorname{poly}(n)\) through a small fixed power of \(\log n\) in the Hall ratio. A linear-edge clique model can meet all the local covariance floors while its fair exterior still incurs \(C\ge e^{n/300}/4\). [Proof and checker](branches/learned-raw-graphs-on-joined-expanders.md)

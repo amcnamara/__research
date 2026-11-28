@@ -56,6 +56,10 @@ Fresh maximum-weight matching on the parity quotient gives an absolute native lo
 
 With at most two occurrences per variable, a consistent signed pair prefix always has a perfect extension. At three occurrences, even with a previous perfect completion supplied, a specific next pair on an all-positive linear parent can encode the exact minimum loss of an arbitrary signed NAE input. For a distinct representative in every original row, the number of choices omitting the representative bounds the additive error in the computed minimum loss. [Proof and checks](extending-opposed-pairs-at-three-occurrences.md)
 
+## Dense three-body Gibbs proposals
+
+Four neighboring trailing copies on the joined equality expanders have uniform positive fourth alternating log odds at every fixed original strength. A simultaneous exchange of four selector neighborhoods preserves the signal on the physical ring. Every single visible Gibbs law on arbitrary triples of sites has exponential full second moment, even with exact conditional completion. [Calculation, matched marginals and native checks](four-adjacent-gates-against-three-body-source-laws.md)
+
 ## Dense pairwise Gibbs proposals
 
 On the connected joined equality expanders at each original strength, one legal private-edge order gives linearly many three-site interactions after observing the full raw exterior. The full second moment of every single complete-graph pairwise source with arbitrary conditional completion is exponential. Comparing two products with identical pair marginals handles couplings between different triples. Each local wired law admits an exact three-body fit. [Single-component proof](a-three-body-obstruction-to-dense-pairwise-source-laws.md)
