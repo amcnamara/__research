@@ -12,6 +12,7 @@ from check_affine_xor_path_evidence import direct_loss
 from check_counted_boundaries_on_a_private_clause_cycle import forbidden
 from check_finite_windows_for_cold_clauses import chain_fixture, triangle_fixture
 from check_planar_cold_clause_partition import pair_rows
+from check_short_trace_contexts import literal_packet
 from counted_boundaries_on_a_private_clause_cycle import BITS, CountedClauseCycle, CyclePacket, matrix_power
 from finite_windows_for_cold_clauses import COLD, cut_helper_factor, native_tables, split_cycle, window_mass
 from joint_parity_messages_for_clause_windows import BlockWindowLaw
@@ -88,10 +89,24 @@ def forest(network, rng):
 
 
 def small_checks(rng):
-    checked = draws = 0
+    checked = draws = rational = 0
     for law in (chain_fixture(5), triangle_fixture(16), triangle_laps(2, "ordered"), dense_block()):
         model = BlockWindowLaw(law)
         edges = tuple(model.edge_block)
+        for block in model.blocks:
+            messages = {i: (F(1, 3), F(2, 5)) for i in block.marks}
+            local = block.mass(messages, {})
+            vertices = sorted({v for e in block.edges for v in e})
+            expected = 0
+            for tail in product(BITS, repeat=len(vertices)-1):
+                word = dict(zip(vertices, (0, *tail)))
+                term = prod(pair[word[a] ^ word[b]] for (a, b), pair in block.weights.items())
+                for i, pair in messages.items():
+                    a, b = block.marks[i]
+                    term *= pair[word[a] ^ word[b]]
+                expected += term
+            assert local == expected
+            rational += 1
         for count in range(4):
             pins = {e: rng.randrange(2) for e in rng.sample(edges, min(count, len(edges)))}
             direct = visible_sum(law, pins)
@@ -116,7 +131,7 @@ def small_checks(rng):
     cost = Counter(direct_loss(law.clauses, dict(enumerate(bits, 1))) for bits in product(BITS, repeat=12))
     assert min(cost) == 18
     assert BlockWindowLaw(law).full_mass() == sum(n*COLD**d for d, n in cost.items())
-    return checked, draws, sum(cost.values())
+    return checked, draws, sum(cost.values()), rational
 
 
 def linked_theta_windows(modules):
@@ -256,22 +271,99 @@ def shared_geometry_controls():
             assert conflicts == (3*n-6*(n//44) if grouped else 0)
             assert not grouped or 16*conflicts >= len(law.clauses)
             z = model.full_mass()
+            lo, hi = model.cut_interval()
+            center = hi / (1 << (128*net.deleted))
+            assert lo <= z <= hi and 128*net.deleted <= 6*len(law.clauses)
             if grouped:
-                assert z <= F(1, 1 << (13*45*n))
+                assert z <= F(1, 1 << (13*45*n)) and center**2 < F(1, 1 << (13*45*n))
             else:
-                assert z >= 1
-            result.append((n, grouped, rank, conflicts, binary_log_floor(z)))
+                assert z >= 1 and center**2 > F(1, 1 << (13*45*n))
+            result.append((n, grouped, rank, conflicts, binary_log_floor(z), binary_log_floor(center)))
         assert labels[0] == labels[1]
     return result
 
 
+def parity_attachments(count, shifted):
+    triples = [((2*j+1, 2*j+2), (2*j+2, 2*j+3), (2*j+3, 2*j+1)) for j in range(count)]
+    core = []
+    for j, edges in enumerate(triples):
+        for i, edge in enumerate(edges):
+            row = (*edge, 2*count+2+3*j+i)
+            core.extend((row, tuple(-v for v in row)))
+    first = 5*count+2
+    packets = []
+    preferences = [[None]*3 for _ in triples]
+    for role, offset in enumerate((0, int(shifted), 2)):
+        for j in range(count):
+            i = len(packets)
+            triangle = (j+offset) % count
+            edge = triples[triangle][role]
+            preference = j % 2 if role < 2 else 0
+            preferences[triangle][role] = preference
+            left, right, helper = first+i, first+(i+1) % (3*count), first+3*count+i
+            base = literal_packet(left, right, helper, "A" if i % 2 == 0 else "B", edge)
+            rows = [row for a, b in product(BITS, repeat=2) if a ^ b != preference
+                    for row in pair_rows(*edge, (a, b), left)] * 8
+            packets.append(CyclePacket(edge, left, right, (helper,), tuple([*rows, *base.rows])))
+    law = CountedClauseCycle(tuple(core), packets)
+    witness = {1: 0}
+    for j, (edges, prefs) in enumerate(zip(triples, preferences)):
+        assert sum(prefs) % 2 == int(shifted)
+        for i, (u, v) in enumerate(edges):
+            if i < 2:
+                witness[v] = witness[u] ^ prefs[i]
+            witness[2*count+2+3*j+i] = 1-witness[u]
+    for packet in packets:
+        witness[packet.left] = witness[packet.helpers[0]] = 1
+    assert direct_loss(law.clauses, witness) == 8*count*int(shifted)
+    return law
+
+
+def attachment_controls():
+    results = []
+    for count in (2, 22, 44):
+        sequences, independent = [], []
+        for shifted in BITS:
+            law = parity_attachments(count, bool(shifted))
+            assert law.trace_witness is not None and len(law.clauses) == 117*count
+            model = BlockWindowLaw(law)
+            sequences.append([f.matrices for f in law.transfers])
+            network = model.window_network()
+            tree, _, _ = network.routes()
+            rank = len(network.ends) - tree.number_of_edges()
+            z = model.full_mass()
+            if count == 2:
+                assert z == visible_sum(law, {})
+            else:
+                assert nx.is_connected(tree) and rank == 38*(count//22)+1
+                lo, hi = model.cut_interval()
+                center = hi / (1 << (128*network.deleted))
+                assert lo <= z <= hi and 128*network.deleted <= 6*117*count
+                assert (center**2 > F(1, 1 << (13*117*count))) != bool(shifted)
+                _, windows, _ = split_cycle(law)
+                mean = F(8, (1+COLD)**2+12)
+                for w in windows:
+                    assert len({model.owners[i] for i in w}) == len(w)
+                independent.append(tuple(
+                    prod(model.scales[i] for i in w) * network.factor(network.first_window+j,
+                         {i: (1-mean, mean) for i in w}, {}) for j, w in enumerate(windows)))
+            assert (z >= 1) if not shifted else (z <= F(1 << (11*count+1), 1 << (256*8*count)))
+            results.append((count, shifted, rank, model.state_boundary()[1], binary_log_floor(z)))
+        assert sequences[0] == sequences[1]
+        assert not independent or independent[0] == independent[1]
+    return results
+
+
 if __name__ == "__main__":
     rng = Random(723159)
-    print("Joint pinned comparisons, full sampled words and literal triangle assignments", small_checks(rng), flush=True)
+    print("Joint pinned comparisons, full sampled words, literal triangle assignments and rational planar messages",
+          small_checks(rng), flush=True)
     print("Linked modules, original clauses, feedback rank and state sweep width", growing_loops(), flush=True)
     print("Triangle count, connected feedback rank, deletion cost, product and pair overestimate bits, budget",
           scalar_triangle_controls(), flush=True)
     print("Triangles, grouped order, state width, exact log floor and centered cut log floor",
           signed_lap_controls(), flush=True)
-    print("Same named signed types, connected feedback rank, exact minimum and cold log floor",
+    print("Same named signed types, connected feedback rank, exact minimum, exact and centered log floors",
           shared_geometry_controls(), flush=True)
+    print("Identical ordered private matrices and individual window laws on opposite promises",
+          attachment_controls(), flush=True)
