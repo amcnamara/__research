@@ -92,7 +92,8 @@ class Rewards:
         return pair_score, unary_score
 
 
-def recover(sites, first, last, groups):
+def opposed_cycle_coordinates(sites, first, last):
+    """Express each parity as its alternating-cycle orientation plus a fixed bit."""
     mates = matching(sites, first, {6})
     later = matching(sites, last, {6, 14})
     orientations = {}
@@ -113,6 +114,11 @@ def recover(sites, first, last, groups):
                     orientations[w] = next_value
                     pending.append(w)
         bits += 1
+    return mates, orientations, bits
+
+
+def recover(sites, first, last, groups):
+    mates, orientations, bits = opposed_cycle_coordinates(sites, first, last)
     pairs, unary = Counter(), Counter()
     raw, singles = groups
     crosses = {tuple(sorted(e)) for e in raw}
