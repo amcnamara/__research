@@ -129,6 +129,33 @@ def constants():
                  F(1 << (3*n//2), 1 << (119*((n+15)//16))))
         assert 32*sum(terms) <= F(1, 32**n)
     assert 48**(17*256) < 2**(28*(4*256-17))
+    assert 2*SIGNED_RATE/(1-72*SIGNED_RATE) == F(31, 932) < F(1, 30)
+
+
+def preference_transfer():
+    rng = Random(18367)
+    t = F(1, 1 << 256)
+    q = (1+t)/2
+    checks = 0
+    for n in (4, 24, 128):
+        order = layout(n, 279+n)
+        for p, phase in enumerate(PATTERNS):
+            corners = list(aligned_corners(n, tuple(1-x for x in phase)))
+            for i in range(3*n):
+                if i % n in (0, n-1):
+                    corners[i] = rng.randrange(2), rng.randrange(2)
+            law = FourPhaseLaps(order, helper_corners=corners)
+            assert law.empty_weights == tuple(1 if j==p else q**(2*(n-2)) for j in range(4))
+            b, h = law.packed([8*p]*n)
+            assert law.weight(b,h,"printed") >= t*q**6
+            checks += 1
+    for n in (512, 10000):
+        wrong = 8*(3*F(1, 3**(n-2))*(1 << ((n+31)//32)) + F(1, 32**n))
+        assert wrong/(t*q**6) < F(1, 1 << n)
+        if n == 10000:
+            large_support = 8*F(1,1 << (n//5))
+            assert (wrong+large_support)/(t*q**6) < F(1,1 << ((n+5)//6))
+    return checks
 
 
 if __name__ == "__main__":
@@ -140,3 +167,4 @@ if __name__ == "__main__":
           [signing_controls(order, mask, rng) for mask in profiles])
     print("Canonical word and near-phase labeled distortion checks", distortion_controls(order))
     print("Complete signed native draws at the original cold strength", signed_draws())
+    print("Prescribed phase optima with signed seams and growing transfer bounds", preference_transfer())
