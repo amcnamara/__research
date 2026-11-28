@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property, lru_cache
 from itertools import product
-from math import isqrt
+from math import isqrt, lcm
 from random import SystemRandom
 
 from interior_selector_marginal import IDENTITY, W, bridge, mul, private
@@ -22,12 +22,17 @@ def trace(mat):
 
 
 def weighted_index(weights, rng):
-    draw = rng.randrange(sum(weights))
+    total = sum(weights)
+    if isinstance(total, Fraction):
+        denominator = lcm(*(w.denominator for w in weights))
+        weights = [w.numerator*(denominator//w.denominator) for w in weights]
+        total = sum(weights)
+    draw = rng.randrange(total)
     for i, weight in enumerate(weights):
         if draw < weight:
             return i
         draw -= weight
-    raise AssertionError("invalid positive integer table")
+    raise AssertionError("invalid weight table")
 
 
 def coin(probability, rng):

@@ -211,9 +211,12 @@ class ParityStage(ParentStage):
         return all(self.targets[i] is None or sum(words[g][0] for g in gs) % 2 == self.targets[i]
                    for i, gs in enumerate(self.edge_groups))
 
+    def observation_factor(self, words):
+        return int(self.allowed(words))
+
     def atom_weight(self, parents, completion):
         weight = super().atom_weight(parents, completion)
-        return weight if weight and self.allowed(completion[1]) else 0
+        return weight*self.observation_factor(completion[1]) if weight else 0
 
     def exact_count(self):
         ring = self.base
@@ -228,11 +231,12 @@ class ParityStage(ParentStage):
             h = self.pins | dict(zip(free, values))
             groups = [self.parent_group(g, h) for g in range(len(self.reads))]
             for words in product(*(group.words for group in groups)):
-                if self.allowed(words):
+                factor = self.observation_factor(words)
+                if factor:
                     for tau in product(BITS, repeat=ring.n):
                         controls = [group.controls(tau, w) for group, w in zip(groups, words)]
-                        total += trace_chain([native(controls[g][s], groups[g].kind == "probe", j == ring.demand_after)
-                                              for j, (g, s) in enumerate(ring.letters)])
+                        total += factor*trace_chain([native(controls[g][s], groups[g].kind == "probe", j == ring.demand_after)
+                                                    for j, (g, s) in enumerate(ring.letters)])
         return total
 
     def observation_probability(self, epsilon):
