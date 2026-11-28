@@ -12,7 +12,7 @@
 
 ## Retaining the old checks on the XOR postcomposition · November 28, 2026
 
-Can one eliminate the new physical XOR variables conditional on just the old SAT word on the padded cut example, then generate the old word with polynomial second moment? The pure expander now has a complete sampler at every original fixed strength and every private-edge order. Its homogeneous parent law uses independence from summing every free output. Old clauses supply extra factors that must be counted on both physical phases. [Proof, decoder and matrix checks](branches/sampling-the-printed-xor-expander-at-original-strengths.md)
+Can one generate the old SAT word with polynomial second moment on the padded reduction? Fixing that word now gives an exact expected-polynomial draw of the rest, including the crossing XOR, at every original strength and order. A scorer can compare the unnormalized masses of candidate old words. [Conditional sampler and counting bounds](branches/completing-the-padded-physical-ring-from-its-old-sat-word.md)
 
 ## Choosing the four-class terminal order · November 28, 2026
 

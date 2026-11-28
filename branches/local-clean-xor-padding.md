@@ -43,6 +43,8 @@ For each product component a disjoint crossing matching recovers more than $n/39
 
 The same proof works for any computable square $n=\omega(\log M)$ with $n=o(M)$ and polynomial construction time. At $n=O(\log M)$ the clean added law itself is a polynomial mixture of point masses. At every size it can be sampled exactly by drawing the new vertices fairly and computing the XOR outputs. In the isolated active law, independent output flips with probability $2\lambda/(1+\lambda)^2$ give the exact new conditional given any old word, by the same packet row sums. This identifies a removable source of variance on a complete gap image while preserving the original decision problem.
 
+On this same padded reduction, supplying an arbitrary old word now permits an exact draw of the full physical conditional and deterministic relative evaluation of the old word's unnormalized mass at every original strength and private-edge order. [Clamped completion](completing-the-padded-physical-ring-from-its-old-sat-word.md)
+
 ## Finite checks
 
     python3 -B experiments/local_clean_xor_padding.py

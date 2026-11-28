@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 28, 14:06 UTC.** Signed revision `345997a9` gives exact physical completion and relative counting of the padded SAT ring at any original word. Its clean archive matched 155,760 literal private controls, twelve chart references, 13,574 neighborhoods and 1,024 physical Boolean masses. The pure expander and local padding controls also passed. [Result and reproducer](../branches/completing-the-padded-physical-ring-from-its-old-sat-word.md)
+
 **November 28, 13:53 UTC.** Signed revision `22eb84d9` proved the conditional Fano repair threshold three and its four-versus-three boundary. Both archived decoders passed, including 1,200 arbitrary partial repairs, 1,305,984 literal rows in the new fixtures and 1,125,864 in the source decoder controls. [Proof and reproducer](../branches/repairing-fano-classes-with-common-neighbor-values.md)
 
 **November 28, 13:44 UTC.** Signed revision `1ee95441` gives the fixed-strength endpoint readout on the complete doubled image. Its archive summed 4,096 original raw words, verified both majority charts, ten rooted deletions, 192 native segment comparisons and all 81 exact connector correction identities. [Construction and bounds](../branches/a-fixed-strength-port-readout-from-the-two-window-endpoints.md)

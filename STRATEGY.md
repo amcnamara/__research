@@ -16,7 +16,7 @@ For the physical route, evaluate claims on the conditional that retains the free
 
 ## Input generation on gate graphs · November 28, 2026
 
-Use the exact physical input law as a control for proposals on the Margulis XOR graph. Independent outputs pay an exponential cost even with the best subsequent completion. At the original strengths the enlarged neighborhoods for shared inputs have total rate below 1/480 on the expander, allowing relative scoring and exact sampling after arbitrary prior input pins. Test extensions against the complete postcomposition with old source checks and against the induced physical law on the old bits. [Proof, decoder and matrix checks](branches/sampling-the-printed-xor-expander-at-original-strengths.md)
+Use the exact physical input law as a control for proposals on the Margulis XOR graph. Independent outputs pay an exponential cost even with the best subsequent completion. At the original strengths the enlarged neighborhoods for shared inputs have total rate below 1/480 on the expander, allowing relative scoring and exact sampling after arbitrary prior input pins. On the SAT postcomposition, all padding and physical variables now have an exact conditional sampler given any old word. Use its deterministic unnormalized score to evaluate candidate old-word generators. [Conditional completion](branches/completing-the-padded-physical-ring-from-its-old-sat-word.md) [Proof, decoder and matrix checks](branches/sampling-the-printed-xor-expander-at-original-strengths.md)
 
 ## Four-class components on a plane incidence graph · November 28, 2026
 

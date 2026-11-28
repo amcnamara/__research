@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Conditioning on the old SAT word turns each old five-row gate into a one-selector group. Each free padding vertex still reads at most nine XOR packets, even at the attachment. Together the two homogeneous phase weights and the weighted physical neighborhoods give exact completion and deterministic relative evaluation of every clamped mass. [Padded and unpadded images](../branches/completing-the-padded-physical-ring-from-its-old-sat-word.md)
+
 Output imbalance on an XOR edge gives a two-state homogeneous parent matrix. Balanced edges or pinned parents separate the reference. Joining the physical zones that read each remaining block restores the marked-spacer and selector correlations and gives exact conditional generation. The same transfer and the physical majority bound give an exponential full second moment for product-parent mixtures on a rare observed mask. [Conditional law, neighborhood counts and lower bound](../branches/physical-xor-output-pins-between-parent-resets.md)
 
 The SPQR embedding tree at a four-valent cell has one four-slot node or two trivalent nodes. The relative flips for the latter lie on a cactus, making its cycle conditions disjoint after identifying shared changes. Wheel tests recover the cheapest compatible orders for the four-class disk reductions; planar matching and true packet completion then return a scored native word. [Common boundary orders](../branches/choosing-compatible-four-terminal-boundary-orders.md)
