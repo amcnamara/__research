@@ -1,5 +1,9 @@
 # Research state
 
+## Fixed initial defects on a frustrated triangle chain · November 28, 2026
+
+For $k$ signed triangles joined by bridges, a Swendsen–Wang sweep factors in wall coordinates even when its retained clusters span several triangles. From any fixed minimum-error word, polynomial active importance cost requires and suffices that $k[(1-t)(1-t/2)]^{2s}=O(\log k)$. Independently randomizing the three possible initial defect positions in each triangle removes the slowest mode. Direct enumeration checked 24,960 spin transitions and 120 moments under both initializations. [Proof and checker](branches/cluster-recoloring-on-a-frustrated-cactus.md)
+
 ## Interior defects in a cluster sweep with a passive component · November 28, 2026
 
 On the two joined equality expanders with \(n\) source sites, one ordinary cluster sweep from a global solution mixed in any proportion with the exact passive product has full physical \(C\ge\exp(nt^8/3200)/36\) eventually at the original fixed active odds \(t\). A local selector and bridge comparison controls the physical defect odds after conditioning on monochromatic neighbors. The two proposal components miss the typical conditional count in opposite directions. [Proof and exact controls](branches/interior-defects-after-a-joined-cluster-sweep.md)

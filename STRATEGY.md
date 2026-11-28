@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+For a cluster proposal on connected frustrated blocks, test the position of each initial violation as well as its total energy. On a chain of odd triangles the discrepancy in a specified singleton location decays by $(1-t)(1-t/2)$ per sweep. Drawing every initial location uniformly kills this discrepancy and makes bridge equilibration set the required sweep count. [Full active moment](branches/cluster-recoloring-on-a-frustrated-cactus.md)
+
 When testing sampler hardness on a complete gap image, check whether a removable part alone accounts for the measured variance. A connected XOR addition of $\omega(\log M)$ vertices suffices for superpolynomial physical cost against polynomial decomposable proposals at the proved edit density even when the added clause fraction vanishes. To test a constructive SAT sampler, sample these output-first packets conditionally and measure the cost on the old source. The physical clean-event proof can be reused locally without a factor exponential in the old variable or selector count. [Local selector and ring comparison](branches/local-clean-xor-padding.md)
 
 On the joined expanders, test proposed changes to the cluster move against the physical conditional odds of small defects. A single ordinary sweep mixed with the passive source product still has exponential importance cost after both named-word tests pass. A candidate that retunes its bond probabilities must match isolated centers and adjacent defect pairs under the same tuning. [One-sweep mixture bound](branches/interior-defects-after-a-joined-cluster-sweep.md)
