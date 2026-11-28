@@ -10,6 +10,7 @@ from random import SystemRandom
 from bounded_activity_chart_choice import partition_bounds
 from heat_bath_at_biased_equality_junctions import bernoulli
 from parity_scores_at_five_row_junctions import COLD, thermal_table
+from recovering_signed_five_row_paths import recover_printed_junctions
 from winding_at_signed_five_row_junctions import complete_source_word
 
 
@@ -137,6 +138,7 @@ class RankOneWalshLaw:
     def __init__(self, clauses, decorated=False):
         self.clauses = tuple(tuple(row) for row in clauses)
         self.decorated = decorated
+        self.output_coordinates = None
         self.blocks, self.edges = source_blocks(self.clauses)
         self.neighbors = [set() for _ in self.blocks]
         for u,v,_,_ in self.edges:
@@ -149,6 +151,13 @@ class RankOneWalshLaw:
         self.ratio = h0*h2**3/self.base
         if not 0 < self.ratio < F(1, 1 << 248):
             raise ValueError("pair envelope requires the cold native coefficients")
+
+    @classmethod
+    def from_printed(cls, printed):
+        clauses,decorated,coordinates = recover_printed_junctions(printed)
+        law = cls(clauses,decorated)
+        law.output_coordinates = coordinates
+        return law
 
     def draw_magnitudes(self, rng):
         demand = set(range(len(self.blocks)))
@@ -191,7 +200,10 @@ class RankOneWalshLaw:
 
     def sample_exact(self, rng=None):
         rng = SystemRandom() if rng is None else rng
-        return complete_source_word(self.clauses,self.decorated,COLD,self.draw_sources(rng),rng)
+        word = complete_source_word(self.clauses,self.decorated,COLD,self.draw_sources(rng),rng)
+        if self.output_coordinates is None:
+            return word
+        return {abs(v):word[i] ^ (v<0) for i,v in self.output_coordinates.items()}
 
     def component_activity(self, component):
         vertices = sorted(component)
