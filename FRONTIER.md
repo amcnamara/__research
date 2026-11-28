@@ -1,5 +1,9 @@
 # Research frontier
 
+## One conditional bit under two disjoint rounds
+
+Can the first edge be read to additive $1/4$ after imposing both the disjoint ternary tables and the fixed adjacent equality matching? This is a complete SAT decision target with compatible observations even on NO. Rejection between the exact single-round laws fails in both orders. The ternary equality table ties three copies and has two independent equations; the older minimum-join bound counts incidence per equation. [Fixed readout and binary control](branches/two-rounds-of-observations-on-the-physical-xor-path.md)
+
 ## November 28, 15:00 UTC
 
 **Producing an old word after the basis test.** A random greedy column basis and polynomially many retries return a passing old word exponentially rarely on connected degree-eight YES inputs. Several signed clauses at each old triple produce independent errors in two unavoidable basis labels. Aggregating singleton preferences recovers a perfect word there. Does a rule using signed preferences still pass on general sparse inputs? A separate test sums each private helper at fixed old bits and switch in one homogeneous reference before updating one decoded site. Count visits with actual original loss below $m/16$. [Random-basis theorem](branches/random-column-bases-on-the-sparse-affine-sat-evidence.md) · [Affine encoding and verifier](branches/sat-from-affine-observations-on-the-physical-xor-path.md) · [Prange's information-set decoder](https://doi.org/10.1109/TIT.1962.1057777)

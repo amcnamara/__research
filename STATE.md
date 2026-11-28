@@ -1,5 +1,9 @@
 # Research state
 
+## SAT readout after a fixed adjacent matching
+
+The SAT answer is encoded by two rounds of disjoint observations on the unsigned physical XOR path. One round consists of affine tables on at most three edge parities. The other simply equates the parities on each consecutive pair of edges and is fixed in advance. On both promises their intersection is feasible. The first edge gives the wrong answer with probability below $2^{-62m}$ for $m$ original gap clauses after divisibility padding. Exact sampling under either single round followed by rejection on the other takes exponentially many trials. If both rounds use only binary or unary tables, a path-and-cycle transfer gives the physical log evidence probability within $K/200$ bits on a $K$-edge path. General inference under the joint ternary and matching observations remains open. [Two-round proof and controls](branches/two-rounds-of-observations-on-the-physical-xor-path.md)
+
 ## Hourly research audit · November 28, 2026, 15:00 UTC
 
 **What changed.** One fixed unsigned physical XOR path and one fixed readout now suffice at each length. Only the compatible affine observations depend on the SAT formula. Each equation involves at most three edge parities and each parity appears in at most three equations. The parity of the first 24 outputs is zero on YES and one on NO with error below $2^{-6m}$, for $m$ old gap clauses after divisibility padding. The statement holds at every original fixed strength and private order. Computing that conditional bit to additive $1/4$ on both promises is the leading decision target. [Fixed-edge proof](branches/sat-from-affine-observations-on-the-physical-xor-path.md#one-fixed-edge-reads-the-sat-answer)

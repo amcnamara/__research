@@ -1,5 +1,9 @@
 # Research strategy
 
+## Composing two rounds of disjoint observations
+
+Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Fresh exact draws conditioned on either single round hit the intersection only with exponentially small probability. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](branches/two-rounds-of-observations-on-the-physical-xor-path.md)
+
 ## November 28, 15:00 UTC
 
 Use the fixed first-edge parity of the 24-output XOR path as the main decision test. The physical layout can be fixed by length. Compatible affine observations of width and degree three carry the entire formula. Either homogeneous reference already gives the required switch bias on these promised inputs. An input algorithm may therefore work on the weighted binary equations, or produce an old assignment and score it on the literal clauses. Full microscopic preparation is a sufficient route. A two-sided additive-$1/4$ response or a known inverse-polynomial chance of a verified word on every YES would imply SAT in BQP for a uniform polynomial-time quantum procedure. The separate hypothesis P = BQP would then imply P = NP. [Fixed-edge reduction](branches/sat-from-affine-observations-on-the-physical-xor-path.md)
