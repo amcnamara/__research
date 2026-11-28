@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Ordinary-clause loss on an affine solution fiber.** The zero-sum triples of Walsh masks determine the third moment. A negative quadratic form survives conditioning, while cumulants supported on incidence trees repeat exactly across equal-sheet covers. Connected perfect and far high-girth lifts consequently match logarithmically many moments at the original promise. [Derivation and covers](../branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+
 **Signed helper clauses and full-word phase moves.** The closed geometric cost telescopes on each flipped lap. Each private site contributes the sum of its two helper signs to the remaining log ratio. Conditional independence on separated sites bounds overlap, and a rank permutation of helper bits gives the corresponding move on complete printed words. Three joins increase the balanced move loss by at most four. [Proof and literal sharpness case](../branches/signed-helper-incidences-on-dense-phase-orbits.md)
 
 **Exact majority counts on frustrated laps.** Binomial inversion of strict majority pins the geometry and private bits on at least half the triangle names in each term. Binary transfer and integer subtraction give all five masses, including under pins. Wall locations determine the geometry up to three start bits and bound the rare-branch cost. [Proof and implementation](../branches/counting-majorities-on-the-three-frustrated-laps.md)

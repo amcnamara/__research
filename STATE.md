@@ -1,5 +1,9 @@
 # Research state
 
+## Loss moments on the original parity fiber · November 28, 2026, 21:15 UTC
+
+Three exact moments of ordinary-clause loss give a polynomial witness search on the signed five-row source. It returned zero loss on connected inputs of supported ranks 99 and 331 where both prior pin tests missed. On another connected bounded-occurrence family, opposite promises share every loss moment through $c\log s$ on the actual intact fiber. Their native log partitions differ by more than $18s$ bits. The general conditional implication remains open. [Witness algorithm and moment obstruction](branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+
 ## Arbitrary free helper signs on the dense frustrated laps · November 28, 2026, 20:58 UTC
 
 On typical stratified orders, one geometry estimate now gives exact full native sampling for every signing of the two private literals in each final helper clause, including the three joins. The other twelve endpoint-preference rows per packet retain their all-$A$ printing. The four empty phase weights can differ exponentially. A source draw favoring a competing phase still has exponential full importance cost after up to $n/4$ named geometry edits and arbitrary remaining completion. The exact sign-aware sampler has moment one. [Arbitrary signed helper sampler and transfer bound](branches/sampling-dense-triangle-laps-with-every-helper-signing.md)

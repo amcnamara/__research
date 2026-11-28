@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the original signed five-row reduction, connected perfect and gap-NO sources of bounded occurrence can have the same first $c\log s$ moments of failed ordinary clauses on the intact affine fiber. The full native log partitions differ by more than $18s$ bits. On distinct connected sources, conditioning a negative quadratic tilt produces passing native words beyond both existing parity-pin tests. [Source construction, information restriction and witness search](tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+
 On the fixed path with three perfect binary matchings, an exact draw conditioned on any two passes the last round with probability below $2^{-172t}$ for $t$ encoded triples. The fixed two-round law and the positive-OR law can each be sampled exactly, yet their best full-word coupling agrees with probability below $2^{-1774t}$. [Three-round construction and coupling bound](the-first-path-bit-from-three-binary-matchings.md)
 
 Invariant truth updates of radius $n/4$ on a connected signed YES family have exponentially small native passing probability from a fair word, even with exact microscopic conditional initialization and $3n/8$ final edits. Two reversible transitions using the signed occurrence counts reach a perfect word with exponentially high probability while changing at most 27 percent per step. [Proof, full conditional and finite checks](a-density-barrier-for-the-three-matching-physical-truth-law.md)

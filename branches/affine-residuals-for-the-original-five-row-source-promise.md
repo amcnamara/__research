@@ -1,5 +1,7 @@
 # An affine residual test for the original five-row SAT promise
 
+The implemented solver also tests a two-by-two moment matrix before recursive branching. It gives strict passes beyond the pin certificates on a growing connected family. [Three-moment witness and its scope](tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
+
 On the signed five-row reduction, let \(m\) be the number of intact parity quadruples and \(e\) the number of other signed ternary clauses, one per remaining scope. The source has \(s=4m+e\) clauses. Use its original promise of a perfect assignment or loss at least \(g=3s/32\) on every assignment. The intact equations can be inconsistent. When they are consistent and each ordinary triple has projection rank three on their affine solution set, there is a deterministic polynomial decision with a passing source word on YES for
 \[
                     e\le 12m+O(\log(s+2)/\log\log(s+3)).
