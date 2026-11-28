@@ -106,6 +106,8 @@ On a connected chain with six-site neutral cycles, sampling the normalized leadi
 
 ## Cycle length at the neutral matching decision
 
+For two opposed matching layers, literal buffered row order now gives a certified interval for the true first-bit odds whenever the signed graph including its common field anchor and readout pin is planar. Exact sector sums include all orientations in both phases. On two fully frustrated \(L\)-by-\(L\) grids with identical matchings, multiset and \(2^{L^2-1}\) homogeneous words per first bit, the order selects opposite bits with physical error \(e^{-\Omega(L^2)}\). The finite replicated \(3\)-by-\(3\) controls have log correct odds greater than 276. [Native row decoding, planar sums and grid proof](branches/reading-a-planar-signed-cut-from-native-row-order.md)
+
 Two fixed opposed matchings can read SAT from the first physical parity to error $1/128$ with every alternating cycle bounded independently of the source size. At sufficiently strong fixed original strengths, a length of order $1/(a\theta)$ captures the scale for this constant error. Below a smaller constant times that length, every private order admits exact full sampling and deterministic relative counting. A free cycle of bounded length has a positive single-bit error floor, even with all other orientations supplied. A BQP estimator on the hard side remains open. [Short-cycle sampler and odds bound](branches/sampling-short-neutral-opposition-cycles.md) · [Bounded-cycle SAT reduction and full proposal cost](branches/a-sat-bit-on-bounded-neutral-matching-cycles.md)
 
 ## SAT from two neutral binary matchings

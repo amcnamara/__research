@@ -124,6 +124,8 @@ At fixed original strengths a connected path with two opposed matchings and unif
 
 ## Reading cycle bits without the private row order
 
+On a fully frustrated square grid, toggling two incident reward signs through the printed order selects either first parity with exponentially small error in the grid area. The complete physical inventory, opposed matchings and homogeneous sector counts are identical. A planar readout that decodes the literal control groups can certify the sign in both phases. Its leading log odds obey an explicit anchor-to-readout cut bound. [Physical sector algorithm and opposite layouts](reading-a-planar-signed-cut-from-native-row-order.md)
+
 On a connected cubic family of satisfiable inputs, all matchings and the entire native row multiset are fixed. Changing their order hides a planted sign word on $m$ old cycles. The true physical law puts probability $1-\exp(-\Omega(K))$ within $\alpha m/2$ old errors. Choosing from $2^s$ order-independent old-word laws incurs full second moment at least $(1-\exp(-\Omega(K)))^2 2^{m[1-H_2(\alpha/2)]-s}$ on some order, even with arbitrary order-dependent completion. Here $m=\Theta(\sqrt K)$. [SAT reduction and finite checks](sat-from-row-order-on-neutral-matching-cycles.md) · [Signed pair interaction](signed-pair-interactions-from-physical-row-order.md)
 
 ## Uniform words on sparse neutral matching chains
