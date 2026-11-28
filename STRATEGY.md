@@ -18,7 +18,7 @@ After exact small-component elimination, check the whole set of projected clause
 
 ## Using the residual clauses after parity extraction
 
-Compute the strict mean certificate and the independent components of the signed loss expansion. Logarithmic component rank gives an exact verified word even when affine rejection is exponentially costly. Larger components require a way to retain the dependence between their characters or to find a verified word directly. The best individual parity decrease already fails on ternary components of rank three. [Loss certificates](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Three-bit obstruction and component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)
+Check the strict residual mean and the width of a term order after equal Walsh characters have been collected. Logarithmic span-intersection width gives exact verified draws and a native histogram. For ordered guards, also simplify products of opposite-literal rows after summing their separate helpers. On a matched-scope YES/NO expander pair this computes the homogeneous switch response despite linear width in every guarded syndrome layout. [Strict certificate](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Native counting](branches/sampling-verified-words-across-residual-character-cuts.md) · [Guarded cancellation](branches/when-remote-literals-survive-native-loss-summation.md)
 
 ## Certifying local guard weights from the observed equations
 

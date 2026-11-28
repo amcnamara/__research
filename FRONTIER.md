@@ -18,7 +18,7 @@ Which projected systems admit a verified near-minimum word beyond binary feasibi
 
 ## Coupled components of the residual SAT loss
 
-Can small intersections of character spans support a polynomial native-loss count after visible XOR packets are solved, even when one Walsh component has extensive rank? Independent small components already admit direct verified draws, and greedy choice of a single parity can commit every three-bit cell to the wrong branch. Test a count or an actual verified draw on an input with growing component rank and a certified small interface. [Connected tests and independent-component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)
+Native counts and uniform verified draws now cost $2^w\operatorname{poly}(m)$ for a supplied character order of width $w$. Complementary remote clauses can also give an eight-state homogeneous switch calculation even though every guarded syndrome layout has a linear cut. Can one complete that calculation to a microscopic physical draw when the marked corrections meet the canceled remote variables? On a different expander, where the remote edge stays in the native score, concentration of the shared bits after verification excludes polynomial-memory sequential character proposals. [Counting algorithm](branches/sampling-verified-words-across-residual-character-cuts.md) · [Two expander controls](branches/when-remote-literals-survive-native-loss-summation.md) · [Conditional shared bits](branches/memory-for-the-uniform-native-verifier-law.md)
 
 ## When the shared boundary changes the guard weight
 
