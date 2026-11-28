@@ -71,4 +71,6 @@ Iterating \(W\) times gives \(V_{j+W}\le\gamma n/4+54\gamma n/1000<\gamma n/2\),
 
 Starting the discussion at a selector population threshold leaves a genuine dynamical question. These bounds do not yet establish how often the scan from microscopic zero sustains the active region, or the total probability of a native passing word over a polynomial horizon from that start.
 
+Active-selector time integrated over the previous eleven units must exceed $n/20$ at a late pass, with exponentially high confidence from zero. A discounted integral of inactive selectors suffices for the two-update repair even when the process is restarted at a stopping time. [Occupation-time corollaries](selector-occupation-in-the-joint-scan.md)
+
 The checker verifies the envelope inequalities by rational arithmetic and sums 108 literal endpoint conditionals. On the three- and six-site trailing-cover cycles it checks 49,536 Boolean update alternatives against the uphill bound and 13,932 repairs starting at a damaged clause. Exact iteration of the literal three-site raw/pin ring under all three connector twists gives positive mean false preference at three updates and negative mean at eighteen. [Reproducer](../experiments/native_loss_after_pin_reversal.py)
