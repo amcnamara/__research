@@ -1321,3 +1321,7 @@ Logarithmically many ordinary Swendsen–Wang sweeps give pointwise domination b
 ## Thermal sign queries on an equality path · November 28, 2026 UTC
 
 At `c9095091`, 9,216 adaptive input traces and 768 symmetrized atoms passed. At 512 edges and defect rate $1/4$ the exhibited proposal has relative second moment 1.9498246 with 256 unread signs and $2.4879556\,10^{19}$ with 384 unread. The proof gives bounded and polynomial minima up to the stated thresholds for the homogeneous active source. [Theorem](../branches/thermal-query-threshold-on-a-signed-equality-path.md) · [Checker](../experiments/signed_path_thermal_query_threshold.py)
+
+## Interior defects under a collective sweep and the passive mixture · November 28, 2026 UTC
+
+A source-observable count on monochromatic neighborhoods separates the fixed-strength physical marginal from every mixture of one ordinary Swendsen–Wang sweep and the passive product. Nine independent vertex sets give \(C\ge\exp(nt^8/3200)/36\) eventually on the joined expanders. The proof uses uniform selector minority probabilities conditional on a complete source word and a local bridge ratio. Checks covered 1,536 exact sweep conditionals, 16 gate-summed odds, 512 fixed-gate selector bounds and 72 indexed source words. Multiple sweeps, bond retuning and the primary conditional objective remain open. [Proof](../branches/interior-defects-after-a-joined-cluster-sweep.md) · [Checker](../experiments/joined_cluster_passive_interior.py)
