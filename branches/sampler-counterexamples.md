@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Residual clause symmetries and necessary guesses
+
+On a coupled hidden-switch NAE family of unbounded treewidth, a local signed symmetry certifies one genuine \(2/3\)-frequency choice per graph edge. Two companion rows then follow by parity alone. Every final word satisfies the full source. On a tagged linear-block chain the first pair action is trivial in every fresh block, uniform guesses preserve witnesses with probability at most \((2/3)^k\), and fair fallback passes with probability below \(2^{-k}\). A general viable residual needs at most two branches per unresolved row. [Proof, exact stabilizer and finite controls](orbit-certified-pairs-in-signed-nae-sources.md)
+
 ## Signed incidence lookahead after contracting selected pairs
 
 On two rails, radius two on the signed quotient gives a perfect word with certainty. On connected ports joined by two-row equalities, the exact witness-completion probability at any radius is \((2/3)^{M(r)}\), where \(M(r)\) counts decisions whose two ports have no visible equality path on a viable prefix. On the same growing expander family a small constant times \(\log n\) leaves exponential full physical cost despite a linear erasure allowance, while a larger constant times \(\log n\) guarantees a perfect word. [Proof](signed-quotient-lookahead-on-nae-prefixes.md) · [Exact controls](../experiments/signed_quotient_nae_lookahead.py)

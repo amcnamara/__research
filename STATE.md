@@ -14,6 +14,10 @@
 
 **Reviewed revision.** From the 11:00 reviewed revision `bb3b3ac220f2b43949745f602334fb1b0211374b` through the pinned opening `428cefd1e7f18520f8ba698ba0c67bb1e47c83fd`. All 37 changed experiment programs passed in a clean archive covering 79 commits and 83 changed paths. Audit proofs `2fd010ab`, `7ab5ce52`, `cbf6014b` and `ed892f74`, the leased `f3a9d6e0` proof and the opening Gram certificate were replayed from a second clean archive at `fff512eb`. These post-opening results inform the decision here. The next hourly comparison starts at `428cefd1`. [Iteration ledger](metrics/iterations.md)
 
+## Orbit-certified source decisions · November 28, 2026
+
+On a connected hidden-switch family of unbounded treewidth, an explicit signed-clause stabilizer test makes one extensible choice per graph edge and solves the other rows by parity, with no guesses. On a tagged connected YES chain, the same rule with uniform guesses at asymmetric decisions and a fair dead-end draw has exponentially small passing probability. General bounded search needs only \(2^b\) leaves for \(b\) unresolved choices on viable paths. [Proof and executable](branches/orbit-certified-pairs-in-signed-nae-sources.md)
+
 ## Flattening the raw weights on a balanced signed expander · November 28, 2026
 
 At the original compiler strengths, a uniform raw Hamming-weight histogram has stationary full moment at most \(n+1\) with physical conditional completion. Even granting the exact shell normalizers, single-bit Metropolis from zero takes exponential time to reach either a passing word or weight \(\lceil23n/50\rceil\). [Two crossing events and finite checks](branches/flat-hamming-weights-on-the-physical-expander.md)
