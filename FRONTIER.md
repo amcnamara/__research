@@ -58,6 +58,8 @@ Logarithmic rank or logarithmic nullity on the involved edges now gives exact fu
 
 ## Native loss on longer cold trajectories · November 28, 2026
 
+On the actual cold scan, estimate the probability of reaching a positive density in large simultaneous active components and whether it leads to a mostly active window. A late pass already requires earlier occupation exceeding $10^{-5}WN$ at $W=400000s$ for component threshold $s\le10^7$, at all original strengths. Sparse visits bound subsequent native passing on the same time scale. [Quantitative criterion](branches/active-components-before-a-late-cold-pass.md)
+
 Can a finite-time calculation for a typical neighborhood decide whether the expected native loss ever falls below the registered threshold, starting all sites at zero? The refreshed-triple bound gives a strict uniform improvement in the survival exponent, with a small constant. For fixed tolerance it eventually falls below the passing threshold. Integrated tie odds can predict the opposite of the actual update on a positive density of clock-certified histories at stronger equality coupling. Quantifying typical ties and their relation to failed native triples is still necessary for this route. [Refreshed triples](branches/native-loss-through-refreshed-zero-triples.md) · [Cold selector ties](branches/held-selector-ties-after-the-cold-reversal.md)
 
 ## November 28, 13:00 UTC
