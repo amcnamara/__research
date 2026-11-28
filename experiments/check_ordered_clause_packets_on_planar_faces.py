@@ -1,5 +1,6 @@
 """Literal order-sensitive grids, native matchgate cells and their cold error budgets."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as F
@@ -173,6 +174,16 @@ def grid_checks():
             assert common >= ordinary//2
             if not odd:
                 assert common == len(set(law.variables).difference(law.free)) - 1
+            witness = dict.fromkeys(law.variables, 0)
+            for g in groups:
+                for v in g.path:
+                    witness[v] = 0 if reverse else sum(divmod(v-1, side+1)) % 2
+                state = (1, 1, 1, 1) if len(g.links) == 3 else ((0, 0, 0) if reverse else (0, 1, 0))
+                for i, p in enumerate(g.links):
+                    witness[p.left], witness[p.right] = state[i:i+2]
+                for p in (g.reset, *g.links):
+                    witness[p.helpers[0]] = 1
+            assert direct_loss(law.clauses, witness) == (3*ordinary+2*odd if reverse else 0)
             if side <= 2:
                 mass = law.partition()
                 assert mass == full_trace_core_sum(law, {})
@@ -185,6 +196,56 @@ def grid_checks():
             results.append((side, reverse, m, common, odd))
         assert types[0] == types[1]
     return results
+
+
+def native_disk_chain(cells):
+    core = []
+    specs = []
+    for j in range(cells):
+        path = tuple(range(10*j+1, 10*j+5))
+        for i, (a, b) in enumerate(zip(path, (*path[1:], path[0]))):
+            row = (a, b, 10*j+5+i)
+            core.extend((row, tuple(-v for v in row)))
+        if j:
+            core.extend(row for corner in ((0, 1), (1, 0))
+                        for row in pair_rows(path[0]-8, path[0], corner, 10*j+9))
+        specs.append((path, ("B5",)*3, 1, 1))
+    return tuple(core), print_groups(core, specs)
+
+
+def disk_chain_checks():
+    core, groups = native_disk_chain(1)
+    law = OrderedFaceLaw(core, groups, allow_repair=True)
+    path = groups[0].path
+    names = sorted({abs(v) for row in law.clauses for v in row}.difference(path[:1]))
+    counts = [Counter() for _ in range(8)]
+    for bits in product(BITS, repeat=len(names)):
+        word = {path[0]: 0} | dict(zip(names, bits))
+        diffs = sum((word[a] ^ word[b]) << i for i, (a, b) in enumerate(zip(path, path[1:])))
+        counts[diffs][direct_loss(law.clauses, word)] += 1
+    # The unmarked separator has two helper choices for every boundary.
+    assert [c[0] for c in counts] == [2*n for n in (17, 20, 4, 4, 20, 4, 4, 16)]
+    true = [sum(n*law.activity**k for k, n in c.items()) for c in counts]
+    p = [v/sum(true) for v in true]
+    defect = p[0]*p[7]+p[2]*p[5]-p[1]*p[6]-p[3]*p[4]
+    assert abs(defect) > F(1, 64)
+    fitted, _, _ = repair_face(true, 17)
+    q = [v/sum(fitted) for v in fitted]
+    moment = sum(x*x/y for x, y in zip(p, q))
+    assert moment * (1-defect**2/4) >= 1
+    grow = []
+    for cells in (2, 5, 16):
+        core, groups = native_disk_chain(cells)
+        law = OrderedFaceLaw(core, groups, allow_repair=True)
+        assert all(law.defects) and len(law.clauses) == 39*cells+4*(cells-1)
+        sample = dict.fromkeys(law.variables, 0)
+        for i in range(cells):
+            sample.update(dict.fromkeys(range(10*i+5, 10*i+9), 1))
+        for link in law.sequence:
+            sample[link.packet.left] = sample[link.packet.helpers[0]] = 1
+        assert not direct_loss(law.clauses, sample)
+        grow.append((cells, len(law.clauses)))
+    return sum(sum(c.values()) for c in counts), float(abs(defect)), float(moment), grow
 
 
 def repair_checks(rng):
@@ -225,6 +286,9 @@ def skew_checks(rng):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--large", action="store_true", help="also evaluate both 1,603-row cold Pfaffians")
+    args = parser.parse_args()
     rng = Random(350481)
     print("Independent signed skew eliminations and certified optimal disk comparisons",
           skew_checks(rng), repair_checks(rng), flush=True)
@@ -232,3 +296,11 @@ if __name__ == "__main__":
           local_checks(rng), flush=True)
     print("Side, reversed order, native clauses, common parity rank and separated approximate faces",
           grid_checks(), flush=True)
+    print("Literal chain words, normalized defect, fitted one-cell moment and connected YES sizes",
+          disk_chain_checks(), flush=True)
+    if args.large:
+        for reverse, wanted in ((False, 178), (True, -26252)):
+            law = OrderedFaceLaw(*black_grid(6, reverse, mixed=True), allow_repair=True)
+            score = binary_log_floor(law.partition())
+            assert score == wanted and law.distortion < 2
+            print("1,603-row reversed order, floor(log2 fitted partition)", reverse, score, flush=True)
