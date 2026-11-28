@@ -10,6 +10,10 @@ On connected degree-four YES inputs, every maximal forest of the projected terna
 
 For $m$ opposed pairs on the unsigned physical path, each side of the optimal single cut product draws $q(u)\propto p(u)^{2/3}$ independently, with the complement convention on the other side. The complete physical proposal can now both draw exactly in expected polynomial time and price its own exponential second moment $C_1=(\sum p^{2/3})^3$ deterministically to any relative accuracy. The results cover every original fixed strength, private order, perfect pairing and physical parent pin. A shared affine bin of logarithmic rank also has deterministic complete output scores. [Full-law draw and influence bound](drawing-fractional-powers-of-physical-matching-orientations.md) · [Deterministic scores and controls](deterministic-scores-for-fractional-matching-orientations.md)
 
+## Edited individual-round proposals for the positive joint path
+
+A typical joint nonpadding odd count has incoming probability below $2^{-30t}$ even after $k/10$ parity edits to a draw from any disjoint selection of the two rounds. Adaptive choice of the returned candidate from $T$ attempts costs the factor $\mathbb E T$. Full support, arbitrary target microscopic completion and heterogeneous hard or soft incoming table weights are included. [Exact radius, physical moment and near-threshold count control](editing-single-round-draws-on-the-positive-joint-path.md)
+
 ## A common positive violation weight on both rounds
 
 On the balanced guarded path, equal penalties for failures in either round yield a full-support physical target whose first edge reads SAT. Both individual positive rounds admit exact full draws and deterministic relative scoring. A weighted cut on the signed table halves controls the named first port. Uniform odd odds at any fixed exterior also exclude all mismatch weights at least $2^{-43}$ on the unsigned path. [Physical theorem and executable controls](two-positive-rounds-on-the-first-physical-path-parity.md)
