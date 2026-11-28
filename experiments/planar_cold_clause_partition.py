@@ -96,6 +96,7 @@ class PlanarClauseLoss:
         self.digit = max(1, len(self.vertices))
         self.ceiling = self.constant+sum(map(abs, couplings.values()))
         self.unit = reduce(gcd, (2*abs(w) for w in couplings.values()), 0) or 1
+        self.max_degree = 2*sum(map(abs, couplings.values()))//self.unit
         self.fields = []
         for edge in self.edges:
             weight = couplings.get(edge, 0)
@@ -103,28 +104,53 @@ class PlanarClauseLoss:
 
     def eighths(self, pins=None):
         """Count old words by the retained value of eight times loss, under edge-difference pins."""
+        return self.marked_eighths((), pins)
+
+    def marked_eighths(self, sites, pins=None):
+        """At each retained eighth-cost, sum the product of the named old spins."""
         pins = dict(pins or {})
         if any(i not in range(len(self.edges)) or bit not in (0, 1) for i, bit in pins.items()):
             raise ValueError("invalid spin difference pin")
+        sites = set(sites)
+        if not sites <= set(self.variables):
+            raise ValueError("the spin mark must only use declared sites")
+        if sites.intersection(self.free):
+            return {}
+        fixed_sign = (-1)**(sum(self.fixed[v] for v in sites.intersection(self.fixed)) % 2)
+        pending = sites.difference(self.fixed)
+        marked_edges = set()
+        for a, b, edge in reversed(self.tree):
+            if b in pending:
+                pending.symmetric_difference_update((a, b))
+                marked_edges.add(edge)
+        if pending.difference({0}):
+            return {}
+        stride = self.max_degree+1
+        fields = self.fields
+        if marked_edges:
+            fields = [(zero, one << (self.digit*stride) if e in marked_edges else one)
+                      for e, (zero, one) in enumerate(fields)]
         if self.joins is not None:
-            encoded = self.joins.mass(self.fields, pins)
-        elif self.fields:
-            encoded = self.fields[0][pins[0]] if pins else sum(self.fields[0])
+            encoded = self.joins.mass(fields, pins)
+        elif fields:
+            encoded = fields[0][pins[0]] if pins else sum(fields[0])
         else:
             encoded = 1
         if encoded.denominator != 1:
             raise ArithmeticError("integer edge weights have an integer matching count")
         packed = encoded.numerator
         digit_mask = (1 << self.digit)-1
-        value = self.ceiling
-        counts = {}
+        index = 0
+        counts = Counter()
         while packed:
             coefficient = packed & digit_mask
             if coefficient:
-                counts[value] = coefficient*self.lifts
+                marker_count, degree = divmod(index, stride)
+                value = self.ceiling-self.unit*degree
+                counts[value] += fixed_sign*(-1)**(marker_count % 2)*coefficient*self.lifts
             packed >>= self.digit
-            value -= self.unit
-        return counts
+            index += 1
+        return {value: count for value, count in counts.items() if count}
 
     def histogram(self, pins=None):
         if self.omitted_bound:
