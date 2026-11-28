@@ -456,7 +456,7 @@ On this same physical path, deterministic relative scores are available for each
 
 ## Parameterized physical sampling under coupled parity observations
 
-For compatible affine evidence on the 24-copy XOR path, logarithmic rank or logarithmic nullity on the involved edge bits gives an exact full conditional draw and deterministic relative scores at every original strength and order. A linked family of rank $\Theta(k/\log k)$ also admits both operations. For a separate sampler, a certified nonzero dual distance $D$ gives constant acceptance when $(2^r-1)\eta^D\le1$ at rank $r$. The unpinned cubic SAT evidence has distance at most three. [Algorithms, certificates and microscopic controls](branches/conditioning-the-physical-xor-path-on-coupled-parities.md)
+For compatible affine evidence on the 24-copy XOR path, logarithmic rank or logarithmic nullity on the involved edge bits gives an exact full conditional draw and deterministic relative scores at every original strength and order. A linked family of rank $\Theta(k/\log k)$ also admits both operations. For a separate sampler, a supplied lower bound $D$ on nonzero row-space weight after pin substitution gives constant acceptance when $(2^r-1)\eta^D\le1$ at rank $r$. The linked pivot banks construct disjoint spanning sets in polynomial time. For arbitrary observations the cost of establishing a sufficiently large $D$ is a separate part of the computation. The unpinned cubic SAT evidence has distance at most three. [Algorithms, certificates and microscopic controls](branches/conditioning-the-physical-xor-path-on-coupled-parities.md)
 
 ## SAT in the observations on one XOR path
 
