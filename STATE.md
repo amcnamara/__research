@@ -1,5 +1,9 @@
 # Research state
 
+## Initial randomness for cluster sweeps on frustrated triangles · November 28, 2026
+
+On the bridge-connected chain of $k$ frustrated triangles, sublinear seed length recovers the faster active burn-in from independently placed defects. At the first $s$ with $k[(1-t)/2]^{2s}\le\ln k$, the minimum bit count has leading term $k[(1-t)(1-t/2)]^{2s}(3+t^2)/(3\ln 2)$. The witness menu has an active second moment within $1+o(1)$ of the fully randomized initialization. The existence proof does not supply a succinct evaluation rule for its codewords. [Seed theorem](branches/seeded-defects-on-frustrated-triangles.md)
+
 ## Raw-word search on the complete physical SAT reduction · November 28, 2026
 
 On every YES, the physical source word has fewer than half the NO loss threshold except with probability at most $0.55^N$, where $N$ counts selectors. SAT in BQP is equivalent to constructing a uniform quantum source sampler with forward relative entropy at most $0.57N$ on every YES. The word itself can be verified. Conversely, a SAT oracle with amplified accuracy permits multiplicative approximation to every physical atom by affine hashing of its integer weight, including rare atoms. [Isolation converse](branches/isolating-weighted-physical-configurations.md) Given any fixed raw word on any input, sufficiently strong fixed compiler constants permit deterministic relative approximation of its unnormalized weight and exact expected-polynomial sampling of every remaining physical variable. With tunable fixed constants, optimizing the log weight within $(\log 2-\epsilon)N$ is SAT-hard and the all-zero word achieves $(\log 2+\epsilon)N$. The uniform source constructor and the implication from P = BQP remain open. [Raw-word theorem](branches/completing-raw-words-on-the-full-spin-reduction.md)
