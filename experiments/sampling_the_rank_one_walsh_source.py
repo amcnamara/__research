@@ -23,8 +23,8 @@ def sign(v):
     return 1 if v > 0 else -1
 
 
-def source_blocks(clauses):
-    """Recover the aligned cubic from the literal triples and check all lower terms."""
+def paired_port_slices(clauses):
+    """Recover two signed 32-by-32 slices per edge and certify the lower cancellations."""
     degree = Counter(abs(v) for row in clauses for v in row)
     if not degree or set(degree.values()) != {384, 1024}:
         raise ValueError("expected core occurrence 384 and edge-port occurrence 1024")
@@ -37,7 +37,6 @@ def source_blocks(clauses):
             raise ValueError("each row must cross two cores and one port")
         port = next(v for v in row if degree[abs(v)] == 1024)
         slices[abs(port)].append((*core, port))
-    orientations = {}
     paired = defaultdict(list)
     for port, rows in slices.items():
         sites = {abs(z) for x,y,_ in rows for z in (x,y)}
@@ -47,24 +46,17 @@ def source_blocks(clauses):
         if len(left) != 32 or len(right) != 32:
             raise ValueError("the port has no complete 32-by-32 bipartition")
         shore = set(left)
-        matrix = {}
+        entries = {}
         for x, y, p in rows:
             if abs(x) not in shore:
                 x, y = y, x
-            matrix[abs(x), abs(y)] = sign(x*y*p)
-        if set(matrix) != set(product(left, right)):
+            entries[abs(x), abs(y)] = sign(x*y*p)
+        if set(entries) != set(product(left, right)):
             raise ValueError("incomplete or duplicated port slice")
-        base = matrix[left[0], right[0]]
-        lx = tuple(matrix[x, right[0]]*base for x in left)
-        ry = tuple(matrix[left[0], y]*base for y in right)
-        if any(matrix[x,y] != base*i*j for x,i in zip(left,lx) for y,j in zip(right,ry)):
-            raise ValueError("port has a negative sign rectangle")
-        for block, frame in ((left, lx), (right, ry)):
-            if orientations.setdefault(block, frame) != frame:
-                raise ValueError("incident port slices have inconsistent core orientations")
-        paired[left,right].append(base*port)
+        matrix = tuple(tuple(entries[x,y] for y in right) for x in left)
+        paired[left,right].append((port,matrix))
 
-    blocks = sorted(orientations)
+    blocks = sorted({block for edge in paired for block in edge})
     if sum(map(len, blocks)) != len({v for v,k in degree.items() if k == 384}):
         raise ValueError("the recovered core blocks overlap")
     ix = {block: j for j,block in enumerate(blocks)}
@@ -72,17 +64,40 @@ def source_blocks(clauses):
     for (left, right), ports in sorted(paired.items()):
         if len(ports) != 2:
             raise ValueError("each base edge needs two ports")
+        (p,matrix),(q,other) = sorted(ports)
+        orientation = matrix[0][0]*other[0][0]
+        if any(b != orientation*a for first,second in zip(matrix,other)
+               for a,b in zip(first,second)):
+            raise ValueError("the paired cubic port slices disagree")
         lower = Counter()
-        for port in ports:
-            for row in slices[abs(port)]:
+        for port in (p,q):
+            for row in slices[port]:
                 for v in row:
                     lower[abs(v)] += sign(v)
                 for u,v in combinations(row,2):
                     lower[tuple(sorted((abs(u),abs(v))))] += sign(u*v)
         if any(lower.values()):
             raise ValueError("the literal field and pair terms must cancel")
-        edges.append((ix[left], ix[right], *sorted(ports, key=abs)))
-    signed = [tuple(x*g for x,g in zip(block,orientations[block])) for block in blocks]
+        edges.append((ix[left], ix[right], p, orientation*q, matrix))
+    return blocks, edges
+
+
+def source_blocks(clauses):
+    """Recover the aligned rank-one cubic from the literal triples."""
+    blocks, slices = paired_port_slices(clauses)
+    orientations = {}
+    edges = []
+    for u,v,p,q,matrix in slices:
+        base = matrix[0][0]
+        lx = tuple(row[0]*base for row in matrix)
+        ry = tuple(a*base for a in matrix[0])
+        if any(a != base*i*j for row,i in zip(matrix,lx) for a,j in zip(row,ry)):
+            raise ValueError("port has a negative sign rectangle")
+        for vertex,frame in ((u,lx),(v,ry)):
+            if orientations.setdefault(vertex,frame) != frame:
+                raise ValueError("incident port slices have inconsistent core orientations")
+        edges.append((u,v,base*p,base*q))
+    signed = [tuple(x*g for x,g in zip(block,orientations[i])) for i,block in enumerate(blocks)]
     return signed, edges
 
 
