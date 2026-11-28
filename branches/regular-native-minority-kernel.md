@@ -52,3 +52,20 @@ Its two constant words pass all rows. The kernel of \(B\) is the range of \(W=[I
 An independent integer determinant calculation gives \(\det(I+C^\top C)=111940\) and minimum absolute numerator ten among the 126 original-site entries at that common denominator. The regular projector is \(P_U\otimes P_B\). The first factor projects onto the pair means and the one additional unit vector of normalized left-right alternating pair differences. Its entries are the pair-mean projector plus \(\pm 1/(4q)\), and none vanish. Consequently signing *any* column, with any choices at zero private coordinates, loses at least one internal face in every layer. Its full native loss fraction is at least \(1/[21K]\), here \(1/273\). Permutations and site sign switches preserve the conclusion. The same source is satisfiable at every layer count. Taking arbitrarily large cubic bipartite Ramanujan graphs for \(J\) keeps \(\lambda_J\ge3-2\sqrt2\) and the spectral separation uniform as well. Only existence of this family is used. [Marcus, Spielman and Srivastava](https://arxiv.org/abs/1304.4132) · [Exact calculation](../experiments/regular_native_minority_kernel.py)
 
 The public value of the shift, a constant spectral separation and exact access to every projector entry are compatible with a complete SAT gap. In another transitive family the signs of a single, nonflat ground-projector column do recover the word. The two controls distinguish finding a useful vector *within* a known subspace from locating that subspace. A proposed way of combining its directions must still yield a word that beats the native NO threshold on the original coupled instances. [Positive column control](minority-counts-on-transitive-native-clauses.md)
+
+## Four projector columns recover the word on the hostile family
+
+The same counterexample separates one-column rounding from a polynomial construction that combines columns. Let \(e_j\) index the basis in *one-based* order in the six-site, fifteen-row fixture. Exact arithmetic gives
+\[
+           v=P_B(2e_4-e_{20}),\qquad
+           v_1,\ldots,v_6>0,\quad v_7,\ldots,v_{21}<0,\qquad
+           \min_j|v_j|=1929/111940 .
+\]
+Thus the signs of \(v\) form a perfect base word, including all private sites. Pick one left layer pair with labels \(a+,a-\) and set \(w\) to \(+1,-1\) within every left pair and \(-1,+1\) within every right pair. The projection of \(e_{a+}-e_{a-}\) onto \(U\) is \(w/(2q)\). By the tensor formula,
+\[
+   P\big[(e_{a+}-e_{a-})\otimes(2e_4-e_{20})\big]
+                           =w\otimes v/(2q).
+\]
+Its signs pass every internal row because each layer gets a perfect word or its complement. Every padding block is balanced because the pair differences are opposite on its two sides. The minimum absolute entry is inverse polynomial even as the number of layers grows.
+
+This gives a clause-input algorithm on all permutations and sign switches of the family, without its layer labels or a supplied word. Compute the rational projector from \(A+2KI\), enumerate at most \(O(N^4)\) ordered choices of four distinct columns with coefficient magnitudes \(2,2,1,1\), try the sixteen sign choices, and verify each resulting sign word on the original triples. Permutations reorder the seeds, and a changed site sign multiplies its seed coefficient by that sign. This finite search therefore includes the displayed combination on every such instance. It gives a useful test for other inputs with a known shift. Its coverage on unrestricted YES instances remains open. In particular the complete-gap construction proves that a universal polynomial-time guarantee for this search would imply \(P=NP\).

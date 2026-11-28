@@ -139,6 +139,19 @@ def check_columns():
         assert all(v == -differences[0] for v in differences[q:])
     print(f"All {len(old_columns)} base and {4*q*len(old_columns)} regular projector columns "
           "miss at least one original row in each layer.")
+    # Regular column indices are a pair (layer, base site). Opposite
+    # seeds in a left pair remove the mean of that pair. Combining two
+    # of those differences realizes four columns of the full projector.
+    coeff = [2 * old_columns[3][i] - old_columns[19][i] for i in range(n)]
+    full = coeff + [-sum(a*b for a, b in zip(row, coeff, strict=True)) for row in rows]
+    assert all(v > 0 for v in full[:n]) and all(v < 0 for v in full[n:])
+    assert min(map(abs, full)) == Fraction(1929, 111940)
+    signs = tuple(1 if v > 0 else -1 for v in full)
+    _, _, _, _, blocks = regular_blocks(COLUMN_FIXTURE)
+    word = tuple(layer_sign * v for layer_sign in w for v in signs)
+    assert all(sum(signed_value(word, v) for v in block) == 0 for block in blocks)
+    print(f"Four columns give zero loss on {4*len(blocks)} native rows; "
+          f"base minimum absolute coordinate {min(map(abs, full))}.")
 
 
 if __name__ == "__main__":
