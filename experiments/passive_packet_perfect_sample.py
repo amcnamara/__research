@@ -40,6 +40,14 @@ def coin(probability, rng):
 class Block:
     kind: str
     sites: tuple
+    required_parity: int = 1
+
+    def control_values(self, support):
+        values = bits(support, self.sites)
+        if self.kind == "work" and self.required_parity == 0:
+            first, second, positive_selector, negative_selector = values
+            return first, 1 - second, positive_selector, negative_selector
+        return values
 
     def options(self, values, repeat, coupling):
         if self.kind == "pin":
@@ -60,12 +68,19 @@ class Block:
 
 
 class PacketRing:
-    def __init__(self, n, raw_edges, selector_count, selector_edges, repeat, coupling, spacer):
+    def __init__(self, n, raw_edges, selector_count, selector_edges, repeat, coupling, spacer,
+                 raw_parities=None):
         self.n, self.N = n, selector_count
         self.repeat, self.coupling, self.spacer = repeat, coupling, spacer
         self.blocks = [Block("pin", (i, n+i)) for i in range(n)]
-        self.blocks.extend(Block("work", (u, v, 2*n+2*j, 2*n+2*j+1))
-                           for j, (u, v) in enumerate(raw_edges))
+        if raw_parities is None:
+            signed_edges = ((edge, 1) for edge in raw_edges)
+        else:
+            signed_edges = zip(raw_edges, raw_parities, strict=True)
+        for j, ((u, v), parity) in enumerate(signed_edges):
+            if parity not in (0, 1):
+                raise ValueError("a raw edge requires equality or inequality")
+            self.blocks.append(Block("work", (u, v, 2*n+2*j, 2*n+2*j+1), parity))
         self.blocks.extend(Block("reward", (n+i,)) for i in range(selector_count))
         self.blocks.extend(Block("equality", (n+i, n+j)) for i, j in selector_edges)
         self.blocks.append(Block("probe", (n,)))
@@ -107,7 +122,7 @@ class PacketRing:
     def mass(self, support, summed_cuts=False):
         factors = []
         for j, block in enumerate(self.blocks):
-            _, tables = self.local_tables(block.kind, bits(support, block.sites))
+            _, tables = self.local_tables(block.kind, block.control_values(support))
             total = [[sum(tab[a][b] for tab in tables) for b in range(3)] for a in range(3)]
             demand = int(block.kind == "probe")
             if summed_cuts:
@@ -129,7 +144,7 @@ class PacketRing:
         """First condition packet auxiliaries, then draw every physical ternary site."""
         choices, sums = [], []
         for block in self.blocks:
-            vals = bits(support, block.sites)
+            vals = block.control_values(support)
             controls, tables = self.local_tables(block.kind, vals)
             boundary = bridge(self.spacer, int(block.kind == "probe"))
             choices.append((controls, [mul(t, boundary) for t in tables]))
