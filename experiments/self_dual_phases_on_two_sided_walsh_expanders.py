@@ -44,7 +44,7 @@ def frames_from(graph, matrices, root, initial):
     return frames
 
 
-def decode_two_sided(clauses):
+def decode_walsh_source(clauses, *, two_sided):
     blocks,graph,twins,matrices,ports = compressed_walsh_slices(clauses)
     n = len(graph)
     if not n or not nx.is_connected(graph) or any(d != 6 for _,d in graph.degree()):
@@ -52,15 +52,15 @@ def decode_two_sided(clauses):
     if not semidefinite([[9*n*(i == j)-2*n*int(graph.has_edge(i,j))+12 for j in range(n)]
                          for i in range(n)]):
         raise ValueError("the second adjacency eigenvalue must be at most 9/2")
-    if not semidefinite([[9*(i == j)+2*int(graph.has_edge(i,j)) for j in range(n)]
-                         for i in range(n)]):
+    if two_sided and not semidefinite([[9*(i == j)+2*int(graph.has_edge(i,j)) for j in range(n)]
+                                       for i in range(n)]):
         raise ValueError("the least adjacency eigenvalue must be at least -9/2")
     depth = nx.single_source_shortest_path_length(graph,0)
     odd_edge = next(((u,v) for u,v in ports if (depth[u]-depth[v]) % 2 == 0),None)
-    if odd_edge is None:
-        raise ValueError("the two-sided family requires an odd cycle")
     initial = starting_frame(matrices[0,min(graph[0])])
     frames = frames_from(graph,matrices,0,initial)
+    if odd_edge is None:
+        return named_walsh_frames(blocks,graph,twins,matrices,ports,frames)
     u,v = odd_edge
     matrix = matrices[u,v]
     odd = [[sign(a*b)*matrix[abs(a)-1][abs(b)-1] for b in frames[v]] for a in frames[u]]
@@ -68,6 +68,10 @@ def decode_two_sided(clauses):
     fixed = tuple(sign(p)*frames[u][abs(p)-1] for p in correction)
     frames = frames_from(graph,matrices,u,fixed)
     return named_walsh_frames(blocks,graph,twins,matrices,ports,frames)
+
+
+def decode_two_sided(clauses):
+    return decode_walsh_source(clauses,two_sided=True)
 
 
 @cache
@@ -100,11 +104,13 @@ def self_dual_orbits():
 
 
 class TwoSidedHadamardLaw(BipartiteHadamardLaw):
+    decoder = staticmethod(decode_two_sided)
+
     def __init__(self, clauses, decorated=False):
         self.clauses = tuple(tuple(row) for row in clauses)
         self.decorated = decorated
         self.output_coordinates = None
-        self.blocks,self.edges,self.neighbors = decode_two_sided(self.clauses)
+        self.blocks,self.edges,self.neighbors = self.decoder(self.clauses)
         self.n = len(self.blocks)
         self.shores = (0,)*self.n
         self.orbits = self_dual_orbits()

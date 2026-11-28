@@ -171,6 +171,8 @@ def named_assignments(size):
 
 
 class BipartiteHadamardLaw:
+    component_envelope = ENVELOPE
+
     def __init__(self, clauses, decorated=False):
         self.clauses = tuple(tuple(row) for row in clauses)
         self.decorated = decorated
@@ -237,7 +239,7 @@ class BipartiteHadamardLaw:
     def gas(self, phase, rng):
         def activity_coin(component):
             return self.label_proposal(phase,tuple(sorted(component)),rng)[1]
-        return perfect_gas(self.neighbors,activity_coin,ENVELOPE,rng)
+        return perfect_gas(self.neighbors,activity_coin,self.component_envelope,rng)
 
     def fill_chart(self, phase, components, rng):
         raw = [phase[side] ^ (MASK if rng.randrange(2) else 0) for side in self.shores]
@@ -245,7 +247,7 @@ class BipartiteHadamardLaw:
             vertices = tuple(sorted(component))
             while True:
                 words,weight = self.label_proposal(phase,vertices,rng)
-                if bernoulli(weight/ENVELOPE**len(vertices),rng):
+                if bernoulli(weight/self.component_envelope**len(vertices),rng):
                     for v,word in zip(vertices,words):
                         raw[v] = word
                     break
