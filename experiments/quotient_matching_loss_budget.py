@@ -327,6 +327,81 @@ def intrinsic_cost():
     return seen
 
 
+def split_fano_parent():
+    rows = []
+    for index in range(7):
+        sites = [(index + offset) % 7 for offset in (0, 1, 3)]
+        if index == 0:
+            sites[0] = 7
+        rows.append(tuple((site, 0) for site in sites))
+    rows.append(((7, 0), (0, 1), (8, 0)))
+    return rows
+
+
+def rank_one_fano_control():
+    rows = split_fano_parent()
+    assert proper_linear(rows)
+    assert max(sum(any(i == v for i, _ in row) for row in rows) for v in range(9)) == 3
+    state = Quotient(rows, [(7, 0, 1)])
+    losses = [source_loss(rows, word) for word in range(1 << state.n)]
+    assert min(losses) == 0
+    assert min(loss for word, loss in enumerate(losses) if state.compatible(word)) == 1
+    word, forced, matched, omitted = state.repair([1] * len(rows))
+    assert (state.rank, forced, matched, omitted) == (1, 0, 1, 0)
+    assert state.compatible(word) and losses[word] == 1
+    return len(losses)
+
+
+def joined_fano_controls():
+    motif = split_fano_parent()
+    local = Quotient(motif, [(7, 0, 1)])
+    local_words = range(1 << local.n)
+    before = min(local_words, key=lambda w: source_loss(motif, w))
+    after = min((w for w in local_words if local.compatible(w)),
+                key=lambda w: source_loss(motif, w))
+    results = []
+    for count in range(1, 8):
+        rows = []
+        pairs = []
+        owners = {}
+        for j in range(count):
+            base = 9 * j
+            for i, row in enumerate(motif):
+                if i < 7:
+                    owners[len(rows)] = base + i
+                else:
+                    pairs.append((len(rows), 0, 1))
+                rows.append(tuple((base + v, sign) for v, sign in row))
+        for j in range(0, count - 2, 3):
+            rows.append(tuple((9 * t + 7, 0) for t in range(j, j + 3)))
+        for j in range(count - 1):
+            fresh = 9 * count + j
+            owners[len(rows)] = fresh
+            rows.append(((9 * j + 8, 0), (9 * (j + 1) + 8, 0), (fresh, 0)))
+        assert proper_linear(rows)
+        assert max(sum(any(v == t for v, _ in row) for row in rows)
+                   for t in range(10 * count - 1)) <= 3
+        state = Quotient(rows, pairs)
+        assert state.rank == count and not state.forced
+        chosen = [state.root[v] for v in owners.values()]
+        assert len(set(chosen)) == len(chosen) == len(state.heads([1] * len(rows)))
+        for row, v in owners.items():
+            assert state.root[v] in {state.root[t] for t, _ in rows[row]}
+        for template, loss in ((before, 0), (after, count)):
+            word = 0
+            for j in range(count):
+                block = template ^ (511 if j % 3 == 1 else 0)
+                word |= block << (9 * j)
+            for j in range(count - 1):
+                helper = 1 - ((word >> (9 * j + 8)) & 1)
+                word |= helper << (9 * count + j)
+            assert source_loss(rows, word) == loss
+            if loss:
+                assert state.compatible(word)
+        results.append((count, len(state.live) - len(chosen)))
+    return results
+
+
 if __name__ == "__main__":
     p, s, a, l = random_controls()
     print(f"{p} feasible general histories, {s} slot identities, {a} compatible literal words and {l} weight layers.")
@@ -337,3 +412,5 @@ if __name__ == "__main__":
     counts, dense = obstructions()
     print(f"Sharp linear price 3/6, forced/native counts {counts}, dense forced/rank pairs {dense}.")
     print(f"Intrinsic and omitted weights inside and outside a Hall obstruction: {intrinsic_cost()}.")
+    print(f"Single independent choice on a linear satisfiable parent: {rank_one_fano_control()} native words.")
+    print(f"Ranks and uncovered rows on the joined Fano controls: {joined_fano_controls()}.")
