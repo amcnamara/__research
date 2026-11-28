@@ -81,7 +81,7 @@ class NeutralCutCycles:
                  *([2*d*r+3]*(3*m)), *([4*r+3]*(3*m)))
         self._allocate(cut, r, sizes, [(cut.anchor, m)])
 
-    def _allocate(self, cut, r, sizes, zero_rewards):
+    def _allocate(self, cut, r, sizes, zero_rewards, *, edge_multiplicities=None):
         """Allocate complementary occurrence rails and then unary rewards for named zero bits."""
         self.cut, self.replication = cut, r
         # Slot zero of each cycle stays free of rewards, including the reported first parity.
@@ -93,6 +93,11 @@ class NeutralCutCycles:
             cursor += 2*size
         self.width = cursor
         self.term_ports = []
+        self.term_offsets = [0]
+        if edge_multiplicities is None:
+            edge_multiplicities = [1]*len(cut.edges)
+        if len(edge_multiplicities) != len(cut.edges):
+            raise ValueError("each signed edge needs one multiplicity")
         slot = [1]*len(self.sizes)
         def allocate(v, count):
             j = slot[v]
@@ -100,17 +105,22 @@ class NeutralCutCycles:
             if slot[v] > self.sizes[v]:
                 raise ValueError("the fixed cycle has too few reserved ports")
             return self.start[v]+2*j
-        for i, j, t in cut.edges:
-            self.term_ports.append((allocate(i, r), allocate(j, r) ^ t))
+        for (i, j, t), weight in zip(cut.edges, edge_multiplicities):
+            if type(weight) is not int or weight < 1:
+                raise ValueError("edge multiplicities must be positive integers")
+            count = r*weight
+            self.term_ports.append((allocate(i, count), allocate(j, count) ^ t))
+            self.term_offsets.append(self.term_offsets[-1]+count)
         self.coupled_intervals = [(self.start[v]+2, self.start[v]+2*slot[v])
                                   for v in range(1, len(self.sizes)) if slot[v] > 1]
         self.unary_ranges = [(allocate(v, count*r)^1, count*r) for v, count in zero_rewards]
-        self.first_unary = self.unary_ranges[0][0]
+        self.first_unary = self.unary_ranges[0][0] if self.unary_ranges else None
 
     @cached_property
     def pairs(self):
-        return [(a+2*i ^ mate, b+2*i ^ mate) for a, b in self.term_ports
-                for i in range(self.replication) for mate in (0, 1)]
+        return [(a+2*i ^ mate, b+2*i ^ mate)
+                for (a, b), lo, hi in zip(self.term_ports, self.term_offsets, self.term_offsets[1:])
+                for i in range(hi-lo) for mate in (0, 1)]
 
     @cached_property
     def unary(self):
@@ -194,11 +204,11 @@ class RepeatedCutOrder:
         if (type(rounds) is not int or rounds < 1 or ring.sites != code.width
                 or ring.repeats < rounds*CONTROLS or ring.equalities < ring.work+2):
             raise ValueError("the physical repeat inventory does not support all crosses")
-        self.coupled = 4*code.replication*len(code.term_ports)
+        self.coupled = 4*code.term_offsets[-1]
         self.unaries = sum(count for _, count in code.unary_ranges)
         if fixed_body:
-            paired = [(2, self.coupled)]
-            unary = [(2+self.coupled, self.unaries)]
+            paired = [(2, self.coupled)] if self.coupled else []
+            unary = [(2+self.coupled, self.unaries)] if self.unaries else []
         else:
             paired = [(lo, hi-lo) for lo, hi in code.coupled_intervals]
             unary = code.unary_ranges
@@ -229,11 +239,12 @@ class RepeatedCutOrder:
                 pair, within = divmod(block, self.rounds*c*c)
                 turn, cross = divmod(within, c*c)
                 repetition, mate = divmod(pair, 2)
-                term, j = divmod(repetition, code.replication)
                 if self.fixed_body:
                     a = 2+4*repetition
                     b = a+2
                 else:
+                    term = bisect_right(code.term_offsets, repetition)-1
+                    j = repetition-code.term_offsets[term]
                     a, b = (v+2*j for v in code.term_ports[term])
                 i, k = divmod(cross, c)
                 if place == 0:
