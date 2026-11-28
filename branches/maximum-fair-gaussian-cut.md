@@ -1,6 +1,6 @@
 # The exact best cut of a fair fermionic Gaussian state
 
-Let $G$ be any loopless graph with nonnegative edge weights totaling $W$ and maximum matching weight $\nu_w(G)$. Give its vertices one measured fermionic occupation each, allowing additional unmeasured modes. Among all Gaussian states with fair measured sites, the maximum expected weight of the cut is
+Let $G$ be any loopless graph with nonnegative weights totaling $W$, aggregating parallel edges by unordered pair. Write its maximum matching weight as $\nu_w(G)$. Give its vertices one measured fermionic occupation each, allowing additional unmeasured modes. Among all Gaussian states with fair measured sites, the maximum expected weight of the cut is
 $$
                         (W+\nu_w(G))/2 .
 $$
@@ -15,7 +15,7 @@ $$
        \sum_{i<j\text{ in } S}y_{ij}=\tfrac12\operatorname{tr}H_S^2
                   \le (|S|-1)/2 .
 $$
-These are the complete matching polytope constraints. Restricting to the graph edges preserves them. Hence $\sum w_{ij}y_{ij}\le\nu_w(G)$, which gives the claimed upper bound on the cut. Along each edge of a maximum-weight matching use the one-particle Slater state $(|01\rangle+|10\rangle)/\sqrt2$. Use independent fair thermal occupations at all other sites, or purify them with private partners. Each matching edge is always cut; every other edge is cut with probability one half. Parallel weights can first be combined. [Edmonds, matching polytope and weighted matching](https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p125_A1b.pdf)
+These are the complete matching polytope constraints. Restricting to the graph edges preserves them. Hence $\sum w_{ij}y_{ij}\le\nu_w(G)$, which gives the claimed upper bound on the cut. Along each edge of a maximum-weight matching use the one-particle Slater state $(|01\rangle+|10\rangle)/\sqrt2$. Use independent fair thermal occupations at all other sites, or purify them with private partners. Each matching edge is always cut; every other edge is cut with probability one half. [Edmonds, matching polytope and weighted matching](https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p125_A1b.pdf)
 
 There is stability under small individual occupation biases. If $|\mathbb E Z_i|\le\epsilon$, subtract the diagonal of $H$ and divide by $1+\epsilon$ to obtain a zero-diagonal contraction. The same argument bounds expected cut weight by $\big((1+\epsilon^2)W+(1+\epsilon)^2\nu_w(G)\big)/2$. A mixture of components with this bias bound satisfies the same estimate. Merely requiring the total mixture to have fair sites allows much larger cut values.
 
