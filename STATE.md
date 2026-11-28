@@ -1,5 +1,9 @@
 # Research state
 
+## A linear thermal XOR cut-rank deficit · November 28, 2026
+
+For $n=24k$ original physical XOR outputs, overlapping binary dependencies permit every sublinear rank deficit and even $g\le c_\epsilon n$ with $c_\epsilon=(\epsilon/(1-\epsilon))^2/65536$. A polynomial mixture gives $C,D=1+O(n^{-2})$ jointly with the true exterior. Both the conditional sampler and likelihood evaluation run in polynomial bit time at fixed strengths. The known exponential obstruction begins at $n/2400$, leaving a gap between explicit positive constant fractions. [Theorem and fixed matrix](branches/overlapping-dependencies-for-thermal-xor-outputs.md)
+
 ## Corrected diamonds at original physical strengths · November 28, 2026
 
 The exact active diamond sampler, even mixed with the exact passive product and given an ideal physical conditional, has exponential full importance cost on some legal layout of each sufficiently long anchor-joined chain. Flipping a run of \(\ell\) complete diamonds moves one bridge wall past \(4\ell\) source pins. Averaging the physical clause slots proves the required orientation bias. A rational uniform field gives an evaluable source law that passes this window test. [Proof and scope](branches/corrected-diamonds-in-the-physical-source.md)
