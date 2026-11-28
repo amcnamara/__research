@@ -171,6 +171,21 @@ def pin_controls(rng):
         endpoints = [(rng.randrange(hidden_size), rng.randrange(hidden_size)) for _ in edges]
         drows = [sum(1 << i for i, (a, b) in enumerate(endpoints) if (a == v) ^ (b == v))
                  for v in range(hidden_size)]
+        # Project the hidden join graph through arbitrary auxiliary coordinates.
+        forget = rng.randrange(1 << m)
+        visible = [i for i in range(m) if not forget >> i & 1]
+        contracted = Components(hidden_size)
+        for i, (a, b) in enumerate(endpoints):
+            if forget >> i & 1:
+                contracted.join(a, b)
+        surviving = [(contracted.root(endpoints[i][0]), contracted.root(endpoints[i][1])) for i in visible]
+        projected_rows = [sum(1 << i for i, (a,b) in enumerate(surviving) if (a == v) ^ (b == v))
+                          for v in range(hidden_size)]
+        coords = [1 << i for i in visible]
+        old_cycles = kernel(drows, m)
+        projected_basis = basis(apply(coords, v) for v in old_cycles)
+        closed = kernel(projected_rows, len(visible))
+        assert len(closed) == len(projected_basis) == len(basis(closed+projected_basis))
         # Pin enough native linear forms to make the proposed hidden boundary valid.
         defect = [apply(old, row) for row in drows]
         pins = basis(defect + [rng.randrange(1 << n) for _ in range(rng.randrange(3))])
