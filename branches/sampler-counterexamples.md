@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Hidden signs on the full physical path
+
+At explicit sufficiently strong fixed parameters a source sampler on the signed equality path leaves at least \(\lceil c(p)n\rceil\) signs unread on every draw, uniformly over signings. Finishing with the true conditional gives bounded full relative second moment. Recursive vacancy tests sample the corrections using local signs and a guessed-sign branch pays for rare words lost at the hard cap. Exact expected-polynomial generation and physical conditional sampling are available. The capped proposal's own point density currently has a finite exact evaluator without a polynomial bound. [Construction and finite checks](skipping-signs-on-a-physical-path.md)
+
 ## Microscopic cold start on the positive triple cycle
 
 From zero on every site, random-scan single-site heat bath reaches more than $0.14n$ raw ones within $0.41$ sweeps with probability $1-e^{-\Omega(n)}$ on every legal layout. With raw zero and conditionally equilibrated private sites, reaching $n/8$ by then costs at most $2T\,1000^{-n}$. Untouched raw triples still force exponential full moment through that deadline. On an explicit first-literal order a true witness is hit by then with probability at least $e^{-n}$. The behavior after many sweeps remains open. [Proof](cold-joint-scan-on-the-positive-triple-cycle.md) · [Exact checks](../experiments/cold_joint_cycle_scan.py)
