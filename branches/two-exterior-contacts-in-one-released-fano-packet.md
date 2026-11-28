@@ -52,8 +52,39 @@ For a mixture with weights \(w_i\) and at least \(s\) separated stars in each co
 \]
 The cut and the selected centers may differ by component. For a concrete connected layout, put both cycle incidences of each even cycle-plus-antipodes graph in the repeated packet and its antipodal edge in the single-contact packet. Put alternating cycle edges on opposite sides, with arbitrary sides for the antipodal edges. Every star is split. The result includes the product of the **true native one-edge marginals** followed by exact conditional filling. More generally, for independent edge proposals and any unpinned cubic wiring, a random cut splits on average half the stars. Conditional expectations choose such a cut deterministically. For every fixed \(t<1\), (3) gives exponential loss to this class even though exact joint generation is possible.
 
+## The exact cost of true one-edge marginals
+
+There is a homogeneous example where (3) can be priced more closely. Take the positive cycle-plus-antipodes wiring on \(k=2\ell\ge4\) blocks with both cycle contacts in the \(012\) packet and the antipodal contact in \(013\). In each block supply zero to all body bits except \(b_2,b_3,z_{ab,0},z_{bc,0}\), which are one, and release \(b_0\). Every one of its eight body tests passes for either value. In the \(012\) packet pin the two private bits to opposite values. In \(013\) pin two private bits to opposite values and leave the last private bit free. Pin two zeros and two ones in \(023\). All other ordinary packet exteriors can remain free.
+
+The two exposed packets both have opposite siblings. With two opposite private pins their remaining three-bit table has entries proportional to \((t,1,1,t)\) in order of total weight. Summing the extra private spin in \(013\) yields the two-by-two table with diagonal \(1+t\) and off-diagonal \(2\). The balanced completely private packet is independent of \(p\) at its supplied word. With \(x,y\) the two cycle bits and \(z\) the antipodal bit, (2) is proportional to \(2+t+t^2\) when \(x=y=z\), to \(1+3t\) when \(x=y\ne z\), and to \(3+t\) when \(x\ne y\). At \(t=1/8\) the resulting eight integer weights are
+\[
+ (137,88,200,200,200,200,88,137).
+\]
+All boundary one-edge marginals equal \(1/2\) by simultaneous complementation.
+
+Draw every boundary edge independently from its true marginal, then reconstruct the ports and private exteriors from their exact conditionals. For the four-state transfer on rail spins define
+\[
+ T_r[(a,b),(c,d)]=\sum_{z=0}^1 H(a,c,z)^r H(b,d,z)^r,\qquad
+ Z_r=\operatorname{tr}(T_r^\ell S),
+\]
+where \(S\) exchanges the two rail spins at the seam. Splitting the original cycle into two semicircles explains this exchange. Summation over all \(3\ell\) edge bits gives the exact complete native moment \(8^\ell Z_2/Z_1^2\). The positive Perron vector is invariant under simultaneous complementation and rail exchange. It is constant on the two classes of equal and unequal rail spins. Summing each transfer row over these classes gives
+\[
+ B_1=\begin{pmatrix}106513&90000\\90000&104112\end{pmatrix},
+ \qquad B_2=\begin{pmatrix}3612244897&2121040000\\2121040000&3490694272\end{pmatrix}.
+\]
+The dominant Perron projection has twisted trace one. Writing \(\rho\) for spectral radius, the cost per native block therefore has limit
+\[
+ \lim_{k\to\infty} C^{1/k}=\frac{\sqrt{8\rho(B_2)}}{\rho(B_1)}
+ \ \in\ (1.09073,1.09074).
+\]
+Squaring integer root enclosures for the two quadratic eigenvalues certifies the displayed interval. The four-block moment is \(536614396080081299488/363316352260451370561\); the 128-block moment lies between \(67284\) and \(67285\).
+
 ## Exact expected-polynomial native generation
 
 For \(m\le10\) enumerate the coherent boundary words and sample from their exact rational weights. For larger \(m\), set \(\eta=2^{-m-4}\). Use one trial of the published rounded half-edge schedule at relative accuracy \(\eta/8\), restarting at zero until a coherent endpoint occurs. Write \(A\) for the resulting boundary law and \(\pi\) for the target. With \(D=1+\lceil\binom m2t^{-6}\rceil\), the stationary coherent mass is at least \(1/D\), and every conditional coherent atom is at least \(2^{-m}t^{228k}\). All hidden fillings have the same number of choices at every boundary. The one-trial variation error from the schedule is at most \((\eta/8)2^{-m}t^{228k}/(4D)\), including its grid rounding. Dividing the upper bound on each atom by the lower bound on coherent mass gives \(A(u)\le(1+\eta/8)\pi(u)\). The mean number of trials is at most \(2D\).
 
 With probability \(1-\eta\) use this endpoint. On the remaining coin sample the positive rational residual \([\pi-(1-\eta)A]/\eta\). To compute \(A\), propagate an integer probability vector for the prescribed \(T\) steps from zero. There are exactly \(2^m(1+\binom m2)\) allowed half-words. Pad unused step randomness so two index choices and an acceptance coin cost precisely \(3b\) random bits at grid width \(b\). A transition row is counted by iterating over the \(O(m^2)\) pairs of indices and using integer lengths of their grid intervals. The common trajectory denominator \(2^{3bT}\) has polynomial bit length. At the end normalize the coherent entries. Target weights of coherent words are independent sums of literal native powers; their denominators divide the denominator of \(t\) raised to \(228k\). Combining the two integer vectors gives exact residual weights with polynomial bit length. The exceptional work is \(2^m\operatorname{poly}(k)\), paid for by its coin. Given the resulting exact boundary, the constant-size port and packet reconstructions use exact rational categorical choices. This application of the rare correction uses the computable finite-time law of the actual winding chain. It applies to the earlier certified concentrated and dispersed layouts as well. [Finite-time correction theorem, Göbel, Liu, Manurangsi and Pappik](https://arxiv.org/abs/2410.00882)
+
+## Reproducible controls
+
+The checker groups 466,560 raw pairs of packet pin profiles by their literal tables at five temperatures. For each distinct pair it checks all four winding inequalities coefficient by coefficient for every positive released-port field. It also checks both conditional cross-odds quadratics on the entire positive half-line. On actual signed cubic images, 24 complete generated words have the correct conditional factorization into their original NAE weights. Summing the native boundary law agrees with the twisted transfer on all 4,672 boundary words of the four-, six- and eight-block homogeneous controls. The finite-time evaluator agrees with exhaustive random tapes for 16,896 individual transitions and 4,096 two-step trajectories. Four forced draws exercise both sides of the rare correction on an abstract table and on an actual pinned four-block body. [Released-port sampler](../experiments/thermal_fano_released_ports.py) · [Exact finite-time correction](../experiments/perfect_fano_winding.py) · [Native, transfer and random-tape checks](../experiments/check_two_contact_fano_sampling.py)

@@ -7,11 +7,18 @@ from math import prod
 from random import SystemRandom
 
 from mixed_fano_port_completion import packet_profile
+from perfect_fano_winding import exact_boundary, exact_choice
 from shared_fano_nae_exteriors import fails, recognize
 from thermal_fano_exterior_sampling import HalfEdgeSampler, ceil_log2, dyadic_choice
 
 
 BITS = (0, 1)
+
+
+def native_choice(options, weights, width, rng):
+    if width is None:
+        return exact_choice(options, weights, rng)
+    return dyadic_choice(options, weights, width, rng)
 
 
 def packet_weights(packet, body, t):
@@ -38,7 +45,7 @@ class PacketFilling:
 
     def draw(self, key, width, rng):
         values, weights = zip(*self.options[key])
-        return dict(zip(self.packet.outside, dyadic_choice(values, weights, width, rng)))
+        return dict(zip(self.packet.outside, native_choice(values, weights, width, rng)))
 
 
 class TableLaw(HalfEdgeSampler):
@@ -114,7 +121,7 @@ class PortStar:
 
     def recover(self, boundary, width, rng):
         keys = self.keys(boundary)
-        b = dyadic_choice(BITS, self.port_weights(keys), width, rng)
+        b = native_choice(BITS, self.port_weights(keys), width, rng)
         result = {self.port: b}
         for filling, key in zip(self.fillings[b], keys):
             result.update(filling.draw(key, width, rng))
@@ -181,10 +188,17 @@ class ReleasedPortLaw(ReleasedPortFactors):
         if not 0 < eps <= 1:
             raise ValueError('epsilon must lie in (0,1]')
         rng = SystemRandom() if rng is None else rng
-        word = self.fixed | self.pins | self.boundary.sample(eps/4, rng)
         choices = 4*len(self.stars)+len(self.ordinary)
         max_loss = max([6]+[s.max_loss for s in self.stars])
         width = 13+max_loss*ceil_log2(1/self.t)+ceil_log2(32*(1+choices)/eps)
+        return self.complete(self.boundary.sample(eps/4, rng), width, rng)
+
+    def sample_exact(self, rng=None):
+        rng = SystemRandom() if rng is None else rng
+        return self.complete(exact_boundary(self.boundary, rng), None, rng)
+
+    def complete(self, boundary, width, rng):
+        word = self.fixed | self.pins | boundary
         for star in self.stars:
             word.update(star.recover(word, width, rng))
         for filling in self.ordinary:
