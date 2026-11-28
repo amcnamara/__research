@@ -17,6 +17,18 @@ from reading_one_affine_path_syndrome import corner_clause, loss, physical_exten
 from scoring_two_binary_observation_layers import score
 
 
+ALTERNATING = ((1, 0, 1, 0), (0, 1, 0, 1))
+UNIFORM = ((0, 0, 0, 0), (1, 1, 1, 1))
+
+
+def fixed_round_blocks(path, clause_count):
+    """Return both fixed matchings as disjoint tables on named path edges."""
+    if len(path) != 36 * clause_count or clause_count < 1:
+        raise ValueError("Expect 36 path edges per signed triple")
+    return [(path[i:i+4], ALTERNATING if i < 12*clause_count else UNIFORM)
+            for i in range(0, len(path), 4)]
+
+
 def matchings(clauses):
     """Accept nonempty signed triples, numbered with nonzero variable IDs."""
     if not clauses or any(len(row) != 3 or any(v == 0 for v in row) for row in clauses):
@@ -107,6 +119,8 @@ def check_geometry(clauses):
     for layer in layers:
         assert sorted(i for pair, _ in layer for i in pair) == list(range(k))
     assert all(mask == 14 for _, mask in layers[2])
+    minimum_or = sum(1 << i for (i, _), _mask in layers[2])
+    assert minimum_or.bit_count() == k // 2 and accepts(layers[2], minimum_or)
     for omitted in range(3):
         word = prefix_witness(clauses, omitted)
         assert [accepts(layer, word) for layer in layers] == [i != omitted for i in range(3)]

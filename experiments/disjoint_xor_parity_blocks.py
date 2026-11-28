@@ -1,4 +1,4 @@
-"""Exact physical conditioning on disjoint allowed tables of at most three path-edge parities."""
+"""Exact physical conditioning on disjoint allowed tables of up to four path-edge parities."""
 
 from fractions import Fraction as F
 from math import prod
@@ -18,8 +18,8 @@ class DisjointParityStage(ParityStage):
         blocks, patterns = [], []
         for edges, allowed in conditions:
             edges = tuple(tuple(sorted(e)) for e in edges)
-            if not 1 <= len(edges) <= 3 or len(set(edges)) != len(edges) or not set(edges) <= remaining:
-                raise ValueError('each condition must use one to three previously unused path edges')
+            if not 1 <= len(edges) <= 4 or len(set(edges)) != len(edges) or not set(edges) <= remaining:
+                raise ValueError('each condition must use one to four previously unused path edges')
             allowed = tuple(sorted({tuple(z) for z in allowed}))
             if not allowed or any(len(z) != len(edges) or any(b not in BITS for b in z) for z in allowed):
                 raise ValueError('a condition needs a nonempty table of compatible parity words')
