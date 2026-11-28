@@ -2,6 +2,8 @@
 
 On the fixed path with three perfect binary matchings, an exact draw conditioned on any two passes the last round with probability below $2^{-172t}$ for $t$ encoded triples. The fixed two-round law and the positive-OR law can each be sampled exactly, yet their best full-word coupling agrees with probability below $2^{-1774t}$. [Three-round construction and coupling bound](the-first-path-bit-from-three-binary-matchings.md)
 
+Invariant truth updates of radius $n/4$ on a connected signed YES family have exponentially small native passing probability from a fair word, even with exact microscopic conditional initialization and $3n/8$ final edits. A nonlocal reversible transition using the signed occurrence counts passes with exponentially high probability in one step. [Proof, full conditional and finite checks](a-density-barrier-for-the-three-matching-physical-truth-law.md)
+
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $1-2^{-K/160}$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $2^{-K/200}$ error. [Full physical repair bounds](sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
 ## Forests after exact joint component minimization

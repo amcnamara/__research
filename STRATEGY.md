@@ -8,6 +8,8 @@ Keep the two temperature regimes as separate experimental controls. We have an e
 
 For binary observations, compare any proposed joint first-bit procedure against the three perfect matchings on a connected simple cubic graph. The two fixed rounds can be prepared together. The remaining matching uses positive OR throughout. Rejection from any two-round prefix takes exponential work even when the prefix law is exact. A uniform estimate of the joint first parity to additive $1/4$ would give SAT in BQP. [Construction and two samplable laws](branches/the-first-path-bit-from-three-binary-matchings.md)
 
+Use fixed-word physical counts to compare candidate global truth assignments on the three-matching path. A four-chart update can already select between a supplied low-loss word and a fair one with the reverse proposal probability accounted for. The remaining search problem is finding the candidate on general signed formulas. Local moves affecting even one quarter of the variables fail on the powered-expander control. [Physical transition and density bound](branches/a-density-barrier-for-the-three-matching-physical-truth-law.md)
+
 A method that searches only by Hamming weight gives tied sectors on the equal-weight binary construction. Test its estimate against the exact sector counts and the physical first-bit margin on both eight-corner fixtures. The compact cases have identical fixed rounds at 252,320 parities apiece. [Boolean multiplicities and simple cubic variant](branches/sat-from-equal-weight-words-in-three-binary-matchings.md)
 
 ## Joint inference on the two-round path · November 28, 16:00 UTC

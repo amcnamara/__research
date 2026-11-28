@@ -9,6 +9,8 @@ Both conclusions hold at every original fixed compiler strength and every legal 
 
 A second reduction gives correct physical odds above $2^{K/600}$ with three edge-disjoint perfect matchings even when all admissible words have weight $K/2$. There the logical 2-CNF counts control the bit. [Constant-weight binary construction](sat-from-equal-weight-words-in-three-binary-matchings.md)
 
+For the unguarded energy-gap list, fixing its truth assignment leaves only nonempty tables on contiguous intervals of up to twelve path edges. The full clamped law has an exact sampler and deterministic relative count at every original strength and order. A powered-expander family separates invariant quarter-size truth moves from a reversible move to a witness read from the signed counts. [Fixed-word sampler and global transition](a-density-barrier-for-the-three-matching-physical-truth-law.md)
+
 ## Physical input and the two-round decision
 
 Write \(G(j)\) for the homogeneous reference probability of one specified syndrome of Hamming weight \(j\). It is a positive mixture of two products with odd-to-even odds \(q_b\le 2^{-89}\). Thus \(G(j+u)\le 2^{-89u}G(j)\). In common units, the unnormalized physical mass of any set of syndromes lies between the sum of its reference weights and \(\Phi\) times that sum, where \(\Phi<2^{K/200}\). This comparison includes the sum over the entire physical completion. The reference mixture and its parameters are computable in polynomial bit time. [Full physical comparison](sat-from-affine-observations-on-the-physical-xor-path.md#physical-weights-of-complete-syndromes)
