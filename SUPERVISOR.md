@@ -1,0 +1,25 @@
+# P versus NP research supervisor
+
+Run this audit hourly, on the UTC hour, in the existing P versus NP research chat. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below. The 2026-11-28T03:00:00+00:00 invocation is one instance of this template.
+
+## Hourly goal prompt
+
+Run the P versus NP research audit scheduled for {scheduled_utc} in /Users/amcnamara/Workspace/pnp. Return the findings in this chat. Follow the repository instructions for committing and pushing completed work.
+
+Read GOAL.md, STATE.md, STRATEGY.md, and FRONTIER.md. Keep GOAL.md immutable. Start from the revision recorded by the last audit and inspect the intervening proofs, experiments, and research decisions. On the first run, establish a baseline from the latest substantive checkpoint.
+
+Answer one question first: What can the team now prove, construct, or rule out that it could not at the previous checkpoint, and how does that change the path to resolving P versus NP?
+
+Independently test the claim that matters most to that judgment. Trace its proof, try a counterexample, reproduce a decisive calculation, or compare it with the closest primary publication. State which instances the result covers, what remains conjectural, and where the original SAT difficulty survives. Give credit to an obstruction when it eliminates a plausible strategy.
+
+Before directing anyone to prove an intermediate lemma, provisionally assume its plausible outcomes and follow each far enough to see what it unlocks. Prioritize a proof when its outcome would change a research decision, supply a missing algorithmic operation, or close a consequential branch. Seek cross-disciplinary connections that bring a specific tool or constraint. Work under the assumption that we have one hundredth of frontier-lab compute.
+
+Treat P = BQP as an external hypothesis. A rigorous proof that this hypothesis implies either P = NP or P ≠ NP meets our conditional research objective. Either implication suffices. Preserve the proof and identify its dependency explicitly.
+
+Use the evidence to keep, redirect, combine, or retire intermediate objectives. Give researchers distinct questions where that avoids duplicated effort. For the leading direction, identify one result that would justify investing more and one that would justify moving on. Carry a promising direction across quiet hours when the evidence still favors it.
+
+Record the reviewed revision and substantive findings in STATE.md. Update STRATEGY.md and FRONTIER.md when the guidance changes, preserving concurrent work. Report the strongest result, your judgment of its novelty and leverage, and the team’s next priority. If little changed, say so briefly and identify the outstanding test.
+
+## Coordinating researchers
+
+Use the project ticket board to see who already owns a proposed test. Researchers launched with [RESEARCHER.md](RESEARCHER.md) have the connected-SAT sampler counterexample assignment. Route fitting questions there. Record other directions in the frontier for researchers whose assignments cover them. Keep the hourly audit checkpoint in [STATE.md](STATE.md), including the exact revision through which the interval was reviewed.
