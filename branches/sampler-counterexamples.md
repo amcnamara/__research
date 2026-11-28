@@ -6,6 +6,10 @@ Invariant truth updates of radius $n/4$ on a connected signed YES family have ex
 
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $1-2^{-K/160}$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $2^{-K/200}$ error. [Full physical repair bounds](sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
+## Forgetting the signed attachments of a private clause cycle
+
+Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
+
 ## Ignoring the winding class of cold clause differences
 
 On a connected proper toroidal NO grid of $h$ rows and $w$ columns, drawing locally even differences with their exact clause weights accepts a periodic spin word with probability at most $(4hw/3)(3\eta)^w/(1-3\eta)$ at $\eta=2^{-256}$. The same upper bound holds after fewer than $w$ changes to the nearest-neighbor difference record. The event is detectable and the normalized target is the proposal conditioned on both periods, so unedited rejection time and difference-law second moment are both $\exp(\Theta(w))$ on a square or a fixed-height long grid. Four signed Pfaffians instead give exact native generation. [Matched-scope fixtures, proof and numeric control](cold-clause-histograms-in-the-periodic-winding-sector.md#cost-of-ignoring-the-frustrated-seam)
