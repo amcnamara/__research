@@ -35,14 +35,19 @@ def order_marks(visits):
     return tuple(order)
 
 
-def triangle_law(order, types):
+def triangle_law(order, types, *, frustrated=()):
     """Print six retained rows and three thirteen-row state links per triangle."""
     n = len(types) // 3
     if sorted(order) != list(range(3*n)) or len(types) != 3*n:
         raise ValueError("expected a permutation and one type for each named mark")
+    frustrated = frozenset(frustrated)
+    if any(j not in range(n) for j in frustrated):
+        raise ValueError("a frustrated triangle must be an original triangle")
     marks = [(a, b) for j in range(n) for a, b in
              ((2*j+1, 2*j+2), (2*j+2, 2*j+3), (2*j+3, 2*j+1))]
-    core = tuple(row for i, (a, b) in enumerate(marks) for row in pair_rows(a, b, (1, 0), 2*n+2+i))
+    core = tuple(row for i, (a, b) in enumerate(marks)
+                 for corner in (((0, 0), (1, 1)) if i//3 in frustrated else ((1, 0),))
+                 for row in pair_rows(a, b, corner, 2*n+2+i))
     return typed_cycle(core, marks, types, order)
 
 

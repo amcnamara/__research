@@ -16,7 +16,7 @@ from planar_cold_clause_partition import COLD
 class TriangleStateLaw:
     """The supplied native decomposition determines all coefficients and read sets."""
 
-    def __init__(self, law, *, removed=()):
+    def __init__(self, law, *, removed=(), allow_frustrated=False):
         self.model = BlockWindowLaw(law)
         self.size = len(law.transfers)
         self.removed = frozenset(removed)
@@ -24,6 +24,7 @@ class TriangleStateLaw:
             raise ValueError("use indices of whole private packets to be deleted")
         self.base = []
         self.ratios = []
+        self.effective_tables = []
         scales = list(self.model.scales)
         for i, (first, second) in enumerate(self.model.tables):
             if i in self.removed:
@@ -34,9 +35,11 @@ class TriangleStateLaw:
                 raise ValueError("the base pair odds or the thermal difference ratios exceed the certificate")
             self.base.append(first)
             self.ratios.append(tuple(F(b, a) for a, b in zip(first, second)))
+            self.effective_tables.append((first, second))
         self.scalar = self.model.scalar * prod(scales)
         self.terms = []
         self.neighborhoods = []
+        self.strong = set()
         for block in self.model.blocks:
             marks = tuple(block.marks)
             if not block.cycle or len(block.edges) != 3 or len(marks) != 3:
@@ -45,7 +48,9 @@ class TriangleStateLaw:
             terms = []
             for a, b in combinations(marks, 2):
                 odds = prod(F(block.weights[block.marks[i]][1], block.weights[block.marks[i]][0]) for i in (a, b))
-                if not 0 < odds <= COLD:
+                if odds > COLD and allow_frustrated:
+                    self.strong.add(len(self.terms))
+                elif not 0 < odds <= COLD:
                     raise ValueError("a nonzero triangle pattern exceeds the native thermal bound")
                 terms.append((a, b, odds))
             self.terms.append(tuple(terms))
@@ -87,6 +92,18 @@ class TriangleStateLaw:
     def _intervals(self, i):
         near = ((i-1) % self.size, (i+1) % self.size)
         far = self.neighbors[i]
+        if self.strong.intersection(self.incident[i]):
+            probabilities = []
+            for before, after, left, right in product(BITS, repeat=4):
+                a = self.effective_tables[i-1][before]
+                b = self.effective_tables[i][after]
+                weights = [a[2*left+h]*b[2*h+right] for h in BITS]
+                probabilities.append(F(weights[1], sum(weights)))
+            lower, upper = min(probabilities), max(probabilities)
+            if (upper-lower)*len(far) >= F(3, 4):
+                raise ValueError("a strong triangle touches a state whose direct read bound is too large")
+            return tuple((a, b, parents) for a, b, parents in
+                         ((F(0), lower, ()), (lower, upper, far), (upper, F(1), ())) if b > a)
         distortion = (1+3*COLD) ** len(self.incident[i])
         bands = []
         for left, right in product(BITS, repeat=2):
