@@ -230,8 +230,45 @@ def mixture_controls():
     return checks
 
 
+def projected_product_controls():
+    checked = 0
+    for n in range(1, 6):
+        words = range(1 << n)
+        for d in range(n+1):
+            reserve = [sum(explicit_kernel(n, d, k, 0)[j] for k in range(n+1))/(n+1)
+                       for j in range(n+1)]
+            for ratio in (Fraction(1, 2), Fraction(1, 4)):
+                q = ratio**2 / (7+ratio**2)
+                target = binomial(n, q)
+                # Project the literal product of its n one-bit amplitudes in the
+                # full labeled basis before aggregating any of the source words.
+                terms = {}
+                for mask in words:
+                    if mask.bit_count() <= d:
+                        inner = sum(7**(n-x.bit_count()) * ratio**x.bit_count()
+                                    * (-7)**(x & mask).bit_count() for x in words)
+                        terms[mask] = inner / (8**n * 7**mask.bit_count())
+                raw = [Fraction(0) for _ in target]
+                for x in words:
+                    amplitude = sum(c*(-7)**(x & mask).bit_count() for mask, c in terms.items())
+                    raw[x.bit_count()] += 7**(n-x.bit_count()) * amplitude**2
+                total = sum(raw)
+                primary = [mass/total for mass in raw]
+                value, weight, masses = physical.calibrated_projected_product(n, d, q)
+                assert masses == tuple((1-weight)*a+weight*b for a,b in zip(primary,reserve))
+                brute = []
+                for j in range(n+1):
+                    w = Fraction(1, 1 << j)
+                    brute.append(sum(p*p/((1-w)*a+w*b)
+                                     for p,a,b in zip(target,primary,reserve)))
+                assert value == min(brute)
+                checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     print("Exact labeled PSD pencils and degree-sector count laws", layer_controls())
     print("Calibrated equal mixtures and reverse moments", mixture_controls())
     print("Native words, anchor traces, retained truth words and cold costs", native_controls())
     print("Full sampled words with exact native atom replay", draw_controls())
+    print("Projected products against all dyadic reserve choices", projected_product_controls())

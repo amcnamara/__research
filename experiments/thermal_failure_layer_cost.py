@@ -1,12 +1,13 @@
 """Full native importance costs for mixtures of squared failure-bit polynomials."""
 
 from fractions import Fraction as F
-from math import comb, prod
+from math import comb, isqrt, prod
 
 from check_sat_loss_at_five_row_junctions import TRIPLES, local_weight, print_native
 from failure_layer_polynomial_kernels import layer_optima, radialized_kernel
 from parity_scores_at_five_row_junctions import thermal_table
 from passive_packet_perfect_sample import weighted_index
+from polynomial_tilts_for_independent_clauses import loss_weights
 
 
 def clause_law(t, decorated):
@@ -32,6 +33,48 @@ def importance_comparison(n, d, q):
     lower = max(F(1), sum(mass**2 / hit for mass, (hit, _) in zip(target, best)))
     upper = sum(mass**2 / prob for mass, prob in zip(target, proposal))
     return lower, upper, tuple(proposal)
+
+
+def calibrated_projected_product(n, d, q):
+    """Return the full moment, reserve weight and count law of the projected product mixture.
+
+    Each reserve component maximizes its own count's probability among radial
+    degree-d polynomials. Choose its mixing weight by exact finite comparison.
+    """
+    q = F(q)
+    if not (n >= 1 and 0 <= d <= n and 0 < q < F(1, 8)):
+        raise ValueError("expected 0 < q < 1/8 and 0 <= d <= n with positive size")
+    # Approximate the one-site likelihood amplitude ratio sqrt(7q/(1-q)).
+    odds = 7*q/(1-q)
+    scale = 1 << (n + odds.denominator.bit_length())
+    root = isqrt((scale**2 * odds.numerator) // odds.denominator)
+    # Expand in elementary symmetric functions of 1-8I_i and truncate at d.
+    coefficients = [(7*scale + root)**(d-j) * (scale-root)**j for j in range(d+1)]
+    weights = loss_weights(n, coefficients)
+    norm = sum(weights)
+    primary = tuple(F(value, norm) for value in weights)
+    reserve = [F(0)] * (n+1)
+    for k in range(n+1):
+        for j, prob in enumerate(radialized_kernel(n, d, k, 0)):
+            reserve[j] += prob/(n+1)
+    target = [comb(n, k)*q**k*(1-q)**(n-k) for k in range(n+1)]
+
+    def evaluate(j):
+        share = F(1, 1 << j)
+        mixture = tuple((1-share)*a + share*b for a, b in zip(primary, reserve))
+        cost = sum(prob**2 / mass for prob, mass in zip(target, mixture))
+        return cost, share, mixture
+
+    # The moment is convex in the reserve weight, so dyadic weights in order
+    # have a single minimum (possibly tied). This search also covers d=0.
+    left, right = 0, n
+    while left < right:
+        mid = (left+right)//2
+        if evaluate(mid)[0] <= evaluate(mid+1)[0]:
+            right = mid
+        else:
+            left = mid+1
+    return evaluate(left)
 
 
 def draw_native(weights, t, decorated, rng, *, retain_source=False):

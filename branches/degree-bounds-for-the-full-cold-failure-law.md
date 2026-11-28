@@ -10,7 +10,7 @@ Write \(\mu\) for the Bernoulli-\(p\) product base, \(\pi_q\) for the Bernoulli-
 \[
  \eta(r)=\bigl(\sqrt{p(1-r)}-\sqrt{(1-p)r}\bigr)^2.
 \]
-For each fixed \(0<q<p\) there are constants \(c(q),\epsilon(q)>0\) such that **every mixture costs at least \(\exp(c(q)n)\) for \(d/n\le\eta(q)+\epsilon(q)\)**. For \(0<q\le1/4096\), **every fixed degree fraction above \(\eta(q/4)\) admits a mixture with \(C=O(n^2)\)**. This includes each of the two literal native parameters. The bounds leave an interval for the asymptotic transition. The verifier's less demanding loss cutoff has its own degree threshold. [Verified-word threshold](the-polynomial-degree-needed-to-tilt-independent-clause-loss.md) · [Finite layer optimization](full-importance-cost-of-squared-failure-polynomials.md)
+For each fixed \(0<q<p\) there are constants \(c(q),\epsilon(q)>0\) such that **every mixture costs at least \(\exp(c(q)n)\) for \(d/n\le\eta(q)+\epsilon(q)\)**. For \(0<q\le1/4096\), **every fixed degree fraction above \(\eta(q/4)\) admits a mixture with \(C=O(n^2)\)**. This includes each of the two literal native parameters. A [two-parameter variational formula](the-critical-degree-for-full-failure-law-importance-sampling.md) identifies the critical fraction inside this interval. At the native penalty the fraction lies strictly between $1/8-4\cdot10^{-39}$ and $1/8$, since $q<3\cdot2^{-256}$ and $2\sqrt{p(1-p)q}<4\cdot10^{-39}$. The verifier's less demanding loss cutoff has its own degree threshold. [Verified-word threshold](the-polynomial-degree-needed-to-tilt-independent-clause-loss.md) · [Finite layer optimization](full-importance-cost-of-squared-failure-polynomials.md)
 
 ## A two-dimensional lower certificate
 
