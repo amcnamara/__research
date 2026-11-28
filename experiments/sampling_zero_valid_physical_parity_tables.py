@@ -18,6 +18,17 @@ def table_index(scope, word):
     return value
 
 
+def checked_tables(width, tables):
+    result = []
+    for scope, allowed in tables:
+        scope = tuple(scope)
+        if (not scope or len(set(scope)) != len(scope) or any(e not in range(width) for e in scope)
+                or not isinstance(allowed, int) or allowed < 0 or allowed.bit_length() > 1 << len(scope)):
+            raise ValueError("invalid parity scope or allowed table")
+        result.append((scope, allowed))
+    return tuple(result)
+
+
 def marked_cycle_mass(fields, cycle, pins=None):
     """Transfer with two arbitrary unnormalized marked parity weights per edge."""
     pins = {} if pins is None else pins
@@ -42,7 +53,7 @@ def marked_cycle_mass(fields, cycle, pins=None):
 class ObservedParityPath:
     """Each table is (zero-based edge scope, bit mask of allowed tuples)."""
 
-    def __init__(self, local, tables, odd_multiplier=1):
+    def __init__(self, local, tables, odd_multiplier=1, *, reference_word=None):
         self.local = local
         st = local.stage
         self.width = len(st.edge_groups)
@@ -50,24 +61,23 @@ class ObservedParityPath:
         self.odd_multiplier = F(odd_multiplier)
         if not 0 < self.odd_multiplier <= 1:
             raise ValueError("the unary odd-site multiplier must be positive and at most one")
-        self.tables = []
-        for scope, allowed in tables:
-            scope = tuple(scope)
-            if (not scope or len(set(scope)) != len(scope) or any(e not in range(self.width) for e in scope)
-                    or not isinstance(allowed, int) or allowed < 0 or allowed.bit_length() > 1 << len(scope)):
-                raise ValueError("invalid parity scope or allowed table")
-            self.tables.append((scope, allowed))
+        self.tables = checked_tables(self.width, tables)
         self.pins = {i: b for i, b in enumerate(st.targets[:self.width]) if b is not None}
-        self.baseline = sum(b << i for i, b in self.pins.items())
+        pin_mask = sum(1 << i for i in self.pins)
+        pin_values = sum(b << i for i, b in self.pins.items())
+        self.baseline = pin_values if reference_word is None else reference_word
+        if not 0 <= self.baseline <= self.full_mask or self.baseline & pin_mask != pin_values:
+            raise ValueError("the reference syndrome must respect the path pins")
+        self.removable = self.baseline & ~pin_mask
         self.impossible = False
         for scope, allowed in self.tables:
-            fixed_mask = table_index(scope, sum(1 << i for i in self.pins))
-            fixed_bits = table_index(scope, self.baseline)
+            fixed_mask = table_index(scope, pin_mask)
+            fixed_bits = table_index(scope, pin_values)
             if not any((allowed >> z) & 1 and z & fixed_mask == fixed_bits for z in range(1 << len(scope))):
                 self.impossible = True
                 break
         if not self.impossible and not self.accepts(self.baseline):
-            raise ValueError("setting the unpinned edges to even must satisfy the tables")
+            raise ValueError("the reference syndrome must satisfy the observation tables")
 
         self.physical_count = len(st.base.ports)
         self.free = tuple(i for i in range(self.width) if i not in self.pins)
@@ -91,7 +101,7 @@ class ObservedParityPath:
                 and all(((word >> i) & 1) == b for i, b in self.pins.items())
                 and all((allowed >> table_index(scope, word)) & 1 for scope, allowed in self.tables))
 
-    def odds(self, phase):
+    def odd_odds(self, phase):
         st = self.local.stage
         lam = st.base.penalty
         p = 2*lam/(1+lam)**2 if phase else lam/(1+lam)
@@ -99,15 +109,24 @@ class ObservedParityPath:
         ratio = (1-bias)/(1+bias)
         return [self.odd_multiplier*(1/ratio if phase and self.signs[i] else ratio) for i in self.free]
 
+    def odds(self, phase, omission_weight=1):
+        if not 0 < omission_weight <= 1:
+            raise ValueError("the omission weight must be in (0,1]")
+        return [omission_weight/r if self.baseline & (1 << e) else r
+                for e, r in zip(self.free, self.odd_odds(phase))]
+
+    def unary_weight(self, word, omission_weight=1):
+        return self.odd_multiplier**word.bit_count()*omission_weight**(self.removable & ~word).bit_count()
+
     def split(self, component):
         marks = frozenset(v for v in component if v < self.physical_count)
         extra = [v-self.physical_count for v in component if v >= self.physical_count]
-        word = self.baseline | sum(1 << self.free[i] for i in extra)
+        word = self.baseline ^ sum(1 << self.free[i] for i in extra)
         return word, marks, extra
 
-    def gas(self, phase):
+    def gas(self, phase, omission_weight=1):
         st = self.local.stage
-        ratios = self.odds(phase)
+        ratios = self.odds(phase, omission_weight)
         # The one-selector fixture admits no changed selector under the majority cap.
         selector_rate = min(st.base.penalty, F(1, 2**96)) if st.base.n == 1 else st.base.penalty
         rates = [selector_rate]*st.base.n + [st.theta]*len(st.base.letters) + ratios
@@ -128,11 +147,11 @@ class ObservedParityPath:
     def reference(self, phase):
         return self.fixed(self.baseline).reference(phase)*self.odd_multiplier**self.baseline.bit_count()
 
-    def prepare_sampler(self):
+    def prepare_word_sampler(self, omission_weight=1):
         if self.impossible:
             raise ValueError("the pins exclude every entry of an observation table")
         st = self.local.stage
-        gases = [self.gas(b) for b in BITS]
+        gases = [self.gas(b, omission_weight) for b in BITS]
         choose = chart_selector(gases, [self.reference(b) for b in BITS])
 
         def draw(rng=None):
@@ -143,11 +162,19 @@ class ObservedParityPath:
                 word, marks, _ = self.split(support)
                 tau, _ = st.base.objects(phase, marks)
                 if phase == int(2*sum(tau) > st.base.n):
-                    parents, complete = self.fixed(word).prepare_full_sampler()(rng)
-                    return self.local.body.named_draw(parents, complete)
+                    return word
         return draw
 
-    def count_interval(self, epsilon):
+    def prepare_sampler(self):
+        draw_word = self.prepare_word_sampler()
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            word = draw_word(rng)
+            return self.local.body.named_draw(*self.fixed(word).prepare_full_sampler()(rng))
+        return draw
+
+    def count_interval(self, epsilon, omission_weight=1):
         epsilon = F(epsilon)
         if not 0 < epsilon <= 1:
             raise ValueError("relative accuracy must be in (0,1]")
@@ -155,12 +182,12 @@ class ObservedParityPath:
             return F(0), F(0)
         st = self.local.stage
         if st.base.n > 1 and epsilon < F(4, 1 << st.base.n):
-            value = sum(self.odd_multiplier**w.bit_count()*self.fixed(w).exact_count()
+            value = sum(self.unary_weight(w, omission_weight)*self.fixed(w).exact_count()
                         for w in range(1 << self.width) if self.accepts(w))
             return value, value
         lower = upper = 0
         for phase in BITS:
-            gas = self.gas(phase)
+            gas = self.gas(phase, omission_weight)
             lo = hi = self.reference(phase)
             for _, _, left, right in chart_factors(gas, epsilon/(8*len(gas.host))):
                 lo *= left
