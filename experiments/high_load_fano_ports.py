@@ -220,17 +220,22 @@ def available_packets(variables):
             for v in range(variables)]
 
 
-def diamond_rows(variables, clauses):
+def diamond_gadgets(variables, clauses):
     banks = available_packets(variables)
-    joins = []
     for signed in clauses:
         a, b, c = (abs(x)-1 for x in signed)
         tips = [banks[a].pop(), banks[a].pop()]
         middle = (banks[b].pop(), banks[c].pop())
         vertices = tips+list(middle)
         signs = [signed[0] < 0, signed[0] < 0, signed[1] < 0, signed[2] < 0]
+        joins = []
         for u, v in ((0, 2), (0, 3), (1, 2), (1, 3), (2, 3)):
             joins.append((vertices[u], vertices[v], 1 if signs[u] != signs[v] else -1))
+        yield tips, joins
+
+
+def diamond_rows(variables, clauses):
+    joins = [edge for _, edges in diamond_gadgets(variables, clauses) for edge in edges]
     return wire_packets(2*variables, joins)
 
 
