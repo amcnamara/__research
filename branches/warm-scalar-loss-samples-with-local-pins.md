@@ -86,3 +86,30 @@ With three pins at \(\eta=1\), fix exactly the three variables of row \(j\) to z
 The finite control uses the 35 triples \(\{a,b,a\mathbin{\mathrm{xor}}b\}\) on the nonzero four-bit vectors, in increasing lexicographic order, and two private-leaf rows. The nonzero core signing \(\mathtt{0x7AEA7B96F}\) has minimum loss 10 against 148 printed clauses. The floor of the cold log-partition separation is 2,555 bits. The checker verifies the physical odds signs, 1,161 pinned Fourier identities, 2,169 exact warm laws and 592 three-pin means. Its maximum finite total variation at \(\eta=7/8\) is about 0.2683. The exponential estimate above uses the growing ensemble. [Exact histogram checker](../experiments/scalar_loss_samples_with_local_pins.py)
 
     python3 -B experiments/scalar_loss_samples_with_local_pins.py
+
+## The regular instance without private leaves
+
+On the original degree-24 tripartite matrix, with all \(M\) equations retained, the same warm interval and two-pin lower bound hold for a class of signings of codimension \(O(\log M)\). It contains both a consistent signing and a signing at distance \(>9M/32\) from the image. This version needs the signs to agree on their total parity. Every column has even degree, so the parity of a *single scalar reply* gives the total sign parity exactly, at any temperature or pinning.
+
+Choose an ensemble member satisfying the two counting bounds above, connected, and having no identical triple. Identical triples have expected count \(O(1/M)\). For connectivity, a union of components on \(h\) rows must use \(h/24\) variables in each part. Its expected number is
+\[
+    \binom{M/24}{h/24}^{3}\binom Mh^{-2}
+       \le\binom Mh^{-15/8}.
+\]
+The inequality follows by choosing equal numbers from 24 disjoint sets of \(M/24\) labels. Summing over positive multiples of 24 through \(M/2\) gives \(o(1)\).
+
+Impose even total signing and \(b_i=b_j\) for each of the \(O(\log M)\) exceptional row pairs with boundary of size two. For any specified pins of size at most two, at most one exceptional pair contributes to (3). Two disjoint pairs with the same boundary would give four rows of boundary zero. Two overlapping ones would give two identical triples. Thus the low-degree part of (3) is \(1+\sigma u^2\) with \(\sigma\in\{-1,0,1\}\) fixed by the chosen pins throughout the class. All other terms have exponentially small absolute sum for \(|u|\le t_*\) by (1). At real \(z=\eta\) the low-degree factor is at least \(1-t_*^2\). Comparing normalized characteristic functions near zero now gives an exponentially small difference as in the private-leaf proof. Even total signing gives \(\phi(\theta+\pi)=\phi(\theta)\), so the estimate covers the neighborhoods of both endpoints of \([-\pi,\pi]\).
+
+To control the remaining angles, use stars centered on the first variable class. Except for \(O(\log M)\) centers, the 24 rows at a center have 24 distinct neighbors in each of the two other classes. Each exception supplies an exceptional pair. A greedy packing yields \(\Omega(M)\) such stars with disjoint sets of 48 neighbors, since each neighbor belongs to at most 24 centers. Remove the at most two packed stars meeting a pin. Conditional on all variables in the other two classes, first-class centers are independent under the warmed law, including the remaining hard pins. At a free center its possible loss contributions are \(j\) and \(24-j\). Call the star good if these are 11 and 13 in some order. The probability of the less likely choice at a good star is \(\eta^2/(1+\eta^2)\). Its conditional characteristic factor has squared modulus
+\[
+              1-\frac{4\eta^2}{(1+\eta^2)^2}\sin^2\theta .
+\]
+On \(1/4096\le|\theta|\le\pi-1/4096\), its modulus is at most a fixed \(\alpha<1\) uniformly for \(\eta\in[7/8,1]\).
+
+Fix all other second- and third-class variables. In the warm marginal on the 48 neighbors at a packed center, every specific assignment has probability at least \(s=2^{-48}(7/8)^{48\cdot24}>0\). For fixed first-class bits the ratio of the smallest to largest weight is at least \((7/8)^{48\cdot24}\), since at most \(48\cdot24\) incident row weights can change. Summing first-class bits with their pins preserves the same pointwise ratio. For every signing some assignment makes this star good, by using its 24 distinct third-class variables to set its \(j\) to 11. The good probability therefore stays at least \(s\) conditional on earlier good flags for disjoint neighbor sets. If \(G\) counts good packed stars, then \(\mathbb E[\alpha^G]\le(1-s(1-\alpha))^{\Omega(M)}\). Taking conditional characteristic functions first and then averaging proves exponential decay throughout the remaining angles. This estimate retains the selected temperature in the actual law on the neighbors.
+
+The allowed sign subspace has size \(2^{M-O(\log M)}\). The same volume calculation supplies its far signing since the image has dimension at most \(M/8\). For the retained-word conclusion choose a uniform old word subject to the at most \(O(\log M)\) parity constraints that make its image obey the exceptional-pair conditions. Conditioning costs at most \(2^{O(\log M)}\) in the bounded-differences tail, and even total parity is automatic. Thus the adaptive-query, physical first-bit and full moment bounds also apply to the unpadded degree-96 CNF. Here \(m=4M\). The all-signs result above uses the added private-leaf equations.
+
+The regular checker verifies deterministic reply parity on 1,353 pinned subcubes of the 120-row fixture from the packet construction. Its even NO signing has minimum 40 and changing one sign gives odd minimum 41. On two intersecting degree-four stars it sums 6,144 conditional centers and checks 3,072 attained squared moduli under three rational temperatures. [Unpadded checker](../experiments/unpadded_scalar_loss_parity.py)
+
+    python3 -B experiments/unpadded_scalar_loss_parity.py
