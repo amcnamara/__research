@@ -3,6 +3,7 @@
 from fractions import Fraction as F
 from dataclasses import replace
 from itertools import product
+from math import prod
 
 from check_ordinary_pairs_in_warm_syndrome_preparation import literal_counts
 from check_ordered_clause_packets_on_planar_faces import bank_mass, literal_bank, print_groups
@@ -177,19 +178,26 @@ def actual_strip_error():
         core,groups = cycle_source(("A5",)*length)
         law = JunctionStripLaw(core,flatten(groups))
         reset = law.sequence[0].matrices[0]
-        native = direct_cycle_mass([link.matrices for link in law.sequence[1:]],reset)
+        actual = [link.matrices for link in law.sequence[1:]]
+        native = direct_cycle_mass(actual,reset)
+        # One fixed core orientation and hidden word, with every actual pad and helper summed.
+        event = (1 << (length+1))*reset[3]*prod(m[0][3] for m in actual)
         errors = []
+        moment_bounds = []
         for best in (False,True):
-            fitted = direct_cycle_mass(local_repairs(law,groups[0],best),reset)
+            repaired = local_repairs(law,groups[0],best)
+            fitted = direct_cycle_mass(repaired,reset)
             errors.append(binary_log_floor(fitted/native))
+            proposed = (1 << (length+1))*reset[3]*prod(m[0][3] for m in repaired)
+            moment_bounds.append(binary_log_floor((event/native)**2/(proposed/fitted)))
             if length == 4:
                 assert fitted == law.strip_partition(groups,per_link=True,optimize_embedding=best)[0]
         estimate = law.partition()
         assert estimate/law.distortion <= native <= estimate*law.distortion
         budget = 6*len(law.clauses)
         if length == 40:
-            assert min(errors) > budget
-        results.append((length,budget,*errors,binary_log_floor(law.distortion)))
+            assert min(errors) > budget and min(moment_bounds) > 110*length
+        results.append((length,budget,*errors,binary_log_floor(law.distortion),min(moment_bounds)))
     return results
 
 
@@ -262,6 +270,6 @@ if __name__ == "__main__":
     print("conditional comparisons, native words with free pads, pinned masses and explicit strips",
           small_partitions())
     print("uncut private cycle configurations",closed_cycle_and_caps())
-    print("length, budget, actual direct and optimized-link errors, junction certificate floors",
+    print("length, budget, direct and optimized errors, junction price, two-track moment floors",
           actual_strip_error())
     print("mixed long paths, attached grid side, far flag, clauses, native minimum",opposite_promises())

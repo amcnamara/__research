@@ -77,6 +77,13 @@ The error of the resulting *mass* also grows faster than \(6m\). In the all-zero
 \]
 The direct method's original budget is \(54d+120\). This lower bound uses an actual term of the contracted partition. Diagonal state gauges telescope in that term. The conclusion applies to direct linkwise minimum-worst-error disk fits in their supplied or least-cost compatible rotations; the positive construction above uses the junction sum.
 
+The same input prices a proposal that retains both the core and private-state tracks of a direct fitted strip. Let \(E\) be the all-zero core cycle with all state sites one, summing its free pads and all original helpers. Its native unnormalized weight is \(2^{2d+2}\), so \(P(E)\ge2^{-2d-2}\). On this word every geometrically forced interior disk scales its true entry by \(1/D\). End disks in either of the two methods contribute only a constant ratio, and rational rounding costs less than a further factor two. Dividing by the actual partition comparison gives
+\[
+     Q(E)/P(E)\le 2^{O(1)}D^{-(d-2)} Z/Z_{\rm fit}
+                 \le 2^{-124d+O(1)}.
+\]
+Consequently the full reverse second moment is at least \(P(E)^2/Q(E)\ge2^{122d-O(1)}\). This event also applies to any mixture of these gauge choices and either of the two direct fitting rules, with arbitrary completion on the remaining sites. The finite event bound for \(d=40\) is at least \(2^{4760}\). The observable uses the returned private states and core together. Resampling the private states conditional on a fitted core is a separate proposal.
+
 ## Opposite promises on long mixed faces
 
 On an oriented core cycle of length \(d+1\) print the two complementary-pad clauses charging just the \(1\to0\) corner of each edge. The sum is half the number of changing edges on the cycle, so every edge has a genuine pair coefficient. Attach a side-\(s\) square grid outside the cycle at one common vertex, with four equality clauses and a fresh free pad at each grid edge. The inside face still contains the long marked path and the retained planar width grows with \(s\).
