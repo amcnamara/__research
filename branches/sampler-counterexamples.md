@@ -158,6 +158,8 @@ On a connected degree-eight proper YES family with $8n$ old clauses, the exact p
 
 ## Independent cuts through paired Fano contacts
 
+At $t=1/64$, polynomial mixtures of independent dispersed ports have exponential full native moment on cubic layouts with a free two-contact midpoint and a private lobe on every edge. On the cycle-plus-antipodes base, true independent port marginals followed by exact completion have moment $1.00055123\ldots$ at 128 vertices and $91.32698\ldots$ at 1,048,576 vertices. An exact joint sampler works on every cubic base with arbitrary two-terminal winding replacements, including unbounded cyclic bridges. [Moment bound, transfer and coupled sampler](separating-cold-dispersed-fano-stars-by-native-bridges.md)
+
 On a connected cubic sharing of the 228-row native blocks, two exterior wires can enter the same Fano packet at each released port. If each component of a polynomial cut-product library separates these free wires at linearly many stars, its full native importance moment is exponential at every fixed rational $0<t<1$, allowing arbitrary filling of the other spins. On the explicit $t=1/8$ family all true single-edge marginals are fair. Their independent product with exact conditional completion costs $67284.64$ at 128 blocks. Keeping the two wires coupled instead gives an exact expected-polynomial native draw even with arbitrary signed edges and pins. [Proof, sharp example and sampler](two-exterior-contacts-in-one-released-fano-packet.md)
 
 ## Thermal Fano sampling with one free body copy per block
