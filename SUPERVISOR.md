@@ -20,6 +20,12 @@ Use the evidence to keep, redirect, combine, or retire intermediate objectives. 
 
 Record the reviewed revision and substantive findings in STATE.md. Update STRATEGY.md and FRONTIER.md when the guidance changes, preserving concurrent work. Report the strongest result, your judgment of its novelty and leverage, and the team’s next priority. If little changed, say so briefly and identify the outstanding test.
 
+## Cumulative research tree
+
+At every full hourly audit, refresh [the interactive research tree](graph/research-tree.html) in this repository. The existing supervisor should pick up this brief on its next scheduled check and apply it at the next full audit. Track the whole project, including work outside the current frontier. For each substantive attempt or change, append a record to `graph/research-tree.jsonl` with a stable ID, parent, outcome, finding or blocker, and commit-pinned evidence. Use the existing records as examples. A parent may be a research direction, an earlier decision ID, or `case/<id>` from the historical register. Use `relates` for additional earlier findings. Link a correction, reopening or change of priority to the earlier attempt and preserve both accounts. Solid red marks a scoped disproof, dotted red a documented priority decision. Keep conditional barriers, open questions and proved progress distinct.
+
+Run `python3 graph/update_research_tree.py --through <reviewed-commit>` followed by the same command with `--check`. The generator indexes intervening research commits as well as the curated decisions. Include changes on sidelined branches and explain why an attempt stalled even when it supplied a useful restricted result. Commit and push the ledger and the single HTML artifact with the audit, then record the publication commit in the audit receipt. Preserve the cumulative record on quiet hours.
+
 ## Half-hour alignment
 
 Read changed ticket handoffs and recent proof commits. Ask whether a verified finding changes an active researcher’s next test. Route it only to the affected owner at their next checkpoint. Send a verified counterexample that invalidates a live ticket immediately. With no actionable evidence, close the check quietly. Keep the last full audit’s reviewed revision as the next hourly baseline. Researcher checkpoints remain 20 minutes apart at most, with 60-minute renewable claims.

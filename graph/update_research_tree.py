@@ -1,0 +1,190 @@
+"""Refresh the cumulative, self-contained HTML research tree at a pinned Git revision."""
+import argparse
+import base64
+import gzip
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+HTML = HERE / "research-tree.html"
+LEDGER = HERE / "research-tree.jsonl"
+MARK = '<script type="application/json" id="research-history">'
+PATHS = ["branches", "experiments", "archive", "metrics", "graph/index.md",
+         "STATE.md", "STRATEGY.md", "FRONTIER.md"]
+FAMILIES = set("WSJTDBGPAKFM")
+STATUSES = {"direction", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}
+LEGACY_DIGEST = "9196836738983bea17d237228a22ec44c7d260544f4fedcb5e9cab5c0e2b8ad9"
+LEGACY_REV = "e8452e3c565e750bec0821198d2f402492a59690"
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", ROOT, *args])
+
+
+def read_model(page):
+    if page.count(MARK) != 1:
+        raise ValueError("expected the research history in the published HTML")
+    return json.loads(page.split(MARK, 1)[1].split("</script>", 1)[0])
+
+
+def read_committed(page):
+    path = page.relative_to(ROOT).as_posix()
+    if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", "HEAD:" + path],
+                      stderr=subprocess.DEVNULL).returncode == 0:
+        return git("show", "HEAD:" + path).decode()
+    return None
+
+
+def protect_legacy(page):
+    parts = []
+    for start, end in [('<div id="graphic">', '</div></section>'),
+                       ('id="metapack">', '</script>'), ('id="docpack">', '</script>'),
+                       ('id="mmd">', '</textarea>')]:
+        parts.append(page.split(start, 1)[1].split(end, 1)[0])
+    if hashlib.sha256("\0".join(parts).encode()).hexdigest() != LEGACY_DIGEST:
+        raise ValueError("the historical map, cases, Mermaid or source snapshot changed")
+    metadata = json.loads(gzip.decompress(base64.b64decode(parts[1])))
+    return {"case/" + record["id"] for record in metadata["entries"]}
+
+
+def prefix(old, new, what):
+    if new[:len(old)] != old:
+        raise ValueError(f"{what} changed or disappeared. Append a linked correction instead.")
+
+
+def validate_entries(rows, through, legacy):
+    seen = set(legacy)
+    checked = set()
+    checked_commits = set()
+    for row in rows:
+        key = row["id"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in seen:
+            raise ValueError(f"invalid or duplicate ID {key}")
+        if row["parent"] not in seen | FAMILIES | {"root"} or row["status"] not in STATUSES:
+            raise ValueError(f"unknown parent or outcome for {key}")
+        if any(ref not in seen for ref in row.get("relates", [])):
+            raise ValueError(f"unresolved earlier record for {key}")
+        if not row["title"].strip() or not row["reason"].strip() or not row["evidence"]:
+            raise ValueError(f"missing finding, reason or evidence for {key}")
+        for evidence in row["evidence"]:
+            rev, path = evidence.split(":", 1)
+            if not re.fullmatch("[a-f0-9]{40}", rev) or not path or path.startswith("/"):
+                raise ValueError(f"expected a commit-pinned file for {key}")
+            if rev not in checked_commits:
+                git("merge-base", "--is-ancestor", rev, through)
+                checked_commits.add(rev)
+            if evidence not in checked:
+                if git("cat-file", "-t", evidence).strip() != b"blob":
+                    raise ValueError(f"missing evidence for {key}: {evidence}")
+                checked.add(evidence)
+        seen.add(key)
+
+
+def history(revisions):
+    raw = git("-c", "log.showSignature=false", "log", "--full-history",
+              "--diff-merges=first-parent", "--reverse", "--topo-order", "--no-renames",
+              "-z", "--format=%x1e%H%x00%cs%x00%s", "--name-status", revisions, "--", *PATHS)
+    records = []
+    for section in raw.split(b"\x1e")[1:]:
+        parts = section.rstrip(b"\0").split(b"\0", 3)
+        sha, date, subject = parts[:3]
+        paths = parts[3] if len(parts) == 4 else b""
+        fields = paths.lstrip(b"\n").split(b"\0") if paths.strip(b"\n") else []
+        if len(fields) % 2:
+            raise ValueError(f"invalid Git path list for {sha!r}")
+        if fields:
+            records.append({"rev": sha.decode(), "date": date.decode(), "title": subject.decode(),
+                            "files": [[kind.decode(), os.fsdecode(path)] for kind, path in
+                                      zip(fields[::2], fields[1::2])]})
+    return records
+
+
+def verify_blob(blob, packed):
+    data = gzip.decompress(base64.b64decode(packed, validate=True))
+    header = f"blob {len(data)}\0".encode()
+    if hashlib.sha1(header + data).hexdigest() != blob:
+        raise ValueError(f"pinned evidence differs from Git blob {blob}")
+
+
+def pinned_sources(rows, model):
+    refs = dict(model.get("refs", {}))
+    blobs = dict(model.get("blobs", {}))
+    for blob, packed in blobs.items():
+        verify_blob(blob, packed)
+    for row in rows:
+        for ref in row["evidence"]:
+            blob = git("rev-parse", "--verify", ref).decode().strip()
+            refs[ref] = blob
+            if blob not in blobs:
+                compressed = gzip.compress(git("cat-file", "blob", blob), compresslevel=6, mtime=0)
+                blobs[blob] = base64.b64encode(compressed).decode()
+    return refs, blobs
+
+
+def js_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def update(through, check):
+    through = git("rev-parse", "--verify", through + "^{commit}").decode().strip()
+    page = HTML.read_text()
+    legacy = protect_legacy(page)
+    model = read_model(page)
+    old = model["through"]
+    git("merge-base", "--is-ancestor", old or LEGACY_REV, through)
+    rows = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    prefix(model["entries"], rows, "Published decisions")
+    previous = read_committed(HTML)
+    if previous:
+        saved = read_model(previous)
+        prefix(saved["commits"], model["commits"], "Published research commits")
+        prefix(saved["entries"], rows, "Committed decisions")
+        git("merge-base", "--is-ancestor", saved["through"], old)
+    validate_entries(rows, through, legacy)
+    new = history(f"{old}..{through}" if old else through)
+    archived = {r["rev"] for r in model["commits"]}
+    additions = [r for r in new if r["rev"] not in archived]
+    cutoff = through if additions or rows != model["entries"] or not old else old
+    refs, blobs = pinned_sources(rows, model)
+    records = model["commits"] + additions
+    contents = ('{"through":' + js_json(cutoff) + ',"entries":[\n' +
+                ',\n'.join(map(js_json, rows)) + '\n],"commits":[\n' +
+                ',\n'.join(map(js_json, records)) + '\n],"refs":' + js_json(refs) +
+                ',"blobs":' + js_json(blobs) + '}')
+    head, rest = page.split(MARK, 1)
+    result = head + MARK + contents + "</script>" + rest.split("</script>", 1)[1]
+    if check and result != page:
+        raise ValueError("research-tree.html is stale. Run the same command without --check.")
+    if result != page:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=HERE, delete=False) as f:
+            name = f.name
+            try:
+                f.write(result)
+                f.flush()
+                os.fchmod(f.fileno(), HTML.stat().st_mode & 0o777)
+                os.replace(name, HTML)
+            finally:
+                Path(name).unlink(missing_ok=True)
+    print(f"{cutoff[:12]} · {len(rows)} decisions · {len(records)} research commits · "
+          f"{len(additions)} newly indexed")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--through", required=True, help="reviewed Git revision")
+    parser.add_argument("--check", action="store_true", help="validate publication without editing it")
+    args = parser.parse_args()
+    common = Path(os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).strip())
+    with (common / "research-tree.lock").open("a") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            update(args.through, args.check)
+        except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
+            parser.exit(1, f"Research tree: {error}\n")
