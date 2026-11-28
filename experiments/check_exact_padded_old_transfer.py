@@ -5,8 +5,9 @@ from itertools import product
 from random import Random
 
 from check_padded_xor_physical_completion import finite_body, literal_rows
-from exact_padded_old_transfer import (enumerate_sectors, make_exact_padded_sampler, old_loss,
-                                       phase_ratio_coin, rare_active_probability)
+from exact_padded_old_transfer import (enumerate_sectors, make_exact_padded_sampler, old_loss, passes_verifier,
+                                       phase_ratio_coin, physical_passive_old_draw, rare_active_probability,
+                                       verified_choice)
 from interior_selector_marginal import bridge, mul, private, trace_chain
 from known_parent_xor_gas import BITS, DispersedRing
 from physical_xor_parent_law import DecodedGateBody, ParentStage
@@ -111,7 +112,61 @@ def physical_checks():
     return calls
 
 
+def adversarial_no_control():
+    from dispersed_passive_sat import DispersedPassive
+
+    pair = TinyPair()
+    # In addition to the positive old unit, print its negation as a second gate.
+    # The self-equality makes the singleton selector recognizable by the row decoder.
+    negated = [(-3, 3), (-11, -1, -1)]
+    for tv, raw in product(BITS, repeat=2):
+        bad = (tv, raw, 1-(tv & raw))
+        negated.append(tuple(-v if bit else v for v, bit in zip((3, 1, 11), bad)))
+    pair.padded_rows += tuple(negated)
+    model = DispersedPassive.from_clauses(pair.padded_rows, 2, 0)
+    assert model.degree <= 8900
+    # Absorb the irrelevant per-edge ternary scale before comparing the two exact
+    # enumerations for each old word; both use passive ties.
+    rng = Random(159973)
+    masses = []
+    for x in BITS:
+        pinned = DispersedPassive.from_clauses(pair.padded_rows, 2, 0, {1: x})
+        by_phase, _ = pinned.enumerate_sectors()
+        masses.append(by_phase)
+    full, _, good = enumerate_sectors(pair.padded_rows, (3,), (1,), 2, 0, rng,
+                                      lambda w: passes_verifier(w, {1}, ((1,), (-1,)), F(1, 2)))
+    assert not good
+    assert full == [sum(c[b] for c in masses)*3**len(pair.padded_rows) for b in BITS]
+    total = sum(full)
+    alpha = F(full[1], total)
+    delta = (1+alpha)/2   # An explicit finite branch envelope for this weak control.
+    t = rare_active_probability(alpha, F(1), delta)
+    for x in BITS:
+        p0, p1 = [F(masses[x][b], sum(c[b] for c in masses)) for b in BITS]
+        assert (1-delta)*p0+delta*((1-t)*p0+t*p1) == (1-alpha)*p0+alpha*p1
+
+    draw_passive = physical_passive_old_draw(pair, 2)
+    bad_words = [{1: 0}, {1: 1}, {}, {1: 2}, None, {1: 0, 2: 1}]
+    verified = 0
+    def passing(word):
+        nonlocal verified
+        verified += 1
+        return passes_verifier(word, {1}, ((1,), (-1,)), F(1, 2))
+
+    def unreachable(_):
+        raise AssertionError("NO word reached the unrestricted rejection branch")
+
+    for candidate in bad_words:
+        word = verified_choice(lambda r: candidate, passing, unreachable, draw_passive, rng)
+        assert word.keys() == {1} and word[1] in BITS
+    assert verified == 8*len(bad_words)
+    return verified, len(bad_words)
+
+
 if __name__ == "__main__":
     print(f"{scalar_checks()} exact residual identities across both promises.")
     print(f"{physical_checks()} actual ratio-coin calls, eight literal mass cells, sixteen odds tails, "
           "and six complete finite-ring draws.")
+    attempts, passive = adversarial_no_control()
+    print(f"{attempts} adversarial NO answers rejected; {passive} physical passive fallback draws, "
+          "and two corrected center-word probabilities.")

@@ -1,9 +1,11 @@
 """Transfer a same-instance exact unpadded sampler to its buffered XOR-padded ring."""
 
+from collections.abc import Mapping
 from fractions import Fraction as F
 from itertools import product
 from random import SystemRandom
 
+from dispersed_passive_sat import DispersedPassive
 from interior_selector_marginal import bridge, mul, private, trace_chain
 from known_parent_xor_gas import BITS, chart_selector, scaled_coin
 from padded_old_marginals import phase_score, required_clearance
@@ -84,24 +86,52 @@ def rare_active_probability(alpha, miss, delta):
     return alpha*(1 + (1-delta)*miss/delta)
 
 
-def make_exact_padded_sampler(pair, source, gap, spacer, unpadded_draw):
+def passes_verifier(word, sites, source, gap):
+    return (isinstance(word, Mapping) and word.keys() == sites
+            and all(value in BITS for value in word.values())
+            and 2*old_loss(source, word) < gap*len(source))
+
+
+def verified_choice(propose, passes, unrestricted, passive, rng):
+    for _ in range(8):
+        if passes(propose(rng)):
+            return unrestricted(rng)
+    return passive(rng)
+
+
+def physical_passive_old_draw(pair, spacer):
+    model = DispersedPassive.from_clauses(pair.padded_rows, spacer, pair.demand_after)
+    if model.degree > 8900:
+        raise ValueError("the YES-only transfer requires padded distinct-clause degree at most 8,900")
+
+    def draw(rng):
+        bits, _ = model.sample_passive(rng)
+        return {v: bits[v] for v in pair.old_ids}
+    return draw
+
+
+def make_exact_padded_sampler(pair, source, gap, spacer, unpadded_draw, *, exact_only_on_yes=False):
     """Prepare an exact full draw for the buffered PairedRings construction.
 
     source is the signed original logical clause list in its printed gauge and gap its
     guaranteed NO loss fraction. unpadded_draw(rng) gives fresh independent old words
     on pair.bare_rows. Both rings use common original strengths certified for both gaps.
+    With exact_only_on_yes=True it suffices that proposals follow the old law on YES
+    and have polynomial mean runtime on NO. Then the padded source needs distinct-clause
+    degree at most 8,900. Invalid word-shaped responses fail the verification step.
     The canonical family has sufficient buffer at all sufficiently large input sizes.
     """
     source = tuple(map(tuple, source))
     gap = F(gap)
-    if not source or not 0 < gap <= 1 or {abs(v) for row in source for v in row} != set(pair.old_ids):
+    sites = set(pair.old_ids)
+    if not source or not 0 < gap <= 1 or {abs(v) for row in source for v in row} != sites:
         raise ValueError("expected the original nonempty clause list and its positive gap")
     n = len(pair.selector_ids)
     delta = F(1, 1 << (3*n))
     exhaustive = n < 16 or pair.clearance < required_clearance(pair.new_vertices)
 
     def passes(word):
-        return 2*old_loss(source, word) < gap*len(source)
+        return passes_verifier(word, sites, source, gap)
 
     def enumerate_ring(padded, rng):
         rows = pair.padded_rows if padded else pair.bare_rows
@@ -131,6 +161,10 @@ def make_exact_padded_sampler(pair, source, gap, spacer, unpadded_draw):
             if phase_ratio_coin(new_stage, old_stage, phase, envelope, rng):
                 return word
 
+    if not exhaustive:
+        passive = physical_passive_old_draw(pair, spacer) if exact_only_on_yes else (
+            lambda rng: reject_to_target(True, rng))
+
     def draw(rng=None):
         rng = SystemRandom() if rng is None else rng
         if exhaustive or coin(delta, rng):
@@ -144,8 +178,8 @@ def make_exact_padded_sampler(pair, source, gap, spacer, unpadded_draw):
                 probability = rare_active_probability(alpha, miss, delta)
             word = words[int(coin(probability, rng))]
         else:
-            certified = any(passes(unpadded_draw(rng)) for _ in range(8))
-            word = reject_to_target(not certified, rng)
+            word = verified_choice(unpadded_draw, passes, lambda r: reject_to_target(False, r),
+                                   passive, rng)
         return pair.clamped(word, spacer).prepare_sampler()(rng)
 
     return draw
