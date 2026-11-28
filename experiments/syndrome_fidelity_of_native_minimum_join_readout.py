@@ -191,7 +191,8 @@ def coupled_control():
 
 
 if __name__ == '__main__':
-    sharp_rank_controls()\n    cap, exact = rigid_control()
+    sharp_rank_controls()
+    cap, exact = rigid_control()
     print(f'nine distinct native tests: exact-word probability {exact}, fidelity bound {cap:.9f}')
     print('optimal phase rank checked on three scopes; 16 equal masses, flat overlap squared 3^-9')
     print(f'coupled two-piece test: individual gadget cap {coupled_control():.9f}, joint cap its square')
