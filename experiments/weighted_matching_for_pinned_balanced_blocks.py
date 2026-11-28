@@ -137,6 +137,37 @@ def test_fixture(blocks):
     return counts
 
 
+def bad_split_tours():
+    total = 0
+    for size in (5, 7, 16):
+        blocks = []
+        splits = []
+        for i in range(size):
+            for j in range(3):
+                a = i + 1
+                b = size + (i + j) % size + 1
+                c = 2 * size + (i + 2 * j) % size + 1
+                private = 3 * size + 3 * i + j + 1
+                blocks.append((a, b, c, private))
+                splits.append((a, b, c)[j])
+        public = range(1, 3 * size + 1)
+        assert sorted(splits) == list(public)
+        assert all(len(set(first) & set(second)) <= 1 for first, second in combinations(blocks, 2))
+        witness = {site: 1 if size < site <= 3 * size else -1 for site in range(1, 6 * size + 1)}
+        assert face_loss(blocks, witness) == 0
+        votes = Counter()
+        for block, single in zip(blocks, splits):
+            values = [1 if site != single else -1 for site in block[:3]]
+            assert sum(values + [-1]) == 0
+            votes.update(dict(zip(block[:3], values)))
+        assert all(votes[site] == 1 for site in public)
+        # Private sites occur once, so their two-option minima add exactly.
+        assert sum(min(face_loss([row], {**dict.fromkeys(row[:3], 1), row[3]: sign})
+                       for sign in (-1, 1)) for row in blocks) == len(blocks)
+        total += len(blocks)
+    print(f"{total} blocks in three connected controls: perfect split, majority completion loss 1/4.")
+
+
 if __name__ == "__main__":
     fixtures = [
         [(1, 2, -3, -4)],  # All free sites are singletons. Also attains the loss bound.
@@ -152,3 +183,4 @@ if __name__ == "__main__":
           f"and decoded words equal to physical exhaustive search; {totals['budgets']} "
           f"perfect-word error bounds, {totals['tight_positive']} tight at positive loss, "
           f"{totals['wrong_high_only']} infeasible high-site-only predictions.")
+    bad_split_tours()
