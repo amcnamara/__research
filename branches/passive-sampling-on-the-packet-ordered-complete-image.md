@@ -4,6 +4,8 @@ Every source in the bounded-occurrence incidence reduction admits an exact expec
 
 The physical order groups each source clause's private five-clause gate and all its repetitions into a single packet. Each pair of selector implications including its repetitions forms another packet. Each raw pin, each reward and the named probe have their own packets. The packets can be permuted, retaining the original shifted demand and the original numbers of copies and spacers. The earlier passive initializer accepts arbitrary legal physical layouts at sufficiently strong fixed constants. The grouping here makes its conclusion uniform over all the original strengths on this layout. [Arbitrary-layout theorem](preparing-the-passive-physical-source.md)
 
+A subsequent right-endpoint elimination covers arbitrary orders of the individual private labels, including separated gate repetitions, at the same original strengths. [Dispersed passive sampler and full NO correction](passive-and-no-sampling-at-every-private-edge-order.md)
+
 ## The raw cost after summing the gate
 
 Let \(N\) be the selector count, \(\lambda=(2559/2560)^a\), \(\kappa=3/(1024^K-1)\), and \(\rho=1+\kappa\). Write \(x^0\) for the word agreeing with supplied pins and zero on every free site. At homogeneous passive selectors and with physical bridges deleted, the work table for ordered literals \(u,v,w\), summed over its one private bit, is

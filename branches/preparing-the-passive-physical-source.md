@@ -8,6 +8,8 @@ Fix an occurrence bound for the raw variables of the positive IS compiler, and f
 
 The selector sector includes fluctuations away from the homogeneous zero word. The conditional law includes all private gates, rewards, and ring spins. The proof uses the previously established positive bridge and polymer expansion. [IS compiler](interior-selector-marginal.md) · [Large-component rejection](causal-polymer-rejection.md)
 
+For raw incidence at most 8,900 the arbitrary-order theorem now holds at every original fixed choice of strengths. The same construction gives the exact unconditioned law on gap-NO. [Original-strength extension](passive-and-no-sampling-at-every-private-edge-order.md)
+
 ## Source defects with arbitrary pinned bits
 
 Let \(x^0\) agree with \(\sigma\) and set every free raw bit to zero. For a set \(D\) of free bits put \(x=x^0\oplus\mathbf1_D\). The isolated zero-selector mass at fixed \(x\), summed over private gates and rewards, is
