@@ -71,7 +71,7 @@ def encoded(word, rows):
     return sum(relative(word, row) << (2*i) for i, row in enumerate(rows))
 
 
-def phase_weights(row, chosen):
+def phase_spectrum(row, chosen):
     # Retain exactly the cut character perpendicular to the chosen edge.
     cut = next(relative(1 << v, row) for v in row if v not in chosen)
     i0 = next(q for q in (1, 2, 3) if q ^ cut in (1, 2, 3))
@@ -82,7 +82,42 @@ def phase_weights(row, chosen):
     assert sum(weights) == 12
     for z in range(1, 4):
         assert sum(phase(z & e)*weights[e] for e in range(4)) == (8 if z == cut else 0)
-    return weights
+    return spectrum
+
+
+def phase_weights(row, chosen):
+    return [int(round(abs(a)**2)) for a in phase_spectrum(row, chosen)]
+
+
+def rank(words):
+    basis = {}
+    for value in words:
+        while value:
+            index = value.bit_length()-1
+            if index not in basis:
+                basis[index] = value
+                break
+            value ^= basis[index]
+    return len(basis)
+
+
+def sharp_rank_controls():
+    for rows in [[(0, 1, 2)], [(0, 1, 2), (1, 2, 3)], [(0, 1, 2), (0, 2, 3), (1, 2, 3)]]:
+        n = max(max(row) for row in rows)+1
+        s = n-1  # All fixtures connected.
+        best_rank = s
+        nu = 0
+        for edges in product(*(list(combinations(row, 2)) for row in rows)):
+            nu = max(nu, rank(sum(1 << v for v in edge) for edge in edges))
+            dist = syndrome_law(rows, [phase_weights(row, e) for row, e in zip(rows, edges)])
+            support = [w for w in range(1 << s)
+                       if sum(phase(w & p)*a for p, a in dist.items())]
+            best_rank = min(best_rank, rank(support))
+        assert best_rank == s-nu
+        rel = [encoded(w, rows) for w in range(1 << s)]
+        for offset in range(4 ** len(rows)):
+            passed = sum(all((x ^ offset) >> (2*i) & 3 for i in range(len(rows))) for x in rel)
+            assert passed == 0 or passed >= 2**(s-nu)
 
 
 def rigid_control():
@@ -108,6 +143,20 @@ def rigid_control():
             (1, 2, 3): (1, 3)}
     adjusted = syndrome_law(rows, [phase_weights(row, tree.get(row, row[:2])) for row in rows])
     assert len(set(adjusted.values())) == 1
+    # Integer Gaussian amplitudes on each syndrome from the actual phase filter.
+    sums = {0: 1}
+    for row in rows:
+        spectrum = phase_spectrum(row, tree.get(row, row[:2]))
+        updated = {}
+        for p, amplitude in sums.items():
+            for change, local_amplitude in zip(changes(row), spectrum):
+                key = p ^ change
+                updated[key] = updated.get(key, 0) + amplitude*local_amplitude
+        sums = updated
+    count = (4 ** len(rows)) // len(dist)
+    for p, value in sums.items():
+        norm = int(round(value.real**2 + value.imag**2))
+        assert Fraction(norm, count * adjusted[p]) == Fraction(1, 3 ** len(rows))
     return lam, actual
 
 
@@ -142,7 +191,7 @@ def coupled_control():
 
 
 if __name__ == '__main__':
-    cap, exact = rigid_control()
+    sharp_rank_controls()\n    cap, exact = rigid_control()
     print(f'nine distinct native tests: exact-word probability {exact}, fidelity bound {cap:.9f}')
-    print('rainbow spanning-tree phase choice: all 16 syndrome masses equal')
+    print('optimal phase rank checked on three scopes; 16 equal masses, flat overlap squared 3^-9')
     print(f'coupled two-piece test: individual gadget cap {coupled_control():.9f}, joint cap its square')
