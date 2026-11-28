@@ -70,13 +70,15 @@ def parity_weights(pairs, syndrome_bit):
 
 
 class CoreDecoder:
-    def __init__(self, rows, hard_rounds=8, soft_rounds=None):
+    def __init__(self, rows, hard_rounds=8, soft_rounds=None, *, allow_pairs=False,
+                 marking_depth=None):
         self.rows = tuple(tuple(row) for row in rows)
         count = len(self.rows)
         if not count or min(min(row) for row in self.rows) < 0:
             raise ValueError("expected nonempty rows with nonnegative variable identifiers")
-        if any(len(row) != 3 or len(set(row)) != 3 for row in self.rows):
-            raise ValueError("core rows must be proper ternaries")
+        allowed_sizes = (2, 3) if allow_pairs else (3,)
+        if any(len(row) not in allowed_sizes or len(set(row)) != len(row) for row in self.rows):
+            raise ValueError("invalid core row size or repeated variable")
         self.hard = hard_rounds
         self.soft = default_soft_rounds(count) if soft_rounds is None else soft_rounds
         if min(self.soft, self.hard) < 0:
@@ -93,7 +95,12 @@ class CoreDecoder:
             raise ValueError("the core check degree exceeds 24")
 
         depth = self.hard + self.soft
-        self.bad = tuple(i for i in range(count) if self.cyclic_ball(graph, i, 2 * depth + 1))
+        if marking_depth is None:
+            marking_depth = depth
+        if marking_depth < depth:
+            raise ValueError("marked balls must contain the complete decoding neighborhood")
+        self.bad = tuple(i for i in range(count)
+                         if self.cyclic_ball(graph, i, 2 * marking_depth + 1))
         bad_set = set(self.bad)
         self.good = tuple(i for i in range(count) if i not in bad_set)
         self.pivots = {}
@@ -152,6 +159,9 @@ class CoreDecoder:
         for layer in self.levels[1:self.hard + 1]:
             updated = {}
             for key in layer:
+                if len(self.rows[key[0]]) == 2:
+                    updated[key] = 0
+                    continue
                 votes = []
                 for v, edges in self.branches[key]:
                     prediction = (syndrome >> v) & 1
@@ -160,7 +170,12 @@ class CoreDecoder:
                     votes.append(prediction)
                 updated[key] = votes[0] & votes[1]
             hard = updated
-        weights = {key: ((1, 16383) if bit else (16383, 1)) for key, bit in hard.items()}
+        weights = {}
+        for key, bit in hard.items():
+            if len(self.rows[key[0]]) == 2:
+                weights[key] = (895, 1)
+            else:
+                weights[key] = (1, 16383) if bit else (16383, 1)
         for layer in self.levels[self.hard + 1:]:
             updated = {}
             for key in layer:
