@@ -198,7 +198,7 @@ class SiteRuns:
 
 class RepeatedCutOrder:
     """Index the exponentially large fixed constants without listing identical term replicas."""
-    def __init__(self, code, ring, fixed_body=False, *, rounds=1):
+    def __init__(self, code, ring, fixed_body=False, *, rounds=1, unary_stride=2):
         self.code, self.ring, self.fixed_body = code, ring, fixed_body
         self.rounds = rounds
         if (type(rounds) is not int or rounds < 1 or ring.sites != code.width
@@ -213,7 +213,9 @@ class RepeatedCutOrder:
             paired = [(lo, hi-lo) for lo, hi in code.coupled_intervals]
             unary = code.unary_ranges
         self.paired = SiteRuns(paired, 1)
-        self.unary = SiteRuns(unary, 2)
+        if unary_stride not in (1, 2):
+            raise ValueError("unary runs use consecutive sites or alternating rails")
+        self.unary = SiteRuns(unary, unary_stride)
         self.pair_work = rounds*CONTROLS**2*self.coupled
         self.cross_work = self.pair_work+2*rounds*CONTROLS*self.unaries
         self.remaining = self.prefix(code.width)
