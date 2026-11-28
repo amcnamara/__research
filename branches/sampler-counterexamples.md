@@ -32,7 +32,7 @@ On the signed equality cycle with $n$ edges and fixed defect probability $p$, th
 
 ## Exact sign reads on two overlapping cycles
 
-On three length-$L$ equality paths joining the same endpoints, some signing forces an exact active sampler to read every edge with probability at least $2u^{3L}/(1+3u^{2L})$, where $u=1-2p$. The optimal expected-read excess above the edgewise stopping bound has exponential rate $3\log u$ per unit path length. At six edges and $p=1/4$ the mean error parity $-1/38$ gives a rational certificate raising the bound from $279/95$ to $284/95$. A positive residual sampler attains the matching exponential rate. [Theorem and construction](exact-sign-reads-on-a-theta-graph.md) · [Full-law checks](../experiments/theta_sign_queries.py)
+On three length-$L$ equality paths joining the same endpoints, some signing forces an exact active sampler to read every edge with probability at least $2u^{3L}/(1+3u^{2L})$, where $u=1-2p$. The optimal expected-read excess above the edgewise stopping bound has exponential rate $3\log u$ per unit path length. At six edges and $p=1/4$ the mean error parity $-1/38$ gives a rational certificate raising the bound from $279/95$ to $284/95$. A positive residual sampler attains the matching exponential rate in $L$. At $L=2,p=1/4$, an optimal rational decision tree uses $859/285$ expected reads in the worst case and $571/190$ under fair signs. These costs add over bridge-connected copies, with an additional $1/2$ per bridge. [Growing-length theorem](exact-sign-reads-on-a-theta-graph.md) · [Finite optimum and direct sum](optimal-sign-reads-on-six-edge-theta-chains.md)
 
 ## Allocating queries between two thermal error rates
 

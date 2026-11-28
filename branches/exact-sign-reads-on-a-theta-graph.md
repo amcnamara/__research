@@ -14,7 +14,7 @@ $$
  \frac{4r^3}{1+3r^2}\ \le\ R^*-R_0\ \le\ K L^b r^3.
 $$
 
-Thus $\lim_{L\to\infty} L^{-1}\log(R^*-R_0)=3\log u$. For every exact sampler there is a signing on which it reads the entire graph with probability at least $2r^3/(1+3r^2)$. For $u\le1/2$ an exact sampler attains an all-read probability $O(r^3)$ on every signing, and its expected-read excess is $O(Lr^3)$. On the six-edge graph at $p=1/4$ the edgewise bound is $279/95$. A rational dual certificate raises it to $284/95$. The exact finite optimum is open. [Single-cycle optimum and query model](exact-mean-reads-on-a-hidden-signed-cycle.md)
+Thus $\lim_{L\to\infty} L^{-1}\log(R^*-R_0)=3\log u$. For every exact sampler there is a signing on which it reads the entire graph with probability at least $2r^3/(1+3r^2)$. For $u\le1/2$ an exact sampler attains an all-read probability $O(r^3)$ on every signing, and its expected-read excess is $O(Lr^3)$. On the six-edge graph at $p=1/4$ the edgewise bound is $279/95$. A rational dual certificate raises it to $284/95$. The subsequent exact finite solution gives $859/285$ and an additive law on bridge-connected copies. [Six-edge optimum](optimal-sign-reads-on-six-edge-theta-chains.md) · [Single-cycle optimum and query model](exact-mean-reads-on-a-hidden-signed-cycle.md)
 
 ## A stopping certificate from the four sectors
 

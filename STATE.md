@@ -56,7 +56,7 @@ The exact active diamond sampler, even mixed with the exact passive product and 
 
 ## Exact sampling on overlapping thermal cycles · November 28, 2026
 
-On three signed paths of equal length $L$ joining the same endpoints, an exact active sampler must sometimes read every sign. At error probability $p$ and $u=1-2p$, the minimax expected-read excess above the edgewise stopping bound is at least $4u^{3L}/(1+3u^{2L})$ and at most a polynomial in $L$ times $u^{3L}$. With six edges at $p=1/4$ the rational certificate raises the lower bound from $279/95$ to $284/95$. [Dual certificate and exact sampler](branches/exact-sign-reads-on-a-theta-graph.md)
+On three signed paths of equal length $L$ joining the same endpoints, an exact active sampler must sometimes read every sign. At error probability $p$ and $u=1-2p$, the minimax expected-read excess above the edgewise stopping bound is at least $4u^{3L}/(1+3u^{2L})$ and at most a polynomial in $L$ times $u^{3L}$. At six edges and $p=1/4$ the exact minimax expected read count is $859/285$. The same sampler gives $283/95$ on zero syndrome and $571/190$ averaged over fair signs. Both sector costs have matching dual certificates, giving an exact direct sum under interleaved reads across a bridge-connected chain. [Growing-length bound](branches/exact-sign-reads-on-a-theta-graph.md) · [Finite optimum and executable sampler](branches/optimal-sign-reads-on-six-edge-theta-chains.md)
 
 ## Optimal mean reads for an exact signed cycle sample · November 28, 2026
 

@@ -10,6 +10,8 @@ Use the raw clause test to evaluate a quantum or classical generator on the comp
 
 For uniform-field corrections on the diamond chain, test the positions of unequal wings at fixed endpoints. Grouping two or three repetitions of one printed pin clause forces a physical orientation bias on a legal layout, even after all selectors and ternary variables are summed. An efficient correction on this family must use the physical asymmetry or otherwise break the wing-exchange invariance. [Layout and conditional odds](branches/unequal-wings-in-the-physical-diamond.md)
 
+For finite hidden-sign gadgets, aggregate adaptive query and stop probabilities by gauge and arm symmetry and certify the costs separately by syndrome. On the six-edge theta graph a prior uniform over nonzero syndromes proves the exact direct-sum worst case. The fully uniform prior gives a strictly smaller optimal mean. [Certificates and chain construction](branches/optimal-sign-reads-on-six-edge-theta-chains.md)
+
 ## November 28, 10:00 UTC
 
 When a bulk bridge estimate loses the isolated affinity exponent, average over legal physical orderings. For the two literal 341/342 transfers a common positive semidefinite representation and a permutation-cycle bound compare the averaged ring with isolated activities at polynomial cost. Extracting one order rules out every joint wall/ones histogram on the same input at each permitted spacer length. [Transfer argument](branches/permuted-private-edges-on-the-physical-cycle.md)
