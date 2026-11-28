@@ -116,7 +116,7 @@ def bank_controls():
     return table
 
 
-def scattered(seed=19731, edge_count=3):
+def scattered(seed=19731, edge_count=3, *, signed_edge=2, grouped=False):
     """One selector and two copies per edge; disperse the four gate subgroups."""
     rng = Random(seed)
     k, selector, cursor = edge_count, edge_count+2, edge_count+3
@@ -133,7 +133,7 @@ def scattered(seed=19731, edge_count=3):
             blocks.append((hidden, indexed))
             offset += len(rows)
     for e in range(k):
-        one, rows = small(2, {}, sign=int(e == 2))
+        one, rows = small(2, {}, sign=int(e == signed_edge))
         keyed = dict(zip(one.stage.base.letters, rows))
         for old in range(2):
             ids = tuple(range(cursor, cursor+5))
@@ -146,7 +146,8 @@ def scattered(seed=19731, edge_count=3):
         add(Group('parent', (0,), ((),), (0,)), (i,), (), [(None, [(selector, -(i+1))])])
     add(Group('reward', (0,), ((0,), (1,))), (), (cursor,), [(cursor, [(selector, -cursor)])])
     add(Group('probe', (0,), ((),)), (), (), [(None, [(selector,)])])
-    rng.shuffle(blocks)
+    if not grouped:
+        rng.shuffle(blocks)
     flat = [row for _, chunk in blocks for _, _, row in chunk]
     order = [(g, slot) for _, chunk in blocks for g, slot, _ in chunk]
     ring = DispersedRing(1, groups, order, len(flat)//2, 3, F(2559, 2560), 1)
