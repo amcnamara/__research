@@ -15,7 +15,7 @@ Write \(S=\sum_u p_u^{2/3}\), \(q_u=p_u^{2/3}/S\) and \(C_1=S^3\). For any parti
        \sum_B\sum_{u\in B}\frac{p_u^2q(B)}{q_u^2}
             = C_1\sum_B q(B)^2 .                                      \tag{1}
 \]
-The physical completion also works on the off-diagonal proposals. It conditions the base path on the emitted individual parities; all target-supported words then have the correct microscopic conditional. If a sampler of \(q\) is supplied, one implementation draws the first word, records its bin, and tries independent words from \(q\) until the second one has the same bin. Averaged over the first draw, the expected number of second-word attempts is the number of occupied bins. An efficient sampler of this fractional power of the physical orientation marginal at arbitrary bin sizes remains a separate requirement.
+The physical completion also works on the off-diagonal proposals. It conditions the base path on the emitted individual parities; all target-supported words then have the correct microscopic conditional. If a sampler of \(q\) is supplied, one implementation draws the first word, records its bin, and tries independent words from \(q\) until the second one has the same bin. Averaged over the first draw, the expected number of second-word attempts is the number of occupied bins. The physical tilt theorem used below supplies the required independent draws on the opposed-pair path.
 
 Let \(h\) be a uniform full-rank \(b\)-by-\(m\) binary matrix and use \(B=h^{-1}(y)\). Every nonzero binary vector has the same chance \((N/R-1)/(N-1)\) to lie in its kernel, since the kernel has \(N/R-1\) nonzero elements and is invariant in law under invertible changes of coordinates. With \(J=\sum_u q_u^2\), summing (1) over ordered pairs gives
 \[
@@ -62,7 +62,7 @@ For two supplied words \(u,v\) in the same bin, the normalized orientation score
 
 Pointwise approximate tilted draws also suffice for an approximate optimum. If an implemented law \(\widehat q\) satisfies \(e^{-h}\le\widehat q_u/q_u\le e^h\), the same inequalities hold for each bin mass, and the corresponding bounds for \(\widehat Z/Z\) have exponent \(3h/2\). The displayed two-word score then changes by at most a factor \(e^{4h}\) in either direction. With exact physical completion this bounds the resulting second moment by \(e^{4h}\) times the fixed-partition optimum.
 
-These reductions take a tilted sampler as input. Ordinary target draws and deterministic relative counts alone give the bounded-bin construction above. [Executable partition sampler and controls](../experiments/exact_partition_menu.py)
+On the unsigned 24-copy physical path with disjoint opposed pairs, the signed tilt theorem supplies exact draws, relative tilted atom scores and \(c=1/3\) at every original fixed strength and private order. Thus the exact optimal menu for polynomially many efficiently identifiable bins takes expected polynomial time on this family. At a rank-\(b\) hash the worst supplied same-bin score costs at most \(3^b\) expected membership trials per requested hit. This result concerns the specified matched path and partition. [Physical tilted draws](drawing-fractional-powers-of-physical-matching-orientations.md) · [Executable partition sampler and controls](../experiments/exact_partition_menu.py)
 
 ## Finite checks
 
