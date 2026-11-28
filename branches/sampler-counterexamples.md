@@ -24,6 +24,8 @@ On a connected all-YES family, adjacent triangle exchanges preserve the entire o
 
 ## Sampling from positive planar replacements one square at a time
 
+On a connected satisfiable cycle of $d$ five-row packets, direct optimal disk fits in the hidden-state strip have full reverse second moment at least $2^{122d-O(1)}$ when both core and state tracks are retained. The bound covers gauges, the least-cost common embedding, their mixtures and arbitrary helper completion. At $d=40$ the observed event already gives $2^{4760}$. Summing the junctions supplies a different cold partition estimate within the original tolerance on every registered cyclic mix. [Actual strip partition and two-track event](summing-private-junctions-on-long-ordered-clause-faces.md)
+
 On a connected satisfiable chain of $k$ squares with printed five-row links, every chart using one positive Pfaffian disk per square in the specified order has full cold moment at least $(1-1/16384)^{-k}$. A mixture costs at most $(\sum_j\sqrt{w_j})^2$ in this lower bound. Arbitrary within-disk weights, side and bridge pair factors, and microscopic completion are allowed. The literal normalized complementary-product defect exceeds $1/64$. An explicit rational replacement on this same family satisfies the cold decision error budget. [Face table, literal witnesses and bounds](ordered-clause-packets-on-planar-faces.md)
 
 ## Correct winding from a minimum-edit repair
