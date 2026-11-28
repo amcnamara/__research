@@ -1,5 +1,9 @@
 # Research state
 
+## Polynomial degree on individual truth bits · November 28, 2026, 21:35 UTC
+
+On the connected native print of disjoint OR triples, the critical degree per clause for a polynomial in the individual raw bits to pass with high probability is $0.003633364575127\ldots$. Exact labeled finite optimization and a rational sampler account for different satisfying patterns inside one clause. On any proper signed source of bounded maximum occurrence $\Delta$, degree below this fraction divided by $\Delta$ by a fixed amount gives exponentially small passing probability, and exponential native importance cost on YES. [One-packet proof, overlapping sources and exact raw draws](branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
+
 ## Polynomial tilts of labeled clause failures · November 28, 2026, 21:25 UTC
 
 For $n$ disjoint proper OR triples on the connected native printing, the least polynomial degree bringing mean loss strictly below $3n/32$ is $\delta_* n+\Theta(n^{1/3})$, with $\delta_*=(\sqrt{29}-\sqrt{21})^2/256$. Below this fraction by a fixed amount, every squared failure-bit polynomial passes with exponentially small probability. Above it a rational tilt passes with exponentially high probability. The family also has a direct perfect word. [Finite degree, written witnesses and native moment lower bound](branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md)

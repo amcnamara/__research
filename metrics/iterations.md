@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Degree on the raw truth values, November 28, 2026.** Signed `77ba24ee` and `956aeb82` checked 23,392 exact raw atoms, 126 labeled mean/pass comparisons, six rational rank-one matrices, three signed overlapping operator inequalities and 45,716 printed rows. A degree-14 law at 512 clauses passes with probability $0.9707795733\ldots$. The rigorous universal degree-512 upper bound at 1,048,576 disjoint clauses is below $0.000261$. [Reproduction and proof](../branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
+
 **Polynomial degree at independent OR triples, November 28, 2026.** Signed `97a68592` and `5c2ccb29` reproduced 147 labeled rational matrix tests, 4,096 amplitudes and six strict threshold degrees through 524,288 source clauses. The degree-one threshold at 88 clauses is exactly singular. Eighteen source draws and the direct witnesses were lifted across 21,824 printed rows. [Data and proof](../branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md)
 
 **Loss moments on the intact fiber, November 28, 2026.** Signed `8fe6e167` and `56b98860` passed 5,509 affine words, 796 moment matrices, 199 extracted passes and 32 equal-three-moment cover pairs. The first distinct fourth moment of scaled loss differed by 288. A different connected pair first differed in its sixth binomial moment by $1/131072$. On growing perfect fixtures of ranks 99 and 331 the new test returned zero loss. [Reproducer and asymptotic scope](../branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
