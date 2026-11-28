@@ -283,7 +283,7 @@ def shared_geometry_controls():
     return result
 
 
-def parity_attachments(count, shifted):
+def parity_attachments(count, shifted, switches=0):
     triples = [((2*j+1, 2*j+2), (2*j+2, 2*j+3), (2*j+3, 2*j+1)) for j in range(count)]
     core = []
     for j, edges in enumerate(triples):
@@ -296,7 +296,8 @@ def parity_attachments(count, shifted):
     for role, offset in enumerate((0, int(shifted), 2)):
         for j in range(count):
             i = len(packets)
-            triangle = (j+offset) % count
+            pos = (j+offset) % count
+            triangle = pos ^ ((switches >> (pos//2)) & 1)
             edge = triples[triangle][role]
             preference = j % 2 if role < 2 else 0
             preferences[triangle][role] = preference
@@ -354,6 +355,36 @@ def attachment_controls():
     return results
 
 
+def switched_search_controls():
+    n = 8
+    words = [sum(((i % 2) ^ ((s >> (i//2)) & 1)) << i for i in range(n)) for s in range(1 << (n//2))]
+    for y in range(1 << n):
+        transform = sum(F(1, 1 << (x ^ y).bit_count()) for x in words) / len(words)
+        assert transform <= F(5, 8) ** (n//2)
+    assert (1 << 13) * F(5, 8) ** 20 < 1
+    reference = None
+    for switches in range(16):
+        law = parity_attachments(n, False, switches)
+        model = BlockWindowLaw(law)
+        signature = [f.matrices for f in law.transfers]
+        # Conditioning on all preferred first-role differences is transported by the same permutation.
+        pins = {(2*j+1, 2*j+2): (j % 2) ^ ((switches >> (j//2)) & 1) for j in range(n)}
+        result = signature, model.full_mass(pins=pins)
+        if reference is None:
+            reference = result
+        assert result == reference
+    growing = []
+    for switches in (0, 1, 0b10101010101, 0b11111111111):
+        law = parity_attachments(22, False, switches)
+        model = BlockWindowLaw(law)
+        net = model.window_network()
+        tree, _, _ = net.routes()
+        assert nx.is_connected(tree) and len(net.ends)-tree.number_of_edges() == 39
+        assert all(len({model.owners[i] for i in w}) == len(w) for w in net.windows)
+        growing.append(model.state_boundary()[1])
+    return len(words)*(1 << n), 16, growing
+
+
 if __name__ == "__main__":
     rng = Random(723159)
     print("Joint pinned comparisons, full sampled words, literal triangle assignments and rational planar messages",
@@ -367,3 +398,5 @@ if __name__ == "__main__":
           shared_geometry_controls(), flush=True)
     print("Identical ordered private matrices and individual window laws on opposite promises",
           attachment_controls(), flush=True)
+    print("Switched distances, equivalent preferred pins and growing native state widths",
+          switched_search_controls(), flush=True)

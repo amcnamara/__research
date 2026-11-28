@@ -84,6 +84,25 @@ Every retained 21-position window visits distinct triangles in both printings. U
 
 In either printing the interiors of each chunk join its three window vertices, and a wrapped mark joins consecutive chunks. At shift pattern \((0,1,2)\) residue 1 belongs to the first window in the current chunk and the third in the previous one. Every triangle has retained incidences. Both graphs have connected feedback rank \(38g+1\). The three-lane sweep again has \(q=3\) and union width at most 15. It computes the joint cut average with error at most \(128(111n/22)<6(117n)\) and the exact uncut native mass. At 44 triangles and 5,148 clauses the exact log partitions round down to 167 on YES and \(-89{,}852\) on NO. These algorithms use the marked attachments as printed.
 
+## Sampling named core words from an unlabeled ordered law
+
+There is also an all-YES test for importance sampling on exactly this 37-row link family. Pair consecutive triangles and choose an independent switch \(\sigma_j\) on each pair \((2j,2j+1)\). Its permutation \(\pi_\sigma\) either exchanges the two triangles or fixes them. At private lane position \(i\) read triangles \(\pi_\sigma(i),\pi_\sigma(i),\pi_\sigma(i+2)\) in the three lanes, keeping every printed preference and matrix type at its position. Now the first two preferences of each triangle are equal and its third preference is zero, so every layout is satisfiable. The connected feedback rank stays \(38g+1\) and the block order of first occurrence retains the same bounded state width.
+
+Even the **joint target distribution** of the entire ordered sequence of differences and all private cycle states and helpers is independent of the switches when the triangle names are omitted. Under the core law the three-bit geometric difference records are independent, identically distributed even words on the triangles. Switching whole records preserves their product law. The full native packet weights, with the helper values fixed, depend only on the ordered differences and private bits, and are unchanged at each position. Reweighting therefore preserves this invariance. The graph and names of the retained core can be supplied in full. The correspondence between the positions and the named triangles carries additional information.
+
+Consider any list of at most \(T\) candidate named first-edge records whose marginal laws do not depend on \(\sigma\). These laws can have arbitrary dependencies among their bits and among the list entries. They can use the common ordered target distribution just described. After seeing the attachments, allow a choice among candidates, at most \(n/16\) changes to its first-edge record, and arbitrary completion. A budget of \(n/16\) original bit edits also changes at most this many first-edge differences because those \(n\) geometric edges have disjoint endpoints.
+
+The preferred named first-edge record \(b^\sigma\) consists of one uniform \(01\) or \(10\) orientation per pair. Let \(A_\sigma\) be Hamming distance at most \(n/16\) from \(b^\sigma\). Outside \(A_\sigma\) the eight-copy penalties alone give loss at least \(8n/16\). Using the \(11n+1\) original bits and \(Z_\sigma\ge1\) gives \(P_\sigma(A_\sigma)\ge1-2^{1-117n}\). For any fixed candidate \(y\),
+\[
+ \mathbb E_\sigma 2^{-d(y,b^\sigma)}\le (5/8)^{n/2},\qquad
+ \Pr_\sigma[d(y,b^\sigma)\le n/8]\le 2^{n/8}(5/8)^{n/2}<2^{-n/5}.
+\]
+Indeed the factor per pair is \(1/2\) for a constant pair and \(5/8\) for an opposed pair. The last inequality follows from \(2^{13}(5/8)^{20}<1\). If an edited report belongs to \(A_\sigma\), its original candidate lay within \(n/8\). Averaging the union bound yields some printed YES layout with \(Q_\sigma(A_\sigma)\le T2^{-n/5}\). Cauchy–Schwarz on that event gives
+\[
+     C_{\rm full}\ \ge\ (1-2^{1-117n})^2\,2^{n/5}/T.
+\]
+On this same layout the exact block sweep uses the named attachments and has full moment one. The finite controls include every one of 4,096 candidate/switch distances at eight triangles, sixteen transported full pinned masses, and shifted 22-triangle layouts.
+
 The checker tests pinned masses against full core-spin enumeration, supplied and default forests, rational incoming planar weights and exact complete draws. It also exercises all 4,096 literal words of the original triangle, the dense five-edge block, the linked theta modules and the growing opposite-promise examples. [Joint contraction and sampler](../experiments/joint_parity_messages_for_clause_windows.py) · [Literal and independent controls](../experiments/check_joint_parity_messages_for_clause_windows.py)
 
     python3 -B experiments/check_joint_parity_messages_for_clause_windows.py
