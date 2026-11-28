@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Random information sets for the unguarded affine SAT evidence
+
+On a connected degree-eight family with $8g$ old clauses the random column basis reaches every assignment and passes with probability at most $(8\sqrt{33}/49)^g$. Two independent protected choices per cell force distinct native losses. A combined budget below $(17/98-\epsilon)g$ for changes to the frozen syndrome entries and decoded old sites still gives exponential failure. A sign-sensitive singleton vote passes the entire family. Pair-linear planted sources of degree 64 also give an exponential obstruction for sign-blind random bases. [Proof, sampler and exact controls](random-column-bases-on-the-sparse-affine-sat-evidence.md)
+
 ## Two alternating physical parity patterns
 
 Rejection costs exponentially many attempts when every adjacent pair of path parities must differ, yet the two compatible syndrome words permit an exact positive chart choice at every original strength. More generally either logarithmic global dimension gives full sampling and relative scoring. In a dispersed finite control two single-odd orientations have identical homogeneous masses in both phases and measurably unequal physical weights. [Exact sampler and signed comparisons](conditioning-the-physical-xor-path-on-coupled-parities.md)
