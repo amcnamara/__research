@@ -42,6 +42,10 @@ At the next checkpoint use this restriction to transfer a grid width lower bound
 
 The expander memory bound also holds for adaptive address choices, arbitrary transcript postselection and expected work. Linear occupied-address feedback attains the information bound for exact generation on sign-balanced homogeneous references. Can a uniform sampler perform the microscopic correction within the same logarithmic internal space and linear feedback budget on these expanders? [Controlled resource tradeoff](branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
+## Estimating multiplicities on a neutral opposed matching
+
+Can a quantum procedure estimate the first joint parity when both sectors have explicit witnesses and every syndrome has the same homogeneous weight? With disjoint ternary gates the multiplicities alone encode SAT on a fixed geometry, and rejection between the two rounds costs exponential work. A separate tractable control to test is an affine grid join with one independent fair bit per bounded face and the original physical marks. [Fixed-bank reduction and rejection costs](branches/sat-from-the-multiplicity-of-neutral-path-parities.md)
+
 ## Tied connector minima after block contraction
 
 Summing each local pair resolves the extensive charged grid at every original strength. Of 255 nonempty ternary tables with a named connector, 54 have equal minimum complete weights in its two slices. In eight of these the homogeneous connector is exactly fair at every strength. What global constraints on an extensive set of such connectors still permit full physical sampling or a certified one-bit estimate? The current algorithm is polynomial when ties and required departures from strict preferences total $O(\log L)$. [Classification, sampler and hard-matching parameter](branches/contracting-charged-parity-blocks-on-the-physical-path.md)

@@ -38,6 +38,10 @@ A singleton vote succeeds on the seven-corner controls. A connected family of fo
 
 For indexed quantum access to hidden XOR charges, distinguish passing the printed test from representing the physical loss distribution. The coherent query fractions for native passage and the thermal obstruction are about $0.067$ and $0.478$. Reading the full charge from the clauses and solving the visible equations already gives a perfect word on these inputs. The unresolved algorithmic step concerns the remaining signed clauses. [Exact indexed-access thresholds](branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
+## Comparing sector multiplicities at equal syndrome weight
+
+Test a joint inference method on the neutral opposed matching. Both first-bit sectors contain a known feasible word and share every Hamming energy, while their cardinalities already give opposite SAT decisions. In the four-variable control the gate scopes, arities and mask histograms agree, and both rounds have executable samplers. An additive $1/4$ estimate of the first physical parity across this construction would put SAT in BQP. [Fixed-scope entropy reduction](branches/sat-from-the-multiplicity-of-neutral-path-parities.md)
+
 ## Summing local alternatives before choosing a shared parity
 
 For a disjoint block with one exposed logical bit, compute the minimum complete weight in each connector slice. When they differ, the preferred slice leaves opposite odds at most four times the original single-edge odds. The resulting sampler handles the charged grid at extensive minimum support. On the hard matching the necessary preference changes already encode the old minimum clause loss. A general first-bit procedure still needs to compare the two sectors at that extensive cost. [Connector sampler and exact repair identity](branches/contracting-charged-parity-blocks-on-the-physical-path.md)
