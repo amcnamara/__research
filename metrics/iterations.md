@@ -1279,3 +1279,5 @@ The fixed-level tracial reformulation checked 1,093 cyclic word evaluations, 1,6
 ## Retuned tree proposals on equality triangles · November 28, 2026 UTC
 
 Ticket `triangle-tree-proposals` obtained the exact single-triangle affinity and the optimizing single-tree second moment. The test used 405 rational affinity comparisons, 720 order-two comparisons and 14,424 direct tree/word pairs. Close the tree-mixture test on the chain. Keep the constructive physical sampling allocation for larger interfaces where neighboring activations need to agree. [Theorem and fixed-strength conditions](../branches/sampler-counterexamples.md#retuned-spanning-trees-on-a-chain-of-triangles) · [Reproducer](../experiments/retuned_spanning_trees_on_triangles.py)
+
+**Coupled ladder source with independent selectors.** The exact checker at 726bb78d verified 112 physical two-site tables and five induced matchings through 4,096 selectors. Retire tuning the independent flip odds. Test the full law when connected selector groups are sampled jointly. [Selector-pair proof](../branches/sampler-counterexamples.md#independent-selector-defects-after-exact-ladder-sampling)
