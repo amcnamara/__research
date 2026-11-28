@@ -86,6 +86,13 @@ def positive_cycle(arcs, group):
 
 def compile_section(rows, costs, n):
     core, pinned, heads = core_and_heads(rows)
+    failed, marked, root = extend_heads(rows, costs, n, heads)
+    assert set(marked) | failed | core == set(range(len(rows)))
+    return core, pinned, failed, marked, root
+
+
+def extend_heads(rows, costs, n, heads, cycle_test=positive_cycle):
+    """Propagate signed copies from terminal cycles and from released or free heads."""
     arcs = arcs_for(rows, heads, n)
     reach = [reachable(arcs, v) for v in range(n)]
     groups = {frozenset(j for j in reach[v] if v in reach[j]) for v in range(n)}
@@ -99,7 +106,7 @@ def compile_section(rows, costs, n):
         if v not in heads:
             root[v] = (v, 1)
             continue
-        cycle = positive_cycle(arcs, group)
+        cycle = cycle_test(arcs, group)
         if not cycle:
             v = min(group, key=lambda site: (costs[heads[site]], site))
             failed.add(heads[v])
@@ -124,8 +131,8 @@ def compile_section(rows, costs, n):
                     marked[heads[v]] = (v, j)
                     break
         assert len(root) > before
-    assert set(marked) | failed | core == set(range(len(rows)))
-    return core, pinned, failed, marked, root
+    assert set(marked) | failed == set(heads.values())
+    return failed, marked, root
 
 
 def check_instance(rows, costs, n):
