@@ -32,8 +32,10 @@ def greedy_forest(rows, order):
 class ForestLaw:
     """Uniform full word satisfying a supplied incidence forest, including isolated sites."""
 
-    def __init__(self, sites, rows):
+    def __init__(self, sites, rows, *, tables=None):
         self.sites = sites
+        if tables is not None and len(tables) != len(rows):
+            raise ValueError('one allowed-assignment table per scope required')
         graph = [[] for _ in range(sites+len(rows))]
         for j, row in enumerate(rows, sites):
             for literal in row:
@@ -76,7 +78,10 @@ class ForestLaw:
                 for vals in values:
                     pins = dict(zip(children, vals))
                     pins[root] = root_value
-                    good = any(pins[abs(lit)-1] == (lit > 0) for lit in row)
+                    if tables is None:
+                        good = any(pins[abs(lit)-1] == (lit > 0) for lit in row)
+                    else:
+                        good = tuple(pins[abs(lit)-1] for lit in row) in tables[v-sites]
                     weights.append(prod(self.messages[w][b] for w, b in zip(children, vals)) if good else 0)
                 self.options[v, root_value] = (children, values, weights)
                 counts.append(sum(weights))
@@ -129,6 +134,11 @@ def cycle_image(k, degree_eight=False):
         base.extend(((-i, j), (i, -j)))
     if degree_eight:
         base.extend(((k+1,), (k+1, 1)))
+    return padded_image(base)
+
+
+def padded_image(base):
+    """Replace occurrences and print all signs on the private padding of every short row."""
     work, consistency, fibers = clone(base)
     binary_and_unary = work+consistency
     next_site = sum(map(len, base))+1
@@ -149,8 +159,7 @@ def complementary_witness(rows):
     for row in rows:
         ordered = sorted(row, key=abs)
         by_scope[tuple(map(abs, ordered))].add(tuple(v > 0 for v in ordered))
-    graph = {j: [] for i in range(1, n+1) for j in (i, -i)}
-    reverse = {i: [] for i in graph}
+    clauses = []
     for scope, patterns in by_scope.items():
         fixed = []
         for v, signs in zip(scope, zip(*patterns)):
@@ -158,7 +167,21 @@ def complementary_witness(rows):
                 fixed.append(v if signs[0] else -v)
         if len(patterns) != 2**(len(scope)-len(fixed)) or len(fixed) not in (1, 2):
             raise ValueError('scope does not collapse to a unit or binary clause')
-        a, b = fixed[0], fixed[-1]
+        clauses.append(fixed)
+    component = implication_components(n, clauses)
+    if any(component[i] == component[-i] for i in range(1, n+1)):
+        return None
+    return tuple(int(component[i] > component[-i]) for i in range(1, n+1))
+
+
+def implication_components(n, clauses):
+    """Component numbers in topological order for a unit/binary implication graph."""
+    graph = {j: [] for i in range(1, n+1) for j in (i, -i)}
+    reverse = {i: [] for i in graph}
+    for row in clauses:
+        if len(row) not in (1, 2):
+            raise ValueError('expected a unit or binary clause')
+        a, b = row[0], row[-1]
         for u, v in ((-a, b), (-b, a)):
             graph[u].append(v)
             reverse[v].append(u)
@@ -190,9 +213,7 @@ def complementary_witness(rows):
                 if neighbor not in component:
                     component[neighbor] = index
                     stack.append(neighbor)
-    if any(component[i] == component[-i] for i in range(1, n+1)):
-        return None
-    return tuple(int(component[i] > component[-i]) for i in range(1, n+1))
+    return component
 
 
 def local_certificate():
