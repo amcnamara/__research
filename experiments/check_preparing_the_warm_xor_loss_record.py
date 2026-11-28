@@ -209,6 +209,56 @@ def mixed_decoder():
     return len(decoder.good), len(decoder.bad), 1 << len(rows)
 
 
+def prepared_sectors(model, unit, numerator):
+    """Unnormalized old-word states, kept separate by their actual uncleared row bits."""
+    size, count = 1 << len(model.names), len(model.rows)
+    sectors = defaultdict(lambda: [ZERO]*size)
+    for e in range(1 << count):
+        h = xor_masks(model.masks, e)
+        g = e ^ model.decode(h)
+        width = e.bit_count()
+        amplitude = (-1)**((e & model.signs).bit_count()) * numerator**width * unit**(count-width)
+        sectors[g][h] = add(sectors[g][h], (amplitude, 0))
+    return {g: [a for a, _ in walsh(values)] for g, values in sectors.items()}
+
+
+def exact_balanced_readout():
+    scopes = [(1, 2, 3), (1, 4, 5), (2, 4, 6), (3, 5, 6), (1, 7, 8), (4, 9, 10)]
+    translation = 0b0100110101
+    shift_signs = sum((sum((translation >> (v-1)) & 1 for v in row) % 2) << i
+                      for i, row in enumerate(scopes))
+    dark_entries = translated = probabilities = 0
+    for signs in (0, 1, 9, 33):
+        model = RecordDecoder(clauses_for(scopes, signs))
+        shifted = RecordDecoder(clauses_for(scopes, signs ^ shift_signs))
+        loss = [model.loss(x) for x in range(1 << len(model.names))]
+        parity = sum((model.signs >> i) & 1 for i in model.core_indices) % 2
+        first, second = (1 << v for _, v in model.private)
+        exterior = [x for x in range(len(loss)) if not x & (first | second)]
+        for unit, numerator in ((4096, dyadic_t(12)), (32, 1), (1, 0)):
+            sectors = prepared_sectors(model, unit, numerator)
+            others = prepared_sectors(shifted, unit, numerator)
+            balanced, mass = 0, 0
+            for g, amps in sectors.items():
+                assert others[g] == [amps[x ^ translation] for x in range(len(loss))]
+                assert all(shifted.loss(x) == loss[x ^ translation] for x in range(len(loss)))
+                translated += len(loss)
+                mass += sum(a*a for a in amps)
+                for base in exterior:
+                    four = (base, base | first, base | second, base | first | second)
+                    for v in {loss[x] for x in four}:
+                        a, b, c, d = (amps[x] if loss[x] == v else 0 for x in four)
+                        amplitudes = (a-b+c-d, a+b-c-d)
+                        if v % 2 != parity:
+                            assert amplitudes == (0, 0)
+                            dark_entries += 2
+                        balanced += sum(v*v for v in amplitudes)
+            p = Fraction((unit-numerator)**2, (unit-numerator)**2 + (unit+numerator)**2)
+            assert Fraction(balanced, 4*mass) == ((1-p)**2 + p*p) / 2
+            probabilities += 1
+    return probabilities, dark_entries, translated
+
+
 if __name__ == "__main__":
     print("parity weights, dyadic precisions, mixed good/bad/errors:", tree_checks(), local_retries(),
           mixed_decoder())
@@ -226,3 +276,5 @@ if __name__ == "__main__":
         print("rows/signing, good/bad, ideal-row/dyadic joint fidelity (floored ppm):",
               len(scopes), signs, good, bad, exact, compiled)
     print(dict(counts))
+    print("exact balanced probabilities, forbidden shell entries, translated amplitudes:",
+          exact_balanced_readout())
