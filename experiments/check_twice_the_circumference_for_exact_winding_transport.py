@@ -14,7 +14,7 @@ from near_double_width_winding_transport import COLD, STRAIGHT, excess
 from replica_exchange_on_four_row_winding_records import pinned
 from transporting_all_speed_three_winding_records import HEIGHTS, QUOTA, local_menu, local_path
 from twice_the_circumference_for_exact_winding_transport import (
-    FAST, CompactColdStrip, DoubleWidthEditor, certified_parent, full_tiles, possible_marks,
+    FAST, CompactColdStrip, DoubleWidthEditor, budget_reduction, certified_parent, possible_marks,
     predicted_step, reserved, reserved_decode, reversal_probe, reversible_centers,
 )
 from straight_walls_on_the_cold_torus import column_defects
@@ -116,15 +116,15 @@ class First:
         return list(population)[:k]
 
 
-def reserved_examples(w, rng):
+def reserved_examples(w, rng, reduction=0):
     m, r = divmod(w, 8)
-    table = local_menu(False)[0]
     labels = []
     for i in range(m):
         steps = 255 if rng.randrange(2) else 0
         labels.append((0, steps))
     x, y = [], []
-    for label in labels:
+    for i, label in enumerate(labels):
+        table = local_menu(i < (reduction+1)//2)[0]
         x.extend(local_path(*label)[:-1])
         word = rng.choice(table[label])
         y.extend([0]+[(word >> (4*j)) & 15 for j in range(7)])
@@ -132,7 +132,7 @@ def reserved_examples(w, rng):
     x.extend([0]*r)
     y.extend([0]*r)
     x, y = tuple(x), tuple(y)
-    assert reserved(x) and reserved_decode(y, {}, tail) == x
+    assert reserved(x) and reserved_decode(y, {}, tail, reduction) == x
     return x, y
 
 
@@ -193,8 +193,41 @@ def residual():
     return checked
 
 
+def strict_radius():
+    scale = 1 << 22
+    assert F(1, 58)-F(3, scale) > F(1, 60)
+    assert F(-9, 20)+F(29, 62)-F(3, scale) > F(1, 60)
+    assert F(3, 20*17500)-F(820, 256*scale) > F(1, 150000)
+    assert F(17, 17500)-F(1, 2700)-F(1, 100000)-F(1, 4096)-F(820, scale) > 0
+    for w in (scale-1, scale, scale+1, 2*scale-1, 2*scale, 3*scale+7, 10**12):
+        h = budget_reduction(w)
+        assert 2*((h+1)//2) >= h and (h+1)//2 <= (w//8)//4096
+    rng = Random(93412)
+    for w, h in ((128, 1), (133, 2), (160, 3)):
+        x, y = reserved_examples(w, rng, h)
+        assert axis_distance(x, y) <= 2*w-h+35
+        assert excess(y, 0) <= excess(x, 1)+8*((h+1)//2)
+    count = 0
+    for w in (512, 4096, 8192):
+        for period in (4, 16, 64):
+            x = [HEIGHTS[(1-2*((j//(8*period)) % 2))*3*j % 8] for j in range(w)]
+            for j in range(2, w, 1024):
+                x[j] = 5
+            x = pinned(x)
+            for h in (1, 2, 3):
+                y, label = certified_parent(x, 1, reduction=h)
+                assert axis_distance(x, y) <= 2*w-h+52
+                if label is not None:
+                    choices, _, _ = probe_tape(y, x, label)
+                    recovered, p = reversal_probe(y, label, Tape(choices))
+                    assert recovered == x and p > 0
+                count += 1
+    return 7, 3, count
+
+
 if __name__ == "__main__":
     print("profitable row reversals and direction coins", local_checks(), flush=True)
     print("parents, labelled interiors, recovered flips and possible marks", parents(), flush=True)
     print("reserved and generic residual cases", residual(), flush=True)
     print("exact return trace comparisons and complete native words", native_and_partitions())
+    print("strict-radius width bounds, compressed decodes and parent controls", strict_radius())

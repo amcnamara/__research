@@ -14,6 +14,10 @@ from transporting_all_speed_three_winding_records import (
 )
 
 
+def budget_reduction(w):
+    return w//(1 << 22)
+
+
 def full_tiles(word):
     w = len(word)
     return [tuple(word[(8*i+j) % w] for j in range(9)) for i in range(w//8)]
@@ -45,18 +49,21 @@ def switched_parent(x, base, uniform, cost, gain, budget):
     return pinned(raw), (start, len(inside), 15 if raw[0] & 1 else 0)
 
 
-def certified_parent(x, sector):
+def certified_parent(x, sector, reduction=None):
     x = pinned(x)
     w = len(x)
+    shave = budget_reduction(w) if reduction is None else reduction
     score = excess(x, sector)
-    if 2*score <= w or (sector == 1 and reserved(x)):
+    if 2*score <= w-shave or (sector == 1 and reserved(x)):
         raise ValueError("the generic parent is defined only on high unreserved records")
+    if 2*score <= w:
+        return (0,)*w, None
     if sector == 0:
-        return lower_parent(x, 0, divisor=None), None
+        return lower_parent(x, 0, divisor=None, shave=shave), None
     masks = [column_defects(z, 1) for z in x]
     joins = [(a^b).bit_count() for a, b in zip(x, (*x[1:], x[0]))]
     uniform, cost = uniform_alternate(masks, joins, score)
-    budget = w+32
+    budget = w-shave+32
     if sum(cost) <= budget:
         return uniform, None
     height = max(STRAIGHT, key=lambda h: sum(bool(mask & column_defects(h, 1)) for mask in masks))
@@ -73,6 +80,9 @@ def certified_parent(x, sector):
         row = column_defects(height, 1)
         for parity in (0, 1):
             flips = reversible_centers(x, height, parity)
+            limit = (w-shave)//2
+            if len(flips) > limit:
+                flips = dict(list(flips.items())[:limit])
             base = tuple(z ^ height ^ flips.get(j, 0) for j, z in enumerate(x))
             incident = [int(i in flips or (i+1) % w in flips) for i in range(w)]
             adjusted_cost = [c-u for c, u in zip(cost, incident)]
@@ -145,10 +155,11 @@ def reversal_probe(parent, label, rng):
     return tuple(child), p
 
 
-def reserved_decode(source, endpoints, tail):
+def reserved_decode(source, endpoints, tail, reduction=None):
     """Invert a guessed exceptional set on full tiles and the short remaining tail."""
     w = len(source)
     m, remainder = divmod(w, 8)
+    shave = budget_reduction(w) if reduction is None else reduction
     if len(tail) != max(0, remainder-1) or any(source[8*m:]):
         return None
     blocks = []
@@ -164,7 +175,7 @@ def reserved_decode(source, endpoints, tail):
                 return None
         else:
             key = sum(v << (4*j) for j, v in enumerate(block[1:]))
-            label = local_menu(False)[1].get(key)
+            label = local_menu(i < (shave+1)//2)[1].get(key)
             if label is None:
                 return None
             path = local_path(*label)
@@ -281,12 +292,12 @@ class DoubleWidthEditor(IntervalWindingEditor):
             probe_probability = interior/(64*w*(w+1))
         other = 1-sector
         score = excess(child, other)
-        if 2*score <= w or (other == 1 and reserved(child)):
+        if 2*score <= w-budget_reduction(w) or (other == 1 and reserved(child)):
             return None
         if certified_parent(child, other) != (parent, label):
             return None
         drop = score-excess(parent, sector)
-        assert 120000*drop >= w
+        assert 150000*drop >= w
         p = COLD**drop*self.partition[sector]/(self.partition[other]*probe_probability)
         assert 0 < p <= F(1, 4)
         return child if rng.randrange(p.denominator) < p.numerator else None
@@ -311,3 +322,6 @@ class DoubleWidthEditor(IntervalWindingEditor):
             if leaf:
                 return first if odd else None
             cols, sector = child, 1-sector
+
+    def is_low(self, cols, sector):
+        return 2*excess(cols, sector) <= self.width-budget_reduction(self.width)

@@ -41,14 +41,14 @@ def best_interval(cost, gain, budget):
     return {(first+j) % w for j in range(length)}
 
 
-def lower_parent(cols, sector, divisor=90):
+def lower_parent(cols, sector, divisor=90, shave=0):
     """Map a high record to a lower-excess opposite-sector record."""
     cols = pinned(cols)
     w = len(cols)
     if 2*excess(cols, sector) <= w:
         raise ValueError("only high records have a lower parent")
     horizontal = [(x^y).bit_count() for x, y in zip(cols, (*cols[1:], cols[0]))]
-    budget = w+(ceiling(w, divisor) if divisor is not None else 0)+20
+    budget = w+(ceiling(w, divisor) if divisor is not None else 0)+20-shave
     if sector == 0:
         cost = [column_defects(x, 1).bit_count()-1+k for x, k in zip(cols, horizontal)]
         if sum(cost) <= budget:
@@ -112,6 +112,9 @@ class NearDoubleWidthEditor:
     def parent(self, cols, sector):
         return lower_parent(cols, sector)
 
+    def is_low(self, cols, sector):
+        return 2*excess(cols, sector) <= self.width
+
     def edit(self, source, rng=None):
         rng = SystemRandom() if rng is None else rng
         if len(source) != self.width or any(c not in range(16) for c in source):
@@ -122,11 +125,11 @@ class NearDoubleWidthEditor:
         child = self.incoming(source, 0, rng)
         if child is not None:
             return child
-        if 2*excess(source, 0) > self.width:
+        if not self.is_low(source, 0):
             return self.parent(source, 0)
         while True:
             target = self.strips[1].draw(rng)
-            if 2*excess(target, 1) <= self.width and self.incoming(target, 1, rng) is None:
+            if self.is_low(target, 1) and self.incoming(target, 1, rng) is None:
                 return target
 
     def draw_native(self, model, rng=None):

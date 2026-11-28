@@ -4,7 +4,7 @@ At \(t=2^{-256}\), given one exact trivial-sector draw on the connected four-row
 \[
                                   2w+52
 \]
-axis-edge defects on every outcome, for every \(w\ge3\). Both input and output include all thermal defects permitted in their respective sectors. A previous capacity cut excludes \((2-1/256)w+O(1)\) even with polynomially many trivial candidates. The minimum radii at widths three and four are seven and ten. [Capacity cut and finite optimal transports](exact-winding-transport-near-twice-the-circumference.md) · [Complete editor](../experiments/twice_the_circumference_for_exact_winding_transport.py)
+axis-edge defects on every outcome, for every \(w\ge3\). Both input and output include all thermal defects permitted in their respective sectors. A previous capacity cut excludes \((2-1/256)w+O(1)\) even with polynomially many trivial candidates. The final section tightens the constructive upper bound to $(2-2^{-22})w+53$. The minimum radii at widths three and four are seven and ten. [Capacity cut and finite optimal transports](exact-winding-transport-near-twice-the-circumference.md) · [Complete editor](../experiments/twice_the_circumference_for_exact_winding_transport.py)
 
 Pin the first spin to zero to represent each axis record exactly once. Column \(z\) has four bits and vertical defect mask \(\nu_s(z)_i=z_i\oplus z_{i+1}\oplus s{\bf1}_{i=3}\). The joining mask is the XOR of adjacent columns. Write \(D_s\) for the total, \(L_s=D_s-sw\) for excess, and \(m_s=t^{L_s}/\bar Z_s\). The edit cost from \(y\) to \(x\) is \(D_1(x\oplus y)\). There are \(M=2^{4w-1}\) pinned records per sector, with \(1\le\bar Z_s\le8(1+t)^{4w}\). The twisted normalized partition is at least four from its four pinned straight words. A record is high if \(L_s>w/2\). Any two low records in opposite sectors are within \(2w\) by summing their axis weights.
 
@@ -102,3 +102,25 @@ This transport has an exact conditional sampler given a specific source. At a ge
 The two homogeneous cold transfers use integer periodic return columns. The implementation multiplies the horizontal Hamming weight one bit at a time and caches return columns at square-root spacing, rebuilding just one short interval during each draw. The transfer integers, exact probabilities and random-integer operations all have polynomial bit complexity. Finally choose the global spin and the \(48w\) private pads uniformly, which gives the precise conditional native law on each axis record. [Printed model and native lifts](cold-clause-histograms-in-the-periodic-winding-sector.md)
 
 The checker replays all sixteen local three-step reversals and 1,048,576 direction coins. It tests 329 generic parents, including ten specified interval reconstructions through width 8,193. These recover 113 changed outside spins among 119 possible marks. It checks 32 reserved and generic stopping paths, six exact periodic transfer comparisons, and eleven complete native words, including widths 128 and 133 with the new transport active. [Reproduction suite](../experiments/check_twice_the_circumference_for_exact_winding_transport.py)
+
+## A strict improvement in the leading coefficient
+
+The same construction actually keeps
+\[
+              d_{\rm axis}\le2w-\lfloor w/2^{22}\rfloor+52
+                        \le(2-2^{-22})w+53 .                           \tag{7}
+\]
+The implementation uses this budget. Here is the accounting when \(h=\lfloor w/2^{22}\rfloor>0\). The original bounds above apply unchanged at \(h=0\).
+
+* Use low excess cutoff \(2L_s\le w-h\) in both sectors. The previous low-pair triangle inequality now gives distance at most \(2w-h\). A newly high word with \(w-h<2L_s\le w\) may use the opposite zero word as its parent. The distance is at most \(w+L_s\le3w/2\), the drop is \(L_s\), and the target parent of a source is outside the reserved family. Rejection at a low source still has bounded mean, since the excluded target mass is at most \(Mt^{(w-h)/2}\).
+* On the first \(c_h=\lceil h/2\rceil\) reserved tiles use the compressed seven-choice table for each regular tile. It costs at most twelve edits and at most 32 source energy. An exceptional tile costs at most fourteen, so every one of these positions saves at least two from the previous sixteen-edit budget. The reserve meets (7), including the short tail. Its extra energy charge is at most \(8c_h\). Since \(c_h\le m/4096\), the per-tile exponent in (1) for \(k>0\) increases by at most \(1/2\). The explicit exponent before the increase, using the preceding displayed fractions, is below \(-1/2-1/32\). Thus the reserved factor still fits even with the tail. For \(k=0\) the exponent is at most \(1/1000+1/128+1/2-14/5<-2\). Here \(m\ge2^{19}\).
+* Reduce both the high-source prefix budget and the high-target interval budget by \(h\). The cleared source prefix still excludes the reserved family. In the target calculation trim each parity's ordered list of qualifying centers to at most \(\lfloor(w-h)/2\rfloor\) before switching the interval. The latter budget stays positive. At most \(h/2+1\) centers are removed per choice. For \(C>B\), reducing the unmodified baseline budget deducts at most \(3h\) from its drop since \(C>w-h\). The two uniform-probe tests \(\ell\le2.9\) and \(a\ge1/20\) continue to clear the \(w/60\) threshold, using \(1/58-3/2^{22}>1/60\) and \(-9/20+29/62-3/2^{22}>1/60\). If \(C\) falls between the old and new budgets, the same arc argument applies with the new budget because it is strictly below \(C\).
+* In the remaining case \(\ell>2.9\), reducing \(B\) deducts at most \(3h\) from the switched-parent drop before endpoint errors. Its coefficient is \(1+(\delta_g-2s/w)/(\ell-2s/w)\le1+2/1.9<3\). In the eight-choice average the trimming costs at most \((256\cdot342/841-3)(h/2+1)\) bits. Consequently (4) holds with its constant 5,000 replaced by \(4800-820h\). The interval upper length and outside-mark code still hold, including any genuine centers left unmodified. In particular such unmodified regular reversals have outgoing size three and do not create spurious marks of size two.
+* The available per-column margin after the label-selection price remains positive because
+\[
+       \frac{17}{17500}-\frac1{2700}-\frac1{100000}
+                         -\frac1{4096}-\frac{820}{2^{22}}>0 .
+\]
+The parent drop is at least \(w/150000\) using \(3/(20\cdot17500)-820/(256\cdot2^{22})>1/150000\). Thus the conditional residual sampler terminates with the same output law and bounded expected number of probes.
+
+The strict-radius checks use exact rational inequalities, integer budget thresholds through width \(10^{12}\), three prescribed finite compressed decodes and 27 finite parent replays with positive budget deductions. The full native draws listed above were run at smaller widths where \(h=0\). [Executable coefficient and finite controls](../experiments/check_twice_the_circumference_for_exact_winding_transport.py)
