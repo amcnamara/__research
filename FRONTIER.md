@@ -6,7 +6,7 @@ The audit settled the conditional cost of truncating a private cycle and the glo
 
 ## What crosses a high-rank cut · November 28, 18:00 UTC
 
-The first physical bit from the cold coherent start is controlled for one million sweeps and at every polynomial time $t\ge k^{4+\epsilon}$ for every growing sequence of grid sizes. Determine whether any intermediate deterministic time can exploit a transient singleton error in the first calibration cell. Its two interior neighbors are already controlled throughout every polynomial run. [Terminal estimate and remaining time range](branches/low-order-shear-orbits-and-cold-terminal-readouts.md)
+The cold first-bit readout from the coherent start is controlled up to a fixed inverse-penalty number of sweeps and at every polynomial time $t\ge k^{5/2+\epsilon}$ on all growing grid sizes. Can the original 42-bit calibration cell accumulate a singleton terminal error at a prescribed intervening time? Its good-exterior communication height is two for the first raw read and three for another internally coherent word with only that terminal flipped. [Exact sublevels and open interval](branches/transient-calibration-errors-and-the-cold-readout-time.md)
 
 Two- and three-edge groups with verified rank-one private separators have an order-aware cold decision on growing-width planar grids. How much face error is required when more than three consecutive marked edges remain between separators, or when the same private state spans several faces? The exact four-terminal price supplies a lower-dimensional benchmark. [Ordered native face tables](branches/ordered-clause-packets-on-planar-faces.md)
 
