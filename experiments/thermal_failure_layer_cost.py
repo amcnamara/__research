@@ -35,12 +35,8 @@ def importance_comparison(n, d, q):
     return lower, upper, tuple(proposal)
 
 
-def calibrated_projected_product(n, d, q):
-    """Return the full moment, reserve weight and count law of the projected product mixture.
-
-    Each reserve component maximizes its own count's probability among radial
-    degree-d polynomials. Choose its mixing weight by exact finite comparison.
-    """
+def projected_product_counts(n, d, q):
+    """Rational degree-d truncation of the target product amplitude at p=1/8."""
     q = F(q)
     if not (n >= 1 and 0 <= d <= n and 0 < q < F(1, 8)):
         raise ValueError("expected 0 < q < 1/8 and 0 <= d <= n with positive size")
@@ -52,11 +48,21 @@ def calibrated_projected_product(n, d, q):
     coefficients = [(7*scale + root)**(d-j) * (scale-root)**j for j in range(d+1)]
     weights = loss_weights(n, coefficients)
     norm = sum(weights)
-    primary = tuple(F(value, norm) for value in weights)
+    return tuple(F(value, norm) for value in weights)
+
+
+def radial_layer_reserve(n, d):
+    """Mix the normalized radial evaluation kernels for all failure counts."""
     reserve = [F(0)] * (n+1)
     for k in range(n+1):
         for j, prob in enumerate(radialized_kernel(n, d, k, 0)):
             reserve[j] += prob/(n+1)
+    return tuple(reserve)
+
+
+def best_dyadic_count_mixture(n, q, primary, reserve):
+    """Optimize the reserve share exactly over 1, 1/2, ..., 2^-n."""
+    q = F(q)
     target = [comb(n, k)*q**k*(1-q)**(n-k) for k in range(n+1)]
 
     def evaluate(j):
@@ -75,6 +81,11 @@ def calibrated_projected_product(n, d, q):
         else:
             left = mid+1
     return evaluate(left)
+
+
+def calibrated_projected_product(n, d, q):
+    """Return the full moment, reserve weight and count law of the projected product mixture."""
+    return best_dyadic_count_mixture(n, q, projected_product_counts(n, d, q), radial_layer_reserve(n, d))
 
 
 def draw_native(weights, t, decorated, rng, *, retain_source=False):
