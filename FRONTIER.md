@@ -1,5 +1,9 @@
 # Research frontier
 
+## Repair on mandatory occurrence splits
+
+On the paired expander the walk on finished proper rows stays above the native threshold with exponentially high probability through polynomial time. If every occurrence is split again and all consistency clauses padded, can a polynomial trajectory from the passive law pass the new printed threshold? The binary-source case has a quadratic expected-time bound. The ternary case adds real clone-boundary flips even after projecting out the padding choices. [Direct proper input](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Projected binary calculation](branches/when-uniform-failed-clause-repair-passes.md)
+
 ## A fixed-edge response with coupled observations
 
 Can a uniform quantum procedure estimate to additive $1/4$ the probability of odd parity on edge one under the constructed width-three, degree-three affine observations of the repeated XOR path? The two promise values are within $2^{-6m}$ of zero and one. The same separation holds in either isolated product reference, and verification of a decoded below-gap word permits a YES-only algorithm. Every constraint system in the reduction has a computable feasible point. A sampler with one specified parity per edge solves the individual-evidence control. [Guarded reduction](branches/sat-from-affine-observations-on-the-physical-xor-path.md#one-fixed-edge-reads-the-sat-answer) · [Solved control](branches/observing-the-parity-of-the-physical-xor-outputs.md)

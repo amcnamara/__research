@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Uniform repair from passive centers
+
+On a connected degree-eight proper YES family with $8n$ old clauses, the exact passive initializer starts above a charge interval that every word with loss below $m/32$ must cross. Uniform failed-clause and literal choices have positive drift throughout that interval. Passing through any polynomial horizon or polynomially many starts has probability $\exp[-\Omega(n)]$, giving exponential full second moment for arbitrary completion of a selected word. Occurrence counts recover a perfect word on this family in linear time. A degree-seven family covers every admissible gauge at the smaller fixed tolerance $2^{-32}m/36$. The same walk solves satisfiable unary/binary clone-and-pad inputs in at most $3q^2$ expected flips for $q$ occurrence clones. [Full threshold and signed decoder](failed-clause-repair-on-a-paired-bipartite-expander.md) · [All-gauge barrier](all-gauge-small-gap-failed-clause-barrier.md) · [Projected-distance controls](when-uniform-failed-clause-repair-passes.md)
+
 ## Thermal exteriors of signed Fano packets
 
 At every fixed rational \(0<t<1\), either four-terminal packet has cut rank three across every split into two pairs. The determinant \(t^3(t-1)^3(t+1)\) rules out each local planar matchgate even under independent invertible port transformations. With all body sites supplied, an explicit winding decomposition and a half-edge chain instead give pointwise relative sampling of all exteriors and an FPRAS for every pinned native partition. These guarantees allow arbitrary signs and sharing width. [Proof, native tests and bounded-bit sampler](thermal-sampling-of-signed-fano-exteriors.md)

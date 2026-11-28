@@ -1,5 +1,9 @@
 # Research strategy
 
+## Clause repair after passive initialization
+
+Retire uniform choice of a failed old clause followed by a uniform literal flip as a generator on all legal proper frontends. The paired expander misses the largest verifier tolerance through every polynomial horizon. Use its linear perfect-word decoder to test algorithms that exploit occurrence roles. When imposing an additional occurrence split, count both the projected work updates and the boundaries between inconsistent clones before drawing a conclusion about the resulting walk. [Paired-expander proof and native control](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Polynomial binary-source repair](branches/when-uniform-failed-clause-repair-passes.md)
+
 ## Testing a single conditional parity on a fixed layout
 
 The first edge of the unsigned 24-copy path now supplies a fixed SAT decision observable on every original private-edge order. Test a proposed inference procedure on compatible affine observations of width and degree three. Within either homogeneous selector reference the loss gap is already enough to read the switch, so the initial constructive test can use independent biased syndrome bits conditioned on the supplied binary linear system. A uniform response within total variation $1/4$ on both promises suffices. For a coarse score of the full observations, row width two admits signed-component sums and column degree two admits a minimum join. The case when both are three already encodes the SAT gap. [Construction and scope](branches/sat-from-affine-observations-on-the-physical-xor-path.md)
