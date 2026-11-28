@@ -298,6 +298,46 @@ On flag zero print a fixed source word, and on flag one measure the two data reg
 
 On side two, the 1,536 balanced allocations have shared dimension $2,3,4$ in 44, 392 and 1,100 cases. Direct enumeration of the proposal checks all 7,200 cut and rank combinations against $2^{t-b}$. At the illustrative error probability $49/625$, enumeration of all 4,096 source words gives the 256 decoded label probabilities and exact maximum product affinity $923521/1562500$ for the decoded pair. The same enumeration checks the flagged mixture on this noisy source. A separate rational calculation checks 432 Born probabilities with real rotations and complex relative phases. Rational root enclosures verify 216 order-$3/4$ bounds with projective and noisy local measurements. The fixed-strength physical exponents above follow from the inequalities, with their margins checked in rational arithmetic. [Born and cut checks](../experiments/born_expander_cut.py) · [Source generator and physical bridge checks](../experiments/sampler_cut_mixtures.py)
 
+## Retuned spanning trees on a chain of triangles
+
+Take $k$ vertex-disjoint equality triangles and join the last vertex of each to the first vertex of the next by one equality edge. Print two padded implications per edge. The resulting satisfiable source has $3k$ variables, maximum graph degree three and $8k-2$ clauses. Its isolated homogeneous active law $P$ gives a spin word weight $t^{d(x)}$, where $d(x)$ counts disagreeing edges and $0<t<1$ is fixed. The gate calculation gives $t=2\lambda/(1+\lambda^2)$ at physical body penalty $\lambda$. [Padded clauses and their active edge weights](#a-connected-source-with-two-concentrated-phases)
+
+A component may use all clauses to select a spanning tree and individual nonnegative odds on its retained edges. Its zero-field law draws a fair root spin and independent disagreement bits on the tree. This includes limits with deterministic edges. For a mixture $Q$ with weights $w_j$ on $R$ such components, define
+\[
+  A(t)=\frac12\left(1+\sqrt{1-4\left[\frac{t(1-t)}{1+3t^2}\right]^2}\right).
+\]
+The normalized importance second moment satisfies
+\[
+   C(P,Q)=\sum_x \frac{P(x)^2}{Q(x)}
+    \ \ge\ \frac{A(t)^{-k}}{(\sum_j\sqrt{w_j})^2}
+    \ \ge\ \frac{A(t)^{-k}}R .
+\]
+Here $A(t)<1$ throughout the stated interval. At $t=2/5$ it is $36/37$. The bound grows exponentially with $k$ for polynomially many components.
+
+**Optimal local affinity.** Every spanning tree retains all bridges and deletes one edge of each triangle. In the two retained disagreement bits the deleted disagreement is their XOR. The target probability table is $(1,t^2,t^2,t^2)/(1+3t^2)$ in order $00,01,10,11$. The product law of the two retained bits has square roots of its probabilities given by an outer product of nonnegative unit vectors. Its maximum affinity $H(P,Q)=\sum_x\sqrt{P(x)Q(x)}$ is therefore the top singular value of the entrywise square-root table
+\[
+              \frac1{\sqrt{1+3t^2}}
+                  \begin{pmatrix}1&t\\t&t\end{pmatrix}.
+\]
+The top squared singular value is $A(t)$ since the squared singular values sum to one and their product is $[t(1-t)/(1+3t^2)]^2$. Take $r=2t/[1-t+\sqrt{(1-t)^2+4t^2}]$. Both singular vectors are proportional to $(1,r)$ and both optimizing edge odds are $r^2$. Permuting which edge is deleted gives the same optimum. The square-root product calculation also underlies the bipartite affinity test elsewhere in this branch. [Product affinity](#from-a-product-affinity-to-a-bound-for-quantum-measurements) · [Wei and Goldbart, bipartite product overlap](https://doi.org/10.1103/PhysRevA.68.042307)
+
+The root spin, the $k-1$ bridge differences and the $2k$ retained triangle differences are bijective coordinates on full spin words. In them $P$ factors into a fair root, independent bridge disagreements of odds $t$, and $k$ independent copies of the triangle table. The tree component factors in the same coordinates. Its affinity with $P$ is at most $A(t)^{k/2}$, attained by matching the bridges and using the local maximizing odds. The coordinates can change with the component. Subadditivity of square root gives $H(P,Q)\le A(t)^{k/2}\sum_j\sqrt{w_j}$. Applying Jensen to $u^{-2}$ with $u=\sqrt{Q/P}$ under $P$ proves the moment bound. A missing target word gives infinite cost.
+
+For a single tree the second moment can also be minimized directly. If the two retained odds are $x,y>0$, the triangle cost times $(1+3t^2)^2$ is $(1+x)(1+y)[1+t^4(1/x+1/y+1/(xy))]$. Its logarithm is strictly convex in $(\log x,\log y)$ by the two strictly convex unary terms and the convex logarithm of the remaining exponential sum. It diverges at the boundary and is symmetric, so the optimum has $x=y=s$. Differentiating gives $s^3+t^4s^2-t^4s-t^4=0$, with one positive root by the single sign change. With this choice on each triangle and the exact bridge odds, the full single-tree minimum is
+\[
+  \left[\frac{(1+s)^2(1+2t^4/s+t^4/s^2)}{(1+3t^2)^2}\right]^k .
+\]
+
+**Exact source sampler.** The triangle table can be drawn using a local activation of probability $4t^2/(1+3t^2)$. An inactive triangle writes two zero disagreements. An active one draws two independent fair disagreements. Draw the root and bridges from their laws above, then reconstruct all spins. This uses linear work and gives $C(P,Q)=1$. Conditional on all $k$ activations the draw is a tree law with fixed odds, so the construction also gives an explicit mixture using at most $2^k$ labels. Its independent local choices have a linear description.
+
+**Full physical transfer at specified fixed strengths.** Write $G=1/A(t)>1$. Fix any admissible clause repetition and its penalty $\lambda$ first. The selector equality multiplicity $J$ and spacer length $K$ can be chosen once, independently of $k$, so every full physical proposal with the stated tree-mixture source marginal has $C(\pi,Q)\ge G^{k/2}/(4R)$. Here are sufficient conditions in the ring compiler's notation. Put $\xi=\lambda^{Jh-B}$, with selector expansion $h$ and work occurrence bound $B=5$. Take $\log(1+\xi)\le(\log G)/160$. After that choose $K$ so $D_0\log\rho\le(\log G)/160$, where $M\le D_0N$ bounds the private edge count by the selector count and $\rho=(1+2\cdot1024^{-K})/(1-1024^{-K})$. Both choices can also meet the original compiler inequalities. [Ring weights and selector comparison](interior-selector-marginal.md)
+
+After common factors are removed, the active homogeneous contribution at any source word $x$ is at least $b_-^M Z_1P(x)$. Here $Z_1$ denotes the isolated active partition. The full partition is at most $b_+^M(1+\xi)^N(Z_0+Z_1)$. At fixed nonselector bits a minority selector set $S$ costs at least $(Jh-B)|S|$ isolated violations, yielding the stated binomial factor. The satisfiable source gives $Z_1\ge 2^N$ and $Z_0\le(1+\lambda)^{2N}\le 2^N$. Also $N=\lceil\sqrt{11k-2}\rceil^2\le20k$ for large $k$. Thus the physical source marginal dominates $\tfrac12G^{-k/4}P$ pointwise. Projecting the second moment to the source proves the claim for every completion to selectors, auxiliary bits and physical spins. The active bound holds for every fixed $0<t<1$. The full physical bound above uses the two stated strength inequalities.
+
+The checker verifies 405 rational product-affinity comparisons, 720 direct second-moment comparisons, and 14,424 pairs of spin words and labelled spanning trees from the actual padded clauses. It checks every deleted-edge choice on up to three triangles and the activation law against the normalized spin table. [Exact reproducer](../experiments/retuned_spanning_trees_on_triangles.py)
+
+    python3 -B experiments/retuned_spanning_trees_on_triangles.py
+
 ## Local clause access on signed expanders
 
 On the fixed positive IS spin ring there are connected, bounded-occurrence, satisfiable sources of growing treewidth for which even a clause-dependent proposal has exponentially large relative second moment. There are two obstructions. The first charges how widely the literal signs used by different outputs overlap. The second applies to a proposal that has recovered both global satisfying assignments but adds too much noise to its source bits. Both bounds hold for the full physical law, including all selectors, private gates and ternary spins. [Physical compiler](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector) · [Full-law second moment and projection](#transferring-the-uniform-code-to-the-physical-ring)

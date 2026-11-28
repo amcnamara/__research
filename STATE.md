@@ -1,5 +1,9 @@
 # Research state
 
+## Tree proposals on connected equality triangles · November 28, 2026
+
+Deleting one interaction in each of $k$ triangles and retuning every retained edge yields exponential homogeneous active second moment for polynomial mixtures of spanning-tree laws. At $t=2/5$ the optimal squared affinity per triangle is $36/37$, giving $C\ge(37/36)^k/R$ for $R$ components. One independent activation per triangle recovers the exact active distribution. A pointwise transfer gives exponential full physical cost at fixed selector and spacer strengths satisfying the stated inequalities. [Proof and constants](branches/sampler-counterexamples.md#retuned-spanning-trees-on-a-chain-of-triangles) · [Complete spin-word checks](experiments/retuned_spanning_trees_on_triangles.py)
+
 ## Cluster recoloring on a connected equality cycle · November 28, 2026
 
 For the homogeneous active source at fixed wall odds $t$, Swendsen–Wang recoloring from either monochromatic solution has polynomial relative second moment exactly when $n((1-t)/2)^{2s}=O(\log n)$ after $s$ sweeps. The proof controls each final wall pattern despite the cycle's parity constraint. Exact enumeration verified 4,080 transition probabilities. A count recurrence gives evaluable proposal densities and a logarithmic-sweep benchmark for cluster proposals. Extension to the full physical ring requires control of selector and bridge weights. [Proof and checker](branches/swendsen-wang-burn-in-on-an-equality-cycle.md)

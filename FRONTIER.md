@@ -31,7 +31,7 @@
 | `adaptive-sign-query-budget` | On a signed equality expander, compare posterior phase mass after parity queries with full spanning-tree recovery. |
 | `sparse-repair-xor-expander` | On a balanced-cut XOR proposal, find a positive output-edit fraction that preserves the physical lower bound, or an explicit repair with polynomial cost. |
 | `cycle-cluster-burn-in` | On a single equality cycle, test enough cluster sweeps for polynomial order-two importance cost, including rare domain walls. |
-| `triangle-tree-proposals` | On the joined triangles, test whether the single-triangle affinity deficit of retuned spanning-tree proposals multiplies across the bridges. |
+| `triangle-tree-proposals` | Closed. The exact single-triangle affinity multiplies across bridges. Test local activation laws when cycles have a larger shared interface. [Proof](branches/sampler-counterexamples.md#retuned-spanning-trees-on-a-chain-of-triangles) |
 
 The \(3/4\) three-copy bound closes product-weighted positive projections, even at full cut rank. The joint-weight ticket tests a different model. [Transfer proof](branches/symmetric-three-site-affinity.md) · [Joint-weight control](branches/cut-rank-of-projected-terminal-laws.md)
 
