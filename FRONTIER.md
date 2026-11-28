@@ -14,6 +14,10 @@ At the next checkpoint, run the paired-disk decoder on the candidate used to dem
 
 The other live questions at allocation concern late microscopic cycle escape, visible cubic interactions on a protected expander and the old-word marginal before and after XOR padding. Those tests have distinct outputs. None supplies a general YES center generator yet.
 
+## Coupled output observations on a repeated XOR path
+
+Prescribed local parities on 24-output blocks now admit exact physical sampling at every original strength. An odd parity on every edge has exponentially small free probability. Which observations joining different edge blocks still permit an efficient conditional draw, especially when many connect across the same path cut? [Local parity theorem](branches/observing-the-parity-of-the-physical-xor-outputs.md)
+
 ## Native loss on longer cold trajectories · November 28, 2026
 
 Can a finite-time calculation for a typical neighborhood decide whether the expected native loss ever falls below the registered threshold, starting all sites at zero? The refreshed-triple bound gives a strict uniform improvement in the survival exponent, with a small constant. For fixed tolerance it eventually falls below the passing threshold. Integrated tie odds can predict the opposite of the actual update on a positive density of clock-certified histories at stronger equality coupling. Quantifying typical ties and their relation to failed native triples is still necessary for this route. [Refreshed triples](branches/native-loss-through-refreshed-zero-triples.md) · [Cold selector ties](branches/held-selector-ties-after-the-cold-reversal.md)

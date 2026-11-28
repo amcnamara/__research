@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 28, 14:49 UTC.** Signed revision `ae93b01d` gives the full physical XOR path conditional on its observed output parities. The archive checked 48 parity reference sums, 256 weight profiles, 5,295 printed neighborhoods, twelve marked coefficients, four covariances, twelve named draws and 4,096 literal Boolean masses. [Proof and reproducer](../branches/observing-the-parity-of-the-physical-xor-outputs.md)
+
 **November 28, 14:35 UTC.** Signed revision `77accb40` gives exact passive and full gap-NO sampling on every unaugmented private order at original strengths. Its archive matched 38,160 literal controls, 1,012 closed neighborhoods, 128 marked private atoms and 1,024 full Boolean masses, including both canonical tie rules and the two clipping branches. [Proof and tests](../branches/passive-and-no-sampling-at-every-private-edge-order.md)
 
 The signed archive `7ca6be5b` passed the original dispersed sampler and both pinned controls. They checked 1,024 physical Boolean atoms under four pinned sector partitions, 630 loss certificates, 352 clipping-coin paths, 18 count enclosures and 4,925 rounded selector squares. Ten connected reductions matched all 9,088 raw words and 72 pinned old-word minima. [Pinned sampler checks](../experiments/check_pinned_dispersed_sector_clipping.py) · [Reduction checks](../experiments/check_pins_switching_a_gap_no_source.py)

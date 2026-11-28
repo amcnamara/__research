@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Even copy count makes the likelihood of an observed output parity independent of the two reference parents. A two-state output recursion retains dependence inside the block, and private-right elimination keeps the enlarged host rate below $1/64$. The resulting sampler draws the full observed law at all original strengths. [Parent and output reconstruction](../branches/observing-the-parity-of-the-physical-xor-outputs.md)
+
 Summing the private right endpoints reduces the rate of each marked spacer by a factor greater than 1,024. At raw incidence up to 8,900 this controls a joint gas of raw bits, selectors and spacers on every printed layout. Exact passive generation plus a rare full enumeration gives the full gap-NO law. [Degree and phase bounds](../branches/passive-and-no-sampling-at-every-private-edge-order.md)
 
 A raw pin saves one bit in the active completion bound and one in the enumeration threshold. These two savings transfer the all-order passive draw to pinned gap-NO samples. Contradictory unit pairs attached to a bounded-degree source keep every input negative while a positive pin on each pair offsets its mandatory loss in the active-to-passive comparison. This separates easy unconditional sampling from hard conditioning on the same family. [Proof and finite controls](../branches/conditioning-an-always-negative-sat-ring.md)

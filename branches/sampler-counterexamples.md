@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Exponentially rare output parity with a tractable physical conditional
+
+On the repeated XOR path, requiring odd parity on all $k$ blocks costs at least $(49\lambda)^{-k}$ in either free rejection trials or relative second moment with the free law as proposal. Summing each 24-output block with its marked spacers gives an exact full sampler at every original strength and private order. [Probability bounds, signed covariance and sampler](observing-the-parity-of-the-physical-xor-outputs.md)
+
 ## A full-law sampler restricted to negative instances
 
 On the unaugmented complete SAT image of raw incidence at most 8,900, every original strength and every order permit exact passive-majority sampling in expected polynomial time. A clipped active branch gives the full physical law on every gap-NO. On YES it has full second moment at least $(1-0.52^N)^2 2^{p+m+2N}$, which is optimal at its active-probability cap. Sufficiently many repeated positive units make even one raw defect heavier than its zero reference. [Proof, exact law and numerical checks](passive-and-no-sampling-at-every-private-edge-order.md)
