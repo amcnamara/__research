@@ -1,5 +1,9 @@
 # Research state
 
+## Overlapping triple cycle · November 28, 2026, 21:49 UTC
+
+For all cyclic consecutive positive OR triples, the critical raw Fourier degree per site for passage is computable and lies strictly between $0.00152043$ and $0.00152536$. A fixed margin below it forces exponentially small passage even with polynomial retries. Above it, rational amplitudes give exact polynomial-time source draws that pass with exponentially high probability. A sixteen-site inequality and a projected order-two Markov law certify the numerical bracket. This cycle has an elementary perfect word. [Sharp variational threshold](branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md) · [Independent four-site and Markov bounds](branches/a-markov-block-bound-on-the-sliding-triple-cycle.md)
+
 ## Polynomial degree on individual truth bits · November 28, 2026, 21:35 UTC
 
 On the connected native print of disjoint OR triples, the critical degree per clause for a polynomial in the individual raw bits to pass with high probability is $0.003633364575127\ldots$. Exact labeled finite optimization and a rational sampler account for different satisfying patterns inside one clause. On any proper signed source of bounded maximum occurrence $\Delta$, degree below this fraction divided by $\Delta$ by a fixed amount gives exponentially small passing probability, and exponential native importance cost on YES. [One-packet proof, overlapping sources and exact raw draws](branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
