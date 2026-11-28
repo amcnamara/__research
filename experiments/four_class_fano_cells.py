@@ -147,7 +147,7 @@ def plane_spins(weights):
     return spins
 
 
-def solve(rows):
+def solve(rows, *, optimize_orders=False):
     import networkx as nx
     model = PrintedSharing(rows)
     parts = sharing_components(model)
@@ -160,6 +160,15 @@ def solve(rows):
     planar, embedding = nx.check_planarity(incidence)
     if not planar:
         raise ValueError("The class/component incidence graph is nonplanar")
+    if optimize_orders:
+        from selecting_the_planar_fano_boundary_orders import cell_costs, minimum_orders
+        costs = {}
+        for i, joins in enumerate(parts):
+            hub = -i-1
+            roots = tuple(incidence[hub])
+            if len(roots) == 4:
+                costs[hub] = cell_costs(table_for(joins, roots), roots)
+        _, _, embedding = minimum_orders(incidence, costs)
     weights = Counter()
     const, defect = F(0), F(0)
     rotations = []
@@ -180,9 +189,12 @@ def solve(rows):
     cores = {r:int(spins.get(r,1) < 0) for r in model.cores}
     word,loss = model.complete(cores)
     assert abs(loss-value) <= defect
-    return {"word":word,"native_loss":loss,"planar_minimum":str(value),
-            "summed_uniform_error":str(defect),"coherent_lower_bound":str(value-defect),
-            "boundary_orders":rotations}
+    result = {"word":word,"native_loss":loss,"planar_minimum":str(value),
+              "summed_uniform_error":str(defect),"coherent_lower_bound":str(value-defect),
+              "boundary_orders":rotations}
+    if optimize_orders:
+        result["incidence_rotation"] = embedding.get_data()
+    return result
 
 
 def positive(side, seed):
@@ -296,9 +308,12 @@ def main():
     source.add_argument("--rows",type=Path,help="JSON list of printed signed triples")
     source.add_argument("--table",type=Path,help="Eight costs with first sign +, other signs ordered + then -")
     parser.add_argument("--plane",action="store_true",help="Run the NetworkX plane-solver fixtures")
+    parser.add_argument("--best-orders", action="store_true",
+                        help="With --rows, minimize the summed disk error over compatible planar embeddings")
     args = parser.parse_args()
     if args.rows:
-        print(json.dumps(solve([tuple(r) for r in json.loads(args.rows.read_text())])))
+        print(json.dumps(solve([tuple(r) for r in json.loads(args.rows.read_text())],
+                               optimize_orders=args.best_orders)))
     elif args.table:
         costs = json.loads(args.table.read_text(),parse_float=F)
         if len(costs) != 8:
