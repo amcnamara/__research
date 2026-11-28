@@ -6,6 +6,8 @@
 
 **Three-lap threshold counts, November 28, 2026.** Signed `1e6ca848` replaces $32^n$ joint enumeration by $4^n\operatorname{poly}(n)$ exact counts and conditional draws. All 1,048,576 fixture pairs, 150 pinned masses, 192 rank endpoints and 65,792 wall reconstructions passed. [Proof and controls](../branches/counting-majorities-on-the-three-frustrated-laps.md)
 
+**Deterministic dense-lap count, November 28, 2026.** Signed `8ea7ac96` gives a deterministic relative partition scheme and singly exponential cost in the number of pinned triangle names. Checks covered 11,264 join factors, 13,036 complete chart labelings, 8,448 induced-host labelings and 1,600 evidence payoffs. [Proof and checks](../branches/deterministic-counts-on-dense-frustrated-triangle-laps.md)
+
 **Whole-lap stationary flow, November 28, 2026.** Signed `ea56834b` and `dafac41e` evaluate every private orbit and prove the normalized flow bounds for free and pinned ordinary helpers. On 204 printed clauses the checker summed all 1,024 orbits, recovered six complete native masses and checked 8,192 orbit ratios, 4,144 rotations, 96 conditional odds changes and 624 partial-pin ratios. [Stationary proof and literal controls](../branches/stationary-flow-of-whole-lap-private-orbits.md)
 
 **Dense native wall weights, November 28, 2026.** Signed `fd845771` compares every legal geometric mass to the alternating reference with a fixed factor per wall and proves exponential cost for the specified sparse repair plus fair fallback. Its archive passed 336 cyclic configurations at four temperatures, all 256 literal geometric masses and 49,152 conditional probability bounds on a 204-row instance. [Proof and checker](../branches/native-wall-weights-after-summing-the-private-defects.md)
