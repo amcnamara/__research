@@ -48,7 +48,7 @@ def lower_parent(cols, sector, divisor=90):
     if 2*excess(cols, sector) <= w:
         raise ValueError("only high records have a lower parent")
     horizontal = [(x^y).bit_count() for x, y in zip(cols, (*cols[1:], cols[0]))]
-    budget = w+ceiling(w, divisor)+20
+    budget = w+(ceiling(w, divisor) if divisor is not None else 0)+20
     if sector == 0:
         cost = [column_defects(x, 1).bit_count()-1+k for x, k in zip(cols, horizontal)]
         if sum(cost) <= budget:

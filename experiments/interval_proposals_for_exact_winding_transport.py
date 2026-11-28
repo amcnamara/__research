@@ -15,6 +15,21 @@ HEIGHTS = tuple(z for z in range(16) if column_defects(z, 1).bit_count() == 1)
 FAST = {a: tuple(b for b in HEIGHTS if (a ^ b).bit_count() == 3) for a in HEIGHTS}
 
 
+def uniform_alternate(masks, joins, score):
+    w = len(masks)
+    full = [j for j, size in enumerate(joins) if size == 4]
+    count = 2*min(len(full)//2, max(0, score-2*w)//8)
+    toggled = set(full[:count])
+    uniform = []
+    state = 0
+    for j in range(w):
+        uniform.append(state)
+        if j in toggled:
+            state ^= 15
+    cost = [m.bit_count()-1+k-4*(j in toggled) for j, (m, k) in enumerate(zip(masks, joins))]
+    return tuple(uniform), cost
+
+
 def parent_and_interval(cols, sector):
     """Return the unique representation to use in the incoming mass calculation."""
     cols = pinned(cols)
@@ -28,16 +43,7 @@ def parent_and_interval(cols, sector):
     joins = [(x^y).bit_count() for x, y in zip(cols, (*cols[1:], cols[0]))]
     straight = max(STRAIGHT, key=lambda g: sum(bool(mask & column_defects(g, 1)) for mask in masks))
     row = column_defects(straight, 1)
-    full = [j for j, size in enumerate(joins) if size == 4]
-    count = 2*min(len(full)//2, max(0, score-2*w)//8)
-    toggled = set(full[:count])
-    uniform = []
-    state = 0
-    for j in range(w):
-        uniform.append(state)
-        if j in toggled:
-            state ^= 15
-    cost = [m.bit_count()-1+k-4*(j in toggled) for j, (m, k) in enumerate(zip(masks, joins))]
+    uniform, cost = uniform_alternate(masks, joins, score)
     budget = w+ceiling(w, DIVISOR)+20
     if sum(cost) <= budget:
         return tuple(uniform), None
