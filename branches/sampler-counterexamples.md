@@ -52,6 +52,8 @@ At original physical strengths, every fixed list of at most $2^{n/9}$ arbitrary-
 
 ## Passive escape on a signed bipartite expander
 
+From an exact passive-majority sample, stationary jumps of radius $7n/16$ hit a passing word by time $T$ with probability at most $(T+1)2^{-n}$. A sign-derived half-size move passes with probability approaching one. Its fixed orbit still has full $C\ge2^{703n/16-3}$, and any prescribed sequence obeys $C\ge\exp(3\lambda n/512)/(9\prod_t L_t)$ for maximum incoming column sums $L_t$. [Sector comparison](escape-from-the-exact-passive-sector.md) · [Exact checks](../experiments/escape_from_a_physical_passive_sector.py)
+
 At the original physical couplings, any prescribed sequence preserving the raw marginal and changing at most $7n/16$ bits per update from zero has passing probability at most $T2^{-n}$ by time $T$. The full moment of any completion is at least $2^{n-2}/T$. A tree recovers the balanced gauge, and at the fixed clamped-sampling strengths one exact two-word heat bath of radius $n/2$ succeeds with probability $1-2^{-\Omega(n)}$. A fixed-strength choice can exclude any specified fraction strictly below $1/2$. [Proof and executable orbit update](passive-escape-on-a-signed-expander.md) · [Exact controls](../experiments/signed_expander_passive_escape.py)
 
 ## Actual edits on a balanced chain of XOR stars

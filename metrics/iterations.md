@@ -1437,3 +1437,7 @@ The signed `0abde152` archive verified 36 twisted trace factorizations, 1,296 bo
 ## The minimum ordinary loss after locally feasible NAE pair choices · November 28, 2026 UTC
 
 The signed `56fe61d5` archive reproduced 216 rail radius and switch cases and 72 paired-link projections. Exact fair passing at \(L=2\) was \(279/4096\). For a three-group cycle the literal \(2^{18}\)-word table checked all 19,683 prefix histories at radius four for each of two signings. A twelve-port matching fixture passed all 3,498 balanced cuts. [Theorem](../branches/a-gap-robust-incidence-lookahead-obstruction.md) · [Checker](../experiments/gap_robust_nae_neighborhoods.py)
+
+## Exact passive-sector initialization on the signed expander · November 28, 2026 UTC
+
+The signed `01a23ab0` archive summed 4,096 microscopic states and checked 160 integrated ratios, 256 event bounds, 1,024 incoming sets, 155,543 minority cuts and 18 exact binomial tails. The guarded original-strength Metropolis implementation and changing-kernel column-sum bound incorporate independent collaborator analyses. [Proof and checker](../branches/escape-from-the-exact-passive-sector.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Local group deletion gives strong selector suppression at fixed raw words of the signed double. Its raw edge expansion and absence of bridges separate the passive maximum atom from an active gauge mass, bounding full importance cost via incoming kernel column sums. [Exact passive-sector initialization](../branches/escape-from-the-exact-passive-sector.md)
+
 Two fully constrained rails transmit any selected cross-rail opposition to \(4L\) late ordinary failures beyond a linear lookahead radius. With bounded prefix components, balanced cuts among the ports instead force an extensive minimum at logarithmic radius even after linear erasures. The raw passing-event mass transfers both bounds to full physical importance cost. [Proof](../branches/a-gap-robust-incidence-lookahead-obstruction.md)
 
 A split ternary color at each packet boundary yields a six-state homogeneous path and a selector defect bound uniform in raw pins. Deterministic clamped counts at the least legal spacer give dyadic raw probabilities and an exactly scored histogram proposal with expected polynomial cost. [Packet-ordered physical cycle](../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
