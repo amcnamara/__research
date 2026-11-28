@@ -39,7 +39,59 @@ def greedy_row_packing(equations):
     return tuple(packing)
 
 
-class ColdPhases:
+class PhaseGas:
+    """Four translates with common activities and canonical rejection at most 2^(-8n)."""
+
+    envelope = ENVELOPE
+
+    def nearest(self, word):
+        return min(self.centers, key=lambda center: (word ^ center).bit_count())
+
+    def draw(self, eta, rng):
+        weight = self.activity(eta)
+        if eta == 0:
+            return rng.choice(self.centers)
+        while True:
+            center = rng.choice(self.centers)
+            components = perfect_gas(self.ports, weight, self.envelope, rng)
+            word = center ^ set_mask(site for c in components for site in c)
+            if self.nearest(word) == center:
+                return word
+
+    def partition_interval(self, eta, error):
+        """An enclosure with upper/lower <= 1+error for the signed native sum."""
+        if not 0 < error <= 1:
+            raise ValueError("expected a relative error in (0,1]")
+        if eta == 0 and self.baseline_weight(eta) == 0:
+            return F(0), F(0)
+        weight = self.activity(eta)
+        n = len(self.ports)
+        reject_bound = F(1, 1 << (8 * n))
+        if error < 8 * reject_bound:
+            total = sum(self.word_weight(eta, word) for word in range(1 << n))
+            return total, total
+        budget = 0
+        while 16 * n * F(1, 1 << (26 + 14 * budget)) > error:
+            budget += 1
+        lower, upper = partition_bounds(self.ports, weight, budget)
+        prefactor = 4 * self.baseline_weight(eta)
+        return prefactor * (1 - reject_bound) * lower, prefactor * upper
+
+    def preparation(self, eta, epsilon):
+        """Rational gate inputs: native masses or conditional tables on remaining sites."""
+        n = len(self.ports)
+        cutoff, budget = preparation_budgets(n, epsilon)
+        weight = self.activity(eta, cutoff)
+        if epsilon < F(8, 1 << (4 * n)):
+            return "native", tuple(self.word_weight(eta, x) for x in range(1 << n))
+
+        def options(remaining):
+            return component_options(self.ports, weight, remaining, cutoff, budget)
+
+        return "components", options
+
+
+class ColdPhases(PhaseGas):
     """Site indices are the positions in the sorted list of printed variables."""
 
     @classmethod
@@ -87,9 +139,6 @@ class ColdPhases:
         if self.soundness_numerator <= 0:
             raise ValueError("the residual has more than two incident errors at a site")
 
-    def nearest(self, word):
-        return min(self.centers, key=lambda center: (word ^ center).bit_count())
-
     def native_loss(self, word):
         relative = word ^ self.centers[0]
         syndrome = self.residual
@@ -125,48 +174,11 @@ class ColdPhases:
 
         return weight
 
-    def draw(self, eta, rng):
-        weight = self.activity(eta)
-        if eta == 0:
-            return rng.choice(self.centers)
-        while True:
-            center = rng.choice(self.centers)
-            components = perfect_gas(self.ports, weight, ENVELOPE, rng)
-            word = center ^ set_mask(site for c in components for site in c)
-            if self.nearest(word) == center:
-                return word
+    def baseline_weight(self, eta):
+        return F(eta) ** self.residual.bit_count()
 
-    def partition_interval(self, eta, error):
-        """An enclosure with upper/lower <= 1+error for the signed native sum."""
-        if not 0 < error <= 1:
-            raise ValueError("expected a relative error in (0,1]")
-        if eta == 0 and self.residual:
-            return F(0), F(0)
-        weight = self.activity(eta)
-        n = len(self.ports)
-        reject_bound = F(1, 1 << (8 * n))
-        if error < 8 * reject_bound:
-            total = sum(F(eta) ** self.native_loss(word) for word in range(1 << n))
-            return total, total
-        budget = 0
-        while 16 * n * F(1, 1 << (26 + 14 * budget)) > error:
-            budget += 1
-        lower, upper = partition_bounds(self.ports, weight, budget)
-        prefactor = 4 * F(eta) ** self.residual.bit_count()
-        return prefactor * (1 - reject_bound) * lower, prefactor * upper
-
-    def preparation(self, eta, epsilon):
-        """Rational gate inputs: native masses or conditional tables on remaining sites."""
-        n = len(self.ports)
-        cutoff, budget = preparation_budgets(n, epsilon)
-        weight = self.activity(eta, cutoff)
-        if epsilon < F(8, 1 << (4 * n)):
-            return "native", tuple(F(eta) ** self.native_loss(x) for x in range(1 << n))
-
-        def options(remaining):
-            return component_options(self.ports, weight, remaining, cutoff, budget)
-
-        return "components", options
+    def word_weight(self, eta, word):
+        return F(eta) ** self.native_loss(word)
 
 
 def preparation_budgets(n, epsilon):

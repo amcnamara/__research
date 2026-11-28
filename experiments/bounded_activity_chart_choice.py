@@ -19,14 +19,14 @@ def rooted_sets(ports, graph, root, budget):
         layer = following
 
 
-def ratio_terms(ports, activity, graph, vertex, budget):
+def ratio_terms(ports, activity, graph, vertex, budget, envelope_bits=28, rounding_slope=26):
     """Yield smaller ratio queries and return the dyadically rounded insertion ratio."""
-    scale = 1 << (30 + 26 * budget)
+    scale = 1 << (30 + rounding_slope * budget)
     total = scale
     for component, boundary in rooted_sets(ports, graph, vertex, budget):
         size = len(component)
         term = Fraction(activity(component))
-        if term < 0 or term > Fraction(1, 1 << (28 * size)):
+        if term < 0 or term > Fraction(1, 1 << (envelope_bits * size)):
             raise ValueError("component activity exceeds the declared envelope")
         if not term:
             continue
@@ -43,7 +43,11 @@ def insertion_ratio(ports, activity, graph, vertex, budget):
     """Evaluate the finite recursion with an explicit stack on arbitrarily large hosts."""
     if not budget:
         return Fraction(1)
-    stack = [ratio_terms(ports, activity, graph, vertex, budget)]
+    degree = max(map(len, ports), default=0)
+    if degree > 256:
+        raise ValueError("the component recursion requires degree at most 256")
+    parameters = (40, 30) if degree > 64 else (28, 26)
+    stack = [ratio_terms(ports, activity, graph, vertex, budget, *parameters)]
     value = None
     while stack:
         try:
@@ -53,7 +57,7 @@ def insertion_ratio(ports, activity, graph, vertex, budget):
             stack.pop()
             continue
         if child_budget:
-            stack.append(ratio_terms(ports, activity, remaining, site, child_budget))
+            stack.append(ratio_terms(ports, activity, remaining, site, child_budget, *parameters))
             value = None
         else:
             value = Fraction(1)
