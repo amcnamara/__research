@@ -1,5 +1,9 @@
 # Research state
 
+## A small removable addition on every gap-YES · November 28, 2026
+
+An explicit connected gap reduction appends $O(\log^2 M)$ XOR clauses to a connected $M$-clause source while preserving its minimum violation count. On every YES the full fixed-strength ring then has superpolynomial importance second moment against polynomial smooth decomposable proposals even after $n/100$ global source edits, where $n=\lceil\log_2(M+2)\rceil^2$ is the number of new vertices. The physical estimate charges minority components meeting the new selectors and new packet defects at each fixed exterior, uniformly in old losses and witness multiplicity. The additional bits have an exact clean sampler from their printed XORs. [Reduction and finite controls](branches/local-clean-xor-padding.md)
+
 ## Physical wall positions after exact conditional completion · November 28, 2026
 
 On the fixed-strength equality cycle, some legal gate-slot ordering gives exponential full importance cost for every source law uniform over wall positions at fixed wall count, even with an arbitrary count histogram, passive-product mixture and exact physical conditional. This includes the equilibrium active cycle sampler. The distinguishing event moves a single wall through long opposite-ended intervals. For any prescribed layout the same obstruction holds at sufficiently long constant spacer length. A rational field weighted by the number of source ones passes this event and is sampled by two-state transfer. Its full second moment is open. [Proof, parameter range and controls](branches/wall-locations-in-the-fixed-physical-cycle.md)

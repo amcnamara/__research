@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+When testing sampler hardness on a complete gap image, check whether a removable part alone accounts for the measured variance. A connected XOR addition of $\omega(\log M)$ vertices suffices for superpolynomial physical cost against polynomial decomposable proposals at the proved edit density even when the added clause fraction vanishes. To test a constructive SAT sampler, sample these output-first packets conditionally and measure the cost on the old source. The physical clean-event proof can be reused locally without a factor exponential in the old variable or selector count. [Local selector and ring comparison](branches/local-clean-xor-padding.md)
+
 Include the homogeneous passive source product when testing a collective active proposal on the joined expanders. Even exact active equilibrium has exponential physical importance cost on the parity checkerboard. For a cluster sweep with a passive component, test extensive interior defects or conditional physical weights. Both the opposite-region neighborhood and the checkerboard pass their projected tests at constant component weights. [Cluster sweep and checkerboard](branches/sampler-counterexamples.md#one-cluster-sweep-on-the-two-joined-expanders)
 
 For signed cycle cluster dynamics, keep the original one-defect initialization in the parity calculation. At odd total frustration a single marked initial wall changes the prefactor, and the same logarithmic sweep threshold suffices for the active importance moment. A physical or interacting-cycle extension must price its additional variables or independent parity checks. [Odd-sector kernel and threshold](branches/cluster-recoloring-on-a-frustrated-cycle.md)
