@@ -97,7 +97,7 @@ def fix_word(means, edges):
 
 def rounding_controls():
     clauses = [(1, -2, 3), (-1, 2, 4)]
-    strength = 4
+    strength = 8
     k = 13
     ports, edges = literal_graph(clauses, strength)
     triangles = []
@@ -121,6 +121,7 @@ def rounding_controls():
                 clouds[v][h] *= -1
         else:
             clouds = [[rng.choice((-1,1)) for _ in range(k)] for _ in range(n)]
+        same_batch_and_wedge(clouds, triangles, edges, ports, clauses, strength)
         true_means = list(map(mean, clouds))
         est = [Q(0)]*n
         observed_errors = []
@@ -157,6 +158,84 @@ def rounding_controls():
         perfect += failures == 0
     assert perfect and clipped
     return perfect, clipped
+
+
+def thermal_majority_control():
+    # A weighted K_{2,2} consistency fiber (spectral gap from the top is 1)
+    # has two external triangle incidences at every site. Enumerate every
+    # outside pin, including the worst possible field on any defect.
+    multiplicity = 16
+    internal_degree = 2*multiplicity
+    gain_per_defect = Q(internal_degree,2)-2
+    polarities = (1,1,-1,-1)
+    words = list(product((-1,1),repeat=4))
+    checked = tails = 0
+    largest = Q(0)
+    for pins in product((-1,1), repeat=8):
+        def cuts(x):
+            internal = multiplicity*sum(x[i]!=x[j] for i in (0,1) for j in (2,3))
+            return internal+sum(x[i]!=pins[2*i+t] for i in range(4) for t in range(2))
+        mass = [0]*3
+        for x in words:
+            phase = 1 if sum(r*y for r,y in zip(polarities,x)) >= 0 else -1
+            synchronized = tuple(phase*r for r in polarities)
+            h = sum(y!=z for y,z in zip(x,synchronized))
+            assert cuts(synchronized)-cuts(x) >= gain_per_defect*h
+            mass[h] += 1 << cuts(x)
+            checked += 1
+        for j in (1,2):
+            actual = Q(sum(mass[j:]),sum(mass))
+            bound = sum(comb(4,l)*Q(2)**(-int(gain_per_defect)*l) for l in range(j,3))
+            assert actual <= bound < 1
+            largest = max(largest,actual)
+            tails += 1
+    return checked, tails, largest
+
+
+def same_batch_and_wedge(clouds, triangles, edges, ports, clauses, strength):
+    k = len(clouds[0])
+    n = len(clouds)*k
+    phase = {i:(1 if sum(sum(clouds[p])-sum(clouds[neg]) for p,neg in pairs) >= 0 else -1)
+             for i,pairs in ports.items()}
+    sync = [0]*len(clouds)
+    for i,pairs in ports.items():
+        for p,neg in pairs:
+            sync[p],sync[neg] = phase[i],-phase[i]
+    h = sum(y!=sync[v] for v,cloud in enumerate(clouds) for y in cloud)
+    failed = sum(len({phase[abs(l)]*(1 if l>0 else -1) for l in row})==1 for row in clauses)
+    vfrac = Q(failed,len(clauses))
+    b = list(map(mean,clouds))
+    batches = [(tri[a],tri[b]) for tri in triangles for a,b in PAIRS]
+    matched = mean([((b[u]+b[v])/2)**2 for u,v in batches])
+    synced_batches = mean([int(sync[u]==sync[v]) for u,v in batches])
+    assert synced_batches == (1+2*vfrac)/3
+    assert abs(matched-synced_batches) <= Q(4*h,n)
+
+    degree = (strength+2)*k
+    neighbors = [[] for _ in clouds]
+    for i,j in edges:
+        neighbors[i].append(j)
+        neighbors[j].append(i)
+    same = [{sign:sum(s==sign for s in c) for sign in (-1,1)} for c in clouds]
+    wedge = 0
+    synced_wedge = 0
+    physical = 0
+    for i,nbrs in enumerate(neighbors):
+        for y in clouds[i]:
+            uncut = sum(same[j][y] for j in nbrs)
+            wedge += uncut*(uncut-1)
+            physical += degree-uncut
+        equal = k*sum(sync[i]==sync[j] for j in nbrs)
+        synced_wedge += k*equal*(equal-1)
+    den = n*degree*(degree-1)
+    b0 = Q(2*k*(k-1),3*degree*(degree-1))
+    b1 = Q(2*k*(2*k-1),degree*(degree-1))
+    assert Q(synced_wedge,den) == b0+(b1-b0)*vfrac
+    assert abs(Q(wedge-synced_wedge,den)) <= Q(3*h,n)
+    # Complete within-variable consistency batches have second eigenvalue 0.
+    sync_count = k*k*((3*strength+4)*len(clauses)-4*failed)
+    assert physical % 2 == 0
+    assert sync_count-physical//2 >= k*(Q(strength,2)-2)*h
 
 
 def separate_word_control():
@@ -211,3 +290,7 @@ if __name__ == "__main__":
     nodes, admitted, nonpolar = low_invariant_grid()
     print(f"{four} exact four-leaf statistics with independent batch sign flips; "
           f"{admitted}/{nodes} grid points satisfy F<1/64, including {nonpolar} nonpolar")
+    comparisons, tails, largest = thermal_majority_control()
+    print(f"{comparisons} pinned majority energy tests; {tails} exact conditional tail bounds; "
+          f"maximum nonzero-defect probability {float(largest):.3g}")
+    print("same-batch two-leaf and anonymous wedge bounds on all 85 complete-batch words")
