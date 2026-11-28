@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Exact flat Hamming-weight sampling on the signed expander
+
+A uniform weight histogram with exact physical conditionals has equilibrium full moment at most \(n+1\). Nevertheless from zero any stationary-law-preserving one-bit kernel hits a passing word or reaches weight \(\lceil23n/50\rceil\) by time \(T\) with probability at most \(T e^{-10^{-6}n}\) at the original strengths. The proof uses the literal variation of an isolated endpoint pair to control atypical loss inside a passive shell, and measures the distance to the balanced gauge at weights \(n/3,n/2\). [Proof and exact checks](flat-hamming-weights-on-the-physical-expander.md)
+
 ## One hyperplane on the 21-row signed NAE chain
 
 Directly rounding the minimum-Frobenius optimal Gram fails the registered ordinary gap with probability \(1-\exp[-\Omega(k/\sqrt{\log(k+1)})]\) on the connected \(k\)-block chain. The exact one-block mean is \(1/2-3\arcsin(1/8)/\pi\). Cutwise minimization bounds long-range correlations. Polynomial attempts and fair fallbacks still incur superpolynomial full physical cost. A rank-three optimal Gram on the same chain synchronizes all block losses and gives a perfect source word with constant probability. [Proof and exact finite minimizers](direct-hyperplane-rounding-on-the-odd-cycle-chain.md)

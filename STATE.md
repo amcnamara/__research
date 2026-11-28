@@ -14,6 +14,10 @@
 
 **Reviewed revision.** From the 11:00 reviewed revision `bb3b3ac220f2b43949745f602334fb1b0211374b` through the pinned opening `428cefd1e7f18520f8ba698ba0c67bb1e47c83fd`. All 37 changed experiment programs passed in a clean archive covering 79 commits and 83 changed paths. Audit proofs `2fd010ab`, `7ab5ce52`, `cbf6014b` and `ed892f74`, the leased `f3a9d6e0` proof and the opening Gram certificate were replayed from a second clean archive at `fff512eb`. These post-opening results inform the decision here. The next hourly comparison starts at `428cefd1`. [Iteration ledger](metrics/iterations.md)
 
+## Flattening the raw weights on a balanced signed expander · November 28, 2026
+
+At the original compiler strengths, a uniform raw Hamming-weight histogram has stationary full moment at most \(n+1\) with physical conditional completion. Even granting the exact shell normalizers, single-bit Metropolis from zero takes exponential time to reach either a passing word or weight \(\lceil23n/50\rceil\). [Two crossing events and finite checks](branches/flat-hamming-weights-on-the-physical-expander.md)
+
 ## Direct hyperplane rounding on the signed odd-cycle chain · November 28, 2026
 
 Under the minimum-Frobenius tie-break, direct Gaussian rounding has superpolynomially small probability of passing at the registered gap, even with polynomial retries. Cross-block correlations on the connected chain satisfy a cutwise squared-norm bound. Another globally optimal Gram aligns the block losses and yields a perfect word with probability \(1/2+3\arcsin(1/8)/\pi\). [Proof and rational minimizers](branches/direct-hyperplane-rounding-on-the-odd-cycle-chain.md)
