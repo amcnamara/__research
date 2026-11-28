@@ -16,6 +16,8 @@
 
 ## Shared exterior sites on the linear Fano source · November 28, 2026
 
+On the shared Fano chain, two free logical classes per connected packet component allow exact perfect-word feasibility by signed parity propagation. Finding the minimum positive native loss already contains cubic Max-Cut. Three classes per component suffice for NP-complete perfect-word feasibility. A four-packet diamond lifts a degree-four NAE formula with the exact same minimum number of failed original rows, even over inconsistent physical port copies. Matroid partition and exact component elimination still recover witnesses on explicit load-six and load-thirteen families of unbounded width. [Loss-preserving constructions and checker](branches/high-load-port-choices-on-the-fano-chain.md)
+
 The 228-row blocks now admit a polynomial constructor from the printed clauses after their exterior sites are shared along signed cycles or bounded-degree expanders of the stated class. At fixed ports the exact minimum loss sums a convex function of how many conflicting shared sites each packet accepts. On a cubic expander of \(k\) blocks, choosing ports independently of the exterior signs can force exactly \(k/2\) failed native clauses, above the registered threshold. Choosing the free cores jointly gives zero. [Proof and executable constructor](branches/shared-exteriors-of-fano-nae-packets.md)
 
 ## Orbit-certified source decisions · November 28, 2026

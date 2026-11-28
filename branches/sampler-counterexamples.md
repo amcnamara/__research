@@ -2,6 +2,8 @@
 
 ## Extending Fano packets through shared exterior sites
 
+Two independently free logical classes per connected packet component suffice for polynomial perfect-word feasibility at arbitrary load. Native loss optimization already realizes cubic Max-Cut there. With three classes, four packets and five signed identifications realize one NAE clause, giving NP-complete perfect-word feasibility and an exact lift of degree-four native loss. Inconsistent copies pay at least three original rows per affected logical class. A forest on the classes plus a pseudoforest on packets also constructs perfect words of unbounded width, including load-six tori. Two-class elimination and remaining class flips handle a load-thirteen grid. [Proof, constructor and literal checks](high-load-port-choices-on-the-fano-chain.md)
+
 A conflict graph gives the exact best native loss at fixed viable ports. Every body choice extends on a pseudoforest. Joint selection of free core bits and exterior fills gives perfect words on signed expander joins with at most four shared incidences per class. A quotient-only choice admitting adverse exterior signs incurs at least \(k/2\) original failures on cubic joins, exceeding the registered passing threshold. The proof includes recognition after variable relabeling and all literal switches. [Theorem and executable checks](shared-exteriors-of-fano-nae-packets.md)
 
 ## Residual clause symmetries and necessary guesses
