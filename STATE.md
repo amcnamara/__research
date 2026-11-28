@@ -1,5 +1,9 @@
 # Research state
 
+## Thermal XOR outputs admit a square-root hidden rank deficit · November 28, 2026
+
+At rank $24k-\lceil\sqrt{k}\rceil$, polynomial mixtures with unit visible activities and joint hidden weights attain full physical $C,D=1+o(1)$ on the connected 24-copy XOR path at every original fixed strength. Hidden tree fibers exploit the independent noise left on the outputs after fixing the full exterior. The joint density ratio is polynomially evaluable. An exact exterior sampler is available at the stronger fixed constants certified for bounded-depth sources. [Theorem and parameter scope](branches/forests-for-thermal-xor-outputs.md)
+
 ## Shared-edge probabilities on an equality diamond chain · November 28, 2026
 
 For two triangles sharing an edge at active disagreement odds \(t\), put \(r=2t/(1+t^2)\). The shared edge has odds \(tr^2\). Using isolated-triangle odds \(tr\) gives an exact exponentially growing moment on a chain of diamonds, even with exact outer-spin and bridge draws. Multiplying the odds by \(r\) gives an exact active sampler. When the bridges join designated shared endpoints, mixing the uncorrected rule with the passive product still gives full physical \(C\ge(31/32)^2(1+t^2/2)^k\) at original strengths. [Proof, optimality and finite checks](branches/sampler-counterexamples.md#the-shared-edge-of-two-equality-triangles)

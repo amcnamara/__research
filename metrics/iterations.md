@@ -1337,3 +1337,7 @@ On a chain of \(k\) diamonds, correcting the separator odds from \(tr\) to \(tr^
 ## The thermal moment of a fixed gauge forest · November 28, 2026 UTC
 
 For every connected graph and fixed $0<t<1$, leaving $h$ gauge components on a fixed queried forest costs at least $(1+((1-t)/(1+t))^2)^{h-1}$ in the worst-signing active moment. The minimax orbit masses are proportional to the square root of the sum of squared target weights in each orbit. On a square Margulis graph at the compiler odds the row forest costs $(1-o(1))2^{\sqrt n-1}$. The archive passed 27 exact orbit, Fourier and boundary comparisons, 256 minority-component deletion bounds and the prior signed-clause controls. [Proof](../branches/thermal-orbits-of-a-fixed-gauge-forest.md) · [Checker](../experiments/expander_thermal_gauge_orbits.py)
+
+## Hidden forests at a thermal XOR rank deficit · November 28, 2026 UTC
+
+The signed `d60238b5` archive passed 5,334 tree/word minor tests with both exterior-label values, 256 translated atom equalities, 512 joint words and 536 literal physical ratios. The eight-site control has $C=9.46968388$ and $D=43.84330633$. The asymptotic construction gives $C,D=1+o(1)$ on the original 24-copy path at cut rank $24k-\lceil\sqrt{k}\rceil$. [Proof](../branches/forests-for-thermal-xor-outputs.md) · [Checker](../experiments/thermal_xor_forest_proposal.py)

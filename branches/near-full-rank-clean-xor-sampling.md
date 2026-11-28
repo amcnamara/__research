@@ -52,6 +52,8 @@ If the mixture is exactly \(\mu\), every positive fiber is supported on clean wo
 
 For the full physical law the known clean domination multiplies (1) by at least \(1/[16(1+u)^{3312k}]\). At fixed positive \(u\) this transfer alone leaves the sublinear-deficit physical question open. The theorem concerns the clean target on the specified connected SAT family.
 
+A subsequent positive-temperature construction attains full $C,D=1+o(1)$ at cut-rank deficit $\lceil\sqrt{k}\rceil$ for the same joint-hidden proposal class, by using the defects in independent conditional outputs. [Thermal forest construction](forests-for-thermal-xor-outputs.md)
+
 The checker independently contracts the paired columns, compares each predicted mode to exhaustive tilted weights, and bounds the probability powers above by exact dyadic rationals. It covers 1,122 matrices, 13,388 positive hidden fibers, 3,456 power checks and the optimal exact mixtures at all nine block ranks on eight logical bits. [Reproducer](../experiments/common_mode_pivots_on_repeated_outputs.py)
 
     python3 -B experiments/common_mode_pivots_on_repeated_outputs.py
