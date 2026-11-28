@@ -198,6 +198,9 @@ def all_phase_bound():
     exact_u = sum(Fraction(2, 3)**w for w in weights[1:])
     cap = (1 + 127*(Fraction(1, 3)+exact_u))/128
     assert cap <= (1 + 127*(Fraction(1, 3)+coarse_u))/128 < Fraction(425, 1000)
+    # Numeric threshold checked by squaring a rational upper bound on sqrt(8/9).
+    assert Fraction(944, 1000)**2 > Fraction(8, 9)
+    assert (1+Fraction(944, 1000))/2 * (1+Fraction(3, 4)**13) < 1
     return cap
 
 
