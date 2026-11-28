@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from itertools import combinations
 from math import prod
 
+from passive_packet_perfect_sample import weighted_index
 from planar_face_spin_weights import binary_log_floor
 from separated_frustrated_triangle_records import PATTERNS
 
@@ -91,24 +92,53 @@ def joint_loss(b, h, length):
     return 2*length + (b & h).bit_count() - (b & next_state).bit_count()
 
 
-def private_scores(order, penalty_bits=256):
-    """Sum four geometric patterns on every triangle and every helper as scaled integers."""
+def private_weight(order, penalty_bits=256):
+    """Compile an absolute private atom evaluator without enumerating other state words."""
     t_inverse = 1 << penalty_bits
     length = len(order)
     triangle = positions_by_triangle(order)
     local = {(i, j, k): t_inverse**2 + sum(t_inverse**(4-u-v) for u, v in combinations((i, j, k), 2))
              for i in range(3) for j in range(3) for k in range(3)}
-    scores = []
-    for h in range(1 << length):
+    def score(h):
         bits = [(h >> i) & 1 for i in range(length)]
         errors = [a+1-bits[(i+1) % length] for i, a in enumerate(bits)]
         bad = sum(not (a or bits[(i+1) % length]) for i, a in enumerate(bits))
         helper = (t_inverse+1)**bad * (2*t_inverse)**(length-bad)
-        scores.append(helper * prod(local[tuple(errors[i] for i in p)] for p in triangle))
+        return helper * prod(local[tuple(errors[i] for i in p)] for p in triangle)
     # Restore the common 2^(3n+1) lifts, the base t^(3n), a t per triangle,
     # and the t^3n and t^4n denominators used for integral helper/triangle tables.
     n = len(triangle)
-    return scores, F(1 << (3*n+1), t_inverse**(11*n))
+    return score, F(1 << (3*n+1), t_inverse**(11*n))
+
+
+def private_scores(order, penalty_bits=256):
+    score, scale = private_weight(order, penalty_bits)
+    return [score(h) for h in range(1 << len(order))], scale
+
+
+def planted_weight_ratios(order, t=F(1, 1 << 256)):
+    """Relative full private-atom weights from the owners of the two changed joins."""
+    n = len(order)//3
+    a = (1+t)**2/(1+3*t*t)
+    weights = []
+    for phase in PATTERNS:
+        seams = [order[(j+1)*n-1]//3 for j in range(3) if phase[j] != phase[(j+1) % 3]]
+        if not seams:
+            weights.append(F(1))
+        elif seams[0] == seams[1]:
+            weights.append(t*a)
+        else:
+            weights.append((1+t)*t*a*a/2)
+    return weights
+
+
+def planted_heat_bath(order, current, rng):
+    """An invariant collapsed update on the four named alternating-lap words."""
+    mask = (1 << len(order))-1
+    modes = [mask ^ planted_word(order, values)[0] for values in PATTERNS]
+    if current not in modes:
+        return current
+    return modes[weighted_index(planted_weight_ratios(order), rng)]
 
 
 def cut_conductance(order, scores):

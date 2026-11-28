@@ -63,4 +63,21 @@ for all sufficiently large \(n\). The restriction to named one-site private move
 
 Both signed packet types can also be present. Change one contiguous run to \((1,0)\), complementing the private reference coordinate throughout the run. The two endpoint-preference costs at the joins change the total exponent by at most four for any word. All helper factors remain at most two and only a bounded number of additional planted helper entries can decrease at the joins. The same bounds acquire size-independent multiplicative factors, and the full native minimum is at least \(9n/2-4>51n/16\) at growing sizes.
 
+## An exact four-word jump between the two sides
+
+On the all-\(A\) printing, group the four private words \(h^\alpha=1-b^\alpha\) of the constant even lap phases into one heat-bath cell and give all other words singleton cells. The relative weight of any member of the four-word cell can be evaluated by reading the triangle names at the two affected joins.
+
+At a fixed \(h\), \(\sum_i u_i=3n\). Apart from a common scalar and the helper factors, each triangle has weight
+\[
+ t^2+\sum_{\{i,j\}\subset B}t^{u_i+u_j}.
+\]
+In the ideal alternating interior use \(u_i=2h_i\) everywhere. Each planted phase permutes the four equally large label classes. Exactly one fourth of triangles have ideal exponents \((2,2,2)\) and the rest have permutations of \((0,0,2)\), so the ideal product is common. The zero phase is entirely ideal. Each of the other three phases changes exactly one terminal exponent \(0\to1\) and one \(2\to1\). Exactly one helper pair becomes \(00\), contributing the ratio \((1+t)/2\).
+
+Put \(a=(1+t)^2/(1+3t^2)\). A \(0\to1\) change in a \((0,0,2)\) triangle multiplies its weight by \(ta\). A \(2\to1\) change alone multiplies either type by \(a\). If both changes are in the same triangle its weight ratio is \(2t(1+t)/(1+3t^2)\). Thus the full private atom relative to the zero phase is exactly
+\[
+ t a\quad\hbox{for coincident join owners},\qquad
+ (1+t)t a^2/2\quad\hbox{for distinct owners}.
+\]
+Since \(1\le a\le4/3\), a draw from this cell selects every specified nonzero phase with probability at least \(t/[2(1+16t/3)]\), of order \(t\) uniformly in \(n\). The transition is invariant for the actual collapsed target and crosses the one-site cut in one step from the specified start. A process confined to these four words has support on just those private states. The executable compared all four ratios to exact native atom scores on eleven orders through 64 triangles, including both join cases.
+
 The finite checker compared (1) on all 1,048,576 legal geometry/private pairs of a 204-clause fixture, tested 256 literal completions and summed all 4,096 collapsed private weights against an independent exact partition. Direct rounding certified the actual one-site conductance of that fixture between \(2^{-8}\) and \(2^{-7}\) at the original activity. The short support of the 20-triangle fixture had 114 legal words with at most four walls and zero with balanced first lap. Seven exchanges made the separate 512-triangle control simple. The entropy argument supplies the growing conductance bound. [Exact loss, original masses, flow and wall checks](../experiments/check_walls_on_three_frustrated_triangle_laps.py)

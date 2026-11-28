@@ -10,7 +10,8 @@ from check_affine_xor_path_evidence import direct_loss
 from joint_parity_messages_for_clause_windows import BlockWindowLaw
 from walls_on_three_frustrated_triangle_laps import (
     PATTERNS, class_laps, cut_conductance, distinct_nearby, host_edges, joint_loss, packed_records,
-    planted_word, positions_by_triangle, private_scores, simplify_laps, walls,
+    planted_heat_bath, planted_weight_ratios, planted_word, positions_by_triangle, private_scores,
+    private_weight, simplify_laps, walls,
 )
 
 
@@ -133,8 +134,28 @@ def exact_constants():
     assert 3*128*3 < 2**11 and 36*3 < 2**7
 
 
+def four_word_controls():
+    rng = Random(1458)
+    results = []
+    t = F(1, 1 << 256)
+    for n, seed in [(4, s) for s in range(8)] + [(12, 183), (32, 203), (64, 235)]:
+        order = layout(n, seed)
+        mask = (1 << len(order))-1
+        modes = [mask ^ planted_word(order, values)[0] for values in PATTERNS]
+        score, _ = private_weight(order)
+        weights = [score(h) for h in modes]
+        assert [F(w, weights[0]) for w in weights] == planted_weight_ratios(order)
+        assert min(weights)/F(sum(weights)) >= t/(2*(1+F(16, 3)*t))
+        assert all(planted_heat_bath(order, h, rng) in modes for h in modes)
+        assert planted_heat_bath(order, 0, rng) == 0
+        results.append(len(set(weights)))
+    assert 3 in results
+    return results
+
+
 if __name__ == "__main__":
     exact_constants()
     print("Raw wall-loss identities, private scores and certified conductance log floors", literal_and_flow())
     print("Triangles, short feasible words, balanced short words, minimum balanced cut and large switches",
           wall_and_expansion_controls())
+    print("Four-word heat baths with absolute native private weights", four_word_controls())
