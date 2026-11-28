@@ -59,3 +59,34 @@ The minimum tends to zero. Otherwise pass to a subsequence of counterexamples wh
 For an exact PSD correlation matrix a direct error bound is available. If its maximum entry error to a rank-five unit Gram is \(\eta\), every \(6\times6\) principal determinant is at most \(6!\,6\eta\) by expanding the determinant and telescoping each product of entries bounded by one. Greedily select sites of maximum squared residual from the already selected span. The consecutive squared residuals decrease; the product of the first six is the corresponding determinant. After five selections the maximum remaining squared residual is therefore at most \((4320\eta)^{1/6}\), with smaller rank handled exactly. Projection onto the five selected directions gives a Gram approximation within that bound by Cauchy–Schwarz.
 
 The [finite control](../experiments/robust_extraction_from_five_tracial_coordinates.py) mixes an exactly rank-five four-dimensional model with an incompatible qubit sector. The true mixed Gram has rank seven. Three mixtures and 132 native row comparisons check the sequential loss bound. A weighted four-row inconsistent subsystem has the same cost on every classical word, giving positive optima \(1/16,1/64,1/256\). Refining cube searches attained these optima in all three controls, including sites exactly on cell boundaries.
+
+## Only the endpoint-weighted spectrum is needed
+
+There is a weaker and directly testable spectral condition. Let \(\nu_i\) be the weighted probability of site \(i\) at a uniformly chosen position of a sampled test, dropping sites of zero weight. Put \(D=\operatorname{diag}(\sqrt{\nu_i})\), \(K=DGD\) for the true tracial Gram \(G\), and \(\widehat K=DHD\) for the supplied symmetric pair estimates. Suppose
+\[
+ \|\widehat K-K\|_{\mathrm{op}}=o(1),\qquad
+       \sum_{\ell>5}\lambda_\ell(K)=o(1).
+\]
+Here the eigenvalues of \(K\) are in decreasing order and \(\operatorname{tr}K=1\). Under the same two mean local measurement promises the polynomial cube decoder still attains \(o(1)\) loss. In the first condition an endpoint-weighted root-mean-square pair error of \(o(1)\) suffices by the Frobenius norm bound. The second condition can be checked on the estimated matrix: the sum of its five algebraically largest eigenvalues differs from the true sum by at most five times the stated operator error. Sites and their estimates may have large individual errors.
+
+To prove this, view \(B\) as the matrix of columns \(\sqrt{\nu_i}A_i\) in the real normalized Hilbert–Schmidt space. Thus \(B^*B=K\). Take orthonormal columns \(U\) spanning the leading five estimated directions, or all directions if fewer exist. The variational characterization of the sum of the largest eigenvalues gives
+\[
+ \|B(I-UU^*)\|_F^2
+  =1-\operatorname{tr}(U^*KU)
+  \le \sum_{\ell>5}\lambda_\ell(K)+10\|\widehat K-K\|_{\mathrm{op}} .
+\]
+Write \(\widehat\Lambda=U^*\widehat K U\) in an eigenbasis, and replace any negative entries on its diagonal by zero to give \(\widehat\Lambda_+\). In the polar decomposition \(BU=J(U^*KU)^{1/2}\) extend the partial isometry to an isometry from the coordinate space by adjoining at most five unused real directions to the Hilbert–Schmidt space. The two matrices \(U^*KU,\widehat\Lambda_+\) differ by \(o(1)\) in operator norm; both are bounded and positive of size at most five. Continuity of the positive square root gives
+\[
+    \left\|B-J\widehat\Lambda_+^{1/2}U^*\right\|_F^2=o(1).
+\]
+Indeed the two residual terms on the right domain \(UU^*\) and its orthogonal complement have orthogonal Hilbert–Schmidt inner product. Divide each column of \(\widehat\Lambda_+^{1/2}U^*\) by \(\sqrt{\nu_i}\) and normalize to obtain \(v_i\), using any unit vector if that column is zero. The normalization increases distance to the true unit \(A_i\) by at most a factor of two. We have proved \(\sum_i\nu_i\|A_i-Jv_i\|_2^2=o(1)\).
+
+By Markov's inequality all but \(o(1)\) of the endpoint mass has uniform \(o(1)\) distance from its reconstructed coordinate vector under this common isometry (use the fourth root of the mean squared error as cutoff). Rows touching any discarded endpoint have weight \(o(1)\). The surviving rows satisfy the uniform pair-Gram promise and still have vanishing mean local errors. Hence some cube assignment passes all but \(o(1)\) of their weight; its loss on the full system is also \(o(1)\). The decoder minimizes on the original rows and never needs to identify the exceptional sites. Ordinary polynomial-precision approximate spectral decomposition suffices: use an orthogonal diagonalization of a symmetric matrix within \(o(1)\) operator norm of the estimate, which merely changes the first error. No eigenvalue separation is assumed. One can ignore endpoints of weight less than \(N^{-3}\) at \(o(1)\) total row cost to keep the column divisions inverse-polynomially conditioned, or use precision polynomial in the input bit lengths.
+
+If the constructor supplies an independent tracial two-measurement circuit for each pair, one binary outcome product per unordered pair already suffices for the estimate when \(\max_i\nu_i\to0\). Its mean is \(G_{ij}\) even for noncommuting involutions. Set the diagonal to one and use the same observation in both symmetric positions. To see the high-probability operator bound without entrywise concentration, write \(E=\widehat K-K\). In the closed-walk expansion of \(\mathbb E\operatorname{tr}(E^4)\), every distinct unordered edge must occur at least twice, by centering and independence. A surviving walk \((i,j,k,l,i)\) must have \(i=k\) or \(j=l\). Its term is at most \(16\nu_i\nu_j\nu_k\nu_l\) in absolute value, giving
+\[
+      \mathbb E\|E\|_{\mathrm{op}}^4\le
+      \mathbb E\operatorname{tr}(E^4)\le32\sum_i\nu_i^2
+      \le32\max_i\nu_i .
+\]
+Markov's inequality proves \(o(1)\) operator error in probability. Bounded occurrence with unweighted native tests gives the required spreading of endpoint weights. The assumptions still require a common tuple of measurements with the stated local accuracy and concentrated true spectral mass, uniformly available on YES. No such construction on the entire gap image is known.
