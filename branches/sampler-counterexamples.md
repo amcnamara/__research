@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Incidence lookahead on the wired NAE chain
+
+With arm length \(L\), uniform opposed-pair choices that must extend to a common word for all nearby future clauses complete with probability \((8/27)^k\) below radius \(4L\), \((5/9)^k\) at \(4L,4L+1\), and one from \(4L+2\). Polynomial retries and fair dead-end fallback retain superpolynomial full physical cost even for radius of order \(m/(\log m)^2\) on a chosen sequence. Repairing at most one leaf per core row preserves all its chosen equations and guarantees a passing word at long arm lengths. [Proof and exact checks](incidence-lookahead-on-wired-nae-clauses.md)
+
 ## Hidden signs on the full physical path
 
 At explicit sufficiently strong fixed parameters a source sampler on the signed equality path leaves at least \(\lceil c(p)n\rceil\) signs unread on every draw, uniformly over signings. Finishing with the true conditional gives bounded full relative second moment. Recursive vacancy tests sample the corrections using local signs and a guessed-sign branch pays for rare words lost at the hard cap. Exact expected-polynomial generation and physical conditional sampling are available. The capped proposal's own point density currently has a finite exact evaluator without a polynomial bound. [Construction and finite checks](skipping-signs-on-a-physical-path.md)
