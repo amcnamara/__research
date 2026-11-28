@@ -31,3 +31,29 @@ For each original site make a cycle through its occurrence clones when it occurs
 There are at most \(3m\) original links, \(6m\) segments and \(19m\) printed clauses. Each occurrence clone appears in one work row and in at most two rows per incident segment. Each subdividing site appears in four segment rows, and \(S,W\) in three and two. Each work scope uses its own three occurrence clones. Each gadget scope includes its private \(S\), and its three scopes differ in which other pair they contain. This verifies the five-occurrence bound and distinctness of all scopes.
 
 With clone signs fixed the exact minimum over the new auxiliary sites is the work-clause loss plus the number of broken original links. Any satisfying old word lifts perfectly. Conversely, rounding the clones of each original site to their majority moves at most \(D/2\) occurrences per broken original link in total: a nonconstant group has at least one broken link and at most \(D/2\) minority occurrences. Each moved occurrence can increase the work-clause loss by at most one. If all original words lose at least \(gm\) clauses, every printed word loses at least \(2gm/D\), a fraction at least \(2g/(19D)\). Applying the construction to the existing complete bounded-occurrence gap reduction proves the three-assignment hardness claim. [Source reduction](contextual-plane-relaxation.md) · [Exact template, routing and gap controls](../experiments/three_projective_assignments_cover_the_native_nae_gap.py)
+
+## Each site can keep the same ray in all three assignments
+
+The three global assignments can share the projective direction of **every native site**. They then differ only through the three signs on each fixed ray. All bounds, distinct scopes and full coverage above hold for the same transformation of the Boolean instance.
+
+Fix one representative per projective ray. The three signs of a site relative to its representative give a phase type in \(\{\pm1\}^3/\{\pm(1,1,1)\}\), where the quotient identifies simultaneous reversal. There are four types. In an original work row keep the three signed port rays represented by \(a,b,a+b\). In assignments one through three use the signed values
+\[
+                 (a,-b,a+b),\quad (-a,b,a+b),\quad (a,b,a+b).
+\]
+Their sums are \(-a,-b,-(a+b)\) respectively, so their minority ports are \(1,2,3\). Multiplying each site's values by its literal sign restores unsigned site vectors and preserves its phase type.
+
+For the equality segment use the fixed representatives \((a,b,a+b,a-b)\) at \((S,P,W,Q)\) and the following signs. The final column gives the one-based minority positions of its three rows in order.
+
+| Template | \(S\) | \(P\) | \(W\) | \(Q\) | Minority positions |
+| --- | --- | --- | --- | --- | --- |
+| 1 | \(+\) | \(-\) | \(-\) | \(-\) | \(1,2,3\) |
+| 2 | \(+\) | \(-\) | \(+\) | \(+\) | \(2,3,1\) |
+| 3 | \(+\) | \(+\) | \(-\) | \(+\) | \(3,1,2\) |
+
+Direct substitution gives the displayed positions. Each target segment requires two endpoints whose rays and phase types differ. Write their prescribed values as \(\alpha_j u,\beta_j v\) for assignments \(j=1,2,3\), where \(u,v\) are independent ray representatives. The triple of relative signs \((\alpha_j\beta_j)_j\) is nonconstant. The templates' ratios \(Q/P\) are \((+,-,+)\), and every nonconstant sign triple is a permutation of these up to overall sign. Choose a permutation \(\pi\) and correction \(\eta\in\{\pm1\}\) such that \(\alpha_j\beta_j=\eta(Q/P)_{\pi(j)}\). Apply one common invertible linear map sending \(b\) to \(u\) and \(a-b\) to \(\eta v\). In assignment \(j\) take template \(\pi(j)\) and multiply all four of its transformed sites by \(\alpha_j/P_{\pi(j)}\), with \(P_{\pi(j)}\) denoting the sign in the table. This matches both prescribed endpoint vectors. The rays at \(S,W\) are independent of \(j\), and each row still realizes all three minorities.
+
+The subdividing site for each old link can always be given a ray outside both endpoint rays and a phase type outside both endpoint types. These two choices are independent, each with at least two options, and make both incident segments eligible. This includes opposite, identical and otherwise coincident endpoint data. All three lifts consequently have the same proper four-coloring by site rays. In every row the output repeats its minority literal's ray, so the **output's** ray varies among the three distinct native rays across assignments.
+
+Four global native rays are necessary for a gap-hard image with this per-row geometry. If all native sites used just three rays, every row in any one lift would use those three; its output also lies on one of them. A single linear functional with the fourth line as kernel would then take only nonzero values on every site and output, deterministically giving a perfect word on that input. The four-ray construction attains this threshold with a common native ray assignment supplied.
+
+Multiplying the three site signs across assignments also puts the printed literal signs into a canonical form determined by the four colors. The separate [fixed four-relation reduction and pinned-class algorithms](one-free-and-two-pinned-classes-of-native-clauses.md) develop that consequence.
