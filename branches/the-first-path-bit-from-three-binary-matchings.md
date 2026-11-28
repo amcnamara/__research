@@ -7,6 +7,8 @@ On the connected unsigned path let each of its \(K\) edge variables be the parit
 
 Both conclusions hold at every original fixed compiler strength and every legal private-edge order, with all parents and microscopic variables free of pins. The SAT instance enters only through the pairs in the third matching. A uniform quantum algorithm for estimating this one conditional bit to additive \(1/4\) would put SAT in BQP. Constructing such an algorithm remains open.
 
+A second reduction gives correct physical odds above $2^{K/600}$ with three edge-disjoint perfect matchings even when all admissible words have weight $K/2$. There the logical 2-CNF counts control the bit. [Constant-weight binary construction](sat-from-equal-weight-words-in-three-binary-matchings.md)
+
 ## Physical input and the two-round decision
 
 Write \(G(j)\) for the homogeneous reference probability of one specified syndrome of Hamming weight \(j\). It is a positive mixture of two products with odd-to-even odds \(q_b\le 2^{-89}\). Thus \(G(j+u)\le 2^{-89u}G(j)\). In common units, the unnormalized physical mass of any set of syndromes lies between the sum of its reference weights and \(\Phi\) times that sum, where \(\Phi<2^{K/200}\). This comparison includes the sum over the entire physical completion. The reference mixture and its parameters are computable in polynomial bit time. [Full physical comparison](sat-from-affine-observations-on-the-physical-xor-path.md#physical-weights-of-complete-syndromes)

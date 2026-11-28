@@ -4,6 +4,8 @@ On the connected unsigned 24-copy physical XOR path, one fixed matching requires
 
 All original strengths, all private-letter orders and free physical parents are allowed. Each round individually admits exact expected-polynomial complete physical draws and deterministic relative scores. An exact draw from either round needs exponentially many rejection attempts to satisfy the other in this construction. A polynomial-time quantum estimate of the joint first-bit probability to additive $1/4$ on these inputs would put SAT in BQP. Under the external premise $P=BQP$ this would imply $P=NP$. The reduction supplies the two individual samplers and the separation of the joint probabilities. An efficient joint estimator remains open. [Disjoint physical tables](sampling-disjoint-tables-of-physical-path-parities.md) · [Neutral connector laws](contracting-charged-parity-blocks-on-the-physical-path.md#local-states-and-their-homogeneous-odds)
 
+An entirely binary construction obtains its multiplicity gap with three perfect matchings on a simple cubic graph. Every first-bit value is feasible and every joint word again has weight $K/2$. [Binary multiplicity construction](sat-from-equal-weight-words-in-three-binary-matchings.md)
+
 ## Two explicit sectors
 
 Use logical bits $s$ for the readout and $a$ for the active computation, with $a\Rightarrow s$. For each old variable that occurs in any slot, use one bit $X_i$. Each of the three literal occurrences in a slot has its own output $L$. A ternary table on $(a,X_i,L)$ allows only $000$ when $a=0$. When $a=1$ it requires $L=X_i$ for a positive occurrence and $L=1-X_i$ for a negative one.

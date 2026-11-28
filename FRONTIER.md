@@ -2,6 +2,8 @@
 
 Can the first physical parity be estimated by using the exact fixed-quartet sampler and the positive OR matching without testing whole sampled words for agreement? The first two binary rounds depend only on size. Their full law and the OR-only law have affinity below $2^{-1240t}$ for $t$ guarded triples, while the favored joint bit has odds above $2^{K/30}$ on both promises. [Physical overlap bound, witnesses and executable controls](branches/the-first-path-bit-from-three-binary-matchings.md)
 
+Can a joint physical marginal method detect the contribution of the old assignments to the count of compatible 2-CNF words, when both sector witnesses have exactly the same weight? Every admissible word has $K/2$ odd sites in the three-binary-round test. Replacing the unrestricted middle tables by positive OR gives a tractable parity system with balanced reference sectors. [Multiplicity test and saturation control](branches/sat-from-equal-weight-words-in-three-binary-matchings.md)
+
 ## Tests for joint first-edge inference · November 28, 16:00 UTC
 
 On the matched XOR control, each individual physical edge has a prescribed parity and each orientation enters two edge zones. This bound supplies the convergent expansion for the exact fractional-power proposal and its affine-bin scores. Which observation patterns retain a comparable bound after applying both rounds of the first-edge reduction? [Read sets, local influences and exact draws](branches/drawing-fractional-powers-of-physical-matching-orientations.md) · [Pinned and affine scores](branches/deterministic-scores-for-fractional-matching-orientations.md)
