@@ -18,7 +18,7 @@ def source_loss(rows, word):
 
 class Split:
     """Occurrence and intermediate sites come first, followed by link helpers."""
-    def __init__(self, rows):
+    def __init__(self, rows, occurrence_order=None):
         self.rows = rows
         n = 1+max(i for row in rows for i, _ in row)
         self.groups = [[] for _ in range(n)]
@@ -33,6 +33,12 @@ class Split:
                 count += 1
             self.suffix.append(tuple(sites))
         assert all(self.groups)
+        if occurrence_order is not None:
+            for group in self.groups:
+                ordered = list(occurrence_order(tuple(group)))
+                if sorted(ordered) != sorted(group):
+                    raise ValueError("an occurrence order must permute the variable's sites")
+                group[:] = ordered
         self.occurrences = count
         self.links = []
         for group in self.groups:
