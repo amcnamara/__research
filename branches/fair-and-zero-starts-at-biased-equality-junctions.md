@@ -63,3 +63,60 @@ The inequality follows by Cauchy–Schwarz on the event \(F<s/16\). It also appl
 ## Finite controls
 
 The checker expands both directions and every unit into the named signed rows. It scores all pad assignments of a three-core triangle, tests full source bit odds, and compares all finite-horizon first-passage probabilities on \(K_{2,2}\) with a recursion on the two shore counts. The \(K_{32,32}\) control has 64 core vertices, 8,192 proper source clauses and 155,648 bare or 204,800 decorated printed rows. Its second largest adjacency eigenvalue is zero. The two-count recurrence gives fair passage probability \(0.999993347222\) to twelve decimal places by 256 core updates for each decoration. The dyadic interval width is below \(2\cdot10^{-26}\). The checker compares 33,792 source words, 608 core odds, 3,712 free-pad odds, 224 word-by-word hitting intervals and 748 drift tests. It rescores 16 sampled first hits on the 8,192 source clauses. [Reproducible checks](../experiments/check_heat_bath_at_biased_equality_junctions.py)
+
+## Two sweeps at the field where zero first fails
+
+In the homogeneous family the all-zero core fails the strict verifier exactly when \(c\ge3d/10\), since \(F(0)=cn\) and \(3s/32=3(d/2+c)n/8\). At every \(d\ge8192,\ c\ge3d/10\), a fair start has \(F<s/16\) at exactly \(2n\) core updates, and also at exactly \(2N\) uniform source-junction updates, with probability \(1-e^{-\Omega(n)}\). The exponent is uniform in \(d,c\) and in the simple regular graph. A fixed-time return already enters the lower-loss region missed by the first-pass rule.
+
+The same estimate permits the following signed changes. Choose a preferred bit at each core vertex and gauge it to one. An ordinary edge ordinarily enforces equality in this gauge and a unit prefers the gauged one. Reverse some edge relations or unit literals, or append any proper signed ternary clauses on core vertices. At every site, bound the sum of incident reversed edges, reversed units and appended clause occurrences by \(d/128\). Write \(s_0=2(d+2c)n,\ s=s_0+\#\{\text{appended clauses}\}\). The source still has \(N=n+s_0/2\) junctions. In particular a growing satisfiable subfamily allows arbitrary globally consistent gauges and appended clauses with at least one preferred true literal. Other allowed changes can give imperfect sources.
+
+To verify the conditional comparison, reversing an edge changes the log odds of a core refresh by at most \(2J<512\) bits. Reversing a unit costs at most \(2H<518\). Each appended row contributes a ratio of adjacent \(H_i\), of magnitude less than 257 bits, since \(\max_i H_i<2^{257}\min_i H_i\) for both native tables. Thus the entire change costs at most \(518d/128\) bits. Whenever at least \(3d/8\) neighbors currently have their preferred bit, the conditional log odds of the preferred value exceed
+\[
+             256c-256d/4-518d/128>8d .
+\]
+All of these odds are for the original path sums, including any appended clauses. The source pad updates remain fair and independent.
+
+**The fair neighborhoods.** Call a vertex exceptional when initially fewer than \(7d/16\) of its neighbors have their preferred bit. The probability at each site is at most \(p_0=e^{-d/128}\) by Hoeffding. Set \(p=2^{-64}\). With probability at least \(1-e^{-pn/512}\) there are at most \(pn\) exceptional vertices. For completeness, the independent initial bits each occur in \(d\) of the neighborhood indicators \(I_v\). Successive integrations with Hölder exponent \(d\) for each incident factor give
+\[
+   \mathbb E\prod_v f_v\ \le\ \prod_v(\mathbb E f_v^d)^{1/d}
+\]
+for nonnegative neighborhood functions. A missing factor in an integration can be set to one. Apply this with \(f_v=\exp(\theta I_v)\) and optimize. The upper tail at \(pn\) is at most \(\exp[-(n/d)D_{\mathrm{KL}}(p\Vert p_0)]\). In nats the divergence is at least \(p(d/128-64\log 2-1)\ge pd/512\) for \(d\ge8192\).
+
+**Counting zero refreshes.** Condition on a fair initial core with at most \(pn\) exceptions. Let \(S_j\) count all updates that write a gauged zero among the first \(j\) core selections, including writes of the existing zero. At most \(S_j\) originally preferred sites have since lost that value. At most \(16 S_j\) neighborhoods have lost at least \(d/16\) of those original ones, by summing incident edges. Every other nonexceptional neighborhood still contains at least \(3d/8\) ones. A uniform next site therefore has
+\[
+       \mathbb E[\Delta S_j\mid\mathcal F_j]\le 2p+16S_j/n,
+\]
+where \(2^{-8d}<p\). Put \(L_+=\lceil9n/4\rceil,\ L_-=\lfloor7n/4\rfloor\). With \(\xi_{j+1}=\Delta S_j-\mathbb E[\Delta S_j\mid\mathcal F_j]\) and \(w=1+16/n\), iteration gives
+\[
+ S_{L_+}\le (pn/8)(w^{L_+}-1)+\sum_{i=1}^{L_+}w^{L_+-i}\xi_i .
+\]
+For large \(n\), \(w^{L_+}<e^{37}<2^{54}\), so the deterministic term is below \(n/8192\). The remaining bounded martingale differences give \(\Pr(S_{L_+}>n/64)\le e^{-\Omega(n)}\) by Azuma, with absolute constants.
+
+Let \(U_j\) count originally zero sites never updated through \(j\). Its mean at \(L_-\) is \((n/2)(1-1/n)^{L_-}<0.09n\) for large \(n\). Changing an initial bit changes \(U\) by at most one and replacing one selected address changes it by at most two. Bounded differences gives \(U_{L_-}\le n/10\) except with probability \(e^{-\Omega(n)}\). Throughout \([L_-,L_+]\) there are at most \(U_{L_-}+S_{L_+}<n/8\) zero sites, with the same probability guarantee. The ordinary source contributes at most \((d+c)z\) losses. All changes together add at most \(dn/128\) further losses, since each reversed constraint or appended row costs at most one at the source and is charged at an incident site. Consequently
+\[
+       F<(d+c)n/8+dn/128<(d+2c)n/8=s_0/16\le s/16 .
+\]
+Exactly \(2n\) core updates lie in the interval. In \(2N\) full source updates, the binomial core count lies in it except with probability \(e^{-\Omega(n)}\), and its subsequence has the independent uniform core schedule.
+
+For the unperturbed expanders the zero-start obstruction persists throughout \(3d/10\le c\le d/2\). Take \(16\mid n\) and \(\lambda_2\le d/4\). For \(h\le n/16\) ones the cut has size at least \(45dh/64\), so \(F\ge cn\ge3s/32\), including equality at zero. On \(h=n/16\) the weight relative to zero is at most \(2^{-47dh}\), since \(252\cdot45/64-259/2>47\). The same stationary comparison bounds passage by \((T+1)2^{n-47dn/16}\) through \(T\) updates.
+
+## The full law after two sweeps
+
+Even selecting the most favorable visited word through \(2n\) core or \(2N\) source updates, followed by \(n/128\) informed core edits and arbitrary completion, has exponential full printed moment on the high-degree family above. This also holds on the unperturbed degree-32 family. Call \(A=\{z<n/32\}\). On the high-degree signed family, change the \(z\) coordinates of a proposed word one by one starting at all preferred bits. Each change in the log weight *relative to the unperturbed law* is at most \(518d/128\). Hence
+\[
+       W_{\rm signed}(x)/W_{\rm signed}(\mathbf1)
+       \le a^D b^{cz}2^{518dz/128}\le2^{-72dz} .
+\]
+Here \(D\) uses the unperturbed graph in the preferred gauge. Summation over at most \(2^n\) words gives \(\pi(A)\ge1-2^{-n}\). In the unperturbed case with any \(c\ge1\), just \(b^{cz}\) gives \(\pi(A)\ge1-2^{-7n}\).
+
+For large \(n\), \(\mathbb E U_{L_+}\ge n/20\). With the same bounded-differences constants, \(n+4L_+\le11n\) and \(1/20-5/128=7/640\) give
+\[
+       \Pr(U_{L_+}<5n/128)\le e^{-n/50000}.
+\]
+For the full source clock the probability of exceeding \(L_+\) core updates is also at most \(e^{-n/50000}\) for all sufficiently large \(n\). Every earlier visited core has at least the surviving zeros. Even after \(n/128\) chosen edits it retains at least \(n/32\). For any selection among \(R\) such fair runs, the reverse second moment of the full native proposal is therefore at least
+\[
+              (1-2^{-n})^2 e^{n/50000}/(2R).
+\]
+The deterministic two-sweep passage, the first-pass obstruction and this finite-horizon sampling bound concern distinct return rules. The moment of much later fair heat-bath draws on a fixed-degree graph remains open.
+
+The signed checker compares 2,048 local odds with the literal source rows, tests 45 exact exponential moments for overlapping neighborhoods and scores three versions of \(K_{8320,8320}\). Its uniform multiplicity \(c=2496=3d/10\) puts the coherent zero exactly at the strict cutoff on 443,023,360 source rows. The compact edge count uses the two shore counts and the actual identities on the reversed matchings. After 33,280 specified core updates with an independent fair-bit seed, the residual 1,100 zero sites give losses 11,293,568 on the pure source, 11,293,595 with 5,546 extra signed rows, and 11,509,387 after also reversing 16 perfect matchings and eight units per vertex. The first 32 random digits certify every actual update on this finite record. [Signed and high-degree controls](../experiments/check_high_degree_equality_junctions.py)
