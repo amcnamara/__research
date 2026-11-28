@@ -34,4 +34,34 @@ Indeed for a selected mask of \(s\) clauses, its alternating polar matrix \(A\) 
 
 Under the displayed hypothesis the mask's incidence graph is a forest, as any cycle would consume at least \(G/2\) clauses. Its polar has rank exactly \(2s\). Root each component at a site and add the clauses away from the root. For each clause with parent site \(a\) and two fresh sites \(b,c\) the two forms \(x_a+x_b,x_a+x_c\) add two independent covectors. All \(2s\) forms can be made part of a coordinate system. In those coordinates the polar is a direct sum of \(s\) alternating pairs, by the product formula \(f=(1+a+b)(1+a+c)\) modulo affine terms. Thus \(s\le k\). A binary subspace all of whose vectors have weight at most \(k\) has dimension at most \(k\) by summing a reduced row-echelon basis, and support size at most \(2k\) by averaging the weight of a uniform member. This is a one-round bound at the stated *total* codimension. A sequence of further restrictions must count its accumulated codimension anew. It does not limit nonlinear inference or solving the general SAT image.
 
-[Finite controls and relabeled decoder](../experiments/decoding_signed_nae_on_triangulated_surfaces.py)
+
+## All rounds of affine cancellation from the same seed pins
+
+A stronger bound controls the entire consistent propagation process. Begin with any nonempty affine flat with pin row space \(U\), \(\dim U=k\). Repeatedly inspect arbitrary masks whose failure parities have become affine on the current flat. For each such mask one may impose the necessary condition that its failure parity is zero. At any point discard a branch whose flat becomes empty. If
+\[
+                 (1+8d^2/3)k<G/2,
+\]
+the union of all clause supports inspected this way, including all masks accessible at the final nonempty flat, has size at most \(k\). The total additional codimension is at most \(k\). The bound also holds with any \(k\) on an incidence forest. It is attained on \(k\) disjoint triangles by pinning two literal bits equal per triangle with one affine equality. Each of those triangles then forces the remaining bit.
+
+For a set \(C\) of previously encountered clauses, let \(F_C\) be the span in the site dual space of the two within-clause difference forms for each member. The linear parts of all the accumulated equations belong to \(U+F_C\). Indeed a newly affine parity on a flat depends only on the difference values of its own clauses, including known shift constants. Its affine restriction descends to their affine image and extends to an affine functional of those difference values. Moreover the number of independent codimension reductions after the initial pins is at most \(|C|\). A mask in the linear span of earlier imposed masks is already zero throughout the surviving flat, so every strict reduction consumes one independent mask.
+
+Consider the next affine mask \(B\), and write \(T=B\setminus C\). We maintain
+\[
+                |C|\le\dim(U\cap F_C)\le k.
+\]
+The current codimension is at most \(k+|C|\le 2k\), hence the polar rank/degree estimate gives \(|B|\le 8d^2k/3\). Under the stated hypothesis \(C\cup T\) induces a forest. In particular its difference forms are all independent and \(F_C\cap F_T=0\). On a forest this conclusion holds directly at every size.
+
+Fix all values on \(F_C\) to those of any point on the current flat. The remaining direction space is precisely the annihilator of \(U+F_C\), since the current flat includes the original pins and its additional linear parts already lie in \(U+F_C\). On that smaller flat, the old part of \(B\) is constant and the fresh part has its nondegenerate quadratic polar on the \(2|T|\) difference coordinates. The image of the remaining directions in those coordinates is totally isotropic. Its codimension in the fresh coordinates therefore satisfies
+\[
+ |T|\ \le\ \dim((U+F_C)\cap F_T)
+       = \dim(U\cap F_{C\cup T})-\dim(U\cap F_C).
+\]
+The equality follows by projecting the direct sum \(F_C\oplus F_T\) onto \(F_T\). This proves the invariant at the next step. One can inspect all eligible masks in a round sequentially, because the property of being affine survives further consistent affine restrictions. The conclusion concerns this specific cancellation algorithm, including global masks and unrestricted initial pin directions.
+
+For any fixed target loss fraction \(g<1/4\), the probability that a uniform point of any nonempty final flat beats \(gm\) raw failures is at most
+\[
+ 2^{2k}\exp\!\left(-\frac{2(1/4-g)^2m}{3d}\right).
+\]
+Indeed, on a fair physical word each proper signed triple fails with probability \(1/4\), and changing site \(i\) affects at most its occurrence count \(d_i\) failures. Bounded differences gives the displayed exponential factor using \(\sum_i d_i^2\le3dm\). The final flat has fair mass at least \(2^{-2k}\) by the codimension result. The estimate is uniform over the initial affine pins, including pins chosen with complete knowledge of the signing. On the complete growing-girth image this bounds every YES in the permitted pin range. Polynomially many attempts still have exponentially small success for fixed \(d,g\) and \(k=o(m)\). A nonuniform choice of a point within a surviving flat requires a separate analysis.
+
+The finite checker decodes four relabeled families and exhausts all 10,923 affine seed flats of codimension at most two on a three-clause forest. On 108 flats a later round genuinely exposes new clauses. [Finite controls and relabeled decoder](../experiments/decoding_signed_nae_on_triangulated_surfaces.py)

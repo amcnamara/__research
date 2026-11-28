@@ -212,7 +212,41 @@ def polar_test():
     # A translate has exactly the same restricted polar.
     triples = [(0, 1, 2), (2, 3, 4), (1, 5, 6)]
     n = 7
-    observations = 0
+    observations = transcripts = later = 0
+    all_words = (1 << (1 << n)) - 1
+    linear_tables = [sum(1 << w for w in range(1 << n) if (w & mask).bit_count() % 2)
+                     for mask in range(1 << n)]
+    affine_tables = linear_tables + [all_words ^ table for table in linear_tables]
+    failure_tables = [0]
+    for i, triple in enumerate(triples):
+        failed = sum(1 << w for w in range(1 << n)
+                     if len({((w >> v) ^ (i + j)) & 1 for j, v in enumerate(triple)}) == 1)
+        failure_tables += [failed ^ table for table in failure_tables]
+    eligible_cache = {}
+
+    def closure(points, k):
+        seen = rounds = 0
+        while points:
+            if points not in eligible_cache:
+                restrictions = {table & points for table in affine_tables}
+                eligible_cache[points] = [m for m, table in enumerate(failure_tables)
+                                          if table & points in restrictions]
+            before = seen
+            survive = points
+            for mask in eligible_cache[points]:
+                seen |= mask
+                survive &= ~failure_tables[mask]
+            assert seen.bit_count() <= k
+            if survive:
+                assert points.bit_count() >= survive.bit_count()
+                assert survive.bit_count() >= 1 << max(0, n - k - seen.bit_count())
+            if seen != before:
+                rounds += 1
+            if survive == points:
+                break
+            points = survive
+        return rounds >= 2
+
     polars = []
     for mask in range(1 << len(triples)):
         matrix = [0] * n
@@ -243,7 +277,14 @@ def polar_test():
                         count += 1
                 assert count <= 1 << k and union.bit_count() <= 2 * k
                 observations += 1
-    return observations
+                for rhs in range(1 << k):
+                    points = all_words
+                    for i, row in enumerate(constraints):
+                        points &= linear_tables[row] if rhs >> i & 1 else all_words ^ linear_tables[row]
+                    later += closure(points, k)
+                    transcripts += 1
+    assert later
+    return observations, transcripts, later
 
 
 def main():
@@ -255,7 +296,9 @@ def main():
         local_rank_mod_five(side)
         print(f"N={size}, h={side}, patches={count}, minimum affine mask={4*side*side}, "
               f"sites={len(word)}, passed original clauses={len(rows)}")
-    print(f"Arbitrary direction spaces tested on an incidence forest: {polar_test()}")
+    spaces, transcripts, later = polar_test()
+    print(f"Forest direction spaces={spaces}, seeded flats through full closure={transcripts}, "
+          f"flats gaining fresh clauses after the first round={later}")
 
 
 if __name__ == "__main__":
