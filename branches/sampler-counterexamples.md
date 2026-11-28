@@ -14,6 +14,10 @@ For the printed one-edge heat bath on the connected YES corner family with $k=22
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
 
+## Exact joint sampling on the same dense frustrated family
+
+On typical stratified all-$A$ orders the full native proposal has moment one, including on the simple expanders with the one-site and whole-lap bottlenecks below. It samples connected components of the joint deviations in all four phases, gives the remaining configurations a paid exhaustive branch, then restores three free start bits and the native joins. Ten complete draws through 1,224 printed clauses and 192 absolute microscopic atom checks exercised the construction. [Two wall bounds and the exact sampler](four-phase-sampling-on-dense-frustrated-triangle-laps.md)
+
 ## Whole-lap moves at equilibrium
 
 Starting from equilibrium conditioned on either basin of the dense stratified all-$A$ family, alternating ordinary one-site updates with exact four-way whole-lap heat baths yields full native importance cost $\exp(\Omega_t(n))/(T+1)$ for a report by time $T$. This includes arbitrary completions of the visited private word. Pinning every ordinary helper to one gives normalized orbit flow at least $1/(1+t^{-12})$ on every printed layout. [Native orbit masses and basin comparison](stationary-flow-of-whole-lap-private-orbits.md)

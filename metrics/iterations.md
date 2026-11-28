@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Complete sampling on the dense free-helper Euler family, November 28, 2026.** Signed `23aa3b8e` and `08572da2` give the small-set and diffuse wall estimates, a positive probability of simplicity, exact selection of the four phase gases and the paid residual. A clean archive checked 1,048,576 joint pairs, 192 native atoms, 65,792 geometries, 242 improving donors and ten complete draws through a simple 1,224-clause instance. The prior stationary orbit and threshold-residual controls also replayed. [Sampler, cost and scope](../branches/four-phase-sampling-on-dense-frustrated-triangle-laps.md)
+
 **Signed helper phase changes, November 28, 2026.** Signed `9ca311f5` and `7ef7a6e0` classify first-lap stationary flips, distinguish absolute and basin-normalized flow, and implement a complete-word move with sharp balanced acceptance $t^4$. Checks included 40,960 absolute printed atom masses, 65,536 masked-helper exponents, 960 detailed-balance pairs, 12,288 signed seam cases and a 24-to-28 native loss change. [Proof and controls](../branches/signed-helper-incidences-on-dense-phase-orbits.md)
 
 **Three-lap threshold counts, November 28, 2026.** Signed `1e6ca848` replaces $32^n$ joint enumeration by $4^n\operatorname{poly}(n)$ exact counts and conditional draws. All 1,048,576 fixture pairs, 150 pinned masses, 192 rank endpoints and 65,792 wall reconstructions passed. [Proof and controls](../branches/counting-majorities-on-the-three-frustrated-laps.md)
