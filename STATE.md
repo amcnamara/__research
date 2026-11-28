@@ -24,7 +24,7 @@ On a connected hidden-switch family of unbounded treewidth, an explicit signed-c
 
 ## Flattening actual clause loss together with raw weight · November 28, 2026
 
-On the signed expander, every nonempty weight/loss cell near the physical selector crossover has at least \(e^{n/100}\) words. A weak random field separates the active uniform conditional from the marked-pin passive conditional in all these cells at once. At the proved fixed strengths all single-bit invariant walks from zero have exponentially small probability of reaching \(f<9n/20\) in polynomial time, with unrestricted departures from the minimum-loss face. Every original layout also requires a linear two-layer detour at small weight. [Theorem, entropy bound and checks](branches/flattening-weight-and-actual-loss-on-the-signed-expander.md)
+On the signed expander, every nonempty weight/loss cell near the physical selector crossover has at least \(e^{n/100}\) words. A weak random field separates the active uniform conditional from the marked-pin passive conditional in all these cells at once. At the proved fixed strengths all single-bit invariant walks from zero have exponentially small probability of reaching \(f<9n/20\) in polynomial time, with unrestricted departures from the minimum-loss face. Every original layout also requires a linear two-layer detour at small weight. Adding a bit that flags the prefix path to a recovered gauge gives singleton cells of equal mass and a deterministic \(n/2\)-step invariant route on all layouts. [Theorem, entropy bound and checks](branches/flattening-weight-and-actual-loss-on-the-signed-expander.md)
 
 ## Flattening both layer occupancies on the signed expander · November 28, 2026
 

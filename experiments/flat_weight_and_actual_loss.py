@@ -1,6 +1,6 @@
 """Exact weight/loss fibers, marked-field identities and loss-preserving swaps."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import product
 from math import comb
@@ -121,10 +121,58 @@ def directed_tube(side):
     return comparisons, present, off_face
 
 
+def path_observable(n, fibers):
+    _, edges = regular_double(2)
+    adj = [set() for _ in range(n)]
+    for a, b in edges:
+        adj[a].add(b)
+        adj[b].add(a)
+    color = {0: 1}
+    queue = [0]
+    while queue:
+        a = queue.pop()
+        for b in adj[a]:
+            if b not in color:
+                color[b] = 1 ^ color[a]
+                queue.append(b)
+            assert color[b] == 1 ^ color[a]
+    path = [0]
+    for a in sorted(v for v in color if color[v]):
+        path.append(path[-1] | (1 << a))
+    h = len(path) - 1
+    assert h == n//2 and path[-1] in fibers[h, 0]
+    path_set = set(path)
+    label = {x: (j, f, int(x in path_set)) for (j, f), words in fibers.items() for x in words}
+    checks = 0
+    for base in (2, 7, 13):
+        # Arbitrary unequal positive atom weights exercise the exact within-cell normalization.
+        weights = {x: base**((7*x+3) % 19) for x in label}
+        sums = Counter()
+        for x, w in weights.items():
+            sums[label[x]] += w
+        nu = {x: F(w, len(sums)*sums[label[x]]) for x, w in weights.items()}
+        current = 0
+        for a, b in zip(path, path[1:]):
+            assert current == a and (a ^ b).bit_count() == 1
+            for x in nu:
+                y = b if x == a else a if x == b else x
+                assert nu[x] == nu[y]
+                checks += 1
+            current = b
+        assert current == path[-1]
+        hitting = [h*(h+1)-j*(j+1) for j in range(h+1)]
+        for i in range(h):
+            assert nu[path[i]] / 2 == nu[path[i+1]] / 2
+            assert hitting[i] == 1 + F(hitting[max(0,i-1)] + hitting[i+1], 2)
+        assert hitting[-1] == 0
+    return checks, h, hitting[0]
+
+
 if __name__ == "__main__":
     n, fibers = tiny_fibers()
     face_sizes = [len(fibers[j, 9*(n//2-j)]) for j in range(n//2+1)]
     print(f"Nonempty weight/loss cells: {len(fibers)}; independent face sizes: {face_sizes}")
     print(f"Exact conditional log-partition product identities: {field_controls(n, fibers)}")
+    print(f"Augmented-law transposition checks, scheduled steps and mean time: {path_observable(n, fibers)}")
     print(f"Literal defect-set words at sides 32 and 64: {[defect_cells(s) for s in (32, 64)]}")
     print(f"Swap-count bounds, actual swaps, off-face cases: {[directed_tube(s) for s in (32, 64, 96)]}")
