@@ -174,6 +174,8 @@ The SAT answer is encoded by two rounds of disjoint observations on the unsigned
 
 ## Native passage from sparse active cores
 
+Adding only the missing reverse flips at rate \(1/6\) gives the split clone walk stationary weights \(2^{-f}\). From the actual passive law this completion has exponentially small passage probability through any polynomial horizon, even with \(4k\) post-edits. Adding only descent-creating reverses on the dummy cycles already tolerates \(k/20\) edits. For the original walk, any late pass needs a three-unit weighted average above \(44.93k\) quiet clones with equal neighbors among \(48k\) clones. [Reversible completion and native window identities](branches/quiet-clone-flips-in-the-native-split-walk.md)
+
 On the equal-rate occurrence-split expander at cutoff \(b=\beta k\), there is an explicit constant \(\delta(\beta)>0\) such that every word with at most \(\delta k\) active core sites passes within \(2716k\) printed updates with probability \(1-e^{-\Omega_\beta(k)}\). Arbitrary guards and dummy copies are allowed. If no core is active, full satisfaction takes at most \(2715k/2\) further printed updates in expectation. The actual passive initializer starts densely, and its probability of reaching this region through polynomial time remains open. [Drift, clock comparison and native controls](branches/passage-after-core-activity-drops-in-the-split-expander.md)
 
 ## Work flips on the re-split paired expander

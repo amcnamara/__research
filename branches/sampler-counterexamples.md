@@ -196,6 +196,8 @@ Rejection costs exponentially many attempts when every adjacent pair of path par
 
 ## Guard drift after the active core becomes sparse
 
+Every one-way native clone flip has the same forced reverse rate \(1/6\) under weights \(2^{-f}\). For the completed proposal the full physical reverse second moment is exponential through every polynomial number of updates after \(4k\) arbitrary readout edits. Adding only quiet descent births on the six-clone dummy cycles suffices after \(k/20\) edits. On the unmodified generator each late native pass must have a recent window of unusually many quiet constant triples and few failed work rows. [Gibbs completion, exponential moment and native tests](quiet-clone-flips-in-the-native-split-walk.md)
+
 On the actual padded split walk let \(f\) be the native loss, \(p\) the failed first pin rows, \(w\) the failed arc rows and \(c\) the core descents. A bounded sum \(V\) over auxiliary copies satisfies \(\mathcal L V\le -f+c+w+219p/2\). At the registered cutoff an explicit sparse region consequently gives a pass within \(2716k\) printed updates with exponentially high probability. This supplies a sufficient condition at any stopping time of the actual passive trajectory. Its probability from that initializer through unrestricted polynomial horizons remains open. [Proof and exhaustive local checks](passage-after-core-activity-drops-in-the-split-expander.md)
 
 ## Work steps after mandatory splitting on the paired expander

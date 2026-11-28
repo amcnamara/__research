@@ -154,6 +154,8 @@ Use the fixed pinned-site weight as a positive native control. At $w=1506$ it fi
 
 ## Core activity in the re-split native walk
 
+The original repair has no moves at quiet clones. Restoring its forced Gibbs reverses changes its passage law even if the added births occur only on dummy cycles. To test for sustained native activity, track the exact descent drift \(3{\cal L}C=48k-4C-Z-D\), where \(Z\) counts quiet constant triples and \(D\) counts isolated clones in failed work rows. A sustained shortfall in \(Z\) rules out passage with exponentially high probability. [Native generator and reversible comparison](branches/quiet-clone-flips-in-the-native-split-walk.md)
+
 A drop to \(\delta(\beta)k\) active core sites is now sufficient for high-probability native passage in a further linear number of equal-rate printed updates. The guard drift also handles histories with intermittent core activity using the observed arc failures, core descents and two first pin failures. For a positive result from the passive law it suffices to show access to this sparse region. A proof of rare passage still needs to control the larger set of possible passing states with fewer than \(b\) active sites per shore. [Exact drift and two density scales](branches/passage-after-core-activity-drops-in-the-split-expander.md)
 
 ## Clause repair after passive initialization

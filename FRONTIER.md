@@ -134,6 +134,8 @@ Can the first edge be read to additive $1/4$ after imposing both the disjoint te
 
 ## Getting from the passive state to low core activity
 
+At a late native pass the preceding three clock units must average over \(44.93k\) quiet clones with both neighbors equal and under \(1.023k\) failed work rows, with the specified exponential weights. At time 256 the quiet averages in three canonical examples were \(42.38k\) to \(42.79k\). Price how often the passive-start walk enters the required windows jointly with the two-shore inlet deficit. [Window inequalities and finite printed trajectories](branches/quiet-clone-flips-in-the-native-split-walk.md)
+
 From a sufficiently sparse positive density of active cores the equal-rate walk now reaches the actual native cutoff with high probability in linear time, even with extensive auxiliary loss. Can the passive trajectory reach this density in polynomial time? The opposite approach must exclude the full passing region up to \(b\) active sites per shore. The published time-33 inlet bound and the guard drift price different parts of that gap. [Sparse-core passage](branches/passage-after-core-activity-drops-in-the-split-expander.md) · [Incoming signals at the passive start](branches/both-incoming-sources-in-the-unit-rate-split-walk.md)
 
 ## Repair on mandatory occurrence splits
