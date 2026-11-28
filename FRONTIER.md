@@ -6,7 +6,7 @@
 
 **Shared edges of triangles.** A legal fixed-strength diamond layout rules out the corrected active sampler with any passive mixing weight. A rational uniform field passes the tested bridge-wall orientation event. Does a field-weighted or layout-dependent correction give polynomial physical source cost? [Window proof and field control](branches/corrected-diamonds-in-the-physical-source.md)
 
-**Joined-expander cluster sweep.** One source event now separates the physical target from every common bond-closure probability and the passive product. Can edge-specific bond odds satisfy most star-product and adjacent-pair constraints simultaneously in both coordinate directions? The explicit patch correction uses joint bonds. [Common-parameter theorem](branches/retuned-cluster-bonds-on-joined-expanders.md)
+**Joined-expander cluster sweep.** Separate closure probabilities at every edge fail for any polynomial mixture of independent-bond draws. How much dependence among the bonds, or entropy in a shared seed, is necessary for polynomial full physical cost? Determine whether an evaluable bond law reaches that rate. [Local tests and label factor](branches/edge-specific-bonds-on-joined-expanders.md)
 
 **Cycle corrections on larger pieces.** Every bounded-size edge-disjoint packing of the joined expanders leaves a linear omitted cycle rank. Can larger pieces with computable bond laws reduce that rank to logarithmic size and retain an efficient physical completion? The current rejection and normalizer results apply to the homogeneous active source. [Rank and separator bounds](branches/omitted-cycle-rank-and-exact-active-sampling.md)
 

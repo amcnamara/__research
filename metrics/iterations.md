@@ -1373,3 +1373,7 @@ Clean-archive replay at `07af885c` verified 1,344 adaptive transcripts, 1,344 jo
 ## Overlapping thermal XOR cut-rank dependencies · November 28, 2026 UTC
 
 The signed `114be47f` archive reproduced 11,400 raw switch-minor checks, 324 rank-survival fractions and all 32 joint control atoms. The 96-site deterministic code had triple intersections of size at least six and at most one bad translation in each of 1,120 word tests. The full theorem gives $C,D=1+O(n^{-2})$ through fixed fraction $c_\epsilon=(\epsilon/(1-\epsilon))^2/65536$. [Theorem](../branches/overlapping-dependencies-for-thermal-xor-outputs.md) · [Checker](../experiments/overlapping_thermal_rank_dependencies.py)
+
+## Edge-specific bond probabilities at original physical strengths · November 28, 2026 UTC
+
+Every independent vector of clause-chosen bond probabilities on the joined expanders fails a local star or aligned-pair test on a positive density of isolated patches. Intersecting component-specific physical events excludes subexponential menus. The Hellinger bound covers any weights with small \((\sum_j\sqrt{w_j})^2\). All 14,264 square starts, 135 inhomogeneous patch odds, four failure modes, sixteen exact active FK atoms and the physical margins passed. Correlated bonds and the project-level implication remain open. [Proof](../branches/edge-specific-bonds-on-joined-expanders.md) · [Checker](../experiments/edge_specific_cluster_squares.py)

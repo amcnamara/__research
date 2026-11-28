@@ -1,5 +1,9 @@
 # Research state
 
+## Separate closure probabilities for every expander bond · November 28, 2026
+
+On the original joined equality expanders, a polynomial mixture of aligned-start independent-bond cluster draws has exponential full physical second moment even with arbitrary clause-dependent odds at every edge and a passive product component. Four stars, four adjacent pairs and one altered exterior on a commuting square give a failed local test in each component. The full lower bound retains the factor \(1/(\sum_j\sqrt{w_j})^2\). An unrestricted menu of deterministic bond labels can generate the exact active random-cluster law. [Proof and finite checks](branches/edge-specific-bonds-on-joined-expanders.md)
+
 ## A linear thermal XOR cut-rank deficit · November 28, 2026
 
 For $n=24k$ original physical XOR outputs, overlapping binary dependencies permit every sublinear rank deficit and even $g\le c_\epsilon n$ with $c_\epsilon=(\epsilon/(1-\epsilon))^2/65536$. A polynomial mixture gives $C,D=1+O(n^{-2})$ jointly with the true exterior. Both the conditional sampler and likelihood evaluation run in polynomial bit time at fixed strengths. The known exponential obstruction begins at $n/2400$, leaving a gap between explicit positive constant fractions. [Theorem and fixed matrix](branches/overlapping-dependencies-for-thermal-xor-outputs.md)
