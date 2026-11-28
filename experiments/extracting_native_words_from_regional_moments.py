@@ -304,6 +304,20 @@ def list_controls(rng):
     panels = list(hash_panels(r, 0b100101))
     means = [Q(sum(vals[x] for x in panel), len(panel)) for panel in panels]
     assert len(panels) > (r-1)*3 and min(means) <= adverse[0]+Q(4, 43)
+    # Adversarial native wide cores, one forbidden complementary pair per
+    # tested pattern. Global consistency and every optimizing trace remain easy.
+    selected = {x for xs in hash_panels(r, 0b1011) for x in xs}
+    all_ones = (1 << r)-1
+    representatives = {min(x, x ^ all_ones) for x in selected}
+    actual = [sum((x ^ twist) in (0, all_ones) for twist in representatives)
+              for x in range(1 << r)]
+    assert sum(actual) == 2*len(representatives) < len(actual)
+    assert all(actual[x] == 1 for x in selected)
+    remaining = list(range(1 << r))
+    for j in range(r):
+        children = [[x for x in remaining if bit(x, j) == b] for b in (0, 1)]
+        remaining = min(children, key=lambda words: sum(actual[x] for x in words))
+    assert actual[remaining[0]] == 0
     return tested+sum(map(len, panels))
 
 
