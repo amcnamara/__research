@@ -14,6 +14,8 @@ Every bounded-contact raw implementation puts exponentially little mass on the e
 
 ## A short sequence of port masks on the complete doubled image
 
+On the augmented endpoint ring, the exact joint law of the first port array followed by a passive residual has exponentially small free-copy passing probability, even though it gives the correct endpoint readout. [Cost of passive completion](passive-completion-after-supplying-the-entire-port-mask.md) · [Free-copy verifier and log-partition test](checking-the-free-copy-of-the-augmented-endpoint-ring.md)
+
 One computable mask on the original source already makes a single designated ordinary port separate the promises. On a single known YES, distant pin changes can reverse this answer despite agreeing locally and even sharing row and star counts. [Single-port construction](one-deterministic-sibling-port-on-the-complete-image.md) · [Boundary comparison](distant-pins-on-one-sibling-port.md)
 
 Keeping the second incidence copy free, a greedily selected interval of \(O(d+N/\log_2(1/\lambda))\) first-copy port masks preserves the physical decision gap. Every passive-sector port odds lies between \(\lambda/3\) and \(3\lambda\). Every full-law NO odds in the interval is at most \(4\lambda\), while on YES at least a \(1/54\) fraction reach \(\lambda^{15/16}\). The full marginal of the bit at a uniform mask already distinguishes the promises at every fixed original strength. [Proof and reproducible full-ring check](a-short-window-of-native-port-queries.md)
