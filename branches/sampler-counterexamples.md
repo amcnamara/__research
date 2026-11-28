@@ -127,6 +127,14 @@ For the clean target, any fixed fractional rank deficit gives exponential second
 
     python3 -B experiments/cut_rank_of_projected_terminal_laws.py
 
+### Clean sampling at near-full rank
+
+With the same joint hidden weights, let every component have binary cut rank at most \(24k-\Delta\). For the uniform clean repeated code, polynomial mixtures have superpolynomial second moment at every \(\Delta=\omega(\log k)\). The partial mirror attains polynomial cost at logarithmic deficit. For \(R\) components the lower bound is \(2^{\Delta/2048}(1-R e^{-\Delta/192})_+^2\). Exact sampling takes precisely \(2^{\lceil\Delta/24\rceil}\) components at minimum.
+
+To see what fixes the threshold, contract the selected columns of a hidden word in the paired column matroid. Linear forms annihilating *all* hidden columns give \(\Delta\) shared leading columns, so every fiber has a maximum-weight word agreeing at the same \(\Delta\) sites. A fair repeated word typically disagrees on at least a quarter of those sites. In each fiber, the three-site cubic gives \(\sum_x p_h(c(x))^{255/256}\le1\), which charges the combined probability of all such light words. The full fixed-strength comparison still pays for the probability of the clean event. [Proof and exact-cover construction](near-full-rank-clean-xor-sampling.md) · [Exact checks](../experiments/common_mode_pivots_on_repeated_outputs.py)
+
+    python3 -B experiments/common_mode_pivots_on_repeated_outputs.py
+
 ## Globally clause-dependent proposals with a small interface
 
 **Theorem.** There is an explicit connected family of satisfiable 3-CNFs with \(n=s^2\) free vertex bits, \(s\ge2\), bounded variable occurrence and linear source treewidth. Write \(\pi\) for the **full** normalized physical law of the IS compiler with its original fixed parameters. Let \(q\) be any proposal whose marginal on all original source variables is a mixture of \(R\) probability distributions. Each component must factor across some partition \(A,B\) of those variables, with between \(n/3\) and \(2n/3\) **vertex bits** in \(A\). The partition may differ for every component. The edge bits may be assigned to either side. Each side's distribution, the partition, and the mixture weights may use the whole signed formula. Then

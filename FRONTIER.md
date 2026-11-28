@@ -35,7 +35,7 @@
 | Ticket | Family and result that changes the decision |
 |---|---|
 | `coupled-ladder-selector-completion` | Closed. Every polynomial mixture of product selector laws conditional on the coupled source has exponential physical cost. A full-law guarantee for coupled selector updates remains open. [Selector-pair proof](branches/sampler-counterexamples.md#independent-selector-defects-after-exact-ladder-sampling) |
-| `near-full-rank-xor-clean-code` | On the repeated XOR path with **joint** hidden weights, test a superlogarithmic rank deficit against the mirror construction. A lower bound excludes cheap clean sampling at that deficit; a polynomial clean cost moves the question to physical completion. |
+| `near-full-rank-xor-clean-code` | Clean threshold settled. Every superlogarithmic deficit fails at polynomial mixture size, and logarithmic deficit permits polynomial cost. At sublinear deficit the remaining physical question is how much probability the full target places on a distinguishing event with defective words included. [Proof](branches/near-full-rank-clean-xor-sampling.md) |
 | `adaptive-sign-query-budget` | On a signed equality expander, compare posterior phase mass after parity queries with full spanning-tree recovery. |
 | `sparse-repair-xor-expander` | On a balanced-cut XOR proposal, find a positive output-edit fraction that preserves the physical lower bound, or an explicit repair with polynomial cost. |
 | `cycle-cluster-burn-in` | On a single equality cycle, test enough cluster sweeps for polynomial order-two importance cost, including rare domain walls. |
