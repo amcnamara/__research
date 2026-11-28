@@ -62,6 +62,17 @@ class PeriodicStrip:
         return tuple(self.states[i] for i in path)
 
 
+def lift_columns(model, cols, rng):
+    """Draw both the native spin lift and the free old pad bits."""
+    if len(model.grid.sites) != 4 or len(model.grid.sites[0]) != len(cols):
+        raise ValueError("native layout has the wrong dimensions")
+    offset = rng.randrange(2)
+    result = {name: offset ^ ((cols[j] >> i) & 1)
+              for i, row in enumerate(model.grid.sites) for j, name in enumerate(row)}
+    result.update((name, rng.randrange(2)) for name in model.free)
+    return result
+
+
 class DirectedWallProposal:
     def __init__(self, width, activity):
         self.wall = PeriodicStrip(width, activity, "wall")
@@ -73,16 +84,8 @@ class DirectedWallProposal:
         return tuple(a ^ b for a, b in zip(wall, source))
 
     def draw_word(self, model, rng=None):
-        """Lift to the original frustrated printer's grid spins and free pad bits."""
         rng = SystemRandom() if rng is None else rng
-        cols = self.draw_columns(rng)
-        if len(model.grid.sites) != 4 or len(model.grid.sites[0]) != len(cols):
-            raise ValueError("native layout has the wrong dimensions")
-        offset = rng.randrange(2)
-        result = {name: offset ^ ((cols[j] >> i) & 1)
-                  for i, row in enumerate(model.grid.sites) for j, name in enumerate(row)}
-        result.update((name, rng.randrange(2)) for name in model.free)
-        return result
+        return lift_columns(model, self.draw_columns(rng), rng)
 
     def score(self, columns):
         """Marginal probability of this defect, summed over all admissible walls."""
