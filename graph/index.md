@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Microscopic endpoint marks give a late band for all queried private row weights outside a sparse anomaly set. While enough selectors stay active, two ordered cover and gate updates lower the native violation count at a fixed rate. A separate gate-refresh test constrains passing during predominantly passive windows. [Post-reversal physical scan](../branches/native-loss-after-the-private-pin-reversal.md)
+
 Exponential cardinality of every weight/loss fiber at the scalar chart crossover gives a lower bound on the quenched log partition in an independent weak sign field. The resulting conditional marked-count separation survives the finite physical buffers. Swapping isolated selected sites separately gives an all-layout detour at small weight. A flag recognizing a known witness path instead creates equiprobable singleton cells and exact adjacent invariant moves. [Entropy lemma and physical application](../branches/flattening-weight-and-actual-loss-on-the-signed-expander.md)
 
 Two potential centers need only their own pin and clause hosts inside a connected exchange set. Its logarithmic size permits a polynomial-cost shield for each group size. A single independent set on all centers at a scale then translates the learned graph's Hall ratio into an exponential physical importance bound. [Learned raw graphs](../branches/learned-raw-graphs-on-joined-expanders.md)
