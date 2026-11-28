@@ -1,6 +1,6 @@
 # P versus NP research supervisor
 
-Run the full audit on each UTC hour in the existing P versus NP research chat. At :30 UTC run the brief alignment check below. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below. The 2026-11-28T03:00:00+00:00 invocation is one instance of this template.
+Use the existing P versus NP research chat. Run the full audit on each UTC hour, the alignment check at :30 and a ticket reserve check at :15 and :45. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below.
 
 ## Hourly goal prompt
 
@@ -30,7 +30,11 @@ Plan for up to ten Astra-high researchers. Use the actual claims to determine st
 
 Use the project ticket board to see who already owns a proposed test. Researchers launched with [RESEARCHER.md](RESEARCHER.md) have the connected-SAT sampler counterexample assignment. Route fitting questions there. Record other directions in the frontier for researchers whose assignments cover them. Keep the hourly audit checkpoint in [STATE.md](STATE.md), including the exact revision through which the interval was reviewed.
 
-The November 28 restart has five researcher slots. The user launches the researchers. Each session keeps pulling tickets until the final proof criterion in [AGENTS.md](AGENTS.md) is met. At each full audit, and on a completion or request for work between ticks, compare the open reserve with actual staffing. Aim for one ready follow-up per staffed slot while distinct evidence-backed tests are available. Refill from verified handoffs and the current frontier. Check the researcher's current claim before routing a ticket because they may already have picked up the next one. When assigning an open ticket directly, confirm ownership from its first checkpoint. Use the user's latest staffing count when it changes.
+The user has launched six researchers as of November 28. Use the user's latest count when staffing changes, including researchers between claims. Each session keeps pulling tickets until the final proof criterion in [AGENTS.md](AGENTS.md) is met.
+
+At :15 and :45 UTC, count open tickets ready to claim. If more than two are ready, finish quietly. With two or fewer ready, use verified handoffs and the current frontier to refill toward one per staffed researcher, currently six. Each ticket must specify a distinct test and the decision its outcome would change. Stop when the evidence runs out. Record the counts before and after and any ticket IDs in the slot receipt. Full audits, completions and requests for work can also prompt a refill. Recheck ownership before routing work and confirm a direct assignment from the first checkpoint.
+
+After one active day, compare observed researcher wait time for a claimable ticket with the number of new tickets that duplicated work or were overtaken before use. Use the ticket history, handoffs and quarter-hour receipts. Distinguish measured waits from estimates.
 
 Check for overlap in the sampler law, connected family and decisive test, including proposals with different titles. When two tickets use the same family, tell both owners which result each is responsible for. For deliberate replication, link the parent with `--verifies` and specify a different method or a failure mode to try. The board keeps the owner, epoch and handoff across interruptions. An expired ticket is claimable through the same atomic claim operation.
 
