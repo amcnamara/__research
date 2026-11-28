@@ -686,6 +686,54 @@ $$
 
 Here $27m/512-2b=11m/512$. The fixed bound $t\le2^{-95}$ gives $a_t\le1+2^{-42}$. The exact rational inequalities $R^{2048}<2^{37}$ and $(1+2^{-42})^{2560}<2$ put the base above $2^{1/2}$, proving the theorem. The argument concerns the full importance weights. Estimating a single named physical observable has a separate accuracy criterion.
 
+### One cluster sweep on the two joined expanders
+
+Let \(X\) be the source word, \(\pi_X\) its full physical marginal, \(n=2m\) and \(b=m/64\). Start at either monochromatic solution on the two joined Margulis expanders. In one Swendsen–Wang sweep retain each agreeing edge independently with probability \(1-t\), then give each connected component a fair independent spin. The resulting source law \(Q\) is identical from either start. Write \(d(x)\) for the number of disagreeing edges of a proposed final word, with multiplicity, and \(G_x\) for the spanning subgraph of its agreeing edges. [Source and fixed parameters](#one-color-sweep-misses-opposite-phases-in-two-connected-regions) · [Swendsen and Wang](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.58.86)
+
+All \(d(x)\) disagreement bonds must close. Conditional on this, percolation on \(G_x\) is independent at retention \(1-t\), and every surviving cluster has exactly one required spin. With \(K\) the number of surviving clusters and \(c(x)\) the number of components of \(G_x\) before bond deletion,
+\[
+ Q(x)=t^{d(x)}\,\mathbb E_{G_x}2^{-K}
+ \ \ge\ t^{d(x)}2^{-c(x)}(1-t/2)^{n-c(x)} .
+\]
+For the inequality, retain only a spanning forest of \(G_x\). Its cluster count is \(c(x)+\operatorname{Bin}(n-c(x),t)\). Extra retained edges can only join components. Also \(c(x)\le d(x)+1\) by connectivity of the original graph.
+
+Let \(x_*\) be zero on one region and one on the other. The two internal percolations are independent once the joining bonds close. If \(K_m\) is the percolation cluster count of one isolated region, including isolated vertices,
+\[
+ Q(x_*)=t^b(\mathbb E2^{-K_m})^2,\qquad
+ \tfrac14 t^b(1-t/2)^{2m-2}\le Q(x_*)\le\tfrac14 t^b .
+\]
+Using the physical upper bound \(\pi_X(x_*)\le2R^{16n}t^b\), \(R=40501/40000\), gives
+\[
+   \frac{\pi_X(x_*)^2}{Q(x_*)}
+    \le16R^{64m}t^b(1-t/2)^{-(2m-2)}
+    \le16\,2^{-5m/16}.
+\]
+Indeed \(R^{2048}<2^{37}\), \(t\le2^{-95}\), and Bernoulli's inequality gives \((1-t/2)^{2048}>1/2\). [Physical upper and lower comparisons](#the-mixed-word-in-the-full-physical-law)
+
+The entire Hamming ball \(D=\{x:d_H(x,x_*)\le m/128\}\) has small projected contribution. If \(r\le m/128\) spins change, at most \(r\) matching disagreements disappear. The internal cuts add at least \(7r/8\) by applying the regional bound \((9/10)j(1-j/m)\) to the changed sites in each region. Thus \(d(x)\ge b-r/8\ge15m/1024\). Conversely \(d(x)\le b+9r\le m-r\le |x|\), so the homogeneous passive weight \(p(x)=((1+\lambda)/2)^N\lambda^{|x|}\) is at most \(t^{d(x)}\). The physical numerator comparison at each word now gives \(\pi_X(x)\le2R^{16n}t^{d(x)}\). Using \(c(x)\le d(x)+1\) and \(|D|\le(256e)^{m/128}<2^{10m/128}\),
+\[
+  \sum_{x\in D}\frac{\pi_X(x)^2}{Q(x)}
+  \le 8 |D| R^{64m}(1-t/2)^{-2m}(2t)^{15m/1024}
+  \le 8\,2^{-m/8}.
+\]
+The last exponent uses \(94\cdot15/1024-37/32-1/1024-10/128>1/8\). This controls a contribution to the *source* moment. A conditional completion can have further costs inside individual source fibers.
+
+A different word gives an exponential lower bound on the *full* physical moment of the pure sweep. In both regions take \(z_{ij}=i+j\bmod 2\). Each torus has even side. Its two odd forward shears cross this cut at every vertex, the two even shears preserve parity, and matching endpoints agree across regions. Thus \(|z|=n/2\) and \(d(z)=2n\). Keeping the homogeneous passive numerator in the physical comparison yields
+\[
+  \pi_X(z)\ge \frac{p(z)}{R^{16n}(W+\sum_xp(x))}
+       \ge\frac{2^{-16n}\lambda^{n/2}}{5 B^n},\qquad
+       B=R^{16}(1+t^{9/20}) .
+\]
+Here \(N\le16n\), \(W=\sum_x t^{d(x)}\le4(1+t^{9/20})^n\) and \(\sum_xp(x)\le1\). These are full physical partition bounds with the private gates, selector minorities and bridges included. Since \(Q(z)\le t^{2n}\), every completion satisfies
+\[
+ C(\pi,Q_{\rm full})\ge \frac{\pi_X(z)^2}{Q(z)}
+ \ge\frac1{25}\left(\frac{\lambda}{2^{32}B^2t^2}\right)^n
+ \ge\frac{2^{61n}}{25}.
+\]
+The last step uses \(t\le2\lambda\), \(B^2<2\) and \(\lambda\le2^{-96}\). This bound extends to any fixed step of any sequence of kernels preserving the homogeneous active law \(\mu\propto t^{d(x)}\) starting at either global solution. Indeed the initial point mass is dominated by the unnormalized stationary measure \(x\mapsto t^{d(x)}\), so the domination persists after each transition. It also holds for the exact active equilibrium proposal. A run that reports any visited word in at most \(T\) steps costs a factor \(T+1\) in the lower bound by the union bound. Schedules chosen independently of the run, given the starting spin, and mixtures of these runs satisfy the same estimate.
+
+If the proposal includes the exact passive product with weight \(\eta>0\), it gives \(z\) probability at least \(\eta\lambda^{n/2}/(1+\lambda)^n\). Both homogeneous weights at \(z\) are at most \(\lambda^{n/2}\), so its individual contribution is at most \(4\eta^{-1}[R^{32}(1+\lambda)\sqrt\lambda]^n\le4\eta^{-1}2^{-47n}\). The full source moment of a one-sweep mixture with a constant passive weight remains open. The exact checker enumerates 1,152 source-word probabilities, verifies nine regional factorizations, checks the constants for both neighborhoods, and tests parity cuts on the indexed tori. [Reproducer](../experiments/joined_expander_cluster_orientation.py)
+
 ### A two-step regional flip
 
 There is an explicit test of the move-size assumption. In region $B$ hold out a nonempty proper set $S$ of unmatched vertices, with $c=|\partial S|$ edges incident to exactly one site in $S$. Use a Metropolis flip of $B\setminus S$ followed by a Metropolis flip of $S$. A flip taking $z$ to $z'$ has acceptance $t^{[E(z')-E(z)]_+}$, where $[v]_+=\max(0,v)$. Each step preserves $\mu$ by detailed balance. For any start $x$, write $u$ for the intermediate word if the first flip succeeds and $y$ for $x$ with all of $B$ flipped. Then $|E(u)-E(y)|\le c$. The total uphill energy along $x,u,y$ is at most $[E(y)-E(x)]_++c$. Both flips therefore succeed with probability at least $t^c\min(1,w(y)/w(x))$.

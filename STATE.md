@@ -1,5 +1,9 @@
 # Research state
 
+## One cluster sweep on two joined expanders · November 28, 2026
+
+On two \(m\)-site Margulis expanders, a collective Swendsen–Wang sweep from either global solution gives the opposite-region word enough mass that its entire radius-\(m/128\) neighborhood contributes at most \(8\,2^{-m/8}\) to the physical source-marginal moment. The parity checkerboard instead gives full physical \(C\ge2^{61n}/25\), \(n=2m\), for the pure active sweep and even exact active equilibrium. The homogeneous passive sector supplies this word at a much greater rate than the active law. A constant passive proposal weight covers the checkerboard. [Proof and scope](branches/sampler-counterexamples.md#one-cluster-sweep-on-the-two-joined-expanders)
+
 ## Cluster burn-in on an odd signed cycle · November 28, 2026
 
 Start uniformly from the one-defect minimizers of an $n$-edge frustrated equality cycle at fixed active odds $t$. After $s$ Swendsen–Wang sweeps the active importance second moment is polynomial exactly when $n((1-t)/2)^{2s}=O(\log n)$. The distinguished initial wall changes the finite-size prefactor. A pointwise estimate covers all odd endpoints and reproduces the bounded-moment limit of the unfrustrated cycle. [Proof and exact transition checks](branches/cluster-recoloring-on-a-frustrated-cycle.md)

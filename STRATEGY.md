@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+Include the homogeneous passive source product when testing a collective active proposal on the joined expanders. Even exact active equilibrium has exponential physical importance cost on the parity checkerboard. For a cluster sweep with a passive component, test extensive interior defects or conditional physical weights. Both the opposite-region neighborhood and the checkerboard pass their projected tests at constant component weights. [Cluster sweep and checkerboard](branches/sampler-counterexamples.md#one-cluster-sweep-on-the-two-joined-expanders)
+
 For signed cycle cluster dynamics, keep the original one-defect initialization in the parity calculation. At odd total frustration a single marked initial wall changes the prefactor, and the same logarithmic sweep threshold suffices for the active importance moment. A physical or interacting-cycle extension must price its additional variables or independent parity checks. [Odd-sector kernel and threshold](branches/cluster-recoloring-on-a-frustrated-cycle.md)
 
 Use the binary identities before summing hidden words when testing positive terminal marginals. The self-dual Lorentzian cubic relaxation has sharp three-copy affinity \(3/4\), while the shared visible activities give \(5/7\) in the binary model. Further progress on the binary optimum requires control of the simultaneous exchanges or explicit realizable laws. [Strict relaxation gap](branches/binary-three-site-exchange-gap.md)
