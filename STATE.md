@@ -1,5 +1,9 @@
 # Research state
 
+## Separated and dense frustrated triangle records · November 28, 2026, 20:17 UTC
+
+Summing the actual private chain gives exact draws and deterministic relative counts when frustrated triangles are separated in the printed order. Every Euler order supports at least $n/63$ such triangles at distance eleven and the private link signs are arbitrary. On a fully frustrated simple expander a different outcome is now proved for the collapsed one-site private-state heat bath. Starting from the specified alternating word, a report by time $T$ has full native moment at least $2^{n/2}/(T+1)$. An exact four-word heat bath crosses the same cut with probability of order $t$ using two join names. Efficient sampling of all fluctuations on that dense family remains open. [Separated records and native normalization](branches/three-frustrated-defect-locations-on-cold-euler-orders.md) · [Dense wall bound and four-word move](branches/a-wall-barrier-for-the-all-frustrated-triangle-heat-bath.md)
+
 ## Private evidence on frustrated Euler triangles · November 28, 2026, 20:16 UTC
 
 The cold native sampler and deterministic relative count now require only four positions between frustrated triangle marks, measured along runs left open by hard private-state pins. A logarithmic number of nearby records can be restored by exact rejection after conditioning on a vertex cover of the close pairs. On the 2,928-clause gap-NO instance, all 6,561 minimizing record choices tested gave exactly 198 failed original rows. Two 153-row inputs that use the cover have minima 0 and 12. On dense unrestricted inputs, the collapsed one-site private heat bath has a separate exponential conductance obstruction. The general SAT constructor remains open. [Four-position proof and cover algorithm](branches/private-evidence-and-four-position-frustrated-records.md) · [Dense one-site obstruction](branches/a-wall-barrier-for-the-all-frustrated-triangle-heat-bath.md)
