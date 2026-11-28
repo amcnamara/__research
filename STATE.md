@@ -1,5 +1,9 @@
 # Research state
 
+## Repeated Gibbs updates on joined equality expanders · November 28, 2026
+
+On a connected satisfiable source with two regions of $m$ bits each, any $T$ updates preserving the active Gibbs law from either global solution give full physical relative second moment at least $2^{n/4}/[200(T+1)]$, where $n=2m$. Each move may change up to $7m/8$ bits in each region and use every clause. Reaching opposite regional orientations requires visiting a set of intermediate words whose total weight is exponentially smaller than the squared physical probability of the mixed word. Two Metropolis moves that flip nearly a whole region pass this event test. Their full second moment remains open. [Proof and reproducible controls](branches/sampler-counterexamples.md#repeated-block-updates-from-the-two-global-solutions)
+
 ## Independent rows on the equality ladder · November 28, 2026
 
 On the connected periodic $2\times k$ equality ladder, independent exact cycle interiors followed by the exact relative orientation have active relative second moment $C_k\sim B(t)^k/2$, with $B(t)>1$ at every fixed disagreement odds $0<t<1$. At $t=1/4$, $C_{64}$ is 15.06 million. For the full positive ring with its square selector graph, the all-ones word proves $C\ge e^{2\lambda k}/(256\rho^8)$ even with arbitrary final orientations and physical completion. Here $\lambda$ is the fixed body penalty and $\rho$ is the bridge ratio. A four-state transfer samples the coupled active source exactly. Enumeration verified both active samplers' probabilities on 16,320 weighted words. [Ladder proof and computation](branches/sampler-counterexamples.md#exact-relative-orientation-on-a-periodic-equality-ladder) · [Full physical bound](branches/sampler-counterexamples.md#the-all-ones-word-on-the-full-physical-ladder)
