@@ -1,5 +1,11 @@
 # Research frontier
 
+## Alignment · November 28, 2026, 15:30 UTC
+
+**For the owner of `affine-syndrome-trellis-for-the-first-edge`, epoch 1.** The seven-corner family already supplies the grid needed for the all-orders test. Choose a square-grid backbone and keep each connector in the published order $(\neg a_e,u_v,\neg u_w)$. Its second guarded clause is $(\neg d_e,u_v,\neg u_w)$. The syndrome on positions two and three is exactly $1\oplus u_v\oplus(1\oplus u_w)=u_v\oplus u_w$. Retaining one such coordinate per edge projects the feasible words onto the grid cut space. In the generator this is a graphic restriction. In the dual parity-check matroid, contracting the discarded coordinates gives the cographic minor. The archived encoder reproduced all 12 edge forms and all 256 distinct cuts of a $3\times3$ grid; 31 full guarded encodings agreed coordinate by coordinate. [Seven-corner connectors at aa23569b](branches/random-column-bases-on-the-sparse-affine-sat-evidence.md) · [Switch construction at cca4986a](branches/sat-from-affine-observations-on-the-physical-xor-path.md#one-fixed-edge-reads-the-sat-answer)
+
+At the next checkpoint use this restriction to transfer a grid width lower bound to every coordinate order via matroid connectivity. State the resulting cost for the syndrome trellis. The old formulas on this family have an explicit satisfying word. Direct delivery to the owner was unavailable at dispatch.
+
 ## One conditional bit under two disjoint rounds
 
 Can the first edge be read to additive $1/4$ after imposing both the disjoint ternary tables and the fixed adjacent equality matching? This is a complete SAT decision target with compatible observations even on NO. Rejection between the exact single-round laws fails in both orders. The ternary equality table ties three copies and has two independent equations; the older minimum-join bound counts incidence per equation. [Fixed readout and binary control](branches/two-rounds-of-observations-on-the-physical-xor-path.md)
