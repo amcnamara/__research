@@ -65,6 +65,22 @@ def compile_cell(table, planar):
     return result
 
 
+def compile_paired_cells(total_table):
+    """Realize one even four-sign table in two disks with the same boundary order."""
+    u = coefficient(total_table, (0, 2))
+    v = coefficient(total_table, (1, 3))
+    q = coefficient(total_table, range(4))
+    v1, v2 = (v+q)/2, (v-q)/2
+    u1 = max(abs(v1), u+abs(v2))
+    u2 = u-u1
+    # The two disk quartics are v1 and -v2. Leave all rim terms in the first.
+    second = {s: u2*s[0]*s[2] + v2*s[1]*s[3] - v2*prod(s) for s in total_table}
+    first = {s: value-second[s] for s, value in total_table.items()}
+    cells = compile_cell(first, True), compile_cell(second, True)
+    assert all(cell.defect == 0 for cell in cells)
+    return cells
+
+
 def sharing_components(model):
     labels = graph_components([(j.left,j.right) for j in model.joins])
     groups = defaultdict(list)
@@ -147,20 +163,25 @@ def plane_spins(weights):
     return spins
 
 
-def solve(rows, *, optimize_orders=False, aggregate_errors=False):
+def solve(rows, *, optimize_orders=False, aggregate_errors=False, paired_disks=False):
     import networkx as nx
     model = PrintedSharing(rows)
     parts = sharing_components(model)
     incidence = nx.Graph()
+    quartets = defaultdict(list)
     for i,joins in enumerate(parts):
         roots = {v for j in joins for v in (j.u,j.v)}
         if len(roots) > 4:
             raise ValueError("More than four classes in a sharing component")
+        if len(roots) == 4:
+            quartets[frozenset(roots)].append(i)
         incidence.add_edges_from((-i-1,v) for v in roots)
     planar, embedding = nx.check_planarity(incidence)
     if not planar:
         raise ValueError("The class/component incidence graph is nonplanar")
-    choose_orders = optimize_orders or aggregate_errors
+    pairs = [indices for indices in quartets.values() if len(indices) == 2] if paired_disks else []
+    paired_indices = {i for indices in pairs for i in indices}
+    choose_orders = optimize_orders or aggregate_errors or paired_disks
     if choose_orders:
         from selecting_the_planar_fano_boundary_orders import minimum_orders, signed_cell_errors
         representatives = {}
@@ -168,7 +189,7 @@ def solve(rows, *, optimize_orders=False, aggregate_errors=False):
         for i, joins in enumerate(parts):
             hub = -i-1
             roots = tuple(incidence[hub])
-            if len(roots) == 4:
+            if len(roots) == 4 and i not in paired_indices:
                 # Hubs on the same four classes see the same unoriented order.
                 owner = representatives.setdefault(frozenset(roots), hub) if aggregate_errors else hub
                 errors_by_hub[owner].update(signed_cell_errors(table_for(joins, roots), roots))
@@ -177,24 +198,33 @@ def solve(rows, *, optimize_orders=False, aggregate_errors=False):
         _, best_bound, embedding = minimum_orders(incidence, costs)
     weights = Counter()
     const, defect = F(0), F(0)
-    rotations = []
+    rotations = [list(embedding.neighbors_cw_order(-i-1)) for i in range(len(parts))]
+    # Both members of a pair have this order up to reversal and cyclic shift.
+    compile_orders = rotations.copy()
+    for i, j in pairs:
+        compile_orders[j] = compile_orders[i]
+    tables = [table_for(joins, roots) for joins, roots in zip(parts, compile_orders)]
+    replacements = {}
+    for i, j in pairs:
+        total = {s: value+tables[j][s] for s, value in tables[i].items()}
+        replacements[i], replacements[j] = compile_paired_cells(total)
     residuals = Counter()
-    for i,joins in enumerate(parts):
+    paired_bound = F(0)
+    for i, (table, roots) in enumerate(zip(tables, compile_orders)):
         hub = -i-1
-        roots = list(embedding.neighbors_cw_order(hub))
-        table = table_for(joins,roots)
         cell = compile_cell(table,True)
         if aggregate_errors and len(roots) == 4:
             positive = (1, 1, 1, 1)
             residuals[frozenset(roots)] += table[positive] - cell.energy(positive)
-        const += cell.constant
         defect += cell.defect
+        cell = replacements.get(i, cell)
+        paired_bound += cell.defect
+        const += cell.constant
         for (a,b),v in cell.pairs.items():
             weights[tuple(sorted((roots[a],roots[b])))] += v
         for a,v in enumerate(cell.spokes):
             if v:
                 weights[hub,roots[a]] += v
-        rotations.append(roots)
     spins = plane_spins(weights)
     value = const+sum(j*spins.get(a,1)*spins.get(b,1) for (a,b),j in weights.items())
     cores = {r:int(spins.get(r,1) < 0) for r in model.cores}
@@ -203,7 +233,11 @@ def solve(rows, *, optimize_orders=False, aggregate_errors=False):
     result = {"word":word,"native_loss":loss,"planar_minimum":str(value),
               "summed_uniform_error":str(defect),"coherent_lower_bound":str(value-defect),
               "boundary_orders":rotations}
-    if aggregate_errors:
+    if paired_disks:
+        assert paired_bound == best_bound and abs(loss-value) <= paired_bound
+        result["paired_disk_error_bound"] = str(paired_bound)
+        result["coherent_lower_bound"] = str(value-paired_bound)
+    elif aggregate_errors:
         bound = sum(map(abs, residuals.values()), F(0))
         assert bound == best_bound and abs(loss-value) <= bound
         result["combined_uniform_error_bound"] = str(bound)
@@ -328,10 +362,13 @@ def main():
                         help="With --rows, minimize the summed disk error over compatible planar embeddings")
     parser.add_argument("--best-aggregate-orders", action="store_true",
                         help="With --rows, combine signed errors on identical class sets before minimizing")
+    parser.add_argument("--paired-disks", action="store_true",
+                        help="With --rows, realize repeated four-class scopes exactly and minimize the remaining error")
     args = parser.parse_args()
     if args.rows:
         print(json.dumps(solve([tuple(r) for r in json.loads(args.rows.read_text())],
-                               optimize_orders=args.best_orders, aggregate_errors=args.best_aggregate_orders)))
+                               optimize_orders=args.best_orders, aggregate_errors=args.best_aggregate_orders,
+                               paired_disks=args.paired_disks)))
     elif args.table:
         costs = json.loads(args.table.read_text(),parse_float=F)
         if len(costs) != 8:
