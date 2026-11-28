@@ -178,14 +178,19 @@ def literal_syndrome_masses(body, flat, blocks):
         parts.append((outer, matrices))
         offset += len(rows)
     assert offset == len(flat)
-    sums = [0]*8
-    outputs = [body.work_ids[j][0] for j in range(6)]
-    for free in product(BITS, repeat=2):
-        bits = {1: 1, 2: free[0], 3: 0, 4: free[1]}
-        for y in product(BITS, repeat=6):
-            word = sum((y[2*j] ^ y[2*j+1]) << j for j in range(3))
+    edges = len(body.parent_ids)-1
+    assert all(tuple(body.stage.reads[g]) == (g//2, g//2+1) for g in range(2*edges))
+    sums = [0]*(1 << edges)
+    outputs = [body.work_ids[g][0] for g in range(2*edges)]
+    pinned = {body.parent_ids[j]: b for j, b in body.stage.pins.items()}
+    unpinned = [v for v in body.parent_ids if v not in pinned]
+    selector, = body.selector_ids
+    for free in product(BITS, repeat=len(unpinned)):
+        bits = pinned | dict(zip(unpinned, free))
+        for y in product(BITS, repeat=len(outputs)):
+            word = sum((y[2*j] ^ y[2*j+1]) << j for j in range(edges))
             bits.update(zip(outputs, y))
-            for bits[5] in BITS:
+            for bits[selector] in BITS:
                 sums[word] += trace_chain([tab[tuple(bits[v] for v in outer)] for outer, tab in parts])
     return sums
 
