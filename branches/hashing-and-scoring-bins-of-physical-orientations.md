@@ -64,6 +64,33 @@ Pointwise approximate tilted draws also suffice for an approximate optimum. If a
 
 On the unsigned 24-copy physical path with disjoint opposed pairs, the signed tilt theorem supplies exact draws, relative tilted atom scores and \(c=1/3\) at every original fixed strength and private order. Thus the exact optimal menu for polynomially many efficiently identifiable bins takes expected polynomial time on this family. At a rank-\(b\) hash the worst supplied same-bin score costs at most \(3^b\) expected membership trials per requested hit. This result concerns the specified matched path and partition. [Physical tilted draws](drawing-fractional-powers-of-physical-matching-orientations.md) · [Executable partition sampler and controls](../experiments/exact_partition_menu.py)
 
+## The cost of scoring a specified output for two clause-defined bins
+
+Fix the unsigned matched physical path at any of the original strengths and choose one public private order and matching for each length. For every input formula the physical target and the output to be scored depend only on its size. The formula enters through the rule assigning an orientation to one of two bins. A deterministic factor-two approximation to the normalized probability of that supplied output under the optimal fixed-partition proposal would imply \(\mathrm P=\mathrm{NP}\). The reduction uses two scores and allows the bin containing the output to be specified by a CNF of width at most three.
+
+Let \(q_*=q(0^m)\). For a bin containing \(0^m\) of mass \(x\), put \(Z(x)=x^{3/2}+(1-x)^{3/2}\). The proposal probability of \((0^m,0^m)\) before complementing its second word is \(q_*^2/(Z(x)\sqrt{x})\). The reference partition gives the zero word its own bin of mass \(q_*\). Thus the ratio of the supplied-output score to its reference score is
+\[
+             \frac{Z(q_*)}{Z(x)}\sqrt{\frac{q_*}{x}},
+             \qquad 2^{-1/2}\le Z(x)\le1.
+\]
+The same ratio holds for one explicit complete microscopic output. Give every left edge zero parity and give each right edge exactly one output bit equal to one. Set the other Boolean bits and all ternary colors to zero on the path with free parents. At equal zero colors each ordinary microscopic factor is 342 and the one shifted spacer contributes 341. Both proposals use the same physical conditional at these parities, so its positive mass cancels. [Native microscopic controls](../experiments/specified_bin_atom_scores.py)
+
+Given a 3-CNF \(F\) on \(d\) bits with \(s\) clauses, take \(k=1+d+s\) core bits and \(m=3k+24\) total orientation bits. The core comprises a flag \(f\), the input bits and one helper \(z\) per clause. For each original \((\ell_1\vee\ell_2\vee\ell_3)\) impose
+\[
+          (\neg f\vee\ell_1\vee z)\ \wedge\
+          (\neg z\vee\ell_2\vee\ell_3).
+\]
+Also impose \((f\vee\neg y)\) on each bit \(y\ne f\), including every padding bit. Use satisfaction of this printed formula as the bin label. With \(f=0\), only the zero word qualifies. With \(f=1\), every qualifying assignment projects to a witness of \(F\), and every witness extends by fixed helper bits with all padding free. The other bin always contains a word with \(f=0\) and a nonzero padding bit. The reference singleton is itself specified by negative unit clauses.
+
+The tilt theorem bounds the probability of either bit value between \(1/3\) and \(2/3\) under arbitrary previous pins. Hence \(q_*\le(2/3)^m\), while every feasible assignment to the \(k\) core bits has cylinder mass at least \(3^{-k}\). When \(F\) is unsatisfiable the two scores coincide. When \(F\) is satisfiable their ratio is at most
+\[
+    \sqrt 2\,\sqrt{(2/3)^{3k+24}3^k}
+        =\sqrt 2\,(2/3)^{12}(8/9)^{k/2}<1/64 .
+\]
+Two factor-two scores therefore give a ratio at least \(1/4\) on NO and below \(1/16\) on YES. Comparing with \(1/8\) decides SAT. The construction and the two queries have polynomial size. A bounded-error quantum evaluator with the same guarantee on every supplied output would put SAT in BQP after amplification, which would give \(\mathrm P=\mathrm{NP}\) under \(\mathrm P=\mathrm{BQP}\). Such an evaluator remains an assumption.
+
+This is an obstruction to scoring a specified rare output with a formula-defined bin rule. The exact two-bin draw above takes at most \(2+\sqrt2\) expected tilted draws on the very same inputs. Relative scoring in expectation over generated outputs and the estimate of the optimum value \(C_1Z(x)^2\) retain their stated guarantees. For a linear hash of logarithmic rank, the deterministic tilt theorem supplies relative scores for every bin and tilted atom. Summing the \(2^b\) positive bin weights to compute \(Z\) and substituting in the two-word formula gives deterministic relative scores for every supplied supported output of that menu. [Deterministic affine-bin scores](deterministic-scores-for-fractional-matching-orientations.md)
+
 ## Finite checks
 
 Run `python3 -B experiments/hashing_physical_path_orientations.py`. Using rational target weights proportional to cubes gives rational tilted weights and exact diagonal costs. The script checks 5,581 hash menus, including 3,202 full-rank matrices, 36 exact collision means and 144 tail bounds. [Hash controls](../experiments/hashing_physical_path_orientations.py)
