@@ -1,5 +1,7 @@
 """Creation/deletion filtrations of terminal tables over the binary field."""
 
+from itertools import combinations
+
 from isolated_words_from_private_linear_fibers import basis
 from which_terminal_tables_survive_symmetric_rank_two_elimination import realizable
 
@@ -55,6 +57,23 @@ def main():
             slices[(h & w).bit_count() % 2] |= 1 << code
         assert slices[0] ^ slices[1] == v
         assert filtration(9, slices[0]) == filtration(9, slices[1])
+    majority = sum(1 << t for t in range(8) if t.bit_count() >= 2)
+    assert majority in exact
+    sparse_masks = 0
+    for mask in range(1 << 9):
+        triples = [(mask >> (3*i)) & 7 for i in range(3)]
+        errors = [t not in (0, 7) for t in triples]
+        syndrome = sum((((t ^ (t >> 1)) & 3) << (2*i)) for i, t in enumerate(triples))
+        assert sum((a & syndrome).bit_count() % 2 == 0 for a in range(64)) == (32 if any(errors) else 64)
+        for cap in range(sum(errors), 4):
+            pairs = (entry for k in range(cap+1) for entry in combinations(errors, k))
+            assert sum(all(entry) for entry in pairs) % 2 == (not any(errors))
+            sparse_masks += 1
+        for witness in range(8):
+            decoded = sum((t.bit_count() >= 2) << i for i, t in enumerate(triples))
+            reply = sum(((majority >> t) & 1) for i, t in enumerate(triples) if witness >> i & 1)
+            assert (reply & 1) == ((decoded & witness).bit_count() & 1)
+    print(f'{sparse_masks} sparse-mask promises, all 64 linear validators and all 8 majority replies.')
     print('All 255 nonzero three-site filtration profiles and the exact 3-, 6-, 9-site copy powers.')
     print('All seven nonconstant three-bit parities have equal filtered dimensions at either pinned output.')
 
