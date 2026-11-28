@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Independent sides under matched parity observations
+
+For $m$ opposed parity pairs on the unsigned printed XOR path, any mixture of independent left and right lists with weights $w_i$ has complete second moment at least $2^{0.99m}/(\sum_i\sqrt{w_i})^2$. Each side can have arbitrary internal dependence and the microscopic completion is unrestricted. The proof determines the exact optimum for any finite product menu size and any orientation marginal. A separate exact sampler handles every single round of disjoint unary, binary or ternary tables. [Proof and reproducible controls](sampling-disjoint-tables-of-physical-path-parities.md)
+
 ## Random information sets for the unguarded affine SAT evidence
 
 On a connected degree-eight family with $8g$ old clauses the random column basis reaches every assignment and passes with probability at most $(8\sqrt{33}/49)^g$. Two independent protected choices per cell force distinct native losses. A combined budget below $(17/98-\epsilon)g$ for changes to the frozen syndrome entries and decoded old sites still gives exponential failure. A sign-sensitive singleton vote passes the entire family. Pair-linear planted sources of degree 64 also give an exponential obstruction for sign-blind random bases. [Proof, sampler and exact controls](random-column-bases-on-the-sparse-affine-sat-evidence.md)

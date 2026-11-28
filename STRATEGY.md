@@ -18,6 +18,10 @@ Use the projected work and consistency scores for mandatory splitting. With at m
 
 Retire uniform choice of a failed old clause followed by a uniform literal flip as a generator on all legal proper frontends. The paired expander misses the largest verifier tolerance through every polynomial horizon. Use its linear perfect-word decoder to test algorithms that exploit occurrence roles. When imposing an additional occurrence split, count both the projected work updates and the boundaries between inconsistent clones before drawing a conclusion about the resulting walk. [Paired-expander proof and native control](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Polynomial binary-source repair](branches/when-uniform-failed-clause-repair-passes.md)
 
+## Shared orientations in a parity proposal
+
+Use the exact joint table draw as a control for a proposed approximation to one round of observations. For opposed pairs, splitting the two parity lists independently costs exponentially even with polynomially many product charts. The optimal finite product mixture is characterized by a partition of the orientations. A prefix with $t$ shared bits gives an executable comparison with cost $2^{m-t}$. For overlapping binary relations, first compute their connected components and the two possible orientations of each free component. [Joint sampler and product bounds](branches/sampling-disjoint-tables-of-physical-path-parities.md)
+
 ## Exact controls for the coupled parity readout
 
 Compute the rank, nullity and repeated pivot columns after existing pins. These give exact all-order physical sampling and deterministic relative counting in the proved ranges. Freezing all gates and colors makes different outputs independent and bounds the bias of every unsigned output character. Any extension to the general guarded first-edge problem must handle its short nonzero rows even when both global dimensions grow. [Physical algorithms and limits](branches/conditioning-the-physical-xor-path-on-coupled-parities.md)

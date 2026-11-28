@@ -36,6 +36,10 @@ Signed checkpoint `a18132c3` arrived after the cutoff and closes the full-input 
 
 On a connected satisfiable degree-four family, each variable in the signed quotient occurs in at least three tables. After exact low-degree elimination, a uniform satisfying draw from any maximal table forest passes the old verifier with probability below $(97/100)^k$ for $k$ cells. Eliminating the three-switch and four-site components together yields a perfect word even on square grids of growing residual width. [Native counts and component decoder](branches/a-clause-forest-after-bounded-exact-variable-elimination.md)
 
+## The cost of sharing matched orientations
+
+On the unsigned physical XOR path with $m$ disjoint pairs required to disagree, a mixture of products between the two lists of parities has full second moment at least $2^{0.99m}/(\sum_i\sqrt{w_i})^2$. Sharing a prefix of $t$ orientations and sampling the microscopic conditional law costs exactly $2^{m-t}$. For any orientation marginal, the optimal cost of $R$ product charts has an exact finite partition formula. The joint sampler for one round of disjoint tables on at most three parities runs in expected polynomial time at all original strengths and orders. [Proof and finite checks](branches/sampling-disjoint-tables-of-physical-path-parities.md)
+
 ## Parameterized physical sampling under coupled parity observations
 
 For compatible affine evidence on the 24-copy XOR path, logarithmic rank or logarithmic nullity on the involved edge bits gives an exact full conditional draw and deterministic relative scores at every original strength and order. A linked family of rank $\Theta(k/\log k)$ also admits both operations. For a separate sampler, a certified nonzero dual distance $D$ gives constant acceptance when $(2^r-1)\eta^D\le1$ at rank $r$. The unpinned cubic SAT evidence has distance at most three. [Algorithms, certificates and microscopic controls](branches/conditioning-the-physical-xor-path-on-coupled-parities.md)

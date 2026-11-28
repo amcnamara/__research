@@ -44,7 +44,7 @@ The other live questions at allocation concern late microscopic cycle escape, vi
 
 ## Coupled output observations on a repeated XOR path
 
-Logarithmic rank or logarithmic nullity on the involved edges now gives exact full sampling and deterministic relative counts under coupled affine evidence. Many repeated pivot columns also permit a linked family of rank $\Theta(k/\log k)$. Can an extensive matching of short cross-edge checks retain an exact draw at every original strength, where both dimensions are linear and every row has weight two? [Coupled parity theorem](branches/conditioning-the-physical-xor-path-on-coupled-parities.md) · [Local parity theorem](branches/observing-the-parity-of-the-physical-xor-outputs.md)
+Logarithmic rank or logarithmic nullity on the involved edges now gives exact full sampling and deterministic relative counts under coupled affine evidence. Many repeated pivot columns also permit a linked family of rank $\Theta(k/\log k)$. An extensive matching and all single rounds of disjoint tables on up to three parities admit exact full draws at every original strength. For overlapping signed binary equalities, can one sample the physical orientation of a growing connected component without enumerating all component orientations? [Disjoint-table result](branches/sampling-disjoint-tables-of-physical-path-parities.md) [Coupled parity theorem](branches/conditioning-the-physical-xor-path-on-coupled-parities.md) · [Local parity theorem](branches/observing-the-parity-of-the-physical-xor-outputs.md)
 
 ## Native loss on longer cold trajectories · November 28, 2026
 
