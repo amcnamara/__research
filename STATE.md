@@ -46,6 +46,10 @@ At rank $24k-\lceil\sqrt{k}\rceil$, polynomial mixtures with unit visible activi
 
 For two triangles sharing an edge at active disagreement odds \(t\), put \(r=2t/(1+t^2)\). The shared edge has odds \(tr^2\). Using isolated-triangle odds \(tr\) gives an exact exponentially growing moment on a chain of diamonds, even with exact outer-spin and bridge draws. Multiplying the odds by \(r\) gives an exact active sampler. When the bridges join designated shared endpoints, mixing the uncorrected rule with the passive product still gives full physical \(C\ge(31/32)^2(1+t^2/2)^k\) at original strengths. [Proof, optimality and finite checks](branches/sampler-counterexamples.md#the-shared-edge-of-two-equality-triangles)
 
+## Computable starting defects on frustrated triangles · November 28, 2026
+
+At \(t=1/3\) a uniform generator of the initial defect positions uses the optimal order \(k(5/9)^{2s}\) of fair seed bits at the fast cluster burn-in. Its full active moment is within \(1+O(1/k)\) of the independently seeded law on every final singleton mask. The seed bound with the specified sweep count is less than 12 times the sharp nonuniform optimum asymptotically. Exact endpoint densities are computable in polynomial time by summing separate groups of seeds. [Proof and generator](branches/explicit-defect-seeds-on-triangles.md)
+
 ## Fixed initial defects on a frustrated triangle chain · November 28, 2026
 
 For $k$ signed triangles joined by bridges, a Swendsen–Wang sweep factors in wall coordinates even when its retained clusters span several triangles. From any fixed minimum-error word, polynomial active importance cost requires and suffices that $k[(1-t)(1-t/2)]^{2s}=O(\log k)$. Independently randomizing the three possible initial defect positions in each triangle removes the slowest mode. Direct enumeration checked 24,960 spin transitions and 120 moments under both initializations. [Proof and checker](branches/cluster-recoloring-on-a-frustrated-cactus.md)
