@@ -60,20 +60,39 @@ def multiply(left, right, degree):
     return result
 
 
-class ProjectedTripleProduct:
-    """Truncate total raw Fourier degree before squaring; prefix tables retain interference."""
+def walsh_transform(values):
+    """Unnormalized Boolean Fourier transform, also used to evaluate a shell of characters."""
+    result = list(values)
+    width = len(result)
+    if not width or width & (width-1):
+        raise ValueError("the Boolean transform length must be a power of two")
+    step = 1
+    while step < width:
+        for base in range(0,width,2*step):
+            for i in range(base,base+step):
+                left,right = result[i],result[i+step]
+                result[i],result[i+step] = left+right,left-right
+        step *= 2
+    return result
+
+
+class ProjectedBlockProduct:
+    """Truncate total raw Fourier degree of repeated Boolean blocks before squaring."""
 
     def __init__(self, n, degree, coefficients):
-        if n < 1 or not 0 <= degree <= 3*n or len(coefficients) != 4:
-            raise ValueError("invalid triple count, degree, or number of coefficients")
+        self.alphabet = len(coefficients)
+        self.width = self.alphabet.bit_length()-1
+        if self.width < 1 or 1 << self.width != self.alphabet or n < 1 or not 0 <= degree <= self.width*n:
+            raise ValueError("invalid block count, Fourier table length or degree")
         self.n = n
         self.degree = degree
-        self.packet = [[0]*4 for _ in range(8)]
-        for word in range(8):
-            for mask in range(8):
-                j = mask.bit_count()
-                self.packet[word][j] += (-1)**((word & mask).bit_count())*coefficients[j]
-        norms = [c*a*a for c,a in zip(MULTIPLICITIES,coefficients)]
+        shells = []
+        norms = []
+        for j in range(self.width+1):
+            shell = [a if i.bit_count() == j else 0 for i,a in enumerate(coefficients)]
+            shells.append(walsh_transform(shell))
+            norms.append(sum(a*a for a in shell))
+        self.packet = list(zip(*shells))
         self.suffix = [[1]]
         for _ in range(n):
             self.suffix.append(multiply(self.suffix[-1],norms,degree))
@@ -91,23 +110,32 @@ class ProjectedTripleProduct:
                    for k,weight in enumerate(self.suffix[remaining]))
 
     def atom(self, word):
-        if word < 0 or word.bit_length() > 3*self.n:
-            raise ValueError("word outside the raw triple cube")
+        if word < 0 or word.bit_length() > self.width*self.n:
+            raise ValueError("word outside the raw block cube")
         prefix = [1]
         for i in range(self.n):
-            prefix = self.extend(prefix,(word >> (3*i)) & 7)
-        return Fraction(sum(prefix)**2,8**self.n*self.norm)
+            prefix = self.extend(prefix,(word >> (self.width*i)) & (self.alphabet-1))
+        return Fraction(sum(prefix)**2,self.alphabet**self.n*self.norm)
 
     def draw(self, rng):
         prefix = [1]
         word = 0
         for i in range(self.n):
-            candidates = [self.extend(prefix,x) for x in range(8)]
+            candidates = [self.extend(prefix,x) for x in range(self.alphabet)]
             totals = list(accumulate(self.mass(c,self.n-i-1) for c in candidates))
             choice = bisect_right(totals,rng.randrange(totals[-1]))
             prefix = candidates[choice]
-            word |= choice << (3*i)
+            word |= choice << (self.width*i)
         return word
+
+
+class ProjectedTripleProduct(ProjectedBlockProduct):
+    """A triple-symmetric amplitude with exact probability of passing its disjoint ORs."""
+
+    def __init__(self, n, degree, coefficients):
+        if len(coefficients) != 4:
+            raise ValueError("supply four degree-shell coefficients for a triple")
+        super().__init__(n,degree,[coefficients[i.bit_count()] for i in range(8)])
 
     def passing_probability(self):
         """Binomial inversion on exact all-failed prefix masses at the strict cutoff."""
