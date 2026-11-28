@@ -1,0 +1,54 @@
+# A uniform minority count and an isolated ground eigenspace on the full native gap
+
+A bounded-occurrence signed ternary NAE gap instance can be reduced to a regular one with a known scalar minority count. Every perfect word is in a public ground eigenspace, separated from the rest of the spectrum by a positive constant on both YES and NO. Finding a low-loss sign word still solves the original gap problem. There are also arbitrarily large connected satisfiable examples where signing every individual column of that projector misses a fixed fraction of the rows. This last statement concerns that specific rounding operation.
+
+## Regularizing the four-face equations
+
+Start with a proper signed NAE formula with \(m\) rows, \(n\) used sites, maximum occurrence \(D\), and signed row matrix \(C\). Form \(B=[C\mid I_m]\). Each of its four-literal rows prints the four signed ternary faces on those literals. In a block with signed values \(z_1,\ldots,z_4\), the number of failed faces is \((\sum z_i)^2/4\), by counting the positive signs. A passing block is balanced two against two, and each site is the minority on exactly one of its faces. Minimizing the failed faces over the private fourth sign gives precisely the original row failure. This four-face compiler and the conditioning of its rectangular matrix are earlier project results. [Four-face compiler](opposite-sheet-words-on-flat-nae-bases.md) · [Projector and flatness](complex-phases-on-the-opposite-sheet-kernel.md) · [Minority equation and tractable kernel charts](signs-in-a-public-minority-kernel.md)
+
+Write \(d_i\) for a site's block degree in \(B\), so \(1\le d_i\le D\), and put \(K=D+3\), \(q\ge K\). A fixed bound in place of the actual \(D\) gives one common \(K\) for a bounded-degree family. Take \(4q\) identical layers, grouped in \(q\) pairs on a left side and \(q\) pairs on a right side. Each pair has layers \(+\) and \(-\). On the two sets of pairs choose a connected simple cubic bipartite graph \(J\). Its remaining edges in the complete bipartite graph split into perfect matchings, by repeated bipartite matching. For each site \(i\), augment \(J\) by the first \(K-d_i-3\) of those matchings to form \(J_i\). For an edge \(ab\) of \(J_i\) print the four faces of the block
+\[
+            (x_{i,a,+},-x_{i,a,-},x_{i,b,+},-x_{i,b,-}).
+\]
+For the deterministic reduction take \(q=K\) and shifts \(0,1,2\) between cyclically numbered sides for \(J\); all remaining shifts are the matchings. No growing expander is needed for the reduction.
+
+Every output site belongs to \(K\) blocks and occurs in \(3K\) rows. The \(N=4q(n+m)\) sites support exactly \(KN\) rows. Every perfect word has the same minority count \(K\) at every site. Projecting each layer onto its source costs at most its number of failed internal faces. Conversely repeat an optimal source word, with optimal private values, in every layer; all padding passes. Thus the minimum number of output failures is exactly \(4q\,\mathrm{OPT}_{\rm source}\). If every source word loses fraction \(g\), every output word loses at least \(gm/[K(n+m)]\ge g/(4K)\). Output scopes are distinct if the source scopes are distinct: internal source-only faces inherit their old scope, private faces identify their own internal block, and a padding triple identifies its site and its layer edge. Connected sources give connected outputs. For a complete distinct-scope source one can use the bounded-occurrence native lift at additive error smaller than the starting soundness. Disconnected components can first be joined in a chain by a row on one site in each neighboring component and one fresh free site. These rows can all pass on every old word, add at most two occurrences to any old site and at most double the old row count. [Bounded-occurrence gap](two-plane-projection-choice.md) · [Distinct-scope gap lift](lifting-native-nae-with-small-pair-correlation-error.md)
+
+## What the projector exposes
+
+Let \(H\) be the signed block matrix of the regular construction and \(A\) the signed site comparison matrix of the actual output triples, with zero diagonal. Each pair in a block occurs in two faces, hence
+\[
+              A+2K I=2H^\top H,\qquad 4V(x)=\|Hx\|^2
+\]
+for every sign word \(x\). The kernel and its orthogonal projector have polynomial bit complexity by rational elimination.
+
+Let \(U\) be the layer subspace in which the plus-minus layer differences are constant across all left pairs and the opposite constant across all right pairs. Then \(\dim U=2q+1\). The padding at each site has precisely kernel \(U\), because the connected graph \(J\) enforces these differences on all its edges. If \(\lambda_J\) is the first positive eigenvalue of its ordinary combinatorial Laplacian, the padding quadratic form is at least \(2\lambda_J\) times squared norm on \(U^\perp\). In fact the pair-difference map multiplies norms by \(\sqrt2\) on antisymmetric pair coordinates, and changing the signs of the right differences gives the usual edge differences. Extra matching edges only add squares.
+
+The internal block form on all layers is \(I_{4q}\otimes B^\top B\), and \(BB^\top=I_m+CC^\top\succeq I_m\). In layer-first order this proves
+\[
+ \ker H=U\otimes\ker B,\qquad \dim\ker H=(2q+1)n,\qquad
+ \lambda_{\min}^{+}(A+2K I)\ge2\min(1,2\lambda_J).
+\]
+For fixed \(q=K\) this is a positive constant. Also \(\|H\|^2\le4K\) by its absolute row and column sums. For any sign word \(x\),
+\[
+        V(x)/(KN)\le \operatorname{dist}(x,\ker H)^2/N .
+\]
+In particular on NO every sign word has normalized squared distance at least \(g/(4K)\); on YES it can be zero. Equivalently, with \(P\) the real kernel projector, the maximum of \(x^\top P x/N\) over signs is one on YES and bounded below one by the same gap on NO. This is an instance of the positive semidefinite Grothendieck objective with a projector explicitly obtainable from a regular native comparison matrix. Existing approximation guarantees for that objective do not supply the required near-one threshold. [Bandeira, Kennedy and Singer](https://arxiv.org/abs/1308.5207)
+
+## A satisfiable control on which every projector column fails
+
+Use the six-site connected source below, with a minus sign denoting a negated literal. There are fifteen different scopes.
+\[
+\begin{array}{rrrrr}
+ (-3,4,6)&(-1,5,6)&(-1,2,3)&(1,3,-6)&(1,4,-6)\\
+ (4,-5,6)&(3,4,-5)&(2,-4,5)&(2,3,-4)&(-1,2,5)\\
+ (1,-2,4)&(-1,4,5)&(-2,4,6)&(1,3,-4)&(3,5,-6).
+\end{array}
+\]
+Its two constant words pass all rows. The kernel of \(B\) is the range of \(W=[I_n;-C]\), with projector \(P_B=W(I+C^\top C)^{-1}W^\top\). Calculate the six original-site entries in each of its 21 columns. All are nonzero. Their signs have original losses, in site order followed by the printed row order,
+\[
+        (1,3,3,3,2,3,\ 1,2,3,3,1,2,3,2,3,3,2,2,2,1,2).
+\]
+An independent integer determinant calculation gives \(\det(I+C^\top C)=111940\) and minimum absolute numerator ten among the 126 original-site entries at that common denominator. The regular projector is \(P_U\otimes P_B\). The first factor projects onto the pair means and the one additional unit vector of normalized left-right alternating pair differences. Its entries are the pair-mean projector plus \(\pm 1/(4q)\), and none vanish. Consequently signing *any* column, with any choices at zero private coordinates, loses at least one internal face in every layer. Its full native loss fraction is at least \(1/[21K]\), here \(1/273\). Permutations and site sign switches preserve the conclusion. The same source is satisfiable at every layer count. Taking arbitrarily large cubic bipartite Ramanujan graphs for \(J\) keeps \(\lambda_J\ge3-2\sqrt2\) and the spectral separation uniform as well. Only existence of this family is used. [Marcus, Spielman and Srivastava](https://arxiv.org/abs/1304.4132) · [Exact calculation](../experiments/regular_native_minority_kernel.py)
+
+The public value of the shift, a constant spectral separation and exact access to every projector entry are compatible with a complete SAT gap. In another transitive family the signs of a single, nonflat ground-projector column do recover the word. The two controls distinguish finding a useful vector *within* a known subspace from locating that subspace. A proposed way of combining its directions must still yield a word that beats the native NO threshold on the original coupled instances. [Positive column control](minority-counts-on-transitive-native-clauses.md)
