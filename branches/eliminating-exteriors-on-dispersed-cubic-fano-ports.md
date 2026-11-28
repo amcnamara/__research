@@ -40,3 +40,35 @@ Generate iid update maps in the past and double the horizon until their common i
 The checker forms all 23,328 signed series compositions of the literal endpoint tables at \(1/8\). Exactly 504 reach the cross-odds bound in (2). On the printed four-block graph it sums 3,072 complete pinned words, checks 192 port conditionals and 2,052 regions of coupled update maps. Thirty reconstructed samples, including scrambled gauges, inconsistent supplied siblings and partial exterior pins, reproduce the literal atom weight after all conditional factors are multiplied. [Exact port sampler](../experiments/cubic_fano_port_marginal.py) · [Literal controls](../experiments/check_cubic_fano_port_marginal.py)
 
     python3 -B experiments/check_cubic_fano_port_marginal.py
+
+## Exact draws and deterministic relative counts below the single-site contraction range
+
+For each fixed rational
+\[
+                    t>17-12\sqrt2,\qquad 0<t<1,
+\]
+the same arbitrarily signed and pinned native families admit both an exact expected-polynomial sampler and a deterministic relative approximation to their partition. This condition is equivalent to \(2\eta<1\), or \((1+t)^2<36t\). In particular it applies at \(1/32\). We use the one-child deletion identity for a binary marginal and count paths after deleting a parent. [Related computation-tree method for independent sets](https://doi.org/10.1145/1132516.1132538)
+
+Let \(v\) have remaining neighbors \(w_1,\ldots,w_d\), and let \(h_v\) be its current unary odds, including the fields induced by earlier pins. Remove \(v\). For the \(j\)-th child, earlier neighbors acquire the field \(K_{vi}(1,\cdot)\), later neighbors acquire \(K_{vi}(0,\cdot)\) and the current neighbor receives no field from this edge. Let \(R_j\) be its exact odds in the resulting graph. Telescoping the partition ratio from all parent-zero factors to all parent-one factors gives
+\[
+        R_v=h_v\prod_{j=1}^d
+        \frac{K_{vj}(1,0)+K_{vj}(1,1)R_j}
+             {K_{vj}(0,0)+K_{vj}(0,1)R_j}.
+\]
+At each child the parent has been deleted, so its remaining degree is at most two. An isolated vertex has its exact unary odds. At truncated leaves use odds one. In any of these recursions a port flip changes at most its original eight body tests and two rows per incident packet. An edge removed earlier contributes either its single fixed-neighbor field or no factor. Every retained endpoint summand still has port-flip ratio in \([t^2,t^{-2}]\). The log odds at a leaf therefore have absolute value at most \(D_0=14\log(1/t)\), including under arbitrary previously fixed ports.
+
+By (2) each internal edge propagates a log-odds error by a factor at most \(\eta\). With depth \(L\ge1\), the root error is at most \(3\cdot 2^{L-1}\eta^L D_0\). Each of the two log conditional probabilities is 1-Lipschitz in log odds. Scoring or sampling all \(k\) ports successively, including the fields from each selected prefix, gives a rational proposal \(q\) with
+\[
+               e^{-\delta}\le q(p)/\pi(p)\le e^\delta
+\]
+on every word using \(L=O_t(\log(k/\delta))\). Recursing through the entire residual graph is exact if it empties sooner. The finite binary tree has polynomially many nodes. The rational messages have polynomial bit length: products of constant-size local factors across the computation tree give their numerator and denominator partition sums after clearing denominators. A rational dyadic lower bound on \(\sqrt t\) gives a computable upper bound on \(2\eta\) strictly below one. The implementation also bounds \(D_0\) by \(14\lceil\log_2(1/t)\rceil\).
+
+For \(0<\varepsilon\le1\), set \(\delta=\varepsilon/2\) and return \(W(0)/q(0)\). The exact zero-word identity gives relative error at most \(\varepsilon\) in the full pinned native partition. The running time is polynomial in \(k\) and \(1/\varepsilon\) at fixed \(t\). For an exact sample, fix \(\delta=1/8\), draw and score a word using \(q\), and accept it with probability
+\[
+                  \frac{W(p)q(0)}{2 W(0)q(p)} .
+\]
+It is a valid rational probability because \(e^{1/4}<2\). Accepted port words have law \(\pi\), with acceptance probability \(q(0)/(2\pi(0))\ge e^{-1/8}/2>2/5\). Reconstruction from (1) then gives an exact full native draw. The constant-accuracy deterministic calculation suffices even for exponentially light words.
+
+On signed four- and eight-block graphs, 810 exact prefix odds agreed with enumeration, and all 816 scored atoms obeyed their pointwise envelopes. Two of the six measured depths truncated before exhausting the graph. All 272 atom scores on those two instances differed from the exact probabilities, and the rational rejection envelope still enclosed every atom. [Deletion, relative counting and exact rejection](../experiments/counting_cubic_fano_port_words.py) · [Prefix and envelope checks](../experiments/check_fano_port_deletion.py)
+
+    python3 -B experiments/check_fano_port_deletion.py
