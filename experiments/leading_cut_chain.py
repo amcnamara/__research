@@ -10,33 +10,45 @@ from crossed_control_rows_on_the_xor_path import CONTROLS, PrintedXorRing
 
 class ChainOrder:
     """Six physical parities per orientation, with separated, crossed and singly buffered repeats."""
-    def __init__(self, ring, signs, controls=CONTROLS):
+    def __init__(self, ring, signs, controls=CONTROLS, *, shield=2, preferred=None):
         self.signs = tuple(signs)
         self.n = len(self.signs)+1
         self.ring, self.controls = ring, controls
-        if (ring.sites != 6*self.n or ring.repeats < max(2, controls) or ring.equalities < 2*ring.work+5
+        self.shield = shield
+        if (type(shield) is not int or shield < 2 or ring.sites != 6*self.n
+                or ring.repeats < max(2, controls) or ring.equalities < shield*ring.work+2*shield+1
                 or any(s not in (0, 1) for s in self.signs)):
-            raise ValueError("expected six sites per orientation and enough original repeats and buffers")
+            raise ValueError("expected six sites per orientation and enough original repeats and shielding buffers")
         self.pairs = []
         for i, sign in enumerate(self.signs):
             left, right = 6*i+4, (6*(i+1)+2)^sign
             self.pairs.extend(((left, right), (left^1, right^1)))
-        self.marks = list(range(0, ring.sites, 6))
+        self.origins = list(range(0, ring.sites, 6))
+        if preferred is None:
+            self.markers = self.origins
+            self.marks = self.origins
+        else:
+            if (len(preferred) != self.n or any(v not in (None, 0, 1) for v in preferred)
+                    or ring.repeats % (2*shield)):
+                raise ValueError("hidden marks need one choice per cycle and identical buffers in each macro")
+            self.markers = [b+j for b in self.origins for j in (0, 1)]
+            self.marks = [b+1-v for b, v in zip(self.origins, preferred) if v is not None]
+        self.active = frozenset(self.marks)
         self.pair_blocks = len(self.pairs)*controls**2
-        self.blocks = self.pair_blocks+self.n*controls
+        self.blocks = self.pair_blocks+len(self.markers)*controls
         self.used = [0]*ring.sites
         for u, v in self.pairs:
             self.used[u] = self.used[v] = controls
-        for u in self.marks:
+        for u in self.markers:
             self.used[u] = 2
         self.prefix = [0]
         for count in self.used:
             self.prefix.append(self.prefix[-1]+controls*(ring.repeats-count))
-        self.demand_after = ring.total-3
+        self.demand_after = ring.total-shield-1
 
     def matchings(self):
         first, last = [], []
-        for base in self.marks:
+        for base in self.origins:
             for j in range(0, 6, 2):
                 first.append((base+j, base+j+1))
                 last.append((base+j+1, base+(j+2)%6))
@@ -52,36 +64,38 @@ class ChainOrder:
         return (site*c+control)*ring.repeats+used+local
 
     def original(self, position, *, coupled=True, marked=True):
-        """Return the original labeled occurrence, keeping two ordinary buffers between all macros."""
+        """Return the labeled occurrence, retaining the selected buffer run between consecutive macros."""
         ring, c = self.ring, self.controls
+        stride = self.shield+1
         if position not in range(ring.total):
             raise IndexError("row position outside this ring")
-        if position >= 3*ring.work:
+        if position >= stride*ring.work:
             if position == self.demand_after:
                 return ring.total-1
             return self.demand_after if position == ring.total-1 else position
-        if position >= 6*self.blocks:
-            rank, place = divmod(position-6*self.blocks, 3)
+        if position >= 2*stride*self.blocks:
+            rank, place = divmod(position-2*stride*self.blocks, stride)
             if place:
-                return ring.work+4*self.blocks+2*rank+place-1
+                return ring.work+2*self.shield*self.blocks+self.shield*rank+place-1
             return self.ordinary(rank)
-        block, place = divmod(position, 6)
+        block, place = divmod(position, 2*stride)
         if block < self.pair_blocks:
             group, within = divmod(block, c*c)
             u, v = self.pairs[group]
             i, j = divmod(within, c)
             left, right = (u*c+i)*ring.repeats+j, (v*c+j)*ring.repeats+i
-            step = 1 if coupled else 3
+            step = 1 if coupled else stride
         else:
             group, i = divmod(block-self.pair_blocks, c)
-            left = (self.marks[group]*c+i)*ring.repeats
+            site = self.markers[group]
+            left = (site*c+i)*ring.repeats
             right = left+1
-            step = 2 if marked else 3
+            step = self.shield if marked and site in self.active else stride
         if place == 0:
             return left
         if place == step:
             return right
-        return ring.work+4*block+place-1-int(place > step)
+        return ring.work+2*self.shield*block+place-1-int(place > step)
 
 
 def chain_partition(signs, edge_bonus, one_bonus=1):
