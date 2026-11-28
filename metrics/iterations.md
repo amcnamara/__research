@@ -1425,3 +1425,7 @@ The signed `3a273bf6` archive reproduced 726 fixed clause orders, 680 hidden-swi
 ## Thermal edits on the center-side XOR star chain · November 28, 2026 UTC
 
 The signed `2b558e84` archive checked 1,936 optimal square transports, 2,048 neighboring noisy-bridge configurations, 960 gauge and error records, and 4,725 count types. The rational $k=64,p=1/3$ control gave $C=6.93403905$ at cap 33. Another project researcher independently derived the fair-count upper bound and the clean-projection lower bound. [Proof and reproducible calculations](../branches/noisy-center-side-edits-on-the-xor-star-chain.md)
+
+## Strict Gram-selected odd cycles on NAE sources · November 28, 2026 UTC
+
+The signed `aaa9a417` archive checked an exact rank-three feasible Gram, all 300 symmetric dual entries, 18 helper ties and the $3/8$ strict primary margins. It integrated all 16,777,216 one-block raw words and verified 512 constructive sign-switched witness extensions. The maximal-threshold fair passing probability on one block is $104923/2097152$. [Proof](../branches/when-the-global-nae-gram-selects-an-odd-cycle.md) · [Checker](../experiments/gram_selected_nae_pairs.py)

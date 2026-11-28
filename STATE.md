@@ -1,5 +1,9 @@
 # Research state
 
+## Global signed-triangle Gram selection · November 28, 2026
+
+On a connected chain of satisfiable 21-row NAE blocks every globally optimal Gram selects three mutually inconsistent core oppositions per block, each by a strict $3/8$ margin. The reoptimized selected-edge mean error is exactly $1/28$. A rational rank-three Gram and a sum-of-squares identity certify the whole optimal face. The fair fallback passes with probability below $3^{-k}$ for $k$ blocks. The source-to-cover construction carries the failure of exact consistency to its specified cubic four-site cover. [Theorem, stability and scope](branches/when-the-global-nae-gram-selects-an-odd-cycle.md)
+
 ## Greedy opposed-pair selection on connected signed NAE sources · November 28, 2026
 
 Choosing uniformly among pairs consistent with all previously selected equations completes a connected $k$-block chain with probability $(5/9)^k$ for every fixed clause order. The optimal adaptive ordering reaches $(2/3)^k$. An initially consistent prefix usually excludes every below-threshold word, and the fair fallback has exactly $\operatorname{Bin}(k,3/4)$ false ordinary clauses. This gives exponential full physical moment at the original strengths after polynomial retries. The obstruction also holds when native triples meet at most once. [Proof and witness-derived controls](branches/greedy-opposed-pairs-on-a-connected-nae-source.md)
