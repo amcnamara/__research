@@ -16,6 +16,8 @@ The printed three-class chain admits parity propagation followed by weighted cla
 
 Every bounded-contact raw implementation puts exponentially little mass on the exact nested path, by finite energy on disjoint adjacent pairs. For the decision observable, a fixed-strength equality expander on the actual window ports suffices. A specified port has error at most \(32\lambda+4\,2^{-\kappa K/64}\) on the full doubly copied SAT image with all original ports free. The one-ring implementation uses only the native ternary entries and one ordinary connector cut. [Proof, physical comparison and literal checks](a-fixed-strength-port-readout-from-the-two-window-endpoints.md)
 
+On the actual augmented ring, starting at the exact cold endpoint, invariant kernels that change at most \(17M/18\) of the \(M\) padded window bits per step have full-law second moment at least \((1-4\,2^{-\kappa K/64})^2 2^{\kappa M/16384}/(T+1)\) on YES. Every old variable may change jointly. A transfer-based flip of the entire window that retains the old raw bits and selectors also has exponentially small cold acceptance. [Full physical shell, exact initializer and global controls](escaping-the-cold-augmented-port-window.md)
+
 ## A short sequence of port masks on the complete doubled image
 
 On the augmented endpoint ring, the exact joint law of the first port array followed by a passive residual has exponentially small free-copy passing probability, even though it gives the correct endpoint readout. [Cost of passive completion](passive-completion-after-supplying-the-entire-port-mask.md) · [Free-copy verifier and log-partition test](checking-the-free-copy-of-the-augmented-endpoint-ring.md)
