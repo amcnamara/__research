@@ -57,6 +57,20 @@ def doubled_incidence():
     good_p, good_q = 1-target[0], 1-proposal[0]
     assert good_p > F(99, 100) and good_q < 4*lam
     assert moment(target, proposal) >= good_p**2/good_q > 2**17
+
+    by_phase = [[sum(masses[x, c][phase] for x in labels) for c in labels] for phase in BITS]
+    passive, active = map(normalize, by_phase)
+    active_mass = F(sum(by_phase[1]), sum(sector))
+    for cap in (F(1, 256), active_mass, F(1)):
+        alpha = min(active_mass, cap)
+        clipped = [(1-alpha)*p + alpha*a for p, a in zip(passive, active)]
+        tv = sum(abs(p-q) for p, q in zip(target, clipped))/2
+        sector_tv = sum(abs(p-a) for p, a in zip(passive, active))/2
+        assert tv == (active_mass-alpha)*sector_tv
+        if cap == F(1, 256):
+            assert tv >= good_p-(1-clipped[0]) > F(3, 4)
+        else:
+            assert clipped == target
     return len(sites)**2, len(labels)
 
 
@@ -129,4 +143,4 @@ if __name__ == "__main__":
     atoms, bounds = native_splice()
     print(f"Verified {words:,} doubled incidence words and {masks} exact supplied mask masses.")
     print(f"Verified {atoms} physical Boolean atoms, {bounds} conditional splice comparisons, "
-          "both supplied-mask proposals and the uniform exponent.")
+          "both supplied-mask proposals, three center-marginal clipping checks and the uniform exponent.")

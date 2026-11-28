@@ -33,3 +33,15 @@ If the proposal is supplied the target marginal on the first-copy port and paddi
  \sum_z \pi_2(z)^2/Q_2(z)\ \ge\ p_N^2\,2^{125m-1}.
 \]
 The second inequality is Cauchy–Schwarz on passing words with the usual infinite value at a missing support point. Even polynomially many attempts with an explicit verification step succeed with exponentially small probability under this proposal. This prices the error specifically in completing the free copy, after granting correct endpoint information. The result supplies no lower bound on an algorithm that constructs a different residual or decides SAT directly from the supplied endpoint observable. [Finite controls](../experiments/passive_residual_from_supplied_masks.py)
+
+## Certifying the center marginal of the implemented sampler
+
+There is a single executable sampler on the packet-ordered complete image that runs in expected polynomial time at either promise. It draws the two original selector sectors with their exact conditionals and gives the active sector probability \(\min\{\pi(A),2^{-4N}\}\) for sufficiently large inputs. Write \(R_2\) for its output on the second-copy centers. On NO the cap is inactive, so \(R_2=\pi_2\) exactly. On YES even if every draw from its rare active branch passes, its passing probability is at most \(2^{-4N}+2^{1-125m}\). Therefore
+\[
+ \|\pi_2-R_2\|_{\rm TV}
+ \ \ge\ 1-8\,2^{-3N/64}-2^{-4N}-2^{1-125m}
+ \qquad(\mathrm{YES}).
+\]
+This tends to one after discarding every selector and all the new endpoint bits. [Exact NO sampler and clipped branch](passive-and-no-sampling-on-the-augmented-port-window.md#a-single-clipped-algorithm-with-an-exact-guarantee-on-no)
+
+As a consequence, it is coNP-hard to distinguish **exact** from distance at least \(3/4\) for the center marginal of this fixed sampler on the reduction image, when given the printed instance and the sampler description. Indeed an unsatisfiable input maps to exactness and a satisfiable input maps to the far case. The finitely many exceptional sizes can be decided separately. A deterministic polynomial-time accuracy test would imply P = NP. Even a polynomial-time verifier with polynomial-size certificates of accuracy on every exact input and sound rejection of every certificate on far inputs would place UNSAT in NP, hence imply NP = coNP. The reduction concerns certification from descriptions; granting samples from the target would allow its passing event to be tested directly.
