@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The short-window endpoint ratio, NO single-port odds and a two-sided finite-energy bound imply an exponentially reliable one-port SAT readout after explicit raw reweighting. A polynomial-time BQP sampler for this augmented law would supply SAT decision. [Endpoint inputs](../branches/a-short-window-of-native-port-queries.md) · [Field and positive relaxation](../branches/a-geometric-field-on-the-short-port-window.md)
+
 The bounded-occurrence NAE gap feeds a linear degree-four occurrence network with terminal minority penalty exactly equal to the number of occurrence bits changed by majority rounding. The three-class diamond then preserves the absolute optimum, producing a connected chain with ordinary gap at least g/(16416D). A uniform BQP below-gap word constructor on every YES would transfer SAT to BQP. [Construction and gap accounting](../branches/a-calibrated-gap-on-three-class-fano-chains.md)
 
 Each three-class orientation table is even under global reversal. Its numerical expansion therefore has only a constant and pair couplings. Adding the couplings before optimizing exposes planar and sign-consistent graphs after a small vertex deletion. Lifting a minimizer gives the certified coherent loss. [Recovery and hard-image obstruction](../branches/optimizing-the-three-class-fano-cost.md)
