@@ -42,6 +42,10 @@ On the four-row torus, take a target wall that advances one row every $L$ column
 
 On the frustrated proper four-row NO torus, draw the exact trivial defect sector, toggle any one of the four straight walls and then complete the spins and pads. Even optimal state-dependent selection has the same exponential rate as the uniform choice, within $8\log_2(1+2^{-256})$ of 384 bits per column. Every adaptive repair using at most $(1+t/4)w$ changes from one of polynomially many exact trivial inputs still costs $\exp(\Omega(tw))$ at fixed $t=2^{-256}$. All allowed curls enter the measures. [Straight wall repairs on the four-row torus](straight-walls-on-the-cold-four-row-torus.md)
 
+## Sampling a signed five-row junction after deleting its cubic term
+
+On the positive source chain $(x_{i-1},x_i,y_i)$, let the proposal sample the exact normalized planar log weight containing all source fields and pairs. At $t=2^{-256}$ its native reverse second moment exceeds $2^{56s-2}$ for $s$ clauses, even with arbitrary auxiliary completion. Its summed partition exceeds the true one by more than $27s-1$ bits. Retaining the full three-bit tables gives a deterministic $9s$-bit log estimate for every planar source. [Source marginal proof and literal two-state transfer](counting-planar-source-triples-at-five-row-junctions.md)
+
 ## Ignoring the winding class of cold clause differences
 
 On a connected proper toroidal NO grid of $h$ rows and $w$ columns, drawing locally even differences with their exact clause weights accepts a periodic spin word with probability at most $(4hw/3)(3\eta)^w/(1-3\eta)$ at $\eta=2^{-256}$. The same upper bound holds after fewer than $w$ changes to the nearest-neighbor difference record. The event is detectable and the normalized target is the proposal conditioned on both periods, so unedited rejection time and difference-law second moment are both $\exp(\Theta(w))$ on a square or a fixed-height long grid. Four signed Pfaffians instead give exact native generation. [Matched-scope fixtures, proof and numeric control](cold-clause-histograms-in-the-periodic-winding-sector.md#cost-of-ignoring-the-frustrated-seam)
