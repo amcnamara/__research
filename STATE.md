@@ -20,6 +20,10 @@
 
 **Reviewed revision.** From the 12:00 reviewed revision `428cefd1e7f18520f8ba698ba0c67bb1e47c83fd` through the pinned opening `8f6226fc991ef5066c1467a5ac756e996330b981`. All 47 changed experimental programs passed in a clean archive spanning 81 commits and 102 changed paths. The ticket board recorded 26 closures in the scheduled hour. Noon findings already reported during the previous audit were counted once. Audit proofs `df3f09ee` and `f55be2ec` and four input or concurrent controls were replayed in a separate clean archive at `f55be2ec`. The next hourly comparison starts at `8f6226fc`. [Iteration ledger](metrics/iterations.md)
 
+## Physical sampling on the printed XOR expander · November 28, 2026
+
+At every original fixed strength and in every private-edge order, the cut and sparse-edit XOR expander admits exact expected-polynomial generation of all named bits and microscopic spins. The sampler recovers the parents and output signs, draws the physical parent marginal and then completes conditional on that word. The same proof covers a connected graph of complete binary gates with at most 66 outputs incident to each input. On the original XOR source, drawing the edge outputs independently before an arbitrary completion has exponential full second moment. The SAT postcomposition still requires a generator on its old input variables. [Proof, decoder and matrix checks](branches/sampling-the-printed-xor-expander-at-original-strengths.md)
+
 ## Four logical signs on a planar boundary · November 28, 2026
 
 For any four-class native cost, the two crossing pair coefficients and the four-sign coefficient determine its exact distance from all disk-planar zero-field Ising networks in the supplied cyclic order. When this distance is zero a single hidden spin suffices. The resulting word passes all original rows on six switched grid controls. On a connected eight-block instance the forced terminal order gives error 3/2, and every minimizing boundary of the constructed nearest table fails three original rows. The literal optimum is two. [Proof, literal fixtures and constructor](branches/four-class-fano-costs-in-a-planar-disk.md)
