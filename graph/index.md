@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Native circuit depth on a cycle.** Signed quartet contraction gives the exact even wall law. A coherent anchor history expansion followed by Hölder over translated disjoint supports gives the edited-candidate moment lower bound. An addressed native parity computation gives the constant-cost linear-depth upper bound. [Proof and scope](../branches/alternating-heads-in-native-phase-circuits.md)
+
 **Cyclic overlapping failures and Fourier support.** Open transverse-field ground energies approximate the periodic density within twice the clause penalty per block. The constrained ground vector gives matching block products. A translated sixteen-site bound and a rational order-two Markov amplitude isolate the critical fraction. A doubled cyclic transfer scores the degree projection. [Variational formula and source law](../branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md)
 
 **Consistently signed raw variables.** Every preferred literal flip increases each incident five-row weight by a factor greater than $15/7$. Sequential exposure dominates independent biased bits. A two-state Fourier norm bounds the same count statistic for every raw polynomial of restricted degree, even with globally informed edits. [General selected-site proof](../branches/unate-source-bits-in-the-full-five-row-law.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## Circuit depth on an alternating-head cycle · November 28, 2026, 23:49 UTC
+
+On the even $k$-head cycle with $\lceil\log_2 k\rceil$ signed pad quartets per edge, both full native laws place $1-O(k^{-498})$ mass on two alternating head words. A circuit respecting translation by one head has full importance cost $2^{\Omega(\sqrt{k})}$ through $\sqrt{k}/2$ native cost layers, allowing the true coherent anchor, polynomial attempts, $k/8$ informed head edits and arbitrary completion. Two uniform pulses already pass the source verifier with exponentially high probability. A $33k+3$-layer addressed circuit dominates every head atom within $2e$, and the even-wall construction samples the entire printed law exactly. [Proof and complete-word controls](branches/alternating-heads-in-native-phase-circuits.md)
+
 ## Mixed copies at the native split-walk boundary · November 28, 2026, 23:34 UTC
 
 On the actual passive-start split paired expander, the number of mixed core fibers is at least three tenths of the directed active-to-empty boundary, up to sublinear error, throughout every polynomial horizon. The earlier balanced passing words with wholly coherent donors therefore stay a linear edit distance away. A positive fraction of all mixed fibers must contain at least three occurrences of each value. Mixed balanced passing controls still exist, and the probability of native first passage remains open. [Cut drift, minority counts and printed controls](branches/mixed-copy-fibers-on-the-active-split-expander-cut.md)

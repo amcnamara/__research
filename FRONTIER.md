@@ -1,5 +1,9 @@
 # Research frontier
 
+## The effect of coherent anchor histories on cycle depth · November 28, 23:49 UTC
+
+Can translation-invariant coherent use of the common anchor give bounded full importance cost in sublinear depth on the repeated $k$-head cycle? The proved lower bound extends through $\sqrt{k}/2$ with a polynomial candidate menu and $k/8$ arbitrary edits. A single linear-depth circuit with a fixed anchor dominates every target head atom within $2e$ and admits exact conditional completion. Two uniform layers suffice for the source verifier on this family. [Depth range and exact target](branches/alternating-heads-in-native-phase-circuits.md)
+
 ## Dense frustrated locations after private evidence · November 28, 20:16 UTC
 
 Can one sum or sample an extensive set of close frustrated records collectively with arbitrary private preferences? Mark distance four in each remaining run, or a logarithmic vertex cover of closer pairs, already gives exact native sampling and deterministic relative counting. At full density a specified one-site private heat bath is exponentially slow on a connected gap-NO family. The open test is an algorithm for the joint record law across those close pairs. [Positive and negative scopes](branches/private-evidence-and-four-position-frustrated-records.md) · [Dense cut and collective move](branches/a-wall-barrier-for-the-all-frustrated-triangle-heat-bath.md)
