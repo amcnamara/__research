@@ -1,5 +1,9 @@
 # Research state
 
+## Polynomial tilts of labeled clause failures · November 28, 2026, 21:25 UTC
+
+For $n$ disjoint proper OR triples on the connected native printing, the least polynomial degree bringing mean loss strictly below $3n/32$ is $\delta_* n+\Theta(n^{1/3})$, with $\delta_*=(\sqrt{29}-\sqrt{21})^2/256$. Below this fraction by a fixed amount, every squared failure-bit polynomial passes with exponentially small probability. Above it a rational tilt passes with exponentially high probability. The family also has a direct perfect word. [Finite degree, written witnesses and native moment lower bound](branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md)
+
 ## Loss moments on the original parity fiber · November 28, 2026, 21:15 UTC
 
 A negative direction of the quadratic moment matrix suffices to extract a strict passing word on the signed five-row source. It returned zero loss on connected inputs of supported ranks 99 and 331 where both prior pin tests missed. On another connected bounded-occurrence family, opposite promises share every loss moment through $c\log s$ on the actual intact fiber. Their native log partitions differ by more than $18s$ bits. The general conditional implication remains open. [Witness algorithm and moment obstruction](branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
