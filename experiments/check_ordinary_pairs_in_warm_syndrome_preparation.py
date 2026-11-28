@@ -207,6 +207,18 @@ def degree_24_packing():
     probes = {star.tips[0] for star in stars}
     assert all(len(probes & set(row)) <= 1 for row, _ in retained)
     assert len({v for packet in packets for v in packet.sites}) == 5*len(packets)
+    pivots = {}
+    anchors = set(forbidden) | {star.center for star in stars}
+    for i in anchors:
+        mask = sum(1 << v for v in full[i])
+        while mask and mask.bit_length() in pivots:
+            mask ^= pivots[mask.bit_length()]
+        assert mask
+        pivots[mask.bit_length()] = mask
+    # The a=0 triples identify each column's three copies, and a=1 connects successors.
+    for i in range(side):
+        assert rows[24*i] == (1+i, 1+side+i, 1+2*side+i)
+        assert rows[24*i+1][1] == rows[24*((i+1) % side)][1]
     return len(rows), len(clauses), len(packets), len(probes)
 
 
