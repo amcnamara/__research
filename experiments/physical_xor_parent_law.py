@@ -105,15 +105,21 @@ class ParentStage:
     def probability_one(self, b):
         return F(1, 2) if b else self.base.penalty / (1+self.base.penalty)
 
+    def reference_probability(self, b, parents, word):
+        p = self.probability_one(b)
+        return p**sum(word) * (1-p)**(len(word)-sum(word))
+
+    def draw_reference(self, b, parents, rng):
+        return {i: int(coin(self.probability_one(b), rng)) for i in parents}
+
     def activity(self, b, component):
         if 2*sum(v < self.base.n for v in component) > self.base.n:
             return F(0)
         tau, opened, groups, parents, lefts = self.local(b, component)
-        p = self.probability_one(b)
         total = F(0)
         for word in product(BITS, repeat=len(parents)):
             h = {**self.pins, **dict(zip(parents, word))}
-            parent_mass = p**sum(word) * (1-p)**(len(word)-sum(word))
+            parent_mass = self.reference_probability(b, parents, word)
             total += parent_mass * sum(self.local_ratio(b, tau, groups, h, dict(zip(lefts, cs)), opened)
                                        for cs in product(COLORS, repeat=len(lefts)))
         return self.theta**len(opened) * total
@@ -124,7 +130,7 @@ class ParentStage:
         if 2*defects > self.base.n:
             return None
         tau, opened, groups, parents, lefts = self.local(b, component)
-        drawn = {i: int(coin(self.probability_one(b), rng)) for i in parents}
+        drawn = self.draw_reference(b, parents, rng)
         h = {**self.pins, **drawn}
         scalar = self.local_ratio(b, tau, groups, h, {}, ())
         if not coin(scalar / self.base.penalty**defects, rng):
@@ -188,6 +194,21 @@ class ParentStage:
             upper += hi
         return self.scale*lower*(1-F(1, 1 << self.base.n)), self.scale*upper
 
+    def draw_chart(self, b, gas, rng):
+        components = gas.sample(gas.host, rng)
+        support = frozenset().union(*components)
+        tau, _ = self.base.objects(b, support)
+        if b != int(2*sum(tau) > self.base.n):
+            return None
+        h = dict(self.pins)
+        for c in components:
+            bits = self.trial(b, c, rng)
+            while bits is None:
+                bits = self.trial(b, c, rng)
+            h.update(bits)
+        h.update(self.draw_reference(b, self.free - h.keys(), rng))
+        return tuple(h[i] for i in range(self.count))
+
     def prepare_sampler(self):
         gases = tuple(self.gas(b) for b in BITS)
         choose = chart_selector(gases, tuple(self.reference(b) for b in BITS))
@@ -196,20 +217,9 @@ class ParentStage:
             rng = SystemRandom() if rng is None else rng
             while True:
                 b = choose(rng)
-                components = gases[b].sample(gases[b].host, rng)
-                support = frozenset().union(*components)
-                tau, _ = self.base.objects(b, support)
-                if b == int(2*sum(tau) > self.base.n):
-                    break
-            h = dict(self.pins)
-            for c in components:
-                bits = self.trial(b, c, rng)
-                while bits is None:
-                    bits = self.trial(b, c, rng)
-                h.update(bits)
-            for i in self.free - h.keys():
-                h[i] = int(coin(self.probability_one(b), rng))
-            return tuple(h[i] for i in range(self.count))
+                h = self.draw_chart(b, gases[b], rng)
+                if h is not None:
+                    return h
         return draw
 
 
