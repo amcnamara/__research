@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Uniform completion and greedy decisions after XOR packet extraction
+
+On a connected degree-eight YES family the probability that a uniform affine completion passes the original verifier is at most $(\sqrt3/2)^n$. A connected eleven-regular family defeats ordinary conditional expectation in a specified site order. At three free bits per cell, even the largest available decrease over every parity halfspace gives loss $3n$ against a strict $43n/16$ cutoff, independently of basis and tie rule. Selecting a word from polynomially many uniform attempts leaves exponential physical second moment. Exact component counting samples verified words directly in all the bounded-rank cases. [Proofs, probabilities and signed controls](connected-residual-clauses-after-parity-extraction.md)
+
 ## Memory across guarded syndrome cuts
 
 For the connected physical XOR path with the guarded expander observations, every order and every subcubic tree layout has a cut carrying \(h=\Omega(k)\) old bits deterministically readable on both sides. At the original fixed strengths one physical output flip in each of a bounded number of blocks changes any one of these bits within the evidence, giving a uniform two-value conditional floor \(\epsilon>0\). For chart-specific layouts and an arbitrary microscopic completion, the full reverse moment is at least \((1-\epsilon)^{-h}/(\sum_j\sqrt{w_jS_j})^2\), where \(S_j\) bounds each chart's classical state count, quantum memory dimension, or probability-matrix rank at the cut. The explicit families cover both SAT promises with the same scopes. On low-width instances a syndrome trellis computes both switch masses in the homogeneous reference and samples an exact compatible word. [Memory lower bound and finite controls](common-bits-across-every-guarded-syndrome-order.md) · [Constructive reference sampler](summing-the-first-edge-on-an-affine-syndrome-trellis.md)

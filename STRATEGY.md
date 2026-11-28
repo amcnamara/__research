@@ -1,5 +1,9 @@
 # Research strategy
 
+## Using the residual clauses after parity extraction
+
+Compute the strict mean certificate and the independent components of the signed loss expansion. Logarithmic component rank gives an exact verified word even when affine rejection is exponentially costly. Larger components require a way to retain the dependence between their characters or to find a verified word directly. The best individual parity decrease already fails on ternary components of rank three. [Loss certificates](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Three-bit obstruction and component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)
+
 ## Crossing the guarded affine switch
 
 Retire the helper-summed one-site heat bath from a fair old word as a universal verified generator. On guarded quartets, choosing false heads and accounting for their reverse selection halves the required reference block fraction. The full physical Barker update passes at a radius of $37.75\%$ using exact choices between two weighted old words. Use this family to check a candidate's update and its cost. Extending the move to residual clauses requires both a recognizable set of beneficial simultaneous edits and an efficient comparison of the two candidate masses. [One-site failure and literal reordering](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Reversible crossing](branches/invariant-head-moves-on-the-guarded-quartets.md)

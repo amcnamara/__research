@@ -1,5 +1,9 @@
 # Research state
 
+## Native SAT loss on the extracted parity space
+
+A sparse Walsh calculation gives a deterministic strict pass whenever the uniform residual mean is at most $m/16$, including equality on YES. Uniform completion can nevertheless require exponentially many retries on connected degree-eight inputs. On a second family even the best single parity pin at every step gives a final loss above threshold for every tie rule. Independent components of the Walsh support of logarithmic rank give exact loss counts and uniform verified draws. [Strict certificate](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Counterexamples and exact generation](branches/connected-residual-clauses-after-parity-extraction.md)
+
 ## The helper-summed switch on connected affine evidence
 
 The one-site heat bath has an exact exponential waiting-time rate for a passing old word on a degree-eight YES family. All four suffix signs of each quartet make the switch-zero reference uniform. A block chosen before seeing the heads must include slightly more than three quarters of them. Choosing false heads to change and pricing the reverse choice gives a sharp reference threshold of $0.376989n$ at $\epsilon=2^{-356}$. On the actual physical law a cap of $0.35n$ head edits per crossing gives exponentially small passing probability through polynomial time. An executable reversible move changing $\lfloor0.3775n\rfloor$ heads passes in one step with probability $1-e^{-\Omega(n)}$ from the fair initializer. [Reference waiting time](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Fixed blocks](branches/how-many-heads-must-cross-with-the-affine-switch.md) · [Physical bounds and implementation](branches/invariant-head-moves-on-the-guarded-quartets.md)
