@@ -66,6 +66,34 @@ On the full physical law, every completion preserving these output probabilities
 \]
 The isolated active packet instead has fixed error probability $2\lambda/(1+\lambda)^2$. The existing bounded-depth packet sampler uses the two selector phases and a bridge correction to sample the full physical law at its certified fixed strengths. [Physical factors and body clauses](interior-selector-marginal.md) · [Exact bounded-depth sampler and parameter scope](causal-polymer-rejection.md)
 
+### Independent check of the conditional triple transfer
+
+The transfer at revision 56c33dbc holds at every finite path length. Taking the local three-site inequality as the premise, the fixed-strength physical bound can be sharpened to
+$$
+ C(\pi,Q)\ \ge\ \frac{2^{k/22}}{16(\sum_j\sqrt{w_j})^2}
+              \ \ge\ \frac{2^{k/22}}{16R}.
+$$
+Here $w_j$ are the probabilities of the $R$ components for the given formula. The proof applies to any component laws with the conditional property below, including ones with arbitrary dependence across their blocks.
+
+Let $P=P_3^{\otimes k}$ on the observed triples, where $P_3$ gives $000$ and $111$ probability $1/2$ each. Call a prefix *clean* if all its triples are endpoints. For one component $q$ and each clean prefix $z$ with $q(z)>0$, let $a_z,b_z$ be its two next endpoint probabilities conditional on this prefix, summing all other visible and hidden sites. The local promise used here is $h_z=(\sqrt{a_z}+\sqrt{b_z})/\sqrt2\le\sqrt c$, where $c=31/32$. In a positive terminal law the conditional is obtained by setting the forbidden activity to zero at each observed prefix site. For every next triple its unnormalized pinned mass is precisely the sum of complete joint weights with those two observations. The sum of these eight masses is the prefix weight, so normalizing also includes the change in the hidden law given the prefix.
+
+Under $P$, let $Y_i=\sqrt{2^i q(Z_1,\ldots,Z_i)}$, with $Y_0=1$. Its expectation is the affinity of the first $i$ observed triples. At a positive clean prefix the two equally likely target extensions give $\mathbb E_P[Y_{i+1}\mid z]=Y_i h_z$. At a zero-mass prefix every extension also has zero mass. Thus $\mathbb E_P Y_k\le c^{k/2}$ with no condition on histories containing an off-code triple. More precisely the ratio of successive expectations, when the denominator is positive, is the mean of $h_z$ under prefix weights proportional to $\sqrt{P(z)q(z)}$. An independent block law putting $c/2$ on each endpoint and splitting $1-c$ among the other outcomes attains both $H(P,q)=c^{k/2}$ and $C(P,q)=c^{-k}$.
+
+For the visible mixture $Q_{\rm obs}=\sum_j w_jq_j$, the pointwise inequality $\sqrt{\sum_j w_jq_j}\le\sum_j\sqrt{w_jq_j}$ gives $H(P,Q_{\rm obs})\le c^{k/2}\sum_j\sqrt{w_j}$. The component index is chosen once per draw. If every clean word has positive proposal probability, Hölder applied to $P=(P^2/Q_{\rm obs})^{1/3}(\sqrt{P Q_{\rm obs}})^{2/3}$ on the clean support gives $1\le C(P,Q_{\rm obs})H(P,Q_{\rm obs})^2$ after cubing. If a clean word is missing, the full physical moment is infinite. Cauchy–Schwarz on each observation fiber and pointwise domination $\pi_{\rm obs}\ge\alpha P$ now give $C(\pi,Q)\ge\alpha^2/H(P,Q_{\rm obs})^2$. These are finite-distribution instances of data processing and order monotonicity for Rényi divergence. [Van Erven and Harremoës](https://doi.org/10.1109/TIT.2014.2320500)
+
+For the physical factor, the $k+1$ path bits give exactly two preimages of every difference vector. All selectors active, zero violations and arbitrary rewards contribute $2^{N+k+1}U_*$ after the common ring scales are removed. At fixed parent bits, enumeration of the output and four private gate bits gives violation-count coefficients $(1,5,10,10,5,1)$ for each XOR packet. Its weight sum is $(1+u)^5$ for the inflated penalty $u=\lambda\rho^{2a}\le2^{-95}$. There are $24k$ packets, $96k$ clauses and $N\le16\cdot96k$ selectors. The active homogeneous partition is $2^{N+k+1}(1+u)^{120k}$, whereas the passive one is at most $2^N$. The selector minority sum costs at most $(1+u)^N$, and the bridge comparison with the clean word costs at most $\rho^2\le2$ in addition to replacing $\lambda$ by $u$. This gives $\alpha\ge[4(1+u)^{1656k}]^{-1}$. To check the remaining exponent without logarithmic rounding, let $m=22\cdot3312$. The integer inequalities $100\cdot32^{22}>201\cdot31^{22}$ and $201m<2^{95}$ give
+$$
+ (1+u)^m\le(1-mu)^{-1}<201/200,\qquad
+ \big[(32/31)/(1+u)^{3312}\big]^{22}>2 .
+$$
+The first bound follows by comparing binomial coefficients to $m^j$ and summing a geometric series. This proves the stated physical inequality at the original strengths. [Selector and bridge comparison](#transferring-the-uniform-code-to-the-physical-ring)
+
+**A shared switch defeats the unconditioned test.** With probability $p=23/24$ draw $P$, and otherwise draw all $k$ triples independently and uniformly on their eight outcomes. This full-support law has unconditioned squared affinity $31/32$ at every triple. After the first clean triple its next squared affinity is $123/124$. Its clean second moment is exactly $[p+(1-p)4^{-k}]^{-1}$, tending to $24/23$. In the two-block case the joint squared affinity is $123/128>(31/32)^2$. Even for an arbitrary full physical target, mixing that target with weight $c$ and an off-code law with weight $1-c$ keeps every unconditioned triple affinity squared at most $c$ while $C(\pi,Q)\le1/c$, provided the off-code law always prints a nonendpoint in each observed triple. This is a probability counterexample to the weaker premise. Sampling that mixture requires access to its target component.
+
+Exact checks cover 27,000 two-level history-dependent kernels, two disjoint-support components at six path lengths, and 192 hard-pinning comparisons with hidden sites. Of the latter, 167 prefixes allowed conditioning and 25 had zero mass. The same script reconstructs all four XOR packet histograms from the guard rows and checks the finite exponent by integer arithmetic. [Independent reproducer](../experiments/conditional_triple_transfer.py)
+
+    python3 -B experiments/conditional_triple_transfer.py
+
 ### A fully coupled nonstable example with an exact moment
 
 Let $F_7$ be the feasible-set polynomial of the seven-site matrix with row masks $(98,57,112,26,46,55,69)$. Give the 24 sites in each path block types with multiplicities $c=(4,4,4,3,3,3,3)$. Form $B$ by assigning $B_{ij}$ the original matrix entry for the types of $i,j$, including the diagonal. Use the matrix
