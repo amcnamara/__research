@@ -144,8 +144,8 @@ def square_links(side):
             if i+di < side and j+dj < side]
 
 
-def component_witness(reduced):
-    """Enumerate small components off high-degree sites and solve their projected binary tests."""
+def project_small_components(reduced):
+    """Return hub costs and minimizing fillings of every bounded off-hub component."""
     hubs = {v for v in reduced.remaining if len(reduced.incident[v]) >= 5}
     unseen = set(reduced.remaining)-hubs
     tests = [(s, reduced.costs[s]) for s in reduced.scopes if set(s) <= hubs]
@@ -174,6 +174,12 @@ def component_witness(reduced):
                     costs[outer], fills[outer] = loss, inner
         tests.append((boundary, costs))
         choices.append((body, boundary, fills))
+    return hubs, tests, choices
+
+
+def component_witness(reduced):
+    """Enumerate small components off high-degree sites and solve their projected binary tests."""
+    hubs, tests, choices = project_small_components(reduced)
     clauses = []
     for scope, costs in tests:
         bad = {bits: int(value > 0) for bits, value in costs.items()}
