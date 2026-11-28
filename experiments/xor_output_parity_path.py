@@ -24,6 +24,25 @@ def parity_suffix(pairs):
     return tails
 
 
+def output_pairs(groups, tables):
+    return [tuple(sum(weight for weight, word in zip(t, group.words) if word[0] == y) for y in BITS)
+            for group, t in zip(groups, tables)]
+
+
+def sample_work_words(groups, tables, remaining, rng):
+    if remaining is None:
+        return [group.words[weighted_index(t, rng)] for group, t in zip(groups, tables)]
+    pairs = output_pairs(groups, tables)
+    tails = parity_suffix(pairs)
+    words = []
+    for j, (group, t) in enumerate(zip(groups, tables)):
+        y = weighted_index([pairs[j][x]*tails[j+1][remaining ^ x] for x in BITS], rng)
+        index = weighted_index([w if bits[0] == y else 0 for w, bits in zip(t, group.words)], rng)
+        words.append(group.words[index])
+        remaining ^= y
+    return words
+
+
 class ParityStage(ParentStage):
     def __init__(self, source, syndromes, copies=24):
         super().__init__(source.base, source.reads, source.count, source.pins)
@@ -42,16 +61,27 @@ class ParityStage(ParentStage):
             raise ValueError("inconsistent path output multiplicities")
         if not self.syndromes.keys() <= by_edge.keys() or any(z not in BITS for z in self.syndromes.values()):
             raise ValueError("a syndrome must name a path edge and a Boolean parity")
-        self.edge_groups = tuple(tuple(gs) for _, gs in sorted(by_edge.items()))
+        self._set_output_blocks(tuple(tuple(gs) for _, gs in sorted(by_edge.items())))
+        self.targets = tuple(self.syndromes.get(e) for e in sorted(by_edge))+(None,)*(len(self.members)-len(by_edge))
+
+    def _set_output_blocks(self, blocks):
+        self.edge_groups = tuple(blocks)
         ordinary = [(g,) for g, group in enumerate(self.base.groups) if group.kind != "copy"]
         self.members = self.edge_groups+tuple(ordinary)
-        self.targets = tuple(self.syndromes.get(e) for e in sorted(by_edge))+(None,)*len(ordinary)
         self.scopes = [tuple(sorted(set().union(*(self.reads[g] for g in gs)))) for gs in self.members]
         self.zones = [frozenset().union(*(self.base.zones[g] for g in gs)) for gs in self.members]
         self.at = [[] for _ in self.base.ports]
+        parent_zones = [set() for _ in range(self.count)]
+        by_vertex = [set() for _ in self.base.ports]
         for i, zone in enumerate(self.zones):
+            parents = self.free.intersection(self.scopes[i])
+            for p in parents:
+                parent_zones[p].update(zone)
             for v in zone:
                 self.at[v].append(i)
+                by_vertex[v].update(parents)
+        self.parent_zones = tuple(map(frozenset, parent_zones))
+        self.by_vertex = tuple(map(frozenset, by_vertex))
         self._block_ref = lru_cache(maxsize=10*len(self.members))(self.block_reference)
 
     def port(self, v):
@@ -62,8 +92,7 @@ class ParityStage(ParentStage):
         return [self.word_table(g, self.parent_group(g, h), tau, colors, opened) for g in self.members[i]]
 
     def pairs(self, i, tables):
-        return [tuple(sum(u for u, word in zip(t, self.base.groups[g].words) if word[0] == y) for y in BITS)
-                for g, t in zip(self.members[i], tables)]
+        return output_pairs([self.base.groups[g] for g in self.members[i]], tables)
 
     def block_mass(self, i, tables):
         target = self.targets[i]
@@ -73,18 +102,8 @@ class ParityStage(ParentStage):
 
     def block_words(self, i, tables, rng):
         groups = self.members[i]
-        remaining = self.targets[i]
-        if remaining is None:
-            return {g: self.base.groups[g].words[weighted_index(t, rng)] for g, t in zip(groups, tables)}
-        pairs = self.pairs(i, tables)
-        tails = parity_suffix(pairs)
-        words = {}
-        for j, (g, t) in enumerate(zip(groups, tables)):
-            y = weighted_index([pairs[j][x]*tails[j+1][remaining ^ x] for x in BITS], rng)
-            options = self.base.groups[g].words
-            words[g] = options[weighted_index([w if bits[0] == y else 0 for w, bits in zip(t, options)], rng)]
-            remaining ^= y
-        return words
+        words = sample_work_words([self.base.groups[g] for g in groups], tables, self.targets[i], rng)
+        return dict(zip(groups, words))
 
     def block_reference(self, i, b, inputs):
         h = dict(zip(self.scopes[i], inputs))
