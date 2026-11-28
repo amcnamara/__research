@@ -1,5 +1,9 @@
 # Research state
 
+## Adaptive repairs on the XOR expander · November 28, 2026
+
+On the full fixed-strength Margulis XOR ring with $n$ free vertex bits, a mixture of $R$ balanced-cut product samplers still has importance second moment at least $2^{n/2^{42}}/(16R)$ after inspecting the entire draw and changing up to $n/100$ vertex or edge-output bits. Disjoint crossing edges reduce the proof to editing independent words into a uniform diagonal. The sharp edit density of that decoded problem is $\sqrt2-1$ per common bit. A two-orientation biased OR construction attains it with polynomial moment. [Proof and controls](branches/sparse-repair-xor-expander.md)
+
 ## Tree proposals on connected equality triangles · November 28, 2026
 
 Deleting one interaction in each of $k$ triangles and retuning every retained edge yields exponential homogeneous active second moment for polynomial mixtures of spanning-tree laws. At $t=2/5$ the optimal squared affinity per triangle is $36/37$, giving $C\ge(37/36)^k/R$ for $R$ components. One independent activation per triangle recovers the exact active distribution. A pointwise transfer gives exponential full physical cost at fixed selector and spacer strengths satisfying the stated inequalities. [Proof and constants](branches/sampler-counterexamples.md#retuned-spanning-trees-on-a-chain-of-triangles) · [Complete spin-word checks](experiments/retuned_spanning_trees_on_triangles.py)
