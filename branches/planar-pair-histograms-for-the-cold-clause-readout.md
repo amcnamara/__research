@@ -55,6 +55,8 @@ On either signing let \(A=\{D<N/8\}\), undoing the known gauge in this statistic
 \]
 The first inequality uses that tree disagreements are a subset of grid disagreements. The second follows by Cauchy–Schwarz on \(A\). The strict base follows from \(2\cdot5^4<6^4\). The proposal can fill every pad after seeing the whole grid. With the fields absent global spin flip makes every grid site's exact marginal fair, so the product of the true site marginals incurs this cost.
 
+A separate exact algorithm keeps residual terms at their full coefficients. Mark the planar loss by the common parities and join its histogram to the residual character table. This covers bounded-occurrence grids with a linear number of cubic terms and linear residual nullity, even when every deletion to pair terms exceeds the $6m$ accuracy budget. [Marked determinants and shared-parity sampling](marked-planar-histograms-for-omitted-clause-parities.md) · [Private cycle over the grid](a-private-xor-cycle-over-the-planar-loss-histogram.md)
+
 ## Positive density of cubic terms on the same family
 
 Use the fields and set \(m_0=12E+4b\). At \(t=\min((s-1)^2,\lfloor m_0/50\rfloor)\) distinct interior vertices \(u_i\) add one positive clause \((u_i,a_i,b_i)\) with fresh private leaves. The distinct cubic characters survive. Even the graph of all unary and binary terms is nonplanar. Its anchor touches the entire rim and \(u_i\). Three internally disjoint straight arms join \(u_i\) to three different rim vertices. Partition the rim cycle into three connected arcs, one per end. Extending these disjoint arcs along the arms gives three pairwise adjacent branch sets meeting both \(u_i\) and the anchor, a \(K_5\) minor.

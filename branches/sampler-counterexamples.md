@@ -6,6 +6,10 @@ Invariant truth updates of radius $n/4$ on a connected signed YES family have ex
 
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $1-2^{-K/160}$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $2^{-K/200}$ error. [Full physical repair bounds](sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
+## Five conditional one-site marginals in a four-packet cell
+
+On a connected matched-scope grid pair with $32E$ proper clauses, even revealing the grid, the private cycle and a cell's entire four-bit failure vector leaves each of its five fresh bits fair. Generating those fresh bits independently cell by cell imposes a uniform failure vector of prescribed parity. The true cold target weights that vector by $\eta^{|y|}$, giving full second moment greater than $7^E$ on YES and $(19/10)^E$ on NO. The exterior proposal can use any law. A marked planar determinant joined to the residual trellis draws the complete native word exactly. [Proof and literal conditional controls](marked-planar-histograms-for-omitted-clause-parities.md#the-conditional-marginal-product-still-has-exponential-cost)
+
 ## Drawing cold grid words from their exact site marginals
 
 Two connected proper ternary formulas on identical scopes have cold grid losses $3D$ and $E+D$, where $D$ counts unequal neighboring bits and $E$ is the edge count. Every one-site marginal is exactly fair. A proposal writing the $N$ grid sites independently from those marginals incurs relative second moment at least $(5/8)(4/3)^N(1-2^{-31N})^2$, even with arbitrary conditional draws of the private sites. A planar determinant instead supplies the full old-word loss histogram and exact cold draws. Optional boundary fields preserve the two promises and fit the same calculation. [Proof, all-order width bound and finite costs](planar-pair-histograms-for-the-cold-clause-readout.md)
