@@ -117,3 +117,21 @@ The order dependence can also be measured at two actual core words **within the 
 For side three the printer gives 850 clauses, 56 independent marked differences, NO minimum 54, and a global cold log gap of at least 13,594 bits. The tolerance is 5,100 bits. Sides four and six give NO minima 86 and 190. A separate small cycle enumerates 16,384 literal assignments and checks 64 conditional private draws at their exact minimum. All constructions supply restricted source algorithms or counterexamples. The cold source estimator for arbitrary directly printed gap formulas remains open. [Signed printer, exact clamped masses and promise checks](../experiments/noncommuting_signed_boundary_counts.py)
 
     python3 -B experiments/noncommuting_signed_boundary_counts.py
+
+## Private-word proposals that forget where the links attach
+
+The same planar core and thirteen-clause packets give an exponential source moment obstruction among **YES instances alone**. Keep \(k=4r\) and assign exactly \(r\) marked tree edges of each of the four signed types \(00,01,10,11\), fixing the assignment once. For any cyclic binary state word \(s\) with exactly \(r\) of each transition, attach the matching packet types along the cycle, breaking ties by the fixed edge enumeration. All instances now have identical retained edge labels, matrices and type-count histograms. The names of the private positions \(h_i\) are fixed. The attachments encode \(s\), and taking \(h=s\), the all-zero core, and all helpers one gives a perfect old word.
+
+Restrict to state words starting with zero and ending with one. They have \(r\) zero runs and \(r\) one runs, each color occupying \(2r\) positions. Composing the two run-length totals independently gives
+\[
+ L=\binom{2r-1}{r-1}^2\ \ge\ \frac{2^k}{4(2r+1)^2}
+\]
+different compatible centers. A private state word at Hamming distance \(d_H\) from its center incurs at least \(2d_H\) actual row failures, irrespective of the rest of the completion. The two incident requests agree at every state. Also \(3v_0+j-3\ge k/2\) since \(e_0\le2v_0\) and \(v_0\ge5\). Consequently \(m\le31k/2\), and a strict pass below \(m/16\) requires \(d_H<31k/64\).
+
+Consider any list of \(T\) candidate private words whose marginals depend only on the common summary. Their mutual dependence is arbitrary. A procedure may read the wiring when selecting a candidate, edit up to \(k/128\) private bits, and choose the rest of the old word freely. For a uniform center among the \(L\), the probability that a fixed candidate lies within \(63k/128\) is at most \(4(2r+1)^2 e^{-k/8192}\). This follows by comparing its Hamming ball with the fair binomial lower tail on the full cube. Averaging the union bound gives one printed YES wiring on which the chance of any pass is at most \(4T(2r+1)^2 e^{-k/8192}\).
+
+For the true cold law, fix any core word and sum all \(r_i\). Relative to \(h=s\), a state word at distance \(d_H\) loses at least \(2d_H\) powers of \(\eta\). The helper factor at a link is \(1+\eta\) for \(00\) and 2 otherwise. At most \(2d_H\) link factors change. Thus the probability of distance greater than \(k/16\) is at most \(2^k(4\eta^2)^{k/16}\) at every core and hence also unconditionally. On the same adverse wiring the edited proposal can enter that ball only from one of the previously counted enlarged candidate balls. Cauchy–Schwarz gives the full old-word reverse second moment at least
+\[
+ \frac{[1-2^k(4\eta^2)^{k/16}]^2}{4T(2r+1)^2 e^{-k/8192}} .
+\]
+This is exponential for polynomial \(T\) at the registered activity. A sampler that reads the cyclic attachments can recover the private center directly. The finite control prints all nine compatible eight-state centers with the specified endpoints and checks 2,304 literal private-state loss inequalities.

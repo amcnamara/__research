@@ -3,6 +3,7 @@
 from collections import Counter, deque
 from fractions import Fraction as F
 from itertools import product
+from math import comb
 from random import Random
 
 from check_affine_xor_path_evidence import direct_loss
@@ -53,15 +54,20 @@ def planar_core(side):
 
 
 def ordered_packets(core, marks, grouped):
-    k = len(marks)
-    fresh = max(abs(v) for row in core for v in row)+1
-    order = tuple(range(k))
+    order = tuple(range(len(marks)))
     if grouped:
         order = order[::2]+order[1::2]
+    types = [(j % 2, 1-j%2) for j in range(len(marks))]
+    return typed_cycle(core, marks, types, order), order
+
+
+def typed_cycle(core, marks, types, order):
+    k = len(marks)
+    fresh = max(abs(v) for row in core for v in row)+1
     packets = []
     for i, j in enumerate(order):
         u, v = marks[j]
-        a, c = j % 2, 1-j%2
+        a, c = types[j]
         left, right, helper = fresh+i, fresh+(i+1)%k, fresh+k+i
         rows = []
         for h, wanted in ((left, a), (right, c)):
@@ -69,7 +75,7 @@ def ordered_packets(core, marks, grouped):
                 rows.extend([forbidden((u, v, h), (x, y, 1-wanted))]*(1+(x ^ y)))
         rows.append((left, right, helper))
         packets.append(CyclePacket((u, v), left, right, (helper,), tuple(rows)))
-    return CountedClauseCycle(core, packets), order
+    return CountedClauseCycle(core, packets)
 
 
 def order_fixture(side, grouped):
@@ -167,7 +173,47 @@ def literal_small():
     return total, draws
 
 
+def compatible_centers():
+    k = 8
+    marks = tuple((i, i+1) for i in range(1, k+1))
+    core = tuple(row for i, edge in enumerate((*marks, (k+1, 1)))
+                 for row in pair_rows(*edge, (1, 0), k+2+i))
+    types = [pair for pair in product(BITS, repeat=2) for _ in range(k//4)]
+    tested = centers = 0
+    summary = None
+    rng = Random(50691)
+    for target in product(BITS, repeat=k):
+        links = list(zip(target, (*target[1:], target[0])))
+        if target[0] or not target[-1] or Counter(links) != Counter(types):
+            continue
+        positions = {t: deque(j for j, p in enumerate(types) if t == p) for t in set(types)}
+        order = [positions[t].popleft() for t in links]
+        law = typed_cycle(core, marks, types, order)
+        record = sorted((p, sorted(g)) for p, g in zip(law.types, law.groups))
+        if summary is None:
+            summary = record
+        assert summary == record
+        zero = dict.fromkeys(law.core.variables, 0)
+        state_sites = [f.packet.left for f in law.transfers]
+        helpers = [f.packet.helpers[0] for f in law.transfers]
+        witness = zero | dict(zip(state_sites, target)) | dict.fromkeys(helpers, 1)
+        assert direct_loss(law.clauses, witness) == 0
+        x = {v: rng.randrange(2) for v in law.core.variables}
+        for h in product(BITS, repeat=k):
+            d = sum(a != b for a, b in zip(h, target))
+            word = x | dict(zip(state_sites, h)) | dict.fromkeys(helpers, 1)
+            native = direct_loss(law.clauses, word)-direct_loss(core, x)
+            assert native >= 2*d
+            counts = lambda s: sum(not (a or b) for a, b in zip(s, (*s[1:], s[0])))
+            assert abs(counts(h)-counts(target)) <= 2*d
+            tested += 1
+        centers += 1
+    assert centers == comb(k//2-1, k//4-1)**2
+    return centers, tested
+
+
 if __name__ == "__main__":
     print("Literal signed-cycle assignments and minimum-loss private completions", literal_small(), flush=True)
+    print("Compatible named centers and private-state loss inequalities", compatible_centers(), flush=True)
     print("Grid side, marked rank, original clauses, NO minimum, certified global and clamped log gaps",
           controls(), flush=True)
