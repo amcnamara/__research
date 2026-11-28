@@ -6,6 +6,8 @@ A conflict graph gives the exact best native loss at fixed viable ports. Every b
 
 ## Residual clause symmetries and necessary guesses
 
+A four-regular bipartite lift permits zero guesses on a logical projection with an independent-set slice. The constructor recovers the clause order and verifies each signed exchange on the residual after arbitrary hidden switches and relabeling. An induced matching forces exponentially many affine pieces in this projection, hence linearly many orbit steps in any guess-free run. [Proof, finite enumeration and constructor](residual-symmetries-on-a-nonlinear-nae-projection.md)
+
 On a coupled hidden-switch NAE family of unbounded treewidth, a local signed symmetry certifies one genuine \(2/3\)-frequency choice per graph edge. Two companion rows then follow by parity alone. Every final word satisfies the full source. On a tagged linear-block chain the first pair action is trivial in every fresh block, uniform guesses preserve witnesses with probability at most \((2/3)^k\), and fair fallback passes with probability below \(2^{-k}\). A general viable residual needs at most two branches per unresolved row. [Proof, exact stabilizer and finite controls](orbit-certified-pairs-in-signed-nae-sources.md)
 
 ## Signed incidence lookahead after contracting selected pairs

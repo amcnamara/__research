@@ -20,6 +20,8 @@ The 228-row blocks now admit a polynomial constructor from the printed clauses a
 
 ## Orbit-certified source decisions · November 28, 2026
 
+On a connected four-regular bipartite lift the same marked-clause rule finds a perfect word without guessing after arbitrary relabeling, switching and shuffling. Its projection on actual shared sites contains the independent sets of the underlying graph as a coordinate slice. For \(n\) vertices per side the projection requires at least \((3/2)^{n/8}\) affine spaces. Unrolling any successful guess-free run into signed images of its final parity solutions proves a linear lower bound on its number of certified moves. [Proof and constructor](branches/residual-symmetries-on-a-nonlinear-nae-projection.md)
+
 On a connected hidden-switch family of unbounded treewidth, an explicit signed-clause stabilizer test makes one extensible choice per graph edge and solves the other rows by parity, with no guesses. On a tagged connected YES chain, the same rule with uniform guesses at asymmetric decisions and a fair dead-end draw has exponentially small passing probability. General bounded search needs only \(2^b\) leaves for \(b\) unresolved choices on viable paths. [Proof and executable](branches/orbit-certified-pairs-in-signed-nae-sources.md)
 
 ## Flattening actual clause loss together with raw weight · November 28, 2026
