@@ -1,5 +1,9 @@
 # Research state
 
+## Source edits on stars with shared centers · November 28, 2026
+
+For a balanced cut of a connected chain of $k$ three-leaf XOR stars, $\lfloor k/2\rfloor$ actual center edits suffice for exact clean sampling with at most eight product components. Placing the leaf and internal bridge outputs on the leaf side makes the output-only threshold $2k+o(k)$. Polynomial cost with arbitrary edits is possible exactly when $(k/2-r)_+=O(\sqrt{k\log k})$. At $r\le k/3$ the lower bound also gives exponential cost on the original physical ring. [Sharp edit bounds and physical transfer](branches/source-edits-on-a-chain-of-xor-stars.md)
+
 ## Retuned cluster bonds on joined equality expanders · November 28, 2026
 
 At the original fixed strengths, any mixture over common bond probabilities for one aligned-start collective sweep, with the passive product also allowed, has exponential full physical second moment. Singleton defects on an isolated eight-leaf star and aligned minority pairs at two commuting squares impose incompatible odds. A positive density of disjoint occurrences gives one source event that works for every tuning and physical completion. A joint cycle-rank correction matches both active conditional odds on a designated packing. [Proof and exact checks](branches/retuned-cluster-bonds-on-joined-expanders.md)

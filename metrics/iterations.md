@@ -1355,3 +1355,7 @@ Both parity-conditioned error laws descend from one common fair-binomial convolu
 ## Common bond retuning on two joined expanders · November 28, 2026 UTC
 
 The one-sweep physical obstruction now includes all common bond probabilities and their arbitrary mixtures with the passive product. Finite prescribed exteriors isolate single defects and aligned adjacent pairs on a positive density of explicit torus patches. The two commuting squares give a cycle-rank gap of at least two. Checked 17,584 eligible starts, all bond subsets of one 17-edge patch, exact odds at seven tunings, four gate weights and the local active cycle-rank correction. Independent edge-specific probabilities and the project-level implication remain open. [Proof](../branches/retuned-cluster-bonds-on-joined-expanders.md) · [Checker](../experiments/retuned_joined_cluster_bonds.py)
+
+## Edit thresholds on XOR stars · November 28, 2026 UTC
+
+The signed `bb3b3ac2` checker independently reproduced 1,875 weighted one-bit optima, every one of the 65,536 clean words on the four-star three-leaf instance, 131,040 actual distances across two placements and 2,048 output-only guesses. The exact four-star construction used six positive components. At general length eight components suffice at radius $\lfloor k/2\rfloor$. [Theorem](../branches/source-edits-on-a-chain-of-xor-stars.md) · [Checker](../experiments/source_edits_on_xor_stars.py)
