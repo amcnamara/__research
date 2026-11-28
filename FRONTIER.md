@@ -2,6 +2,8 @@
 
 ## A port-pinned complete SAT query · November 28, 2026
 
+Can a uniform procedure estimate the mean of the intervening native port log odds to scaled error \(1/8\) on both promises? Holding every other port in that array fixed gives one ordinary raw-bit query at a time. The zero end admits exact full sampling even with the other copy unrestricted. Only the cold range has an algorithm so far. [Exact cold completion](branches/exact-completion-at-a-cold-port-anchor.md) · [Single-port decision reduction](branches/reading-sat-through-one-port-log-odds.md)
+
 Can an input-derived procedure choose the released central bits of the second copy with inverse-polynomial probability of passing the original gap? Freeing these bits after the first port array has been pinned to one gives a conditional concentrated on passing free-copy words on every YES. Keeping both sets pinned permits relative counting and exact completion at every original compiler strength on the specified order. A single scan also produces a pin pattern whose named physical marginal separates both promises. Compare any proposed construction with the verified below-gap readout and with the exponential cold-start bound for the two ideal port-only updates. [Complete-image target](branches/anchoring-one-port-array-on-the-complete-reduction.md) · [Executable boundary](branches/half-conditionals-at-original-packet-strengths.md) · [Cold-start bound](branches/port-array-escape-on-the-complete-incidence-image.md)
 
 ## November 28, 12:30 UTC alignment
