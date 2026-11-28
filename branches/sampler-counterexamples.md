@@ -752,7 +752,7 @@ Write \(p_A,p_B\) for the isolated active laws on the two relative words *before
  C_{\rm active}=C(p_{AB},q_A q_B)
  \ \le\ 4t^{-2\lfloor b/2\rfloor}\,C(p_A,q_A)\,C(p_B,q_B).
 \]
-Indeed \(t^{\lfloor b/2\rfloor}\le w\le2\), so the density of \(p_{AB}\) relative to \(p_Ap_B\) is at most \(2t^{-\lfloor b/2\rfloor}\). For one joining edge \(w=1+t\) is constant and the exact second moment is the **product** of the two regional second moments. For \(b=O(\log n)\) at fixed strength the worst-case overhead is polynomial. For the linear matching in the counterexample the outstanding cost is sampling the reweighted interiors. The full positive physical law also requires the selector and bridge completion.
+Indeed \(t^{\lfloor b/2\rfloor}\le w\le2\), so the density of \(p_{AB}\) relative to \(p_Ap_B\) is at most \(2t^{-\lfloor b/2\rfloor}\). For one joining edge \(w=1+t\) is constant and the exact second moment is the **product** of the two regional second moments. For \(b=O(\log n)\) at fixed strength the worst-case overhead is polynomial. For the specified indexed linear matching, a joint four-orientation sampler now produces the reweighted interiors exactly at all original strengths. Including the selector and bridge terms gives an exact full physical sampler on the contiguous packet ordering. [Endpoint bound and sampler](sampling-the-matching-weighted-expander-interiors.md)
 
 The checker constructs the joined graphs, counts the violated clauses of the mixed word, checks the first-color bound and the original numerical constants, and enumerates the two-orientation law on joined triangles with one and two crossing edges. It prints a complete growing-width example with the following command. [Reproducer](../experiments/sampler_local_views.py)
 
