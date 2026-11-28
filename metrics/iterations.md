@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 28, 23:58 UTC.** Signed 58f0b092 gives exact full balanced-template generation from independent uniform SAT witnesses and the inverse exact projection. Its clean archive checked 28,800 local completions, 43,688 affine assignments, 10,794 accepted atom identities, 960 insertion intervals, twelve growing-strength cutoffs, four microscopic draws and 216 actual named output addresses. [Uniform witness equivalence](../branches/completing-uniform-witnesses-on-the-balanced-physical-template.md)
+
 **Alternating heads with one coherent anchor, November 28, 2026.** Signed `143e6873` and `20a3d864` checked 48 literal pad contractions, 96 head atoms, 12 complete draws, 850,432 pulse-row evaluations, 5,456 source amplitudes, 1,476 disjoint translated cones and 448 tagged routes. Exact cyclotomic evolution on 20 active wires reproduced every final amplitude through 135 native cost layers on ten basis fixtures. [Proof](../branches/alternating-heads-in-native-phase-circuits.md) · [Checker](../experiments/check_alternating_heads_in_native_phases.py)
 
 **Finite orientation windows, November 28, 2026.** Signed `06c2f2a1` checked 102,752 register comparisons, 293,076 cyclic windows, 240 normalized head atom comparisons, 2,240 literal native row entries and 96 complete compiled circuits. Six-body phases and the modulo-eight counter were checked exactly. [Gate and measurement controls](../branches/windowed-marked-orientations-on-the-native-cycle.md)
