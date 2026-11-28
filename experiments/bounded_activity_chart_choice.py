@@ -19,9 +19,10 @@ def rooted_sets(ports, graph, root, budget):
         layer = following
 
 
-def ratio_terms(ports, activity, graph, vertex, budget, envelope_bits=28, rounding_slope=26):
+def ratio_terms(ports, activity, graph, vertex, budget, envelope_bits=28, rounding_slope=26,
+                rounding_offset=30):
     """Yield smaller ratio queries and return the dyadically rounded insertion ratio."""
-    scale = 1 << (30 + rounding_slope * budget)
+    scale = 1 << (rounding_offset + rounding_slope * budget)
     total = scale
     for component, boundary in rooted_sets(ports, graph, vertex, budget):
         size = len(component)
@@ -39,14 +40,19 @@ def ratio_terms(ports, activity, graph, vertex, budget, envelope_bits=28, roundi
     return Fraction(total, scale)
 
 
-def insertion_ratio(ports, activity, graph, vertex, budget):
+def insertion_ratio(ports, activity, graph, vertex, budget, *, fast_decay=False):
     """Evaluate the finite recursion with an explicit stack on arbitrarily large hosts."""
     if not budget:
         return Fraction(1)
     degree = max(map(len, ports), default=0)
     if degree > 256:
         raise ValueError("the component recursion requires degree at most 256")
-    parameters = (40, 30) if degree > 64 else (28, 26)
+    if fast_decay and degree > 6:
+        raise ValueError("the faster decay certificate requires degree at most six")
+    if fast_decay:
+        parameters = (150, 72, 96)
+    else:
+        parameters = (40, 30) if degree > 64 else (28, 26)
     stack = [ratio_terms(ports, activity, graph, vertex, budget, *parameters)]
     value = None
     while stack:
@@ -64,15 +70,18 @@ def insertion_ratio(ports, activity, graph, vertex, budget):
     return value
 
 
-def partition_bounds(ports, activity, budget):
+def partition_bounds(ports, activity, budget, *, fast_decay=False):
     """Bracket the gas count by adjoining every vertex to its remaining suffix."""
-    radius = Fraction(1, 1 << (26 + 14 * budget))
+    if fast_decay and max(map(len, ports), default=0) > 6:
+        raise ValueError("the faster decay certificate requires degree at most six")
+    radius_bits = 90+64*budget if fast_decay else 26+14*budget
+    radius = Fraction(1, 1 << radius_bits)
     if not budget:
         return Fraction(1), (1 + radius) ** len(ports)
     graph = frozenset(range(len(ports)))
     lower = upper = Fraction(1)
     for vertex in range(len(ports)):
-        value = insertion_ratio(ports, activity, graph, vertex, budget)
+        value = insertion_ratio(ports, activity, graph, vertex, budget, fast_decay=fast_decay)
         lower *= max(1, value - radius)
         upper *= value + radius
         graph = graph - {vertex}
@@ -89,14 +98,17 @@ def cumulative_bounds(masses):
                prefix_hi / (prefix_hi + total_lo - prefix_lo))
 
 
-def choose_chart(ports, activities, prefactors, rng):
+def choose_chart(ports, activities, prefactors, rng, *, fast_decay=False):
     """Draw i with weight prefactors[i] * gas_partition(i).
 
     The simple undirected host has maximum degree 64. Each callback takes a
     connected frozenset C and returns an exact rational in [0, 2**(-28*len(C))].
+    With fast_decay the degree is at most six and the envelope is 2**(-150*len(C)).
     The RNG supplies fair binary digits through randrange(2).
     """
     graph = tuple(frozenset(neighbors) for neighbors in ports)
+    if fast_decay and max(map(len, graph), default=0) > 6:
+        raise ValueError("the faster decay certificate requires degree at most six")
     for v, row in enumerate(graph):
         if len(row) > 64 or v in row or any(
             not 0 <= u < len(graph) or v not in graph[u] for u in row
@@ -111,15 +123,16 @@ def choose_chart(ports, activities, prefactors, rng):
 
     digits = prefix = 0
     last_budget = -1
+    offset, slope = (90, 64) if fast_decay else (26, 14)
     while True:
         prefix = 2 * prefix + rng.randrange(2)
         digits += 1
         # m*radius <= 2**(-digits-4), with m = host size.
-        budget = max(0, (digits + len(graph).bit_length() + 4 - 26 + 13) // 14)
+        budget = max(0, (digits + len(graph).bit_length() + 4 - offset + slope-1) // slope)
         if budget != last_budget:
             masses = []
             for callback, scale in zip(callbacks, scales):
-                lower, upper = partition_bounds(graph, callback, budget)
+                lower, upper = partition_bounds(graph, callback, budget, fast_decay=fast_decay)
                 masses.append((scale * lower, scale * upper))
             cumulative = tuple(cumulative_bounds(masses))
             last_budget = budget
