@@ -1,0 +1,206 @@
+"""Exact conflict-graph, selector-odds, field-removal and parity-lift controls."""
+
+from collections import Counter, defaultdict
+from fractions import Fraction as Q
+from functools import lru_cache
+from itertools import combinations, product
+from math import comb
+from random import Random
+
+
+def loss(word, rows):
+    return sum(len({(word >> (abs(l)-1) & 1) ^ (l < 0) for l in row}) == 1 for row in rows)
+
+
+def labels(rows):
+    vertices = []
+    for j, row in enumerate(rows):
+        sites = [abs(l)-1 for l in row]
+        mask = sum(1 << i for i in sites)
+        for bits in product(range(2), repeat=3):
+            x = sum(b << i for i, b in zip(sites, bits))
+            if not loss(x, [row]):
+                vertices.append((j, mask, x))
+    assert len(vertices) == 6*len(rows)
+    return vertices
+
+
+def independence(rows):
+    v = labels(rows)
+    adjacency = [0]*len(v)
+    for i, (c, m, x) in enumerate(v):
+        for j, (d, n, y) in enumerate(v[:i]):
+            if c == d or (m & n & (x ^ y)):
+                adjacency[i] |= 1 << j
+                adjacency[j] |= 1 << i
+
+    @lru_cache(None)
+    def solve(available):
+        if not available:
+            return 0
+        i = max((j for j in range(len(v)) if available >> j & 1),
+                key=lambda j: (available & adjacency[j]).bit_count())
+        rest = available ^ (1 << i)
+        return max(solve(rest), 1+solve(rest & ~adjacency[i]))
+
+    return solve((1 << len(v))-1)
+
+
+def conflict_controls(rng):
+    for n in range(3, 7):
+        for _ in range(8):
+            rows = [tuple(rng.choice((-1, 1))*(i+1) for i in rng.sample(range(n), 3))
+                    for _ in range(rng.randrange(2, 7))]
+            alpha = independence(rows)
+            assert alpha == len(rows)-min(loss(x, rows) for x in range(1 << n))
+
+
+def homogeneous_references(rows, active_answer):
+    # Every local assignment labels all three original variables in this
+    # control. The physical conflict graph is therefore complete multipartite
+    # with one part per full satisfying-pattern label. Sum its real weights.
+    r, q, j, coupling = 384, 336, 180, 5000
+    m = len(rows)
+    assert m == 4
+    ay, bs = Q(4, 3)**r, Q(4, 3)**q
+    assert ay/bs > 2**16 and bs**4 / ay**3 > 2**64 and 2**j / ay > 2**16
+    groups = defaultdict(list)
+    for c, _, bits in labels(rows):
+        groups[bits].append(c)
+    assert max(map(len, groups.values())) == independence(rows) == (4 if active_answer else 3)
+
+    @lru_cache(None)
+    def group_sum(shape):
+        # Count assignments by number selected and total number of raw
+        # conflicts plus passive locks. Different groups conflict completely.
+        table = {(0, 0): 1}
+        for a, p in shape:
+            following = Counter()
+            for (old, bad), count in table.items():
+                for active, passive in product(range(a+1), range(p+1)):
+                    new = active+passive
+                    following[old+new, bad+passive+old*new] += count*comb(a, active)*comb(p, passive)
+            table = following
+        n = 6*m
+        assert sum(table.values()) == 1 << n
+        numer = [ay.numerator**t*ay.denominator**(n-t) for t in range(n+1)]
+        cap = comb(n, 2)+n
+        return sum((count*numer[t]) << (j*(cap-bad)) for (t,bad),count in table.items())
+
+    # Nonloop edges of the actual side-two square expander (multiplicities retained).
+    expander = [(x, x^b) for x in range(4) for b in (1, 2)]
+    partition = []
+    for s in range(1 << m):
+        shape = tuple(sorted((sum(s >> c & 1 for c in clauses), sum(1-(s >> c & 1) for c in clauses))
+                             for clauses in groups.values()))
+        z = group_sum(shape)
+        z *= bs.numerator**(m-s.bit_count()) * bs.denominator**s.bit_count()
+        cut = sum((s >> u ^ s >> v) & 1 for u, v in expander)
+        partition.append(z << (coupling*(len(expander)-cut)))
+    z0, z1 = partition[0], partition[-1]
+    assert (z1 if active_answer else z0) > (1 << (9*m))*(z0 if active_answer else z1)
+    total = sum(partition)
+    for i in range(m):
+        wrong_named = sum(z for s, z in enumerate(partition) if bool(s >> i & 1) != active_answer)
+        assert (wrong_named << 50) < total
+    return max(s.bit_count() for s in range(1 << m)), max(map(len, groups.values()))
+
+
+def direct_gauge_control():
+    # Absolute logical bits: two selectors 0,1; selection 2; reward 3.
+    # Four separate references. The first term has the named lock coupling.
+    terms = [(0, 2, lambda s,y: 5*(1-s)*y), (1, 2, lambda s,y: 5*(1-s)*y),
+             (2, 3, lambda y,h: 3*(1-y)*h), (0, 3, lambda s,h: 3*s*h)]
+    all_refs = tuple(combinations(range(4), 2))
+    ls, lr = 50, 20
+    rs, rr = Q(1, 1 << (ls-8)), Q(1, 1 << (2*lr-5))
+    n = 8
+    pair_terms = Counter()
+    constant = 0
+    for t, (i, j, fun) in enumerate(terms, start=4):
+        coef = [sum(fun(a,b)*(-1)**(((mask & 1)*a) ^ ((mask >> 1)*b)) for a,b in product(range(2), repeat=2))
+                for mask in range(4)]
+        constant += coef[0]
+        for key, v in zip(((i,t),(j,t),tuple(sorted((i,j)))), coef[1:]):
+            pair_terms[key] += v
+        for a, b, ref in product(range(2), repeat=3):
+            assert 4*fun(a ^ ref,b ^ ref) == (coef[0]+coef[1]*(-1)**(a ^ ref)
+                                               +coef[2]*(-1)**(b ^ ref)+coef[3]*(-1)**(a ^ b))
+    for i, j, strength in [(0, 1, ls)]+[(4+a, 4+b, lr) for a,b in all_refs]:
+        constant += 2*strength
+        pair_terms[i,j] -= 2*strength
+    assert pair_terms[0,4] != 0
+
+    raw = {}
+    for x in range(1 << n):
+        bit = lambda i: x >> i & 1
+        h = sum(fun(bit(i) ^ bit(t), bit(j) ^ bit(t)) for t,(i,j,fun) in enumerate(terms, start=4))
+        h += ls*(bit(0) ^ bit(1)) + lr*sum(bit(4+i)^bit(4+j) for i,j in all_refs)
+        assert 4*h == constant + sum(v*(-1)**(bit(i)^bit(j)) for (i,j), v in pair_terms.items())
+        raw[x] = h
+    assert raw[0] == min(raw.values()) == 0
+    cap = max(raw.values())
+    z = [1 << (cap-raw[x]) for x in range(1 << n)]
+    total = sum(z)
+    assert all(v == z[x ^ 255] for x,v in enumerate(z))
+    named_ref_defect = named_sel_defect = 0
+    for data in range(16):
+        aggregates = Counter()
+        for r in range(16):
+            x = data | r << 4
+            maj = int(2*r.bit_count() + (r & 1) > 4)  # anchor 0 sets ties
+            count = (r ^ (15*maj)).bit_count()
+            aligned = data | (15*maj << 4)
+            assert raw[x]-raw[aligned] >= (2*lr-5)*count
+            aggregates[maj] += z[x]
+            named_ref_defect += z[x] * ((r >> 1 & 1) != maj)
+            named_sel_defect += z[x] * ((data & 1) != (data >> 1 & 1))
+        for maj in (0,1):
+            homogeneous = z[data | (15*maj << 4)]
+            assert 1 <= Q(aggregates[maj], homogeneous) <= (1+rr)**4
+    assert Q(named_ref_defect,total) <= rr/(1-9*rr)
+    assert Q(named_sel_defect,total) <= rs/(1-rs)
+    named = sum(v*(-1)**((x ^ x >> 4) & 1) for x,v in enumerate(z))
+    assert named and all(sum(v*(-1)**(x >> i & 1) for x,v in enumerate(z)) == 0 for i in range(n))
+    return z, Q(named,total)
+
+
+def lift_four(z, marked):
+    n = (len(z)-1).bit_length()
+    weights = []
+    for x in range(1 << (2*n)):
+        projected = sum(((x >> (2*i) ^ x >> (2*i+1)) & 1) << i for i in range(n))
+        weights.append(z[projected])
+    assert sum(weights) == (1 << n)*sum(z)
+    width = 1
+    while width < len(weights):
+        for s in range(0, len(weights), width*2):
+            for i in range(s,s+width):
+                a, b = weights[i], weights[i+width]
+                weights[i], weights[i+width] = a+b,a-b
+        width *= 2
+    checks = 0
+    for mask, wt in enumerate(weights):
+        if 0 < mask.bit_count() < 4:
+            assert wt == 0
+            checks += 1
+    assert Q(weights[3 | (3 << 8)], weights[0]) == marked
+    return checks
+
+
+def main():
+    conflict_controls(Random(439221))
+    yes = [(1,2,3)]*4
+    no = [(1,2,3), (-1,2,3), (1,-2,3), (1,2,-3)]
+    _, ya = homogeneous_references(yes, True)
+    _, na = homogeneous_references(no, False)
+    z, marked = direct_gauge_control()
+    chars = lift_four(z, marked)
+    print(f"32 conflict graph MIS controls; matching-size thermal alpha={ya},{na}; "
+          "each named homogeneous-reference selector error below 2^-50 on both.")
+    print(f"All 256 gauge energies and all 65,536 lift weights checked; "
+          f"{chars} low-order sign coefficients vanish; preserved named mean={float(marked):.5f}.")
+
+
+if __name__ == "__main__":
+    main()
