@@ -218,6 +218,28 @@ def bundle_controls():
     print("quartic projected coefficient; 1,024 ten-guard losses; recovered both perfect words on 190 rows")
 
 
+def symmetric_controls():
+    f = Pinned(3)
+    f.work = [(1,2,3), (0,6,7)]
+    for term in [(0,0,3), (2,2,7), (2,4,3), (1,6,1)]:
+        f.packet(*term)
+    vals, raw_orientation = check_tables(f,True)
+    assert vals == [3,1,0,1,1,0,2,2] and raw_orientation is None
+    raw_pairs = costs(f.tables())
+    assert raw_pairs[0,2] == (1,1)
+    symmetric = [(scope,[x+tab[~j] for j,x in enumerate(tab)]) for scope,tab in f.tables()]
+    pair_costs = costs(symmetric)
+    y = orient(3,pair_costs)
+    assert y in (2,5) and vals[y] == vals[7^y] == 0
+    for i in range(8):
+        value = sum(table_value(t,i) for t in symmetric)
+        assert value == vals[i]+vals[7^i] == 2*(bit(i,0)==bit(i,1))+3*(bit(i,1)==bit(i,2))
+    for ij, price in pair_costs.items():
+        assert all(h <= 2*r for h,r in zip(price,raw_pairs[ij]))
+    print("14-row symmetric profile recovered exact active signs absent from every raw-profile gauge")
+
+
 if __name__ == '__main__':
     random_controls()
     bundle_controls()
+    symmetric_controls()
