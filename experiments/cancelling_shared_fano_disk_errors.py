@@ -7,10 +7,12 @@ from math import prod
 
 import networkx as nx
 
-from four_class_fano_cells import compile_cell, compile_paired_cells, sharing_components, solve, table_for
+from four_class_fano_cells import (
+    compile_cell, compile_paired_cells, crossing, sharing_components, solve, table_for,
+)
 from high_load_fano_ports import PrintedSharing, available_packets
 from selecting_the_planar_fano_boundary_orders import (
-    RotationOracle, cell_costs, cyclic_order, four_orders, minimum_orders,
+    RotationOracle, cell_costs, cyclic_order, four_orders, minimum_orders, parity_cycle,
 )
 from shared_fano_nae_exteriors import fails, wire_packets
 
@@ -203,8 +205,57 @@ def check_fixture(seed, switched, exhaustive_rows):
     return len(model.rows), row_checks+2*len(model.rows), attained, broken
 
 
+def auxiliary_controls():
+    cases = [(crossing(True, seed), 0) for seed in (None, 5, 27)]
+    cases.extend((parity_cycle(size, 29), size) for size in (3, 4, 7))
+    for rows, size in cases:
+        graph = nx.Graph()
+        quartets = []
+        tables = []
+        for i, part in enumerate(sharing_components(PrintedSharing(rows))):
+            scope = tuple(sorted({v for j in part for v in (j.u, j.v)}))
+            graph.add_edges_from((-i-1, v) for v in scope)
+            tables.append((scope, table_for(part, scope)))
+            if len(scope) == 4:
+                quartets.append(scope)
+        assert len(set(quartets)) == len(quartets) == (size or 1)
+        assert nx.check_planarity(graph)[0]
+        for i, scope in enumerate(quartets):
+            graph.add_edges_from((("aux", i), v) for v in scope)
+        if size:
+            assert nx.is_bipartite(graph)
+            assert (len(graph), graph.number_of_edges()) == (4*size, 8*size)
+            assert graph.number_of_edges() > 2*len(graph)-4
+            assert not nx.check_planarity(graph)[0]
+        else:
+            assert nx.check_planarity(graph)[0]
+            rim = [v for v in graph if graph.degree(v) == 2]
+            assert len(rim) == 4
+            for v in rim:
+                graph.add_edge(*graph[v])
+                graph.remove_node(v)
+            assert nx.is_isomorphic(graph, nx.octahedral_graph())
+        active = sorted({v for scope, _ in tables for v in scope})
+        optimum = None
+        for signs in product((1, -1), repeat=len(active)):
+            spins = dict(zip(active, signs))
+            loss = sum(table[tuple(spins[v] for v in scope)] for scope, table in tables)
+            if optimum is None or loss < optimum:
+                optimum = loss
+        assert optimum == (0 if size else 2)
+        old = solve(rows, optimize_orders=True)
+        paired = solve(rows, paired_disks=True)
+        assert paired["auxiliary_disks"] == (0 if size else 1)
+        assert Fraction(paired["paired_disk_error_bound"]) == (Fraction(3, 2) if size else 0)
+        assert Fraction(paired["coherent_lower_bound"]) == paired["native_loss"] == optimum
+        assert paired["native_loss"] == sum(fails(row, paired["word"]) for row in rows)
+        assert old["native_loss"] == (0 if size else 3)
+    return len(cases)
+
+
 def main():
     boundaries = rational_tables()
+    extra = auxiliary_controls()
     total_checks = total_broken = 0
     witnesses = []
     for switched in (True, False):
@@ -226,6 +277,9 @@ def main():
           "packet failures, certifying unrestricted optimality on the fixture.")
     print(f"Reallocated disks reproduced {boundaries:,} rational boundary costs on "
           "125 additional tables.")
+    print(f"Checked {extra} auxiliary-disk decisions. All three forced rims improved from "
+          "3 to 2; cycles of sizes 3, 4 and 7 failed the bipartite planar edge bound "
+          "and recovered optimum 0 on fallback.")
 
 
 if __name__ == "__main__":

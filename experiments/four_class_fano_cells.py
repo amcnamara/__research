@@ -179,7 +179,19 @@ def solve(rows, *, optimize_orders=False, aggregate_errors=False, paired_disks=F
     planar, embedding = nx.check_planarity(incidence)
     if not planar:
         raise ValueError("The class/component incidence graph is nonplanar")
+    printed_count = len(parts)
     pairs = [indices for indices in quartets.values() if len(indices) == 2] if paired_disks else []
+    singletons = [indices[0] for indices in quartets.values() if len(indices) == 1]
+    if paired_disks and singletons:
+        augmented = incidence.copy()
+        extra_pairs = list(zip(singletons, range(printed_count, printed_count+len(singletons))))
+        for i, j in extra_pairs:
+            augmented.add_edges_from((-j-1, root) for root in incidence[-i-1])
+        if nx.check_planarity(augmented)[0]:
+            incidence = augmented
+            pairs.extend(extra_pairs)
+            # An empty sharing component contributes the zero table on its four neighbors.
+            parts.extend([] for _ in extra_pairs)
     paired_indices = {i for indices in pairs for i in indices}
     choose_orders = optimize_orders or aggregate_errors or paired_disks
     if choose_orders:
@@ -232,9 +244,10 @@ def solve(rows, *, optimize_orders=False, aggregate_errors=False, paired_disks=F
     assert abs(loss-value) <= defect
     result = {"word":word,"native_loss":loss,"planar_minimum":str(value),
               "summed_uniform_error":str(defect),"coherent_lower_bound":str(value-defect),
-              "boundary_orders":rotations}
+              "boundary_orders":rotations[:printed_count]}
     if paired_disks:
         assert paired_bound == best_bound and abs(loss-value) <= paired_bound
+        result["auxiliary_disks"] = len(parts)-printed_count
         result["paired_disk_error_bound"] = str(paired_bound)
         result["coherent_lower_bound"] = str(value-paired_bound)
     elif aggregate_errors:
@@ -363,7 +376,7 @@ def main():
     parser.add_argument("--best-aggregate-orders", action="store_true",
                         help="With --rows, combine signed errors on identical class sets before minimizing")
     parser.add_argument("--paired-disks", action="store_true",
-                        help="With --rows, realize repeated four-class scopes exactly and minimize the remaining error")
+                        help="With --rows, pair all quartets if planar, otherwise pair repeated scopes and minimize the remaining error")
     args = parser.parse_args()
     if args.rows:
         print(json.dumps(solve([tuple(r) for r in json.loads(args.rows.read_text())],
