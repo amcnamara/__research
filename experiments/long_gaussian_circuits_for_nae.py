@@ -164,6 +164,91 @@ def conditioned(state, cov):
     return count
 
 
+def run_fock(state, gates):
+    for gate in gates:
+        state = apply_rotation(state, gate)
+    return state
+
+
+def run_majoranas(gates):
+    result = eye(M)
+    for gate in gates:
+        result = multiply(rotation(gate), result)
+    return result
+
+
+def probabilities(state):
+    weights = [x*x+y*y for x, y in state]
+    mass = sum(weights)
+    return [w/mass for w in weights]
+
+
+def unit_lipschitz_scores():
+    # Integral 1-Lipschitz functions on the three-cube, fixing F(000)=0.
+    values = [0] * (1 << N)
+    def extend(word):
+        if word == len(values):
+            yield tuple(values)
+            return
+        predecessors = [values[word ^ (1 << j)] for j in range(N) if (word >> j) & 1]
+        for level in range(max(predecessors)-1, min(predecessors)+2):
+            values[word] = level
+            yield from extend(word+1)
+    return list(extend(1))
+
+
+def propagated_control_bounds():
+    small = (0, 2, Q(99,101), Q(20,101))
+    other = (3, 5, Q(63,65), Q(16,65))
+    suffix = ((2, 3, Q(3,5), Q(4,5)), (1, 4, Q(5,13), Q(-12,13)),
+              (0, 3, Q(8,17), Q(15,17)), (2, 5, Q(7,25), Q(-24,25)))
+    base = ((0, 5, Q(3,5), Q(4,5)),)
+    phases = tuple((2*j, 2*j+1, Q(0), Q(1)) for j in range(N))
+    # Each pi SO plane contributes -I on its two Majoranas; the full
+    # product lifts to total fermion parity, including on coherent inputs.
+    assert run_majoranas(phases) == [[-x for x in row] for row in eye(M)]
+    scores = unit_lipschitz_scores()
+    trials = 0
+    nonzero = 0
+    same_law = 0
+    general = [(Q(1+((2*w)%5)), Q((w%3)-1)) for w in range(1 << N)]
+    fixed = [ZERO]*(1 << N)
+    fixed[0] = (Q(1), Q(0))
+    for changes in ((small,), (other,), (small, other)):
+        single_particle = [run_majoranas(base+g+suffix) for g in ((), changes)]
+        diff = [[x-y for x,y in zip(row,col)] for row,col in zip(*single_particle)]
+        gram = multiply(diff, list(zip(*diff)))
+        eig = [4*s*s for (_, _, _, s) in changes for _ in range(2)]
+        # Newton power sums identify all M singular values after the common
+        # rotations, including the implicit zero singular values.
+        power = eye(M)
+        for k in range(1, M+1):
+            power = multiply(power,gram)
+            assert sum(power[i][i] for i in range(M)) == sum(t**k for t in eig)
+        half_trace_norm = sum(2*abs(gate[3]) for gate in changes)
+        for state in (general, fixed):
+            first = probabilities(run_fock(state,base+suffix))
+            second = probabilities(run_fock(state,base+changes+suffix))
+            # Insert parity at the changed control, before the global suffix.
+            assert second == probabilities(run_fock(state,base+changes+phases+suffix))
+            same_law += 1
+            delta = [a-b for a,b in zip(first,second)]
+            for score in scores:
+                difference = abs(sum(d*f for d,f in zip(delta,score)))
+                assert difference <= half_trace_norm
+                nonzero += difference > 0
+                trials += 1
+    # No slack is possible in the one-plane prefactor for all states and
+    # 1-Lipschitz diagonal scores. This unnormalized rational state attains it.
+    _, _, c, s = small
+    sharp = [ZERO]*(1 << N)
+    sharp[0], sharp[3] = (c, Q(0)), (1-s, Q(0))
+    initial, rotated = probabilities(sharp), probabilities(run_fock(sharp, (small,)))
+    gain = sum(w.bit_count()*(rotated[w]-initial[w]) for w in range(1 << N))
+    assert gain == 2*s and nonzero
+    return trials, same_law, gain
+
+
 def main():
     A = (0, 2, Q(3,5), Q(4,5))
     B = (3, 4, Q(5,13), Q(12,13))
@@ -177,15 +262,9 @@ def main():
     bases = {d: list(combinations(range(M),d)) for d in (2,4)}
     initial = {d: [[fock_moment(base, indices)] for indices in sets] for d, sets in bases.items()}
 
-    def circuit_matrix(gates):
-        result = eye(M)
-        for gate in gates:
-            result = multiply(rotation(gate), result)
-        return result
-
     predicted = {}
     for d, sets in bases.items():
-        branches = [(w, exterior(circuit_matrix(gates), sets)) for w,gates in choices]
+        branches = [(w, exterior(run_majoranas(gates), sets)) for w,gates in choices]
         channel = [[sum(w*a[i][j] for w,a in branches) for j in range(len(sets))]
                    for i in range(len(sets))]
         square = multiply(channel, channel)
@@ -199,9 +278,7 @@ def main():
     for branches in product(choices, repeat=3):
         branch_weight = prod(w for w,_ in branches)
         gates = tuple(gate for _,gs in branches for gate in gs)+(C,)
-        state = base
-        for gate in gates:
-            state = apply_rotation(state, gate)
+        state = run_fock(base, gates)
         assert sum(x*x+y*y for x,y in state) == 1
         moments = {indices:fock_moment(state, indices) for indices in raw}
         cov = build_cov(moments)
@@ -210,7 +287,7 @@ def main():
             assert pfaffian(cov, indices) == value
         all_indices = tuple(range(M))
         assert pfaffian(cov, all_indices) == fock_moment(state, all_indices)
-        full_rotation = circuit_matrix(gates)
+        full_rotation = run_majoranas(gates)
         for indices in bases[2]:
             value = sum(minor(full_rotation, indices, cols)*entry[0]
                         for cols,entry in zip(bases[2],initial[2]) if entry[0])
@@ -227,6 +304,9 @@ def main():
     assert any(pfaffian(aggregate, indices) != raw[indices] for indices in bases[4])
     print(f"8 seven-gate branches; {len(raw)} exact mixed exterior moments")
     print(f"{checks} positive conditional Gaussian prefix losses; normalization and zero branches checked")
+    trials, parity, gain = propagated_control_bounds()
+    print(f"{trials} Lipschitz-score comparisons after a common suffix; "
+          f"{parity} parity-equivalent laws; sharp one-plane gain {gain}")
 
 
 if __name__ == "__main__":
