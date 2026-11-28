@@ -1471,3 +1471,7 @@ The signed `bc5ab631` archive reproduced 4,096 microscopic assignments, 12,288 b
 ## Conditional covariance on learned raw graphs · November 28, 2026 UTC
 
 The clean archive of `8f35f39e` passed 5,112 conditioned or marginalized wired pair tables, 54,700 factorized atoms in 720 learned-graph and scale cases, 472 clique covariance floors and three joined matching-tail controls. The earlier 503,808 replica exchanges passed on the same archive. The learned graph may have dense edge sets and bounded Hall ratio. [Proof and reproducer](../branches/learned-raw-graphs-on-joined-expanders.md)
+
+## Escape at flattened weight and actual clause loss · November 28, 2026 UTC
+
+The signed `9a99e545` archive verified 6,885 exact partial-field partition identities, 456 literal defect-set words at sides 32 and 64, and 36 loss-preserving swaps including 24 off the independent-set face. The supervisor independently confirmed the entropy increment under sequential coordinate/sign exposure. [Proof](../branches/flattening-weight-and-actual-loss-on-the-signed-expander.md) · [Exact checker](../experiments/flat_weight_and_actual_loss.py)

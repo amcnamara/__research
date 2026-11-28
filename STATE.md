@@ -22,6 +22,10 @@ The 228-row blocks now admit a polynomial constructor from the printed clauses a
 
 On a connected hidden-switch family of unbounded treewidth, an explicit signed-clause stabilizer test makes one extensible choice per graph edge and solves the other rows by parity, with no guesses. On a tagged connected YES chain, the same rule with uniform guesses at asymmetric decisions and a fair dead-end draw has exponentially small passing probability. General bounded search needs only \(2^b\) leaves for \(b\) unresolved choices on viable paths. [Proof and executable](branches/orbit-certified-pairs-in-signed-nae-sources.md)
 
+## Flattening actual clause loss together with raw weight · November 28, 2026
+
+On the signed expander, every nonempty weight/loss cell near the physical selector crossover has at least \(e^{n/100}\) words. A weak random field separates the active uniform conditional from the marked-pin passive conditional in all these cells at once. At the proved fixed strengths all single-bit invariant walks from zero have exponentially small probability of reaching \(f<9n/20\) in polynomial time, with unrestricted departures from the minimum-loss face. Every original layout also requires a linear two-layer detour at small weight. [Theorem, entropy bound and checks](branches/flattening-weight-and-actual-loss-on-the-signed-expander.md)
+
 ## Flattening both layer occupancies on the signed expander · November 28, 2026
 
 A legal order of existing pin repetitions distinguishes the passive and active distributions of marked ones within the same count cell. For fixed sufficiently large \(J\) and a specified admissible range of \(K\), any single-bit invariant walk from zero hits \(f<9n/20\) with probability at most \((T+1)e^{-c_a1024^{-2K}n}\) through time \(T\). This bounds search at tolerances \(\xi\le1/10\). The event has exponentially high physical mass at the original strengths, giving a full-moment obstruction even when a larger tolerance is scored. The unmarked scalar strip has quadratic mean hitting time. [Proof and exact controls](branches/flattening-both-layer-counts-on-the-physical-expander.md)
