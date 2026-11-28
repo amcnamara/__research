@@ -1,5 +1,9 @@
 # Research state
 
+## Greedy opposed-pair selection on connected signed NAE sources · November 28, 2026
+
+Choosing uniformly among pairs consistent with all previously selected equations completes a connected $k$-block chain with probability $(5/9)^k$ for every fixed clause order. The optimal adaptive ordering reaches $(2/3)^k$. An initially consistent prefix usually excludes every below-threshold word, and the fair fallback has exactly $\operatorname{Bin}(k,3/4)$ false ordinary clauses. This gives exponential full physical moment at the original strengths after polynomial retries. The obstruction also holds when native triples meet at most once. [Proof and witness-derived controls](branches/greedy-opposed-pairs-on-a-connected-nae-source.md)
+
 ## Two conditional samplers on a complete SAT reduction · November 28, 2026
 
 A bounded-occurrence incidence encoding gives two equally sized halves. Given either half, the other half and every physical auxiliary can be sampled exactly at common strong fixed parameters. Both square-root conditional states also have uniform quantum preparations. From zero, alternating exact heat baths has exponentially small probability of a passing word on every YES. For the two conditional reflections and their specified self-inverse preparations, even arbitrary intermediate raw phases leave passing probability at most $4T^2e^{-\Omega(m)}$ in $T$ calls. The passive-majority raw state can be prepared efficiently for any source and almost satisfies both projectors on this image. [Two conditional updates](branches/two-conditional-updates-on-the-full-spin-reduction.md) · [Quantum leakage bound](branches/quantum-conditional-updates-from-the-passive-word.md) · [Passive preparation](branches/preparing-the-passive-physical-source.md)

@@ -1415,3 +1415,7 @@ The 6749c107 archive passed 54 literal endpoint conditionals, 13,824 three-copy 
 ## Generating adverse private-edge orders · November 28, 2026 UTC
 
 The signed `c3ea01c4` archive reproduced 1,530 literal ordered transfers, 960 labeled joint densities, 4,096 open/closed source and selector words, and 256 regeneration probabilities. A finite end-to-end run printed five legal 90-edge orders. The theorem guarantees exponential full histogram cost with exponentially small output failure at every original fixed spacer length. [Proof and control](../branches/generating-adverse-orders-on-the-physical-cycle.md)
+
+## Greedy opposed-pair sampling on connected NAE inputs · November 28, 2026 UTC
+
+The signed `3a273bf6` archive reproduced 726 fixed clause orders, 680 hidden-switch witness decodings, 325 exact lookahead laws and 636 reachable prefix domains. Every one of the 512 linear-block words and its twelve candidate short cycles was checked. At 128 simple blocks and ordinary gap $1/8$ the passing probability including the fair fallback was $7.2878679\cdot10^{-20}$. [Proof](../branches/greedy-opposed-pairs-on-a-connected-nae-source.md) · [Checker](../experiments/greedy_nae_opposed_pairs.py)
