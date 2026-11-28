@@ -219,6 +219,10 @@ class DispersedPassive:
         """All-input expected polynomial time, with exact full law on unpinned gap-NO."""
         if self.pins:
             raise ValueError("the full gap-NO phase bound uses the unpinned input")
+        return self.sample_clipped(rng)
+
+    def sample_clipped(self, rng=None):
+        """Keep both pinned phase laws and give active probability min(w, 2^-H_free)."""
         rng = SystemRandom() if rng is None else rng
         trials = 1 << len(self.free_names)
         if rng.randrange(trials) == 0:
@@ -227,20 +231,50 @@ class DispersedPassive:
                 return self.color_draw(candidate, rng)
         return self.sample_passive(rng)
 
+    def certifies_active_cap(self, violation_lower_bound=None):
+        """At original compiler strengths, certify w <= 2^-H_free from a raw loss bound.
+
+        A supplied integer must lower-bound the number of violated source clauses
+        for every completion of the pins. By default count just clauses whose
+        every literal is fixed false.
+        """
+        clauses = [literals for literals in self.literals if literals]
+        if violation_lower_bound is None:
+            raw_pins = [self.pins.get(v) for v in self.body.parent_ids]
+            violation_lower_bound = sum(all(raw_pins[i] == 1-value for i, value in clause)
+                                        for clause in clauses)
+        elif not isinstance(violation_lower_bound, int) or not 0 <= violation_lower_bound <= len(clauses):
+            raise ValueError("the certified loss must be an integer between zero and the source clause count")
+        net_loss = violation_lower_bound - sum(self.pins.values())
+        if net_loss <= 0:
+            return False
+        n = self.ring.n
+        free_work = len(self.body.parent_ids) + len(clauses) - len(self.pins)
+        return F(51, 50)**n * (1 << (2*free_work+3*n)) * self.ring.penalty**net_loss <= 1
+
     def weight_bounds(self, epsilon, *, full_on_no=False):
-        epsilon = F(epsilon)
-        if not 0 < epsilon <= 1 or (full_on_no and self.pins):
+        if full_on_no and self.pins:
             raise ValueError("use relative accuracy in (0,1] and an unpinned source for the full NO count")
+        return self._weight_bounds(epsilon, include_active=full_on_no)
+
+    def full_weight_bounds_under_cap(self, epsilon):
+        """Bound the full pinned mass assuming the true active probability is at most 2^-H_free."""
+        return self._weight_bounds(epsilon, include_active=True)
+
+    def _weight_bounds(self, epsilon, *, include_active):
+        epsilon = F(epsilon)
+        if not 0 < epsilon <= 1:
+            raise ValueError("relative accuracy must be in (0,1]")
         tail = F(1, 1 << self.ring.n)
-        if epsilon < 8*tail or len(self.free_names) <= 16:
+        cap = F(1, 1 << len(self.free_names)) if include_active else F(0)
+        if epsilon < 8*max(tail, cap) or len(self.free_names) <= 16:
             totals, _ = self.enumerate_sectors()
-            exact = sum(totals) if full_on_no else totals[0]
+            exact = sum(totals) if include_active else totals[0]
             return exact, exact
         gas = self.gas()
         lo = hi = self.stage.scale*self.reference
         for _, _, a, b in chart_factors(gas, epsilon/(8*len(gas.host))):
             lo *= a
             hi *= b
-        if full_on_no:
-            hi /= 1-F(1, 1 << len(self.free_names))
+        hi /= 1-cap
         return lo*(1-tail), hi
