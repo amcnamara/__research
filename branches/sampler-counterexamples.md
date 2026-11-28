@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On a connected XOR path with 24 copies per edge difference, a polynomial mixture of binary symmetric terminal supports with arbitrary product site weights has exponential relative second moment even though each component can depend on all clauses. The bound concerns the marginal on the actual repeated sites and permits arbitrary conditional distributions elsewhere. The clean marginal has an exact sampler that draws each path difference once. Ordinary positive summation over a linear number of additional sites is the outstanding test. [Proof, constants and direct terminal model](product-weights-on-repeated-terminal-witnesses.md)
+
 We measure the relative second moment of importance weights for the positive ring law at the fixed compiler strengths. Each theorem states which information its proposal may use. The source formulas enter at the bounded-occurrence gap-source interface. [Ring compiler](interior-selector-marginal.md) · [Proposal weights and the SAT objective](gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
 
 ## Globally clause-dependent proposals with a small interface
