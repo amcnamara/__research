@@ -123,6 +123,12 @@ Run the following check from the repository root. It compares principal-minor su
 
     python3 -B experiments/three_copy_affinity_of_projected_terminals.py
 
+### Refreshing the terminal label
+
+On the connected 24-copy path, let \(R\ge2\) be the menu size and \(b\) the maximum number of switches after the initial draw. If \((b+1)\log_2 R\le k/1024\), the full physical second moment is at least \(2^{k/3}/16\). This allows switches inside a block and even permits a stopping controller to inspect one fresh candidate per segment. In the causal model, fixing the switch positions costs at most the square of the number of possible schedules in the moment bound. Each selected label costs a factor \(R\), and a block with no internal switch retains its three-copy affinity gap. Deterministic public switches at whole-block boundaries incur no timing factor.
+
+The segment count is sharp up to constants when label selection may use arbitrary conditional tables. With \(g=\lfloor\log_2R\rfloor\), encode \(g\) physical sites per label using their target conditional and a small independent write noise. Exact physical completion gives \(C\le2\). On the clean target, packing \(g\) fair logical differences per label is efficient. The physical construction needs the actual target conditionals. [Proof and sampling rules](refreshing-terminal-laws-on-the-xor-path.md) · [Exact stopping traces](../experiments/adaptive_labels_on_repeated_xor.py)
+
 ## A rank bound for joint hidden weights on the repeated XOR path
 
 Allow each component one binary symmetric terminal support, product activities on the \(24k\) visible outputs and an arbitrary joint nonnegative weight on its hidden sites. All these choices may depend on the clauses. For \(k\) path differences, polynomially many such components of visible/hidden cut rank at most \(23.99k\) have full physical relative second moment at least \(2^{k/4096}/128\) for sufficiently large \(k\).

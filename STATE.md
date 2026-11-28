@@ -16,6 +16,10 @@ One greedy-color sweep from either recovered phase has exponential relative seco
 
 After $r$ independent sign queries a hidden $n$-bit gauge has $n-r$ independently oriented components. An exact forest formula gives the optimal worst-signing probability of hitting either physical phase ball. A fixed forest attains that optimum. For radius $d=\lfloor n/64\rfloor$, some signing has superpolynomial full-ring importance cost whenever $n-r-2d=\omega(\sqrt{n\log n})$. A connected-tree proposal attains inverse-polynomial phase hits throughout the complementary window. Its remaining physical importance weights require a separate calculation. [Proof and finite controls](branches/adaptive-edge-queries-on-a-hidden-gauge.md)
 
+## Adaptive terminal labels on the XOR path · November 28, 2026
+
+For \(R\ge2\) product-weighted terminal laws and \(b\) refreshes on \(k\) 24-copy differences, \((b+1)\log_2R\le k/1024\) forces full physical second moment at least \(2^{k/3}/16\). The bound covers adaptive bit-level cut positions, including a one-candidate private lookahead rule. Packing physical chunks in product labels achieves \(C\le2\) in order \(\max(1,k/\log R)\) segments given target conditional tables. Packing clean differences is efficient. The gap between these constructions is computing the actual physical conditionals. [Proof and control](branches/refreshing-terminal-laws-on-the-xor-path.md)
+
 ## Logarithmic rank deficit on the clean XOR path · November 28, 2026
 
 For the uniform clean 24-copy XOR law, visible/hidden cut rank \(24k-\Delta\) permits polynomial second moment with joint hidden weights when \(\Delta=O(\log k)\). Every polynomial mixture fails superpolynomially when \(\Delta=\omega(\log k)\). A common subspace of column relations fixes \(\Delta\) modal bits across all hidden fibers. A power-sum bound charges the total probability on the clean words far from those modes. Exact sampling has sharp minimum component count \(2^{\lceil\Delta/24\rceil}\). The estimate on the clean sector alone loses an exponential factor at fixed physical temperature. [Proof and exact controls](branches/near-full-rank-clean-xor-sampling.md)

@@ -14,6 +14,8 @@ Keep the low-local-rank constructor and the two-profile boundary solver as posit
 
 For proposals on the clean repeated XOR code, the threshold for joint hidden weights is a logarithmic visible/hidden rank deficit. Retire the intermediate clean deficit search. To transfer a sublinear deficit to the full physical target, account for thermally defective words or compare a marginal whose target probability costs only on the affected blocks. The full clean-sector comparison costs exponentially in all \(k\) blocks. [Logarithmic threshold](branches/near-full-rank-clean-xor-sampling.md)
 
+For adaptively reselected terminal proposals, count the number of segments and their label alphabet. The 24-copy path requires order \(k/\log R\) segments even if switching times use the emitted bits. At that scale arbitrary target chunk tables already suffice to encode the physical law to bounded cost. A constructive sampler must obtain those tables or an adequate approximation from the clauses at the claimed cost. [Stopping bound and conditional-table benchmark](branches/refreshing-terminal-laws-on-the-xor-path.md)
+
 ## November 28, 09:00 UTC
 
 On the Margulis XOR sampler, a bounded repair budget of one edit per hundred free vertices still gives exponential full-ring importance cost for balanced-cut product mixtures. For constructive postprocessing, price the actual printed changes per recovered crossing parity. At the decoded level two complementary OR rules attain the threshold $\sqrt2-1$ with polynomial moment. On the printed source, correcting all erroneous crossing outputs gives an exact binomial benchmark for the clean cost. [Repair thresholds and explicit samplers](branches/sparse-repair-xor-expander.md)
