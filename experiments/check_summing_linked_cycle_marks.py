@@ -112,7 +112,8 @@ def physical(rng):
     comparisons = samples = terms = 0
     for other, pins, minimum in cases:
         path = OppositionCycles(raw, first, other, cutoff=0)
-        law = LinkedCycleLaw(path, parity_pins=pins, min_depth=minimum)
+        free = (j for j in range(len(path.generators)) if j not in path.cycle_pins(pins))
+        law = LinkedCycleLaw(path, parity_pins=pins, min_depth=minimum, order=free if minimum else None)
         assert law.depth == minimum
         terms += law.term_count
         eligible = {path.raw_word(f): f for f in range(1 << len(path.generators))

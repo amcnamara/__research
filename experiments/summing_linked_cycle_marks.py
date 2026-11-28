@@ -157,6 +157,8 @@ class LinkedCycleLaw:
         self.scopes = frozenset(m for _, m in terms)
         bits = (256*max(1, len(terms))).bit_length()
         self.charts = []
+        if order is not None:
+            order = tuple(order)
         for b in (0, 1):
             @lru_cache(maxsize=16)
             def local_terms(flags):
