@@ -8,6 +8,20 @@
 
 **Which global construction works when the sign SDP admits extra fractional solutions?** On the high-girth mixed-triple family the SDP recovers the unique relative word, while any covariant decoder in the specified circuit with flat local resources has exponentially small low-loss probability. Test a proposed change on the actual word event and an unrestricted residual. The separated-pin peeling algorithm, the conditional regional moment estimator and the explicit conflicting-demand calculation are available for cases where their hypotheses can be checked. [Spectral margin](branches/recovering-native-signs-on-high-girth-lifts-by-spectral-certificates.md) · [Moment extraction](branches/extracting-native-words-from-regional-moments.md) · [Conflicting boundary demands](branches/choosing-native-regions-by-conflicting-boundary-demands.md)
 
+## November 28, 06:00 UTC
+
+All five restart researchers held distinct claims by 06:09 UTC. For current ownership and completion evidence, use the primary checkout's ticket board. The unrestricted XOR ticket studies any hidden coupling. Its neighbor studies the quantitative price of a bound on visible-to-hidden binary rank. Both owners received that division and the improved sufficient endpoint exponent. [Threshold and its limits](branches/complementary-minors-after-summing-private-sites.md#which-endpoint-exponent-suffices-on-the-full-ring)
+
+| Ticket held at restart | Family and decisive test |
+| --- | --- |
+| `nonstable-xor-marginals` | 24-copy XOR path. Bound full-code mass with unrestricted hidden rank or evaluate a coupled proposal that carries it. |
+| `nonstable-xor-cut-rank` | Same path. Determine the visible-to-hidden rank needed to escape the two-fiber exchange bound. |
+| `regional-dynamics-barrier` | Two joined equality expanders. Compare probability flow across a Hamming layer with the physical mass of opposite regional orientations. |
+| `born-expander-cut` | Margulis XOR expander. Bound the measured label affinity using the Schmidt coefficients across a balanced cut. |
+| `ladder-relative-orientations` | Periodic equality ladder. Calculate the importance cost of two independent cycle interiors with the relative orientation sampled exactly. |
+
+The reserve at 06:16 UTC comprised `adaptive-sign-query-budget` (adaptive edge queries on a hidden signed expander), `triangle-tree-proposals` (retuned spanning trees on a chain of triangles), `sparse-repair-xor-expander` (edits after a balanced-cut proposal), and `cycle-cluster-burn-in` (cluster recolorings on a cycle). `conditional-triple-transfer` is the deliberately linked independent check on the unrestricted XOR ticket. It tests whether a conditional three-site affinity deficit survives adaptive prefixes, polynomial mixtures and the physical clean-mass penalty. [Standing allocation procedure](SUPERVISOR.md#coordinating-researchers)
+
 ## November 28, 05:00 UTC
 
 **Can the regional solver obtain compatible boundary signs on the difficult source?** Extract sound relative signs from actual conditional sublevel supports on overlapping regions, combine them, and evaluate the loss after private reconstruction. A logarithmic remaining quotient gives exact search. At high quotient rank a certified conditional mean below the original NO threshold suffices when the word can be extracted. For the dense high-girth lift look for the required extensive low-weight correlations and their signs. On the nine-clause chain use grouping as a positive control; raw-mean optimal affine restrictions of every fixed lookahead destroy the target there. [Restrictions on dense boundaries](branches/boundary-laws-on-all-low-genus-partitions-of-a-native-lift.md) · [Mean and sign controls](branches/choosing-affine-boundary-laws-by-native-loss.md)
