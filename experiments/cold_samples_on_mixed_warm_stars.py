@@ -213,14 +213,17 @@ class ColdMixedPhases:
                 count += self.sheet.minimum_count(center)
         return opt, count
 
-    def draw(self, rng):
+    def draw_core(self, rng):
         while True:
             index = choose_chart(self.sheet.ports, self.activities, self.scales, rng)
             center = self.centers[index]
             defects = perfect_gas(self.sheet.ports, self.activities[index], ENVELOPE, rng)
             core = center ^ set_mask(v for component in defects for v in component)
             if self.nearest(core) == center:
-                return self.sheet.complete(core, rng)
+                return core
+
+    def draw(self, rng):
+        return self.sheet.complete(self.draw_core(rng), rng)
 
     def partition_interval(self, epsilon):
         """Absolute native count bracket of relative width at most epsilon."""
