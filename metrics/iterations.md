@@ -1411,3 +1411,7 @@ The signed `69d8d8f7` archive reproduced 17,920 direct clause losses, 135 exact 
 ## Cold-start clock test on the physical positive cycle · November 28, 2026 UTC
 
 The 6749c107 archive passed 54 literal endpoint conditionals, 13,824 three-copy certificates, 3,159 first-literal placements, 336 satisfying cover words and 936 miniature-ring transitions. The certified mean lower bound at 0.4 sweeps is 0.14494368 minus 0.00269719. The early probability of a passing word is exponentially small. [Proof](../branches/cold-joint-scan-on-the-positive-triple-cycle.md) · [Checker](../experiments/cold_joint_cycle_scan.py)
+
+## Generating adverse private-edge orders · November 28, 2026 UTC
+
+The signed `c3ea01c4` archive reproduced 1,530 literal ordered transfers, 960 labeled joint densities, 4,096 open/closed source and selector words, and 256 regeneration probabilities. A finite end-to-end run printed five legal 90-edge orders. The theorem guarantees exponential full histogram cost with exponentially small output failure at every original fixed spacer length. [Proof and control](../branches/generating-adverse-orders-on-the-physical-cycle.md)

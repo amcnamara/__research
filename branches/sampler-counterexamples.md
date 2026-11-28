@@ -4,6 +4,10 @@
 
 From zero on every site, random-scan single-site heat bath reaches more than $0.14n$ raw ones within $0.41$ sweeps with probability $1-e^{-\Omega(n)}$ on every legal layout. With raw zero and conditionally equilibrated private sites, reaching $n/8$ by then costs at most $2T\,1000^{-n}$. Untouched raw triples still force exponential full moment through that deadline. On an explicit first-literal order a true witness is hit by then with probability at least $e^{-n}$. The behavior after many sweeps remains open. [Proof](cold-joint-scan-on-the-positive-triple-cycle.md) · [Exact checks](../experiments/cold_joint_cycle_scan.py)
 
+## Generating a physical edge order from the printed cycle
+
+At each original fixed spacer length, a uniform randomized polynomial-time algorithm emits one legal labeled private-edge order. With probability $1-e^{-\Omega(n)}$, every source proposal uniform inside its wall/ones histogram or its length-$\ell$ pattern histogram for $\ell\le\lfloor\log_2n\rfloor-B$ has exponential full importance cost. The legal slot and selector allocation is arbitrary. Given a word from a computably selected scalar model, fixed-count three-state transfer places the labeled controls. [Proof](generating-adverse-orders-on-the-physical-cycle.md) · [Exact checks and order routine](../experiments/generating_adverse_cycle_orders.py)
+
 ## Growing pattern histograms on the physical cycle
 
 At every permitted fixed spacer length some legal physical order forces exponential full cost for all proposals uniform conditional on the cyclic length-$\ell$ pattern counts, simultaneously through $\ell=\lfloor\log_2n\rfloor-B$. Two arc histograms bound the envelope cost by $\exp[O(2^\ell\log(1+n/2^\ell)+\ell)]$. Conversely, at $\ell=O_\epsilon(\log n)$ the true histogram weights give $C\le n+1$ on every layout. A packing bound controls the mean size of the entire reconstruction fiber, including its rare large values. [Proof and conditional sampler](growing-pattern-histograms-on-the-physical-cycle.md) · [Exact checks](../experiments/growing_cycle_pattern_histograms.py)

@@ -16,6 +16,8 @@ For finite hidden-sign gadgets, aggregate adaptive query and stop probabilities 
 
 ## November 28, 10:00 UTC
 
+To generate an order that defeats physical cycle histograms at the original spacer lengths, maximize the computable scalar chart weights and place true and false private edges with their conditional trace probabilities. The returned layout has exponentially small failure probability. A result for an ordinary uniform permutation would require controlling that distribution separately. [Polynomial generator](branches/generating-adverse-orders-on-the-physical-cycle.md)
+
 When a bulk bridge estimate loses the isolated affinity exponent, average over legal physical orderings. For the two literal 341/342 transfers a common positive semidefinite representation and a permutation-cycle bound compare the averaged ring with isolated activities at polynomial cost. Extracting one order rules out every joint wall/ones histogram on the same input at each permitted spacer length. [Transfer argument](branches/permuted-private-edges-on-the-physical-cycle.md)
 
 For hidden signs on the physical equality path, use the count of actual source errors. Charging isolated minority selectors at their singleton energy keeps the normalization cost quadratic in the inflated activity. The original layout assumptions give an exponential obstruction above the unread fraction \(9p/4\). A constructive comparison at a positive unread fraction must also reproduce the physical source weights. [Physical path theorem](branches/sign-queries-on-the-fixed-physical-path.md)

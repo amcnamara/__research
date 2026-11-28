@@ -26,6 +26,8 @@ A legal ordering of existing pin repetitions gives exponential full physical sec
 
 ## Short spacers on the physical equality cycle · November 28, 2026
 
+A randomized polynomial-time generator prints an adverse physical edge order on the connected zero-sign cycle at every permitted fixed spacer length. With probability at least $1-e^{-cn}$, the full second moment is exponential for every jointly calibrated wall/ones histogram and every cyclic pattern histogram through $\lfloor\log_2n\rfloor-B$. The scalar chart count uses the one-wall savings bound after integrating the gates. A three-state conditional draw places the labeled private edges. [Construction and exact checks](branches/generating-adverse-orders-on-the-physical-cycle.md)
+
 For every permitted fixed spacer length and any allocation of the source and selector sites, some order of the private edges makes every joint wall/ones histogram proposal incur exponential full importance cost. This includes uniform-field nearest-neighbor models with arbitrary parameters and mixtures. The proof compares the permutation-averaged ring with isolated models through the symmetric tensor projector and retains the exceptional probe bridge. At shorter spacers the stronger conclusion for every order remains open. [Theorem and 341/342 controls](branches/permuted-private-edges-on-the-physical-cycle.md)
 
 ## Separate closure probabilities for every expander bond · November 28, 2026
