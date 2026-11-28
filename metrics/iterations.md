@@ -1513,3 +1513,7 @@ The clean archive at 23ed35ca verified 252 endpoint cases, 5,760 literal strict 
 ## Optimal Gram on cubic NAE contacts · November 28, 2026 UTC
 
 Clean archive of signed fe2bfe2f verified 92,400 signed literal row comparisons, 768 common-normal losses on connected Petersen joins, and 512 exact fair-private edge fillings. The 32,768 seeded draws yielded 5,436 perfect Petersen words and 20,376 perfect words on \(K_{3,3}\). A rational optimum and a deterministic perfect direction survived row and variable switches. The proved universal probability is \(1/(5\sqrt{k})\), with a \(3^k/T\) full-moment obstruction up to the squared physical event mass. [Theorem and reproduction](../branches/hyperplane-words-on-cubic-nae-contacts.md)
+
+## Port-mask tempering and passive odds · November 28, 2026 UTC
+
+Clean archive of signed 3ec23b7c reproduced 128 full raw transfer comparisons on doubled fixtures, eight full/passive one-port odds identities, 256 gate-error-preserving bijections, 24 sector-conditioned biased shell checks and 1,260 possible crossing pairs. Eight invariant maps on 1,280 positive states checked the warm-start hitting argument, with a global complement as a positive control. [Proof and reproducer](../branches/tempering-over-port-masks-and-reading-passive-odds.md)

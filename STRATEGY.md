@@ -16,6 +16,8 @@ Use the complete doubled incidence formula with the first port array pinned to o
 
 A smaller measurement target is the scaled mean conditional log odds along the prescribed path that switches the pinned ports from zero to one. The two endpoint mass bounds give a decision gap of at least 7/16. Target additive error \(1/8\) on both promises; the zero end already admits exact sampling, including its unrestricted residual copy. [Exact cold completion](branches/exact-completion-at-a-cold-port-anchor.md) · [Single-port decision reduction](branches/reading-sat-through-one-port-log-odds.md)
 
+Use a phase-changing update or a direct estimator of the released port when testing cold initialization. Exact mask normalizers and raw-only biases preserve the exponential selector-shell barrier, even for updates touching all but \(N/4096\) selectors. Exact passive probabilities make the full-path threshold return NO on both promises. [Selector movement and single-bit comparison](branches/tempering-over-port-masks-and-reading-passive-odds.md)
+
 The ideal update that fixes only one copy's ports stays trapped from zero even when it releases every center. Treat the two signed-expander samplers and the exact matching-weighted interiors as solved controls on their stated orders. A new construction needs to handle the unrestricted active residual in the free copy. [Escape bound](branches/port-array-escape-on-the-complete-incidence-image.md) · [Dispersed residuals with logarithmic exceptions](branches/open-boundary-colors-on-dispersed-raw-blocks.md) · [Certified physical charts](branches/three-chart-sampling-at-original-expander-strengths.md) · [Coupled interiors](branches/sampling-the-matching-weighted-expander-interiors.md)
 
 ## November 28, 12:00 UTC
