@@ -80,3 +80,37 @@ To verify this identity expand \(A\) by unitary Walsh inversion and sum its char
 ## Reproduction
 
 Run \(\texttt{python3 experiments/syndrome_fidelity_of_native_minimum_join_readout.py}\). The nine-test gadget has exact native minimum-join success \(18665/209952\) on its unique relative word for the implemented minimum-cardinality, residual-lex tie rule. Its squared syndrome fidelity is about \(0.982958852\). The phase construction gives sixteen exactly equal syndrome masses and squared flat overlap \(3^{-9}\) on all sixteen fibers. Three smaller geometries test the minimum supported-cut rank over the three possible local phase choices and the witness-count bound over every signing. On two three-clause gadgets sharing a site the checker verifies the projected inequalities against the exact Fourier output of both a canonical minimum join and an intentionally coupled decoder. [Checker](../experiments/syndrome_fidelity_of_native_minimum_join_readout.py)
+
+## An interference bound for every choice of complex local phases
+
+A covariant decoder acts by a **translation** on every error coset. This restricts the possible inner products of its residual vectors even when all cosets have equal norm. For syndrome \(p\) and shift \(\Delta\) set
+\[
+C_p(\Delta)=\sum_{Be=p}\overline{A(e)}A(e+\Delta).
+\]
+Given \(p,p'\), pairing equal residuals in the circuit pairs \(e\) with \(e+\Delta\) for a *single* shift satisfying \(B\Delta=p+p'\). Indeed the unique representative in each coset decoding to zero determines all other residual labels by translations from \(D\). The two representatives differ by the required shift. The affine target and the observed character contribute only an overall phase to this paired sum. Thus the absolute value of the coherence between these two quotient sectors is at most \(\max_{B\Delta=p+p'}|C_p(\Delta)|\).
+
+Suppose a factor with quotient \(V_g\) attaches through one articulation to the rest, and define
+\[
+K_g=\frac1{|V_g|}\sum_{p,p'\in V_g}\max_{B_g\Delta=p+p'}|C^g_p(\Delta)|.
+\]
+For any set \(S\) of such factors in the direct-sum decomposition above, the probability of *any* prescribed word on all of them is at most \(\prod_{g\in S}K_g\). To see this, expand the restricted-character probability as in (1) before applying the triangle inequality. Only ordered pairs of global syndromes agreeing outside the selected factors contribute. Each global \(C_p(\Delta)\) factors over all pieces, even if the decoder selected its shifts as a function of all endpoints. On the unchanged pieces bound \(|C_p(\Delta)|\le P(p)\) by Cauchy–Schwarz since \(B\Delta=0\); these norms sum to one. The other sums give the displayed product.
+
+For arbitrary complex phases on the three equal-magnitude allowed symbols, write
+\[
+g_i(u,\delta)=\sum_e(-1)^{u\cdot e}\overline{\alpha_i(e)}\alpha_i(e+\delta).
+\]
+We have \(g_i(0,0)=1\) and \(g_i(0,\delta)=-1/3\) for nonzero \(\delta\), by Walsh inversion of the uniform truth probability on the three allowed symbols. At \(u\ne0\), inversion gives the sum over the two ordered pairs of allowed *truth* symbols differing by \(u\), with phases depending on \(\delta\). Hence \(|g_i(u,\delta)|\le2/3\) for **every** \(\delta\). Orthogonality at syndrome \(p\) gives the exact expression
+\[
+C_p(\Delta)=\frac1{|V|}\sum_{\sigma\in V^*}(-1)^{\sigma\cdot p}
+   \prod_i g_i\big((B^\top\sigma)_i,\Delta_i\big).
+\]
+In these formulas \(\sigma\) may be any representative raw cut modulo the componentwise constants. Put \(U=\sum_{\sigma\ne0}(2/3)^{\mathrm{wt}(B^\top\sigma)}\), using block weight throughout. If \(p\ne p'\) then \(\Delta\ne0\), giving \(|C_p(\Delta)|\le(1/3+U)/|V|\). When \(p=p'\), the maximum is \(P(p)\), attained at zero. In particular
+\[
+K_g\le\frac{1+(|V_g|-1)(1/3+U_g)}{|V_g|}. \tag{3}
+\]
+
+A distinct-scope, all-phase extension uses eight sites in two classes of four, with all \(48=\binom83-2\binom43\) unsigned triples meeting both classes. The displayed bipartition is the unique proper coloring up to complement. A color class with at least three sites cannot be mixed, since a mixed set of that size contains a printed triple. The larger color class has at least four sites and is contained in one prescribed class of size four, forcing the entire split. For any nonconstant raw cut choose its smaller side of size \(1\le s\le4\). Among triples having exactly one site on that side, each such site permits at least \(\binom{8-s}{2}-3\) opposite-side pairs spanning a printed triple. At most three pairs can share its original class. Triples with two sites on that side add at least \((8-s)\max(0,\binom{s}{2}-3)\). The four total lower bounds are \(18,24,21,24\). Every nontrivial syndrome character therefore has weight at least \(18\). Here \(|V_g|=128\) and \(U_g\le127(2/3)^{18}<0.087\). Substitution in (3) gives \(K_g<0.425\). The exact nonzero cut enumerator has weights \(18,30,32,38,40,42,48\) with multiplicities \(8,16,12,48,18,24,1\), giving the sharper numerical bound \(0.344036\).
+
+Append **one such gadget per original clause** in the earlier articulation chain. This preserves the minimum raw count exactly, keeps newly printed scopes distinct, costs a factor of \(49\) in the clause count and has bounded degree (each attachment adds at most \(18\) incidences). The chance that any specified subset of \(s\) gadgets all pass is at most \(0.425^s\). As above, total raw loss at most \(m/4\) requires at least \(3m/4\) perfectly colored gadgets and has probability at most \(\exp[-mD_{\rm KL}(\operatorname{Bern}(3/4)\,\|\,\operatorname{Bern}(0.425))]\). This applies on **every padded YES**, even to arbitrary globally coordinated covariant decoders and input- or witness-dependent phases on every allowed symbol of every clause. The latter phases may vary from row to row, but their magnitudes must still equal \(1/\sqrt3\). The eight-site gadget admits a rainbow spanning tree, so its syndrome can be made exactly uniform while this stronger bound remains in force. On an unpadded instance (3) can be evaluated or bounded from the actual unsigned comparison cuts. No claim of uniform exponential suppression on *all* unpadded inputs with arbitrary complex local phases follows from the gadget.
+
+The checker verifies the \(48\) scopes, rigidity, minimum nonzero cut weight and numerical cap with rational arithmetic. On a smaller three-clause factor it checks the local transform identity against all direct conditional overlaps, including complex cases and all shifts, and compares the resulting maximum over translations against explicit readout probabilities. [Exact and finite controls](../experiments/syndrome_fidelity_of_native_minimum_join_readout.py)

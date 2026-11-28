@@ -190,7 +190,62 @@ def coupled_control():
     return lam
 
 
+def all_phase_bound():
+    rows = [r for r in combinations(range(8), 3) if min(r) < 4 <= max(r)]
+    weights = [sum(bool(relative(x, row)) for row in rows) for x in range(128)]
+    assert len(rows) == 48 and weights.count(48) == 1 and min(weights[1:]) == 18
+    coarse_u = 127 * Fraction(2, 3)**18
+    exact_u = sum(Fraction(2, 3)**w for w in weights[1:])
+    cap = (1 + 127*(Fraction(1, 3)+exact_u))/128
+    assert cap <= (1 + 127*(Fraction(1, 3)+coarse_u))/128 < Fraction(425, 1000)
+    return cap
+
+
+def conditional_overlap_controls():
+    row = (0, 1, 2)
+    alphas = [phase_spectrum(row, edge) for edge in combinations(row, 2)]
+    # Gaussian integer numerators with per-site amplitude denominator sqrt(12).
+    coeff = [[[sum(phase(u & e)*alpha[e].conjugate()*alpha[e ^ d] for e in range(4))
+               for d in range(4)] for u in range(4)] for alpha in alphas]
+    for matrix in coeff:
+        assert matrix[0] == [12, -4, -4, -4]
+        assert all(abs(matrix[u][d]) <= 8 for u in (1, 2, 3) for d in range(4))
+    states = []
+    for e in range(64):
+        a = 1
+        syndrome = 0
+        for i, alpha in enumerate(alphas):
+            symbol = (e >> (2*i)) & 3
+            syndrome ^= symbol
+            a *= alpha[symbol]
+        states.append((syndrome, a))
+    maxima = {}
+    for p, delta in product(range(4), range(64)):
+        direct = sum(a.conjugate()*states[e ^ delta][1]
+                     for e, (s, a) in enumerate(states) if s == p)
+        inverse = 0
+        for u in range(4):
+            term = phase(u & p)
+            for i in range(3):
+                term *= coeff[i][u][(delta >> (2*i)) & 3]
+            inverse += term
+        assert 4*direct == inverse
+        key = p, p ^ states[delta][0]
+        maxima[key] = max(maxima.get(key, 0), abs(direct))
+    cap = sum(maxima.values())/(4*12**3)
+    leaders = {0: 0, 1: 1, 2: 2, 3: 3}
+    for x in range(64):
+        amplitudes = {}
+        for e, (p, a) in enumerate(states):
+            residual = e ^ leaders[p]
+            amplitudes[residual] = amplitudes.get(residual, 0) + phase(e & x)*a
+        prob = sum(abs(z)**2 for z in amplitudes.values())/(4*12**3)
+        assert prob <= cap+1e-12
+
+
 if __name__ == '__main__':
+    conditional_overlap_controls()
+    print(f'48 distinct native tests: all-phase common cap {float(all_phase_bound()):.9f}')
     sharp_rank_controls()
     cap, exact = rigid_control()
     print(f'nine distinct native tests: exact-word probability {exact}, fidelity bound {cap:.9f}')
