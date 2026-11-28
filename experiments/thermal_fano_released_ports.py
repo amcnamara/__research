@@ -121,7 +121,9 @@ class PortStar:
         return result
 
 
-class ReleasedPortLaw:
+class ReleasedPortFactors:
+    """The native incidences, body costs and exterior fillings before eliminating ports."""
+
     def __init__(self, rows, fixed_body, exterior_pins, t):
         self.t = F(t)
         if not 0 < self.t < 1:
@@ -139,7 +141,6 @@ class ReleasedPortLaw:
         self.pins = dict(exterior_pins)
         self.stars, self.ordinary = [], []
         incident, body_by_port = defaultdict(list), defaultdict(list)
-        tables = []
         for packet in packets:
             active = free.intersection(packet.ports)
             if len(active) > 1:
@@ -150,7 +151,6 @@ class ReleasedPortLaw:
                 contacts = tuple(v for v in packet.outside if incidence[v] == 2 and v not in exterior_pins)
                 filling = PacketFilling(packet, fixed_body, exterior_pins, contacts, self.t)
                 self.ordinary.append(filling)
-                tables.append((contacts, filling.sums))
         constant = 0
         for row in body_rows:
             active = free.intersection(map(abs, row))
@@ -160,13 +160,20 @@ class ReleasedPortLaw:
                 body_by_port[next(iter(active))].append(row)
             else:
                 constant += fails(row, fixed_body)
-        tables.append(((), {(): self.t**constant}))
+        self.constant = self.t**constant
         for v in sorted(free):
             star = PortStar(v, incident[v], body_by_port[v], fixed_body, exterior_pins, incidence, self.t)
-            if not star.certified():
-                raise ValueError('the released star lies outside the certified winding classes')
             self.stars.append(star)
-            tables.append((star.scope, star.table))
+
+
+class ReleasedPortLaw(ReleasedPortFactors):
+    def __init__(self, rows, fixed_body, exterior_pins, t):
+        super().__init__(rows, fixed_body, exterior_pins, t)
+        if any(not star.certified() for star in self.stars):
+            raise ValueError('the released star lies outside the certified winding classes')
+        tables = [(f.contacts, f.sums) for f in self.ordinary]
+        tables.append(((), {(): self.constant}))
+        tables.extend((star.scope, star.table) for star in self.stars)
         self.boundary = TableLaw(tables, {}, self.t, len(rows))
 
     def sample(self, epsilon, rng=None):
