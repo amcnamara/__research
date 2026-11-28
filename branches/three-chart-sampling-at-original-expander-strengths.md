@@ -16,10 +16,10 @@ Sum the private bits, ternary pairs and internal bridges of each packet at its a
 
 Make a clique of the raw sites, selector sites and two boundary marks touched by each packet. The maximum raw degree in this host is at most \(3+5\Delta_x\le63\). The selector and boundary degrees are at most 33 and 10 respectively. Take \(d=64\). With no marked boundaries the trace factors into scalar packet sums. For marked boundaries, normalize each packet by its sum and test the permutation equalities on the independent endpoint pairs. Distinct occupied components touch disjoint packets. This proves the identities
 \[
- F_i(D,S,T)/E_i=\prod_C F_i(D_C,S_C,T_C)/E_i,\qquad
+ \frac{F_i(D,S,T)}{E_i}=\prod_C \frac{F_i(D_C,S_C,T_C)}{E_i},\qquad
  F_i(D,S,T)\le\kappa^{|T|}F_i(D,S,\varnothing),
 \]
-where each factor in the product is its own ratio to \(E_i\). [Endpoint construction and factorization](perfect-passive-sampling-on-the-signed-expander.md#the-ordering-and-the-exact-expanded-mass)
+where \(D_C,S_C,T_C\) restrict the three sets of marks to component \(C\). [Endpoint construction and factorization](perfect-passive-sampling-on-the-signed-expander.md#the-ordering-and-the-exact-expanded-mass)
 
 ## A bound uniform in the originally permitted strengths
 
