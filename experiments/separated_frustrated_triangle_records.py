@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 from itertools import combinations
-from math import prod
+from math import inf, prod
 from random import SystemRandom
 
 import networkx as nx
@@ -35,6 +35,21 @@ def separated_names(visits, gap=11):
 
 class TriangleRecordLaw:
     def __init__(self, law):
+        self._load_geometry(law)
+        self.tables = self.model.tables
+        for first, second in self.tables:
+            if any(b > a for a, b in zip(first, second)):
+                raise ValueError("a difference increases the native private matrix")
+            for matrix in (first, second):
+                if not F(1, 2) <= F(matrix[0]*matrix[3], matrix[1]*matrix[2]) <= 2:
+                    raise ValueError("a native bridge matrix exceeds the contraction odds")
+        length = len(self.tables)
+        distances = [[min(min(abs(a-b), length-abs(a-b)) for a in left for b in right)
+                      for right in self.positions] for left in self.positions]
+        self.scalar = self.model.scalar * prod(self.model.scales)
+        self._build_maps(distances)
+
+    def _load_geometry(self, law):
         self.model = BlockWindowLaw(law)
         self.positions = []
         self.core_weights = []
@@ -51,24 +66,18 @@ class TriangleRecordLaw:
             self.positions.append(marks)
             self.core_weights.append(weights)
             self.roles.update((i, role) for role, i in enumerate(marks))
-        for first, second in self.model.tables:
-            if any(b > a for a, b in zip(first, second)):
-                raise ValueError("a difference increases the native private matrix")
-            for matrix in (first, second):
-                if not F(1, 2) <= F(matrix[0]*matrix[3], matrix[1]*matrix[2]) <= 2:
-                    raise ValueError("a native bridge matrix exceeds the contraction odds")
         self.size = len(self.positions)
-        length = len(self.model.tables)
-        self.distances = [[min(min(abs(a-b), length-abs(a-b)) for a in left for b in right)
-                           for right in self.positions] for left in self.positions]
+
+    def _build_maps(self, distances):
+        self.distances = distances
         if any(self.distances[i][j] < 11 for i, j in combinations(self.frustrated, 2)):
             raise ValueError("the unrestricted thermal triangles must have mutual tour distance at least eleven")
-        self.scalar = self.model.scalar * prod(self.model.scales)
+        self.last_radii = [max(d for d in row if d != inf) for row in self.distances]
         self.maps = []
         for i, distances in enumerate(self.distances):
             maps = []
             previous = F(0)
-            end = max(distances)
+            end = self.last_radii[i]
             for radius in range(end+1):
                 tail = min(F(1), F(480, 5**radius))
                 if i not in self.frustrated:
@@ -81,7 +90,7 @@ class TriangleRecordLaw:
             self.maps.append(tuple(maps))
 
     def _matrix(self, i, record):
-        return self.model.tables[i][PATTERNS[record][self.roles[i]]]
+        return self.tables[i][PATTERNS[record][self.roles[i]]]
 
     def record_mass(self, records):
         matrix = IDENTITY
@@ -114,12 +123,12 @@ class TriangleRecordLaw:
         pins = dict(pins or {})
         current = [F(0)]*4
         for r, mass, parents in self.maps[i]:
-            if r == 0 and i not in self.frustrated and self.size > 1:
+            if r == 0 and i not in self.frustrated and self.last_radii[i] > 0:
                 limits = (1-3*COLD, 0, 0, 0)
             else:
                 known = pins | {j: values[j] for j in parents}
                 estimate = self.conditional(i, known)
-                error = F(60, 5**r) if r < max(self.distances[i]) else 0
+                error = F(60, 5**r) if r < self.last_radii[i] else 0
                 limits = [max(0, x-error) for x in estimate]
                 if i not in self.frustrated:
                     limits[0] = max(limits[0], 1-3*COLD)
@@ -174,6 +183,19 @@ class TriangleRecordLaw:
     def draw(self, rng=None, *, pins=None):
         rng = SystemRandom() if rng is None else rng
         records = self.draw_records(rng, pins)
+        return self.complete_records(records, rng)
+
+    def complete_records(self, records, rng=None):
+        """Draw the native word conditional on an explicitly supplied full record vector."""
+        rng = SystemRandom() if rng is None else rng
+        if len(records) != self.size:
+            raise ValueError("supply one record for every triangle")
+        try:
+            records = tuple(records[j] for j in range(self.size))
+        except KeyError as error:
+            raise ValueError("missing triangle record") from error
+        if any(not isinstance(value, int) or value not in range(4) for value in records):
+            raise ValueError("invalid triangle record")
         differences = {}
         for j, block in enumerate(self.model.blocks):
             for i, b in zip(self.positions[j], PATTERNS[records[j]]):
@@ -186,6 +208,9 @@ class TriangleRecordLaw:
             for a, b in nx.bfs_edges(self.model.graph, root):
                 word[b] = word[a] ^ differences[tuple(sorted((a, b)))]
         word.pop(0, None)
+        return self._complete(word, rng)
+
+    def _complete(self, word, rng):
         return self.model.law.complete(word, COLD, None, rng)
 
     def marginal_lower(self, site, pins, limit):
