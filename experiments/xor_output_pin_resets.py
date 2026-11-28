@@ -8,8 +8,8 @@ from itertools import groupby, product
 from math import prod
 from random import SystemRandom
 
-from interior_selector_marginal import A, IDENTITY, bridge, mul, private
-from known_parent_xor_gas import BITS, DispersedRing, chart_factors, scaled_coin
+from interior_selector_marginal import IDENTITY, bridge, mul, private
+from known_parent_xor_gas import BITS, DispersedRing, chart_selector
 from passive_packet_perfect_sample import coin
 from physical_xor_parent_law import ParentStage, decode_gate_body
 
@@ -196,42 +196,6 @@ class PinnedOutputStage(ParentStage):
                 total += sum(value[i][i] for i in range(3))
         return total
 
-    def atom_weight(self, parents, completion):
-        """Original integer mass of a fully specified parent, work, selector and color word."""
-        ring = self.base
-        tau, work, colors = completion
-        if (len(parents) != self.count or any(x not in BITS for x in parents)
-                or any(parents[v] != x for v, x in self.pins.items())
-                or len(tau) != ring.n or any(x not in BITS for x in tau)
-                or len(work) != len(ring.groups) or len(colors) != (ring.spacer+1)*len(ring.letters)
-                or any(x not in range(3) for x in colors)):
-            return 0
-        controls = []
-        for g, w in enumerate(work):
-            group = self.parent_group(g, parents)
-            if tuple(w) not in group.words:
-                return 0
-            controls.append(group.controls(tau, w))
-        weight = 1
-        for j, (g, slot) in enumerate(ring.letters):
-            start = j*(ring.spacer+1)
-            left, right = colors[start:start+2]
-            weight *= private(controls[g][slot], ring.groups[g].kind == "probe")[left][right]
-            for step in range(ring.spacer):
-                following = colors[(start+step+2) % len(colors)]
-                demand = int(j == ring.demand_after and step == ring.demand_step)
-                weight *= A + int((right-following-demand) % 3 == 0)
-                right = following
-        return weight
-
-    def atom_probability(self, parents, completion, epsilon):
-        weight = self.atom_weight(parents, completion)
-        if not weight:
-            return F(0), F(0)
-        lower, upper = self.count_interval(epsilon)
-        return F(weight, upper), min(F(1), F(weight, lower))
-
-
 def from_observed_private_clauses(clauses, spacer, demand_after, output_pins, parent_pins=None, demand_step=None):
     """Decode a printed 24-copy path. Both pin mappings use printed Boolean identifiers."""
     body = decode_gate_body(clauses, spacer, demand_after, pins=parent_pins, demand_step=demand_step)
@@ -261,38 +225,14 @@ class SeparatorMixture:
     def prepare_sampler(self):
         """Exact parents over disjoint assignments, without rejecting their original observations."""
         charts = [(stage, b, stage.gas(b)) for stage in self.stages for b in BITS]
-        m = len(charts[0][2].host)
-        scale = m*len(charts)
-        data, weights = [], []
-        for stage, b, gas in charts:
-            row = [(graph, v, (1+F(1,8*scale))/lo)
-                   for graph, v, lo, _ in chart_factors(gas, F(1,16*scale))]
-            data.append(row)
-            weights.append(stage.reference(b)/prod(upper for _, _, upper in row))
-        total = sum(weights)
-
-        def accepts_other_charts(chosen, rng):
-            for i, (_, _, gas) in enumerate(charts):
-                if i == chosen:
-                    continue
-                for graph, v, upper in data[i]:
-                    def vacant():
-                        return all(v not in component for component in gas.sample(graph, rng))
-                    if not scaled_coin(1/upper, vacant, F(1,9*scale), rng):
-                        return False
-            return True
+        choose = chart_selector([gas for _, _, gas in charts],
+                                [stage.reference(b) for stage, b, _ in charts])
 
         def draw(rng=None):
             rng = SystemRandom() if rng is None else rng
             while True:
-                remaining = total
-                for i, weight in enumerate(weights):
-                    if coin(F(weight, remaining), rng):
-                        break
-                    remaining -= weight
-                if accepts_other_charts(i, rng):
-                    stage, b, gas = charts[i]
-                    h = stage.draw_chart(b, gas, rng)
-                    if h is not None:
-                        return h
+                stage, b, gas = charts[choose(rng)]
+                h = stage.draw_chart(b, gas, rng)
+                if h is not None:
+                    return h
         return draw

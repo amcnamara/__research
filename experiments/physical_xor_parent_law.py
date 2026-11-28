@@ -8,7 +8,7 @@ from itertools import product
 from math import prod
 from random import SystemRandom
 
-from interior_selector_marginal import W
+from interior_selector_marginal import A, W, private
 from known_parent_xor_gas import (BITS, COLORS, ROWS, DispersedRing, Group, WeightedGas, chart_factors,
                                  chart_selector, endpoint_sum, path_ring)
 from passive_packet_perfect_sample import coin, weighted_index
@@ -49,7 +49,8 @@ class ParentStage:
                 zones[i].update(base.zones[g])
                 for v in base.zones[g]:
                     by_vertex[v].add(i)
-        if any(F(2559, 2560)**r != base.penalty for r in set(pin_letters)):
+        letter_odds = F(endpoint_sum(0, False, None, None), endpoint_sum(1, False, None, None))
+        if any(letter_odds**r != base.penalty for r in set(pin_letters)):
             raise ValueError("the isolated parent odds must match the number of printed pin letters")
         self.parent_zones = tuple(map(frozenset, zones))
         self.by_vertex = tuple(map(frozenset, by_vertex))
@@ -181,6 +182,41 @@ class ParentStage:
         groups = [self.parent_group(g, h) for g in range(len(self.reads))]
         return DispersedRing(self.base.n, groups, self.base.letters, self.base.demand_after,
                              self.base.spacer, self.base.penalty, self.base.demand_step)
+
+    def atom_weight(self, parents, completion):
+        """Original integer mass of a fully specified parent, work, selector and color word."""
+        ring = self.base
+        tau, work, colors = completion
+        if (len(parents) != self.count or any(x not in BITS for x in parents)
+                or any(parents[v] != x for v, x in self.pins.items())
+                or len(tau) != ring.n or any(x not in BITS for x in tau)
+                or len(work) != len(ring.groups) or len(colors) != (ring.spacer+1)*len(ring.letters)
+                or any(x not in range(3) for x in colors)):
+            return 0
+        controls = []
+        for g, w in enumerate(work):
+            group = self.parent_group(g, parents)
+            if tuple(w) not in group.words:
+                return 0
+            controls.append(group.controls(tau, w))
+        weight = 1
+        for j, (g, slot) in enumerate(ring.letters):
+            start = j*(ring.spacer+1)
+            left, right = colors[start:start+2]
+            weight *= private(controls[g][slot], ring.groups[g].kind == "probe")[left][right]
+            for step in range(ring.spacer):
+                following = colors[(start+step+2) % len(colors)]
+                demand = int(j == ring.demand_after and step == ring.demand_step)
+                weight *= A + int((right-following-demand) % 3 == 0)
+                right = following
+        return weight
+
+    def atom_probability(self, parents, completion, epsilon):
+        weight = self.atom_weight(parents, completion)
+        if not weight:
+            return F(0), F(0)
+        lower, upper = self.count_interval(epsilon)
+        return F(weight, upper), min(F(1), F(weight, lower))
 
     def count_interval(self, epsilon):
         epsilon = F(epsilon)

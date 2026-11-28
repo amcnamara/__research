@@ -201,23 +201,34 @@ def chart_factors(gas, width):
 
 
 def chart_selector(gases, prefactors):
-    """Prepare a reusable exact two-chart draw from coarse vacancy enclosures."""
-    m = len(gases[0].host)
-    data = [[(g, v, (1 + F(1, 8*m)) / lo) for g, v, lo, _ in chart_factors(gas, F(1, 16*m))]
+    """Choose a chart exactly in proportion to prefactor times gas partition."""
+    if not gases or len(gases) != len(prefactors) or any(w <= 0 for w in prefactors):
+        raise ValueError("each gas must have its own positive physical prefactor")
+    scale = max(1, sum(len(gas.host) for gas in gases) - min(len(gas.host) for gas in gases))
+    data = [[(g, v, (1 + F(1, 8*scale)) / lo) for g, v, lo, _ in chart_factors(gas, F(1, 16*scale))]
             for gas in gases]
     weights = [e / prod(u for _, _, u in row) for e, row in zip(prefactors, data)]
 
+    def passes_other_charts(chosen, rng):
+        for i, gas in enumerate(gases):
+            if i == chosen:
+                continue
+            for graph, v, upper in data[i]:
+                def vacant():
+                    return all(v not in component for component in gas.sample(graph, rng))
+                if not scaled_coin(1 / upper, vacant, F(1, 9*scale), rng):
+                    return False
+        return True
+
     def choose(rng):
         while True:
-            b = int(coin(weights[1] / sum(weights), rng))
-            other = gases[1-b]
-            for graph, v, upper in data[1-b]:
-                def vacant():
-                    return all(v not in c for c in other.sample(graph, rng))
-                if not scaled_coin(1 / upper, vacant, F(1, 9*m), rng):
+            remaining = sum(weights)
+            for i, weight in enumerate(weights):
+                if coin(F(weight, remaining), rng):
                     break
-            else:
-                return b
+                remaining -= weight
+            if passes_other_charts(i, rng):
+                return i
     return choose
 
 
