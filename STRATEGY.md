@@ -6,6 +6,8 @@ Prioritize the first-edge conditional under the exact formula round and the fixe
 
 Test a direct joint marginal algorithm on the two finite-penalty wirings. The switch chain gives the same first bit on both promises for long calibration runs. The balanced occurrence expander preserves their separation at fixed positive matching weight, including the microscopic error on a specified port. Computing this marginal on all encoded inputs to additive $1/4$ would put SAT in BQP. [First-edge proof and printable scopes](branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md) [Physical penalty scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
 
+For planar ternary parity checks, price the choice between equal-weight joins under the physical law. At an extensive charged boundary the homogeneous dimer proposal pays exponential full moment on a grid-minor family. A correction can begin by summing the two possible orientations on each isolated charged square before drawing the other edges. [Uniform square-odds test](branches/planar-joins-on-the-physical-xor-path.md)
+
 ## Solving the projected ternary tests together
 
 After exact small-component elimination, check the whole set of projected clauses for a Horn renaming and restore the resulting word when it succeeds. Every whole-table forest can lose the native gap even if all interior minimizer counts are included. Arbitrary proper ternary SAT embeds through two-site interiors with an explicit loss bound for damaged occurrence words. [Passing class and obstruction](branches/forests-of-jointly-projected-ternary-tests.md) · [Embedding and decoding bound](branches/encoding-sat-in-jointly-projected-ternary-tests.md)

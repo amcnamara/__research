@@ -34,6 +34,10 @@ On connected quartets of four proper clauses per head, the exact reference heat 
 
 On the true physical path, conditioning one alternating matching of pairwise exclusions on the other by rejection has exponential full second moment. At a frozen microscopic exterior, disjoint pairs of incoming blocks give independent chances of violating an outgoing link. An exact joint sampler adds an occupied site for each odd parity to the physical expansion. It also handles all-even-compatible tables of bounded incidence, including homogeneous square-grid cycle spaces. [Proof and executable sampler](overlapping-parity-exclusions-on-the-physical-xor-path.md)
 
+## Equal-weight joins on charged planar squares
+
+On a connected unsigned 24-copy path, matched pairs and disjoint ternary parity equations give a plane cubic graph of growing grid width. Its homogeneous weighted join law independently chooses each alternating square orientation fairly. In a legal private order the full physical law favors one orientation by log odds at least $(2/21325)\theta$ after any other joins are fixed, in both canonical sectors. At the fixed admissible strengths of the construction every such reference mixture and every microscopic completion pay $\exp(\Omega(g))$ full second moment on $g$ charged squares. [Physical calculation and reproducible reference sampler](planar-joins-on-the-physical-xor-path.md)
+
 ## Independent sides under matched parity observations
 
 For $m$ opposed parity pairs on the unsigned printed XOR path, any mixture of independent left and right lists with weights $w_i$ has complete second moment at least $2^{0.99m}/(\sum_i\sqrt{w_i})^2$. Each side can have arbitrary internal dependence and the microscopic completion is unrestricted. The proof determines the exact optimum for any finite product menu size and any orientation marginal. A separate exact sampler handles every single round of disjoint unary, binary or ternary tables. [Proof and reproducible controls](sampling-disjoint-tables-of-physical-path-parities.md)

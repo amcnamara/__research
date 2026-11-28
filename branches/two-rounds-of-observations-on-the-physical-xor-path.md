@@ -58,6 +58,10 @@ In this construction \(p_M>p_A\) on both promises. In fact \(M\) contains the ze
 
 Estimating either \(\log_2 H\) or \(\log_2\omega\) within **one bit per edge** is SAT-hard. On the unguarded reduction \(t=m,\ K=42m\). Recover a log estimate of \(s\) by adding \((\log_2 p_A+\log_2 p_M)/2\) or \(\log_2 p_M\), respectively. Deterministic single-round enclosures and rounding compute these corrections to within one bit. The YES/NO test against \(\log_2 G(18m)-65m\) above still has more than one bit of slack after the \(K\)-bit error. This is hardness for a *logarithmic* overlap estimate. At constant additive accuracy the affinity itself can already be approximated by zero on these constructed inputs.
 
+## Plane cubic parity junctions
+
+With one parity equation per junction, contracting the fixed matching gives an ordinary graph join problem. Triangle dimers draw the homogeneous reference exactly at any feasible odd boundary. A family with a growing grid minor and linearly many charged squares has exponential full physical second moment for that proposal, including when every microscopic variable is then drawn from its correct conditional. [Planar reference and full-moment test](planar-joins-on-the-physical-xor-path.md)
+
 ## Binary tables in both rounds
 
 With at most two coordinates per table, the union of both rounds is a graph of maximum degree two, counting multiplicity. Fold unary tables into site weights, intersect repeated pair tables, and process each isolated vertex, path or cycle separately. In each homogeneous chart sum the two-state transfer along each component, closing a cycle by conditioning on its first bit. Multiply the component sums and combine the two chart masses. This gives the exact rational reference probability \(G(E)\) of arbitrary binary-table evidence \(E\) in polynomial bit time. Empty support is detected exactly. Applying the physical envelope gives \(\lvert\log_2\Pr(E)-\log_2 G(E)\rvert<K/200\) on nonempty support.
