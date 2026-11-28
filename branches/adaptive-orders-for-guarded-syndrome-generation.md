@@ -49,3 +49,31 @@ At polynomial moment and expected work, (2) gives \(q+\log_2 S=\Omega(k)\). The 
 The finite control instruments a genuine qubit with time-dependent noncommuting measurements. Its three addressed outputs encode \((u,v,u\oplus v)\), with hidden idle outcomes, collisions and a verifier using both halves. Direct path enumeration reproduced all 61 nonzero diagonal reports across four experiments and 896 legal paths. The validator rejected 220 of the legal paths outright. A second exact enumeration reproduced the uniform \(2^{-q}\) thinning on 12 variable-query records. [Executable trace and POVM checks](../experiments/adaptive_guarded_cut.py)
 
     python3 -B experiments/adaptive_guarded_cut.py
+
+## An exact sampler that reads only occupied addresses
+
+The combined linear memory and feedback bound is attained in order on both homogeneous references, on connected examples from both promises with identical scopes. Use the same expander and the same 32 old rows per edge \(e=vw\), in slot order \((a_e,x_v,x_w)\). On YES use the positive head \(a_e\) and each of the four endpoint sign patterns eight times. Setting every head to one satisfies every row. On NO use all eight sign patterns four times, giving exactly \(m/8\) violations for every assignment. This balances the endpoint signs in the YES example while preserving each of the designated singleton and pair columns. The physical lower bound above applies to these signings too.
+
+Write \(d=|E|\), \(u=r^4\). There are \(d\) switch calibration triples. At fixed truth values \(A,B,D'\) of an old row's head and two endpoints, the two helper values have relative weights
+\[
+                 u^{y(1-A)},\qquad u^{(1-B)(1-D')}.
+\]
+Here \(y\) is the switch. Each satisfied guarded triple contributes three odd syndrome coordinates and each failed triple contributes seven, so the omitted power of \(r\) is constant on assignments. Across all four endpoint signs the helper sums multiply to
+\[
+      L_y(A)=(u^{y(1-A)}+u)(u^{y(1-A)}+1)^3 .
+\]
+The factor per edge with its head fixed to \(a\) is \(F_y(a)=L_y(a)^8\) on YES and \(F_y(a)=[L_y(0)L_y(1)]^4\) on NO. Both are independent of the actual backbone assignment. Including calibration and summing the heads gives switch masses proportional to
+\[
+               2^n c_y^d,\qquad c_y=u^{1-y}[F_y(0)+F_y(1)] .
+\]
+Given the switch, the backbone bits are independent fair bits, the heads are independent with weights \(F_y\), and given these the helpers are independent with the displayed two weights. The gated syndrome encoder is injective onto the evidence fiber. These draws therefore sample its full reference law.
+
+There is an exact switch choice in logarithmic working space. Start a walk at 0 with absorbing endpoints \(-d,d\). At each step move right with probability \(p=c_1/(c_0+c_1)\). Solving the two-boundary recurrence gives probability \(H=p^d/[p^d+(1-p)^d]\) of reaching \(d\), exactly the switch-one probability. At \(p=1/2\) the mean time is \(d^2\). Otherwise the mean is \(d(2H-1)/(2p-1)\) by the stopped drift identity. Its value is at most \(d^2\) because \(|\tanh(dz)|\le d|\tanh z|\) at \(z=\operatorname{atanh}(2p-1)\). Only the current position is retained. The step probability and the local bit probabilities are fixed rationals at each fixed strength. Fair-bit implementations use bounded working space independent of the instance size and constant expected time per coin. A given switch pin simply fixes the first choice.
+
+Preassign **two** distinct singleton syndrome coordinates \(j(v,0),j(v,1)\) to each raw variable \(v\), including switch, heads and helpers. Each helper occurs once in each of its two guard triples. Every other variable has at least two singleton occurrences, and different variables have disjoint marker pairs. When its sampled value is \(z\), emit just \(j(v,z)\) with that coordinate's correct affine offset. The occupied-address predicate at \(j(v,1)\) now recovers \(z\). Sample in the order switch, backbone bits, heads, helpers. Keep one address per marker pair occupied while emitting all coordinates outside the pairs. Each is an affine function of at most three readable bits. Finally handle one pair at a time, reading its stored bit once and emitting the missing marker with the correct value. Every address is filled exactly once.
+
+The choice of pairs and the sparse affine forms are read-only instance data computable in polynomial time. The sampler uses \(O(\log k)\) working bits, \(O(k)\) occupied-address queries, and polynomial expected time. Alternatively, storing one bit per raw variable uses \(O(k)\) internal bits and requires no feedback. Both constructions give \(C=1\) on the conditioned homogeneous syndrome distribution. Generating a full physical draw with these memory and feedback budgets is a further question.
+
+The checker independently sums literal guard weights over the helpers for 1,440 switch and old-bit records on single, parallel and adjacent edges and a triangle. It verifies every printed equation, the actual syndrome word and the exact atom probability for 168 samples. Their sink handled 152,880 coordinate writes and 279,972 occupancy reads. A \(4\times4\) expander replay filled all 21,840 addresses with 40,063 queries on each promise. Forty separate recurrence checks recover both the hitting law and the mean walk length. [Executable reference sampler and exact controls](../experiments/occupied_addresses_on_guarded_evidence.py)
+
+    python3 -B experiments/occupied_addresses_on_guarded_evidence.py
