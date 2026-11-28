@@ -2,6 +2,8 @@
 
 On repeated native cycles, integrate the literal pad before selecting the event for a moment bound. Translate the set of heads with disjoint backward supports through the whole cycle and use its coverage to price informed edits even when a single translate sees just one parity of sites. For a constructive comparison, compute adjacent differences with two uniform printed phases, or circulate a marked orientation to draw from the full head law with a constant success branch. [Two verifier and full-law controls](branches/alternating-heads-in-native-phase-circuits.md)
 
+Propagate each marked orientation only across a window of $L$ edges and take the first arrival at each head. A three-bit reversible counter suffices because the analysis can retain masks with at least one and at most eight marks in each window. Agreement with one even difference field preserves every target head atom, including rare walls. [Native circuit, probability and exact rejection](branches/windowed-marked-orientations-on-the-native-cycle.md)
+
 ## Conditioning on close frustrated marks · November 28, 20:16 UTC
 
 Apply private-state evidence before measuring distances along the native transfer chain. A pinned state splits its run exactly. On the remaining runs use the four-position test and cover any violating pairs by endpoints of a maximal matching. For a logarithmic cover, count each conditional branch and use the native trace ratio to draw its correct weight. This removes the need to obtain exact branch normalizers and leaves a concrete test for inputs with many nearby records. [Native transfer proof and exact restoration](branches/private-evidence-and-four-position-frustrated-records.md)

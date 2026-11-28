@@ -2,6 +2,8 @@
 
 **Native circuit depth on a cycle.** Signed quartet contraction gives the exact even wall law. A coherent anchor history expansion followed by Hölder over translated disjoint supports gives the edited-candidate moment lower bound. An addressed native parity computation gives the constant-cost linear-depth upper bound. [Proof and scope](../branches/alternating-heads-in-native-phase-circuits.md)
 
+**Depth with a fixed or dephased cycle anchor.** Local orientation labels propagate along the sampled edge differences. The probability of consistent labels and coverage of every window is at least $(4e)^{-\lceil k/\lfloor L/2\rfloor\rceil}$. Independent-cone lower bounds have the matching exponential order in $k/L$. [Reversible circuit and full-support guarantee](../branches/windowed-marked-orientations-on-the-native-cycle.md)
+
 **Cyclic overlapping failures and Fourier support.** Open transverse-field ground energies approximate the periodic density within twice the clause penalty per block. The constrained ground vector gives matching block products. A translated sixteen-site bound and a rational order-two Markov amplitude isolate the critical fraction. A doubled cyclic transfer scores the degree projection. [Variational formula and source law](../branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md)
 
 **Consistently signed raw variables.** Every preferred literal flip increases each incident five-row weight by a factor greater than $15/7$. Sequential exposure dominates independent biased bits. A two-state Fourier norm bounds the same count statistic for every raw polynomial of restricted degree, even with globally informed edits. [General selected-site proof](../branches/unate-source-bits-in-the-full-five-row-law.md)

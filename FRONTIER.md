@@ -2,7 +2,9 @@
 
 ## The effect of coherent anchor histories on cycle depth · November 28, 23:49 UTC
 
-Can translation-invariant coherent use of the common anchor give bounded full importance cost in sublinear depth on the repeated $k$-head cycle? The proved lower bound extends through $\sqrt{k}/2$ with a polynomial candidate menu and $k/8$ arbitrary edits. A single linear-depth circuit with a fixed anchor dominates every target head atom within $2e$ and admits exact conditional completion. Two uniform layers suffice for the source verifier on this family. [Depth range and exact target](branches/alternating-heads-in-native-phase-circuits.md)
+The proved lower bound extends through $\sqrt{k}/2$ with a polynomial candidate menu and $k/8$ arbitrary edits. A single linear-depth circuit with a fixed anchor dominates every target head atom within $2e$ and admits exact conditional completion. Two uniform layers suffice for the source verifier on this family. [Depth range and exact target](branches/alternating-heads-in-native-phase-circuits.md)
+
+With a fixed or dephased anchor, one candidate needs depth of order $k/\log k$ for polynomial cost and order $k$ for bounded cost. Polynomial retries already give bounded cost at the smaller depth. For a coherent anchor, can one beat $k/\log k$ for polynomial cost, or achieve bounded cost from a single candidate at sublinear depth? [Fixed-anchor thresholds and success test](branches/windowed-marked-orientations-on-the-native-cycle.md)
 
 ## Dense frustrated locations after private evidence · November 28, 20:16 UTC
 
