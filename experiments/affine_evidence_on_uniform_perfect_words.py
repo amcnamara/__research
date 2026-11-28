@@ -2,7 +2,6 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import product
 from random import Random
 
 
@@ -60,6 +59,12 @@ def one_system(n, edges, rows):
     for b, compatible in enumerate(possible):
         total_selectors = sum((1 - 2 * parity(y & b)) * walsh[y] for y in walsh) // (1 << k)
         assert total_selectors == len(charts[b])
+        word = compatible_word(n, edges, rows, b)
+        assert (word is None) == (not compatible)
+        if word is not None:
+            data, leaves, selectors = word
+            assert (selectors, data) in charts[b]
+            assert evaluate(rows, data | (leaves << n)) == b
         if not compatible:
             continue
         t = min(charts[b])[0]
@@ -71,23 +76,81 @@ def one_system(n, edges, rows):
     return sum(map(bool, possible))
 
 
-def quadratic_sum(n, value):
-    """Eliminate two variables of a cross term, recovering coefficients by queries."""
-    constant = value(0)
-    lin = [value(1 << i) ^ constant for i in range(n)]
-    pairs = [(i, j) for i in range(n) for j in range(i)
-             if value((1 << i) | (1 << j)) ^ constant ^ lin[i] ^ lin[j]]
-    if not pairs:
-        return 0 if any(lin) else (1 - 2 * constant) * (1 << n)
-    i, j = pairs[0]
-    rest = [k for k in range(n) if k not in (i, j)]
+def sum_quadratic_signs(active, terms):
+    """Sum a Boolean quadratic phase, using monomial masks and XOR coefficients."""
+    factor = 1
+    while True:
+        cross = next((m for m in terms if m.bit_count() == 2), None)
+        if cross is None:
+            if terms - {0}:
+                return 0
+            return (-factor if 0 in terms else factor) << active.bit_count()
+        i = cross & -cross
+        j = cross ^ i
+        remainder = {m for m in terms if not (m & cross)}
+        left = [m ^ i for m in terms if m != cross and m & i]
+        right = [m ^ j for m in terms if m != cross and m & j]
+        for a in left:
+            for b in right:
+                remainder.symmetric_difference_update([a | b])
+        active ^= cross
+        factor *= 2
+        terms = remainder
 
-    def reduced(bits):
-        x = sum(((bits >> a) & 1) << pos for a, pos in enumerate(rest))
-        base = value(x)
-        return base ^ ((base ^ value(x | (1 << i))) & (base ^ value(x | (1 << j))))
 
-    return 2 * quadratic_sum(n - 2, reduced)
+def selector_equations(n, edges, rows, answers):
+    result = []
+    for row_num, row in enumerate(rows):
+        terms = {1 << i for i in range(n) if row >> i & 1}
+        if answers >> row_num & 1:
+            terms.add(0)
+        for e, (u, v) in enumerate(edges):
+            selector = 1 << (n + e)
+            if row & selector:
+                terms.symmetric_difference_update([0, 1 << u, selector | (1 << u),
+                                                   selector | (1 << v)])
+        result.append(terms)
+    return result
+
+
+def solution_count(active, equations):
+    combined = [set()]
+    for equation in equations:
+        combined += [old ^ equation for old in combined]
+    return sum(sum_quadratic_signs(active, phase) for phase in combined) // len(combined)
+
+
+def restrict_site(equations, bit, value):
+    result = []
+    for equation in equations:
+        terms = {m for m in equation if not (m & bit)}
+        if value:
+            terms.symmetric_difference_update(m ^ bit for m in equation if m & bit)
+        result.append(terms)
+    return result
+
+
+def compatible_word(n, edges, rows, answers):
+    """Return data, leaves and their selector chart, or None for impossible answers."""
+    equations = selector_equations(n, edges, rows, answers)
+    active = (1 << (n + len(edges))) - 1
+    if not solution_count(active, equations):
+        return None
+    bits = 0
+    while active:
+        bit = active & -active
+        active ^= bit
+        zero = restrict_site(equations, bit, False)
+        if solution_count(active, zero):
+            equations = zero
+        else:
+            equations = restrict_site(equations, bit, True)
+            bits |= bit
+    selectors = bits >> n
+    data = bits & ((1 << n) - 1)
+    leaves = sum((1 ^ (1 & (data >> (v if selectors >> e & 1 else u)))) << e
+                 for e, (u, v) in enumerate(edges))
+    return data, leaves, selectors
 
 
 if __name__ == "__main__":
@@ -103,7 +166,16 @@ if __name__ == "__main__":
             terms = [m for m in masks if rng.randrange(2)]
             def value(x):
                 return sum((m & x) == m for m in terms) % 2
-            assert quadratic_sum(n, value) == sum(1 - 2 * value(x) for x in range(1 << n))
+            assert sum_quadratic_signs((1 << n) - 1, set(terms)) == sum(1 - 2 * value(x) for x in range(1 << n))
             checks += 1
+    n = 72
+    cycle = [(i, (i + 1) % n) for i in range(n)]
+    rows = [rng.getrandbits(2 * n) for _ in range(3)]
+    for answers in range(8):
+        data, leaves, _ = compatible_word(n, cycle, rows, answers)
+        assert evaluate(rows, data | (leaves << n)) == answers
+        assert all(len({(data >> i) & 1, (data >> j) & 1, (leaves >> e) & 1}) == 2
+                   for e, (i, j) in enumerate(cycle))
+    print("Constructed all eight prescribed answers on a 144-bit full register")
     print(f"{evidence} nonempty global evidence outcomes on 48 systems; "
           f"{checks} exact quadratic elimination controls")
