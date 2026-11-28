@@ -1,5 +1,9 @@
 # Research strategy
 
+## Crossing the guarded affine switch
+
+Retire the helper-summed one-site heat bath from a fair old word as a universal verified generator. On the quartet evidence, isolate both the number and the selection rule for heads released with the switch. The exact fixed-set threshold in the homogeneous reference lies between $3/4$ and $19/25$. A state-informed one-shot conditional has a lower threshold but adapting the set changes its invariant law. Test a reversible direction-aware move with its reverse selection probability included. [One-site failure and literal reordering](branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Block conditionals](branches/how-many-heads-must-cross-with-the-affine-switch.md)
+
 ## Composing two rounds of disjoint observations
 
 Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Both single-round samplers are executable. Even a maximal coupling of their full draws agrees with probability below $2^{-1598t}$ on lists of $t$ encoded triples. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Single-round samplers](branches/sampling-disjoint-tables-of-physical-path-parities.md)

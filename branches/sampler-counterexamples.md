@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Heat baths after the affine guard helpers are summed
+
+On connected quartets of four proper clauses per head, the exact reference heat bath from a fair old word and switch zero has mean first-pass exponent $D(1/4\Vert1/2)$ per head for the true $V<m/16$ verifier. Permuting enough first literal positions gives polynomial passage on the same old loss. With the original observations, a joint switch heat bath needs slightly more than three quarters of the heads in an exogenous block. Even an invariant update of the full physical evidence law that changes at most $7n/40$ heads on a switch crossing has exponentially small polynomial-time passing probability, at every original strength and order. [Exact heat bath and order transition](heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Joint-block threshold](how-many-heads-must-cross-with-the-affine-switch.md) · [Physical first-entrance proof](switch-crossings-under-the-physical-affine-evidence-law.md)
+
 ## Independent sides under matched parity observations
 
 For $m$ opposed parity pairs on the unsigned printed XOR path, any mixture of independent left and right lists with weights $w_i$ has complete second moment at least $2^{0.99m}/(\sum_i\sqrt{w_i})^2$. Each side can have arbitrary internal dependence and the microscopic completion is unrestricted. The proof determines the exact optimum for any finite product menu size and any orientation marginal. A separate exact sampler handles every single round of disjoint unary, binary or ternary tables. [Proof and reproducible controls](sampling-disjoint-tables-of-physical-path-parities.md)
