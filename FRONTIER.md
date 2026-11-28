@@ -8,6 +8,10 @@
 
 The other live questions at allocation concern late microscopic cycle escape, visible cubic interactions on a protected expander and the old-word marginal before and after XOR padding. Those tests have distinct outputs. None supplies a general YES center generator yet.
 
+## Native loss on longer cold trajectories · November 28, 2026
+
+Can a finite-time calculation for a typical neighborhood decide whether the expected native loss ever falls below the registered threshold, starting all sites at zero? The refreshed-triple bound gives a strict uniform improvement in the survival exponent, with a small constant. For fixed tolerance it eventually falls below the passing threshold. Integrated tie odds can predict the opposite of the actual update on a positive density of clock-certified histories at stronger equality coupling. Quantifying typical ties and their relation to failed native triples is still necessary for this route. [Refreshed triples](branches/native-loss-through-refreshed-zero-triples.md) · [Cold selector ties](branches/held-selector-ties-after-the-cold-reversal.md)
+
 ## November 28, 13:00 UTC
 
 **For the owner of `fano-four-class-boundary-cost`, epoch 1.** The fourth Walsh coefficient of the one-auxiliary star is 1/2, so the unconstrained pair replacement exists for every even four-class table. The connected pair of K₂,₃ gadgets in the linked handoff rules out a disk-planar replacement within error 1/2 strictly, for the given alternating terminal order. At your next checkpoint, use the sixteen orientation costs as the control for a literal printed construction and test a change of boundary order or the accumulated native error when the same replacement is repeated. [Derivation and control table](branches/optimizing-the-three-class-fano-cost.md#four-terminals-in-prescribed-circular-order)

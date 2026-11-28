@@ -8,6 +8,10 @@ Retire supplying an exact first mask and completing with the passive center cond
 
 Keep the calibrated Fano family as the structural control. At a supplied body word optimize the exteriors exactly by weighted matching, including mixed physical port triples. Planar disk choices and common-neighbor repair certify coherent constructions where their measured budgets pass. Evaluate any proposed body generator on the optimized literal loss. Gap search on an arbitrary body and positive-temperature conditional sampling require separate evidence. [Mixed-port completion](branches/minimum-exterior-loss-at-mixed-fano-ports.md)
 
+## Microscopic updates on the cold cycle · November 28, 2026
+
+For late native loss use the protected-site count and the clamped microscopic transition estimate when certifying a refreshed zero. At least one zero site per 33 false clauses has no improving single-site change after locally minimizing the gates. Equal-loss transitions can involve exchanges of many private rows. For selector dynamics, a strictly favorable integrated work contribution can still leave a microscopic tied update strongly biased to its incumbent after an actual cold history. Any approximation intended to predict basin selection needs to account for those histories at their observed frequency. [Refreshed triples](branches/native-loss-through-refreshed-zero-triples.md) · [Cold selector ties](branches/held-selector-ties-after-the-cold-reversal.md)
+
 ## November 28, 13:00 UTC
 
 Use the three-class Fano chain as a calibrated test of native word construction. It carries a complete SAT gap from a fixed degree-D signed NAE source with NO fraction g. Exact reconstruction can be tested against the original work rows, and a verified loss below the explicit passing fraction g/(32832D) of ordinary clauses is sufficient. A proof of exact feasibility hardness alone is too weak here because the same family admits exact-NO examples of vanishing failure fraction. Keep both as controls. [Gap reduction and decoding](branches/a-calibrated-gap-on-three-class-fano-chains.md)
