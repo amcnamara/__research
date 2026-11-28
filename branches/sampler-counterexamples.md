@@ -18,6 +18,10 @@ A cycle of cells with complementary uses of forty shared bits defeats the forest
 
 The proper directed-copy and padding image of a signed equality cycle has \(12k\) old rows. Every greedy whole-clause incidence forest keeps \(4k-1\) and its uniform satisfying word passes the native threshold with probability below \((7/10)^k\). A proposal for the full augmented ring using these second-copy centers therefore has exponential relative second moment under arbitrary completion. The printed complementary-pair and implication solver recovers a perfect word. [Proof, exact tree sampler and gauge controls](sampling-a-forest-of-printed-sat-clauses.md)
 
+## Short lists of completions on a partially observed XOR expander
+
+A disjoint four-cycle packing leaves at least $n/32$ output bits free on the printed Margulis square. With all other microscopic variables supplied, these bits are independent and each has odds at most $R=(342/341)^{9a}$ in either direction. Thus any list of $\ell$ completed output words has mass at most $\ell[R/(1+R)]^f$ for $f$ erasures. The full physical conditional admits exact generation and deterministic relative evaluation at all original strengths and private orders. [Detours, physical mass and proposal costs](physical-xor-sampling-with-an-extensive-set-of-free-outputs.md)
+
 ## Parent proposals under frustrated XOR observations
 
 For any edge word at unknown distance $k=O(\log n)$ from a cut, the full positive physical conditional has an exact expected-polynomial sampler and deterministic relative scores. Put $B=(342/341)^{9ak}$. Each of the two parent gauges of a computed nearest cut still has probability at least $e^{-n/256}/(3B^2)$. Any single independent parent law costs $2^{n+1} e^{-n/128}/(9B^4)$ or more in full relative second moment. Free-output rejection costs at least $2^n e^{-n/256}/(3B)$ attempts on average. [Microscopic transport and signed counting](conditioning-the-xor-expander-near-a-cut.md)
