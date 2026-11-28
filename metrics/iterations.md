@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 28, 11:00 UTC.** All 44 changed Python experiment programs passed at the pinned opening `bb3b3ac2` (about 16 aggregate process-seconds of elapsed time with three concurrent jobs). A second clean archive at `cc0e8bc6` reproduced the clamped check and five new programs. These covered 7,296 four-site loss comparisons, all 456 legal ordered ternary rows, 54 clause-pair selections on two true compiler layouts, a 22,784-site negative cover, 2,040 switched words, 2,500 shell words on a 16-cycle and 208 signed Hamiltonian matrices. Finite examples check the constructions; the asymptotic statements use the shell and rounding inequalities. Maintain heat 4.999 on verified native word construction. Focus the existing 4.98 physical-sampling priority on nonlocal generation and conditional completion. Close the complete-image guarantees for the specified passive-start and pointwise ground-state proposals. [Audit](../STATE.md#hourly-research-audit--november-28-2026-1100-utc)
+
 ## 1 · November 26, 2026
 
 Initial checkpoint for the new direction. No earlier iteration in the cleared worktree. This invocation produced mathematical derivations, counterexamples, new source dependencies and verified changes in the research portfolio. Classification is progress.
