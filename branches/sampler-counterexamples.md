@@ -56,7 +56,7 @@ If both endpoints have probability at least $1/4$, the left side is at least $3/
 
 ### Binary exchanges give a strict three-site relaxation gap
 
-Inside each fixed hidden assignment the characteristic-two Plücker relation bounds two opposite exchanges using the same pair of visible activity ratios. Summing the two orientations gives \(6\sqrt{ab}\le6L+\max(a,b)\), where \(a,b\) are the endpoint probabilities and \(L=1-a-b\). Thus the conditional squared affinity is at most \(5/7\) at arbitrary hidden cut rank. A real self-dual Lorentzian cubic attains \(3/4\) exactly, and a genuine binary terminal law attains \(1/2\). On the fixed-strength 24-copy path every \(R\)-component mixture in the product-weighted class has full physical \(C\ge 2^{12k/25}/(16R)\). [Proof and exact checks](binary-three-site-exchange-gap.md)
+Inside each fixed hidden assignment the characteristic-two Plücker relation bounds two opposite exchanges using the same pair of visible activity ratios. Summing the two orientations gives \(6\sqrt{ab}\le6L+\max(a,b)\), where \(a,b\) are the endpoint probabilities and \(L=1-a-b\). Balancing the endpoint weights by a common visible tilt gives conditional squared affinity at most \(12/17\) at arbitrary hidden cut rank. A real self-dual Lorentzian cubic attains \(3/4\) exactly, and a genuine binary terminal law attains \(1/2\). On the fixed-strength 24-copy path every \(R\)-component mixture in the product-weighted class has full physical \(C\ge 2^{k/2}/(16R)\). [Proof and exact checks](binary-three-site-exchange-gap.md)
 
 ### Applying the inequality along the path
 

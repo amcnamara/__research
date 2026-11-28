@@ -14,7 +14,7 @@ Start uniformly from the one-defect minimizers of an $n$-edge frustrated equalit
 
 ## Binary exchange on three observed copies · November 28, 2026
 
-On the connected 24-copy XOR path, ordinary hidden marginals of product-weighted binary symmetric terminal laws have squared affinity at most \(5/7\) with a fair repeated triple, including after any reachable prefix. Every \(R\)-component mixture therefore has full physical second moment at least \(2^{12k/25}/(16R)\) for \(k\) independent differences. A real determinantal cubic attains the sharp relaxed value \(3/4\), while the binary optimum lies in \([1/2,5/7]\). [Proof and exact checks](branches/binary-three-site-exchange-gap.md)
+On the connected 24-copy XOR path, ordinary hidden marginals of product-weighted binary symmetric terminal laws have squared affinity at most \(12/17\) with a fair repeated triple, including after any reachable prefix. Every \(R\)-component mixture therefore has full physical second moment at least \(2^{k/2}/(16R)\) for \(k\) independent differences. A real determinantal cubic attains the sharp relaxed value \(3/4\), while the binary supremum lies in \([1/2,12/17]\). [Proof and exact checks](branches/binary-three-site-exchange-gap.md)
 
 ## One heat-bath sweep on a single signed expander · November 28, 2026
 

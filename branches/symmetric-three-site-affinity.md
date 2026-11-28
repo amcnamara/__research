@@ -21,7 +21,7 @@ $$
     4\sqrt{ab}\le 2L+(4/\sqrt3)\sqrt{SL}\le S+3L.
 $$
 
-Substituting into $H^2$ gives $H^2\le3(S+L)/4=3/4$ in this case as well. An endpoint of zero mass gives $H^2\le1/2$ directly. A real self-dual cubic attains this bound exactly. For actual binary terminal marginals the common visible activities across hidden fibers give \(H^2\le5/7\). [Attainment and strict binary gap](binary-three-site-exchange-gap.md)
+Substituting into $H^2$ gives $H^2\le3(S+L)/4=3/4$ in this case as well. An endpoint of zero mass gives $H^2\le1/2$ directly. A real self-dual cubic attains this bound exactly. For actual binary terminal marginals the binary exchanges and a common visible tilt give \(H^2\le12/17\). [Attainment and strict binary gap](binary-three-site-exchange-gap.md)
 
 On the connected XOR path with 24 copies of each of $k$ independent differences, retain three copies per difference. Hard pinning after any reachable clean prefix leaves each component in the stated class. Under the clean target $P$ the next triple is a fresh fair repeated bit, so conditioning successively gives affinity at most $(3/4)^{k/2}$ per component. For a mixture with weights $w_j$, square-root subadditivity multiplies this bound by $\sum_j\sqrt{w_j}$. The observed physical target dominates the clean marginal pointwise by $1/[4(1+u)^{1656k}]$, where $0\le u\le2^{-95}$ at the fixed compiler strengths. Fiberwise Cauchy–Schwarz and $C(P,Q) H(P,Q)^2\ge1$ then give the following lower bound on the full relative second moment $C(\pi,Q)=\sum_\omega \pi(\omega)^2/Q(\omega)$ for *any* completion of the other physical sites. [Conditional transfer and clean mass](sampler-counterexamples.md#independent-check-of-the-conditional-triple-transfer)
 
