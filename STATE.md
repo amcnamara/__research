@@ -84,6 +84,8 @@ On an $n$-edge hidden signed cycle at thermal error probability $p$, the least w
 
 For a balanced cut of a connected chain of $k$ three-leaf XOR stars, $\lfloor k/2\rfloor$ actual center edits suffice for exact clean sampling with at most eight product components. Placing the leaf and internal bridge outputs on the leaf side makes the output-only threshold $2k+o(k)$. Polynomial cost with arbitrary edits is possible exactly when $(k/2-r)_+=O(\sqrt{k\log k})$. At $r\le k/3$ the lower bound also gives exponential cost on the original physical ring. [Sharp edit bounds and physical transfer](branches/source-edits-on-a-chain-of-xor-stars.md)
 
+For the isolated three-leaf XOR star chain with center-side bridges, every positive independent output error rate $p<1/2$ reduces the sufficient printed edit density below its clean value $\rho$. An explicit cut product at $p=1/3$ needs $k/2+O(1)$ edits. Noisy matched pairs and bridges force a positive density at every $p<1/2$, of order $1-2p$ near $1/2$. [Thermal edit bounds](branches/noisy-center-side-edits-on-the-xor-star-chain.md)
+
 Moving the internal bridge outputs to the center side raises the leading clean edit density to a computable $\rho$ between $0.8303802$ and $0.9678301$. A finite $m$-star transport approximates it within $1/(2m)$. At $\lceil\rho k+1/2\rceil$ a polynomial mixture costs $O(k)$. Eight explicit components reach $31k/32+O(1)$ edits with rational probabilities. For \(k\ge2^{14}\) and \(r\le[2(\sqrt2-1)+1/1024]k\), every polynomial mixture has exponential full physical cost. [Center-side threshold](branches/center-side-bridges-on-the-xor-star-chain.md) · [Adjacent-pair proof](branches/adjacent-xor-transport-gap.md)
 
 ## Retuned cluster bonds on joined equality expanders · November 28, 2026

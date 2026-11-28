@@ -1421,3 +1421,7 @@ The signed `c3ea01c4` archive reproduced 1,530 literal ordered transfers, 960 la
 ## Greedy opposed-pair sampling on connected NAE inputs · November 28, 2026 UTC
 
 The signed `3a273bf6` archive reproduced 726 fixed clause orders, 680 hidden-switch witness decodings, 325 exact lookahead laws and 636 reachable prefix domains. Every one of the 512 linear-block words and its twelve candidate short cycles was checked. At 128 simple blocks and ordinary gap $1/8$ the passing probability including the fair fallback was $7.2878679\cdot10^{-20}$. [Proof](../branches/greedy-opposed-pairs-on-a-connected-nae-source.md) · [Checker](../experiments/greedy_nae_opposed_pairs.py)
+
+## Thermal edits on the center-side XOR star chain · November 28, 2026 UTC
+
+The signed `2b558e84` archive checked 1,936 optimal square transports, 2,048 neighboring noisy-bridge configurations, 960 gauge and error records, and 4,725 count types. The rational $k=64,p=1/3$ control gave $C=6.93403905$ at cap 33. Another project researcher independently derived the fair-count upper bound and the clean-projection lower bound. [Proof and reproducible calculations](../branches/noisy-center-side-edits-on-the-xor-star-chain.md)

@@ -8,6 +8,8 @@ The endpoints are approximately \(0.8303802\) and \(0.9678301\). For every fixed
 
 The clean law \(\mu\) draws the \(4k\) vertex bits independently fairly and sets every printed XOR output correctly. The cut exchanges the roles of the left and right sides halfway down the path. Each component may depend on the entire input and correlate all its bits on each side. The editor sees the whole draw. Write \(C(\mu,Q)=\sum_x\mu(x)^2/Q(x)\), with infinite cost for a missing target atom.
 
+Each positive rate of independent output noise strictly lowers the edit density sufficient for polynomial cost on this cut. Noisy pair and bridge comparisons give a positive lower bound for every error rate below one half. [Thermal chain theorem](noisy-center-side-edits-on-the-xor-star-chain.md)
+
 ## A construction using both neighboring bridges
 
 In each half, select alternate interior centers starting with the second position. Let \(s\) be the number selected in the two halves together, so \(s=k/2+O(1)\). Each selected site owns its center and two distinct incident bridge outputs. On that half's center side write one bit \(A_i\) in all three positions, with independent \(A_i\sim\mathrm{Bern}(1/3)\). Set all other tentative centers and bridge outputs to zero, including the between-half bridge on its legal side.
