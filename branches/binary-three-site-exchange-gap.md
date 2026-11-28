@@ -3,9 +3,9 @@
 Consider three distinct observed bits of a product-weighted symmetric binary terminal law, after an arbitrary positive-probability pinning and ordinary summation over all remaining hidden sites. Let \(a=q(000)\), \(b=q(111)\), and let \(L\) be the sum of the six other probabilities. For the fair law \(P_3\) on the two endpoints,
 \[
   6\sqrt{ab}\le 6L+\max(a,b),\qquad
-  H(P_3,q)^2=\frac{(\sqrt a+\sqrt b)^2}{2}\le\frac57 .
+  H(P_3,q)^2=\frac{(\sqrt a+\sqrt b)^2}{2}\le\frac{12}{17}.
 \]
-A real self-dual Lorentzian cubic with nonnegative coefficients attains the sharp relaxed value \(3/4\). The separation between the relaxed and binary suprema is therefore at least \(1/28\). A binary law attains \(1/2\), leaving the binary optimum in \([1/2,5/7]\).
+A real self-dual Lorentzian cubic with nonnegative coefficients attains the sharp relaxed value \(3/4\). The separation between the relaxed and binary suprema is therefore at least \(3/68\). A binary law attains \(1/2\), leaving the binary supremum in \([1/2,12/17]\).
 
 ## Exchange inside one hidden assignment
 
@@ -41,11 +41,29 @@ For \(r\ge1\) the two minimum terms sum to at most \(b_k+\sqrt{b a_k}\). For \(r
 \]
 The last step uses \(\sqrt{ez}\le e/6+3z/2\) and \(y+3z/2\le3(y+z)/2\).
 
-For \(m>0\), put \(s=\sqrt{\min(a,b)/m}\). Then \(L/m\ge s-1/6\). Since \(m(1+s^2)+L=1\), the squared affinity is \((1+s)^2/[2(1+s^2+L/m)]\). The claimed bound follows from
+For \(m>0\), put \(s=\sqrt{\min(a,b)/m}\). Then \(L/m\ge s-1/6\). Since \(m(1+s^2)+L=1\), the squared affinity is \((1+s)^2/[2(1+s^2+L/m)]\). The preliminary bound \(H^2\le5/7\) follows from
 \[
       10(1+s^2+s-1/6)-7(1+s)^2=3(s-2/3)^2 .
 \]
 Both endpoints zero gives affinity zero. Unit activities on the direct sum of the equality-pair matrix \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) and the one-by-one matrix \([1]\) give \(a=b=1/4\) and squared affinity \(1/2\).
+
+## Balancing the endpoint weights
+
+When both endpoints have the same weight \(m>0\), use \(\sqrt{m z_k}\le z_k+m/4\) in the pair sum above. Since \(\sum_k(y_k+z_k)=L\), the two orientations give
+\[
+  6m \le U+V \le 3L+2(L+3m/4),\qquad L\ge9m/10.
+\]
+These inequalities are homogeneous, so they also hold for unnormalized weights.
+
+For unequal positive endpoints, flip all three bits if necessary to put \(a\ge b\). Set \(x=(b/a)^{1/6}\). Multiply the one-activity at each observed site by \(x^{-2}\). This is again a product weighting of the same support, including after the given pins. In unnormalized units both endpoints now have weight \(a\). Each other word has one or two ones, so its weight grows by at most \(x^{-4}\). Consequently \(L\ge (9/10)ax^4\) in the original law. It follows that
+\[
+  H(P_3,q)^2 \le \frac{(1+x^3)^2}{2(1+(9/10)x^4+x^6)} \le \frac{12}{17}.
+\]
+For the scalar inequality, clear the denominator and divide by \(x^3\). It suffices that \(7(x^{-3}+x^3)+(108/5)x\ge34\). The identity
+\[
+  x^{-3}+x^3-2=\frac{(1-x)^2}{x}(x+1+x^{-1})^2
+\]
+and \(x+1+x^{-1}\ge3\) bound the left side below by \((423/5)x+63/x-112\). This exceeds \(34\) by AM–GM since \(423\cdot63=5\cdot73^2+4\). If either endpoint vanishes then \(H^2\le1/2\).
 
 ## A real cubic attaining three quarters
 
@@ -60,12 +78,12 @@ The matrix \(O\) is symmetric orthogonal with determinant one. Its diagonal entr
 
 ## Full physical second moment
 
-On the connected XOR path with 24 writes of each of \(k\) independent differences, retain three writes per difference. Each reachable clean prefix pins other sites, so each admissible product-weighted component has squared affinity at most \((5/7)^k\) against the observed clean law. For a mixture with weights \(w_j\), summing square roots costs at most \(\sum_j\sqrt{w_j}\) in affinity. The physical marginal dominates the clean law pointwise by \([4(1+u)^{1656k}]^{-1}\) at the fixed strengths, \(0\le u\le2^{-95}\). The projection and Hellinger inequalities therefore give, for any completion on the other physical variables,
+On the connected XOR path with 24 writes of each of \(k\) independent differences, retain three writes per difference. Each reachable clean prefix pins other sites, so each admissible product-weighted component has squared affinity at most \((12/17)^k\) against the observed clean law. For a mixture with weights \(w_j\), summing square roots costs at most \(\sum_j\sqrt{w_j}\) in affinity. The physical marginal dominates the clean law pointwise by \([4(1+u)^{1656k}]^{-1}\) at the fixed strengths, \(0\le u\le2^{-95}\). The projection and Hellinger inequalities therefore give, for any completion on the other physical variables,
 \[
   C(\pi,Q)\ge
-  \frac{[(7/5)/(1+u)^{3312}]^k}{16(\sum_j\sqrt{w_j})^2}
-        \ge \frac{2^{12k/25}}{16(\sum_j\sqrt{w_j})^2}.
+  \frac{[(17/12)/(1+u)^{3312}]^k}{16(\sum_j\sqrt{w_j})^2}
+        \ge \frac{2^{k/2}}{16(\sum_j\sqrt{w_j})^2}.
 \]
-For the last inequality let \(n=25\cdot3312\), use \((1+u)^n\le(1-nu)^{-1}\), and check \(7^{25}(2^{95}-n)>2^{12}5^{25}2^{95}\). A mixture of \(R\) components satisfies \((\sum_j\sqrt{w_j})^2\le R\). This establishes the physical bound at every hidden cut rank. Allowing an arbitrary joint hidden weight changes the class and removes the Lorentzian interpolation used above. [Physical transfer](sampler-counterexamples.md#independent-check-of-the-conditional-triple-transfer) · [Joint hidden weights and the cut rank](cut-rank-of-projected-terminal-laws.md)
+For the last inequality, \(289\cdot6624<2^{95}\) gives \((1+u)^{6624}\le(1-6624u)^{-1}<289/288=(17/12)^2/2\). A mixture of \(R\) components satisfies \((\sum_j\sqrt{w_j})^2\le R\). This establishes the physical bound at every hidden cut rank. Allowing an arbitrary joint hidden weight changes the class and removes the Lorentzian interpolation used above. [Physical transfer](sampler-counterexamples.md#independent-check-of-the-conditional-triple-transfer) · [Joint hidden weights and the cut rank](cut-rank-of-projected-terminal-laws.md)
 
 The exact checker verifies 21,312 oriented binary exchange identities on 3,552 hidden fibers, 7,104 weighted exchange bounds on 1,184 marginals, all twenty real determinants, the binary lower example and the physical exponent. It enumerates every symmetric matrix on three and four sites and also exercises twists, hard hidden pins and larger matrices with a fixed random seed. [Reproducer](../experiments/binary_three_site_exchange_gap.py)

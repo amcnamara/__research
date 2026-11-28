@@ -54,6 +54,9 @@ def check_weighted(rows, sites, activities, twist):
             assert max(0, off - bound)**2 <= table[word ^ (1 << i)] * table[word ^ (1 << j)]
     assert 36 * a * b <= (6 * leakage + max(a, b))**2
     assert 196 * a * b <= (10 * sum(table) - 7 * (a + b))**2
+    # Undoing the common endpoint-balancing tilt gives L >= (9/10)(max * min^2)^(1/3).
+    assert 1000 * leakage**3 >= 729 * max(a, b) * min(a, b)**2
+    assert 34**2 * a * b <= (24 * sum(table) - 17 * (a + b))**2
 
 
 def check_binary_instances():
@@ -114,6 +117,9 @@ if __name__ == "__main__":
     fibers, laws = check_binary_instances()
     check_real_relaxation()
     assert 7**25 * (2**95 - 25 * 3312) > 2**12 * 5**25 * 2**95
+    assert 423 * 63 - 5 * 73**2 == 4
+    assert 17**2 == 2 * 12**2 + 1 and 289 * 6624 < 2**95
     print(f"Checked {6 * fibers:,} binary exchange identities on {fibers:,} pinned fibers,")
     print(f"{6 * laws:,} exchange bounds on {laws:,} weighted marginals, all 20 real minors,")
-    print("the attainable binary value 1/2, the strict relaxation gap and the physical exponent 12/25.")
+    print("the balanced-tilt leakage and 12/17 cap on every marginal, the binary example at 1/2,")
+    print("and the fixed-strength physical exponent 1/2.")
