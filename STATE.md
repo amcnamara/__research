@@ -1,5 +1,9 @@
 # Research state
 
+## Corrected diamonds at original physical strengths · November 28, 2026
+
+The exact active diamond sampler, even mixed with the exact passive product and given an ideal physical conditional, has exponential full importance cost on some legal layout of each sufficiently long anchor-joined chain. Flipping a run of \(\ell\) complete diamonds moves one bridge wall past \(4\ell\) source pins. Averaging the physical clause slots proves the required orientation bias. A rational uniform field gives an evaluable source law that passes this window test. [Proof and scope](branches/corrected-diamonds-in-the-physical-source.md)
+
 ## Optimal mean reads for an exact signed cycle sample · November 28, 2026
 
 On an $n$-edge hidden signed cycle at thermal error probability $p$, the least worst-signing expected read count for an exact full active sample is $n(u-u^{2n-1})/(1-u^{2n})$, where $u=1-2p$. The sampler copies every sign it reads and fills a nonempty random unread set subject to even difference parity. It simultaneously minimizes every positive weighted read cost for unequal edge odds. [Proof, exact count linear programs and all-signing checks](branches/exact-mean-reads-on-a-hidden-signed-cycle.md)

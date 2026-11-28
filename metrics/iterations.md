@@ -1361,3 +1361,7 @@ The edge-disjoint cycle correction now has matching exponential-in-\(b\) trial b
 ## Edit thresholds on XOR stars · November 28, 2026 UTC
 
 The signed `bb3b3ac2` checker independently reproduced 1,875 weighted one-bit optima, every one of the 65,536 clean words on the four-star three-leaf instance, 131,040 actual distances across two placements and 2,048 output-only guesses. The exact four-star construction used six positive components. At general length eight components suffice at radius $\lfloor k/2\rfloor$. [Theorem](../branches/source-edits-on-a-chain-of-xor-stars.md) · [Checker](../experiments/source_edits_on_xor_stars.py)
+
+## Corrected active diamond proposals on the full physical source · November 28, 2026 UTC
+
+Some legal layout of every sufficiently long anchor-joined diamond chain gives exponential source cost for every mixture of the corrected active sampler and passive product at the original fixed strengths. The test preserves every internal relative pattern and the total bridge-wall count. It also covers exchangeable bridge locations with arbitrary global lift. An evaluable uniform-field transfer passes this event. Checked 24 exact ternary transfer ratios with 64 selectors, 16,384 conditional words and 8,736 field-weighted words. [Proof](../branches/corrected-diamonds-in-the-physical-source.md) · [Checker](../experiments/corrected_diamond_physical_windows.py)
