@@ -189,7 +189,8 @@ def reconstruct(rows, adjust_ports=True):
     return word, loss, flips, len(packets), len(joins)
 
 
-def instance(k, edge_list, chosen, signs, seed=None):
+def wire_packets(k, connections, seed=None):
+    """Build the original block chain with signed, pairwise exterior identifications."""
     rows, spec = source()
     all_rows, outer_lists = [], []
     end = last = 0
@@ -203,10 +204,10 @@ def instance(k, edge_list, chosen, signs, seed=None):
                 labels[site] = end
         last = labels[copy(2,0)]
         all_rows.extend(tuple(labels[abs(x)]*(1 if x > 0 else -1) for x in row) for row in rows)
-        outer_lists.append([labels[v] for v in spec[chosen[j]][1]])
+        outer_lists.append([[labels[v] for v in exterior] for _, exterior in spec])
     replaced = {}
-    for (i, j), sign in zip(edge_list, signs):
-        a, b = outer_lists[i].pop(), outer_lists[j].pop()
+    for (i, left), (j, right), sign in connections:
+        a, b = outer_lists[i][left].pop(), outer_lists[j][right].pop()
         replaced[b] = sign*a
     wired = [tuple(replaced.get(abs(x), abs(x))*(1 if x > 0 else -1) for x in row)
              for row in all_rows]
@@ -227,6 +228,12 @@ def instance(k, edge_list, chosen, signs, seed=None):
         shuffled.append(tuple(transformed))
     rng.shuffle(shuffled)
     return shuffled
+
+
+def instance(k, edge_list, chosen, signs, seed=None):
+    connections = [((i, chosen[i]), (j, chosen[j]), sign)
+                   for (i, j), sign in zip(edge_list, signs)]
+    return wire_packets(k, connections, seed)
 
 
 def controls():
