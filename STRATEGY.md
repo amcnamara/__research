@@ -44,6 +44,10 @@ A singleton vote succeeds on the seven-corner controls. A connected family of fo
 
 For indexed quantum access to hidden XOR charges, distinguish passing the printed test from representing the physical loss distribution. The coherent query fractions for native passage and the thermal obstruction are about $0.067$ and $0.478$. Reading the full charge from the clauses and solving the visible equations already gives a perfect word on these inputs. The unresolved algorithmic step concerns the remaining signed clauses. [Exact indexed-access thresholds](branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
+## Local affine coordinates for neutral pairs
+
+For neutral affine evidence, look for independent generators whose supports are small and whose incidences on an orientation are bounded. A generator of support $b$ and at most $t$ local generators per orientation give exact physical sampling and deterministic relative scores when $bt\le17$. Up to logarithmically many other generators can be summed explicitly. Unit faces meet the bound on rectangles and tori for every boundary demand. The nonlinear gate construction still requires a method for comparing the multiplicities of two sectors. [Local-coordinate proof](branches/physical-sampling-with-neutral-square-face-coordinates.md)
+
 ## Comparing sector multiplicities at equal syndrome weight
 
 Test a joint inference method on the neutral opposed matching. Both first-bit sectors contain a known feasible word and share every Hamming energy, while their cardinalities already give opposite SAT decisions. In the four-variable control the gate scopes, arities and mask histograms agree, and both rounds have executable samplers. An additive $1/4$ estimate of the first physical parity across this construction would put SAT in BQP. [Fixed-scope entropy reduction](branches/sat-from-the-multiplicity-of-neutral-path-parities.md)

@@ -48,7 +48,7 @@ The expander memory bound also holds for adaptive address choices, arbitrary tra
 
 ## Estimating multiplicities on a neutral opposed matching
 
-Can a quantum procedure estimate the first joint parity when both sectors have explicit witnesses and every syndrome has the same homogeneous weight? With disjoint ternary gates the multiplicities alone encode SAT on a fixed geometry, and rejection between the two rounds costs exponential work. A separate tractable control to test is an affine grid join with one independent fair bit per bounded face and the original physical marks. [Fixed-bank reduction and rejection costs](branches/sat-from-the-multiplicity-of-neutral-path-parities.md)
+Can a quantum procedure estimate the first joint parity when both sectors have explicit witnesses and every syndrome has the same homogeneous weight? With disjoint ternary gates the multiplicities alone encode SAT on a fixed geometry, and rejection between the two rounds costs exponential work. The neutral grid control now has exact full draws at every even demand. For arbitrary neutral affine constraints, can a single-bit estimator use a short null vector flipping that bit even when the remaining space has no supplied local basis? [Fixed-bank reduction](branches/sat-from-the-multiplicity-of-neutral-path-parities.md) · [Grid inference and physical correction](branches/physical-sampling-with-neutral-square-face-coordinates.md)
 
 ## Tied connector minima after block contraction
 
