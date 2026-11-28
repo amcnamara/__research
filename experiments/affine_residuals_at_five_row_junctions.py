@@ -7,8 +7,9 @@ from fractions import Fraction as F
 from affine_product_side_search import solve_rows
 from conditional_implication_moments import solve_gf2
 from equality_sign_queries import rank
+from integer_loss_moment_witness import integer_certificate, scaled_expectation
 from parity_scores_at_five_row_junctions import with_native_scale
-from tilted_moments_on_affine_source_fibers import negative_direction, score, tilt_matrix
+from tilted_moments_on_affine_source_fibers import negative_direction, score, tilt_matrix, walsh_moments
 
 
 def parity(mask):
@@ -125,14 +126,9 @@ def independent_pins(table):
     return basis, chosen
 
 
-def tilt_free_word(table, clauses):
-    """Return free coordinates certified by the strict quadratic tilt, or None."""
+def _extract_negative_score(table, clauses, value, evaluate):
+    """Fix free coordinates while keeping the conditional polynomial score negative."""
     original = table
-    matrix = tilt_matrix(table, clauses)
-    tilt = negative_direction(matrix)
-    if tilt is None:
-        return None
-    value = score(matrix, tilt)
     free = 0
     for i in range(max(table, default=0).bit_length()):
         if 4*table.get(0, 0) < 3*clauses:
@@ -142,7 +138,7 @@ def tilt_free_word(table, clauses):
         if not any(h & bit for h in table):
             continue
         zero = pin(table, bit, 0)
-        left = score(tilt_matrix(zero, clauses), tilt)
+        left = evaluate(zero)
         if left <= value:
             table, value = zero, left
         else:
@@ -150,6 +146,27 @@ def tilt_free_word(table, clauses):
             free |= bit
     assert 4*scaled_loss(original,free) < 3*clauses
     return free
+
+
+def tilt_free_word(table, clauses):
+    """Return free coordinates certified by the strict quadratic tilt, or None."""
+    matrix = tilt_matrix(table, clauses)
+    tilt = negative_direction(matrix)
+    if tilt is None:
+        return None
+    return _extract_negative_score(table, clauses, score(matrix, tilt),
+                                   lambda restricted: score(tilt_matrix(restricted, clauses), tilt))
+
+
+def discrete_free_word(table, e, clauses):
+    """Return a passing fiber word when its first three loss moments exclude every failing law."""
+    moments = walsh_moments(table)
+    threshold = (3*clauses + 31) // 32
+    polynomial = integer_certificate(moments, e, threshold)
+    if polynomial is None:
+        return None
+    return _extract_negative_score(table, clauses, scaled_expectation(polynomial, moments),
+                                   lambda restricted: scaled_expectation(polynomial, walsh_moments(restricted)))
 
 
 def tilt_witness(source):
@@ -170,9 +187,11 @@ def tilt_witness(source):
     return word
 
 
-def under_threshold(table, s, *, try_tilt=True):
+def under_threshold(table, s, *, try_tilt=True, ordinary_count=None):
     """Return a free word of scaled loss < 3s/4, or None if none exists.
 
+    A supplied ordinary clause count certifies the integer support of the loss
+    and enables the discrete moment test before branching.
     The search depth is at most max(0, floor(E[8V]-3s/4)+1). Each child pins
     a favorable independent character and lowers the exact mean by at least one.
     """
@@ -190,7 +209,8 @@ def under_threshold(table, s, *, try_tilt=True):
     if 4*(table.get(0, 0)-sum(abs(table[h]) for h in chosen)) < target:
         return complete_pins(table, good)
     if try_tilt:
-        tilted = tilt_free_word(table, s)
+        tilted = (tilt_free_word(table, s) if ordinary_count is None
+                  else discrete_free_word(table, ordinary_count, s))
         if tilted is not None:
             return tilted
     # The unfavorable basis assignment fixes every character value. Any
@@ -229,7 +249,7 @@ def original_promise_score(source, decorated):
     if not s:
         raise ValueError("expected a nonempty source")
     fiber = AffineResidual.from_source(source)
-    free = None if fiber is None else under_threshold(fiber.table, s)
+    free = None if fiber is None else under_threshold(fiber.table, s, ordinary_count=e)
     if free is not None:
         word = fiber.lift(free)
         lo, hi = 0, n+3*e
