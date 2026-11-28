@@ -26,7 +26,7 @@ def face_controls():
         assert sum(failed(row,word) for row in rows)==1
         assert sum(failed(row,word) for row in rows[1:]) == int(len(set(word[:3]))>1)
 
-def compile_monotone(rows):
+def compile_monotone(rows, balance=True):
     types=[]
     output=[]
     appearances={}
@@ -55,10 +55,11 @@ def compile_monotone(rows):
                 packet(u,w)
                 u=w
             packet(u,v)
-    while len(segments)<len(rows):
-        packet(site(0),site(1))
-    for _ in range(len(segments)-len(rows)):
-        output.append(clause([site(i) for i in range(3)],types))
+    if balance:
+        while len(segments)<len(rows):
+            packet(site(0),site(1))
+        for _ in range(len(segments)-len(rows)):
+            output.append(clause([site(i) for i in range(3)],types))
     return types,output,appearances,segments
 
 def simplified(rows,pins):
