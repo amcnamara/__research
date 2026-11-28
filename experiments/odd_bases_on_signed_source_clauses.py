@@ -41,12 +41,14 @@ def signed_row(scope, rhs, choice=0):
     return tuple(-v if corner >> i & 1 else v for i, v in enumerate(scope))
 
 
-def join_cells(cells):
+def join_cells(cells, port=1):
     """Give consecutive cells one shared bridge clause with its own private pivot."""
     rows, ports = [], []
     count = 0
     for cell in cells:
-        ports.append(count + 1)
+        if not any(abs(v) == port for row in cell for v in row):
+            raise ValueError("the bridge port must occur in each cell")
+        ports.append(count + port)
         rows.extend(tuple((abs(v) + count) * (1 if v > 0 else -1) for v in row)
                     for row in cell)
         count += max(abs(v) for row in cell for v in row)
