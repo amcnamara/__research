@@ -22,14 +22,28 @@ def all_in_flat(offset, generators):
     return points
 
 
-def aggregate(tabs, selected):
-    scope = sorted(set().union(*(set(tabs[i][0]) for i in selected)))
-    tables = [([scope.index(v) for v in tabs[i][0]],tabs[i][1]) for i in selected]
-    values = [sum(t[local(a,S)] for S,t in tables) for a in range(1<<len(scope))]
-    return scope, values
+def add_hull(eqs, scope, kept):
+    y0 = kept[0]
+    directions = echelon(y0^x for x in kept[1:])
+    for form in range(1,1<<len(scope)):
+        if all(not parity(form&v) for v in directions.values()):
+            insert(eqs,(lift(form,scope)<<1)|parity(form&y0))
 
 
-def closure(n, tables, initial=()):
+def target_records(x0, dirs, target, tables):
+    allowed = set(all_in_flat(local(x0,target), [local(v,target) for v in dirs]))
+    for scope, tab in tables:
+        joint = sorted(set(scope) | set(target))
+        si = [joint.index(i) for i in scope]
+        ti = [joint.index(i) for i in target]
+        projected = all_in_flat(local(x0,joint), [local(v,joint) for v in dirs])
+        possible = {local(w,ti) for w in projected
+                    if not tab[local(w,si)] and not tab[~local(w,si)]}
+        allowed &= possible
+    return sorted(allowed)
+
+
+def closure(n, tables, initial=(), wide=0):
     eqs = echelon(initial)
     dims = []
     while True:
@@ -40,7 +54,7 @@ def closure(n, tables, initial=()):
         dirs = [x^x0 for x in other_points]
         dims.append(len(dirs))
         previous = len(eqs)
-        exact = True
+        active = []
         for scope,tab in tables:
             proj = all_in_flat(local(x0,scope), [local(v,scope) for v in dirs])
             kept = [p for p in proj if not tab[p] and not tab[~p]]
@@ -48,14 +62,22 @@ def closure(n, tables, initial=()):
                 return [],dims
             if len(kept) == len(proj):
                 continue
-            exact = False
-            y0 = kept[0]
-            directions = echelon(y0^x for x in kept[1:])
-            for form in range(1,1<<len(scope)):
-                if all(not parity(form&v) for v in directions.values()):
-                    insert(eqs,(lift(form,scope)<<1)|parity(form&y0))
+            active.append((scope,tab))
+            add_hull(eqs,scope,kept)
+        if wide and active and len(eqs) == previous:
+            representatives = {}
+            for i in sorted({i for scope,_ in active for i in scope}):
+                direction = sum(bit(d,i)<<k for k,d in enumerate(dirs))
+                if direction:
+                    representatives.setdefault(direction,i)
+            size = min(wide,len(representatives))
+            for target in combinations(representatives.values(),size):
+                kept = target_records(x0,dirs,target,active)
+                if not kept:
+                    return [],dims
+                add_hull(eqs,target,kept)
         if len(eqs) == previous:
-            return ([x0,*dirs] if exact else None), dims
+            return ([x0,*dirs] if not active else None), dims
 
 
 def to_pinned(rows):
@@ -97,6 +119,23 @@ def example():
     print("four-guard packet cell: affine dimensions", dims, "and both Hessian tests fail")
 
 
+def exact_compiler_controls():
+    # One missing triple gives a rigid 2:3 partition on five old sites.
+    omitted=(2,3,4)
+    old=[s for s in combinations(range(5),3) if s != omitted]
+    old_perfect=[x for x in range(32) if all(len({bit(x,i) for i in row})>1 for row in old)]
+    assert old_perfect==[3,28]
+    f=to_pinned(old)
+    tabs=f.tables()
+    space,dims=closure(f.n,tabs,wide=5)
+    print("original compiler dimensions",dims)
+    assert dims==[58,35,31] and space and f.loss(space[0]) == 0
+    sym=[(s,[v+t[~i] for i,v in enumerate(t)]) for s,t in tabs]
+    assert orient(f.n,costs(sym)) is None
+    assert orient(f.n,costs(tabs)) is None
+    assert len(f.work)+len(f.ab)+len(f.ac)+len(f.demands)==156
+
+
 def verify_random():
     from random import Random
     rnd = Random(74813)
@@ -130,3 +169,4 @@ def verify_random():
 if __name__ == '__main__':
     example()
     verify_random()
+    exact_compiler_controls()
