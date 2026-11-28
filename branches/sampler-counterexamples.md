@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Two alternating physical parity patterns
+
+Rejection costs exponentially many attempts when every adjacent pair of path parities must differ, yet the two compatible syndrome words permit an exact positive chart choice at every original strength. More generally either logarithmic global dimension gives full sampling and relative scoring. In a dispersed finite control two single-odd orientations have identical homogeneous masses in both phases and measurably unequal physical weights. [Exact sampler and signed comparisons](conditioning-the-physical-xor-path-on-coupled-parities.md)
+
 ## Uniform repair from passive centers
 
 On a connected degree-eight proper YES family with $8n$ old clauses, the exact passive initializer starts above a charge interval that every word with loss below $m/32$ must cross. Uniform failed-clause and literal choices have positive drift throughout that interval. Passing through any polynomial horizon or polynomially many starts has probability $\exp[-\Omega(n)]$, giving exponential full second moment for arbitrary completion of a selected word. Occurrence counts recover a perfect word on this family in linear time. A degree-seven family covers every admissible gauge at the smaller fixed tolerance $2^{-32}m/36$. The same walk solves satisfiable unary/binary clone-and-pad inputs in at most $3q^2$ expected flips for $q$ occurrence clones. [Full threshold and signed decoder](failed-clause-repair-on-a-paired-bipartite-expander.md) · [All-gauge barrier](all-gauge-small-gap-failed-clause-barrier.md) · [Projected-distance controls](when-uniform-failed-clause-repair-passes.md)
