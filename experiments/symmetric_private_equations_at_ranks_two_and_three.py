@@ -149,8 +149,29 @@ def check_encoding(n, clauses, pin=None):
     return 1 << h, len(old_words), max(ranks)
 
 
+def local_rank_three_obstruction():
+    by_proper_minors = {}
+    full_rank = 0
+    pairs = list((i, j) for i in range(3) for j in range(i, 3))
+    for entries in product(range(2), repeat=len(pairs)):
+        rows = [0] * 3
+        for (i, j), value in zip(pairs, entries):
+            if value:
+                rows[i] |= 1 << j
+                rows[j] |= 1 << i
+        data = tuple(rows[i] >> i & 1 for i in range(3)) + tuple(
+            ((rows[i] >> i & 1) * (rows[j] >> j & 1)) ^ (rows[i] >> j & 1)
+            for i, j in pairs if i != j)
+        assert data not in by_proper_minors
+        by_proper_minors[data] = tuple(rows)
+        full_rank += invertible(rows)
+    assert (len(by_proper_minors), full_rank) == (64, 28)
+    return full_rank
+
+
 if __name__ == '__main__':
     print(f"{tests_symmetric(Random(202647))} face parities for mixed symmetric rank-one and rank-two directions.")
+    print(f"All 64 symmetric three-port blocks distinguished by proper minors; {local_rank_three_obstruction()} invertible.")
     r = [(0, 0), (1, 0), (2, 0)]
     tests = [check_encoding(3, [r, [(0, 0), (1, 0), (2, 1)]]),
              check_encoding(3, [r, [(0, 0), (1, 1), (2, 0)], [(0, 0), (1, 0), (2, 1)]], (0, 0))]
