@@ -30,13 +30,8 @@ def component_products(ports, activity):
     return support_weight
 
 
-def marked_log_series(ports, activity, degree, host=None):
-    """Sum connected-support contributions to the exact normalized log of a capped chart."""
-    if type(degree) is not int or degree < 0:
-        raise ValueError("the retained degree must be a nonnegative integer")
-    allowed = frozenset(range(len(ports))) if host is None else frozenset(host)
-    if any(v not in range(len(ports)) for v in allowed):
-        raise ValueError("unknown marked site")
+def support_log_terms(ports, activity, degree):
+    """Return the inclusion-exclusion log coefficients whose support is exactly the supplied set."""
     support_weight = component_products(ports, activity)
 
     @cache
@@ -46,17 +41,38 @@ def marked_log_series(ports, activity, degree, host=None):
             poly[len(support)] += support_weight(support)
         return normalize_log(poly)
 
-    answer = [F(0)]*(degree+1)
+    def term(connected):
+        size = len(connected)
+        answer = [F(0)]*(degree+1)
+        for child in subsets(connected):
+            sign = (-1)**(size-len(child))
+            series = induced_log(child)
+            for j in range(size, degree+1):
+                answer[j] += sign*series[j]
+        return tuple(answer)
+    return term
+
+
+def connected_supports(ports, allowed, degree):
+    """List small connected supports exactly once, at their least vertex."""
     graph = set(allowed)
     for v in sorted(allowed):
         for connected, _ in rooted_sets(ports, graph, v, degree):
-            size = len(connected)
-            for child in subsets(connected):
-                sign = (-1)**(size-len(child))
-                series = induced_log(child)
-                for j in range(size, degree+1):
-                    answer[j] += sign*series[j]
+            yield connected
         graph.remove(v)
+
+
+def marked_log_series(ports, activity, degree, host=None):
+    """Sum connected-support contributions to the exact normalized log of a capped chart."""
+    if type(degree) is not int or degree < 0:
+        raise ValueError("the retained degree must be a nonnegative integer")
+    allowed = frozenset(range(len(ports))) if host is None else frozenset(host)
+    if any(v not in range(len(ports)) for v in allowed):
+        raise ValueError("unknown marked site")
+    term = support_log_terms(ports, activity, degree)
+    answer = [F(0)]*(degree+1)
+    for connected in connected_supports(ports, allowed, degree):
+        answer = [x+y for x, y in zip(answer, term(connected))]
     return tuple(answer)
 
 
