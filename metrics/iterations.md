@@ -1448,6 +1448,8 @@ The signed `01a23ab0` archive summed 4,096 microscopic states and checked 160 in
 
 The clean archive of `694044ec` passed 48 gate sums, 192 buffered-ring traces, 378 minority-component deletions, 503,808 weighted replica exchanges and nine conditional pair tables. Every originally permitted fixed spacer admits a legal layout forcing exponential full physical cost for polynomial mixtures of pairwise raw laws on the printed graph, even with a small linear budget of added edges per component. [Proof and checker](../branches/pairwise-sources-on-joined-expanders.md)
 
+The signed `7bfc103a` archive checked eight separated block laws on 544 reachable and 208 zero-mass prefixes, six exact interpolations and posterior lifts, and nine diagonal examples with 36 Schmidt-tail checks. Four nonprojective two-qubit measurement setups supplied 64 outcomes, including four exact cancellations. The joined-expander checker also reproduced all 503,808 weighted replica exchanges. [Information theorem](../branches/information-between-joined-source-blocks.md) · [Checker](../experiments/information_between_joined_source_blocks.py)
+
 ## Optimal Gram choices on a pairwise-linear NAE core · November 28, 2026 UTC
 
 The signed `b7edab56` archive checked the 138-site rational primal, 9,591 symmetric dual coefficients and the sharp \(1/76\) selected mean. It verified 256 switched Boolean witnesses, both Fano loss polynomials, and witness recovery on sixteen shuffled, switched and relabeled one- and three-block inputs. [Proof](../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md) · [Exact checker](../experiments/gram_on_a_linear_nae_core.py)
