@@ -90,6 +90,10 @@ On the connected guarded quartet cycle with every second suffix table defective,
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)
 
+## Reading cycle bits without the private row order
+
+On a connected cubic family of satisfiable inputs, all matchings and the entire native row multiset are fixed. Changing their order hides a planted sign word on $m$ old cycles. The true physical law puts probability $1-\exp(-\Omega(K))$ within $\alpha m/2$ old errors. Choosing from $2^s$ order-independent old-word laws incurs full second moment at least $(1-\exp(-\Omega(K)))^2 2^{m[1-H_2(\alpha/2)]-s}$ on some order, even with arbitrary order-dependent completion. Here $m=\Theta(\sqrt K)$. [SAT reduction and finite checks](sat-from-row-order-on-neutral-matching-cycles.md) · [Signed pair interaction](signed-pair-interactions-from-physical-row-order.md)
+
 ## Uniform words on sparse neutral matching chains
 
 On $u$ chains of length $\ell$ with the marked order, the uniform feasible-word proposal has full relative second moment at least $[1+(\ell+1)^u](1-h)^{2u}/4$ for a fixed $h<1$. This holds for every microscopic completion. At $u=\lceil\log_2\ell\rceil$ both uniform label unranking and the corrected exact full sampler run in polynomial time. The correction uses the two physical peak masses and a geometric proposal for each chain end. [Sector count and density bound](sparse-unrestricted-pairs-in-three-matchings.md) · [Physical odds and corrected sampler](physical-bias-with-no-unrestricted-middle-pairs.md)
