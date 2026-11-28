@@ -219,9 +219,218 @@ def geometry_test():
     return len(marked), removed, kept
 
 
+def short_loop_or_parallel(perms):
+    multiplicity = Counter(tuple(sorted((a,b))) for perm in perms for a,b in enumerate(perm))
+    return {v for (a,b),count in multiplicity.items() if a == b or count >= 2 for v in (a,b)}
+
+
+def assert_bicycle_free(perms, radius):
+    n = len(perms[0])
+    adj = [[] for _ in range(n)]
+    for g,perm in enumerate(perms):
+        for a,b in enumerate(perm):
+            adj[a].append((b,n*g+a))
+            adj[b].append((a,n*g+a))
+    for start in range(n):
+        ball, frontier = {start},{start}
+        for _ in range(radius):
+            frontier = {v for u in frontier for v,_ in adj[u]} - ball
+            ball.update(frontier)
+        edges = {e for u in ball for v,e in adj[u] if v in ball}
+        assert len(edges) <= len(ball)
+
+
+def exact_pruning_test():
+    perms,n = geometric_perms()
+    core = [perm[:n] for perm in perms]
+    # Make two new parallel edges between previously disjoint clean graphs.
+    # Their distinct formal generators enter the same site clone.
+    doubled = [p + [v+n for v in p] for p in core]
+    a,b = 0,n+n//2
+    for g in (0,3):
+        other = doubled[g].index(b)
+        doubled[g][a],doubled[g][other] = doubled[g][other],doubled[g][a]
+    assert_bicycle_free(doubled,2)
+    marks = short_loop_or_parallel(doubled)
+    assert marks == {a,b}
+    before = build_graph([ROWS[0]], [0], [[(0,1,2),(3,4,5)]], doubled, set())
+    after = build_graph([ROWS[0]], [0], [[(0,1,2),(3,4,5)]], doubled, marks)
+    losses = [len(adj)-len(after.get(v,())) for v,adj in before.items() if v[0]=='v']
+    assert max(losses) == 2
+
+    # Shorten one two-edge permutation path to a loop and a bypass.
+    loop = [p.copy() for p in core]
+    tail = loop[0].index(0)
+    loop[0][tail],loop[0][0] = loop[0][0],loop[0][tail]
+    assert_bicycle_free(loop,1)
+    assert short_loop_or_parallel(loop) == {0}
+    assert all(sum(p.index(v) == 0 for p in loop) <= 2 for v in range(n))
+    return len(marks), max(losses)
+
+
+def interaction(rows, n):
+    matrix = [[0]*n for _ in range(n)]
+    for row in rows:
+        for a,b in combinations(row,2):
+            u,v = abs(a)-1,abs(b)-1
+            coefficient = 1 if a*b>0 else -1
+            matrix[u][v] += coefficient
+            matrix[v][u] += coefficient
+    return matrix
+
+
+def times(matrix, x):
+    return [sum(w*y for w,y in zip(row,x)) for row in matrix]
+
+
+def dual_matrix(matrix, h):
+    out = [row.copy() for row in matrix]
+    for i,z in enumerate(times(matrix,h)):
+        out[i][i] -= h[i]*z
+    assert times(out,h) == [0]*len(h)
+    return out
+
+
+def positive_definite(matrix):
+    # Exact Schur complements. Strict positivity is used on the regularized matrix.
+    m = [list(map(Fraction,row)) for row in matrix]
+    for i in range(len(m)):
+        pivot = m[i][i]
+        if pivot <= 0:
+            return False
+        for j in range(i+1,len(m)):
+            scale = m[j][i]/pivot
+            for k in range(j,len(m)):
+                m[k][j] = m[j][k] = m[j][k] - scale*m[i][k]
+    return True
+
+
+def lifted_rows(rows, perms):
+    k = len(perms[0][0])
+    return [tuple((1 if v>0 else -1)*(1+(abs(v)-1)*k+perm[a])
+                  for v,perm in zip(row,triple))
+            for row in rows for triple in perms for a in range(k)]
+
+
+def constant_sheet_test(base, lifted, k, repeats):
+    for i,row in enumerate(lifted):
+        assert [sum(row[j*k:(j+1)*k]) for j in range(len(base))] == [
+            repeats*w for w in base[i//k]]
+
+
+def corrupted_margin_test():
+    base_h = [1]*4+[-1]*4
+    base_rows = [r for r in combinations(range(1,9),3) if r[0] <= 4 < r[-1]]
+    assert len(base_rows)==48 and set(Counter(v for r in base_rows for v in r).values())=={18}
+    original = interaction(base_rows,8)
+    base_dual = dual_matrix(original,base_h)
+    for i in range(8):
+        for j in range(8):
+            w = 0 if i==j else 4 if base_h[i]==base_h[j] else 6
+            assert original[i][j] == w and base_dual[i][j] == w + 12*(i==j)
+    # The old orthogonal eigenvalues are 48 on the constants and 8 on each
+    # zero-sum shore. All seven directions are verified simultaneously.
+    vectors = [[1]*8]
+    for start in (0,4):
+        for j in range(1,4):
+            v = [0]*8
+            v[start],v[start+j] = 1,-1
+            vectors.append(v)
+    for i,v in enumerate(vectors):
+        assert times(base_dual,v) == [(48 if i==0 else 8)*a for a in v]
+
+    # A separate two-sheet cover has lambda=1/3 and nonzero transverse action.
+    patterns = ((0,0,0),(0,0,1),(0,1,0))
+    imperfect = [[[a^s for a in range(2)] for s in c] for c in patterns]
+    imp_matrix = interaction(lifted_rows(base_rows,imperfect),16)
+    constant_sheet_test(original,imp_matrix,2,len(imperfect))
+    transverse = [[imp_matrix[2*i][2*j]-imp_matrix[2*i][2*j+1] for j in range(8)]
+                  for i in range(8)]
+    for i in range(8):
+        assert [imp_matrix[2*i+1][2*j]-imp_matrix[2*i+1][2*j+1] for j in range(8)] == [
+            -w for w in transverse[i]]
+    assert 0 < max(sum(map(abs,row)) for row in transverse) <= 2*Fraction(1,3)*18*3
+
+    k = 3
+    latin = [[[(a+j*t)%k for a in range(k)] for j in range(3)] for t in range(k)]
+    h = [v for v in base_h for _ in range(k)]
+    n = len(h)
+    full = lifted_rows(base_rows,latin)
+    matrix = interaction(full,n)
+    constant_sheet_test(original,matrix,k,len(latin))
+    # Every old interaction block is the constant matrix; transverse action is zero.
+    assert all(matrix[i][j] == original[i//k][j//k] for i in range(n) for j in range(n))
+    dual = dual_matrix(matrix,h)
+    assert all(dual[i][i] == 12*k for i in range(n))
+    base_margin = 8*k
+    assert base_margin == Fraction(4,9)*18*k
+
+    rng = Random(9911)
+    shuffled = full.copy()
+    rng.shuffle(shuffled)
+    deleted,rem = [],[]
+    load = Counter()
+    for row in shuffled:
+        if all(load[v] < 2 for v in row):
+            deleted.append(row)
+            load.update(row)
+        else:
+            rem.append(row)
+    assert max(load.values()) == 2
+    corrupted = []
+    changed_sites = set()
+    changed = 0
+    for row in rem:
+        if changed_sites.isdisjoint(row):
+            # Turn the planted minority into a majority, deliberately incurring loss at h.
+            vals = [h[v-1] for v in row]
+            minority = 1 if vals.count(1)==1 else -1
+            altered = tuple(-v if h[v-1]==minority else v for v in row)
+            corrupted.append(altered)
+            changed_sites.update(row)
+            changed += 1
+        else:
+            corrupted.append(row)
+    assert changed >= 2
+    defect = dual_matrix(interaction(corrupted,n),h)
+    perturb = max(sum(abs(a-b) for a,b in zip(old,new)) for old,new in zip(dual,defect))
+    assert perturb <= 4*2 + 8
+    certified = base_margin - 4*2 - 8
+    # Strict independent verification at a slightly smaller positive margin.
+    gamma = certified-1
+    assert gamma > 0 and positive_definite([
+        [defect[i][j] - gamma*(i==j) + Fraction((gamma+1)*h[i]*h[j],n) for j in range(n)]
+        for i in range(n)])
+    witness = dict(enumerate(h,1))
+    losses_h = sum(row_loss(row,witness) for row in corrupted)
+    assert losses_h == changed
+    unsigned = interaction([tuple(map(abs,row)) for row in corrupted],n)
+    samples = [tuple(c) for sz in (0,1,2) for c in combinations(range(n),sz)]
+    samples.extend(tuple(rng.sample(range(n),rng.randrange(n+1))) for _ in range(80))
+    for chosen in samples:
+        cut = set(chosen)
+        x = [(-h[i] if i in cut else h[i]) for i in range(n)]
+        word = dict(enumerate(x,1))
+        losses = sum(row_loss(row,word) for row in corrupted)
+        energy = sum(a*b for a,b in zip(x,times(defect,x)))
+        d = min(len(cut),n-len(cut))
+        assert energy == 8*(losses-losses_h)
+        assert energy >= 4*certified*Fraction(d*(n-d),n)
+        crossing = sum(unsigned[i][j] for i in cut for j in range(n) if j not in cut)
+        split_rows = sum(0 < sum(abs(v)-1 in cut for v in row) < 3 for row in corrupted)
+        assert crossing == 2*split_rows
+        assert crossing >= certified*Fraction(d*(n-d),n)
+    return len(deleted), changed, certified, len(samples)
+
+
 if __name__ == '__main__':
     print(f"{latin_test()} exact five-sheet pair correlations; positive and negative rounding controls passed")
     print(f"{imperfect_test()} attained nonconstant-line errors on the two-sheet fixture")
     marked, removed, kept = geometry_test()
     print(f"{marked} cycle-marked sheets, {removed} native four-cycles removed across two layouts, "
           f"{kept} retained rows")
+    marked, lost = exact_pruning_test()
+    print(f"cycle-only pruning: {marked} parallel-cycle sheets, maximum incidence loss {lost}; loop checked")
+    deleted, changed, margin, words = corrupted_margin_test()
+    print(f"24-site Latin lift: {deleted} rows deleted, {changed} sign corruptions, margin >= {margin}, "
+          f"{words} exact loss/Hamming and unsigned-cut controls")
