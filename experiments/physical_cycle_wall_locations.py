@@ -97,6 +97,12 @@ def check_orientation_fibers():
     totals = [lam ** x.bit_count() for x in words]
     p = lam**2 / (1 + lam**2)
     assert [v / sum(totals) for v in totals] == [(1-p)**2, p*(1-p), p*(1-p), p**2]
+    field = Fraction(1, 2)
+    calibrated = [t**j * field**x.bit_count() for x, j in zip(words, counts)]
+    middle = field**2 / (1 + field**2)
+    assert p < middle < Fraction(1, 2)
+    assert [v / sum(calibrated) for v in calibrated] == [
+        (1-middle)**2, middle*(1-middle), middle*(1-middle), middle**2]
     return len(words)
 
 
@@ -142,5 +148,5 @@ def marginalized_three_site_ratio():
 if __name__ == "__main__":
     print(f"Verified all {check_slots()} internal slot involutions.")
     print(f"Verified {check_physical_pairs()} exact transfer ratios with 16 Margulis selectors and shuffled physical wiring.")
-    print(f"Verified five conditional wall-count proposals and the passive product on {check_orientation_fibers()} equal-wall words.")
+    print(f"Verified five wall-count laws, the passive product and an intermediate field on {check_orientation_fibers()} equal-wall words.")
     print(f"Fully summed three-site ring: the two-wall words 011 and 001 have odds {marginalized_three_site_ratio():.10f}.")
