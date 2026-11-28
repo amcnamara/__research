@@ -32,7 +32,9 @@ With at most two occurrences per variable, a consistent signed pair prefix alway
 
 ## Dense pairwise Gibbs proposals
 
-On the connected joined equality expanders at each original strength, one legal private-edge order gives linearly many three-site interactions after observing the full raw exterior. The full second moment of every single complete-graph pairwise source with arbitrary conditional completion is exponential. Comparing two products with identical pair marginals handles couplings between different triples. Each local wired law admits an exact three-body fit. Polynomial mixtures of dense laws are open. [Proof](a-three-body-obstruction-to-dense-pairwise-source-laws.md) · [Physical traces and finite information tests](../experiments/dense_pairwise_three_site_obstruction.py)
+On the connected joined equality expanders at each original strength, one legal private-edge order gives linearly many three-site interactions after observing the full raw exterior. The full second moment of every single complete-graph pairwise source with arbitrary conditional completion is exponential. Comparing two products with identical pair marginals handles couplings between different triples. Each local wired law admits an exact three-body fit. [Single-component proof](a-three-body-obstruction-to-dense-pairwise-source-laws.md)
+
+On the same layout, even \(e^{cn}\) unrestricted complete-graph pairwise components have exponential full physical second moment for some fixed \(c>0\). Four coupled words preserve every pair table across their rows and shift each transformed marginal to a higher-entropy product. The high-density sets of a polynomial menu then miss almost all of the wired product. On exact products of \(r\) nondegenerate interacting triples the necessary and sufficient order of the logarithmic menu size is \(r\); \(2^r\) positive components attain cost at most two. [Mixture proof](four-coupled-words-for-dense-pairwise-mixtures.md) · [Four-row checker](../experiments/four_coupled_words_for_dense_pairwise_mixtures.py)
 
 ## Gibbs proposals on learned raw graphs
 
