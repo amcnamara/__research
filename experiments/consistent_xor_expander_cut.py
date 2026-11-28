@@ -32,15 +32,16 @@ def nonpositive_direction(matrix):
     return None
 
 
-def certify_expansion(neighbors):
-    """Certify lambda_2 of the multigraph Laplacian exceeds 4/5 by exact elimination."""
+def certify_expansion(neighbors, gap=F(4,5)):
+    """Certify a strict rational lower bound on the multigraph's second Laplacian eigenvalue."""
     n = len(neighbors)
     if n < 2 or max(sum(row.values()) for row in neighbors) > 8:
         raise ValueError("expected a connected parent multigraph of degree at most eight")
-    # 5L - 4I + 4*11^T is positive on constants. Its other eigenvalues are 5*mu - 4.
-    matrix = [[4 - 5*neighbors[i][j] for j in range(n)] for i in range(n)]
+    # For gap=p/q, qL - pI + p*11^T is positive on constants.
+    p, q = gap.numerator, gap.denominator
+    matrix = [[p - q*neighbors[i][j] for j in range(n)] for i in range(n)]
     for i, row in enumerate(neighbors):
-        matrix[i][i] += 5*sum(row.values()) - 4
+        matrix[i][i] += q*sum(row.values()) - p
     if nonpositive_direction(matrix) is not None:
         raise ValueError("the printed parent graph lacks the required spectral certificate")
 
@@ -72,6 +73,8 @@ class ObservedCutStage(ParentStage):
     """Three physical charts with a deterministic baseline for every free parent."""
 
     reference_gauge = staticmethod(recover_gauge)
+    complete_observations = True
+    observed_gap = F(4,5)
 
     def __init__(self, source, observations):
         if source.pins:
@@ -80,11 +83,14 @@ class ObservedCutStage(ParentStage):
         self.source = source
         groups = list(source.base.groups)
         copies = {g for g, group in enumerate(groups) if group.kind == "copy"}
-        if observations.keys() != copies or any(x not in BITS for x in observations.values()):
+        if not observations.keys() <= copies or any(x not in BITS for x in observations.values()):
+            raise ValueError("each observation must identify a printed output and its bit")
+        if self.complete_observations and observations.keys() != copies:
             raise ValueError("supply one observed bit at every printed output")
         if self.base.n > 256*self.count:
             raise ValueError("the selector array exceeds the original compiler size bound")
         self.neighbors = [Counter() for _ in range(self.count)]
+        self.observed_neighbors = [Counter() for _ in range(self.count)]
         edges = []
         for g in sorted(copies):
             group = groups[g]
@@ -95,9 +101,13 @@ class ObservedCutStage(ParentStage):
                 raise ValueError("the source omits loops")
             self.neighbors[u][v] += 1
             self.neighbors[v][u] += 1
-            edges.append((u, v, observations[g] ^ group.table[0]))
-            groups[g] = replace(group, words=tuple(w for w in group.words if w[0] == observations[g]))
+            if g in observations:
+                self.observed_neighbors[u][v] += 1
+                self.observed_neighbors[v][u] += 1
+                edges.append((u, v, observations[g] ^ group.table[0]))
+                groups[g] = replace(group, words=tuple(w for w in group.words if w[0] == observations[g]))
         certify_expansion(self.neighbors)
+        cut_exponent = self.parent_cut_exponent(copies,observations)
         gauge = self.reference_gauge(self.count, edges)
         self.anchors = ((0,)*self.count, gauge, tuple(1-x for x in gauge))
         self.base = DispersedRing(source.base.n, groups, source.base.letters, source.base.demand_after,
@@ -105,10 +115,15 @@ class ObservedCutStage(ParentStage):
         self.first_parent = self.base.n + len(self.base.letters)
         self.odds = 2*self.base.penalty / (1+self.base.penalty**2)
         bits = (self.odds.denominator // self.odds.numerator).bit_length()-1
-        self.parent_rate = F(1, 1 << (2*bits//5))
+        self.parent_rate = F(1, 1 << (bits*cut_exponent.numerator//cut_exponent.denominator))
         self.prefactors = tuple(prod(self._denominator(g, int(chart != 0), tuple(h[v] for v in scope))
                                      for g, scope in enumerate(self.reads))
                                 for chart, h in enumerate(self.anchors))
+
+    def parent_cut_exponent(self, copies, observations):
+        if not self.complete_observations:
+            certify_expansion(self.observed_neighbors, self.observed_gap)
+        return self.observed_gap/2
 
     def port(self, v):
         if v < self.first_parent:
@@ -124,7 +139,7 @@ class ObservedCutStage(ParentStage):
             return self.base.penalty**len(changed)
         if 2*len(changed) > self.count:
             return F(0)
-        boundary = sum(m for i in changed for j, m in self.neighbors[i].items() if j not in changed)
+        boundary = sum(m for i in changed for j, m in self.observed_neighbors[i].items() if j not in changed)
         return self.odds**boundary
 
     def local_support(self, chart, component):
@@ -215,11 +230,11 @@ class ObservedCutStage(ParentStage):
         return F(lo, upper), min(F(1), F(hi, lower))
 
 
-def group_observations(body, output_pins):
+def group_observations(body, output_pins, complete=True):
     copies = {names[0]: g for g, names in enumerate(body.work_ids) if body.stage.base.groups[g].kind == "copy"}
-    if copies.keys() != output_pins.keys():
+    if not output_pins.keys() <= copies.keys() or (complete and copies.keys() != output_pins.keys()):
         raise ValueError("the observations must match exactly the printed output identifiers")
-    return {g: output_pins[v] for v, g in copies.items()}
+    return {copies[v]: bit for v,bit in output_pins.items()}
 
 
 def from_consistent_cut_clauses(clauses, spacer, demand_after, output_pins, demand_step=None):

@@ -1,7 +1,7 @@
 """Replay gauge, physical coefficient, majority and complete-atom tests for observed XOR cuts."""
 
 from collections import Counter
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from copy import copy
 from fractions import Fraction as F
 from itertools import product
@@ -172,6 +172,26 @@ def printed_tests():
     return neighborhoods,checked_rows,comparisons,disconnected
 
 
+@contextmanager
+def scaled_true_tables(scale):
+    # A separate contraction control multiplies every true nonprobe letter by an integer.
+    # Conditional color laws stay identical, so an independent original trace scores each draw.
+    def factor(c,probe):
+        return scale if c and not probe else 1
+
+    def scaled_entry(c,probe,left,right):
+        return factor(c,probe)*endpoint_sum(c,probe,left,right)
+
+    def scaled_private(c,probe=False):
+        return [[z*factor(c,probe) for z in row] for row in private(c,probe)]
+
+    with ExitStack() as stack:
+        for module in ("known_parent_xor_gas","physical_xor_parent_law"):
+            stack.enter_context(patch(module+".endpoint_sum",scaled_entry))
+            stack.enter_context(patch(module+".private",scaled_private))
+        yield
+
+
 def finite_counts_and_draws():
     original = contiguous_fixture(1)
     ring = original.base
@@ -180,21 +200,7 @@ def finite_counts_and_draws():
     checks = 0
     generated = Counter()
     for scale in (1, 1 << 100):
-        # A separate contraction control multiplies every true nonprobe letter by an integer.
-        # Conditional color laws stay identical, so an independent original trace scores each draw.
-        def factor(c,probe):
-            return scale if c and not probe else 1
-
-        def scaled_entry(c,probe,left,right):
-            return factor(c,probe)*endpoint_sum(c,probe,left,right)
-
-        def scaled_private(c,probe=False):
-            return [[z*factor(c,probe) for z in row] for row in private(c,probe)]
-
-        with ExitStack() as stack:
-            for module in ("known_parent_xor_gas","physical_xor_parent_law"):
-                stack.enter_context(patch(module+".endpoint_sum",scaled_entry))
-                stack.enter_context(patch(module+".private",scaled_private))
+        with scaled_true_tables(scale):
             local = DispersedRing(ring.n, ring.groups, ring.letters, ring.demand_after, ring.spacer,
                                   ring.penalty/scale, ring.demand_step)
             source = ParentStage(local,original.reads,original.count)
