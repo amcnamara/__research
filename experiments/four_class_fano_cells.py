@@ -147,7 +147,7 @@ def plane_spins(weights):
     return spins
 
 
-def solve(rows, *, optimize_orders=False):
+def solve(rows, *, optimize_orders=False, aggregate_errors=False):
     import networkx as nx
     model = PrintedSharing(rows)
     parts = sharing_components(model)
@@ -160,22 +160,33 @@ def solve(rows, *, optimize_orders=False):
     planar, embedding = nx.check_planarity(incidence)
     if not planar:
         raise ValueError("The class/component incidence graph is nonplanar")
-    if optimize_orders:
-        from selecting_the_planar_fano_boundary_orders import cell_costs, minimum_orders
-        costs = {}
+    choose_orders = optimize_orders or aggregate_errors
+    if choose_orders:
+        from selecting_the_planar_fano_boundary_orders import minimum_orders, signed_cell_errors
+        representatives = {}
+        errors_by_hub = defaultdict(Counter)
         for i, joins in enumerate(parts):
             hub = -i-1
             roots = tuple(incidence[hub])
             if len(roots) == 4:
-                costs[hub] = cell_costs(table_for(joins, roots), roots)
-        _, _, embedding = minimum_orders(incidence, costs)
+                # Hubs on the same four classes see the same unoriented order.
+                owner = representatives.setdefault(frozenset(roots), hub) if aggregate_errors else hub
+                errors_by_hub[owner].update(signed_cell_errors(table_for(joins, roots), roots))
+        costs = {hub: {order: abs(error) for order, error in errors.items()}
+                 for hub, errors in errors_by_hub.items()}
+        _, best_bound, embedding = minimum_orders(incidence, costs)
     weights = Counter()
     const, defect = F(0), F(0)
     rotations = []
+    residuals = Counter()
     for i,joins in enumerate(parts):
         hub = -i-1
         roots = list(embedding.neighbors_cw_order(hub))
-        cell = compile_cell(table_for(joins,roots),True)
+        table = table_for(joins,roots)
+        cell = compile_cell(table,True)
+        if aggregate_errors and len(roots) == 4:
+            positive = (1, 1, 1, 1)
+            residuals[frozenset(roots)] += table[positive] - cell.energy(positive)
         const += cell.constant
         defect += cell.defect
         for (a,b),v in cell.pairs.items():
@@ -192,7 +203,12 @@ def solve(rows, *, optimize_orders=False):
     result = {"word":word,"native_loss":loss,"planar_minimum":str(value),
               "summed_uniform_error":str(defect),"coherent_lower_bound":str(value-defect),
               "boundary_orders":rotations}
-    if optimize_orders:
+    if aggregate_errors:
+        bound = sum(map(abs, residuals.values()), F(0))
+        assert bound == best_bound and abs(loss-value) <= bound
+        result["combined_uniform_error_bound"] = str(bound)
+        result["coherent_lower_bound"] = str(value-bound)
+    if choose_orders:
         result["incidence_rotation"] = embedding.get_data()
     return result
 
@@ -310,10 +326,12 @@ def main():
     parser.add_argument("--plane",action="store_true",help="Run the NetworkX plane-solver fixtures")
     parser.add_argument("--best-orders", action="store_true",
                         help="With --rows, minimize the summed disk error over compatible planar embeddings")
+    parser.add_argument("--best-aggregate-orders", action="store_true",
+                        help="With --rows, combine signed errors on identical class sets before minimizing")
     args = parser.parse_args()
     if args.rows:
         print(json.dumps(solve([tuple(r) for r in json.loads(args.rows.read_text())],
-                               optimize_orders=args.best_orders)))
+                               optimize_orders=args.best_orders, aggregate_errors=args.best_aggregate_orders)))
     elif args.table:
         costs = json.loads(args.table.read_text(),parse_float=F)
         if len(costs) != 8:

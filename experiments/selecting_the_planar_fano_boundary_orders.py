@@ -15,7 +15,7 @@ def four_orders(items):
     return sorted({cyclic_order(order) for order in permutations(items)})
 
 
-def cell_costs(table, roots):
+def signed_cell_errors(table, roots):
     from four_class_fano_cells import coefficient, sign
 
     pair = {frozenset((a, b)): coefficient(table, (i, j))
@@ -25,8 +25,12 @@ def cell_costs(table, roots):
     for order in four_orders(roots):
         a, b, c, d = order
         u, v = pair[frozenset((a, c))], pair[frozenset((b, d))]
-        costs[order] = abs(q - sign(u*v)*min(abs(u), abs(v)))
+        costs[order] = q - sign(u*v)*min(abs(u), abs(v))
     return costs
+
+
+def cell_costs(table, roots):
+    return {order: abs(error) for order, error in signed_cell_errors(table, roots).items()}
 
 
 class RotationOracle:
