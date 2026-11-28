@@ -8,6 +8,8 @@ Take the degree-nine bipartite Margulis double on \(n=2s^2\) raw sites, \(4\mid 
 
 Passing means fewer than half the raw NO violation threshold. The local barrier also holds for joint physical kernels initialized with the full passive conditional and obeying the same raw jump bound. [Expander construction and zero-start barrier](passive-escape-on-a-signed-expander.md) · [Exact passive initialization](preparing-the-passive-physical-source.md) · [Physical compiler](interior-selector-marginal.md)
 
+The initial passive distribution is now itself executable at every original strength on a specified legal packet ordering of this double. Combining its exact draw with the guarded first-step implementation below gives the same passing probability from scratch on that layout. [Perfect passive sampler](perfect-passive-sampling-on-the-signed-expander.md)
+
 ## Starting tails and the shell divided by the whole passive mass
 
 Use \(m=9n\) clauses, \(10n\le N=\lceil\sqrt{10n}\rceil^2\le11n\) selectors and \(A_0=b_-^M\) for the common lower bridge factor. Write \(W(x)\) for full reduced mass and \(W_{\rm p}(x)\) for its restriction to canonical passive majority, with \(Z_{\rm p}=\sum_x W_{\rm p}(x)\). The fixed-word chart bound gives \(B<2^{1/16}\), \(A_0\le Z_{\rm p}\), and

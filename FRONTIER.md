@@ -32,6 +32,8 @@
 
 **Shared information for a large move.** The fractional partial covering cost of local balls gives matching orders for the orientation bits needed to reach a passing word on the balanced signed expander. The construction uses a globally consistent gauge. Can a rule on the complete gap image recover enough shared data from imperfect constraints to define a polynomially enumerable cell with verified passing mass? [Broadcast budget and accepted move](branches/broadcasting-a-gauge-to-signed-neighborhoods.md) · [First-exit obstruction](branches/global-flips-from-local-signs.md)
 
+**Passive sampling on the signed double.** A packet ordering now has an executable exact passive draw at every original strength. Can the two active gauge charts and the passive chart be combined with their physical masses at these same strengths? [Packet sampler](branches/perfect-passive-sampling-on-the-signed-expander.md)
+
 **Exact passive initialization.** Local stationary updates of radius $7n/16$ remain exponentially unlikely to pass. A guarded sign-derived move passes in one step, but its importance moment is exponential. Determine whether a sequence of broader cells with sufficient incoming probability can generate the active defects as well as the gauges. [Passive-sector search and moment bounds](branches/escape-from-the-exact-passive-sector.md)
 
 **Signed-expander result.** The $7n/16$ barrier holds at original strengths. A tree-recovered gauge gives a radius-$n/2$ exact pair update at the clamped-sampling constants. Finding an enumerable cell with sufficient passing mass on an unrestricted gap input is the remaining source-search step. [Theorem](branches/passive-escape-on-a-signed-expander.md)

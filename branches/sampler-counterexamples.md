@@ -80,6 +80,10 @@ On the degree-nine doubled expander a single balanced signing defeats a whole me
 
 At original physical strengths, every fixed list of at most $2^{n/9}$ arbitrary-size flip masks admits a balanced signed equality expander on which any raw-invariant schedule from zero has passing probability at most $T2^{-n}$. The hard signing can be constructed deterministically for a listed menu. Even a signing-independent transition graph allowing different moves at every word has a bound of $T2^{-2n/3}$ for polynomial outdegree. A single sign-derived spanning-tree gauge still supplies an effective nonlocal move. [Proof and observable bounds](unsigned-move-menus-on-a-hidden-gauge.md) · [Exact controls](../experiments/unsigned_raw_move_menus.py)
 
+## Generating the initial passive law on the signed double
+
+A packet ordering makes the entire passive-majority distribution exactly samplable in expected polynomial time at every allowed fixed compiler strength. The dependency degree is bounded after internal transfers are integrated. One can therefore generate the actual physical initialization used by the signed-double hitting and incoming-mass tests. The old microscopic degree criterion fails for arbitrarily large legal selector multiplicities at fixed body repetition. [Exact sampler and controls](perfect-passive-sampling-on-the-signed-expander.md)
+
 ## Passive escape on a signed bipartite expander
 
 From an exact passive-majority sample, stationary jumps of radius $7n/16$ hit a passing word by time $T$ with probability at most $(T+1)2^{-n}$. A sign-derived half-size move passes with probability approaching one. Its fixed orbit still has full $C\ge2^{703n/16-3}$, and any prescribed sequence obeys $C\ge\exp(3\lambda n/512)/(9\prod_t L_t)$ for maximum incoming column sums $L_t$. [Sector comparison](escape-from-the-exact-passive-sector.md) · [Exact checks](../experiments/escape_from_a_physical_passive_sector.py)
