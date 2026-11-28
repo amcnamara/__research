@@ -20,6 +20,10 @@ At the original fixed strengths, the full physical 24-copy XOR path has a polyno
 
 On the signed equality cycle with $n$ edges and fixed defect probability $p$, the bounded and polynomial minimax moment thresholds for $k$ unread signs remain $(k-2pn)_+=O(\sqrt n)$ and $O(\sqrt{n\log n})$. For exact sampling one sign may always remain unread. With $u=1-2p$, the exact minimum worst-signing mean number of reads is $n(u-u^{2n-1})/(1-u^{2n})$. The optimal sampler copies every queried sign and has the same read cost on every signing. Two unread signs on every draw are impossible. [Parity comparison](thermal-queries-on-a-signed-equality-cycle.md) · [Optimal variable stopping and rational LPs](exact-mean-reads-on-a-hidden-signed-cycle.md)
 
+## Exact sign reads on two overlapping cycles
+
+On three length-$L$ equality paths joining the same endpoints, some signing forces an exact active sampler to read every edge with probability at least $2u^{3L}/(1+3u^{2L})$, where $u=1-2p$. The optimal expected-read excess above the edgewise stopping bound has exponential rate $3\log u$ per unit path length. At six edges and $p=1/4$ the mean error parity $-1/38$ gives a rational certificate raising the bound from $279/95$ to $284/95$. A positive residual sampler attains the matching exponential rate. [Theorem and construction](exact-sign-reads-on-a-theta-graph.md) · [Full-law checks](../experiments/theta_sign_queries.py)
+
 ## Allocating queries between two thermal error rates
 
 For two public edge error probabilities $p_i$ on positive fractions $n_i/n$ of a signed path, the optimal bounded and polynomial unread budgets are centered at $2\sum_i n_ip_i$. For sublinear excess $\delta$ the whole active-word minimax log moment is $\delta^2/(4\sum_i n_ip_i^2)+O(1+\delta^3/n^2)$. A fixed within-class allocation attains this rate, while an independent uniform mask moves the center down to $2n\min_i p_i$. On two edges randomizing which sign to query strictly improves the finite optimum over fixed splits. [Proof and query model](sign-queries-at-two-thermal-rates.md) · [Exact controls](../experiments/unequal_signed_path_queries.py)
