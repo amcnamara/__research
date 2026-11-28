@@ -18,6 +18,8 @@ At a fixed image there are at most \(2^{24}\) inputs. Outside these sites all ar
 
 Given independent exact draws at each prefix, the stage probabilities can also be multiplied to a relative estimate of \(\Pr(M\mid A)\) in polynomial work at fixed strengths. For example, estimate each of \(s\) probabilities to relative precision \(\epsilon/(4s)\), with failure probability at most \(\delta/s\) per stage, then multiply. The lower bound makes the sample count polynomial in \(s,\epsilon^{-1},\log(1/\delta)\). Preparing those incoming draws is a separate computational requirement. Recursing by rejection can multiply the inverse stage probabilities.
 
+Preparing fresh prefix draws can already solve SAT at an interior stage. On connected padded inputs with every formula table in place, the first physical parity decides the promise after exactly three quarters of the printed clause blocks have been matched. Conditioning on a supplied complete prefix still allows exact full physical completion in one disjoint round. [Proper-prefix theorem](the-first-physical-parity-at-a-proper-matching-prefix.md)
+
 ## The seam as the final equality
 
 Write \(m=8g=32r\). In group \(i\) on \((x_i,x_{i+1},z_i)\), the NO list contains all eight signed corners. In the YES list replace the corner violated at the all-zero word by the corner obtained by negating its first literal. There are \(2g+1\) old variables. The \(r\) calibration triples \((y,y,y)\) precede the two guard triples per old clause, for \(t=2m+r\) triples and \(k=42t\) path coordinates.

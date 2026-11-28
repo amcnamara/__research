@@ -232,6 +232,8 @@ Through iteration 8. A row's identifier labels the full statement, hypotheses, p
 
 **Defective guarded boundary pairs.** Four helper-summed weights per switch give a product of disjoint pair laws. The exact color contraction costs at most $(2/5)^{|T|}$ for the opened spacers. The resulting rooted host bounds give both an exact full sampler and a uniform determinant bound against conditional product writes. [Proof and physical control](../branches/paired-boundaries-on-defective-guarded-quartets.md)
 
+**A proper hard matching prefix.** Sum the disjoint tail tables and retain one unary factor per crossing occurrence chain. Connected bounded-occurrence padding preserves the original calibration and maps SAT to the first physical edge at exactly three quarters of the matching. A supplied complete prefix has an exact single-round microscopic completion. [Proof and printed controls](../branches/the-first-physical-parity-at-a-proper-matching-prefix.md)
+
 ## Target and dependencies
 
 | ID | Status and precise result used | Downstream |

@@ -24,6 +24,10 @@ A typical joint nonpadding odd count has incoming probability below $2^{-30t}$ e
 
 On the balanced guarded path, equal penalties for failures in either round yield a full-support physical target whose first edge reads SAT. Both individual positive rounds admit exact full draws and deterministic relative scoring. A weighted cut on the signed table halves controls the named first port. Uniform odd odds at any fixed exterior also exclude all mismatch weights at least $2^{-43}$ on the unsigned path. [Physical theorem and executable controls](two-positive-rounds-on-the-first-physical-path-parity.md)
 
+## Fresh draws at a proper matching prefix
+
+With all formula tables retained, the three-quarter fixed matching prefix has a SAT-hard first-bit marginal at every original strength. On YES, any generator of polynomial full reverse moment returns a literally verifiable low-loss core word with inverse-polynomial probability. At a supplied complete prefix, one disjoint physical round gives the exact remaining distribution. The direct 174,720-edge control retains all 24 outputs per edge and gives base-two log physical correct-to-wrong odds above 292702 on NO and 146496 on YES. [Reduction, tail weights and native transfer](the-first-physical-parity-at-a-proper-matching-prefix.md)
+
 ## Hard matching added in printed order
 
 A repair changing at most 45 parities gives constant conditional acceptance for each block of the original hard matching at fixed strength. If the calibration-to-guard pair comes last, its acceptance is below $2^{-63m}$ on connected NO corners. On their matched-scope YES partners it exceeds $1-2^{-61}$ at 32 clauses and tends to zero exponentially as the family grows. [Literal prefixes and two-sector helper sums](adding-the-fixed-matching-in-printed-clause-order.md)
