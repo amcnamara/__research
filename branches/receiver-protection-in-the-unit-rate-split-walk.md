@@ -63,3 +63,29 @@ This uses survival at the right endpoint of each interval. For a counting proces
 The checker uniformizes at rate \(16/3\), retains 340 terms of evolution after step zero, and rounds each discrete survival value down to a multiple of \(2^{-44}\). At \(x=16t/3\) it sums the nonnegative numerator through degree 340 and bounds \(e^x\) above by that exponential Taylor sum plus \(\big(x^{341}/341!\big)/(1-x/342)\). All quoted comparisons use rational arithmetic. The checker also exhausts the two coupled one-bit inequalities over 420 literal marked cases and identifies all 128 distinct receiver occurrences on a printed 32-site instance. [Reproducer](../experiments/surviving_q_outlets_in_the_split_walk.py)
 
     python3 -B experiments/surviving_q_outlets_in_the_split_walk.py
+
+## The earliest possible pass and its probability
+
+Let \(x^0\) be the occurrence word represented by physical zero, and use Hamming distance on the \(48k\) occurrences. Pads can have either value. For every integer \(0\le r\le k\) the exact distance to native score at most \(r\) is
+\[
+                        d(x^0,\{f\le r\})=20k-2r.                     \tag{1}
+\]
+The nearest passing word for a strict threshold \(0<b\le k/2\) therefore needs exactly \(D_*=20k-2(\lceil b\rceil-1)\) native steps. This shortest passage itself occurs with probability \(e^{-\Theta(k)}\) at unit rates from the canonical word.
+
+The all-zero occurrence word satisfies every row and differs from \(x^0\) on \(20k\) occurrences. For any candidate \(z\), its saving in distance relative to that word is \(\sum_i(2x_i^0-1)z_i\). In every fiber the sum of these coefficients over the whole cycle is nonpositive. On a proper cyclic interval its maximum in the five respective fiber roles is \(1,2,2,1,1\), by the displayed canonical patterns. Every nonconstant fiber of \(z\) decomposes into one such interval per descent. Thus the total saving is at most twice the number of descents, hence at most \(2f(z)\).
+
+For equality choose \(r\) distinct \(P\) sites and place ones only at slots 6 and 7 of their first guard. These slots have ones in \(x^0\) and occur in the two clauses testing guard word \(11\). The second guard is zero. The construction satisfies all work clauses and has precisely one descent at each selected site. Its distance is \(20k-2r\). This also gives the least loss at every edit radius between \(18k\) and \(20k\) by integer inversion of (1).
+
+Fix this target \(z\). While \(m>0\) coordinates remain different along a path that always flips a coordinate toward \(z\), the distance traveled from \(x^0\) is \(20k-2r-m\). The saving bound gives \(f(X)\ge r+m/2\). At most \(r\) of these failed effective rows also fail at \(z\), and every other failed row offers at least one correcting occurrence among its three actual marked choices. This includes a failed binary implication with its genuine pad choice. The conditional probability of reducing \(m\) is at least
+\[
+                      \frac{f(X)-r}{3 f(X)}\ge\frac{m}{3(m+2r)}.
+\]
+Multiplying to \(m=0\) gives probability at least \(3^{-(20k-2r)}/\binom{20k}{2r}\). Every such trajectory hits score \(r\) at the earliest possible step. Every native step changes at most one occurrence, which proves the matching lower bound on time. For the calibrated \(r=\lceil b\rceil-1\), the receiver theorem bounds the chance of even one pass by step \(31k\) above by \(e^{-\Omega(k)}\), including when starting exactly at \(x^0\).
+
+More generally suppose the initial occurrence word differs in at most \(h\) positions from \(x^0\). No walk from that word passes before \(D_*-h\) steps. It is within \(20k+h\) of the all-zero satisfying occurrence word. Every failed effective row offers at least one correcting occurrence toward that satisfying word, so the chance of an exact solution by \(20k+h\) steps is at least \(3^{-\lfloor20k+h\rfloor}\). Taking \(h=k/100\) proves that on every sufficiently large typical passive start the probability of a pass by any integer deadline between \(\lceil20.01k\rceil\) and \(31k\) is \(e^{-\Theta(k)}\), uniformly. Integrating gives the same order on the original passive distribution.
+
+The receiver bound also allows adaptive postprocessing of the returned raw word. On the simultaneous high-probability event there are more than \((1/2+1/5000)k\) active \(Q\) sites throughout the first \(31k\) registered steps. Each edited occurrence deactivates at most one. Any procedure that selects a visited word from polynomially many honest runs, edits at most \(k/5000\) raw bits and completes all private variables arbitrarily therefore has full physical second moment \(e^{\Omega(k)}\). The true YES centers pass with probability \(1-e^{-\Omega(k)}\), so Cauchy–Schwarz on the pass event gives this comparison. [Physical target mass at the native cutoff](failed-clause-repair-on-a-paired-bipartite-expander.md#the-actual-passive-start)
+
+The second checker enumerates 768 fiber masks, verifies 26 attaining targets on the actual printed rows under three pad patterns, and checks the correcting-choice bound on 4,408 prefixes with 1,797,744 native marked choices. [Printed distance and shortest-path checks](../experiments/shortest_paths_to_the_split_expander_cutoff.py)
+
+    python3 -B experiments/shortest_paths_to_the_split_expander_cutoff.py
