@@ -386,6 +386,45 @@ The checker verifies 405 rational product-affinity comparisons, 720 direct secon
 
     python3 -B experiments/retuned_spanning_trees_on_triangles.py
 
+## The shared edge of two equality triangles
+
+A diamond has four spins \(a,b,c,d\) and five equality edges \(ab,ac,bc,ad,bd\). Join \(k\) disjoint diamonds by single equality bridges into a path. The connected source has \(4k\) variables and \(12k-2\) padded implication clauses. Give each disagreeing edge active weight \(t\in(0,1)\) and each agreeing edge weight one. Write \(D_i=a_i\oplus b_i\) for the shared-edge disagreement. [Paired clause factors](#a-connected-source-with-two-concentrated-phases)
+
+At fixed \(a,b\), summing either outer spin gives \(h_0=1+t^2\) when \(D=0\) and \(h_1=2t\) when \(D=1\). The two outer spins are conditionally independent. Let \(r=h_1/h_0=2t/(1+t^2)<1\). An isolated triangle assigns disagreement odds \(v=tr\), while the diamond assigns odds \(o=tr^2\). The shared edge is charged once and each incident outer spin contributes one factor \(r\).
+
+For arbitrary bridge attachment sites, take a fair global spin, both outer spins relative to \(a_i\) in every diamond, all \(D_i\), and every bridge disagreement as coordinates. They determine the entire spin word uniquely by propagation along the path. The bridges are independent with disagreement probability \(t/(1+t)\), and block-relative coordinates are independent between diamonds. Given agreement on the shared edge, an outer spin differs from \(a_i\) with probability \(t^2/(1+t^2)\). Given disagreement, it is fair. Consequently multiplying the isolated-triangle shared odds by \(r\) and using these conditionals samples the full active source exactly in linear many local draws. Its probability at any word is the product of the displayed factors. A rational \(t\) gives an exact rational implementation.
+
+If the proposal uses the isolated-triangle odds \(v\) and gets the bridge and outer-spin conditionals exactly right, its full active reverse importance moment is
+\[
+  C(P_{\rm act},Q_{\rm iso})
+     =\left[\frac{(1+v)(1+o^2/v)}{(1+o)^2}\right]^k
+     =\left[1+\frac{tr(1-r)^2}{(1+tr^2)^2}\right]^k .
+\]
+This grows exponentially for every fixed \(0<t<1\). At \(t=2/5\) the shared-edge odds are \(8/29\) and \(160/841\) respectively, and the moment is \((1020793/1002001)^k\).
+
+In fact this is the **minimum** active moment among all source laws whose disagreement probabilities at every reachable discrepancy prefix are at least \(q_*=v/(1+v)\). Project to the \(D_i\). The target's next-bit probability is \(p=o/(1+o)<q_*\). For probabilities \(p<q\) the one-bit moment is
+\[
+             f(p,q)=\frac{p^2}{q}+\frac{(1-p)^2}{1-q}
+                    =1+\frac{(q-p)^2}{q(1-q)} .
+\]
+It decreases with \(p\) and increases with \(q\) on this range. Summing over the last discrepancy at each prefix therefore multiplies the lower bound by \(f(p,q_*)\). Iterating proves the claim, with infinite cost if any required word is missed. The isolated-triangle construction attains equality because its other conditionals agree.
+
+### The fixed-strength diamond chain
+
+Attach both adjacent bridges of every diamond at its designated shared endpoint \(a_i\). Use the original physical strengths with body penalty \(\lambda\le2^{-96}\) and \(t=2\lambda/(1+\lambda^2)\). Let \(P\) be the physical source marginal conditioned on the active selector majority. Conditional on all spins outside \(b_i,c_i,d_i\), including \(a_i\), the odds that \(D_i=1\) under \(P\) are at most \(2o\).
+
+Indeed require the three source-pin selectors of the unfixed spins and all ten internal clause selectors to be active. At each complete source word the active-majority conditional probability of an exception is at most \(13/396\) by the fixed-word minority-component estimate. Hold the remaining Boolean variables fixed except for the three unfixed spins and the ten local gate bits. On the good selectors the isolated ratio after summing the wings and gates is \(o\). No source bridge touches a changing spin. Across this local sum only the \(53a_{\rm rep}\) private controls for the three pins and fifty gate body clauses can vary. The bridge factor has span at most \(\rho^{106a_{\rm rep}}\le1.01^{18}\), since \(D_0\ge6a_{\rm rep}\) at the original strengths. Summing the remote choices and restoring exceptional selectors costs at most a further \(396/383\) at the level of odds. The product is strictly below two. [Local selector and bridge comparison](interior-defects-after-a-joined-cluster-sweep.md#a-physical-conditional-odds-estimate)
+
+After conditioning only on previous discrepancies, averaging retains the target probability ceiling \(p_*=2o/(1+2o)\). Under the exact passive source product the disjoint endpoint pairs have independent discrepancy probability \(t/(1+t)\ge q_*=2t^2/(1+3t^2)\). The inequality reduces to \(t(1-t)^2\ge0\). The isolated-triangle rule has discrepancy probability exactly \(q_*\), so an arbitrary mixture retains the same floor after each prefix. Repeating the one-bit moment argument yields, for any physical completion and all sizes where the compiler's phase guarantee applies,
+\[
+ C(\pi,Q_{\rm full})\ge(31/32)^2
+      \left[1+\frac{(q_*-p_*)^2}{q_*(1-q_*)}\right]^k
+       \ge (31/32)^2(1+t^2/2)^k .
+\]
+The phase factor comes from pointwise domination of the projected conditional law by the physical law with weight at least \(31/32\). At original strengths \(p_*\le8t^3\le q_*/4\) and \(q_*\ge t^2\). The logarithm of the first base is \(2t^2+O(t^3)\) as \(t\to0\). This comparison covers every proposal with the stated prefix floor. The exact active sampler uses a smaller shared-edge probability. Its full fixed-strength physical moment requires a separate comparison.
+
+The checker enumerates 26,160 spin-word probabilities and fifteen exact active moments, including different bridge attachment sites. A finite control sums 65,536 selector/source terms on a 13-selector cycle with padded gates, integrated rewards and a synthetic gate-dependent bridge multiplier of span \(65/64\). It checks all sixteen pin-event bounds, both shared-edge odds and 276 adaptive discrepancy paths. [Reproducer](../experiments/diamond_separator_moments.py)
+
 ## Local clause access on signed expanders
 
 On the fixed positive IS spin ring there are connected, bounded-occurrence, satisfiable sources of growing treewidth for which even a clause-dependent proposal has exponentially large relative second moment. There are two obstructions. The first charges how widely the literal signs used by different outputs overlap. The second applies to a proposal that has recovered both global satisfying assignments but adds too much noise to its source bits. Both bounds hold for the full physical law, including all selectors, private gates and ternary spins. [Physical compiler](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector) · [Full-law second moment and projection](#transferring-the-uniform-code-to-the-physical-ring)

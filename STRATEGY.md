@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+When equality triangles share an edge, include the conditional normalizer of every incident triangle in its odds and charge the shared edge once. This exactly samples a bridge-chain of diamonds at active temperature. For a physical extension of the corrected rule, compare shared-edge odds with selectors and bridges present. The isolated-triangle odds already force exponential physical cost. [Separator calculation](branches/sampler-counterexamples.md#the-shared-edge-of-two-equality-triangles)
+
 For a cluster proposal on connected frustrated blocks, test the position of each initial violation as well as its total energy. On a chain of odd triangles the discrepancy in a specified singleton location decays by $(1-t)(1-t/2)$ per sweep. Drawing every initial location uniformly kills this discrepancy and makes bridge equilibration set the required sweep count. [Full active moment](branches/cluster-recoloring-on-a-frustrated-cactus.md)
 
 When testing sampler hardness on a complete gap image, check whether a removable part alone accounts for the measured variance. A connected XOR addition of $\omega(\log M)$ vertices suffices for superpolynomial physical cost against polynomial decomposable proposals at the proved edit density even when the added clause fraction vanishes. To test a constructive SAT sampler, sample these output-first packets conditionally and measure the cost on the old source. The physical clean-event proof can be reused locally without a factor exponential in the old variable or selector count. [Local selector and ring comparison](branches/local-clean-xor-padding.md)
