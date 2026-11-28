@@ -17,6 +17,7 @@ FRAME = tuple(vector(v, 3) for v in (
     (3, 0, 0), (1, 2, 2), (1, 2, -2), (1, -2, 2), (0, 3, 0), (0, 0, 3)))
 E = FRAME[0]
 LAST = tuple(vector(row, 3) for row in ((1, -2, -2), (2, -1, 2), (-2, -2, 1)))
+SHORT_LAST = tuple(vector(row, 15) for row in ((5, -2, -14), (-10, -11, -2), (-10, 10, -5)))
 
 
 def dot(a, b):
@@ -82,10 +83,18 @@ class Compiler:
                 hubs.append(y)
         self.work(*hubs)
 
-    def direct_row(self, row):
+    def direct_row(self, row, short_uniform=False):
         signs = tuple(1 if lit > 0 else -1 for lit in row)
         if len(set(signs)) == 1:
-            self.work(*map(abs, row))
+            a, b, c = map(abs, row)
+            if short_uniform:
+                second = self.wire(b, diagonal(1, 1))
+                middle = self.wire(c, diagonal(-1, -1))
+                last = self.wire(middle, SHORT_LAST)
+                assert self.vectors[last] == vector((-3, -4, 0), 5)
+                self.rows.append((a, second, last))
+            else:
+                self.work(a, b, c)
             return
         majority = max(SIGNS, key=signs.count)
         a, b = [abs(lit) for lit, sign in zip(row, signs) if sign == majority]
@@ -230,6 +239,32 @@ def check_direct(source, site_count, switch):
     return same, len(compiler.rows), len(degrees), max(degrees.values()), mass, det
 
 
+def check_sixteen(source, site_count):
+    public = tuple(range(1, site_count+1))
+    compiler = Compiler(site_count)
+    expected = Counter()
+    uniform = 0
+    for row in source:
+        compiler.direct_row(row, short_uniform=True)
+        same = len({lit > 0 for lit in row}) == 1
+        uniform += same
+        for i, lit in enumerate(row):
+            expected[abs(lit)] += 1 if same and i == 0 else 4
+    m = len(source)
+    assert len(compiler.rows) == 16*m and len(compiler.vectors) == site_count+15*m
+    scopes = {frozenset(map(abs, row)) for row in compiler.rows}
+    assert len(scopes) == 16*m and all(len(scope) == 3 for scope in scopes)
+    degrees = Counter(i for scope in scopes for i in scope)
+    assert all(degrees[i] == expected[i] for i in public)
+    mass, det = check_gram(compiler.rows, compiler.vectors)
+    assert mass == Fraction(1, 18)
+    assert det == (Fraction(64, 225) if uniform else Fraction(256, 729))
+    for values, cost in compiler.projected_costs(public).items():
+        assignment = dict(zip(public, values))
+        assert cost == sum(fail(row, assignment) for row in source)
+    return uniform, len(compiler.rows), len(degrees), max(degrees.values()), mass, det
+
+
 def main():
     wire_cost = project(WIRE, (3, 4, 5, 6), (1, 2))
     assert all(cost == int(a != b) for (a, b), cost in wire_cost.items())
@@ -259,6 +294,14 @@ def main():
         assert 4*rows <= 69*len(source)
         print(f"Direct {name}: {same} uniform-sign source rows, {rows} native rows, {size} sites, "
               f"maximum degree {degree}, least sign-word mass {mass}, least determinant {det}.")
+    for i, row in enumerate(SHORT_LAST):
+        for j, other in enumerate(SHORT_LAST):
+            assert dot(row, other) == int(i == j)
+    for name, source, sites, _ in fixtures:
+        uniform, rows, size, degree, mass, det = check_sixteen(source, sites)
+        print(f"Sixteen-row {name}: {uniform} uniform-sign source rows, {rows} native rows, "
+              f"{size} sites, maximum degree {degree}, least sign-word mass {mass}, "
+              f"least determinant {det}.")
 
 
 if __name__ == "__main__":
