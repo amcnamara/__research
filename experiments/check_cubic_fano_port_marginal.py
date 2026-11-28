@@ -9,7 +9,7 @@ from check_thermal_fano_released_ports import native_star
 from cubic_fano_port_marginal import CubicPortLaw
 from gram_on_a_linear_nae_core import copy
 from shared_fano_nae_exteriors import fails, wire_packets
-from thermal_fano_released_ports import BITS
+from thermal_fano_released_ports import BITS, ternary_products
 
 
 def pinned_graph(n, edges, matching, signs):
