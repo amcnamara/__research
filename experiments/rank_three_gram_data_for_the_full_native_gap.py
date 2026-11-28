@@ -1,0 +1,195 @@
+"""Exact native Boolean boundary costs and rational Gram data for the NAE compiler."""
+
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations, product
+
+
+SIGNS = (-1, 1)
+WIRE = ((2, -3, -4), (1, -3, -6), (1, -2, 5), (1, -4, -5), (1, -2, 6))
+
+
+def vector(entries, denominator=1):
+    return tuple(Fraction(x, denominator) for x in entries)
+
+
+FRAME = tuple(vector(v, 3) for v in (
+    (3, 0, 0), (1, 2, 2), (1, 2, -2), (1, -2, 2), (0, 3, 0), (0, 0, 3)))
+E = FRAME[0]
+LAST = tuple(vector(row, 3) for row in ((1, -2, -2), (2, -1, 2), (-2, -2, 1)))
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def diagonal(y, z):
+    return ((1, 0, 0), (0, y, 0), (0, 0, z))
+
+
+def apply(matrix, v):
+    return tuple(dot(row, v) for row in matrix)
+
+
+def fail(row, assignment):
+    signs = {assignment[abs(lit)]*(1 if lit > 0 else -1) for lit in row}
+    return int(len(signs) == 1)
+
+
+class Compiler:
+    def __init__(self, source_sites):
+        self.vectors = {i: E for i in range(1, source_sites+1)}
+        self.rows = []
+        self.wire_interior = []
+        self.ports = []
+        self.negative_hubs = []
+
+    def fresh(self, v):
+        site = len(self.vectors)+1
+        self.vectors[site] = v
+        return site
+
+    def wire(self, start, matrix):
+        frame = tuple(apply(matrix, v) for v in FRAME)
+        assert self.vectors[start] == frame[0]
+        end = self.fresh(frame[1])
+        internal = [self.fresh(v) for v in frame[2:]]
+        sites = [start, end, *internal]
+        self.rows.extend(tuple(sites[abs(lit)-1]*(1 if lit > 0 else -1) for lit in row)
+                         for row in WIRE)
+        self.wire_interior.extend(internal)
+        self.ports.append(end)
+        return end
+
+    def work(self, a, b, c):
+        w1 = self.wire(a, diagonal(-1, -1))
+        w2 = self.wire(b, diagonal(-1, 1))
+        middle = self.wire(c, diagonal(1, -1))
+        w3 = self.wire(middle, LAST)
+        assert [self.vectors[v] for v in (w1, w2, middle, w3)] == [
+            vector(row, 9) for row in ((3, -6, -6), (3, -6, 6), (3, 6, -6), (-7, 4, -4))]
+        self.rows.append((w1, w2, w3))
+
+    def signed_row(self, row):
+        hubs = []
+        for lit in row:
+            if lit > 0:
+                hubs.append(lit)
+            else:
+                y = self.fresh(E)
+                self.negative_hubs.append(y)
+                self.work(-lit, -lit, y)
+                hubs.append(y)
+        self.work(*hubs)
+
+    def projected_costs(self, public):
+        # Eliminate actual native row tables, without replacing a wire by its intended truth table.
+        return project(self.rows, self.wire_interior+self.ports+self.negative_hubs, public)
+
+
+def project(rows, elimination_order, public):
+    factors = []
+    for row in rows:
+        scope = tuple(sorted({abs(lit) for lit in row}))
+        factors.append((scope, {vals: fail(row, dict(zip(scope, vals)))
+                                for vals in product(SIGNS, repeat=len(scope))}))
+    for v in elimination_order:
+        incident = [(scope, table) for scope, table in factors if v in scope]
+        assert incident
+        factors = [(scope, table) for scope, table in factors if v not in scope]
+        boundary = sorted({j for scope, _ in incident for j in scope if j != v})
+        sums = {}
+        for vals in product(SIGNS, repeat=len(boundary)):
+            word = dict(zip(boundary, vals))
+            costs = []
+            for sign in SIGNS:
+                word[v] = sign
+                costs.append(sum(table[tuple(word[i] for i in scope)] for scope, table in incident))
+            sums[vals] = min(costs)
+        factors.append((boundary, sums))
+    assert {j for scope, _ in factors for j in scope} == set(public)
+    result = {}
+    for vals in product(SIGNS, repeat=len(public)):
+        word = dict(zip(public, vals))
+        result[vals] = sum(table[tuple(word[i] for i in scope)] for scope, table in factors)
+    return result
+
+
+def check_gram(rows, vectors):
+    """Recover each fair six-word law and check it reproduces the signed Gram exactly."""
+    assert all(dot(v, v) == 1 for v in vectors.values())
+    min_mass = 1
+    min_det = 1
+    for row in rows:
+        literal_vectors = [tuple(x if lit > 0 else -x for x in vectors[abs(lit)]) for lit in row]
+        correlations = {(i, j): dot(literal_vectors[i], literal_vectors[j])
+                        for i, j in combinations(range(3), 2)}
+        law = {}
+        for word in product(SIGNS, repeat=3):
+            if len(set(word)) != 1:
+                pair, = (ij for ij in correlations if word[ij[0]] == word[ij[1]])
+                law[word] = (1+correlations[pair])/4
+        assert sum(law.values()) == 1 and min(law.values()) >= Fraction(1, 27)
+        for i in range(3):
+            assert sum(mass*word[i] for word, mass in law.items()) == 0
+        for (i, j), corr in correlations.items():
+            assert sum(mass*word[i]*word[j] for word, mass in law.items()) == corr
+        a, b, c = correlations.values()
+        determinant = 1+2*a*b*c-a*a-b*b-c*c
+        assert determinant == 2*(1+a)*(1+b)*(1+c) and determinant > 0
+        min_mass = min(min_mass, min(law.values()))
+        min_det = min(min_det, determinant)
+    return min_mass, min_det
+
+
+def check_image(source, site_count):
+    compiler = Compiler(site_count)
+    for row in source:
+        compiler.signed_row(row)
+    public = tuple(range(1, site_count+1))
+    k = sum(lit < 0 for row in source for lit in row)
+    work_count = len(source)+k
+    assert len(compiler.rows) == 21*work_count
+    assert len(compiler.vectors) == site_count+k+20*work_count
+    scopes = [frozenset(map(abs, row)) for row in compiler.rows]
+    assert all(len(scope) == 3 for scope in scopes)
+    assert len(set(scopes)) == len(scopes)
+    degree = Counter(i for scope in scopes for i in scope)
+    assert all(degree[i] == 4*sum(lit == i for row in source for lit in row)
+               +8*sum(lit == -i for row in source for lit in row) for i in public)
+    assert all(degree[i] == 8 for i in compiler.negative_hubs)
+    assert Counter(degree[i] for i in compiler.ports) == {4: 3*work_count, 7: work_count}
+    assert all(degree[i] == 2 for i in compiler.wire_interior)
+    projection = compiler.projected_costs(public)
+    for vals, loss in projection.items():
+        assignment = dict(zip(public, vals))
+        assert loss == sum(fail(row, assignment) for row in source)
+    mass, det = check_gram(compiler.rows, compiler.vectors)
+    assert mass == Fraction(1, 27)
+    return (len(compiler.rows), len(degree), max(degree.values()), len(projection),
+            min(projection.values()), max(projection.values()), mass, det)
+
+
+def main():
+    wire_cost = project(WIRE, (3, 4, 5, 6), (1, 2))
+    assert all(cost == int(a != b) for (a, b), cost in wire_cost.items())
+    mass, det = check_gram(WIRE, dict(enumerate(FRAME, 1)))
+    print(f"Wire: four endpoint costs agree with inequality, least sign-word mass {mass}, "
+          f"least clause Gram determinant {det}.")
+    fixtures = (
+        ("single hub", ((1, 1, 1),), 1, (1, 1)),
+        ("three public hubs", ((1, 2, 3),), 3, (0, 1)),
+        ("four conflicting signs", tuple((1, s*2, t*3) for s, t in product(SIGNS, repeat=2)),
+         3, (1, 1)),
+        ("signed overlapping rows", ((-1, -2, -3), (1, 2, 4), (1, 2, 4)), 4, (0, 3)),
+    )
+    for name, source, sites, expected_range in fixtures:
+        rows, size, degree, words, low, high, mass, det = check_image(source, sites)
+        assert (low, high) == expected_range
+        print(f"{name}: {rows} distinct proper rows, {size} sites, maximum degree {degree}, "
+              f"{words} public words, loss range [{low}, {high}], "
+              f"least sign-word mass {mass}, least clause Gram determinant {det}.")
+
+
+if __name__ == "__main__":
+    main()
