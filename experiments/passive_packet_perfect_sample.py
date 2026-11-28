@@ -1,4 +1,4 @@
-"""Exact passive-sector sampling on a packet-ordered signed bipartite double."""
+"""Exact passive-sector sampling on packet-ordered bounded-occurrence sources."""
 
 from dataclasses import dataclass
 from fractions import Fraction
@@ -41,9 +41,13 @@ class Block:
     kind: str
     sites: tuple
     required_parity: int = 1
+    negative: tuple = ()
 
     def control_values(self, support):
         values = bits(support, self.sites)
+        if self.kind == "clause":
+            first, second, third = (bit ^ sign for bit, sign in zip(values[:3], self.negative))
+            return values[3], first, int(second or third)
         if self.kind == "work" and self.required_parity == 0:
             first, second, positive_selector, negative_selector = values
             return first, 1 - second, positive_selector, negative_selector
@@ -62,6 +66,10 @@ class Block:
                     + (int(not t or s),) * (coupling * repeat)]
         if self.kind == "probe":
             return [values]
+        if self.kind == "clause":
+            selector, first, tail = values
+            return [tuple(c for c in packet(selector, gate, first, tail) for _ in range(repeat))
+                    for gate in range(2)]
         x, y, s, t = values
         return [tuple(c for c in packet(s, g, x, y) + packet(t, h, 1-x, 1-y)
                       for _ in range(repeat)) for g, h in product(range(2), repeat=2)]
@@ -70,9 +78,7 @@ class Block:
 class PacketRing:
     def __init__(self, n, raw_edges, selector_count, selector_edges, repeat, coupling, spacer,
                  raw_parities=None):
-        self.n, self.N = n, selector_count
-        self.repeat, self.coupling, self.spacer = repeat, coupling, spacer
-        self.blocks = [Block("pin", (i, n+i)) for i in range(n)]
+        works = []
         if raw_parities is None:
             signed_edges = ((edge, 1) for edge in raw_edges)
         else:
@@ -80,7 +86,13 @@ class PacketRing:
         for j, ((u, v), parity) in enumerate(signed_edges):
             if parity not in (0, 1):
                 raise ValueError("a raw edge requires equality or inequality")
-            self.blocks.append(Block("work", (u, v, 2*n+2*j, 2*n+2*j+1), parity))
+            works.append(Block("work", (u, v, 2*n+2*j, 2*n+2*j+1), parity))
+        self._assemble(n, works, selector_count, selector_edges, repeat, coupling, spacer)
+
+    def _assemble(self, n, works, selector_count, selector_edges, repeat, coupling, spacer):
+        self.n, self.N = n, selector_count
+        self.repeat, self.coupling, self.spacer = repeat, coupling, spacer
+        self.blocks = [Block("pin", (i, n+i)) for i in range(n)] + works
         self.blocks.extend(Block("reward", (n+i,)) for i in range(selector_count))
         self.blocks.extend(Block("equality", (n+i, n+j)) for i, j in selector_edges)
         self.blocks.append(Block("probe", (n,)))
@@ -107,6 +119,29 @@ class PacketRing:
         n, edges = regular_double(side)
         selector_side = isqrt(n+2*len(edges)-1)+1
         return cls(n, edges, selector_side**2, mgg_edges(selector_side), repeat, coupling, spacer)
+
+    @classmethod
+    def from_clauses(cls, n, clauses, repeat, coupling, spacer):
+        """One packet per signed DIMACS clause of width 1–3. Each site may meet six packets."""
+        if n < 1:
+            raise ValueError("the raw source needs at least one site")
+        works = []
+        occurrence = [0] * n
+        for j, clause in enumerate(clauses):
+            row = tuple(clause)
+            if not 1 <= len(row) <= 3 or any(not 1 <= abs(v) <= n for v in row):
+                raise ValueError("a clause needs one to three signed raw site numbers")
+            row += (row[-1],) * (3-len(row))
+            sites = tuple(abs(v)-1 for v in row)
+            for site in set(sites):
+                occurrence[site] += 1
+            works.append(Block("clause", sites + (2*n+j,), negative=tuple(v < 0 for v in row)))
+        if max(occurrence) > 6:
+            raise ValueError("a raw site occurs in more than six distinct clause packets")
+        side = isqrt(n+len(works)-1)+1
+        ring = cls.__new__(cls)
+        ring._assemble(n, works, side**2, mgg_edges(side), repeat, coupling, spacer)
+        return ring
 
     @lru_cache(maxsize=512)
     def local_tables(self, kind, values):
@@ -157,7 +192,7 @@ class PacketRing:
             kind = self.blocks[j].kind
             if kind == "work":
                 auxiliaries.extend(divmod(index, 2))
-            elif kind == "reward":
+            elif kind in ("clause", "reward"):
                 auxiliaries.append(index)
             for c in controls[index]:
                 physical.append(private(c, probe=kind == "probe"))
@@ -172,12 +207,27 @@ class PacketRing:
         assert current == root
         return bits(support, range(self.n)), bits(support, range(self.n, self.cut_start)), auxiliaries, colors
 
-    def sample(self, rng=None, tie_phase=None):
-        """Default ties to passive. A supplied tie_phase(selector_word) returns 0 or 1."""
+    def sample(self, rng=None, tie_phase=None, *, raw_pins=None):
+        """Draw the passive law, optionally fixing zero-indexed raw sites to supplied bits."""
         rng = SystemRandom() if rng is None else rng
+        center = frozenset()
+        activity = self.activity
+        if raw_pins:
+            if any(i < 0 or i >= self.n or b not in (0, 1) for i, b in raw_pins.items()):
+                raise ValueError("raw pins must map raw site indices to bits")
+            pinned = frozenset(raw_pins)
+            center = frozenset(i for i, b in raw_pins.items() if b)
+            empty = self.mass(center)
+
+            def activity(component):
+                selectors = sum(self.n <= v < self.cut_start for v in component)
+                if pinned.intersection(component) or 2*selectors > self.N:
+                    return Fraction(0)
+                return Fraction(self.mass(center | component), empty)
+
         while True:
-            occupied = perfect_gas(self.ports, self.activity, Fraction(1, 128*W), rng)
-            support = frozenset().union(*occupied)
+            occupied = perfect_gas(self.ports, activity, Fraction(1, 128*W), rng)
+            support = center.union(*occupied)
             doubled = 2*sum(self.n <= i < self.cut_start for i in support)
             if doubled < self.N:
                 return self.complete(support, rng)
