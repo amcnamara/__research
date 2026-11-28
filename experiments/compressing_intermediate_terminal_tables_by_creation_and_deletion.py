@@ -8,6 +8,7 @@ from random import Random
 from cancellation_cost_for_symmetric_tables_on_repeated_native_masks import operators, tensor
 from isolated_words_from_private_linear_fibers import basis, invertible, kernel, transpose
 from learning_pfaffian_signs_on_actual_matchings import inv8, mul8
+from weighted_guard_search_with_a_hidden_symmetric_form import det as field_determinant
 
 
 def terms(poly):
@@ -166,6 +167,107 @@ def join_controls(rng):
     return tested
 
 
+def weighted_term(term, a, b):
+    base, columns = term
+    size, n = len(base), len(columns)
+    border = [[(row >> j) & 1 for j in range(size)] +
+              [weight if col >> i & 1 else 0 for col, weight in zip(columns, b)]
+              for i, row in enumerate(base)]
+    border += [[(col >> j) & 1 for j in range(size)] +
+               [a[i] ^ b[i] if i == j else 0 for j in range(n)]
+               for i, col in enumerate(columns)]
+    return field_determinant(border)
+
+
+def masks_value(terms_in, s):
+    total = 0
+    for base, columns in terms_in:
+        rows = base[:]
+        for i in terms(s):
+            col = columns[i]
+            for j in terms(col):
+                rows[j] ^= col
+        total ^= invertible(rows)
+    return total
+
+
+def determinant_oracles(rng):
+    checked = 0
+    for case in range(12):
+        n = 3 + case % 3
+        incoming = []
+        for _ in range(2 + case % 2):
+            size = rng.randrange(1, 5)
+            upper = [rng.randrange(1 << size) for _ in range(size)]
+            base = [sum((((upper[min(i,j)] >> max(i,j)) & 1) << j) for j in range(size))
+                    for i in range(size)]
+            incoming.append((base, [rng.randrange(1 << size) for _ in range(n)]))
+        if case == 0:
+            incoming += incoming
+        all_values = [masks_value(incoming, s) for s in range(1 << n)]
+        def evaluate(a, b):
+            return reduce(xor, (weighted_term(t, a, b) for t in incoming), 0)
+        a, b = [1]*n, [rng.randrange(1, 256) for _ in range(n)]
+        for _ in range(4):
+            value = evaluate(a, b)
+            direct = reduce(xor, (reduce(mul8, (b[j] if s >> j & 1 else a[j] for j in range(n)), 1)
+                                  for s, v in enumerate(all_values) if v), 0)
+            assert value == direct
+            if value or not any(all_values):
+                break
+            b = [rng.randrange(1, 256) for _ in range(n)]
+        if not any(all_values):
+            assert not value
+            continue
+        assert value
+        anchor = 0
+        for i in range(n):
+            saved = b[i]
+            b[i] = 0
+            if not evaluate(a, b):
+                a[i], b[i] = 0, saved
+                anchor |= 1 << i
+        assert all_values[anchor]
+        f = translate(sum(v << s for s, v in enumerate(all_values)), anchor)
+        g = [(f >> (1 << i)) & 1 for i in range(n)]
+        q = [[0 if i == j else ((f >> ((1 << i) | (1 << j))) & 1) ^ (g[i] & g[j])
+              for j in range(n)] for i in range(n)]
+        def anchored_eval(z):
+            # Swap weights at the found anchor to evaluate the translated coefficient table.
+            a = [z[i] if anchor >> i & 1 else 1 for i in range(n)]
+            b = [1 if anchor >> i & 1 else z[i] for i in range(n)]
+            return evaluate(a, b)
+        equations = []
+        for _ in range(n+2):
+            z = [rng.randrange(1, 256) for _ in range(n)]
+            value = anchored_eval(z)
+            zeros = [anchored_eval(z[:i]+[0]+z[i+1:]) for i in range(n)]
+            cre = [mul8(t, v) for t, v in zip(z, zeros)]
+            obs = [mul8(inv8(z[i]), value ^ zeros[i]) ^
+                   ((value ^ cre[i]) if g[i] else 0) ^
+                   reduce(xor, (cre[j] for j in range(n) if q[i][j]), 0) for i in range(n)]
+            equations.extend(transpose(obs, 8))
+        rows = systematic(equations)
+        assert len(rows) == intrinsic(f, n)
+        monomer_dimer = 1
+        for i in range(n):
+            if g[i]:
+                monomer_dimer = multiply(monomer_dimer, 1 | (1 << (1 << i)))
+            for j in range(i):
+                if q[i][j]:
+                    monomer_dimer = multiply(monomer_dimer, 1 | (1 << ((1 << i) | (1 << j))))
+        pivots = [(r & -r).bit_length()-1 for r in rows]
+        small_f = small_g = 0
+        for u in range(1 << len(rows)):
+            mask = sum(1 << pivots[i] for i in terms(u))
+            small_f |= masks_value(incoming, anchor ^ mask) << u
+            small_g |= ((monomer_dimer >> mask) & 1) << u
+        h = multiply(small_f, small_g)
+        assert multiply(monomer_dimer, substitute(h, rows)) == f
+        checked += 1
+    return checked
+
+
 def broad_boundary(rng):
     # F = product(1+X_i) * (1+l_1 l_2 l_3). Its complete table has 2^36 entries.
     n = 36
@@ -201,8 +303,10 @@ def main():
     pinned = local_controls(rng)
     descents = join_controls(rng)
     triples = broad_boundary(rng)
+    passing_oracles = determinant_oracles(rng)
     print(f'255 ternary and 48 larger normal forms; {pinned} nonzero single-bit pins.')
     print(f'240 joins and products, {descents} checked assignments from odd faces.')
+    print(f'12 XOR-of-pencil oracles; {passing_oracles} nonempty weighted anchor and full reconstructions.')
     print(f'36-site weighted derivative oracle recovered all 3 directions from {triples} cubic minors.')
 
 
