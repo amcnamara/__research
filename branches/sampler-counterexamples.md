@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Weighted native reconstruction on shared Fano components
+
+The printed three-class chain admits parity propagation followed by weighted clause matching. The decoder constructs perfect words on coupled signed Fano-plane chains even with a linear number of frustrated triangles requiring distinct deletions. Scoring against the original rows is essential. Fully shared pairs of oppositely signed articulation components give minimum loss eight per four-block cell for every proposal supported on coherent ports, while an explicit native word loses three per cell and attains the unrestricted minimum. These are deterministic support and loss bounds. The physical Gibbs search on the full calibrated image remains open. [Proof and original words](decoding-ternary-fano-component-costs.md)
+
 ## A short sequence of port masks on the complete doubled image
 
 One computable mask on the original source already makes a single designated ordinary port separate the promises. On a single known YES, distant pin changes can reverse this answer despite agreeing locally and even sharing row and star counts. [Single-port construction](one-deterministic-sibling-port-on-the-complete-image.md) · [Boundary comparison](distant-pins-on-one-sibling-port.md)
