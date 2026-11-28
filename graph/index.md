@@ -1,5 +1,9 @@
 # Mathematical dependency graph
 
+A likely pair opposition plus a second printed pair reads the hidden color-equality probability of a SAT input. Exact unconditional triples and a prescribed perfect word survive a parsimonious linear-incidence transformation. The sharp one-pin precision is 1/4. A weaker residual support comparison would give verified word search under adaptive pins. [Proof and dependencies](../branches/one-opposed-pair-in-the-uniform-solution-law.md)
+
+Two exact physical half-conditionals leave a cold-start barrier on the complete incidence image. An executable joint move exists on planar or checked near-affine sources. A reversible prefix loader exposes logical Hadamards under diagonal control and within-half swaps, so the four-reflection obstruction has a specific gate-model boundary. [Joint conditions](../branches/heat-baths-preserving-the-incidence-errors.md) · [Gate construction](../branches/reversible-prefix-rotations-on-the-incidence-reduction.md)
+
 Local group deletion gives strong selector suppression at fixed raw words of the signed double. Its raw edge expansion and absence of bridges separate the passive maximum atom from an active gauge mass, bounding full importance cost via incoming kernel column sums. [Exact passive-sector initialization](../branches/escape-from-the-exact-passive-sector.md)
 
 Two fully constrained rails transmit any selected cross-rail opposition to \(4L\) late ordinary failures beyond a linear lookahead radius. With bounded prefix components, balanced cuts among the ports instead force an extensive minimum at logarithmic radius even after linear erasures. The raw passing-event mass transfers both bounds to full physical importance cost. [Proof](../branches/a-gap-robust-incidence-lookahead-obstruction.md)
