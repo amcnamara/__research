@@ -14,6 +14,10 @@ For the printed one-edge heat bath on the connected YES corner family, a determi
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
 
+## Sampling named triangle spins from the ordered private law
+
+On a connected all-YES family, adjacent triangle exchanges preserve the entire ordered target law of the private states, helpers and unnamed differences. For every list of $T$ candidate named records with switch-independent marginals, some printed layout has full moment at least $(1-2^{1-117n})^2 2^{n/5}/T$, even after $n/16$ informed edits and arbitrary completion. The block sweep uses the printed name correspondence and draws the full native law exactly. [Proof and switched finite controls](joint-parity-messages-for-ordered-cold-windows.md#sampling-named-core-words-from-an-unlabeled-ordered-law)
+
 ## Sampling from positive planar replacements one square at a time
 
 On a connected satisfiable chain of $k$ squares with printed five-row links, every chart using one positive Pfaffian disk per square in the specified order has full cold moment at least $(1-1/16384)^{-k}$. A mixture costs at most $(\sum_j\sqrt{w_j})^2$ in this lower bound. Arbitrary within-disk weights, side and bridge pair factors, and microscopic completion are allowed. The literal normalized complementary-product defect exceeds $1/64$. An explicit rational replacement on this same family satisfies the cold decision error budget. [Face table, literal witnesses and bounds](ordered-clause-packets-on-planar-faces.md)

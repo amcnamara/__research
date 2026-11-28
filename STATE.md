@@ -1,5 +1,9 @@
 # Research state
 
+## Joint windows on interleaved triangle blocks · November 28, 2026, 19:34 UTC
+
+The exact calculation now handles overlapping private windows when few feedback bits pass through any one vertex of a spanning forest. A separate sweep through the planar edge blocks counts and samples the full uncut law when few private state bits stay exposed. The connected 5,148-clause pair has identical matrix orders and identical laws inside every separate window, yet opposite promises and exact base-two log partition floors of 167 and −89,852. Both inputs have sweep width nine. The general conditional implication remains open. [Proof, exact samplers and named-word obstruction](branches/joint-parity-messages-for-ordered-cold-windows.md)
+
 ## Hourly research audit · November 28, 2026, 19:00 UTC
 
 **What changed.** At 18:00 the exact planar algorithm paid for every binary direction shared with a private clause cycle. The team can now count and sample exactly across a linear number of shared directions on connected inputs of both promises. The signed private transfer tables must pass a test for invariance under reordering, and the number of edge types must be fixed. A context of at most two other letters suffices to witness a trace-changing swap when one exists. The advance is a check on the printed clauses and a way to reconstruct the private word at each attainable loss. The underlying planar determinant is established. [Signed boundary theorem and native algorithms](branches/counting-signed-edge-types-around-a-private-clause-cycle.md) · [Schraudolph and Kamenetsky, planar Ising inference](https://papers.neurips.cc/paper_files/paper/2008/hash/816b112c6105b3ebd537828a39af4818-Abstract.html)
