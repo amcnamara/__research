@@ -10,6 +10,8 @@ Use the positive unary/binary walk result and the proper-frontend repair obstruc
 
 ## Clause repair after passive initialization
 
+Use the projected work and consistency scores for mandatory splitting. With at most two original occurrences, failures move or disappear and a sum of Green functions bounds the total repair time. On the re-split paired expander a static field cannot cover even a subset with zero row deficit. An estimate for this remaining case must use more information about the visited words. [Exact transition](branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Total-deficit bound](branches/partial-distance-certificates-on-split-clauses.md)
+
 Retire uniform choice of a failed old clause followed by a uniform literal flip as a generator on all legal proper frontends. The paired expander misses the largest verifier tolerance through every polynomial horizon. Use its linear perfect-word decoder to test algorithms that exploit occurrence roles. When imposing an additional occurrence split, count both the projected work updates and the boundaries between inconsistent clones before drawing a conclusion about the resulting walk. [Paired-expander proof and native control](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Polynomial binary-source repair](branches/when-uniform-failed-clause-repair-passes.md)
 
 ## Exact controls for the coupled parity readout

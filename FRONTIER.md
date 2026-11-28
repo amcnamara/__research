@@ -10,7 +10,7 @@
 
 ## Repair on mandatory occurrence splits
 
-On the paired expander the walk on finished proper rows stays above the native threshold with exponentially high probability through polynomial time. If every occurrence is split again and all consistency clauses padded, can a polynomial trajectory from the passive law pass the new printed threshold? The binary-source case has a quadratic expected-time bound. The ternary case adds real clone-boundary flips even after projecting out the padding choices. [Direct proper input](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Projected binary calculation](branches/when-uniform-failed-clause-repair-passes.md)
+On the split paired expander, can one price the probability of reaching the new calibrated threshold through polynomial time from the passive law? Outward drift on the original printed rows has already been proved. After the mandatory split, 7,168 rows in a seeded zero-start control reached loss 223 against the largest threshold 224. A separate trajectory missed the threshold 56. Degree-two sources and balanced degree-eight sources have polynomial hitting proofs. On the paired input every signed field pays an extensive deficit when it gives substantial weight to many sites. The remaining test concerns the actual joint evolution of work failures and copy boundaries. [Literal transitions and measurements](branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Pair potential](branches/meeting-and-deletion-in-the-split-clause-walk.md) · [Signed-field obstruction](branches/partial-distance-certificates-on-split-clauses.md)
 
 ## A fixed-edge response with coupled observations
 

@@ -18,6 +18,8 @@
 
 ## Uniform failed-clause repair on proper frontends
 
+On mandatory split-and-pad inputs of original occurrence at most two, the same literal walk reaches the exact optimum from every start in expected $O(q^3)$ flips, with $q$ work and variable vertices. A degree-eight mixed family has quadratic passage even with linearly many uncovered rows. On the re-split paired expander every static signed field incurs total adverse row score at least $\|y\|_1/351$. Its asymptotic passage remains open. [Meeting and deletion](branches/meeting-and-deletion-in-the-split-clause-walk.md) · [Partial fields and dual obstruction](branches/partial-distance-certificates-on-split-clauses.md)
+
 From the exact passive centers, uniform failed-clause repair has exponentially small probability of ever reaching old loss below $m/32$ in polynomial time on a connected degree-eight YES family. The family belongs to a complete reduction with the original NO gap. A linear decoder reads a perfect word from its permuted signed clauses. Polynomial exact repair does hold after padding satisfiable unary and binary sources. Applying mandatory occurrence splitting to the finished ternary counterexample changes the transition law and has a separate open test. [Full-threshold barrier and decoder](branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [Positive controls](branches/when-uniform-failed-clause-repair-passes.md)
 
 ## November 28, 15:00 UTC audit addendum

@@ -4,6 +4,8 @@ Start from a connected proper ternary source with arbitrary literal signs, split
 
 On the split version of the paired-expander obstruction, the transition kernel below is exact and the larger printed row budget changes the score. The linear distance argument that proves the quadratic control cannot certify this expander. Its asymptotic hitting probability after mandatory splitting remains open.
 
+Summing a nonnegative Green function cost over surviving pairs sharpens the general two-occurrence bound to $O(q^3)$ and to $O(q^2)$ at constant graph gap. A partial weighted certificate also tolerates a linear number of uncovered native rows on a degree-eight mixed family. [Faster hitting bound](meeting-and-deletion-in-the-split-clause-walk.md) · [Coverage at the native threshold](partial-distance-certificates-on-split-clauses.md)
+
 ## The projected transition and the score on all printed rows
 
 Write \(M\) for the number of original ternaries and \(D\) for the number of occurrences in nontrivial fibers. There are \(3M\) occurrence bits and \(m'=M+2D\) printed rows. At any occurrence word count the failed original rows on their individual copies and the descents \(10\) around all directed copy cycles, in coordinates before the final gauge. Call these counts \(w,c\). Every failed implication contributes precisely one failed printed member of its padding pair for **either** value of the private pad. The native score at every full word is \(f=w+c\). The old verifier tests \(f<m'\min(\gamma,1/32)\), with \(\gamma\) the gap of this finished proper frontend.
