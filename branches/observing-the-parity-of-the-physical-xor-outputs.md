@@ -1,0 +1,61 @@
+# Observing the parity of the physical XOR outputs
+
+On the connected \(k\)-edge path with 24 separate XOR outputs per edge, prescribe the XOR of the 24 output bits at any subset of edges. At **every original fixed strength** and **every order of the individual private labels**, all named Booleans and microscopic spins have an exact expected-polynomial-bit-time sampler conditional on these observations. The clamped mass, probability of the observation, and probability of a specified complete atom admit deterministic relative approximation schemes. Any subset of the path's parent bits may also be fixed. In particular the same guarantees apply when each observed parity is odd and all parents and individual outputs start free. [Original repeated path](evaluating-chunks-on-the-xor-path.md) · [Physical parent expansion](obtaining-the-physical-parents-on-the-printed-xor-path.md)
+
+On the unsigned path let \(O\) denote the event that all \(k\) observed parities are odd. Its unconditioned physical probability satisfies
+\[
+                    (47\lambda)^k/2\ \le\ \pi(O)\ \le\ (49\lambda)^k.               \tag{1}
+\]
+Generating an unconditioned full draw and retaining \(O\) takes \(1/\pi(O)\) expected trials. Using the unconditioned law as the importance proposal for the conditional target has exactly the same relative second moment. The direct sampler has moment one.
+
+## Why the reference parents stay independent
+
+In the homogeneous active background at fixed parents, each copy equals their XOR with error probability \(p_1=2\lambda/(1+\lambda)^2\). In the passive background each output is one with probability \(p_0=\lambda/(1+\lambda)\). Copies are independent in these closed references after summing their four private gates apiece. For a public complemented copy include its sign in the required output. Let \(\sigma_e\) be the XOR of the 24 signs, zero on the original unsigned edge. On observing parity \(s\), the edge probability is
+\[
+                G_b(s)=\frac{1+(-1)^{s\oplus b\sigma_e}(1-2p_b)^{24}}{2}.         \tag{2}
+\]
+Changing the parent difference complements all 24 preferred active outputs, preserving their parity. Thus the two reference masses are the previously computed \(E_b\) multiplied by the indicated \(G_b\)'s. The reference parents are independent with their usual fair active or \(\lambda/(1+\lambda)\) passive one-probabilities, including after arbitrary parent pins. No rejection on the observed event is needed. [Single-copy gate sums](sampling-the-printed-xor-expander-at-original-strengths.md#recovering-the-two-homogeneous-input-laws)
+
+For completeness, a nonempty event specified by an arbitrary fixed table of allowed words on one edge has this same independence precisely when its Hamming-weight counts are symmetric after removing the public signs. Write \(a_j\) for the number of allowed words of weight \(j\) after removing signs. The difference between the two homogeneous active parent likelihoods, divided by \((1-p_1)^{24}\), is \(\sum_j(a_j-a_{24-j})\eta^j\) for \(\eta=p_1/(1-p_1)=2\lambda/(1+\lambda^2)\). If a first nonzero coefficient occurs, its absolute value is at least one and the tail relative to that power is at most \(2^{24}\eta/(1-\eta)<1\) at the original strengths. Symmetry is therefore necessary and sufficient. Every such allowed table can be summed and sampled by explicit enumeration of its fixed 24-bit words in the block argument below. The parity rule has a two-state computation.
+
+## Summing the marked physical table
+
+Make one block of the 24 output packets at an edge. A copy still has its five own selector sites, 21 native controls, and 32 local work words for its output and four gates. Within a block let \(L_j(y)\) be the sum of the marked local weights of copy \(j\) over work words with output \(y\). This uses the supplied parents, actual selector word, fixed left colors at the opened spacers and their printed shifts. The marked local factors are \(H_c(u)\) and \(f_e(c,u,u')\) from the private-right elimination with coefficient \(\theta=3/(1024^{K+1}-1)<\kappa/1024\). Here \(\kappa=3/(1024^K-1)\). At a fixed choice of left colors the exact block sum is \(D_1(s)\), where
+\[
+ D_{25}(r)={\bf1}[r=0],\qquad
+ D_j(r)=L_j(0)D_{j+1}(r)+L_j(1)D_{j+1}(r\oplus1).
+\]
+At each step a conditional draw weights \(y\) by \(L_j(y)D_{j+1}(r\oplus y)\), then draws a private work word conditional on that output and updates the remaining parity. At unobserved edges unrestricted independent copy sums suffice. This recursion retains the dependence between separated copies induced by the observed bit and allows arbitrary dispersion of their physical controls.
+
+Make a clique of each block's selectors and all spacers incident to its labels. Add the old singleton pin and equality groups, rewards and probe. For each free parent also join the zones of the blocks and pin labels reading that parent. Two compatible connected components now involve disjoint free parent seeds and touched work groups. At every fixed choice of the parent and work words allowed by the observation, changing \(d\le N/2\) selectors costs at least \(J|\partial S|-5d\ge d\) isolated violations. Summing over the *same allowed work words* preserves this ratio even if \(G_b(s)\) is tiny. The factors of opened spacers are bounded by one. After averaging over the independent reference parents every allowed component with \(d\) selector defects and \(t\) marked spacers has activity at most \(\lambda^d\theta^t\). Give components beyond the half-selector cap zero weight. [Right elimination, thinning and canonical phase choice](obtaining-the-physical-parents-on-the-printed-xor-path.md#relative-scoring-and-exact-sampling)
+
+There are at most 120 selectors and \(1008a\) incident spacers in a complete edge block. A parent meets at most two blocks and its own pin repetitions, hence joins at most 241 selectors and \(2018a\) spacers. A spacer can meet four parents. Before these parent joins a spacer touches at most \(2016a\) spacers and 240 selectors. At a selector its block, reward, incident equalities and probe reach at most \((32J+1010)a+2\) spacers and at most 128 selectors. Consequently the full closed-neighborhood rate satisfies
+\[
+ \begin{split}
+ \zeta&\le 1204\lambda+
+       [8072a+\max(2016a,(32J+1010)a+2)]\theta\\
+ &\le1204\,2^{-96}+(10088+2/96)/(700\cdot1024)<1/64 .
+ \end{split}
+\]
+Here the actual path has selector side at least eight, and its selector equality letters imply \(aJ\kappa\le1/700\). These estimates allow dispersed repetitions and require no increase of \(K\). [Original-strength incidence bound](physical-xor-tables-with-the-parents-supplied.md#weighted-incidence-at-the-original-strengths)
+
+Evaluate an activity for a component of size \(h\) by summing over at most \(4h\) parents and \(2h\) left colors, using the block recursion at each choice. This costs \(144^h\operatorname{poly}(L)\) for printed length \(L\). For a large component's birth test, draw its touched parents under the product reference and thin by the product of isolated block ratios divided by \(\lambda^d\). Draw each parity-conditioned work word at the actual selectors with spacers closed, then each required left color from its normalized \(H_c\) table. The probability of accepting every test is the remaining marked correction. This gives the activity divided by its product-rate envelope in expected polynomial bit time. The weighted insertion recursion yields the deterministic gas count. The exact gas sampler uses the two chart prefactors \(E_b\prod G_b(s)\) and the canonical majority test. The excess weight before that test in each chart is at most \(2^N\lambda^{N/2}(1+\theta)^P<2^{-N}\) times its own empty term, with \(P\) the number of private letters.
+
+For every occupied component retain its touched parents **and its touched edge outputs** from a successful birth test. The expected total cost of repeating the trials for decoding is polynomial, since a component's occupancy probability is at most its activity. Fill unused parents from their reference law. With these parent values now known, draw all untouched output blocks by the same parity recursion at their homogeneous selectors. This produces the exact joint law of parents and individual outputs conditional on the observation. At this point all observed parities are determined. Conditional on these two lists, return each copy to its original group of five selectors, restrict its output to its sampled value and use the known-parent physical completion. Its fixed-parent closed-neighborhood rate is below \(1/8\) at every original strength. This last step supplies all gates, rewards, selectors and original ring colors. It avoids a fixed-parent expansion with \(\kappa\) charged to a 24-copy group. [Fixed-output completion](physical-xor-tables-with-the-parents-supplied.md#cost-of-writing-the-outputs)
+
+For relative counts below the chart's exponentially small majority error, exhaustive Boolean summation under the given parity and cyclic three-state transfer cost \(2^{O(N)}\operatorname{poly}(L)\), polynomial in inverse accuracy in that regime. Divide the constrained mass by the unconstrained mass to evaluate the observation likelihood. A specified complete physical atom has its original integer weight if all the parities agree and zero otherwise. Dividing by the constrained mass gives its conditional probability. [Decoder, scorer and sampler](../experiments/xor_output_parity_path.py)
+
+## A correction with a detectable sign
+
+Consider two distinct passive output-pin letters in a single block, each followed by a true selector-equality letter at an ordinary spacer. Keep the two pairs separate in the printed order and fix both parent values. In the isolated background, opening the spacer after a true pin has expected factor \(9/25\), and after a false pin the factor is \(1/3\). The true-pin indicator is \(1-Y_j\), where \(Y_j\) is the output. Write \(a_*=1-2p_0,\ z=(-1)^s\), and let \(m_*=24\). Conditional on the parity, \(X_i=(-1)^{Y_i}\) has mean \((a_*+z a_*^{m_*-1})/(1+z a_*^{m_*})\), while \(X_iX_j\) for \(i\ne j\) has mean \((a_*^2+z a_*^{m_*-2})/(1+z a_*^{m_*})\). Thus the joint marked coefficient, normalized to the parity reference, minus the product of the two separate normalized coefficients is exactly
+\[
+ \theta^2(2/75)^2
+ \frac{z\,a_*^{m_*-2}(1-a_*^2)^2}{4(1+z\,a_*^{m_*})^2}.
+\]
+It is positive at even parity and negative at odd parity, including with the parents pinned. On the rare odd event the covariance after removing the spacer factors tends to \(-1/24^2\) as \(\lambda\) decreases to zero. A calculation using independent marked copies loses this term.
+
+To prove (1), for \(b=0,1\) write \(G_b=(1-(1-2p_b)^{24})/2\) on the unsigned all-odd mask. In both constrained and free ensembles the full mass is between the sum of the two scaled empty terms and this sum times \(\exp(N\lambda+P\theta)\). The upper bound sums every product-rate support. The lower bound uses the empty support in each distinct canonical phase. The physical observation probability is therefore within a factor \(\exp(N\lambda+P\theta)\) of \((E_1G_1^k+E_0G_0^k)/(E_1+E_0)\). The original bound \(P\kappa\le0.01N\) and \(N\le16(96k)\) give \(N\lambda+P\theta<0.016k\). Both \(G_b\le24p_b\le48\lambda\). The active value is at least \(24p_1(1-p_1)^{23}>47.9\lambda\) by the exactly-one-error contribution. The unsigned active reference exceeds the passive one by the parent, reward and copy sums. These inequalities give (1).
+
+The tests compare 48 exact, signed reference parities and every allowed event on a three-copy control. They inspect 5,295 host neighborhoods from the literal 24-copy path and verify twelve marked coefficients against original transfer matrices. Four rational covariance checks include the actual 24-output recursion. Twelve complete physical draws exercise even and odd observations with initially free parents. A separate exact sum of 4,096 Boolean masses checks both absolute syndrome counts and twelve microscopic configuration scores. Short repetitions on the finite controls keep the literal enumerations tractable. The inequalities above apply to the original fixed parameters. [Reproducer](../experiments/check_xor_output_parity_path.py)
+
+    python3 -B experiments/check_xor_output_parity_path.py
