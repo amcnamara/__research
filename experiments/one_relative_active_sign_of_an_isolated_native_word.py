@@ -61,6 +61,68 @@ def monotone_rows(rows):
     return positive,names,links,size
 
 
+def recover_signed_rows(types, raw):
+    parent=list(range(len(types)))
+    def root(i):
+        while i!=parent[i]:
+            parent[i]=parent[parent[i]]
+            i=parent[i]
+        return i
+    cells=defaultdict(set)
+    work=[]
+    for row in raw:
+        sites=sorted((abs(x)-1 for x in row),key=types.__getitem__)
+        if types[sites[-1]]==3:
+            cells[sites[-1]].update(sites[:2])
+        else:
+            work.append(sites)
+    for active in cells.values():
+        assert len(active)==3
+        a,b,c=active
+        i=root(a)
+        parent[root(b)]=i
+        parent[root(c)]=i
+    mono=[tuple(root(i) for i in sites) for sites in work]
+    degree=Counter(i for row in mono for i in row)
+    private={i for i,deg in degree.items() if deg==9}
+    incident=defaultdict(list)
+    for row in mono:
+        for i in row:
+            incident[i].append(row)
+    signed=defaultdict(list)
+    handled=set()
+    for i in private:
+        if i in handled:
+            continue
+        group={v for row in incident[i] for v in row if v in private}
+        assert len(group)==4
+        handled.update(group)
+        scopes={frozenset(row) for j in group for row in incident[j]}
+        allsites=set.union(*(set(row) for row in scopes))
+        u,v=allsites-group
+        parts=[set(t) for t in combinations(allsites,3) if frozenset(t) not in scopes]
+        assert len(parts)==2 and parts[0].isdisjoint(parts[1])
+        flip=int((u in parts[0])!=(v in parts[0]))
+        signed[u].append((v,flip))
+        signed[v].append((u,flip))
+    names={}
+    for i in degree.keys()-private:
+        if i in names:
+            continue
+        names[i]=(i,0)
+        stack=[i]
+        while stack:
+            j=stack.pop()
+            for v,flip in signed[j]:
+                target=(i,names[j][1]^flip)
+                if v not in names:
+                    names[v]=target
+                    stack.append(v)
+                assert names[v]==target
+    recovered=[tuple(names[v] for v in row) for row in mono if private.isdisjoint(row)]
+    return recovered, {i:names[root(i)] for i in range(len(types)) if root(i) in names}
+
+
 def compiler_test():
     gates,rows,marks = circuit()
     rows.extend((v,marks[0],-marks[0]) for v in marks)
@@ -69,6 +131,27 @@ def compiler_test():
     assert max(Counter(abs(lit) for row in raw for lit in row).values()) <= 5
     probes=[copies[positive[j][0]][0] for j in range(len(rows)-len(marks),len(rows))]
     assert all(types[i]==0 for i in probes)
+    # Recover the logical constraints from independently shuffled sites and rows.
+    rng=Random(91)
+    mapping=list(range(len(types)))
+    rng.shuffle(mapping)
+    new_types=[None]*len(types)
+    for i,t in enumerate(types):
+        new_types[mapping[i]]=t
+    shuffled=[tuple((mapping[abs(l)-1]+1)*(1 if l>0 else -1) for l in row) for row in raw]
+    rng.shuffle(shuffled)
+    recovered,roots=recover_signed_rows(new_types,shuffled)
+    change={}
+    for site,lit in enumerate(names):
+        canonical,bit=roots[mapping[copies[site][0]]]
+        target=(abs(lit),bit^(lit<0))
+        if canonical in change:
+            assert change[canonical]==target
+        change[canonical]=target
+    assert len(change)==len({abs(lit) for row in rows for lit in row})
+    normalized=[tuple(change[v][0]*(-1 if bit^change[v][1] else 1) for v,bit in row)
+                for row in recovered]
+    assert Counter(normalized)==Counter(rows)
     for x0,x1,h0,h1,ref in product((0,1),repeat=5):
         values=[0,x0,x1,h0,h1,0]
         for a,b in gates:
