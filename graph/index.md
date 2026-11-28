@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Existing true pin repetitions isolate a scalar selector neighborhood in the positive ring. A coupled exchange of minority components transfers its wired covariance to the physical raw pair at every eligible prefix. Conditional independence of nonadjacent sites in printed-graph Gibbs laws then forces exponential full physical importance cost. [Joined-expander theorem](../branches/pairwise-sources-on-joined-expanders.md)
+
 A likely pair opposition plus a second printed pair reads the hidden color-equality probability of a SAT input. Exact unconditional triples and a prescribed perfect word survive a parsimonious linear-incidence transformation. The sharp one-pin precision is 1/4. A weaker residual support comparison would give verified word search under adaptive pins. [Proof and dependencies](../branches/one-opposed-pair-in-the-uniform-solution-law.md)
 
 Two exact physical half-conditionals leave a cold-start barrier on the complete incidence image. An executable joint move exists on planar or checked near-affine sources. A reversible prefix loader exposes logical Hadamards under diagonal control and within-half swaps, so the four-reflection obstruction has a specific gate-model boundary. [Joint conditions](../branches/heat-baths-preserving-the-incidence-errors.md) · [Gate construction](../branches/reversible-prefix-rotations-on-the-incidence-reduction.md)

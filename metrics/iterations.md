@@ -1443,3 +1443,7 @@ The signed `56fe61d5` archive reproduced 216 rail radius and switch cases and 72
 ## Exact passive-sector initialization on the signed expander · November 28, 2026 UTC
 
 The signed `01a23ab0` archive summed 4,096 microscopic states and checked 160 integrated ratios, 256 event bounds, 1,024 incoming sets, 155,543 minority cuts and 18 exact binomial tails. The guarded original-strength Metropolis implementation and changing-kernel column-sum bound incorporate independent collaborator analyses. [Proof and checker](../branches/escape-from-the-exact-passive-sector.md)
+
+## Pairwise equilibria on the joined equality expanders · November 28, 2026 UTC
+
+The clean archive of `694044ec` passed 48 gate sums, 192 buffered-ring traces, 378 minority-component deletions, 503,808 weighted replica exchanges and nine conditional pair tables. Every originally permitted fixed spacer admits a legal layout forcing exponential full physical cost for polynomial mixtures of pairwise raw laws on the printed graph, even with a small linear budget of added edges per component. [Proof and checker](../branches/pairwise-sources-on-joined-expanders.md)

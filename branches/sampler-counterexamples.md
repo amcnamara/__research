@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Pairwise equilibrium on the printed joined-expander source
+
+At every permitted fixed spacer, a legal layout makes the full physical second moment at least \((31/32)^2 e^{cn}/(\sum_j\sqrt{w_j})^2\) for mixtures of arbitrary site and edge factors on the printed raw graph. Each component may also add \(o(n)\) edges. Conditional on all other raw sites, selected nonneighbors are independent in each component. True donor pins isolate physical neighborhoods where a shared selector interaction gives a uniform positive conditional covariance even after all hidden variables are summed. [Proof](pairwise-sources-on-joined-expanders.md) · [Exact checks](../experiments/joined_pairwise_source.py)
+
 ## Exact flat Hamming-weight sampling on the signed expander
 
 A uniform weight histogram with exact physical conditionals has equilibrium full moment at most \(n+1\). Nevertheless from zero any stationary-law-preserving one-bit kernel hits a passing word or reaches weight \(\lceil23n/50\rceil\) by time \(T\) with probability at most \(T e^{-10^{-6}n}\) at the original strengths. The proof uses the literal variation of an isolated endpoint pair to control atypical loss inside a passive shell, and measures the distance to the balanced gauge at weights \(n/3,n/2\). [Proof and exact checks](flat-hamming-weights-on-the-physical-expander.md)
