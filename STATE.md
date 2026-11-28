@@ -1,5 +1,9 @@
 # Research state
 
+## Retuned cluster bonds on joined equality expanders · November 28, 2026
+
+At the original fixed strengths, any mixture over common bond probabilities for one aligned-start collective sweep, with the passive product also allowed, has exponential full physical second moment. Singleton defects on an isolated eight-leaf star and aligned minority pairs at two commuting squares impose incompatible odds. A positive density of disjoint occurrences gives one source event that works for every tuning and physical completion. A joint cycle-rank correction matches both active conditional odds on a designated packing. [Proof and exact checks](branches/retuned-cluster-bonds-on-joined-expanders.md)
+
 ## Initial randomness for cluster sweeps on frustrated triangles · November 28, 2026
 
 On the bridge-connected chain of $k$ frustrated triangles, sublinear seed length recovers the faster active burn-in from independently placed defects. At the first $s$ with $k[(1-t)/2]^{2s}\le\ln k$, the minimum bit count has leading term $k[(1-t)(1-t/2)]^{2s}(3+t^2)/(3\ln 2)$. The witness menu has an active second moment within $1+o(1)$ of the fully randomized initialization. The existence proof does not supply a succinct evaluation rule for its codewords. [Seed theorem](branches/seeded-defects-on-frustrated-triangles.md)

@@ -1351,3 +1351,7 @@ On every layout of the zero-sign cycle, sufficiently long fixed spacers give ext
 ## Hidden frustration parity on the thermal cycle · November 28, 2026 UTC
 
 Both parity-conditioned error laws descend from one common fair-binomial convolution, giving the path thresholds for bounded and polynomial active cost. Exact sampling permits one always-unread sign and an average of $2p(1-p)n+o(n)$ unread signs, using an odd random subset. The simple root of the required generating polynomial excludes two always-unread signs. A clean archive passed 8,184 adaptive traces, 1,264 capped atoms, 720 exact atoms, 54 polynomial quotients and the path controls. [Proof](../branches/thermal-queries-on-a-signed-equality-cycle.md) · [Checker](../experiments/signed_cycle_thermal_query_parity.py)
+
+## Common bond retuning on two joined expanders · November 28, 2026 UTC
+
+The one-sweep physical obstruction now includes all common bond probabilities and their arbitrary mixtures with the passive product. Finite prescribed exteriors isolate single defects and aligned adjacent pairs on a positive density of explicit torus patches. The two commuting squares give a cycle-rank gap of at least two. Checked 17,584 eligible starts, all bond subsets of one 17-edge patch, exact odds at seven tunings, four gate weights and the local active cycle-rank correction. Independent edge-specific probabilities and the project-level implication remain open. [Proof](../branches/retuned-cluster-bonds-on-joined-expanders.md) · [Checker](../experiments/retuned_joined_cluster_bonds.py)
