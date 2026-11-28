@@ -232,3 +232,44 @@ Indeed \(t^{\lfloor b/2\rfloor}\le w\le2\), so the density of \(p_{AB}\) relativ
 The checker constructs the joined graphs, counts the violated clauses of the mixed word, checks the first-color bound and the original numerical constants, and enumerates the two-orientation law on joined triangles with one and two crossing edges. It prints a complete growing-width example with the following command. [Reproducer](../experiments/sampler_local_views.py)
 
     python3 experiments/sampler_local_views.py --joined-dimacs 16
+
+## Exact relative orientation on a periodic equality ladder
+
+Draw the two rows of a periodic $2\times k$ ladder independently from their exact isolated laws, modulo complementing each row. After seeing both interiors and every clause, draw their two orientations from the exact conditional rung law. For every fixed disagreement odds $0<t<1$, the relative second moment against the isolated homogeneous active source satisfies
+$$
+ C_k\sim \tfrac12 B(t)^k,\qquad B(t)>1 .
+$$
+Here $C_k=\sum_x P(x)^2/Q(x)$ for the normalized target and proposal. At $t=1/4$ the base is $1.3087489377\ldots$ and $C_{64}$ is about 15.06 million. The error comes from how often the independently drawn interiors can be aligned across the rungs.
+
+Take two $k$-cycles, $k\ge3$, and connect corresponding columns by one equality edge each. Print the two zero-sign padded equality clauses on each edge as in the signed-expander construction. This connected, satisfiable bounded-occurrence source has $2k$ variables, $6k$ clauses and two satisfying words. At homogeneous active selectors in the isolated model, summing the private gates gives the source weight $t^{h+j}$, up to a common constant. Here $h$ counts disagreements on the two horizontal cycles, $j$ counts disagreements on the $k$ rungs, and $t=2\lambda/(1+\lambda^2)$ at compiler penalty $\lambda$. [Gate calculation](#a-connected-source-with-two-concentrated-phases)
+
+Let $Z_k(s)=\sum_x t^{h(x)}s^{j(x)}$. Under the independent absolute row law $P_0$, the partition function is $Z_k(1)$. On each pair of relative words the rung factor summed over relative orientation is $w=t^j+t^{k-j}$, independent of which representatives are used. The target and proposal have the same conditional law on all four absolute orientations. Their mass ratio on a pair of interiors is $w/\mathbb E_0w$. Flipping one entire row interchanges $j$ and $k-j$, so $\mathbb E_0w=2Z_k(t)/Z_k(1)$ and $\mathbb E_0 w^2=2Z_k(t^2)/Z_k(1)+2t^k$. This gives the exact periodic moment
+$$
+ C_k=\frac{Z_k(1)\,[Z_k(t^2)+t^k Z_k(1)]}{2Z_k(t)^2}.
+$$
+
+For column states $a,b\in\{0,1\}^2$, put $T(s)_{ab}=t^{d_H(a,b)}s^{[b_1\ne b_2]}$. The closing edge of each row gives $Z_k(s)=\operatorname{tr}T(s)^k$. Write $A=1+t^2$ and $D=2t$. On vectors invariant under simultaneous bit complement, the two aligned/misaligned classes give the matrix
+$$
+ \begin{pmatrix}A&Ds\\D&As\end{pmatrix},\qquad
+ r(s)=\frac{A(1+s)+\sqrt{A^2(1-s)^2+4D^2s}}{2}.
+$$
+Its positive eigenvector lifts to a positive eigenvector of $T(s)$. All entries are positive for $s>0$, so $Z_k(s)\sim r(s)^k$. The missing two eigenvalues for the finite trace are $1-t^2$ and $s(1-t^2)$, from the differences of the two aligned and the two misaligned columns.
+
+To prove strict growth put $s=e^{2v}$. Then $r(e^{2v})=e^v[A\cosh v+\sqrt{D^2+A^2\sinh^2v}]$. The logarithm $g(v)$ of the bracket satisfies
+$$
+ g'(v)=\frac{A\sinh v}{\sqrt{D^2+A^2\sinh^2 v}},\qquad
+ g''(v)=\frac{AD^2\cosh v}{(D^2+A^2\sinh^2v)^{3/2}}>0 .
+$$
+Consequently $r(t^2)>t\,r(1)$ since $g$ is even and strictly convex. This disposes of the $t^k Z_k(1)$ term. Strict midpoint convexity of $x\mapsto\log r(e^x)$ at $0$ and $2\log t$ gives
+$$
+ B(t)=\frac{r(1)r(t^2)}{r(t)^2}>1 .
+$$
+The rate holds with $t$ fixed as $k$ grows. Both the strict inequality and the prefactor follow from the displayed two-state calculation. Strict log convexity of the spectral radius under diagonal scaling also has a general matrix theory. [Nussbaum, 1986](https://doi.org/10.1016/0024-3795(86)90233-8)
+
+**A coupled sampler on the same ladder.** Use $T=T(t)$ to draw the first column $a$ with mass $(T^k)_{aa}/Z_k(t)$. From the current column $c$, with $\ell$ transitions left including the closure, give the next column $d$ weight $T_{cd}(T^{\ell-1})_{da}$. The successive ratios telescope to the exact active law on the entire word. There are four column states and $O(k)$ fixed-size matrix operations. For fixed rational odds, clearing denominators gives $O(k)$-bit integer weights and exact draws in expected polynomial bit time.
+
+The reproducible check forms the target from the printed clauses, enumerates the four exact orientations from each pair of anchored row words, and checks every path probability of the coupled sampler. It exhausts 16,320 weighted words at $3\le k\le6$ and $t\in\{1/8,1/4,1/2\}$. At the smallest ladder and $t=1/4$, the direct moment is $16390483/14250625$. [Exact checker, DIMACS generator and coupled sampler](../experiments/ladder_relative_orientations.py)
+
+    python3 -B experiments/ladder_relative_orientations.py
+    python3 -B experiments/ladder_relative_orientations.py --dimacs 3
+    python3 -B experiments/ladder_relative_orientations.py --sample 18 --odds 1/4 --seed 10
