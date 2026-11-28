@@ -4,6 +4,10 @@
 
 The proper directed-copy and padding image of a signed equality cycle has \(12k\) old rows. Every greedy whole-clause incidence forest keeps \(4k-1\) and its uniform satisfying word passes the native threshold with probability below \((7/10)^k\). A proposal for the full augmented ring using these second-copy centers therefore has exponential relative second moment under arbitrary completion. The printed complementary-pair and implication solver recovers a perfect word. [Proof, exact tree sampler and gauge controls](sampling-a-forest-of-printed-sat-clauses.md)
 
+## Independent parents at a consistent observed expander cut
+
+On the single-copy Margulis XOR graph with all outputs fixed to a consistent word, each exact parent gauge has physical probability at least $e^{-n/256}/3$. Every product law on the parents therefore costs at least $2^{n+1}e^{-n/128}/9$ in full relative second moment even with arbitrary completion. An exact full sampler using both active gauges and the passive chart works in expected polynomial bit time at all original strengths and orders. Rejection from the unobserved law costs at least $2^n e^{-n/256}/3$ draws in expectation. [Physical chart construction and costs](full-physical-sampling-at-a-consistent-xor-expander-cut.md)
+
 ## Hard independence cuts on an informative XOR run
 
 When all 24 copies on each edge are observed zero, the active reference has a fair first parent and independent differences with odds [2λ/(1+λ²)]²⁴. A periodic rule that makes the parent blocks independent while preserving each block marginal misprices a physical coefficient by an exponential factor at all original strengths on a legal layout. The test uses simultaneous minority selectors at disjoint pairs of boundary parents. The exact endpoint correction and conditional interiors instead give an exact physical sampler for arbitrary observations at J=80 and a sufficiently large fixed legal spacer. The coefficient error alone supplies no bound on the full proposal moment. [Literal comparison and exact sampler](physical-xor-conditioning-across-long-parent-intervals.md)
