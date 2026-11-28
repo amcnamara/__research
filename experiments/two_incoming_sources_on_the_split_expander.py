@@ -1,7 +1,8 @@
 """Rational lower bounds for a native Q site's first extra pulse from its two P parents."""
 
+from collections import Counter
 from fractions import Fraction as F
-from math import factorial
+from math import factorial, prod
 
 from surviving_q_outlets_in_the_split_walk import comparison_rows
 
@@ -49,7 +50,7 @@ def stochastic_step(values, rates, weights):
     return [x//SCALE for x in total]
 
 
-def donor_rates(grid, steps):
+def donor_rates(grid, steps, donors):
     """Lower first-arrival densities for each one of four disjoint donor streams."""
     lower, upper = exp_bounds(F(1, 3*grid))
     lo_step, hi_step = round_down(lower), round_up(upper)
@@ -62,9 +63,10 @@ def donor_rates(grid, steps):
         live_early = F(5, 6)+F(2, 3)*a**3-b**4/2
         early_rate = F(2, 3)*a**3*(1-F(hi, SCALE))
         assert min(live_early, live_late, early_rate, late_rate) >= 0
-        early = early_rate*live_early*live_late**2
-        late = late_rate*live_late*live_early**2
-        yield [round_down(z/grid) for z in (early, early, late, late)]
+        states = {"birth": (early_rate, live_early), "live": (late_rate, live_late), "off": (0, 1)}
+        events = [states[role] for role in donors]
+        yield [round_down(F(rate, grid)*prod(s for j, (_, s) in enumerate(events) if i != j))
+               for i, (rate, _) in enumerate(events)]
         lo, hi = lo_next, hi_next
 
 
@@ -79,21 +81,22 @@ def paired_minimum(records):
     return total
 
 
+def cross_minimum(left, right):
+    if left is right:
+        return paired_minimum(left)
+    return (paired_minimum(left+right)-paired_minimum(left)-paired_minimum(right))//2
+
+
 class PulseCertificate:
     def __init__(self, deadline, window=4, grid=GRID):
         self.deadline, self.window, self.grid = deadline, window, grid
         self.weights = poisson_weights(grid)
         rates = comparison_rows()
-        transpose = [[] for _ in rates]
+        self.transpose = [[] for _ in rates]
         for i, row in enumerate(rates):
             for j, w in row:
-                transpose[j].append((i, w))
-        probability = [0]*len(rates)
-        probability[INITIAL] = SCALE
-        self.before = []
-        for _ in range(window*grid):
-            self.before.append([v*self.weights[0]//SCALE for v in probability])
-            probability = stochastic_step(probability, transpose, self.weights)
+                self.transpose[j].append((i, w))
+        self.forward = {}
         survival = [SCALE*int(bool(i % 64)) for i in range(len(rates))]
         failure = [SCALE-v for v in survival]
         self.after = {}
@@ -104,22 +107,71 @@ class PulseCertificate:
                 survival = stochastic_step(survival, rates, self.weights)
                 failure = stochastic_step(failure, rates, self.weights)
 
-    def score(self):
+    def before(self, word):
+        if word not in self.forward:
+            probability = [0]*len(self.transpose)
+            probability[word] = SCALE
+            records = []
+            for _ in range(self.window*self.grid):
+                records.append([v*self.weights[0]//SCALE for v in probability])
+                probability = stochastic_step(probability, self.transpose, self.weights)
+            self.forward[word] = records
+        return self.forward[word]
+
+    def score(self, cores=(INITIAL, INITIAL), donors=("birth", "birth", "live", "live")):
         t = self.deadline*self.grid
-        baseline = 1-(1-F(self.after[t][0][INITIAL], SCALE))**2
+        baseline = 1-prod(1-F(self.after[t][0][word], SCALE) for word in cores)
         extra = [F(0)]*4
-        for j, masses in enumerate(donor_rates(self.grid, self.window*self.grid)):
+        forward = {word: self.before(word) for word in set(cores)}
+        for j, masses in enumerate(donor_rates(self.grid, self.window*self.grid, donors)):
             survival = self.after[t-j][0]
             failure = self.after[t-j-1][1]
             for slot, mass in enumerate(masses):
-                occupied, empty = [], []
-                for i, p in enumerate(self.before[j]):
-                    gain = max(0, survival[i | (1 << slot)]+failure[i]-SCALE)
-                    if p and gain and failure[i]:
-                        (occupied if i % 64 else empty).append((p, gain, failure[i]))
-                value = paired_minimum(occupied+empty)-paired_minimum(empty)
+                if not mass:
+                    continue
+                all_records, empty_records = {}, {}
+                for word, history in forward.items():
+                    all_records[word], empty_records[word] = [], []
+                    for i, p in enumerate(history[j]):
+                        gain = max(0, survival[i | (1 << slot)]+failure[i]-SCALE)
+                        if p and gain and failure[i]:
+                            record = p, gain, failure[i]
+                            all_records[word].append(record)
+                            if not i % 64:
+                                empty_records[word].append(record)
+                a, b = cores
+                value = cross_minimum(all_records[a], all_records[b])-cross_minimum(empty_records[a], empty_records[b])
                 extra[slot] += F(mass*value, SCALE**5)
         return baseline, extra
+
+
+def snapshot_profiles(model, bits, k):
+    """Read both lower Q words and four admissible donor tests from the actual native clones."""
+    position = {v: (p, j) for p, fiber in model.fibers.items() for j, v in enumerate(fiber)}
+    donors = {v: ["off"]*4 for v in range(k, 2*k)}
+    for tail, head, _ in model.effective[8*k:12*k]:
+        p, outlet = position[-tail]
+        q, slot = position[head]
+        role = "off"
+        if bits[-tail-1]:
+            role = "live"
+        elif outlet == 1 and bits[model.fibers[p][0]-1]:
+            role = "birth"
+        donors[(q-1)//2][slot] = role
+    profiles = Counter()
+    for v, source in donors.items():
+        words = tuple(sorted(sum(bits[x-1] << j for j, x in enumerate(model.fibers[p]))
+                             for p in (2*v+1, 2*v+2)))
+        profiles[words, tuple(source)] += 1
+    return profiles
+
+
+def renewal_floor(certificate, profiles):
+    total = F(0)
+    for (words, donors), count in profiles.items():
+        base, gains = certificate.score(words, donors)
+        total += count*(base+sum(gains))
+    return total
 
 
 if __name__ == "__main__":
