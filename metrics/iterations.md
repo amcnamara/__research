@@ -1465,3 +1465,7 @@ The clean archive of `99414233` verified 10,184 candidate choices, 2,438 skipped
 The signed `46379c3e` archive reproduced 18 literal marked/ordinary comparisons, 357 conditional orientation identities, 9,216 word/mark comparisons across all 25 finite count cells, and 209 exact strip-walk hitting equations. The largest count graph searched had 130,321 states. [Theorem](../branches/flattening-both-layer-counts-on-the-physical-expander.md) · [Checker](../experiments/two_flat_layer_counts.py)
 
 The signed `bc5ab631` archive reproduced 4,096 microscopic assignments, 12,288 boundary subsets and 128 complete conditional atoms. Exact coupling checks covered 32,768 trajectory inclusions, 128 coupled gas draws and 64 end-to-end microscopic draws. The all-strength passive initializer on the packet-ordered signed double has an expected polynomial bit bound. [Construction and controls](../branches/perfect-passive-sampling-on-the-signed-expander.md)
+
+## Conditional covariance on learned raw graphs · November 28, 2026 UTC
+
+The clean archive of `8f35f39e` passed 5,112 conditioned or marginalized wired pair tables, 54,700 factorized atoms in 720 learned-graph and scale cases, 472 clique covariance floors and three joined matching-tail controls. The earlier 503,808 replica exchanges passed on the same archive. The learned graph may have dense edge sets and bounded Hall ratio. [Proof and reproducer](../branches/learned-raw-graphs-on-joined-expanders.md)

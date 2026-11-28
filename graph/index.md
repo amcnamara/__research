@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two potential centers need only their own pin and clause hosts inside a connected exchange set. Its logarithmic size permits a polynomial-cost shield for each group size. A single independent set on all centers at a scale then translates the learned graph's Hall ratio into an exponential physical importance bound. [Learned raw graphs](../branches/learned-raw-graphs-on-joined-expanders.md)
+
 Grouping two existing repetitions of designated raw pins gives a passive factor \(\kappa^M\) in the marked occupancy \(M\). The active scalar law is independent of the marks. Conditional concentration across both layer-count coordinates and a two-chart physical comparison bound every local route from zero to the low-loss set. [Physical transfer and cut](../branches/flattening-both-layer-counts-on-the-physical-expander.md)
 
 A signed pair prefix contracts only within each decision group. A coarse forest then extends every live candidate, while the connected port graph supplies a visible equality path at larger radius. Pruning vertex-disjoint short cycles preserves port expansion, so the lower and upper logarithmic radii apply to one family. [Quotient lookahead theorem](../branches/signed-quotient-lookahead-on-nae-prefixes.md)

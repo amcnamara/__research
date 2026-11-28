@@ -98,6 +98,10 @@ For every original choice of strengths, one legal layout of the joined equality 
 
 On this layout let $X,Y$ be the two endpoint lists and $Z$ the remaining raw spins. Among all full proposals of relative second moment at most $B$, the minimum $I(X;Y\mid Z)$ is $\Theta(n/B)$ for $1\le B\le e^{cn}$. Mixing the exact target with the product of its two conditional block marginals attains the upper bound. For two local measurements of a shared pure state, the same order holds for minimum mean entanglement entropy. At polynomial moment the shared state needs exponential Schmidt rank. [Proof and scope](branches/information-between-joined-source-blocks.md)
 
+## Learned interaction graphs for the physical source · November 28, 2026
+
+At every original strength a single joined-expander layout sequence excludes polynomial mixtures of raw Gibbs laws on arbitrary learned graphs of bounded Hall ratio. Each component may choose its graph and factors after reading the full layout. The full second moment remains at least \(e^{\sqrt n}/\operatorname{poly}(n)\) through a small fixed power of \(\log n\) in the Hall ratio. A linear-edge clique model can meet all the local covariance floors while its fair exterior still incurs \(C\ge e^{n/300}/4\). [Proof and checker](branches/learned-raw-graphs-on-joined-expanders.md)
+
 ## Separate closure probabilities for every expander bond · November 28, 2026
 
 On the original joined equality expanders, a polynomial mixture of aligned-start independent-bond cluster draws has exponential full physical second moment even with arbitrary clause-dependent odds at every edge and a passive product component. Four stars, four adjacent pairs and one altered exterior on a commuting square give a failed local test in each component. The full lower bound retains the factor \(1/(\sum_j\sqrt{w_j})^2\). An unrestricted menu of deterministic bond labels can generate the exact active random-cluster law. [Proof and finite checks](branches/edge-specific-bonds-on-joined-expanders.md)

@@ -8,6 +8,10 @@ On a coupled hidden-switch NAE family of unbounded treewidth, a local signed sym
 
 On two rails, radius two on the signed quotient gives a perfect word with certainty. On connected ports joined by two-row equalities, the exact witness-completion probability at any radius is \((2/3)^{M(r)}\), where \(M(r)\) counts decisions whose two ports have no visible equality path on a viable prefix. On the same growing expander family a small constant times \(\log n\) leaves exponential full physical cost despite a linear erasure allowance, while a larger constant times \(\log n\) guarantees a perfect word. [Proof](signed-quotient-lookahead-on-nae-prefixes.md) · [Exact controls](../experiments/signed_quotient_nae_lookahead.py)
 
+## Gibbs proposals on learned raw graphs
+
+One sequence of joined-expander layouts at each original strength forces exponential full physical cost for polynomial mixtures on learned graphs of bounded Hall ratio. This includes bounded degree and dense bipartite graphs. Protected groups of increasing size also give a stretched-exponential bound for a small positive power of \(\log n\) in the Hall ratio. A normalized linear-edge clique trial passes all the named covariance floors and fails the physical cut test. [Proof](learned-raw-graphs-on-joined-expanders.md) · [Exact controls](../experiments/learned_joined_raw_graphs.py)
+
 ## Pairwise equilibrium on the printed joined-expander source
 
 At every permitted fixed spacer, a legal layout makes the full physical second moment at least \((31/32)^2 e^{cn}/(\sum_j\sqrt{w_j})^2\) for mixtures of arbitrary site and edge factors on the printed raw graph. Each component may also add \(o(n)\) edges. Conditional on all other raw sites, selected nonneighbors are independent in each component. True donor pins isolate physical neighborhoods where a shared selector interaction gives a uniform positive conditional covariance even after all hidden variables are summed. [Proof](pairwise-sources-on-joined-expanders.md) · [Exact checks](../experiments/joined_pairwise_source.py)
