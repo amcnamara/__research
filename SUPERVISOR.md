@@ -1,6 +1,6 @@
 # P versus NP research supervisor
 
-Run this audit hourly, on the UTC hour, in the existing P versus NP research chat. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below. The 2026-11-28T03:00:00+00:00 invocation is one instance of this template.
+Run the full audit on each UTC hour in the existing P versus NP research chat. At :30 UTC run the brief alignment check below. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below. The 2026-11-28T03:00:00+00:00 invocation is one instance of this template.
 
 ## Hourly goal prompt
 
@@ -19,6 +19,12 @@ Treat P = BQP as an external hypothesis. A rigorous proof that this hypothesis i
 Use the evidence to keep, redirect, combine, or retire intermediate objectives. Give researchers distinct questions where that avoids duplicated effort. For the leading direction, identify one result that would justify investing more and one that would justify moving on. Carry a promising direction across quiet hours when the evidence still favors it.
 
 Record the reviewed revision and substantive findings in STATE.md. Update STRATEGY.md and FRONTIER.md when the guidance changes, preserving concurrent work. Report the strongest result, your judgment of its novelty and leverage, and the team’s next priority. If little changed, say so briefly and identify the outstanding test.
+
+## Half-hour alignment
+
+Read changed ticket handoffs and recent proof commits. Ask whether a verified finding changes an active researcher’s next test. Route it only to the affected owner at their next checkpoint. Send a verified counterexample that invalidates a live ticket immediately. With no actionable evidence, close the check quietly. Keep the last full audit’s reviewed revision as the next hourly baseline. Researcher checkpoints remain 20 minutes apart at most, with 60-minute renewable claims.
+
+Plan for up to ten Astra-high researchers. Use the actual claims to determine staffing. Give each researcher one precise sampler class, connected instance family and decisive test within their assignment. Concentrate independent replication on findings that would redirect several tickets. Judge the half-hour cadence after an active day by the obsolete tests researchers confirm they avoided.
 
 ## Coordinating researchers
 
