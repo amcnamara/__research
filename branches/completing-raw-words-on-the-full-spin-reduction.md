@@ -48,7 +48,7 @@ A SAT decision algorithm can find a perfect assignment of the printed satisfiabl
  D(Q\|\pi_X)\le\mathbb E_Q[-\log\pi_X(X)]
  \le N(\log1.74+\beta\log(1/\lambda))\le0.57N.
 \]
-This permits a distribution over many satisfying outputs. The verification and amplification apply to both the RP and BQP procedures. The equivalence characterizes the remaining uniform construction at a specified tolerance. It does not supply that construction.
+This permits a distribution over many satisfying outputs. The verification and amplification apply to both the RP and BQP procedures. Using an NP decision oracle gives the stronger conclusion of simultaneous multiplicative accuracy at every full physical atom, including rare atoms. Calibrated affine hashing applies to the polynomial-bit expansion of the positive integerized weights. Simulating this oracle by a SAT algorithm proves the converse even for near-pointwise quantum generation. The construction of an oracle-free circuit remains open. [Isolation proof and primary references](isolating-weighted-physical-configurations.md)
 
 ## The coarse raw optimization problem
 
@@ -68,3 +68,5 @@ For the matching upper bounds, fix any raw word. At any fixed homogeneous select
 Returning zero for word search and the midpoint of this computable interval on the log scale for value estimation proves the upper bounds. The constants describe the two sides of a tunable leading asymptotic coefficient. The maximum at one particular fixed choice of couplings can depend on the source.
 
 These statements exhibit a global search cost after the model's individual raw weights and its conditional sampling problem have both become tractable. A uniform classical or quantum constructor attaining the sufficient YES guarantee on all reduced inputs remains open.
+
+The independent rational checker exhausts 384 signed private-gate comparisons and 2,048 complete isolated Boolean configurations on each of a YES and a NO fixture at each of three penalties. It checks the exponent inequalities separately from the finite examples. At penalty two to the power minus 192, both four-selector log-weight ratios per selector round to 0.693147181. [Clamped-word control](../experiments/clamped_raw_word_gap.py)
