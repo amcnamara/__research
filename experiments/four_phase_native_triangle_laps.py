@@ -4,9 +4,12 @@ from collections import Counter
 from fractions import Fraction as F
 from functools import cached_property, lru_cache
 from itertools import product
+from random import SystemRandom
+from types import SimpleNamespace
 
 from budgeted_cuts_on_euler_clause_orders import triangle_law
-from passive_packet_perfect_sample import weighted_index
+from known_parent_xor_gas import WeightedGas, chart_selector
+from passive_packet_perfect_sample import coin, weighted_index
 from walls_on_three_frustrated_triangle_laps import PATTERNS, positions_by_triangle
 
 
@@ -33,8 +36,9 @@ class FourPhaseLaps:
         self.full_labels = tuple(tuple(self._slot_bits(v, a) for a in range(32)) for v in range(n))
         rows = [set() for _ in range(n)]
         for i, mark in enumerate(self.order):
-            previous = (i//n)*n + (i-1) % n
-            u, v = mark//3, self.order[previous]//3
+            if i % n == 0:
+                continue
+            u, v = mark//3, self.order[i-1]//3
             rows[u].add(v)
             rows[v].add(u)
         self.ports = tuple(map(frozenset, rows))
@@ -86,7 +90,7 @@ class FourPhaseLaps:
         return (1 << (2*self.length+1)) * self.t**(3*self.length//2)
 
     def phase(self, labels):
-        counts = Counter(a//8 for a in labels if not a % 8)
+        counts = Counter(a//8 for v, a in enumerate(labels) if not self.full_labels[v][a][1] & ~self.starts)
         return next((p for p, count in counts.items() if 2*count > self.n), None)
 
     @property
@@ -130,3 +134,104 @@ class FourPhaseLaps:
             word[packet.left] = left
             word[packet.helpers[0]] = rng.randrange(2) if left or right else weighted_index((self.t, 1), rng)
         return word
+
+    def residual_at(self, rank):
+        """Return the residual word owning this integer rank, or reject an unused rank."""
+        for b, h, phase in self.enumerate_words(canonical=True):
+            if phase is None:
+                mass = self.integer_weight(*self.exponents(b, h, "open"))
+                if rank < mass:
+                    return b, h
+                rank -= mass
+        return None
+
+    def prepare_sampler(self):
+        """Exact on the two internal-wall promises proved for typical stratified orders."""
+        if self.penalty < 256:
+            raise ValueError("the four-phase envelope requires at least the native cold penalty")
+        charts = [PhaseGas(self, p) for p in range(4)]
+        envelope = F(1, 32**self.n)
+        choose = chart_selector([*charts, SimpleNamespace(host=frozenset())], [1, 1, 1, 1, envelope])
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            while True:
+                branch = choose(rng)
+                if branch == 4:
+                    pair = self.residual_at(rng.randrange(self.integer_scale // envelope.denominator))
+                else:
+                    pair = charts[branch].majority_pair(rng)
+                if pair is None:
+                    continue
+                b, h = pair
+                for j in range(3):
+                    h ^= rng.randrange(2) << (j*self.n)
+                if coin(self.weight(b, h, "printed") / self.weight(b, h, "open"), rng):
+                    return self.complete(b, h, rng)
+        return draw
+
+
+LABEL_RATE = F(1, 1 << 14)
+SUPPORT_RATE = 31*LABEL_RATE
+# At least one whole energy unit on every nonempty canonical component. At
+# larger sizes its s/18 lower bound gives the geometric tail on a degree-six host.
+VACANCY_WIDTH = (sum(36**(s-1)*31**s for s in range(1, 19))*F(1, 1 << 256)
+                 + SUPPORT_RATE*(36*SUPPORT_RATE)**18/(1-36*SUPPORT_RATE))
+
+
+class PhaseGas(WeightedGas):
+    def __init__(self, law, phase):
+        self.law, self.phase_index = law, phase
+        self.baseline = 8*phase
+        self.options = tuple(tuple(a for a in range(32) if a != self.baseline
+                                   and not (law.full_labels[v][a][1] & law.starts)) for v in range(law.n))
+        super().__init__(law.ports, [SUPPORT_RATE]*law.n, self.component_mass, self.thin_labels)
+
+    def decoration_weight(self, sites, labels):
+        word = [self.baseline]*self.law.n
+        for v, a in zip(sites, labels, strict=True):
+            word[v] = a
+        return self.law.weight(*self.law.packed(word), "open")
+
+    @lru_cache(maxsize=512)
+    def component_mass(self, component):
+        if 2*len(component) > self.law.n:
+            return F(0)
+        sites = sorted(component)
+        return sum(self.decoration_weight(sites, labels) for labels in product(*(self.options[v] for v in sites)))
+
+    def draw_decoration(self, component, rng):
+        if 2*len(component) > self.law.n:
+            return None
+        sites = sorted(component)
+        # Give each of the 31 nonbaseline labels a uniform proposal slot. A
+        # forbidden start flag makes its slot empty and keeps the thinning exact.
+        labels = []
+        for v in sites:
+            slot = rng.randrange(31)
+            if slot >= len(self.options[v]):
+                return None
+            labels.append(self.options[v][slot])
+        weight = self.decoration_weight(sites, labels)
+        return dict(zip(sites, labels)) if coin(weight/LABEL_RATE**len(sites), rng) else None
+
+    def thin_labels(self, component, rng):
+        return self.draw_decoration(component, rng) is not None
+
+    def bounds(self, graph, v, relative_width):
+        if VACANCY_WIDTH <= relative_width:
+            return F(1), 1+VACANCY_WIDTH
+        return super().bounds(graph, v, relative_width)
+
+    def majority_pair(self, rng):
+        components = self.sample(self.host, rng)
+        if 2*sum(map(len, components)) >= self.law.n:
+            return None
+        labels = [self.baseline]*self.law.n
+        for component in components:
+            decoration = self.draw_decoration(component, rng)
+            while decoration is None:
+                decoration = self.draw_decoration(component, rng)
+            for v, label in decoration.items():
+                labels[v] = label
+        return self.law.packed(labels)
