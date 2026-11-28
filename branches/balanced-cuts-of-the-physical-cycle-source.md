@@ -55,3 +55,41 @@ A mixture of \(r\) conditional products, each with its own balanced partition, h
 Arbitrary inhomogeneous nearest-neighbor fields on the source cycle have a balanced separator of two sites. Range \(o(n)\) Gibbs factors on cyclic intervals have a balanced separator of two buffers of total size \(o(n)\); two roughly equal remaining arcs work. These applications use a factorization of the actual source density. A finite-radius generator using shared or overlapping randomness need not have this conditional independence.
 
 There is also a consequence for laws depending only on the wall count and number of ones. Cut the cycle into two arcs, retaining the two separating sites in \(S\). Conditional on their values, both statistics are sums of the two arc contributions and known boundary constants. Conditioning further on the left arc's two contributions uses at most \((n+1)^2\) possibilities. Under any law whose atom is a function of the two totals, the two arcs now factor, including when the function has zeros. Hence even using the *true joint histogram* of those statistics, uniformly inside each fiber, incurs exponential cost. For any fixed block length \(b\), the same argument applies to arbitrary histograms of all cyclic length-\(b\) source words: use two separating buffers of length \(b\) and at most \((n+1)^{2^b}\) possible count vectors on one arc. The field which passes the earlier single-wall test belongs to the two-statistic family for every value of its parameters.
+
+## Separators in a representation with hidden variables
+
+Suppose a proposal is the visible marginal of a finite graphical model with nonnegative factors. In the primal graph each factor scope is a clique. Delete a separator bag \(B\) whose remaining components can be grouped into two sides, each containing at least \(\delta n\) source sites. Take \(S\) to be the visible sites of the bag, and let
+\[
+             A_B=\prod_{u\in B\ {\rm hidden}}|\mathcal A_u|
+\]
+be the number of possible hidden bag assignments. Conditional on the entire bag, the two sides factor, including after summing away their own hidden sites. For each hidden bag assignment of positive probability its conditional visible law is therefore a product across the cut given \(S\). Mixing over that assignment costs at most \(A_B\) terms. This also allows the distribution of the hidden bag given \(S\) to vary with its visible value. The theorem gives \(H(\pi_X,Q)\le\sqrt{A_B}\,e^{-cn}\), and every physical completion has \(C_{\rm full}\ge e^{2cn}/A_B\). The balance concerns the number of **visible** source sites. Hidden-only components may be put on either side.
+
+For example, take a tree decomposition of width \(w\) with \(w+1\le n/4\), regardless of the number of hidden vertices. Assign each source site a unit weight at any one bag containing it. A weighted centroid bag leaves at most \(n/2\) assigned weight in each branch of the decomposition tree. Each graph component outside that bag belongs to one branch, by connectedness of the bags of a vertex and the edge-cover property. The remaining components consequently have at most \(n/2\) visible sites apiece and at least \(3n/4\) in total. If one contains at least \(n/4\), put it on the first side. Otherwise accumulate components until reaching \(n/4\), with total less than \(n/2\). Either choice leaves at least \(n/4\) on the other side. Use the theorem with \(\delta=1/4\). If all hidden alphabets have size at most \(a\), the second moment is at least \(e^{2cn}/a^{w+1}\). This excludes sublinear treewidth at fixed alphabet and polynomial second moment. For nonuniform alphabets the same argument charges \(\log A_B\) on the actual balancing bag.
+
+## Nonnegative decomposable circuits
+
+Let a circuit on the visible and any finite hidden variables have nonnegative unary or constant leaves, nonnegative weighted sums on identical scopes, and binary products on disjoint scopes. Assume its root covers all visible sites and its normalized function is the proposal law. Sum over hidden variables at the leaves. Smoothness permits the sum to pass through each sum gate, and disjoint scopes permit it to pass separately through the two factors of a product gate.
+
+A circuit with \(s\) gates now yields a mixture of at most \(s\) balanced products. Start from the root, expand all children of a sum and follow the child with more visible variables at a product, retaining its sibling as a factor on the complementary sites. Use any fixed tie rule. Stop the first time the followed gate has at most \(2n/3\) visible sites. Its last decrease was from a product of scope larger than \(2n/3\), so the stopped scope contains more than \(n/3\) sites. Every occurrence stopping at gate \(g\) contributes its function times a nonnegative function on its complement. Grouping all such occurrences at \(g\) still gives just one product, even when the DAG shares gates. Normalize each nonzero product and use its total mass as its mixture weight. Thus \(H(\pi_X,Q)\le\sqrt{s}\,e^{-cn}\) and \(C_{\rm full}\ge e^{2cn}/s\), with \(\delta=1/3\). The constants and the required spacer length correspond to that balance. The circuit may be chosen from the whole printed layout. Products of larger fan-in can first be binarized, charging the resulting gate count. [Prior balanced-gate decomposition on source coordinates](sampler-counterexamples.md)
+
+## Repairs chosen after seeing the sampled word
+
+Let \(Q\) be a mixture of \(r\) conditional products as in the theorem. After drawing \(x\), use an arbitrary randomized rule \(T(y\mid x)\) to change at most \(k\) source bits. The decision may depend on the entire word and on further information from the proposal, since this information can be integrated into the conditional kernel. Put \(V_k=\sum_{j=0}^k {n\choose j}\). Pointwise \(QT(y)\le\sum_{|e|\le k}Q(y\oplus e)\). Each fixed translation of \(Q\) preserves its mixture representation with the same cuts, including translations of separator bits. Square-root subadditivity yields \(H(\pi_X,QT)\le V_k\sqrt r\,e^{-cn}\).
+
+A second bound uses the isolated weight ratio \(D=\lambda^{-1}t^{-2}\). For any fixed selectors, flipping one source bit changes its pin weight by a factor at most \(\lambda^{-1}\) in either direction and changes at most two wall weights, each by a factor at most \(t^{-1}\). Summing over selectors gives \(P_X(y)/P_X(x)\le D^k\) inside a radius-\(k\) ball. Hence
+\[
+ \begin{split}
+ H(P_X,QT)
+ &\le \sum_x\sqrt{P_X(x)Q(x)}
+      \sum_{y:\,d(x,y)\le k}\sqrt{T(y\mid x)}\sqrt{P_X(y)/P_X(x)}\\
+ &\le \sqrt{V_k D^k}\ H(P_X,Q).
+ \end{split}
+\]
+The second step is Cauchy–Schwarz on the at most \(V_k\) outputs. Transfer the isolated affinity by the same \(\rho^{M/2}\) comparison as before. With the common weakened exponent \(c\) of the physical theorem this gives
+\[
+ H(\pi_X,QT)\le\sqrt r\,e^{-cn}\min\{V_k,\sqrt{V_kD^k}\},\qquad
+ C_{\rm full}\ge \frac{e^{2cn}}{r\min\{V_k^2,V_kD^k\}} .
+\]
+In particular every \(k=o(n)\) and \(r=e^{o(n)}\) retain exponential cost. A sufficiently small fixed positive edit fraction also works, using \(V_k\le\exp[n h(k/n)]\) for \(k/n\le1/2\), with \(h\) the binary entropy in nats. When the edit budget can be exceeded with probability \(\theta\), the good subkernel obeys the same affinity bound and the rest contributes at most \(\sqrt\theta\). A bound on the mean edit count alone permits an exact target draw with probability \(1/n\). Such a rule uses at most one edit in expectation yet has \(C_{\rm full}\le n\) when the remaining physical variables are completed exactly.
+
+The finite covariance control sums the isolated native model on eight source spins and 25 Margulis selectors under four layouts. In all twelve tested pair tables the covariance is strictly positive, including after summing a third eligible spin. It also checks the selector-path determinant for all 256 exterior words of a four-site chain. The asymptotic separator and repair bounds above follow from the uniform affinity proof. [Exact covariance and conditional-product checks](../experiments/selector_correlations_between_separated_cycle_spins.py)
