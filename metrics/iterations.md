@@ -1433,3 +1433,7 @@ The signed `aaa9a417` archive checked an exact rank-three feasible Gram, all 300
 ## Computing physical cycle histogram weights · November 28, 2026 UTC
 
 The signed `0abde152` archive verified 36 twisted trace factorizations, 1,296 boundary ratios, 2,560 clamped transfers over 4,096 complete source-selector words, 184 exact fiber scores and 280 repeated-block examples. The new construction controls every histogram's mass and scores in expected polynomial time over drawn histograms. [Proof and checker](../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
+
+## The minimum ordinary loss after locally feasible NAE pair choices · November 28, 2026 UTC
+
+The signed `56fe61d5` archive reproduced 216 rail radius and switch cases and 72 paired-link projections. Exact fair passing at \(L=2\) was \(279/4096\). For a three-group cycle the literal \(2^{18}\)-word table checked all 19,683 prefix histories at radius four for each of two signings. A twelve-port matching fixture passed all 3,498 balanced cuts. [Theorem](../branches/a-gap-robust-incidence-lookahead-obstruction.md) · [Checker](../experiments/gap_robust_nae_neighborhoods.py)

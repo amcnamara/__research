@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two fully constrained rails transmit any selected cross-rail opposition to \(4L\) late ordinary failures beyond a linear lookahead radius. With bounded prefix components, balanced cuts among the ports instead force an extensive minimum at logarithmic radius even after linear erasures. The raw passing-event mass transfers both bounds to full physical importance cost. [Proof](../branches/a-gap-robust-incidence-lookahead-obstruction.md)
+
 A split ternary color at each packet boundary yields a six-state homogeneous path and a selector defect bound uniform in raw pins. Deterministic clamped counts at the least legal spacer give dyadic raw probabilities and an exactly scored histogram proposal with expected polynomial cost. [Packet-ordered physical cycle](../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
 
 The clean center-side XOR transport and a uniform lower bound on its incorrect bridge predictions give a strict edit saving at every positive independent output noise rate. Disjoint noisy matched bits and noisy parity observations give converses for arbitrary cut products. [Thermal star-chain threshold bounds](../branches/noisy-center-side-edits-on-the-xor-star-chain.md)

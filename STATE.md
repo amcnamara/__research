@@ -22,6 +22,10 @@ Keeping every central bit equal to its occurrence ports instead gives a single c
 
 At explicit fixed compiler strengths, an expected-polynomial-time sampler leaves a positive linear number of hidden edge signs unread before every raw draw and has bounded full physical importance cost after exact conditional completion. The previously proved necessary upper fraction is \(9p/4\). A modified sampler leaves \(\lceil pn\rceil\) unread, has a uniformly bounded pointwise likelihood ratio and admits a deterministic fully polynomial relative score at every word, including rare words. The sharp fraction remains open. [Initial construction](branches/skipping-signs-on-a-physical-path.md) · [Pointwise proof and scorer](branches/scoring-a-capped-physical-path-sampler.md)
 
+## Below-threshold repairs at growing incidence radius · November 28, 2026
+
+On a satisfiable two-rail source, uniform opposed pairs with radius \(2L+3\) reach a feasible prefix whose minimum ordinary loss is \(4L\) with probability \(1-(2/3)^L\). The maximal passing threshold is \((21L-4)/8\). The exact completion probability is known at every radius. A separate logarithmic-radius source resists erasing a linear number of prefix equations even though each prefix component has at most five sites. Both give exponential full physical cost after polynomial retries. [Proof and constructive repairs](branches/a-gap-robust-incidence-lookahead-obstruction.md)
+
 ## Incidence lookahead and repair on a wired NAE chain · November 28, 2026
 
 For uniform feasible opposed pairs, extending to every nearby future clause still gives superpolynomial physical cost with polynomial retries and fair fallback on a connected source at radius of order \(m/(\log m)^2\). The exact completion transition takes two incidence steps. A polynomial repair preserves every earlier core equation and makes at most \(3k\) ordinary errors, enough to pass once the wires are long. [Proof and checks](branches/incidence-lookahead-on-wired-nae-clauses.md)
