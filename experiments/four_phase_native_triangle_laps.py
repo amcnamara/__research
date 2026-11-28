@@ -1,0 +1,132 @@
+"""Joint even triangle records and private defects on the stratified all-A laps."""
+
+from collections import Counter
+from fractions import Fraction as F
+from functools import cached_property, lru_cache
+from itertools import product
+
+from budgeted_cuts_on_euler_clause_orders import triangle_law
+from passive_packet_perfect_sample import weighted_index
+from walls_on_three_frustrated_triangle_laps import PATTERNS, positions_by_triangle
+
+
+class FourPhaseLaps:
+    def __init__(self, order, penalty_bits=256):
+        self.order = tuple(order)
+        self.length = len(self.order)
+        self.n = n = self.length // 3
+        if (n < 4 or n % 4 or sorted(self.order) != list(range(3*n))
+                or any(mark % 3 != i//n for i, mark in enumerate(self.order))):
+            raise ValueError("supply three even laps with each named edge in its own lane")
+        self.positions = positions_by_triangle(self.order)
+        classes = Counter(tuple(i % 2 for i in row) for row in self.positions)
+        if classes != Counter({pattern: n//4 for pattern in PATTERNS}):
+            raise ValueError("the four even parity-slot classes must have equal sizes")
+        if not isinstance(penalty_bits, int) or penalty_bits < 2 or penalty_bits % 2:
+            raise ValueError("use a positive even bit penalty for rational half-wall weights")
+        self.penalty = penalty_bits
+        self.t = F(1, 1 << penalty_bits)
+        self.half_wall = F(1, 1 << (penalty_bits//2))
+        self.mask = (1 << self.length)-1
+        self.alternating = sum(1 << i for i in range(1, self.length, 2))
+        self.starts = sum(1 << (j*n) for j in range(3))
+        self.full_labels = tuple(tuple(self._slot_bits(v, a) for a in range(32)) for v in range(n))
+        rows = [set() for _ in range(n)]
+        for i, mark in enumerate(self.order):
+            previous = (i//n)*n + (i-1) % n
+            u, v = mark//3, self.order[previous]//3
+            rows[u].add(v)
+            rows[v].add(u)
+        self.ports = tuple(map(frozenset, rows))
+
+    def _slot_bits(self, vertex, label):
+        record, flags = divmod(label, 8)
+        row = self.positions[vertex]
+        z = sum(bit << i for bit, i in zip(PATTERNS[record], row))
+        errors = sum(((flags >> j) & 1) << i for j, i in enumerate(row))
+        return z, errors
+
+    def packed(self, labels):
+        z = flags = 0
+        for v, label in enumerate(labels):
+            bits, errors = self.full_labels[v][label]
+            z |= bits
+            flags |= errors
+        b = z ^ self.alternating
+        return b, (self.mask ^ b) ^ flags
+
+    def previous(self, word, closed):
+        if closed:
+            return ((word << 1) & self.mask & ~self.starts) | ((word >> (self.n-1)) & self.starts)
+        return ((word << 1) & self.mask) | (word >> (self.length-1))
+
+    def exponents(self, b, h, mode):
+        if mode not in ("open", "closed", "printed"):
+            raise ValueError("expected an open, closed or printed successor")
+        previous_b = self.previous(b, mode == "closed")
+        previous_h = self.previous(h, mode == "closed")
+        present = self.mask if mode != "open" else self.mask ^ self.starts
+        helpers = present if mode != "open" else present ^ (self.starts << 1)
+        alternate = (b ^ previous_b) & present
+        walls = (present ^ alternate).bit_count()
+        paid = (alternate & (h ^ ~b)).bit_count()
+        zero_edges = (helpers & ~(h | previous_h)).bit_count()
+        return walls + 2*paid, zero_edges
+
+    @lru_cache(maxsize=2048)
+    def relative_weight(self, half_units, zero_edges):
+        return self.half_wall**half_units * ((1+self.t)/2)**zero_edges
+
+    def weight(self, b, h, mode):
+        return self.relative_weight(*self.exponents(b, h, mode))
+
+    @cached_property
+    def unit(self):
+        """Absolute native weight of the zero-phase geometry and its alternating private word."""
+        return (1 << (2*self.length+1)) * self.t**(3*self.length//2)
+
+    def phase(self, labels):
+        counts = Counter(a//8 for a in labels if not a % 8)
+        return next((p for p, count in counts.items() if 2*count > self.n), None)
+
+    @property
+    def integer_scale(self):
+        return 1 << ((2*self.penalty+1)*self.length)
+
+    @lru_cache(maxsize=2048)
+    def integer_weight(self, half_units, zero_edges):
+        bits = (2*self.penalty+1)*self.length - (self.penalty//2)*half_units - (self.penalty+1)*zero_edges
+        return ((1 << self.penalty)+1)**zero_edges << bits
+
+    def enumerate_words(self, canonical=False):
+        """Stream pairs and their chart ownership, optionally fixing the three free start errors to zero."""
+        for records in product(range(4), repeat=self.n):
+            z = sum(self.full_labels[v][8*p][0] for v, p in enumerate(records))
+            b = z ^ self.alternating
+            phase = next((p for p in range(4) if 2*records.count(p) > self.n), None)
+            candidates = [sum(1 << i for i in self.positions[v]) for v, p in enumerate(records) if p == phase]
+            for h in range(1 << self.length):
+                flags = h ^ (self.mask ^ b)
+                if canonical and flags & self.starts:
+                    continue
+                flags &= ~self.starts
+                has_majority = candidates and 2*sum(not (m & flags) for m in candidates) > self.n
+                yield b, h, phase if has_majority else None
+
+    @cached_property
+    def literal(self):
+        return triangle_law(self.order, [(0, 1)]*self.length, frustrated=range(self.n))
+
+    def complete(self, b, h, rng):
+        """Draw the original Boolean sites conditional on this geometry and private word."""
+        word = {v: rng.randrange(2) for v in self.literal.core.variables}
+        for v, (first, second, _) in enumerate(self.positions):
+            word[2*v+2] = word[2*v+1] ^ ((b >> first) & 1)
+            word[2*v+3] = word[2*v+2] ^ ((b >> second) & 1)
+        for i, transfer in enumerate(self.literal.transfers):
+            packet = transfer.packet
+            left = (h >> i) & 1
+            right = (h >> ((i+1) % self.length)) & 1
+            word[packet.left] = left
+            word[packet.helpers[0]] = rng.randrange(2) if left or right else weighted_index((self.t, 1), rng)
+        return word
