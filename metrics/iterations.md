@@ -1407,3 +1407,7 @@ A complete incidence reduction preserves loss at fixed central word with at most
 ## Unsigned global move menus on a physical signed expander · November 28, 2026 UTC
 
 The signed `69d8d8f7` archive reproduced 17,920 direct clause losses, 135 exact matching tables, a 32-site deterministic signing and all 183 first exits from 42 reachable inner words at 128 sites. Another control checked 1,281 possible endpoints of unsigned state-dependent moves. The 18-site fixture retained one failed sufficient matching test outside the asymptotic guarantee. [Proof](../branches/unsigned-move-menus-on-a-hidden-gauge.md) · [Reproducer](../experiments/unsigned_raw_move_menus.py)
+
+## Cold-start clock test on the physical positive cycle · November 28, 2026 UTC
+
+The 6749c107 archive passed 54 literal endpoint conditionals, 13,824 three-copy certificates, 3,159 first-literal placements, 336 satisfying cover words and 936 miniature-ring transitions. The certified mean lower bound at 0.4 sweeps is 0.14494368 minus 0.00269719. The early probability of a passing word is exponentially small. [Proof](../branches/cold-joint-scan-on-the-positive-triple-cycle.md) · [Checker](../experiments/cold_joint_cycle_scan.py)

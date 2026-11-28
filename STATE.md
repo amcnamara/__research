@@ -42,6 +42,10 @@ For all permitted fixed spacers, exponential physical importance cost persists o
 
 For every fixed library of at most $2^{n/9}$ flip masks of arbitrary sizes there is a balanced signed equality expander on which invariant physical raw updates from zero have passing probability at most $T2^{-n}$. The signing can be constructed in polynomial time for a polynomial explicit library. A signing-independent state-dependent transition graph of polynomial outdegree also fails, with hit probability at most $T2^{-2n/3}$. The weights selecting the moves may use all signs. [Proof and exact controls](branches/unsigned-move-menus-on-a-hidden-gauge.md)
 
+## The microscopic cold start on the positive triple cycle · November 28, 2026
+
+At the original strengths, starting every microscopic site at zero makes the raw weight cross $0.14n$ within $0.41$ random-scan sweeps with high probability, on every legal layout. From conditionally equilibrated private sites even $n/8$ is exponentially unlikely on this horizon. The probability of a passing word still decays exponentially through the same deadline. On a legal layout some of those early trajectories satisfy every clause with probability at least $e^{-n}$. Later polynomial-time passing is open. [Cold-start clock proof](branches/cold-joint-scan-on-the-positive-triple-cycle.md)
+
 ## Passive escape on a signed bipartite expander · November 28, 2026
 
 The physical raw law on a 9-regular signed expander has a Hamming shell of mass at most $2^{-n}$ times the all-zero atom. Starting from zero, any invariant sequence of updates of radius at most $7n/16$ reaches a passing word by time $T$ with probability at most $T2^{-n}$. A tree-recovered gauge defines a radius-$n/2$ exact Gibbs update with near-unit passing probability at the fixed clamped-sampling constants. Its two-word rejection construction also applies to any polynomially enumerable cell. [Signed-expander bounds](branches/passive-escape-on-a-signed-expander.md)
