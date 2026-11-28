@@ -11,8 +11,9 @@ from four_phase_threshold_counts import phase_counts
 from joint_parity_messages_for_clause_windows import BlockWindowLaw
 from dense_lap_partition_count import (
     combine_chart_intervals, endpoint_names, gas_partition_interval, partition_interval,
-    retained_seam_interval, seam_average, seam_chart_interval,
+    marked_chart_interval, retained_seam_interval, seam_average, seam_chart_interval,
 )
+from pinned_dense_lap_counts import pinned_partition_interval
 
 
 def start_flips(law):
@@ -32,7 +33,7 @@ def native_seam(law, b, h):
             weight *= law.t
         for i in (first, first + 1):
             j = (i - 1) % law.length
-            if not ((h >> i) & 1 or (h >> j) & 1):
+            if ((h >> j) & 1, (h >> i) & 1) == law.helper_corners[j]:
                 weight *= (1 + law.t) / 2
     return weight
 
@@ -64,6 +65,84 @@ def endpoint_controls(law):
     for _ in range(64):
         check([rng.randrange(32) for _ in range(law.n)])
     return 8 * (4 * len(names) * 32 + 64)
+
+
+def signed_join_controls():
+    order = layout(4, 73)
+    rng = Random(715)
+    corners = tuple(product(range(2), repeat=2))
+    checked = 0
+    for start in (0, 4, 8):
+        for left, right in product(corners, repeat=2):
+            signing = [(0, 0)] * len(order)
+            signing[start-1], signing[start] = left, right
+            law = FourPhaseLaps(order, helper_corners=signing)
+            floor = (law.half_wall * (1 + law.t) / 2)**3
+            for _ in range(8):
+                labels = [rng.randrange(32) for _ in range(law.n)]
+                b, h = law.packed(labels)
+                expected = sum(law.weight(b, h ^ mask, "printed") for mask in start_flips(law))
+                expected /= 8 * law.weight(b, h, "open")
+                assert floor <= seam_average(law, labels) == expected
+                checked += 1
+
+    # All three joins have a wall. Each of their two start values triggers
+    # exactly one helper, attaining the geometric-mean lower bound.
+    labels = (0, 0, 16, 8)
+    b, h = law.packed(labels)
+    signing = [(0, 0)] * len(order)
+    for start in (0, 4, 8):
+        before = (start-1) % law.length
+        assert ((b >> before) & 1) == ((b >> start) & 1)
+        signing[before] = ((h >> before) & 1, 0)
+        signing[start] = (1, (h >> (start+1)) & 1)
+    sharp = FourPhaseLaps(order, helper_corners=signing)
+    assert seam_average(sharp, labels) == floor
+    return checked
+
+
+def signed_count_guards():
+    order = layout(4, 73)
+    signing = [(0, 0)] * len(order)
+    signing[2] = (1, 1)
+    law = FourPhaseLaps(order, helper_corners=signing)
+    # Even equal unit empty weights do not put a signed input in this theorem.
+    assert law.empty_weights == (1, 1, 1, 1)
+    gas = PhaseGas(law, 0)
+    eps = Fraction(1, 4)
+    intervals = [(1, 1)] * 4
+    operations = [
+        lambda: partition_interval(law, eps),
+        lambda: partition_interval(law, Fraction(1, 1 << 256)),
+        lambda: pinned_partition_interval(law, eps, {0: 0}, {0: 1}),
+        lambda: retained_seam_interval(gas, 0, eps),
+        lambda: seam_chart_interval(gas, 0, eps),
+        lambda: marked_chart_interval(gas, 0, eps, {0}, lambda labels: 1),
+        lambda: combine_chart_intervals(law, intervals, intervals),
+    ]
+    for operation in operations:
+        try:
+            operation()
+        except ValueError as error:
+            assert "positive helper" in str(error)
+        else:
+            raise AssertionError("unsigned partition entry point accepted a signed law")
+    # A single already-certified gas uses its own rates and its own empty unit.
+    # Those native cold bounds cannot be applied to a warm model.
+    signing = [(0, 1)] * len(order)
+    native = PhaseGas(FourPhaseLaps(order, helper_corners=signing), 0)
+    warm = PhaseGas(FourPhaseLaps(order, penalty_bits=2, helper_corners=signing), 0)
+    graph = frozenset({0})
+    lo, hi = gas_partition_interval(native, graph, eps)
+    assert lo <= 1 + native.component_mass(graph) <= hi
+    assert 1 + warm.component_mass(graph) == Fraction(7, 4)
+    try:
+        gas_partition_interval(warm, graph, eps)
+    except ValueError as error:
+        assert "256" in str(error)
+    else:
+        raise AssertionError("native gas interval accepted a two-bit penalty")
+    return len(operations) + 1
 
 
 def component_sizes(ports, support, seam):
@@ -198,5 +277,7 @@ if __name__ == "__main__":
     four = FourPhaseLaps(layout(4, 73))
     eight = FourPhaseLaps(layout(8, 73))
     print("Printed versus open microscopic seam factors", endpoint_controls(four) + endpoint_controls(eight))
+    print("Signed join averages, sharp three-wall fixture and unsigned count guards",
+          signed_join_controls(), signed_count_guards())
     print("Complete chart labelings checked against the five exact native sectors", sum_all_charts(four))
     print("Induced hosts and labelings including adjacent and separated interior sites", partial_hosts(eight))

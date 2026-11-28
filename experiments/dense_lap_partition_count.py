@@ -34,7 +34,8 @@ def seam_average(law, labels):
     """Exact printed/open factor averaged over three fair starts, using only endpoint labels.
 
     labels can be a full sequence or a mapping on the distinct endpoint names.
-    The unsigned helper corner is 00. No incoming start flag in labels is used.
+    The two outgoing packet corners at each join determine its helper weights.
+    The incoming start flags in labels are summed out.
     """
     def bits(i):
         label = labels[law.order[i] // 3]
@@ -43,23 +44,31 @@ def seam_average(law, labels):
         return b, 1 ^ b ^ ((label >> lane) & 1)
 
     half_helper = (1 + law.t) / 2
+    corners = getattr(law, "helper_corners", None)
     average = F(1)
     for start in range(0, law.length, law.n):
-        before_b, before_h = bits((start - 1) % law.length)
+        before = (start - 1) % law.length
+        before_b, before_h = bits(before)
         start_b, _ = bits(start)
         _, after_h = bits(start + 1)
-        if start_b == before_b:
-            charge_zero = charge_one = law.half_wall
-        else:
-            charge_zero = law.t if start_b == 0 else F(1)
-            charge_one = law.t if start_b == 1 else F(1)
-        # The two omitted helpers have a 00 corner only when the start is zero.
-        average *= (charge_zero * half_helper**(2 - before_h - after_h) + charge_one) / 2
+        incoming_corner = corners[before] if corners is not None else (0, 0)
+        outgoing_corner = corners[start] if corners is not None else (0, 0)
+        total = F(0)
+        for start_h in (0, 1):
+            charge = law.t if start_h == start_b else 1
+            if start_b == before_b:
+                charge = law.half_wall
+            incoming = (before_h, start_h) == incoming_corner
+            outgoing = (start_h, after_h) == outgoing_corner
+            total += charge * half_helper**(incoming + outgoing)
+        average *= total / 2
     return average
 
 
 def gas_partition_interval(gas, graph, epsilon):
-    """Telescope certified insertion ratios on an induced host at relative width epsilon."""
+    """Telescope certified insertion ratios, in units of the gas's empty configuration."""
+    if isinstance(gas, PhaseGas) and gas.law.penalty < 256:
+        raise ValueError("the triangle gas insertion bounds require a penalty of at least 256 bits")
     epsilon = _accuracy(epsilon)
     graph = frozenset(graph)
     if not graph <= gas.host:

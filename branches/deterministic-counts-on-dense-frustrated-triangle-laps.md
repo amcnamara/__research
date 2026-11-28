@@ -31,9 +31,19 @@ $$
 
 Omitting configurations with $X_B>L$ loses at most $2^{|B|-L} Z_\alpha$. With a relative enclosure of width $\xi$ at every terminal partition and for the whole gas, the retained sum has interval width at most $\xi Z_\alpha$. Its additional upper tail costs at most $(1+\xi)2^{|B|-L} Z_\alpha$. Nonnegative terms let all terminal errors use the same relative precision. The number of recursion branches is at most $\exp(O(|B|+L))$. To see this, order the marked roots, record vacancy or the component size at each visited root, and encode each occupied set by a depth-first return walk and one of at most 31 decorations per site. All these encodings take $O(|B|+L)$ bits. Each deletion and terminal count costs polynomial time in $n$ and $1/\xi$.
 
+## Averaging the three starts for signed helper corners
+
+The local join calculation accepts any supplied helper corners. Write $q=(1+t)/2$. At a lap start let $y$ be its free private bit. For each $y\in\{0,1\}$, multiply its geometric charge by $q$ for each of the incoming and outgoing helper corners matched by that choice. The printed packet immediately preceding the start specifies the incoming corner. The packet at the start specifies the outgoing corner. The two resulting weights $v_0,v_1$ have product at least $tq^2$. Indeed, the geometric charges are either both $\sqrt t$ or are $1,t$. Each incident helper can match at most one choice of $y$. The three starts are independent in the open reference. The arithmetic–geometric mean inequality gives the following pointwise lower bound for their average, for every legal geometry, every canonical private word and every signing:
+
+$$
+ \prod_{j=1}^3 \frac{v_{j,0}+v_{j,1}}2 \ \ge\ (\sqrt t\,q)^3 .
+$$
+
+Equality occurs on a 204-clause input. In the four-name layout with seed 73, canonical labels $(0,0,16,8)$ put a wall at each printed join. At each start choose the incoming forbidden pair $(h_{\rm before},0)$ and the outgoing pair $(1,h_{\rm after})$. Each choice of the start bit then matches exactly one helper. The independent controls compare all 16 ordered corner pairs at each join to the exact signed printed/open sum. The two partition approximation entry points apply their original positive-helper check before evaluating phase masses or choosing an exact fallback. Counting an individual certified gas uses the gas's own rates and empty-weight units.
+
 ## Relative precision and evidence
 
-The unconditional printed join payoff is at least $J=t^3[(1+t)/2]^6$ for every configuration, with any start flags. Hence $T_{\varnothing}\ge J(S-4\cdot8^{-n})\ge JS/2$, since $S\ge4$. It is also at least $1/8$, by the planted printed word. Conditional on every other name, any fixed choice of a named geometry record and its three physical private bits has probability at least
+The printed join payoff averaged over the starts is at least $J=(\sqrt t(1+t)/2)^3$ for every canonical configuration. Hence $T_{\varnothing}\ge J(S-4\cdot8^{-n})\ge JS/2$, since $S\ge4$. It is also at least $1/8$, by the planted printed word. Conditional on every other name, any fixed choice of a named geometry record and its three physical private bits has probability at least
 
 $$
  c=(t/2)^6/32.

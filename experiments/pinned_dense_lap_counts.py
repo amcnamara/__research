@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 
-from dense_lap_partition_count import marked_chart_interval, partition_interval
+from dense_lap_partition_count import _unsigned, marked_chart_interval, partition_interval
 from four_phase_native_triangle_laps import PhaseGas
 from four_phase_threshold_counts import _pins, phase_counts
 
@@ -52,8 +52,7 @@ def pinned_partition_interval(law, epsilon, records=None, private=None):
     epsilon = min(F(1), F(epsilon))
     if epsilon <= 0:
         raise ValueError("epsilon must be positive")
-    if law.penalty != 256 or any(a or b for a, b in getattr(law, "helper_corners", ())):
-        raise ValueError("the bound uses the original cold weight and positive helper clauses")
+    _unsigned(law)
     records = _pins(records, law.n, 4)
     private = _pins(private, law.length, 2)
     if not records and not private:
@@ -83,7 +82,7 @@ def pinned_partition_interval(law, epsilon, records=None, private=None):
         exact = law.unit * F(sum(weights.values()), law.integer_scale)
         return exact, exact
 
-    join_floor = law.t**3 * ((1+law.t)/2)**6
+    join_floor = (law.half_wall * (1+law.t)/2)**3
     relative_scale = evidence_floor * join_floor / 2
     precision = epsilon * relative_scale / 32
     # Each binary bit of additional total component cutoff halves the omitted tail.
