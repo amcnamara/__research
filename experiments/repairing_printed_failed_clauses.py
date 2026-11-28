@@ -7,8 +7,8 @@ from random import Random, SystemRandom
 
 from anchored_independent_center_trap import zero_gauge
 from passive_augmented_window_sample import AugmentedWindowRing
-from sampling_a_random_clause_forest import cycle_image, padded_image
-from two_block_raw_spin_search import loss
+from sampling_a_random_clause_forest import cycle_image
+from two_block_raw_spin_search import clone, loss
 
 
 def compact(rows):
@@ -81,9 +81,14 @@ def projected_controls():
     count = 0
     examples = [[(1,), (-1, 2)], [(1, 2), (-2, 3)], [(1, 2, 3), (-2, -3, 1)]]
     for base in examples:
-        rows, _, _, fibers = padded_image(base)
+        work, consistency, fibers = clone(base)
         q = sum(map(len, base))
-        variables = max(abs(v) for row in rows for v in row)
+        rows, variables = [], q
+        for clause in work+consistency:
+            pads = tuple(range(variables+1, variables+4-len(clause)))
+            variables += len(pads)
+            rows.extend(clause+tuple(s*v for s, v in zip(signs, pads))
+                        for signs in product((-1, 1), repeat=len(pads)))
         for source in product(range(2), repeat=max(fibers)):
             spin = [0]*variables
             for v, ports in fibers.items():
