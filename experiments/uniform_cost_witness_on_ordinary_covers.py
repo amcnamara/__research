@@ -143,10 +143,9 @@ class UniformCostCircuit(NativeWitnessCircuit):
                     pins.add(v+3)
         return pins, root_first, root_negative, 2*(root_negative-other_negative)
 
-    def batches(self):
+    def routing_batches(self):
         for batch in self.copy_batches():
-            packed = []
-            occupied = defaultdict(set)
+            routes = []
             for g in batch:
                 f, pos = g.address
                 if f % 2:
@@ -156,6 +155,15 @@ class UniformCostCircuit(NativeWitnessCircuit):
                 link = Route(self.base_name(g.control), self.base_name(g.target), g.offset,
                              self.base_name(self.vertex(f, i)) if indirect else 0,
                              self.base_name(self.vertex(f, i-1)) if indirect else 0)
+                routes.append(link)
+            if routes:
+                yield routes
+
+    def batches(self):
+        for routes in self.routing_batches():
+            packed = []
+            occupied = defaultdict(set)
+            for link in routes:
                 support = link.support()
                 forbidden = set().union(*(occupied[v] for v in support))
                 color = next(c for c in range(len(packed)+1) if c not in forbidden)
@@ -189,6 +197,18 @@ class UniformCostCircuit(NativeWitnessCircuit):
             yield 'H', targets
             yield 'X', [g.target for g in batch if g.offset]
 
+    def window_instructions(self, turns, supports):
+        p = pulse_window(self.terms, supports, turns)
+        sign_flip = self.lift_sites(p.negative)
+        yield 'X', sign_flip
+        for value in range(p.period):
+            flip = self.lift_sites(v for v, label in p.labels.items()
+                                   if (value & label).bit_count() % 2)
+            yield 'X', flip
+            yield 'all_phase', p.angle
+            yield 'X', flip
+        yield 'X', sign_flip
+
     def instructions(self):
         """Every all_phase step applies its angle to every single printed row."""
         pins, mult, root_field, anchor_field = self.initial_uniform_pins()
@@ -206,19 +226,14 @@ class UniformCostCircuit(NativeWitnessCircuit):
         for op, args in self.steps():
             if op == 'window':
                 turns, supports = args
-                p = pulse_window(self.terms, supports, turns)
-                sign_flip = self.lift_sites(p.negative)
-                yield 'X', sign_flip
-                for value in range(p.period):
-                    flip = self.lift_sites(v for v, label in p.labels.items()
-                                           if (value & label).bit_count() % 2)
-                    yield 'X', flip
-                    yield 'all_phase', p.angle
-                    yield 'X', flip
-                yield 'X', sign_flip
+                yield from self.window_instructions(turns, supports)
             elif op.startswith('exp_'):
                 turns, sites = args
-                yield op, (turns, self.lift_sites(sites))
+                by_count = defaultdict(list)
+                for site, count in Counter(sites).items():
+                    by_count[count].append(site)
+                for count, group in by_count.items():
+                    yield op, (count * turns, self.lift_sites(group))
             else:
                 yield op, self.lift_sites(args)
         yield 'X', self.final_pins()
