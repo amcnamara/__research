@@ -82,6 +82,19 @@ class Compiler:
                 hubs.append(y)
         self.work(*hubs)
 
+    def direct_row(self, row):
+        signs = tuple(1 if lit > 0 else -1 for lit in row)
+        if len(set(signs)) == 1:
+            self.work(*map(abs, row))
+            return
+        majority = max(SIGNS, key=signs.count)
+        a, b = [abs(lit) for lit, sign in zip(row, signs) if sign == majority]
+        c, = [abs(lit) for lit, sign in zip(row, signs) if sign != majority]
+        first = self.wire(a, diagonal(1, 1))
+        second = self.wire(b, diagonal(-1, -1))
+        last = self.wire(c, diagonal(1, -1))
+        self.rows.append((first, second, -last))
+
     def projected_costs(self, public):
         # Eliminate actual native row tables, without replacing a wire by its intended truth table.
         return project(self.rows, self.wire_interior+self.ports+self.negative_hubs, public)
@@ -170,6 +183,53 @@ def check_image(source, site_count):
             min(projection.values()), max(projection.values()), mass, det)
 
 
+def conditional_mono_mean(source, switches):
+    total = Fraction()
+    for row in source:
+        unknown = tuple(abs(lit) for lit in row if abs(lit) not in switches)
+        count = 0
+        for values in product(SIGNS, repeat=len(unknown)):
+            assignment = switches | dict(zip(unknown, values))
+            count += fail(row, assignment)
+        total += Fraction(count, 2**len(unknown))
+    return total
+
+
+def check_direct(source, site_count, switch):
+    public = tuple(range(1, site_count+1))
+    switches = {}
+    old_mean = conditional_mono_mean(source, switches)
+    assert old_mean == Fraction(len(source), 4)
+    for site in public:
+        choices = [(conditional_mono_mean(source, switches | {site: value}), value)
+                   for value in SIGNS]
+        assert sum(mean for mean, _ in choices)/2 == old_mean
+        old_mean, switches[site] = min(choices) if switch else choices[1]
+    changed = [tuple(lit*switches[abs(lit)] for lit in row) for row in source]
+    same = sum(len({lit > 0 for lit in row}) == 1 for row in changed)
+    mixed = len(source)-same
+    assert same == old_mean
+    if switch:
+        assert 4*same <= len(source)
+    compiler = Compiler(site_count)
+    for row in changed:
+        compiler.direct_row(row)
+    assert len(compiler.rows) == 21*same+16*mixed
+    assert len(compiler.vectors) == site_count+20*same+15*mixed
+    degrees = Counter(abs(lit) for row in compiler.rows for lit in row)
+    old_degrees = Counter(abs(lit) for row in source for lit in row)
+    assert all(degrees[i] == 4*old_degrees[i] for i in public)
+    assert max(degrees[i] for i in degrees if i not in public) == (7 if same else 4)
+    scopes = {frozenset(map(abs, row)) for row in compiler.rows}
+    assert len(scopes) == len(compiler.rows) and all(len(scope) == 3 for scope in scopes)
+    mass, det = check_gram(compiler.rows, compiler.vectors)
+    assert mass == (Fraction(1, 27) if same else Fraction(1, 18))
+    for values, cost in compiler.projected_costs(public).items():
+        old = {site: value*switches[site] for site, value in zip(public, values)}
+        assert cost == sum(fail(row, old) for row in source)
+    return same, len(compiler.rows), len(degrees), max(degrees.values()), mass, det
+
+
 def main():
     wire_cost = project(WIRE, (3, 4, 5, 6), (1, 2))
     assert all(cost == int(a != b) for (a, b), cost in wire_cost.items())
@@ -189,6 +249,16 @@ def main():
         print(f"{name}: {rows} distinct proper rows, {size} sites, maximum degree {degree}, "
               f"{words} public words, loss range [{low}, {high}], "
               f"least sign-word mass {mass}, least clause Gram determinant {det}.")
+    # Without switching, all six orderings/polarities of a mixed row exercise the direct work.
+    for signs in product(SIGNS, repeat=3):
+        if len(set(signs)) == 2:
+            one_row = [tuple(i*value for i, value in enumerate(signs, 1))]
+            assert check_direct(one_row, 3, False)[:4] == (0, 16, 18, 4)
+    for name, source, sites, _ in fixtures[1:]:
+        same, rows, size, degree, mass, det = check_direct(source, sites, True)
+        assert 4*rows <= 69*len(source)
+        print(f"Direct {name}: {same} uniform-sign source rows, {rows} native rows, {size} sites, "
+              f"maximum degree {degree}, least sign-word mass {mass}, least determinant {det}.")
 
 
 if __name__ == "__main__":
