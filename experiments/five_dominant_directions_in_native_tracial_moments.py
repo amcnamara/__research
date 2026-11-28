@@ -98,7 +98,37 @@ def weighted_pca_control():
     return checked
 
 
+def outer_substitution_control():
+    probes = []
+    for source in product((0,1),repeat=3):
+        for switches in product((0,1),repeat=3):
+            a,b,c = (bit ^ flip for bit,flip in zip(source,switches))
+            private = (1-a)*(1-b)
+            fails = lambda row: len(set(row)) == 1
+            assert not fails((a,b,private))
+            assert fails((1-private,c,0)) == (a==b==c==0)
+            sites = [1-2*value for value in (*source,private,0)]
+            # The substituted inner moment matrix is exactly an outer product,
+            # including the degree-two private sign.
+            keys = [()] + [(i,) for i in range(5)] + list(product(range(5),repeat=2))
+            mon = {w: scalar_sign_product(sites,w) for w in keys}
+            assert all(mon[u]*mon[v] == scalar_sign_product(sites,u[::-1]+v)
+                       for u in keys for v in keys)
+            probes.append(sites[:3])
+    assert all(sum(w[i]*w[j] for w in probes)==(len(probes) if i==j else 0)
+               for i in range(3) for j in range(3))
+    return len(probes)
+
+
+def scalar_sign_product(sites, word):
+    value = 1
+    for i in word:
+        value *= sites[i]
+    return value
+
+
 if __name__ == '__main__':
     w, pairs, seq = level_three_control()
     print(f"{w} reduced/cyclic word controls, {pairs} positive Gram factorizations,"
           f" {seq} signed sequential losses and {weighted_pca_control()} weighted Walsh rows.")
+    print(f"{outer_substitution_control()} signed-source and scalar-moment substitutions.")
