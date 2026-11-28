@@ -14,7 +14,7 @@ BLOCK = (
     (-2, 4, 7), (2, 5, -6), (-3, 5, 7), (2, -3, 7),
     (-1, 4, 7), (-1, 3, 4), (-5, 6, 7), (1, 2, -4),
 )
-GAUGE = (-1, 1, -1, -1, -1, 1, -1, 1)
+GAUGE = (-1, -1, 1, 1, -1, -1, 1, -1)
 V = (-23249, 154575, 20855, 25083, -17060, 35843, 21187, 29471)
 W = (-23016, 35843, 39926, 15045, 59278, 269373, -7982, -12390)
 
@@ -58,10 +58,34 @@ def check_response():
             patterns.update((tuple(z), tuple(-x for x in z)))
     hist = Counter(loss(BLOCK, z) for z in patterns)
     assert hist == {2: 2, 3: 8, 4: 6}
-    assert loss(BLOCK, GAUGE) == 2
+    assert loss(BLOCK, GAUGE) == 10
     perfect = {w for w in product((-1, 1), repeat=8) if not loss(BLOCK, w)}
     assert perfect == {(-1,)*8, (1,)*8}
     print(f"Two-port response: {len(patterns)} sign patterns, loss histogram {dict(sorted(hist.items()))}.")
+
+
+def check_thresholds():
+    normals = tuple(zip(V, W, GAUGE, strict=True))
+
+    def cross(a, b):
+        return tuple(a[(i+1) % 3]*b[(i+2) % 3] - a[(i+2) % 3]*b[(i+1) % 3]
+                     for i in range(3))
+
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a, b, strict=True))
+
+    dets = [abs(dot(c, cross(a, b))) for a, b, c in combinations(normals, 3)]
+    assert len(dets) == 56 and min(dets) == 11930366
+    patterns = set()
+    for i, j in combinations(range(8), 2):
+        ray = cross(normals[i], normals[j])
+        for orientation, at_i, at_j in product((-1, 1), repeat=3):
+            z = [orientation * (1 if dot(ray, row) > 0 else -1) for row in normals]
+            z[i], z[j] = at_i, at_j
+            patterns.add(tuple(z))
+    hist = Counter(loss(BLOCK, z) for z in patterns)
+    assert hist == {2: 6, 3: 14, 4: 14, 5: 4, 6: 12, 7: 2, 8: 2, 10: 2, 11: 2}
+    print(f"All {len(patterns)} two-port response patterns with a fitted threshold lose at least two rows.")
 
 
 def check_ring(b=3):
@@ -96,11 +120,12 @@ def check_ring(b=3):
             word = [1 if x + coefficient*y >= 0 else -1 for x, y in zip(first, second, strict=True)]
             assert loss(rows, word) >= 2*(b-2)
             pairs += 1
-    assert loss(rows, [1]*n) == 2*b
+    assert loss(rows, [1]*n) == 10*b
     print(f"Ring of {b} switched blocks: {len(columns)} columns, {pairs} two-column combinations, "
           "all bounds and all vertex-deletion checks passed.")
 
 
 if __name__ == "__main__":
     check_response()
+    check_thresholds()
     check_ring()
