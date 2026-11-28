@@ -108,9 +108,16 @@ class ProtectedCutOrder:
 
 def decision_strengths(retained, alpha, degree, coupling=None):
     """A rational all-size certificate at fixed work, equality and spacer parameters."""
+    if type(degree) is not int or degree < 1:
+        raise ValueError("the occurrence bound must be a positive integer")
+    return strengths_for_site_budget(retained,alpha,100+12*degree,coupling)
+
+
+def strengths_for_site_budget(retained, alpha, sites_per_clause, coupling=None):
+    """Certify a physical gap when K <= sites_per_clause times the clause count and replication."""
     alpha = F(alpha)
-    if type(retained) is not int or retained < 1 or type(degree) is not int or degree < 1 or not 0 < alpha <= 1:
-        raise ValueError("use a positive retained degree, occurrence bound and gap calibration")
+    if type(retained) is not int or retained < 1 or sites_per_clause < 1 or not 0 < alpha <= 1:
+        raise ValueError("use a positive retained degree, size bound and gap calibration")
     ell = retained+1
     a = 200000*ell
     j = 5*((max(190,2*ell+5)+4)//5) if coupling is None else coupling
@@ -123,7 +130,7 @@ def decision_strengths(retained, alpha, degree, coupling=None):
         kappa = F(3,1024**j-1)
         if (cert['zeta'] < F(1,64) and cert['delta'] < F(1,64)
                 and (a*(7+8*j)+1)*kappa < F(1,101) and 2*(a*(5+16*j)+1)*kappa < F(1,2)
-                and (1+kappa)**2-1 < F(1,64*1024) and (100+12*degree)*per_site <= alpha*signal/32):
+                and (1+kappa)**2-1 < F(1,64*1024) and sites_per_clause*per_site <= alpha*signal/32):
             break
         if coupling is not None:
             raise ValueError("the finite physical error exceeds the signed gap at this coupling")

@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from math import isqrt
 
 from fields_at_a_given_spacer_order import color_series, normalize_log
-from sat_bit_beyond_a_fixed_spacer_order import ProtectedCutOrder, decision_strengths
+from sat_bit_beyond_a_fixed_spacer_order import ProtectedCutOrder, strengths_for_site_budget
 from sat_bit_from_ordered_neutral_cycles import GuardedCut, NeutralCutCycles
 from crossed_control_rows_on_the_xor_path import PrintedXorRing
 
@@ -61,15 +61,21 @@ def growing_order(clauses):
 
 def sharp_strengths(retained, alpha, occurrence):
     """Require both the physical SAT gap and a pointwise truncation error at most one per clause."""
-    bounds = decision_strengths(retained,alpha,occurrence)
+    if type(occurrence) is not int or occurrence < 1:
+        raise ValueError("the occurrence bound must be a positive integer")
+    return sharp_site_strengths(retained,alpha,100+12*occurrence)
+
+
+def sharp_site_strengths(retained, alpha, sites_per_clause):
+    bounds = strengths_for_site_budget(retained,alpha,sites_per_clause)
     while True:
         a,j,R = bounds['repeats'],bounds['coupling'],bounds['replication']
-        rows_per_clause = 145*(6+8*j)*a*(100+12*occurrence)*R
+        rows_per_clause = 145*(6+8*j)*a*sites_per_clause*R
         theta = F(3,1024**(j+1)-1)
         tail = color_tail(rows_per_clause,theta,retained+1)
         if tail <= 1:
             return dict(**bounds,theta=theta,rows_per_clause=rows_per_clause,tail_per_clause=tail)
-        bounds = decision_strengths(retained,alpha,occurrence,j+5)
+        bounds = strengths_for_site_budget(retained,alpha,sites_per_clause,j+5)
 
 
 def growing_layout(clauses, alpha, occurrence):
