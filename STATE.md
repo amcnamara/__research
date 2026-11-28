@@ -86,6 +86,10 @@ For $k$ signed triangles joined by bridges, a Swendsen–Wang sweep factors in w
 
 On the two joined equality expanders with \(n\) source sites, one ordinary cluster sweep from a global solution mixed in any proportion with the exact passive product has full physical \(C\ge\exp(nt^8/3200)/36\) eventually at the original fixed active odds \(t\). A local selector and bridge comparison controls the physical defect odds after conditioning on monochromatic neighbors. The two proposal components miss the typical conditional count in opposite directions. [Proof and exact controls](branches/interior-defects-after-a-joined-cluster-sweep.md)
 
+## Sign queries at the original physical strengths · November 28, 2026
+
+On the signed path, the original physical source has between \(7pn/8\) and \(9pn/8\) incorrect edges except with exponentially small probability, uniformly over signings and legal layouts. Here \(p=2\lambda/(1+\lambda)^2\). On some signing, leaving any fixed fraction greater than \(9p/4\) unread before emitting the source forces exponential full physical second moment. This necessary bound is within \(9/8\) of the \(2p\) fraction achieved on the homogeneous active law. [Physical concentration, query bound and checks](branches/sign-queries-on-the-fixed-physical-path.md)
+
 ## Thermal sign queries on an equality path · November 28, 2026
 
 For a path with two different public error probabilities $p_i$, the center of the bounded and polynomial unread budgets is $2\sum_i n_i p_i$. At sublinear excess $\delta$ the minimax log moment is $\delta^2/(4\sum_i n_ip_i^2)+O(1+\delta^3/n^2)$. A deterministic allocation between the two classes attains this exponent. A mask chosen uniformly from the whole path loses a linear number of unread signs when the two rates are distinct. [Two-rate theorem](branches/sign-queries-at-two-thermal-rates.md)
