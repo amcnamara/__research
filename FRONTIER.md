@@ -34,6 +34,10 @@ At the next checkpoint use this restriction to transfer a grid width lower bound
 
 The expander memory bound also holds for adaptive address choices, arbitrary transcript postselection and expected work. Linear occupied-address feedback attains the information bound for exact generation on sign-balanced homogeneous references. Can a uniform sampler perform the microscopic correction within the same logarithmic internal space and linear feedback budget on these expanders? [Controlled resource tradeoff](branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
+## Extensive minimum weight with local alternatives
+
+Can one sum the two private orientations at each charged pair before sampling their grid connectors? On a connected nonplanar family with $h$ disjoint pairs, each pair needs an odd edge, either singleton orientation is allowed at every connector, and the double orientation depends on that connector. Centering at any one minimum word and damping its removals gives exponential physical second moment for extensive $h$. A full sampler on this same family must retain the original selector and spacer correlations. [Tables and physical lower bound](branches/short-feasible-syndromes-on-the-physical-xor-path.md#an-extensive-minimum-incurs-exponential-tilted-proposal-cost)
+
 ## Nonzero parity demands after the homogeneous grid case
 
 The actual physical law under sparse homogeneous checks can be sampled exactly even on large grids. For a feasible nonzero syndrome, how does the cost depend on the smallest support producing that syndrome? One test is to translate a homogeneous full draw by flipping one actual output on every edge of a known short support and price the physical weight ratio. Long supports with many nearly optimal alternatives remain the test for unrestricted planar joins. [Solved homogeneous and overlapping-exclusion cases](branches/overlapping-parity-exclusions-on-the-physical-xor-path.md)
