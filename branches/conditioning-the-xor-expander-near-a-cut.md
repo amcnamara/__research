@@ -43,6 +43,8 @@ Both endpoints are attained. Set the relevant selectors to zero and all four gat
 
 Generate \(z\) with the exact full sampler at \(y^0\) and accept \(Tz\) with the rational probability \(R(z)/B\). The acceptance probability is \(Z_y/(BZ_{y^0})\ge B^{-2}\), where \(Z\) denotes the complete unnormalized mass. The accepted law is exactly \(\pi_y\). Each attempt has uniform expected polynomial bit cost at the original strengths. Before rejection the transported proposal already has maximum target likelihood ratio and relative second moment at most \(B^2\). The identity \(Z_y=Z_{y^0}\mathbb E R\) also gives a randomized relative count. [Full reference generator](full-physical-sampling-at-a-consistent-xor-expander-cut.md#full-normalization-and-exact-generation)
 
+The optimal acceptance of this specific full output toggle is now bounded between $e^{-ad/32}$ and $e^{-ad/45}$ at all original strengths. Even supplying a nearest reference cut gives superpolynomial cost for a superlogarithmic number of errors. [Integrated mean and full second moment](acceptance-and-second-moment-of-microscopic-xor-flips.md)
+
 ## Deterministic relative evaluation with signed coefficients
 
 Use homogeneous parent references \(0\) passively and \(h,\bar h\) actively. Compute all three empty prefactors \(E_i\) from the **actual** observations \(y\), including the wrong-output factors on \(F\). In all local selector ratios and open-spacer expectations use the actual narrowed work tables. In the auxiliary active gas continue to use the parent defect factor \(t^{|\partial D|}\) for a parent flip set \(D\), with \(t=2\lambda/(1+\lambda^2)\) and \(\lambda=(2559/2560)^a\). The exact parent factor relative to the actual active prefactor is
