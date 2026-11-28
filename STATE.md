@@ -1,5 +1,9 @@
 # Research state
 
+## Cluster burn-in on an odd signed cycle · November 28, 2026
+
+Start uniformly from the one-defect minimizers of an $n$-edge frustrated equality cycle at fixed active odds $t$. After $s$ Swendsen–Wang sweeps the active importance second moment is polynomial exactly when $n((1-t)/2)^{2s}=O(\log n)$. The distinguished initial wall changes the finite-size prefactor. A pointwise estimate covers all odd endpoints and reproduces the bounded-moment limit of the unfrustrated cycle. [Proof and exact transition checks](branches/cluster-recoloring-on-a-frustrated-cycle.md)
+
 ## Binary exchange on three observed copies · November 28, 2026
 
 On the connected 24-copy XOR path, ordinary hidden marginals of product-weighted binary symmetric terminal laws have squared affinity at most \(5/7\) with a fair repeated triple, including after any reachable prefix. Every \(R\)-component mixture therefore has full physical second moment at least \(2^{12k/25}/(16R)\) for \(k\) independent differences. A real determinantal cubic attains the sharp relaxed value \(3/4\), while the binary optimum lies in \([1/2,5/7]\). [Proof and exact checks](branches/binary-three-site-exchange-gap.md)

@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+For signed cycle cluster dynamics, keep the original one-defect initialization in the parity calculation. At odd total frustration a single marked initial wall changes the prefactor, and the same logarithmic sweep threshold suffices for the active importance moment. A physical or interacting-cycle extension must price its additional variables or independent parity checks. [Odd-sector kernel and threshold](branches/cluster-recoloring-on-a-frustrated-cycle.md)
+
 Use the binary identities before summing hidden words when testing positive terminal marginals. The self-dual Lorentzian cubic relaxation has sharp three-copy affinity \(3/4\), while the shared visible activities give \(5/7\) in the binary model. Further progress on the binary optimum requires control of the simultaneous exchanges or explicit realizable laws. [Strict relaxation gap](branches/binary-three-site-exchange-gap.md)
 
 For heat-bath proposals initialized at a recovered equality phase, use the count of defects on an independent updated class to test equilibration. On a single Margulis expander the first sweep fails this test exponentially at every fixed active temperature. For repeated sweeps, measure the influence of the initial frozen spins through the update schedule and price any physical comparison at the same constants. Three-chart rejection is an exact reference at sufficiently strong fixed parameters. [First-color test](branches/first-color-defects-on-a-single-expander.md)
