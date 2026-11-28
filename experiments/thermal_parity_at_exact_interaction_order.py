@@ -121,6 +121,12 @@ def homogeneous_references(rows, active_answer):
     named_error_bound = (Q(wrong, total)/(1-ref_count*eps_ref)
                          + eps_sel/(1-64*eps_sel) + eps_ref/(1-64*eps_ref))
     assert named_error_bound < Q(1, 1 << 48)
+    # At most three reference-gauged pairs per old term, plus degree-eight
+    # expander edges. A finite-volume wall tilt with this epsilon distorts
+    # either fixture's actual named-pair error by less than two.
+    max_pairs = 3*used_refs + 4*(ref_count+m)
+    epsilon = Q(1, 1 << 18)
+    assert epsilon*max_pairs <= 1 and 2*named_error_bound < Q(1, 1 << 47)
     return max(map(len, groups.values()))
 
 
@@ -206,6 +212,62 @@ def lift_four(z, marked):
     return checks
 
 
+def reentrant_control():
+    # With reference spin fixed positive, a is the marked selector and b is
+    # the other marked spin, held near the reference by the coupling L. A
+    # reward h is free when a=1. In absolute signs the following nonnegative
+    # energy is field-free, with a ferromagnetic direct a--b edge.
+    m, j, strong, denominator = 12, 6, 18, 64
+    ref, a_site, b_site = 0, 1, 2
+    rewards = range(3, 3+m)
+    edges = [(ref, a_site), (ref, b_site), (a_site, b_site)]
+    edges += [(endpoint, t) for t in rewards for endpoint in (ref, a_site)]
+    levels = [Counter(), Counter()]
+    ground = []
+    for word in range(1 << (m+3)):
+        bit = lambda v: (word >> v & 1) ^ (word & 1)
+        a, b = bit(a_site), bit(b_site)
+        ell = sum(map(bit, rewards))
+        bare = j*(1-a)*ell + strong*b + (a ^ b)
+        cut = [i for i, (u,v) in enumerate(edges) if bit(u) != bit(v)]
+        wall = a+b+(a ^ b)+ell+(m-ell if a else ell)
+        assert len(cut) == wall
+        energy = denominator*bare + wall
+        assert energy >= wall
+        # Perturb each absolute pair coefficient by a signed amount at
+        # most epsilon/4. Relative cost changes by -2 delta per cut edge.
+        # Work in units of epsilon/2, so a perturbed cut costs at least 1.
+        perturbed = 2*energy - sum((1, -1, 0)[i % 3] for i in cut)
+        assert perturbed >= wall
+        if not energy:
+            ground.append(word)
+        levels[a ^ b][energy] += 1
+    assert ground == [0, (1 << (m+3))-1]
+    # Direct evaluation for exp(-beta/64)=numer/denom via integer weights.
+    def corr(numer, denom):
+        cap = max(max(g) for g in levels)
+        masses = [sum(count*numer**e*denom**(cap-e) for e, count in hist.items()) for hist in levels]
+        return Q(masses[0]-masses[1], sum(masses))
+    high_temperature = corr(1 << 20, (1 << 20)+1)
+    cold = corr(1, 2)
+    assert high_temperature > 0 and cold > Q(99, 100)
+    # beta=log 2 has irrational t. Bound the exact rational bare odds at
+    # this beta and use the uniform tilt 2^((3+2m)/64)<2 on all words.
+    same = different = 0
+    cap = j*m + strong + 1
+    for a, b in product(range(2), repeat=2):
+        for ell in range(m+1):
+            mass = comb(m, ell) << (cap-j*(1-a)*ell-strong*b-(a ^ b))
+            if a == b:
+                same += mass
+            else:
+                different += mass
+    assert len(edges) < denominator
+    upper_agreement = 2*Q(same, same+different)
+    assert 2*upper_agreement-1 < -Q(9,10)
+    return high_temperature, 2*upper_agreement-1, cold
+
+
 def main():
     conflict_controls(Random(439221))
     yes = [(1,2,3)]*4
@@ -214,8 +276,12 @@ def main():
     na = homogeneous_references(no, False)
     z, marked = direct_gauge_control()
     chars = lift_four(z, marked)
+    hot, middle_bound, cold = reentrant_control()
     print(f"32 conflict graph MIS controls; matching-size thermal alpha={ya},{na}; "
           "exact homogeneous-reference selector errors <2^-50, full named-pair bounds <2^-48.")
+    print(f"Positive-hot / negative-middle / positive-cold: {float(hot):.7f}, "
+          f"middle <= {float(middle_bound):.6f}, {float(cold):.7f}; "
+          "all 32768 words meet the perturbed wall bound and two uniform base ground words remain.")
     print(f"All 256 gauge energies and all 65,536 lift weights checked; "
           f"{chars} low-order sign coefficients vanish; preserved named mean={float(marked):.5f}.")
 
