@@ -1,4 +1,4 @@
-"""Exact physical conditioning on disjoint allowed tables of up to four path-edge parities."""
+"""Condition on disjoint four-edge tables, or on path intervals of up to twelve edges."""
 
 from fractions import Fraction as F
 from math import prod
@@ -16,16 +16,23 @@ class DisjointParityStage(ParityStage):
         self.parity_edges = tuple(edge_copies)
         remaining = set(edge_copies)
         blocks, patterns = [], []
+        all_intervals = True
         for edges, allowed in conditions:
             edges = tuple(tuple(sorted(e)) for e in edges)
-            if not 1 <= len(edges) <= 4 or len(set(edges)) != len(edges) or not set(edges) <= remaining:
-                raise ValueError('each condition must use one to four previously unused path edges')
+            if not 1 <= len(edges) <= 12 or len(set(edges)) != len(edges) or not set(edges) <= remaining:
+                raise ValueError('each condition must use one to twelve previously unused path edges')
+            # In the decoded simple path a set of edges has |E|+1 vertices
+            # exactly when it is one interval, regardless of its presentation order.
+            if len({v for e in edges for v in e}) != len(edges)+1:
+                all_intervals = False
             allowed = tuple(sorted({tuple(z) for z in allowed}))
             if not allowed or any(len(z) != len(edges) or any(b not in BITS for b in z) for z in allowed):
                 raise ValueError('a condition needs a nonempty table of compatible parity words')
             blocks.append(tuple(edge_copies[e] for e in edges))
             patterns.append(allowed)
             remaining.difference_update(edges)
+        if not all_intervals and any(len(block) > 4 for block in blocks):
+            raise ValueError('when any table exceeds four edges, every table must be a path interval')
         for e in sorted(remaining):
             blocks.append((edge_copies[e],))
             patterns.append(((0,), (1,)))
@@ -88,6 +95,19 @@ def host_bound(block_size, coupling=1):
         raise ValueError('block size and coupling must be positive')
     selectors = 960*s*s+244*s
     spacers = 4*s*(2016*s+2)+max(2016*s, 32*j+1008*s+2+F(2, 96))
+    return F(selectors, 2**96) + F(spacers, 700*1024*j)
+
+
+def interval_host_bound(block_size=12, coupling=2):
+    """Raw-rate bound for intervals at original strengths, for integer J >= 2."""
+    s, j = block_size, coupling
+    if not 1 <= s <= 12 or j < 2:
+        raise ValueError('expected intervals of length 1 to 12 and coupling at least two')
+    # A spacer reads two blocks/pins. Each initial interval meets at most two
+    # other intervals through its endpoint parents, hence six joined blocks.
+    parents = 2*(s+1)
+    selectors = max(240*s, 120*s+8) + 6*120*s + parents
+    spacers = max(2016*s, 32*j+1008*s+2+F(2, 96)) + 6*1008*s + 2*parents
     return F(selectors, 2**96) + F(spacers, 700*1024*j)
 
 

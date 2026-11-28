@@ -29,6 +29,31 @@ def fixed_round_blocks(path, clause_count):
             for i in range(0, len(path), 4)]
 
 
+def fixed_truth_blocks(path, clauses, assignment):
+    """Return named path tables for all three matchings at one old truth word.
+
+    Supply the 36 edges per clause in encoder order. Bit v-1 of assignment
+    gives the truth of positive variable v. The result feeds from_block_clauses.
+    """
+    if not clauses or len(path) != 36*len(clauses):
+        raise ValueError("expected 36 ordered path edges per signed triple")
+    if any(len(row) != 3 or any(type(v) is not int or not v for v in row) for row in clauses):
+        raise ValueError("expected nonzero integer literals in each signed triple")
+    if type(assignment) is not int or assignment < 0:
+        raise ValueError("expected a nonnegative integer truth word")
+    width = 12*len(clauses)
+    baseline = encode(clauses, assignment, [None]*len(clauses))
+    tables = [((path[i],), (((baseline >> i) & 1,),)) for i in range(width)]
+    for j, row in enumerate(clauses):
+        selections = [None] + [i for i, v in enumerate(row) if truth(v, assignment)]
+        patterns = [tuple(int(i != selected) for i in range(3) for _ in range(4))
+                    for selected in selections]
+        start = width+12*j
+        tables.append((path[start:start+12], patterns))
+    tables.extend(((edge,), ((1,),)) for edge in path[2*width:])
+    return tables
+
+
 def matchings(clauses):
     """Accept nonempty signed triples, numbered with nonzero variable IDs."""
     if not clauses or any(len(row) != 3 or any(v == 0 for v in row) for row in clauses):
