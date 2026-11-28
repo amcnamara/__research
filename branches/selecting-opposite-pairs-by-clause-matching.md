@@ -10,7 +10,7 @@ Let each row be a triple of distinct sites, let its cost be $w_c\geq0$, and writ
 $$
 t_{ij}=-e_{ci}e_{cj}.
 $$
-For a full word $s$, row $c$ passes exactly when at least one of its two arcs satisfies $s_i=t_{ij}s_j$. This equivalence uses ternarity.
+For a full word $s$, row $c$ passes exactly when at least one of its two arcs satisfies $s_i=t_{ij}s_j$. A binary row has one outgoing arc and a wider row has one for each other literal. The same criterion applies after a signed pair prefix creates binary rows. [Extension test and loss certificate](extending-opposed-pairs-at-three-occurrences.md)
 
 A terminal strongly connected component has no outgoing arc to its complement. Call it bad if all its sites are heads and it contains no simple directed cycle of sign product $+1$. The exact minimum loss of the matched system for any values of the prescribed headless spins is
 $$
