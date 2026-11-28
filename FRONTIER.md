@@ -1,5 +1,11 @@
 # Research frontier
 
+## Tests for joint first-edge inference · November 28, 16:00 UTC
+
+For a hard-matching sector estimator, use the 640-clause matched-scope YES/NO pair as a regression test. The integral switch-on cost changes by 1,128 odd edges. All complete guard-packet marginals can still agree on all shared old variables while reporting the same two relaxed minima. A global algorithm can solve this control by passing an articulation-bit message between cells. Which enforceable relation across cells supports a certified first-bit estimate when the separators grow? [Explicit formulas, proof and counts](branches/consistent-packet-marginals-on-the-guarded-first-edge.md)
+
+The existing `expander-copies-for-the-soft-matching-first-edge` ticket tests new copy wiring at a fixed positive penalty. It owns the designated-port margin after microscopic correction. The binary-exclusion cycle and planar parity-junction sampler tickets instead test full physical sampling for restricted hard evidence. A constructive full-law result on either family would supply a benchmark for overlapping rounds. The registered quartet generator provides a solved coupled control at every original strength. [Failed printed chain](branches/a-finite-copy-penalty-erases-the-first-path-readout.md) · [Quartet generator](branches/sampling-the-guarded-quartet-physical-path.md)
+
 ## Coupled components of the residual SAT loss
 
 Can small intersections of character spans support a polynomial native-loss count after visible XOR packets are solved, even when one Walsh component has extensive rank? Independent small components already admit direct verified draws, and greedy choice of a single parity can commit every three-bit cell to the wrong branch. Test a count or an actual verified draw on an input with growing component rank and a certified small interface. [Connected tests and independent-component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)

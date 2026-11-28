@@ -1,5 +1,11 @@
 # Research strategy
 
+## Joint inference on the two-round path · November 28, 16:00 UTC
+
+Prioritize the first-edge conditional under the exact formula round and the fixed equality matching. Agreement between exact single-round draws has exponential cost. Even solving whole old-clause guard packets and reconciling every shared old-bit distribution gives the wrong energy ordering on an explicit NO instance. For a proposed replacement, identify how it enforces simultaneous old-clause assignments, then check the fixed bit on both signings of the 640-clause control. The source cell chain admits an exact transfer on its shared articulation bits. Passing that control justifies testing a source with growing separators. A first-bit implementation uniform over the complete promise would give SAT in BQP. [Two-round reduction](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Overlap-consistent counterexample](branches/consistent-packet-marginals-on-the-guarded-first-edge.md)
+
+Keep the finite-penalty redesign as a distinct experiment. The existing switch chain can break once and erase the first-bit separation at every fixed positive mismatch weight. Extending this route requires a certified marginal at the designated port for a printable consistency network, including defect entropy and the physical weights. An explicit NO family on which that marginal also favors zero would retire the proposed wiring. [Physical penalty scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
+
 ## Using the residual clauses after parity extraction
 
 Compute the strict mean certificate and the independent components of the signed loss expansion. Logarithmic component rank gives an exact verified word even when affine rejection is exponentially costly. Larger components require a way to retain the dependence between their characters or to find a verified word directly. The best individual parity decrease already fails on ternary components of rank three. [Loss certificates](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Three-bit obstruction and component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)
