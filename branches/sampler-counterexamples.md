@@ -58,6 +58,8 @@ At every permitted fixed spacer length some legal physical order forces exponent
 
 ## Gram-selected odd cycles after degree-one peeling
 
+On the same unmodified \(228k\)-row Fano chain, any mixture of raw laws proportional to \(\tau^{V_{\rm NAE}}\) has full physical moment at least \(e^{c_a k}/4\) on a legal layout at every original fixed strength. The result covers arbitrary weights on the complete native violation vector. At an eligible packet two private fillings satisfy exactly the same clauses, while summing the six physical gates favors one bit value at both selector majorities. A rational native temperature still yields a perfect word with probability at least \(1-2^{-(137k+1)}\). [Full-law theorem and literal checks](native-loss-on-the-physical-fano-chain.md)
+
 Every optimal source Gram selects four strict inconsistent triangles per 228 rows of a connected satisfiable linear NAE core of minimum degree three. Its least selected-edge mean error is \(1/76\) over favorable ties, above the registered squared gap. The fair fallback passes with probability below \(e^{-k/4}\) on \(k\) blocks. Recognizing six-row Fano packets, contracting their signed port equalities and peeling the multiplicity-weighted quotient constructs a witness. [Full Gram certificate and constructive control](a-strict-gram-obstruction-on-a-linear-nae-core.md) · [Exact checks](../experiments/gram_on_a_linear_nae_core.py)
 
 ## A globally optimized Gram that selects an odd cycle

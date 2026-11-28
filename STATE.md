@@ -32,6 +32,8 @@ Under the minimum-Frobenius tie-break, direct Gaussian rounding has superpolynom
 
 ## Static Gram selection after peeling a linear residual · November 28, 2026
 
+On the original chain of \(228k\) Fano rows, assign raw weights by any function of all native failure flags. For every original compiler strength an explicit layout forces full physical moment at least \(e^{c_a k}/4\), even with exact hidden completion. In a positive density of packets the gates favor one of two equal-loss fillings, uniformly over active and passive selectors. The native finite-width sampler still finds a perfect source word with probability at least \(1-2^{-(137k+1)}\) at an explicit tuning. [Conditional odds, reverse moment and finite controls](branches/native-loss-on-the-physical-fano-chain.md)
+
 On a satisfiable proper NAE core of minimum degree three, each two rows share at most one site, yet every optimal signed-triangle Gram forces four inconsistent triangles per 228 rows. The strict margin is \(3/8\), and the minimum attainable selected-edge mean over tie choices is \(1/76\). The fair fallback passes with probability below \(e^{-k/4}\) on \(k\) blocks. Recognizing the exterior four-cliques gives signed port equalities and a linear-time witness after contraction. [Proof, packet weights and checker](branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
 
 ## Global signed-triangle Gram selection · November 28, 2026
