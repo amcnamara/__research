@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two adjacent false transfers have a strictly positive excess over the square of their single-copy Perron weight. Under true equality buffers this changes the location of an isolated zero at fixed wall and ones counts. The inverse-polynomial signal at the least legal spacer dominates exponentially small selector and buffer losses as multiplicity grows. [Deterministic full physical test](../branches/a-deterministic-adverse-order-on-the-physical-cycle.md)
+
 A six-row Fano relation penalizes disagreement of its three port vectors by an exact quadratic form. Four overlapping copies synchronize the four replicas of a variable in the global Gram optimum. The shifted linear NAE rows then force four disjoint odd cycles, giving selected-edge mean error at least \(1/76\). The literal Boolean port tables separately give a computable witness after contraction. [Primal, dual and decoder](../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
 
 Existing true pin repetitions isolate a scalar selector neighborhood in the positive ring. A coupled exchange of minority components transfers its wired covariance to the physical raw pair at every eligible prefix. Conditional independence of nonadjacent sites in printed-graph Gibbs laws then forces exponential full physical importance cost. [Joined-expander theorem](../branches/pairwise-sources-on-joined-expanders.md)
