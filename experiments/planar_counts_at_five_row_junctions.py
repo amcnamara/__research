@@ -140,8 +140,8 @@ def eliminate_band(factors, order):
     return prod(table[0] for _, table in factors), peak
 
 
-def band_source_bounds(clauses, decorated=False, period=15):
-    """Bound the complete native partition after cutting the cheapest source-layer boundary."""
+def band_source_bounds(clauses, decorated=False, period=15, *, precut=()):
+    """Price supplied whole-scope cuts, then cut the cheapest layer boundary of each component."""
     if type(period) is not int or period < 1:
         raise ValueError("the band period must be a positive integer")
     scopes = source_scopes(clauses)
@@ -149,14 +149,21 @@ def band_source_bounds(clauses, decorated=False, period=15):
     weights, denominator = native_weights(decorated)
     tables = {sites: tuple(prod(weights[(word ^ f).bit_count()]**n for f, n in frames.items())
                            for word in range(8)) for sites, frames in scopes.items()}
+    precut = {tuple(sorted(scope)) for scope in precut}
+    if not precut <= scopes.keys():
+        raise ValueError("a supplied cut must name an original source scope")
+    lower = prod(min(tables[scope]) for scope in precut)
+    upper = prod(max(tables[scope]) for scope in precut)
+    cut_count = sum(sum(scopes[scope].values()) for scope in precut)
+    peak = 0
     graph = nx.Graph()
-    for sites in scopes:
+    graph.add_nodes_from(v for sites in scopes for v in sites)
+    retained = tuple(sites for sites in scopes if sites not in precut)
+    for sites in retained:
         graph.add_edges_from(combinations(sites, 2))
-    lower = upper = 1
-    cut_count = peak = 0
     for component in nx.connected_components(graph):
         depth, bags, visit = layered_bags(graph.subgraph(component), min(component))
-        local = [sites for sites in scopes if sites[0] in component]
+        local = [sites for sites in retained if sites[0] in component]
         ratios = [F(1)]*period
         crossing = {}
         for sites in local:
