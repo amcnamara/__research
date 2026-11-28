@@ -38,3 +38,27 @@ The seven-site example has no principally unimodular signing of its bordered par
 For polynomial mixtures of such stable components, the earlier repeated-XOR proof now works on the *projected* physical-site marginal, even if each component first sums over linearly many or more private bits. After differencing $j$ underlying path bits the physical distance is $24j$. Two codewords of component mass at least $2^{-3k/2}$ must have $j\le k/8$. Deleting the covered Hamming balls leaves almost all of the clean $2^k$ path words and proposal mass at most $2^{-k/2}$. With the same fixed-strength clean-sector lower bound the full physical relative second moment exceeds $2^{0.49k}/64$ for all sufficiently large $k$. The target clean marginal has an exact sampler by drawing the $k$ path differences and writing their copies.
 
 The counterexample retires the proposed complementary-cut frequency bound. An unrestricted projected-terminal variance bound remains open. A sampler candidate would have to exploit nonstable components strongly enough to concentrate the *ordinary* positive marginals of repeated outputs, including dependence across the triple blocks. An isolated cut-count excess or absence of a real signing is insufficient. The small control evaluates all 128 binary minors, the Gaussian-integer root certificate, all normalized lift signings and 984 exact projected endpoint comparisons for real accretive laws.
+
+## Which endpoint exponent suffices on the full ring?
+
+On the connected 24-copy XOR path, write \(c(x)\) for the physical output bits repeating each of the \(k\) logical differences in \(x\) exactly 24 times. The clean output law is uniform on these \(2^k\) words. Its mass in the full fixed-strength target is at least \(\alpha=[4(1+u)^{1656k}]^{-1}\), where \(u\le 2^{-95}\). Put \(\eta=3312\log_2(1+u)<2^{-82}\). [Weight comparison](product-weights-on-repeated-terminal-witnesses.md#transfer-to-the-full-positive-spin-law)
+
+**Sufficient exponent.** Suppose the output marginal of the proposal is a mixture of \(R\) laws \(q_i\). It suffices that each component satisfies
+\[
+ \sqrt{q_i(c(x))q_i(c(y))}\le 2^{-24\gamma d_H(x,y)}
+ \qquad\text{with}\qquad 24\gamma>1+\eta .
+\]
+In particular, \(\gamma=1/20\) suffices. The previous \(1/8\) research target can be relaxed. The estimate is a sufficient test for arbitrary component laws. Establishing it for unrestricted positive nonstable terminal marginals remains open.
+
+Choose \(1+\eta<a<24\gamma\) and put \(\delta=1-a/(24\gamma)\). For each component take the set \(A_i\) of logical words with \(q_i(c(x))\ge 2^{-ak}\). Its diameter is at most \((1-\delta)k\). Only the endpoint inequality for pairs farther apart than this diameter bound is needed.
+
+For any nonempty \(A\) of that diameter, \(A\) and its bitwise complement translate \(\bar A=\{\mathbf1\oplus y:y\in A\}\) have Hamming separation at least \(\delta k\). For a uniform cube point \(X\), \(f(X)=d_H(X,A)\) changes by at most one per bit. Its tails at distance \(s\) from its mean are each at most \(\exp(-2s^2/k)\). To see this, reveal the independent fair bits in order. The two conditional means at each revelation differ by at most one. The centered increment has conditional exponential moment at most \(\cosh(\lambda/2)\le e^{\lambda^2/8}\). Multiply these bounds and optimize in \(\lambda\). If the mean of \(f\) is at least \(\delta k/2\), use the lower tail on \(A\). Otherwise use the upper tail on \(\bar A\). The two sets have the same size, giving \(|A|/2^k\le e^{-\delta^2 k/2}\).
+
+Let \(G\) be the physical event that the observed outputs equal \(c(x)\) with \(x\) outside all the \(A_i\). Its full target probability is at least \(\alpha(1-R e^{-\delta^2 k/2})_+\). Each component gives \(G\) mass at most \(2^{-(a-1)k}\). Cauchy–Schwarz on this event gives the full relative second moment
+\[
+ C(\pi,Q)\ \ge\ \frac{2^{(a-1-\eta)k}}{16}
+       (1-R e^{-\delta^2 k/2})_+^2 .
+\]
+For \(\gamma=1/20\) take \(a=11/10\). Then \(\delta=1/12\) and the discarded clean fraction is at most \(R e^{-k/288}\). Any polynomial number of components gives exponential growth.
+
+Two boundary cases locate the remaining test. The uniform clean code law itself satisfies the endpoint inequality at \(\gamma=1/24\), since \(d_H(x,y)\le k\). Thus this exponent alone cannot force loss of clean mass. Also, splitting that uniform law according to the first logical bit makes every exact antipodal product zero in each of just two components. Their equal mixture still gives the entire clean law. Controlling a range of near-antipodal pairs matters. These controls concern the clean code and make no assertion that a terminal presentation exists or that the full thermal law has a low-variance proposal.
