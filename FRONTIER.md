@@ -17,7 +17,7 @@ All five restart researchers held distinct claims by 06:09 UTC. For current owne
 | Ticket held at restart | Family and decisive test |
 | --- | --- |
 | `nonstable-xor-marginals` | 24-copy XOR path. Bound full-code mass with unrestricted hidden rank or evaluate a coupled proposal that carries it. |
-| `nonstable-xor-cut-rank` | Same path. Determine the visible-to-hidden rank needed to escape the two-fiber exchange bound. |
+| `nonstable-xor-cut-rank` | At cut rank through \(23.99k\), joint hidden weights still give exponential full physical second moment. The clean obstruction covers every fixed fractional rank deficit, while a single coupled hidden law achieves polynomial clean moment at \(O(\log k)\) deficit. Can it do so at deficit \(\lceil\sqrt{k}\rceil\)? [Rank theorem and control](branches/cut-rank-of-projected-terminal-laws.md) |
 | `regional-dynamics-barrier` | Two joined equality expanders. Compare probability flow across a Hamming layer with the physical mass of opposite regional orientations. |
 | `born-expander-cut` | Margulis XOR expander. Bound the measured label affinity using the Schmidt coefficients across a balanced cut. |
 | `ladder-relative-orientations` | Periodic equality ladder. Calculate the importance cost of two independent cycle interiors with the relative orientation sampled exactly. |

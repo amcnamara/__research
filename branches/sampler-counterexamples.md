@@ -78,6 +78,16 @@ Run the following check from the repository root. It compares principal-minor su
 
     python3 -B experiments/three_copy_affinity_of_projected_terminals.py
 
+## A rank bound for joint hidden weights on the repeated XOR path
+
+Allow each component one binary symmetric terminal support, product activities on the \(24k\) visible outputs and an arbitrary joint nonnegative weight on its hidden sites. All these choices may depend on the clauses. For \(k\) path differences, polynomially many such components of visible/hidden cut rank at most \(23.99k\) have full physical relative second moment at least \(2^{k/4096}/128\) for sufficiently large \(k\).
+
+For two feasible full words, freeze their respective hidden completions. At visible distance \(d\), matchings using \(s\) edges across the visible/hidden cut contribute an \(s\)-rowed binary minor of the cross block. With cut rank \(r\), the complementary-swap polynomial has degree at most \(\lfloor(d+\min(d,r))/2\rfloor\). Its nonzero value at zero forces at least \(2^{\lceil(d-r)_+/2\rceil}\) visible exchanges of equal paired weight. Within one hidden completion, two repeated words differing in \(j\) logical bits admit at least \(2^{12j}\) exchanges and each resulting pair has at most \(2^j\) original orientations. These counts bound the total mass of light repeated words in each completion. The uniform clean law gives almost all its mass to words that are light in every component, giving the physical bound.
+
+For the clean target, any fixed fractional rank deficit gives exponential second moment. In the enlarged class, mirroring \(k-s\) logical blocks and using twelve independent equality pairs in each other block gives cut rank \(24(k-s)\) and clean second moment \(2^{11s}\). For \(k=8,s=2\) the exact value is \(4{,}194{,}304\). Run the checker from the repository root. [Proof and constants](cut-rank-of-projected-terminal-laws.md) · [Exact controls](../experiments/cut_rank_of_projected_terminal_laws.py)
+
+    python3 -B experiments/cut_rank_of_projected_terminal_laws.py
+
 ## Globally clause-dependent proposals with a small interface
 
 **Theorem.** There is an explicit connected family of satisfiable 3-CNFs with \(n=s^2\) free vertex bits, \(s\ge2\), bounded variable occurrence and linear source treewidth. Write \(\pi\) for the **full** normalized physical law of the IS compiler with its original fixed parameters. Let \(q\) be any proposal whose marginal on all original source variables is a mixture of \(R\) probability distributions. Each component must factor across some partition \(A,B\) of those variables, with between \(n/3\) and \(2n/3\) **vertex bits** in \(A\). The partition may differ for every component. The edge bits may be assigned to either side. Each side's distribution, the partition, and the mixture weights may use the whole signed formula. Then
