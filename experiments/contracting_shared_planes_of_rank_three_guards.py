@@ -220,6 +220,48 @@ def cross_rank_controls():
     return checks
 
 
+def cyclic_clause_controls(clauses):
+    m = len(clauses)
+    uses = {}
+    for c, clause in enumerate(clauses):
+        for j, x in enumerate(clause):
+            uses.setdefault(x, []).append(3*c+j)
+    edges = [pair for pair in uses.values() if len(pair) == 2]
+    assert all(len(js) <= 2 for js in uses.values())
+    p = 2*m + len(edges)
+    consistent, planes = [[] for _ in clauses], [set() for _ in clauses]
+    for d in range(1, 1 << (3*m)):
+        C = [0]*p
+        hit = []
+        for c in range(m):
+            a, b, z = [(d >> (3*c+j)) & 1 for j in range(3)]
+            u, v = a ^ b, a ^ z
+            if u or v:
+                hit.append((c, u | (v << 1)))
+            C[2*c] = (u | (v << 1)) << (2*c)
+            C[2*c+1] = (v | ((u^v) << 1)) << (2*c)
+        cut = 0
+        for e, (i, j) in enumerate(edges, 2*m):
+            cut_bit = ((d >> i) ^ (d >> j)) & 1
+            C[e] = cut_bit << e
+            cut += cut_bit
+        rank = len(basis(C))
+        assert rank == 2*len(hit)+cut
+        if rank <= 3 and hit:
+            (c, value), = hit
+            if not cut:
+                consistent[c].append(value)
+            else:
+                diag = sum(row & (1 << i) for i, row in enumerate(C))
+                plane = tuple(basis(plus(C, outer(diag, diag, p))))
+                assert len(basis([(v >> (2*c)) & 3 for v in plane])) == 2
+                planes[c].add(plane)
+    assert all(len(basis(vals)) == 1 for vals in consistent)
+    for family in product(*planes):
+        assert len(basis([u for plane in family for u in plane])) == 2*m
+    return (1 << (3*m))-1
+
+
 def main():
     rng = Random(614513)
     faces = 0
@@ -263,8 +305,11 @@ def main():
         f[i] = 1
         assert read(A, C, f) == int(i == t)
     ranks = cross_rank_controls()
+    directions = cyclic_clause_controls([(0, 1, 2), (0, 1, 3)])
+    directions += cyclic_clause_controls([(0, 1, 3), (1, 2, 4), (2, 0, 5)])
     print(f"{faces} exact face parities, one independent-plane product, "
-          f"four grid guard readouts and {ranks} normalized grid cut bounds.")
+          f"four grid guard readouts, {ranks} normalized grid cut bounds and "
+          f"{directions} complete-encoding directions.")
 
 
 if __name__ == "__main__":
