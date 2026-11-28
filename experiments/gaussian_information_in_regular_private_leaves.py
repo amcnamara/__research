@@ -105,7 +105,35 @@ def triangle_readouts():
     return comparisons, stops
 
 
+
+def marked_leaf_readouts():
+    rho = F(-1, 3)
+    count = 0
+    largest_error = F(0)
+    for length in range(5, 11):
+        for left, right in product((-1, 1), repeat=2):
+            mass = 0
+            numerator = 0
+            for interior in product((-1, 1), repeat=length - 1):
+                spins = (left,) + interior + (right,)
+                cuts = sum(a != b for a, b in zip(spins, spins[1:]))
+                weight = 2**cuts
+                mass += weight
+                numerator -= weight * (spins[1] + spins[2])
+            predicted = -((rho + rho**2) * left + (rho**(length - 1) + rho**(length - 2)) * right)
+            predicted /= 2 * (1 + rho**length * left * right)
+            assert F(numerator, 2 * mass) == predicted
+            error = abs(predicted - F(left, 9))
+            bound = (1 + rho) * abs(rho)**(length - 2) * (1 - rho**3) / (2 * (1 - abs(rho)**length))
+            assert error <= bound < F(1, 72)
+            largest_error = max(largest_error, error)
+            count += 1
+    assert largest_error == F(14, 1089)
+    return count, str(largest_error)
+
+
 if __name__ == '__main__':
     print('Weighted fair positive-product optimizations:', positive_wick_controls())
     print('Line-graph matchings on every five-vertex scaffold:', line_graph_controls())
     print('Private leaf tables, unambiguous adaptive stops:', *triangle_readouts())
+    print('Fixed-degree marked-leaf endpoint tests, maximum bias error:', *marked_leaf_readouts())
