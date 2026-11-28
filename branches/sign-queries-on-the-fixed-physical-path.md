@@ -59,3 +59,13 @@ Give the signs independent fair values and fix the sampler's random coins. Pad e
 The finite check reconstructs 960 signed active error layers, compares all 128 one-edge source and selector configurations, and enumerates 267 minority sets and 158 connected records on small selector grids. It also verifies all unread-error counts in 192 adaptive transcripts. [Reproducer](../experiments/physical_signed_path_queries.py)
 
     python3 -B experiments/physical_signed_path_queries.py
+
+## A stricter cap for a pointwise likelihood guarantee
+
+Let \(D(\pi_{h,X},Q_{h,X})=\max_x\pi_{h,X}(x)/Q_{h,X}(x)\). For some signing, every sampler leaving at least \(k\) signs unread on each draw has
+\[
+ D(\pi_{h,X},Q_{h,X})\ \ge\ \tfrac18\,2^k e^{-n\xi}(1-p_v)^n .
+\]
+Indeed, on the event \(A_h\) that every raw edge difference equals its sign, a fixed output correctly specifies every unread sign. Under the same fair-sign transcript argument, some \(h\) has \(Q_{h,X}(A_h)\le2^{-k}\). For every \(h\), the homogeneous active contribution alone gives unnormalized physical mass at least \(\rho^{-2}U_*2^{N+1}(1+v)^{3n}(1-p_v)^n\) to \(A_h\). The whole physical partition is at most \(\rho^2 U_*e^{66Nu^2}\bigl[2^{N+1}(1+u)^{3n}+(1+u)^{2N}\bigr]\) by (3). The second summand is bounded by the first since \((1+u)^2<2\). Using \(N\le4n\) and \(\rho^4\le4\) gives \(\pi_{h,X}(A_h)\ge e^{-n\xi}(1-p_v)^n/8\). Dividing the two event masses proves the claim, which also lower-bounds the maximum likelihood ratio on any full physical completion.
+
+In particular \(k\ge1.46pn\) forces exponential growth of the maximum ratio at every permitted original strength for fixed \(p>0\). Here \(p_v\le p\), \(-\ln(1-p)\le1.001p\) in the stated parameter range, and \(1.46\ln2>1.001+0.0051\). The [scorable capped sampler](scoring-a-capped-physical-path-sampler.md) attains a bounded maximum ratio at \(k=\lceil pn\rceil\) on its specified layout and strengths. For a guarantee only on the importance second moment, the all-correct event enters with its physical probability squared; the \(9p/4\) necessary bound above uses the much larger typical event.
