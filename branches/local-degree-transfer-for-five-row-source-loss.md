@@ -1,6 +1,6 @@
 # Sum-of-squares degree for printed five-row loss
 
-The bare and decorated printers preserve an odd-parity feasibility pseudoexpectation at the same degree when the parity constraints are given by their forbidden corners. For a general signed proper three-literal source, the degree-\(D\) relaxed minimum of the printed loss lies between the source minima at degrees \(D\) and \(2D\), for even \(D\ge10\). Both statements allow one anchor shared by every clause. The degree comparison concerns minimum loss. [Literal rows, closing pad and partition normalization](sat-loss-at-five-row-private-junctions.md)
+The bare and decorated printers preserve an odd-parity feasibility pseudoexpectation at the same degree when the parity constraints are given by their forbidden corners. For a general signed proper three-literal source, the degree-\(D\) relaxed minimum of the printed loss lies between the source minima at degrees \(D\) and \(2D\), for even \(D\ge8\). Both statements allow one anchor shared by every clause. The degree comparison concerns minimum loss. [Literal rows, closing pad and partition normalization](sat-loss-at-five-row-private-junctions.md)
 
 Work in the Boolean quotient \(x_i^2=x_i\), using multilinear representatives. A degree-\(D\) pseudoexpectation is normalized, linear on degree at most \(D\), and nonnegative on \(h^2\) for every polynomial \(h\) of degree at most \(D/2\). A cubic forbidden-corner equation \(f=0\) requires \(\widetilde E[h f]=0\) whenever \(\deg h+3\le D\).
 
@@ -57,12 +57,29 @@ Each \(T\) is nonnegative. Telescoping the path gives the following identity on 
 \end{aligned}
 \]
 
-The first two groups are nonnegative functions on at most five bits. Expand each as a nonnegative linear combination of the squares of its assignment indicators. For a triangle put (E(x,y,z)=(x-y)(z-y)). On Boolean inputs this is the indicator of (x=z
-e y), so (T=2E) and (FT=2(FE)^2) in the Boolean quotient. The square root (FE) has degree at most five. Degree-10 positivity therefore suffices, including with the common anchor and arbitrary overlap in the source. Restricting a printed pseudoexpectation to source bits and summing over blocks therefore yields
+A split at the second vertex gives a certificate with roots of degree at most four. Put \(b_i=1-u_i\), \(P=b_1b_2\), \(Q=b_3\), and \(d=\mathbf1\{a\ne x_2\}\). Separate the gap into the three brackets
+
+\[
+ [b_1\Delta_1+b_2\Delta_2-Pd]
+ +[Q\Delta_3+C-Q(1-d)]
+ +[Pd+Q(1-d)-PQ].
+\]
+
+The first bracket equals \((b_1-P)\Delta_1+(b_2-P)\Delta_2+P T(a,x_1,x_2)\). The second equals \((1-Q)C+Q T(x_2,x_3,1-a)\), and the last equals \(dP(1-Q)+(1-d)Q(1-P)\). For Boolean arguments \(T(x,y,z)=2[(x-y)(z-y)]^2\). Each accompanying Boolean indicator is its own square on the cube. The resulting seven squares have roots
+
+\[
+\begin{gathered}
+ (b_1-P)(a-x_1),\quad (b_2-P)(x_1-x_2),\quad P(a-x_1)(x_2-x_1),\\
+ (1-Q)(1-a-x_3),\quad Q(x_2-x_3)(1-a-x_3),\\
+ (a-x_2)P(1-Q),\quad (1-a-x_2)Q(1-P).
+\end{gathered}
+\]
+
+Use coefficient two on the third and fifth squares and one on the others. Degree-eight positivity suffices, including with the common anchor and arbitrary overlap in the source. Restricting a printed pseudoexpectation to source bits and summing over blocks therefore yields
 
 \[
    m_D(\mathrm{source})\ \le\ m_D(\mathrm{printed})\
-                         \le\ m_{2D}(\mathrm{source}),\qquad D\ge10,\ D\ \mathrm{even}.
+                         \le\ m_{2D}(\mathrm{source}),\qquad D\ge8,\ D\ \mathrm{even}.
 \]
 
 This transfers a source energy relaxation or an applicable source feasibility gap to the named microscopic variables. A cold partition estimate also requires a specified scoring rule and its normalization. [Literal verification of both maps and the converse certificate](../experiments/check_sos_loss_projection_at_five_row_junctions.py)

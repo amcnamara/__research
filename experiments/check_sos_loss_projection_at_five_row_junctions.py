@@ -99,6 +99,13 @@ def converse():
             terms.extend((failure*triangle_defect(a, v1, v2),
                           failure*triangle_defect(a, v2, v3)))
             assert min(terms) >= 0 and sum(terms) == closing + endpoint - failure
+            b1, b2, q = (1-u for u in truth)
+            p = b1*b2
+            roots = ((b1-p)*(a-v1), (b2-p)*(v1-v2), p*(a-v1)*(v2-v1),
+                     (1-q)*(1-a-v3), q*(v2-v3)*(1-a-v3),
+                     (a-v2)*p*(1-q), (1-a-v2)*q*(1-p))
+            squares = sum(c*r*r for c, r in zip((1, 1, 2, 1, 2, 1, 1), roots))
+            assert squares == closing + endpoint - failure
             checked += 1
     return checked
 
