@@ -6,6 +6,10 @@ Invariant truth updates of radius $n/4$ on a connected signed YES family have ex
 
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $1-2^{-K/160}$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $2^{-K/200}$ error. [Full physical repair bounds](sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
+## Drawing cold grid words from their exact site marginals
+
+Two connected proper ternary formulas on identical scopes have cold grid losses $3D$ and $E+D$, where $D$ counts unequal neighboring bits and $E$ is the edge count. Every one-site marginal is exactly fair. A proposal writing the $N$ grid sites independently from those marginals incurs relative second moment at least $(5/8)(4/3)^N(1-2^{-31N})^2$, even with arbitrary conditional draws of the private sites. A planar determinant instead supplies the full old-word loss histogram and exact cold draws. Optional boundary fields preserve the two promises and fit the same calculation. [Proof, all-order width bound and finite costs](planar-pair-histograms-for-the-cold-clause-readout.md)
+
 ## Forests after exact joint component minimization
 
 On connected degree-four YES inputs, every maximal forest of the projected ternary tests passes the actual occurrence-split verifier with probability below $(199/200)^k$. Including exact multiplicities of all minimizing interiors still gives an upper bound of $(999/1000)^k$. Each removed component has at most two sites. A signed Horn renaming of all tests restores a perfect word on these inputs. [Construction, moment bound and printed replay](forests-of-jointly-projected-ternary-tests.md)
