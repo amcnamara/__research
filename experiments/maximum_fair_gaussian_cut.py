@@ -3,10 +3,11 @@
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
+from math import comb
 from random import Random
 
 from mean_cut_of_uniform_perfect_words import logical_graph
-from occupation_biases_of_gaussian_nae_words import majorana, phase
+from occupation_biases_of_gaussian_nae_words import dense_gates, gaussian_state, majorana, occupations, phase
 
 
 def matching(n, weights):
@@ -226,7 +227,84 @@ def path_components():
     return checked
 
 
+def residual_controls():
+    a, b = F(-30, 91), F(9, 91)
+    repeat = 5
+    oriented = [(0, 2 + 2 * j, 1) for j in range(repeat)] + [(1, 3 + 2 * j, 0) for j in range(repeat)]
+    # On each rail assignment exactly center the *sum* with arbitrary h;
+    # with two independent paths its exact conditional variance doubles.
+    centered = 0
+    for x, y in product((-1, 1), repeat=2):
+        table = []
+        for u, v in product((-1, 1), repeat=2):
+            table.append((u, v, 2 ** ((x != u) + (u != v) + (v != y))))
+        norm = sum(w for _, _, w in table)
+        for hx, hy in product((F(-1), F(-1, 3), F(2, 5), F(1)), repeat=2):
+            values = [((x - hx) * (u - a * x - b * y) + (y - hy) * (v - a * y - b * x), F(w, norm))
+                      for u, v, w in table]
+            assert sum(z * p for z, p in values) == 0
+            variance = sum(z ** 2 * p for z, p in values)
+            assert sum((s + t) ** 2 * p * q for s, p in values for t, q in values) == 2 * variance
+            centered += 1
+
+    states = [particle_hole(slater(), (1, 4)), dict(enumerate(gaussian_state(6, dense_gates(6))))]
+    values = []
+    for j, state in enumerate(states):
+        amplitudes = [state.get(x, (0, 0)) for x in range(64)]
+        law = occupations(amplitudes, [0, 3, 1, 4, 2, 5])
+        # Fermionic products of the explicit Gaussian factors. The fair case
+        # uses paired Bell states; the other two-site table is particle–hole DPP.
+        table = (1, 0, 0, 1) if j == 0 else (3, 1, 2, 9)
+        check_two_bit_table(table)
+        for start in (6, 8, 10):
+            law = {x | (k << start): w * q for x, w in law.items() for k, q in enumerate(table) if q}
+        total = sum(law.values())
+        spins = {x: tuple(1 - 2 * (x >> i & 1) for i in range(12)) for x in law}
+        means = [F(sum(w * spins[x][i] for x, w in law.items()), total) for i in range(12)]
+        assert (not any(means)) == (j == 0)
+        if j:
+            assert any(means[:2])
+        variances = [1 - h * h for h in means[:2]]
+
+        def cov(i, k):
+            return F(sum(w * spins[x][i] * spins[x][k] for x, w in law.items()), total) - means[i] * means[k]
+
+        direct = sum(w * (spins[x][i] - means[i]) * (spins[x][v] - a * spins[x][i] - b * spins[x][k])
+                     for x, w in law.items() for i, v, k in oriented) / total
+        calculated = sum(cov(i, v) - a * variances[i] - b * cov(i, k) for i, v, k in oriented)
+        lower = (F(3 * repeat, 13) - 1) * sum(variances)
+        assert calculated == direct >= lower > 0
+        assert all(sum(abs(cov(i, v)) for row, v, _ in oriented if i == row) <= variances[i] for i in (0, 1))
+        values.append(float(direct))
+    return centered, values
+
+
+def rail_floors():
+    edges = logical_graph(3, [(1, -2, 3)])
+    width, repeat = 6, 5
+    degree = max(sum(i in e for e in edges) for i in range(width))
+    floor = F(13 ** (repeat * degree), 13 ** (repeat * degree) + 14 ** (repeat * degree))
+    masses = {}
+    for x in range(1 << width):
+        cut = sum((x >> i ^ x >> j) & 1 for i, j in edges)
+        masses[x] = 14 ** (repeat * cut) * 13 ** (repeat * (len(edges) - cut))
+    for length in range(width):
+        for prefix in range(1 << length):
+            parts = [sum(w for x, w in masses.items() if x % (1 << (length + 1)) == prefix + (bit << length))
+                     for bit in (0, 1)]
+            assert F(min(parts), sum(parts)) >= floor
+    binomial = [comb(width, k) * floor ** k * (1 - floor) ** (width - k) for k in range(width + 1)]
+    for center in masses:
+        for k in range(width + 1):
+            ball = F(sum(w for x, w in masses.items() if (x ^ center).bit_count() <= k), sum(masses.values()))
+            assert ball <= sum(binomial[:k + 1])
+    return len(masses) * (width + 1)
+
+
 if __name__ == '__main__':
+    centered, values = residual_controls()
+    print(f'{centered} exact centered two-path controls; summed Gaussian residuals {values[0]:.6f}, {values[1]:.6f}')
+    print(f'{rail_floors()} rail Hamming balls bounded by the finite-energy binomial law')
     print(f'{path_components()} exact two-mode tables, four conditional Gaussian path laws and both oriented residuals')
     print(f'{weighted_graphs()} exact weighted Gaussian cut bounds and matching attainments; four odd-cycle fractional gaps')
     certificates, direct = compiled_controls()

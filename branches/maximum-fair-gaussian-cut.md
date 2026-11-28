@@ -50,3 +50,37 @@ The equality uses the source decoding identity $\max_s k(s)=8m-2\min_w V(w)$. Th
 The [logarithmic-girth regular reduction](gluing-high-girth-expanders-on-cut-edges.md) has a perfect matching: match each base variable's positive occurrence sites bijectively to its negative sites using consistency edges. For each selected base edge match the entire two clone clouds using a perfect matching in their regular bipartite template (Hall's theorem). Consequently on $M$ physical edges at degree $D$ the exact fair Gaussian optimum fraction is $1/2+1/(2D)$. Its YES thermal threshold $A-\Delta/2$ stays a fixed distance above this, using $A=(3W+4)/(3(W+2))$, $\Delta=4g/(3(W+2))$, $W\ge4$, $D\ge W+2$ and $g\le1$. A single fair Gaussian even with global source-dependent modes crosses this threshold with probability at most $\exp[-\Omega(M)]$: apply the [occupation coupling bound](occupation-biases-of-gaussian-nae-words.md) to the $D$-Lipschitz cut count on $N=2M/D$ sites. The fixed maximum over fair Gaussians is attained by a matching for every input.
 
 For any single Gaussian with arbitrary biases, the independent word with those biases differs in mean cut fraction by at most $N/(4M)=1/(2D)$, by the same covariance row sum and the coefficient $1/2$ per physical edge. The compiler chooses $2/D\le\Delta/8$. Suppose this Gaussian crosses the actual threshold on YES with probability at least $N^{-K}$ for fixed $K$. Its expected fraction is then at least $A-\Delta/2-D\sqrt{2NK\log N}/M$, by the upper tail. For large inputs the last term is at most $\Delta/32$. Since the covariance error is also at most $\Delta/32$, rounding the independent biases by conditional expectations gives a physical word at fraction at least $A-9\Delta/16$. The cloud rounding then loses at most $\Delta/8$, leaving a source word below its rejection budget, with slack. This argument needs no extra performance margin in the given crossing probability. Knowledge of the one-site biases to sufficiently small constant accuracy suffices; the printed source word is verified on every run. A uniform deterministic prescription for those biases on every YES would therefore give $P=NP$. [Physical decoder and constants](thermal-cuts-on-regular-graphs-of-growing-girth.md)
+
+## The full physical marginal needs extensive information about the rails
+
+There is a stronger distinction for sampling the whole graph word on the length-three image. Write $P$ for its actual marginal, $L=2n$ for the number of literal sites and $N=2n+18mr$ for the graph vertex count. The occurrence and compiler constants are fixed, so $L=\Theta(N)$. For **each** Gaussian occupation law $G$, however biased and with arbitrary auxiliary modes, there is an event $B_G$ with
+$$
+                  G(B_G)\ge1-e^{-cN},\qquad P(B_G)\le e^{-cN}
+$$
+for a uniform $c>0$ and all sufficiently large instances. No independence or symmetry assumption on its site biases is needed.
+
+Orient one path as $x,a,b,y$ with rail signs $x,y$. The four endpoint-conditioned path tables give
+$$
+        \mathbb E_P[a\mid\text{rails}]=A x+B y,\qquad
+        A=-30/91,\quad B=9/91 .
+$$
+This follows from the even and odd cut probabilities on the outer edge, $8/13$ and $5/7$. It also holds in the reverse orientation. For the Gaussian set $h_x=\mathbb E_G x$ on the rails and sum over both orientations of every path
+$$
+                  J=\sum (x-h_x)(a-Ax-By).
+$$
+Under $P$ the conditional mean given all rails is zero. The contributions of entire paths (two orientations grouped together) are conditionally independent and uniformly bounded. Under $G$, write $v_x=1-h_x^2$ and let $d_x$ be the physical degree at rail $x$. The [Wick row bound](occupation-biases-of-gaussian-nae-words.md) gives $\sum_{a\sim x}|\operatorname{Cov}_G(x,a)|\le v_x$, since these interior sites are distinct. Also $|\operatorname{Cov}(x,y)|\le v_x$ for any binary partner, by conditioning its mean on $x=\pm1$. Hence
+$$
+          \mathbb E_G J\ge\sum_x[(3/13)d_x-1]v_x .
+$$
+Each rail has $d_x\ge2r$. Both $J$ and the number of errors against any fixed rail word change by at most a fixed constant per single-site flip; the constant for $J$ uses the fixed maximum physical degree.
+
+On the actual rail marginal proportional to $q^{rk}$, $q=14/13$, conditional probabilities for either rail sign given all other rails are at least $\alpha=1/(1+q^{rD_0})$, where $D_0$ is the maximum logical literal degree counting multiplicities. This follows by flipping one rail, which changes $k$ by at most $D_0$. The same bound survives any partial exposure. Consequently the distance to any fixed rail word stochastically dominates $\operatorname{Bin}(L,\alpha)$ under $P$, by sequential coupling.
+
+If $\sum_x v_x\ge\alpha L/4$, the Gaussian mean of $J$ exceeds a fixed positive multiple of $N$. Use the event that $J$ exceeds half that lower bound. Gaussian occupation concentration and conditional Hoeffding under $P$ give the two desired probabilities. Otherwise the expected distance under $G$ to the coordinatewise majority rail word is $\sum_x(1-|h_x|)/2\le\sum_xv_x/2<\alpha L/8$. Use its Hamming ball of radius $\alpha L/2$. The Gaussian upper tail and the target binomial lower tail again give the claimed estimates. All constants are independent of the signing and of the particular Gaussian. The statement is asymptotic even when the fixed degree makes $\alpha$ very small.
+
+A mixture of $K\le e^{cN/2}$ such components consequently has total variation distance at least $1-e^{-cN}-Ke^{-cN}$ from $P$, using the union of their private events. More generally let $S$ be any random Gaussian component parameter and $X$ its measured word. If the marginal of $X$ is within total variation $\tau$ of $P$, couple it to $Y\sim P$ with $\Pr[X\ne Y]\le\tau$, drawing $Y$ using only $X$. In their joint law the event $Y\in B_S$ has probability at least $1-\tau-e^{-cN}$. With $S$ independent of $Y\sim P$ its probability is at most $e^{-cN}$. Applying binary data processing to relative entropy and then $S\to X\to Y$ yields
+$$
+       I(S;X)\ \ge\ I(S;Y)\ \ge\
+              (1-\tau-e^{-cN})cN-\log 2 .
+$$
+The events above are measurable functions of the component biases. Thus any such sampler with fixed $\tau<1$ needs linear information in its component label even if that label is continuous. The exact mixture over rail assignments uses at most $L$ bits of label entropy, giving the matching order. This full-law requirement coexists with the two-component observation about a single cut mean. If a normalized pure superposition of $K$ Gaussian vectors is used, the same union of events has complement probability at most $e^{-cN}(\sum_j|\lambda_j|)^2$ by the triangle inequality for projected amplitudes. The coherent statement requires this coefficient bound as well as a bound on $K$.
