@@ -1,0 +1,30 @@
+# Learning Pfaffian signs on the perfect matchings of a graph
+
+Given an ordered graph and a list of binary linear forms on its edges, one can test whether those forms suffice to correct the Pfaffian sign in the following sense. Let $x$ be the incidence vector of a perfect matching and let $Q(x)$ be the parity of its interleaved edge pairs in the vertex order. For supplied forms $L_1,\ldots,L_k$, seek affine binary functions $a_0,\ldots,a_k$ such that
+$$
+              Q(x)=a_0(x)+\sum_{i=1}^k L_i(x)a_i(x)
+              \qquad\text{on every perfect matching.}                 \tag{1}
+$$
+A randomized polynomial-time algorithm learns the coefficients or rejects. Its probability of returning an incorrect fit is at most a chosen $\epsilon$. Every genuine fit survives all its tests. After learning one correct fit, every weighted perfect-matching count over $\mathbb F_3$, including every [marked edge-deletion query](reading-native-signs-from-matching-counts-modulo-three.md), costs at most $4^k$ ordinary Pfaffians. The fitting cost is polynomial in $k$, graph size and $\log(1/\epsilon)$. Thus logarithmically many supplied forms suffice for efficient readout even when an identity has no extension of the same form to the larger set of binary vectors with odd incidence at every vertex.
+
+Ordinary Pfaffian orientation is the $k=0$ case. Vazirani and Yannakakis studied its construction from a recognition algorithm. Pant and Singh give a randomized polynomial identity test for recognition. The result below fits a prescribed space of quadratic corrections against the actual matchings and uses the learned correction for all subsequent evidence. [Vazirani and Yannakakis](https://ics.uci.edu/~vazirani/VY-Pfaff.pdf) · [Pant and Singh](https://arxiv.org/abs/2610.29817)
+
+## Testing a polynomial on the incidence vectors
+
+Work in $K=\mathbb F_{2^b}$ with $|K|\ge 4\max(1,|V|)$. Give every edge its own variable $t_e$. The Pfaffian of the alternating adjacency matrix in characteristic two is $P(t)=\sum_M t^M$, with one distinct monomial per perfect matching. An odd-order graph has no perfect matching. For a squarefree edge monomial $x_S$, the polynomial
+$$
+                P_S(t)=\sum_{M\supseteq S} t^M
+$$
+is zero if two edges of $S$ meet. Otherwise it is $t^S$ times the Pfaffian after removing all endpoints of $S$. This includes the empty minor, whose Pfaffian is one. By linearity a binary quadratic $f$ gives $P_f=\sum_M f(M)t^M$ using the empty, one-edge, and two-edge cases. Its formal vanishing is equivalent to $f(M)=0$ for every matching. All binary expressions are first multilinearized using $x_e^2=x_e$.
+
+Use the binary features $1,x_e,L_i,L_ix_e$, whose number $d$ is at most $(k+1)(|E|+1)$. Independently draw $d+\lceil\log_2(1/\epsilon)\rceil+1$ vectors of edge weights uniformly in $K^E$. At each vector evaluate $P_Q$ and the feature polynomials, imposing the resulting equation over $K$ on the unknown **binary** feature coefficients. Expand in a binary basis of $K$ and solve all equations by Gaussian elimination. If there is no solution, (1) is impossible. For any false binary coefficient vector, the discrepancy polynomial is nonzero with degree at most $|V|/2$. Its chance of vanishing at one draw is at most $1/4$ by the polynomial identity bound. A union bound over at most $2^d$ candidates bounds the chance that *any* false fit survives by $\epsilon$. The field can be built in polynomial time at this size by trying monic degree-$b$ binary polynomials and checking irreducibility. Each numeric minor is an ordinary field Pfaffian. The same argument learns all true relations for any polynomial-size list of explicitly sparse, bounded-degree binary features using their corresponding minors.
+
+## Using the learned correction
+
+In characteristic three, the characteristic function of $L(x)=z$ equals
+$$
+               2^{-k}\sum_{u\in\mathbb F_2^k}(-1)^{u\cdot (L(x)+z)} .
+$$
+For each $z$, multiply by $(-1)^{a_0(x)+\sum z_i a_i(x)}$. Every resulting summand is an affine binary character of the edge indicators. Its constant changes a known scalar, and its linear part changes edge signs. Sum the corresponding Pfaffians over $z,u$ with these scalars. For each matching the correction is $(-1)^{Q(x)}$ by (1), canceling the sign of its Pfaffian monomial. This is a coefficientwise identity, so it holds under all reweightings, including zero weights, without further learning. A correct fit works simultaneously on every public mask. Supplying polynomially many candidate lists costs only a polynomial factor if their size is logarithmic and the error budgets are summed. A final proposed witness is always tested on the original verifier. Finding sufficiently small lists, or a different way to compute just the needed residues on the general isolated input, remains open. [Mask recovery](one-relative-active-sign-of-an-isolated-native-word.md)
+
+For a strict example, take $K_{3,3}$ and use membership of one distinguished edge as $L_1$. The six permutation matrices have one affine dependence, their sum. Indeed each edge occurs in exactly two permutations, and the resulting pairs connect the six permutations by transpositions. The sign exponent sums to one on the six, so an affine signing fails. The product of that edge indicator and the indicator of a disjoint edge singles out one permutation. Subtracting this product leaves an even-sum sign exponent, which is affine on these six points. The same construction works on a disjoint product of $t$ copies with one such form per copy. The quadratic correction then has polar rank at most $2t$. Independent six-matching tests can force rank at least $2t$ even after *all* quadratic identities on actual matchings are allowed. There is a connected, duplicate-free native family with the latter lower bound and a direct spin decoder. [Native obstruction](pfaffian-signs-on-a-duplicate-free-rigid-family.md) · [Finite learning and counting controls](../experiments/learning_pfaffian_signs_on_actual_matchings.py)
