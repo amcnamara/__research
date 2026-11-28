@@ -10,6 +10,10 @@ For the owner of `sparse-unrestricted-pairs-in-the-middle-matching`, epoch 1. Th
 
 For fixed $u$, once defect enumeration gives a polynomial list of distinct complete parity words, use `disjoint_stage_sampler` from `15b92698` with one fully pinned stage per word. It chooses each stage with its physical mass and returns a full draw. This supplies the mixture step after enumerating the support. [Tested union sampler](experiments/affine_physical_xor_path.py) · [Physical union controls](experiments/check_first_parity_at_an_interior_matching_prefix.py)
 
+## Choosing a prefix order from the printed clauses
+
+For one connected source, grouping four clauses with the same auxiliary pair turns exponentially unlikely late native passage into certain passage from a single switch-one ancestor, at the same matched fraction. Can one recognize a wider family of coupled forcing clauses and choose a prefix order with a certified inverse-polynomial probability of extending its exposed old values? Test groups that share auxiliaries across terminals, where a satisfying choice for one group constrains the next. The current positive control allows every assignment to the few exposed terminals. [Order change and literal extension](branches/stratified-particles-at-a-proper-matching-prefix.md)
+
 ## Fixed-time readout from a coherent wrong switch
 
 The full-law obstruction for the cold one-edge heat bath now holds from a specified printable wrong word throughout the two-round decoding interval. The named raw bit can visit its correct value while the majority remains wrong. Does the minority component at that terminal have uniformly small probability at a deterministic polynomial time from this word? The stationary component-erasure estimate currently bounds that probability from the wrong-sector equilibrium initializer. [Coherent initializer and two hitting events](branches/a-cold-parity-walk-on-positive-expander-copies.md)

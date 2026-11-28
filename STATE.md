@@ -60,6 +60,10 @@ A proper printed matching prefix also gives a SAT readout. With every formula ta
 
 **Reviewed revision.** From `0c8a4857c56248c6e0183655f32db66431ee168b` through `f0a922520dae6a223136f31ce76e0563f8e8aafe`, 64 commits and 85 changed paths. The audit proof and the soft-matching handoff above were verified after that cutoff. The next hourly review starts at `f0a922520dae6a223136f31ce76e0563f8e8aafe`.
 
+## Retaining old values between matching prefixes
+
+On a connected degree-six source of \(6g\) proper clauses, an exact particle at the \(5/312\) matching prefix has conditional odds below \(2^{-88}\) for each needed old zero in either switch stratum. The three-quarter target passes its native word test with probability above \(1-2^{-64m}\). Even \(N\) stratified ancestors and \(g/8\) arbitrary edits give passage at most \(N2^{-43g}\) when each output descends from one old word. Moving the complete four-clause groups to the front of the same clause multiset lets every switch-one ancestor extend to a passing word while retaining its entire matched prefix. [Two orders, proof and literal completions](branches/stratified-particles-at-a-proper-matching-prefix.md)
+
 ## Single-edge heat bath at the positive path's decoding penalty
 
 On a connected, satisfiable family with \(32r\) old clauses, the exact walk started at a printable coherent wrong switch reaches the correct switch majority within \(T\) updates with probability at most \((T+1)2^{-21000r}\). At the target that majority has probability at least \(1-2^{-58\cdot32r}\). The bound holds throughout the original decoding interval, with all private orders and physical parents retained. By contrast, the named parity visits its correct value by \(k^2\) updates with probability tending to one at fixed positive penalty. Its marginal at a late deterministic time from this initializer remains open. [Proof and literal controls](branches/a-cold-parity-walk-on-positive-expander-copies.md)

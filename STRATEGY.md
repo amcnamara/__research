@@ -30,6 +30,10 @@ A method that searches only by Hamming weight gives tied sectors on the equal-we
 
 At the decoding penalty, a coherent initialization can stay in the wrong switch majority for exponential time on satisfiable inputs, even though the first raw parity can visit its correct value during polynomially many updates. The warm contraction proof and the cold shell bound thus concern different penalty ranges. A decision procedure using only the final first parity still needs a fixed-time marginal bound or a different method of computing that marginal. Starting from wrong-sector equilibrium gives such a bound, while sampling that initial law is a separate operation. [Cold walk from the explicit word](branches/a-cold-parity-walk-on-positive-expander-copies.md)
 
+## Clause order and ancestry in sequential conditioning
+
+Track the old variables exposed at a prefix and the signed first occurrence of each in the unmatched tail. Keeping both switch sectors alive leaves an exponential deficit when those crossings bias many old bits away from a later native witness. On the same connected formula, grouping its four forcing clauses before exposing new variables gives certain witness passage. Coordinatewise recombination also recovers a witness from logarithmically many exact particles on this control. Both operations leave the full late distribution to be estimated. [Prefix comparison and constructive controls](branches/stratified-particles-at-a-proper-matching-prefix.md)
+
 ## Joint inference on the two-round path · November 28, 16:00 UTC
 
 For a transition that needs a fresh draw at a printed prefix, test how it selects the matched parity word. The remaining formula tables already have an exact full physical sampler at any supplied prefix value. Generating the right word at a three-quarters cut gives the SAT readout, while the first bit at a $9/65$ cut is exponentially close to zero on either proper-clause promise. [Tail contraction and two cut fractions](branches/the-first-physical-parity-at-a-proper-matching-prefix.md)
