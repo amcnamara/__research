@@ -32,6 +32,24 @@ If a uniform polynomial-time sampler on every YES satisfies \(D(Q\|\pi_X)\le(c_*
 
 If \(D(Q\|\pi_X)=o(N)\) uniformly on YES, the expected raw loss is at most \(\gamma m/2+o(m)\). A deterministic constructor of the individual clause failure probabilities of such a genuine word law on YES can distinguish the cases by their sum, provided its outputs on NO are the marginals of some genuine law there as well. Uniform deterministic additive approximation to the *sum* within \(\gamma m/8\) suffices. The resulting deterministic SAT decision also yields an upstream satisfying assignment by self-reduction. Contextual local tables alone do not enforce the NO lower bound on that sum. [Explicit contextual counterexample](contextual-source-projection.md)
 
+## A converse for the linear entropy tolerance
+
+On this particular reduction, SAT in BQP is equivalent to a uniform polynomial-time quantum source sampler satisfying \(D(Q\|\pi_X)\le 0.57N\) on every YES, with the harmless convention of solving finitely many small inputs directly. The corresponding classical randomized equivalence is SAT in RP. Sufficiency follows since \(0.57<-\log 0.55\). For necessity, we bound the surprisal of a satisfying word, retaining all contributions to the physical mass.
+
+At fixed raw \(x\), an active private gate and its trailing clause contribute at most \(1+\lambda\) after summing its two states. One state violates a gate row and the other has weight at most one. Each reward contributes two in the active phase. With the zero-majority bound above this gives, for the full partition \(Z\) and \(W_*=b_-^M 2^N\),
+\[
+ \frac{Z}{W_*}\le 0.52^N+
+  [1.01(1+\zeta)2^{3/4}(1+\lambda)]^N\le 1.74^N.
+\]
+Indeed \(n\le3m\) raw variables and \(n+m\le N\) imply \(n\le3N/4\). The last inequality follows from the displayed compiler bounds and \(N\ge16\). Each perfect raw word has \(W(x)\ge W_*\), so its surprisal is at most \(N\log1.74\). Every raw word has \(W(x)\ge W_*\lambda^m\) because its correct active gate states incur at most one violation per original clause and the rewards remain free.
+
+A SAT decision algorithm can find a perfect assignment of the printed satisfiable formula by self-reduction with amplified calls. Verify the resulting word and return zero on failure. With failure probability at most a sufficiently small constant \(\beta\), the resulting law has
+\[
+ D(Q\|\pi_X)\le\mathbb E_Q[-\log\pi_X(X)]
+ \le N(\log1.74+\beta\log(1/\lambda))\le0.57N.
+\]
+This permits a distribution over many satisfying outputs. The verification and amplification apply to both the RP and BQP procedures. The equivalence characterizes the remaining uniform construction at a specified tolerance. It does not supply that construction.
+
 ## The coarse raw optimization problem
 
 Write \(W_*=2^N b_-^M\) in the same reduced units as \(W\). The low-loss proof actually bounded the **unnormalized** bad mass by \(0.55^N W_*\) on every input. Only its final normalization used a YES witness. On YES some satisfying raw atom has weight at least \(W_*\). On NO all raw atoms together weigh at most \(0.55^N W_*\). This gives the following search and value gaps at the original separation constants.
