@@ -635,6 +635,43 @@ On a 1,024-selector example, two 512-site blocks give 1,024 crossing edges. The 
 
     python3 -B experiments/ladder_block_selector_completion.py
 
+### Cluster burn-in on the active ladder
+
+Let $\mu(y)\propto t^{E(y)}$ be the homogeneous active law on the periodic $2\times k$ equality ladder, $k\ge3$, for any fixed $0<t<1$. One Swendsen–Wang sweep retains each agreeing edge independently with probability $1-t$ and gives each retained component an independent fair spin. For a constant $c_t$ and **every** starting word $x$, the law $Q_s$ after $s\ge 2\lceil c_t\log(2k)\rceil$ sweeps satisfies
+$$
+        Q_s(y)\ge \tfrac12\mu(y)\quad\text{for every }y,\qquad
+        1\le C(\mu,Q_s)\le2 .
+$$
+At fixed rational $t$, the proposal density for $s=O(\log k)$ is exactly computable in polynomial time. This includes the requested $t=1/3$ and monochromatic start. The statement concerns active source words. The fixed-strength physical selector obstruction still applies if the subsequent selector draw is a block product. [Four-state exact active sampler](#exact-relative-orientation-on-a-periodic-equality-ladder) · [Physical completion](#how-large-a-selector-block-must-be)
+
+**Influence under arbitrary spin pins.** Cut the cycle at column zero and fix its two-bit value. This gives an interval with that value at its left and right boundaries. Allow the two boundary values to vary separately for the comparison. Add any desired spin pins inside the interval. Given the preceding column $a$, the conditional law at the next column $b$ has the form
+$$
+        K_j(a,b)=\frac{t^{d_H(a,b)}h_j(b)}
+                       {\sum_c t^{d_H(a,c)}h_j(c)} .
+$$
+Here $h_j$ includes the rung, its pins and the partition of the remaining interval with the right boundary fixed. It is nonnegative and its sum is positive. Since $t^2\le t^{d_H(a,b)}\le1$, every row contains at least $t^2$ times the same probability law $h_j/\sum h_j$. Coupling chains started at two left boundary values therefore bounds their total variation at column $j$ by $\alpha^j$, $\alpha=1-t^2$. Applying the same argument from the right and changing the two boundaries in sequence gives $\alpha^j+\alpha^{k-j}$ when both values at the cut change.
+
+For a single source site $u$ in column zero, the measures with and without an extra pin at $u$ are mixtures over possible values of the entire cut column. The bound between every pair of fixed columns therefore bounds their marginal difference at each remote site. In the influence matrix indexed by (site, spin value), summing the two absolute entries for a remote site gives twice its binary total variation. There are two sites in every remote column and at most one other site in column zero. The absolute row sum is bounded uniformly after all prior pins by
+$$
+              \eta=2+8\frac{\alpha}{1-\alpha}.
+$$
+This bounds the largest eigenvalue and proves spectral independence. The full-neighbor conditional probability of either value is at least $b=t^3/(1+t^3)$ by degree three. Averaging gives the same marginal bound under partial pinnings. The ferromagnetic Ising case of the spectral-independence mixing theorem of Blanca, Caputo, Chen, Parisi, Štefankovič and Vigoda now bounds the worst-start total-variation mixing time at tolerance $1/4$ by $r=\lceil c_t\log(2k)\rceil$. The constants depend only on $b,\eta$ and the degree. [Theorem 1.5 in the SODA paper](https://par.nsf.gov/servlets/purl/10385460) · [Theorem 1.8 in the full version](https://arxiv.org/pdf/2103.07459#page=7)
+
+**Pointwise domination after two mixing intervals.** The spin transition $K$ is reversible because spins and retained bonds are updated from the two conditionals of their joint Gibbs law. For each start $x$ and endpoint $y$,
+$$
+     \frac{K^{2r}(x,y)}{\mu(y)}
+       =\sum_z\frac{K^r(x,z)K^r(y,z)}{\mu(z)} .
+$$
+Clip both midpoint density ratios $K^r(v,z)/\mu(z)$ to at most one. Each clipped ratio has expectation at least $3/4$ under $\mu$, since the removed excess equals its total-variation distance from $\mu$. The product of two numbers in $[0,1]$ is at least their sum minus one, giving $K^{2r}(x,y)\ge\mu(y)/2$. Stationarity preserves this bound at all later times. Integrating $\mu/Q_s\le2$ against $\mu$ gives the moment bound.
+
+**Evaluating the output density.** Sum over the intermediate spin words and one retained bond set for each sweep. At a particular sweep a bond must join equal old spins to be retained, and a retained bond also requires equal new spins. An eligible retained edge has weight $1-t$, an omitted old agreement has weight $t$, and an old disagreement is always omitted at weight one. Charge $1/2$ for each retained component, counting isolated vertices. The resulting joint weight is exactly the probability of the specified spin and bond history.
+
+Scan one spatial column at a time through all $s$ layers. Keep the first and current two-spin columns at each time for the closing rails. In each bond layer separately keep the connectivity partition of at most four boundary vertices. Choose the next intermediate spins and bonds, merge endpoints, and charge every component when its last boundary vertex is forgotten. Join the final rails to the stored first column and charge all remaining components. No retained bond joins different time layers, so their partitions use at most $15^s$ combined possibilities. The spin records and transition choices also have size $\exp(O(s))$. The sum uses $k\exp(O(s))$ arithmetic operations. For fixed $t=a/d$ every completed path weight has denominator dividing $d^{3ks}2^{2ks}$, and the partial sums also have $O(ks)$ bits because only $\exp(O(ks))$ histories occur. Together with the four-state normalizer, this yields an evaluable rejection sampler for $\mu$ with expected at most two trials at the proved sweep count.
+
+At $t=1/3$ the exact three-rung chain first reaches worst-start distance $1/4$ or less after three sweeps. At six sweeps the zero-start relative moment is $1.00019002$ to eight decimal places, and all 4,096 start/end pairs obey the pointwise bound. Direct bond enumeration agrees with 71 one-sweep, 13 two-sweep and one three-sweep density on three and four rungs. The pinned transfer passes 2,544 comparisons through 33 rungs. The sharp minimum number of sweeps for polynomial importance moment on long ladders remains open. [Exact evaluator and tests](../experiments/ladder_cluster_burn_in.py)
+
+    python3 -B experiments/ladder_cluster_burn_in.py
+
 ## Repeated block updates from the two global solutions
 
 **Theorem.** Use the same two $m=s^2$ vertex expanders, $8\mid s$, joined by $b=m/64$ matching edges. Write $n=2m$ and let $\pi$ be the full physical ring law at the original fixed strengths. For a source word $x$ let $E(x)$ count disagreeing edges with multiplicity. The homogeneous active source law is $\mu(x)=w(x)/W$ with $w(x)=t^{E(x)}$ and $W=\sum_x w(x)$. Start at either global satisfying word. Take at most $T$ steps of Markov kernels on the source, each preserving $\mu$. Every transition may change up to $7m/8$ bits **in each region**, at arbitrary locations. The formula, the initial solution and independent random coins may specify the whole sequence of kernels. State-dependent block selection is covered whenever the resulting transition kernel preserves $\mu$. A run may report any state it visited, including one chosen by bounded stopping. Allow any mixture of these proposals and the passive product law with one-bit odds $\lambda$, followed by any conditional completion to the physical variables. Then
