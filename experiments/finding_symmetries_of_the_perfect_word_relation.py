@@ -66,7 +66,8 @@ def triggers(n, rows, direction, target, degree, ideal_degree):
     basis = solutions(equations, len(terms))
     if not basis:
         return set()
-    base, *shifts = basis
+    base, *other_points = basis
+    shifts = [point ^ base for point in other_points]
     return {apply_columns(terms, base ^ apply_columns(shifts, s))
             for s in range(1 << len(shifts))}
 
@@ -120,6 +121,19 @@ def check_cell():
     assert changed and not set(changed).intersection(good)
     print("cell", len(good), "perfect words;", len(found), "certified affine triggers;",
           "certificate row masks", tags, "off-relation loss changes", changed)
+
+
+def check_multiple_triggers():
+    rows = [(1, 2, 3)]
+    f = table(4, lambda x: 1 ^ parity(x & 9))
+    found = triggers(4, rows, 7, f, 2, 4)
+    assert len(found) == 2
+    for h in found:
+        assert translated(h, 7) == h
+        for x in range(16):
+            if passes(rows, x):
+                y = x ^ (7 * (h >> x & 1))
+                assert passes(rows, y) and (not (f >> x & 1) or not (f >> y & 1))
 
 
 def check_relabelings():
@@ -189,6 +203,7 @@ def check_anchored():
 
 if __name__ == "__main__":
     check_cell()
+    check_multiple_triggers()
     check_relabelings()
     check_local()
     check_anchored()
