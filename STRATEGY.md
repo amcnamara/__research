@@ -2,7 +2,7 @@
 
 ## Composing two rounds of disjoint observations
 
-Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Fresh exact draws conditioned on either single round hit the intersection only with exponentially small probability. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](branches/two-rounds-of-observations-on-the-physical-xor-path.md)
+Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Both single-round samplers are executable. Even a maximal coupling of their full draws agrees with probability below $2^{-1598t}$ on lists of $t$ encoded triples. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Single-round samplers](branches/sampling-disjoint-tables-of-physical-path-parities.md)
 
 ## November 28, 15:00 UTC
 
