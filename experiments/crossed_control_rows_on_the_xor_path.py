@@ -33,9 +33,12 @@ class Segment:
 
 class WorkPermutation:
     """Number original work rows by (control, repeat), then equality rows, then one probe."""
-    def __init__(self, sites, controls, extra, repeats, equalities, pairs, unary):
+    def __init__(self, sites, controls, extra, repeats, equalities, pairs, unary, *, rounds=1):
         self.sites, self.controls = sites, controls
         self.repeats, self.equalities = repeats, equalities
+        if type(rounds) is not int or rounds < 1:
+            raise ValueError("a positive number of complete crossing rounds is required")
+        self.rounds = rounds
         self.work = (sites*controls+extra)*repeats
         self.total = self.work+equalities+1
         self.demand = self.total-2
@@ -50,17 +53,17 @@ class WorkPermutation:
             return self.segments[-1]
         for a, b in pairs:
             if (a == b or min(a, b) < 0 or max(a, b) >= sites or a in self.changed or b in self.changed
-                    or repeats < controls):
-                raise ValueError("a crossed pair requires two fresh sites and one repeat per other control")
-            seg = add('pair', a, b, 2*controls**2)
+                    or repeats < rounds*controls):
+                raise ValueError("a crossed pair needs two fresh sites and enough repeats for every round")
+            seg = add('pair', a, b, 2*rounds*controls**2)
             self.changed[a] = self.changed[b] = seg
         for a in unary:
-            if a not in range(sites) or a in self.changed or repeats < 2:
-                raise ValueError("a unary change requires a fresh site and two repeats")
-            self.changed[a] = add('unary', a, -1, 2*controls)
+            if a not in range(sites) or a in self.changed or repeats < 2*rounds:
+                raise ValueError("a unary change needs a fresh site and two repeats in each round")
+            self.changed[a] = add('unary', a, -1, 2*rounds*controls)
         for a in range(sites+1):
             seg = self.changed.get(a)
-            used = 0 if seg is None else controls if seg.kind == 'pair' else 2
+            used = 0 if seg is None else rounds*(controls if seg.kind == 'pair' else 2)
             count = (extra if a == sites else controls)*(repeats-used)
             if count:
                 self.rest[a] = add('rest', a, used, count)
@@ -89,9 +92,11 @@ class WorkPermutation:
         if place >= 2:
             return self.work+seg.work_before+2*block+place-2
         if seg.kind == 'unary':
-            return (seg.first*c+block)*a+place
-        i, k = divmod(block, c)
-        return (seg.first*c+i)*a+k if place == 0 else (seg.second*c+k)*a+i
+            turn, control = divmod(block, c)
+            return (seg.first*c+control)*a+2*turn+place
+        turn, cross = divmod(block, c*c)
+        i, k = divmod(cross, c)
+        return (seg.first*c+i)*a+turn*c+k if place == 0 else (seg.second*c+k)*a+turn*c+i
 
     def position(self, original, crossed=True):
         """Inverse on original row occurrences, including duplicate equalities and repeats."""
@@ -114,17 +119,19 @@ class WorkPermutation:
             site = min(control//self.controls, self.sites)
             local = control-site*self.controls
             seg = self.changed.get(site)
-            limit = 0 if seg is None else self.controls if seg.kind == 'pair' else 2
+            limit = 0 if seg is None else self.rounds*(self.controls if seg.kind == 'pair' else 2)
             if repeat >= limit:
                 seg = self.rest[site]
                 rank = local*(self.repeats-limit)+repeat-limit
                 return 2*seg.work_before+2*rank
             if seg.kind == 'unary':
-                block, place = local, repeat
-            elif site == seg.first:
-                block, place = local*self.controls+repeat, 0
+                turn, place = divmod(repeat, 2)
+                block = turn*self.controls+local
             else:
-                block, place = repeat*self.controls+local, 1
+                turn, other = divmod(repeat, self.controls)
+                place = int(site != seg.first)
+                i, k = (other, local) if place else (local, other)
+                block = (turn*self.controls+i)*self.controls+k
         if not crossed:
             place = (0, 2, 1, 3)[place]
         return 2*seg.work_before+4*block+place
@@ -204,8 +211,9 @@ class PrintedXorRing:
         forbidden = selector, left ^ right ^ mismatch, 1-(selector & mismatch)
         return tuple(-v if bit else v for v, bit in zip((t, output, gate), forbidden))
 
-    def layout(self, pairs, unary):
-        return WorkPermutation(self.sites, CONTROLS, self.extra, self.repeats, self.equalities, pairs, unary)
+    def layout(self, pairs, unary, *, rounds=1):
+        return WorkPermutation(self.sites, CONTROLS, self.extra, self.repeats, self.equalities,
+                               pairs, unary, rounds=rounds)
 
 
 def chart_remainder(repeats, coupling, spacer):

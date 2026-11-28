@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from bisect import bisect_right
 from collections import Counter
 from fractions import Fraction as F
 from functools import cached_property
@@ -76,10 +77,15 @@ class NeutralCutCycles:
         r = m if replication is None else replication
         if type(r) is not int or r < 1:
             raise ValueError("replication must be a positive integer")
+        sizes = (0, (2*m+bonus)*r+3, (5*m+bonus)*r+3,
+                 *([2*d*r+3]*(3*m)), *([4*r+3]*(3*m)))
+        self._allocate(cut, r, sizes, [(cut.anchor, m)])
+
+    def _allocate(self, cut, r, sizes, zero_rewards):
+        """Allocate complementary occurrence rails and then unary rewards for named zero bits."""
         self.cut, self.replication = cut, r
         # Slot zero of each cycle stays free of rewards, including the reported first parity.
-        self.sizes = (0, (2*m+bonus)*r+3, (5*m+bonus)*r+3,
-                      *([2*d*r+3]*(3*m)), *([4*r+3]*(3*m)))
+        self.sizes = sizes
         self.start = [0]
         cursor = 0
         for size in self.sizes[1:]:
@@ -98,7 +104,8 @@ class NeutralCutCycles:
             self.term_ports.append((allocate(i, r), allocate(j, r) ^ t))
         self.coupled_intervals = [(self.start[v]+2, self.start[v]+2*slot[v])
                                   for v in range(1, len(self.sizes)) if slot[v] > 1]
-        self.first_unary = allocate(cut.anchor, m*r)^1
+        self.unary_ranges = [(allocate(v, count*r)^1, count*r) for v, count in zero_rewards]
+        self.first_unary = self.unary_ranges[0][0]
 
     @cached_property
     def pairs(self):
@@ -107,7 +114,7 @@ class NeutralCutCycles:
 
     @cached_property
     def unary(self):
-        return [self.first_unary+2*i for i in range(self.cut.m*self.replication)]
+        return [start+2*i for start, count in self.unary_ranges for i in range(count)]
 
     @cached_property
     def layers(self):
@@ -152,29 +159,59 @@ class NeutralCutCycles:
         return rename, pairs, unary, last
 
 
+class SiteRuns:
+    """Count physical sites before an index in disjoint equal-stride runs."""
+    def __init__(self, runs, stride):
+        self.stride = stride
+        self.start, self.before, self.count = [], [], []
+        self.total = 0
+        for start, count in runs:
+            if count <= 0 or self.start and start <= self.start[-1]+stride*(self.count[-1]-1):
+                raise ValueError("site runs must be nonempty, ordered and disjoint")
+            self.start.append(start)
+            self.count.append(count)
+            self.before.append(self.total)
+            self.total += count
+
+    def prefix(self, n):
+        j = bisect_right(self.start, n-1)-1
+        if j < 0:
+            return 0
+        return self.before[j]+min(self.count[j], (n-1-self.start[j])//self.stride+1)
+
+    def at(self, index):
+        if index not in range(self.total):
+            raise IndexError("site index outside the runs")
+        j = bisect_right(self.before, index)-1
+        return self.start[j]+self.stride*(index-self.before[j])
+
+
 class RepeatedCutOrder:
     """Index the exponentially large fixed constants without listing identical term replicas."""
-    def __init__(self, code, ring, fixed_body=False):
+    def __init__(self, code, ring, fixed_body=False, *, rounds=1):
         self.code, self.ring, self.fixed_body = code, ring, fixed_body
-        if ring.sites != code.width or ring.repeats < CONTROLS or ring.equalities < ring.work+2:
+        self.rounds = rounds
+        if (type(rounds) is not int or rounds < 1 or ring.sites != code.width
+                or ring.repeats < rounds*CONTROLS or ring.equalities < ring.work+2):
             raise ValueError("the physical repeat inventory does not support all crosses")
         self.coupled = 4*code.replication*len(code.term_ports)
-        self.unaries = code.replication*code.cut.m
+        self.unaries = sum(count for _, count in code.unary_ranges)
         if fixed_body:
-            self.intervals = [(2, 2+self.coupled)]
-            self.unary_start = 2+self.coupled
+            paired = [(2, self.coupled)]
+            unary = [(2+self.coupled, self.unaries)]
         else:
-            self.intervals = code.coupled_intervals
-            self.unary_start = code.first_unary
-        self.pair_work = CONTROLS**2*self.coupled
-        self.cross_work = self.pair_work+2*CONTROLS*self.unaries
+            paired = [(lo, hi-lo) for lo, hi in code.coupled_intervals]
+            unary = code.unary_ranges
+        self.paired = SiteRuns(paired, 1)
+        self.unary = SiteRuns(unary, 2)
+        self.pair_work = rounds*CONTROLS**2*self.coupled
+        self.cross_work = self.pair_work+2*rounds*CONTROLS*self.unaries
         self.remaining = self.prefix(code.width)
 
     def prefix(self, n):
         """Remaining ordinary work at physical sites strictly before n."""
-        paired = sum(max(0, min(n, hi)-lo) for lo, hi in self.intervals)
-        unary = max(0, min(self.unaries, (n-self.unary_start+1)//2))
-        return CONTROLS*(self.ring.repeats*n-CONTROLS*paired-2*unary)
+        used = self.rounds*(CONTROLS*self.paired.prefix(n)+2*self.unary.prefix(n))
+        return CONTROLS*(self.ring.repeats*n-used)
 
     def original(self, position):
         ring, code, c = self.ring, self.code, CONTROLS
@@ -189,7 +226,8 @@ class RepeatedCutOrder:
             if place >= 2:
                 return ring.work+2*block+place-2
             if position < 2*self.pair_work:
-                pair, cross = divmod(block, c*c)
+                pair, within = divmod(block, self.rounds*c*c)
+                turn, cross = divmod(within, c*c)
                 repetition, mate = divmod(pair, 2)
                 term, j = divmod(repetition, code.replication)
                 if self.fixed_body:
@@ -199,10 +237,11 @@ class RepeatedCutOrder:
                     a, b = (v+2*j for v in code.term_ports[term])
                 i, k = divmod(cross, c)
                 if place == 0:
-                    return ((a^mate)*c+i)*ring.repeats+k
-                return ((b^mate)*c+k)*ring.repeats+i
-            j, i = divmod(block-self.pair_work//2, c)
-            return ((self.unary_start+2*j)*c+i)*ring.repeats+place
+                    return ((a^mate)*c+i)*ring.repeats+turn*c+k
+                return ((b^mate)*c+k)*ring.repeats+turn*c+i
+            j, within = divmod(block-self.pair_work//2, self.rounds*c)
+            turn, i = divmod(within, c)
+            return (self.unary.at(j)*c+i)*ring.repeats+2*turn+place
         j, buffer = divmod(position, 2)
         if buffer:
             return ring.work+j
