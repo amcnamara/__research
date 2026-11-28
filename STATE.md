@@ -40,6 +40,8 @@ A compatible choice of terminal order minimizes the summed four-terminal error w
 
 At $t=2^{-256}$, toggling an independent directed wall with one crossing in each column also gives exponential native importance cost, including the full length-weighted mixture. Columns with three vertical defects have leading density $4t^4$ in the target and $2t^4$ in the proposal. The complete sampler enforces both periods and gives every target record positive probability. [Directed-wall bounds and exact moments](branches/fluctuating-winding-walls-on-the-cold-four-row-torus.md)
 
+On the frustrated four-row NO torus at $t=2^{-256}$, every adaptive repair within $(1+1/280)w$ edits of one of $R$ exact trivial inputs has full reverse moment at least $2^{w/64}/(2048R)$. At the total variation clipping radius $(1+13t)w$ this increases to $2^{7w/4}/(2048R)$. The actual clipped generator has polynomial atom scoring. At width four its exact total variation is about $12t^2$ and its full moment about $2^{513}$. [Odd horizontal cuts and clipped native probabilities](branches/rare-native-words-after-an-adaptive-winding-repair.md)
+
 On the frustrated four-row NO grid, every adaptive minimum-edit repair from the exact trivial sector has an exponential native importance cost. The uniform straight-wall mixture has limiting $w^{-1}\log_2 C$ within $8\log_2(1+t)$ of 384 at $t=2^{-256}$. Choosing among polynomially many candidate inputs or allowing $(1+t/4)w$ edits still gives exponential cost. An exact four-Pfaffian draw is available on this same family. [Straight wall repairs on the four-row torus](branches/straight-walls-on-the-cold-four-row-torus.md)
 
 ## A late deterministic readout from the cold wrong word · November 28, 18:45 UTC
