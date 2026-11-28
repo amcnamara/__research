@@ -272,7 +272,7 @@ Logarithmic rank or logarithmic nullity on the involved edges now gives exact fu
 
 ## Native loss on longer cold trajectories · November 28, 2026
 
-After the private-pin reversal, how likely is the cold scan to form dense active patches near a positive fraction of typical roots and maintain extensive three-cores? For $J\ge40$ both are necessary before a late native pass. Quarter-rows can maintain a subextensive core population at every original strength along a size subsequence. [Necessary history and unconditional lower bound](branches/nucleating-a-selector-core-in-the-cold-scan.md)
+After the private-pin reversal, does the honest scan assemble an extensive active three-core and sustain the recent work needed for native passage? Every regular root already passes the single-word spatial test through 125 sweeps. The stronger rooted quarter-density test holds at nearly all roots through $\log30$, when the benchmark pass probability is still exponentially small. The selector marginal stays exponentially separated from passive equilibrium for more than 232,000 sweeps at that benchmark. [Actual precursor density and scope](branches/spatial-precursors-through-the-cold-selector-reversal.md) · [Late three-core requirement](branches/three-core-occupation-at-all-cold-cycle-strengths.md)
 
 What fraction of cold starts reach the passive basin before a native pass? An early hold of seventeen sweeps already gives an $e^{-104n}$ lower bound on delays of $\exp(an/12000)$ across every layout and every fixed original strength at $\gamma\le1/8$. The mean waiting time is exponential, while success under polynomial restarts depends on the untreated prefix. [Actual delay probability](branches/exponential-mean-native-passage-from-microscopic-zero.md)
 
