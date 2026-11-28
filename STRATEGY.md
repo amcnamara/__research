@@ -80,6 +80,10 @@ A singleton vote succeeds on the seven-corner controls. A connected family of fo
 
 For indexed quantum access to hidden XOR charges, distinguish passing the printed test from representing the physical loss distribution. The coherent query fractions for native passage and the thermal obstruction are about $0.067$ and $0.478$. Reading the full charge from the clauses and solving the visible equations already gives a perfect word on these inputs. The unresolved algorithmic step concerns the remaining signed clauses. [Exact indexed-access thresholds](branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
+## Shared information across a cut of grid faces
+
+For a full-law proposal, determine which marked neighboring face bits are generated together. Giving each checkerboard color its own exact joint distribution still misses the dependence across their common rails. Polynomial mixtures and local measurements of a polynomial-Schmidt-rank pure state across a middle row of growing square grids also have superpolynomial full moment. A method that groups each marked pair passes this particular cut test. Its remaining physical correction can be compared with the exact joint face sampler. [Face cut and geometric seam bounds](branches/independent-face-biases-on-the-neutral-physical-grid.md)
+
 ## Keeping physical corrections in a feasible face basis
 
 On ordinary square grids, sampling the uniform affine fiber and then completing all microscopic variables exactly can require exponential work in the number of faces. A single switched rail biases a positive density of designated interior edge readings. Use the marked conditional sampler when a full grid law is needed. For the first marginal alone the constant estimate $1/2$ retains the proved $1/40$ error on the unpinned grid. [Uniform-fiber obstruction](branches/uniform-feasible-joins-on-the-neutral-physical-grid.md) · [Exact full correction and one-edge estimate](branches/physical-sampling-with-neutral-square-face-coordinates.md)

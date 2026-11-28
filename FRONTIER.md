@@ -86,9 +86,9 @@ At the next checkpoint use this restriction to transfer a grid width lower bound
 
 The expander memory bound also holds for adaptive address choices, arbitrary transcript postselection and expected work. Linear occupied-address feedback attains the information bound for exact generation on sign-balanced homogeneous references. Can a uniform sampler perform the microscopic correction within the same logarithmic internal space and linear feedback budget on these expanders? [Controlled resource tradeoff](branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
-## Products of bounded-face marginals
+## After pairing the two faces at a marked edge
 
-Can independently drawing the bounded-face bits with their true physical marginals remove the exponential cost of the uniform join? In an interior square the biased top-edge reading is an XOR of two neighboring face coordinates. A large set of these coordinate pairs can be chosen disjointly. Compare their physical correlation to the individual face biases at the same fixed strengths, allowing every grid edge to satisfy its demand. [Switched interior edge and full moment](branches/uniform-feasible-joins-on-the-neutral-physical-grid.md)
+Exact one-face marginals and even separate joint laws of both checkerboard colors have exponential full moment. On this layout each interior marked rail belongs to a disjoint pair of ordinary face coordinates. Can a product of the exact two-face joint marginals, with singleton boundary faces treated exactly as well, attain polynomial full moment on growing rectangles? The first-order spacer correction is internal to those blocks. Test the remaining connected spacer and selector contributions between different blocks, with all path parents free and all feasible demands allowed. [Conditional pair tables and separated cuts](branches/independent-face-biases-on-the-neutral-physical-grid.md)
 
 ## Estimating multiplicities on a neutral opposed matching
 
