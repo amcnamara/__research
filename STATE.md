@@ -154,6 +154,10 @@ On the two joined equality expanders with \(n\) source sites, one ordinary clust
 
 On the signed path, the original physical source has between \(7pn/8\) and \(9pn/8\) incorrect edges except with exponentially small probability, uniformly over signings and legal layouts. Here \(p=2\lambda/(1+\lambda)^2\). On some signing, leaving any fixed fraction greater than \(9p/4\) unread before emitting the source forces exponential full physical second moment. This necessary bound is within \(9/8\) of the \(2p\) fraction achieved on the homogeneous active law. [Physical concentration, query bound and checks](branches/sign-queries-on-the-fixed-physical-path.md)
 
+## Pointwise likelihood on the active signed path · November 28, 2026
+
+Leaving \(k\) of \(n\) signs unread gives minimax maximum ratio within an absolute factor of 2,048 of \(\max(1,2^k(1-p)^n)\), where \(p\) is the active thermal error. An explicit count sampler scores every individual word. Thus the all-correct word sets the active threshold, with \(O(1)\) unread slack for bounded ratio and \(O(\log n)\) for polynomial ratio. One unread sign has exact optimum \(1+(1-2p)^n\). At fixed physical strengths the known constructive and necessary fractions still differ. [Finite layer bounds and exact checks](branches/pointwise-sign-reads-on-the-thermal-path.md)
+
 ## Thermal sign queries on an equality path · November 28, 2026
 
 For a path with two different public error probabilities $p_i$, the center of the bounded and polynomial unread budgets is $2\sum_i n_i p_i$. At sublinear excess $\delta$ the minimax log moment is $\delta^2/(4\sum_i n_ip_i^2)+O(1+\delta^3/n^2)$. A deterministic allocation between the two classes attains this exponent. A mask chosen uniformly from the whole path loses a linear number of unread signs when the two rates are distinct. [Two-rate theorem](branches/sign-queries-at-two-thermal-rates.md)
