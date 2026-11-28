@@ -52,6 +52,10 @@ The guarded degree-eight family with exponential cold local first-passage time a
 
 Both wildcard signings admit exact full physical draws with relative second moment one. A polynomial mixture of polynomial-dimensional classical or quantum memories that emits the complete syndrome across its layout cut still has exponential full moment. Simply replacing the physical transfer of a complementary pair by a fixed product order changes every tested switch mass on a 73,174,860,001-letter control. [Constructive sampler, memory inequality and direct contraction](full-physical-draws-on-the-wildcard-expander.md)
 
+## Revisiting the verified word one site at a time
+
+On the same residual-character expander, the all-zero initializer and random feasible one-vertex refresh give full reverse second moment at most $1/(1-\varepsilon)$ after $n^{O(1)}(n+\log(1/\varepsilon))$ steps. Before $B=\lfloor(m-1)/16\rfloor$ steps that moment is infinite. The walk stores the old word and can revisit every pair. Exact checks cover 3,836 conditional updates, 13,408 pinned tilt comparisons and 15 runs on printed expanders. [Pointwise mixing and cold-start bounds](local-refresh-under-the-strict-expander-verifier.md)
+
 ## Memory for the already verified character word
 
 On the connected residual-character expander the uniform strict-verifier target has shared bits of maximum string probability at most $(547/548)^{\lfloor n/720\rfloor}$ across a cut in every layout. Polynomial mixtures of polynomial-dimensional classical or quantum crossing states incur exponential full-word moment. Another family has exact width-four verified draws and an eight-state homogeneous switch sampler despite linear guarded syndrome width in every layout. [Verified-law bound](memory-for-the-uniform-native-verifier-law.md) · [Width separation](when-remote-literals-survive-native-loss-summation.md)

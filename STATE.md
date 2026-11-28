@@ -44,6 +44,10 @@ A proper printed matching prefix also gives a SAT readout. With every formula ta
 
 Exact minimization over two-site components can leave ternary tests for which every maximal forest misses the printed verifier with exponentially high probability. The obstruction survives sampling with the full interior-minimizer counts. On the same degree-four inputs a Horn renaming supplies a perfect word. On general inputs in this component class deciding perfect feasibility is NP-complete. [Forest probability and decoder](branches/forests-of-jointly-projected-ternary-tests.md) · [Exact source embedding](branches/encoding-sat-in-jointly-projected-ternary-tests.md)
 
+## Local refresh of the verified expander word
+
+On the degree-eight residual-character expander, resampling one vertex uniformly among its passing pair values approximates the uniform verified assignment pointwise in polynomial time from zero. A word with the maximum permitted number of active sites first enters the support at exactly $B=\lfloor(m-1)/16\rfloor$ updates. Summing the second bit of every vertex leaves a two-spin head law and a separate binomial contribution to the loss. This supplies an inverse-polynomial gap for the actual strict-verifier walk even though every sequential character layout has a linear cut. [Mixing proof and printed checks](branches/local-refresh-under-the-strict-expander-verifier.md)
+
 ## Native SAT loss on the extracted parity space
 
 A sparse Walsh calculation gives a deterministic strict pass whenever the uniform residual mean is at most $m/16$, including equality on YES. Uniform completion can nevertheless require exponentially many retries on connected degree-eight inputs. On a second family even the best single parity pin at every step gives a final loss above threshold for every tie rule. Independent components of the Walsh support of logarithmic rank give exact loss counts and uniform verified draws. [Strict certificate](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Counterexamples and exact generation](branches/connected-residual-clauses-after-parity-extraction.md)
