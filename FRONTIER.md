@@ -30,6 +30,8 @@ For fixed $u$, once defect enumeration gives a polynomial list of distinct compl
 
 ## Choosing a prefix order from the printed clauses
 
+On a shared auxiliary cycle the three-corner order gives high-probability native passage while keeping more terminals than the allowed number of failed clauses. For the interleaved bridge order, the full conflict-cover density decides either side of the \(3/8\) threshold up to the small inherited exception density. Can prefix ordering also approximate the *relative masses* of passing extensions on these connected inputs? The deterministic two-state optimum currently certifies their existence. [Shared demands and physical odds](branches/ordering-a-matching-prefix-with-shared-corner-variables.md)
+
 For one connected source, grouping four clauses with the same auxiliary pair turns exponentially unlikely late native passage into certain passage from a single switch-one ancestor, at the same matched fraction. Can one recognize a wider family of coupled forcing clauses and choose a prefix order with a certified inverse-polynomial probability of extending its exposed old values? Test groups that share auxiliaries across terminals, where a satisfying choice for one group constrains the next. The current positive control allows every assignment to the few exposed terminals. [Order change and literal extension](branches/stratified-particles-at-a-proper-matching-prefix.md)
 
 ## Fixed-time readout from a coherent wrong switch

@@ -90,6 +90,8 @@ On the balanced guarded path, equal penalties for failures in either round yield
 
 ## Stratified particles that retain an early old word
 
+On conflicting consecutive shared-auxiliary demands, the interleaved bridge order forces full physical reverse moment at least \((1-2^{-64m})^2\,2^{9g/2}/N\) after \(g/16\) arbitrary terminal edits. At the same two matching fractions on the same multiset, the grouped order gives a passing descendant from a single switch-one particle with failure below \(2^{-766g}\). Both estimates include free physical parents. [Conflict cover, native switches and color transfer](ordering-a-matching-prefix-with-shared-corner-variables.md)
+
 On the connected degree-six source of \(6g\) clauses, any fixed population of \(N\) exact early microscopic ancestors in either switch stratum has probability at most \(N2^{-54g}\) of carrying an old word that can pass the later verifier. Allowing \(g/8\) targeted edits or prescribed terminal pins raises the bound to \(N2^{-43g}\), even with arbitrary choice of all other old values. Since the later target passes with probability above \(1-2^{-64m}\), this gives exponential full reverse moment for polynomial populations. A different order of the identical clauses guarantees native passage for every switch-one ancestor. The two physical tail probabilities after summing the selector at \(g=8\) have base-two log floors \(-378\) and \(-382\), conditional on the switch. [Exact cuts, particles and native controls](stratified-particles-at-a-proper-matching-prefix.md)
 
 ## Fresh draws at a proper matching prefix

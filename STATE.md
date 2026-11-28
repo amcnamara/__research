@@ -96,6 +96,8 @@ A proper printed matching prefix also gives a SAT readout. With every formula ta
 
 ## Retaining old values between matching prefixes
 
+On a connected degree-six cycle with shared auxiliary bits, grouping three corner clauses per terminal yields a passing descendant from one switch-one sample with probability at least \(1-2^{-766g}\). Interleaving bridge clauses on the same multiset instead gives passage probability at most \(N2^{-10g}\) from \(N\) ancestors on conflicting demands. Both early cuts are \(1/60\), both late cuts \(3/4\). A two-state cycle transfer finds the exact best extension under every exposed boundary. [Shared-corner proof and microscopic checks](branches/ordering-a-matching-prefix-with-shared-corner-variables.md)
+
 On a connected degree-six source of \(6g\) proper clauses, an exact particle at the \(5/312\) matching prefix has conditional odds below \(2^{-88}\) for each needed old zero in either switch stratum. The three-quarter target passes its native word test with probability above \(1-2^{-64m}\). Even \(N\) stratified ancestors and \(g/8\) arbitrary edits give passage at most \(N2^{-43g}\) when each output descends from one old word. Moving the complete four-clause groups to the front of the same clause multiset lets every switch-one ancestor extend to a passing word while retaining its entire matched prefix. [Two orders, proof and literal completions](branches/stratified-particles-at-a-proper-matching-prefix.md)
 
 ## Single-edge heat bath at the positive path's decoding penalty

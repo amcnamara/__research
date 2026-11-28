@@ -52,6 +52,8 @@ At the decoding penalty, a coherent initialization can stay in the wrong switch 
 
 ## Clause order and ancestry in sequential conditioning
 
+Detect three-corner packets by their repeated printed scopes before ordering the matching prefix. Grouping them protects the native loss even when adjacent packets ask for incompatible values of a shared bit and the first unmatched crossing favors the disfavored terminal. Correcting its unique false old clause needs at most one helper change. In the bridge order a minimum vertex cover of the neighboring conflicts prices the best extension of the inherited terminal bank. [Ordering proof and traceback](branches/ordering-a-matching-prefix-with-shared-corner-variables.md)
+
 Track the old variables exposed at a prefix and the signed first occurrence of each in the unmatched tail. Keeping both switch sectors alive leaves an exponential deficit when those crossings bias many old bits away from a later native witness. On the same connected formula, grouping its four forcing clauses before exposing new variables gives certain witness passage. Coordinatewise recombination also recovers a witness from logarithmically many exact particles on this control. Both operations leave the full late distribution to be estimated. [Prefix comparison and constructive controls](branches/stratified-particles-at-a-proper-matching-prefix.md)
 
 ## Joint inference on the two-round path · November 28, 16:00 UTC
