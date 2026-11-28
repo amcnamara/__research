@@ -45,6 +45,10 @@ $$
 $$
 The inequality remains valid with count-preserving periods or any subgroup. In the dense lift it exceeds $0.99M$ eventually. This lower bound applies even when the partition and embeddings are provided free of charge. [Algorithm whose remaining checks are counted](finding-boundary-periods-by-doubling-native-spin-regions.md)
 
+There is a quantitative version even when some regions have **unrestricted** genus. For $h\ge100$ put $l=\lfloor(h/2-3)/2\rfloor$. Call a region small in genus when $g<0.05(1.2)^l$. If any selected high-girth graph in it had $e>1.1v$, its minimum-degree-two core would still have density above $1.1$ and order at least $1.2^l$. Euler's bound would require $g>[1.1(1-4/h)-1]v\ge0.05v$, a contradiction. Thus the $1.1$ sparsity bound and the separated-pin and local projection proofs apply in every such region. On its selected edges the rank is at least $0.89e$, since cyclic components have order at least $h/2$ and $(1-2/h)/1.1>0.89$.
+
+Let $M_s$ count rows in those regions and suppose all local supports are nonempty, as they are on YES. Use $W$ equal to the direct sum of the actual local affine-hull direction spaces. The residual rank is $\dim W-\dim[P+(W\cap C)]$, including when the other local hulls are proper. The small-genus regions contribute at least $0.89(M_s-2.1|I_s|)$ to $\operatorname{codim}_W P$, where $I_s$ consists of their private sites, and $\dim(W\cap C)\le |B|$. Hence $r\ge0.89 M_s-1.87n$. With $n\le M/1000$, achieving $r\le M/100$ requires **more than 98 percent of all tests** to be in regions whose Euler genus is at least $0.05(1.2)^l$. This charges the number of tests handled by exceptional regions, in addition to the necessary maximum genus.
+
 ## A quadratic test of the actual boundary law
 
 Let $F(b)$ be the minimum number of original failures after fixing the public signs to $b$. Delete the $a\le(1+o(1))|I|$ rows with at least two private sites. With $m'=M-a$, the optimum on the remaining rows is exactly
