@@ -10,6 +10,7 @@ import networkx as nx
 from budgeted_cuts_on_euler_clause_orders import certified_visits, order_marks, signed_types, triangle_law
 from check_affine_xor_path_evidence import direct_loss
 from counted_boundaries_on_a_private_clause_cycle import BITS, IDENTITY, matrix_product
+from joint_parity_messages_for_clause_windows import BlockWindowLaw
 from separated_frustrated_triangle_records import COLD, PATTERNS, TriangleRecordLaw, separated_names
 from thermal_triangle_states_on_euler_orders import TriangleStateLaw
 
@@ -92,6 +93,29 @@ def check_bridges():
     return length
 
 
+def dense_preference_control():
+    order = (0, 3, 1, 4, 2, 5)
+    law = triangle_law(order, signed_types(order), frustrated=(0, 1))
+    model = TriangleStateLaw(law, allow_frustrated=True)
+    partition = sum(model.state_mass(h) for h in product(BITS, repeat=6))
+    assert partition == BlockWindowLaw(law).full_mass()
+    assert all(sum((b-a)*len(s) for a, b, s in intervals) <= 40*COLD**2 for intervals in model.intervals)
+    bad = triangle_law(order, signed_types(order, True), frustrated=(0, 1))
+    try:
+        TriangleStateLaw(bad, allow_frustrated=True)
+    except ValueError as e:
+        assert "direct read bound" in str(e)
+    else:
+        raise AssertionError("a strongly interacting unprotected bit passed the local check")
+    n = 12
+    order = order_marks(certified_visits(nx.complete_bipartite_graph(6, 6)))
+    law = triangle_law(order, signed_types(order), frustrated=range(n))
+    model = TriangleStateLaw(law, allow_frustrated=True)
+    word = model.draw(Random(1176))
+    assert len(law.clauses) == 51*n and direct_loss(law.clauses, word) >= n
+    return 64, len(law.clauses), direct_loss(law.clauses, word)
+
+
 def minimizing_word(law, order, types, selected, records):
     by_mark = [0]*len(order)
     for j, record in zip(selected, records):
@@ -172,4 +196,5 @@ if __name__ == "__main__":
     print("Literal frustrated and consistent original assignments", check_literal())
     print("Full record words, conditional radius mixtures and pinned exact intervals", check_histories())
     print("Rational bridge contractions at lengths one through twelve", check_bridges())
+    print("Dense protected state sums, printed clauses and sampled native loss", dense_preference_control())
     print("Triangle count, separated defects, NO switch, minimum and verified tied records", growing_controls())
