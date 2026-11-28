@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Extending Fano packets through shared exterior sites
+
+A conflict graph gives the exact best native loss at fixed viable ports. Every body choice extends on a pseudoforest. Joint selection of free core bits and exterior fills gives perfect words on signed expander joins with at most four shared incidences per class. A quotient-only choice admitting adverse exterior signs incurs at least \(k/2\) original failures on cubic joins, exceeding the registered passing threshold. The proof includes recognition after variable relabeling and all literal switches. [Theorem and executable checks](shared-exteriors-of-fano-nae-packets.md)
+
 ## Residual clause symmetries and necessary guesses
 
 On a coupled hidden-switch NAE family of unbounded treewidth, a local signed symmetry certifies one genuine \(2/3\)-frequency choice per graph edge. Two companion rows then follow by parity alone. Every final word satisfies the full source. On a tagged linear-block chain the first pair action is trivial in every fresh block, uniform guesses preserve witnesses with probability at most \((2/3)^k\), and fair fallback passes with probability below \(2^{-k}\). A general viable residual needs at most two branches per unresolved row. [Proof, exact stabilizer and finite controls](orbit-certified-pairs-in-signed-nae-sources.md)
