@@ -4,6 +4,10 @@
 
 On connected degree-four YES inputs, every maximal forest of the projected ternary tests passes the actual occurrence-split verifier with probability below $(199/200)^k$. Including exact multiplicities of all minimizing interiors still gives an upper bound of $(999/1000)^k$. Each removed component has at most two sites. A signed Horn renaming of all tests restores a perfect word on these inputs. [Construction, moment bound and printed replay](forests-of-jointly-projected-ternary-tests.md)
 
+## Hard matching added in printed order
+
+A repair changing at most 45 parities gives constant conditional acceptance for each block of the original hard matching at fixed strength. If the calibration-to-guard pair comes last, its acceptance is below $2^{-63m}$ on connected NO corners. On their matched-scope YES partners it exceeds $1-2^{-61}$ at 32 clauses and tends to zero exponentially as the family grows. [Literal prefixes and two-sector helper sums](adding-the-fixed-matching-in-printed-clause-order.md)
+
 ## Expander copies protect the designated physical edge
 
 On the changed 24-output path, balanced degree-three occurrence expanders preserve the first-edge SAT readout at one fixed positive matching weight for each original strength. The full physical error is at most $1/(2^{20}-9)+2^{-58m}$ on either promise. The opposite copy can disagree. A connected-component repair at the named occurrence gives the local error bound. [Proof, floor and printer](a-fixed-soft-matching-reads-sat-with-expander-copies.md)

@@ -12,6 +12,8 @@ Summing marked output words jointly in each allowed parity block determines whic
 
 The one-bit conditional probability bounds on the tilt give a witness cylinder exponentially more mass than the fixed zero word. Putting both in the same clause-defined bin reduces SAT to two factor-two scores at one common physical completion.
 
+The printed occurrence order leaves at most three outgoing signed endpoints when one 42-edge clause is closed. Its bounded preimage count and microscopic output-toggle bound price every matching prefix. The final calibration seam in a different order instead joins two independent switch values whose helper entropies can differ exponentially. [Prefix repair and seam calculation](branches/adding-the-fixed-matching-in-printed-clause-order.md)
+
 The 42-edge clause has three terminal coordinates and 21 free matching flags. Their exact edit costs, balanced signed occurrence graphs and the microscopic output-toggle bound give a local repair at the designated port. A separate coherent-weight comparison gives the switch majority on both SAT promises. [First-edge proof and printable scopes](branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md)
 
 A good calibration cell has fillings of costs $(18,0),(7,1),(4,4)$ in odd edges and soft disagreements. Comparing an initial run of one junctions with zero junctions gives a uniform tiny first-one bound on either SAT promise, with a boundary term that decays at each fixed penalty. [Full physical first parity](../branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
