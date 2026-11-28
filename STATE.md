@@ -1,5 +1,9 @@
 # Research state
 
+## Cold clause counts from ordered groups on a face · November 28, 19:10 UTC
+
+The signed planar calculation now keeps the order of successive private links. On an opposite-promise grid with the same marked edge types it gives exact cold draws for two-edge groups. For three-edge groups the least pointwise log error of a positive four-terminal Pfaffian table is one quarter the absolute log ratio of two explicit sums of complementary atom products. The rational fit puts both printed center alphabets inside the $6m$ decision budget. On the mixed 1,603-row grid the fitted log partitions round down to 178 and $-26{,}252$ bits, each with error below one bit. [Ordered clause packets on planar faces](branches/ordered-clause-packets-on-planar-faces.md)
+
 ## Winding repair at the cold clause activity · November 28, 18:48 UTC
 
 On the frustrated four-row NO grid, every adaptive minimum-edit repair from the exact trivial sector has an exponential native importance cost. The uniform straight-wall mixture has limiting $w^{-1}\log_2 C$ within $8\log_2(1+t)$ of 384 at $t=2^{-256}$. Choosing among polynomially many candidate inputs or allowing $(1+t/4)w$ edits still gives exponential cost. An exact four-Pfaffian draw is available on this same family. [Straight wall repairs on the four-row torus](branches/straight-walls-on-the-cold-four-row-torus.md)

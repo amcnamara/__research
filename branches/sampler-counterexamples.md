@@ -14,6 +14,10 @@ For the printed one-edge heat bath on the connected YES corner family, a determi
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
 
+## Sampling from positive planar replacements one square at a time
+
+On a connected satisfiable chain of $k$ squares with printed five-row links, every chart using one positive Pfaffian disk per square in the specified order has full cold moment at least $(1-1/16384)^{-k}$. A mixture costs at most $(\sum_j\sqrt{w_j})^2$ in this lower bound. Arbitrary within-disk weights, side and bridge pair factors, and microscopic completion are allowed. The literal normalized complementary-product defect exceeds $1/64$. An explicit rational replacement on this same family satisfies the cold decision error budget. [Face table, literal witnesses and bounds](ordered-clause-packets-on-planar-faces.md)
+
 ## Correct winding from a minimum-edit repair
 
 On the frustrated proper four-row NO torus, draw the exact trivial defect sector, toggle any one of the four straight walls and then complete the spins and pads. Even optimal state-dependent selection has the same exponential rate as the uniform choice, within $8\log_2(1+2^{-256})$ of 384 bits per column. Every adaptive repair using at most $(1+t/4)w$ changes from one of polynomially many exact trivial inputs still costs $\exp(\Omega(tw))$ at fixed $t=2^{-256}$. All allowed curls enter the measures. [Straight wall repairs on the four-row torus](straight-walls-on-the-cold-four-row-torus.md)
