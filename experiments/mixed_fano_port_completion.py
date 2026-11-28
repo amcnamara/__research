@@ -7,6 +7,15 @@ from random import Random
 from shared_fano_nae_exteriors import fails, recognize, wire_packets
 
 
+COHERENT_COST = (0, 0, 1, 3, 6)
+MIXED_COST = (2, 1, 1, 2, 4)
+
+
+def packet_profile(packet, body_word):
+    changed = sum(body_word[site] != bit for site, bit in zip(packet.ports, packet.profile))
+    return (COHERENT_COST if changed in (0, 3) else MIXED_COST), int(changed >= 2)
+
+
 def exterior_word(packets, body_word):
     import networkx as nx
 
@@ -15,9 +24,7 @@ def exterior_word(packets, body_word):
     # Losing one mandatory vertex outweighs the entire range of slot costs.
     bonus = 24 * len(packets) + 1
     for index, packet in enumerate(packets):
-        changed = sum(body_word[site] != bit for site, bit in zip(packet.ports, packet.profile))
-        reverse = int(changed >= 2)
-        costs = (0, 0, 1, 3, 6) if changed in (0, 3) else (2, 1, 1, 2, 4)
+        costs, reverse = packet_profile(packet, body_word)
         for site in packet.outside:
             stub = ("stub", index, site)
             default = packet.default[site] ^ reverse
