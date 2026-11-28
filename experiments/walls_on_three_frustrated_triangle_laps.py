@@ -92,22 +92,29 @@ def joint_loss(b, h, length):
     return 2*length + (b & h).bit_count() - (b & next_state).bit_count()
 
 
-def private_weight(order, penalty_bits=256):
+def private_weight(order, penalty_bits=256, *, closed_laps=False, helper_weights=(1, 1)):
     """Compile an absolute private atom evaluator without enumerating other state words."""
     t_inverse = 1 << penalty_bits
     length = len(order)
+    n = length//3
+    zero, one = helper_weights
+    if min(zero, one) < 0 or zero+one <= 0:
+        raise ValueError("the native helper field needs positive total nonnegative mass")
+    following = [(i+1) % length for i in range(length)]
+    if closed_laps:
+        for lane in range(3):
+            following[(lane+1)*n-1] = lane*n
     triangle = positions_by_triangle(order)
     local = {(i, j, k): t_inverse**2 + sum(t_inverse**(4-u-v) for u, v in combinations((i, j, k), 2))
              for i in range(3) for j in range(3) for k in range(3)}
     def score(h):
         bits = [(h >> i) & 1 for i in range(length)]
-        errors = [a+1-bits[(i+1) % length] for i, a in enumerate(bits)]
-        bad = sum(not (a or bits[(i+1) % length]) for i, a in enumerate(bits))
-        helper = (t_inverse+1)**bad * (2*t_inverse)**(length-bad)
+        errors = [a+1-bits[following[i]] for i, a in enumerate(bits)]
+        bad = sum(not (a or bits[following[i]]) for i, a in enumerate(bits))
+        helper = (zero+t_inverse*one)**bad * ((zero+one)*t_inverse)**(length-bad)
         return helper * prod(local[tuple(errors[i] for i in p)] for p in triangle)
     # Restore the common 2^(3n+1) lifts, the base t^(3n), a t per triangle,
     # and the t^3n and t^4n denominators used for integral helper/triangle tables.
-    n = len(triangle)
     return score, F(1 << (3*n+1), t_inverse**(11*n))
 
 
