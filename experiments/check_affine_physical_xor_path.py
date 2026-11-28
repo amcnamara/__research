@@ -86,6 +86,33 @@ def flag_atoms():
     return checked
 
 
+def distance_certificate_controls():
+    checked = 0
+    for rank in range(1,10):
+        for copies in range(1,6):
+            system = systematic(rank,copies)
+            certificate = [sum(1 << bank[j] for bank in system.banks) for j in range(copies)]
+            assert system.distance_from_bases(certificate) == copies
+            weights = []
+            for dual in range(1,1 << rank):
+                weight = sum(parity(dual & col) for col in system.columns.values())
+                transitions = sum(((dual >> j) ^ (dual >> (j+1))) & 1 for j in range(rank-1))
+                assert weight == copies*dual.bit_count()+transitions
+                weights.append(weight)
+            assert min(weights) == copies+int(rank > 1)
+            checked += len(weights)
+    triangle = AffineSystem(3,[(5,0),(6,0)],{})
+    assert [sum(parity(u & col) for col in triangle.columns.values()) for u in (1,2,3)] == [2]*3
+    assert triangle.distance_from_bases([7]) == 1
+    for masks in ((1,6),(2,5),(4,3),(3,5)):
+        try:
+            triangle.distance_from_bases(masks)
+        except ValueError:
+            continue
+        raise AssertionError("accepted column sets that overlap or fail to span")
+    return checked
+
+
 def bank_controls():
     table = []
     for r in (4, 16, 64, 128):
@@ -302,6 +329,7 @@ if __name__ == '__main__':
     tested, calls, accepted = algebra(rng)
     print(f'{tested} compatible affine mixtures, {calls} positive pin intervals, {accepted} accepted flag draws.', flush=True)
     print(f'{flag_atoms()} exact fair-flag atom multiplicities.', flush=True)
+    print('Dual words checked against constructed bank certificates:', distance_certificate_controls(), flush=True)
     print('Bank controls (rank, edge count, interval queries, largest queried support):', bank_controls(), flush=True)
     print('Dispersed 24-copy controls (literal rows, exact frozen output odds):', printed_controls(rng), flush=True)
     print('Scattered microscopic controls (exact syndrome masses, relative scores, full draws, atom scores):',
