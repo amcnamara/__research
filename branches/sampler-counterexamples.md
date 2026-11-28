@@ -34,6 +34,10 @@ With public scopes and hidden signs, a full proposal choosing its old word from 
 
 Even with arbitrary entangled processing, one coherent old-bit query per warm record or two specified old qubits with coherent total loss gives exponential full completion cost on some consistent XOR signing for lists retaining the selected word. On a bounded-degree ternary tree the local record states and one-query channels agree exactly among all signings at every temperature, including joint labelled-failure weights with hard zeros. Two coherent queries can read a triple parity on one fresh word. [Trace norm, indexed queries and exact tree hiding](quantum-access-to-warm-clause-loss-records.md)
 
+## Warm records restricted to one core color
+
+Short cycles in the other two colors recover all sign information modulo their cuts with logarithmic measured width. Freezing the signs on edges in short projected cycles produces a consistent and an even far signing exponentially close at a smaller logarithmic width, even with coherent loss. All data from one color leave the hidden witness translation unobserved, giving exponential full moment to polynomial lists of complete old words. [One-color cycle decoder and logarithmic lower bound](decoding-warm-xor-records-in-one-variable-color.md)
+
 ## Global Fourier records and translated old words
 
 Measuring the whole warm word after projecting on its scalar loss removes every witness-translation phase from the probabilities. Even unlimited such records leave a polynomial candidate list exponentially unlikely to pass on some consistent signing. The same observations decide a growing consistent versus odd-far pair in $O(r)$ expected records by reading the parity of the loss at a balanced private-leaf outcome. [Balanced leaf Fourier readout and exact spectra](core-sign-parity-from-a-balanced-leaf-fourier-outcome.md)
