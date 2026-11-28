@@ -232,7 +232,7 @@ class FaceChart:
         free = self.reads(component)
         flags = sum(rng.randrange(2) << j for j in free)
         st = self.path.fixed(self.path.raw_word(self.baseline | flags))
-        return flags if st.trial(self.phase, component, rng) is not None else None
+        return flags if st.trial(self.phase, component, rng, selector_rate=self.path.rates[0]) is not None else None
 
     def gas(self):
         return WeightedGas(self.path.ports, self.path.rates, self.activity,

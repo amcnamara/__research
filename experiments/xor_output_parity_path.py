@@ -131,14 +131,15 @@ class ParityStage(ParentStage):
         return prod(F(self.block_mass(i, self.tables(i, tau, h, colors, opened)),
                       self._block_ref(i, b, tuple(h[j] for j in self.scopes[i]))) for i in blocks)
 
-    def trial(self, b, component, rng):
+    def trial(self, b, component, rng, *, selector_rate=None):
         s = sum(v < self.base.n for v in component)
         if 2*s > self.base.n:
             return None
         tau, opened, blocks, parents, lefts = self.local(b, component)
         chosen = self.draw_reference(b, parents, rng)
         h = self.pins | chosen
-        if not coin(self.local_ratio(b, tau, blocks, h, {}, ())/self.base.penalty**s, rng):
+        envelope = self.base.penalty if selector_rate is None else selector_rate
+        if not coin(self.local_ratio(b, tau, blocks, h, {}, ())/envelope**s, rng):
             return None
         needed = set(lefts)
         colors, controls, outputs = {}, {}, {}
