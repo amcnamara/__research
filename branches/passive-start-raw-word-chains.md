@@ -69,3 +69,24 @@ At the original degree-eight constants, \(\zeta\le1/6400\), and \(4\lambda^{\gam
 Both bracketed factors are smaller than \(1/1000\). Any raw-law-invariant chain started at zero with moves of at most \(\lfloor n/8\rfloor\) sites therefore reaches a passing word by time \(T\) with probability at most \(2T(1/1000)^n\). This explicit connected input to the spin compiler is already easy to solve directly. Its role is to isolate a failure of the proposed dynamics at the existing strengths.
 
 The small checker verifies the chart inequalities by private-gate enumeration, checks the deterministic reorientation on every nonempty subset of the eight signed three-site clauses, enumerates the shell of the 16-site cyclic example, and tests the stationary-start inequality on a directed four-cycle. It uses exact rational comparisons for the two numerical bases. [Checker](../experiments/passive_start_raw_word_chains.py)
+
+## What the shell implies for a quantum ground-state readout
+
+On a YES of the complete reoriented family, let \(A=\{x:|x|\le\lfloor 3r/2\rfloor\}\). Every word in \(A\) fails the passing test, so \(\pi_X(A)\le0.55^N\). Suppose a Hermitian Hamiltonian \(H\) has a normalized ground state \(\Psi\) of energy \(E_0\), whose measurement on the designated raw register has law \(Q\). Arbitrary phases and additional quantum registers are allowed. Suppose every nonzero matrix element of \(H\) connects raw words at Hamming distance at most \(\lfloor r/2\rfloor\), irrespective of the other registers. For instance a sum of terms each acting on at most this many raw sites satisfies the condition. The following argument is a ground-state isoperimetric bound applied to the compiler shell. [Crosson and Bowen](https://arxiv.org/abs/1703.10133)
+
+Let \(P\) project onto the raw event \(A\) with the identity on the other registers. The vector \((P-Q(A))\Psi\) is orthogonal to \(\Psi\) with squared norm \(Q(A)Q(A^c)\). Using the ground-state equation, its energy numerator for \(H-E_0I\) is
+
+\[
+ \langle P\Psi,(H-E_0I)P\Psi\rangle
+   =-\langle P\Psi,H(I-P)\Psi\rangle .
+\]
+
+Both ends of every crossing matrix element lie in the shell \(E\). Indeed an exit starts at weight at least \(\lfloor3r/2\rfloor+1-\lfloor r/2\rfloor\ge r\) and ends at weight at most \(\lfloor3r/2\rfloor+\lfloor r/2\rfloor\le2r\). Cauchy–Schwarz bounds the numerator by \(\|H\|\sqrt{Q(E\cap A)Q(E\cap A^c)}\le\|H\|Q(E)/2\). For \(0<Q(A)<1\), Rayleigh's principle gives
+
+\[
+ E_1-E_0\le\frac{\|H\| Q(E)}{2Q(A)Q(A^c)} .
+\]
+
+For exact readout \(Q=\pi_X\), equation (2) and \(W(A)\ge W(0)\ge b_-^M\) give \(E_1-E_0\le \|H\|\,2^{-2m}/(1-0.55^N)\). The conclusion tolerates a polynomial pointwise distortion: if \(\pi_X(x)/B\le Q(x)\le B\pi_X(x)\) for all \(x\), then for \(B0.55^N<1\) the same upper bound is \(\|H\|B^2 2^{-2m}/(1-B0.55^N)\). Thus a polynomial-norm Hamiltonian with local raw transitions and this readout cannot have a unique ground state separated by an inverse-polynomial gap on the reoriented YES outputs. Here \(E_1\) counts multiplicity. The argument leaves the gap *above a degenerate ground space* open. Total-variation accuracy alone permits a generator to discard the exponentially rare set \(A\). A circuit aiming only for a passing raw word need not prepare the physical probabilities in that set.
+
+A four-state matrix test has ground amplitudes proportional to \((a,1,1,a)\) on a path with an arbitrarily small middle-shell mass. After independent sign changes on the amplitudes it has the same spectrum. The centered cut vector has Rayleigh quotient \(1/(1+a^2)\); the true first gap lies strictly between half that value and the value itself. [Exact matrix check](../experiments/raw_shell_ground_state_gap.py)
