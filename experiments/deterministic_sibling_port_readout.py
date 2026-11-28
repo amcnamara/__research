@@ -59,6 +59,13 @@ def local_controls():
                         # Reverse passive flip changes just y. Its separate passive
                         # pin supplies exactly lambda; bound the remaining three gates.
                         compare_laws(lam, inputs(z, 1), inputs(z, 0), {0, 1, 2}, 0, 8)
+                        # The helper makes the old clause true at both bit values.
+                        # Only one consistency implication can fail, so a single
+                        # physical read has error of at least order lambda.
+                        for y in BITS:
+                            marked = inputs(z, y)[:3]
+                            weight = prod(gate_mass(lam, 1, gate) for gate in marked)
+                            assert 2*lam <= weight <= (1+lam)**3
                         tests += 2
     # Enumerate explicit nonidentical selector words with a free target in a
     # proper triple. This separately exercises the product-max calculation.
@@ -185,6 +192,7 @@ def constants():
     assert 8*lam/good < 1 and 20*2+14 <= 42*2 and 20 < 42
     assert 16/good**2 + 128/good**3 < 160
     assert 16/good**4 < 19
+    assert F(7, 8)/(1+lam)**3 >= F(1, 2)
     assert 161*lam < 2064*lam < F(1, 1024)
 
 
