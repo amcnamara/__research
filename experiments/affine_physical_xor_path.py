@@ -36,21 +36,32 @@ def write_parity(bits, entries, target, rng):
         target ^= bits[v]
 
 
-def disjoint_stage_sampler(body, stages):
-    """Draw the physical union of pairwise disjoint events, each supplied as a stage of the same body."""
-    charts = [(stage, b, stage.gas(b)) for stage in stages for b in BITS]
-    choose = chart_selector([gas for _, _, gas in charts], [st.reference(b) for st, b, _ in charts])
-    samplers = {}
+def weighted_stage_selector(weighted_stages):
+    """Select a stage of one physical body by its canonical mass times its positive weight."""
+    charts = [(stage, b, stage.gas(b), weight * stage.reference(b))
+              for stage, weight in weighted_stages for b in BITS]
+    choose = chart_selector([c[2] for c in charts], [c[3] for c in charts])
 
-    def draw(rng):
+    def select(rng):
         while True:
-            stage, phase, gas = charts[choose(rng)]
+            stage, phase, gas, _ = charts[choose(rng)]
             parts = gas.sample(gas.host, rng)
             tau, _ = stage.base.objects(phase, frozenset().union(*parts))
             if phase == int(2*sum(tau) > stage.base.n):
-                if stage not in samplers:
-                    samplers[stage] = stage.prepare_full_sampler()
-                return body.named_draw(*samplers[stage](rng))
+                return stage
+    return select
+
+
+def disjoint_stage_sampler(body, stages):
+    """Draw the physical union of pairwise disjoint events on the same body."""
+    select = weighted_stage_selector((stage, 1) for stage in stages)
+    samplers = {}
+
+    def draw(rng):
+        stage = select(rng)
+        if stage not in samplers:
+            samplers[stage] = stage.prepare_full_sampler()
+        return body.named_draw(*samplers[stage](rng))
     return draw
 
 
