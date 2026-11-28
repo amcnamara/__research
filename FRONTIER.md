@@ -1,5 +1,9 @@
 # Research frontier
 
+## Which original bits require a common orientation? · November 28, 19:55 UTC
+
+Can a polynomial algorithm identify the collective choices in a general native YES input well enough to produce a word below the original rejection threshold? On the connected chain of equality expanders, summing logarithmic-size blocks and decoding one relative orientation per bridge gives exact full samples. A polynomial mixture of contractive Gibbs laws exposing the original spins as sites incurs exponential second moment even after $N/8$ informed edits. This closes that full-law proposal class. The benchmark already has an elementary passing word, so witness search on unrestricted inputs is a separate test. [Connected source, obstruction and exact comparator](branches/cold-phase-blocks-against-subcritical-heat-bath-mixtures.md)
+
 ## Which private windows must be summed jointly? · November 28, 19:00 UTC
 
 A joint sum over the actual core blocks and private windows gives the certified decision at logarithmic routed feedback load. A sweep at logarithmic live-state width also gives exact uncut samples. Separate ordered windows agree on opposite promises, and all exact pair corrections can raise the error to 75,298 bits against a 27,324-bit allowance. On six-regular Euler interleavings every affordable cut leaves linear direct width. Summing the cold triangle records first gives a polynomial exact sampler across that width when each nonzero record has relative weight at most $t$ and the literal state matrices satisfy the checked odds bounds. The next distinction is an odd preferred triangle parity with three competing lowest-cost records, or a larger core block whose nonreference patterns carry substantial total weight. [Joint-window theorem](branches/joint-parity-messages-for-ordered-cold-windows.md) · [All-cut width and thermal triangle law](branches/affordable-cuts-on-an-expander-order-of-cold-triangles.md)

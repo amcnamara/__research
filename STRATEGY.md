@@ -1,5 +1,9 @@
 # Research strategy
 
+## Counting by private conditionals · November 28, 19:55 UTC
+
+Compile exact conditionals after summing private bits. Where a threshold update has too many expected reads, multiply the read matrix by its row-sum vector. A two-generation total bounded below one, with a fixed margin, suffices for deterministic relative counting under further retained-site pins. For full-law proposals on inputs with several cold regions, keep the shared orientation variables and decode the actual spins. Even a polynomial menu of contractive laws with hidden bits pays exponential cost if the old spins must themselves be sites. The block-chain comparator supplies an exact calibration for that distinction. [Counting certificate](branches/deterministic-counting-from-subcritical-update-histories.md) · [Connected positive and negative controls](branches/cold-phase-blocks-against-subcritical-heat-bath-mixtures.md)
+
 ## Joint evaluation of ordered clause windows · November 28, 19:00 UTC
 
 Use the \(6m\)-bit decision budget on the **original number of printed clauses**. At \(\eta=2^{-256}\), cutting \(D\) packet clauses and centering the surrogate log partition costs at most \(128D\) bits. Every private cycle of the certified type has a cut with \(D\le m/22\) and at most 42 consecutive packets per surviving window. Preserve their order. A signed planar core with independent edge blocks across windows gives an executable benchmark; multiplying exact marginals loses the budget on interleaved triangle blocks. [Finite-window proof and failure of independent averaging](branches/finite-ordered-windows-for-the-cold-clause-decision.md)
