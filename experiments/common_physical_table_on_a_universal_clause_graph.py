@@ -63,13 +63,17 @@ def fixed_clause_layout(clauses, alpha, retained, *, replication=None):
         raise ValueError("the uniform path size bound uses a calibration of at most one eighth")
     bounds = sharp_site_strengths(retained,alpha,100)
     R = bounds['replication'] if replication is None else replication
-    code = IncidenceCutCycles(cut,R)
+    return physical_layout_for_cut(cut, retained, bounds, R),bounds
+
+
+def physical_layout_for_cut(cut, retained, bounds, replication):
+    code = IncidenceCutCycles(cut,replication)
     ring = PrintedXorRing(code.width,bounds['repeats'],bounds['coupling'])
-    return ProtectedCutOrder(code,ring,retained),bounds
+    return ProtectedCutOrder(code,ring,retained)
 
 
-def universal_program(n, clauses):
-    """Program the presence of each proper triple on a fixed n-variable 3-SAT scaffold."""
+def enabled_raw_corners(n, clauses):
+    """Normalize a raw 3-CNF to enabled proper signed triples on public padded names."""
     if type(n) is not int or n < 0:
         raise ValueError("supply the declared number of original variables")
     size = max(3,n+2)
@@ -89,6 +93,12 @@ def universal_program(n, clauses):
         for signs in product((-1,1),repeat=missing):
             row = terms | {u*s for u,s in zip(fresh[:missing],signs)}
             enabled.add(tuple(sorted(row,key=abs)))
+    return size,enabled
+
+
+def universal_program(n, clauses):
+    """Program the presence of each proper triple on a fixed n-variable 3-SAT scaffold."""
+    size,enabled = enabled_raw_corners(n,clauses)
     rows = []
     index = 0
     for triple in combinations(range(1,size+1),3):
