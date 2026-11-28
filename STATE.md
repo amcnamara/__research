@@ -1,5 +1,9 @@
 # Research state
 
+## Physical wall positions after exact conditional completion · November 28, 2026
+
+On the fixed-strength equality cycle, some legal gate-slot ordering gives exponential full importance cost for every source law uniform over wall positions at fixed wall count, even with an arbitrary count histogram, passive-product mixture and exact physical conditional. This includes the equilibrium active cycle sampler. The distinguishing event moves a single wall through long opposite-ended intervals. For any prescribed layout the same obstruction holds at sufficiently long constant spacer length. A rational field weighted by the number of source ones passes this event and is sampled by two-state transfer. Its full second moment is open. [Proof, parameter range and controls](branches/wall-locations-in-the-fixed-physical-cycle.md)
+
 ## One cluster sweep on two joined expanders · November 28, 2026
 
 On two \(m\)-site Margulis expanders, a collective Swendsen–Wang sweep from either global solution gives the opposite-region word enough mass that its entire radius-\(m/128\) neighborhood contributes at most \(8\,2^{-m/8}\) to the physical source-marginal moment. The parity checkerboard instead gives full physical \(C\ge2^{61n}/25\), \(n=2m\), for the pure active sweep and even exact active equilibrium. The homogeneous passive sector supplies this word at a much greater rate than the active law. A constant passive proposal weight covers the checkerboard. [Proof and scope](branches/sampler-counterexamples.md#one-cluster-sweep-on-the-two-joined-expanders)
