@@ -178,6 +178,74 @@ def holding_time_checks():
     return checked
 
 
+def untouched_window_checks():
+    """Enumerate rolling occupation and perturb one future site choice at a time."""
+    means = changes = tight = 0
+    for sites in (2, 3, 4):
+        p = F(sites-1, sites)
+        for active in range(1 << sites):
+            paths = {}
+            for updates in product(range(sites), repeat=3):
+                live = active
+                counts = [live.bit_count()]
+                for site in updates:
+                    live &= ~(1 << site)
+                    counts.append(live.bit_count())
+                paths[updates] = counts
+            for k in range(1, 5):
+                for width in range(1, k+1):
+                    totals = {path: sum(row[k-width:k]) for path, row in paths.items()}
+                    mean = F(sum(totals.values()), sites*len(totals))
+                    assert mean == active.bit_count()*p**(k-width)*(1-p**width)
+                    means += 1
+                    for path, total in totals.items():
+                        for i, old in enumerate(path):
+                            for new in range(old+1, sites):
+                                modified = path[:i]+(new,)+path[i+1:]
+                                difference = abs(total-totals[modified])
+                                assert difference <= width  # normalized sensitivity <= width/S
+                                tight += difference == width
+                                changes += 1
+    assert tight > 0
+    return means, changes, tight
+
+
+def stopped_histories():
+    """Condition explicitly on a stopped prefix and its labeled active set."""
+    sites, k, width = 3, 5, 3
+    laws = {}
+    for path in product(range(sites), repeat=3+k-1):
+        live = 0
+        for t, i in enumerate(path[:3], 1):
+            live ^= 1 << i
+            if i == 0 or t == 3:  # stop at the first visit to zero, truncated at three
+                break
+        key = path[:t], live
+        total = 0
+        for h in range(k):
+            if h >= k-width:
+                total += live.bit_count()
+            if h+1 < k:
+                live &= ~(1 << path[t+h])
+        mass, count = laws.get(key, (0, 0))
+        laws[key] = mass+total, count+1
+    p = F(sites-1, sites)
+    for (prefix, active), (total, count) in laws.items():
+        assert count == sites**(3+k-1-len(prefix))
+        assert F(total, sites*count) == active.bit_count()*p**(k-width)*(1-p**width)
+    return len(laws)
+
+
+def occupation_endpoints():
+    """Bracket w+log[(152/5)(1-exp(-w))] using rational log enclosures."""
+    elo, ehi = F(367879, 10**6), F(367880, 10**6)
+    assert log_bounds(elo)[1] < -1 < log_bounds(ehi)[0]
+    for w, micros in ((11, 14414425), (12, 15414436)):
+        lower = w+log_bounds(F(152, 5)*(1-ehi**w))[0]
+        upper = w+log_bounds(F(152, 5)*(1-elo**w))[1]
+        assert F(micros, 10**6) < lower <= upper < F(micros+1, 10**6)
+
+
 if __name__ == "__main__":
     constants()
     rows = passive_rows()
@@ -190,3 +258,8 @@ if __name__ == "__main__":
     print(f"{paths:,} discounted occupation paths, {small:,} with small occupation, "
           f"including {rare:,} high contact counts.")
     print(f"{holding_time_checks()} conditional holding-time transform bounds.")
+    means, changes, tight = untouched_window_checks()
+    occupation_endpoints()
+    print(f"{means} untouched-window means, {changes:,} one-update perturbations "
+          f"({tight:,} attaining the bound), and {stopped_histories()} stopped prefixes.")
+    print("Certified rolling endpoints in (14.414425, 14.414426) and (15.414436, 15.414437).")

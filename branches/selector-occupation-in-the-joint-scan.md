@@ -4,7 +4,32 @@ Take the positive triple cycle on \(n\) raw sites at the original fixed strength
 \[
                         \int_{t-11}^t A(s)\,ds>n/20 .
 \]
-This holds for any legal layout. On the trailing-cover layout a small weighted integral of \(I\) suffices for passing. The latter estimate holds conditionally on the full history at any finite stopping time, including entry into a rarely visited state. The probabilities that the occupation conditions themselves occur remain open. [Private-spin reversal and native repair](native-loss-after-the-private-pin-reversal.md)
+This holds for any legal layout. The cold scan meets this necessary occupation level simultaneously from time 13 through time \(14.4144259\ldots\) with exponentially high probability. On the trailing-cover layout a small weighted integral of \(I\) suffices for passing, with a joint error bound conditional on the full history at any finite stopping time. How often the cold scan attains that sufficient condition remains open. [Cold selector votes](selector-votes-through-the-cold-pin-reversal.md) · [Private-spin reversal and native repair](native-loss-after-the-private-pin-reversal.md)
+
+## When the cold scan meets the necessary occupation level
+
+Let \(D_w=w+\log[(152/5)(1-e^{-w})]\). On every legal layout the cold-start vote bound gives \(A(s)>(19/25)Ne^{-s}\) simultaneously from \(\log 3\) through any fixed deadline, except with probability \(e^{-\Omega(n)}\). For every \(t\in[13,D_{11}]\), its preceding eleven-unit window starts after \(\log3\). On the same event, using \(N\ge2n\),
+\[
+       \int_{t-11}^{t}A(s)\,ds>
+       \frac{19}{25}N e^{11-t}(1-e^{-11})\ \ge\ n/20 .
+\]
+Thus the window ending at \(D_{11}=14.4144259065\ldots\) is included. This endpoint comes from the lower bound on \(A\); the subsequent occupation can also exceed \(n/20\). [Uniform cold-start envelope](selector-votes-through-the-cold-pin-reversal.md#activation-on-the-actual-joint-trajectory)
+
+For a concrete joint test, fix \(0<\gamma<2e^{-42}\). At time 14 the fraction of native clauses whose three raw sites have never rung has mean \(e^{-42}>\gamma/2\). Their indicators use independent clocks at cyclic distances greater than two, so bounded-degree coloring and concentration put the actual fraction above \(\gamma/2\) with exponentially high probability. All those clauses have been false throughout. A union bound with the occupation estimate shows that on the same trajectories **every window ending in \([13,14]\) meets the occupation bound and no word passes through time 14**. This comparison uses the stated small-gap regime. [Untouched-triple loss bound](cold-joint-scan-on-the-positive-triple-cycle.md#clause-loss-and-an-explicit-early-witness-event)
+
+For the uniform discrete scan, let \(S\) be its number of microscopic sites and let \(A_h\) count active selectors immediately after step \(h\). With probability \(1-e^{-\Omega(n)}\),
+\[
+      S^{-1}\sum_{h=k-12S}^{k-1} A_h>n/20
+      \quad\text{for every }14S\le k\le\lfloor D_{12}S\rfloor,
+      \qquad D_{12}=15.4144364641\ldots .
+\]
+To include the stated endpoint, use the margin in the vote proof. It gives coefficient \(0.764e^{-1/300}>0.761\) through time 17. The rate-\(S\) clock time \(T_h\) of step \(h\) differs from \(h/S\) by at most \(1/2000\) for all \(h\le16S\), except with probability exponentially small in \(S\), by exponential waiting-time concentration. All indices in the displayed sums then have \(T_h\in[\log3,17]\). Hence \(A_h>0.761 e^{-1/2000}Ne^{-h/S}>(19/25)Ne^{-h/S}\). The geometric sum gives a lower bound \((19/25)N e^{12-k/S}(1-e^{-12})/[S(1-e^{-1/S})]\). Its denominator is less than one. Both occupation statements concern the actual scan without conditioning on a pass.
+
+### Occupation certified by the active sites at a stopping time
+
+At any finite stopping time \(\tau\) observe \(m=A(\tau)\). For \(v\ge w>0\), each of these \(m\) sites contributes at least \(Y=\min\{w,(E-v+w)_+\}\) to the occupation on \([\tau+v-w,\tau+v]\), where \(E\) is its waiting time to the next ring. Conditional on the past the \(E\)'s are independent exponential variables of rate one. Integrating \(\Pr(E>s)\) gives \(\mathbb EY=e^{w-v}(1-e^{-w})\). These certified contributions are nonincreasing in \(v\) for fixed \(w\), even if some sites later reactivate. For \(m,u>0\), with conditional error at most \(\exp[-2u^2/(mw^2)]\), all windows ending at lags in \([w,v]\) have occupation at least \(m e^{w-v}(1-e^{-w})-u\). The \(m=0\) certificate is zero.
+
+At a discrete scan stopping index the analogue uses the same \(m\) marked sites and \(p=1-1/S\). Over the \(K\) state indices \(h=k-K,\ldots,k-1\) after the stop, \(1\le K\le k\), their expected certified occupation in sweeps is exactly \(m p^{k-K}(1-p^K)\). A marked site is still untouched at index \(h\) with probability \(p^h\). Changing any one of the \(k\) independent site choices can restore at most one previously hit label and remove at most one untouched label, changing the count by at most one at each index. Bounded differences therefore bounds the lower-tail probability at deficit \(u>0\) by \(\exp[-2u^2/(k(K/S)^2)]\). With the same confidence, every earlier window of length \(K\) since the stop meets that terminal lower level \(m p^{k-K}(1-p^K)-u\). These tests require only the measured population and the future site-clock law.
 
 ## Charging failed passive updates to occupied selector time
 
