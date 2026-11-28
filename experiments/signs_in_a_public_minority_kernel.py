@@ -161,6 +161,73 @@ def verify_hidden_projection():
     return counts
 
 
+def one_step(row, identifications):
+    """Collect coefficients after signed substitution; classify the local graph."""
+    reduced = {}
+    for i, a in row:
+        j, sign = identifications.get(i, (i, 1))
+        reduced[j] = reduced.get(j, 0) + sign * a
+    support = [j for j, a in reduced.items() if a]
+    if not support:
+        return "tautology", []
+    words = [x for x in product(SIGNS, repeat=len(support))
+             if sum(x[i]*reduced[j] for i, j in enumerate(support)) == 0]
+    if not words:
+        return "empty", []
+    if len(words) == 6:
+        assert len(support) == 4 and len({abs(reduced[j]) for j in support}) == 1
+        return "balanced", []
+    assert set(words) == parity_closure(words, len(support))
+    equations = []
+    for i, j in combinations(range(len(support)), 2):
+        values = {x[i]*x[j] for x in words}
+        if len(values) == 1:
+            equations.append((support[i], support[j], values.pop()))
+    return "parities", equations
+
+
+def verify_short_rows():
+    # Five source triples on a 5-cycle with one extra old leaf per edge.
+    # Its incidence graph has girth 10. B = [C | I] appends another private site.
+    rows = [((i, 1), ((i+1) % 5, -1), (5+i, 1), (10+i, 1)) for i in range(5)]
+    chart = [tuple(int(i == j) for j in range(10)) for i in range(10)]
+    chart.extend(tuple(-dict(row).get(i, 0) for i in range(10)) for row in rows)
+    found = []
+    tests = 0
+    for size in range(1, 5):
+        for scope in combinations(range(15), size):
+            tests += 1
+            coefficients = [chart[i] for i in scope]
+            # A full row-rank system allows every standard basis right-hand side.
+            if any(not consistent(coefficients, [int(i == j) for i in range(size)])
+                   for j in range(size)):
+                found.append(scope)
+    assert set(found) == {tuple(sorted(i for i, _ in row)) for row in rows}
+    assert all(one_step(row, {}) == ("balanced", []) for row in rows)
+
+    four = tuple((i, 1) for i in range(4))
+    assert one_step(four, {1: (0, -1)}) == ("parities", [(2, 3, -1)])
+    assert one_step(four, {1: (0, -1), 3: (2, -1)}) == ("tautology", [])
+    assert one_step(four, {1: (0, 1), 2: (0, 1)}) == ("empty", [])
+    assert one_step(((4, 1),), {}) == ("empty", [])
+    # Two independent equations, their difference, and an unrelated free component.
+    # A sign word on the basis always extends both ways on the free site.
+    first = (1, 1, 1, 1, 0, 0)
+    second = (1, -1, 0, 1, 1, 0)
+    combined = tuple(a-b for a, b in zip(first, second))
+    lifted = 0
+    for x in product(SIGNS, repeat=5):
+        for y in (-1, 1):
+            word = x + (y,)
+            values = [sum(a*b for a, b in zip(eq, word))
+                      for eq in (first, second, combined)]
+            if values[:2] == [0, 0]:
+                lifted += 1
+                assert values[2] == 0
+    assert lifted > 0
+    return tests, len(found), lifted
+
+
 if __name__ == "__main__":
     fano = [tuple(((i + shift) % 7, 1) for shift in (0, 1, 3)) for i in range(7)]
     assert verify_instance(7, fano) == (1, 0)
@@ -173,3 +240,5 @@ if __name__ == "__main__":
     print("Exact local sign graphs and exceptional ternary forms:", verify_charts())
     print("Words after hidden-chart pair propagation on two five-site controls:",
           verify_hidden_projection())
+    print("Short scopes tested, surviving four-site relations, rank-basis lifts:",
+          verify_short_rows())
