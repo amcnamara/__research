@@ -136,12 +136,14 @@ class JointPositivePath:
     def exact_mass(self, word):
         return self.individual(word).exact_count()*self.rounds.eta**self.rounds.failures(word)
 
-    def block_stage(self, exterior, free):
+    def block_stage(self, exterior, free, allowed=None):
         weights = self.rounds.restricted_weights(exterior, free)
+        if allowed is not None:
+            weights = {pattern: weights[pattern] for pattern in allowed}
         return WeightedParityBlock(self.body.stage, self.edges, exterior, free, weights, self.copies)
 
-    def prepare_block(self, exterior, free):
-        stage = self.block_stage(exterior, free)
+    def prepare_block(self, exterior, free, allowed=None):
+        stage = self.block_stage(exterior, free, allowed)
         joint = stage.prepare_joint_sampler()
         fixed = exterior & ~sum(1 << i for i in free)
 
