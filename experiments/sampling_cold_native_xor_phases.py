@@ -20,20 +20,40 @@ def set_mask(sites):
     return sum(1 << site for site in sites)
 
 
+def printed_packets(clauses):
+    clauses = tuple(clauses)
+    system = extract_packets(clauses)
+    if system.residual or len(clauses) != 4 * len(system.equations):
+        raise ValueError("expected complete parity packets on distinct scopes")
+    return system
+
+
+def greedy_row_packing(equations):
+    """Input equations are in the lexicographic scope order of the printed extractor."""
+    occupied = 0
+    packing = []
+    for j, (mask, _) in enumerate(equations):
+        if not (mask & occupied):
+            packing.append(j)
+            occupied |= mask
+    return tuple(packing)
+
+
 class ColdPhases:
     """Site indices are the positions in the sorted list of printed variables."""
 
     @classmethod
-    def from_clauses(cls, clauses):
-        clauses = tuple(clauses)
-        system = extract_packets(clauses)
-        if system.residual or len(clauses) != 4 * len(system.equations):
-            raise ValueError("expected complete parity packets on distinct scopes")
-        return cls(len(system.variables), system.equations)
+    def from_clauses(cls, clauses, *, packed_errors=False):
+        system = printed_packets(clauses)
+        erased = greedy_row_packing(system.equations) if packed_errors else ()
+        return cls(len(system.variables), system.equations, erased_rows=erased)
 
-    def __init__(self, n, equations):
+    def __init__(self, n, equations, *, erased_rows=()):
         equations = tuple(equations)
-        solution = solve_rows(equations, n)
+        erased = frozenset(erased_rows)
+        if any(j < 0 or j >= len(equations) for j in erased):
+            raise ValueError("unknown erased row")
+        solution = solve_rows((eq for j, eq in enumerate(equations) if j not in erased), n)
         if solution is None:
             raise ValueError("inconsistent signed parity packets")
         origin, directions = solution
@@ -44,6 +64,10 @@ class ColdPhases:
         if any(3 * g.bit_count() != 2 * n for g in self.gauges[1:]):
             raise ValueError("expected three equal class sizes")
         self.centers = tuple(sorted(origin ^ g for g in self.gauges))
+        self.residual = sum(1 << j for j, (mask, value) in enumerate(equations)
+                            if ((mask & origin).bit_count() % 2) != value)
+        if any((g & mask).bit_count() % 2 for g in self.gauges for mask, _ in equations):
+            raise ValueError("erasure changed the full homogeneous phase directions")
         neighbors = [set() for _ in range(n)]
         self.columns = [0] * n
         for row, (mask, _) in enumerate(equations):
@@ -58,13 +82,17 @@ class ColdPhases:
         self.ports = tuple(tuple(sorted(near - {site})) for site, near in enumerate(neighbors))
         if max(map(len, self.ports)) > 48:
             raise ValueError("expected at most 48 variable neighbors")
+        residual_degree = max((col & self.residual).bit_count() for col in self.columns)
+        self.soundness_numerator = 14 - 6 * residual_degree
+        if self.soundness_numerator <= 0:
+            raise ValueError("the residual has more than two incident errors at a site")
 
     def nearest(self, word):
         return min(self.centers, key=lambda center: (word ^ center).bit_count())
 
     def native_loss(self, word):
         relative = word ^ self.centers[0]
-        syndrome = 0
+        syndrome = self.residual
         while relative:
             unit = relative & -relative
             syndrome ^= self.columns[unit.bit_length() - 1]
@@ -78,14 +106,16 @@ class ColdPhases:
         syndrome = 0
         for site in component:
             syndrome ^= self.columns[site]
-        loss = syndrome.bit_count()
-        if 3 * loss < 14 * len(component):
+        loss = syndrome.bit_count() - 2 * (syndrome & self.residual).bit_count()
+        if 3 * loss < self.soundness_numerator * len(component):
             raise ValueError("the input violates the promised defect bound")
         return loss
 
     def activity(self, eta, cutoff=None):
-        if not 0 <= eta <= F(1, 64):
-            raise ValueError("expected clause weight between zero and 1/64")
+        if eta < 0 or F(eta) ** self.soundness_numerator > F(1, 1 << 84):
+            raise ValueError("the clause weight exceeds the signed-activity envelope")
+        if eta == 0 and self.residual:
+            raise ValueError("the frustrated native partition vanishes at clause weight zero")
 
         def weight(component):
             if cutoff is not None and len(component) > cutoff:
@@ -108,9 +138,11 @@ class ColdPhases:
 
     def partition_interval(self, eta, error):
         """An enclosure with upper/lower <= 1+error for the signed native sum."""
-        weight = self.activity(eta)
         if not 0 < error <= 1:
             raise ValueError("expected a relative error in (0,1]")
+        if eta == 0 and self.residual:
+            return F(0), F(0)
+        weight = self.activity(eta)
         n = len(self.ports)
         reject_bound = F(1, 1 << (8 * n))
         if error < 8 * reject_bound:
@@ -120,7 +152,8 @@ class ColdPhases:
         while 16 * n * F(1, 1 << (26 + 14 * budget)) > error:
             budget += 1
         lower, upper = partition_bounds(self.ports, weight, budget)
-        return 4 * (1 - reject_bound) * lower, 4 * upper
+        prefactor = 4 * F(eta) ** self.residual.bit_count()
+        return prefactor * (1 - reject_bound) * lower, prefactor * upper
 
     def preparation(self, eta, epsilon):
         """Rational gate inputs: native masses or conditional tables on remaining sites."""
