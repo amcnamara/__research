@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Thermal exteriors of signed Fano packets
+
+At every fixed rational \(0<t<1\), either four-terminal packet has cut rank three across every split into two pairs. The determinant \(t^3(t-1)^3(t+1)\) rules out each local planar matchgate even under independent invertible port transformations. With all body sites supplied, an explicit winding decomposition and a half-edge chain instead give pointwise relative sampling of all exteriors and an FPRAS for every pinned native partition. These guarantees allow arbitrary signs and sharing width. [Proof, native tests and bounded-bit sampler](thermal-sampling-of-signed-fano-exteriors.md)
+
 ## Exponentially rare output parity with a tractable physical conditional
 
 On the repeated XOR path, requiring odd parity on all $k$ blocks costs at least $(49\lambda)^{-k}$ in either free rejection trials or relative second moment with the free law as proposal. Summing each 24-output block with its marked spacers gives an exact full sampler at every original strength and private order. [Probability bounds, signed covariance and sampler](observing-the-parity-of-the-physical-xor-outputs.md)
