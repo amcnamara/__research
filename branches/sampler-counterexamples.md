@@ -24,6 +24,10 @@ On a connected family with $r$ proper ternary XOR packets, a retained word chose
 
 With public scopes and hidden signs, a full proposal choosing its old word from polynomially many fresh warm scalar-loss samples has exponential reverse second moment on some consistent signing. Each query may adaptively pin two variables and choose a weight in $[7/8,1]$. Microscopic completion and selection among previously generated candidates may use the signs. Three pins recover all signs at unit weight and yield a perfect old word by elimination. [Scalar samples, physical event and pin boundary](warm-scalar-loss-samples-with-local-pins.md)
 
+## A hard round crossed by positive tables
+
+Exact joint physical sampling and randomized relative counting hold for any nonempty disjoint hard ternary tables and a disjoint crossing ternary layer with $\eta\ge3/4$. Whole-block updates have total influence below $3\log(1/\eta)+1/40$. On the connected opposed-pair cycle, direct rejection from hard-only physical draws is exponentially costly at $\eta=99/100$. [Exact hard-block sampler and tied-cycle test](a-positive-round-across-hard-path-parity-tables.md)
+
 ## Exact joint draws at moderate positive penalties
 
 For $2^{-44}\le\eta\le1$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $2^{42k}$ at $\eta=2^{-43}$. [Exact joint sampler and OR-cycle control](exact-sampling-for-two-positive-path-rounds.md)
