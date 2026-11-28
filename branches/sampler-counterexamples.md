@@ -353,6 +353,46 @@ The reproducible check forms the target from the printed clauses, enumerates the
     python3 -B experiments/ladder_relative_orientations.py --dimacs 3
     python3 -B experiments/ladder_relative_orientations.py --sample 18 --odds 1/4 --seed 10
 
+### The all-ones word on the full physical ladder
+
+Let $\pi$ be the full positive ring law for the same ladder, using the square Margulis selector graph and the original fixed compiler inequalities. Let $Q$ draw the two relative row words independently from the exact isolated cycles at $t=2\lambda/(1+\lambda^2)$. It can use both rows and all clauses to choose **any** joint orientations and all other physical variables. It can also mix in the passive source product with one-bit odds $\lambda$. With $\rho=b_+/b_-$ the compiler's bridge ratio,
+$$
+                   C(\pi,Q)\ \ge\ \frac{\exp(2\lambda k)}{256\rho^8}.
+$$
+The exponent is positive with $\lambda$ held fixed. The indexed input length is $O(k\log k)$, since all multiplicities and spacer lengths are fixed. The exact rate $B(t)$ above is for the isolated active law. [Physical ring, edge weights and selector inequalities](interior-selector-marginal.md)
+
+Use the event $E$ that every source bit is one, allowing all selector, gate, reward and ternary configurations. In each isolated row, the probability of a constant relative word is $2/[(1+t)^k+(1-t)^k]$. Event $E$ requires two such words regardless of the final orientations. Thus $Q(E)\le 4(1+t)^{-2k}$. The passive product satisfies this bound as well, since $\lambda/(1+\lambda)\le1/(1+t)$.
+
+For the target, compare every full Boolean word to an active satisfying word, which has every private control true. Let $V$ be its number of body violations, $a$ the private repetitions per clause, and $U_*$ the integrated bridge factor of the reference. At most $aV+1$ private controls change, including the probe. The bridge deletion bound puts the integrated weight, after dropping its common scales, between $\rho^{-2}U_*v^V$ and $\rho^2U_*u^V$, where
+$$
+                 v=\lambda\rho^{-2a},\qquad u=\lambda\rho^{2a}.
+$$
+The compiler gives $\lambda\le2^{-96}$ and $\rho^{D_0}\le1.01$ with $M\le D_0 N$ private edges and $N$ selectors. As the reward clauses alone use $aN$ edges, $D_0\ge a$. Consequently $u\le2\lambda$ and $u-v\le\lambda/20$.
+
+Write $Z(u)$ for the full isolated Boolean partition at penalty $u$, and $Z_b(u)$ for its restriction to selectors all equal to $b$. At fixed nonselector bits, a connected minority component $S$ of a selector word costs at least $J|\partial S|-5|S|$ violations relative to its majority. This lower bound adds over distinct components. The compiler inequality $Jh-5\ge1$ for expansion $h$ makes the cost at least $|S|$. A singleton costs at least three. Indeed every selector vertex has degree at least four after loops are removed, and the origin has degree four, so $h\le4$ and $J\ge2$. For the degree lower bound, at least one of the two horizontal forward shifts is nonzero and has a nonloop inverse incidence, and the vertical shifts give two more incidences. Parallel edges retain their multiplicities.
+
+There are at most $64^{j-1}$ connected sets of size $j$ containing a given root, by recording a depth-first tree walk in the degree-eight selector graph. Sum the component weights, dropping the requirements that components be disjoint and nonadjacent. The product of one plus each weight is at most the exponential of their sum. Hence
+$$
+ Z(u)\le e^{N d(u)}[Z_0(u)+Z_1(u)],\qquad
+ d(u)=u^3+\frac{64u^2}{1-64u}\le129u^2 .
+$$
+Charging the singleton at its actual cost makes the correction quadratic in the penalty. At most $2N$ nonselector bits can be nonzero in the passive branch, with at least one separate violation each, so $Z_0(u)\le(1+u)^{2N}\le2^N\le Z_1(u)$.
+
+Set $\Phi(z)=(1+z)(1+z^2)$ and $t_z=2z/(1+z^2)$. Summing the private gates gives $\Phi(z)$ per agreeing edge and $\Phi(z)t_z$ per disagreeing edge. The homogeneous active contribution at the single all-ones source is $2^N\Phi(z)^{3k}$. Summed over all sources it is $2^N\Phi(z)^{3k}L_k(t_z)$, where $L_k(y)=\sum_x y^{h(x)+j(x)}$ uses the same odds on rails and rungs. The preceding bounds on the numerator and denominator give
+$$
+ \pi(E)\ \ge\ \frac{e^{-N d(u)}}{2\rho^4 L_k(t_u)}
+                   \left(\frac{\Phi(v)}{\Phi(u)}\right)^{3k}.
+$$
+
+For $0<y\le1/8$, the periodic transfer gives $L_k(y)\le4(1+2y^2)^k$. Indeed with $A_y=1+y^2$ the Perron root $r$ satisfies $(r-A_y)(r-A_y y)=4y^3$, so $r-A_y\le4y^3/[A_y(1-y)]\le y^2$. Since $t_u\le2u$, this bounds $L_k(t_u)$ by $4\exp(8ku^2)$. Also $(\log\Phi)'(z)\le2$ on $[0,u]$ and $N=\lceil\sqrt{8k}\rceil^2\le16k$. The total cost per rung in the last probability bound is at most
+$$
+ (16\cdot129+8)u^2+6(u-v)
+ \ \le\ 8288\lambda^2+3\lambda/10\ <\ \lambda/2 .
+$$
+Thus $\pi(E)\ge e^{-\lambda k/2}/(8\rho^4)$. Cauchy–Schwarz on $E$ gives $C(\pi,Q)\ge\pi(E)^2/Q(E)$, and $\log(1+t)\ge t/(1+t)=2\lambda/(1+\lambda)^2\ge3\lambda/2$ proves the claim. Extending the coupled four-state draw to the full law requires accounting for the source reweighting from the selectors and bridges.
+
+The checker verifies the rational constant bounds, 39,457 minority cuts on two finite selector graphs, 15 periodic trace bounds and 64 small-ring comparisons using the actual positive 341/342 tables. The asymptotic physical estimate follows from the proof. [Reproducer](../experiments/ladder_relative_orientations.py)
+
 ## Repeated block updates from the two global solutions
 
 **Theorem.** Use the same two $m=s^2$ vertex expanders, $8\mid s$, joined by $b=m/64$ matching edges. Write $n=2m$ and let $\pi$ be the full physical ring law at the original fixed strengths. For a source word $x$ let $E(x)$ count disagreeing edges with multiplicity. The homogeneous active source law is $\mu(x)=w(x)/W$ with $w(x)=t^{E(x)}$ and $W=\sum_x w(x)$. Start at either global satisfying word. Take at most $T$ steps of Markov kernels on the source, each preserving $\mu$. Every transition may change up to $7m/8$ bits **in each region**, at arbitrary locations. The formula, the initial solution and independent random coins may specify the whole sequence of kernels. State-dependent block selection is covered whenever the resulting transition kernel preserves $\mu$. A run may report any state it visited, including one chosen by bounded stopping. Allow any mixture of these proposals and the passive product law with one-bit odds $\lambda$, followed by any conditional completion to the physical variables. Then

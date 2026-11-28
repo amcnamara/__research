@@ -6,7 +6,8 @@ from itertools import product
 from math import sqrt
 from random import Random
 
-from sampler_local_views import clause_fails, signed_clauses
+from sampler_cut_mixtures import check_bridge_comparison
+from sampler_local_views import clause_fails, mgg_edges, signed_clauses
 
 
 def ladder_edges(length):
@@ -132,6 +133,43 @@ def growth_base(t):
     return perron(1) * perron(t*t) / perron(t)**2
 
 
+def check_selector_costs():
+    """Count minority cuts with edge multiplicities and a five-clause work budget."""
+    tested = 0
+    for side in (3, 4):
+        size = side**2
+        edges = mgg_edges(side)
+        for mask in range(1, 1 << size):
+            flipped = mask.bit_count()
+            if 2 * flipped > size:
+                continue
+            cut = sum(((mask >> i) ^ (mask >> j)) & 1 for i, j in edges)
+            if flipped == 1:
+                assert cut >= 4
+                assert 2 * cut - 5 >= 3
+            # Thirteen repetitions meet J h - 5 >= 1 at h = (8 - 5 sqrt(2))/2.
+            assert 13 * cut - 5 * flipped >= flipped
+            tested += 1
+    return tested
+
+
+def check_physical_constants():
+    penalty_max = Fraction(1, 2**96)
+    bridge_multiplier = Fraction(101, 100)**2
+    assert bridge_multiplier < 2
+    assert bridge_multiplier - 1 / bridge_multiplier < Fraction(1, 20)
+    upper_max = 2 * penalty_max
+    assert upper_max <= Fraction(1, 128) and 2 * upper_max <= Fraction(1, 8)
+    assert upper_max + 64 / (1 - 64 * upper_max) < 129
+    assert Fraction(3, 10) + 4 * (16 * 129 + 8) * penalty_max < Fraction(1, 2)
+    assert 2 / (1 + penalty_max)**2 >= Fraction(3, 2)
+
+    # Compare actual periodic traces to the upper bound used for the all-ones event.
+    for z in (Fraction(1, 8), Fraction(1, 1000), 2 * upper_max):
+        for length in (3, 4, 5, 16, 31):
+            assert ladder_partition(length, z, z) <= 4 * (1 + 2 * z**2)**length
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dimacs", type=int, metavar="K", help="print the periodic ladder CNF")
@@ -164,6 +202,9 @@ def main():
     print(f"k=3, t=1/4: C = {oriented_moment(3, Fraction(1, 4))}")
     print(f"k=64, t=1/4: C = {float(oriented_moment(64, Fraction(1, 4))):,.6f}")
     print(f"Asymptotic base at t=1/4: {growth_base(0.25):.12f}")
+    check_physical_constants()
+    print(f"Checked {check_selector_costs()} selector cuts, {check_bridge_comparison()} exact"
+          " physical ring comparisons, and the rational constants in the physical bound.")
 
 
 if __name__ == "__main__":
