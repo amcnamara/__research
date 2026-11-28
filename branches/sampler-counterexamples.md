@@ -24,6 +24,10 @@ At every permitted fixed spacer, a legal layout makes the full physical second m
 
 The same layout has two raw blocks whose minimum conditional mutual information among full proposals of moment $\le B$ is $\Theta(n/B)$ after all other raw sites are revealed. The matching law preserves both block marginals and uses the exact target on a fraction $1/B$ of its draws. Polynomial moment requires linear separator size in binary variables, or exponential Schmidt rank for two local measurements of a shared pure state. [Information tradeoff and attaining laws](information-between-joined-source-blocks.md)
 
+## Flattening total weight and actual loss on the signed expander
+
+At fixed permitted strengths a legal marked-pin layout defeats all one-bit invariant walks from zero even when every nonempty \((j,f)\) cell has equal mass. Each cell where the scalar selector charts compete has at least \(e^{n/100}\) words. A random-field entropy bound separates the active and passive marked counts there. The probability of hitting \(f<9n/20\) by \(T\) is at most \((T+1)e^{-c_a1024^{-2K}n}\). On every original layout, a separate loss-preserving swap count forces any fast route to use linearly many sites of each layer at weight \(\lfloor n/64\rfloor\). [Proof, cell sizes and controls](flattening-weight-and-actual-loss-on-the-signed-expander.md) · [Exact verifier](../experiments/flat_weight_and_actual_loss.py)
+
 ## Flattening the two layer counts on the signed expander
 
 At fixed compiler-permitted strengths a legal order of the original pin repetitions makes the number of marked ones distinguish the two selector phases even after both layer occupancies are flattened. From zero any single-bit invariant walk hits \(f<9n/20\) by \(T\) with probability at most \((T+1)e^{-c_a1024^{-2K}n}\), including walks that use the whole count grid. That event has physical mass \(1-2^{-\Omega(n)}\). The unmarked scalar strip has expected gauge hitting time \(h(h+1)\) on layers of size \(h=n/2\). [Proof, tolerance and parameter range](flattening-both-layer-counts-on-the-physical-expander.md) · [Exact controls](../experiments/two_flat_layer_counts.py)
