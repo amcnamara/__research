@@ -262,6 +262,87 @@ def hashed_candidates(replies, n):
     return found
 
 
+def canonical_fill(bits):
+    n = len(bits)
+    assignment = [0]*(n-1) + list(bits)
+    for i in range(n-1):
+        assignment.extend((1-bits[i+1], 0, 1))
+        if i+1 < n-1:
+            assignment.extend((1,1))
+    return assignment
+
+
+def coupled_control():
+    n, side = 3, 4
+    count = side*side
+    model = planar_switch(positive_ladder(n))
+    local = [evaluate(model,None,h) for h in range(1 << n)]
+    rng = Random(20261128)
+    orders, spectra = [], []
+    for _ in range(count):
+        order = list(range(n))
+        rng.shuffle(order)
+        orders.append(order)
+        spectra.append([local[sum(((h >> order[i]) & 1) << i for i in range(n))]
+                        for h in range(1 << n)])
+    def score(h):
+        value = 1
+        for row,mask in zip(spectra,h):
+            value = value*row[mask] % 3
+        return value
+    choices = []
+    for v in range(count):
+        h = [0]*count
+        projected = []
+        for index in range(1 << n):
+            h[v] = index
+            projected.append(score(h))
+        candidates = hashed_candidates(projected,n)
+        # On the finite control the exact local coefficient is checked by direct inversion.
+        found = [x for x in candidates if sum(value*(-1)**((x & i).bit_count())
+                                               for i,value in enumerate(projected)) % 3]
+        assert len(found) == n+1
+        choices.append(found)
+    # Only these edge tables are given to the transport solver.
+    planted_label = rng.randrange(n+1)
+    maps = []
+    for domain in choices:
+        perm = domain.copy()
+        rng.shuffle(perm)
+        maps.append(perm)
+    cycle = [j for j in range(n+1) if j != planted_label]
+    twist = dict(zip(cycle,cycle[1:]+cycle[:1]))
+    twist[planted_label] = planted_label
+    edges = [(v,w) for v in range(count) for w in (v+1,v+side)
+             if w < count and (w == v+side or v//side == w//side)]
+    adjacency = [[] for _ in range(count)]
+    for index,(u,v) in enumerate(edges):
+        table = {maps[u][j]:maps[v][twist[j] if index == 0 else j] for j in range(n+1)}
+        adjacency[u].append((v,table))
+        adjacency[v].append((u,{b:a for a,b in table.items()}))
+    accepted = []
+    for root in choices[0]:
+        reached = {0:root}
+        order = [0]
+        consistent = True
+        for u in order:
+            for v,rule in adjacency[u]:
+                candidate = rule[reached[u]]
+                if v in reached:
+                    consistent &= reached[v] == candidate
+                else:
+                    reached[v] = candidate
+                    order.append(v)
+        if consistent:
+            accepted.append([reached[v] for v in range(count)])
+    assert accepted == [[perm[planted_label] for perm in maps]]
+    for word,order in zip(accepted[0],orders):
+        assignment = canonical_fill([(word >> j) & 1 for j in order])
+        assert all(len({assignment[v] for v in row}) == 2 for row,_,_ in positive_ladder(n)[2])
+    assert abs(score([0]*count)) > 0
+    return count,len(edges),(n+1)**count
+
+
 def independent_controls():
     spec = positive_ladder(3)
     pos, boundary, clauses = spec
@@ -332,11 +413,7 @@ def native_controls():
                 if bit:
                     syndrome ^= column
             if build == positive_ladder:
-                assignment = [0]*(n-1) + bits
-                for i in range(n-1):
-                    assignment.extend((1-bits[i+1], 0, 1))
-                    if i+1 < n-1:
-                        assignment.extend((1,1))
+                assignment = canonical_fill(bits)
                 assert all(len({assignment[v] for v in row}) == 2 for row,_,_ in build(n)[2])
             if syndrome == required:
                 accepted.append(signs)
@@ -346,6 +423,8 @@ def native_controls():
 
 
 if __name__ == '__main__':
+    panels,edges,modes = coupled_control()
+    print(f'{panels} coupled positive panels, {edges} bijections, {modes} global modes, one verified word.')
     independent_controls()
     for name, n, size, calls in native_controls():
         print(f'{name}: {n} live bits, {size}-vertex native graph, {2**n} oriented mask minors, '
