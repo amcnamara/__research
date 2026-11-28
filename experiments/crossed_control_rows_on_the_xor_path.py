@@ -5,11 +5,21 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from math import isqrt
 
-from sampler_cut_mixtures import mgg_edges
-
 
 CONTROLS = 24*21
 GAIN = F(2, 21325)
+
+
+def prefix_index(limit, value, prefix):
+    """Largest index below limit whose nondecreasing prefix is at most value, at arbitrary bit length."""
+    lo, hi = 0, limit
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if prefix(mid) <= value:
+            lo = mid
+        else:
+            hi = mid
+    return lo
 
 
 @dataclass(frozen=True)
@@ -129,11 +139,31 @@ class PrintedXorRing:
         self.raw = 25*sites+1
         self.side = 1+isqrt(self.raw+96*sites-1)
         self.selectors = self.side**2
-        self.edges = mgg_edges(self.side)
         self.extra = sites+1+self.selectors
         self.work = (sites*CONTROLS+self.extra)*repeats
-        self.equalities = 2*len(self.edges)*repeats*coupling
+        self.edge_count = 4*self.side*(self.side-1)
+        self.equalities = 2*self.edge_count*repeats*coupling
         self.total = self.work+self.equalities+1
+
+    def edge(self, number):
+        """Index the four standard Margulis generators in vertex order, omitting loops."""
+        side = self.side
+        if number not in range(self.edge_count):
+            raise IndexError("unknown selector edge")
+        def horizontal(x):
+            return 2*x-int(x > 0)-int(x > side//2)
+        def rows(x):
+            return x*horizontal(side)+side*horizontal(x)
+        i = prefix_index(side, number, rows)
+        local = number-rows(i)
+        vertical = horizontal(i+1)-horizontal(i)
+        def columns(x):
+            return horizontal(x)+x*vertical
+        j = prefix_index(side, local, columns)
+        candidates = (((i+2*j) % side, j), ((i+2*j+1) % side, j),
+                      (i, (j+2*i) % side), (i, (j+2*i+1) % side))
+        proper = [u*side+v for u, v in candidates if (u, v) != (i, j)]
+        return i*side+j, proper[local-columns(j)]
 
     def selector(self, i):
         return self.raw+1+i
@@ -146,7 +176,7 @@ class PrintedXorRing:
         if original >= self.work:
             unit = (original-self.work)//self.repeats
             edge = unit//(2*self.coupling)
-            v, w = self.edges[edge]
+            v, w = self.edge(edge)
             if unit % 2:
                 v, w = w, v
             return (-self.selector(v), self.selector(w))
