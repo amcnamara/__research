@@ -11,7 +11,8 @@ from check_affine_xor_path_evidence import direct_loss, encode
 from first_parity_at_an_interior_matching_prefix import formula_tables, tail_inventory, variable_components
 from reading_one_affine_path_syndrome import loss
 from stratified_particles_at_a_matching_prefix import (
-    early_matching_prefix, native_ancestor_histogram, particle_source, recombine_seen_values,
+    early_matching_prefix, native_ancestor_histogram, particle_source, prepare_corner_first_extension,
+    recombine_seen_values,
 )
 
 
@@ -240,6 +241,45 @@ def ancestor_edits_and_recombination():
     return tested, len(particles)
 
 
+def reordered_paths(rng):
+    g = 8
+    inst, cut, extend = prepare_corner_first_extension(g)
+    original, original_cut = early_matching_prefix(g)
+    assert (cut, inst.cut, len(inst.clauses)) == (original_cut, original.cut, len(original.clauses))
+    assert Counter(inst.old) == Counter(original.old)
+    old_rows = inst.old[:6*g]
+    seen = sorted({abs(lit) for row in inst.old[:g] for lit in row})
+    assert len(seen) == 3*g//4 and all(not g < name <= 2*g for name in seen)
+    local = {bits: bytes((encode([(1, 2, 3)], dict(enumerate(bits, 1))) >> k) & 1
+                         for k in range(7) for _ in range(6)) for bits in product((0, 1), repeat=3)}
+
+    def printed(clauses, values):
+        return b"".join(local[tuple(values[abs(lit)] ^ (lit < 0) for lit in row)] for row in clauses)
+
+    samples = []
+    cases = 0
+    for y, values in product((0, 1), range(1 << len(seen))):
+        prefix = {v: (values >> j) & 1 for j, v in enumerate(seen)}
+        prefix[inst.switch] = y
+        prefix.update({inst.switch+j+1: rng.randrange(2) for j in range(g)})
+        full = extend(prefix)
+        assert all(full[k] == v for k, v in prefix.items())
+        assert direct_loss(old_rows, full) == sum(full[i+1] for i in range(g//4)) <= g//4
+        assert direct_loss(inst.old[inst.core:], full) == 0
+        if values in (0, (1 << len(seen))-1):
+            raw = printed(inst.clauses, full)
+            assert raw[:42*cut] == printed(inst.clauses[:cut], prefix)
+            assert raw[:42*inst.cut:2] == raw[1:42*inst.cut:2]
+            samples.append(raw)
+        cases += 1
+    checks = 0
+    for scope, allowed in formula_tables(inst.clauses):
+        for raw in samples:
+            assert tuple(raw[j] for j in scope) in allowed
+            checks += 1
+    return cases, len(samples), checks
+
+
 if __name__ == "__main__":
     rng = Random(5073)
     print("Native source words and padded cut inventories:", source_and_cuts(), flush=True)
@@ -248,3 +288,4 @@ if __name__ == "__main__":
     print("Physical path edges, private letters, mass enclosures and log2 tail floors:",
           native_controls(), flush=True)
     print("Edit budgets and independently recombined parents:", ancestor_edits_and_recombination(), flush=True)
+    print("Corner-first ancestors, complete parity extensions and literal checks:", reordered_paths(rng), flush=True)

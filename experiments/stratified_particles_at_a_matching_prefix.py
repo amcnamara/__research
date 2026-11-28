@@ -30,6 +30,32 @@ def early_matching_prefix(groups):
     return instance, cut
 
 
+def prepare_corner_first_extension(groups):
+    """Reorder the same source and extend any exposed prefix without changing its matched parities."""
+    if groups < 8 or groups % 8:
+        raise ValueError("the corner-first control uses a positive multiple of eight groups")
+    rows = particle_source(groups)
+    start = 2*groups
+    ordered = rows[start:start+groups]+rows[:start]+rows[start+groups:]
+    inst = padded_prefix(ordered)
+    cut = len(inst.old)//32+2*groups
+    required = {abs(lit) for row in inst.clauses[:cut] for lit in row}
+    old = {abs(lit) for row in inst.old for lit in row}
+    default = {name: int(groups < name <= 2*groups or name > 4*groups) for name in old}
+
+    def extend(prefix):
+        if prefix.keys() != required or any(value not in (0, 1) for value in prefix.values()):
+            raise ValueError("supply exactly the decoded early switch, old variables and helpers")
+        word = default | prefix
+        for j in range(groups, len(inst.old)):
+            first = inst.old[j][0]
+            first_false = word[abs(first)] == (first < 0)
+            word[inst.switch+j+1] = int(word[inst.switch] and first_false)
+        return word
+
+    return inst, cut, extend
+
+
 def recombine_seen_values(particles, groups):
     """Build the explicit witness when every required old bit occurred in the supplied particles.
 
