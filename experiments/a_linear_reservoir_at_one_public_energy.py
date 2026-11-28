@@ -111,8 +111,43 @@ def reporter_shells():
     return slopes
 
 
+def recentered_temperatures():
+    copies = 48
+    bonds = copies * 64
+    mode = shell_index(bonds, 1)
+    level = mode + copies * 19 // 26
+    ratios = []
+    for active in range(2):
+        states = [old_energy(word, active) for word in product(range(2), repeat=3)]
+        histogram = Counter({0: 1})
+        for _ in range(copies):
+            expanded = Counter()
+            for old, count in histogram.items():
+                for energy in states:
+                    expanded[old + energy] += count
+            histogram = expanded
+        counts = []
+        for j in (level, level + 1):
+            weights = {energy: count * comb(bonds, j - energy) for energy, count in histogram.items()}
+            size = sum(weights.values())
+            total_old_energy = sum(energy * mass for energy, mass in weights.items())
+            bond_bias = Fraction(j * size - total_old_energy, bonds * size)
+            assert (bond_bias > Fraction(1, 3)) == bool(active)
+            counts.append(size)
+        ratio = Fraction(counts[1], counts[0])
+        assert (ratio < 2) == bool(active)
+        ratios.append(float(ratio))
+        for odds in (Fraction(4999, 10000), Fraction(1, 2), Fraction(5001, 10000)):
+            weights = [odds**energy for energy in states]
+            mean_old = copies * sum(e * w for e, w in zip(states, weights)) / sum(weights)
+            mean_bath = bonds * odds / (1 + odds)
+            assert (mean_old + mean_bath < level) == bool(active)
+    return ratios
+
+
 if __name__ == "__main__":
     print("Enumerated joint spin words and verified individual bond identities:",
           2 * 2**15, enumerate_joint_shells())
     print("Exact rational Gibbs-factor checks at four energy denominators:", tilted_coefficients())
     print("Adjacent shell count ratios on opposite 16-reporter spectra:", reporter_shells())
+    print("Recentered coefficient ratios straddling calibration two:", recentered_temperatures())
