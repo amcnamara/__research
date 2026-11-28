@@ -92,6 +92,10 @@ On a legal block order supporting that same donor obstruction, the full physical
 
 On a satisfiable proper NAE core of minimum degree three, each two rows share at most one site, yet every optimal signed-triangle Gram forces four inconsistent triangles per 228 rows. The strict margin is \(3/8\), and the minimum attainable selected-edge mean over tie choices is \(1/76\). The fair fallback passes with probability below \(e^{-k/4}\) on \(k\) blocks. Recognizing the exterior four-cliques gives signed port equalities and a linear-time witness after contraction. [Proof, packet weights and checker](branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
 
+## Exact physical completion from cubic core bits · November 28, 2026
+
+On every original-strength layout, core words of tie-free optimal hyperplanes and independent fair cores still incur exponential physical cost after exact conditional completion. A monochromatic-star count separates both proposals. The physical fraction lies between 0.0013 and 0.0015 with exponentially high probability on every large Petersen ring. The ideal core law is a pairwise antiferromagnet with an exact two-state transfer on these rings and pointwise full-core cost at most \(\exp(1100\lambda k)+2^{-36k}\). [Core mass comparison and checks](branches/physical-completion-from-the-cubic-gram-cores.md)
+
 ## Global signed-triangle Gram selection · November 28, 2026
 
 On a connected chain of satisfiable 21-row NAE blocks every globally optimal Gram selects three mutually inconsistent core oppositions per block, each by a strict $3/8$ margin. The reoptimized selected-edge mean error is exactly $1/28$. A rational rank-three Gram and a sum-of-squares identity certify the whole optimal face. The fair fallback passes with probability below $3^{-k}$ for $k$ blocks. The source-to-cover construction carries the failure of exact consistency to its specified cubic four-site cover. [Theorem, stability and scope](branches/when-the-global-nae-gram-selects-an-odd-cycle.md)
