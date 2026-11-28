@@ -66,7 +66,7 @@ On the unsigned 24-copy physical path with disjoint opposed pairs, the signed ti
 
 ## The cost of scoring a specified output for two clause-defined bins
 
-Fix the unsigned matched physical path at any of the original strengths and choose one public private order and matching for each length. For every input formula the physical target and the output to be scored depend only on its size. The formula enters through the rule assigning an orientation to one of two bins. A deterministic factor-two approximation to the normalized probability of that supplied output under the optimal fixed-partition proposal would imply \(\mathrm P=\mathrm{NP}\). The reduction uses two scores and allows the bin containing the output to be specified by a CNF of width at most three.
+Fix the unsigned matched physical path at any of the original strengths and choose one public private order and matching for each length. For every input formula the physical target and the output to be scored depend only on its size. The formula enters through the rule assigning an orientation to one of two bins. A deterministic polynomial-time factor-two approximation to the normalized probability of that supplied output under the optimal fixed-partition proposal would imply \(\mathrm P=\mathrm{NP}\). The reduction uses two scores and allows the bin containing the output to be specified by a CNF of width at most three.
 
 Let \(q_*=q(0^m)\). For a bin containing \(0^m\) of mass \(x\), put \(Z(x)=x^{3/2}+(1-x)^{3/2}\). The proposal probability of \((0^m,0^m)\) before complementing its second word is \(q_*^2/(Z(x)\sqrt{x})\). The reference partition gives the zero word its own bin of mass \(q_*\). Thus the ratio of the supplied-output score to its reference score is
 \[
@@ -87,7 +87,7 @@ The tilt theorem bounds the probability of either bit value between \(1/3\) and 
     \sqrt 2\,\sqrt{(2/3)^{3k+24}3^k}
         =\sqrt 2\,(2/3)^{12}(8/9)^{k/2}<1/64 .
 \]
-Two factor-two scores therefore give a ratio at least \(1/4\) on NO and below \(1/16\) on YES. Comparing with \(1/8\) decides SAT. The construction and the two queries have polynomial size. A bounded-error quantum evaluator with the same guarantee on every supplied output would put SAT in BQP after amplification, which would give \(\mathrm P=\mathrm{NP}\) under \(\mathrm P=\mathrm{BQP}\). Such an evaluator remains an assumption.
+Two factor-two scores therefore give a ratio at least \(1/4\) on NO and below \(1/16\) on YES. Comparing with \(1/8\) decides SAT. The construction and the two queries have polynomial size. A bounded-error polynomial-time quantum evaluator with the same guarantee on every supplied output would put SAT in BQP after amplification, which would give \(\mathrm P=\mathrm{NP}\) under \(\mathrm P=\mathrm{BQP}\). Such an evaluator remains an assumption.
 
 This is an obstruction to scoring a specified rare output with a formula-defined bin rule. The exact two-bin draw above takes at most \(2+\sqrt2\) expected tilted draws on the very same inputs. Relative scoring in expectation over generated outputs and the estimate of the optimum value \(C_1Z(x)^2\) retain their stated guarantees. For a linear hash of logarithmic rank, the deterministic tilt theorem supplies relative scores for every bin and tilted atom. Summing the \(2^b\) positive bin weights to compute \(Z\) and substituting in the two-word formula gives deterministic relative scores for every supplied supported output of that menu. [Deterministic affine-bin scores](deterministic-scores-for-fractional-matching-orientations.md)
 
