@@ -54,14 +54,31 @@ def chain(matrices):
     return result
 
 
-def fixture(rounding, repeat=180000, spacer=4):
+def boundary_matrix(words, clause, dim):
+    matrix = [[D(0)]*(2*dim) for _ in range(2*dim)]
+    blocks = []
+    for z, row in enumerate(words):
+        left, right = (z & 1)*dim, (z >> 1)*dim
+        block = [[D(0)]*dim for _ in range(dim)]
+        for word in row:
+            block = add(block, chain([clause((word >> (7*j)) & 127) for j in range(8)]))
+        for i, line in enumerate(block):
+            for j, weight in enumerate(line):
+                matrix[left+i][right+j] = weight
+        blocks.append(block)
+    return matrix, blocks
+
+
+def fixture(rounding, repeat=180000, spacer=4, alternating=False):
     n, k, copies = 8, 455, 24
     nletters = (21*copies*k+k+2)*repeat+1
     template, private_rows = small(2, {0: 0, 1: 0})
     keyed = dict(zip(template.stage.base.letters, private_rows))
     copy_rows = [keyed[0, s] for s in range(21)]
     out, *helpers = template.work_ids[0]
-    local_rows = guarded([(1, 2*a, 3*b) for a, b in product((-1, 1), repeat=2)], 3, 0)
+    old = [(1, 2*a, 3*b) for a, b in product((-1, 1), repeat=2)]
+    local_rows = guarded(old, 3, 0)
+    defective_rows = guarded([(1, 2, -3), *old[1:]], 3, 0)
     result = {}
     with localcontext() as ctx:
         ctx.prec, ctx.Emax, ctx.Emin, ctx.rounding = 65, MAX_EMAX, MIN_EMIN, rounding
@@ -106,7 +123,7 @@ def fixture(rounding, repeat=180000, spacer=4):
                     calibration = clause(syndrome_word([(1, 1, 1)], switch))
                     words = [[syndrome_word(local_rows, (u & 1) | (z << 1) | (switch << 3) | ((u >> 1) << 4))
                               for u in range(32)] for z in range(4)]
-                    if closed:
+                    if closed and not alternating:
                         # Sum the homogeneous packet by the Hamming histogram at one fixed boundary.
                         hist = Counter(w.bit_count() for w in words[0])
                         assert all(Counter(w.bit_count() for w in row) == hist for row in words)
@@ -115,15 +132,22 @@ def fixture(rounding, repeat=180000, spacer=4):
                         value = (2**n)*calibration[0][0]*positive_power(packet, n)*tail[0][0]
                     else:
                         # The six states pair the current shared bit with the actual ternary boundary color.
-                        matrix = [[D(0)]*(2*dim) for _ in range(2*dim)]
-                        for z, row in enumerate(words):
-                            left, right = (z & 1)*dim, (z >> 1)*dim
-                            for w in row:
-                                packet = chain([clause((w >> (7*j)) & 127) for j in range(8)])
-                                for i, line in enumerate(packet):
-                                    for j, weight in enumerate(line):
-                                        matrix[left+i][right+j] += weight
-                        ring = matrix_power(matrix, n)
+                        matrix, intact = boundary_matrix(words, clause, dim)
+                        if alternating:
+                            bad_words = [[syndrome_word(defective_rows, (u & 1) | (z << 1) |
+                                                    (switch << 3) | ((u >> 1) << 4))
+                                          for u in range(32)] for z in range(4)]
+                            bad_matrix, bad = boundary_matrix(bad_words, clause, dim)
+                            ring = matrix_power(mul(bad_matrix, matrix), n//2)
+                            for roots in range(1 << n):
+                                packets = []
+                                for i in range(n):
+                                    z = ((roots >> i) & 1) | (((roots >> ((i+1) % n)) & 1) << 1)
+                                    packets.append((intact if i % 2 else bad)[z])
+                                pinned = chain([calibration, *packets, tail])
+                                result[phase, switch, closed, roots] = sum(pinned[j][j] for j in range(dim))
+                        else:
+                            ring = matrix_power(matrix, n)
                         same_bit = [[ring[i][j]+ring[dim+i][dim+j] for j in range(dim)] for i in range(dim)]
                         physical = chain([calibration, same_bit, tail])
                         value = sum(physical[j][j] for j in range(dim))
