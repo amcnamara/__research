@@ -4,6 +4,10 @@
 
 At every permitted fixed spacer length some legal physical order forces exponential full cost for all proposals uniform conditional on the cyclic length-$\ell$ pattern counts, simultaneously through $\ell=\lfloor\log_2n\rfloor-B$. Two arc histograms bound the envelope cost by $\exp[O(2^\ell\log(1+n/2^\ell)+\ell)]$. Conversely, at $\ell=O_\epsilon(\log n)$ the true histogram weights give $C\le n+1$ on every layout. A packing bound controls the mean size of the entire reconstruction fiber, including its rare large values. [Proof and conditional sampler](growing-pattern-histograms-on-the-physical-cycle.md) · [Exact checks](../experiments/growing_cycle_pattern_histograms.py)
 
+## Unsigned menus of global raw moves
+
+At original physical strengths, every fixed list of at most $2^{n/9}$ arbitrary-size flip masks admits a balanced signed equality expander on which any raw-invariant schedule from zero has passing probability at most $T2^{-n}$. The hard signing can be constructed deterministically for a listed menu. Even a signing-independent transition graph allowing different moves at every word has a bound of $T2^{-2n/3}$ for polynomial outdegree. A single sign-derived spanning-tree gauge still supplies an effective nonlocal move. [Proof and observable bounds](unsigned-move-menus-on-a-hidden-gauge.md) · [Exact controls](../experiments/unsigned_raw_move_menus.py)
+
 ## Passive escape on a signed bipartite expander
 
 At the original physical couplings, any prescribed sequence preserving the raw marginal and changing at most $7n/16$ bits per update from zero has passing probability at most $T2^{-n}$ by time $T$. The full moment of any completion is at least $2^{n-2}/T$. A tree recovers the balanced gauge, and at the fixed clamped-sampling strengths one exact two-word heat bath of radius $n/2$ succeeds with probability $1-2^{-\Omega(n)}$. A fixed-strength choice can exclude any specified fraction strictly below $1/2$. [Proof and executable orbit update](passive-escape-on-a-signed-expander.md) · [Exact controls](../experiments/signed_expander_passive_escape.py)
