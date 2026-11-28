@@ -30,6 +30,10 @@ With public scopes and hidden signs, a full proposal choosing its old word from 
 
 Even with arbitrary entangled processing, one coherent old-bit query per warm record or two specified old qubits with coherent total loss gives exponential full completion cost on some consistent XOR signing for lists retaining the selected word. On a bounded-degree ternary tree the local record states and one-query channels agree exactly among all signings at every temperature, including joint labelled-failure weights with hard zeros. Two coherent queries can read a triple parity on one fresh word. [Trace norm, indexed queries and exact tree hiding](quantum-access-to-warm-clause-loss-records.md)
 
+## Filtering on enforced crossings between hard triples
+
+In a connected six-band family, the full native law of the first hard round and all warm tests passes the $b$ remaining hard links with probability at most $(200\lambda)^b$. Joint support contains $2^b$ tied words. Exact component updates sample the full target for $\eta\ge4/5$ at all original strengths and orders, and deterministic counts cover $\eta\ge99/100$. [Paired hard-block sampler, scores and rejection bound](sampling-across-paired-hard-parity-blocks.md)
+
 ## Scoring a warm crossing over hard parity blocks
 
 The connected tied cycle with exponential global rejection at $\eta=99/100$ has a deterministic full physical partition FPTAS. The proof covers any disjoint hard ternary blocks and any crossing positive ternary round for $63/64\le\eta\le1$. Exact sums on a four-edge layout detect a nonzero covariance between a marked spacer and a crossing test under both selector references. [Deterministic hard-block counts and physical scores](deterministic-scores-for-hard-blocks-with-a-positive-crossing.md)

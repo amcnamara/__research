@@ -40,6 +40,8 @@ Summing marked output words jointly in each allowed parity block determines whic
 
 The one-bit conditional probability bounds on the tilt give a witness cylinder exponentially more mass than the fixed zero word. Putting both in the same clause-defined bin reduces SAT to two factor-two scores at one common physical completion.
 
+The joint hard incidence components can contain enforced second-round links. Six parities per component suffice for exact categorical updates, using at most 128 one-edge charts and a column influence below $19/20$. Counting the selector rewards tightens the spacer bound to $a\kappa\le1/800$, which also certifies deterministic counts at $99/100$. [Paired hard-block sampler, scores and rejection bound](../branches/sampling-across-paired-hard-parity-blocks.md)
+
 A hard block joins the physical defects and crossing marks that read it. Components disjoint in that graph factor after averaging the supported reference patterns. At $\eta\ge63/64$, the joint weighted neighborhoods have mass below $1/8$, giving a deterministic insertion count with each old physical cap preserved. [Deterministic hard-block counts and physical scores](../branches/deterministic-scores-for-hard-blocks-with-a-positive-crossing.md)
 
 Grouping at most three physical edge zones preserves the marked mixed-oscillation estimate. Combined with the oscillation of each crossing likelihood, this gives contraction on hard pattern supports of sizes one through eight. An exact integer correction of the product-state endpoint lifts this to the entire physical law. [Exact hard-block sampler and tied-cycle test](../branches/a-positive-round-across-hard-path-parity-tables.md)
