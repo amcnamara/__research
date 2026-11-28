@@ -9,6 +9,8 @@ Thus the length required for polynomial cost in the worst layout has logarithmic
 
 One legal order attaining the simultaneous lower bound can now be generated in randomized polynomial time at all original fixed spacers, with failure $e^{-\Omega(n)}$. [Order generator](generating-adverse-orders-on-the-physical-cycle.md)
 
+The same range now holds with a deterministic ordering of any supplied roles and with exponentially high probability for an ordinary uniformly shuffled private body. [Cross-arc physical comparison](the-logarithmic-histogram-threshold-under-uniform-shuffling.md)
+
 ## A conditional product covering every histogram calibration
 
 Use two separator intervals of \(\ell-1\) bits, leaving two nearly equal open arcs. For \(\ell=1\) take empty separators. In the range of the lower bound both interiors have at least \(n/3\) sites for large \(n\). Every length-\(\ell\) window meets exactly one interior. For a fixed separator word \(s\), its contribution to the left or right partial histogram thus depends only on the corresponding interior word. There are \(m_L,m_R\) windows of each kind, with \(m_i=|\text{interior}_i|+\ell-1\) and \(m_L+m_R=n\).
