@@ -4,6 +4,10 @@
 
 At the original fixed strengths, the full physical 24-copy XOR path has a polynomial mixture of terminal marginals with visible/hidden rank $24k-\lceil\sqrt{k}\rceil$ and joint importance moment $1+o(1)$. Conditional on all remaining spins and Boolean bits, each output is independent and both of its values have probability bounded below. Hidden incidence trees recover a uniform subset by deleting one vertex. A polynomial family of translations makes the resulting mixture dominate every full physical atom within $1+o(1)$. The unknown cost at arbitrary original parameters is sampling the exterior. [Proof](forests-for-thermal-xor-outputs.md) · [Exact controls](../experiments/thermal_xor_forest_proposal.py)
 
+## Hidden sign parity on a thermal cycle
+
+On the signed equality cycle with $n$ edges and fixed defect probability $p$, the bounded and polynomial minimax moment thresholds for $k$ unread signs remain $(k-2pn)_+=O(\sqrt n)$ and $O(\sqrt{n\log n})$. For exact sampling one sign may always remain unread. Choosing an odd random unread set gives the exact distribution on every signing and leaves $2p(1-p)n+o(n)$ signs unread on average. Two unread signs on every draw are impossible. [Parity comparison, exact sampler and checks](thermal-queries-on-a-signed-equality-cycle.md)
+
 ## Thermal query threshold on a signed path
 
 On a path of $n$ independently signed equalities with fixed active defect probability $0<p<1/2$, let $k$ signs go unread by an adaptive sampler. Its minimax full-source relative second moment is bounded exactly when $(k-2pn)_+=O(\sqrt n)$, and polynomial exactly when $(k-2pn)_+=O(\sqrt{n\log n})$. Symmetrization reduces the exact optimum to the count $\operatorname{Bin}(k,1/2)+H$ with an independent optimizable $H$ on queried edges. A two-component proposal attains the bounds in all thermal layers. Exact sampling costs all $n$ queries. [Proof](thermal-query-threshold-on-a-signed-equality-path.md) · [Adaptive trace check](../experiments/signed_path_thermal_query_threshold.py)
