@@ -59,6 +59,16 @@ This pointwise inequality includes words on which a single component has zero ma
 
 Take \(g=\lceil\sqrt{k}\rceil\), \(R=g\lceil k^{d+1}\rceil\) for any fixed \(d>0\). Then \(L=\Theta(\sqrt{k})\), and (1) proves the claimed bounds at the original strengths. More generally \(D=1+o(1)\) whenever \(R/g\to\infty\) and \(g e^{-\gamma L/16}\to0\) under the code length condition. This includes deficits of order \(n/\log n\) with a sufficiently small fixed prefactor depending on the physical floor. Fixed fractional deficits have separate lower bounds. [Physical lower bound at rank \(23.99k\)](cut-rank-of-projected-terminal-laws.md)
 
+## How many groups can a polynomial forest menu cover?
+
+For the displayed incidence construction, the order \(n/\log n\) is also necessary for a polynomial menu to have finite physical second moment. Here the partitions, group sizes and translations may all vary by component. In any group the sum of its visible incidence rows is zero over the binary field. If all visible rows of that group are selected, this dependence persists in the principal minor, since the visible diagonal block is zero. Thus at least one group word is absent even with arbitrary joint hidden weights. Translation changes which word is absent. For group sizes \(L_1,\ldots,L_g\), the support of one component covers at most a fraction
+\[
+ \prod_{j=1}^g(1-2^{-L_j})
+ \ \le\ \exp\!\left(-\sum_{j=1}^g2^{-L_j}\right)
+ \ \le\ \exp(-g2^{-n/g})
+\]
+of the visible cube. The last inequality is Jensen's inequality and uses only \(\sum_j L_j=n\). If each component has at least \(g\) groups, the same bound holds because \(g2^{-n/g}\) increases with \(g\). The union of \(R\) supports therefore misses a word whenever \(g2^{-n/g}>\ln R\). Every output word has positive physical probability, so that missing word gives infinite second moment. For \(g=\omega(n/\log n)\) and polynomial \(R\), the condition holds eventually. Combined with (1), this locates the order of the largest possible deficit within these group incidence matrices. Matrices with different visible interactions or overlapping row dependencies need a separate test.
+
 ## Computing the proposal
 
 Given \(e\), the method above samples a component and all its output groups in polynomial expected bit time. The product formula with the fallback evaluates the full conditional mixture density in \(O(Rn)\) rational operations. The local tables for \(W_E(e)\) have polynomial total bit length. Thus both full unnormalized weights share the physical partition function and their ratio is computable directly. An executable draw of the joint proposal also requires an exterior draw. With an exterior proposal \(S_E\) in place of \(\pi_E\), the full moment is bounded by \(C(\pi_E,S_E)\) divided by the factor in (1). At the stronger fixed constants certified for the bounded-depth XOR source or its fixed-width strip, a published exact expected-polynomial sampler supplies the exterior by projecting a physical draw. At arbitrary original constants the theorem gives the representation and the conditional update; the cost of obtaining the exact exterior there is separate. [Bounded-depth exact sampler](causal-polymer-rejection.md) · [Fixed-width exact sampler](regeneration-blocks-for-physical-cycle-sampling.md)
