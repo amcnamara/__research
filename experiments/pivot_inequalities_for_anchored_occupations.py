@@ -103,31 +103,67 @@ def pivot_coordinates(vectors):
 
 
 def guarded_table():
-    observables, clauses, _ = native_fixture(square_contexts())
+    contexts = square_contexts()
+    observables, clauses, guarded_count = native_fixture(contexts)
     counts = Counter()
-    for row in clauses:
+    active = set()
+    passive = set()
+    block = guarded_count // 8
+    for index, row in enumerate(clauses):
         ops = tuple(observables[abs(v)] for v in row)
         for bits in BITS3:
             if len({b ^ (v < 0) for b, v in zip(bits, row)}) > 1:
-                counts[joint_projector(ops, bits)] += 1
+                matrix = joint_projector(ops, bits)
+                counts[matrix] += 1
+                if index < block:
+                    active.add(matrix)
+                elif index < guarded_count:
+                    passive.add(matrix)
     # The guarded tracial Gram lies in the span of these symmetric integer matrices.
     # A normalized linear functional takes the first vector to one.
     ids = list(counts)
     coords, rank = pivot_coordinates([scale(PROJ_SCALE, I4)] + ids)
     minimum = None
+    feasible_active = 0
+    feasible_passive = 0
     for tail in product((0, 1), repeat=rank-1):
         pattern = (1, *tail)
         defect = F(0)
+        nonboolean = set()
         for matrix, line in zip(ids, coords[1:]):
             t = sum(a*b for a, b in zip(line, pattern))
+            if t not in (0, 1):
+                nonboolean.add(matrix)
             defect += counts[matrix] * min(t**2, (1-t)**2)
+        feasible_active += not bool(nonboolean & active)
+        feasible_passive += not bool(nonboolean & passive)
         minimum = defect if minimum is None else min(minimum, defect)
     # On this finite compiled input the optimum native violation count is one.
     assert minimum >= F(1, 24)
-    return len(clauses), len(ids), rank-1, 2**(rank-1), minimum
+    # Probe the two kinds of one-clause YES inputs. A false clause at old zero
+    # forbids any Boolean functional. For a passing clause every type is constant
+    # or a one-coordinate Pauli projection. Independent fair Pauli labels match
+    # its tracial pair moments on all repeated uses of that type.
+    paulis = [a for _, _, matrices, _ in contexts[:3] for a in matrices]
+    identity = scale(PROJ_SCALE, I4)
+    signs = list(product((-1, 1), repeat=9))
+    realization = {tuple([0]*16): (0,) * 512, identity: (1,) * 512}
+    for i, matrix in enumerate(paulis):
+        for phase in (-1, 1):
+            projection = tuple((v + phase * PROJ_SCALE * b) // 2 for v, b in zip(identity, matrix))
+            realization[projection] = tuple(int(phase * word[i] == 1) for word in signs)
+    assert passive <= realization.keys()
+    pairs = 0
+    for a in passive:
+        for b in passive:
+            trace_pair = F(sum(x*y for x, y in zip(a, b)), 4 * PROJ_SCALE**2)
+            assert trace_pair == F(sum(x*y for x, y in zip(realization[a], realization[b])), 512)
+            pairs += 1
+    assert not feasible_active and feasible_passive > 0
+    return len(clauses), len(ids), rank-1, 2**(rank-1), minimum, pairs
 
 
 if __name__ == "__main__":
     print("Genuine anchored quadratic rounding and volume identities:", predicted_rounding(), volume_identities())
-    print("Guarded rows, projector types, centered rank, pivot fillings, minimum Boolean defect:",
+    print("Guarded rows, projector types, centered rank, pivot fillings, minimum Boolean defect, public-YES pair checks:",
           *guarded_table())
