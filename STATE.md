@@ -1,5 +1,9 @@
 # Research state
 
+## Short spacers on the physical equality cycle · November 28, 2026
+
+For every permitted fixed spacer length and any allocation of the source and selector sites, some order of the private edges makes every joint wall/ones histogram proposal incur exponential full importance cost. This includes uniform-field nearest-neighbor models with arbitrary parameters and mixtures. The proof compares the permutation-averaged ring with isolated models through the symmetric tensor projector and retains the exceptional probe bridge. At shorter spacers the stronger conclusion for every order remains open. [Theorem and 341/342 controls](branches/permuted-private-edges-on-the-physical-cycle.md)
+
 ## Separate closure probabilities for every expander bond · November 28, 2026
 
 On the original joined equality expanders, a polynomial mixture of aligned-start independent-bond cluster draws has exponential full physical second moment even with arbitrary clause-dependent odds at every edge and a passive product component. Four stars, four adjacent pairs and one altered exterior on a commuting square give a failed local test in each component. The full lower bound retains the factor \(1/(\sum_j\sqrt{w_j})^2\). An unrestricted menu of deterministic bond labels can generate the exact active random-cluster law. [Proof and finite checks](branches/edge-specific-bonds-on-joined-expanders.md)

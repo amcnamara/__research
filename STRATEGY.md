@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+When a bulk bridge estimate loses the isolated affinity exponent, average over legal physical orderings. For the two literal 341/342 transfers a common positive semidefinite representation and a permutation-cycle bound compare the averaged ring with isolated activities at polynomial cost. Extracting one order rules out every joint wall/ones histogram on the same input at each permitted spacer length. [Transfer argument](branches/permuted-private-edges-on-the-physical-cycle.md)
+
 For exact thermal sign sampling with variable read counts, each unread edge contributes half an error on a uniformly random hidden signing. On a cycle a nonnegative expansion in fair unread bits attains every edge's lower bound simultaneously. For overlapping cycles, the uniform completion must accommodate all independent parity constraints. [Finite optimum and construction](branches/exact-mean-reads-on-a-hidden-signed-cycle.md)
 
 Use independent groups of ternary small-bias seeds for the frustrated triangle start at \(t=1/3\). Balanced marginals bound the minimum likelihood and the character estimates control its fluctuations on every singleton mask. This gives an evaluable polynomial-time start of optimal seed order. The remaining seed question is the sharp leading constant for uniform algorithms. [Explicit generator](branches/explicit-defect-seeds-on-triangles.md) · [Nonuniform optimum](branches/seeded-defects-on-frustrated-triangles.md)
