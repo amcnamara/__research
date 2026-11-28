@@ -50,6 +50,10 @@ Set all $x_i=s$ and all $y_i=t$ in $G$. The resulting cubic has coefficients $a,
 \]
 If both endpoints have probability at least $1/4$, the left side is at least $3/4$. The right side at $L=1/32$ is smaller than $3/4$, so $L>1/32$ and $H^2\le a+b<31/32$. If the smaller endpoint has probability at most $1/4$, maximizing over the other endpoint subject to $a+b\le1$ gives $H^2\le(2+\sqrt3)/4<31/32$.
 
+### Binary exchanges give a strict three-site relaxation gap
+
+Inside each fixed hidden assignment the characteristic-two Plücker relation bounds two opposite exchanges using the same pair of visible activity ratios. Summing the two orientations gives \(6\sqrt{ab}\le6L+\max(a,b)\), where \(a,b\) are the endpoint probabilities and \(L=1-a-b\). Thus the conditional squared affinity is at most \(5/7\) at arbitrary hidden cut rank. A real self-dual Lorentzian cubic attains \(3/4\) exactly, and a genuine binary terminal law attains \(1/2\). On the fixed-strength 24-copy path every \(R\)-component mixture in the product-weighted class has full physical \(C\ge 2^{12k/25}/(16R)\). [Proof and exact checks](binary-three-site-exchange-gap.md)
+
 ### Applying the inequality along the path
 
 Under the clean target, the $k$ observed triples are independent and have law $P_3$. For one proposal component expose the triples in path order. At any prefix of positive probability, the conditional law of the next three sites is covered by the inequality, including all couplings through the unexposed sites. When summing $\sqrt{Pq}$ over the last triple, its conditional affinity is at most $\sqrt{31/32}$. Zero-probability prefixes contribute zero. Iterating gives $H(P,q)\le(31/32)^{k/2}$. For a mixture, subadditivity of square root and Cauchy–Schwarz on the mixture weights yield $H(P,Q_{\rm obs})\le\sqrt R(31/32)^{k/2}$.

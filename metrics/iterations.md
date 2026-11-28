@@ -1293,3 +1293,7 @@ The homogeneous cycle burn-in now transfers sharply to the full ring with logari
 ## Correlated selector blocks on the physical ladder · November 28, 2026 UTC
 
 Cut expansion and the two-site bound give $C\ge(1-\delta)^{-\min(N/2,N-s)/320}/R$ for $R$ mixture components with selector block sizes at most $s$. An exact largest-block marginal costs at most $2^{N-s}$ over the source moment with exact physical completion. The checker covered 24 graph partitions, 260 reachable and 80 unreachable prefixes, 54 whole-law affinities and 35 upper bounds. The preceding 112 physical tables also passed from the published tree. [Proof](../branches/sampler-counterexamples.md#how-large-a-selector-block-must-be) · [Exact checks](../experiments/ladder_block_selector_completion.py)
+
+## A strict gap for the three-copy relaxation · November 28, 2026 UTC
+
+The self-dual Lorentzian cubic bound \(3/4\) is attained by the squared minors of a real orthogonal reflection. Each fixed binary hidden assignment satisfies an additional Plücker exchange identity. Common visible activities give conditional squared affinity at most \(5/7\) and a full physical exponent \(12/25\) on the 24-copy XOR path. All 21,312 fiber identities, 7,104 weighted exchange inequalities and 20 real determinants passed. The exact binary optimum and the primary conditional objective remain open. [Proof](../branches/binary-three-site-exchange-gap.md) · [Checker](../experiments/binary_three_site_exchange_gap.py)

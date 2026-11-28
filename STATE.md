@@ -1,5 +1,9 @@
 # Research state
 
+## Binary exchange on three observed copies · November 28, 2026
+
+On the connected 24-copy XOR path, ordinary hidden marginals of product-weighted binary symmetric terminal laws have squared affinity at most \(5/7\) with a fair repeated triple, including after any reachable prefix. Every \(R\)-component mixture therefore has full physical second moment at least \(2^{12k/25}/(16R)\) for \(k\) independent differences. A real determinantal cubic attains the sharp relaxed value \(3/4\), while the binary optimum lies in \([1/2,5/7]\). [Proof and exact checks](branches/binary-three-site-exchange-gap.md)
+
 ## One heat-bath sweep on a single signed expander · November 28, 2026
 
 One greedy-color sweep from either recovered phase has exponential relative second moment on the single Margulis equality expander at every fixed active edge odds $0<t<1$. The first-color spins in a sweep use independent frozen-neighbor probabilities. Under equilibrium each value is more likely than the smaller frozen-neighbor probability by a fixed positive amount even after arbitrary pins elsewhere in that class. A defect-count event separates the laws. Sufficiently strong fixed selector and bridge parameters transfer the obstruction to the full ring including the passive component on balanced signings. [Proof and constants](branches/first-color-defects-on-a-single-expander.md) · [Exact finite check](experiments/expander_color_sweep_active_moment.py)
