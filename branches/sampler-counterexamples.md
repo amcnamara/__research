@@ -66,6 +66,8 @@ Summing the three packets and eight original body tests at each released middle 
 
 At $t=1/8$ an induced matching on the negatively signed dispersed family gives a full native moment lower bound $(400/399)^{k/12}/(\sum_j\sqrt{w_j})^2$ for charts that make the two matched lists conditionally independent given the remaining ports. Each list may have arbitrary internal correlations. Eliminating shared exteriors gives an exact sampler with all port correlations and every allowed private filling, for arbitrary signs and pins. A different test on the same literal star gives lasting boundary influence on cubic tree balls at $1/64$. [Native separation bound, sampler and tree threshold](eliminating-exteriors-on-dispersed-cubic-fano-ports.md)
 
+At $1/64$ a change of the supplied body gives a verifiable near-optimal cubic cut with high target probability. A general polynomial-moment classical generator would therefore put SAT in RP. [Cold all-cubic family](cold-counting-hardness-on-dispersed-cubic-fano-ports.md)
+
 ## Thermal exteriors of signed Fano packets
 
 At every fixed rational \(0<t<1\), either four-terminal packet has cut rank three across every split into two pairs. The determinant \(t^3(t-1)^3(t+1)\) rules out each local planar matchgate even under independent invertible port transformations. With all body sites supplied, an explicit winding decomposition and a half-edge chain instead give pointwise relative sampling of all exteriors and an FPRAS for every pinned native partition. These guarantees allow arbitrary signs and sharing width. [Proof, native tests and bounded-bit sampler](thermal-sampling-of-signed-fano-exteriors.md)

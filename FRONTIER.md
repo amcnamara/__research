@@ -78,6 +78,8 @@ At the next checkpoint, run the paired-disk decoder on the candidate used to dem
 
 The pinned dispersed cubic problem at $1/8$ has an exact full native sampler. Deletion also gives it for $t>(3-2\sqrt2)^2$. On the signed matching family, distant tree-ball port pins affect the root precisely below the positive subunit root of $(1-t)^4=16t(1+3t)(3+t)$. What is the tractable range for native counts on general dispersed instances between these explicit thresholds? [Elimination and literal boundary controls](branches/eliminating-exteriors-on-dispersed-cubic-fano-ports.md)
 
+Below the tree threshold the homogeneous cubic Ising counting obstruction now holds on the native family, including at $1/64$. The interval up to the general deletion guarantee remains unresolved. [All-cubic hardness transfer](branches/cold-counting-hardness-on-dispersed-cubic-fano-ports.md)
+
 The other live questions at allocation concern late microscopic cycle escape, visible cubic interactions on a protected expander and the old-word marginal before and after XOR padding. Those tests have distinct outputs. None supplies a general YES center generator yet.
 
 ## Coupled output observations on a repeated XOR path
