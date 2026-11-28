@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Repairing broken classes in the Fano lift
+
+On connected eight-diamond cycles the unrestricted native minimum is one failed row per cell. A conditional choice of each broken class attains the three-row damage budget even though its common fair-bit cost can be four. With the budget raised to four, two oppositely signed eleven-edge sharing components have optimal coherent loss four and unrestricted loss three per cell. [Theorem and checked native words](repairing-fano-classes-with-common-neighbor-values.md)
+
 ## Weighted native reconstruction on shared Fano components
 
 The printed three-class chain admits parity propagation followed by weighted clause matching. The decoder constructs perfect words on coupled signed Fano-plane chains even with a linear number of frustrated triangles requiring distinct deletions. Scoring against the original rows is essential. Fully shared pairs of oppositely signed articulation components give minimum loss eight per four-block cell for every proposal supported on coherent ports, while an explicit native word loses three per cell and attains the unrestricted minimum. These are deterministic support and loss bounds. The physical Gibbs search on the full calibrated image remains open. [Proof and original words](decoding-ternary-fano-component-costs.md)
