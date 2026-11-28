@@ -62,18 +62,19 @@ class DisjointParityStage(ParityStage):
             words.update(zip(ids, sample_work_words(groups, seq, target, rng)))
         return words
 
-    def reference(self, b):
+    def reference_pattern_weights(self, i, b):
         lam = self.base.penalty
         p = 2*lam/(1+lam)**2 if b else lam/(1+lam)
-        value = self.source.reference(b)
-        for i, block in enumerate(self.blocks):
-            pairs = []
-            for groups in block:
-                offset = b*(sum(self.base.groups[g].table[0] for g in groups) % 2)
-                mean = (-1)**offset*(1-2*p)**len(groups)
-                pairs.append(((1+mean)/2, (1-mean)/2))
-            value *= sum(self._pattern_weights(i, pairs))
-        return value
+        pairs = []
+        for groups in self.blocks[i]:
+            offset = b*(sum(self.base.groups[g].table[0] for g in groups) % 2)
+            mean = (-1)**offset*(1-2*p)**len(groups)
+            pairs.append(((1+mean)/2, (1-mean)/2))
+        return self._pattern_weights(i, pairs)
+
+    def reference(self, b):
+        return self.source.reference(b)*prod(sum(self.reference_pattern_weights(i, b))
+                                             for i in range(len(self.blocks)))
 
     def allowed(self, words):
         return all(tuple(sum(words[g][0] for g in gs) % 2 for gs in block) in options

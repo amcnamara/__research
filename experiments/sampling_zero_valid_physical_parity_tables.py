@@ -54,21 +54,31 @@ class ObservedParityPath:
     """Each table is (zero-based edge scope, bit mask of allowed tuples)."""
 
     def __init__(self, local, tables, odd_multiplier=1, *, reference_word=None):
+        st = local.stage
+        pins = {i: b for i, b in enumerate(st.targets[:len(st.edge_groups)]) if b is not None}
+        self._prepare_host(local, tables, st.zones[:len(st.edge_groups)], pins, reference_word, odd_multiplier)
+        self.work_groups = st.edge_groups
+        supports = AffineParityPath(local, [])
+        self.fixed = lru_cache(maxsize=8)(lambda word: supports.stage_at(self.full_mask, word))
+        self.signs = [sum(st.base.groups[g].table[0] for g in gs) % 2 for gs in st.edge_groups]
+
+    def _prepare_host(self, local, tables, zones, pins, reference_word, odd_multiplier=1):
         self.local = local
         st = local.stage
-        self.width = len(st.edge_groups)
+        self.width = len(zones)
         self.full_mask = (1 << self.width)-1
         self.odd_multiplier = F(odd_multiplier)
         if not 0 < self.odd_multiplier <= 1:
             raise ValueError("the unary odd-site multiplier must be positive and at most one")
         self.tables = checked_tables(self.width, tables)
-        self.pins = {i: b for i, b in enumerate(st.targets[:self.width]) if b is not None}
+        self.pins = pins
         pin_mask = sum(1 << i for i in self.pins)
         pin_values = sum(b << i for i, b in self.pins.items())
         self.baseline = pin_values if reference_word is None else reference_word
         if not 0 <= self.baseline <= self.full_mask or self.baseline & pin_mask != pin_values:
             raise ValueError("the reference syndrome must respect the path pins")
         self.removable = self.baseline & ~pin_mask
+        self.damped_sites = self.removable
         self.impossible = False
         for scope, allowed in self.tables:
             fixed_mask = table_index(scope, pin_mask)
@@ -80,11 +90,13 @@ class ObservedParityPath:
             raise ValueError("the reference syndrome must satisfy the observation tables")
 
         self.physical_count = len(st.base.ports)
+        # One selector admits no changes under the individual component cap.
+        self.selector_rate = min(st.base.penalty, F(1, 2**96)) if st.base.n == 1 else st.base.penalty
         self.free = tuple(i for i in range(self.width) if i not in self.pins)
         self.vertex = {edge: self.physical_count+j for j, edge in enumerate(self.free)}
         self.ports = [set(st.port(v)) for v in range(self.physical_count)] + [set() for _ in self.free]
         for edge, vertex in self.vertex.items():
-            for v in st.zones[edge]:
+            for v in zones[edge]:
                 self.ports[vertex].add(v)
                 self.ports[v].add(vertex)
         for scope, _ in self.tables:
@@ -92,12 +104,9 @@ class ObservedParityPath:
             for v in sites:
                 self.ports[v].update(sites-{v})
         self.ports = tuple(map(frozenset, self.ports))
-        supports = AffineParityPath(local, [])
-        self.fixed = lru_cache(maxsize=8)(lambda word: supports.stage_at(self.full_mask, word))
-        self.signs = [sum(st.base.groups[g].table[0] for g in gs) % 2 for gs in st.edge_groups]
 
     def accepts(self, word):
-        return (0 <= word <= self.full_mask
+        return (not self.impossible and 0 <= word <= self.full_mask
                 and all(((word >> i) & 1) == b for i, b in self.pins.items())
                 and all((allowed >> table_index(scope, word)) & 1 for scope, allowed in self.tables))
 
@@ -112,11 +121,19 @@ class ObservedParityPath:
     def odds(self, phase, omission_weight=1):
         if not 0 < omission_weight <= 1:
             raise ValueError("the omission weight must be in (0,1]")
-        return [omission_weight/r if self.baseline & (1 << e) else r
-                for e, r in zip(self.free, self.odd_odds(phase))]
+        result = []
+        for e, r in zip(self.free, self.odd_odds(phase)):
+            bit = 1 << e
+            ratio = 1/r if self.baseline & bit else r
+            result.append(ratio*omission_weight if self.damped_sites & bit else ratio)
+        return result
 
     def unary_weight(self, word, omission_weight=1):
-        return self.odd_multiplier**word.bit_count()*omission_weight**(self.removable & ~word).bit_count()
+        changes = ((word ^ self.baseline) & self.damped_sites).bit_count()
+        return self.odd_multiplier**word.bit_count()*omission_weight**changes
+
+    def word_from_work(self, work):
+        return sum((sum(work[g][0] for g in gs) % 2) << i for i, gs in enumerate(self.work_groups))
 
     def split(self, component):
         marks = frozenset(v for v in component if v < self.physical_count)
@@ -127,9 +144,7 @@ class ObservedParityPath:
     def gas(self, phase, omission_weight=1):
         st = self.local.stage
         ratios = self.odds(phase, omission_weight)
-        # The one-selector fixture admits no changed selector under the majority cap.
-        selector_rate = min(st.base.penalty, F(1, 2**96)) if st.base.n == 1 else st.base.penalty
-        rates = [selector_rate]*st.base.n + [st.theta]*len(st.base.letters) + ratios
+        rates = [self.selector_rate]*st.base.n + [st.theta]*len(st.base.letters) + ratios
 
         def activity(component):
             word, marks, extra = self.split(component)
@@ -204,8 +219,7 @@ class ObservedParityPath:
 
     def atom_probability(self, parents, completion, epsilon):
         st = self.local.stage
-        work = completion[1]
-        word = sum((sum(work[g][0] for g in gs) % 2) << i for i, gs in enumerate(st.edge_groups))
+        word = self.word_from_work(completion[1])
         if not self.accepts(word):
             return F(0), F(0)
         mass = st.atom_weight(parents, completion)*self.odd_multiplier**word.bit_count()

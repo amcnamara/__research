@@ -57,7 +57,51 @@ def extrapolate_mass(degree, cap, epsilon, interval):
     return lower, upper
 
 
-class ShortSupportParityPath:
+class DampedParityPath:
+    """Recover the original mass and full draw from a polynomial in the marked flip weight."""
+
+    def count_interval(self, epsilon):
+        if self.path is None:
+            return F(0), F(0)
+        return extrapolate_mass(self.weight, self.cap, epsilon,
+                                lambda t, eta: self.path.count_interval(eta, t))
+
+    def observation_probability(self, epsilon):
+        if self.path is None:
+            return F(0), F(0)
+        eta = F(epsilon)/4
+        lo, hi = self.count_interval(eta)
+        base_lo, base_hi = local_interval(self.local.stage, eta)
+        return F(lo, base_hi), min(F(1), F(hi, base_lo))
+
+    def atom_probability(self, parents, completion, epsilon):
+        if self.path is None:
+            raise ValueError("empty evidence has no conditional distribution")
+        st = self.path.local.stage
+        word = self.path.word_from_work(completion[1])
+        if not self.path.accepts(word):
+            return F(0), F(0)
+        mass = st.atom_weight(parents, completion)
+        lo, hi = self.count_interval(epsilon)
+        return F(mass, hi), min(F(1), F(mass, lo))
+
+    def prepare_sampler(self):
+        if self.path is None:
+            raise ValueError("empty evidence has no conditional distribution")
+        path = self.path
+        draw_word = path.prepare_word_sampler(self.cap)
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            while True:
+                word = draw_word(rng)
+                kept = (path.damped_sites & ~(word ^ path.baseline)).bit_count()
+                if coin(self.cap**kept, rng):
+                    return self.local.body.named_draw(*path.fixed(word).prepare_full_sampler()(rng))
+        return draw
+
+
+class ShortSupportParityPath(DampedParityPath):
     """The optional center is any feasible word; by default find one of minimum free weight."""
 
     def __init__(self, local, tables, *, center=None):
@@ -83,47 +127,6 @@ class ShortSupportParityPath:
             self.cap = min(F(1), *(site_rate*r for phase in (0, 1)
                                    for e, r in zip(path.free, path.odd_odds(phase))
                                    if path.removable & (1 << e)))
-
-    def count_interval(self, epsilon):
-        if self.path is None:
-            return F(0), F(0)
-        return extrapolate_mass(self.weight, self.cap, epsilon,
-                                lambda t, eta: self.path.count_interval(eta, t))
-
-    def observation_probability(self, epsilon):
-        if self.path is None:
-            return F(0), F(0)
-        eta = F(epsilon)/4
-        lo, hi = self.count_interval(eta)
-        base_lo, base_hi = local_interval(self.local.stage, eta)
-        return F(lo, base_hi), min(F(1), F(hi, base_lo))
-
-    def atom_probability(self, parents, completion, epsilon):
-        if self.path is None:
-            raise ValueError("empty evidence has no conditional distribution")
-        st = self.local.stage
-        work = completion[1]
-        word = sum((sum(work[g][0] for g in gs) % 2) << i for i, gs in enumerate(st.edge_groups))
-        if not self.path.accepts(word):
-            return F(0), F(0)
-        mass = st.atom_weight(parents, completion)
-        lo, hi = self.count_interval(epsilon)
-        return F(mass, hi), min(F(1), F(mass, lo))
-
-    def prepare_sampler(self):
-        if self.path is None:
-            raise ValueError("empty evidence has no conditional distribution")
-        path = self.path
-        draw_word = path.prepare_word_sampler(self.cap)
-
-        def draw(rng=None):
-            rng = SystemRandom() if rng is None else rng
-            while True:
-                word = draw_word(rng)
-                kept = (path.removable & word).bit_count()
-                if coin(self.cap**kept, rng):
-                    return self.local.body.named_draw(*path.fixed(word).prepare_full_sampler()(rng))
-        return draw
 
 
 def from_short_support_clauses(clauses, spacer, demand_after, tables, parent_pins=None, parity_pins=None,

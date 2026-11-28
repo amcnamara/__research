@@ -116,10 +116,10 @@ def bank_controls():
     return table
 
 
-def scattered(seed=19731):
-    """One selector, three edges and two copies per edge; disperse the four gate subgroups."""
+def scattered(seed=19731, edge_count=3):
+    """One selector and two copies per edge; disperse the four gate subgroups."""
     rng = Random(seed)
-    k, selector, cursor = 3, 5, 6
+    k, selector, cursor = edge_count, edge_count+2, edge_count+3
     groups, reads, names, blocks = [], [], [], []
     def add(group, parents, ids, chunks):
         g = len(groups)
