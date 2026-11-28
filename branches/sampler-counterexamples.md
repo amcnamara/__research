@@ -78,6 +78,10 @@ On the connected guarded quartet cycle with every second suffix table defective,
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)
 
+## Uniform words on sparse neutral matching chains
+
+On $u$ chains of length $\ell$ with the marked order, the uniform feasible-word proposal has full relative second moment at least $[1+(\ell+1)^u](1-h)^{2u}/4$ for a fixed $h<1$. This holds for every microscopic completion. At $u=\lceil\log_2\ell\rceil$ both uniform label unranking and the corrected exact full sampler run in polynomial time. The correction uses the two physical peak masses and a geometric proposal for each chain end. [Sector count and density bound](sparse-unrestricted-pairs-in-three-matchings.md) · [Physical odds and corrected sampler](physical-bias-with-no-unrestricted-middle-pairs.md)
+
 ## Single-variable truth refreshes in the three-matching path
 
 In either fixed homogeneous chart, fair-start one-variable resampling fails to hit a passing word through exponential time on a connected degree-3,072 linear family of logarithmic incidence girth. The estimator pays exponential full physical second moment even with optimal completion of a visited word. On signed-unate instances a linear number of updates suffices from every start. [Multiplicity-aware heat bath and initializer](truth-variable-heat-bath-under-three-matchings.md) · [Spectral gap and girth](logarithmic-girth-for-the-truth-walk-barrier.md)

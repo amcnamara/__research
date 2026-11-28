@@ -44,6 +44,10 @@ Test a direct joint marginal algorithm on the two finite-penalty wirings. The sw
 
 For planar ternary parity checks, price the choice between equal-weight joins under the physical law. At an extensive charged boundary the homogeneous dimer proposal pays exponential full moment on a grid-minor family. A correction can begin by summing the two possible orientations on each isolated charged square before drawing the other edges. [Uniform square-odds test](branches/planar-joins-on-the-physical-xor-path.md)
 
+## Using private-row order on neutral matching cycles
+
+A sublinear unrestricted set cannot retain the $K/600$ decision margin. At smaller rates the physical corrections can add coherently even when the support has two equally weighted reference words. A geometric bound on chain deficits already prices the correction and gives an exact full draw at logarithmically many chains on the marked layout. Test whether grouping distinct controls can encode signed pair interactions on otherwise independent cycle bits. [Sector count and density bound](branches/sparse-unrestricted-pairs-in-three-matchings.md) · [Physical odds and corrected sampler](branches/physical-bias-with-no-unrestricted-middle-pairs.md)
+
 ## Testing proposals that update decoded truth variables
 
 For the three hard binary matchings, summing all legal clause selections gives the old-word factor $d_j+q^4$ for $d_j$ true literals. On a connected high-girth test, every chart-invariant move changing at most $n/64$ truth variables stays below the passing density throughout polynomial time from fair with exponentially high probability. A global proposal can use the planted orientation on this control. Use signed-unate instances to check a single-variable implementation against the last-update bound. [Actual kernel and two controls](branches/truth-variable-heat-bath-under-three-matchings.md) · [Girth and time scale](branches/logarithmic-girth-for-the-truth-walk-barrier.md)
