@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A split ternary color at each packet boundary yields a six-state homogeneous path and a selector defect bound uniform in raw pins. Deterministic clamped counts at the least legal spacer give dyadic raw probabilities and an exactly scored histogram proposal with expected polynomial cost. [Packet-ordered physical cycle](../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
+
 The clean center-side XOR transport and a uniform lower bound on its incorrect bridge predictions give a strict edit saving at every positive independent output noise rate. Disjoint noisy matched bits and noisy parity observations give converses for arbitrary cut products. [Thermal star-chain threshold bounds](../branches/noisy-center-side-edits-on-the-xor-star-chain.md)
 
 Cycle gate integration gives a one-wall selector saving. With the original compiler expansion this bounds the scalar defect activity by $r^5$ and permits a counted refresh-block model at every original fixed spacer length. Optimizing its scalar weight and sampling a fixed-count transfer word produces an adverse labeled order with exponentially high probability. [Order theorem](../branches/generating-adverse-orders-on-the-physical-cycle.md)

@@ -69,6 +69,8 @@ The directed matrix-tree determinant computes \(\tau_v\). Draw a root proportion
 
 The upper result grants the histogram its true physical weights, as allowed by the sampler class. At the stronger fixed strip parameters one can get a histogram by projecting an exact physical draw, then carry out the conditional Euler draw and the clamped physical completion. At arbitrary original strengths, constructing the histogram weights from the printed instance is a separate algorithmic cost. [Exact fixed-width physical sampler](regeneration-blocks-for-physical-cycle-sampling.md) · [Clamped physical completion](completing-raw-words-on-the-full-spin-reduction.md)
 
+At a specified packet ordering and original parameters outside the earlier strip certificate, every raw-pinned physical partition can now be approximated. This yields a computed histogram law with exact normalized scores in expected polynomial time on generated samples and full moment at most $(1+\eta)(n+1)$ under ideal completion. [Scored short-spacer construction](scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
+
 The checker verifies the reconstruction and packing bounds on 8,864 indexed words, all 878 tested Euler fiber counts, 1,984 rectangle and envelope tests, and 675 constraints with overlapping repeated-pattern witnesses. A positive inhomogeneous ten-site model with the true length-four histogram has \(C=1.08937371\). [Exact checker](../experiments/growing_cycle_pattern_histograms.py)
 
     python3 -B experiments/growing_cycle_pattern_histograms.py

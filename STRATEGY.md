@@ -20,6 +20,8 @@ For finite hidden-sign gadgets, aggregate adaptive query and stop probabilities 
 
 ## November 28, 10:00 UTC
 
+On a cycle layout grouped by raw sites, rewards and entire selector-edge packets, retain the boundary ternary colors in the homogeneous path. This removes the selector multiplicity from the dependence degree and permits counting at the least legal fixed spacer. Dyadic source transitions and Euler enumeration score an emitted logarithmic histogram in expected polynomial time. The remaining scoring question concerns an arbitrary prescribed large fiber. [Packet transfer and scored sampler](branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)
+
 To generate an order that defeats physical cycle histograms at the original spacer lengths, maximize the computable scalar chart weights and place true and false private edges with their conditional trace probabilities. The returned layout has exponentially small failure probability. A result for an ordinary uniform permutation would require controlling that distribution separately. [Polynomial generator](branches/generating-adverse-orders-on-the-physical-cycle.md)
 
 When a bulk bridge estimate loses the isolated affinity exponent, average over legal physical orderings. For the two literal 341/342 transfers a common positive semidefinite representation and a permutation-cycle bound compare the averaged ring with isolated activities at polynomial cost. Extracting one order rules out every joint wall/ones histogram on the same input at each permitted spacer length. [Transfer argument](branches/permuted-private-edges-on-the-physical-cycle.md)

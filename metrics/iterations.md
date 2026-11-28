@@ -1429,3 +1429,7 @@ The signed `2b558e84` archive checked 1,936 optimal square transports, 2,048 nei
 ## Strict Gram-selected odd cycles on NAE sources · November 28, 2026 UTC
 
 The signed `aaa9a417` archive checked an exact rank-three feasible Gram, all 300 symmetric dual entries, 18 helper ties and the $3/8$ strict primary margins. It integrated all 16,777,216 one-block raw words and verified 512 constructive sign-switched witness extensions. The maximal-threshold fair passing probability on one block is $104923/2097152$. [Proof](../branches/when-the-global-nae-gram-selects-an-odd-cycle.md) · [Checker](../experiments/gram_selected_nae_pairs.py)
+
+## Computing physical cycle histogram weights · November 28, 2026 UTC
+
+The signed `0abde152` archive verified 36 twisted trace factorizations, 1,296 boundary ratios, 2,560 clamped transfers over 4,096 complete source-selector words, 184 exact fiber scores and 280 repeated-block examples. The new construction controls every histogram's mass and scores in expected polynomial time over drawn histograms. [Proof and checker](../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md)

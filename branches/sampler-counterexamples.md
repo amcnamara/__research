@@ -18,6 +18,8 @@ At each original fixed spacer length, a uniform randomized polynomial-time algor
 
 ## Growing pattern histograms on the physical cycle
 
+For a cycle ordered in whole raw, reward and selector-edge packets, deterministic clamped counts work at fixed strengths whose least legal spacer fails the prior strip small-activity condition. Sampling and computing the exact normalized score of the emitted logarithmic histogram takes expected polynomial time. The source moment is at most $(1+\eta)(n+1)$ with ideal completion. Exact evaluation of an arbitrary histogram by this algorithm enumerates its fiber. [Physical counts and scored sampler](scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md) · [Exact controls](../experiments/physical_cycle_histogram_scores.py)
+
 At every permitted fixed spacer length some legal physical order forces exponential full cost for all proposals uniform conditional on the cyclic length-$\ell$ pattern counts, simultaneously through $\ell=\lfloor\log_2n\rfloor-B$. Two arc histograms bound the envelope cost by $\exp[O(2^\ell\log(1+n/2^\ell)+\ell)]$. Conversely, at $\ell=O_\epsilon(\log n)$ the true histogram weights give $C\le n+1$ on every layout. A packing bound controls the mean size of the entire reconstruction fiber, including its rare large values. [Proof and conditional sampler](growing-pattern-histograms-on-the-physical-cycle.md) · [Exact checks](../experiments/growing_cycle_pattern_histograms.py)
 
 ## A globally optimized Gram that selects an odd cycle
