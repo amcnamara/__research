@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Expander copies protect the designated physical edge
+
+On the changed 24-output path, balanced degree-three occurrence expanders preserve the first-edge SAT readout at one fixed positive matching weight for each original strength. The full physical error is at most $1/(2^{20}-9)+2^{-58m}$ on either promise. The opposite copy can disagree. A connected-component repair at the named occurrence gives the local error bound. [Proof, floor and printer](a-fixed-soft-matching-reads-sat-with-expander-copies.md)
+
 ## A finite matching penalty in the guarded first-edge readout
 
 On a connected degree-16 old NO family, the hard first parity overwhelmingly equals one. Every fixed positive penalty for a broken matching pair makes its one probability smaller than $1/4$ for all sufficiently long calibration prefixes, at every original strength and private order. The same soft readout favors zero on YES. A single physical output toggle per equal variable-side copy also gives a positive, size-independent floor. [Actual odds, transfer and finite controls](a-finite-copy-penalty-erases-the-first-path-readout.md)
