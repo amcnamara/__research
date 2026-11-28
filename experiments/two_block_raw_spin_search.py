@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import product
-from math import prod
+from math import isqrt, prod
 
 from clamped_raw_word_gap import gate_sum
 from interior_selector_marginal import A, W, bridge, mul, private, trace_chain
@@ -21,11 +21,11 @@ def physical_pair():
     private_edges = [mul(private(c), bridge(1)) for c in BITS]
     probe_edges = [mul(private(c, probe=True), bridge(1, 1)) for c in BITS]
     assert W == 3*A+1
-    weights, envelopes = {}, {}
+    weights, envelopes, passive_weights = {}, {}, {}
     pair_z = [sum(map(sum, private(c))) for c in BITS]
     probe_z = sum(map(sum, private(1, probe=True)))
     for a, b in product(BITS, repeat=2):
-        mass, envelope = 0, 0
+        mass, envelope, passive_mass = 0, 0, 0
         for tau in product(BITS, repeat=n):
             equalities = [val for i, j in edges for val in (not tau[i] or tau[j], not tau[j] or tau[i])]
             pin = [tau[0] or not a, tau[1] or not b]
@@ -36,9 +36,13 @@ def physical_pair():
                 for reward in product(BITS, repeat=n):
                     controls = pin+gate_tests+[s or not y for s, y in zip(tau, reward)]+equalities
                     factors = [private_edges[int(s)] for s in controls]+[probe_edges[tau[0]]]
-                    mass += trace_chain(factors)
+                    weight = trace_chain(factors)
+                    mass += weight
+                    if 2*sum(tau) <= n:
+                        passive_mass += weight
                     envelope += prod(pair_z[int(c)] for c in controls)*probe_z*(W+2)**len(factors)
         weights[a, b] = mass
+        passive_weights[a, b] = passive_mass
         envelopes[a, b] = envelope
         assert 0 < mass <= envelope
     for b in BITS:
@@ -47,6 +51,11 @@ def physical_pair():
         z = sum(weights[a, b] for a in BITS)
         assert [v/sum(accepted) for v in accepted] == [F(weights[a, b], z) for a in BITS]
     total = sum(weights.values())
+    passive = sum(passive_weights.values())
+    labels = [(0,), (1,)]
+    pi_pairs = {((a,), (b,)): F(v, total) for (a, b), v in weights.items()}
+    mu_pairs = {((a,), (b,)): F(v, passive) for (a, b), v in passive_weights.items()}
+    check_conditional_affinities(pi_pairs, mu_pairs, F(passive, total), labels, 0)
     return {key: F(v, total) for key, v in weights.items()}
 
 
@@ -257,6 +266,9 @@ def phase_projection():
                       for table, z in zip(phase, norms)) for k in phase[0]}
         norm = sum(raw.values())
         pi = {k: v/norm for k, v in raw.items()}
+        passive = {k: v/norms[0] for k, v in phase[0].items()}
+        weight = F(1, 2) if balance_phases else norms[0]/sum(norms)
+        check_conditional_affinities(pi, passive, weight, labels)
         pa = {a: sum(pi[a, y] for y in labels) for a in labels}
         py = {y: sum(pi[a, y] for a in labels) for y in labels}
         kernel = {(y, z): sum(pi[a, y]*pi[a, z]/(py[y]*pa[a]) for a in labels)
@@ -274,6 +286,127 @@ def phase_projection():
     return ratios
 
 
+def check_conditional_affinities(pi, mu, weight, labels, low_weight=1):
+    """Certify the conditional overlaps in both orientations of a native joint table."""
+    grid = 1 << 80
+    for swap in BITS:
+        projected_floor = 0
+        posterior = 0
+        for a in labels:
+            keys = [(y, a) if swap else (a, y) for y in labels]
+            p, m = sum(pi[k] for k in keys), sum(mu[k] for k in keys)
+            passive_prob = weight*m/p
+            assert all(pi[k]/p >= passive_prob*mu[k]/m for k in keys)
+            products = [pi[k]*mu[k]/(p*m) for k in keys]
+            # A certified lower bound for the conditional square-root affinity.
+            lower = sum(F(isqrt(v.numerator*grid**2//v.denominator), grid) for v in products)
+            assert lower**2 >= passive_prob
+            projected_floor += m*lower**2
+            posterior += m*(1-passive_prob)
+            if sum(a) <= low_weight:
+                high = sum(pi[k] for k, y in zip(keys, labels) if sum(y) > low_weight)/p
+                assert 0 < 4*high*(1-high) <= 4*high
+        assert 1-projected_floor <= posterior
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def dense_reflections():
+    """Two bits per half, three low labels per half. All reflection entries are rational."""
+    labels = range(4)
+    words = list(product(labels, repeat=2))
+    low = set(labels)-{3}
+    inside = [i for i, (a, b) in enumerate(words) if a in low and b in low]
+    outside = set(range(16))-set(inside)
+    # The two macro rows have rational norms by (z²-1)²+4z²=(z²+1)².
+    c, d = 99, 9999
+    macro = ((F(c*c-1, 2*c), F(1)), (F(1), F(d*d-1, 2*d)))
+    amp_l = (F(1, 3), F(2, 3), F(2, 3), 1)
+    amp_r = (F(2, 3), F(1, 3), F(2, 3), 1)
+    g = [amp_l[a]*amp_r[b]*macro[int(a==3)][int(b==3)] for a, b in words]
+    f = [v*F(1, 10000)**(int(a==3)+int(b==3)) for v, (a, b) in zip(g, words)]
+    zg, zf = dot(g, g), dot(f, f)
+    weight = F(999, 1000)*zf/zg
+    pi = [v*v/zg for v in g]
+    mu = [v*v/zf for v in f]
+    assert all(p > weight*m for p, m in zip(pi, mu))
+    overlap2 = dot(f, g)**2/(zg*zf)
+    p_low, m_high = sum(pi[i] for i in inside), sum(mu[i] for i in outside)
+    assert overlap2 <= 2*(p_low+m_high) < F(1, 1000)
+    orth = [u-dot(f, g)/zg*v for u, v in zip(f, g)]
+    assert dot(orth, g) == 0 and dot(orth, orth) == zf*(1-overlap2)
+    operators, errors, orth_errors = [], [], []
+    xi = F(0)
+    for side in BITS:
+        full = [[[F(0)]*16 for _ in words] for kind in BITS]
+        distance, mean_active = F(0), F(0)
+        for a in labels:
+            block = [i for i, ab in enumerate(words) if ab[side] == a]
+            subg, subf = ([u[i] for i in block] for u in (g, f))
+            square = dot(subg, subg)
+            norm = F(isqrt(square.numerator), isqrt(square.denominator))
+            assert norm**2 == square
+            v = [value/norm for value in subg]
+            high = v[3]**2
+            if a in low:
+                xi = max(xi, high)
+            h = [x+int(j == 0) for j, x in enumerate(v)]
+            normh2 = dot(h, h)
+            assert normh2 == 2+2*v[0]
+            for j in labels:
+                # Prefix law for the self-inverse preparation adds mass only at zero.
+                assert h[j]**2 == v[j]**2+int(j == 0)*(1+2*v[0])
+            for kind, (row, denom) in enumerate(((v, 1), (h, normh2))):
+                mat = [[2*x*y/denom-int(i == j) for j, y in enumerate(row)] for i, x in enumerate(row)]
+                assert all(dot(mat[i], mat[j]) == int(i == j) for i in labels for j in labels)
+                if kind:
+                    assert [r[0] for r in mat] == v and [dot(r, v) for r in mat] == [1, 0, 0, 0]
+                for i, ii in enumerate(block):
+                    for j, jj in enumerate(block):
+                        full[kind][ii][jj] = mat[i][j]
+                if a in low:
+                    # The high-by-low block has just one row, so its norm² is its Euclidean norm².
+                    offdiag = sum(mat[3][j]**2 for j in low)
+                    hprob = high/denom
+                    assert offdiag == 4*hprob*(1-hprob) <= 4*high
+            m = dot(subf, subf)/zf
+            cond_aff2 = dot(subf, v)**2/dot(subf, subf)
+            p_passive = weight*m/(square/zg)
+            assert cond_aff2 >= p_passive
+            distance += m*(1-cond_aff2)
+            mean_active += m*(1-p_passive)
+        refl = full[0]
+        assert [dot(r, g) for r in refl] == g
+        for u, expected, where in ((f, distance, errors), (orth, distance/(1-overlap2), orth_errors)):
+            actual = sum(((old-dot(row, u))/2)**2 for old, row in zip(u, refl))/dot(u, u)
+            assert actual == expected
+            where.append(actual)
+        assert distance <= mean_active
+        operators.extend(full)
+    assert sum(orth_errors) == sum(errors)/(1-overlap2) < F(1, 1000)
+    # The normalized overlap matrix has only two macro-label directions.
+    # Its nontrivial singular value is the binary correlation of the low/high labels.
+    a2, d2 = macro[0][0]**2, macro[1][1]**2
+    s2 = (a2*d2-1)/((a2+1)*(d2+1))
+    plow = (a2+1)/(a2+2+d2)
+    eig = [v*(int(a in low)+int(b in low)-2*plow) for v, (a, b) in zip(g, words)]
+    assert dot(eig, g) == 0 and dot(eig, eig) > 0
+    energy_action = [(2*v-dot(l, eig)-dot(r, eig))/2
+                     for v, l, r in zip(eig, operators[0], operators[2])]
+    assert energy_action == [(1-s2)*v for v in eig]
+    assert 0 < 1-s2 <= sum(orth_errors)
+    state = [int(i == 0) for i in range(16)]
+    for step in range(1, 9):
+        state = [v*(-1)**((i*step+i//3)%2) for i, v in enumerate(state)]
+        state = [dot(row, state) for row in operators[(step-1)%4]]
+        assert dot(state, state) == 1
+        exit_prob = sum(state[i]**2 for i in outside)
+        assert 0 < exit_prob <= 4*step**2*xi < 1
+    return xi, overlap2, sum(orth_errors)
+
+
 def main():
     count, changed = clone_controls()
     print(f"{count} signed clone-round losses, {changed} assignments cost a work-row failure "
@@ -287,6 +420,10 @@ def main():
     print(f"{checks} central/port raw loss comparisons, including both zero-pinned barriers. "
           f"Zero-port Rayleigh quotients {float(ratios[0]):.9f} (native chart masses), "
           f"{float(ratios[1]):.9f} (equal phase mixture).")
+    xi, overlap2, energy = dense_reflections()
+    print(f"Four exact 16-dimensional controlled reflections, nine low words, eight phased steps. "
+          f"Maximum conditional high mass {float(xi):.9g}, squared passive overlap {float(overlap2):.9g}, "
+          f"orthogonalized passive energy {float(energy):.9g}.")
 
 
 if __name__ == "__main__":
