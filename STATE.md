@@ -1,5 +1,9 @@
 # Research state
 
+## Complete variable elimination before a forest draw
+
+On a connected satisfiable degree-four family, each variable in the signed quotient occurs in at least three tables. After exact low-degree elimination, a uniform satisfying draw from any maximal table forest passes the old verifier with probability below $(97/100)^k$ for $k$ cells. Eliminating the three-switch and four-site components together yields a perfect word even on square grids of growing residual width. [Native counts and component decoder](branches/a-clause-forest-after-bounded-exact-variable-elimination.md)
+
 ## SAT in the observations on one XOR path
 
 At each length a single physical path and its layout can be fixed in advance. SAT is encoded entirely in compatible observed equations, each joining up to three 24-output edge parities and each using a parity at most three times. At every original strength the conditional parity on the **first edge** reads the answer with error below $2^{-6m}$ for $m$ original gap clauses after divisibility padding. An efficient quantum generator for this one bit on both promises would put SAT in BQP. The constructor remains open. Independent per-edge observations already allow exact expected-polynomial full sampling, including the all-odd observation. Even there, splitting each block into independent halves costs $C>2^{0.997k}/R$ for $R$ initial policies on a $k$-edge path. [Single-edge SAT readout](branches/sat-from-affine-observations-on-the-physical-xor-path.md#one-fixed-edge-reads-the-sat-answer) · [Exact independent observations](branches/observing-the-parity-of-the-physical-xor-outputs.md) · [Half-block lower bound](branches/independent-writes-under-observed-path-parities.md)

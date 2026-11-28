@@ -14,6 +14,10 @@ On the unaugmented complete SAT image of raw incidence at most 8,900, every orig
 
 On a connected family whose unconditioned law has an exact gap-NO sampler on every member, fixing \(\gamma m\) bits to one can make the true law return a passing old word on the underlying YES instances. The clipped proposal then has exponential second moment. The same compiler gives exact full draws on arbitrary gap-NO inputs with up to \(3\gamma m/4\) one pins and any zero pins. [Positive-pin construction and relative-mass certificate](conditioning-an-always-negative-sat-ring.md)
 
+## Clause forests after full bounded variable elimination
+
+Every greedy table forest on a connected degree-four family has native passing probability below $(97/100)^k$ after binary SCC contraction and exact minimization of all eligible low-degree variables. A square-grid residual has growing treewidth. On the same input the numerical minimizers of components of at most four variables reduce perfect feasibility to binary clauses. [Full proof and executable controls](a-clause-forest-after-bounded-exact-variable-elimination.md)
+
 ## Clause forests after binary implication contraction
 
 A cycle of cells with complementary uses of forty shared bits defeats the forest even after all binary literal equivalences are contracted and equal scopes are grouped. Every order has passing probability below \((4/5)^k\) on \(767k\) printed old clauses. The exact conditional zero-hub probability is at least \(65536/73921\), and each such cell forces forty failed work rows on disjoint printed sites. Mixing in a full-support uniform center draw preserves the exponential full-law moment. The degree-four input variant has success below \((99/100)^k\). [Proof, exact distribution and positive elimination control](sampling-clause-forests-after-signed-implication-contraction.md)
