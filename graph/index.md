@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A six-row Fano relation penalizes disagreement of its three port vectors by an exact quadratic form. Four overlapping copies synchronize the four replicas of a variable in the global Gram optimum. The shifted linear NAE rows then force four disjoint odd cycles, giving selected-edge mean error at least \(1/76\). The literal Boolean port tables separately give a computable witness after contraction. [Primal, dual and decoder](../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md)
+
 Existing true pin repetitions isolate a scalar selector neighborhood in the positive ring. A coupled exchange of minority components transfers its wired covariance to the physical raw pair at every eligible prefix. Conditional independence of nonadjacent sites in printed-graph Gibbs laws then forces exponential full physical importance cost. [Joined-expander theorem](../branches/pairwise-sources-on-joined-expanders.md)
 
 A likely pair opposition plus a second printed pair reads the hidden color-equality probability of a SAT input. Exact unconditional triples and a prescribed perfect word survive a parsimonious linear-incidence transformation. The sharp one-pin precision is 1/4. A weaker residual support comparison would give verified word search under adaptive pins. [Proof and dependencies](../branches/one-opposed-pair-in-the-uniform-solution-law.md)
