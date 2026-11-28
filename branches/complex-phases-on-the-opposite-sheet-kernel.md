@@ -1,0 +1,28 @@
+# Recovering a native word from complex phases in the opposite-sheet kernel
+
+For a proper signed ternary NAE source of $m$ rows and $n$ incident sites let $A$ be its literal matrix, $H=[A\mid I_m]$, $N=n+m$, and $P$ the orthogonal projector onto the complex kernel of $H$. These are the four-site equations from the [opposite-sheet reduction](opposite-sheet-words-on-flat-nae-bases.md). The norm promise needed for native word recovery has a direct angular proof in this representation. A bounded-occurrence complete gap source makes $H$ sparse and uniformly well conditioned on its row space. Even an explicit mixed state on its kernel with exactly uniform measurement probabilities can be supplied on the entire gap image. The general pure-state criterion and its connection to projector norms appeared in the [earlier gate construction](pure-states-in-clause-subspaces.md). Here each original triple adds just one column and remains directly readable.
+
+## A bound for three complex phases and a private fourth phase
+
+For $z$ on the coordinatewise unit circle, round the original coordinates by the signs of their projections onto a common uniformly random oriented line. Ties have probability zero. In a row write $p$ for the probability that its three signed phases give all equal signs. If $p>0$, the three points fit in a shortest arc of length $L=\pi(1-p)<\pi$. Its two extreme points sum to $2t$ in the direction of the bisector with $t=\cos(L/2)=\sin(\pi p/2)$. The middle point has projection at least $t$ onto this same direction. Thus the three-point sum has squared length at least $1+8t^2$. For any unit auxiliary phase the four-point residual satisfies
+$$
+  |(Hz)_c|\ \ge\ \sqrt{1+8t^2}-1\ \ge\ 2t^2\ \ge\ 2p^2.
+$$
+The middle inequality follows by squaring for $0\le t\le1$. The last uses concavity of sine. The same bound is immediate at $p=0$. Averaging fourth powers and sweeping the finitely many angular sign intervals gives a deterministic original word of failure fraction at most
+$$
+                    \big(\|Hz\|_2^2/(4m)\big)^{1/4}.
+$$
+With three phases at two ends of a nearly semicircular arc and the fourth chosen opposite their sum, the squared residual can be of order $p^4$. For real signs, optimizing the private sign gives exactly four squared residual units per failed native row.
+
+If $x\in\ker H$ has arbitrary complex coordinates and $z$ is its vector of phases, choose any phase at zero. Its squared radial defect $R=\sum_j(|x_j|-1)^2$ satisfies $\|Hz\|_2^2\le(1+3D)R$ for occurrence bound $D$. In fact $HH^*=I+AA^*$ has spectrum in $[1,1+3D]$ by the maximum row and column sums of $A$. The explicit $P=I-H^*(HH^*)^{-1}H$ requires only a rational linear solve. Even the projector can be approximated in operator norm by a fixed-radius matrix for each fixed positive tolerance. With $C=1+3D$ take $I-C^{-1}H^*\sum_{j=0}^{r-1}(I-HH^*/C)^j H$. On the row space the error is at most $(1-1/C)^r$, and on the kernel it is zero. Each term connects only sites at distance $O(r)$ in the bounded-degree incidence graph.
+
+For a gap $g$, every gap-NO instance has
+$$
+  \min_{x\in\ker H}\sum_j(|x_j|-1)^2
+    = N-\max_{|z_j|=1}\|Pz\|_2^2\ \ge\ \frac{4m g^4}{1+3D}.
+$$
+The equality minimizes the same squared distance between a kernel point and a unit-modulus vector in either order. The maximum value of $\|Pz\|$ also equals $\max_{x\in\ker H,\|x\|=1}\|x\|_1$ by duality. On YES a real sign solution attains zero radial defect. Since $n\le3m$, the normalized gap is constant at fixed $D,g$. A uniformly prepared pure kernel state whose amplitudes after rescaling by $\sqrt N$ meet the strict loss bound with inverse-polynomial slack on every YES suffices for SAT in BQP. Its register has polynomial dimension. Repeated preparations, tomography to inverse-polynomial precision and the angular sweep of the estimated phases give a verifiable word. More explicitly apply the bound to the phase vector of the estimate $y$: $\|H\operatorname{phase}(y)\|\le\|H\|(\sqrt{R(x)}+2\|x-y\|)$ for a phase-aligned true $x$. Truncating runtime and verifying actual loss handles arbitrary NO behavior. Under the external premise $P=BQP$ such a constructor would give $P=NP$. The constructor is open. The complex positive semidefinite unit-circle optimization has a general approximation theory. [Bandeira, Kennedy and Singer](https://arxiv.org/abs/1308.5207)
+
+## A uniform two-column state on both answers
+
+Use the [guarded gap reduction with real two-qubit observables](contextual-plane-relaxation.md). At each native site its real orthogonal involution $U_i$ is explicitly given. Each triple commutes and all simultaneous sign eigenvalues satisfy it. Fix a real unit vector $e$ in dimension four, for example the first coordinate vector. Give each original site the row $r_i=U_i e$. For each private column set its row to $-\sum_{i\in c}A_{ci}U_i e$. The signed operator sum is an involution because its eigenvalues on the common eigenbasis are $\pm1$. All rows therefore have unit length, and all four real columns lie in $\ker H$. Packing them in pairs into two complex columns and dividing by $\sqrt N$ gives a matrix $V$ with $VV^*$ a density matrix supported in the kernel and diagonal exactly $1/N$. Its purification uses one extra qubit. The same construction applies to every source output irrespective of classical satisfiability. On NO the quantitative separation above applies to every pure state in that kernel, including every pure decomposition of this density matrix. The gap and the explicit mixed state coexist with the uniform nonzero singular-value bound. [Finite angular and spectral controls](../experiments/complex_phases_on_the_opposite_sheet_kernel.py)
