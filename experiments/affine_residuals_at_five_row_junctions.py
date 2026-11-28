@@ -8,6 +8,7 @@ from affine_product_side_search import solve_rows
 from conditional_implication_moments import solve_gf2
 from equality_sign_queries import rank
 from parity_scores_at_five_row_junctions import with_native_scale
+from tilted_moments_on_affine_source_fibers import negative_direction, score, tilt_matrix
 
 
 def parity(mask):
@@ -124,7 +125,52 @@ def independent_pins(table):
     return basis, chosen
 
 
-def under_threshold(table, s):
+def tilt_free_word(table, clauses):
+    """Return free coordinates certified by the strict quadratic tilt, or None."""
+    original = table
+    matrix = tilt_matrix(table, clauses)
+    tilt = negative_direction(matrix)
+    if tilt is None:
+        return None
+    value = score(matrix, tilt)
+    free = 0
+    for i in range(max(table, default=0).bit_length()):
+        if 4*table.get(0, 0) < 3*clauses:
+            free |= finish_by_mean(table)
+            break
+        bit = 1 << i
+        if not any(h & bit for h in table):
+            continue
+        zero = pin(table, bit, 0)
+        left = score(tilt_matrix(zero, clauses), tilt)
+        if left <= value:
+            table, value = zero, left
+        else:
+            table, value = pin(table, bit, 1), 2*value-left
+            free |= bit
+    assert 4*scaled_loss(original,free) < 3*clauses
+    return free
+
+
+def tilt_witness(source):
+    """Return a verified compact named word below 3s/32, or None if this test has no witness."""
+    fiber = AffineResidual.from_source(source)
+    if fiber is None:
+        return None
+    clauses = 4*len(source.equations)+len(source.ordinary)
+    free = tilt_free_word(fiber.table, clauses)
+    if free is None:
+        return None
+    word = fiber.lift(free)
+    assert all(parity(word & row) == rhs for row, rhs in source.equations)
+    bits = {v: (word >> i) & 1 for i, v in enumerate(source.names)}
+    failed = sum(not any(bits[abs(v)] ^ (v < 0) for v in clause) for clause in source.ordinary)
+    if 32*failed >= 3*clauses:
+        raise ArithmeticError("the extracted source word did not pass the original gap")
+    return word
+
+
+def under_threshold(table, s, *, try_tilt=True):
     """Return a free word of scaled loss < 3s/4, or None if none exists.
 
     The search depth is at most max(0, floor(E[8V]-3s/4)+1). Each child pins
@@ -143,6 +189,10 @@ def under_threshold(table, s):
     good = [(h, int(table[h] > 0)) for h in chosen]
     if 4*(table.get(0, 0)-sum(abs(table[h]) for h in chosen)) < target:
         return complete_pins(table, good)
+    if try_tilt:
+        tilted = tilt_free_word(table, s)
+        if tilted is not None:
+            return tilted
     # The unfavorable basis assignment fixes every character value. Any
     # other successful assignment must enter at least one favorable child.
     bad = solve_gf2((h, int(table[h] < 0)) for h in basis)
@@ -150,7 +200,7 @@ def under_threshold(table, s):
         return bad
     for h in basis:
         bit = int(table[h] > 0)
-        child = under_threshold(pin(table, h, bit), s)
+        child = under_threshold(pin(table, h, bit), s, try_tilt=False)
         if child is not None:
             return unpin(child, h, bit)
     return None
