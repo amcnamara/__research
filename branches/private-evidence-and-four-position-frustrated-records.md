@@ -45,13 +45,28 @@ Adding the resolved histories certifies each one-record marginal to additive acc
 
 On any Euler order a greedy distance-four packing removes at most $3(2\cdot3+1)=21$ triangle names per choice. It supplies at least $\lceil n/21\rceil$ possible frustrated triangles. Their marks are nonadjacent, so each of the three minimum patterns in each can be realized simultaneously at native loss $c+f$, where $c$ is the number of disagreeing private preferences and $f$ counts frustrated triangles. The registered 64-triangle Euler order admits eight choices with minimum mark distance four. On its two-run signing there are 2,928 original clauses, minimum loss 198, and at least $3^8=6{,}561$ distinct minimizing record vectors. This is a gap-NO input. A dense set of frustrated triangles is also admissible when private-state pins put their close marks on opposite sides of cuts.
 
-## Reproduction
+## Restoring a small set of nearby records
+
+Join two free unrestricted record names if some pair of their marks is less than four steps apart in an uncut run. Here an unrestricted name is one whose nonzero core weights can exceed $t$ times its zero-record weight. This includes a frustrated triangle with three tied minima and also a balanced signing with a preferred nonzero record. A vertex cover $S$ of this graph makes the remaining names admissible at distance four for **every** assignment of the cover records. Endpoints of a greedy maximal matching give a cover at most twice minimum size. Existing record pins and private-state cuts are accounted for before constructing this graph.
+
+For deterministic counting, apply the relative interval algorithm under each of the $4^{|S|}$ pins and sum the lower and upper endpoints. Their ratio is still at most $1+\varepsilon$. There is a separate exact sampling calculation for the branch weights. Draw the uncovered records $r$ under the branch with every free cover record zero. Propose uniform independent alternatives $a$ on the cover. Let $W(r,a)$ be the exact full native trace mass at this record vector. For geometric weights $w_i$ put
+
+$$
+ M=\prod_{i\in S}\frac{\max_b w_i(b)}{w_i(0)}.
+$$
+
+Every changed transfer was at difference zero in the base branch, so entrywise domination of the private matrices implies $W(r,a)\le M W(r,0)$. Accept with probability $W(r,a)/(M W(r,0))$, restarting the whole trial on rejection. The mass of each accepted vector is proportional to $W(r,a)$. The all-zero cover selection alone gives acceptance at least $4^{-|S|}/M$. Only after acceptance lift the resulting full record vector to its original core spins, private states and helpers. For the printed three-pattern ties $M=t^{-2|S|}$, giving an expected-trial bound $(4t^{-2})^{|S|}$. Its constant at $t=2^{-256}$ is large. A logarithmic cover therefore yields polynomial expected bit complexity, with no exact branch normalizers required. [Conflict cover, branch counts and exact draw](../experiments/nearby_frustrated_record_cover.py)
+
+The signed three-triangle fixtures each print 153 proper clauses. The satisfiable one prefers a nonzero record at every triangle. The NO minimum is 12, exceeding $153/16$. Both conflict graphs are complete on three names. Two cover records suffice on both, even with private evidence. Their 128 rejection identities check the absolute accepted masses. A forced rejection and subsequent acceptance check the original-word completion at the new record vector.
+
+## Executable checks
 
 Run these from the repository root with NetworkX available.
 
 ~~~sh
 python3 -B experiments/frustrated_record_buffer_floors.py
 python3 -B experiments/check_evidenced_triangle_records.py
+python3 -B experiments/nearby_frustrated_record_cover.py
 ~~~
 
-The first checker exercises 879 rational rank-one comparisons, 2,048 individual floor comparisons, 256 exact radius mixtures, and four full draws across hard private-state cuts. The second checks 4,096 original words and reconstructs all 256 microscopic probabilities in two pinned record fibers by branching over the actual sampler's random choices. The dense tests check 4,480 helper fillings, 32 absolute record masses and 16 further full draws. [Microscopic evidence replay](../experiments/check_evidenced_triangle_records.py)
+The first checker exercises 879 rational rank-one comparisons, 2,048 individual floor comparisons, 256 exact radius mixtures, and four full draws across hard private-state cuts. The second checks 4,096 original words and reconstructs all 256 microscopic probabilities in two pinned record fibers by branching over the actual sampler's random choices. The dense tests check 4,480 helper fillings, 32 absolute record masses and 16 further full draws. All 6,561 stated original words on the 2,928-row NO input were scored against every printed clause. The cover test checks ten partition intervals and four full native draws on the two three-name conflict graphs. [Microscopic evidence replay](../experiments/check_evidenced_triangle_records.py)

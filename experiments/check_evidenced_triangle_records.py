@@ -219,8 +219,33 @@ def check_invalid():
     return len(cases)
 
 
+def check_euler_minima():
+    import networkx as nx
+    from budgeted_cuts_on_euler_clause_orders import certified_visits, order_marks
+    from check_separated_frustrated_triangle_records import minimizing_word
+    from separated_frustrated_triangle_records import separated_names
+
+    visits = certified_visits(nx.random_regular_graph(6, 64, seed=64))
+    selected = separated_names(visits, gap=4)
+    order = order_marks(visits)
+    types = signed_types(order, grouped_types=True)
+    law = triangle_law(order, types, frustrated=selected)
+    assert len(selected) == 8 and len(law.clauses) == 2928
+    # Each false clause fixes exactly three bits of the candidate original word.
+    masks = [(sum(1 << abs(v) for v in row), sum(1 << -v for v in row if v < 0))
+             for row in law.clauses]
+    tested = 0
+    for records in product((1, 2, 3), repeat=len(selected)):
+        word = minimizing_word(law, order, types, selected, records)
+        bits = sum(1 << v for v, bit in word.items() if bit)
+        assert sum((bits & mask) == false for mask, false in masks) == 198
+        tested += 1
+    return len(law.clauses), tested
+
+
 if __name__ == '__main__':
     print('Literal native words, one-record masses and complete normalized microscopic atoms:', check_single())
     print('Dense reset record masses, conditional laws, full draws, literal fiber evaluations and rejected layouts:',
           check_dense())
     print('Rejected state/helper fields:', check_invalid())
+    print('Gap-NO printed rows and minimizing record vectors:', check_euler_minima())
