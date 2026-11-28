@@ -599,6 +599,28 @@ The checker finds 540 induced pairs on the 4,096-selector example. It also sums 
 
     python3 -B experiments/coupled_ladder_selector_completion.py
 
+### How large a selector block must be
+
+On the same fixed-strength physical ladder, allow each proposal component to sample an **arbitrary joint law within each block** of its selector partition, independently across blocks given the original source $x$. The partition and each block law may depend on $x$ and all clauses. Let $s$ bound the largest block in every component and let $\delta=\eta^2/9>0$ be the constant from the preceding pair proof. For $R$ components,
+$$
+             C(\pi,Q)\ \ge\ \frac{(1-\delta)^{-\min(N/2,N-s)/320}}{R}.
+$$
+In particular, for polynomial $R$, polynomial full relative second moment requires some component to allow a block containing all but $O(\log N)$ selectors. Blocks of size $N/2$, even with arbitrary dependencies inside each block, already incur exponential cost. The lower bound allows any source draw and any physical conditional completion. [Two-site estimate at the fixed physical strengths](#independent-selector-defects-after-exact-ladder-sampling)
+
+Fix $x$ and a component's partition. Let $e$ be its number of crossing selector edges, counted with multiplicity. Summing the expansion bound $|\partial B|\ge h\min(|B|,N-|B|)$ over blocks counts each crossing twice. The square Margulis graph has $h=(8-5\sqrt2)/2>9/20$. If every block has size at most $N/2$, the sum of the minima is $N$. If one block has size $g>N/2$, that sum is $2(N-g)$. Hence $e\ge h\min(N/2,N-s)$. Choose only crossing edges, each time removing the endpoints and their neighbors in the whole selector graph. A choice consumes at most 144 crossing edges, leaving an induced matching of size at least $e/144$. Requiring all endpoint blocks to be distinct is also possible by additionally discarding edges incident to both entire blocks at each step. This weaker packing retains at least $e/(144+16s)$ pairs. [Graph construction and spectral estimate](https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html)
+
+For the larger packing, a block can occur in many pairs. Expose $x$, all selectors outside the matching, then the selected pairs in order. At every prefix of positive proposal probability the pins are coordinate restrictions on individual blocks. Summing future coordinates inside each block preserves the product across blocks. The current pair therefore has independent endpoints under this component, even when earlier endpoints belong to the very same blocks. Under the physical target its conditional squared affinity with a product is at most $1-\delta$ by the local bridge deletion and finite-energy argument. Backward summation over the pairs bounds the component affinity by $(1-\delta)^{e/288}$ at this $x$. For component-specific or source-dependent partitions, perform this estimate before summing over $x$ and mixing components. The initially exposed variables have affinity at most one. The square-root mixture bound and $h/144>1/320$ give the claimed full moment. A zero-probability proposal prefix contributes zero to affinity.
+
+**Cost above the size threshold.** Suppose one block $G$ contains $N-m$ selectors. Given $x$, draw $t_G$ from $\pi(t_G\mid x)$ and the other $m$ bits independently fair. Choose every remaining variable from its true physical conditional given $x,t$. This law can use the ticket's prescribed phase-dependent source draws by using the same selector kernel in each phase. Writing $q_X$ for the resulting source marginal,
+$$
+                 C(\pi_X,q_X)\ \le\ C(\pi,Q)\ \le\ 2^m C(\pi_X,q_X).
+$$
+Indeed the conditional selector likelihood ratio is $2^m\pi(t_{G^c}\mid x,t_G)\le2^m$, whose first moment under the conditional target is its relative second moment. The subsequent physical conditionals cancel. Thus $m=O(\log N)$ suffices for polynomial *additional selector cost* if the indicated giant-block marginal can be used. Constructing that marginal efficiently and controlling $C(\pi_X,q_X)$ remain requirements for an executable full-law sampler.
+
+On a 1,024-selector example, two 512-site blocks give 1,024 crossing edges. The checker finds 118 physically induced pairs, all sharing the same pair of block labels. It verifies 24 graph partitions, 260 reachable and 80 impossible prefixes for sparse correlated block laws, 54 direct affinity comparisons and 35 giant-block upper bounds with an inexact source law. [Exact checker](../experiments/ladder_block_selector_completion.py)
+
+    python3 -B experiments/ladder_block_selector_completion.py
+
 ## Repeated block updates from the two global solutions
 
 **Theorem.** Use the same two $m=s^2$ vertex expanders, $8\mid s$, joined by $b=m/64$ matching edges. Write $n=2m$ and let $\pi$ be the full physical ring law at the original fixed strengths. For a source word $x$ let $E(x)$ count disagreeing edges with multiplicity. The homogeneous active source law is $\mu(x)=w(x)/W$ with $w(x)=t^{E(x)}$ and $W=\sum_x w(x)$. Start at either global satisfying word. Take at most $T$ steps of Markov kernels on the source, each preserving $\mu$. Every transition may change up to $7m/8$ bits **in each region**, at arbitrary locations. The formula, the initial solution and independent random coins may specify the whole sequence of kernels. State-dependent block selection is covered whenever the resulting transition kernel preserves $\mu$. A run may report any state it visited, including one chosen by bounded stopping. Allow any mixture of these proposals and the passive product law with one-bit odds $\lambda$, followed by any conditional completion to the physical variables. Then
