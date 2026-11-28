@@ -1,5 +1,6 @@
 """A reversible global proposal to a witness read from the signed variable counts."""
 
+from math import comb
 from random import Random
 
 from affine_physical_xor_path import weighted_stage_selector
@@ -8,7 +9,14 @@ from physical_truth_density_barrier import less_frequent_literal
 from three_binary_matchings_on_the_path import fixed_truth_blocks
 
 
-def star_step(word, center, variables, stage_at, rng):
+def choose_endpoint(left, right, left_factor, right_factor, stage_at, rng):
+    left_stage, right_stage = stage_at(left), stage_at(right)
+    select = weighted_stage_selector(((left_stage, left_factor), (right_stage, right_factor)))
+    selected = select(rng)
+    return (left if selected is left_stage else right), selected
+
+
+def star_step(word, center, variables, stage_at, rng, radius=None):
     """Return a truth word and its clamped stage. Variable IDs are positive integers."""
     count = len(variables)
     if word == center:
@@ -16,16 +24,47 @@ def star_step(word, center, variables, stage_at, rng):
         other = sum(((fair >> i) & 1) << (v-1) for i, v in enumerate(variables))
     else:
         other = word
-    center_stage = stage_at(center)
-    if other == center:
-        return center, center_stage
-    leaf_stage = stage_at(other)
-    select = weighted_stage_selector(((center_stage, 1), (leaf_stage, 1 << count)))
-    selected = select(rng)
-    return (center if selected is center_stage else other), selected
+    if other == center or (radius is not None and (other ^ center).bit_count() > radius):
+        return word, stage_at(word)
+    return choose_endpoint(center, other, 1, 1 << count, stage_at, rng)
 
 
-def prepare_truth_star(body, named_path, clauses, copies=24, target_word=None):
+def shell_pair(word, center, variables, band, shell, radius, rng):
+    """Propose an undirected pair and its two reverse-corrected weights, or a hold."""
+    matching = [1 << (v-1) for v in variables if not ((word ^ center) >> (v-1) & 1)]
+    n, i = len(variables), len(matching)
+    if band[0] <= i <= band[1]:
+        if not 0 < shell-i <= radius:
+            return None
+        left = word
+        differing = [1 << (v-1) for v in variables if (word ^ center) >> (v-1) & 1]
+        right = left ^ sum(rng.sample(differing, shell-i))
+    elif i == shell:
+        right = word
+        flags = rng.getrandbits(shell)
+        left = right ^ sum(bit for j, bit in enumerate(matching) if flags >> j & 1)
+        i = shell-flags.bit_count()
+        if not (band[0] <= i <= band[1] and 0 < shell-i <= radius):
+            return None
+    else:
+        return None
+    return left, right, 1 << shell, comb(n-i, shell-i)
+
+
+def raise_density_step(word, center, variables, stage_at, rng):
+    n = len(variables)
+    band = ((999*n + 1999)//2000, 1001*n//2000)
+    pair = shell_pair(word, center, variables, band, 1539*n//2000, 27*n//100, rng)
+    if pair is None:
+        return word, stage_at(word)
+    return choose_endpoint(*pair, stage_at, rng)
+
+
+def bounded_star_step(word, center, variables, stage_at, rng):
+    return star_step(word, center, variables, stage_at, rng, radius=27*len(variables)//100)
+
+
+def prepare_truth_star(body, named_path, clauses, copies=24, target_word=None, transition=star_step):
     """Build a full physical update. Supply the ordered parent pairs and signed source triples."""
     clauses = tuple(tuple(row) for row in clauses)
     ids = {name: i for i, name in enumerate(body.parent_ids)}
@@ -43,7 +82,7 @@ def prepare_truth_star(body, named_path, clauses, copies=24, target_word=None):
     def draw(word, rng):
         if word < 0 or word & ~variable_mask:
             raise ValueError("word contains a bit outside the old variables")
-        result, stage = star_step(word, center, variables, stage_at, rng)
+        result, stage = transition(word, center, variables, stage_at, rng)
         return result, body.named_draw(*stage.prepare_full_sampler()(rng))
     return draw
 
