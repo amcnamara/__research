@@ -78,7 +78,7 @@ def copy_instructions(batch):
 class NativeWitnessCircuit:
     """Construct on the published base and actual signed lift, without lifted sheet names."""
 
-    def __init__(self, base, rows, walks, decorated):
+    def __init__(self, base, rows, walks, decorated, *, store_in_helper=False):
         if len(rows) != 2*len(base):
             raise ValueError("expected a double cover with the clause projection")
         self.rows = rows
@@ -112,9 +112,9 @@ class NativeWitnessCircuit:
             for j in (0, 1):
                 raw = 2*f+j
                 pos = self.row_stride*i+4
-                right = self.vertex(raw, i)+1
+                store = self.vertex(raw, i)+(2 if store_in_helper else 1)
                 self.save.append(CopyGate((raw, pos), self.blocks[raw][pos],
-                                          abs(rows[raw][i]), right))
+                                          abs(rows[raw][i]), store))
         self.restore = [CopyGate(g.address, g.row, g.target, g.control) for g in self.save]
         self.finish = [self.edge(f, 0, True, int(row[0] < 0)) for f, row in enumerate(rows)]
 
