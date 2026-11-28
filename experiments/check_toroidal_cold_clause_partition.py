@@ -134,6 +134,11 @@ def histogram_controls(rng):
                 if j == 2:
                     pins = {e:1 for e in grid.joins.rotations[0]}
                 values = model.sector_histograms(pins)
+                if no and not pins:
+                    defect_counts = (h, 0, h*w*(w-1))
+                    for excess, count in enumerate(defect_counts):
+                        loss = len(original) + w + excess
+                        assert values[0].get(8*loss, 0) == factor*count
                 mask = sum(1 << e for e in pins)
                 value = sum(v << e for e, v in pins.items())
                 for tag, bank in enumerate(words):
