@@ -455,6 +455,10 @@ In fact this is the **minimum** active moment among all source laws whose disagr
 \]
 It decreases with \(p\) and increases with \(q\) on this range. Summing over the last discrepancy at each prefix therefore multiplies the lower bound by \(f(p,q_*)\). Iterating proves the claim, with infinite cost if any required word is missed. The isolated-triangle construction attains equality because its other conditionals agree.
 
+### Exchanging the outer spins of a physical diamond
+
+At every permitted fixed strength, one legal layout of the anchor-joined diamonds forces exponential full importance cost for every source law invariant under individual wing exchanges. This covers arbitrary mixtures of the exact active law multiplied by a uniform field and the passive law. Grouping two or three existing copies of a pin clause makes unequal wing orientations distinguishable while preserving magnetization and all inter-diamond bridges. [Conditional odds and literal transfer controls](unequal-wings-in-the-physical-diamond.md)
+
 ### The fixed-strength diamond chain
 
 Attach both adjacent bridges of every diamond at its designated shared endpoint \(a_i\). Use the original physical strengths with body penalty \(\lambda\le2^{-96}\) and \(t=2\lambda/(1+\lambda^2)\). Let \(P\) be the physical source marginal conditioned on the active selector majority. Conditional on all spins outside \(b_i,c_i,d_i\), including \(a_i\), the odds that \(D_i=1\) under \(P\) are at most \(2o\).
