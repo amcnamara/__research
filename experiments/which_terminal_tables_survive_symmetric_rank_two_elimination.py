@@ -1,7 +1,7 @@
 """Exhaustive reconstruction of binary terminal signatures from radius two."""
 from itertools import combinations, product
 
-from isolated_words_from_private_linear_fibers import invertible
+from isolated_words_from_private_linear_fibers import basis, invertible
 
 
 def value(k, rows, x):
@@ -40,6 +40,45 @@ def realizable(k):
     return results
 
 
+def greedy_terminal(rows, vectors):
+    current = rows[:]
+    word = 0
+    while len(basis(current)) < len(current):
+        rank = len(basis(current))
+        choice = next((i for i, v in enumerate(vectors) if len(basis(current + [v])) > rank), None)
+        if choice is None:
+            return None
+        u = vectors[choice]
+        current = [r ^ (u if u >> j & 1 else 0) for j, r in enumerate(current)]
+        word ^= 1 << choice
+        assert len(basis(current)) == rank + 1
+    return word
+
+
+def greedy_controls():
+    k = 3
+    pairs = [(i, j) for i in range(k) for j in range(i, k)]
+    cases = 0
+    for values in product((0, 1), repeat=len(pairs)):
+        base = [0] * k
+        for a, (i, j) in zip(values, pairs):
+            base[i] |= a << j
+            base[j] |= a << i
+        for vectors in product(range(1 << k), repeat=2):
+            good = []
+            for x in range(4):
+                rows = base[:]
+                for i, v in enumerate(vectors):
+                    if x >> i & 1:
+                        rows = [r ^ (v if v >> j & 1 else 0) for j, r in enumerate(rows)]
+                if invertible(rows):
+                    good.append(x)
+            got = greedy_terminal(base, vectors)
+            assert got in good if good else got is None
+            cases += 1
+    return cases
+
+
 def main():
     counts = []
     origins = 0
@@ -54,6 +93,15 @@ def main():
         counts.append(len(actual))
         if k < 3:
             assert len(actual) == 1 << (1 << k)
+    for data in actual:
+        for w, y in product(range(8), repeat=2):
+            if w == y or not (data >> w & data >> y & 1):
+                continue
+            difference = w ^ y
+            for i in range(3):
+                if difference >> i & 1:
+                    assert any(move >> i & 1 and not move & ~difference and move.bit_count() <= 2
+                               and data >> (w ^ move) & 1 for move in range(1, 8))
     eq = 1 | (1 << 7)
     for target in (eq, 255 ^ eq):
         for shift in range(8):
@@ -72,6 +120,7 @@ def main():
                                           for i, r in enumerate(big)])
                         assert bit == recovered >> x & 1
     print(f"Representable terminal tables at arities 1, 2, 3: {counts}.")
+    print(f"{greedy_controls()} deterministic support searches and every feasible ternary exchange verified.")
     print(f"{origins} passing origins checked; every signed NAE and equality one-point repair verified.")
 
 
