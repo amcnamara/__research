@@ -104,10 +104,11 @@ def spacing_and_messages():
     return tests
 
 
-def full_record(extra, signs, forbidden, certified):
+def full_record(extra, signs, forbidden, certified, *, allow_touching_pairs=False):
     base, pairs = star_rows()
     clauses = mixed_clauses(base+extra, pairs, signs, forbidden)
-    model = FusedRecordDecoder([clause[::-1] for clause in reversed(clauses)])
+    model = FusedRecordDecoder([clause[::-1] for clause in reversed(clauses)],
+                               allow_touching_pairs=allow_touching_pairs)
     assert model.certified == certified and len(model.stars) == 1
     star = model.stars[0]
     coeff = []

@@ -57,14 +57,18 @@ def recognize_stars(clauses):
 
 def separated_pairs(rows, distance=16):
     """Test that different two-site rows are more than distance row-sharing steps apart."""
+    sources = {i: i for i, row in enumerate(rows) if len(row) == 2}
+    return _separated_sources(rows, sources, distance)
+
+
+def _separated_sources(rows, sources, distance):
     count = len(rows)
     graph = defaultdict(list)
     for i, row in enumerate(rows):
         for v in row:
             graph[i].append(count+v)
             graph[count+v].append(i)
-    sources = [i for i, row in enumerate(rows) if len(row) == 2]
-    visited = {i: (i, 0) for i in sources}
+    visited = {i: (group, 0) for i, group in sources.items()}
     pending = deque(sources)
     while pending:
         node = pending.popleft()
@@ -82,8 +86,35 @@ def separated_pairs(rows, distance=16):
     return True
 
 
+def binary_row_blocks(rows, distance=16):
+    """Group isolated binary rows and touching pairs, or return None on a failed test."""
+    binary = {i: frozenset(row) for i, row in enumerate(rows) if len(row) == 2}
+    incident = defaultdict(list)
+    for i, sites in binary.items():
+        for site in sites:
+            incident[site].append(i)
+    groups = {}
+    for i, sites in binary.items():
+        neighbors = {j for site in sites for j in incident[site] if j != i}
+        if len(neighbors) > 1:
+            return None
+        if neighbors:
+            mate, = neighbors
+            if len(sites & binary[mate]) != 1:
+                return None
+            groups[i] = min(i, mate)
+        else:
+            groups[i] = i
+    if not _separated_sources(rows, groups, distance):
+        return None
+    members = defaultdict(list)
+    for i, group in groups.items():
+        members[group].append(i)
+    return tuple(tuple(block) for block in members.values())
+
+
 class FusedRecordDecoder:
-    def __init__(self, clauses):
+    def __init__(self, clauses, *, allow_touching_pairs=False):
         self.stars, self.exterior = recognize_stars(clauses)
         protected = {v for star in self.stars for v in star.sites}
         self.names = tuple(sorted(protected | {v for scope, _ in self.exterior for v in scope}))
@@ -105,10 +136,34 @@ class FusedRecordDecoder:
             projected.append(outside)
         self.projected = tuple(projected)
         size = max(1, len(self.exterior) + 7*len(self.stars))
-        blocks = default_soft_rounds(size)
-        self.core = (CoreDecoder(projected, 8, 3 + 2*blocks, allow_pairs=True,
-                                 marking_depth=13 + 2*blocks) if projected else None)
-        self.certified = separated_pairs(projected) and (not self.core or self.core.independent)
+        repetitions = default_soft_rounds(size)
+        if allow_touching_pairs:
+            blocks = binary_row_blocks(projected)
+            geometry = blocks is not None
+            self.touching_pairs = tuple(tuple(self.core_indices[i] for i in block)
+                                        for block in blocks or () if len(block) == 2)
+            soft = 6 + 3*repetitions
+        else:
+            geometry = separated_pairs(projected)
+            self.touching_pairs = ()
+            soft = 3 + 2*repetitions
+        self.core = (CoreDecoder(projected, 8, soft, allow_pairs=True,
+                                 marking_depth=9 + soft if allow_touching_pairs else 10 + soft)
+                     if projected else None)
+        self.certified = geometry and (not self.core or self.core.independent)
+
+    def pair_histories(self, pair):
+        """Yield (local row bits, outside mask, protected mask, sign, power of t)."""
+        left, right = pair
+        for bits in range(4):
+            mask = 0
+            minus = 0
+            for flag, i in ((1, left), (2, right)):
+                if bits & flag:
+                    mask ^= self.masks[i]
+                    minus ^= self.exterior[i][1]
+            yield (bits, mask & ~self.protected_mask, mask & self.protected_mask,
+                   (-1)**minus, bits.bit_count())
 
     def decode(self, syndrome):
         private = sum(((syndrome >> v) & 1) << i for i, v in self.private)
