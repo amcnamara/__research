@@ -1,7 +1,9 @@
 """Minimize reversal-invariant costs at degree-four vertices of a planar graph."""
 
 from functools import cache
+from fractions import Fraction
 from itertools import combinations, permutations, product
+from math import prod
 
 
 def cyclic_order(items):
@@ -131,8 +133,14 @@ class RotationOracle:
         return result
 
 
-def minimum_orders(graph, costs):
-    """Return compatible minimum-cost orders at the specified four-valent sites."""
+def minimum_orders(graph, costs, *, objective="sum"):
+    """Minimize the sum of costs or the product of positive rational weights."""
+    if objective not in ("sum", "product"):
+        raise ValueError("the rotation objective must be 'sum' or 'product'")
+    multiplicative = objective == "product"
+    if multiplicative and any(w <= 0 for table in costs.values() for w in table.values()):
+        raise ValueError("a rotation weight in a product must be positive")
+    aggregate = prod if multiplicative else sum
     oracle = RotationOracle(graph)
     baseline = {v: cyclic_order(oracle.embedding.neighbors_cw_order(v)) for v in costs}
     domains = {}
@@ -158,7 +166,7 @@ def minimum_orders(graph, costs):
                     for option, row in zip(options, maps):
                         option[w] = row[0]
                     pending.remove(w)
-        prices = [sum(costs[w][t] for w, t in option.items()) for option in options]
+        prices = [aggregate(costs[w][t] for w, t in option.items()) for option in options]
         classes.append((v, options, prices))
 
     picks = [min(range(len(prices)), key=prices.__getitem__) for v, options, prices in classes]
@@ -166,6 +174,12 @@ def minimum_orders(graph, costs):
 
     def flip_test(flipped):
         return oracle.test({v: classes[i][1][int(i in flipped)][v] for i, v in binary.items()})
+
+    def flip_penalty(i):
+        a, b = classes[i][2]
+        if multiplicative:
+            return Fraction(max(a, b), min(a, b))
+        return abs(a - b)
 
     # Distinct cycle constraints in the skeleton tree use disjoint binary
     # classes. Once twins coincide, two simultaneous flips detect their cycle.
@@ -176,7 +190,7 @@ def minimum_orders(graph, costs):
         if len(cycle) < 3:
             raise ValueError("Inconsistent four-valent rotation classes")
         if sum(picks[j] for j in cycle) % 2:
-            j = min(cycle, key=lambda k: abs(classes[k][2][1]-classes[k][2][0]))
+            j = min(cycle, key=flip_penalty)
             picks[j] ^= 1
         constrained -= cycle
 
@@ -185,7 +199,7 @@ def minimum_orders(graph, costs):
         orders.update(options[choice])
     if not oracle.test(orders):
         raise ValueError("Recovered orders do not have a planar realization")
-    return orders, sum(costs[v][t] for v, t in orders.items()), oracle.recover(orders)
+    return orders, aggregate(costs[v][t] for v, t in orders.items()), oracle.recover(orders)
 
 
 def two_cells(seed=None):

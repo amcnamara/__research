@@ -7,6 +7,7 @@ from math import isqrt, prod
 import networkx as nx
 
 from planar_physical_parity_joins import orient_plane
+from selecting_the_planar_fano_boundary_orders import four_orders, minimum_orders
 
 
 def fourier(values):
@@ -38,15 +39,87 @@ def spin_values(edge_values, vertices):
     return tuple(edge_values[(x ^ (x >> 1)) & mask] for x in range(1 << vertices))
 
 
-def repair_face(values, precision=24):
-    """Return a positive rational Pfaffian table, its error and the optimal fourth power."""
+def difference_values(table):
+    """Read a spin-reversal-invariant table as ordered path differences, fixing spin 0 to zero."""
+    size = len(table)
+    if size < 2 or size & (size - 1):
+        raise ValueError("a spin table must have a power-of-two number of entries")
+    values = [None] * (size // 2)
+    for word in range(0, size, 2):
+        if table[word] != table[size - 1 - word]:
+            raise ValueError("face weights must be invariant under a common spin flip")
+        differences = (word ^ (word >> 1)) & (size // 2 - 1)
+        values[differences] = table[word]
+    return tuple(values)
+
+
+def reorder_spin_values(scope, table, chosen_scope):
+    """Express a full spin table in a new terminal order, keeping every named spin fixed."""
+    if (len(set(scope)) != len(scope) or len(scope) != len(chosen_scope)
+            or set(scope) != set(chosen_scope) or len(table) != 1 << len(scope)):
+        raise ValueError("the two orders must name the same distinct spin terminals")
+    old_positions = {name: i for i, name in enumerate(scope)}
+    moves = [old_positions[name] for name in chosen_scope]
+    return tuple(table[sum(((word >> new) & 1) << old for new, old in enumerate(moves))]
+                 for word in range(len(table)))
+
+
+def _balance_ratio(values):
     if len(values) != 8 or min(values) <= 0:
         raise ValueError("a four-terminal repair requires eight positive difference weights")
-    if type(precision) is not int or precision < 1:
-        raise ValueError("the fourth root precision must be a positive bit count")
     same = values[0] * values[7] + values[2] * values[5]
     opposite = values[1] * values[6] + values[3] * values[4]
-    ratio = F(opposite, same)
+    return F(opposite, same)
+
+
+def optimal_face_orders(pair_edges, factors):
+    """Return compatible scope orders and the minimum product of fourth-power distortions."""
+    graph = nx.Graph()
+    spin_ids = {}
+
+    def spin_id(name):
+        return spin_ids.setdefault(name, len(spin_ids))
+
+    for a, b in pair_edges:
+        if a == b:
+            raise ValueError("a retained pair needs distinct spin terminals")
+        graph.add_edge(spin_id(a), spin_id(b))
+    scopes = []
+    costs = {}
+    for scope, table in factors:
+        scope = tuple(scope)
+        if not 1 <= len(scope) <= 4 or len(set(scope)) != len(scope) or len(table) != 1 << len(scope):
+            raise ValueError("invalid face terminals or table size")
+        if min(table) <= 0:
+            raise ValueError("face order optimization requires positive spin weights")
+        difference_values(table)
+        scopes.append(scope)
+        # Each occurrence is a separate disk, even when its set of spin names repeats.
+        disk = -len(scopes)
+        terminals = tuple(spin_id(name) for name in scope)
+        graph.add_edges_from((disk, v) for v in terminals)
+        if len(scope) == 4:
+            costs[disk] = {}
+            for order in four_orders(terminals):
+                reordered = reorder_spin_values(terminals, table, order)
+                ratio = _balance_ratio(difference_values(reordered))
+                costs[disk][order] = max(ratio, 1 / ratio)
+    if not costs:
+        if not nx.check_planarity(graph)[0]:
+            raise ValueError("the face incidence graph and retained pairs must be planar")
+        return scopes, F(1)
+    _, optimum, embedding = minimum_orders(graph, costs, objective="product")
+    spin_names = {v: name for name, v in spin_ids.items()}
+    orders = [tuple(spin_names[v] for v in embedding.neighbors_cw_order(-i))
+              for i in range(1, len(scopes) + 1)]
+    return orders, optimum
+
+
+def repair_face(values, precision=24):
+    """Return a positive rational Pfaffian table, its error and the optimal fourth power."""
+    ratio = _balance_ratio(values)
+    if type(precision) is not int or precision < 1:
+        raise ValueError("the fourth root precision must be a positive bit count")
     exponent = binary_log_floor(ratio) // 4
     unit = F(2) ** (exponent - precision)
     scaled = ratio / unit ** 4

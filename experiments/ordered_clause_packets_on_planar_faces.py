@@ -10,7 +10,10 @@ import networkx as nx
 from counted_boundaries_on_a_private_clause_cycle import BITS, IDENTITY, CyclePacket, loss, matrix_product
 from perfect_fano_winding import exact_choice
 from planar_cold_clause_partition import COLD, characters, draw_tree_word
-from planar_face_spin_weights import fourier, pfaffian_defect, planar_spin_mass, repair_face, spin_values
+from planar_face_spin_weights import (
+    difference_values, fourier, optimal_face_orders, pfaffian_defect, planar_spin_mass,
+    reorder_spin_values, repair_face, spin_values,
+)
 
 
 @dataclass(frozen=True)
@@ -47,7 +50,8 @@ class LiteralPacket:
 class OrderedFaceLaw:
     """The supplied core is connected after ignoring its free variables."""
 
-    def __init__(self, core_rows, groups, *, eighth_root=F(1, 1 << 32), allow_repair=False, core_variables=None):
+    def __init__(self, core_rows, groups, *, eighth_root=F(1, 1 << 32), allow_repair=False,
+                 core_variables=None, optimize_embedding=False):
         root = F(eighth_root)
         if root <= 0:
             raise ValueError("a positive rational eighth root of the activity is required")
@@ -115,6 +119,7 @@ class OrderedFaceLaw:
         self.defects = []
         self.distortion = F(1)
         self.optimal_distortion_fourth = F(1)
+        native_factors = []
         for j, (g, links) in enumerate(zip(groups, segments)):
             left = ends[j][1]
             right = ends[(j+1) % len(groups)][0]
@@ -125,17 +130,27 @@ class OrderedFaceLaw:
                     m = matrix_product(m, link.matrices[(diffs >> i) & 1])
                 values.append(sum(left[a] * m[2*a+b] * right[b] for a, b in product(BITS, repeat=2)))
             self.face_values.append(tuple(values))
-            table = spin_values(values, len(g.path))
+            native_factors.append((g.path, spin_values(values, len(g.path))))
+
+        # The literal path fixes each tensor. Geometry chooses only the order
+        # of its named terminals around the disk used for contraction.
+        if optimize_embedding:
+            orders, _ = optimal_face_orders(self.edges, native_factors)
+        else:
+            orders = [scope for scope, _ in native_factors]
+        for (scope, table), order in zip(native_factors, orders):
+            if order != scope:
+                table = reorder_spin_values(scope, table, order)
             defect = pfaffian_defect(fourier(table))
             self.defects.append(defect)
             if defect:
                 if not allow_repair:
                     raise ValueError("the true ordered four-terminal table fails the Pfaffian identity")
-                fitted, error, optimal = repair_face(values, 16 + len(groups).bit_length())
+                fitted, error, optimal = repair_face(difference_values(table), 16 + len(groups).bit_length())
                 table = spin_values(fitted, 4)
                 self.distortion *= error
                 self.optimal_distortion_fourth *= optimal
-            self.face_factors.append((g.path, table))
+            self.face_factors.append((order, table))
 
     def partition(self, pins=None):
         """Return the contracted mass and honor every retained edge-difference pin."""
