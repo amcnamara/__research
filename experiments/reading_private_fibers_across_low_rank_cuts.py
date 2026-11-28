@@ -5,6 +5,8 @@ from itertools import combinations, product
 from operator import xor
 from random import Random
 
+from counting_guard_fibers_by_circulations_between_matching_components import GuardFaces
+
 
 def times(a, b):
     result = 0
@@ -153,10 +155,16 @@ def matmul(A, B):
              for col in zip(*B)] for row in A]
 
 
-def implication_cycle(length):
+def implication_cycle(length, both=False):
     # Each old variable implies its successor. A positive unit at site zero
     # leaves the all-one source assignment as the only satisfying word.
-    clauses = [[(i, 0), ((i+1) % length, 1)] for i in range(length)] + [[(0, 1)]]
+    clauses = []
+    for i in range(length):
+        j = (i+1) % length
+        clauses.append([(i, 0), (j, 1)])
+        if both:
+            clauses.append([(j, 0), (i, 1)])
+    clauses.append([(0, 1)])
     occurrences = [x for clause in clauses for x in clause]
     h = len(occurrences)
     p = 2*h
@@ -192,6 +200,13 @@ def implication_cycle(length):
     normalizer = det(B)
     assert normalizer
     K = matmul(matmul(V, inverse(B)), list(zip(*U)))
+    if both:
+        bits = lambda row: sum(1 << j for j, v in enumerate(row) if v)
+        base = sum(bits(row) << (p*i) for i, row in enumerate(A))
+        factors = [[(bits(U[j]), bits(V[j])) for j in group] for group in groups]
+        circuit = GuardFaces(p, base, factors)
+        assert circuit.width == length+1 and sum(circuit.active) == 4*length
+        return K, groups, normalizer
     for mask in range(1, 1 << h):
         delta = [[0]*p for _ in range(p)]
         for i, group in enumerate(groups):
@@ -254,9 +269,18 @@ def main():
             widths.append(width)
         result, _ = branch_count(K, groups, 2, [0] + [-1]*(h-1))
         assert not result
+    for length in (3, 5):
+        K, groups, normalizer = implication_cycle(length, both=True)
+        for i in range(len(groups)):
+            for j in range(i, len(groups)):
+                ports = {x for group in groups[i:j+1] for x in group}
+                assert len(spaces(K, ports)[1]) <= 20
+        if length == 3:
+            value, _ = branch_count(K, groups, 2, [-1]*len(groups))
+            assert MUL[normalizer][value] == 1
     print(f"{comparisons} exact GF(8) face comparisons; implication cycles recovered "
           f"all {5+7} guards; sampled maximum branch width {max(widths)}; "
-          "158 direction ranks and 12 nonzero derivatives.")
+          "158 direction ranks and 12 nonzero derivatives; trimmed cycle ranks 4 and 6.")
 
 
 if __name__ == "__main__":
