@@ -1,0 +1,31 @@
+# Short causal bridges force long winding repairs
+
+On the four-row torus at \(t=2^{-256}\), consider exact couplings that draw the two seam columns jointly and reveal the periodic words from left to right in blocks of at most \(B\) joins. At each revealed joint prefix, the next block must have the correct conditional bridge marginal for each individual word given its own prefix and seam. The two block paths may otherwise be coupled arbitrarily. For \(B=1,2,3\), every such coupling has positive probability of making at least
+\[
+                          (1+3/B)w-O_t(1)
+\]
+axis-edge edits. Thus single-column bridges require about \(4w\) worst-case edits and two-column bridges require about \(5w/2\). The statement allows arbitrary coupling of the seam columns and block lengths chosen from the revealed history before the next block is sampled. Conditioning on further undisclosed columns is outside this class. The unrestricted one-input editor has a proved hard budget of \((2+1/90)w+41\). [Complete-word transport](exact-winding-transport-near-twice-the-circumference.md)
+
+## Conditional bridge probabilities
+
+Use columns \(x\in\{0,\ldots,15\}\), normalized transfer entries \(T_s(x,y)=t^{u_s(x)+|x\oplus y|}\), and \(u_s(x)=|\nu_s(x)|-s\). The eight one-defect twisted columns form the height cycle \((0,1,3,7,15,14,12,8)\). Moving three places on it changes exactly three bits. For the positive right Perron vector \(q\) and eigenvalue \(\lambda\) of either transfer, the stochastic transition is \(P(x,y)=T(x,y)q_y/(\lambda q_x)\). We have \(1\le\lambda\le(1+t)^4\) from the ground diagonal and the maximum row sum. The stationary weights are proportional to \(q_x^2/t^{u_s(x)}\) by symmetry of the horizontal weight.
+
+For the trivial sector normalize \(q_0=q_{15}=1\). For every other column \(x\), the horizontal weights to those two uniform states add up to at most \(t+t^3\), and \(u_0(x)\ge2\). Thus the maximum other amplitude \(M_0\) satisfies
+\[
+ M_0\le t^2[t+t^3+(1+t)^4M_0],\qquad M_0<1.01t^3.
+\]
+Starting at zero, the chance to leave zero in a single stochastic transition is at most \(t^4+M_0[(1+t)^4-1]<7t^4\). An unconditioned block of \(b\) transitions thus leaves zero with probability at most \(7bt^4\) by considering its first exit.
+
+In the twisted sector all eight ground amplitudes agree. Indeed moving the seam past one row by a signed rotation is an isometry of the horizontal Hamming metric, permutes vertical defects and acts transitively on the eight ground states. Normalize these amplitudes to one. The maximum other amplitude \(M_1\) satisfies \(M_1\le t^2(1+t)^4(1+M_1)<2t^2\), with the last bound obtained by solving the inequality. From any ground height, prescribe \(b-1\) holds and a final advance by three on the height cycle. The stochastic probability of this specific path is exactly \(t^3/\lambda^b\), since the two endpoint amplitudes agree.
+
+For explicit control of the periodic return bridge put \(p=t^{16}/2\), \(K=\lceil t^{-32}\rceil\). All transfer entries lie in \([t^8,1]\), which in the eigenvector equations gives \(q_{\min}/q_{\max}\ge t^8\). Every entry of \(P\) is at least \(p\). Subtracting the common uniform part of mass \(16p\) from each row shows that the total variation distance from stationarity after \(r\) steps is at most \((1-16p)^r\). The stationary weight of every state \(a\) is at least \(p\). For \(r\ge K\), the return weight \(P^r(x,a)\) therefore lies between \(7\pi(a)/8\) and \(9\pi(a)/8\), since \(e^{-16pK}\le p/8\). With at least \(K\) steps remaining after the block, conditioning its path to return to the seam multiplies its probability by \(P^r(y,a)/P^{r+b}(x,a)\in[7/9,9/7]\). The same inequalities hold after summing over any set of block paths.
+
+The seam root law on pinned columns is proportional to \(P^w(x,x)\) on columns with low spin zero. For \(w\ge K\) it is dominated by \(9/7\) times the corresponding stationary law conditioned on the pin. Overall complementation makes the bad-column probabilities before and after the pin equal. The trivial-sector stationary probability of a nonuniform column is at most \(14M_0^2/(2t^4)\). The twisted probability of a nonground column is at most \(8M_1^2/(8t^2)\). Their sum times \(9/7\) is below \(1/2\). Consequently every coupling of the two pinned seam roots has positive probability that the source starts at zero and the target at a ground height.
+
+## A positive-probability forced history
+
+At any such joint endpoint, with \(r\ge K\) remaining after its next \(b\le B\) joins, the conditional probability that the source leaves zero during that block is at most \(9bt^4\). The conditional probability that the target takes the specified path is at least \(7t^3/[9(1+t)^{4b}]\). For each \(b\in\{1,2,3\}\) the latter is strictly greater. The elementary inequality \(\Pr(A\cap B^c)\ge\Pr(A)-\Pr(B)\) now forces positive joint probability that the source stays zero and the target advances as prescribed. This conclusion uses only the individual bridge marginals supplied at the joint history.
+
+The resulting pair again satisfies the same endpoint condition. Iterate until fewer than \(K+B\) joins are available. The event has positive probability for each finite width because every conditional continuation has a uniform positive lower bound over the three possible block lengths. Each completed block contributes one vertical edit per traversed column and three horizontal edits at its last join. It therefore costs \(b+3\ge(1+3/B)b\). At most \(K+B\) joins were left uncharged, proving the hard-radius bound. This positive-probability witness gives no typical edit-cost or importance-moment lower bound.
+
+The rational checks evaluate the stated amplitude, root and path inequalities at the printed activity and at \(1/64\) and \(1/128\). Independent integer periodic transfers at the latter two activities check the conditional comparison for all eight target heights, all eight ground seam roots, all three block lengths and return lengths $2/t,3/t+1,4/t$. At $t=1/128$, a shorter return length of 128 gives a path-to-exit probability ratio between 0.68 and 0.69 for one three-join block. This finite reversal shows where the long-return hypothesis enters. [Exact bridge calculations](../experiments/check_causal_winding_bridge_edits.py)
