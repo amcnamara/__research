@@ -64,7 +64,7 @@ def lower_certificates():
     vector = integer_ground_candidate(model,total)
     lo,hi = model.enclose(vector)
     lower = lo/total-coupling*GAMMA
-    assert lower > F(152,100000) and hi-lo < F(total,10000000)
+    assert lower > F(152043,100000000) and hi-lo < F(total,10000000)
     return len(vector),float(lower),float((hi-lo)/total)
 
 
