@@ -58,7 +58,7 @@ For every fixed library of at most $2^{n/9}$ flip masks of arbitrary sizes there
 
 ## The microscopic cold start on the positive triple cycle · November 28, 2026
 
-At the original strengths, starting every microscopic site at zero makes the raw weight cross $0.14n$ within $0.41$ random-scan sweeps with high probability, on every legal layout. From conditionally equilibrated private sites even $n/8$ is exponentially unlikely on this horizon. The probability of a passing word still decays exponentially through the same deadline. On a legal layout some of those early trajectories satisfy every clause with probability at least $e^{-n}$. Later polynomial-time passing is open. [Cold-start clock proof](branches/cold-joint-scan-on-the-positive-triple-cycle.md)
+On the positive triple cycle, starting every microscopic site at zero makes the raw word cross $0.14n$ ones within $0.41$ random-scan sweeps with high probability at the original strengths. From raw zero with equilibrated private sites, even reaching $n/8$ by then is exponentially unlikely. From the all-zero start the chance of passing the native clause-loss test by that deadline is exponentially small. On every legal layout the chance of satisfying every clause by then is at least $2^{-n}$ for all sufficiently large $n$. Through any polynomial update budget of at least $\lceil n/3\rceil$, the exact-witness hit probability is $\exp[-\Theta(n)]$, and the mean waiting time is $\exp[\Theta(n)]$. Later polynomial-time passing of the native test remains open. [Short-time trajectory](branches/cold-joint-scan-on-the-positive-triple-cycle.md) · [Exact-witness bounds](branches/exact-witness-times-in-the-joint-scan.md)
 
 ## Passive escape on a signed bipartite expander · November 28, 2026
 

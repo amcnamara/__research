@@ -4,6 +4,8 @@ Start the full physical random-scan single-site heat bath at zero on every Boole
 
 The passing test asks for fewer than \(\gamma n/2\) failed clauses. For \(\gamma\le1/2\), the probability of passing at any time through the same scan budget is \(e^{-\Omega(n)}\). Consequently any rule returning a visited raw word by that deadline has exponential full physical reverse second moment, even with ideal completion. On one explicit legal placement the probability of *actually satisfying all clauses* by the deadline exceeds \(e^{-n}\) for all sufficiently large \(n\) divisible by three. Thus the deterministic microscopic start changes even the exponential cost of early witnesses. Passing after a growing number of sweeps remains open.
 
+Rotating a minimum satisfying cover gives the stronger early witness lower bound \(2^{-n}\) on every legal layout for all sufficiently large \(n\). On polynomial horizons starting at the first feasible update, the chance of ever hitting an exact witness is \(\exp[-\Theta(n)]\). [All-layout and last-update proofs](exact-witness-times-in-the-joint-scan.md)
+
 ## Initial drift with cold and equilibrated private sites
 
 A private pin controlled by \(t\lor\neg x\) has ternary factor \(T_c(u,v)=341+\mathbf1[u=cv]\), with left and right fields \((1,2,2)\) and \((1,1,1)\). At \(v=0\) its two controls give equal weight. At the all-zero microscopic state every raw bit is therefore fair on its first update if the rest has stayed fixed. Once the right endpoint has become nonzero while its left is still zero, making the pin false increases its weight. [Compiler factors, spacer bounds and local selector comparison](interior-selector-marginal.md)
