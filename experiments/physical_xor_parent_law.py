@@ -1,7 +1,7 @@
-"""Score and draw the physical XOR parents before any output has been observed."""
+"""Score and draw the physical inputs of a one-layer graph of output-first gates."""
 
 from collections import Counter, defaultdict
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
@@ -232,12 +232,40 @@ def parent_path(k, sites, repeat, coupling, spacer, order=None, pins=None, probe
     return ParentStage(ring, reads, k+1, pins)
 
 
-def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=None):
-    """Recover groups from the cyclic sequence of signed body clauses on the promised printed path.
+@dataclass(frozen=True)
+class DecodedGateBody:
+    parent_ids: tuple
+    selector_ids: tuple
+    work_ids: tuple
+    stage: ParentStage
 
-    Each clause is a tuple of nonzero signed integer variable identifiers. The
-    one positive unit reads the neutral probe. Return sorted parent identifiers
-    and the stage. Optional pins use those printed identifiers.
+    def named_draw(self, parents, completion):
+        tau, work, colors = completion
+        bits = dict(zip(self.parent_ids, parents))
+        bits.update(zip(self.selector_ids, tau))
+        for identifiers, word in zip(self.work_ids, work):
+            bits.update(zip(identifiers, word))
+        return bits, colors
+
+    def prepare_sampler(self):
+        """Return an exact draw of all named Boolean variables and the cyclic colors."""
+        parent_draw = self.stage.prepare_sampler()
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            parents = parent_draw(rng)
+            completion = self.stage.fixed_parents(parents).prepare_sampler()(rng)
+            return self.named_draw(parents, completion)
+        return draw
+
+
+def decode_gate_body(clauses, spacer, demand_after, pins=None, demand_step=None):
+    """Read a promised one-layer graph of complete output-first binary gates.
+
+    The cyclic row at each private edge is a tuple of signed printed identifiers.
+    The selector graph, physical strengths and spacer data come from the original
+    compiler. Parent pins use the printed identifiers. Parallel outputs count
+    separately towards the 66-output incidence bound at each parent.
     """
     clauses = tuple(tuple(row) for row in clauses)
     if any(not row or len(row) > 3 or len({abs(x) for x in row}) != len(row) or 0 in row for row in clauses):
@@ -250,10 +278,11 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
     index = {v: j for j, v in enumerate(selectors)}
     pin = {-neg: pos for neg, pos in binary.keys()-equalities}
     repeats = {binary[-x, t] for x, t in pin.items()}
-    if len(repeats) != 1 or any(t not in index or x in index for x, t in pin.items()):
+    if (len(pin) != len(binary.keys()-equalities) or len(repeats) != 1 or
+            any(t not in index or x in index for x, t in pin.items())):
         raise ValueError("inconsistent variable or reward pin roles")
     repeat, = repeats
-    guards, tails = {}, {}
+    guards, tails, values = {}, {}, {}
     for row in {row for row in clauses if len(row) == 3}:
         ids = {abs(x) for x in row}
         aux, = ids - index.keys() - pin.keys()
@@ -263,6 +292,10 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
             o, = ids & pin.keys()
             if guards.setdefault(aux, (t, o)) != (t, o):
                 raise ValueError("inconsistent guard scope")
+            if -t in row:
+                value = int(-o in row) ^ int(aux in row)
+                if values.setdefault(aux, value) != value:
+                    raise ValueError("conflicting output values at one parent setting")
         else:
             scope = tuple(sorted(ids-{aux}))
             if -aux not in row or len(scope) != 2:
@@ -270,7 +303,7 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
             setting = tuple(int(-x in row) for x in scope)
             if tails.setdefault(aux, (scope, setting)) != (scope, setting):
                 raise ValueError("inconsistent gate tail")
-    if guards.keys() != tails.keys():
+    if guards.keys() != tails.keys() or guards.keys() != values.keys():
         raise ValueError("every gate needs its four guard rows and its parent tail")
     parent_ids = sorted({v for scope, _ in tails.values() for v in scope})
     pid = {v: i for i, v in enumerate(parent_ids)}
@@ -279,34 +312,42 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
         scope, setting = tails[aux]
         if setting in copies[o]:
             raise ValueError("duplicated forbidden parent row")
-        copies[o][setting] = (scope, t)
+        copies[o][setting] = (scope, t, aux)
     edges = Counter()
-    groups, reads, letters = [], [], []
+    groups, reads, letters, work_ids = [], [], [], []
 
-    def add(group, scope=()):
+    def add(group, scope=(), names=()):
         groups.append(group)
         reads.append(scope)
+        work_ids.append(names)
         return len(groups)-1
 
     output = {}
     for o, gates in sorted(copies.items()):
-        if gates.keys() != set(ROWS) or len({s for s, _ in gates.values()}) != 1:
-            raise ValueError("incomplete four-row XOR copy")
+        if gates.keys() != set(ROWS) or len({info[0] for info in gates.values()}) != 1:
+            raise ValueError("incomplete four-setting output packet")
         ports = (index[pin[o]], *(index[gates[r][1]] for r in ROWS))
         scope = gates[ROWS[0]][0]
         edges[scope] += 1
-        output[o] = add(Group("copy", ports, tuple(product(BITS, repeat=5)), (0, 0)),
-                        tuple(pid[x] for x in scope))
+        auxiliaries = tuple(gates[r][2] for r in ROWS)
+        table = tuple(values[aux] for aux in auxiliaries)
+        output[o] = add(Group("copy", ports, tuple(product(BITS, repeat=5)), (0, 0), table),
+                        tuple(pid[x] for x in scope), (o, *auxiliaries))
+    if not edges or set(pid) & output.keys() or not set(pid) <= pin.keys():
+        raise ValueError("the printed body must have separate inputs and outputs")
+    work_sites = [pin[x] for x in (*pid, *output)] + [t for t, _ in guards.values()]
+    if len(set(work_sites)) != len(work_sites):
+        raise ValueError("every source variable and original clause needs its own selector slot")
+    degrees = Counter()
     neighbors = defaultdict(set)
     for (u, v), count in edges.items():
-        if count != 24:
-            raise ValueError("each path edge requires 24 distinct copies")
+        degrees[u] += count
+        degrees[v] += count
         neighbors[u].add(v)
         neighbors[v].add(u)
-    ends = [u for u in parent_ids if len(neighbors[u]) == 1]
-    if len(ends) != 2 or any(len(neighbors[u]) > 2 for u in parent_ids):
-        raise ValueError("the parent graph must be a path")
-    seen, todo = set(), [ends[0]]
+    if max(degrees.values()) > 66:
+        raise ValueError("a parent feeds more than 66 output packets")
+    seen, todo = set(), [parent_ids[0]]
     while todo:
         u = todo.pop()
         if u not in seen:
@@ -314,9 +355,12 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
             todo.extend(neighbors[u]-seen)
     if seen != set(parent_ids):
         raise ValueError("the parent graph must be connected")
-    reward = {x: add(Group("reward", (index[t],), ((0,), (1,)))) for x, t in pin.items()
+    reward = {x: add(Group("reward", (index[t],), ((0,), (1,))), names=(x,)) for x, t in pin.items()
               if x not in output and x not in pid}
+    if Counter(pin[x] for x in reward) != Counter(selectors):
+        raise ValueError("each selector needs one private reward")
     probes = 0
+    printed_slots = Counter()
     for row in clauses:
         if len(row) == 1:
             g = add(Group("probe", (index[row[0]],), ((),)))
@@ -340,16 +384,36 @@ def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=N
             head = 1+5*ROWS.index(setting)
             if any(abs(x) == t for x in row):
                 tv, ov, av = (int(-x in row) for x in (t, o, aux))
-                guard = int(ov != (setting[0] ^ setting[1]))
+                guard = int(ov != values[aux])
                 if av != 1-(tv & guard):
-                    raise ValueError("guard truth table differs from the printed XOR predicate")
+                    raise ValueError("guard truth table differs from the decoded output predicate")
                 slot = head+2*tv+guard
             else:
                 slot = head+4
+            printed_slots[g, slot] += 1
         letters.append((g, slot))
+    if any(printed_slots[g, slot] != repeat for g in output.values() for slot in range(1, 21)):
+        raise ValueError("the five clauses of every private gate must have the printed multiplicity")
     if probes != 1:
         raise ValueError("the physical ring must have a single neutral probe")
     ring = DispersedRing(len(selectors), groups, letters, demand_after, spacer,
                          F(2559, 2560)**repeat, demand_step)
     given = {} if pins is None else {pid[x]: b for x, b in pins.items()}
-    return tuple(parent_ids), ParentStage(ring, reads, len(parent_ids), given)
+    return DecodedGateBody(tuple(parent_ids), tuple(selectors), tuple(work_ids),
+                           ParentStage(ring, reads, len(parent_ids), given))
+
+
+def from_private_clauses(clauses, spacer, demand_after, pins=None, demand_step=None):
+    """Recover the sorted parent identifiers and stage of the unsigned 24-copy XOR path."""
+    body = decode_gate_body(clauses, spacer, demand_after, pins, demand_step)
+    copies = Counter()
+    for group, scope in zip(body.stage.base.groups, body.stage.reads):
+        if group.kind == "copy":
+            if group.table != (0, 1, 1, 0):
+                raise ValueError("expected unsigned XOR")
+            copies[scope] += 1
+    degree = Counter(v for edge in copies for v in edge)
+    if (any(count != 24 for count in copies.values()) or max(degree.values()) > 2 or
+            sum(d == 1 for d in degree.values()) != 2):
+        raise ValueError("expected 24 distinct copies along each edge of a connected path")
+    return body.parent_ids, body.stage

@@ -227,15 +227,15 @@ class Group:
     sites: tuple
     words: tuple
     parents: tuple = ()
+    table: tuple = (0, 1, 1, 0)
 
     def controls(self, tau, word):
         t = tau[self.sites[0]]
         if self.kind == "copy":
             out, *gates = word
             controls = [int(t or not out)]
-            for row, site, gate in zip(ROWS, self.sites[1:], gates):
-                controls.extend(packet(tau[site], gate, int(out == (row[0] ^ row[1])),
-                                       self.parents != row))
+            for row, site, gate, value in zip(ROWS, self.sites[1:], gates, self.table):
+                controls.extend(packet(tau[site], gate, int(out == value), self.parents != row))
             return controls
         if self.kind == "reward":
             return (int(t or not word[0]),)
@@ -323,7 +323,9 @@ class DispersedRing:
 
     def make_chart(self, b):
         empty = self.isolated((b,) * self.n, {})
-        rates = [self.penalty] * self.n + [self.kappa] * len(self.letters)
+        # With one selector the majority cap excludes it from every component.
+        selector_rate = min(self.penalty, F(1, 2**96)) if self.n == 1 else self.penalty
+        rates = [selector_rate] * self.n + [self.kappa] * len(self.letters)
 
         def activity(component):
             if 2 * sum(v < self.n for v in component) > self.n:
