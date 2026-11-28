@@ -12,6 +12,26 @@ from passive_packet_perfect_sample import coin
 from physical_xor_parent_law import ParentStage, decode_gate_body
 
 
+def nonpositive_direction(matrix):
+    """Eliminate a symmetric integer matrix in place. Return a rational witness or None."""
+    n = len(matrix)
+    previous = 1
+    for k in range(n):
+        pivot = matrix[k][k]
+        if pivot <= 0:
+            v = [F(0)]*n
+            v[k] = F(1)
+            for i in reversed(range(k)):
+                v[i] = -sum(matrix[i][j]*v[j] for j in range(i+1,k+1))/matrix[i][i]
+            return tuple(v)
+        for i in range(k+1, n):
+            for j in range(i, n):
+                entry = (pivot*matrix[i][j] - matrix[i][k]*matrix[k][j]) // previous
+                matrix[i][j] = matrix[j][i] = entry
+        previous = pivot
+    return None
+
+
 def certify_expansion(neighbors):
     """Certify lambda_2 of the multigraph Laplacian exceeds 4/5 by exact elimination."""
     n = len(neighbors)
@@ -21,16 +41,8 @@ def certify_expansion(neighbors):
     matrix = [[4 - 5*neighbors[i][j] for j in range(n)] for i in range(n)]
     for i, row in enumerate(neighbors):
         matrix[i][i] += 5*sum(row.values()) - 4
-    previous = 1
-    for k in range(n):
-        pivot = matrix[k][k]
-        if pivot <= 0:
-            raise ValueError("the printed parent graph lacks the required spectral certificate")
-        for i in range(k+1, n):
-            for j in range(i, n):
-                entry = (pivot*matrix[i][j] - matrix[i][k]*matrix[k][j]) // previous
-                matrix[i][j] = matrix[j][i] = entry
-        previous = pivot
+    if nonpositive_direction(matrix) is not None:
+        raise ValueError("the printed parent graph lacks the required spectral certificate")
 
 
 def recover_gauge(count, signed_edges):
@@ -59,6 +71,8 @@ def recover_gauge(count, signed_edges):
 class ObservedCutStage(ParentStage):
     """Three physical charts with a deterministic baseline for every free parent."""
 
+    reference_gauge = staticmethod(recover_gauge)
+
     def __init__(self, source, observations):
         if source.pins:
             raise ValueError("this conditioning takes all parent bits as unknown")
@@ -83,8 +97,8 @@ class ObservedCutStage(ParentStage):
             self.neighbors[v][u] += 1
             edges.append((u, v, observations[g] ^ group.table[0]))
             groups[g] = replace(group, words=tuple(w for w in group.words if w[0] == observations[g]))
-        gauge = recover_gauge(self.count, edges)
         certify_expansion(self.neighbors)
+        gauge = self.reference_gauge(self.count, edges)
         self.anchors = ((0,)*self.count, gauge, tuple(1-x for x in gauge))
         self.base = DispersedRing(source.base.n, groups, source.base.letters, source.base.demand_after,
                                   source.base.spacer, source.base.penalty, source.base.demand_step)
@@ -201,10 +215,14 @@ class ObservedCutStage(ParentStage):
         return F(lo, upper), min(F(1), F(hi, lower))
 
 
-def from_consistent_cut_clauses(clauses, spacer, demand_after, output_pins, demand_step=None):
-    """Read the physical layout and a total consistent assignment indexed by printed output names."""
-    body = decode_gate_body(clauses, spacer, demand_after, demand_step=demand_step)
+def group_observations(body, output_pins):
     copies = {names[0]: g for g, names in enumerate(body.work_ids) if body.stage.base.groups[g].kind == "copy"}
     if copies.keys() != output_pins.keys():
         raise ValueError("the observations must match exactly the printed output identifiers")
-    return replace(body, stage=ObservedCutStage(body.stage, {g: output_pins[v] for v, g in copies.items()}))
+    return {g: output_pins[v] for v, g in copies.items()}
+
+
+def from_consistent_cut_clauses(clauses, spacer, demand_after, output_pins, demand_step=None):
+    """Read the physical layout and a total consistent assignment indexed by printed output names."""
+    body = decode_gate_body(clauses, spacer, demand_after, demand_step=demand_step)
+    return replace(body, stage=ObservedCutStage(body.stage, group_observations(body, output_pins)))

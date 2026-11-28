@@ -264,6 +264,15 @@ class ParentStage:
                     return h
         return draw
 
+    def prepare_full_sampler(self):
+        parent_draw = self.prepare_sampler()
+
+        def draw(rng=None):
+            rng = SystemRandom() if rng is None else rng
+            parents = parent_draw(rng)
+            return parents, self.fixed_parents(parents).prepare_sampler()(rng)
+        return draw
+
 
 def parent_path(k, sites, repeat, coupling, spacer, order=None, pins=None, probe_site=0,
                 demand_after=None, demand_step=None):
@@ -301,13 +310,10 @@ class DecodedGateBody:
 
     def prepare_sampler(self):
         """Return an exact draw of all named Boolean variables and the cyclic colors."""
-        parent_draw = self.stage.prepare_sampler()
+        full_draw = self.stage.prepare_full_sampler()
 
         def draw(rng=None):
-            rng = SystemRandom() if rng is None else rng
-            parents = parent_draw(rng)
-            completion = self.stage.fixed_parents(parents).prepare_sampler()(rng)
-            return self.named_draw(parents, completion)
+            return self.named_draw(*full_draw(rng))
         return draw
 
 

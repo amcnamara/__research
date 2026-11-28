@@ -192,8 +192,8 @@ class WeightedGas:
                 return certain
 
 
-def chart_factors(gas, width):
-    graph = gas.host
+def chart_factors(gas, width, graph=None):
+    graph = gas.host if graph is None else graph
     for v in sorted(graph):
         lo, hi = gas.bounds(graph, v, width)
         yield graph, v, lo, hi
