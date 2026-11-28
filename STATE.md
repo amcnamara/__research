@@ -1,5 +1,9 @@
 # Research state
 
+## Direct hyperplane rounding on the signed odd-cycle chain · November 28, 2026
+
+Under the minimum-Frobenius tie-break, direct Gaussian rounding has superpolynomially small probability of passing at the registered gap, even with polynomial retries. Cross-block correlations on the connected chain satisfy a cutwise squared-norm bound. Another globally optimal Gram aligns the block losses and yields a perfect word with probability \(1/2+3\arcsin(1/8)/\pi\). [Proof and rational minimizers](branches/direct-hyperplane-rounding-on-the-odd-cycle-chain.md)
+
 ## Global signed-triangle Gram selection · November 28, 2026
 
 On a connected chain of satisfiable 21-row NAE blocks every globally optimal Gram selects three mutually inconsistent core oppositions per block, each by a strict $3/8$ margin. The reoptimized selected-edge mean error is exactly $1/28$. A rational rank-three Gram and a sum-of-squares identity certify the whole optimal face. The fair fallback passes with probability below $3^{-k}$ for $k$ blocks. The source-to-cover construction carries the failure of exact consistency to its specified cubic four-site cover. [Theorem, stability and scope](branches/when-the-global-nae-gram-selects-an-odd-cycle.md)
