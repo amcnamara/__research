@@ -48,3 +48,5 @@ In the actual rejection implementation the unnormalized reduced target is bounde
  b_+^M R(H_0+H_1)\max\{h_1D_s/\beta_1,h_0/\beta_0\}\,q .
 \]
 All quantities here, including \(D_s\) by even wall-count enumeration, are available in polynomial bit time for fixed rational penalty and polynomial \(s\). The true normalizer is at least \(b_-^M(H_0+H_1)\); dividing gives the same upper bound as for \(D_{\rm ph}\). The optimal single-envelope cost is \(D_{\rm ph}\) by definition. Thus the computable envelope also achieves the sharper relative limit under mass-proportional anchors. [Exact wall count recurrence](../experiments/equality_cycle_cluster_burn_in.py)
+
+The exact checker verified 144 source envelope comparisons and eight joint moment/envelope comparisons on 8,192 reduced atoms with nine actual Margulis selector sites. The bridge perturbation in that finite control is a synthetic factor in the allowed interval which depends on a private gate bit. The theorem for the physical ring uses the proved bridge interval and complete ternary conditional. [Reproducer](../experiments/physical_burn_in_on_the_equality_cycle.py)
