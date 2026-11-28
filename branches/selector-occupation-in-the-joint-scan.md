@@ -17,6 +17,8 @@ Thus the window ending at \(D_{11}=14.4144259065\ldots\) is included. This endpo
 
 For a concrete joint test, fix \(0<\gamma<2e^{-42}\). At time 14 the fraction of native clauses whose three raw sites have never rung has mean \(e^{-42}>\gamma/2\). Their indicators use independent clocks at cyclic distances greater than two, so bounded-degree coloring and concentration put the actual fraction above \(\gamma/2\) with exponentially high probability. All those clauses have been false throughout. A union bound with the occupation estimate shows that on the same trajectories **every window ending in \([13,14]\) meets the occupation bound and no word passes through time 14**. This comparison uses the stated small-gap regime. [Untouched-triple loss bound](cold-joint-scan-on-the-positive-triple-cycle.md#clause-loss-and-an-explicit-early-witness-event)
 
+For every allowed fixed $\gamma$, the thermal loss estimate gives a comparison throughout both attained occupation intervals. Even if a proposal selects any visited raw word from polynomially many runs, edits $98\lambda n$ sites, and chooses the full conditional afterward, its physical second moment is exponential. The lower bound lasts until $\log(1/(128\lambda))/3>42$ sweeps at the original strengths. [Thermal loss after editing the visited word](editing-untouched-triples-in-the-cold-scan.md)
+
 For the uniform discrete scan, let \(S\) be its number of microscopic sites and let \(A_h\) count active selectors immediately after step \(h\). With probability \(1-e^{-\Omega(n)}\),
 \[
       S^{-1}\sum_{h=k-12S}^{k-1} A_h>n/20
