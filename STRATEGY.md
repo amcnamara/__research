@@ -30,7 +30,7 @@ Retire uniform choice of a failed old clause followed by a uniform literal flip 
 
 ## Shared orientations in a parity proposal
 
-Use the exact joint table draw as a control for a proposed approximation to one round of observations. For opposed pairs, splitting the two parity lists independently costs exponentially even with polynomially many product charts. The optimal finite product mixture is characterized by a partition of the orientations. A prefix with $t$ shared bits gives an executable comparison with cost $2^{m-t}$. For overlapping binary relations, first compute their connected components and the two possible orientations of each free component. [Joint sampler and product bounds](branches/sampling-disjoint-tables-of-physical-path-parities.md)
+Use the exact joint table draw as a control for a proposed approximation to one round of observations. For opposed pairs, splitting the two parity lists independently costs exponentially even with polynomially many product charts. The optimal finite product mixture is characterized by a partition of the orientations. Use the exact collision formula to evaluate a random hash partition. When its bins can be enumerated, sample one bin from the target, reweight it by its local score sum and draw the two lists independently within it. A prefix with $t$ shared bits gives an executable comparison with cost $2^{m-t}$. For overlapping binary relations, first compute their connected components and the two possible orientations of each free component. [Joint sampler and product bounds](branches/sampling-disjoint-tables-of-physical-path-parities.md) · [Hash and small-bin guarantees](branches/hashing-and-scoring-bins-of-physical-orientations.md)
 
 ## Exact controls for the coupled parity readout
 
