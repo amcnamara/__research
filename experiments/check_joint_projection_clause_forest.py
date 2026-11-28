@@ -7,6 +7,7 @@ from random import Random
 
 from anchored_independent_center_trap import zero_gauge
 from check_forest_after_bounded_elimination import signed_relabel, site_count
+from compiling_clauses_into_two_site_projections import host_clause, nand_output
 from forest_after_bounded_elimination import ReducedForest, protected_cells, square_links
 from joint_projection_clause_forest import ProjectedForest, merge_zero_tests, minimal_clauses
 from sampling_a_forest_after_literal_contraction import degree_four_presentation, lift_to_printed
@@ -26,9 +27,7 @@ def joint_cells(k, petals=32, weight=256, common_fields=16, tip_fields=6, links=
             next_site += 3
             tips.append(z)
             # Interleaving makes even the degree-four presentation have distinct work rows.
-            for _ in range(weight):
-                rows.extend([(a, b, d), (-d, z)])
-            rows.extend([(-d, e), (-e, z), (-e, z, a)])
+            rows.extend(host_clause((a, b, z), d, e, weight))
         for hub in (a, b, *tips):
             for _ in range(common_fields if hub in (a, b) else tip_fields):
                 y = next_site
@@ -38,7 +37,7 @@ def joint_cells(k, petals=32, weight=256, common_fields=16, tip_fields=6, links=
         for y, other in zip(witnesses, witnesses[1:]+witnesses[:1]):
             r = next_site
             next_site += 1
-            rows.extend([(y, r), (other, r), (-y, -other, -r)])
+            rows.extend(nand_output(y, other, r))
         cells.append((a, b, tips, witnesses))
     if links is None:
         links = [(i, (i+1) % k) for i in range(k)]
