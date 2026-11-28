@@ -7,6 +7,7 @@ from math import exp, log
 from random import Random
 
 from anchored_independent_center_trap import zero_gauge
+from passive_augmented_window_sample import AugmentedWindowRing
 from repairing_printed_failed_clauses import failed, walk
 from two_block_raw_spin_search import loss
 
@@ -50,6 +51,25 @@ def frontend(k, arcs):
         for x in (2*i+1, 2*i+2):
             rows.append((-x, 2*j+1, 2*j+2))
     return rows
+
+
+def template_witness(rows):
+    """Recover a perfect word from signed, permuted, compact rows of the family."""
+    signs = Counter(v for row in rows for v in row)
+    degree = Counter(abs(v) for row in rows for v in row)
+    word = [0]*max(degree)
+    work = [r for r in rows if all(degree[abs(v)] != 8 for v in r)]
+    cores = {abs(v) for r in work for v in r}
+    for x in cores:
+        word[x-1] = int(signs[x] < signs[-x])
+    for row in rows:
+        if any(abs(v) in cores and degree[abs(v)] == 7 for v in row):
+            for v in row:
+                if degree[abs(v)] == 8:
+                    word[abs(v)-1] = int(v < 0)
+    if loss(word, rows):
+        raise ValueError("the inferred template word fails a printed clause")
+    return tuple(word)
 
 
 def units(bits, pinned):
@@ -138,7 +158,7 @@ def main():
     assert h(F(1, 10))*4-2*log(2) < -.08
     assert 9*exp(1.5/16384)/(8*16384) < 1/6528
     assert F(17, 32)-F(79, 156) == F(31, 1248)
-    checks = flips = 0
+    checks = flips = decodes = 0
     for k in (4, 16, 64):
         arcs = small if k == 4 else oriented_graph(k, rng)
         rows = frontend(k, arcs)
@@ -150,6 +170,9 @@ def main():
         assert total_units(origin, k) == 28*k
         assert loss([0]*(7*k), rows) == loss(origin, signed) == 0
         assert loss([0]*(7*k), signed) == loss(origin, rows) >= 2*k
+        if k == 4:
+            ring = AugmentedWindowRing.from_frontend(signed, 1775*21504, 20, 4)
+            assert len(ring.window) == 9 and max(map(len, ring.ports)) <= 59
         for _ in range(100):
             word = tuple(rng.randrange(2) for _ in origin)
             score = loss(word, rows)
@@ -171,10 +194,23 @@ def main():
             checks += 1
         end, score, step = walk(signed, (0,)*(7*k), F(len(rows), 32), 5000, rng)
         assert loss(end, signed) == score
+        permutation_rng = Random(7253+k)
+        for _ in range(15):
+            labels = list(range(1, 7*k+1))
+            permutation_rng.shuffle(labels)
+            labels = [v*permutation_rng.choice((-1, 1)) for v in labels]
+            shuffled = []
+            for row in rows:
+                emitted = [labels[abs(v)-1]*(1 if v > 0 else -1) for v in row]
+                permutation_rng.shuffle(emitted)
+                shuffled.append(emitted)
+            permutation_rng.shuffle(shuffled)
+            assert loss(template_witness(shuffled), shuffled) == 0
+            decodes += 1
         print(f"{2*k} sites, {len(rows)} old rows, start loss {loss(origin, rows)}, "
               f"{step} flips, final loss {score}, threshold {F(len(rows), 32)}")
     print(f"{pins} pin and {crosses} crossing flips, {boxes} occupancy patterns, "
-          f"{checks} gauged words, {flips} global literal transitions")
+          f"{checks} gauged words, {flips} global literal transitions, {decodes} blind decodes")
 
 
 if __name__ == "__main__":
