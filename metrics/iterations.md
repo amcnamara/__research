@@ -1365,3 +1365,7 @@ The signed `bb3b3ac2` checker independently reproduced 1,875 weighted one-bit op
 ## Corrected active diamond proposals on the full physical source · November 28, 2026 UTC
 
 Some legal layout of every sufficiently long anchor-joined diamond chain gives exponential source cost for every mixture of the corrected active sampler and passive product at the original fixed strengths. The test preserves every internal relative pattern and the total bridge-wall count. It also covers exchangeable bridge locations with arbitrary global lift. An evaluable uniform-field transfer passes this event. Checked 24 exact ternary transfer ratios with 64 selectors, 16,384 conditional words and 8,736 field-weighted words. [Proof](../branches/corrected-diamonds-in-the-physical-source.md) · [Checker](../experiments/corrected_diamond_physical_windows.py)
+
+## Sign queries on a path with two edge strengths · November 28, 2026 UTC
+
+Clean-archive replay at `07af885c` verified 1,344 adaptive transcripts, 1,344 joint atoms including rare corners, the strict two-edge gain and twelve 55-digit saddle expansions. With 240 edges, rates $1/5$ and $1/3$, and 128 unread, the constructed moment was 3.0845767 at the targeted split and 399.9764813 at equal class counts. The homogeneous control passed 9,216 transcripts and 768 atoms. [Proof](../branches/sign-queries-at-two-thermal-rates.md) · [Checker](../experiments/unequal_signed_path_queries.py)
