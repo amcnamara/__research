@@ -159,6 +159,15 @@ def main():
     g2 = [[sum(x*y for x,y in zip(a,b)) for b in planar] for a in planar]
     rows = [(1,2,5),(-3,-4,1),(4,3,-2)]
     assert score(rows, decode(g2, rows)) == 0
+    # Finite-precision separation on the proposed rational six-site equality.
+    anchors = [(F(1),0,0), (F(1,3),F(2,3),F(2,3)), (0,F(1),0)]
+    weights = [(F(2,3),-1,F(4,3)), (0,1,F(-4,3)), (F(-1,2),F(3,2),-1)]
+    targets = [(F(1,3),F(2,3),F(-2,3)), (F(1,3),F(-2,3),F(2,3)), (0,0,1)]
+    for coeff, target in zip(weights, targets):
+        assert tuple(sum(c*v[j] for c,v in zip(coeff, anchors)) for j in range(3)) == target
+    residual_factor = 2 * sum(1 + sum(map(abs,c)) for c in weights)
+    assert residual_factor == F(68,3)
+    assert F(15,4*10000) + residual_factor / 100 < F(1,3) - F(1,20000)
     print(f"Rank-four example with two noncommuting components, {checked} imperfect signed test lists,"
           " three commuting controls and one planar control passed.")
 
