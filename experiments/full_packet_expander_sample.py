@@ -1,17 +1,21 @@
 """Exact full draws on the grouped signed-expander compiler at its original strengths.
 
 Use FullPacketSampler(PacketRing.double(side, a, J, K)).sample() for the
-degree-nine family. For a frustrated graph pass a binary reference word with
-the certified switched Laplacian margin. The compiler parameters and selector
-expander are those of the original construction, as stated in the proof.
+degree-nine family and FullPacketSampler.joined_regions(side, a, J, K).sample()
+for the two indexed Margulis regions. For a frustrated graph pass a binary
+reference word with the certified switched Laplacian margin. The compiler
+parameters and selector expander are those of the original construction.
 """
 from collections import deque
 from fractions import Fraction
+from functools import cached_property
 from itertools import product
+from math import isqrt
 from random import Random, SystemRandom
 
 from bounded_activity_chart_choice import choose_chart
 from passive_packet_perfect_sample import Block, PacketRing, perfect_gas
+from sampler_local_views import joined_edges, mgg_edges
 from source_ground_certificates import is_psd
 
 
@@ -62,13 +66,21 @@ def checked_reference(ring, word):
 
 
 class PacketChart:
-    def __init__(self, ring, active, raw_center, prefer_raw_tie):
+    def __init__(self, ring, active, raw_center, prefer_raw_tie=False, *, regional_ties=None):
         self.ring = ring
         self.active = active
         self.prefer_raw_tie = prefer_raw_tie
         selectors = frozenset(range(ring.n, ring.cut_start))
         self.center = raw_center | selectors if active else raw_center
-        self.empty_mass = ring.mass(self.center)
+        self.caps = [(selectors, not active)]
+        if active:
+            if regional_ties is None:
+                regional_ties = ((frozenset(range(ring.n)), prefer_raw_tie),)
+            self.caps.extend(regional_ties)
+
+    @cached_property
+    def empty_mass(self):
+        return self.ring.mass(self.center)
 
     def defect_counts(self, marks):
         raw = sum(v < self.ring.n for v in marks)
@@ -76,18 +88,22 @@ class PacketChart:
         return raw, selectors
 
     def activity(self, component):
-        raw, selectors = self.defect_counts(component)
-        if 2*selectors > self.ring.N or (self.active and 2*raw > self.ring.n):
+        if not self.within_caps(component, canonical=False):
             return Fraction(0)
         mass = self.ring.mass(self.center ^ component)
         return Fraction(mass, self.empty_mass)
 
+    def within_caps(self, marks, canonical):
+        for region, accept_tie in self.caps:
+            twice_defects = 2 * len(region.intersection(marks))
+            if twice_defects > len(region):
+                return False
+            if canonical and twice_defects == len(region) and not accept_tie:
+                return False
+        return True
+
     def canonical(self, marks):
-        raw, selectors = self.defect_counts(marks)
-        if 2*selectors > self.ring.N or (self.active and 2*selectors == self.ring.N):
-            return False
-        return (not self.active or 2*raw < self.ring.n
-                or (2*raw == self.ring.n and self.prefer_raw_tie))
+        return self.within_caps(marks, canonical=True)
 
 
 class FullPacketSampler:
@@ -98,6 +114,34 @@ class FullPacketSampler:
         self.charts = (PacketChart(ring, False, frozenset(), False),
                        PacketChart(ring, True, center, True),
                        PacketChart(ring, True, other, False))
+
+    @classmethod
+    def joined_regions(cls, side, repeat, coupling, spacer):
+        """Build the indexed equality graph with one cross edge per 64 raw pairs."""
+        if side < 8 or side % 8:
+            raise ValueError("the regional side length must be a positive multiple of eight")
+        size = side**2
+        edges = joined_edges(side)
+        selector_side = isqrt(2*size + 2*len(edges) - 1) + 1
+        ring = PacketRing(2*size, edges, selector_side**2, mgg_edges(selector_side),
+                          repeat, coupling, spacer, raw_parities=[0] * len(edges))
+        # The indexed matching has a separate cut certificate within each half.
+        # Its two mixed reference words do not obey the global margin check.
+        sampler = cls.__new__(cls)
+        sampler.ring = ring
+        sampler.charts = cls._regional_charts(ring)
+        return sampler
+
+    @staticmethod
+    def _regional_charts(ring):
+        midpoint = ring.n // 2
+        regions = (frozenset(range(midpoint)), frozenset(range(midpoint, ring.n)))
+        charts = [PacketChart(ring, False, frozenset())]
+        for phases in product(range(2), repeat=2):
+            center = frozenset().union(*(region for region, phase in zip(regions, phases) if phase))
+            ties = [(region, phase == 0) for region, phase in zip(regions, phases)]
+            charts.append(PacketChart(ring, True, center, regional_ties=ties))
+        return tuple(charts)
 
     def sample(self, rng=None):
         """Return raw bits, selectors, private bits and every physical ternary spin."""
@@ -115,9 +159,51 @@ class FullPacketSampler:
                 return self.ring.complete(booleans, rng)
 
 
+def check_regional_charts():
+    # Print the smallest permitted geometry and inspect its actual matching sites.
+    sampler = FullPacketSampler.joined_regions(8, 1, 1, 1)
+    ring = sampler.ring
+    work = [block for block in ring.blocks if block.kind == "work"]
+    crossings = [b.sites[:2] for b in work if b.sites[0] // 64 != b.sites[1] // 64]
+    assert crossings == [(0, 64)] and all(b.required_parity == 0 for b in work)
+    assert ring.N >= ring.n + 2 * len(work) and max(map(len, ring.ports)) <= 48
+    assert len(sampler.charts) == 5
+
+    # On literal packets test every spin word, both selector phases and their tie.
+    edges = [(0, 1), (2, 3), (0, 2)]
+    ring = PacketRing(4, edges, 10, [(0, 1)], 1, 1, 1, raw_parities=[0]*3)
+    charts = FullPacketSampler._regional_charts(ring)
+    assignments = 0
+    for raw_bits in product(range(2), repeat=4):
+        raw = frozenset(i for i, bit in enumerate(raw_bits) if bit)
+        expected_center = frozenset(i for pair in ((0, 1), (2, 3))
+                                    if all(raw_bits[j] for j in pair) for i in pair)
+        for selector_count in (0, 5, 10):
+            selectors = frozenset(range(4, 4 + selector_count))
+            for opened in (frozenset(), frozenset({ring.cut_start + 1})):
+                actual = raw | selectors | opened
+                kept = [c for c in charts if c.canonical(c.center ^ actual)]
+                assert len(kept) == 1
+                chart, = kept
+                assert chart.active == (selector_count > 5)
+                if chart.active:
+                    assert chart.center.intersection(range(4)) == expected_center
+                marks = actual ^ chart.center
+                assert chart.activity(marks) * chart.empty_mass == ring.mass(actual)
+                assignments += 1
+    # A whole flipped region is only half of the raw system. It exceeds its own cap.
+    assert all(c.activity(frozenset({0, 1})) == 0 for c in charts[1:])
+    # A component may reach a regional tie even in a chart that loses the final tie.
+    for c in charts[1:]:
+        tie = frozenset({0, 2})
+        assert c.activity(tie) > 0
+        assert c.canonical(tie) == (not c.center.intersection(range(4)))
+    return assignments
+
+
 def check():
+    regional = check_regional_charts()
     # Literal transfer symmetry when a printed endpoint variable is complemented.
-    from sampler_local_views import mgg_edges
     raw = [(0, 1)]
     neg = PacketRing(2, raw, 4, mgg_edges(2), 1, 1, 1)
     pos = PacketRing(2, raw, 4, mgg_edges(2), 1, 1, 1, raw_parities=[0])
@@ -175,8 +261,23 @@ def check():
     rng = Random(42017)
     draws = [sampler.sample(rng) for _ in range(96)]
     assert {frozenset(), frozenset((0, 2, 3)), frozenset((1, 2, 3))} <= set(draws)
+
+    class RegionalDiluteRing(DiluteRing):
+        @staticmethod
+        def mass(marked):
+            if {2, 3} <= marked:
+                weight = 2 + int(0 in marked) + 2 * int(1 in marked)
+                return weight * (Fraction(1, 1 << 35) if 4 in marked else 1)
+            return DiluteRing.mass(marked)
+
+    regional_sampler = FullPacketSampler(RegionalDiluteRing())
+    regional_sampler.charts = FullPacketSampler._regional_charts(regional_sampler.ring)
+    samples = {regional_sampler.sample(rng) for _ in range(96)}
+    assert {c.center for c in regional_sampler.charts} <= samples
     print("Verified 128 literal canonical assignments, 32 signed transfers, "
-          "32 expanded mixture identities and 96 complete dilute chart draws.")
+          "32 expanded mixture identities and 96 complete dilute chart draws. "
+          f"Verified {regional} five-chart literal assignments, 96 five-chart dilute "
+          "draws, and the indexed side-eight layout.")
 
 
 if __name__ == "__main__":
