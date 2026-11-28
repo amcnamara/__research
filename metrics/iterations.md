@@ -1389,3 +1389,7 @@ The signed `e4ce20ea` archive verified the radial minimum over 262,400 words, su
 ## Expected sign reads on a thermal theta graph · November 28, 2026 UTC
 
 The signed `8e175a36` archive reproduced 139,264 spin probabilities across all signings and 1,724 stopping-dual inequalities. On 48 edges at $p=1/8$ the finite cutoff repaired 13 negative rank-two count triples and verified 4,913 joint error layers. The six-edge $p=1/4$ mean parity $-1/38$ was independently confirmed. [Proof](../branches/exact-sign-reads-on-a-theta-graph.md) · [Checker](../experiments/theta_sign_queries.py)
+
+## Center-side bridge edits on the XOR-star chain · November 28, 2026 UTC
+
+The daf4535a archive verified 133,152 disjoint-read inequalities, 289 rational one-star transports and 5,952 conditional printed distances. Its five fixtures checked 5,952 two-side product probabilities and every one of their 992 possible center words. With 1,024 stars the explicit rational sampler has edit cap 992. [Transport theorem](../branches/center-side-bridges-on-the-xor-star-chain.md) · [Exact checker](../experiments/center_side_star_repairs.py)
