@@ -20,15 +20,15 @@ def _private_matrices(law, b, mode):
         start = i % law.n
         present = mode != "open" or start != 0
         helper = mode != "open" or start > 1
+        source = i + law.n - 1 if mode == "closed" and start == 0 else i-1
+        corner = law.helper_corners[source]
         current_b = (b >> i) & 1
         wall = current_b == ((previous >> i) & 1)
         table = []
         for left, right in product(range(2), repeat=2):
             half_units = 1 if wall else 2 * int(right == current_b)
             charge = (law.penalty // 2) * half_units if present else 0
-            zero_pair = helper and left == right == 0
-            # The local helper weight at 00 is (1 + 2^-penalty)/2.
-            if zero_pair:
+            if helper and (left, right) == corner:
                 value = ((1 << law.penalty) + 1) << (shift - charge - law.penalty - 1)
             else:
                 value = 1 << (shift - charge)

@@ -10,11 +10,12 @@ from types import SimpleNamespace
 from budgeted_cuts_on_euler_clause_orders import triangle_law
 from known_parent_xor_gas import WeightedGas, chart_selector
 from passive_packet_perfect_sample import coin, weighted_index
+from signed_helper_lap_orbits import print_law
 from walls_on_three_frustrated_triangle_laps import PATTERNS, positions_by_triangle
 
 
 class FourPhaseLaps:
-    def __init__(self, order, penalty_bits=256):
+    def __init__(self, order, penalty_bits=256, *, helper_corners=None):
         self.order = tuple(order)
         self.length = len(self.order)
         self.n = n = self.length // 3
@@ -33,6 +34,14 @@ class FourPhaseLaps:
         self.mask = (1 << self.length)-1
         self.alternating = sum(1 << i for i in range(1, self.length, 2))
         self.starts = sum(1 << (j*n) for j in range(3))
+        self.helper_corners = ((0, 0),)*self.length if helper_corners is None else tuple(map(tuple, helper_corners))
+        if len(self.helper_corners) != self.length or any(pair not in ((0,0), (0,1), (1,0), (1,1))
+                                                          for pair in self.helper_corners):
+            raise ValueError("supply one forbidden private pair per outgoing printed helper clause")
+        left = sum(a << i for i, (a, b) in enumerate(self.helper_corners))
+        right = sum(b << i for i, (a, b) in enumerate(self.helper_corners))
+        self.incoming_corners = tuple((self.previous(left, closed), self.previous(right, closed))
+                                      for closed in (False, True))
         self.full_labels = tuple(tuple(self._slot_bits(v, a) for a in range(32)) for v in range(n))
         rows = [set() for _ in range(n)]
         for i, mark in enumerate(self.order):
@@ -74,8 +83,9 @@ class FourPhaseLaps:
         alternate = (b ^ previous_b) & present
         walls = (present ^ alternate).bit_count()
         paid = (alternate & (h ^ ~b)).bit_count()
-        zero_edges = (helpers & ~(h | previous_h)).bit_count()
-        return walls + 2*paid, zero_edges
+        left, right = self.incoming_corners[mode == "closed"]
+        hits = (helpers & ~((h ^ right) | (previous_h ^ left))).bit_count()
+        return walls + 2*paid, hits
 
     @lru_cache(maxsize=2048)
     def relative_weight(self, half_units, zero_edges):
@@ -86,8 +96,16 @@ class FourPhaseLaps:
 
     @cached_property
     def unit(self):
-        """Absolute native weight of the zero-phase geometry and its alternating private word."""
+        """Common absolute scale before applying helper-corner factors to an alternating phase."""
         return (1 << (2*self.length+1)) * self.t**(3*self.length//2)
+
+    @cached_property
+    def empty_weights(self):
+        return tuple(self.weight(*self.packed([8*p]*self.n), "open") for p in range(4))
+
+    @cached_property
+    def residual_envelope(self):
+        return max(self.empty_weights)/32**self.n
 
     def phase(self, labels):
         counts = Counter(a//8 for v, a in enumerate(labels) if not self.full_labels[v][a][1] & ~self.starts)
@@ -119,6 +137,8 @@ class FourPhaseLaps:
 
     @cached_property
     def literal(self):
+        if any(a or b for a, b in self.helper_corners):
+            return print_law(self.order, self.helper_corners)
         return triangle_law(self.order, [(0, 1)]*self.length, frustrated=range(self.n))
 
     def complete(self, b, h, rng):
@@ -132,7 +152,10 @@ class FourPhaseLaps:
             left = (h >> i) & 1
             right = (h >> ((i+1) % self.length)) & 1
             word[packet.left] = left
-            word[packet.helpers[0]] = rng.randrange(2) if left or right else weighted_index((self.t, 1), rng)
+            if (left, right) == self.helper_corners[i]:
+                word[packet.helpers[0]] = weighted_index((self.t, 1), rng)
+            else:
+                word[packet.helpers[0]] = rng.randrange(2)
         return word
 
     def residual_at(self, rank):
@@ -150,15 +173,17 @@ class FourPhaseLaps:
         if self.penalty < 256:
             raise ValueError("the four-phase envelope requires at least the native cold penalty")
         charts = [PhaseGas(self, p) for p in range(4)]
-        envelope = F(1, 32**self.n)
-        choose = chart_selector([*charts, SimpleNamespace(host=frozenset())], [1, 1, 1, 1, envelope])
+        envelope = self.residual_envelope
+        rank_count = self.integer_scale * envelope
+        assert rank_count.denominator == 1
+        choose = chart_selector([*charts, SimpleNamespace(host=frozenset())], [*self.empty_weights, envelope])
 
         def draw(rng=None):
             rng = SystemRandom() if rng is None else rng
             while True:
                 branch = choose(rng)
                 if branch == 4:
-                    pair = self.residual_at(rng.randrange(self.integer_scale // envelope.denominator))
+                    pair = self.residual_at(rng.randrange(rank_count.numerator))
                 else:
                     pair = charts[branch].majority_pair(rng)
                 if pair is None:
@@ -177,21 +202,31 @@ SUPPORT_RATE = 31*LABEL_RATE
 # larger sizes its s/18 lower bound gives the geometric tail on a degree-six host.
 VACANCY_WIDTH = (sum(36**(s-1)*31**s for s in range(1, 19))*F(1, 1 << 256)
                  + SUPPORT_RATE*(36*SUPPORT_RATE)**18/(1-36*SUPPORT_RATE))
+SIGNED_LABEL_RATE = F(1, 1 << 12)
+SIGNED_RATE = 31*SIGNED_LABEL_RATE
+# Relative to the empty phase, changing s named labels can increase at most
+# six helper factors per name. For larger sets use the 12-bit activity bound.
+SIGNED_VACANCY_WIDTH = (sum(36**(s-1)*31**s*(1 << (6*s)) for s in range(1, 15))*F(1, 1 << 256)
+                        + SIGNED_RATE*(36*SIGNED_RATE)**14/(1-36*SIGNED_RATE))
 
 
 class PhaseGas(WeightedGas):
     def __init__(self, law, phase):
         self.law, self.phase_index = law, phase
         self.baseline = 8*phase
+        self.empty = law.empty_weights[phase]
+        unit_backgrounds = all(weight == 1 for weight in law.empty_weights)
+        self.label_rate = LABEL_RATE if unit_backgrounds else SIGNED_LABEL_RATE
+        self.vacancy_width = VACANCY_WIDTH if unit_backgrounds else SIGNED_VACANCY_WIDTH
         self.options = tuple(tuple(a for a in range(32) if a != self.baseline
                                    and not (law.full_labels[v][a][1] & law.starts)) for v in range(law.n))
-        super().__init__(law.ports, [SUPPORT_RATE]*law.n, self.component_mass, self.thin_labels)
+        super().__init__(law.ports, [31*self.label_rate]*law.n, self.component_mass, self.thin_labels)
 
     def decoration_weight(self, sites, labels):
         word = [self.baseline]*self.law.n
         for v, a in zip(sites, labels, strict=True):
             word[v] = a
-        return self.law.weight(*self.law.packed(word), "open")
+        return self.law.weight(*self.law.packed(word), "open") / self.empty
 
     @lru_cache(maxsize=512)
     def component_mass(self, component):
@@ -213,14 +248,14 @@ class PhaseGas(WeightedGas):
                 return None
             labels.append(self.options[v][slot])
         weight = self.decoration_weight(sites, labels)
-        return dict(zip(sites, labels)) if coin(weight/LABEL_RATE**len(sites), rng) else None
+        return dict(zip(sites, labels)) if coin(weight/self.label_rate**len(sites), rng) else None
 
     def thin_labels(self, component, rng):
         return self.draw_decoration(component, rng) is not None
 
     def bounds(self, graph, v, relative_width):
-        if VACANCY_WIDTH <= relative_width:
-            return F(1), 1+VACANCY_WIDTH
+        if self.vacancy_width <= relative_width:
+            return F(1), 1+self.vacancy_width
         return super().bounds(graph, v, relative_width)
 
     def majority_pair(self, rng):
