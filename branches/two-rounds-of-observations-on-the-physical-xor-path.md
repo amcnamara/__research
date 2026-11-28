@@ -64,6 +64,8 @@ With one parity equation per junction, contracting the fixed matching gives an o
 
 ## Binary tables in both rounds
 
+With a third binary round, the same large-margin decision becomes NP-hard. Two fixed perfect matchings and a single positive OR table on every pair in the last matching give explicit feasible syndromes at both switch values. [Sharp binary-round count](the-first-path-bit-from-three-binary-matchings.md)
+
 With at most two coordinates per table, the union of both rounds is a graph of maximum degree two, counting multiplicity. Fold unary tables into site weights, intersect repeated pair tables, and process each isolated vertex, path or cycle separately. In each homogeneous chart sum the two-state transfer along each component, closing a cycle by conditioning on its first bit. Multiply the component sums and combine the two chart masses. This gives the exact rational reference probability \(G(E)\) of arbitrary binary-table evidence \(E\) in polynomial bit time. Empty support is detected exactly. Applying the physical envelope gives \(\lvert\log_2\Pr(E)-\log_2 G(E)\rvert<K/200\) on nonempty support.
 
 Applying the same transfer with the first bit fixed to either value gives its reference conditional odds. The physical conditional odds differ by a factor in \([1/F,F]\), since each unnormalized numerator and denominator is within a factor \(F\) of the common-scale reference. Zero and forced bits are exact. In particular, when the physical bit is promised to favor one value by odds greater than \(2^{K/200}\), the reference comparison recovers that value deterministically. For moderate odds this estimate alone can allow marginals on both sides of \(1/2\). The binary result is a coarse likelihood and promised decision algorithm.

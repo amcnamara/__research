@@ -1,5 +1,7 @@
 # Research strategy
 
+For binary observations, compare any proposed joint first-bit procedure against the three perfect matchings on a connected simple cubic graph. The two fixed rounds can be prepared together. The remaining matching uses positive OR throughout. Rejection from any two-round prefix takes exponential work even when the prefix law is exact. A uniform estimate of the joint first parity to additive $1/4$ would give SAT in BQP. [Construction and two samplable laws](branches/the-first-path-bit-from-three-binary-matchings.md)
+
 ## Joint inference on the two-round path · November 28, 16:00 UTC
 
 Prioritize the first-edge conditional under the exact formula round and the fixed equality matching. Agreement between exact single-round draws has exponential cost. Even solving whole old-clause guard packets and reconciling every shared old-bit distribution gives the wrong energy ordering on an explicit NO instance. For a proposed replacement, identify how it enforces simultaneous old-clause assignments, then check the fixed bit on both signings of the 640-clause control. The source cell chain admits an exact transfer on its shared articulation bits. Passing that control justifies testing a source with growing separators. A first-bit implementation uniform over the complete promise would give SAT in BQP. [Two-round reduction](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Overlap-consistent counterexample](branches/consistent-packet-marginals-on-the-guarded-first-edge.md)

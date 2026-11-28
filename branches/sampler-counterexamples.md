@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the fixed path with three perfect binary matchings, an exact draw conditioned on any two passes the last round with probability below $2^{-172t}$ for $t$ encoded triples. The fixed two-round law and the positive-OR law can each be sampled exactly, yet their best full-word coupling agrees with probability below $2^{-1774t}$. [Three-round construction and coupling bound](the-first-path-bit-from-three-binary-matchings.md)
+
 ## Forests after exact joint component minimization
 
 On connected degree-four YES inputs, every maximal forest of the projected ternary tests passes the actual occurrence-split verifier with probability below $(199/200)^k$. Including exact multiplicities of all minimizing interiors still gives an upper bound of $(999/1000)^k$. Each removed component has at most two sites. A signed Horn renaming of all tests restores a perfect word on these inputs. [Construction, moment bound and printed replay](forests-of-jointly-projected-ternary-tests.md)
