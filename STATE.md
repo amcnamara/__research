@@ -6,7 +6,9 @@ On the actual passive-start split paired expander, the number of mixed core fibe
 
 ## Overlapping triple cycle · November 28, 2026, 21:49 UTC
 
-For all cyclic consecutive positive OR triples, the critical raw Fourier degree per site for passage is computable and lies strictly between $0.00152043$ and $0.00152536$. A fixed margin below it forces exponentially small passage even with polynomial retries. Above it, rational amplitudes give exact polynomial-time source draws that pass with exponentially high probability. A sixteen-site inequality and a projected order-two Markov law certify the numerical bracket. This cycle has an elementary perfect word. [Sharp variational threshold](branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md) · [Independent four-site and Markov bounds](branches/a-markov-block-bound-on-the-sliding-triple-cycle.md)
+For all cyclic consecutive positive OR triples, the critical raw Fourier degree per site for passage is computable and lies strictly between $0.00152043$ and $0.00152536$. A fixed margin below it forces exponentially small passage even with polynomial retries. Above it, rational amplitudes give exact source draws in expected polynomial bit time that pass with exponentially high probability. A sixteen-site inequality and a projected order-two Markov law certify the numerical bracket. This cycle has an elementary perfect word. [Sharp variational threshold](branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md) · [Independent four-site and Markov bounds](branches/a-markov-block-bound-on-the-sliding-triple-cycle.md)
+
+On the same cycle a raw-degree fraction of $0.002$ suffices for exponentially high verifier passage. At every degree up to $n/5$, the full native importance second moment is at least $(36/35)^n/(T9^k)$ for $T$ trials and $k$ source edits. This includes polynomial retries and edits to one percent of all sites. The bound holds on either five-row printer. [Full-law proof and native controls](branches/unate-source-bits-in-the-full-five-row-law.md)
 
 ## Polynomial degree on individual truth bits · November 28, 2026, 21:35 UTC
 

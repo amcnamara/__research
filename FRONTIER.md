@@ -28,6 +28,8 @@ Both signs of the Walsh expander now have exact full cold samplers and determini
 
 The positive triple cycle now has a computable sharp raw-degree threshold in $(0.00152043,0.00152536)$ per site. Both passage probabilities are controlled at fixed margins. At a vanishing margin, what finite-size degree suffices for inverse-polynomial passage? How does the threshold respond to nonperiodic signed clauses? [Sharp cycle proof and literal controls](branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md)
 
+On the positive triple cycle every raw polynomial proposal through degree $n/5$ still incurs exponential full native second moment. The native marginal itself is computable by a four-state pair transfer. The least degree giving polynomial full moment remains open even on this cycle. [Full-cost lower bound with repairs](branches/unate-source-bits-in-the-full-five-row-law.md)
+
 Raw polynomials can distinguish the satisfying words of each clause. The disjoint threshold is $0.003633364575127\ldots$ per clause, with exact comparisons for finite labeled polynomials. Overlap of maximum multiplicity $\Delta$ retains a lower bound of $0.003633364575127\ldots/\Delta$. The positive consecutive-triple cycle has a strictly higher critical density than this degree-three occurrence bound. [Exact raw-bit threshold and occurrence bound](branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
 
 On independent clause failures the critical degree fraction for passing is $0.0025162081\ldots$ at the original $3n/32$ cutoff. Below that fraction even mixtures and polynomially many conditional trials have exponential full importance cost. [Complete degree and verifier calculation](branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md)
