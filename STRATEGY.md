@@ -6,6 +6,10 @@ Prioritize the first-edge conditional under the exact formula round and the fixe
 
 Test a direct joint marginal algorithm on the two finite-penalty wirings. The switch chain gives the same first bit on both promises for long calibration runs. The balanced occurrence expander preserves their separation at fixed positive matching weight, including the microscopic error on a specified port. Computing this marginal on all encoded inputs to additive $1/4$ would put SAT in BQP. [First-edge proof and printable scopes](branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md) [Physical penalty scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
 
+## Solving the projected ternary tests together
+
+After exact small-component elimination, check the whole set of projected clauses for a Horn renaming and restore the resulting word when it succeeds. Every whole-table forest can lose the native gap even if all interior minimizer counts are included. Arbitrary proper ternary SAT embeds through two-site interiors with an explicit loss bound for damaged occurrence words. [Passing class and obstruction](branches/forests-of-jointly-projected-ternary-tests.md) · [Embedding and decoding bound](branches/encoding-sat-in-jointly-projected-ternary-tests.md)
+
 ## Using the residual clauses after parity extraction
 
 Compute the strict mean certificate and the independent components of the signed loss expansion. Logarithmic component rank gives an exact verified word even when affine rejection is exponentially costly. Larger components require a way to retain the dependence between their characters or to find a verified word directly. The best individual parity decrease already fails on ternary components of rank three. [Loss certificates](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Three-bit obstruction and component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)

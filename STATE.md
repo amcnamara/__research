@@ -14,6 +14,10 @@
 
 **Reviewed revision.** From `0c8a4857c56248c6e0183655f32db66431ee168b` through `f0a922520dae6a223136f31ce76e0563f8e8aafe`, 64 commits and 85 changed paths. The audit proof and the soft-matching handoff above were verified after that cutoff. The next hourly review starts at `f0a922520dae6a223136f31ce76e0563f8e8aafe`.
 
+## Joint elimination before a clause forest
+
+Exact minimization over two-site components can leave ternary tests for which every maximal forest misses the printed verifier with exponentially high probability. The obstruction survives sampling with the full interior-minimizer counts. On the same degree-four inputs a Horn renaming supplies a perfect word. On general inputs in this component class deciding perfect feasibility is NP-complete. [Forest probability and decoder](branches/forests-of-jointly-projected-ternary-tests.md) · [Exact source embedding](branches/encoding-sat-in-jointly-projected-ternary-tests.md)
+
 ## Native SAT loss on the extracted parity space
 
 A sparse Walsh calculation gives a deterministic strict pass whenever the uniform residual mean is at most $m/16$, including equality on YES. Uniform completion can nevertheless require exponentially many retries on connected degree-eight inputs. On a second family even the best single parity pin at every step gives a final loss above threshold for every tie rule. Independent components of the Walsh support of logarithmic rank give exact loss counts and uniform verified draws. [Strict certificate](branches/native-loss-after-extracting-ternary-xor-packets.md) · [Counterexamples and exact generation](branches/connected-residual-clauses-after-parity-extraction.md)
