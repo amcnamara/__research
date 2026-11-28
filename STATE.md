@@ -1,5 +1,9 @@
 # Research state
 
+## Exact cold sampling on expander-ordered triangles · November 28, 2026, 19:48 UTC
+
+Every affordable deletion on the six-regular Euler orders leaves a cut with at least $2^{11n/3744}$ feasible named boundary records in every direct contraction tree. This holds on connected $45n$-clause instances of both original promises. Summing each triangle first reduces its effect on the private states to a factor in $[1,1+3t]$. The base ordered trace already meets the original decision tolerance. The exact heat bath uses fewer than three quarters of a parent read per update on average, and draws complete native words in expected polynomial time. At 44 triangles the checked native losses were zero and 130. [Proof, cut certificate and sampling code](branches/affordable-cuts-on-an-expander-order-of-cold-triangles.md)
+
 ## Joint windows on interleaved triangle blocks · November 28, 2026, 19:34 UTC
 
 The exact calculation now handles overlapping private windows when few feedback bits pass through any one vertex of a spanning forest. A separate sweep through the planar edge blocks counts and samples the full uncut law when few private state bits stay exposed. The connected 5,148-clause pair has identical matrix orders and identical laws inside every separate window, yet opposite promises and exact base-two log partition floors of 167 and −89,852. Both inputs have sweep width nine. The general conditional implication remains open. [Proof, exact samplers and named-word obstruction](branches/joint-parity-messages-for-ordered-cold-windows.md)

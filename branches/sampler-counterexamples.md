@@ -14,6 +14,10 @@ For the printed one-edge heat bath on the connected YES corner family, a determi
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $4T(k/2+1)^2e^{-k/8192}$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](counting-signed-edge-types-around-a-private-clause-cycle.md)
 
+## Drawing the bare retained law on expander-ordered triangles
+
+On either original promise of the connected thirteen-clause Euler family, a proposal that draws the retained triangle records from the bare core has full native moment at least $\exp(2n(q-p_*)^2)$ after arbitrary completion. Here $q=3t/(1+3t)$ and the explicit $p_*<q$ bounds the true chance of a nonzero record given any exterior. At every affordable deletion every direct contraction tree exposes exponentially many feasible records. An exact sampler sums the four records first and uses a backward heat bath for the private states. [Bounds and complete native sampler](affordable-cuts-on-an-expander-order-of-cold-triangles.md)
+
 ## Sampling named triangle spins from the ordered private law
 
 On a connected all-YES family, adjacent triangle exchanges preserve the entire ordered target law of the private states, helpers and unnamed differences. For every list of $T$ candidate named records with switch-independent marginals, some printed layout has full moment at least $(1-2^{1-117n})^2 2^{n/5}/T$, even after $n/16$ informed edits and arbitrary completion. The block sweep uses the printed name correspondence and draws the full native law exactly. [Proof and switched finite controls](joint-parity-messages-for-ordered-cold-windows.md#sampling-named-core-words-from-an-unlabeled-ordered-law)
