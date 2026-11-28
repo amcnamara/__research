@@ -50,17 +50,14 @@ class LiteralPacket:
 class OrderedFaceLaw:
     """The supplied core is connected after ignoring its free variables."""
 
-    def __init__(self, core_rows, groups, *, eighth_root=F(1, 1 << 32), allow_repair=False,
-                 core_variables=None, optimize_embedding=False):
+    def _load_source(self, core_rows, packets, eighth_root, core_variables):
         root = F(eighth_root)
         if root <= 0:
             raise ValueError("a positive rational eighth root of the activity is required")
         self.activity = root ** 8
         self.core_rows = tuple(core_rows)
-        groups = tuple(groups)
-        if not groups:
-            raise ValueError("one or more ordered face groups are required")
-        packets = tuple(p for g in groups for p in (g.reset, *g.links))
+        if not packets:
+            raise ValueError("one or more literal packets are required")
         self.clauses = self.core_rows + tuple(row for p in packets for row in p.rows)
         if any(len(row) != 3 or len(set(map(abs, row))) != 3 or any(type(v) is not int or not v for v in row)
                for row in self.clauses):
@@ -90,16 +87,27 @@ class OrderedFaceLaw:
             allowed = {*p.edge, p.left, p.right, *p.helpers}
             if any(abs(v) not in allowed for row in p.rows for v in row):
                 raise ValueError("a packet uses a variable outside its terminals and helpers")
-        marks = set()
-        self.sequence = []
         self.word_size = len(self.variables) + len(private)
+        marks = [tuple(sorted(p.edge)) for p in packets if p.edge]
+        if len(set(marks)) != len(marks) or any(edge not in pairs for edge in marks):
+            raise ValueError("each marked packet needs a distinct original retained pair")
+        self.sequence = [LiteralPacket(p, self.activity) for p in packets]
+
+    def __init__(self, core_rows, groups, *, eighth_root=F(1, 1 << 32), allow_repair=False,
+                 core_variables=None, optimize_embedding=False):
+        groups = tuple(groups)
+        if not groups:
+            raise ValueError("one or more ordered face groups are required")
+        packets = tuple(p for g in groups for p in (g.reset, *g.links))
+        self._load_source(core_rows, packets, eighth_root, core_variables)
+        by_left = {link.packet.left: link for link in self.sequence}
         segments = []
         ends = []
         for g in groups:
             if g.reset.edge or len(g.links) not in (2, 3) or len(g.path) != len(g.links)+1 or len(
                     set(g.path)) != len(g.path):
                 raise ValueError("supply an unmarked reset and a two- or three-edge simple face path")
-            reset = LiteralPacket(g.reset, self.activity)
+            reset = by_left[g.reset.left]
             r = reset.matrices[0]
             if r[0] * r[3] != r[1] * r[2]:
                 raise ValueError("the literal separator transfer must have rank one")
@@ -107,12 +115,10 @@ class OrderedFaceLaw:
             links = []
             for p, a, b in zip(g.links, g.path, g.path[1:]):
                 edge = tuple(sorted((a, b)))
-                if tuple(sorted(p.edge)) != edge or edge not in pairs or edge in marks:
+                if tuple(sorted(p.edge)) != edge:
                     raise ValueError("the ordered path must mark distinct original retained edges")
-                marks.add(edge)
-                links.append(LiteralPacket(p, self.activity))
+                links.append(by_left[p.left])
             segments.append(links)
-            self.sequence.extend((reset, *links))
 
         self.face_factors = []
         self.face_values = []
@@ -154,15 +160,18 @@ class OrderedFaceLaw:
 
     def partition(self, pins=None):
         """Return the contracted mass and honor every retained edge-difference pin."""
+        return self._spin_partition(self.spin_names, self.face_factors, pins)
+
+    def _spin_partition(self, spin_names, local_factors, pins, fields=None):
         pins = dict(pins or {})
         if any(i not in range(len(self.edges)) or b not in BITS for i, b in pins.items()):
             raise ValueError("invalid retained edge-difference pin")
-        factors = list(self.face_factors)
-        for i, (e, pair) in enumerate(zip(self.edges, self.fields)):
+        factors = list(local_factors)
+        for i, (e, pair) in enumerate(zip(self.edges, self.fields if fields is None else fields)):
             if i in pins:
                 pair = tuple(v if b == pins[i] else 0 for b, v in enumerate(pair))
             factors.append((e, spin_values(pair, 2)))
-        return self.scalar * planar_spin_mass(self.spin_names, factors) / (2 if self.has_anchor else 1)
+        return self.scalar * planar_spin_mass(spin_names, factors) / (2 if self.has_anchor else 1)
 
     def bounds(self, pins=None):
         center = self.partition(pins)

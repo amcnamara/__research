@@ -115,15 +115,20 @@ def optimal_face_orders(pair_edges, factors):
     return orders, optimum
 
 
-def repair_face(values, precision=24):
-    """Return a positive rational Pfaffian table, its error and the optimal fourth power."""
-    ratio = _balance_ratio(values)
+def lower_fourth_root(ratio, precision):
+    """A dyadic lower bound with relative error less than 2^-precision."""
     if type(precision) is not int or precision < 1:
         raise ValueError("the fourth root precision must be a positive bit count")
     exponent = binary_log_floor(ratio) // 4
     unit = F(2) ** (exponent - precision)
     scaled = ratio / unit ** 4
-    scale = isqrt(isqrt(scaled.numerator // scaled.denominator)) * unit
+    return isqrt(isqrt(scaled.numerator // scaled.denominator)) * unit
+
+
+def repair_face(values, precision=24):
+    """Return a positive rational Pfaffian table, its error and the optimal fourth power."""
+    ratio = _balance_ratio(values)
+    scale = lower_fourth_root(ratio, precision)
     correction = ratio / scale ** 4
     weights = []
     for i, v in enumerate(values):
