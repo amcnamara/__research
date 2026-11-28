@@ -24,6 +24,10 @@ On the original joined equality expanders, a polynomial mixture of aligned-start
 
 Allow a joint law for the retained bonds and independent fair recoloring of their components. A full physical second-moment budget \(B\) requires \(\Omega_t(n/B)\) nats of shared seed entropy plus conditional bond total correlation, weighted by the probability of using the bond branch. This holds through \(B\le e^{c_t n}\) on the original joined expanders. For the homogeneous active source the order is sharp, and its exact random-cluster bond mask has \(\Theta_t(n)\) total correlation. [Proof and controls](branches/correlated-bonds-on-joined-expanders.md)
 
+## Passive escape on a signed bipartite expander · November 28, 2026
+
+The physical raw law on a 9-regular signed expander has a Hamming shell of mass at most $2^{-n}$ times the all-zero atom. Starting from zero, any invariant sequence of updates of radius at most $7n/16$ reaches a passing word by time $T$ with probability at most $T2^{-n}$. A tree-recovered gauge defines a radius-$n/2$ exact Gibbs update with near-unit passing probability at the fixed clamped-sampling constants. Its two-word rejection construction also applies to any polynomially enumerable cell. [Signed-expander bounds](branches/passive-escape-on-a-signed-expander.md)
+
 ## A linear thermal XOR cut-rank deficit · November 28, 2026
 
 For $n=24k$ original physical XOR outputs, overlapping binary dependencies permit every sublinear rank deficit and even $g\le c_\epsilon n$ with $c_\epsilon=(\epsilon/(1-\epsilon))^2/65536$. A polynomial mixture gives $C,D=1+O(n^{-2})$ jointly with the true exterior. Both the conditional sampler and likelihood evaluation run in polynomial bit time at fixed strengths. The known exponential obstruction begins at $n/2400$, leaving a gap between explicit positive constant fractions. [Theorem and fixed matrix](branches/overlapping-dependencies-for-thermal-xor-outputs.md)

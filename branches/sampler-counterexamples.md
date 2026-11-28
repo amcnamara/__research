@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Passive escape on a signed bipartite expander
+
+At the original physical couplings, any prescribed sequence preserving the raw marginal and changing at most $7n/16$ bits per update from zero has passing probability at most $T2^{-n}$ by time $T$. The full moment of any completion is at least $2^{n-2}/T$. A tree recovers the balanced gauge, and at the fixed clamped-sampling strengths one exact two-word heat bath of radius $n/2$ succeeds with probability $1-2^{-\Omega(n)}$. A fixed-strength choice can exclude any specified fraction strictly below $1/2$. [Proof and executable orbit update](passive-escape-on-a-signed-expander.md) · [Exact controls](../experiments/signed_expander_passive_escape.py)
+
 ## Actual edits on a balanced chain of XOR stars
 
 On $k$ three-leaf stars put the leaf outputs and the internal bridge outputs on each half's leaf side. A polynomial mixture of independent-across-cut draws followed by at most $r$ actual vertex or output edits has polynomial clean cost exactly when $(k/2-r)_+=O(\sqrt{k\log k})$. At $r=\lfloor k/2\rfloor$ at most eight components sample the full clean source exactly. Output-only correction on this placement needs asymptotically $2k$ edits. For $r\le k/3$ every polynomial mixture also has exponential full physical cost. [Proof and both bridge placements](source-edits-on-a-chain-of-xor-stars.md) · [Enumeration](../experiments/source_edits_on_xor_stars.py)

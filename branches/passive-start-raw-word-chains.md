@@ -76,6 +76,8 @@ Both bracketed factors are smaller than \(1/1000\). Any raw-law-invariant chain 
 
 The small checker verifies the chart inequalities by private-gate enumeration, checks the deterministic reorientation on every nonempty subset of the eight signed three-site clauses, enumerates the shell of the 16-site cyclic example, and tests the stationary-start inequality on a directed four-cycle. It uses exact rational comparisons for the two numerical bases. [Checker](../experiments/passive_start_raw_word_chains.py)
 
+On a balanced signed bipartite expander, the same clamped inequality certifies radius $7n/16$ at the original strengths, and a clamped heat bath on a two-word orbit gives an explicit $n/2$ search update. [Signed-expander result](passive-escape-on-a-signed-expander.md)
+
 ## What the shell implies for a quantum ground-state readout
 
 On a YES of the complete reoriented family, let \(A=\{x:|x|\le\lfloor 3r/2\rfloor\}\). Every word in \(A\) fails the passing test, so \(\pi_X(A)\le0.55^N\). Suppose a Hermitian Hamiltonian \(H\) has a normalized ground state \(\Psi\) of energy \(E_0\), whose measurement on the designated raw register has law \(Q\). Arbitrary phases and additional quantum registers are allowed. Suppose every nonzero matrix element of \(H\) connects raw words at Hamming distance at most \(\lfloor r/2\rfloor\), irrespective of the other registers. For instance a sum of terms each acting on at most this many raw sites satisfies the condition. The following argument is a ground-state isoperimetric bound applied to the compiler shell. [Crosson and Bowen](https://arxiv.org/abs/1703.10133)
