@@ -36,6 +36,8 @@ The one-site heat bath has an exact exponential waiting-time rate for a passing 
 
 ## Signed clause counts and the physical loss on XOR cycles
 
+On connected ternary XOR packets with $g$ hidden charges, coherent individual-index queries have an exact worst-signing optimum given by a Walsh transform restricted to two Hamming balls. The native transition is at $0.0669873g$ queries, with inverse-polynomial success even at the rounded threshold. The smaller physical loss event forces exponential full second moment below a query fraction of $0.4779083$. Both thresholds assume the old word is fixed before the signing becomes available for completion. [Indexed queries, strict cutoffs and finite values](branches/coherent-indexed-reads-of-signed-xor-clauses.md)
+
 On connected satisfiable degree-12 formulas with $g$ independent ternary XOR charges, every one- and two-position sign histogram on each scope is identical across signings. With $q$ adaptive classical parity reads of the charge vector, the exact worst-case optimum for a strict verifier pass is $\Pr[\operatorname{Bin}(g-q,1/2)<g/4]$. At 128 charges the optimum is $2.08\times10^{-9}$ without reads and $0.450327$ with 64 reads. The physical conditional is concentrated much more sharply. Its relative second moment against any such proposal can be exponential even when $q=\lfloor511g/512\rfloor$. The full printed charges give a perfect word by binary elimination. [Proof, scope and finite checks](branches/signed-pair-summaries-on-affine-sat.md)
 
 ## Physical observations with a short feasible syndrome

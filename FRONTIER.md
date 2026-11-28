@@ -66,6 +66,8 @@ On the split paired expander, an active $P$ site already costs one native failur
 
 ## After extracting the visible ternary parity equations
 
+The indexed-query calculation gives exponential full physical cost below a charge-read fraction of $0.4779083$. At half the signs, coherent exact-string recovery transfers any full-information old-word sampler with at most twice its moment. What executable full-information marginal sampler or sharper physical concentration closes the gap on the connected XOR scopes? [Thermal lower bound and query-model upper bound](branches/coherent-indexed-reads-of-signed-xor-clauses.md#price-for-the-physical-distribution)
+
 Four signed clauses on one scope can determine a parity which all their pairwise sign counts hide. On full-row-rank systems of such packets, arbitrary known charges admit a perfect old word and exact sampling of either homogeneous reference. When a proper input contains these packets together with other clauses, does sampling the solved affine part and conditioning on the residual literal losses attain the actual $m/16$ verifier? A decisive family would retain the whole extracted parity subsystem and measure the probability on the printed clauses. [Classical sign budget and full-sign control](branches/signed-pair-summaries-on-affine-sat.md)
 
 ## A fixed-edge response with coupled observations
