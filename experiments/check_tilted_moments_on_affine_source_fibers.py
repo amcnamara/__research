@@ -114,6 +114,18 @@ def growth_controls():
     return reports
 
 
+def inconclusive_perfect():
+    rows = [(3*i+1,3*i+2,3*i+3) for i in range(256)]
+    source = SourcePackets.recognize(rows)
+    model = AffineResidual.from_source(source)
+    matrix = tilt_matrix(model.table,len(rows))
+    assert negative_direction(matrix) is None and tilt_witness(source) is None
+    free = under_threshold(model.table,len(rows))
+    assert free is not None and direct(source,model.lift(free))==0
+    return matrix
+
+
 if __name__ == "__main__":
     print("Exact affine words, moment matrices, passes and other outcomes", local_controls())
     print("Alias size, intact/ordinary counts, supported rank, actual pin credits, loss and native rows", growth_controls())
+    print("Positive-semidefinite tilt on 256 simultaneously satisfiable ordinary triples", inconclusive_perfect())
