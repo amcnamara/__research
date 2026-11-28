@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 28, 13:44 UTC.** Signed revision `1ee95441` gives the fixed-strength endpoint readout on the complete doubled image. Its archive summed 4,096 original raw words, verified both majority charts, ten rooted deletions, 192 native segment comparisons and all 81 exact connector correction identities. [Construction and bounds](../branches/a-fixed-strength-port-readout-from-the-two-window-endpoints.md)
+
 **November 28, 13:30 UTC.** Signed revision `49a1511f` separates cubic Gram and fair cores at all original layouts after exact private completion. The clean archive verified 1,536 private native words, 384 literal thermal traces, 41,378 conditioned core tables, two rational Petersen concentration certificates, 31 transfer evaluations and 68 complete core atom probabilities. [Proof and controls](../branches/physical-completion-from-the-cubic-gram-cores.md)
 
 **November 28, 13:21 UTC.** The signed joined-expander three-site proof at `a6d86689` reproduced 72 interpolated letter averages, sixteen positive literal buffered trace contrasts, 524,288 simultaneous three-region swaps and nineteen entropy identities for dense pairwise models. The analytic full second-moment bound holds at every original fixed strength for one complete-graph Gibbs proposal. [Derivation and archived checker](../branches/a-three-body-obstruction-to-dense-pairwise-source-laws.md)
