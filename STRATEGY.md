@@ -18,6 +18,8 @@ Keep the low-local-rank constructor and the two-profile boundary solver as posit
 
 For proposals on the clean repeated XOR code, the threshold for joint hidden weights is a logarithmic visible/hidden rank deficit. Retire the intermediate clean deficit search. To transfer a sublinear deficit to the full physical target, account for thermally defective words or compare a marginal whose target probability costs only on the affected blocks. The full clean-sector comparison costs exponentially in all \(k\) blocks. [Logarithmic threshold](branches/near-full-rank-clean-xor-sampling.md)
 
+For choices made before a whole XOR block, compare expected private label entropy with the desired moment \(M\). The sharp order on the fixed-strength ring is \(k/M\). Low Shannon entropy alone permits a polynomial moment through a rare branch that carries the target. Test how that branch is generated from the clauses. [Shannon cost of terminal choices](branches/shannon-cost-of-terminal-choices.md)
+
 For adaptively reselected terminal proposals, count the number of segments and their label alphabet. The 24-copy path requires order \(k/\log R\) segments even if switching times use the emitted bits. At that scale arbitrary target chunk tables already suffice to encode the physical law to bounded cost. A constructive sampler must obtain those tables or an adequate approximation from the clauses at the claimed cost. [Stopping bound and conditional-table benchmark](branches/refreshing-terminal-laws-on-the-xor-path.md)
 
 ## November 28, 09:00 UTC

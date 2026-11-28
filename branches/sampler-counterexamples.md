@@ -135,6 +135,10 @@ On the connected 24-copy path, let \(R\ge2\) be the menu size and \(b\) the maxi
 
 The segment count is sharp up to constants when label selection may use arbitrary conditional tables. With \(g=\lfloor\log_2R\rfloor\), encode \(g\) physical sites per label using their target conditional and a small independent write noise. Exact physical completion gives \(C\le2\). On the clean target, packing \(g\) fair logical differences per label is efficient. The physical construction needs the actual target conditionals. [Proof and sampling rules](refreshing-terminal-laws-on-the-xor-path.md) · [Exact stopping traces](../experiments/adaptive_labels_on_repeated_xor.py)
 
+### Expected entropy of the choices before whole blocks
+
+An unbounded menu of terminal laws can use a rare expensive label. If \(B\) is the sum of expected conditional Shannon label entropies under the proposal and each choice precedes a whole block, both the clean and full physical moments obey \(B\ge(k/8)(C^{-1/2}-3\,2^{-k/8})_+^2\). The physical proof bounds its output marginal above by the active noisy repeated law times \(2(1+u)^{1656k}\), plus an exponentially small passive measure. Truncating the total realized label information gives a bound even when the controller uses the emitted prefix. The minimum \(B\) for polynomial \(C\le M\) is \(\Theta(k/M)\). A branch of weight \(1/M\) realizing the target attains the order. Allowing choices inside a block permits zero private label entropy and exact clean sampling by copying the first public bit. [Proof and finite checks](shannon-cost-of-terminal-choices.md)
+
 ## A rank bound for joint hidden weights on the repeated XOR path
 
 Allow each component one binary symmetric terminal support, product activities on the \(24k\) visible outputs and an arbitrary joint nonnegative weight on its hidden sites. All these choices may depend on the clauses. For \(k\) path differences, polynomially many such components of visible/hidden cut rank at most \(23.99k\) have full physical relative second moment at least \(2^{k/4096}/128\) for sufficiently large \(k\).

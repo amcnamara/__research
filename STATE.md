@@ -32,6 +32,10 @@ One greedy-color sweep from either recovered phase has exponential relative seco
 
 After $r$ independent sign queries a hidden $n$-bit gauge has $n-r$ independently oriented components. An exact forest formula gives the optimal worst-signing probability of hitting either physical phase ball. A fixed forest attains that optimum. For radius $d=\lfloor n/64\rfloor$, some signing has superpolynomial full-ring importance cost whenever $n-r-2d=\omega(\sqrt{n\log n})$. A connected-tree proposal attains inverse-polynomial phase hits throughout the complementary window. Its remaining physical importance weights require a separate calculation. [Proof and finite controls](branches/adaptive-edge-queries-on-a-hidden-gauge.md)
 
+## Shannon entropy of terminal choices · November 28, 2026
+
+On the 24-copy XOR path, a causal controller choosing a possibly unbounded terminal label before each whole block needs \(\Theta(k/M)\) expected conditional label entropy for relative second moment at most \(M\), throughout the polynomial range. This applies to the original full physical ring as well as the clean target. The physical output is bounded above by an independent noisy repeated law with a small exponential multiplier plus an exponentially small passive mass. A branch of weight \(1/M\) sampling the target attains the entropy order. Its physical label probabilities require the exact output marginal. [Proof and checks](branches/shannon-cost-of-terminal-choices.md)
+
 ## Adaptive terminal labels on the XOR path · November 28, 2026
 
 For \(R\ge2\) product-weighted terminal laws and \(b\) refreshes on \(k\) 24-copy differences, \((b+1)\log_2R\le k/1024\) forces full physical second moment at least \(2^{k/3}/16\). The bound covers adaptive bit-level cut positions, including a one-candidate private lookahead rule. Packing physical chunks in product labels achieves \(C\le2\) in order \(\max(1,k/\log R)\) segments given target conditional tables. Packing clean differences is efficient. The gap between these constructions is computing the actual physical conditionals. [Proof and control](branches/refreshing-terminal-laws-on-the-xor-path.md)
