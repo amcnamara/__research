@@ -9,7 +9,8 @@ from random import Random
 import numpy as np
 
 from alternating_heads_in_native_phases import (
-    AlternatingHeadCycle, circulating_registers, cycle_clauses, uniform_pulse_word, wall_count,
+    AlternatingHeadCycle, circulating_native_gates, circulating_registers, cycle_clauses,
+    uniform_pulse_word, wall_count,
 )
 from check_sat_loss_at_five_row_junctions import clause_weight, literal_masks, loss, print_native
 from check_winding_at_signed_five_row_junctions import conditional_atom
@@ -197,9 +198,74 @@ def circulating_control():
     return routings, masses
 
 
+def microscopic_gate_check():
+    """Evolve the literal row phases exactly over Z[exp(i*pi/4)] on the prepared subspace."""
+    k = 4
+    clauses = cycle_clauses(k)
+    copies = (k-1).bit_length()
+    gates = tuple(circulating_native_gates(k))
+    assert sum(g[0] == "row" for g in gates) == 33*k+3
+    norm = 1 << (k * sum(g[0] == "H" for g in gates) // 2)
+    zero = (0, 0, 0, 0)
+    rng = Random(180942)
+    checked = 0
+
+    def rotate(amplitude, power):
+        result = [0] * 4
+        for j, coefficient in enumerate(amplitude):
+            exponent = (j+power) % 8
+            result[exponent % 4] = coefficient if exponent < 4 else -coefficient
+        return tuple(result)
+
+    for dec in (False, True):
+        anchor, _, blocks = print_native(clauses, dec)
+        active = {i+1: i for i in range(k)}
+        for i in range(k):
+            for leaf in range(1, 5):
+                block = i * 4 * copies + leaf - 1
+                active[anchor + block*(10+3*dec) + 1] = leaf*k + i
+        masks = {}
+        for leaf in range(1, 5):
+            for port, row_index in ((0, 0), (1, 6+2*dec)):
+                rows = []
+                for i in range(k):
+                    row = blocks[i*4*copies + leaf-1][row_index]
+                    assert all(v > 0 for v in row if abs(v) not in active)
+                    rows.append(tuple((1 if v > 0 else -1) * (1+active[abs(v)])
+                                      for v in row if abs(v) in active))
+                masks[leaf, port] = literal_masks(rows)
+        for _ in range(5):
+            marks, values, changes = [tuple(rng.randrange(2) for _ in range(k)) for _ in range(3)]
+            initial = sum(bit << (r*k+i) for r, data in enumerate((marks, values, changes), 1)
+                          for i, bit in enumerate(data))
+            state = {initial: (1, 0, 0, 0)}
+            for gate, role, *parameter in gates:
+                if gate == "H":
+                    for i in range(k):
+                        bit = 1 << (role*k+i)
+                        updated = {}
+                        for word, amp in state.items():
+                            for dest, sign in ((word & ~bit, 1), (word | bit, -1 if word & bit else 1)):
+                                old = updated.get(dest, zero)
+                                updated[dest] = tuple(x + sign*y for x, y in zip(old, amp))
+                        state = {w: v for w, v in updated.items() if v != zero}
+                elif gate == "row":
+                    state = {w: rotate(v, 4*loss(masks[role, parameter[0]], w)) for w, v in state.items()}
+                else:
+                    bank = ((1 << k)-1) << (role*k)
+                    state = {w: rotate(v, parameter[0]*(w & bank).bit_count()) for w, v in state.items()}
+            heads = circulating_registers(marks, values, changes)
+            expected = initial ^ (sum(changes) % 2 * ((1 << k)-1) << (2*k))
+            expected |= sum(bit << i for i, bit in enumerate(heads))
+            assert state == {expected: (norm, 0, 0, 0)}
+            checked += 1
+    return checked, 33*k+3
+
+
 if __name__ == "__main__":
     print("pad contractions, head atoms, complete native draws", *contraction_and_draws())
     print("literal uniform-pulse rows, addressed pair entries", *literal_pulses())
     print("source cut-circuit amplitudes", cut_circuit())
     print("disjoint translated cones, edited-tail checks", disjoint_cones(), edited_hamming_tails())
     print("tagged routes, dominated head atoms", *circulating_control())
+    print("complete printed circuits and native cost layers per circuit", *microscopic_gate_check())

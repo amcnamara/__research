@@ -122,3 +122,48 @@ def circulating_registers(marks, values, differences):
         marks = marks[-1:] + marks[:-1]
         values = values[-1:] + values[:-1]
     return tuple(output)
+
+
+def circulating_native_gates(k):
+    """Yield parallel one-site gates and native row pulses for all translates of each role.
+
+    Role 0 is the head. Roles 1 through 4 are first path bits in the four
+    signed clauses at pad zero on the outgoing edge, in printer order.
+    A row instruction uses endpoint 0 (left) or 1 (right). Phase angles
+    on one-site gates are integer multiples of pi/4.
+    """
+    if k < 4 or k % 2:
+        raise ValueError("the circuit needs an even cycle of at least four heads")
+    head, mark, value, change, output = range(5)
+
+    def cnot(leaf, port, to_head):
+        target = head if to_head else leaf
+        yield ("H", target)
+        yield ("row", leaf, port)
+        if leaf in (1, 2):  # the two positive-head source clauses
+            yield ("phase", leaf, 4)
+        yield ("H", target)
+
+    def swap(leaf, port):
+        yield from cnot(leaf, port, True)
+        yield from cnot(leaf, port, False)
+        yield from cnot(leaf, port, True)
+
+    for _ in range(k):
+        yield ("H", output)
+        for leaf in (mark, value, output):
+            yield ("phase", leaf, 1)
+        for subset in ((mark, value), (mark, output), (value, output), (mark, value, output)):
+            for leaf in subset:
+                yield from cnot(leaf, 0, True)
+            yield ("phase", head, 1 if len(subset) == 3 else -1)
+            for leaf in reversed(subset):
+                yield from cnot(leaf, 0, True)
+        yield ("H", output)
+        yield from cnot(change, 0, True)
+        yield from cnot(value, 0, False)
+        yield from cnot(change, 0, True)
+        for leaf in (mark, value):
+            yield from swap(leaf, 1)
+            yield from swap(leaf, 0)
+    yield from swap(output, 0)
