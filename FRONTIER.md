@@ -86,6 +86,8 @@ At the prescribed equal row rates the outstanding test is the joint law of work 
 
 The native equal-rate walk now has a sharp early probability bound on the exact passive law. Passing by deadlines between $\lceil20.01k\rceil$ and $31k$ costs $e^{-\Theta(k)}$. Later excursions remain open. In particular, can two independent incoming arcs maintain enough full $Q$ cores to renew the 28-unit bound throughout a polynomial horizon? [Early passage and conditional renewal](branches/receiver-protection-in-the-unit-rate-split-walk.md)
 
+A fixed pinned-site weight $w>1410$ yields linear expected witness time, while uniform choices after completely resolving one failed row at a time incur exponential cost. The remaining equal-rate test involves simultaneous updates from distinct rows and the recovery of full $Q$ cores. The value 1410 is an endpoint for the displayed charge. [Positive scheduler](branches/site-dependent-failed-row-rates-on-the-split-expander.md) · [Serial obstruction](branches/resolving-one-failed-row-on-the-split-expander.md)
+
 ## After extracting the visible ternary parity equations
 
 The indexed-query calculation gives exponential full physical cost below a charge-read fraction of $0.4779083$. At half the signs, coherent exact-string recovery transfers any full-information old-word sampler with at most twice its moment. What executable full-information marginal sampler or sharper physical concentration closes the gap on the connected XOR scopes? [Thermal lower bound and query-model upper bound](branches/coherent-indexed-reads-of-signed-xor-clauses.md#price-for-the-physical-distribution)

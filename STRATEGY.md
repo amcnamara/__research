@@ -94,6 +94,8 @@ For the original equal-rate walk, measure how work from different rows interrupt
 
 At a stopping time in the equal-rate walk, count the $Q$ sites having at least one full core. A count of $3k/4$ protects the next 28 row-clock units with exponentially high probability. The same lower process computes a survival probability for every observed six-bit core word. Proving that sufficiently many cores regain this protection would extend the early result to later times. [Native receiver clocks](branches/receiver-protection-in-the-unit-rate-split-walk.md)
 
+Use the fixed pinned-site weight as a positive native control. At $w=1506$ it finds an exact printed word in linear expected work; the proof supplies the full generator and a bounded stopping charge. An independently resolved single row changes an old variable with probability proportional to its inverse fiber length. Late equal-rate tests must account for outside rows acting during that resolution. [Weighted drift](branches/site-dependent-failed-row-rates-on-the-split-expander.md) · [Local hitting law](branches/resolving-one-failed-row-on-the-split-expander.md)
+
 ## Clause repair after passive initialization
 
 Use the projected work and consistency scores for mandatory splitting. With at most two original occurrences, failures move or disappear and a sum of Green functions bounds the total repair time. On the re-split paired expander a static field cannot cover even a subset with zero row deficit. An estimate for this remaining case must use more information about the visited words. [Exact transition](branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Total-deficit bound](branches/partial-distance-certificates-on-split-clauses.md)
