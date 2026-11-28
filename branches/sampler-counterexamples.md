@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## A short sequence of port masks on the complete doubled image
+
+Keeping the second incidence copy free, a greedily selected interval of \(O(d+N/\log_2(1/\lambda))\) first-copy port masks preserves the physical decision gap. Every passive-sector port odds lies between \(\lambda/3\) and \(3\lambda\). Every full-law NO odds in the interval is at most \(4\lambda\), while on YES at least a \(1/54\) fraction reach \(\lambda^{15/16}\). The full marginal of the bit at a uniform mask already distinguishes the promises at every fixed original strength. [Proof and reproducible full-ring check](a-short-window-of-native-port-queries.md)
+
 ## Extending Fano packets through shared exterior sites
 
 Two independently free logical classes per connected packet component suffice for polynomial perfect-word feasibility at arbitrary load. Native loss optimization already realizes cubic Max-Cut there. With three classes, four packets and five signed identifications realize one NAE clause, giving NP-complete perfect-word feasibility and an exact lift of degree-four native loss. Inconsistent copies pay at least three original rows per affected logical class. A forest on the classes plus a pseudoforest on packets also constructs perfect words of unbounded width, including load-six tori. Two-class elimination and remaining class flips handle a load-thirteen grid. [Proof, constructor and literal checks](high-load-port-choices-on-the-fano-chain.md)
