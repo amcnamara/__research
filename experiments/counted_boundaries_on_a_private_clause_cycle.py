@@ -33,27 +33,44 @@ def matrix_power(a, n):
     return value
 
 
+def classify_trace_order(matrices):
+    """Return pairwise commutativity and a shortest witness to a change in trace order."""
+    first = None
+    letters = enumerate(matrices)
+    for i, (a, b, c, d) in letters:
+        direction = (a - d, b, c)
+        if not any(direction):
+            continue
+        if first is None:
+            first, first_vector = i, direction
+            continue
+        x, y, z = first_vector
+        u, v, w = direction
+        normal = (y * w - z * v, z * u - x * w, x * v - y * u)
+        if any(normal):
+            second = i
+            break
+    else:
+        # All matrices lie in the span of the identity and a single generator.
+        return True, None
+
+    # Earlier letters lie in the plane by construction.
+    # For K = [A_first, A_second], tr(C K) is the dot product below.
+    x, y, z = normal
+    for i, (a, b, c, d) in letters:
+        if (a - d) * x + b * y + c * z:
+            return False, ((i,), first, second)
+
+    # Now all generators preserve ker(K) if det(K) = -x² - yz vanishes.
+    # Otherwise tr(A_first A_second K) = -det(K) certifies a two-letter context.
+    if x * x + y * z:
+        return False, ((first, second), first, second)
+    return False, None
+
+
 def trace_order_witness(matrices):
-    """Find an adjacent swap changing a trace, with at most two other letters."""
-    differences = []
-    for i, a in enumerate(matrices):
-        for j in range(i):
-            b = matrices[j]
-            ab, ba = matrix_product(a, b), matrix_product(b, a)
-            if ab != ba:
-                differences.append((i, j, tuple(x-y for x, y in zip(ab, ba))))
-    if not differences:
-        return None
-    layer = [((), IDENTITY)]
-    for depth in range(3):
-        for word, c in layer:
-            for i, j, (d00, d01, d10, d11) in differences:
-                if c[0]*d00+c[1]*d10+c[2]*d01+c[3]*d11:
-                    return word, i, j
-        if depth < 2:
-            layer = [(word+(j,), matrix_product(c, a))
-                     for word, c in layer for j, a in enumerate(matrices)]
-    return None
+    """Return a shortest context and swapped-letter indices, or None for order independence."""
+    return classify_trace_order(matrices)[1]
 
 
 def polynomial_counts(encoded, digit):
@@ -176,8 +193,7 @@ class CountedClauseCycle:
             marked_value = int(transfer.matrices == pair)
             self.groups[types[pair]].append((edges[e], marked_value))
         matrices = sorted({a for pair in self.types for a in pair})
-        self.commuting = all(matrix_product(a, b) == matrix_product(b, a) for a in matrices for b in matrices)
-        self.trace_witness = trace_order_witness(matrices)
+        self.commuting, self.trace_witness = classify_trace_order(matrices)
         self.private_counts = {}
 
     def residual_histogram(self, counts):

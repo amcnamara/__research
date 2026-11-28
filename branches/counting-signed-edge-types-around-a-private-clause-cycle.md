@@ -33,6 +33,27 @@ The full histogram is \(N_u=\sum_{\ell,\boldsymbol c}G_{\ell,\boldsymbol c}[X^{u
 
 At the actual ordered boundary compute all suffix transfer products. Partition the indices first by the initial state, using the two diagonal coefficients at degree \(j\). For each next state and helper word its interval size is the suffix coefficient at the remaining loss after subtracting the literal packet cost. Select the interval containing the index, subtract its starting position and continue. The final suffix is the identity and forces a return to the initial state. This gives a bijection at each loss level, with polynomial-time inversion by adding the skipped interval sizes. In particular, different named boundaries with the same counts admit a computable loss-preserving bijection of their private completions. Setting \(\eta=1\) and the cutoff to the largest integer strictly below the verifier threshold gives a uniform strictly passing word whenever one exists.
 
+## Finding a shortest swap witness
+
+For the literal transfer alphabet, the all-multiplicities trace test has a linear implementation in the number of matrices. It returns an adjacent swap that changes a trace with the shortest possible context, or certifies that every trace depends only on letter counts. One scan computes both pairwise commutativity and the witness while retaining a constant number of field elements and indices. The arithmetic is exact over \(\mathbb Q(X)\). The loss encoding above also works because a witness uses at most four letters, within its carry-free digit bound. For fixed local packet size the number of arithmetic operations is linear; their bit cost depends on the encoding.
+
+For \(A=(a_{ij})\) write \(v(A)=(a_{11}-a_{22},a_{12},a_{21})\). Select the first two letters \(A,B\) with independent vectors. If none exist, all letters lie in the span of the identity and one matrix and hence commute. Otherwise write \((x,y,z)=v(A)\times v(B)\). Direct multiplication gives
+\[
+ K=AB-BA=\begin{pmatrix}x&z\\y&-x\end{pmatrix},
+ \qquad \operatorname{tr}(CK)=v(C)\cdot(x,y,z).
+\]
+The letters already scanned lie in the plane by construction, so test the remaining letters. A nonzero dot product supplies a one-letter context, which is shortest because cyclicity gives zero for the empty context. If every dot product vanishes, all vectors lie in the plane spanned by \(v(A),v(B)\). The scalar triple product then vanishes for *every* choice of three letters, ruling out any length-one witness.
+
+In the plane case, \(\operatorname{tr}(ABK)=\operatorname{tr}(K^2)/2=-\det K=x^2+yz\). A nonzero value supplies the two-letter context \(AB\). For zero determinant, the nonzero rank-one \(K\) factors as \(u v^\top\). Its trace is zero, so its image and kernel are the same line, spanned by \(u\). For each letter \(C\), the identity \(0=\operatorname{tr}(CK)=v^\top C u\) shows that \(C\) preserves this line. All letters are upper triangular in the same basis. The trace of any product is the sum of the two products of corresponding diagonal entries, independent of order. This proves the certificate for arbitrary words. Its worst-case context length is distinct from the number of edge types affordable in the marked planar count.
+
+The two-letter case occurs even for the complete alphabet of a proper native packet with one private helper. Use retained endpoints \(u,v\), consecutive private bits \(h_L,h_R\) and a helper \(z\). For each \(h\in\{h_L,h_R\}\) print \((u\vee\neg v\vee h)\) and \((\neg u\vee v\vee h)\). Together these charge one violation exactly when \(e=u\oplus v=1\) and \(h=0\). The fifth row is \((h_L\vee h_R\vee z)\) in type \(A\) and \((\neg h_L\vee\neg h_R\vee z)\) in type \(B\). After summing the helper, the four transfers are \(D_e A D_e,D_e B D_e\), where
+\[
+ D_e=\operatorname{diag}(X^e,1),\qquad
+ A=\begin{pmatrix}1+X&2\\2&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&2\\2&1+X\end{pmatrix}.
+\]
+All four are symmetric, so the trace of any one of them against the commutator of any two vanishes identically. On the all-equal retained word each \(e=0\), and \(\operatorname{tr}(ABAB)-\operatorname{tr}(AABB)=-16(1-X)^2\). The short tests accept for the full alphabet, while the cyclic order changes the private partition at every \(0<X<1\). [Literal and shortest-witness controls](../experiments/check_short_trace_contexts.py)
+
 ## An extensive common span on the two grid promises
 
 Use the established square grid with \(s\ge2\) faces per side, \(E=2s(s+1)\) edges and its \(12E\) proper core clauses. Its native loss is \(3D\) on the YES signing and \(E+D\) on the NO signing, where \(D\) is the total grid disagreement count. The \(6E\) original private padding bits are free in both polynomials. Mark all \(k=E/2\) horizontal edges in any order. They form disjoint paths, so every marked direction is independent. For each \(e_i=x_u\oplus x_v\), use four proper XOR clauses to charge \([z_i\ne e_i]\). Two further proper clauses on \((z_i,h_i,h_{i+1})\) charge \(z_i[h_i\ne h_{i+1}]\). Thus \(m=15E\), every variable has at most 64 occurrences, the all-zero word passes every YES clause, and the NO minimum is \(E>m/16\). The primal is connected and contains the original grid. [Literal core printer and gap accounting](planar-pair-histograms-for-the-cold-clause-readout.md)
