@@ -2,6 +2,8 @@
 
 ## November 28, 10:00 UTC
 
+To price an interactive full-law proposal, compare the target with the product of the proposal's own output marginals. A balanced selector cut then yields an event typical under the target, exponentially rare under the product, and of probability at least order $1/B$ under a proposal of moment $B$. This directly charges initial entanglement and expected communication, including rare feedback branches. [Information bound](branches/communication-across-physical-selector-cuts.md)
+
 When equality triangles share an edge, include the conditional normalizer of every incident triangle in its odds and charge the shared edge once. This exactly samples a bridge-chain of diamonds at active temperature. For a physical extension of the corrected rule, compare shared-edge odds with selectors and bridges present. The isolated-triangle odds already force exponential physical cost. [Separator calculation](branches/sampler-counterexamples.md#the-shared-edge-of-two-equality-triangles)
 
 For a cluster proposal on connected frustrated blocks, test the position of each initial violation as well as its total energy. On a chain of odd triangles the discrepancy in a specified singleton location decays by $(1-t)(1-t/2)$ per sweep. Drawing every initial location uniformly kills this discrepancy and makes bridge equilibration set the required sweep count. [Full active moment](branches/cluster-recoloring-on-a-frustrated-cactus.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## Communication across a physical selector cut · November 28, 2026
+
+For every original-strength gap compiler output, any proposal of polynomial full moment $B$ has $\Omega(N/B)$ bits of mutual information across a balanced cut of its $N$ selectors when the source bits are included in the records. A two-party protocol with local quantum operations and prefix-free classical feedback can supply at most its initial entanglement entropy plus its expected message length. The sharp combined budget is $\Theta(N/B)$, with information-theoretic upper bounds from rare exact-target branches. [Event bound and feedback accounting](branches/communication-across-physical-selector-cuts.md)
+
 ## Thermal XOR outputs admit a square-root hidden rank deficit · November 28, 2026
 
 At rank $24k-\lceil\sqrt{k}\rceil$, polynomial mixtures with unit visible activities and joint hidden weights attain full physical $C,D=1+o(1)$ on the connected 24-copy XOR path at every original fixed strength. Hidden tree fibers exploit the independent noise left on the outputs after fixing the full exterior. The joint density ratio is polynomially evaluable. An exact exterior sampler is available at the stronger fixed constants certified for bounded-depth sources. [Theorem and parameter scope](branches/forests-for-thermal-xor-outputs.md)
