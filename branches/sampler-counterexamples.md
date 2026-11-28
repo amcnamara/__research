@@ -18,6 +18,8 @@ For $m$ opposed pairs on the unsigned physical path, each side of the optimal si
 
 On a connected family with $r$ proper ternary XOR packets, a retained word chosen from any uniform-input failure summaries has worst-case YES passing probability below $2^{-r/128}$, even when supplied every order. On an opposite-promise pair the summaries agree through $\lfloor r/2^{24}\rfloor$ while the neutral physical switch changes with exponentially small error. Polynomial retries preserve the exponential full-moment cost. [Matched failure data and cold partition gap](uniform-packet-failures-on-redundant-xor-clauses.md)
 
+With public scopes and hidden signs, a full proposal choosing its old word from polynomially many fresh warm scalar-loss samples has exponential reverse second moment on some consistent signing. Each query may adaptively pin two variables and choose a weight in $[7/8,1]$. Microscopic completion and selection among previously generated candidates may use the signs. Three pins recover all signs at unit weight and yield a perfect old word by elimination. [Scalar samples, physical event and pin boundary](warm-scalar-loss-samples-with-local-pins.md)
+
 ## Exact joint draws at moderate positive penalties
 
 For $2^{-44}\le\eta\le1$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $2^{42k}$ at $\eta=2^{-43}$. [Exact joint sampler and OR-cycle control](exact-sampling-for-two-positive-path-rounds.md)
