@@ -1,5 +1,9 @@
 # Mathematical dependency graph
 
+The bounded-occurrence NAE gap feeds a linear degree-four occurrence network with terminal minority penalty exactly equal to the number of occurrence bits changed by majority rounding. The three-class diamond then preserves the absolute optimum, producing a connected chain with ordinary gap at least g/(16416D). A uniform BQP below-gap word constructor on every YES would transfer SAT to BQP. [Construction and gap accounting](../branches/a-calibrated-gap-on-three-class-fano-chains.md)
+
+Each three-class orientation table is even under global reversal. Its numerical expansion therefore has only a constant and pair couplings. Adding the couplings before optimizing exposes planar and sign-consistent graphs after a small vertex deletion. Lifting a minimizer gives the certified coherent loss. [Recovery and hard-image obstruction](../branches/optimizing-the-three-class-fano-cost.md)
+
 Microscopic endpoint marks give a late band for all queried private row weights outside a sparse anomaly set. While enough selectors stay active, two ordered cover and gate updates lower the native violation count at a fixed rate. A separate gate-refresh test constrains passing during predominantly passive windows. [Post-reversal physical scan](../branches/native-loss-after-the-private-pin-reversal.md)
 
 Charging a gate ring to its active clause selector and raw rings to active pins or first-literal selectors converts the passive certificate into a lower bound on active occupation. The native repair recurrence weights inactive contacts by their remaining effect at the deadline. Fresh endpoint marks make both arguments restartable at a stopping time. Integrating the proved cold population over the actual preceding window establishes the necessary occupation level from 13 through 14.4144259… continuous sweeps. [Integrated selector counts](../branches/selector-occupation-in-the-joint-scan.md)
