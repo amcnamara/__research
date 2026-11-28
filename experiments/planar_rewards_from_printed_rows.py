@@ -5,10 +5,7 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from math import ceil
 
-import networkx as nx
-
 from crossed_control_rows_on_the_xor_path import CONTROLS, GAIN, chart_remainder
-from planar_cold_clause_partition import planar_augmentation
 
 
 def control(ring, row):
@@ -142,6 +139,9 @@ def recover(sites, first, last, groups):
 class PlanarSectors:
     """Use dual even joins to evaluate exact rational weights in each readout sector."""
     def __init__(self, rewards, first=0):
+        import networkx as nx
+        from planar_cold_clause_partition import planar_augmentation
+
         self.rewards = rewards
         self.anchor = rewards.bits
         self.pin = first, self.anchor
@@ -186,6 +186,8 @@ class PlanarSectors:
         return total
 
     def cut_capacity(self, gamma):
+        import networkx as nx
+
         graph = nx.Graph()
         graph.add_nodes_from(range(self.rewards.bits+1))
         differences = Counter()

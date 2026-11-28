@@ -27,6 +27,27 @@ def certified_length(vertices, spacer):
     return 32*ceil((vertices.bit_length()+4)/gain)
 
 
+def physical_comparison_bounds(a, j, spacer, selectors):
+    """Native gain, local error per parity, and canonical comparison error at fixed strengths."""
+    # Each block of 1775 original work repetitions reduces the odds by more than half.
+    if 2559**1775*2 > 2560**1775 or a//1775 < 96 or j < 15 or j % 5:
+        raise ValueError("the original cold work and selector certificate is required")
+    lam_bound = F(1, 1 << 96)
+    xi = lam_bound**(2*j//5-5)
+    theta = F(3, 1024**(spacer+1)-1)
+    gain = GAIN*theta
+    zeta, delta = rate_bounds(a, j, spacer)
+    kappa = F(3, 1024**spacer-1)
+    if (zeta > F(1, 64) or (a*(7+8*j)+1)*kappa >= F(1, 101) or
+            2*(a*(5+16*j)+1)*kappa >= F(1, 2) or (1+kappa)**2-1 >= F(1, 64*1024)):
+        raise ValueError("the proposed fixed strengths exceed the certified host or spacer rates")
+    local = 120*xi+12*zeta*delta
+    # A weaker bound after this cutoff keeps large indexed rings computable without allocating 2^N.
+    cap_bits = (ceil(1024/gain)).bit_length()+8
+    majority = F(4, 1 << min(selectors, cap_bits))
+    return gain, local, majority
+
+
 class CoupledRailOrder:
     """Public signed graph, fixed matching cycles, and one unread physical unary sign per vertex."""
     def __init__(self, vertices, edges, half_length, replicas, repeats, coupling, spacer):
@@ -104,24 +125,9 @@ class CoupledRailOrder:
         return unary+self.replicas*satisfied
 
     def certificate(self):
-        a, j = self.ring.repeats, self.ring.coupling
-        # Each block of 1775 original work repetitions reduces the odds by more than half.
-        if 2559**1775*2 > 2560**1775 or a//1775 < 96 or j < 15 or j % 5:
-            raise ValueError("the original cold work and selector certificate is required")
-        lam_bound = F(1, 1 << 96)
-        xi = lam_bound**(2*j//5-5)
-        theta = F(3, 1024**(self.spacer+1)-1)
-        gain = GAIN*theta
-        zeta, delta = rate_bounds(a, j, self.spacer)
-        kappa = F(3, 1024**self.spacer-1)
-        if (zeta > F(1, 64) or (a*(7+8*j)+1)*kappa >= F(1, 101) or
-                2*(a*(5+16*j)+1)*kappa >= F(1, 2) or (1+kappa)**2-1 >= F(1, 64*1024)):
-            raise ValueError("the proposed fixed strengths exceed the certified host or spacer rates")
-        local = 120*xi+12*zeta*delta
-        # A weaker bound after this cutoff keeps large indexed rings computable without allocating 2^N.
-        cap_bits = (ceil(1024/gain)).bit_length()+8
-        majority = F(4, 1 << min(self.ring.selectors, cap_bits))
-        error = self.half_length*(576*lam_bound*gain+2*local)+majority
+        gain, local, majority = physical_comparison_bounds(
+            self.ring.repeats, self.ring.coupling, self.spacer, self.ring.selectors)
+        error = self.half_length*(576*F(1, 1 << 96)*gain+2*local)+majority
         margins = [(self.half_length-2*s)*gain-error for s in self.used]
         if min(margins) < 0:
             raise ValueError("these fields do not certify the preferred orientation at every exterior")
