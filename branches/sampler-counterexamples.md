@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Hard independence cuts on an informative XOR run
+
+When all 24 copies on each edge are observed zero, the active reference has a fair first parent and independent differences with odds [2λ/(1+λ²)]²⁴. A periodic rule that makes the parent blocks independent while preserving each block marginal misprices a physical coefficient by an exponential factor at all original strengths on a legal layout. The test uses simultaneous minority selectors at disjoint pairs of boundary parents. The exact endpoint correction and conditional interiors instead give an exact physical sampler for arbitrary observations at J=80 and a sufficiently large fixed legal spacer. The coefficient error alone supplies no bound on the full proposal moment. [Literal comparison and exact sampler](physical-xor-conditioning-across-long-parent-intervals.md)
+
 ## Center updates with a successful port anchor
 
 On the unaugmented doubled incidence image, both balanced half conditionals and their prefix masses are computable at every original strength and private-edge order. With the first array pinned, an exact update can also release every second-copy port and any independent set of its centers. On every YES of a specified connected gap reduction, install the successful all-one anchor and initialize the second centers at a computable seed with exact physical completion. Any fixed-target stationary schedule changing at most three quarters of the added square centers per step hits a passing word by time \(T\) with probability at most \((T+1)2^{-n}\), where \(n\) is the square size in vertices. One executable joint flip corrects the added core with probability at least \(1-2^{-n}\), leaving the original SAT bits to be found. [Arbitrary-order sampler](half-conditionals-in-every-private-edge-order.md) · [Anchored center barrier and joint update](independent-center-updates-after-installing-the-sat-anchor.md)
