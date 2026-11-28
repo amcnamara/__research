@@ -178,6 +178,7 @@ def check_shared_bit_control():
         p = Fraction(1, 24*k)
         block = [(p**h*(1-p)**(24-h) + p**(24-h)*(1-p)**h)/2 for h in range(25)]
         assert sum(comb(24, h)*w for h, w in enumerate(block)) == 1
+        assert block[12] == (p*(1-p))**12
         moment = ((1/block[0] + 1/block[-1])/4)**k
         assert moment == 1 / ((1-p)**24 + p**24)**k and 2 < moment < 3
 

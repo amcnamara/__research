@@ -57,7 +57,14 @@ The physical marginal on the observed sites dominates $\alpha P$ pointwise, with
 \]
 A missing target atom gives infinite second moment. Since $32^{23}>2\cdot31^{23}$ and $3312\log_2(1+u)\le6624\cdot2^{-95}<1/(23\cdot24)$, the stated bound follows. It decides the full path variance question independently of the optimal decay rate for two distant endpoint probabilities in one marginal. [Clean mass and physical transfer](product-weights-on-repeated-terminal-witnesses.md#transfer-to-the-full-positive-spin-law)
 
-A full-support control for the clean target draws one fair difference per block and flips each of its 24 writes independently with probability $p_k=1/(24k)$. For a block of Hamming weight $h$ its probability is $\bigl(p_k^h(1-p_k)^{24-h}+p_k^{24-h}(1-p_k)^h\bigr)/2$. The full clean-code second moment is exactly $[(1-p_k)^{24}+p_k^{24}]^{-k}$, which tends to $e$. Drawing the shared bit is an explicit operation of this proposal. Its full physical moment also depends on the law for thermally defective words, selectors, gates and bridge spins.
+A full-support control for the clean target draws one fair difference per block and flips each of its 24 writes independently with probability $p_k=1/(24k)$. For a block of Hamming weight $h$ its probability is $\bigl(p_k^h(1-p_k)^{24-h}+p_k^{24-h}(1-p_k)^h\bigr)/2$. The full clean-code second moment is exactly $[(1-p_k)^{24}+p_k^{24}]^{-k}$, which tends to $e$. Drawing the shared bit is an explicit operation of this proposal.
+
+On the full physical law, every completion preserving these output probabilities satisfies $\log C(\pi,Q)\ge12k\log k-O(k)$. Prescribe one word with exactly twelve ones in each block and call this output event $E$. Its proposal probability is $[p_k(1-p_k)]^{12k}$ for either choice of each shared difference. At fixed values of every other variable, flipping one output can change at most $D=17m_{\rm rep}$ private edge factors, where $m_{\rm rep}$ is the fixed number of private edges per body clause. The output appears in four gate rows for each of its four source clauses and in one source pin. Each changed physical factor is 341 or 342. Either value of the output therefore has conditional probability at least $\sigma=[1+(342/341)^D]^{-1}$. Averaging over the unfixed variables retains this floor after every prescribed prefix. Thus $\pi(E)\ge\sigma^{24k}$ and Cauchy–Schwarz gives
+\[
+       C(\pi,Q)\ \ge\ \frac{\pi(E)^2}{Q(E)}
+              \ \ge\ \bigl[\sigma^{48}(24k)^{12}\bigr]^k .
+\]
+The isolated active packet instead has fixed error probability $2\lambda/(1+\lambda)^2$. The existing bounded-depth packet sampler uses the two selector phases and a bridge correction to sample the full physical law at its certified fixed strengths. [Physical factors and body clauses](interior-selector-marginal.md) · [Exact bounded-depth sampler and parameter scope](causal-polymer-rejection.md)
 
 ### A fully coupled nonstable example with an exact moment
 
