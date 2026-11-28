@@ -2,7 +2,7 @@
 
 At \(t=1/64\) the pinned native NAE law on the following family has an exact expected-polynomial sampler, with full reverse second moment one. Take a simple connected cubic bipartite incidence graph with \(n\) vertices on each shore. Print an original 228-row Fano block for each vertex, with the standard pinned chain articulations. Release its one middle port. At a vertex on the first shore put one shared exterior in each of the three packets at that port. A vertex on the second shore uses two exteriors in one packet, one in another and none in the third. All three leads go to distinct first-shore vertices. Other packet exteriors are private. Weight a complete native word by \(t\) for each failed original row.
 
-On the second shore use the realizable balanced junction pins below. All first-shore body values, first-shore private pins, ordinary packet pins, further shared-lead pins and signed identifications are allowed. Released first-shore ports can also be conditioned to any supplied values. The graphs can have growing treewidth. The same executable accepts more general junction pins when its measured one-site influence sums are below one. The theorem gives a size-independent margin for the stated balanced family. [Original dispersed packets](eliminating-exteriors-on-dispersed-cubic-fano-ports.md) · [Two-terminal replacement result](separating-cold-dispersed-fano-stars-by-native-bridges.md)
+On the second shore use the realizable balanced junction pins below. All compatible first-shore body values, first-shore private pins, ordinary packet pins, further shared-lead pins and signed identifications are allowed. Released first-shore ports can also be conditioned to any supplied values. The graphs can have growing treewidth. The same executable accepts more general junction pins when its measured one-site influence sums are below one. The theorem gives a size-independent margin for the stated balanced family. [Original dispersed packets](eliminating-exteriors-on-dispersed-cubic-fano-ports.md) · [Two-terminal replacement result](separating-cold-dispersed-fano-stars-by-native-bridges.md)
 
 ## The literal three-port factor
 
@@ -60,3 +60,34 @@ The printed checks include the eight-block cube \(K_{4,4}\) minus a perfect matc
 
     python3 -B experiments/check_three_lead_native_fano_junctions.py
     python3 -B experiments/check_cubic_fano_port_marginal.py
+
+## Independent incoming estimates on the same native law
+
+Take \(n=8m\) dispersed vertices indexed modulo \(n\). Junction \(i\) attaches its repeated leads to \(i,i+1\), and its single lead to \(i+3\). The graph is connected, cubic and bipartite. Each pair of dispersed vertices occurs together in at most one junction, since the three positive offsets \(1,2,3\) are distinct and less than \(n/2\). Use positive identifications, the balanced junction and the realizable dispersed pins with \(U=(t,1)\) and \(M=((t,1),(t,t))\) in row order. Leave all shared contacts free. Both shores have growing size. The full exact sampler above applies. [Native dispersed pins](cold-counting-hardness-on-dispersed-cubic-fano-ports.md#the-field-from-one-pinned-body-row)
+
+There are two independent-message obstructions here. First take the marginal on the \(n\) dispersed ports. For every \(i=0,8,\ldots,n-8\) keep \(p_i,p_{i+1}\) and condition on all other dispersed bits. No junction touches two of these pairs. All incident factors apart from the selected junction give unaries. In lexicographic input order, its entries \(2^{30}E/H_{\rm scale}\) are
+\[
+ (2285137985,\ 54558977,\ 86564993,\ 2421185,\ 86564993,\ 2421185,\ 2421185,\ 74498).
+\]
+Here \(H_{\rm scale}\) is the common scalar of the literal junction and endpoint packets relative to \(H\) and \(M\). At either value of \(p_{i+3}\) the pair cross odds are below \(3/4\). Write the unnormalized conditional pair as \(((1,X),(Y,dXY))\). To bound \(X,Y\), sum the other two leads of any incident junction at its other port values. The resulting ratio of the weights of its two wire values is in \([1/3,3]\), since the ratio of the largest to the smallest entry of \(H\) is below three. With such a ratio \(R\), the dispersed packet contributes to the port-one odds \(t(R+1)/(tR+1)\). Consequently, for any other dispersed word, both port-one odds lie between \(64(4/193)^3>1/1800\) and \(64(4/67)^3<1/70\). This applies to \(X,Y\) with their partner pinned to zero.
+
+For the normalized pair \(P\), the squared determinant of the matrix \((\sqrt{P_{ab}})_{ab}\) is
+\[
+ \frac{XY(1-\sqrt d)^2}{(1+X+Y+dXY)^2}
+       > \beta_p=\frac{1}{414720000}.
+\]
+Its squared singular values sum to one. Thus its squared largest singular value is at most \(1-\beta_p\). Conditional on the other port bits, the true law of the selected pairs factors. Any proposal that is a product **across a cut separating each selected pair** has conditional affinity at most \((1-\beta_p)^{m/2}\), by the operator norm of the tensor product. Dependence within either side is unrestricted. Sum over the exterior with Cauchy–Schwarz to get the same affinity bound before conditioning.
+
+Second take the marginal on all \(3n\) shared wires. At each of the same \(m\) junctions keep its two repeated leads and condition on the other wires. Their dispersed endpoints are distinct across the full list. After summing the dispersed ports, every remaining dispersed factor touching the list is unary. Each retained pair has cross odds exactly \(AB/C^2<1/4\) at either third-wire value. Changing any one retained wire multiplies the adjacent dispersed factor by a number in \([t,1/t]\) and the junction by a number in \([1/3,3]\). Each bit value thus has conditional probability at least \(1/193\), even after marginalizing its partner. Both off-diagonal pair atoms are at least \(193^{-2}\). Its squared determinant exceeds \(\beta_x=1/(4\cdot193^4)\). The same product affinity proof applies across a cut separating these wire pairs.
+
+In either case polynomial mixtures of independent per-bit draws, even from the true one-bit marginals followed by arbitrary joint completion, incur exponential full second moment. More precisely, for weights \(w_j\) and components having the stated cut property on the respective marginal,
+\[
+      C_{\rm full}\ \ge\ \frac{(1-\beta)^{-m}}{(\sum_j\sqrt{w_j})^2}.
+\]
+This uses subadditivity of the square root and \(C\ge(\sum\sqrt{\pi Q})^{-2}\). All claims in this section concern the original pinned 228-row blocks.
+
+The finite optimum over **all independent dispersed-port laws** can also be enclosed tightly. In logit coordinates \(\theta_i\), its log cost is the sum of \(\sum_i\log(1+e^{\theta_i})\) and \(\log\sum_p \pi(p)^2 e^{-\sum_i\theta_i p_i}\). Both are convex. Cyclic invariance and averaging the logits over shifts give a homogeneous minimizer. To evaluate a common success probability \(q\), let \(V(a,b,d)=64^a\,2^{30}E(a,b,d)/H_{\rm scale}\). The eight-state transfer from \((a,b,c)\) to \((b,c,d)\) uses \(V(a,b,d)\). Its \(n\)-step trace gives the scaled normalizer \(Z\). Squaring \(V\) and dividing each entry by \(q^a(1-q)^{1-a}\) gives a second trace \(Z_2\), with \(C(q)=Z_2/Z^2\). The diagonal terms with \(a=1\) give the corresponding one-port marginals. If \(u_2\) is that marginal under the squared transfer, the derivative of \(\log C\) in the common logit is \(n(q-u_2)\). Directed-rounding trace bounds and bisection enclose the unique minimizer. The positive transfers also enclose its cost on the entire final bisection interval.
+
+With \(n=1{,}048{,}576\) the product of the true port marginals costs \(1.89028\) to \(1.89029\), and the best independent law costs \(1.88995\) to \(1.88996\). At \(n=16{,}777{,}216\) these costs exceed \(26{,}572\) and \(26{,}498\), respectively. Exact completion given the ports realizes these marginal costs as full costs. The sixteen-block control checks every native port mass against the transfer. [Transfer and directed finite enclosures](../experiments/independent_messages_on_fano_junctions.py)
+
+    python3 -B experiments/independent_messages_on_fano_junctions.py
