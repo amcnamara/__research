@@ -1,6 +1,7 @@
 """Exact replica and period checks with full private fillings on signed NAE regions."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 from math import prod
 from random import Random
@@ -248,14 +249,65 @@ def direct_nae_controls(rng):
             assert all((w ^ s) not in (0, 7) for w, s in zip(solution, signs))
 
 
+def gap_moments(rng):
+    checks = 0
+    for _ in range(32):
+        n, q = 6, 4
+        rows = [(rng.sample(range(n), 3), rng.randrange(8)) for _ in range(5)]
+        losses = [sum(not passing(w, row) for row in rows) for w in range(1 << n)]
+        u = rng.randrange(1, 1 << q)
+        target = rng.randrange(2)
+        boundaries = [b for b in range(1 << q) if (u & b).bit_count() % 2 == target]
+        best = {b: min(losses[b::1 << q]) for b in boundaries}
+        estimated = 0
+        for t in range(len(rows)):
+            counts = Counter(w % (1 << q) for w, loss in enumerate(losses) if loss <= t)
+            moments = []
+            for power in (1, 2):
+                total = sum(v**power for v in counts.values())
+                signed = sum(v**power*(-1)**((u & b).bit_count() % 2) for b, v in counts.items())
+                value = (total+(-1)**target*signed)//2
+                assert value == sum(counts[b]**power for b in boundaries)
+                moments.append(value)
+            first, second = moments
+            p = Fraction(first**2, len(boundaries)*second) if second else 0
+            estimated += 1-p
+            assert p <= Fraction(sum(best[b] <= t for b in boundaries), len(boundaries))
+            checks += 1
+        assert Fraction(sum(best.values()), len(boundaries)) <= estimated
+    for width in (4, 6, 8):
+        rows = []
+        current = 1
+        for i in range(2, width):
+            y = width+i-2
+            for a, b in combinations((current, i, 0), 2):
+                signs = int(a == 0) | (int(b == 0) << 1) | 4
+                rows.append(([a, b, y], signs))
+            current = y
+        rows.extend([([current, 0, 1], 0), ([current, 0, 1], 4)])
+        best, fillings = {}, Counter()
+        for w in range(1 << (2*width-2)):
+            b = w % (1 << width)
+            loss = sum(not passing(w, row) for row in rows)
+            best[b] = min(loss, best.get(b, loss))
+            fillings[b] += loss == 0
+        assert all(v == (b in (0, (1 << width)-1)) for b, v in best.items())
+        assert all(fillings[b] == 1-v for b, v in best.items())
+        mean = Fraction(sum(best.values()), 1 << width)
+        assert mean == Fraction(1, 1 << (width-1))
+    return checks
+
+
 def main():
     rng = Random(61375)
     evaluations = sampled_regions(rng)
     direct_nae_controls(rng)
+    moments = gap_moments(rng)
     for half in (3, 5, 16):
         for majority in (False, True):
             coupled_blocks(rng, half, majority)
     print(f'{evaluations} signed replica evaluations; all 64 measured period groups and support hulls.')
+    print(f'{moments} regional loss-shell bounds; exact compiled wide-NAE means at widths 4, 6, 8.')
     print('80 exact global signed NAE counts at residual rank five.')
     print('12 coupled YES/NO cases through 32 Fano regions; all words and corrected counts checked.')
 
