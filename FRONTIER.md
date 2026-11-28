@@ -2,6 +2,8 @@
 
 ## Tests for joint first-edge inference · November 28, 16:00 UTC
 
+On the matched XOR control, each individual physical edge has a prescribed parity and each orientation enters two edge zones. This bound supplies the convergent expansion for the exact fractional-power proposal and its affine-bin scores. Which observation patterns retain a comparable bound after applying both rounds of the first-edge reduction? [Read sets, local influences and exact draws](branches/drawing-fractional-powers-of-physical-matching-orientations.md) · [Pinned and affine scores](branches/deterministic-scores-for-fractional-matching-orientations.md)
+
 For a hard-matching sector estimator, use the 640-clause matched-scope YES/NO pair as a regression test. The integral switch-on cost changes by 1,128 odd edges. All complete guard-packet marginals can still agree on all shared old variables while reporting the same two relaxed minima. A global algorithm can solve this control by passing an articulation-bit message between cells. Which enforceable relation across cells supports a certified first-bit estimate when the separators grow? [Explicit formulas, proof and counts](branches/consistent-packet-marginals-on-the-guarded-first-edge.md)
 
 Can one efficiently refresh the full physical law of a growing printed clause prefix? Every next matching block accepts with probability bounded below independently of size. The connected corner controls exhibit a bad final equality on both promises and provide exact two-state helper weights against which to check a prefix procedure. [Prefix repair and seam calculation](branches/adding-the-fixed-matching-in-printed-clause-order.md)
