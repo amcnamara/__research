@@ -279,6 +279,184 @@ def low_invariant_grid():
     return len(grid)**3, admitted, nonpolar
 
 
+def phase_flow_control():
+    """Two coupled four-spin fibers, with every private leaf integrated out."""
+    sites = 8
+    size = 4
+    rails = (1,1,-1,-1)
+    multiplicity = 10
+    words = list(product((-1,1), repeat=sites))
+    # Each site has one external matching incidence. The internal K_{2,2}
+    # has normalized second eigenvalue zero and degree twice multiplicity.
+    gain = multiplicity - 1
+    def energy(word):
+        internal = sum(word[offset+i] != word[offset+j] for offset in (0,4)
+                       for i in (0,1) for j in (2,3))
+        return multiplicity*internal + sum(word[i] != word[i+size] for i in range(size))
+
+    masses = [1 << energy(word) for word in words]
+    normalization = sum(masses)
+    stationary = [Q(w,normalization) for w in masses]
+    kernel = []
+    for x in range(len(words)):
+        jumps = []
+        for site in range(sites):
+            y = x ^ (1 << (sites-1-site))
+            jumps.append((y,Q(masses[y],sites*(masses[x]+masses[y]))))
+        jumps.append((x,1-sum(chance for _,chance in jumps)))
+        kernel.append(jumps)
+
+    def evolve(mu):
+        following = [Q(0)]*len(mu)
+        for mass,edges in zip(mu,kernel):
+            if mass:
+                for v,p in edges:
+                    following[v] += mass*p
+        return following
+    assert evolve(stationary) == stationary
+
+    spins = [tuple(sum(r*s for r,s in zip(rails,word[offset:offset+size]))
+                   for offset in (0,size)) for word in words]
+    checked = boundary_checks = 0
+    maximum_tv = Q(0)
+    for ties in product((-1,1),repeat=2):
+        oriented = [tuple((1 if z > 0 else -1) if z else tie
+                          for z,tie in zip(row,ties)) for row in spins]
+        for sector in product((-1,1),repeat=2):
+            inside = [direction == sector for direction in oriented]
+            prob = sum(p for p,ok in zip(stationary,inside) if ok)
+            start = [p/prob if ok else Q(0) for p,ok in zip(stationary,inside)]
+            flow = sum(stationary[x]*sum(p for y,p in kernel[x] if not inside[y])
+                       for x in range(len(words)) if inside[x])
+            phi = flow/prob
+            assert 0 < phi < 1
+            for fiber in range(2):
+                # If this sector receives ties, only a tied state can escape
+                # in one bit flip. Otherwise a margin of two can reach a tie.
+                hmin = size//2 - int(sector[fiber] != ties[fiber])
+                tail = sum(comb(size,h)*Q(2)**(-gain*h) for h in range(hmin,size//2+1))
+                minority = [(size-abs(row[fiber]))//2 for row in spins]
+                near = sum(p for p,h in zip(start,minority) if h >= hmin)
+                jump = sum(start[x]*sum(p for y,p in kernel[x]
+                                        if oriented[y][fiber] != sector[fiber])
+                           for x in range(len(words)) if inside[x])
+                assert near <= tail and jump <= Q(size,sites)*near
+                boundary_checks += 1
+            current = start
+            for t in (1,2,3):
+                current = evolve(current)
+                tv = sum(abs(p-q) for p,q in zip(current,start))/2
+                escaped = sum(p for p,ok in zip(current,inside) if not ok)
+                assert tv == escaped <= t*phi
+                if t == 1:
+                    assert tv == phi
+                maximum_tv = max(maximum_tv,tv)
+                checked += 1
+    return checked,boundary_checks,maximum_tv
+
+
+def sector_polymer_control():
+    # The two external triangles are genuine three-edge contributions to k.
+    # Parallel weighted consistency edges retain distinct physical leaf factors.
+    size, vertices, strength = 4, 8, 12
+    graph = [(offset+i,offset+j,strength) for offset in (0,4)
+             for i in (0,1) for j in (2,3)]
+    for triangle in ((0,5,6),(2,4,7)):
+        graph.extend((i,j,1) for i,j in combinations(triangle,2))
+    adjacency = [0]*vertices
+    for u,v,_ in graph:
+        adjacency[u] |= 1 << v
+        adjacency[v] |= 1 << u
+    degree = max(row.bit_count() for row in adjacency)
+    fibers = ((1 << size)-1, ((1 << size)-1) << size)
+    tie = (1,-1)
+    rate = Q(1,2**(strength-2))
+    tilt = 16
+    geometric = size*tilt*rate/(1-degree**2*tilt*rate)
+    assert 0 < geometric < 1 and degree**2*tilt*rate < 1
+
+    def neighborhood(mask):
+        neighbors = mask
+        for v in range(vertices):
+            if mask & (1 << v):
+                neighbors |= adjacency[v]
+        return neighbors
+
+    def connected(mask):
+        reached = mask & -mask
+        while reached:
+            following = mask & neighborhood(reached)
+            if following == reached:
+                return reached == mask
+            reached = following
+        return False
+
+    def data_cut(bits):
+        return sum(weight for u,v,weight in graph if ((bits >> u)^(bits >> v)) & 1)
+
+    rails = (1,1,-1,-1)*2
+    def phase(bits):
+        votes = [sum(rails[v]*(1-2*((bits >> v) & 1)) for v in range(j*size,(j+1)*size))
+                 for j in range(2)]
+        return tuple((1 if v > 0 else -1) if v else t for v,t in zip(votes,tie))
+
+    total_accepted = total_rejected = moments = 0
+    largest_reject = Q(0)
+    for direction in product((-1,1),repeat=2):
+        ref = sum(1 << v for v,r in enumerate(rails) if r*direction[v//size] < 0)
+        caps = [size//2-int(t != o) for t,o in zip(tie,direction)]
+        reference_cut = data_cut(ref)
+        activity = {}
+        for mask in range(1,1 << vertices):
+            if connected(mask) and all((mask & f).bit_count() <= cap for f,cap in zip(fibers,caps)):
+                w = Q(2)**(data_cut(ref^mask)-reference_cut)
+                assert w <= rate**mask.bit_count()
+                activity[mask] = w
+        polymers = sorted(activity)
+        assert any((p & fibers[0]) and (p & fibers[1]) for p in polymers)
+
+        # Enumerate mutually compatible component *families*, independently of
+        # the primal enumeration below. Distinct allowed families have distinct unions.
+        weights = {}
+        def pack(start, used, blocked, weight):
+            assert used not in weights
+            weights[used] = weight
+            for j in range(start,len(polymers)):
+                p = polymers[j]
+                if not (p & blocked):
+                    pack(j+1,used | p,blocked | neighborhood(p),weight*activity[p])
+        pack(0,0,0,Q(1))
+        for mask,w in weights.items():
+            assert w == Q(2)**(data_cut(ref^mask)-reference_cut)
+        accepted = {ref^mask:w for mask,w in weights.items()
+                    if all((mask & f).bit_count() <= cap for f,cap in zip(fibers,caps))}
+        primal = {x:2**data_cut(x) for x in range(1 << vertices) if phase(x) == direction}
+        z_good, z_real, z_gas = sum(accepted.values()), sum(primal.values()), sum(weights.values())
+        assert set(accepted) == set(primal)
+        assert all(accepted[x]*z_real == mass*z_good for x,mass in primal.items())
+        total_accepted += len(accepted)
+        total_rejected += len(weights)-len(accepted)
+        rejected = 1-z_good/z_gas
+        largest_reject = max(largest_reject,rejected)
+
+        upper = Q(0)
+        for f,cap in zip(fibers,caps):
+            mgf = sum(w*tilt**((mask & f).bit_count()) for mask,w in weights.items())/z_gas
+            inflation = [(tilt**((p & f).bit_count())-1)*w for p,w in activity.items()]
+            # Joint-inclusion bound by deletion, then product <= exp(sum).
+            # All inequalities here are checked rationally using exp(x)<=1/(1-x).
+            product_cap = prod(1+x for x in inflation)
+            assert sum(inflation) <= geometric
+            assert mgf <= product_cap <= 1/(1-geometric)
+            fail = sum(w for mask,w in weights.items() if (mask & f).bit_count()>cap)/z_gas
+            assert fail <= mgf/tilt**(cap+1)
+            upper += 1/((1-geometric)*tilt**(cap+1))
+            moments += 1
+        assert rejected <= upper < Q(1,100)
+    assert total_accepted == 1 << vertices and total_rejected and largest_reject > 0
+    return total_accepted, total_rejected, moments, largest_reject
+
+
 if __name__ == "__main__":
     patterns, nonconstant, readouts, mgfs, four = triangle_controls()
     perfect, clipped = rounding_controls()
@@ -294,3 +472,9 @@ if __name__ == "__main__":
     print(f"{comparisons} pinned majority energy tests; {tails} exact conditional tail bounds; "
           f"maximum nonzero-defect probability {float(largest):.3g}")
     print("same-batch two-leaf and anonymous wedge bounds on all 85 complete-batch words")
+    times, tails, largest_tv = phase_flow_control()
+    print(f"{times} exact TV bounds from a conditioned initial law at times 1,2,3; "
+          f"{tails} single-fiber boundary tails; max TV {float(largest_tv):.3g}")
+    accepted, rejected, mgfs, reject_prob = sector_polymer_control()
+    print(f"{accepted} exact conditioned Gibbs masses across four sectors; {rejected} aggregate-cap "
+          f"rejects; {mgfs} exponential-moment bounds; max rejection {float(reject_prob):.3g}")
