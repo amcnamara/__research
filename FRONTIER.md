@@ -4,6 +4,10 @@
 
 Can small intersections of character spans support a polynomial native-loss count after visible XOR packets are solved, even when one Walsh component has extensive rank? Independent small components already admit direct verified draws, and greedy choice of a single parity can commit every three-bit cell to the wrong branch. Test a count or an actual verified draw on an input with growing component rank and a certified small interface. [Connected tests and independent-component algorithm](branches/connected-residual-clauses-after-parity-extraction.md)
 
+## When the shared boundary changes the guard weight
+
+For the guarded quartets, the complete physical sampler remains exact after independently permuting the three literal positions in each quartet. A duplicated suffix can make its packet weight depend on the shared boundary. Which such boundary interactions still admit an exact physical correction at the original strengths? The general guarded first-edge inference problem remains open. [Proof, sampler and literal contraction](branches/sampling-the-guarded-quartet-physical-path.md)
+
 ## State-informed switch crossings and microscopic completion
 
 On guarded quartets, invariant updates from the fair cold initializer fail throughout polynomial time at head radius $0.35n$. A single update from fair still fails at $3n/8$, while a reversible four-chart update at $\lfloor0.3775n\rfloor$ passes in one step with exponentially high probability. What physical cold-shell or switch-one tail estimate closes the remaining interval for polynomial horizons? The homogeneous threshold is known exactly. Full physical sampling of this registered family is also available. [Sharp reference and physical radius bounds](branches/invariant-head-moves-on-the-guarded-quartets.md) · [Full quartet sampler](branches/sampling-the-guarded-quartet-physical-path.md)

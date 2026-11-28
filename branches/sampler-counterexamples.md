@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Full sampling on the guarded quartet obstruction
+
+The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)
+
 ## Uniform completion and greedy decisions after XOR packet extraction
 
 On a connected degree-eight YES family the probability that a uniform affine completion passes the original verifier is at most $(\sqrt3/2)^n$. A connected eleven-regular family defeats ordinary conditional expectation in a specified site order. At three free bits per cell, even the largest available decrease over every parity halfspace gives loss $3n$ against a strict $43n/16$ cutoff, independently of basis and tie rule. Selecting a word from polynomially many uniform attempts leaves exponential physical second moment. Exact component counting samples verified words directly in all the bounded-rank cases. [Proofs, probabilities and signed controls](connected-residual-clauses-after-parity-extraction.md)
