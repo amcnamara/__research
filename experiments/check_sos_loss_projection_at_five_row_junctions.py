@@ -81,6 +81,7 @@ def port_and_closing_factors():
 def triangle_defect(a, b, c):
     value = (a ^ b) + (b ^ c) - (a ^ c)
     assert value == 2*((1-a)*b*(1-c) + a*(1-b)*c)
+    assert value == 2*((a-b)*(c-b))**2
     return value
 
 

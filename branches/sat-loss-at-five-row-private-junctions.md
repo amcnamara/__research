@@ -23,7 +23,7 @@ Fix any source assignment \(x\) and either anchor value. If a source clause is t
 \]
 Reading the named source bits of any printed word gives a source assignment with at most the printed loss. At the usual printed \(m/16\) tolerance all of these inputs have a trivial passing word, including source NO instances. Zero differences on every path and the preceding helper choices cost exactly \(s<m/16\). The construction preserves *absolute* optimum.
 
-The minimum-loss identity also gives a comparison of Boolean sum-of-squares energy bounds. For every even degree $D\ge12$, the printed bound lies between the source bounds at degrees $D$ and $2D$. Odd-parity source corner constraints lift at the same degree. [Degree transfer and literal checks](local-degree-transfer-for-five-row-source-loss.md)
+The minimum-loss identity also gives a comparison of Boolean sum-of-squares energy bounds. For every even degree $D\ge10$, the printed bound lies between the source bounds at degrees $D$ and $2D$. Odd-parity source corner constraints lift at the same degree. [Degree transfer and literal checks](local-degree-transfer-for-five-row-source-loss.md)
 
 ## How much cold precision decides the source?
 
