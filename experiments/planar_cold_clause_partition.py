@@ -64,6 +64,56 @@ def planar_augmentation(couplings):
     return edges, PlaneJoins(rotations, set()), traversal
 
 
+def pack_couplings(constant, couplings, edges, vertices):
+    digit = max(1, vertices)
+    magnitude = sum(map(abs, couplings.values()))
+    unit = reduce(gcd, (2*abs(w) for w in couplings.values()), 0) or 1
+    fields = []
+    for edge in edges:
+        weight = couplings.get(edge, 0)
+        fields.append(tuple(1 << (digit*((abs(weight)-sign*weight)//unit)) for sign in (1, -1)))
+    return digit, constant+magnitude, unit, 2*magnitude//unit, fields
+
+
+def unpack_eighths(encoded, digit, ceiling, unit, stride, lifts):
+    if encoded.denominator != 1 or encoded < 0:
+        raise ArithmeticError("positive integer edge weights must give a nonnegative integer count")
+    packed = encoded.numerator
+    digit_mask = (1 << digit)-1
+    index = 0
+    counts = Counter()
+    while packed:
+        coefficient = packed & digit_mask
+        if coefficient:
+            marker_count, degree = divmod(index, stride)
+            value = ceiling-unit*degree
+            counts[value] += (-1)**(marker_count % 2)*coefficient*lifts
+        packed >>= digit
+        index += 1
+    return {value: count for value, count in counts.items() if count}
+
+
+def draw_tree_word(tree, free, fixed, mass_at, rng, pins=None):
+    pins = dict(pins or {})
+    mass = mass_at(pins)
+    if not mass:
+        raise ValueError("the requested old-word support is empty")
+    values = dict(fixed)
+    values.update((v, rng.randrange(2)) for v in free)
+    if tree:
+        first = tree[0][0]
+        values[first] = 0 if first == 0 else rng.randrange(2)
+    for a, b, edge in tree:
+        if edge not in pins:
+            with_one = mass_at(pins | {edge: 1})
+            bit = int(coin(with_one/mass, rng))
+            mass = with_one if bit else mass-with_one
+            pins[edge] = bit
+        values[b] = values[a] ^ pins[edge]
+    values.pop(0, None)
+    return values
+
+
 class PlanarClauseLoss:
     """Retain all terms by default. Named omitted characters give a certified cold score interval."""
 
@@ -93,14 +143,8 @@ class PlanarClauseLoss:
         self.vertices = {v for edge in self.edges for v in edge}
         self.free = tuple(v for v in self.variables if v not in self.fixed and v not in self.vertices)
         self.lifts = 1 << (len(self.free)+int(bool(self.vertices) and 0 not in self.vertices))
-        self.digit = max(1, len(self.vertices))
-        self.ceiling = self.constant+sum(map(abs, couplings.values()))
-        self.unit = reduce(gcd, (2*abs(w) for w in couplings.values()), 0) or 1
-        self.max_degree = 2*sum(map(abs, couplings.values()))//self.unit
-        self.fields = []
-        for edge in self.edges:
-            weight = couplings.get(edge, 0)
-            self.fields.append(tuple(1 << (self.digit*((abs(weight)-sign*weight)//self.unit)) for sign in (1, -1)))
+        self.digit, self.ceiling, self.unit, self.max_degree, self.fields = pack_couplings(
+            self.constant, couplings, self.edges, len(self.vertices))
 
     def eighths(self, pins=None):
         """Count old words by the retained value of eight times loss, under edge-difference pins."""
@@ -136,21 +180,7 @@ class PlanarClauseLoss:
             encoded = fields[0][pins[0]] if pins else sum(fields[0])
         else:
             encoded = 1
-        if encoded.denominator != 1:
-            raise ArithmeticError("integer edge weights have an integer matching count")
-        packed = encoded.numerator
-        digit_mask = (1 << self.digit)-1
-        index = 0
-        counts = Counter()
-        while packed:
-            coefficient = packed & digit_mask
-            if coefficient:
-                marker_count, degree = divmod(index, stride)
-                value = self.ceiling-self.unit*degree
-                counts[value] += fixed_sign*(-1)**(marker_count % 2)*coefficient*self.lifts
-            packed >>= self.digit
-            index += 1
-        return {value: count for value, count in counts.items() if count}
+        return unpack_eighths(encoded, self.digit, self.ceiling, self.unit, stride, fixed_sign*self.lifts)
 
     def histogram(self, pins=None):
         if self.omitted_bound:
@@ -193,23 +223,7 @@ class PlanarClauseLoss:
                 return word
 
     def _draw_tree(self, mass_at, rng):
-        mass = mass_at({})
-        if not mass:
-            raise ValueError("the requested old-word support is empty")
-        values = dict(self.fixed)
-        values.update((v, rng.randrange(2)) for v in self.free)
-        pins = {}
-        if self.tree:
-            first = self.tree[0][0]
-            values[first] = 0 if first == 0 else rng.randrange(2)
-        for a, b, edge in self.tree:
-            with_one = mass_at(pins | {edge: 1})
-            bit = int(coin(with_one/mass, rng))
-            mass = with_one if bit else mass-with_one
-            pins[edge] = bit
-            values[b] = values[a] ^ bit
-        values.pop(0, None)
-        return values
+        return draw_tree_word(self.tree, self.free, self.fixed, mass_at, rng)
 
 
 def neutral_planar_odds(instance):

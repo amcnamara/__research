@@ -45,7 +45,7 @@ def tree_join(rotations, edges, odd):
     return frozenset(join)
 
 
-def orient_plane(rotations, edges):
+def orient_surface(rotations, edges, genus):
     """Orient all facial walks except the root face oddly in their traversal direction."""
     following = [{e: row[(i+1) % len(row)] for i, e in enumerate(row)} for row in rotations]
     face = {}
@@ -63,8 +63,8 @@ def orient_plane(rotations, edges):
                 v = a + b - v
                 e = following[v][e]
             walks.append(walk)
-    if len(rotations) - len(edges) + len(walks) != 2:
-        raise ValueError("the supplied rotation system must be plane")
+    if len(rotations) - len(edges) + len(walks) != 2-2*genus:
+        raise ValueError("the rotation system has the wrong Euler characteristic")
     dual = [[] for _ in walks]
     for e, (a, b) in enumerate(edges):
         left, right = face[a, e], face[b, e]
@@ -78,12 +78,34 @@ def orient_plane(rotations, edges):
             if other not in parent_edge:
                 parent_edge[other] = e
                 order.append(other)
+    if len(order) != len(walks):
+        raise ValueError("the cellular rotation system must be connected")
     tails = [a for a, _ in edges]
     for side in reversed(order[1:]):
         if sum(tails[e] == v for v, e in walks[side]) % 2 == 0:
             e = parent_edge[side]
             tails[e] = sum(edges[e]) - tails[e]
     return tails, walks
+
+
+def orient_plane(rotations, edges):
+    return orient_surface(rotations, edges, 0)
+
+
+def triangle_decoration(rotations, edge_count):
+    """Replace each cyclically ordered cubic junction by three matching ports."""
+    port_count = 3*len(rotations)
+    ports = [[] for _ in range(edge_count)]
+    edges = []
+    cyclic = []
+    for v, row in enumerate(rotations):
+        for j, e in enumerate(row):
+            port = 3*v+j
+            ports[e].append(port)
+            edges.append((port, 3*v+(j+1) % 3))
+            cyclic.append((port_count+e, port, 3*v+(j-1) % 3))
+    ports = tuple(map(tuple, ports))
+    return ports, edges+list(ports), cyclic
 
 
 class PlaneJoins:
@@ -95,20 +117,9 @@ class PlaneJoins:
         self.rotations = tuple(map(tuple, rotations))
         self.graph_edges = endpoints(rotations)
         self.anchor = tree_join(rotations, self.graph_edges, set(odd))
-        ports = [[] for _ in self.graph_edges]
-        edges = []
-        cyclic = []
         self.port_count = 3*len(rotations)
-        for v, row in enumerate(rotations):
-            for j, e in enumerate(row):
-                port = 3*v + j
-                ports[e].append(port)
-                edges.append((port, 3*v+(j+1) % 3))
-                cyclic.append((self.port_count+e, port, 3*v+(j-1) % 3))
-        self.ports = tuple(map(tuple, ports))
-        self.edges = edges + list(self.ports)
-        self.tails, self.faces = orient_plane(cyclic, self.edges)
-        self.cyclic = cyclic
+        self.ports, self.edges, self.cyclic = triangle_decoration(rotations, len(self.graph_edges))
+        self.tails, self.faces = orient_plane(self.cyclic, self.edges)
 
     def mass(self, fields, pins=None):
         """Sum the product of the chosen entries, with any subset of edges clamped."""
