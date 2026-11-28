@@ -1,10 +1,82 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
-**05:00 audit, November 28.** Ordinary positive marginalization preserves the sharp two-word inequality for Hurwitz-stable multiaffine supports, at every latent dimension. The full positive ring law on the 24-fold XOR path therefore has exponential relative second moment against polynomial mixtures of these proposals. A seven-site nonstable binary support disproves the previously proposed cut-frequency lemma; its ordinary endpoints each have mass $1/6$ and it fails as an independent-block sampler. The pending test is the nonstable case with correlations across the repeated output blocks. [Proof and exact enumeration](complementary-minors-after-summing-private-sites.md)
+**05:00 audit, November 28.** Ordinary positive marginalization preserves the sharp two-word inequality for Hurwitz-stable multiaffine supports, at every latent dimension. The full positive ring law on the 24-fold XOR path therefore has exponential relative second moment against polynomial mixtures of these proposals. A seven-site nonstable binary support disproves the previously proposed cut-frequency lemma; its ordinary endpoints each have mass $1/6$ and it fails as an independent-block sampler. The three-site inequality below extends the physical variance bound to coupled nonstable components. [Proof and exact enumeration](complementary-minors-after-summing-private-sites.md)
 
-On a connected XOR path with 24 copies per edge difference, a polynomial mixture of binary symmetric terminal supports with arbitrary product site weights has exponential relative second moment even though each component can depend on all clauses. The bound concerns the marginal on the actual repeated sites and permits arbitrary conditional distributions elsewhere. The clean marginal has an exact sampler that draws each path difference once. Ordinary positive summation over a linear number of additional sites is the outstanding test. [Proof, constants and direct terminal model](product-weights-on-repeated-terminal-witnesses.md)
+On a connected XOR path with 24 copies per edge difference, a polynomial mixture of binary symmetric terminal supports with arbitrary product site weights has exponential relative second moment even though each component can depend on all clauses. The bound concerns the marginal on the actual repeated sites and permits arbitrary conditional distributions elsewhere. The clean marginal has an exact sampler that draws each path difference once. The proof below allows ordinary positive summation over any number of additional sites. [Proof, constants and direct terminal model](product-weights-on-repeated-terminal-witnesses.md)
 
 We measure the relative second moment of importance weights for the positive ring law at the fixed compiler strengths. Each theorem states which information its proposal may use. The source formulas enter at the bounded-occurrence gap-source interface. [Ring compiler](interior-selector-marginal.md) · [Proposal weights and the SAT objective](gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
+
+## Three copies obstruct every positive projected terminal law
+
+On the connected 24-fold XOR path with $k$ independent differences, let $\pi$ be the full fixed-strength positive spin law. Suppose a proposal $Q$ induces on the repeated output sites a mixture of $R$ ordinary marginals of binary symmetric terminal laws. Each component may choose its matrix, bit flips, activities and any finite number of hidden sites after reading every clause. Its unnormalized joint weight on a set $S$ is
+\[
+              {\bf1}_{\det_{\mathbb F_2} A[S\triangle T]=1}
+                     \prod_i w_{i,{\bf1}_{i\in S}},
+\]
+where $A$ is symmetric, $T$ is a fixed twist, the activities are nonnegative, and the normalizer is positive. Hidden words contribute their ordinary positive weights. The completion on all other physical variables is arbitrary. Then
+\[
+             C(\pi,Q)=\sum_\omega\frac{\pi(\omega)^2}{Q(\omega)}
+                          \ \ge\ \frac{2^{k/24}}{16R}.
+\]
+The source has $96k$ clauses and bounded occurrence. A polynomial number of components gives superpolynomial relative second moment in the indexed input length. The proof observes just three of the 24 outputs per difference. It allows full visible/hidden cut rank. [Source and fixed-strength comparison](product-weights-on-repeated-terminal-witnesses.md#transfer-to-the-full-positive-spin-law)
+
+### A three-site probability inequality
+
+Let $q$ be any component's law on three selected sites after summing every other site. Write $a=q(000)$, $b=q(111)$, and $L=1-a-b$. For the fair law $P_3$ on these two endpoints, the Hellinger affinity satisfies
+\[
+       H(P_3,q)^2=\frac{(\sqrt a+\sqrt b)^2}{2}\le\frac{31}{32}.
+\]
+This holds under every positive-probability pinning of other sites, since a pin is a zero activity for its disallowed value. The threshold of three sites is necessary for a uniform gap of this kind. A two-site matrix with zero diagonal and off-diagonal ones has the exact fair law on $00,11$ at unit activities.
+
+Take the ordinary real basis generating polynomial of the binary column matroid $[I\mid A]$. Choosing the column of $A$ at sites in $S$ and the identity column elsewhere gives a basis exactly when $A[S]$ is nonsingular. Swapping the two column labels at each site of $T$ implements the twist. For every hidden site $i$, substitute $w_{i0}t_i,w_{i1}t_i$ for its two variables and extract the coefficient of $t_i^1$ by differentiating once and setting $t_i=0$. This counts each admissible hidden word with its specified weight. The resulting polynomial $G$ is a homogeneous multiaffine cubic in the three surviving pairs $(x_i,y_i)$. Basis polynomials of matroids are Lorentzian. Nonnegative linear substitutions, derivatives and zero specializations preserve that property. These are the only polynomial closure results used here. [Brändén and Huh, Theorems 2.10, 2.25 and 3.10, and Example 2.26](https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p04-s.pdf)
+
+For positive visible activities, rescale the pair at each site to have product one. This multiplies every transversal weight by the same constant. Apply those activities to the visible columns of $G$, then divide by the sum of its eight transversal coefficients to make them the probabilities $q$. The other twelve coefficients play a role in the proof. For any three-column set $D$ its coefficient equals the coefficient of the complement of $D$ with every pair interchanged. Indeed the dual representation of $[I\mid A]$ over the binary field is $[A^\top\mid I]$. Symmetry identifies the two matroids after pair interchange. A hidden transversal is fixed by complement followed by interchange. For visible columns the operation preserves every singleton choice and exchanges doubled and empty pairs, each of product weight one. The same involution works after twisting. When a visible activity vanishes, one endpoint already has zero probability.
+
+Write $a_i$ for the probability with only bit $i$ set, and $b_i$ for the probability with only bit $i$ clear. Starting at the three $x$ columns, replace $x_i$ by $y_j$ and denote this coefficient by $c_{ij}$. Then $c_{ii}=a_i$ and the involution gives $c_{ij}=c_{ji}$. For $i,j,k$ distinct, differentiate $G$ by $x_k$ and restrict to $x_i,x_j,y_i,y_j$. The quadratic has a zero-diagonal Hessian with at most one positive eigenvalue. Its determinant is nonpositive, since a nonsingular Hessian with zero trace has one positive and three negative eigenvalues. The three products of entries on complementary pairs are $a b_k$, $a_i a_j$, and $c_{ij}^2$. Expanding the determinant yields
+\[
+       (c_{ij}^2-a b_k-a_i a_j)^2\le4a b_k a_i a_j,
+       \qquad c_{ij}\le\sqrt{a b_k}+\sqrt{a_i a_j}.
+\]
+
+Set all $x_i=s$ and all $y_i=t$ in $G$. The resulting cubic has coefficients $a,U,V,b$ in order from $s^3$ to $t^3$, with $U=\sum_{i,j}c_{ij}$. Its binomially normalized coefficients $a,U/3,V/3,b$ are log-concave with no internal zeros. Thus $U\ge3a^{2/3}b^{1/3}$. Summing the quadratic bounds, using $2\sqrt{a_i a_j}\le a_i+a_j$ and Cauchy–Schwarz on the three $\sqrt{b_k}$, gives
+\[
+      3a^{2/3}b^{1/3}
+         \le U\le 3\sum_i a_i+2\sqrt{3a\sum_i b_i}
+         \le 3L+2\sqrt{3L}.
+\]
+If both endpoints have probability at least $1/4$, the left side is at least $3/4$. The right side at $L=1/32$ is smaller than $3/4$, so $L>1/32$ and $H^2\le a+b<31/32$. If the smaller endpoint has probability at most $1/4$, maximizing over the other endpoint subject to $a+b\le1$ gives $H^2\le(2+\sqrt3)/4<31/32$.
+
+### Applying the inequality along the path
+
+Under the clean target, the $k$ observed triples are independent and have law $P_3$. For one proposal component expose the triples in path order. At any prefix of positive probability, the conditional law of the next three sites is covered by the inequality, including all couplings through the unexposed sites. When summing $\sqrt{Pq}$ over the last triple, its conditional affinity is at most $\sqrt{31/32}$. Zero-probability prefixes contribute zero. Iterating gives $H(P,q)\le(31/32)^{k/2}$. For a mixture, subadditivity of square root and Cauchy–Schwarz on the mixture weights yield $H(P,Q_{\rm obs})\le\sqrt R(31/32)^{k/2}$.
+
+The physical marginal on the observed sites dominates $\alpha P$ pointwise, with $\alpha\ge[4(1+u)^{1656k}]^{-1}$ and $u\le2^{-95}$. Each clean difference vector has exactly two path vertex preimages. Projecting the second moment by Cauchy–Schwarz and using Jensen's inequality for $t^{-2}$ under $P$ gives
+\[
+       C(\pi,Q)\ \ge\ \frac{\alpha^2}{H(P,Q_{\rm obs})^2}
+         \ \ge\ \frac{(32/31)^k}{16R(1+u)^{3312k}}.
+\]
+A missing target atom gives infinite second moment. Since $32^{23}>2\cdot31^{23}$ and $3312\log_2(1+u)\le6624\cdot2^{-95}<1/(23\cdot24)$, the stated bound follows. It decides the full path variance question independently of the optimal decay rate for two distant endpoint probabilities in one marginal. [Clean mass and physical transfer](product-weights-on-repeated-terminal-witnesses.md#transfer-to-the-full-positive-spin-law)
+
+A full-support control for the clean target draws one fair difference per block and flips each of its 24 writes independently with probability $p_k=1/(24k)$. For a block of Hamming weight $h$ its probability is $\bigl(p_k^h(1-p_k)^{24-h}+p_k^{24-h}(1-p_k)^h\bigr)/2$. The full clean-code second moment is exactly $[(1-p_k)^{24}+p_k^{24}]^{-k}$, which tends to $e$. Drawing the shared bit is an explicit operation of this proposal. Its full physical moment also depends on the law for thermally defective words, selectors, gates and bridge spins.
+
+### A fully coupled nonstable example with an exact moment
+
+Let $F_7$ be the feasible-set polynomial of the seven-site matrix with row masks $(98,57,112,26,46,55,69)$. Give the 24 sites in each path block types with multiplicities $c=(4,4,4,3,3,3,3)$. Form $B$ by assigning $B_{ij}$ the original matrix entry for the types of $i,j$, including the diagonal. Use the matrix
+\[
+              \begin{pmatrix}0&I\\ I&B\end{pmatrix}
+\]
+with visible sites first, $n=24k$ hidden sites second, and all activities one. The interface has rank $n$ and the common type matrix couples different path blocks. A visible set $S$ requires its matching hidden indices. Eliminating these matched pairs leaves the principal minor of $B$ on the remaining chosen hidden indices. Two remaining indices of one type give identical rows, so at most one per type can occur. The visible weight is exactly $F_7$ evaluated at the seven remaining type counts. Summing all visible bits gives $Z=2^{24k}F_7(kc/2)$. In particular, on the full clean 24-copy code the relative second moment is
+\[
+       \frac{Z}{4^k}\sum_{j=0}^k \frac{\binom kj}{F_7((k-j)c)}
+                  \ =\ 2^{23k}(1+o(1)).
+\]
+To see the asymptotic, divide by $2^{23k}$. The ratio is the expectation of $F_7(kc/2)/F_7((k-J)c)$ for $J$ binomial with parameters $k,1/2$. Within $k^{2/3}$ of the mean this ratio tends uniformly to one by fixed polynomial degree. The complement has probability at most $2e^{-2k^{1/3}}$ and the ratio is at most $F_7(kc/2)$ since the denominator has constant term one. [Seven-site matrix and original control](complementary-minors-after-summing-private-sites.md)
+
+The positive *visible marginal itself* is nonstable for every $k\ge11$. Its polynomial is $\prod_i(1+x_i)F_7((\sum_{i\ {\rm of\ type}\ t}(1+x_i)^{-1})_{t=0}^6)$. Set $z_1,\ldots,z_5=1/32-\mathrm i$ and $z_6=1/32$, then choose $z_0$ to solve $F_7(z)=0$. For every visible index of type $t$ take $x_i=kc_t/z_t-1$. The reproducer verifies $11c_t\Re(1/z_t)>1$ for all seven types with integer arithmetic. Thus all $x_i$ have positive real part and the marginal vanishes there.
+
+Run the following check from the repository root. It compares principal-minor sums to the extracted cubics on all binary symmetric matrices of sizes three and four and on seeded matrices through size ten, including hard pins and site tilts. It also checks the seven-site table, the full-rank example by direct enumeration on small banks, its nonstability certificate and the physical exponent. [Exact reproducer](../experiments/three_copy_affinity_of_projected_terminals.py)
+
+    python3 -B experiments/three_copy_affinity_of_projected_terminals.py
 
 ## Globally clause-dependent proposals with a small interface
 
