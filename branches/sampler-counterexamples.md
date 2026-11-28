@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## Uniform satisfying words of random clause forests
+
+The proper directed-copy and padding image of a signed equality cycle has \(12k\) old rows. Every greedy whole-clause incidence forest keeps \(4k-1\) and its uniform satisfying word passes the native threshold with probability below \((7/10)^k\). A proposal for the full augmented ring using these second-copy centers therefore has exponential relative second moment under arbitrary completion. The printed complementary-pair and implication solver recovers a perfect word. [Proof, exact tree sampler and gauge controls](sampling-a-forest-of-printed-sat-clauses.md)
+
 ## Hard independence cuts on an informative XOR run
 
 When all 24 copies on each edge are observed zero, the active reference has a fair first parent and independent differences with odds [2λ/(1+λ²)]²⁴. A periodic rule that makes the parent blocks independent while preserving each block marginal misprices a physical coefficient by an exponential factor at all original strengths on a legal layout. The test uses simultaneous minority selectors at disjoint pairs of boundary parents. The exact endpoint correction and conditional interiors instead give an exact physical sampler for arbitrary observations at J=80 and a sufficiently large fixed legal spacer. The coefficient error alone supplies no bound on the full proposal moment. [Literal comparison and exact sampler](physical-xor-conditioning-across-long-parent-intervals.md)

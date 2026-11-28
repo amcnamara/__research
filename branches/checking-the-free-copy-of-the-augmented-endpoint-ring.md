@@ -45,6 +45,8 @@ Let \(d_i\) be old occurrence counts. If on YES there is a coupling of the propo
 \]
 then the old clause loss of \(Y\) has mean at most \(23gs/24+8m2^{-3N/64}\). Changing bit \(i\) changes at most \(d_i\) tests. Markov's inequality now gives \(\Pr(\operatorname{loss}(Y)<gs)\ge1/24-o(1)\). Only \(Y\) is needed to run the verifier. The stated coupling is a sufficient accuracy guarantee, and the noise may be dependent on the word or concentrated at selected sites.
 
+A greedy incidence forest of whole printed clauses followed by an exact uniform satisfying assignment has exponentially small probability of reaching even \(gs\) on a connected proper YES family. The construction uses the same occurrence splitting, ternary padding and final gauge as this verifier. [Counterexample and implication solver on the same input](sampling-a-forest-of-printed-sat-clauses.md)
+
 ## A computable reference for the augmented partition
 
 Let \(Z_{\rm aug}\) be the full augmented partition and \(Z_P\) its restriction to **original** passive selector majority. Dropping the active term in (1) gives the same hot-sector bound for the entire original-passive event, with just \(0.51^N\) in brackets. Adding the wrong new-majority probability shows
