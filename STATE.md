@@ -1,5 +1,9 @@
 # Research state
 
+## Mixed copies at the native split-walk boundary · November 28, 2026, 23:34 UTC
+
+On the actual passive-start split paired expander, the number of mixed core fibers is at least three tenths of the directed active-to-empty boundary, up to sublinear error, throughout every polynomial horizon. The earlier balanced passing words with wholly coherent donors therefore stay a linear edit distance away. A positive fraction of all mixed fibers must contain at least three occurrences of each value. Mixed balanced passing controls still exist, and the probability of native first passage remains open. [Cut drift, minority counts and printed controls](branches/mixed-copy-fibers-on-the-active-split-expander-cut.md)
+
 ## Overlapping triple cycle · November 28, 2026, 21:49 UTC
 
 For all cyclic consecutive positive OR triples, the critical raw Fourier degree per site for passage is computable and lies strictly between $0.00152043$ and $0.00152536$. A fixed margin below it forces exponentially small passage even with polynomial retries. Above it, rational amplitudes give exact polynomial-time source draws that pass with exponentially high probability. A sixteen-site inequality and a projected order-two Markov law certify the numerical bracket. This cycle has an elementary perfect word. [Sharp variational threshold](branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md) · [Independent four-site and Markov bounds](branches/a-markov-block-bound-on-the-sliding-triple-cycle.md)
