@@ -79,6 +79,29 @@ def word_control(rng, n):
         scores.append(failures(trial, range(len(rows))))
     assert min(scores) <= F(sum(scores), len(scores)) <= original_opt + F(cuts, 2)
     assert min(scores) <= original_opt + objective / 2
+    # Pinning crossers splits the *exact* optimum into independent small problems.
+    crossing = [j for j, row in enumerate(rows) if not any(row <= set(part) for part in parts)]
+    boundary = sorted(set().union(*(rows[j] for j in crossing)))
+    pinned_opt = len(rows) + 1
+    pin_value = {0: len(parts) % 2}
+    for bits in product(range(2), repeat=len(boundary)):
+        pins = dict(zip(boundary, bits))
+        if any(i in pins and pins[i] != bit for i, bit in pin_value.items()):
+            continue
+        pins.update(pin_value)
+        fixed_word = dict(pins)
+        total = failures(fixed_word, crossing)
+        for part in parts:
+            free = [i for i in part if i not in pins]
+            indices = [j for j, row in enumerate(rows) if row <= set(part)]
+            local_min = len(indices) + 1
+            for values in product(range(2), repeat=len(free)):
+                fixed_word.update(zip(free, values))
+                local_min = min(local_min, failures(fixed_word, indices))
+            total += local_min
+        pinned_opt = min(pinned_opt, total)
+    assert pinned_opt == min(failures(w, range(len(rows))) for w in product(range(2), repeat=n)
+                             if all(w[i] == bit for i, bit in pin_value.items()))
     return len(scores)
 
 
@@ -134,5 +157,5 @@ if __name__ == "__main__":
     score_count = sum(word_control(rng, n) for n in range(4, 9) for _ in range(10))
     finite = [finite_group(m, r, quotient) for m, r in [(3, 2), (4, 2), (4, 3)]
               for quotient in (False, True)]
-    print("Signed orientation comparisons on 50 fractional partitions:", score_count)
+    print("Signed orientation comparisons and exact pinned optima:", score_count, 50)
     print("Regular and quotient lamplighter covers (clauses, actual cuts):", finite)
