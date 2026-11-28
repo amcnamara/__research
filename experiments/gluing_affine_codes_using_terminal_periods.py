@@ -164,7 +164,7 @@ def bank(k):
     w = sum(1 << (3*i+2) for i in range(k))
 
     def passes(x):
-        return all(((x >> (3*i)) ^ (x >> (3*i+1)) ^ 0) & 1 or x >> (3*i+2) & 1
+        return all(((x >> (3*i)) ^ (x >> (3*i+1))) & 1 or x >> (3*i+2) & 1
                    for i in range(k))
 
     d = [int(passes(w ^ (1 << i))) for i in range(n)]
@@ -206,5 +206,12 @@ def bank(k):
 if __name__ == "__main__":
     tests, counts = exhaustive()
     instances = bank(6)
+    r = 3
+    paths = [row << (3*i) for i in range(r) for row in (2, 5, 2)]
+    checks = [1 << (3*i) for i in range(r)]
+    assert not periods(paths)
+    accepted = [x for x in range(1 << (3*r)) if apply(checks, x) == (1 << r)-1 and table(paths, x)]
+    assert len(accepted) == 1 and accepted[0].bit_count() == 2*r
     print(f"{tests} support/radius checks, {counts} exact weighted syndrome counts, "
-          f"{instances} high-dimensional lifts and one even-support weighted recovery.")
+          f"{instances} high-dimensional lifts, one even-support weighted recovery and "
+          "a sharp radius-six instance without periods.")
