@@ -78,6 +78,8 @@ Use the positive unary/binary walk result and the proper-frontend repair obstruc
 
 For the original equal-rate walk, measure how work from different rows interrupts the resolution of an occurrence disagreement. An exact coupling carries a coherent old bit through every native neutral move, and the inverse-length old walk has a positive drift through a separating interval. Counting distinct repaired fibers suffices at slow work rates, while the unit-rate initialization already supplies the required count. [Coupling and measured activity](branches/coherent-rounding-during-the-split-expander-walk.md)
 
+At a stopping time in the equal-rate walk, count the $Q$ sites having at least one full core. A count of $3k/4$ protects the next 28 row-clock units with exponentially high probability. The same lower process computes a survival probability for every observed six-bit core word. Proving that sufficiently many cores regain this protection would extend the early result to later times. [Native receiver clocks](branches/receiver-protection-in-the-unit-rate-split-walk.md)
+
 ## Clause repair after passive initialization
 
 Use the projected work and consistency scores for mandatory splitting. With at most two original occurrences, failures move or disappear and a sum of Green functions bounds the total repair time. On the re-split paired expander a static field cannot cover even a subset with zero row deficit. An estimate for this remaining case must use more information about the visited words. [Exact transition](branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Total-deficit bound](branches/partial-distance-certificates-on-split-clauses.md)

@@ -76,6 +76,8 @@ On the split paired expander, an active $P$ site already costs one native failur
 
 At the prescribed equal row rates the outstanding test is the joint law of work repairs and subsequent consistency moves. A short interval with repairs on linearly many distinct fibers is necessary for a polynomial-time pass and occurs early with high probability. At every fixed work rate at most $2^{-33}$ the full native cutoff is exponentially unlikely from the original passive law. [Unit-rate condition and slow-rate obstruction](branches/coherent-rounding-during-the-split-expander-walk.md)
 
+The native equal-rate walk now has a sharp early probability bound on the exact passive law. Passing by deadlines between $\lceil20.01k\rceil$ and $31k$ costs $e^{-\Theta(k)}$. Later excursions remain open. In particular, can two independent incoming arcs maintain enough full $Q$ cores to renew the 28-unit bound throughout a polynomial horizon? [Early passage and conditional renewal](branches/receiver-protection-in-the-unit-rate-split-walk.md)
+
 ## After extracting the visible ternary parity equations
 
 The indexed-query calculation gives exponential full physical cost below a charge-read fraction of $0.4779083$. At half the signs, coherent exact-string recovery transfers any full-information old-word sampler with at most twice its moment. What executable full-information marginal sampler or sharper physical concentration closes the gap on the connected XOR scopes? [Thermal lower bound and query-model upper bound](branches/coherent-indexed-reads-of-signed-xor-clauses.md#price-for-the-physical-distribution)
