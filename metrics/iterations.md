@@ -1393,3 +1393,7 @@ The signed `8e175a36` archive reproduced 139,264 spin probabilities across all s
 ## Center-side bridge edits on the XOR-star chain · November 28, 2026 UTC
 
 The daf4535a archive verified 133,152 disjoint-read inequalities, 289 rational one-star transports and 5,952 conditional printed distances. Its five fixtures checked 5,952 two-side product probabilities and every one of their 992 possible center words. With 1,024 stars the explicit rational sampler has edit cap 992. [Transport theorem](../branches/center-side-bridges-on-the-xor-star-chain.md) · [Exact checker](../experiments/center_side_star_repairs.py)
+
+## Growing pattern histograms on a physical equality cycle · November 28, 2026 UTC
+
+The signed `d267108b` archive checked 8,864 indexed words, 878 exact Euler fiber sizes, 1,984 arc envelopes and 675 repeat constraints, alongside the previous physical layout tests. The ten-site inhomogeneous control at length four has $C=1.08937371$. The lower and upper theorems give logarithmic order in $n$ for a polynomial worst-layout moment. [Proof](../branches/growing-pattern-histograms-on-the-physical-cycle.md) · [Checker](../experiments/growing_cycle_pattern_histograms.py)

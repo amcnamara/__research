@@ -28,6 +28,10 @@ On the original joined equality expanders, a polynomial mixture of aligned-start
 
 Allow a joint law for the retained bonds and independent fair recoloring of their components. A full physical second-moment budget \(B\) requires \(\Omega_t(n/B)\) nats of shared seed entropy plus conditional bond total correlation, weighted by the probability of using the bond branch. This holds through \(B\le e^{c_t n}\) on the original joined expanders. For the homogeneous active source the order is sharp, and its exact random-cluster bond mask has \(\Theta_t(n)\) total correlation. [Proof and controls](branches/correlated-bonds-on-joined-expanders.md)
 
+## Logarithmic cycle pattern histograms · November 28, 2026
+
+For all permitted fixed spacers, exponential physical importance cost persists on an adverse layout through pattern length $\lfloor\log_2 n\rfloor-B$. At sufficiently large constant times $\log n$, the physical histogram weights with uniform reconstruction give $C\le n+1$ on every layout. The upper bound uses the actual single-site probability floor and charges the entire expected number of reconstructions. The cost of obtaining the histogram weights remains separate at arbitrary original strengths. [Theorem and exact within-fiber draw](branches/growing-pattern-histograms-on-the-physical-cycle.md)
+
 ## Passive escape on a signed bipartite expander · November 28, 2026
 
 The physical raw law on a 9-regular signed expander has a Hamming shell of mass at most $2^{-n}$ times the all-zero atom. Starting from zero, any invariant sequence of updates of radius at most $7n/16$ reaches a passing word by time $T$ with probability at most $T2^{-n}$. A tree-recovered gauge defines a radius-$n/2$ exact Gibbs update with near-unit passing probability at the fixed clamped-sampling constants. Its two-word rejection construction also applies to any polynomially enumerable cell. [Signed-expander bounds](branches/passive-escape-on-a-signed-expander.md)

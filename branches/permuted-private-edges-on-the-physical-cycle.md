@@ -60,6 +60,8 @@ Let $q_*$ choose a feasible pair of wall and ones counts uniformly and then a un
 
 Square-root subadditivity now gives $H(\bar P_X,q_*)\le e^{-c_2 n}$. The averaged law is a mixture of the normalized individual physical laws with weights proportional to their partitions. By concavity of affinity in its first argument, some individual layout has $H(\pi_X,q_*)\le e^{-c_2n}$. Every histogram proposal $q$ satisfies $q\le(n+1)^2q_*$ on that same layout. Marginalization and $C\ge H^{-2}$ give the claimed exponential cost, including with arbitrary physical conditional completion.
 
+The same layout comparison applies to full counts of growing cyclic patterns. Logarithmic length is necessary up to an additive offset at the lower bound and sufficient up to a fixed multiplier at the upper bound. [Growing histogram theorem](growing-pattern-histograms-on-the-physical-cycle.md)
+
 Run the literal transfer controls from the repository root.
 
     python3 -B experiments/permuted_cycle_body_edges.py
