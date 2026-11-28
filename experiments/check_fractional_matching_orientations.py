@@ -151,9 +151,9 @@ def finite_laws(rng):
     return comparisons, forced, caps
 
 
-def physical_fixture():
-    """Four unsigned two-copy edges, one selector, three free parents and a literal exceptional spacer."""
-    k, selector, cursor = 4, 6, 7
+def physical_fixture(k=4, pins=None):
+    """An unsigned two-copy path, one selector and a literal exceptional spacer."""
+    selector, cursor = k+2, k+3
     template, printed = small(2, {})
     reference = dict(zip(template.stage.base.letters, printed))
     groups, reads, names, rows, letters = [], [], [], [], []
@@ -176,12 +176,16 @@ def physical_fixture():
     append(Group("reward", (0,), ((0,), (1,))), (), (cursor,), [(selector, -cursor)])
     append(Group("probe", (0,), ((),)), (), (), [(selector,)])
     ring = DispersedRing(1, groups, letters, 37, 3, F(2559, 2560), 1)
-    stage = ParentStage(ring, reads, k+1, {0: 0, k: 1})
+    stage = ParentStage(ring, reads, k+1, {0: 0, k: 1} if pins is None else pins)
     return DecodedGateBody(tuple(range(1, k+2)), (selector,), tuple(names), stage), rows
 
 
-def literal_masses(body, flat):
+def literal_masses_for_words(body, flat, words):
+    """Sum literal gate factors for the requested complete two-copy syndromes."""
     ring = body.stage.base
+    k = len(body.parent_ids)-1
+    pins = body.stage.pins
+    free = tuple(i for i in range(k+1) if i not in pins)
     matrices = {(c, p, s): mul(private(c, p), [[v//3 for v in line] for line in bridge(ring.spacer, s)])
                 for c, p, s in product(BITS, repeat=3)}
     def factor(j, bits):
@@ -193,11 +197,12 @@ def literal_masses(body, flat):
         return value
     def plus(a, b):
         return [[a[i][j]+b[i][j] for j in range(3)] for i in range(3)]
-    weights = [0]*16
-    for b, x1, x2, x3 in product(BITS, repeat=4):
-        fixed = dict(zip(body.parent_ids, (0, x1, x2, x3, 1))) | {body.selector_ids[0]: b}
+    weights = dict.fromkeys(words, 0)
+    for b, *parents in product(BITS, repeat=1+len(free)):
+        h = pins | dict(zip(free, parents))
+        fixed = {v: h[i] for i, v in enumerate(body.parent_ids)} | {body.selector_ids[0]: b}
         copies = []
-        for g in range(8):
+        for g in range(2*k):
             out, *gates = body.work_ids[g]
             begin = 21*g
             entries = []
@@ -211,14 +216,21 @@ def literal_masses(body, flat):
                 entries.append(sequence(factors))
             copies.append(entries)
         edges = [[plus(mul(copies[j][0], copies[j+1][z]), mul(copies[j][1], copies[j+1][1 ^ z]))
-                  for z in BITS] for j in (0, 2, 4, 6)]
+                  for z in BITS] for j in range(0, 2*k, 2)]
         reward = body.work_ids[-2][0]
-        tail = sequence([*(factor(j, fixed) for j in range(168, 173)),
-                         plus(*(factor(173, fixed | {reward: v}) for v in BITS)), factor(174, fixed)])
-        for w in range(16):
+        start = 42*k
+        reward_row = start+k+1
+        tail = sequence([*(factor(j, fixed) for j in range(start, reward_row)),
+                         plus(*(factor(reward_row, fixed | {reward: v}) for v in BITS)), factor(reward_row+1, fixed)])
+        for w in weights:
             result = sequence([edge[(w >> i) & 1] for i, edge in enumerate(edges)]+[tail])
             weights[w] += sum(result[j][j] for j in range(3))
     return weights
+
+
+def literal_masses(body, flat):
+    masses = literal_masses_for_words(body, flat, range(1 << (len(body.parent_ids)-1)))
+    return list(masses.values())
 
 
 def physical_checks(rng):

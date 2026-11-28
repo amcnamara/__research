@@ -66,7 +66,8 @@ def two_block_draw(fixed, domains, masks, update, rng):
     return next(iter(image.values()))
 
 
-def perfect_block_word(fixed, domains, masks, bit_precision, boolean_sites, update, exact_mass, rng):
+def perfect_block_word(fixed, domains, masks, bit_precision, boolean_sites, update, exact_mass, rng,
+                       mixing_multiplier=10):
     """Each domain entry specifies bits on its own disjoint mask."""
     count = len(domains)
     if not count:
@@ -75,8 +76,9 @@ def perfect_block_word(fixed, domains, masks, bit_precision, boolean_sites, upda
         return update(fixed, 0, rng)
     if count == 2:
         return two_block_draw(fixed, domains, masks, update, rng)
-    rare_bits = boolean_sites+12*count+10
-    steps = 10*count*(count*bit_precision+rare_bits+(count-1).bit_length()+2)
+    support_bits = sum((len(domain)-1).bit_length() for domain in domains)
+    rare_bits = boolean_sites+max(12*count, 4*support_bits)+10
+    steps = mixing_multiplier*count*(count*bit_precision+rare_bits+(count-1).bit_length()+2)
     if not rng.getrandbits(rare_bits):
         words = [fixed | sum(values) for values in product(*domains)]
         weights = [exact_mass(word) for word in words]
@@ -90,6 +92,8 @@ def perfect_block_word(fixed, domains, masks, bit_precision, boolean_sites, upda
 
 
 class HardRoundPath(JointPositivePath):
+    mixing_multiplier = 10
+
     def __init__(self, body, hard, crossing, eta, copies=24):
         if not F(3, 4) <= F(eta) <= 1:
             raise ValueError("the crossing failure weight must be in [3/4, 1]")
@@ -138,8 +142,9 @@ class HardRoundPath(JointPositivePath):
             sites, allowed = active[i]
             return self._block_draw(exterior, sites, allowed)(source)
 
-        return perfect_block_word(fixed, domains, masks, 3*self.bit_precision, self.boolean_sites,
-                                  update, self.integer_mass, rng)
+        width = max((len(sites) for sites, _ in active), default=1)
+        return perfect_block_word(fixed, domains, masks, width*self.bit_precision, self.boolean_sites,
+                                  update, self.integer_mass, rng, self.mixing_multiplier)
 
 
 def from_hard_crossing_clauses(clauses, spacer, demand_after, hard, crossing, eta, parent_pins=None, demand_step=None):
