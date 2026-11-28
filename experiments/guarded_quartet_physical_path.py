@@ -124,7 +124,7 @@ def quartet_code(path_order):
 
 
 def recognize_quartet(path_order, rows):
-    """Recognize the registered affine row space in either physical path traversal."""
+    """Recognize the registered row space or certify its packet structure after reordering."""
     k = len(path_order)
     if not k or k % 455:
         raise ValueError("the length does not encode an integral guarded quartet cycle")
@@ -134,7 +134,72 @@ def recognize_quartet(path_order, rows):
     for order in (tuple(path_order), tuple(reversed(path_order))):
         if reduce_equations((sum(1 << order[j] for j in sites(mask)), rhs) for mask, rhs in canonical) == basis:
             return quartet_code(order)
-    raise ValueError("the supplied affine observations do not match the registered quartet cycle")
+    if basis is not None:
+        for order in (tuple(path_order), tuple(reversed(path_order))):
+            code = packet_certificate(order, basis)
+            if code is not None:
+                return code
+    raise ValueError("the supplied affine observations do not have a certified guarded quartet structure")
+
+
+def packet_certificate(order, basis):
+    """Recover independent decoded sites and certify equal boundary weight histograms from the equations."""
+    k, n = len(order), 8*len(order)//455
+    forms = [(1 << i, 0) for i in range(k)]
+    for row, rhs in basis:
+        pivot = row.bit_length()-1
+        forms[pivot] = (row ^ (1 << pivot), rhs)
+    triples, origin, occurrences = [], {}, defaultdict(set)
+    first_switch = forms[order[0]][0]
+    if not first_switch:
+        return None
+    for j in range(k//7):
+        cell = (j-n//8)//8 if j >= n//8 else -1
+        singleton = [forms[order[7*j+s]] for s in (0, 1, 3)]
+        for mask, rhs in singleton:
+            if not mask:
+                return None
+            origin.setdefault(mask, rhs)
+            occurrences[mask].add(cell)
+        # Verify every seven-coordinate word on the entire observed affine fiber.
+        for subset in range(1, 8):
+            mask, rhs = 0, 1 ^ (subset.bit_count() % 2)
+            for h in sites(subset):
+                mask ^= singleton[h][0]
+                rhs ^= singleton[h][1]
+            if (mask, rhs) != forms[order[7*j+subset-1]]:
+                return None
+        triples.append(tuple((mask, int(rhs != origin[mask])) for mask, rhs in singleton))
+    rank = len(reduce_equations((mask, 0) for mask in origin))
+    if rank != len(origin) or rank != k-len(basis) or occurrences[first_switch] != set(range(-1, n)):
+        return None
+    if any(-1 in use for v, use in occurrences.items() if v != first_switch):
+        return None
+    ordinary = {v: use for v, use in occurrences.items() if v != first_switch}
+    if any(len(use) not in (1, 2) for use in ordinary.values()):
+        return None
+    shared = {v: j for j, v in enumerate(v for v, use in ordinary.items() if len(use) == 2)}
+    fixed = [{}, {}]
+    for j, row in enumerate(triples[:n//8]):
+        literals = [(-1 if neg else 1) for _, neg in row]
+        for y in BITS:
+            word = syndrome_word([literals], y)
+            fixed[y].update({order[7*j+h]: (word >> h) & 1 for h in range(7)})
+    cells = []
+    for i in range(n):
+        boundary = [v for v in shared if i in ordinary[v]]
+        hidden = [v for v, use in ordinary.items() if use == {i}]
+        if len(boundary) != 2 or len(hidden) != 5:
+            return None
+        labels = {v: j+1 for j, v in enumerate([first_switch]+boundary+hidden)}
+        start = n//8+8*i
+        literals = [tuple((-1 if neg else 1)*labels[v] for v, neg in row) for row in triples[start:start+8]]
+        options = tuple(tuple(tuple(syndrome_word(literals, y | (z << 1) | (u << 3)) for u in range(32))
+                              for z in range(4)) for y in BITS)
+        if any(len({tuple(sorted(w.bit_count() for w in row)) for row in layer}) != 1 for layer in options):
+            return None
+        cells.append(Cell(tuple(shared[v] for v in boundary), order[7*start:7*(start+8)], options))
+    return PacketCode(k, tuple(fixed), cells)
 
 
 def host_bound(coupling):

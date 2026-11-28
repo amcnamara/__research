@@ -2,8 +2,7 @@
 
 from fractions import Fraction as F
 from functools import cache
-from itertools import product
-from math import prod
+from itertools import permutations, product
 from random import Random
 
 from affine_path_uniform_filter import guarded
@@ -98,6 +97,54 @@ def reference_masses(rng):
                     checked += 1
                 checked += 1
     return checked
+
+
+def reordered_quartets(rng):
+    checked = masses = 0
+    orders = tuple(permutations(range(3)))
+    n = 8
+    for choices in ((0,)*4+(2,)*4, (2,)*8, tuple(i % 6 for i in range(n))):
+        old = quartet_rows(n)
+        for i, j in enumerate(choices):
+            block = [tuple(row[v] for v in orders[j]) for row in old[4*i:4*i+4]]
+            rng.shuffle(block)
+            old[4*i:4*i+4] = block
+        native = guarded(old, 2*n, n//8)
+        k = 7*len(native)
+        order = list(range(k))
+        rng.shuffle(order)
+        matrix = [(sum(1 << order[i] for i in sites(mask)), rhs) for mask, rhs in evidence(native)]
+        rng.shuffle(matrix)
+        code = recognize_quartet(tuple(reversed(order)), matrix)
+        for _ in range(64):
+            decoded = rng.getrandbits(6*n+1)
+            z = syndrome_word(native, decoded)
+            y, _, _ = code.decode(scatter(z, order))
+            assert y == (decoded >> (2*n)) & 1
+            assert z.bit_count() == 3*len(native)+4*loss(native, decoded)
+            checked += 1
+        ahead = sum(orders[j][0] == 0 for j in choices)
+        odds = (F(1, 7), F(1, 19))
+        path = ReferenceControl(code, odds)
+        for b, y in product(BITS, repeat=2):
+            r = odds[b]
+            e, a = r**4, (1+r**4)/2
+            normal = (32*a, 16*a*(1+e*a*a))[y]
+            reordered = (16*(1+a*a), 16*a*a*(1+e))[y]
+            base = path.free_reference[b]*(1+r)**(-k)*r**(3*len(native))*2**n
+            total = base*e**((1-y)*(n//8))*normal**ahead*reordered**(n-ahead)
+            assert PacketChart(path, b, y, {}, {}).reference == total
+            masses += 1
+    old = quartet_rows(n)
+    a, b, c = old[0]
+    old[0] = (a, -b, c)
+    try:
+        recognize_quartet(tuple(range(455)), evidence(guarded(old, 2*n, n//8)))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a duplicated signed suffix left nonconstant boundary sums undetected")
+    return checked, masses
 
 
 def incidence():
@@ -203,6 +250,7 @@ def main():
     rng = Random(471933)
     print("Registered affine words, reversed edge order and redundant observations:", printed_codes(rng), flush=True)
     print("Exact four-chart masses and pinned conditional submasses:", reference_masses(rng), flush=True)
+    print("Reconstructed words on literal permutations and exact reordered chart masses:", reordered_quartets(rng), flush=True)
     print("Original-strength rate, strip inventories and pair neighborhoods:", incidence(), flush=True)
     print("Rejected controls in the named private-row entry point:", recognition_rejection(), flush=True)
     print("Physical mass intervals, marked coefficients, complete draws and atom scores:", literal_controls(rng), flush=True)
