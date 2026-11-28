@@ -352,3 +352,78 @@ The reproducible check forms the target from the printed clauses, enumerates the
     python3 -B experiments/ladder_relative_orientations.py
     python3 -B experiments/ladder_relative_orientations.py --dimacs 3
     python3 -B experiments/ladder_relative_orientations.py --sample 18 --odds 1/4 --seed 10
+
+## Repeated block updates from the two global solutions
+
+**Theorem.** Use the same two $m=s^2$ vertex expanders, $8\mid s$, joined by $b=m/64$ matching edges. Write $n=2m$ and let $\pi$ be the full physical ring law at the original fixed strengths. For a source word $x$ let $E(x)$ count disagreeing edges with multiplicity. The homogeneous active source law is $\mu(x)=w(x)/W$ with $w(x)=t^{E(x)}$ and $W=\sum_x w(x)$. Start at either global satisfying word. Take at most $T$ steps of Markov kernels on the source, each preserving $\mu$. Every transition may change up to $7m/8$ bits **in each region**, at arbitrary locations. The formula, the initial solution and independent random coins may specify the whole sequence of kernels. State-dependent block selection is covered whenever the resulting transition kernel preserves $\mu$. A run may report any state it visited, including one chosen by bounded stopping. Allow any mixture of these proposals and the passive product law with one-bit odds $\lambda$, followed by any conditional completion to the physical variables. Then
+
+$$
+ C(\pi,Q)=\sum_\omega\frac{\pi(\omega)^2}{Q(\omega)}
+ \ \ge\ \frac{2^{n/4}}{200(T+1)} .
+$$
+
+This includes nonreversible kernels, repeated deterministic scans and exact block heat baths. A polynomial number of updates gives an exponential bound in the number of source bits. The source and fixed-strength compiler have $O(n)$ factors and $O(n\log n)$ indexed bit length. The argument uses the probability of one source word after summing all its physical extensions. [Source and compiler parameters](#one-color-sweep-misses-opposite-phases-in-two-connected-regions)
+
+### The necessary crossing and its weight
+
+Let $x_*$ be zero on the left and one on the right. Starting at either global solution, one particular region must go from zero to $m$ changed bits to reach $x_*$. Put $k=m/16$. A path must visit the layer $\mathcal L$ where the number of changed bits in that region is between $k$ and $m-k$, inclusive. Jumping from below to above this interval would change more than $m-2k=7m/8$ bits in one region.
+
+At the initial word $a$ we have $w(a)=1$, so the point mass at $a$ is bounded pointwise by $w$. Invariance gives $wK_i=w$. By induction the law at each of the $T+1$ times is bounded pointwise by $w$, even when the kernels differ. Thus the probability of ever visiting $\mathcal L$ is at most $(T+1)\sum_{x\in\mathcal L} w(x)$. This also bounds the probability of reporting $x_*$. One may condition on the initial solution and the independent choice of schedule before applying the inequality.
+
+In an individual region a set of size $j$ has at least $e(j)=(9/10)j(1-j/m)$ boundary edges. Indeed the spectral estimate on the centered set indicator gives the coefficient $8-5\sqrt2>9/10$. Deleting loops preserves these cuts. For the minority size $j\le m/2$ this gives $e(j)\ge9j/20$. Write $a_t=1+t^{9/20}$. Summing by minority sizes, with two possible majority bits, bounds each isolated regional partition by $2a_t^m$. Omitting the matching penalties gives $W\le4a_t^n$. [Formalized Margulis–Gabber–Galil spectral estimate](https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html)
+
+The layer has minority size $j\ge k$ in the specified region. Here $e(k)=27m/512$ and
+
+$$
+ e(j)-e(k)=\tfrac9{10}(j-k)(1-(j+k)/m)\ \ge\ \tfrac{63}{160}(j-k).
+$$
+
+The inequality $\binom m{k+u}\le16^u\binom mk$ and $16t^{63/160}<1/2$ bound the tail by a geometric series. Also $\binom mk\le(16e)^{m/16}<2^{3m/8}$, with $e$ here denoting Euler's number. Counting both majority orientations in each region gives
+
+$$
+ \sum_{x\in\mathcal L} w(x)
+ \ \le\ 8a_t^m\,2^{3m/8}\,t^{27m/512}.
+$$
+
+The passive component reports $x_*$ with probability at most $\lambda^m\le t^m$, also below this bound. The hit estimate therefore holds after arbitrary mixing.
+
+### The mixed word in the full physical law
+
+Divide isolated homogeneous weights by the active weight $2^N A^{|E(G)|}$ of the all-zero source word. The active weight of $x$ is now $w(x)$. Its passive weight is $p(x)=((1+\lambda)/2)^N\lambda^{|x|}$, where $|x|$ is its number of ones. This follows by summing the paired clause gates, the $N$ reward bits and the source pins. Since $n\le N$ and $(1+\lambda)^2<2$, we have $\sum_xp(x)\le1$. The bridge and selector comparison costs at most $R^{16n}$ with $R=40501/40000$. For a lower bound use the homogeneous active numerator and both majority sectors in the denominator. For an upper bound use both majority sectors in the numerator and the all-zero homogeneous active contribution in the denominator. As $p(x_*)\le\lambda^m\le t^b$, this gives
+
+$$
+ \frac{t^b}{5R^{16n}a_t^n}\ \le\ \pi(X=x_*)\ \le\ 2R^{16n}t^b .
+$$
+
+[Gate factors and minority-selector comparison](#a-connected-source-with-two-concentrated-phases) · [Physical bridge inequality](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector)
+
+Cauchy–Schwarz on this one event yields $C\ge\pi(X=x_*)^2/Q(X=x_*)$, with infinite second moment if the proposal misses it. Substitution gives
+
+$$
+ C\ \ge\ \frac1{200(T+1)}
+ \left(\frac{t^{-11/512}}{2^{3/8}R^{64}a_t^5}\right)^m .
+$$
+
+Here $27m/512-2b=11m/512$. The fixed bound $t\le2^{-95}$ gives $a_t\le1+2^{-42}$. The exact rational inequalities $R^{2048}<2^{37}$ and $(1+2^{-42})^{2560}<2$ put the base above $2^{1/2}$, proving the theorem. The argument concerns the full importance weights. Estimating a single named physical observable has a separate accuracy criterion.
+
+### A two-step regional flip
+
+There is an explicit test of the move-size assumption. In region $B$ hold out a nonempty proper set $S$ of unmatched vertices, with $c=|\partial S|$ edges incident to exactly one site in $S$. Use a Metropolis flip of $B\setminus S$ followed by a Metropolis flip of $S$. A flip taking $z$ to $z'$ has acceptance $t^{[E(z')-E(z)]_+}$, where $[v]_+=\max(0,v)$. Each step preserves $\mu$ by detailed balance. For any start $x$, write $u$ for the intermediate word if the first flip succeeds and $y$ for $x$ with all of $B$ flipped. Then $|E(u)-E(y)|\le c$. The total uphill energy along $x,u,y$ is at most $[E(y)-E(x)]_++c$. Both flips therefore succeed with probability at least $t^c\min(1,w(y)/w(x))$.
+
+Make this pair lazy by returning the initial word with probability $1/2$. From every $x$ its transition law dominates $t^c/2$ times the exact heat bath on $\{x,y\}$. The diagonal follows from laziness, and the flipped heat-bath probability is $w(y)/(w(x)+w(y))$. A logarithmic boundary $c$ costs only a polynomial factor in the relative second moment of **one** such orientation update at fixed $t$. For an evaluable input proposal, its output density takes at most four predecessor evaluations. Sampling the regional interiors and completing the physical law remain separate requirements.
+
+For a finite-density test, take $\ell=\lfloor m/4096\rfloor\ge1$ unmatched sites for $S$. Starting at all zero, the successive cut energies on acceptance are $0,b+c,b$, with $c\le8\ell$. Mix the nonlazy pair and the full-support passive product equally. Its source marginal $Q'$ puts at least $t^{b+c}/2$ on $x_*$. The upper physical bound just proved gives
+
+$$
+ \frac{\pi(X=x_*)^2}{Q'(X=x_*)}
+ \ \le\ 8R^{64m}t^{b-c}
+ \ \le\ 8R^{64m}t^{7m/512}
+ \ <\ 8\,2^{-m/8}.
+$$
+
+Thus an explicit pair of near-whole-region moves passes this particular event test. The exponent for the smaller-block class is uniform over time schedules and depends on the number of updates. The full second moment for the larger-move candidate is open.
+
+The checker verifies the cut inequality on 66,064 subsets, follows twelve exact block heat baths from each start on two four-site tori, and checks the split transition on all 256 source words there. On the actual family, regions of size 4,096 and 16,384 have intermediate and final cut sizes $(70,64)$ and $(274,256)$ for its selected held sets. The same checker verifies both exponent comparisons with integer arithmetic. [Reproducer](../experiments/regional_dynamics_barrier.py)
+
+    python3 -B experiments/regional_dynamics_barrier.py
+    python3 -B experiments/sampler_local_views.py --joined-dimacs 8
