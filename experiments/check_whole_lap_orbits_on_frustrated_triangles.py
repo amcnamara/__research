@@ -112,7 +112,33 @@ def rotation_and_conditionals():
     return comparisons, conditionals
 
 
+def partial_pins():
+    rng = Random(591)
+    order = layout(4, 73)
+    model = LapOrbitLaw(order, 3)
+    pinned, _ = private_weight(order, 3, closed_laps=True, helper_weights=(0, 1))
+    checked = 0
+    def following(i):
+        return 4*(i//4)+(i+1) % 4
+
+    for count in range(13):
+        free = rng.sample(range(12), count)
+        def score(h):
+            return pinned(h)*2**count * model.corner ** sum(
+                not ((h >> i & 1) or (h >> following(i) & 1)) for i in free)
+        for _ in range(12):
+            h = rng.randrange(1 << 12)
+            for mask in model.masks:
+                active = [i for i in free if mask >> i & 1]
+                exponent = sum((h >> i & 1)+(h >> following(i) & 1)-1 for i in active)
+                ratio = F(score(h ^ mask), score(h))
+                assert ratio == model.corner**exponent and ratio >= model.corner**len(active)
+                checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     print("Closed/printed orbit weights, helper field, penalty, actual/reference flow times 10^8 and denominators",
           full_orbits())
     print("Exact phase-rotation masses and conditional odds tilts", rotation_and_conditionals())
+    print("Whole-lap weight ratios under partial original helper pins", partial_pins())
