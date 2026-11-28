@@ -27,11 +27,27 @@ def profile(rows, owners, ports):
 
 def calibrated_prefix(rows, owners):
     """Flip ports in printed order until the passive pin cost covers minimum active loss."""
-    for j in range(len(owners)+1):
-        p = (1,)*j + (0,)*(len(owners)-j)
-        excess = j-profile(rows, owners, p)
-        if excess >= 0:
-            return p, excess
+    totals = Counter(owners)
+    ones = Counter()
+    true_counts = [sum(lit < 0 for lit in row) for row in rows]
+    failed = true_counts.count(0)
+    disagreements = changed = 0
+    if not failed:
+        return (0,) * len(owners), 0
+    for row, true_count in zip(rows, true_counts):
+        for literal in row:
+            owner = owners[changed]
+            old = ones[owner]
+            degree = totals[owner]
+            disagreements += min(old+1, degree-old-1) - min(old, degree-old)
+            ones[owner] += 1
+            new_count = true_count + (1 if literal > 0 else -1)
+            failed += int(new_count == 0) - int(true_count == 0)
+            true_count = new_count
+            changed += 1
+            excess = changed - failed - disagreements
+            if excess >= 0:
+                return (1,) * changed + (0,) * (len(owners)-changed), excess
     raise AssertionError("all ones always covers the cost of its failed tests")
 
 
