@@ -100,6 +100,85 @@ The two augmented commands apply the stated \(n=\lceil\sqrt{1024m}\rceil^2\) rul
 
 One explicit clause-dependent product proposal samples the inputs fairly, uses the correct noisy XOR on every edge internal to either side, and draws a fair output on every crossing edge, independently. If \(b\) edges cross, its exact second moment against the homogeneous active source is \([2((1-p)^2+p^2)]^b\), by summing each edge error conditional on the input. At side two a horizontal bisection has \(b=4\). At the illustrative penalty \(\lambda=1/8\), enumeration gives \((8962/6561)^4\). Mixing the horizontal and vertical proposals with equal weights gives moment \(688747536/17850625\) **against the uniform clean law**. These two finite computations use different explicitly specified targets. The theorem above supplies the full physical bound at the compiler strengths for both proposals.
 
+## Born proposals on the connected XOR expander
+
+On the Margulis XOR source above, even local quantum measurements of a shared entangled state can give an exponentially large importance second moment. The entanglement order matters. Every fixed Rényi order below one gives an obstruction at sublinear entropy. At order one there is a full-support proposal with entropy tending to zero and polynomial second moment.
+
+**Sampler and bound.** Let $\pi$ be the full positive ring law with the original fixed strengths on the connected $n=s^2$ vertex source. Write $P$ for its marginal on the vertex and edge-output bits. A proposal $q$ has source marginal $Q=\sum_{j=1}^R w_jQ_j$. Component $j$ partitions those bits across two sides with between $n/3$ and $2n/3$ vertices on each. It chooses a finite-dimensional pure state across that cut. Each side measures its own systems to print all its local bits. The cuts, states, mixing probabilities and measurements may use every clause. Local ancillas, hidden outcomes and private randomness are arbitrary. All resources shared between the sides enter the component label or the state. The full proposal may use any conditional completion on the remaining physical variables. Local generation of a joint law from a shared quantum state is the correlation-complexity model of Jain, Shi, Wei and Zhang. [Bipartite correlation complexity](https://arxiv.org/abs/1203.1153)
+
+For the Schmidt coefficients $s_i$ of one normalized component, define $h_\beta=(1-\beta)^{-1}\log_2\sum_i s_i^{2\beta}$. If every component has $h_\beta\le h$ for a fixed $1/2\le\beta<1$, then
+$$
+ C(\pi,q)\ \ge\ \frac1R
+       \left(\frac{2^{n/40-h}}{8}\right)^{(1-\beta)/\beta}.
+$$
+In particular, at order $1/2$ a Schmidt rank bound $r$ gives $C\ge 2^{n/40}/(8Rr)$ because $(\sum_i s_i)^2\le r$. Polynomially many components with $h=o(n)$ therefore have exponential second moment in $n$ and superpolynomial second moment in the indexed input length $O(n\log n)$. The conclusion for $0<\beta<1/2$ follows from monotonicity of Rényi entropy. A complex-amplitude tree tensor network with a balanced bond of dimension $r$ supplies one such rank-bounded component.
+
+### From a product affinity to a bound for quantum measurements
+
+For any bipartite target $P$, let $B_{ab}=\sqrt{P(a,b)}$ and $L=\|B\|_{\rm op}$. This is exactly the maximum Hellinger affinity $H(P,\ell\otimes r)$ with a product law. The square roots of the two probability vectors are unit vectors, and replacing a maximizing pair of vectors by entrywise absolute values preserves optimality for $B\ge0$. A pure shared state with squared Schmidt coefficients of entropy $h_\beta$ obeys
+$$
+ H(P,Q_j)\le \big(L\,2^{h_\beta/2}\big)^{(1-\beta)/\beta}.
+$$
+
+To see this, write the state as a coefficient matrix. Dilate the local measurements with effects $E_a,F_b$ by the isometries $v\mapsto\bigoplus_a\sqrt{E_a}v$ and $v\mapsto\bigoplus_b\sqrt{F_b}v$. The resulting amplitude matrix $M$ has the original singular values $s_i$ and outcome blocks satisfying $\|M_{ab}\|_F^2=Q_j(a,b)$. Set $W_{ab}=B_{ab}M_{ab}/\|M_{ab}\|_F$ on nonzero blocks and zero elsewhere. Then $\operatorname{Tr}(W^\dagger M)=H(P,Q_j)$ and $\|W\|_F\le1$. In a bilinear form of $W$, replace each left and right block vector by its Euclidean norm. Since $\|W_{ab}\|_{\rm op}\le B_{ab}$, this gives $\|W\|_{\rm op}\le L$.
+
+Take $p=2\beta$ and its Hölder conjugate $p'$. For $p'\ge2$ the singular values give $\|W\|_{p'}\le\|W\|_{\rm op}^{1-2/p'}\|W\|_F^{2/p'}$, with the operator norm at $p'=\infty$. Schatten Hölder applied to the displayed trace now gives the claim, since $1-2/p'=(1-\beta)/\beta$ and $\|M\|_p=2^{(1-\beta)h_\beta/(2\beta)}$.
+
+At order $1/2$ there is also a pointwise statement. In the Schmidt basis let $\ell_i(a),r_i(b)$ be the individual basis states' local measurement probabilities. The triangle inequality for the measured amplitude and Cauchy–Schwarz give
+$$
+ Q_j(a,b)\le \left(\sum_i s_i\sqrt{\ell_i(a)r_i(b)}\right)^2
+       \le \left(\sum_i s_i\ell_i(a)\right)\left(\sum_i s_i r_i(b)\right).
+$$
+Normalizing each factor gives a product envelope with multiplier $(\sum_i s_i)^2$. Measurement in the two Schmidt bases attains the smallest possible multiplier for that diagonal law. Indeed any product envelope with multiplier $K$ has $\sum_i s_i\le\sqrt K\sum_i\sqrt{\ell(i)r(i)}\le\sqrt K$.
+
+### Product affinity of the full physical source
+
+For each balanced cut we show $L\le 2\sqrt2\,2^{-n/80}$. Using the physical probabilities of configurations with defects gives a bound that works even for fixed $\beta$ arbitrarily close to one.
+
+Decompose the normalized source marginal into subprobabilities $P_0+P_1$ according to the majority selector, assigning ties deterministically. Use the bridge comparison, minority-selector bound and clean partition contribution from the physical transfer above. At any fixed source word $x$, summing minority sets costs at most $(1+u)^N$ times the homogeneous weight with penalty $u$. Here $u=\lambda\rho^{2a}\le2^{-95}$, $\rho^2\le2$, $N\le256n$, and $N+5|E|\le276n$. The clean contribution is $2^{N+n}U_*$. Dividing by this lower bound on the actual partition gives
+$$
+ \|P_0\|_1 \le 2(1+u)^{256n}2^{-n},\qquad
+ P_1(x)\le 2(1+u)^{276n}\nu_e(x),\qquad
+ e=\frac{2u}{(1+u)^2}.
+$$
+For the first inequality the homogeneous passive partition is at most $2^N$. For the second, each active four-clause packet has total factor $(1+u)^5$ when its output is summed. Its incorrect output fraction is exactly $e$ for either input parity. Thus under the normalized comparison law $\nu_e$ the vertices are independent fair bits and each edge prints their XOR with an independent Bernoulli($e$) error. [Bridge and partition estimates](#transferring-the-uniform-code-to-the-physical-ring) · [Active packet identity](gate-packet-spin-proposals.md#the-clause-weights-and-a-connected-circuit-proposal)
+
+Use the marked-vertex decoders above, retaining one distinct crossing edge per marked vertex. For the smaller vertex side $S$, the expansion estimate and maximum degree eight give
+$$
+ k\ge |\partial S|/8\ge (8-5\sqrt2)n/36>n/39 .
+$$
+Indeed $|S|(1-|S|/n)\ge2n/9$. Each left label bit is the marked vertex bit, possibly flipped by the retained edge's error. The right label differs from the left precisely by that error. The vector of left labels is uniform even after all errors are fixed. The decoded $\nu_e$ law is therefore $2^{-k}$ times the transition matrix of $k$ independent binary symmetric channels. The entrywise square root has operator norm
+$$
+ \left(\frac{\sqrt{1-e}+\sqrt e}{\sqrt2}\right)^k .
+$$
+This follows from the one-bit symmetric matrix with equal row sums and tensor multiplication. Local decoding takes a product law to a product law and increases affinity. Hence the same expression bounds the product affinity before decoding. [Marked vertices and spectral expansion](#the-source-formula-and-the-information-shared-across-a-cut)
+
+For any product law the $P_0$ contribution to the affinity is at most $\sqrt{\|P_0\|_1}$. The $P_1$ contribution is at most $\sqrt{2}(1+u)^{138n}$ times the displayed norm. Use $\sqrt{x+y}\le\sqrt{x}+\sqrt{y}$, $\log_2(1+x)\le2x$ for $x\ge0$, and $\sqrt e\le2^{-47}$. The two decay exponents per vertex are at least $1/2-256u$ and $(1/2-2^{-46})/39-276u$, respectively. Each exceeds $1/80$.
+
+On every component-specific cut apply the quantum affinity bound to this same $P$. Subadditivity of the square root and $\sum_j\sqrt{w_j}\le\sqrt R$ bound the mixture affinity. Grouping the other physical variables by their source word gives $C(\pi,q)\ge C(P,Q)$ by Cauchy–Schwarz. Jensen applied to $(\sqrt{Q/P})^{-2}$ under $P$ gives $C(P,Q)\ge H(P,Q)^{-2}$. A missing positive target atom gives infinite second moment. These inequalities prove the stated full-law bound.
+
+### Exact clean tradeoff and the entropy endpoint
+
+Fix a cut and let $U_A,U_B$ be the binary row spaces of the two linear maps taking a free vertex word to that side's vertex and edge bits. Write $t=\dim(U_A\cap U_B)$. A basis of the intersection extends separately to bases of $U_A,U_B$. The common basis and the two extensions together form a basis of all $n$ vertex forms, since all vertex bits appear. In these local coordinates the uniform clean law $\mu$ has a shared uniform $t$-bit label $z$ and independent uniform private coordinates on each side. The product affinity is exactly $2^{-t/2}$ by the uniform-diagonal calculation, with equality for the two uniform local marginals.
+
+For $0\le b\le t$, the minimum clean second moment across this cut using a single state of Schmidt rank at most $2^b$ is **exactly $2^{t-b}$**. The order-$1/2$ inequality gives the lower bound. To attain it, measure $b$ maximally entangled qubit pairs in the same basis, use their bits as the common prefix, and choose the remaining $t-b$ label bits independently on each side. Draw the private coordinates independently and invert the local changes of basis. Each clean atom receives $2^{b-t}$ times its target probability. At $b=t$ this constructs an exact clean sampler from the printed XOR constraints.
+
+One can compute $t$ without building the codeword table. For side $A$ form the graph of edges whose **outputs** belong to $A$, retaining isolated vertices. Let $c_A$ count its connected components containing no vertex bit assigned to $A$. The kernel of the side's observation map consists of bits constant on each component and zero on those containing an assigned vertex. Hence its row rank is $n-c_A$, and $t=n-c_A-c_B$.
+
+At von Neumann entropy there is a different feasible proposal. Place a flag at each side and prepare the pure state
+$$
+ \sqrt{1-\epsilon}\,|0,0\rangle_A|0,0\rangle_B+
+ \sqrt{\epsilon}\sum_{a,b}\sqrt{P(a,b)}\,|1,a\rangle_A|1,b\rangle_B .
+$$
+On flag zero print a fixed source word, and on flag one measure the two data registers. The resulting law dominates $\epsilon P$ pointwise. Use the target conditional completion on the other physical sites. This gives $C(\pi,q)\le1/\epsilon$. The two flag sectors are orthogonal on each side, so the entanglement entropy is at most $H_2(\epsilon)+\epsilon(n+|E|)$ bits, where $H_2$ is binary entropy. With $\epsilon=n^{-2}$ this tends to zero while $C\le n^2$. The state uses the physical source probabilities and its completion uses the target conditionals. It establishes an existence counterexample to a bound based on von Neumann entropy alone. Efficient preparation on a general input is a separate requirement.
+
+**Finite checks.** Run the following from the repository root.
+
+    python3 -B experiments/born_expander_cut.py
+    python3 -B experiments/sampler_cut_mixtures.py
+
+On side two, the 1,536 balanced allocations have shared dimension $2,3,4$ in 44, 392 and 1,100 cases. Direct enumeration of the proposal checks all 7,200 cut and rank combinations against $2^{t-b}$. At the illustrative error probability $49/625$, enumeration of all 4,096 source words gives the 256 decoded label probabilities and exact maximum product affinity $923521/1562500$ for the decoded pair. The same enumeration checks the flagged mixture on this noisy source. A separate rational calculation checks 432 Born probabilities with real rotations and complex relative phases. Rational root enclosures verify 216 order-$3/4$ bounds with projective and noisy local measurements. The fixed-strength physical exponents above follow from the inequalities, with their margins checked in rational arithmetic. [Born and cut checks](../experiments/born_expander_cut.py) · [Source generator and physical bridge checks](../experiments/sampler_cut_mixtures.py)
+
 ## Local clause access on signed expanders
 
 On the fixed positive IS spin ring there are connected, bounded-occurrence, satisfiable sources of growing treewidth for which even a clause-dependent proposal has exponentially large relative second moment. There are two obstructions. The first charges how widely the literal signs used by different outputs overlap. The second applies to a proposal that has recovered both global satisfying assignments but adds too much noise to its source bits. Both bounds hold for the full physical law, including all selectors, private gates and ternary spins. [Physical compiler](interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector) · [Full-law second moment and projection](#transferring-the-uniform-code-to-the-physical-ring)
