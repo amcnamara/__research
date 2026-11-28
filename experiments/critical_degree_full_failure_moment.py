@@ -6,6 +6,7 @@ from math import comb
 from random import SystemRandom
 
 from check_sat_loss_at_five_row_junctions import literal_masks, loss, print_native
+from failure_layer_polynomial_kernels import radialized_kernel
 from parity_scores_at_five_row_junctions import thermal_table
 from polynomial_tilts_for_independent_clauses import loss_weights
 from thermal_failure_layer_cost import (
@@ -23,18 +24,58 @@ def critical_mixture(n, d, q):
     return best_dyadic_count_mixture(n, q, primary, reserve)
 
 
+def sharp_critical_mixture(n, d, q):
+    """Optimize the evaluation count and its grid weight against the projected target."""
+    primary = projected_product_counts(n, d, q)
+    q = F(q)
+    target = tuple(comb(n, k)*q**k*(1-q)**(n-k) for k in range(n+1))
+    kernels = [radialized_kernel(n, d, j, 0) for j in range(n+1)]
+    reserve_share = F(1, n+1)
+    reserve = tuple(reserve_share*sum(column)/(n+1) for column in zip(*kernels))
+    best = None
+    for center, kernel in enumerate(kernels):
+        def evaluate(index):
+            contact_share = F(index, n)
+            counts = tuple(r + (1-reserve_share)*((1-contact_share)*u + contact_share*v)
+                           for r, u, v in zip(reserve, primary, kernel))
+            cost = sum(a*a/b for a, b in zip(target, counts))
+            return cost, center, contact_share, counts
+
+        # For each center the moment is convex in the contact share.
+        low, high = 0, n
+        while low < high:
+            mid = (low+high)//2
+            if evaluate(mid)[0] <= evaluate(mid+1)[0]:
+                high = mid
+            else:
+                low = mid+1
+        candidate = evaluate(low)
+        if best is None or candidate[0] < best[0]:
+            best = candidate
+    return best
+
+
 class NativeCriticalFailureProposal:
     """Count, draw and score on either connected printer of independent positive OR triples."""
 
-    def __init__(self, n, d, t, decorated):
+    def __init__(self, n, d, t, decorated, *, sharp=False):
         self.n, self.t, self.decorated = n, F(t), decorated
-        if not 0 < self.t <= 1:
-            raise ValueError("expected a positive native activity at most one")
+        if not (n >= 1 and 0 <= d <= n and 0 < self.t <= 1):
+            raise ValueError("expected a valid degree, positive size and activity in (0,1]")
         h = thermal_table(decorated, self.t)
         packet = sum(comb(3, i)*weight for i, weight in enumerate(h))
         self.q = h[0]/packet
         self.partition = 2*(2*packet)**n
-        self.moment, self.share, self.counts = critical_mixture(n, d, self.q)
+        self.contact = None
+        if self.t == 1:
+            self.moment, self.share = F(1), F(0)
+            self.counts = tuple(F(comb(n, i)*7**(n-i), 8**n) for i in range(n+1))
+        elif sharp:
+            self.moment, center, weight, self.counts = sharp_critical_mixture(n, d, self.q)
+            self.contact = center, weight
+            self.share = F(1, n+1)
+        else:
+            self.moment, self.share, self.counts = critical_mixture(n, d, self.q)
         rows = [tuple(range(3*i+1, 3*i+4)) for i in range(n)]
         _, self.bits, blocks = print_native(rows, decorated)
         self.masks = literal_masks([row for block in blocks for row in block])
