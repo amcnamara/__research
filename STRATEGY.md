@@ -40,7 +40,7 @@ For sources of incidence two, first contract all signed clauses on each named tr
 
 On an ordinary source cover, use the actual signed incidence bijections when attempting the $9s$-bit estimate. A four-edge return already recovers the promise on a pair whose entire history of fiber-identical messages agrees. Solving the equations that two designated literal ports have opposite values recovers a perfect word on its YES covers under arbitrary sheet renaming. [Loop readout and witness construction](branches/ordinary-signed-covers-with-identical-junction-messages.md)
 
-For local quantum proposals, account separately for the common retained anchor of the physical five-row formula. Product-input channels communicating on the contracted source graph already require logarithmic radius for a verified word on a connected family with both original promises. The full printed phase circuit may use the common anchor in every clause. Its coherent contributions must be priced before applying the source bound. [Source-local proof and diameter-scale witness](branches/private-local-randomness-on-high-girth-junction-covers.md)
+For actual commuting microscopic phase layers, fix the one shared retained spin separately during each layer. Trace the final spin after summing coherent amplitudes within its two endpoint sectors. The resulting factor is at most $2^{p-1}$ in $p$ layers and is attained by programmed signed-source correlations in the literal printer. Each conditional circuit has source-incidence radius at most $p$. Price the original witness event in the resulting circuit. [Sharp factor and original source tail](branches/the-coherent-retained-spin-in-native-junction-phase-circuits.md)
 
 ## Joint evaluation of ordered clause windows · November 28, 19:00 UTC
 
