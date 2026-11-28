@@ -24,6 +24,8 @@ The expander memory bound also holds for adaptive address choices, arbitrary tra
 
 ## One conditional bit under two disjoint rounds
 
+A fixed positive soft penalty on the displayed matching erases the first-bit separation on a connected degree-16 NO family at every original strength. Can a bounded-degree expander enforcing consistency protect a specified readout while keeping both observation rounds disjoint? The hard-matching estimator remains open. [Calibration transfer and exponential recovery scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
+
 Can the first edge be read to additive $1/4$ after imposing both the disjoint ternary tables and the fixed adjacent equality matching? This is a complete SAT decision target with compatible observations even on NO. Both single-round laws can be sampled exactly and scored to relative accuracy. Rejection between the laws fails in both orders, and even optimal coupling gives exponentially small agreement. The ternary equality table ties three copies and has two independent equations; the older minimum-join bound counts incidence per equation. [Fixed readout and binary control](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Single-round samplers](branches/sampling-disjoint-tables-of-physical-path-parities.md)
 
 ## November 28, 15:00 UTC

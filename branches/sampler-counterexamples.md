@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## A finite matching penalty in the guarded first-edge readout
+
+On a connected degree-16 old NO family, the hard first parity overwhelmingly equals one. Every fixed positive penalty for a broken matching pair makes its one probability smaller than $1/4$ for all sufficiently long calibration prefixes, at every original strength and private order. The same soft readout favors zero on YES. A single physical output toggle per equal variable-side copy also gives a positive, size-independent floor. [Actual odds, transfer and finite controls](a-finite-copy-penalty-erases-the-first-path-readout.md)
+
 ## Full sampling on the guarded quartet obstruction
 
 The guarded degree-eight family with exponential cold local first-passage time admits an exact full physical draw at all original strengths and orders. Fix the switch, expose the shared bits and sample the conditional quartet words by exact chart choices. Direct elimination recognizes the required weight property even after literal reordering. The solver gives complete relative second moment one and prices both switch sectors. [Construction and tests](sampling-the-guarded-quartet-physical-path.md)

@@ -18,6 +18,8 @@ A singleton vote succeeds on the seven-corner controls. A connected family of fo
 
 ## Composing two rounds of disjoint observations
 
+Keep the hard matching in the fixed first-edge SAT readout. A constant disagreement penalty admits a single break between calibration and guard, and the full prefix transfer makes the actual first parity favor zero on both promises. For a finite-temperature readout, an alternative copy construction must control the cost of long disagreements. [Local physical comparison and penalty scale](branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
+
 Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Both single-round samplers are executable. Even a maximal coupling of their full draws agrees with probability below $2^{-1598t}$ on lists of $t$ encoded triples. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Single-round samplers](branches/sampling-disjoint-tables-of-physical-path-parities.md)
 
 ## November 28, 15:00 UTC
