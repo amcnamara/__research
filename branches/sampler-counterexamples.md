@@ -12,6 +12,10 @@ On connected degree-four YES inputs, every maximal forest of the projected terna
 
 For $m$ opposed pairs on the unsigned physical path, each side of the optimal single cut product draws $q(u)\propto p(u)^{2/3}$ independently, with the complement convention on the other side. The complete physical proposal can now both draw exactly in expected polynomial time and price its own exponential second moment $C_1=(\sum p^{2/3})^3$ deterministically to any relative accuracy. The results cover every original fixed strength, private order, perfect pairing and physical parent pin. A shared affine bin of logarithmic rank also has deterministic complete output scores. [Full-law draw and influence bound](drawing-fractional-powers-of-physical-matching-orientations.md) · [Deterministic scores and controls](deterministic-scores-for-fractional-matching-orientations.md)
 
+## Uniform packet-failure data on redundant XOR clauses
+
+On a connected family with $r$ proper ternary XOR packets, a retained word chosen from any uniform-input failure summaries has worst-case YES passing probability below $2^{-r/128}$, even when supplied every order. On an opposite-promise pair the summaries agree through $\lfloor r/2^{24}\rfloor$ while the neutral physical switch changes with exponentially small error. Polynomial retries preserve the exponential full-moment cost. [Matched failure data and cold partition gap](uniform-packet-failures-on-redundant-xor-clauses.md)
+
 ## Exact joint draws at moderate positive penalties
 
 For $2^{-44}\le\eta\le1$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $2^{42k}$ at $\eta=2^{-43}$. [Exact joint sampler and OR-cycle control](exact-sampling-for-two-positive-path-rounds.md)
