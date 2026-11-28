@@ -38,9 +38,9 @@ At the next checkpoint use this restriction to transfer a grid width lower bound
 
 The expander memory bound also holds for adaptive address choices, arbitrary transcript postselection and expected work. Linear occupied-address feedback attains the information bound for exact generation on sign-balanced homogeneous references. Can a uniform sampler perform the microscopic correction within the same logarithmic internal space and linear feedback budget on these expanders? [Controlled resource tradeoff](branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
-## Extensive minimum weight with local alternatives
+## Tied connector minima after block contraction
 
-Can one sum the two private orientations at each charged pair before sampling their grid connectors? On a connected nonplanar family with $h$ disjoint pairs, each pair needs an odd edge, either singleton orientation is allowed at every connector, and the double orientation depends on that connector. Centering at any one minimum word and damping its removals gives exponential physical second moment for extensive $h$. A full sampler on this same family must retain the original selector and spacer correlations. [Tables and physical lower bound](branches/short-feasible-syndromes-on-the-physical-xor-path.md#an-extensive-minimum-incurs-exponential-tilted-proposal-cost)
+Summing each local pair resolves the extensive charged grid at every original strength. Of 255 nonempty ternary tables with a named connector, 54 have equal minimum complete weights in its two slices. In eight of these the homogeneous connector is exactly fair at every strength. What global constraints on an extensive set of such connectors still permit full physical sampling or a certified one-bit estimate? The current algorithm is polynomial when ties and required departures from strict preferences total $O(\log L)$. [Classification, sampler and hard-matching parameter](branches/contracting-charged-parity-blocks-on-the-physical-path.md)
 
 ## Nonzero parity demands after the homogeneous grid case
 

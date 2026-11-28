@@ -34,6 +34,10 @@ A singleton vote succeeds on the seven-corner controls. A connected family of fo
 
 For indexed quantum access to hidden XOR charges, distinguish passing the printed test from representing the physical loss distribution. The coherent query fractions for native passage and the thermal obstruction are about $0.067$ and $0.478$. Reading the full charge from the clauses and solving the visible equations already gives a perfect word on these inputs. The unresolved algorithmic step concerns the remaining signed clauses. [Exact indexed-access thresholds](branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
+## Summing local alternatives before choosing a shared parity
+
+For a disjoint block with one exposed logical bit, compute the minimum complete weight in each connector slice. When they differ, the preferred slice leaves opposite odds at most four times the original single-edge odds. The resulting sampler handles the charged grid at extensive minimum support. On the hard matching the necessary preference changes already encode the old minimum clause loss. A general first-bit procedure still needs to compare the two sectors at that extensive cost. [Connector sampler and exact repair identity](branches/contracting-charged-parity-blocks-on-the-physical-path.md)
+
 ## Finding a short feasible word in the physical observations
 
 Branch on a failed table to find a minimum feasible support. For logarithmically many required odd edges, suppress their removal temporarily and recover the original mass by degree-$h$ interpolation. Exact correction also gives a full draw. For extensive support, the grid with private ternary pairs gives an exponential moment bound for this tilt. A proposal for that regime needs to represent competing orientations of many pairs simultaneously. [Parameterized sampler and cost obstruction](branches/short-feasible-syndromes-on-the-physical-xor-path.md)
