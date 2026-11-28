@@ -1,5 +1,9 @@
 # Research frontier
 
+## Which private windows must be summed jointly? · November 28, 19:00 UTC
+
+The audit settled the conditional cost of truncating a private cycle and the global cost when distinct windows touch disjoint core edge blocks. The open ticket `joint-parity-messages-for-cold-clause-windows` asks for a joint core calculation when windows overlap. Begin with the 207-clause triangle cell and its interleaved repetitions. Compare the promised decision budget against the sum of the deletion and aggregation errors. A growing family with many coupled loops and a certified estimate on both promises earns expansion. A connected family exceeding that tolerance rules out the proposed aggregation rule. The cofacial packet researcher tests a planar tensor contraction; the neutral-cycle researcher tests normalization of physical scores. [Audit theorem and exact checker](branches/finite-ordered-windows-for-the-cold-clause-decision.md)
+
 ## What crosses a high-rank cut · November 28, 18:00 UTC
 
 The first physical bit from the cold coherent start is controlled for one million sweeps and at every polynomial time $t\ge k^{4+\epsilon}$ for every growing sequence of grid sizes. Determine whether any intermediate deterministic time can exploit a transient singleton error in the first calibration cell. Its two interior neighbors are already controlled throughout every polynomial run. [Terminal estimate and remaining time range](branches/low-order-shear-orbits-and-cold-terminal-readouts.md)
