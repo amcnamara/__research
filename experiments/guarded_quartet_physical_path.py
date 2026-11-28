@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
-from math import prod
+from math import lcm, prod
 from random import SystemRandom
 
 from affine_path_uniform_filter import guarded
@@ -429,7 +429,9 @@ class PacketChart:
         word = self.path.code.fixed_word(self.switch)
         for i, slots in cells.items():
             choices = self.projected(i, slots, roots)
-            z, _ = choices[weighted_index([p for _, p in choices], rng)]
+            scale = lcm(*(p.denominator for _, p in choices))
+            weights = [p.numerator*(scale//p.denominator) for _, p in choices]
+            z, _ = choices[weighted_index(weights, rng)]
             word |= z
         return self.path.clamped(edges, word).trial(self.phase, component, rng) is not None
 

@@ -186,6 +186,7 @@ def literal_controls(rng):
     clamped = [ParityStage(body.stage, {edge: (w >> i) & 1 for i, edge in enumerate(edges)}, 2)
                for w in range(8)]
     counts = marks = draws = atoms = 0
+    forced = 0
     for code in mini_programs():
         target = PhysicalPacketPath(local, code)
         total = sum(v for w, v in enumerate(sums) if code.decode(w) is not None)
@@ -204,6 +205,12 @@ def literal_controls(rng):
                 chart = PacketChart(target, b, y, {}, {})
                 scalar = {w: clamped[w].reference(b) for w in words}
                 assert sum(scalar.values()) == chart.reference
+                # Ordinary gas sampling almost never proposes a spacer at this strength.
+                v = next(v for v in range(local.stage.base.n, len(local.stage.at))
+                         if any(j in code.position for j in local.stage.at[v]))
+                for _ in range(4):
+                    assert isinstance(chart.thin(frozenset({v}), rng), bool)
+                    forced += 1
                 for component in (frozenset({1}), frozenset({27}), frozenset({84})):
                     direct = sum(v*clamped[w].activity(b, component) for w, v in scalar.items())/chart.reference
                     assert direct == chart.activity(component)
@@ -230,7 +237,7 @@ def literal_controls(rng):
                 assert lower <= actual <= upper <= F(11, 10)*lower
                 atoms += 1
             draws += 1
-    return counts, marks, draws, atoms
+    return counts, marks, draws, atoms, forced
 
 
 def recognition_rejection():
@@ -253,7 +260,8 @@ def main():
     print("Reconstructed words on literal permutations and exact reordered chart masses:", reordered_quartets(rng), flush=True)
     print("Original-strength rate, strip inventories and pair neighborhoods:", incidence(), flush=True)
     print("Rejected controls in the named private-row entry point:", recognition_rejection(), flush=True)
-    print("Physical mass intervals, marked coefficients, complete draws and atom scores:", literal_controls(rng), flush=True)
+    print("Physical mass intervals, marked coefficients, complete draws, atom scores and forced births:",
+          literal_controls(rng), flush=True)
 
 
 if __name__ == "__main__":
