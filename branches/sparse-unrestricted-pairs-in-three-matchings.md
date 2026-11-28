@@ -1,0 +1,49 @@
+# How many unrestricted pairs does the three-matching readout need?
+
+On the unsigned physical XOR path of length \(K\), let the first perfect matching require opposition, the last test positive OR, and the middle test positive OR except on \(u\) unrestricted pairs. Assume their union is connected and simple and each first-bit value has a feasible syndrome. **Physical odds above \(2^{K/600}\) in either direction require \(u>K/18000\)** at every original fixed strength and private order. The homogeneous sector counts and an exact uniform syndrome draw cost \(2^{2u}\operatorname{poly}(K)\). For fixed \(u\) we can also sample the entire conditioned physical system exactly in expected polynomial time and enclose its unnormalized mass deterministically to relative accuracy.
+
+The existing positive-density construction encodes SAT at this margin. A simpler family here already exceeds the margin with one unrestricted pair per 3,602 sites. Its switch counts have a closed formula. The feasibility of both first-bit values is essential when bounding their odds. [SAT reduction and fixed-weight physical comparison](sat-from-equal-weight-words-in-three-binary-matchings.md)
+
+## Exact defect count
+
+The first matching forces weight \(K/2\). The last matching must then have one true endpoint on every edge. In the middle, let \(D_0,D_1\) be the sets with two zero and two one endpoints, respectively. The remaining pairs are opposed, so \(|D_0|=|D_1|=d\) and \(D_0\) lies among the \(u\) unrestricted pairs. Conversely these two sets prescribe the parity across **every** edge of the connected graph. Propagate the chosen first bit along a spanning tree, check all remaining parities, then test the specified values on both defect sets. This gives zero or one completion per first-bit value per choice. A nonempty defect set also fixes the absolute orientation. When both sets are empty, the graph is either bipartite with two complementary words or infeasible.
+
+Writing \(N_b\) for the number of feasible words with first bit \(b\), we obtain
+\[
+  N_b\le B(K,u)=\sum_{d=0}^{\min(u,\lfloor K/4\rfloor)}
+               {u\choose d}{K/2-d\choose d}
+       \ \le {K/2+u\choose u}.
+\]
+The final inequality enlarges the second pool to all \(K/2\) middle edges and uses Vandermonde's identity. In common units every word here has physical mass between \(G(K/2)\) and \(\Phi G(K/2)\), with \(\Phi<2^{K/1200}\). Since each denominator sector contains at least one word, either physical odds ratio is at most \(\Phi B\). For \(x=u/K>0\) the logarithm of the binomial bound in bits per site is at most \(x\log_2[\mathrm e(1+1/(2x))]\), increasing in \(x\). At \(x=1/18000\) its logarithmic factor is less than \(15\), since \(3\cdot9001<2^{15}\). This proves the required density. At \(u=o(K)\) the homogeneous log imbalance is \(o(K)\). At \(u=0\) the homogeneous odds are exactly one.
+
+## Counting and uniform unranking with a small boundary
+
+The union of the first and last matchings consists of disjoint alternating even cycles. Choose one Boolean variable per cycle. Its physical ports alternate between the variable and its complement. Each live middle OR on literals \(a,b\) supplies the directed implications \(\bar a\to b,\ \bar b\to a\). Temporarily inserting the two implications for each unrestricted edge makes this directed multigraph balanced at every literal. Its indegree counts occurrences of that literal and its outdegree counts occurrences of its complement. The full middle matching uses every port once, so these counts agree on each cycle. This calculation includes repeated arcs and loops.
+
+Delete the \(2u\) temporary arcs. Contract the strongly connected components of the live graph. If some component contains complementary literals the support is empty. Otherwise complementation pairs distinct components and reverses every condensation arc. Repeatedly choose a source of the remaining graph and remove it together with its complementary sink. The sources in removal order followed by their complements in reverse order give a topological order
+\[
+             C_1,\ldots,C_s,\bar C_s,\ldots,\bar C_1 .
+\]
+For any initial segment \(I\), no live implication enters \(I\). In the full balanced multigraph the outward and inward flux across the union of its literal vertices agree. At most \(2u\) deleted arcs enter, hence at most \(2u\) live arcs leave \(I\).
+
+Assign each pair \(C_i,\bar C_i\) one truth value, in increasing order of \(i\). After \(j\) steps the prefix and its complementary suffix are assigned. Any assigned pair sharing a live constraint with the unset middle has its **prefix component** incident with an outward arc into the middle. Indeed a middle-to-suffix implication has the prefix-to-middle contrapositive. The topological order precludes the reverse directions. Thus at most \(2u\) assigned values need to be retained. A clause on only one component pair is checked at its assignment, including a clause forcing one of its values. Every other OR is checked when the later pair is assigned. Satisfying assignments of these pairs lift uniquely to all physical parities.
+
+For each boundary assignment store the integer number of accepting continuations. The last table has the empty boundary of value one. The entry at each earlier step adds the two legal extensions with their continuation counts. Local pins restrict the extensions at their steps, including a specified first bit. The largest table has \(2^{2u}\) entries and the counts have \(O(K)\) bits. A uniform integer rank below the initial count selects a unique word by these same tables. The method works in polynomial time for \(u=O(\log K)\), including empty support and arbitrary additional parity pins. Its actual exponential factor is \(2^w\) for the maximum retained boundary \(w\) in the computed order.
+
+## Connected graphs attaining the count scale
+
+Use a root variable \(s\) and \(u\) disjoint chains of positive lengths \(\ell_i\). In chain \(i\), positive-OR edges impose
+\[
+             s\Rightarrow x_{i,1}\Rightarrow\cdots\Rightarrow x_{i,\ell_i}.
+\]
+The return from the last variable to the root uses one unrestricted pair. To print the graph, replace each chain variable by a cycle of length six. The root uses length \(2r\) with \(r=\max(3,u)\). Around any cycle of length \(2r'\) alternate first and last matching edges. Number the ports from zero, with the even ports representing the positive literal. Reserve slots \((2j,2j+3\bmod 2r')\), each containing one positive and one negative port. Use one slot per chain at the root and one per chain variable. Wire each negative port to the next positive port along its closed tour. Put OR on the forward wires and the unrestricted table on the return. Close each unused slot internally with OR, a tautology. Each matching is perfect, all internal middle edges are distinct from cycle edges because \(r'\ge3\), and the chain wires connect the graph without duplicating a physical pair.
+
+The root is the first bit and the number of sites is \(K=2\max(3,u)+6\sum_i\ell_i\). With \(s=1\) there is one word. With \(s=0\) the initial run of zeros in each chain has any length from zero through \(\ell_i\). Hence \(N_0=\prod_i(\ell_i+1)\). Equal lengths give log imbalance of order \(u\log(1+K/u)\), attaining the order of the general count bound as \(K/u\) grows. At \(\ell_i=600\) and \(u\ge3\), \(K=3602u\) and \(601^{400}>2^{3602}\). Even after paying \(\Phi\), the physical zero-to-one odds exceed \(2^{K/600}\). For comparison, the connected SAT printer has \(K=47292m\) and \(u=(7885+7876)m\) on \(m\) clause slots. Its favored direction depends on the input promise. [Middle tables of the SAT printer](sat-from-equal-weight-words-in-three-binary-matchings.md#printing-the-three-matchings)
+
+## Full physical draws and counts
+
+A uniform feasible syndrome followed by an exact physical completion has relative second moment \(|S|\sum_{w\in S}p(w)^2\le |S|\le2B(K,u)\), where \(p\) is the true conditional syndrome law. The cost per draw uses the bounded-boundary count and one fixed-syndrome sampler. At all fixed \(u\) there is also an exact full sampler with moment one. Enumerate the feasible words by defect propagation or by unranking. For each word use its two fixed-syndrome majority charts. Select from this disjoint union in proportion to true canonical masses by the existing chart selector, then draw the parents, gates, selectors and colors conditional on the selected word. The chart race uses precision inverse polynomial in the sum of the host sizes over the list. Each chart's majority rejection has a uniform expected constant number of trials. Thus the cost is polynomial in the explicit list size and printed length, plus \(2^w\operatorname{poly}(K)\) for unranking. Doing the direct defect pass instead costs \(B(K,u)\operatorname{poly}(K)\) to obtain the list. Summing deterministic fixed-syndrome relative enclosures preserves their relative accuracy and gives zero on empty support. The unsigned physical path may have arbitrary legal private order and all parents free. [Fixed-syndrome charts](observing-the-parity-of-the-physical-xor-outputs.md) · [Disjoint physical stage selector](../experiments/affine_physical_xor_path.py)
+
+The executable accepts three numbered matching lists or the original printed parent-ID pairs. The checker compares 240 connected simple cubic graphs with literal port assignments, both sector counts and additional pins. It also checks analytic chain counts, 24-copy dispersed printed evidence, and count enclosures and full named draws against a literal four-edge transfer with free interior parents. [Counter, printer and physical entry point](../experiments/sparse_middle_matching.py) · [Independent checks](../experiments/check_sparse_middle_matching.py)
+
+    python3 -Bu experiments/check_sparse_middle_matching.py
