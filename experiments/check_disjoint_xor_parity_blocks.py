@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 from itertools import product
-from math import prod
+from math import isqrt, prod
 from random import Random
 
 from affine_physical_xor_path import local_interval
@@ -192,9 +192,49 @@ def orientation_cost():
     return tested
 
 
+def cut_menus(rng):
+    def probabilities(n):
+        weights = [rng.randrange(1, 12) for _ in range(n)]
+        return [F(w, sum(weights)) for w in weights]
+
+    cube = (3, 4, 5)
+    p = [F(x**3, sum(t**3 for t in cube)) for x in cube]
+    joint = [F(1, 2)*F(w, 25)**2 for w in (9, 16)]+[F(1, 2)]
+    assert sum(a*a/b for a, b in zip(p, joint)) == F(125, 108)**2
+    tested = partitions = 0
+    for n in range(2, 7):
+        for r in range(1, min(n, 3)+1):
+            atoms = [rng.randrange(1, 8) for _ in range(n)]
+            norm = sum(a**3 for a in atoms)
+            p = [F(a**3, norm) for a in atoms]
+            scale = 1 << 40
+            upper = None
+            for assignment in product(range(r), repeat=n):
+                loads = [sum(a*a for a, label in zip(atoms, assignment) if label == j) for j in range(r)]
+                # A rigorous upper bound on the cost of this explicit partition.
+                root = sum(a*(isqrt(a*scale**2)+1) for a in loads)
+                value = F(root, scale*norm)**2
+                upper = value if upper is None else min(value, upper)
+                partitions += 1
+            for _ in range(12):
+                weights = probabilities(r)
+                left, right = [probabilities(n) for _ in weights], [probabilities(n) for _ in weights]
+                total = 0
+                for u, mass in enumerate(p):
+                    q = [w*l[u]*v[u] for w, l, v in zip(weights, left, right)]
+                    split = [mass*y/sum(q) for y in q]
+                    cost = mass**2/sum(q)
+                    assert sum(x**2/y for x, y in zip(split, q)) == cost
+                    total += cost
+                assert total >= upper
+                tested += 1
+    return tested, partitions
+
+
 if __name__ == '__main__':
     print('Allowed tables and signed 48-output references:', table_controls(), flush=True)
     print('Printed hosts (width, sites, extra parent joins, maximum selectors and spacers):', native_hosts(), flush=True)
     print('Cross-edge marked coefficients:', cross_marks(), flush=True)
     print('Full physical draws and literal microscopic atom scores:', complete_draws(Random(6927)), flush=True)
     print('Exact orientation costs after sharing a prefix:', orientation_cost(), flush=True)
+    print('Cut-product menus and candidate partitions:', cut_menus(Random(4487)), flush=True)
