@@ -18,6 +18,8 @@ Summing marked output words jointly in each allowed parity block determines whic
 
 The one-bit conditional probability bounds on the tilt give a witness cylinder exponentially more mass than the fixed zero word. Putting both in the same clause-defined bin reduces SAT to two factor-two scores at one common physical completion.
 
+Splitting each signed cloud table into the actual incident parity bits gives a weighted cut with expansion at least $1/1563$. The 42 affine clause coordinates count each failed triple once. These two facts extend the named-port repair to every parity word. The one-edge chart ratio bounds the useful weight scale from above. [Two positive rounds, the temperature bound and full single-round draws](branches/two-positive-rounds-on-the-first-physical-path-parity.md)
+
 The printed occurrence order leaves at most three outgoing signed endpoints when one 42-edge clause is closed. Its bounded preimage count and microscopic output-toggle bound price every matching prefix. The final calibration seam in a different order instead joins two independent switch values whose helper entropies can differ exponentially. [Prefix repair and seam calculation](branches/adding-the-fixed-matching-in-printed-clause-order.md)
 
 The 42-edge clause has three terminal coordinates and 21 free matching flags. Their exact edit costs, balanced signed occurrence graphs and the microscopic output-toggle bound give a local repair at the designated port. A separate coherent-weight comparison gives the switch majority on both SAT promises. [First-edge proof and printable scopes](branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md)
