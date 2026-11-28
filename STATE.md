@@ -38,6 +38,10 @@ Allow a joint law for the retained bonds and independent fair recoloring of thei
 
 For all permitted fixed spacers, exponential physical importance cost persists on an adverse layout through pattern length $\lfloor\log_2 n\rfloor-B$. At sufficiently large constant times $\log n$, the physical histogram weights with uniform reconstruction give $C\le n+1$ on every layout. The upper bound uses the actual single-site probability floor and charges the entire expected number of reconstructions. The cost of obtaining the histogram weights remains separate at arbitrary original strengths. [Theorem and exact within-fiber draw](branches/growing-pattern-histograms-on-the-physical-cycle.md)
 
+## Global physical moves chosen from the unsigned graph · November 28, 2026
+
+For every fixed library of at most $2^{n/9}$ flip masks of arbitrary sizes there is a balanced signed equality expander on which invariant physical raw updates from zero have passing probability at most $T2^{-n}$. The signing can be constructed in polynomial time for a polynomial explicit library. A signing-independent state-dependent transition graph of polynomial outdegree also fails, with hit probability at most $T2^{-2n/3}$. The weights selecting the moves may use all signs. [Proof and exact controls](branches/unsigned-move-menus-on-a-hidden-gauge.md)
+
 ## Passive escape on a signed bipartite expander · November 28, 2026
 
 The physical raw law on a 9-regular signed expander has a Hamming shell of mass at most $2^{-n}$ times the all-zero atom. Starting from zero, any invariant sequence of updates of radius at most $7n/16$ reaches a passing word by time $T$ with probability at most $T2^{-n}$. A tree-recovered gauge defines a radius-$n/2$ exact Gibbs update with near-unit passing probability at the fixed clamped-sampling constants. Its two-word rejection construction also applies to any polynomially enumerable cell. [Signed-expander bounds](branches/passive-escape-on-a-signed-expander.md)
