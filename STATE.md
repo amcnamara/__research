@@ -32,6 +32,8 @@ A compatible choice of terminal order minimizes the summed four-terminal error w
 
 ## Winding repair at the cold clause activity · November 28, 18:48 UTC
 
+At $t=2^{-256}$, toggling an independent directed wall with one crossing in each column also gives exponential native importance cost, including the full length-weighted mixture. Columns with three vertical defects have leading density $4t^4$ in the target and $2t^4$ in the proposal. The complete sampler enforces both periods and gives every target record positive probability. [Directed-wall bounds and exact moments](branches/fluctuating-winding-walls-on-the-cold-four-row-torus.md)
+
 On the frustrated four-row NO grid, every adaptive minimum-edit repair from the exact trivial sector has an exponential native importance cost. The uniform straight-wall mixture has limiting $w^{-1}\log_2 C$ within $8\log_2(1+t)$ of 384 at $t=2^{-256}$. Choosing among polynomially many candidate inputs or allowing $(1+t/4)w$ edits still gives exponential cost. An exact four-Pfaffian draw is available on this same family. [Straight wall repairs on the four-row torus](branches/straight-walls-on-the-cold-four-row-torus.md)
 
 ## A late deterministic readout from the cold wrong word · November 28, 18:45 UTC

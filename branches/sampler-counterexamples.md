@@ -28,6 +28,8 @@ On a connected satisfiable chain of $k$ squares with printed five-row links, eve
 
 ## Correct winding from a minimum-edit repair
 
+On the proper four-row NO torus, toggling any independent one-crossing-per-column interface into an exact trivial-sector input produces too few three-defect columns. At $t=2^{-256}$ the full reverse moment is at least $(1-16e^{-t^4w/40})_+^2 e^{t^4w/8}/16$. This covers length-weighted directed walls with unrestricted excess length, exact native lifts and arbitrary laws on the height sequence. [Independent-wall obstruction and exact complete generator](fluctuating-winding-walls-on-the-cold-four-row-torus.md)
+
 On the frustrated proper four-row NO torus, draw the exact trivial defect sector, toggle any one of the four straight walls and then complete the spins and pads. Even optimal state-dependent selection has the same exponential rate as the uniform choice, within $8\log_2(1+2^{-256})$ of 384 bits per column. Every adaptive repair using at most $(1+t/4)w$ changes from one of polynomially many exact trivial inputs still costs $\exp(\Omega(tw))$ at fixed $t=2^{-256}$. All allowed curls enter the measures. [Straight wall repairs on the four-row torus](straight-walls-on-the-cold-four-row-torus.md)
 
 ## Ignoring the winding class of cold clause differences
