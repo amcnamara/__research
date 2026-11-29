@@ -1,5 +1,9 @@
 # Research state
 
+## First native passage of a signed affine heat bath · November 29, 2026
+
+At the original degree and weak mark temperature, twelve retain-and-solve sweeps from fair bits give a strict word on connected cubic subdivisions of unbounded measured width, with exponentially small failure for paired literal frames. Twenty sweeps give the corresponding bound from any starting word. The sampled exterior itself is used, with its optimal native pivots. This includes a near-odd perfect family on which the published global interpolation trial is exponentially unlikely to be consistent. On the original SAT reduction one affine sweep releases linearly many independent measured bits, while independent free proposals typically need at least $0.497P$ edits for feasibility. Native first passage on every reduced YES remains open. [Original-degree affine rank](branches/affine-heat-baths-and-fresh-rank-on-the-original-signed-sat-marks.md) · [Twelve-sweep native passage](branches/native-passage-of-the-affine-mark-bath-on-coupled-cubic-subdivisions.md)
+
 ## Selecting an original SAT word from three candidates per component · November 29, 2026
 
 On the compact 15+15 SAT reduction, three supplied named exterior words per component suffice for deterministic polynomial-time strict passage whenever their best joint choice misses at most $S/111$ of the $S$ ordinary clauses. Encoding a distinguished choice twice gives an exact sum of unit, binary and ternary losses. The bound uses the measured number of critical list entries and a common hyperplane. Both physical words passed on an even-sided torus whose lists force $18S/2040$ failures. The source still has to supply such lists on arbitrary YES inputs. [Selection theorem and native controls](branches/strict-native-witness-selection-from-three-component-words.md)
