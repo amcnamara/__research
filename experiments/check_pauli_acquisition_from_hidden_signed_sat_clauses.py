@@ -11,6 +11,7 @@ from inferring_pauli_operators_from_signed_clause_parities import (
     solve_mod4, symplectic_generators, verify,
 )
 from rounding_named_pauli_clause_measurements import lines, ordinary_loss, symplectic, y_count
+from synthesizing_pauli_clause_updates import mod_four
 
 
 def algebra_controls():
@@ -20,6 +21,8 @@ def algebra_controls():
         for _ in range(90):
             rows=[(rng.randrange(1<<n),rng.randrange(1<<n),rng.randrange(4)) for _ in range(rng.randrange(7))]
             witness=solve_mod4(rows)
+            dense=[[((a>>j)&1)+2*((b>>j)&1) for j in range(n)]+[t] for a,b,t in rows]
+            assert (mod_four(dense,n) is None)==(witness is None)
             found=any(all(evaluate_mod4((a,b),l,h)==t for a,b,t in rows)
                       for l,h in product(range(1<<n),repeat=2))
             assert bool(witness is not None)==found

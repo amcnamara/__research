@@ -235,18 +235,19 @@ def verify(clauses,relations,width,operators):
 
 
 def passing_word(clauses,rng,*,masks=None,attempts=70):
+    from rounding_an_almost_commuting_pauli_clause_table import cover_word
     constraints=full_literal_parities(clauses) if masks is None else selected_literal_parities(clauses,masks)
     field=infer(clauses,constraints)
     if field is None:
         return None
     width,operators=field
-    if width>5:
-        return None
-    for _ in range(attempts):
-        word=draw_word(operators,width,rng)
-        if 32*ordinary_loss(clauses,word)<3*len(clauses):
-            return word
-    return None
+    if width<=5:
+        for _ in range(attempts):
+            word=draw_word(operators,width,rng)
+            if 32*ordinary_loss(clauses,word)<3*len(clauses):
+                return word
+    word,_,_,_=cover_word(clauses,width,operators)
+    return word if 32*ordinary_loss(clauses,word)<3*len(clauses) else None
 
 
 def passing_printed_word(printed,rng,*,attempts=70):
