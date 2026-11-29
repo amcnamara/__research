@@ -17,15 +17,17 @@ from signed_cut_decoding_when_original_rows_are_graphic import cut_errors, tree_
 from small_components_of_the_balanced_exterior import ExteriorComponents
 
 
-def padded_clique(q, rng, spacing):
+def padded_clique(q, rng, spacing, *, connect_blocks=False):
     # The grid supplies distinct gluing sites at every finite clique size.
     base = [(2*x, 2*x+1) for x in range(30)]
     base.extend((2*x+y, 2*x+2+y) for x in range(29) for y in range(2))
     clique = list(range(59, 59+q))
     macros = base + list(combinations(clique, 2))
+    if connect_blocks:
+        macros.append((0, clique[1]))
     k = q//3
     noise = {(clique[i], clique[k+j]) for i in range(k) for j in range(k)
-             if (k*i+j) % spacing == 0}
+             if spacing and (k*i+j) % spacing == 0}
     # Each such edge has a separate triangle through clique[2k+(i+j) mod k].
     rng.shuffle(macros)
     edges = []
@@ -36,6 +38,38 @@ def padded_clique(q, rng, spacing):
         edges.extend((a, b, j, j == 0 and (u, v) in noise)
                      for j, (a, b) in enumerate(zip(path, path[1:])))
     return connected_sheets(edges, vertex, range(59), rng)
+
+
+def append_balanced_squares(rows, points, primary, direction, errors, anchor, labels,
+                            planted, new_name, rng):
+    """Complete opposite-bank primary pairs with attached signed squares."""
+    marked = {a: [] for a in points}
+    omitted = {a: [] for a in points}
+    for a, b in zip(points, (*points[1:], points[0])):
+        da, db = direction[a], direction[b]
+        assert da != db
+        for j in range(7):
+            x = next(anchor)
+            xa = new_name(labels[x] ^ da)
+            xb = new_name(labels[x] ^ db)
+            xab = new_name(labels[x] ^ da ^ db)
+            omitted[a].append((x, xa))
+            (omitted if j < 3 else marked)[a].append((xb, xab))
+            marked[b].extend(((x, xb), (xa, xab)))
+    for a in points:
+        pivot = new_name()
+        assert len(marked[a]) == 18 and len(omitted[a]) == 10
+        pairs = primary[a] + marked[a] + omitted[a]
+        for j, (u, v) in enumerate(pairs):
+            assert labels[u] ^ labels[v] == direction[a]
+            positive = j == 0 or 2 <= j < 11 or 20 <= j < 25
+            left = rng.randrange(2)
+            odd = int(not (a in errors and j == 1))
+            signs = (int(not positive), left, int(not positive) ^ left ^ odd)
+            triple = [(-z if sign ^ planted[z] else z)
+                      for z, sign in zip((pivot, u, v), signs)]
+            rng.shuffle(triple)
+            rows.append(tuple(triple))
 
 
 def fano_clique(q, seed, spacing=7):
@@ -80,32 +114,8 @@ def fano_clique(q, seed, spacing=7):
                           if (a & j).bit_count() % 2 and j < (j ^ d)]
             assert len(primary[a]) == 2
         for _ in range(repetitions):
-            marked = {a: [] for a in points}
-            omitted = {a: [] for a in points}
-            for a in points:
-                b = a % 7 + 1
-                da, db = direction[a] << shift, direction[b] << shift
-                for j in range(7):
-                    x = next(anchor)
-                    xa = new_name(labels[x] ^ da)
-                    xb = new_name(labels[x] ^ db)
-                    xab = new_name(labels[x] ^ da ^ db)
-                    omitted[a].append((x, xa))
-                    (omitted if j < 3 else marked)[a].append((xb, xab))
-                    marked[b].extend(((x, xb), (xa, xab)))
-            for a in points:
-                pivot = new_name()
-                assert len(marked[a]) == 18 and len(omitted[a]) == 10
-                pairs = primary[a] + marked[a] + omitted[a]
-                for j, (u, v) in enumerate(pairs):
-                    assert labels[u] ^ labels[v] == direction[a] << shift
-                    positive = j == 0 or 2 <= j < 11 or 20 <= j < 25
-                    left = rng.randrange(2)
-                    signs = (int(not positive), left, int(positive) ^ left)
-                    triple = [(-z if sign ^ planted[z] else z)
-                              for z, sign in zip((pivot, u, v), signs)]
-                    rng.shuffle(triple)
-                    rows.append(tuple(triple))
+            append_balanced_squares(rows, points, primary, {a: d << shift for a,d in direction.items()},
+                                    (), anchor, labels, planted, new_name, rng)
     assert len(set(labels.values())) == len(labels)
     assert literal_loss(rows, planted) == 0
     return rows, forced, t, repetitions, p
