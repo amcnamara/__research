@@ -106,6 +106,24 @@ def minimize_cycle(steps):
     return best
 
 
+def residual_cycles(incident, pinned):
+    used = set()
+    for root, ends in incident.items():
+        if root in pinned or ends <= used:
+            continue
+        steps = []
+        v = root
+        while available := incident[v] - used:
+            scope = min(available)
+            w, = (a for a in scope if a != v and a not in pinned)
+            steps.append((v, scope, w))
+            used.add(scope)
+            v = w
+        if v != root:
+            raise ArithmeticError("an unpinned component does not close")
+        yield steps
+
+
 def matching_word(counts):
     totals, excluded, incident = read_scopes(counts)
     graph = nx.Graph()
@@ -131,31 +149,17 @@ def matching_word(counts):
         charge, _, v, bit = graph[low][high]["choice"]
         word[v] = bit
         bad_low += charge
-    links = defaultdict(list)
-    for scope, holes in excluded.items():
-        a, b = (v for v in scope if v not in word)
-        fixed, = (v for v in scope if v in word)
-        allowed = allowed_slice(scope, holes, fixed, word[fixed])
-        cost = {(x, y): totals[scope]*((x, y) not in allowed) for x, y in product(range(2), repeat=2)}
-        links[a].append((b, scope, cost))
-        links[b].append((a, scope, {(y, x): p for (x, y), p in cost.items()}))
-    used = set()
+    pins = dict(word)
     loss = 0
-    for root in links:
-        if root in word:
-            continue
+    for cycle in residual_cycles(incident, pins):
         steps = []
-        v = root
-        while True:
-            edge = next(((w, s, c) for w, s, c in links[v] if s not in used), None)
-            if edge is None:
-                break
-            w, scope, table = edge
-            used.add(scope)
+        for v, scope, w in cycle:
+            fixed, = (a for a in scope if a in pins)
+            allowed = allowed_slice(scope, excluded[scope], fixed, pins[fixed])
+            if v > w:
+                allowed = {(y, x) for x, y in allowed}
+            table = {(x, y): totals[scope]*((x, y) not in allowed) for x, y in product(range(2), repeat=2)}
             steps.append((v, w, table))
-            v = w
-        if v != root or not steps:
-            raise ArithmeticError("a residual component is not a cycle")
         cost, assignment = minimize_cycle(steps)
         loss += cost
         word.update(assignment)

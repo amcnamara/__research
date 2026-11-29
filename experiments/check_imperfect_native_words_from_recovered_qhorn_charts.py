@@ -33,7 +33,7 @@ def read_labels():
     return rules, local, (n, len(rows), sum(map(len, union)), len(original.clauses), charts)
 
 
-def physical(rules, policies, depth, factors, wanted):
+def physical(rules, policies, depth, factors, wanted, *, target=None):
     rng = Random(91651+depth+factors+(wanted or 0))
     legal = defaultdict(list)
     for sites, holes in rules:
@@ -41,7 +41,10 @@ def physical(rules, policies, depth, factors, wanted):
             legal[v].extend((sites, hole) for hole in holes)
     def at(policy, sites, v):
         return policy[sites] >> sites.index(v) & 1
-    target, = (v for v, choices in legal.items() if len({at(policies[0], s, v) for s, _ in choices}) == 2)
+    if target is None:
+        target, = (v for v, choices in legal.items() if len({at(policies[0], s, v) for s, _ in choices}) == 2)
+    elif len({at(policies[0], s, target) for s, _ in legal[target]}) != 2:
+        raise ValueError("the requested site has no two projected bit values")
     options = {q: [a for a in range(1, 16) if a != q and not symplectic(a, q, 2)] for q in range(1, 16)}
     printer = FoldedStarPrint(2*factors)
     seen_scopes, old, names = set(), {}, {}
