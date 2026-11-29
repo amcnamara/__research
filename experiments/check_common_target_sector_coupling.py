@@ -33,7 +33,7 @@ def bridge_acceptance():
         common = sum(min(a,b) for a,b in leaves)
         forward,reverse = F(common,denom_f), F(common,denom_r)
         za,zb = map(sum,endpoints)
-        assert za*forward == zb*reverse and max(forward,reverse) >= F(1,16)
+        assert za*forward == zb*reverse and max(forward,reverse) >= F(7,8)
         assert second == sum(F(b*b,a) for a,b in leaves)*denom_f/denom_r**2
         assert 1 < second <= (1+F(9,16**2))**16 < 2
         cases.append((len(leaves), forward, reverse))
@@ -126,9 +126,11 @@ def lazy_controls():
     # The newest image is (0,2,2); an older block coalesces at 0 first and then
     # moves to 1. Applying the saved newest map to that 1 must give 2.
     n = 3
-    tape = [(2,1<<1), (0,6)] + [(1,5)]*(64*n-1)
-    targets = TargetTape(n,tape)
-    assert sector_from_past(n,targets.accepts,targets) == 2 and targets.step+1 == len(tape)
+    for block_length, options in ((64*n, {}), (14, {"favorable_rate": F(7,8)})):
+        tape = [(2,1<<1), (0,6)] + [(1,5)]*(block_length-1)
+        targets = TargetTape(n,tape)
+        assert sector_from_past(n,targets.accepts,targets,**options) == 2
+        assert targets.step+1 == len(tape)
     return cases,calls
 
 

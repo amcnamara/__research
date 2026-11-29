@@ -110,7 +110,7 @@ class CorrectedPathWinding(ThreeJunctionSource):
                     ratio *= following[bits]/previous[bits]
                 return rational_coin(ratio, rng)
 
-            label = sector_from_past(self.sectors, accept, rng)
+            label = sector_from_past(self.sectors, accept, rng, favorable_rate=F(7, 8))
         return exact_boundary(self.sector_law(label), rng)
 
     def sample_exact(self, rng=None):
