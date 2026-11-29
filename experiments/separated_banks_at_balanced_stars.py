@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, product
-from math import ceil, comb
+from math import ceil, comb, isqrt
 
 import networkx as nx
 
@@ -60,6 +60,7 @@ def star_error(table, banks, copies, stop_above=None):
 class PlacementBounds:
     degree: int
     distance: int
+    factor_distance: int = 0
 
 
 class BankPlacement:
@@ -69,6 +70,7 @@ class BankPlacement:
         self.model, self.banks, self.copies = model, banks, copies
         self.stars = ordered_stars(model)
         self.incidence = nx.Graph()
+        self.bank_incidence = nx.Graph()
         self.used_pairs = set()
         self.rows = []
         self.first_pivot = 1+max(v for sites in model.sites.values() for v in sites)*banks*copies
@@ -90,6 +92,12 @@ class BankPlacement:
         labels = [label for label, _, _, _ in entries]
         if any(frozenset(pair) in self.used_pairs for pair in combinations(labels, 2)):
             return "repeated bank pair"
+        if bounds.factor_distance:
+            present_banks = [label for label in labels if label in self.bank_incidence]
+            for i, label in enumerate(present_banks):
+                ball = nx.single_source_shortest_path_length(self.bank_incidence, label, cutoff=bounds.factor_distance)
+                if any(other in ball for other in present_banks[i+1:]):
+                    return "short component path"
         sites = [abs(v) for _, _, a, b in entries for v in (a, b)]
         present = [v for v in sites if v in self.incidence]
         if any(self.incidence.degree[v] >= bounds.degree for v in present):
@@ -105,6 +113,7 @@ class BankPlacement:
         self.used_pairs.update(frozenset(pair) for pair in combinations(labels, 2))
         pivot = self.first_pivot+self.pivot_count
         self.pivot_count += 1
+        self.bank_incidence.add_edges_from((pivot, label) for label in labels)
         for _, positive, a, b in entries:
             self.rows.append((pivot if positive else -pivot, a, b))
             clause = -len(self.rows)
@@ -122,6 +131,8 @@ class BankPlacement:
         self.incidence.remove_node(pivot)
         self.pivot_count -= 1
         labels = [label for label, _, _, _ in entries]
+        self.bank_incidence.remove_node(pivot)
+        self.bank_incidence.remove_nodes_from([v for v in labels if self.bank_incidence.degree[v] == 0])
         self.used_pairs.difference_update(frozenset(pair) for pair in combinations(labels, 2))
 
     def select(self, p, candidates, keep, bounds, tolerance=None):
@@ -181,15 +192,20 @@ class BankPlacement:
         return disclose_roles(rows, self.model.half)
 
 
-def certified_scales(row_count_bits, half, site_degree, component_degree, removed):
+def certified_scales(row_count_bits, half, site_degree, component_degree, removed, *, copy_root=8, minimum_copies=1):
     """Explicit parameters for every per-star existence check, including small-size floors."""
     removed = Fraction(removed)
-    if min(row_count_bits, half, site_degree, component_degree) < 1 or not 0 < removed <= Fraction(1, 4):
+    if min(row_count_bits, half, site_degree, component_degree, copy_root, minimum_copies) < 1 or not 0 < removed <= Fraction(1, 4):
         raise ValueError("positive sizes and a deletion fraction at most one quarter are needed")
     T = ceil((4*half+2)/removed**2)
     max_degree = ceil(16*(4*half)*site_degree*T/removed)
     base = 2+max(3, 2*half, max_degree)
     def ceiling_root(power):
+        if power == 2:
+            root = isqrt(row_count_bits)
+            return root+int(root**2 < row_count_bits)
+        if power >= row_count_bits.bit_length():
+            return 1 if row_count_bits == 1 else 2
         lo, hi = 1, 1 << ((row_count_bits.bit_length()+power-1)//power)
         while lo < hi:
             mid = (lo+hi)//2
@@ -198,7 +214,7 @@ def certified_scales(row_count_bits, half, site_degree, component_degree, remove
             else:
                 hi = mid
         return lo
-    copies = max(ceiling_root(8), base**20, ceil(16*comb(4*half, 2)*base/removed)**2)
+    copies = max(minimum_copies, ceiling_root(copy_root), base**20, ceil(16*comb(4*half, 2)*base/removed)**2)
     banks = max(ceiling_root(2), ceil(16*comb(2*half, 2)*component_degree*T*copies/removed))
     radius = 0
     while base**(4*(radius+1)) <= copies:
