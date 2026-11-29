@@ -10,6 +10,10 @@ The signed-triangle test accepts every source with complementary perfect words w
 
 The six ongoing researcher questions have distinct outputs. Coherent corner queries concern generating an actual word with limited sign access. The near-parity row-basis test grants fully informed completion within predeclared fibers. Regular frozen sources test arbitrary formula-dependent variable priorities. Translated reference cubes test a nonlocal move for the balanced comparator. The native split-walk owner prices entrance from the dense passive start, while the cold-cycle owner prices later passage from the microscopic zero start. The paired donor crossing has a dilute prescribed start. The forest sign-read lower bound above is classical and concerns decision. [Split-walk control](branches/the-first-passing-clock-with-balanced-native-split-donors.md) · [Cold-cycle control](branches/honest-neighbor-clocks-before-a-native-cycle-pass.md)
 
+## From verified planted words to the full cold law · November 29, 2026
+
+The indexed-query cost of strict source passage is linear in the number of sites on a dense planted family with a far public parity syndrome. A sparse literal majority already passes there. Can input-dependent repair recover the full physical law on that family, including rare words, or produce a passing word on a larger class whose sign biases are visible directly from the input? [Lower bound, positive control and quantifiers](branches/generating-native-source-words-from-coherent-corner-queries.md)
+
 ## The effect of coherent anchor histories on cycle depth · November 28, 23:49 UTC
 
 The proved lower bound extends through $\sqrt{k}/2$ with a polynomial candidate menu and $k/8$ arbitrary edits. A single linear-depth circuit with a fixed anchor dominates every target head atom within $2e$ and admits exact conditional completion. Two uniform layers suffice for the source verifier on this family. [Depth range and exact target](branches/alternating-heads-in-native-phase-circuits.md)
