@@ -1,5 +1,9 @@
 # Research state
 
+## Uniform component words learned from single signed contacts · November 29, 2026
+
+One observed corner per left/right pair suffices to learn an almost optimal joint list with exact uniform complete-word marginals on identifiable dense cores. At fixed accuracy the algorithm is polynomial through component size $O(\sqrt{\log s})$. On a noisy connected two-site family, eight shared classical states certify mean passage and dimension seven fails even with arbitrary complete-word quantum measurements across the two shores. The separation survives changes at a $1/1024$ fraction of pivot addresses. A decoder recovered all 13,440 hidden list entries in a 705,600-address test. On the original spread SAT cover disjoint dense cores cover at most $2400\eta+o(1)$ of the pivots, leaving general YES acquisition open. [Dense list and cover bound](branches/learning-a-joint-uniform-list-from-single-contact-pivot-corners.md) · [Eight-state theorem and recovery](branches/eight-shared-states-for-a-single-corner-per-pivot-pair.md)
+
 ## Formal verification of the signed-star tree separator · November 29, 2026
 
 Lean proves the separator inequality $a(19n-N)_+\le nW$ for actual binary comparison masks on a tree with $n$ retained stars. The greedy grouping records the two shores of each original edge and permits an empty root. The module derives the global rank bound from the $N$ named exterior columns. Local independence through $b$ stars comes from the repaired socket theorem. A separate declaration counts the target records covered by arbitrary sound Cartesian edge states. [Formal proof and signed tests](branches/kernel-checking-the-preorder-rank-charge-on-signed-star-trees.md)
