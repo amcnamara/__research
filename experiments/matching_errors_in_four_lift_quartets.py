@@ -191,25 +191,30 @@ class ReceivedFourLift:
 
     def native_extension(self, named_word, decorated):
         """Return the zero anchor name and every subsequent printed bit in native index order."""
-        values = [named_word[v] for v in self.names]
-        if any(v not in (0,1) for v in values):
-            raise ValueError("the named source assignment must be Boolean")
-        packets = []
-        for truth in range(8):
-            bits = bytearray()
-            path = 0
-            for i in range(3):
-                following = path | (truth>>i & 1)
-                bits.extend((following,1,1))
-                if decorated:
-                    bits.append(1-path)
-                path = following
-            bits.append(0)
-            packets.append(bits)
-        private = bytearray()
-        for start in range(0,len(self.letters),3):
-            a,b,c = self.letters[start:start+3]
-            pattern = ((values[a>>1]^(a&1)) | ((values[b>>1]^(b&1))<<1)
-                       | ((values[c>>1]^(c&1))<<2))
-            private.extend(packets[pattern])
-        return max(self.names)+1,private
+        return native_extension_from_literals(self.names,self.letters,named_word,decorated)
+
+
+def native_extension_from_literals(names,letters,named_word,decorated):
+    """Attain the ordinary loss of a source word on the literal five-row printer."""
+    values = [named_word[v] for v in names]
+    if any(v not in (0,1) for v in values):
+        raise ValueError("the named source assignment must be Boolean")
+    packets = []
+    for truth in range(8):
+        bits = bytearray()
+        path = 0
+        for i in range(3):
+            following = path | (truth>>i & 1)
+            bits.extend((following,1,1))
+            if decorated:
+                bits.append(1-path)
+            path = following
+        bits.append(0)
+        packets.append(bits)
+    private = bytearray()
+    for start in range(0,len(letters),3):
+        a,b,c = letters[start:start+3]
+        pattern = ((values[a>>1]^(a&1)) | ((values[b>>1]^(b&1))<<1)
+                   | ((values[c>>1]^(c&1))<<2))
+        private.extend(packets[pattern])
+    return max(names)+1,private
