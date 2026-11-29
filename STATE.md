@@ -1,5 +1,9 @@
 # Research state
 
+## Optimal matching reports under a hard guide-call cap · November 29, 2026
+
+For calibrated guide types that can be reported only when observed, with a free default and exact target-conditional filling, the full reverse moment at every finite call cap is given by a lower convex envelope. On the three-site matching construction the five supplied even parents cover every edge. A single draw gives excess witness moment asymptotic to 1/k, while exact uniform witness output requires an exponentially large cap. The 330-clause fixture has 38 witnesses. [Proof and selector](branches/hard-guide-call-caps-for-observed-matching-types.md)
+
 ## Recovering quaternary addition from signed packets · November 29, 2026
 
 A signed packet table determines the opposite pairing of its four values at each register. With the grouping of raw bits and packet boundaries supplied, compatible pairings yield exact modular counts and uniform named witnesses. With disagreements, the work is $2^\rho\operatorname{poly}(N)$ for the dimension $\rho$ of the binary projection on the conflicting registers. Four cases counted $2^{834}$ witnesses on a 20,200-clause expander. The uniform draws supply the exact balanced physical sampler on YES. A separate connected chain has a linear direct sampler but needs exactly $4^k$ legal quaternary cosets to cover its $64^k$ witnesses. [Recognition, sampler and sharp cover](branches/recognizing-quaternary-addition-on-signed-source-registers.md)
