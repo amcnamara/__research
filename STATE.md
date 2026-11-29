@@ -1,5 +1,9 @@
 # Research state
 
+## Exact two-state acceptance with early exits · November 29, 2026
+
+A single fair acceptance probability of a two-live-state program with $2k-1$ early-rejection layers gives the number of cliques across $k$ color classes. Each color's first and last selected addresses cancel multiple selections under independent fair tags. A shared fair bit at failed checks gives a strict majority exactly when a clique exists. Under ETH the uniform deterministic exact evaluator has no $f(b)L^{o(b)}$ algorithm. The signed comparison can require exponentially fine precision. [Fair-point reduction and programs](branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)
+
 **Canonical arithmetic cost of shared two-state decisions.** Every strict program on $n$ named bits gives a syntactically multilinear circuit of size $O(n^2/\log(2+n))$ in every characteristic, regardless of length or rereads. Counting matches the order over fixed finite fields. Allowing $b$ early-exit layers gives at most $4^{b+1}\binom{n+b+1}{b+1}$ affine transcripts. The conjunction of disjoint two-bit ORs needs linearly many such layers. Three reversible states already separate bounded-error prediction from two states with sublinear exits. Under the external grid preprint, a different three-state scan has a superpolynomial canonical lift on a uniquely witnessed SAT restriction. [Proof and checker](branches/canonical-polynomials-of-strict-two-state-decisions.md)
 
 ## A machine-checked decoder for the unconditioned row reduction · November 29, 2026

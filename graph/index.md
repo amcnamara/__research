@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From early exits to a fair clique count.** First/last address comparisons give an exact count of multicolored cliques from one fair probability of a two-state program with linearly many exceptional layers. A common fair bit converts existence into a strict-majority decision. [Construction and ETH consequence](../branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)
+
 **From strict Boolean width to a formal multilinear circuit.** The established two-state reset recurrence gives signed-graph pieces. Sharing component products gives sharp finite-field circuit order. Counting affine transcripts prices early exits and Fourier discrepancy separates three reversible states. The implication from EXT-GRID enters only at the distinct read-twice CNF arithmetic lower bound. [Proof and checker](../branches/canonical-polynomials-of-strict-two-state-decisions.md)
 
 **From the MGG spectral gap to excess numbered parity loss.** Signed quartets give the local charges, hub gluings pay for disagreeing occurrences, and the complete clause program gives $2V(\mathrm{dec}(w))\le H(w)-4G$. Exact attainment and source recovery are independent of the spectral parameter. [Proof and literal replay](../branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
