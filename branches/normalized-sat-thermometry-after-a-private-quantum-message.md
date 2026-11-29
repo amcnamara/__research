@@ -70,3 +70,7 @@ There is also a dimension-independent pointwise endpoint bound. At \(B=\log256\)
        \le \frac{\sum_i d_i}{m}.
 \]
 Even adversarial choice of the outcome law in each frame thus has vanishing endpoint cost when the pivot occurrence sum is \(o(m)\) and \(k=o(m)\). This result addresses physical acquisition from a supplied ordinary Gibbs word sampler on a checkable class. The general included-row reader on the genuine near-square matrices is still an open computational requirement.
+
+### Rational measurement checks
+
+The one-qubit control measures the four effects \((I\pm3X/5\pm4Z/5)/4\). Its tensor square acts on Pauli translates of \((3|00\rangle+4|11\rangle)/5\). Direct summation at four weights checked 64 one-qubit and 1,024 two-qubit thermal atoms. Normalizing each pure component before taking its spectral mixture changes 12 and 48 of the corresponding mean-loss comparisons, respectively. All 3,136 nearby-state inequalities held, including 784 entries whose trimmed lower bound was zero. At \(m=10^{18}\), nine unrestricted qubits and visible deficit 100 nats give an upper endpoint error below 0.0000067. A separate control prices 20,000 classical message bits with a two-dimensional quantum sector. [Exact noncommuting measurement checks](../experiments/check_normalized_sat_temperature_after_one_or_two_qubits.py)
