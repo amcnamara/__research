@@ -17,12 +17,18 @@ def literal_truth(word, lit):
 def lift_word(clauses, word, decorated, anchor, parity_section):
     """Return a complete assignment in the literal printer's order, including its pads."""
     raw_count = max(abs(x) for clause in clauses for x in clause)
+    paths = []
+    for clause in clauses:
+        u, v, w = (literal_truth(word, lit) for lit in clause)
+        paths.append((0, u, 1-w if parity_section else u | v, 1))
+    return assemble_paths(paths, raw_count, word, decorated, anchor)
+
+
+def assemble_paths(paths, raw_count, word, decorated, anchor):
     result = word & ((1 << raw_count) - 1)
     result |= anchor << raw_count
     position = raw_count + 1
-    for clause in clauses:
-        u, v, w = (literal_truth(word, lit) for lit in clause)
-        path = (0, u, 1-w if parity_section else u | v, 1)
+    for path in paths:
         for left, right in zip(path, path[1:]):
             result |= ((right ^ anchor) | 6) << position  # path site, r=1, z=1
             position += 3
@@ -374,6 +380,85 @@ def half_bit_controls():
     return counted, rank_fraction
 
 
+def alternative_corners(corner):
+    return [(j, corner ^ (7 ^ (1 << j))) for j in range(3)
+            if (corner ^ (7 ^ (1 << j))) not in (0, 7)]
+
+
+def signed_corner(scope, corner):
+    return tuple(-v if (corner >> j) & 1 else v for j, v in enumerate(scope))
+
+
+def same_syndrome_controls():
+    position_law = Counter()
+    for corner in range(8):
+        choices = alternative_corners(corner)
+        for j, other in choices:
+            assert (corner ^ other).bit_count() == 2 and other not in (0, 7)
+            position_law[j, (corner >> j) & 1] += Fraction(1, 8*len(choices))
+    assert set(position_law.values()) == {Fraction(1, 6)} and len(position_law) == 6
+
+    triples = [signed_corner((1, 2, 3), f) for f in range(8)]
+    enumerated = minima = gauges = 0
+    for decorated, anchor in product((False, True), range(2)):
+        printed = [print_native([row], decorated) for row in triples]
+        root, last, _ = printed[0]
+        masks = [literal_masks(blocks[0]) for _, _, blocks in printed]
+        maps = [spin_maps([row], decorated, anchor) for row in triples]
+        for word in range(8):
+            words = [(i << root) | (anchor << (root-1)) | word for i in range(1 << (last-root))]
+            tables = [[loss(rows, physical) for physical in words] for rows in masks]
+            enumerated += len(words)*len(triples)
+            for left, right in combinations(range(8), 2):
+                difference = left ^ right
+                if difference.bit_count() != 2:
+                    continue
+                j = (7 ^ difference).bit_length() - 1
+                actual = min(a+b for a, b in zip(tables[left], tables[right]))
+                assert actual == int(((word ^ left) >> j) & 1 == 0)
+                private_gauge = 0
+                for i, (a, b) in enumerate(zip(maps[left], maps[right])):
+                    assert a[0] == b[0]
+                    if a[1] != b[1]:
+                        private_gauge |= 1 << i
+                assert private_gauge & ((1 << root)-1) == 0
+                lifted = [lift_word([triples[f]], word, decorated, anchor, True) for f in (left, right)]
+                assert lifted[0] ^ lifted[1] == private_gauge
+                minima += 1
+                gauges += len(maps[left])
+
+    scopes = petersen_blocks()
+    rows = signed_blocks(scopes, [-1] + [1]*9)
+    rng = Random(62991)
+    common, matched = [], []
+    for row in rows:
+        corner = sum(int(lit < 0) << j for j, lit in enumerate(row))
+        j, other = rng.choice(alternative_corners(corner))
+        matched.append(signed_corner(tuple(map(abs, row)), other))
+        common.append(j)
+    masks = literal_masks(matched)
+    assert loss(masks, 0) == loss(masks, (1 << 15)-1) == 0
+    unaries = [row[j] for row, j in zip(rows, common)]
+    counts = Counter(unaries)
+    optimum = sum(min(counts[i], counts[-i]) for i in range(1, 16))
+    scores = [sum(not literal_truth(x, lit) for lit in unaries) for x in range(1 << 15)]
+    assert min(scores) == optimum
+    for decorated in (False, True):
+        native = []
+        for group in (rows, matched):
+            _, _, blocks = print_native(group, decorated)
+            native += [literal_masks(row for block in blocks for row in block)]
+        for x in [scores.index(optimum), *range(0, 1 << 15, 499)]:
+            paths = []
+            for lit, j in zip(unaries, common):
+                selected = j if literal_truth(x, lit) else (j+1) % 3
+                paths.append(tuple(int(i > selected) for i in range(4)))
+            for anchor in range(2):
+                word = assemble_paths(paths, 15, x, decorated, anchor)
+                assert sum(loss(m, word) for m in native) == scores[x]
+    return enumerated, minima, gauges, len(scores), optimum
+
+
 def pricing_control():
     d = 8192
     gap = Fraction(29, 256) / (1 + Fraction(1, d))
@@ -404,4 +489,6 @@ if __name__ == '__main__':
     print('cleanup fixtures, bridge subsets, loss budgets:', *cleanup_control())
     print('supported atoms, path subsets, adaptive leaves and redundant queries:', *supported_parities_and_reads())
     print('full source path words and outside-column rank fraction:', *half_bit_controls())
+    print('same-syndrome native atoms, shared minima, private gauges, source costs and minimum:',
+          *same_syndrome_controls())
     print('native gap, variable density, fourfold projected-score ratios:', *pricing_control())
