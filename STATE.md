@@ -1,5 +1,9 @@
 # Research state
 
+## Deterministic counts with conflicting triangle records · November 29, 2026
+
+On the positive-helper wall-promised laps, fixing at least half of the names to one record and placing conflicting pins at open-host distance at least 201 now gives deterministic relative counts of the full printed partition. The method averages over independent short components at the required names, proves that the partition polynomial has no roots in a disk of radius 1.001, and restores all printed joins. On arbitrary signed lap orders, five printed steps between successive free slots also suffice for exact full draws and deterministic relative counts, allowing arbitrary private-state pins. Every order permits at least $(n-12)/25$ free names by this spacing rule. [Separated conflicting pins](branches/deterministic-counts-with-separated-conflicting-triangle-records.md) · [Separated free slots](branches/native-record-counts-across-pinned-gaps.md)
+
 ## A five-ninths passing chart on the cold selector torus · November 29, 2026
 
 Among all 262,144 raw-half and clause-half residue tables, exactly 20 have a strict local majority throughout the bulk. Ten pass the native verifier under their full clamped laws at every original benchmark strength. Sixteen nonuniform charts admit compact work-preserving cut improvements, so the unforced scan occupies fixed positive Hamming neighborhoods of their union for only bounded total time through an exponential horizon, from any state. The remaining \(4/9\) square and \(5/9\) cross cost at least \(2/7\) equality cut per finite changed site on the affine cover. Sufficient time near the cross gives an actual pass. [Classification, physical repairs and pathwise bounds](branches/which-three-residue-selector-patterns-can-persist.md)

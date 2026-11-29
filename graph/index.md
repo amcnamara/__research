@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Counts with extensive conflicting geometry evidence.** Independent short-component choices at separated mandatory names permit a zero-free expansion over the remaining components. Filtering the endpoint labels recovers the printed partition deterministically. A separate signed-gap contraction handles arbitrary pin values and private-state pins when three fixed private matrices lie between successive free neighborhoods. [Required-name proof](../branches/deterministic-counts-with-separated-conflicting-triangle-records.md) · [Pinned transfers and full sampling](../branches/native-record-counts-across-pinned-gaps.md)
+
 **Visible strict selector charts.** The 72 half/residue signatures leave 20 tables. Small affine edge sets on two sheets give compact conditional defects, which feed the killed Dirichlet test. The two-generator tree yields a linear cut increase on finite changes of the \(4/9\) square or \(5/9\) cross. [Physical and combinatorial proofs](../branches/which-three-residue-selector-patterns-can-persist.md)
 
 **A hidden matching from relative twin differences.** Cancellation of all six site bits in a four-row group identifies exactly the contaminated groups. Clean equations propagate relative twin differences. Their offsets predict the four clean values up to one common bit, so the minority locates the corrupt row. Binary elimination and direct printed scoring restore a verified word. [Correction theorem and disconnected-component control](../branches/recovering-a-hidden-matching-from-four-row-fibers.md)
