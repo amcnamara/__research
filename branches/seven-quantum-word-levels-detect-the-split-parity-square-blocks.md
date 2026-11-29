@@ -1,5 +1,7 @@
 # Seven quantum word levels detect the split parity-square blocks
 
+A direct argument on three unit vectors sharpens the detecting level to two and gives $k/(547560000M)$ rejection there. The formal refutation below supplies a separate certificate in the classical clause variables with an explicit coefficient budget. [Sharp detecting level](the-second-quantum-moment-level-detects-the-printed-parity-square.md)
+
 In the connected $M=240q$-clause print with $k$ contradictory parity squares, every level-seven three-device singleton moment solution has
 
 \[

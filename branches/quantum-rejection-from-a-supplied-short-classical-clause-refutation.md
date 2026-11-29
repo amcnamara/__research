@@ -1,5 +1,7 @@
 # Quantum rejection from a supplied short classical clause refutation
 
+The 168 private rows of each contradictory split square admit a degree-14 certificate of normalized mass at most $2696855312167$. Directly testing three unit vectors gives the sharp first detecting level two and a full-game bound $k/(547560000M)$ on $k$ contradictory blocks. [Constructed certificate](seven-quantum-word-levels-detect-the-split-parity-square-blocks.md) · [Second-level test](the-second-quantum-moment-level-detects-the-printed-parity-square.md)
+
 Suppose a proper five-occurrence SAT formula has $M$ printed clauses and a collection of classical clause-assignment refutations. Refutation $j$ uses rows $V_j$, has degree at most $2d_j$ with $d_j\ge2$, and has normalized coefficient mass $B_j$ as defined below. Let $\alpha_j\ge0$ satisfy $\sum_{j:r\in V_j}\alpha_j\le1$ at every row. Every level $t\ge\max_j d_j$ of the unrestricted three-device singleton word hierarchy satisfies
 
 \[
