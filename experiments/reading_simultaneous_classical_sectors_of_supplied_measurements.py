@@ -1,6 +1,7 @@
 """Recover perfect classical sectors and round an explicitly given near-optimal quantum measurement game."""
 
 from itertools import product
+from math import lcm
 
 from sympy import ImmutableMatrix as IM, Matrix, Rational, eye, zeros
 
@@ -57,6 +58,25 @@ def old_word_sectors(operators):
     return [({v:t[op] for v,op in keys.items()},mult,vec) for t,mult,vec in common_sectors(effects)]
 
 
+def strictly_positive(matrix):
+    """Check positive leading minors with fraction-free symmetric elimination."""
+    n=matrix.rows
+    entries=matrix.tolist()
+    common=lcm(*(int(Rational(x).q) for row in entries for x in row))
+    a=[[int(common*x) for x in row] for row in entries]
+    previous=1
+    for k in range(n):
+        pivot=a[k][k]
+        if pivot<=0:
+            return False
+        for i in range(k+1,n):
+            for j in range(i,n):
+                v=(pivot*a[i][j]-a[k][i]*a[k][j])//previous
+                a[i][j]=a[j][i]=v
+        previous=pivot
+    return True
+
+
 def near_ground_density(h,precision):
     """Return a rational density of energy at most lambda_min(h) + precision, for 0 <= h <= I."""
     dim=h.rows
@@ -68,7 +88,7 @@ def near_ground_density(h,precision):
     while dim*(hi-lo)>precision:
         mid=(lo+hi)/2
         shifted=h-mid*ident
-        if shifted.is_positive_definite:
+        if strictly_positive(shifted):
             lo=mid
         else:
             hi=mid
