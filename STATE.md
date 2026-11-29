@@ -1,5 +1,9 @@
 # Research state
 
+## A hidden exterior mark finds dispersed rows on an expanding, near-odd source · November 29, 2026
+
+At the full signed degree 3,571,320, a growing connected family has logarithmic girth, conductance above $1/31000$ and linear distance from the signed odd equations. Two unknown exterior positions at every pivot identify a consistent row subsystem. The received unsigned kernel recovers this mark, and conditional filling gives a native word of loss at most $s/30$. On both hidden 4,800-clause controls the complete words lost zero. On the complete unsmoothed SAT printer, every such mark is a union of exterior-pair components; a consistent residual after row erasure requires erasing at least half the rows under support-preserving trimming. [Expanding family and constructor](branches/recovering-dispersed-rows-from-a-hidden-mark-on-a-balanced-expander.md) · [Actual complete-printer scope](branches/which-even-exterior-marks-survive-on-the-complete-star-printer.md)
+
 ## Exact sign balance reduces the regular SAT degree to 3,571,320 · November 29, 2026
 
 Every exterior variable has 1,785,660 occurrences of each sign. The complete reduction retains a perfect near-odd YES word and a strict NO gap at the original verifier. At this degree every fixed-radius old-variable constructor passes with exponentially small probability after the names and gauges are hidden. A global algorithm passes when one small side of a two-edge cut contains the inconsistencies. On two hidden prints it returned losses 39 and 41 against 360. The growing family permits a positive density of unavoidable parity errors. [Reduction and degree certificate](branches/exact-exterior-sign-balance-on-the-complete-regular-gap-reduction.md) · [Local bounds](branches/local-words-on-the-exactly-sign-balanced-sat-reduction.md) · [Global cut constructor](branches/a-named-word-across-a-small-two-edge-cut-of-the-balanced-print.md)
