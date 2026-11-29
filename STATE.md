@@ -1,5 +1,9 @@
 # Research state
 
+## Degree three and degree four under reused XOR gates · November 29, 2026
+
+Every named binary XOR circuit preserves a feasible degree-three Boolean moment table on the connected ordinary gap-NO sources, including all original three-site marginals. At degree four, a polynomially constructed circuit of $O(s\log s)$ gates at logarithmic depth forces any zero-loss solution to change an original unary or pair moment by at least $1/(3r)$ on a contradictory dependency of $r$ rows. Feasibility with other moments on the single-corner ordinary NO remains open. The parity encoding that forbids all four wrong corners already has a complete degree-four refutation. [Degree-three extension and actual unsatisfiable control](branches/three-moment-extensions-through-arbitrary-reused-xor-gates.md) · [Four-wire identity and polynomial circuit](branches/a-degree-four-test-of-shared-xor-gates-on-the-ordinary-gap.md)
+
 ## Observing private leaves in both native printers · November 29, 2026
 
 At degree two, exact transfer draws every bit with arbitrary leaf evidence. At degree three, already on connected cores with one supplied matching and every leaf pinned false, polynomial reverse-moment quantum proposals exist exactly if SAT belongs to BQP. Before conditioning, setting the private literals true satisfies every clause. When false pins form a matching the sampler is exact through degree 5 bare and 7 decorated, and the first excluded degrees admit a persistent root response to distant leaf values alone. [Degree thresholds and cut readout](branches/evidence-on-private-leaves-of-the-native-sampler.md)
