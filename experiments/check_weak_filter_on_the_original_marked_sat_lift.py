@@ -56,7 +56,7 @@ def margins():
     return [float(v) for v in (ideal,norm,d**3*p*p+3*d*p,uniform-sparse,cutoff,site_entropy)]
 
 
-def decode_labels(columns, syndrome, *, burn=16, majority=1):
+def directed_label_estimates(columns, syndrome, *, burn=16, majority=1):
     """Directed extrinsic hard decisions with three children per marked comparison."""
     if any(col.bit_count()!=4 for col in columns) or burn+majority < 1:
         raise ValueError("expected four distinct sites per mark and at least one round")
@@ -82,7 +82,12 @@ def decode_labels(columns, syndrome, *, burn=16, majority=1):
             total = sum(incoming)
             next_sent.append([int(total-v >= threshold) for v in incoming])
         sent = next_sent
+    return sites, sent
+
+
+def decode_labels(columns, syndrome, *, burn=16, majority=1):
     # Each directed output is already a root estimate omitting its specified check.
+    _,sent = directed_label_estimates(columns,syndrome,burn=burn,majority=majority)
     return sum(row[-1] << i for i,row in enumerate(sent))
 
 
