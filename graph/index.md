@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**One mediator couples two intersecting parity errors.** Their shared bit cancels in the parity contrast. Two unequal legs on one private bit implement the collision penalty, and the conflict degrees of legal errors fix its remaining unary weight. The optimum and normalized legal-list probabilities therefore survive at the original strength. An independent-error law gives the optimal visible cubic proposal on the product control. [Proof and native checks](../branches/matching-penalties-with-one-private-mediator-and-no-reference.md)
+
 **Fourth-order native parity price.** The third finite difference of four log clause weights cancels their one-literal contributions. The remaining positive series gives $-\log(E/O)\sim(1-t)^4/16$. Complementing every base site sends the matching histogram to its reversal and multiplies its weight by $(E/O)^{440G}$. Together with twelve-collision competitors this determines the repetition order and the full partition scale. [Proof](../branches/temperature-prices-on-the-native-matching-compiler.md)
 
 **Two idempotents of a single addition operation.** Seven output-swapped packets have exactly the constant digits zero and one. Three degree-two outlets transmit a common phase through another such packet. At phase zero duplication and a bit swap compute Boolean products, while at phase one a two-step equation fixes every free input to digit one. This gives a linear-size degree-three lift. [Tile, circuit and return maps](../branches/a-single-port-order-for-quaternary-witness-search.md)
