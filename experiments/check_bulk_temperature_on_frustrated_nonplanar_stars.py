@@ -66,12 +66,37 @@ def finite_enumeration(rng):
     # Changing the frustrated arm makes the terminal transfer depend on its boundary.
     bad_edge = groups[0][5]
     try:
-        DiamondBulkLaw([(edge, s ^ (edge == bad_edge)) for edge,s in records])
+        DiamondBulkLaw([(edge, s ^ (edge == bad_edge)) for edge,s in records], component_limit=1)
     except ValueError as err:
         assert "boundary loss enumerator" in str(err)
     else:
         raise AssertionError("accepted a nonconstant boundary table")
     return len(words), len(records), 4*len(records)
+
+
+def interacting_components():
+    groups = decorate(nx.cycle_graph(3))
+    flip = {g[5] for g in groups[:2]}
+    records = [(edge, s ^ (edge in flip)) for edge, s in layout(groups, False, False)]
+    law = DiamondBulkLaw(records)
+    assert len(law.components) == 1 and len(law.components[0].vertices) == 3
+    n = max(v for edge,_ in records for v in edge)+1
+    row_masks = [(1 << a) | (1 << b) for (a,b),_ in records]
+    failures = [sum((((x & mask).bit_count() & 1) ^ sign) << i
+                    for i, (mask, (_,sign)) in enumerate(zip(row_masks, records, strict=True)))
+                for x in range(1 << n)]
+    w = F(2, 3)
+    weights = [2**f.bit_count()*3**(len(records)-f.bit_count()) for f in failures]
+    total = sum(weights)
+    assert law.normalized_mass(w) == F(total, (1 << n)*3**len(records))
+    for i in range(len(records)):
+        assert law.failed(i, w) == F(sum(v for f,v in zip(failures, weights, strict=True) if f >> i & 1), total)
+    assert sum(law.failed(i, w) for i in range(len(records)))/len(records) == law.mean_loss(w)
+    flat = next(block for block in law.blocks if block.flat)
+    assert law.joint(flat, w) != (F(1, 4),)*4
+    assert any(flat.failed(j, 0, w, (F(1, 4),)*4) != flat.failed(j, 0, w, law.joint(flat, w))
+               for j in range(7))
+    return len(failures), len(records), law.joint(flat, w)
 
 
 def truncated_torus(side):
@@ -90,7 +115,8 @@ def matched_control():
     base = truncated_torus(4)
     assert not nx.check_planarity(base)[0]
     groups = decorate(base)
-    scores = []
+    scores, noisy = [], []
+    rng = Random(856320)
     for far in (False, True):
         records = layout(groups, far, True)
         graph = nx.Graph(e for e,_ in records)
@@ -102,8 +128,17 @@ def matched_control():
         assert len(records) == (26*names+24)//25 and max(occurrences.values()) == 120
         law = DiamondBulkLaw(records)
         scores.append(endpoint(law))
+        flips = [rng.randrange(1025) == 0 for _ in records]
+        changed = [(edge,s ^ f) for (edge,s),f in zip(records, flips, strict=True)]
+        after = DiamondBulkLaw(changed)
+        new_score = endpoint(after)
+        assert abs(new_score-scores[-1]) <= sum(flips)/len(flips)
+        assert (new_score > .1221) == far
+        sizes = [len(c.vertices) for c in after.components]
+        noisy.append((sum(flips), sizes, new_score))
     assert scores[0] < .12019 < .12305 < scores[1]
-    return len(base), len(graph), names, len(records), scores
+    assert any(sizes for _,sizes,_ in noisy)
+    return len(base), len(graph), names, len(records), scores, noisy
 
 
 def physical(rng, decorated):
@@ -151,7 +186,20 @@ def physical(rng, decorated):
         spins = named.sample(F(1, 256), rng)
         loss, word = reader.word(spins)
         assert loss == 0 and set(word.values()) <= {0, 1}
-        output.append((len(indices), score, sweep, loss))
+        # Force two previously neutral arms to transmit, then add independent observation flips.
+        forced = {edge_key(original_to_read[a], original_to_read[b]) for a,b in (g[5] for g in groups[:2])}
+        flips = [(reader.edges[i] in forced) ^ (rng.randrange(1025) == 0) for i in indices]
+        changed = [(mask,s ^ f) for (mask,s),f in zip(records, flips, strict=True)]
+        observed = DiamondBulkLaw.from_masks(changed)
+        named_noisy = DiamondBulkLaw([(reader.edges[i],s) for i,(_,s) in zip(indices, changed, strict=True)])
+        new_score = endpoint(observed)
+        assert (new_score > .1221) == far
+        for j in range(0, len(indices), 7):
+            assert observed.failed(j, F(2, 5)) == named_noisy.failed(j, F(2, 5))
+        noisy_loss, _ = reader.word(named_noisy.sample(F(1, 256), rng))
+        assert noisy_loss == 0
+        output.append((len(indices), score, sweep, loss, sum(flips),
+                       [len(c.vertices) for c in observed.components], new_score, noisy_loss))
     assert unsigned[0] == unsigned[1]
     return len(printed), len(bundles), output
 
@@ -159,6 +207,7 @@ def physical(rng, decorated):
 if __name__ == "__main__":
     rng = Random(72780)
     print("Direct assignments, included records, exact pinned marginals", finite_enumeration(rng), flush=True)
+    print("Correlated terminals across a flat block, full enumeration", interacting_components(), flush=True)
     print("Nonplanar cubic base, physical bundles/names, matched retained count, path losses", matched_control(), flush=True)
     for decorated in (False, True):
         print("Literal clauses, bundles, matched-scope included-row curves and native losses",
