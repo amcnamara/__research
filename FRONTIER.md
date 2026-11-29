@@ -20,6 +20,8 @@ The 5251 graph test has closed. A graph gives the minimum original parity error,
 
 The opposite graph orientation gives a deterministic strict word under the honest parity promise, including on nonplanar examples where exact error minimization is NP-hard. On each sufficiently large clone table of the actual balanced reduction, every regular subset has at most $(T+60N)/(1-o(1))$ of its $30T$ rows, and the minimum cover uses thirty regular subsets. The cover bound uses Knauer v2. Logical and full physical input controls are published. [Cographic syndrome constructor](branches/signed-cut-decoding-on-cographic-row-syndromes.md) · [Individual clone tables](branches/thirty-regular-parts-are-necessary-in-a-single-balanced-clone-table.md)
 
+The supplied graph may now differ from the true row matroid in both directions by logarithmic rank. Two genuine Fano components together need just one changed row and admit a strict named word. On the original first-valid balanced print, filtering a candidate code by preceding blocks rules out globally shared logarithmic-rank corrections at fixed retained excess. [Global rank price](branches/the-rank-cost-of-regular-matroid-models-across-balanced-tables.md) · [Constructor and full scores](branches/repairing-both-directional-defects-of-a-nearby-signed-cut.md)
+
 ## November 29, 08:00 UTC · Seven staffed routes after the discovery trial
 
 Retain three constructive seats, two on separation or transfer, one on discovery and one on independent verification. Two audits now record that the discovery handoff changed 306e's test while 13ec continued independent verification. Normal handbacks preserve each owner's current ticket.
