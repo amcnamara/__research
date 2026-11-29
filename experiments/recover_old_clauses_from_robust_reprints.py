@@ -30,9 +30,8 @@ def scope_buffer(clauses):
     return data, largest
 
 
-def recover_parity_scopes(clauses):
-    """Remove the common anchor and private junction interiors; return the anonymous raw triples."""
-    data, largest = scope_buffer(clauses)
+def block_structure(data, largest, retain_blocks=False):
+    """Recover the raw triples, optionally retaining private contact names for word transport."""
     degree = array('Q', [0])*(largest+1)
     for v in data:
         degree[v] += 1
@@ -40,7 +39,7 @@ def recover_parity_scopes(clauses):
     if max_degree <= 576 or degree.count(max_degree) != 1:
         raise ValueError("no unique native anchor")
     anchor = degree.index(max_degree)
-    private = bytearray(d <= 12 for d in degree)
+    private = bytearray(0 < d <= 12 for d in degree)
     if any(12 < d < 96 or (d > 576 and v != anchor) for v, d in enumerate(degree)):
         raise ValueError("unexpected shared or private degree")
     parent = array('q', [-1])*(largest+1)
@@ -94,7 +93,15 @@ def recover_parity_scopes(clauses):
     n = len(data)//3
     if n != block_rows*len(contacts) or len(contacts) != 4*len(scopes):
         raise ValueError("incomplete parity orbit inventory")
+    if retain_blocks:
+        representatives = array('q', (root(v) if private[v] else -1 for v in range(largest+1)))
+        return scopes, n, block_rows, anchor, representatives, contacts
     return scopes, n, block_rows
+
+
+def recover_parity_scopes(clauses):
+    """Remove the common anchor and private junction interiors; return the anonymous raw triples."""
+    return block_structure(*scope_buffer(clauses))
 
 
 def graph_components(adjacency):
@@ -122,7 +129,19 @@ class RecoveredSource:
     rows_per_block: int
 
 
-def decode_scopes(scopes, printed_rows, rows_per_block):
+@dataclass
+class RecoveredGeometry:
+    clean_neighbors: dict
+    crossing: list
+    module_at: dict
+    wire_at: dict
+    reference: int
+    gates: dict
+    gate_at: dict
+    definitions: dict
+
+
+def decode_scopes(scopes, printed_rows, rows_per_block, retain_geometry=False):
     """Infer the wire circuit directly on raw pairs. Source sites carry arbitrary fresh names."""
     adjacency = defaultdict(set)
     for triple in scopes:
@@ -173,9 +192,9 @@ def decode_scopes(scopes, printed_rows, rows_per_block):
     reference, nref = counts.most_common(1)[0]
     if list(counts.values()).count(nref) != 1:
         raise ValueError("ambiguous common reference")
-    definitions = {}
+    definitions, gates = {}, {}
     finals = []
-    for modules in gate_blocks.values():
+    for gid, modules in gate_blocks.items():
         if len(modules) != 6:
             raise ValueError("a gate must have six modules")
         pairs = set()
@@ -197,6 +216,8 @@ def decode_scopes(scopes, printed_rows, rows_per_block):
         if len(outputs) != 1 or len(inputs) != 2:
             raise ValueError("invalid gate wiring")
         z, operands = outputs[0], tuple(sorted(inputs))
+        if retain_geometry:
+            gates[gid] = (*operands, z)
         if z == reference:
             finals.append(operands)
         elif z not in definitions:
@@ -225,8 +246,11 @@ def decode_scopes(scopes, printed_rows, rows_per_block):
         clauses.append(clause)
     if not clauses:
         raise ValueError("no old clause outputs")
-    return RecoveredSource(tuple(sorted(clauses)), len(gate_blocks), len(scopes),
-                           printed_rows, rows_per_block)
+    source = RecoveredSource(tuple(sorted(clauses)), len(gate_blocks), len(scopes), printed_rows, rows_per_block)
+    if retain_geometry:
+        return source, RecoveredGeometry(adjacency, crossing, module_at, wire_at, reference,
+                                          gates, gate_names, definitions)
+    return source
 
 
 def decode_native(clauses):
