@@ -231,7 +231,19 @@ def kernel_controls(executable):
     with checked_lean(executable, "StarTreeRectangleCoverage") as (_, _, run):
         result = run("import StarTreeRectangleCoverage\n#print axioms StarTree.sound_tree_state_capacity\n")
         assert "[propext, Quot.sound]" in result
-    return version, cases
+    concrete = ["import StarTreeBinaryRank", "#print axioms StarTree.Binary.signed_star_tree_width"]
+    for columns in range(1, 6):
+        for length in range(9):
+            for _ in range(4):
+                masks = [rng.randrange(1 << columns) for _ in range(length)]
+                outputs = {tuple((word & v).bit_count() % 2 for v in masks) for word in range(1 << columns)}
+                d = len(outputs).bit_length()-1
+                assert 1 << d == len(outputs)
+                concrete.append(f"#guard StarTree.Binary.rank {masks} == {d}")
+    with checked_lean(executable, "StarTreeBinaryRank") as (_, _, run):
+        result = run("\n".join(concrete))
+        assert "[propext, Quot.sound]" in result
+    return version, cases, len(concrete)-2
 
 
 if __name__ == "__main__":
@@ -242,4 +254,4 @@ if __name__ == "__main__":
     print("Signed cuts, class masses, sound rectangles and exact menus", rectangle_controls())
     print("Joint common rank, microscopic row counts and signed comparisons", actual_stars())
     if args.lean:
-        print("Kernel version and independently enumerated groupings", kernel_controls(args.lean))
+        print("Kernel version, independently enumerated groupings and binary ranks", kernel_controls(args.lean))
