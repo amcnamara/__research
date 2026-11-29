@@ -1,5 +1,9 @@
 # Research state
 
+## Hidden four-row charts and a witness without the chart · November 29, 2026
+
+At pair codegree two, recognizing an anonymous four-row chart is NP-complete even on connected all-positive tripartite scopes with a supplied perfect word and maximum occurrence 144. Each chart decodes one proper graph three-coloring. On those same scopes with arbitrary matching-corrupted signs, the signed rows alone give a deterministic word losing at most $s/32$, exact counts of all matching lists and uniform raw explanations. Both native printers attain the returned loss. On a separate dense family, comparing whole sets of third sites gives $s/12$ passage even at unbounded pair codegree and factorially many indistinguishable choices. [Chart hardness](branches/graph-three-coloring-in-anonymous-four-row-charts.md) · [Set-valued propagation](branches/native-passage-from-overlapping-link-neighborhoods.md) · [Chart-free decoding and counts](branches/recovering-a-parity-error-matching-without-the-hidden-fiber-chart.md)
+
 ## A single matching carries the pinned cubic sampling question · November 29, 2026
 
 At either native printer, a uniform quantum proposal of polynomial reverse moment on equal-length negative cycles joined by one positive matching is equivalent to SAT in BQP. The result holds at arbitrary fixed core girth with all source leaves observed false. For every fixed $\alpha>0$ it survives supplying a word failing at most $n^\alpha$ ordinary clauses and a set of that many positive edges whose deletion leaves a given constant-cutwidth order. At logarithmically many edges and bounded remaining width, exact transfer recovers the full law in polynomial time. [Proof and native checks](branches/equal-cycles-in-the-cubic-private-leaf-hard-family.md)
