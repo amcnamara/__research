@@ -174,7 +174,7 @@ def splice(left, right, left_edge, right_edge):
 
 def switch_weights(hard, filler, joined, left_edge, right_edge):
     rng = Random(472)
-    endpoint_tests = word_tests = 0
+    endpoint_tests = word_tests = marginal_tests = 0
     for decorated in (False, True):
         old, extra, new = (native_law(colors, decorated) for colors in
                            (hard, filler, joined))
@@ -192,6 +192,27 @@ def switch_weights(hard, filler, joined, left_edge, right_edge):
             # an average of these four ratios under the original hard marginal.
             assert min(ratios)/max(ratios) >= bottom**2
             endpoint_tests += len(ratios)
+        kappa = h[0]*h[2]/h[1]**2
+        assert 0 < kappa < 1
+        bits = tuple(product((0, 1), repeat=2))
+        for mass in product(range(5), repeat=4):
+            if sum(mass) != 4:
+                continue
+            tilt = []
+            for i, (a, b) in enumerate(bits):
+                direct = sum(Fraction(n, 4)*ratio(a, b, c, d)
+                             for n, (c, d) in zip(mass, bits))
+                exceptional = 1/kappa if a == b else kappa
+                assert direct == 1 + (exceptional-1)*Fraction(mass[3-i], 4)
+                tilt.append(direct)
+            assert min(tilt) >= kappa*max(tilt)
+            marginal_tests += 1
+        # A deterministic filler with both bits one gives hard-00 multiplier
+        # 1/kappa. Assign old hard mass kappa/(1+kappa) to that endpoint.
+        share = kappa/(1+kappa)
+        mean = share/kappa + 1-share
+        moment = (share/kappa**2+1-share)/mean**2
+        assert moment == (1+kappa)**2/(4*kappa)
         for _ in range(3):
             x = {v: rng.randrange(2) for v in old.ports}
             y = {v: rng.randrange(2) for v in extra.ports}
@@ -200,7 +221,7 @@ def switch_weights(hard, filler, joined, left_edge, right_edge):
             # Two separate printers sum two anchors. The combined one sums one.
             assert 2*new.weight(merged) == old.weight(x)*extra.weight(y)*ratio(*args)
             word_tests += 1
-    return endpoint_tests, word_tests
+    return endpoint_tests, word_tests, marginal_tests
 
 
 def padding_controls(ring, chords, hard, hard_girth, counts):
@@ -252,7 +273,7 @@ def padding_controls(ring, chords, hard, hard_girth, counts):
         print("filler count, joined size, girth, sheet defects, deleted edges, cutwidth",
               count, len(graph), actual, bad, len(deleted), width, flush=True)
         if n == 8 and count == 2:
-            print("seam endpoint weights, full core weight products",
+            print("seam endpoint weights, full core weight products, filler marginals",
                   switch_weights(hard, filler, joined, hard_edge, inlet), flush=True)
 
 
