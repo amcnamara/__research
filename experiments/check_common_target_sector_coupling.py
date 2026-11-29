@@ -158,19 +158,37 @@ def binary_table_cost():
 
 
 def literal_sector_masses():
+    def label_on(raw, sites):
+        return sum(((raw >> (v-1)) & 1) << i for i,v in enumerate(sites))
+
     rows = ((1,2,-3),(1,2,-3),(1,-2,3),(-3,4,5),(-3,-4,5),(-3,-4,5),
             (-5,6,-7),(-5,-6,-7),(5,6,-7))
     checks = 0
     for decorated in (False,True):
-        law = CorrectedPathWinding(rows,decorated,centers=((3,4,5),))
-        assert law.sectors==4 and len(law.failed)==1
+        center = ((3,4,5),)
+        law = CorrectedPathWinding(rows,decorated,centers=center)
+        assert len(law.failed)==1
+        internal = law.failed[0].internal
         hs = thermal_table(decorated)
         true = [F(0)]*4
+        default = [F(0)]*law.sectors
         for raw in range(128):
-            label = sum(((raw>>(v-1))&1)<<i for i,v in enumerate(law.sector_sites))
-            true[label] += prod(hs[sum(((raw>>(abs(v)-1))&1)^(v<0) for v in row)] for row in rows)
-        sectors = [law.sector_law(i).relative_partition(F(1,2),F(1,2)) for i in range(4)]
-        assert [z*law.full_scale() for z in sectors] == [z*(1<<(len(rows)+1)) for z in true]
+            mass = prod(hs[sum(((raw>>(abs(v)-1))&1)^(v<0) for v in row)] for row in rows)
+            true[label_on(raw,internal)] += mass
+            default[label_on(raw,law.sector_sites)] += mass
+        anchor_and_pads = 1 << (len(rows)+1)
+        for i,mass in enumerate(default):
+            z = law.sector_law(i).relative_partition(F(1,2),F(1,2))
+            assert z*law.full_scale() == mass*anchor_and_pads
+        # Test the four two-pin sectors regardless of how the default cover labels them.
+        sectors = []
+        for i in range(4):
+            pins = {v:(i>>j)&1 for j,v in enumerate(internal)}
+            fixed = CorrectedPathWinding(rows,decorated,pins=pins,centers=center)
+            assert fixed.sectors==1
+            z = fixed.relative_partition(F(1,2),F(1,2))
+            assert z == true[i]*anchor_and_pads
+            sectors.append(z)
         for i,j in product(range(4),repeat=2):
             assert true[i]*min(1,sectors[j]/sectors[i]) == true[j]*min(1,sectors[i]/sectors[j])
             checks += 1
