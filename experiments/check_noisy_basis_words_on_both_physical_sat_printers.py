@@ -19,7 +19,7 @@ from translated_signed_banks_with_a_nonlocal_planar_site_prior import (
 )
 
 
-def physical(graph, decorated, rng, search=pinned_profile, tolerance=ERROR):
+def physical(graph, decorated, rng, search=pinned_profile, tolerance=ERROR, *, balanced=False):
     edges = sorted(pair(*e) for e in graph.edges)
     old = printed_bundle_rows(edges, 12, {edges[0]:12})
     blocks = print_native(four_star_carrier(old), decorated)[2]
@@ -37,6 +37,11 @@ def physical(graph, decorated, rng, search=pinned_profile, tolerance=ERROR):
     raw, active = near_square_sample([full_masks[i] for i in initial], len(names), rng)
     assert raw == active
     records = [logical[i] for i in active]
+    if balanced:
+        counts = Counter()
+        for i,(edge,sign) in enumerate(records):
+            records[i] = edge, sign ^ (counts[edge] % 2)
+            counts[edge] += 1
     rows = [full_masks[initial[i]] for i in active]
     signs = [h for _,h in records]
     degrees = Counter(abs(v) for i in active

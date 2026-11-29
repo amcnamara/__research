@@ -57,8 +57,8 @@ def basis_addresses(rows):
     return [i for i, mask in enumerate(rows) if insert(pivots, mask)]
 
 
-def pinned_profile(rows, signs, names, gauge, reader, rng):
-    """Ask one finite-strength marginal per independent row and lift the canonical profile."""
+def profile_from_row_coins(rows, signs, names, gauge, reader, rng, choose_coin):
+    """Use one chosen Bernoulli transition per independent row, then lift the canonical profile."""
     if len(signs) != len(rows) or any(b not in (0, 1) for b in signs):
         raise ValueError("supply one original target bit per received row")
     if gauge < 0 or gauge.bit_length() > names or any(row < 0 or row.bit_length() > names for row in rows):
@@ -66,11 +66,19 @@ def pinned_profile(rows, signs, names, gauge, reader, rng):
     translated = [b ^ parity(mask & gauge) for mask, b in zip(rows, signs, strict=True)]
     pins = {}
     for address in basis_addresses(rows):
-        estimate = read_tilted(translated, pins, 17 * (len(pins) + 1), address, 1, reader)
-        probability = lower_interval_coin(estimate, ERROR + 2 * GUARD)
+        probability = choose_coin(translated, pins, address, reader)
         pins[address] = coin_draw(probability, rng)
     equations = [(rows[i], signs[i] ^ bit) for i, bit in pins.items()]
     word, _ = binary_system(equations, names)
     if word is None:
         raise ArithmeticError("an independent row prefix must admit a site realization")
     return word, pins
+
+
+def pinned_profile(rows, signs, names, gauge, reader, rng):
+    """Ask one finite-strength marginal per independent row."""
+    def choose_coin(translated, pins, address, observe):
+        estimate = read_tilted(translated, pins, 17*(len(pins)+1), address, 1, observe)
+        return lower_interval_coin(estimate, ERROR+2*GUARD)
+
+    return profile_from_row_coins(rows, signs, names, gauge, reader, rng, choose_coin)
