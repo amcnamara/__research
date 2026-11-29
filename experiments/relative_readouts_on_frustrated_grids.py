@@ -19,11 +19,13 @@ class GridCut:
 class TiledGrid(NeutralCutCycles):
     """Number vertices by rows starting at one. Cell signs use the row order of their upper left corners."""
 
-    def __init__(self, rows, columns, signs, repetition):
+    def __init__(self, rows, columns, signs, repetition, *, connector_repetition=1):
         if min(rows, columns) < 2 or rows % 2 or columns % 2:
             raise ValueError("the grid dimensions must be positive even integers")
         if type(repetition) is not int or repetition < 1:
             raise ValueError("the internal path repetition must be a positive integer")
+        if type(connector_repetition) is not int or connector_repetition < 1:
+            raise ValueError("the connector repetition must be a positive integer")
         self.cells = []
         gauge = {}
         for i in range(0, rows, 2):
@@ -53,7 +55,7 @@ class TiledGrid(NeutralCutCycles):
                     for u in (v, w):
                         if u in gauge:
                             parity ^= signs[gauge[u]]
-                    weight = weights.get((v, w), 1)
+                    weight = weights.get((v, w), connector_repetition)
                     edges.append((v, w, parity))
                     self.multiplicities.append(weight)
                     degree[v] += weight

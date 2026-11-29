@@ -154,7 +154,8 @@ def both_return_branches():
         def update(base,site):
             updates.append((base,site))
             return lambda rng:base | rng.randrange(16) << (4*site)
-        model = SimpleNamespace(cells=3,booleans=8,individual=individual,update=update)
+        model = SimpleNamespace(cells=3,booleans=8,individual=individual,update=update,
+                                connector_repetition=1,cell_shape=None)
         rng = BranchRandom(rare)
         with patch("known_order_frustrated_grid_sampler.horizon",return_value=3):
             result = PhysicalGridCells.draw_word(model,rng,{1:11})

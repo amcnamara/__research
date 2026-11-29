@@ -11,6 +11,8 @@ from passive_packet_perfect_sample import coin,weighted_index
 from physical_xor_parent_law import decode_gate_body
 from planar_rewards_from_printed_rows import opposed_cycle_coordinates
 from relative_readouts_on_frustrated_grids import physical_repetition
+from repeated_connectors_on_the_physical_grid import (
+    connector_from_inventory,connector_sweeps,free_neighbor_degree)
 from xor_output_parity_path import ParityStage
 
 
@@ -98,10 +100,10 @@ def actual_cell_choice(candidates):
     return draw
 
 
-def horizon(free,bits):
-    if free < 1 or bits < 0:
-        raise ValueError("a positive cell count and nonnegative precision are required")
-    return 2*free*(4096*free+bits+(free-1).bit_length()+4)
+def horizon(free,bits,sweeps=2):
+    if free < 1 or bits < 0 or sweeps < 1:
+        raise ValueError("a positive cell count and sweep bound and nonnegative precision are required")
+    return sweeps*free*(4096*free+bits+(free-1).bit_length()+4)
 
 
 def residual_weights(masses,steps,bits):
@@ -143,7 +145,11 @@ def residual_weights(masses,steps,bits):
 
 
 class PhysicalGridCells:
-    def __init__(self,body,path_edges,first,last,cells,copies=24):
+    def __init__(self,body,path_edges,first,last,cells,copies=24,*,connector_repetition=1,
+                 cell_shape=None):
+        if type(connector_repetition) is not int or connector_repetition < 1:
+            raise ValueError("the connector repetition must be a positive integer")
+        self.connector_repetition = connector_repetition
         self.body = body
         self.copies = copies
         self.path_edges = tuple(tuple(sorted(edge)) for edge in path_edges)
@@ -153,6 +159,9 @@ class PhysicalGridCells:
         if set(self.path_edges) != expected or len(self.path_edges) != len(expected):
             raise ValueError("the public parity order must cover every path edge once")
         self.cells = (max(i for i,_ in self.mapping)+1)//4
+        if cell_shape is not None and (len(cell_shape)!=2 or min(cell_shape)<1 or prod(cell_shape)!=self.cells):
+            raise ValueError("the row-major shape must match the supplied four-corner cells")
+        self.cell_shape = cell_shape
         self.booleans = len(body.parent_ids)+len(body.selector_ids)+sum(map(len,body.work_ids))
         self.update = lru_cache(maxsize=2*self.cells)(self.prepare_update)
 
@@ -182,7 +191,8 @@ class PhysicalGridCells:
         def lift(compact):
             return fixed | sum(((compact >> (4*j)) & 15) << (4*i) for j,i in enumerate(free))
         bits = self.booleans+16*len(free)+16
-        steps = horizon(len(free),bits)
+        degree = free_neighbor_degree(free,self.cell_shape)
+        steps = horizon(len(free),bits,connector_sweeps(self.connector_repetition,degree))
         if not rng.getrandbits(bits):
             masses = [self.individual(lift(w)).exact_count() for w in range(16**len(free))]
             return lift(weighted_index(residual_weights(masses,steps,bits),rng))
@@ -199,9 +209,11 @@ class PhysicalGridCells:
 
 
 def from_grid_cell_clauses(clauses,spacer,demand_after,path_edges,first,last,cells,
-                           parent_pins=None,demand_step=None):
+                           parent_pins=None,demand_step=None,*,cell_shape=None):
     """Use received row order, printed parent-pair names and the two public matching layers."""
     body = decode_gate_body(clauses,spacer,demand_after,parent_pins,demand_step)
     index = {name:i for i,name in enumerate(body.parent_ids)}
     edges = [(index[u],index[v]) for u,v in path_edges]
-    return PhysicalGridCells(body,edges,first,last,cells)
+    connector = 1 if cell_shape is None else connector_from_inventory(len(edges),*cell_shape)
+    return PhysicalGridCells(body,edges,first,last,cells,connector_repetition=connector,
+                             cell_shape=cell_shape)
