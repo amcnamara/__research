@@ -1,5 +1,9 @@
 # Research state
 
+## Identical Pauli data with opposite Boolean outcomes on balanced stars · November 29, 2026
+
+For every $q\ge35$ the very same numbered triples and full signed parities of minimum width $q$ admit two ordinary signings of opposite native outcome. Both have the original degree $3{,}571{,}320$, exact sign quotas and logarithmic girth. In one every word misses $3s/32$. In the other a signed two-variable projection found directly from the clauses gives a perfect word. Across all degrees the worst optimized loss fraction with a perfect full-Pauli table is exactly the fair-binomial supremum $0.093904008898\ldots$. These comparators leave the uniform constructor on the SAT reduction open. [Native score and width](branches/how-much-a-perfect-pauli-parity-table-buys-on-balanced-sat-stars.md) · [Same parity system and positive decoder](branches/opposite-native-sat-outcomes-with-identical-wide-pauli-equations.md)
+
 **Sharp tripartite Pauli disagreement and a perfect-word criterion.** With a supplied locally valid ternary Pauli table, the deterministic cover rounder returns fractional ordinary loss at most $9\delta/8$ for complete three-device error $\delta$. The strict $3M/32$ cutoff follows for $\delta<1/12$. Any such table whose anticommutation graph is bipartite yields a perfect word at every width by solving signed scalar equations. The real parity square exhibits the obstruction at three colors. [Sharp tripartite charge](branches/sharp-tripartite-disagreement-on-anticommuting-pauli-clause-directions.md) · [Two commuting families](branches/classical-words-and-sharp-state-costs-for-two-commuting-pauli-families.md)
 
 ## Inferring quantum parity constraints from ordinary SAT clauses · November 29, 2026
