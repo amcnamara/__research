@@ -1,5 +1,9 @@
 # Research state
 
+## Whole-row queries on an overlapping clause cycle · November 29, 2026
+
+The optimal coherent fractions for a full draw in vanishing total variation on the positive loose clause cycle are 0.387281238291724 bare and 0.409525820768864 decorated, to the displayed precision. Raw-only draws use at most 0.208012145372 and 0.240378346075, respectively. A positive density of length-two segments proves that the square-root projection has strictly higher cost, by less than $2^{-127}$ per row. A six-state transfer and finite segment optimizations certify the full fractions to 35 decimal places. Below threshold by a fixed margin most switches have exponential reverse moment. [Theorem, gates and exact controls](branches/whole-row-queries-on-a-switched-loose-clause-cycle.md)
+
 ## Exact sampling by exchanges of matching witnesses · November 29, 2026
 
 Five supplied perfect matchings cover every edge in a connected proper source with \(123k+12\) named bits. An exactly uniform witness formed by any sequence of two-parent exchanges through \(4k+3\) informed edits needs precisely \((B^3+3B+2)/(3kB)\) expected guide draws, where \(B=2^k+1\). This remains true with two of the three suppressed types also supplied. One fresh guide gives full balanced importance cost tending to one. At \(4k+4\) edits or with three parents, the input path counts give an exact witness with zero guide draws. [All-edge proof and exact sampler](branches/matching-exchanges-when-every-edge-is-already-supplied.md) · [Diamond precursor and batch costs](branches/alternating-cycles-of-sampled-diamond-matchings.md)
