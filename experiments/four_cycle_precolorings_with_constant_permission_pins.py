@@ -80,6 +80,40 @@ def boundary_cap(differences):
     return piece,move(piece.ports,turn),piece.pins(mask),options
 
 
+class TriangleExpansion:
+    """Give every cubic incidence its own socket, including parallel root edges."""
+
+    def __init__(self,root_n,edges):
+        self.incident = [[] for _ in range(root_n)]
+        for e,(a,b) in enumerate(edges):
+            if a==b:
+                raise ValueError("a loop in the cubic root prevents proper coloring")
+            self.incident[a].append(e)
+            self.incident[b].append(e)
+        if any(len(row)!=3 for row in self.incident):
+            raise ValueError("the root must be cubic")
+        sockets = {(v,e):3*v+i for v,row in enumerate(self.incident) for i,e in enumerate(row)}
+        self.joins = tuple(edge(sockets[a,e],sockets[b,e]) for e,(a,b) in enumerate(edges))
+        self.reference = normalized((3*v+i,3*v+j) for v in range(root_n)
+                                    for i,j in combinations(range(3),2))
+        self.graph = nx.Graph()
+        self.graph.add_edges_from(self.reference)
+        self.graph.add_edges_from(self.joins)
+
+    def opposite(self,v,e):
+        i = self.incident[v].index(e)
+        return edge(3*v+(i+1)%3,3*v+(i+2)%3)
+
+    def coloring(self,colors):
+        result = dict(zip(self.joins,colors,strict=True))
+        for v,row in enumerate(self.incident):
+            if {colors[e] for e in row}!={0,1,2}:
+                raise ValueError("root colors must be distinct at every vertex")
+            for e in row:
+                result[self.opposite(v,e)] = colors[e]
+        return result
+
+
 class PrecoloringCompletion:
     def __init__(self,source,precolor):
         self.source = source
@@ -107,26 +141,15 @@ class PrecoloringCompletion:
                 marked_ids.append(len(root_edges))
             root_edges.append((cap_name[a],cap_name[b]))
         self.root_edges = tuple(root_edges)
-        incident = [[] for _ in range(root_n)]
-        for e,(a,b) in enumerate(root_edges):
-            if a==b:
-                raise ValueError("a loop in the cubic dual prevents proper coloring")
-            incident[a].append(e)
-            incident[b].append(e)
-        assert all(len(r)==3 for r in incident)
-        self.incident = incident
-        sockets = {(v,e):3*v+i for v,row in enumerate(incident) for i,e in enumerate(row)}
-        self.joins = tuple(edge(sockets[a,e],sockets[b,e]) for e,(a,b) in enumerate(root_edges))
-        self.reference = normalized((3*v+i,3*v+j) for v in range(root_n)
-                                    for i,j in combinations(range(3),2))
-        self.graph = nx.Graph()
-        self.graph.add_edges_from(self.reference)
-        self.graph.add_edges_from(self.joins)
+        self.expansion = TriangleExpansion(root_n,root_edges)
+        self.incident = self.expansion.incident
+        self.graph = self.expansion.graph
+        self.reference = self.expansion.reference
+        self.joins = self.expansion.joins
         # Mark the internal edge opposite the old pin at a different assigned
         # endpoint for each pin. The ordinary triangle factor then works for all.
         assigned = next(s for s in product(*(root_edges[e] for e in marked_ids)) if len(set(s))==len(s))
-        self.pins = frozenset(edge(*(sockets[v,f] for f in incident[v] if f!=e))
-                              for e,v in zip(marked_ids,assigned,strict=True))
+        self.pins = frozenset(self.expansion.opposite(v,e) for e,v in zip(marked_ids,assigned,strict=True))
         assert self.pins<=self.reference and len(self.pins)==len(marked_ids)
         assert all(d==3 for _,d in self.graph.degree())
 
@@ -141,11 +164,7 @@ class PrecoloringCompletion:
         _,interior,perm = self.choices[choice]
         root = [perm[(assignment[a]^assignment[b])-1] for a,b in source.edges]
         root.extend(interior[e] for e in self.cap_edges)
-        result = dict(zip(self.joins,root,strict=True))
-        for v,ids in enumerate(self.incident):
-            for i,e in enumerate(ids):
-                result[edge(3*v+(i+1)%3,3*v+(i+2)%3)] = root[e]
-        return result
+        return self.expansion.coloring(root)
 
     def decode(self,word):
         if (word.keys()!=normalized(self.graph.edges) or any(word[e]==2 for e in self.pins)
