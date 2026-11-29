@@ -81,8 +81,13 @@ class ClauseProductSearch:
 
     def near(self,edits,rho):
         radius = self.radius(edits,rho)
+        return self.search_ball(self.baseline,radius)
+
+    def search_ball(self,baseline,radius):
+        if len(baseline) != self.source.m or any(s not in range(8) for s in baseline) or radius < 0:
+            raise ValueError("expected one raw word per clause and a nonnegative search radius")
         # A locked clause already agrees with the pursued completion on its successful branch.
-        stack = [(self.baseline,0)]
+        stack = [(tuple(baseline),0)]
         nodes = 0
         while stack:
             word,locked = stack.pop()
