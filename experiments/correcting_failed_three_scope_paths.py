@@ -80,6 +80,11 @@ class CorrectedPathWinding(ThreeJunctionSource):
         else:
             self.sector_sites = tuple(v for sites, _ in self.local_sectors for v in sites)
         self.sectors = 1 << len(self.sector_sites)
+        self.exchange_bridge = exchange_steps if pin_both else windable_exchange_steps
+        self.prepare_reference()
+
+    def prepare_reference(self):
+        """Upper envelope for the optional direct exterior proposal."""
         self.maxima = [max(p.table.values()) for p in self.failed]
         envelopes = [(p.external, dict.fromkeys(p.table, m)) for p, m in zip(self.failed, self.maxima)]
         self.reference = self.boundary_law(self.good_tables + envelopes)
@@ -111,12 +116,10 @@ class CorrectedPathWinding(ThreeJunctionSource):
                       for i in range(self.sectors)]
             label = exact_choice(range(self.sectors), masses, rng)
         else:
-            bridge = exchange_steps if self.local_sectors is None else windable_exchange_steps
-
             def accept(source, target):
                 lo, hi = sorted((source, target))
                 ratio = F(1)
-                for tables, scope, previous, following in bridge(
+                for tables, scope, previous, following in self.exchange_bridge(
                         self.sector_factors(lo), self.sector_factors(hi), source == hi):
                     bits = ()
                     if scope:

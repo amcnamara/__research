@@ -198,7 +198,7 @@ def _single_pin_tests(ordered, check_far, check_near):
 
 
 def paths_by_center_matching(groups, incidences, signatures, pins, centers, *, minimum_defects=False,
-                             defect_width=None):
+                             defect_width=None, pair_cost=None):
     """Select a fixed-role cover, optionally minimizing failures of the all-further-pins test."""
     centers = {tuple(sorted(scope)) for scope in centers}
     if not centers <= groups.keys():
@@ -220,10 +220,13 @@ def paths_by_center_matching(groups, incidences, signatures, pins, centers, *, m
                 continue
             pair = (neighbors[near], neighbors[far])
             path = JoinedPath(pair, incidences, signatures, pins, require_windable=False)
-            passes = path.windable() and passes_internal_pins(path, pins)
-            score = int(not passes)
-            if score and defect_width is not None:
-                score = 2*len(centers)+1+defect_width(path)
+            if pair_cost is None:
+                passes = path.windable() and passes_internal_pins(path, pins)
+                score = int(not passes)
+                if score and defect_width is not None:
+                    score = 2*len(centers)+1+defect_width(path)
+            else:
+                score = pair_cost(path)
             costs[center][frozenset((near, far))] = score
     if minimum_defects:
         selected, _ = minimum_cost_end_pairs(ends, costs)
