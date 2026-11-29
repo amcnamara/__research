@@ -141,8 +141,8 @@ class SharedLabelTreeLaw(_CountedSource):
         return named_digit_word(self.registers,self.tables,self.padding,values,padding)
 
 
-class AlignedForestLaw(_CountedSource, AdditiveForestCounts):
-    """Exact counts in four to the number of components of the aligned degree-two edges."""
+class AlignedForestSource(_CountedSource, AdditiveForestCounts):
+    """Recover independent residue tables before choosing a method for counting them."""
 
     def __init__(self, rows, *, names=None):
         super().__init__(rows,names=names)
@@ -188,6 +188,13 @@ class AlignedForestLaw(_CountedSource, AdditiveForestCounts):
                 vectors.append(tuple(z%4 for z in delta))
             self.contributions.append(vectors)
         self.suffix_counts = None
+
+
+class AlignedForestLaw(AlignedForestSource):
+    """Exact counts in four to the number of components of the aligned degree-two edges."""
+
+    def __init__(self, rows, *, names=None):
+        super().__init__(rows,names=names)
         self.count = self.forest_count() << len(self.padding)
 
     def unrank(self, rank):

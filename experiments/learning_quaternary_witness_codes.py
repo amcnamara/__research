@@ -99,6 +99,16 @@ class QuaternarySubgroup:
         rest = self._reduce_low(word)
         return not (rest & self.group.mask) and not outside(rest >> self.group.k, self.even)
 
+    def normal_form(self, word):
+        """Canonical coset representative, including words outside the subgroup."""
+        for pivot in sorted(self.lifts, reverse=True):
+            if (word >> pivot) & 1:
+                word = self.group.subtract(word, self.lifts[pivot])
+        for pivot in sorted(self.even, reverse=True):
+            if (word >> (self.group.k+pivot)) & 1:
+                word ^= self.even[pivot] << self.group.k
+        return word
+
     @property
     def size(self):
         return 1 << (len(self.lifts)+len(self.even))
