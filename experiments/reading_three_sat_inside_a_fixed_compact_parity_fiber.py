@@ -10,6 +10,33 @@ from realizing_odd_words_on_covers_of_whole_components import decoded_odd_word
 from whole_component_pivot_laws import model_from_rows, phase
 
 
+def connected_bounded_triples(clauses):
+    """Satisfiability-preserving copy cycle from arbitrary proper 3-CNF, with at most five uses per name."""
+    clauses = [tuple(row) for row in clauses]
+    if not clauses or any(len(row) != 3 or 0 in row or len(set(map(abs,row))) != 3 for row in clauses):
+        raise ValueError("nonempty proper 3-CNF required")
+    first = 1+max(abs(v) for row in clauses for v in row)
+    # All-true fresh chain sites connect the clause components without constraining any old bit.
+    connected = clauses+[(row[0],first+i,first+i+1) for i,row in enumerate(clauses)]
+    copies = {}
+    fresh = 1
+    result = []
+    for row in connected:
+        triple = []
+        for lit in row:
+            copies.setdefault(abs(lit),[]).append(fresh)
+            triple.append(fresh if lit > 0 else -fresh)
+            fresh += 1
+        result.append(tuple(triple))
+    for names in copies.values():
+        if len(names) < 2:
+            continue
+        for a,b in zip(names,names[1:]+names[:1],strict=True):
+            result.extend(((-a,b,fresh),(-a,b,-fresh)))
+            fresh += 1
+    return result
+
+
 @dataclass
 class ClauseFiber:
     rows: list

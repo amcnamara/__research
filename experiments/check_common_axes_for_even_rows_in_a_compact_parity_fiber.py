@@ -4,11 +4,13 @@ from collections import Counter
 from itertools import combinations,product
 from random import Random
 
+import networkx as nx
+
 from check_sat_loss_at_five_row_junctions import print_native
 from check_unconditioned_three_occurrence_native_sources import literal_score,transformed
 from grouped_tree_selection import rank
 from reading_three_sat_inside_a_fixed_compact_parity_fiber import (
-    BalancedRows,clause_fiber,marked_rows,selected_center,unrestricted_word,
+    BalancedRows,clause_fiber,connected_bounded_triples,marked_rows,selected_center,unrestricted_word,
 )
 from realizing_odd_words_on_covers_of_whole_components import decoded_odd_word
 from recovering_signed_five_row_paths import recover_printed_junctions
@@ -115,6 +117,9 @@ def all_directions_agree(rows,first,second):
 
 def verifier_gate(rng):
     clauses = [tuple(sign*(j+1) for j,sign in enumerate(signs)) for signs in product((-1,1),repeat=3)]
+    bounded = connected_bounded_triples([*clauses,(4,5,6)])
+    assert max(Counter(abs(v) for row in bounded for v in row).values()) == 5
+    assert nx.is_connected(model_from_rows(clause_fiber(bounded).rows).interaction)
     results = []
     for source in ([(-1,2,-3)],clauses[:-1],clauses):
         data = clause_fiber(source)
@@ -139,15 +144,15 @@ def verifier_gate(rng):
     return results
 
 
-def native_gate(rng):
-    source = clause_fiber([(-1,2,-3),(1,-2,4)])
+def native_gate(rng,clauses,minimum):
+    source = clause_fiber(clauses)
     result = []
     for decorated in (False,True):
         original = [r for block in print_native(source.rows,decorated)[2] for r in block]
         hidden,_ = transformed(original,rng)
         rows,kind,mapping = recover_printed_junctions(hidden)
         active = marked_rows(rows)
-        assert len(active) == 4
+        assert len(active) == 2*len(clauses)
         center = selected_center(rows)
         evens = tuple(i for i,row in enumerate(rows) if sum(center[abs(v)] == (v>0) for v in row)%2 == 0)
         assert active == evens
@@ -156,7 +161,7 @@ def native_gate(rng):
         assert literal_score(hidden,physical) == cost == 0
         repaired = repair_fiber(rows,center)
         fixed = _physical_word(hidden,rows,kind,mapping,repaired.word,repaired.cost)
-        assert literal_score(hidden,fixed) == repaired.cost
+        assert literal_score(hidden,fixed) == repaired.cost >= minimum
         result.append((len(hidden),len(active),repaired.missing_axes,repaired.cost,cost))
     return result
 
@@ -167,4 +172,6 @@ if __name__ == "__main__":
     print("Native strict crossings and hidden words",bank_trials(rng),flush=True)
     print("Six genuine planes of one binary rank-three space",fano_source(),flush=True)
     print("Actual three-clause losses with named terminals fixed",verifier_gate(rng),flush=True)
-    print("Hidden retrieval of the charged fiber and literal words",native_gate(rng),flush=True)
+    negative = [tuple(sign*(j+1) for j,sign in enumerate(signs)) for signs in product((-1,1),repeat=3)]
+    print("Hidden retrieval of the charged fiber and literal words",native_gate(rng,[(-1,2,-3),(1,-2,4)],0),
+          native_gate(rng,negative,1),flush=True)

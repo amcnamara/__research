@@ -10,7 +10,7 @@ from implication_pair_selection import solve_binary
 from realizing_odd_words_on_covers_of_whole_components import decoded_odd_word
 from recovering_signed_five_row_paths import recover_printed_junctions
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
-from whole_component_pivot_laws import model_from_rows
+from whole_component_pivot_laws import model_from_rows, phase
 
 
 def corner_values(forms):
@@ -122,12 +122,36 @@ def cross_profiles(model):
             yield first+rest
 
 
+def signed_pair_center(model):
+    if any(len(sites) != 2 for sites in model.sites.values()):
+        return None
+    target = {}
+    for local in model.by_component.values():
+        classes = [int(a < 0) ^ int(b < 0) for _,a,b in local]
+        counts = Counter(classes)
+        if len(counts) == 2 and counts[0] == counts[1]:
+            return None
+        for row,kind in zip(local,classes,strict=True):
+            even = len(counts) == 2 and counts[kind] > counts[1-kind]
+            target[row] = phase(row) ^ int(even)
+    names = sorted({abs(v) for row in model.rows for v in row})
+    index = {v:i for i,v in enumerate(names)}
+    center = solve_gf2((sum(1 << index[abs(v)] for v in row),bit) for row,bit in target.items())
+    if center is None:
+        return None
+    return {v:(center >> i)&1 for v,i in index.items()}
+
+
 def select_fiber_word(rows,half=15):
     model = model_from_rows(rows,half)
     def test(order):
         center,_,_,_ = decoded_odd_word(order,half)
         return repair_fiber(model.rows,center,half)
     best = test(model.rows)
+    if best.cost and (center := signed_pair_center(model)) is not None:
+        trial = repair_fiber(model.rows,center,half)
+        if trial.cost < best.cost:
+            best = trial
     if best.cost:
         for order in cross_profiles(model):
             trial = test(order)
