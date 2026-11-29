@@ -45,6 +45,8 @@ The converse conditioning has a decision consequence. **Pin every marked registe
 
 The six-contact comparison also transfers a lower bound on the marked common guard bits alone, across every balanced partition of whole square cells. Conditional completion given those bits is polynomial on the pure paired cover. The active SAT core in this combined reduction remains an additional sampling task. [Guard marginal and exact pure-cover completion](the-common-binary-guard-marginal-on-reordered-matching-covers.md)
 
+Projection of the same six-contact comparison also transfers the obstruction on every balanced cut of individual square guard bits. For a mixture, its marked guard marginal can use a different cut in each component. The cost lower bound permits arbitrary completion of the remaining registers. [Emitted guard marginal and cut theorem](literal-incidence-in-the-emitted-binary-matching-guard.md)
+
 ## What a balanced tree edge sees
 
 Say a cut balances the marked registers when both sides contain at least \(|G|/3\) of them. All remaining native registers may lie anywhere. The four square permutations have Laplacian gap at least \(8-5\sqrt2>9/10\). Each split marked cell gives an internal crossing and the arcs between opposite whole cells are distinct native contacts. The bag count yields at least \(3t/169\) crossings inside \(G\). Greedy selection in the degree-three native graph leaves an induced matching of size at least \(t/1014\). This uses only internal edges and the four preserved guard batches. [Explicit bag and spectral inequality](balanced-cuts-of-the-native-thermal-matching-guard.md#locating-all-the-private-registers)
