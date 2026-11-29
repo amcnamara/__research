@@ -1,5 +1,9 @@
 # Research state
 
+## Conditioning the regular SAT moments · November 29, 2026
+
+On typical satisfiable spaced lifts, only $O(Dt)$ site names can acquire a first or pair correlation after $t$ adaptive parity observations on the canonical zero-loss solution, provided the span of their supports fits its degree. The rank can grow proportionally to the lift replication before a fresh conditional Gaussian has more than exponentially small verifier success. This allows a positive fraction of exterior edits after the draw. In a different connected family, one pivot fixes all pair differences, and signed-window reconstruction from the clauses gives a perfect microscopic word on both printers despite an unavoidable $s/60$ parity errors. [Rank bound and verifier](branches/conditioning-zero-loss-native-moments-on-a-few-parity-observations.md) · [Input-only constructor](branches/one-pivot-unlocks-independent-exterior-pairs-in-a-signed-window.md)
+
 ## Polynomial-degree zero-loss moments on an actual regular SAT reduction · November 29, 2026
 
 With separated signed socket repairs, on NO every word fails more than $3s/32$ clauses with probability at least $13/16$, while both complete microscopic printers admit zero-loss Boolean moments of degree $\Omega_D(s^{4/5})$. Increasing fixed polynomial replication reaches every fixed exponent below one. Typical YES also admits identity exterior correlations at zero loss. A single supplied correlation row of mean absolute magnitude above $29/32$ gives a strict passing word at zero ordinary relaxed loss. Its noisy finite control passed both hidden prints. The general algorithm for selecting useful correlations remains open. [Ternary expansion and native moments](branches/zero-loss-native-moments-on-the-full-signed-regular-sat-reduction.md) · [Measured rounding and exact controls](branches/rounding-an-exterior-correlation-row-at-the-original-verifier.md)
