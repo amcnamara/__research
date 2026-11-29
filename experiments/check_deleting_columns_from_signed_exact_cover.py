@@ -1,6 +1,6 @@
 """Independently check recovered deletion sets, signed witnesses, long obstructions and support."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from itertools import combinations
 from random import Random
 
@@ -9,13 +9,12 @@ from balanced_incidence_projective_packing import balanced_incidence, forbidden_
 from check_balanced_incidence_projective_packing import minors_balanced, wall
 from check_input_pivots_for_projective_witness_tensors import literal_test, scramble
 from check_planar_faces_of_projective_exact_cover import accepts, reference_score
-from check_signed_degree_factor_prediction import packet
 from counting_witnesses_from_prime_field_scores import padding_score
 from deleting_columns_from_signed_exact_cover import (
     block_obstructions, column_deletions, cover_after_deletions, deletion_core_word,
     deletion_padded_word, predict_deletion_bit,
 )
-from pinned_gate_sign_cnf import zero_pad_rows
+from signed_exact_cover_component_prints import mixed_print
 from semantic_walsh_rank import solve_equations
 from typical_projective_scores_of_three_cnf import ternary_padded_formula
 
@@ -155,39 +154,6 @@ def growth():
         assert column_deletions(rows, n, 2, 3) is None
         limits.append((r, len(branch), len(hits)))
     return shapes, thetas, limits
-
-
-def mixed_print(rows):
-    # The shared ports of genuine equality packets remain visible after binary clone contraction.
-    fields, clauses, uses = [], [], defaultdict(list)
-    for row in rows:
-        ports = []
-        for v in row:
-            fields.append(abs(v))
-            ports.append(len(fields))
-            uses[abs(v)].append(len(fields))
-        mask = sum(int(v < 0) << i for i, v in enumerate(row))
-        clauses.extend(packet(tuple(ports), (1,), mask))
-    cycles = []
-    for v, ports in uses.items():
-        if len(ports) >= 3:
-            equal = tuple(range(len(fields)+1, len(fields)+4))
-            fields.extend([v]*3)
-            clauses.extend(packet(equal, (0, 3)))
-            cycles.extend([e, *ports[j::3]] for j, e in enumerate(equal))
-        elif len(ports) == 2:
-            cycles.append(ports)
-    start = len(fields)+1
-    guards = sum(map(len, cycles))
-    fields.extend([0]*(3*((guards+2)//3)))
-    for j in range(start, len(fields)+1, 3):
-        clauses.extend(zero_pad_rows((j, j+1, j+2)))
-    for cycle in cycles:
-        for i, v in enumerate(cycle):
-            clauses.append((-v, cycle[(i+1) % len(cycle)], start))
-            start += 1
-    assert max(Counter(abs(v) for row in clauses for v in row).values()) <= 8
-    return clauses, fields
 
 
 def physical_checks(rng):

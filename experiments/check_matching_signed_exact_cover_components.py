@@ -8,7 +8,6 @@ from random import Random
 import networkx as nx
 
 from average_and_pointwise_projective_support import registered_prime
-from check_deleting_columns_from_signed_exact_cover import mixed_print
 from check_input_pivots_for_projective_witness_tensors import literal_test, scramble
 from check_planar_faces_of_projective_exact_cover import accepts, reference_score
 from counting_witnesses_from_prime_field_scores import padding_score
@@ -17,6 +16,7 @@ from matching_signed_exact_cover_components import (
     matching_padded_word, reduced_print,
 )
 from signed_degree_factor_prediction import UnsupportedPackets
+from signed_exact_cover_component_prints import graph_ports, mixed_print, panelize
 from typical_projective_scores_of_three_cnf import ternary_padded_formula
 
 
@@ -74,19 +74,6 @@ def free_and_pinned(rng):
     return len(source)
 
 
-def panelize(port_rows):
-    """Three source literals occupy opposite positions from three new private variables."""
-    last = max(abs(v) for row in port_rows for v in row)
-    rows, private = [], []
-    for ports in port_rows:
-        inside = (last+1, last+2, last+3)
-        last += 3
-        ring = [v for pair in zip(inside, ports) for v in pair]
-        rows.extend(tuple(ring[(j+t) % 6] for t in range(3)) for j in range(6))
-        private.append(inside)
-    return rows, private
-
-
 def source_words(port_rows):
     names = max(abs(v) for row in port_rows for v in row)
     return {w for w in range(1 << names) if accepts(port_rows, w)}
@@ -102,11 +89,6 @@ def panel_words(port_rows, private):
                 full |= int(((word >> (abs(p)-1)) & 1) == (p > 0)) << (v-1)
         extended.add(full)
     return extended
-
-
-def graph_ports(graph):
-    edge_ids = {tuple(sorted(e)): i for i, e in enumerate(sorted(tuple(sorted(e)) for e in graph.edges), 1)}
-    return [tuple(edge_ids[tuple(sorted((u, v)))] for v in sorted(graph[u])) for u in sorted(graph)]
 
 
 def grid(side):
