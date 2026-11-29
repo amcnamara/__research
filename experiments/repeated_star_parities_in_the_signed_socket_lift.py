@@ -1,0 +1,216 @@
+"""Certify coherence of repeated star syndromes and recover a signed quotient from pivot blocks."""
+
+from collections import defaultdict,deque
+from dataclasses import dataclass
+from itertools import product
+from math import isqrt
+
+from choosing_pivot_polarities_before_exterior_pairs import named_two_sat
+from exact_exterior_sign_balance_on_the_complete_pivot_reduction import (
+    BASE_ERROR,DEGREE,PRE_JOIN_FRACTION,REPAIR,balanced_fallback,conditioned_rate,
+    connect_and_complement,
+)
+from exterior_pair_waves_before_pivot_repair import role_rows
+from gaussian_witnesses_on_signed_ordinary_triples import loss
+from hidden_even_exterior_marks_on_expanding_pivots import star_matrix
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
+from recovering_signed_five_row_paths import recover_printed_junctions
+from regular_socket_lifts_of_balanced_pivot_rows import SocketLift,ball
+from shared_quantum_phases import homogeneous_kernel
+from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
+
+
+def disjoint_repairs(lift,girth_cutoff,vertex_budget):
+    """Remove short cycles using signed switches touching each vertex at most once."""
+    bad = defaultdict(set)
+    addresses = {}
+    for ports in lift.groups.values():
+        for port in ports:
+            if lift.on_short_cycle(port,girth_cutoff):
+                a,x = lift.edge(port)
+                bad[a].add(x)
+                bad[x].add(a)
+                addresses[a,x] = port
+    if len(bad)>vertex_budget or any(len(ns)!=2 for ns in bad.values()):
+        return None
+    selected = []
+    seen = set()
+    for a,x in addresses:
+        if a in seen:
+            continue
+        component = ball(bad,[a],len(bad))
+        if len(component)>girth_cutoff:
+            return None
+        seen.update(component)
+        selected.append(addresses[a,x])
+    used = set(bad)
+    result = []
+    for port in selected:
+        i,j = port
+        key = lift.base[i//lift.copies][j]
+        pool = lift.groups[key if lift.by_sign else abs(key)]
+        blocked = used.union(ball(lift.graph,lift.edge(port),girth_cutoff))
+        other = next((p for p in pool if all(v not in blocked for v in lift.edge(p))),None)
+        if other is None:
+            return None
+        used.update(lift.edge(other))
+        lift.swap(port,other)
+        result.append((port,other))
+    return result
+
+
+def copy_kernel(masks,blocks,width):
+    differences = (masks[v]^masks[block[0]] for block in blocks for v in block[1:])
+    return homogeneous_kernel(width,differences)
+
+
+def sizing(base_count,groups,degree=DEGREE):
+    if base_count<1 or groups<1 or degree!=DEGREE:
+        raise ValueError("expected the registered regular reduction and a nonempty base")
+    price = conditioned_rate(degree,PRE_JOIN_FRACTION)[0]
+    delta = max(degree,60)
+    copies = degree*((max(2**16*degree,(base_count+1)**4)+degree-1)//degree)
+    while True:
+        g = 4
+        while delta**(16*(g+1))<=copies:
+            g += 1
+        total = base_count*copies
+        explore = 2*delta**(g+3)
+        budget = min(int(REPAIR*total),copies//(16*delta))
+        nmin = copies//degree
+        # L >= 2A bounds the per-exposure collision probability by 2 Delta A/L.
+        if (copies>=200*base_count and 16*delta*explore<copies
+                and 512*base_count*delta*explore**2<=budget
+                and 1024*base_count*delta**2*explore**4<copies
+                and nmin**4>=512*groups and isqrt(nmin)>=4*nmin.bit_length()
+                and price*total>=6+groups*(60*total+1).bit_length()):
+            return copies,g,budget
+        copies *= 2
+
+
+def regularized_rows(stars,rng=None):
+    """A checked disjoint-repair variant of the one-sided full SAT reduction."""
+    base = connect_and_complement(stars,2*31**2*BASE_ERROR.denominator,complete_connectors=True)
+    groups = len({v for s in base for v in s})
+    copies,g,budget = sizing(len(base),groups)
+    try:
+        lift = SocketLift(base,copies,DEGREE,rng=rng,by_sign=True)
+    except TimeoutError:
+        return balanced_fallback(DEGREE)
+    if disjoint_repairs(lift,g,budget) is None:
+        return balanced_fallback(DEGREE)
+    width = sum(len(c) for c in lift.clouds.values())
+    masks = [sum(1<<(v-1) for v in star) for star in lift.labels]
+    blocks = [range(i,i+copies) for i in range(0,len(masks),copies)]
+    if len(copy_kernel(masks,blocks,width))!=len(lift.clouds):
+        return balanced_fallback(DEGREE)
+    if len(ball(lift.graph,[-1],len(lift.graph)))!=len(lift.graph):
+        return balanced_fallback(DEGREE)
+    return iter(ordinary_rows(tuple(lift.materialize())))
+
+
+@dataclass
+class Quotient:
+    rows: tuple
+    coordinates: dict
+    repeats: int
+
+    def lift_word(self,word):
+        return {v:word[t]^phase for v,(t,phase) in self.coordinates.items()}
+
+
+def recover(rows,pivot_blocks):
+    """Read every exterior cloud and relative literal gauge from only the old pivot partition."""
+    grouped = role_rows(rows)
+    blocks = tuple(tuple(block) for block in pivot_blocks)
+    members = [v for block in blocks for v in block]
+    if (not blocks or not blocks[0] or len({len(b) for b in blocks})!=1
+            or len(set(members))!=len(members) or set(members)!=set(grouped)):
+        raise ValueError("expected an equal-size partition of the received pivots")
+    names,masks = star_matrix(grouped)
+    basis = copy_kernel(masks,blocks,len(names))
+    clouds = {}
+    types = {}
+    for i,name in enumerate(names):
+        signature = sum(((word>>i)&1)<<j for j,word in enumerate(basis))
+        types[name] = clouds.setdefault(signature,len(clouds)+1)
+    if len(clouds)!=len(basis):
+        raise ValueError("the repeated-syndrome space does not freely label its clouds")
+    signs = {}
+    neighbors = defaultdict(list)
+    prototypes = []
+    for i,block in enumerate(blocks):
+        base_pivot = len(clouds)+1+i
+        expected = None
+        for pivot in block:
+            types[pivot] = base_pivot
+            pairs = set()
+            touched = set()
+            for p,a,b in grouped[pivot]:
+                a_type,b_type = types[abs(a)],types[abs(b)]
+                if a_type in touched or b_type in touched or a_type==b_type:
+                    raise ValueError("a recovered star repeats an exterior type")
+                touched.update((a_type,b_type))
+                pair = tuple(sorted((a_type,b_type)))
+                pairs.add(pair)
+                keys = ((base_pivot,*pair),(base_pivot,a_type),(base_pivot,b_type))
+                for key,lit in zip(keys,(p,a,b)):
+                    first = signs.setdefault(key,lit)
+                    v,w = abs(first),abs(lit)
+                    flip = (first<0)^(lit<0)
+                    neighbors[v].append((w,flip))
+                    neighbors[w].append((v,flip))
+            if expected is not None and pairs!=expected:
+                raise ValueError("the recovered pairings disagree inside a pivot block")
+            expected = pairs
+        prototypes.extend((base_pivot,a,b) for a,b in sorted(expected))
+    phases = {}
+    for root in types:
+        if root in phases:
+            continue
+        phases[root] = 0
+        queue = deque([root])
+        while queue:
+            v = queue.popleft()
+            for w,flip in neighbors[v]:
+                value = phases[v]^flip
+                if w in phases and phases[w]!=value:
+                    raise ValueError("observed literal signs have no coherent quotient")
+                if w not in phases:
+                    phases[w] = value
+                    queue.append(w)
+    def signed(name,key):
+        lit = signs[key]
+        return -name if (lit<0)^phases[abs(lit)] else name
+    quotient = tuple((signed(p,(p,a,b)),signed(a,(p,a)),signed(b,(p,b)))
+                     for p,a,b in prototypes)
+    return Quotient(quotient,{v:(types[v],phases[v]) for v in types},len(blocks[0]))
+
+
+def perfect_quotient_word(quotient,size,budget_power=1):
+    if not isinstance(budget_power,int) or budget_power<0:
+        raise ValueError("expected an integer enumeration exponent")
+    rows = quotient.rows
+    pivots = sorted({abs(p) for p,_,_ in rows})
+    exterior = sorted({abs(v) for _,a,b in rows for v in (a,b)})
+    if 1<<len(pivots)>2*size**budget_power:
+        return None
+    for vector in product((0,1),repeat=len(pivots)):
+        pword = dict(zip(pivots,vector))
+        active = [(a,b) for p,a,b in rows if pword[abs(p)]==(p<0)]
+        word = named_two_sat(exterior,active)
+        if word is not None:
+            return pword|word
+    return None
+
+
+def construct_printed(printed,pivot_blocks,budget_power=1):
+    source,decorated,mapping = recover_printed_junctions(printed)
+    quotient = recover(source,pivot_blocks)
+    word = perfect_quotient_word(quotient,len(source),budget_power)
+    if word is None:
+        return None
+    raw = quotient.lift_word(word)
+    if loss(source,raw):
+        raise ArithmeticError("quotient backtrace did not satisfy the received source")
+    return _physical_word(printed,source,decorated,mapping,raw,0)

@@ -81,7 +81,7 @@ def conditioned_rate(degree,goal,z=COST_TILT,u=COUNT_TILT,base_error=BASE_ERROR)
     return 30*goal*lz-high-60*u2/degree,30*goal*uz-low-60*l2/degree
 
 
-def connect_and_complement(stars,connector_weight):
+def connect_and_complement(stars,connector_weight,complete_connectors=False):
     """Preserve each old star's weight and attach tree connectors with a private bit in each row."""
     stars = tuple(tuple(s) for s in stars)
     if not stars or any(len(s)!=60 or 0 in s or len(set(map(abs,s)))!=60 for s in stars):
@@ -113,10 +113,19 @@ def connect_and_complement(stars,connector_weight):
     base = [s for s in stars for _ in range(multiplicity)]
     last = max(sites)
     for a,b in zip(roots,roots[1:]):
-        row = list(range(last+1,last+61))
+        if complete_connectors:
+            left = [a,*range(last+1,last+31)]
+            right = [b,*range(last+31,last+61)]
+            for omitted in left:
+                active = [v for v in left if v!=omitted]
+                active = [(-v if j%2 else v) for j,v in enumerate(active)]
+                for skipped in right:
+                    base.append(tuple(active+[v for v in right if v!=skipped]))
+        else:
+            row = list(range(last+1,last+61))
+            row[0],row[2] = a,b
+            base.append(tuple(row))
         last += 60
-        row[0],row[2] = a,b
-        base.append(tuple(row))
     return tuple(signed for s in base for signed in (s,tuple(-v for v in s)))
 
 
