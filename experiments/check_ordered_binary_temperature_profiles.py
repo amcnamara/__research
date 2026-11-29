@@ -9,15 +9,8 @@ from random import Random
 from check_affine_xor_path_evidence import direct_loss
 from check_paired_winding_at_native_junctions import minimum_word
 from near_optimal_binary_words_on_signed_sources import source_losses, stitch_copies
+from stitched_fano_source_transfer import fano_source
 from two_literal_priorities_on_ordinary_covers import priority_pairs
-
-
-def fano_source():
-    scopes = [tuple(1 + (i + d) % 7 for d in (0, 1, 3)) for i in range(7)]
-    rows = tuple(tuple(-v if pattern >> j & 1 else v for j, v in enumerate(scope))
-                 for scope in scopes for pattern, count in ((1, 5), (2, 5), (4, 5), (7, 3))
-                 for _ in range(count))
-    return scopes, rows
 
 
 def positive_bernstein(powers):
