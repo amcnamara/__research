@@ -50,6 +50,18 @@ def detection_columns(length, cap):
     return greedy, tuple(columns)
 
 
+def error_syndrome_rows(error_rows, cap):
+    """Express each detector bit directly as a parity of named split inputs."""
+    count, columns = detection_columns(len(error_rows), cap)
+    bits = [0] * count
+    for column, row in zip(columns, error_rows, strict=True):
+        while column:
+            lowest = column & -column
+            bits[lowest.bit_length() - 1] ^= row
+            column ^= lowest
+    return bits
+
+
 @dataclass(frozen=True)
 class TritQuery:
     variables: int
@@ -108,13 +120,7 @@ class GuardBinding:
         if type(cap) is not int or not 0 <= cap <= len(self.order):
             raise ValueError("invalid total alias cap")
         width = self.decoder.repairs.split.source.variables
-        count, columns = detection_columns(len(self.wire), min(cap, len(self.wire)))
-        bits = [0] * count
-        for column, row in zip(columns, self.error_rows, strict=True):
-            while column:
-                lowest = column & -column
-                bits[lowest.bit_length() - 1] ^= row
-                column ^= lowest
+        bits = error_syndrome_rows(self.error_rows, min(cap, len(self.wire)))
         bits.append((1 << width) | (1 << self.guard))
         return joint_zero_query(width, bits, self.zeros)
 
