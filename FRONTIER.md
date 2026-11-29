@@ -12,9 +12,9 @@ The full-cost upper bound has fallen to $O(\sqrt{k\log k})$ native layers with a
 
 The unbounded-width three-scope family identifies its path partition from unequal adjacent multiplicities. Which connected signed sources admit a polynomial algorithm to find a bounded-arity winding partition when all scope counts coincide? A successful algorithm would enlarge the family on which both hidden-bit restoration and full relative counting are available. [Explicit partition and the lower bound for every matching](branches/summing-three-native-junctions-beyond-every-adjacent-pair.md)
 
-## Exact guide correction beyond affine solution sets · November 29, 2026
+## Coherent sign access to one rare witness · November 29, 2026
 
-A normalized scored guide on an affine witness space of known size now admits exact uniform correction in $O(D)$ expected calls at reverse moment $D$. For a connected satisfiable source with a nonaffine witness set, which source-visible operations allow a similar correction? Paying for an individual rare witness through a retained sample can require exponentially many calls. [Affine theorem](branches/uniformizing-a-scored-affine-witness-guide.md) · [Retained-word lower bound](branches/rare-witnesses-in-exact-balanced-physical-draws.md)
+The classical guide price is exact for hard sign-read and arbitrary point-probe budgets on the hidden nonaffine outlier. How does that price change when the hidden literal signs can be read coherently before a classical membership check? The exact target requires zero false reports of the outlier, even though that output has mass only $1/M$. A Latin operation with computable division already gives a positive result on a separate nonaffine family. [Printed benchmark and exact generator](branches/one-hidden-witness-on-identical-nonaffine-scopes.md)
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 

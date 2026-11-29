@@ -24,6 +24,10 @@ A single native circuit on the even head cycle achieves full importance cost at 
 
 On both original alternating-head printers, an elected leader and an internal fair fallback now give a single coherent proposal with an exact normalized score for every complete word. The full importance moment tends to one at depth $O(\sqrt{k}\log^{3/2}k)$. At 1,024 heads its certified moment is below 1.00419. The probability of a valid traversal is computed by counting bounded cyclic gaps among independently placed marks. [Scored sampler, leader election and native controls](branches/scoring-and-electing-leaders-in-the-coherent-native-cycle.md)
 
+## One hidden witness on identical signed-clause scopes · November 29, 2026
+
+On a connected nonaffine family, a calibrated guide has full balanced reverse moment $1+o(1)$ while exact witness generation costs $(1-o(1))M/\log_2 M$ draws even after half the hidden literal signs and polynomially many arbitrary point checks. The exact optimum includes inference from negative replies. On a separate positive-distance ternary/Fano family a public Latin operation and left division supply exact full physical sampling in $O(D)$ guide calls. Its relative translations rule out a group isotope for that operation. [Prints, minimax cost and native controls](branches/one-hidden-witness-on-identical-nonaffine-scopes.md)
+
 ## Uniform affine witnesses from normalized point scores · November 29, 2026
 
 A witness count, one origin and a scored guide with $C(U,\mu)\le D$ suffice for exact uniform draws in $O(D)$ expected calls. The method caps point masses, sums two retained guide words and accepts according to a fresh convolution coin. On connected positive-distance sources a hidden rare coset requires $\Omega(D)$ calls even with arbitrary polynomially many point scores. A known total variation bound below $1/2$ also suffices, including guides that omit witnesses. Uniform witnesses supply exact complete balanced physical draws. [Algorithm, matching lower bound and native controls](branches/uniformizing-a-scored-affine-witness-guide.md)
