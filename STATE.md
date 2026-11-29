@@ -1,5 +1,9 @@
 # Research state
 
+## Sampling with a public optimum on both native printers · November 29, 2026
+
+The guarded Boolean matching compiler now has deterministic signed rows giving every valid raw explanation the same native weight. Adding ordinary ternary clauses makes the valid sector have probability greater than $1-2^{-260G}$ in the full unconditioned print, with $G$ Boolean gates. A globally optimal word and its exact loss are available on every instance. A verified row still reveals SAT, and a public normalization recovers the hidden count from the partition. A uniform polynomial-cost sampler on this family is equivalent to SAT in BQP in the quantum model. The sampler remains open. [Flat signed rows](branches/flat-native-weights-on-boolean-matching-explanations.md) · [Unconditioned construction and absolute normalization](branches/finite-native-penalties-for-intersecting-matching-errors.md)
+
 ## Boolean witnesses in recognizable quaternary additions · November 29, 2026
 
 Connected networks of ordinary signed addition packets encode Boolean solutions one for one at register degree ten. A formula with $m$ clauses and $n$ variables uses $372m+52n$ actual OR rows and has projected rank $4m+n$. Its minimum loss at each Boolean word equals the original loss. Every recognized network nevertheless has a deterministic word losing at most $s/16$ of its $s$ rows. On the balanced physical images, even supplying a perfect reference on every input leaves polynomial reverse moment equivalent to SAT in BQP for a quantum sampler. [Reduction, cutoffs and physical criterion](branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)

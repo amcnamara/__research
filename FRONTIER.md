@@ -1,5 +1,9 @@
 # Research frontier
 
+## Preserving several matching lists in one unconditioned print · November 29, 2026
+
+At the original strengths, every augmentation of the sign-balanced source needs $\Omega(G\log G)$ rows for inverse-polynomial matching probability. A known list attains that order with its native conditional intact. An input-only collision penalty preserves all lists at quadratic size and gives an unconditioned SAT-hard readout even with a supplied optimum. Can a smaller unconditioned construction retain every list without enumerating them? A first controlled case gives an injective affine description of the feasible list family. [Size bounds](branches/how-many-rows-make-a-matching-explanation-visible.md) · [Marked-row hardness](branches/finite-native-penalties-for-intersecting-matching-errors.md)
+
 ## November 29, 03:00 UTC · Two distinct tests on signed inputs
 
 - **Joint search on the original wrong-vote layers.** The ready ticket `joint-spectral-passage-without-the-extra-site-color` retains the published centered and uncentered spectral menu, then runs its strict repair. Use the unsubdivided ensemble and measure passage below $3s/32$. A proof of inverse-polynomial passage or a growing family that defeats the repaired menu changes the decision. Vanishing average pair correlation alone leaves it unresolved. [Selected positive family and six-pin control](branches/three-shore-spectral-rounding-on-a-high-girth-vote-trap.md)
