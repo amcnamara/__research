@@ -1,5 +1,9 @@
 # Research state
 
+## Estimating the robust row mean on signed cyclic clause tables · November 29, 2026
+
+Given one signed clause on every $(i,j,i+j)$, a translated matrix bound certifies a uniform error for the cubic loss after subtracting detected phase products. Fourier threshold masks then give a deterministic near-minimizer and a $2^{-22}$ estimate of the actual unpinned row mean on the certified prints. The test covers growing noisy hidden phases, including NO and planted YES with zero single-spin signal. Explicit prime-order YES and far NO pairs have identical cubic signs and eight forbidden-corner counts. The general polynomial estimator still requires SAT in BQP. [Proof and numbered-row tests](branches/signed-phase-components-of-full-cyclic-clause-tables.md)
+
 ## Exact two-state acceptance with early exits · November 29, 2026
 
 A single fair acceptance probability of a two-live-state program with $2k-1$ early-rejection layers gives the number of cliques across $k$ color classes. Each color's first and last selected addresses cancel multiple selections under independent fair tags. A shared fair bit at failed checks gives a strict majority exactly when a clique exists. Under ETH the uniform deterministic exact evaluator has no $f(b)L^{o(b)}$ algorithm. The signed comparison can require exponentially fine precision. [Fair-point reduction and programs](branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)

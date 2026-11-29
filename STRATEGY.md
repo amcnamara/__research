@@ -1,5 +1,7 @@
 # Research strategy
 
+Use the translated residual test on cyclic clause inputs before optimizing their true unary and pair fields. It now gives the calibrated robust mean on a deterministic far/YES pair and on noisy hidden phases. To reach the $3/32$ cutoff uniformly on satisfiable cyclic inputs, a sufficient next step is a weak decoder returning a signed phase of correlation above $1/4$ whenever one has correlation at least $0.49$. The old dense quadratic branch handles smaller witness correlations. Unrestricted use still requires a gap-preserving embedding. [Cyclic optimizer and thresholds](branches/signed-phase-components-of-full-cyclic-clause-tables.md)
+
 **Arithmetic transfer through shared states.** A last reset and two-coordinate parity contraction preserve the exact formal polynomial of a strict two-state decision at the sharp worst-case finite-field cost. A third state, a growing budget of early exits, or two weighted registers suffices on the easy read-twice CNF whose canonical polynomial is hard under EXT-GRID. An unrestricted lower-bound route needs a property of SAT that excludes this easy-evaluation counterexample, or a representation different from the canonical interpolant. [Proof and checker](branches/canonical-polynomials-of-strict-two-state-decisions.md)
 
 ## November 29, 04:00 UTC · The unconditioned parity readout

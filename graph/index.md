@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From a cyclic phase decomposition to the unpinned physical mean.** Translated matrix norms certify the residual against all old assignments. Parseval places each component's unknown field in the convex hull of an explicit polynomial alphabet up to a constant scale. Two empirically approximated best responses and one exact response bound the old optimum. The positive-wire calibration converts this bracket into a finite-temperature estimate. A cubic-residue construction and capacitated transport exhibit matched signs with different optima. [Proof and constructors](../branches/signed-phase-components-of-full-cyclic-clause-tables.md)
+
 **From early exits to a fair clique count.** First/last address comparisons give an exact count of multicolored cliques from one fair probability of a two-state program with linearly many exceptional layers. A common fair bit converts existence into a strict-majority decision. [Construction and ETH consequence](../branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)
 
 **From strict Boolean width to a formal multilinear circuit.** The established two-state reset recurrence gives signed-graph pieces. Sharing component products gives sharp finite-field circuit order. Counting affine transcripts prices early exits and Fourier discrepancy separates three reversible states. The implication from EXT-GRID enters only at the distinct read-twice CNF arithmetic lower bound. [Proof and checker](../branches/canonical-polynomials-of-strict-two-state-decisions.md)
