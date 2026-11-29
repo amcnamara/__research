@@ -25,7 +25,7 @@ def product : List Nat → Nat
   | [] => 1
   | n :: ns => n * product ns
 
-private theorem sumAppend (xs ys : List Nat) : (xs ++ ys).sum = xs.sum + ys.sum := by
+theorem sumAppend (xs ys : List Nat) : (xs ++ ys).sum = xs.sum + ys.sum := by
   induction xs with
   | nil => simp
   | cons x xs ih => simp [ih, Nat.add_assoc]
