@@ -65,6 +65,10 @@ class MatchingSource:
     def full_sampler(self, retained, draw_cover):
         return balanced_full_sampler(self.names, self.clauses, retained, lambda rng: self.word(draw_cover(rng)))
 
+    def guide_proposal(self, retained, guide):
+        maximum = BalancedMaxima(self.names, self.clauses)
+        return balanced_orientation_sampler(maximum, retained, GuideOrientationLaw(maximum, guide))
+
 
 def diamond_chain(k, return_length):
     if k < 1 or return_length < 1:
@@ -206,5 +210,4 @@ class DiamondGuide:
                 return word
 
     def physical_proposal(self, retained):
-        maximum = BalancedMaxima(self.source.names, self.source.clauses)
-        return balanced_orientation_sampler(maximum, retained, GuideOrientationLaw(maximum, self))
+        return self.source.guide_proposal(retained, self)
