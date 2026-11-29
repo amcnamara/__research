@@ -139,6 +139,7 @@ class RecoveredGeometry:
     gates: dict
     gate_at: dict
     definitions: dict
+    final_clauses: dict
 
 
 def decode_scopes(scopes, printed_rows, rows_per_block, retain_geometry=False):
@@ -219,7 +220,7 @@ def decode_scopes(scopes, printed_rows, rows_per_block, retain_geometry=False):
         if retain_geometry:
             gates[gid] = (*operands, z)
         if z == reference:
-            finals.append(operands)
+            finals.append((gid,operands))
         elif z not in definitions:
             definitions[z] = operands
         else:
@@ -233,8 +234,8 @@ def decode_scopes(scopes, printed_rows, rows_per_block, retain_geometry=False):
             raise ValueError("expected an inverted original source site")
         return u
 
-    clauses = []
-    for pair in finals:
+    clauses, final_clauses = [], {}
+    for gid,pair in finals:
         products = [w for w in pair if w in definitions and definitions[w][0] != definitions[w][1]]
         if len(products) != 1:
             raise ValueError("missing unique first product at a final gate")
@@ -244,12 +245,14 @@ def decode_scopes(scopes, printed_rows, rows_per_block, retain_geometry=False):
         if len({abs(v) for v in clause}) != 3:
             raise ValueError("decoded old clause is not proper")
         clauses.append(clause)
+        if retain_geometry:
+            final_clauses[gid] = clause
     if not clauses:
         raise ValueError("no old clause outputs")
     source = RecoveredSource(tuple(sorted(clauses)), len(gate_blocks), len(scopes), printed_rows, rows_per_block)
     if retain_geometry:
         return source, RecoveredGeometry(adjacency, crossing, module_at, wire_at, reference,
-                                          gates, gate_names, definitions)
+                                          gates, gate_names, definitions, final_clauses)
     return source
 
 
