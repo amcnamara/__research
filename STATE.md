@@ -1,5 +1,9 @@
 # Research state
 
+## Stable colors of the anonymous thermal input · November 29, 2026
+
+On both complete side-thirteen printers, a legal reference routing gives growing connected YES and far NO inputs with identical stable signed color multiplicities. Their mean failed-clause fractions differ by more than $4.5960\cdot10^{-8}>2\cdot2^{-26}$. The physical anchor and the compiler reference are included. The default greedy route distinguishes the 16-clause fixtures in round three, but those two distinguishing counts agree on a larger default pair. Higher default rounds and the unrestricted input estimator remain open. [Proof, routing and literal controls](branches/stable-signed-colors-on-the-anonymous-robust-reprint.md)
+
 ## Exact degree checks on shared gate names · November 29, 2026
 
 For a fixed degree cap \(d\), all characteristics in which every named gate passes on either native section are specified by one integer \(H\le2^d\). Zero includes every characteristic. A deterministic traversal computes \(H\). A second test uses evaluations on random disjoint blocks with a fixed-parameter running time, and every rejection supplies a Boolean face that can be replayed directly. At degree three characteristic five certifies every binary transcript, yet a primitive three-input multiplexer can hide a degree-four term. The proof-size lower bound still requires the specified resolution proof interface. [Gate degree and characteristics](branches/which-characteristics-certify-the-degree-of-every-named-gate.md) · [Proof substitution](branches/shared-gate-names-in-native-polynomial-resolution.md)

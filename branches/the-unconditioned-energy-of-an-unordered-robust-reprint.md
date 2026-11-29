@@ -42,6 +42,10 @@ Consider the earlier bounded-occurrence old gap family with integral optimum at 
 
 Thus outputting the relaxed minimum divided by \(N\) underestimates \(e\) by at least \(232/(1025\cdot100\cdot39920)>2^{-25}\), even at linear degree for a sufficiently small positive degree coefficient. This eliminates that direct numerical surrogate on both anonymous printers. It gives no lower bound against arbitrary algorithms using the input or the relaxation.
 
+## A signed color statistic on the received clauses
+
+Both printers admit growing legal layouts with identical stable signed color multiplicities and energy separation above $2\cdot2^{-26}$. The proof accounts for the one physical anchor and the compiler's shared reference graph. Lexicographic reference routing gives a separate finite control and a growing radius-three agreement. The original equivalence for an unrestricted anonymous estimator is intact. [Complete colored inputs and exact populations](stable-signed-colors-on-the-anonymous-robust-reprint.md)
+
 ## Reproduction
 
 ~~~sh
