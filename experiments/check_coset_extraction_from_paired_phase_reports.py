@@ -1,9 +1,8 @@
 """Recover whole Fourier cosets with two uniform phase reads before native verification."""
 
-from collections import Counter
 from fractions import Fraction as F
 from itertools import product
-from math import comb, factorial
+from math import comb
 from random import Random
 
 from check_phase_pairs_and_passive_records_on_one_signed_chain import bands, code_for
