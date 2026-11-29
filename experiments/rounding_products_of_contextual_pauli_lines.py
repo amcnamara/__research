@@ -8,7 +8,7 @@ from rounding_named_pauli_clause_measurements import multiply, ordinary_loss, si
 
 
 @lru_cache(None)
-def local_sign_tables(width):
+def local_sign_tables(width, initial=None):
     """Generate a finite orbit modulo linear characters. Transposition is a separate generator."""
     if width not in (1,2,3):
         raise ValueError("use local factors of one, two or three qubits")
@@ -32,7 +32,7 @@ def local_sign_tables(width):
                     swaps.append((1<<a,1<<(a^t)))
         changes.append((swaps,sign))
     changes.append(([],sum((y_count(a,width)%2)<<a for a in axes)))
-    start = remove_character(sign_table(width))
+    start = remove_character(sign_table(width) if initial is None else initial)
     seen = {start}
     pending = deque([start])
     while pending:
