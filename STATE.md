@@ -1,5 +1,9 @@
 # Research state
 
+## Irreducible marked errors on the positive-noise folded SAT source · November 29, 2026
+
+At a permitted fixed relative precision, the true folded positive-noise printer produces opposite signed marks on the same four exterior types at one left query, by changing their pairing. A spread reserve survives sign trimming and the final matching. On typical genuine separated layouts every clone word misses a fixed positive fraction of the marks, including on YES with a perfect ordinary word. Both published $3(r+1)$ uniform interpolation trials are inconsistent except with probability $\exp[-\Omega(P)]$ for the marks or $\exp[-\Omega(L)]$ for the full opposite-bank population, using each population's actual rank. Finding a word below the much larger sufficient marked fraction $0.30967$ stays open. [Four actual folded names](branches/opposite-marked-signs-on-four-actual-folded-right-names.md) · [Full clone distance and interpolation](branches/uniform-parity-interpolation-is-inconsistent-on-the-positive-noise-folded-sat-lift.md)
+
 On the registered degree-\(3{,}571{,}320\) SAT lift, condition on the retained equations before drawing a fresh uniform exterior. On a successful default separated layout, the joint probability of a pass and of components above the registered threshold touching at most \(P/1000\) stars is at most \(\exp[-\Omega_D(P^{1/5})]\). This allows \(P/(2000D)\) edits and either global orientation and includes the probability of exceeding the retention cap. On a fixed connected family, a single common parity instead gives a limiting pass probability \(1/2\) despite a mean above cutoff. The kernel quotient identifies the shared coefficients that must be priced. [Component bounds](branches/conditional-native-loss-tails-for-retained-affine-components.md) [Shared phases](branches/reading-the-shared-phases-of-a-native-affine-fill.md)
 
 ## Row-dependent opposition on the genuine compact SAT image · November 29, 2026
