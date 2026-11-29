@@ -132,6 +132,38 @@ def observed_cubic_sign(equations, order, limit, reliability=F(3,4)):
     return 2*total > reliability**order*count, count, total
 
 
+def trim_short_boundaries(scopes, order):
+    """Delete all checks in small sets with at most two odd sites, then take a largest component."""
+    scopes = tuple(sorted(scopes))
+    erased = set()
+    for k in range(1, min(order,len(scopes))+1):
+        for group in combinations(scopes,k):
+            boundary = set()
+            for scope in group:
+                boundary.symmetric_difference_update(scope)
+            if len(boundary) <= 2:
+                erased.update(group)
+    remaining = set(scopes)-erased
+    at = defaultdict(set)
+    for scope in remaining:
+        for v in scope:
+            at[v].add(scope)
+    largest, largest_size = set(), 0
+    while remaining:
+        first = min(remaining)
+        pending, component = [first], {first}
+        while pending:
+            for v in pending.pop():
+                fresh = at[v]-component
+                component.update(fresh)
+                pending.extend(fresh)
+        size = len({v for edge in component for v in edge})
+        if size > largest_size:
+            largest, largest_size = component, size
+        remaining.difference_update(component)
+    return tuple(sorted(largest)), tuple(sorted(erased))
+
+
 def critical_test_parameters(density, error=F(1,16), reliability=F(3,4)):
     """A finite even order and number of disjoint tests at any fixed positive scope density."""
     density, error, reliability = map(F, (density,error,reliability))
@@ -216,19 +248,29 @@ def rooted_votes(equations, t):
     return votes
 
 
+def shuffled_entries(equations, coins):
+    width = 64+3*len(equations).bit_length()
+    keyed = [(coins.getrandbits(width),j,entry) for j,entry in enumerate(equations.items())]
+    return [entry for _,_,entry in sorted(keyed)]
+
+
+def refine_signs(initial, entries):
+    """A fresh triple votes for each of its three named signs."""
+    final = Counter()
+    for scope, label in entries:
+        combined = label*prod(initial[v] for v in scope)
+        for v in scope:
+            final[v] += combined*initial[v]
+    return {v: int(final[v] < 0) if final[v] else int(initial[v] < 0) for v in initial}
+
+
 def recover_planted_word(equations, t, coins):
-    entries = list(equations.items())
-    coins.shuffle(entries)
+    entries = shuffled_entries(equations,coins)
     middle = len(entries)//2
     degrees = rooted_votes(dict(entries[:middle]), t)
     names = {v for row in equations for v in row}
     initial = {v: 1 if degrees[v] >= 0 else -1 for v in names}
-    final = Counter()
-    for scope, label in entries[middle:]:
-        combined = label*prod(initial[v] for v in scope)
-        for v in scope:
-            final[v] += combined*initial[v]
-    return {v: int(final[v] < 0) if final[v] else int(initial[v] < 0) for v in names}
+    return refine_signs(initial,entries[middle:])
 
 
 def distinct_parity_sample(n, count, coins, secret=None):

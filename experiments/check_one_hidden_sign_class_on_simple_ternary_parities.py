@@ -10,7 +10,7 @@ from native_reprint_of_robust_matching_losses import excess, raw_parity_rows
 from one_hidden_sign_class_on_simple_ternary_parities import (
     critical_test_parameters, cubic_kernel, distinct_parity_sample, estimate_numbered_model, observed_cubic_sign,
     observed_pasch_sign, orbit_loss, parity_clauses, pasch_sets, read_parities, recover_planted_word,
-    rooted_pattern, rooted_votes, score, supplied_gauge_word,
+    rooted_pattern, rooted_votes, score, supplied_gauge_word, trim_short_boundaries,
 )
 from positive_wire_contraction_for_the_robust_row_mean import recover_source, row_estimate
 from robust_matching_repairs_on_four_row_lifts import RobustMatchingLift
@@ -131,6 +131,27 @@ def pattern_controls():
     return checked, cuts, embeddings
 
 
+def trimmed_controls():
+    star = {(1,i,i+1) for i in range(2,14,2)}
+    pasch = {(20,21,22),(20,23,24),(21,23,25),(22,24,25)}
+    rooted = {(30,33,34),(31,32,33),(31,32,34)}
+    pair = {(40,42,43),(41,42,43)}
+    tested = 0
+    for limit in range(2,7):
+        retained, erased = trim_short_boundaries(star|pasch|rooted|pair,limit)
+        assert set(retained) == star and pair.issubset(erased)
+        if limit >= 3:
+            assert rooted.issubset(erased)
+        if limit >= 4:
+            assert pasch.issubset(erased)
+        for k in range(1,limit+1):
+            for sub in combinations(retained,k):
+                counts = Counter(v for e in sub for v in e)
+                assert sum(d%2 for d in counts.values()) >= 3
+                tested += 1
+    return tested
+
+
 def recovery_and_physical():
     rng = Random(22)
     recovered = raw_count = strict = 0
@@ -170,4 +191,5 @@ if __name__ == "__main__":
     print("All gauge-word orbit sums, endpoint guarantees and parsed literal rows", orbit_controls())
     print("Exact hidden-label and named-bit moments, integer likelihood atom contributions", exact_moment_controls())
     print("Distinct Pasches, proper rooted cuts, rooted embedding controls", pattern_controls())
+    print("Surviving small boundaries on the connected trimmed scopes", trimmed_controls())
     print("Recovered planted signs, verified words and actual parity rows", recovery_and_physical())
