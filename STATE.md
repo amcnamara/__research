@@ -1,5 +1,9 @@
 # Research state
 
+## Reflected marker addresses on the alternating-head ring · November 29, 2026
+
+For $k$ heads, a translation-equivariant native circuit of depth $O(\sqrt{k\log k})$ places at least $3/(16e)$ times the target probability on every head word, on both printers. The original exact conditional completion gives full reverse moment at most $16e/3$. The circuit uses dyadic parity markers with deterministic maximum gap and sends each address as a reflected binary stream. The known lower bound is $\Omega(\sqrt k)$. [Proof, circuit and finite controls](branches/streaming-a-marker-address-between-native-heads.md)
+
 ## Sublinear coherent depth for the full alternating-head law · November 29, 00:50 UTC
 
 A single native circuit on the even head cycle achieves full importance cost at most 16 at depth $O(\sqrt{k}\log^{3/2}k)$ with product input, one-site translation symmetry and the original common anchor. It broadcasts a marker identifier and orientation, then completes every microscopic variable from its exact target conditional. A measurable success flag gives exact draws within 16 expected trials. A translation-equivariant Clifford schedule has the frozen-anchor head-difference law even through arbitrary anchor rotations. [Native circuit and full law](branches/broadcasting-marker-orientations-on-the-native-alternating-cycle.md) · [Clifford obstruction and sharp pulse](branches/pricing-sparse-anchor-rotations-on-alternating-heads.md)

@@ -1,5 +1,9 @@
 # Research frontier
 
+## Closing the depth gap on the alternating-head ring · November 29, 2026
+
+The full-cost upper bound has fallen to $O(\sqrt{k\log k})$ native layers with a coherent anchor. A square-root-depth construction would require a cheaper way to identify each successive marker, or a way to orient the marked intervals without sequentially broadcasting those identifiers. A matching lower bound would have to price message content beyond the existing count of anchor histories. [Current proof](branches/streaming-a-marker-address-between-native-heads.md)
+
 ## Recognizing winding partitions from the signed junctions · November 29, 2026
 
 The unbounded-width three-scope family identifies its path partition from unequal adjacent multiplicities. Which connected signed sources admit a polynomial algorithm to find a bounded-arity winding partition when all scope counts coincide? A successful algorithm would enlarge the family on which both hidden-bit restoration and full relative counting are available. [Explicit partition and the lower bound for every matching](branches/summing-three-native-junctions-beyond-every-adjacent-pair.md)
