@@ -170,16 +170,20 @@ class MostlyInactiveGuard:
                 return word
         raise ArithmeticError("a native heat-bath map missed its unconditional candidate")
 
-    def outer_word(self, rng):
-        """Sample with cross-block clauses inactive, keeping the actual internal clause guards."""
+    def _past(self, rng, roots, fixed):
+        """Resolve the requested blocks, with any specified block words held fixed."""
         count = len(self.blocks)
-        pending = list(range(count))
+        pending = list(roots)
         history = {}
         while pending:
             time = pending.pop()
             if time in history:
                 continue
-            candidates, parents = self.update_map(time % count, rng)
+            block = time % count
+            if block in fixed:
+                candidates, parents = ((fixed[block], ()),), ()
+            else:
+                candidates, parents = self.update_map(block, rng)
             previous = tuple(last_update(time, j, count) for j in parents)
             history[time] = candidates, previous
             pending.extend(previous)
@@ -188,7 +192,11 @@ class MostlyInactiveGuard:
             candidates, previous = history[time]
             exterior = sum(values[t] for t in previous)
             values[time] = self.resolve(candidates, exterior)
-        return self.fiber.pinned_word | sum(values[i] for i in range(count))
+        return self.fiber.pinned_word | sum(values[i] for i in roots)
+
+    def outer_word(self, rng):
+        """Sample with cross-block clauses inactive, keeping the actual internal clause guards."""
+        return self._past(rng, range(len(self.blocks)), {})
 
     def draw(self, rng=None):
         rng = SystemRandom() if rng is None else rng
