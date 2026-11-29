@@ -71,24 +71,32 @@ def doubled_host(side):
     return 2*vertices, edges, len(base)
 
 
-def fixed_panel_core(side):
-    """Return the fixed mixed physical print and named representatives for programmable edges."""
-    vertices, edges, base_edges = doubled_host(side)
+def paired_panel_layout(vertices, edges):
+    """Map every named site of the positive six-row print to its graph edge or fixed-zero guard."""
     ports = [[] for _ in range(vertices)]
     for v, (a, b) in enumerate(edges, 1):
         ports[a].append(v)
         ports[b].append(v)
     assert all(len(row) == 3 for row in ports)
-    logical, _ = panelize(ports)
+    logical, private = panelize(ports)
     core, fields = mixed_print(logical)
+    source_edge = {i+1: i for i in range(len(edges))}
+    for inside, incident in zip(private, ports, strict=True):
+        for j, name in enumerate(inside):
+            source_edge[name] = incident[(j+1) % 3]-1
     representatives = {}
     for i, v in enumerate(fields, 1):
         if 0 < v <= len(edges):
             representatives.setdefault(v, i)
-    first = tuple(representatives[i+1] for i in range(side**2))
-    second = tuple(representatives[base_edges+i+1] for i in range(side**2))
-    mirrors = tuple(representatives[i+1] for i in range(2*base_edges, len(edges)))
-    return core, len(fields), (first, second, mirrors)
+    return core, tuple(source_edge[v] if v else None for v in fields), tuple(
+        representatives[i+1] for i in range(len(edges)))
+
+
+def fixed_panel_core(side):
+    """Return the fixed mixed physical print and named representatives for programmable edges."""
+    vertices, edges, base_edges = doubled_host(side)
+    core, sites, reps = paired_panel_layout(vertices, edges)
+    return core, len(sites), (reps[:side**2], reps[base_edges:base_edges+side**2], reps[2*base_edges:])
 
 
 def frozen_extension(core, sites, join, triples):
