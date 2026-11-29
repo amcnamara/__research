@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering a witness from correlated physical measurements · November 29, 2026
+
+A single nonadaptive batch of $O(n^2/\delta^4)$ full-length affine measurements recovers the uniquely isolated old word with probability at least $3\delta/(4-3\delta)$ if the expected fraction of accurate native means on that batch is at least $1/3+\delta$. The verifier checks the returned word on the original clauses. A separate construction uses an unrestricted list predictor calibrated only on independent inputs, by hiding useful measurements across several invocations prepared in one round. Both native printers recovered the witness from 17 such invocations on the finite fixture. Constructing a uniform predictor with this advantage on every isolated source remains open. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
+
 ## Graphic comparison systems after parity pins · November 29, 2026
 
 On balanced pivot inputs, finding a logarithmic sequence of seven-point Fano restrictions and recognizing the remaining labelled graphic system gives a deterministic strict native word whenever at most $2^{-20}P$ whole comparison stars must fail. A connected satisfiable family needs exactly $\lfloor\log_2q\rfloor$ arbitrary parity pins to become graphic despite width $\Omega(q)$ in every order. On the genuine spaced lift any $M\ge16N$ retained forest comparisons require rank perturbation $\Omega_D(P^{4/5})$ to become graphic, or $\Omega_D(P^{4/5}\log P)$ to become cographic. Knauer's September 2026 preprint extends the first lower bound to regular binary matroids. A general SAT readout is open. [Rank distance on the SAT lift](branches/rank-distance-of-the-original-sat-comparisons-from-graphic-matroids.md) · [Graph recovery and native words](branches/a-verified-graph-cut-word-after-finding-the-fano-parity-pins.md)

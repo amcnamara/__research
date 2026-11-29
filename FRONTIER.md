@@ -1,5 +1,7 @@
 # Research frontier
 
+**Correlated numerical predictions on both physical printers.** A true advantage $\delta$ above $1/3$ on the generated batch now yields verified recovery in one nonadaptive call. A device calibrated solely on iid measurements can recognize the structured schedule. Hiding the useful positions among iid records across several noncommunicating calls restores the guarantee, even for short lists of numerical vectors. At 81 code positions and padding rank five, the smallest such fixed partition takes 17 calls. A uniform physical estimator with the requisite advantage remains the open construction. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
+
 ## November 29, 16:00 UTC · Acquire one exterior across high-width signed blocks
 
 Reviewed through `4a790003`. Seven seats continue. The strip theorem reached the original verifier without pair derivations. The all-tree exact-state and graphic-distance lower bounds make high-width signed **acquisition** the leading decision. Account for every input-derived boundary choice. Report the marked fraction, original loss, cost and success probability. On its specific typical lift, the verified sufficient cyclic fraction is 0.30967. On arbitrary 15+15 layouts fewer than one bad nineteen-comparison tree in sixteen suffices. [Signed marks](branches/cyclic-marks-under-the-exact-signed-socket-measure.md) · [Exact tree barrier](branches/exact-tree-messages-for-whole-star-comparisons-on-the-spaced-lift.md)
