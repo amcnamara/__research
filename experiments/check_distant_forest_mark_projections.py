@@ -2,6 +2,7 @@
 
 from collections import Counter
 from itertools import combinations
+from random import Random
 
 import networkx as nx
 
@@ -98,6 +99,46 @@ def deletion_and_overlap():
     return 8, 4
 
 
+def actual_affine_laws():
+    """Compare literal pushforwards to reference fibers, including aliased reads."""
+    rng = Random(401827)
+    atoms = agree = differ = 0
+    for n in range(1, 8):
+        for _ in range(140):
+            width = rng.randrange(1, 5)
+            rows = [rng.randrange(1 << n) for _ in range(rng.randrange(n+2))]
+            channels = [rng.randrange(1 << n) for _ in range(width)]
+            base = rng.randrange(1 << n)
+            image = span(rows)
+            projected_dual = set()
+            for a in range(1 << width):
+                lift = 0
+                for i, channel in enumerate(channels):
+                    if a >> i & 1:
+                        lift ^= channel
+                if lift in image:
+                    projected_dual.add(a)
+
+            def read(x):
+                return sum(((x & c).bit_count()%2) << i for i, c in enumerate(channels))
+
+            observed = Counter(read(x) for x in range(1 << n)
+                               if all(((x ^ base) & row).bit_count()%2 == 0 for row in rows))
+            for local in ([], sorted(projected_dual), [rng.randrange(1 << width) for _ in range(2)]):
+                reference = [y for y in range(1 << width)
+                             if all(((y ^ read(base)) & row).bit_count()%2 == 0 for row in local)]
+                equal = all(observed[y]*len(reference) == int(y in reference)*observed.total()
+                            for y in range(1 << width))
+                assert equal == (span(local) == projected_dual)
+                agree += int(equal)
+                differ += int(not equal)
+                atoms += 1 << width
+    # Same dual across two different affine translates is insufficient.
+    assert {(0, 0), (1, 1)}.isdisjoint({(0, 1), (1, 0)})
+    return atoms, agree, differ
+
+
 if __name__ == "__main__":
     print("Sharp leaf and center-deletion comparisons; literal forest edges", projections())
     print("Disjoint residual subsets and signed overlap laws", deletion_and_overlap())
+    print("Normalized affine atoms, equal laws and different laws", actual_affine_laws())

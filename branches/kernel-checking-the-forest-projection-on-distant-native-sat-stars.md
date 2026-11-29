@@ -27,3 +27,35 @@ Take a path of $j$ four-site marks. Consecutive marks share exactly one exterior
 Two four-site marks sharing three exterior sites give the complementary control. Their sum has only the two private sites. Each private site alone is fair, while their pair has a fixed parity for any compatible right sides. Even in a forest, measuring one shared named bit in two queried stars can produce identical fair reports. Independence on disjoint named coordinate blocks is the conclusion used in the heat-bath application.
 
 The independent checker verified the child orientation on 9,990 literal edges, 19,454 boundary and center-deletion comparisons through nine marks, and all four signed laws of the two-edge overlap. The geometry modules were checked with Lean 4.19.0 at trust level zero. Their printed dependencies are standard Lean axioms $\mathsf{propext}$ and $\mathsf{Quot.sound}$, with $\mathsf{Classical.choice}$ also reported for the numeric scale lemma. [Literal finite controls](../experiments/check_distant_forest_mark_projections.py)
+
+## From the surviving rows to every probability
+
+For a feasible affine system with row list $R$ and base word $x_0$, write $Z$ for its number of solutions. If $a$ belongs to the row span, its unnormalized Fourier coefficient on the solution indicator is $Z(-1)^{a\cdot x_0}$. Otherwise there is a homogeneous solution $h$ with $a\cdot h=1$, and translation by $h$ cancels the entire signed sum. The formal proof obtains $h$ directly by induction over the rows. On adding a row $p$, both $a$ and $a+p$ must have been absent from the older span. Their two separating vectors give a vector that kills $p$ and flips $a$, using an XOR if neither vector works alone. This covers dependent lists, repeated rows and zero rows. [Parity separation and injectivity of the integer Walsh transform](../lean/FiniteAffineProjectionFourier.lean)
+
+For any linear observation $L$, the coefficient at a visible mask $a$ is the coefficient at $L^\mathsf{T}a$ before observation, by exchanging the two finite sums. Thus two affine systems with the same **observed** base word have identical normalized observed laws exactly when
+
+\[
+    \{a:L_1^\mathsf{T}a\in\operatorname{span} R_1\}
+       =\{a:L_2^\mathsf{T}a\in\operatorname{span} R_2\}.
+\]
+
+The kernel statement compares cross-multiplied integer atom counts. Positivity of each normalizer follows from feasibility. Fourier injectivity gives the forward construction of equal counts from equal duals. Conversely a mask in only one dual gives a nonzero normalized coefficient on one side and zero on the other. A different observed base word can change the signs of the forced parities. [Equality of normalized affine marginals in both directions](../lean/DistantStarAffineMarginal.lean)
+
+For a coordinate query this specializes to the intersection of the full row span with the masks supported inside the observed sites. The reference system consists of the retained central marks on these sites. Its indicator and normalizer each factor over disjoint blocks, so its law is the product of the uniform local affine laws. The same formulas cover an empty local row list, which gives the uniform full block. [Coordinate restriction and exact product counts](../lean/DistantStarProductLaw.lean)
+
+The combined declaration **DistantStar.certified_projection** starts with literal lists of named retained occurrences, a common feasible word and a sublist of queried center marks. For each selected representation supported inside the observed names, its certificate lists the chosen central rows, a partition of the remaining exterior occurrences up to permutation, the disjointness of residual pieces and either avoidance or a finite forest witness for each piece. It proves every normalized projected atom equals the corresponding central-fiber atom. The independent enumerator checked 21,618 individual atom comparisons across 1,469 matching and 1,471 different laws, including linear observations with aliased or constant readouts. [Combined signed-fiber theorem](../lean/DistantStarCertifiedProjection.lean) · [Exact finite probabilities](../experiments/check_distant_forest_mark_projections.py)
+
+Reproduce from a clean checkout with the repository's pinned Lean 4.19.0 toolchain. The final declarations print only $\mathsf{propext}$, $\mathsf{Classical.choice}$ and $\mathsf{Quot.sound}$.
+
+~~~sh
+cd lean
+forest_build=$(mktemp -d)
+export LEAN_PATH="$forest_build"
+for module in RobustQuartet RobustModules RobustGate RobustHub RobustWire \
+  DistantStarForestCount DistantStarDeletion ShortParityBoundary \
+  FiniteAffineProjectionFourier DistantStarAffineMarginal DistantStarProductLaw \
+  DistantStarCertifiedProjection
+do
+  lean --trust=0 -o "$forest_build/$module.olean" "$module.lean" || exit 1
+done
+~~~
