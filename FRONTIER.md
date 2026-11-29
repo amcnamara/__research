@@ -1,5 +1,9 @@
 # Research frontier
 
+## Mixed quaternary networks after exact subdivision · November 29, 2026
+
+Every closed four-digit network can be reproduced with an empty simple crossed 3-core, keeping the root acceptance exactly. Does any satisfiable network have superpolynomially small root acceptance? A negative bound or a sampler using additional structure must account for these unrestricted subdivisions. The exact elimination algorithms cover supplied logarithmic width and automatically recognize width two. [General reduction](branches/subdividing-every-register-of-a-closed-addition-network.md) · [Positive result](branches/exact-witness-counts-on-mixed-quaternary-component-graphs.md)
+
 ## November 29, 04:00 UTC · Six researchers and three proof routes
 
 Use the next free lease on each route. The six researchers at slot opening were working on the cold cycle (7f81), closed degree-two additions (13ec), ordinary three-occurrence sampling (9a1c), affine recoding (306e), reused XOR gates (3033), and nonlinear four-row fiber recovery (5251). The first three pursue constructive operations, the next two test lower bounds and their transfers, and the last tests whether a supplied chart can be recovered. Keep the three/two/one allocation. The audit replications used exact small controls and existing proof archives, within the tighter operational budget in the current brief. The following tests are available across handbacks.
