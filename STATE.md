@@ -2,6 +2,8 @@
 
 ## Lean-checked pointwise loss at five-row junctions · November 29, 2026
 
+The supervisor independently rebuilt signed revisions `95549e98` and `54f0569d` together from the latter archive using Lean 4.19.0 at trust level zero. Both declarations reported the axiom dependencies below, and the integer-address comparison agreed on all 384 prints. The attaining completion takes the source assignment as input.
+
 At either fixed anchor, both printers preserve the exact minimum loss at every fixed shared source assignment. Lean 4.19.0 verifies the universal lower bound, an explicit attaining physical word, the integer address decoder and the distinctness of all three names in every printed row. `FiveRow.pointwiseMinimum` uses `propext`. The positive-integer version `FiveRow.numberedPointwiseMinimum` uses `propext` and `Quot.sound`. An independent replay matched 16,896 signed rows and rescored 12,288 complete words. The remaining constructive step is to find the source assignment at the required absolute loss. [Theorems, pinned build and source argument](branches/lean-pointwise-loss-for-both-five-row-printers.md)
 
 ## Genuine split-walk donors beyond the earlier receiver certificate · November 29, 2026
