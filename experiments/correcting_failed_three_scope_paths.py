@@ -4,6 +4,7 @@ from fractions import Fraction as F
 from math import prod
 from random import SystemRandom
 
+from common_target_sector_coupling import sector_from_past
 from degree_matching_for_three_junction_paths import tied_packet_centers
 from paired_winding_at_native_junctions import restrict
 from perfect_fano_winding import exact_boundary, exact_choice
@@ -16,26 +17,6 @@ from winding_at_signed_five_row_junctions import COLD, complete_source_word
 
 def rational_coin(chance, rng):
     return chance >= 1 or rng.randrange(chance.denominator) < chance.numerator
-
-
-def sector_from_past(count, accept, rng):
-    """Couple all sectors using random oriented pair moves, newest map first."""
-    image = list(range(count))
-    sizes = [1]*count
-    distinct = count
-    while distinct > 1:
-        source = rng.randrange(count)
-        target = rng.randrange(count-1)
-        if target >= source:
-            target += 1
-        old, new = image[source], image[target]
-        if old != new and accept(source, target):
-            image[source] = new
-            sizes[old] -= 1
-            sizes[new] += 1
-            if not sizes[old]:
-                distinct -= 1
-    return image[0]
 
 
 def clipped_table(start, finish, level):
