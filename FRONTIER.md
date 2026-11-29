@@ -150,7 +150,7 @@ Above the cubic or quadratic orbit-size threshold the sufficient finite paramete
 
 ## A physical certificate on perturbed noisy-parity rows · November 29, 2026
 
-The verified-word edit boundary on certified supports is three quarters. For exact clean hosts equality remains open. A separate question on the thirty-pivot inputs is whether adaptive deletion, choice of a bounded-density reference and arbitrary hidden original clauses can defeat the matching-star obstruction on a positive fraction of retained rows. [Three-quarters edit theorem](branches/the-three-quarters-edit-threshold-for-a-strict-passing-word.md)
+The general hidden-support escape for the thirty-pivot family is closed. A four-gauge averaging algorithm exhibits a discrepancy word for any proposed host with substantial retained matching mass. A separate size bound gives $O(kB\beta^2)$ retained fraction asymptotically at fixed $k,B$ and small tolerance. Equality at three quarters on the exact clean hosts remains open. [Hidden-support bound](branches/how-many-matching-star-rows-can-belong-to-a-hidden-certified-support.md)
 
 ## First tests under the research portfolio
 

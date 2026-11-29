@@ -1,5 +1,9 @@
 # Research state
 
+## How much of a thirty-pivot source can come from an unsigned support certificate · November 29, 2026
+
+Even allowing arbitrary original filler and a bounded-density reference chosen after the instance, retaining one quarter of the balanced matching-star rows forces true original cubic discrepancy above $0.0256-o(1)$, or $0.0361-o(1)$ on the actual growing-girth family. Both bounds have algorithms that output and score a witnessing word on a supplied host. A bounded-density reference also forces the number of unweighted host clauses per site to grow at least quadratically in inverse accuracy at fixed density bound. [Hidden-support bound](branches/how-many-matching-star-rows-can-belong-to-a-hidden-certified-support.md)
+
 ## Sharp edit radius for a verified original-clause word · November 29, 2026
 
 A common hyperplane on conditioned moments constructs a strict passing word on every satisfiable received formula at each fixed edit fraction below three quarters of a sufficiently accurate original support. It uses only the received clauses. Above three quarters, finding such a word is SAT-hard even with the clean explicit host and edit locations supplied. At equality every positive discrepancy tolerance admits a simple connected hard example by installing a small positive part of the hard instance in the original. Equality on the exact regular design or the uniform critical sample remains open. [Three-quarters edit theorem](branches/the-three-quarters-edit-threshold-for-a-strict-passing-word.md)
