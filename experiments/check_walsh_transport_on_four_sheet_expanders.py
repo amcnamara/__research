@@ -3,7 +3,9 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import permutations,product
+from math import prod
 from random import Random
+from unittest.mock import patch
 
 import networkx as nx
 
@@ -83,7 +85,7 @@ def cayley_arcs():
             excluded.update((u,v))
             excluded.update(cover.graph[u])
             excluded.update(cover.graph[v])
-        assert len(pairs)*72>=len(wrong)>3*len(cover.graph)/8
+        assert len(pairs)*72>=len(wrong)>9*len(cover.graph)/16
         assert cover.graph.subgraph([v for e in pairs for v in e]).number_of_edges()==len(pairs)
         packed.append(len(pairs))
     return len(cover.graph),len(cover.voltages),checked,(min(packed),max(packed))
@@ -121,6 +123,36 @@ def exact_frustration(codes):
     return 36-best
 
 
+def exact_frame_distance(codes):
+    best = 36
+    for left in product(range(4),repeat=6):
+        matches = 0
+        for v in range(6,12):
+            votes = Counter(left[u]^codes[u,v] for u in range(6))
+            matches += max(votes.values())
+        best = min(best,36-matches)
+    return best
+
+
+def corrected_moments():
+    # Enumerate binary and ternary endpoint variables, keeping arbitrary exterior fields.
+    checked = 0
+    states = list(product(range(3),repeat=4))
+    edges = [(0,1),(0,3),(2,1),(2,3)]
+    for trial in range(9):
+        base = [prod(F(1+(2*i+x+trial)%5,5) for i,x in enumerate(word)) for word in states]
+        factors = [[F(1+(word[u]+2*word[v]+e+trial)%4,4) for word in states]
+                   for e,(u,v) in enumerate(edges)]
+        true = [b*prod(row[i] for row in factors) for i,b in enumerate(base)]
+        for omitted in product((0,1),repeat=4):
+            chart = [b*prod(row[i] for j,row in enumerate(factors) if not omitted[j]) for i,b in enumerate(base)]
+            moment = sum(p*p/q for p,q in zip(true,chart))*sum(chart)/sum(true)**2
+            assert 1<=moment<=4**sum(omitted)
+            assert all(F(1,4**sum(omitted))<=p/q<=1 for p,q in zip(true,chart))
+            checked += len(states)
+    return checked
+
+
 def signed_table_audit(rows,certificate,rng):
     checked = 0
     for _ in range(8):
@@ -142,7 +174,8 @@ def literal_cases():
     rng = Random(332701)
     graph,codes,negative = fixture()
     minimum = exact_frustration(codes)
-    assert minimum>=9
+    disputed = exact_frame_distance(codes)
+    assert (minimum,disputed)==(10,17)
     checked = 0
     fixed_counts = []
     for mode in ("unfixed","fixed","noncommuting"):
@@ -183,7 +216,7 @@ def literal_cases():
                 assert any(p[q[i]]!=q[p[i]] for _,tables in certificate.orbits
                            for p in tables for q in tables for i in range(len(p)))
     assert fixed_counts[:2]==[0,8]
-    return 6**6,minimum,checked,fixed_counts
+    return 6**6,minimum,4**6,disputed,checked,fixed_counts
 
 
 def four_word_probe():
@@ -227,12 +260,22 @@ def full_print(decorated,positive):
     printed,rename = scramble(rows,decorated,rng)
     if positive:
         law = FixedOrbitWalshLaw.from_printed(printed)
-        word = law.sample_exact(rng)
+        word = law.sample_omitting([],rng)
         old = {v:word[abs(rename(v))]^(rename(v)<0) for row in rows for v in map(abs,row)}
         loss = literal_loss(printed,word)
         assert literal_loss(rows,old)==loss==3*len(rows)//32
         _,(lo,hi) = law.partition_factors(F(1,1<<2048))
         assert lo==8 and hi/lo<=1+F(1,1<<2048)
+        zeroed = word.copy()
+        for u in law.edges[0][:2]:
+            for i,site in enumerate(law.blocks[u]):
+                name = (1 if site>0 else -1)*law.output_coordinates[abs(site)]
+                zeroed[abs(name)] = (i%2)^(name<0)
+        class RejectRare:
+            def getrandbits(self,bits):
+                return (1<<bits)-1
+        with patch.object(law,"sample_exact",side_effect=(word,zeroed)) as draws:
+            assert law.sample_omitting([0],RejectRare()) is zeroed and draws.call_count==2
         return len(printed),len(word),loss
     cert = WalshOrbitCertificate.from_printed(printed)
     assert not cert.fixed and cert.minimum_bad_bound(3)==9
@@ -243,7 +286,8 @@ if __name__=="__main__":
     print("dual transports and full group orbit sizes",group_enumeration(),flush=True)
     print("growing-family q=17 base vertices, edges and literal Cayley lift arcs",cayley_arcs(),flush=True)
     print("scalar-equivalent tables, separated face scores and local field cases",four_word_probe(),flush=True)
-    print("bent-label shore assignments, sharp fixture misses, signed row checks, fixed phases",
+    print("partially corrected word weights and full moments",corrected_moments(),flush=True)
+    print("label and frame assignments/minima, signed row checks, fixed phases",
           literal_cases(),flush=True)
     for decorated,positive in product((False,True),repeat=2):
         print("shuffled microscopic rows, decorated, fixed sectors",decorated,positive,

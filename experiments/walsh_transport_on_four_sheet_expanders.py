@@ -1,14 +1,16 @@
 """Four-sheet Ramanujan layouts, exact orbit certificates, and fixed-phase native sampling."""
 
 from fractions import Fraction as F
-from math import isqrt
+from math import isqrt,prod
+from random import SystemRandom
 
 import networkx as nx
 
+from heat_bath_at_biased_equality_junctions import bernoulli
 from parity_scores_at_five_row_junctions import COLD,thermal_table
 from recovering_signed_five_row_paths import recover_printed_junctions
 from regular_sector_spectral_sampler import semidefinite
-from sampling_the_bipartite_hadamard_source import bent_phases,power_sum,project
+from sampling_the_bipartite_hadamard_source import bent_phases,power_sum,project,relative_edge
 from sampling_walsh_sources_with_two_sheet_twists import (
     dual_return,permute_raw,recover_edge_frames,transported_walsh_source)
 from self_dual_phases_on_two_sided_walsh_expanders import TwoSidedHadamardLaw
@@ -205,3 +207,24 @@ class FixedOrbitWalshLaw(TwoSidedHadamardLaw):
 
     def edge_score(self,u,v,left,right):
         return power_sum(left,permute_raw(right,self.transport[u,v]))
+
+    def sample_omitting(self,edge_indices,rng=None):
+        """Draw the full proposal that replaces the specified raw edge factors by one."""
+        indices = tuple(edge_indices)
+        if len(set(indices))!=len(indices) or any(not 0<=i<len(self.edges) for i in indices):
+            raise ValueError("expected distinct recovered edge indices")
+        rng = SystemRandom() if rng is None else rng
+        edges = [self.edges[i][:2] for i in indices]
+        names = {}
+        for u in {v for edge in edges for v in edge}:
+            if self.output_coordinates is None:
+                names[u] = self.blocks[u]
+            else:
+                names[u] = tuple((1 if v>0 else -1)*self.output_coordinates[abs(v)] for v in self.blocks[u])
+        floor = relative_edge(self.ratio,0)**len(edges)
+        while True:
+            word = self.sample_exact(rng)
+            raw = {u:sum((word[abs(v)]^(v<0))<<i for i,v in enumerate(block)) for u,block in names.items()}
+            weight = prod(relative_edge(self.ratio,abs(self.edge_score(u,v,raw[u],raw[v]))) for u,v in edges)
+            if bernoulli(floor/weight,rng):
+                return word
