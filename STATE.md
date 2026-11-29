@@ -1,5 +1,9 @@
 # Research state
 
+## Polynomial-degree zero-loss moments on an actual regular SAT reduction · November 29, 2026
+
+With separated signed socket repairs, on NO every word fails more than $3s/32$ clauses with probability at least $13/16$, while both complete microscopic printers admit zero-loss Boolean moments of degree $\Omega_D(s^{4/5})$. Increasing fixed polynomial replication reaches every fixed exponent below one. Typical YES also admits identity exterior correlations at zero loss. A single supplied correlation row of mean absolute magnitude above $29/32$ gives a strict passing word at zero ordinary relaxed loss. Its noisy finite control passed both hidden prints. The general algorithm for selecting useful correlations remains open. [Ternary expansion and native moments](branches/zero-loss-native-moments-on-the-full-signed-regular-sat-reduction.md) · [Measured rounding and exact controls](branches/rounding-an-exterior-correlation-row-at-the-original-verifier.md)
+
 ## One parity per regular pivot separates SAT and recovers a supplied perfect fiber · November 29, 2026
 
 On the checked full signed lift, YES has a perfect word missing fewer than $30\cdot2^{-50}P$ of the $P$ star targets. On NO every exterior word misses more than $199P/400$ with probability at least $13/16$. A supplied satisfying profile recovers a perfect native word by elimination and 2-SAT. A one-error basis search also passed the hidden 651,000-row decorated control. The displayed exact target is inconsistent on both promises. On typical lifts every exterior pair requires $\Omega(P^{4/5})$ reads from an arbitrary attainable profile. [Gap and named constructor](branches/one-exterior-parity-per-pivot-on-the-complete-regular-reduction.md) · [Pair-query bounds](branches/how-many-lifted-star-checks-determine-one-exterior-pair.md)
