@@ -1,5 +1,9 @@
 # Research state
 
+## What one cyclic mark certifies on the actual signed lift · November 29, 2026
+
+The compiler's fixed mark estimates all 225 opposite-bank comparisons to within $1/400$ for every exterior word simultaneously. Reordering entire copies preserves the exact signed matching even for disagreeing clones. A separate lower-tail estimate from the 66 possible pivot counts certifies a strict native pass for any attainable marked profile of weight at most $30967P/100000$, with failure at most $\exp(-7\cdot10^{-8}P)$ over the matching and with all successful repairs covered. The error bound verifies the sampling premise of the earlier $337/1100$ Lean theorem. [Exact matching, finite counterexample and numbered threshold](branches/cyclic-marks-under-the-exact-signed-socket-measure.md)
+
 ## One exterior from whole-star comparison errors · November 29, 2026
 
 For the public order of nineteen fixed four-site comparisons per pivot, exact minimization of the number of failing stars takes $2^w\operatorname{poly}(s)$, where $w$ is the maximum prefix and suffix span-intersection dimension. The backtrace gives a strict native pass at fewer than $P/16$ failed stars. On connected satisfiable strips the full comparison span contains no two-site vector, a positive density of pivots must fail, and the algorithm recovers a passing word at growing logarithmic width. On the actual spaced SAT lift, after any deletion of up to $P/16$ stars, over 99.8% of cuts in every whole-star order still have width $\Omega_D(P^{4/5})$. A polynomial algorithm on that image remains open. [All-order SAT width](branches/every-whole-star-order-has-a-wide-interface-on-the-spaced-sat-lift.md) · [Block solver and native controls](branches/recovering-one-exterior-across-small-whole-star-linear-interfaces.md)

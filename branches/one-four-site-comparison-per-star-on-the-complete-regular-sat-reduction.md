@@ -4,6 +4,8 @@ Mark one positive and one negative row at each pivot and compare the pivot bits 
 
 On YES the coherent perfect word misses at most $(1+225/L)2^{-49}$ of the marked checks. Even a $2^{47}$-approximation to the minimum marked distance suffices for original-word reconstruction on the uniform approximation event. On NO, with joint probability at least $13/16$, every word misses more than $199/400$ of the marks and every original word fails the native verifier. Here $L$ denotes copies per base star and $D=3{,}571{,}320$ is the original exterior degree. Producing a suitably low-error profile on general YES instances remains open. For the earlier 60-site checksum, every sixty-approximate nearest profile could still force large original loss on near-odd perfect regular controls. [Whole-star obstruction](the-nearest-whole-star-profile-can-force-native-failure-at-logarithmic-girth.md)
 
+An independent argument using copy permutations in the exact matching verifies the one-sided sampling premise below, strengthens the two-sided error to $1/400$, and gives strict passage at marked fraction at most $30967/100000$ on the typical repaired print. The marked profile may be chosen after seeing that print. [Exact signed-pool audit](cyclic-marks-under-the-exact-signed-socket-measure.md)
+
 ## From a marked profile to a named word
 
 For a signed row $e=(p,a,b)$ write $d_e(x)=1+\#\text{negations of }e+x_{|a|}+x_{|b|}$ over the binary field. This is the raw pivot value required for odd parity. Comparing two such values in one star cancels the pivot. The four exterior names are distinct. Denote by $\rho(x)$ the fraction of mismatches over all $225P$ possible opposite-bank pairs in the $P$ stars and by $\hat\rho(x)$ the fraction among the $P$ marks.

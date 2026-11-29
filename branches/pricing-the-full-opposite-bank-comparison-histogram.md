@@ -8,6 +8,8 @@ as an upper bound on the smaller original loss after optimizing all pivots at \(
 
 For example, **100 disagreements at every pivot guarantee loss at most \(s/12\)**, although the average disagreement rate \(4/9\) exceeds the sharp mean-only threshold \(137/440\). The supremum of mean disagreement rates certified by strict-margin histograms is \(127/264\). The earlier mean-only and one-mark implications both follow from the literal calculation and have been checked in Lean. The one-mark result retains its separate approximation premise on the signed lift. [Parent one-mark theorem](one-four-site-comparison-per-star-on-the-complete-regular-sat-reduction.md) · [Original mean-only proof and equality example](almost-odd-honest-words-and-interpolation-on-the-balanced-shore.md)
 
+The exact signed-socket audit supplies the probabilistic premise for the marked theorem below. A tilt of the same 66 finite prices, tight at counts 0 and 137, certifies a $30967/100000$ marked fraction on the genuine regular lift. Its finite integer inequalities also passed the pinned Lean kernel. [Conditioned cyclic marks](cyclic-marks-under-the-exact-signed-socket-measure.md)
+
 ## Price one star, then choose one orientation for the whole word
 
 Let \(i,j\) count equal exterior literal truth pairs on the positive and negative banks. On opposite banks the requested pivot bits disagree precisely when both pairs are equal or both are unequal. Thus
