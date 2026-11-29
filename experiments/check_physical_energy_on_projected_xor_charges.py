@@ -98,7 +98,7 @@ def planted_cycle(h):
     return len(law), marginals, len(left)
 
 
-def true_gap(h=7):
+def gap_fixture(h=7):
     header = header_triples(h)
     body = tuple((a+1, h+b+1, 2*h+c+1) for c, a, b in product(range(h), repeat=3)
                  if not a == b == c)
@@ -108,6 +108,13 @@ def true_gap(h=7):
     slices = [rng.getrandbits(square) for _ in range(h)]
     slices = [v ^ full if v >> (i*h+i) & 1 else v for i, v in enumerate(slices)]
     charges = sum(((slices[c-2*h-1] >> ((a-1)*h+b-h-1)) & 1) << i for i, (a, b, c) in enumerate(body))
+    return header, body, charges, slices
+
+
+def true_gap(h=7):
+    header, body, charges, slices = gap_fixture(h)
+    square = h*h
+    full = (1 << square)-1
     checks = charge_checks(header, body)
     assert any((w & charges).bit_count() % 2 for w in checks)
     row = (1 << h)-1
