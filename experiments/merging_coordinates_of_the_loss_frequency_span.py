@@ -7,9 +7,7 @@ from reprinting_ordinary_loss_at_binary_rank import OrdinaryRankPrint, _compact_
 from sampling_separable_native_loss import active_bits
 
 
-def mergeable_pair(directions, width):
-    """Find two nonincident sites whose unit vectors differ modulo the frequency span."""
-    directions = tuple(directions)
+def _quotient_syndromes(directions, width):
     rows = echelon(directions)
     syndromes = []
     for i in range(width):
@@ -20,6 +18,13 @@ def mergeable_pair(directions, width):
             syndromes.append(remainder)
         else:
             syndromes.append(1 << i)
+    return syndromes
+
+
+def mergeable_pair(directions, width):
+    """Find two nonincident sites whose unit vectors differ modulo the frequency span."""
+    directions = tuple(directions)
+    syndromes = _quotient_syndromes(directions, width)
     neighbors = [0]*width
     for mask in directions:
         for i in active_bits(mask):
@@ -31,23 +36,53 @@ def mergeable_pair(directions, width):
     return None
 
 
-def _merge_mask(mask, i, j):
-    """Identify old input bits i,j, then remove position j from the numbering."""
-    if mask & (1 << j):
-        mask ^= (1 << i) | (1 << j)
+def puncturable_site(directions, width):
+    """Find a site whose deletion is injective and shortens only current triples."""
+    directions = tuple(directions)
+    syndromes = _quotient_syndromes(directions, width)
+    forbidden = 0
+    for mask in directions:
+        if mask.bit_count() < 3:
+            forbidden |= mask
+    return next((i for i in range(width) if syndromes[i] and not forbidden & (1 << i)), None)
+
+
+def _drop_site(mask, j):
     below = (1 << j)-1
     return (mask & below) | ((mask >> 1) & ~below)
 
 
-class MergedProfilePrint(OrdinaryRankPrint):
-    """A same-row-count proper print on g ≤ r+floor(log2(g+1)) live sites, plus padding."""
+def _merge_mask(mask, i, j):
+    """Identify old input bits i,j, then remove position j from the numbering."""
+    if mask & (1 << j):
+        mask ^= (1 << i) | (1 << j)
+    return _drop_site(mask, j)
 
-    def __init__(self, rows, *, names=None):
+
+class MergedProfilePrint(OrdinaryRankPrint):
+    """A same-row-count proper print, with explicit original named fibers.
+
+    The default preserves all four truth counts with 2^(g-r)-1 ≤ g live
+    sites. With decorated_weights_only=True, safe punctures may send original
+    triples to pairs and give 2(2^(g-r)-1) ≤ g. The decorated printer on these
+    compact clauses has the correct junction law. If punctures occurred, bare
+    weights require the tagged original truth_counts(compact). This method,
+    thermal_mass, exact_native and complete_native always describe the original
+    source, including when its literal counts differ from the reprinted ones.
+    """
+
+    def __init__(self, rows, *, names=None, decorated_weights_only=False):
         super().__init__(rows, names=names)
-        self.preserve_profile = True
+        self.decorated_weights_only = decorated_weights_only
         clusters = [1 << v for v in self.union]
+        punctures = []
         projected = {old: gather(old, self.union) for old in self.spectrum}
         while True:
+            site = puncturable_site(projected.values(), len(clusters)) if decorated_weights_only else None
+            if site is not None:
+                punctures.append(clusters.pop(site))
+                projected = {old: _drop_site(mask, site) for old, mask in projected.items()}
+                continue
             pair = mergeable_pair(projected.values(), len(clusters))
             if pair is None:
                 break
@@ -55,14 +90,18 @@ class MergedProfilePrint(OrdinaryRankPrint):
             clusters[i] |= clusters.pop(j)
             projected = {old: _merge_mask(mask, i, j) for old, mask in projected.items()}
         self.clusters = tuple(clusters)
+        self.punctures = tuple(punctures)
+        self.preserve_profile = not punctures
         self.base_width = len(clusters)
         self.width = max(3, self.base_width) if self.original else 0
-        assert (1 << (self.base_width-self.rank))-1 <= self.base_width
+        needed = (1 << (self.base_width-self.rank))-1
+        assert (2*needed if decorated_weights_only else needed) <= self.base_width
         self.layers = [Counter() for _ in range(4)]
         for old, weight in self.spectrum.items():
             mask = projected[old]
-            assert mask.bit_count() == old.bit_count()
-            self.layers[mask.bit_count()][mask] += weight
+            shortened = old.bit_count() == 3 and mask.bit_count() == 2
+            assert mask.bit_count() == old.bit_count() or (decorated_weights_only and shortened)
+            self.layers[old.bit_count()][mask] += weight
         target_names = {v+1: i+1 for i, cluster in enumerate(clusters) for v in active_bits(cluster)}
         self.rows = _compact_rows(self.original, target_names, self.width)
 
