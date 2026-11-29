@@ -91,8 +91,8 @@ def probe_native(clauses):
     return received_probe(*recover_parity_scopes(clauses))
 
 
-def old_xor_word(clauses):
-    """Recognize complete parity-corner packets with multiplicity and find a verified perfect word."""
+def _recognized_xor_word(clauses, randbits):
+    clauses = tuple(clauses)
     groups = defaultdict(Counter)
     names = sorted({abs(x) for c in clauses for x in c})
     ids = {v:i for i,v in enumerate(names)}
@@ -114,10 +114,36 @@ def old_xor_word(clauses):
     solution = solve_rows(equations,len(names))
     if solution is None:
         return None
-    old = {v:(solution[0]>>i)&1 for i,v in enumerate(names)}
+    bits, basis = solution
+    if randbits is not None:
+        directions = [row for row in basis if row]
+        if directions:
+            seed = randbits(len(directions))
+            if not 0 <= seed < 1 << len(directions):
+                raise ValueError("randbits returned a value outside the requested bit width")
+            for j, row in enumerate(directions):
+                if seed >> j & 1:
+                    bits ^= row
+    old = {v:(bits>>i)&1 for i,v in enumerate(names)}
     if not all(any(old[abs(x)]^(x<0) for x in c) for c in clauses):
         raise ArithmeticError("the eliminated word failed an original clause")
     return old
+
+
+def old_xor_word(clauses):
+    """Recognize complete parity-corner packets with multiplicity and find a verified perfect word."""
+    return _recognized_xor_word(clauses, None)
+
+
+def uniform_old_xor_word(clauses, randbits):
+    """Sample a verified perfect word using one fair bit per free coordinate.
+
+    Contradictory complete banks return None. Incomplete banks raise ValueError.
+    The sampler requests no random bits in either case or for a unique solution.
+    """
+    if not callable(randbits):
+        raise TypeError("randbits must supply the requested number of independent fair bits")
+    return _recognized_xor_word(clauses, randbits)
 
 
 def xor_energy_on_promise(source, epsilon=Fraction(1,128)):
