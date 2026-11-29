@@ -146,14 +146,17 @@ class PhysicalCycleEncoder:
         return all(any(prefix[abs(v) - 1] == (v > 0) for v in row) for row in self.clauses)
 
     def emit(self, prefix, tape):
-        if len(prefix) > self.variables or any(v not in (0, 1) for v in prefix):
-            raise ValueError("invalid old prefix")
         u, v, rank, extra = tape
         tags = self.tags(prefix)
         if not 0 <= rank < len(tags) or not 0 <= extra < (1 << self.extra_bits):
             raise ValueError("tape outside the tag or switch range")
         mask = tags[rank] | (extra << self.tag_bits)
-        query, pad = self.printing.encode(self.signs, self.length, u, v, mask)
+        return self.emit_switches(prefix, u, v, mask)
+
+    def emit_switches(self, prefix, u, v, switches):
+        if len(prefix) > self.variables or any(bit not in (0, 1) for bit in prefix):
+            raise ValueError("invalid old prefix")
+        query, pad = self.printing.encode(self.signs, self.length, u, v, switches)
         known = self.known(prefix)
         return query, ((known, known) if known is not None else (pad, pad ^ 1))
 
