@@ -160,16 +160,22 @@ def fourier_interval(system, eta, epsilon, pin_interval, packing=None):
         return F(0), F(0)
     if not system.rank:
         return pin_interval(0, 0, epsilon)
-    rank = system.rank
     height, tail, count, lower_factor = fourier_budget(system, eta, epsilon, packing)
+    if packing is None:
+        words = (sum(1 << j for j in subset) for size in range(1, height+1)
+                 for subset in combinations(range(system.rank), size))
+    else:
+        words = packing.light_words(height)
+    return retained_character_interval(system, eta, epsilon, pin_interval,
+                                       words, tail, count, lower_factor)
+
+
+def retained_character_interval(system, eta, epsilon, pin_interval, words, tail, count, lower_factor):
+    """Use distinct nonzero retained characters and upper bounds on mass omitted and count."""
+    rank = system.rank
     accuracy = epsilon*lower_factor/(64*count)
     base_lo, base_hi = pin_interval(0, 0, accuracy)
     lo, hi = base_lo-tail*base_hi, base_hi+tail*base_hi
-    if packing is None:
-        words = (sum(1 << j for j in subset) for size in range(1, height+1)
-                 for subset in combinations(range(rank), size))
-    else:
-        words = packing.light_words(height)
     for dual in words:
         mask = sign = 0
         for j in sites(dual):
@@ -248,16 +254,23 @@ class AffineParityPath:
     def packed_envelope(self):
         return BasisEnvelope(self.system.columns, self.system.rank, self.basis_packing.bases, self.eta)
 
+    @cached_property
+    def layered_envelope(self):
+        from layered_column_bases_on_the_physical_xor_path import path_envelope
+        return path_envelope(self)
+
     def stage_at(self, mask, word):
         if not mask:
             return self.local.stage
         extra = {self.edges[i]: (word >> i) & 1 for i in sites(mask)}
         return ParityStage(self.local.stage.source, self.local.stage.syndromes | extra, self.copies)
 
-    def count_interval(self, epsilon, method='auto', disjoint_bases=()):
+    def count_interval(self, epsilon, method='auto', disjoint_bases=(), *, internal=None):
         epsilon = F(epsilon)
         if not 0 < epsilon <= 1:
             raise ValueError('relative accuracy must be in (0,1]')
+        if internal is not None and method != 'layered':
+            raise ValueError('an internal column set requires the layered method')
         system = self.system
         if not system.consistent:
             return F(0), F(0)
@@ -268,7 +281,14 @@ class AffineParityPath:
                 for name, packing in (('fourier', None), ('packing', self.packed_envelope)):
                     _, _, count, lower = fourier_budget(system, self.eta, epsilon, packing)
                     costs[name] = F(count, lower)
+                if min(costs.values()) > 2 and all(self.layered_envelope.ranks):
+                    from layered_column_bases_on_the_physical_xor_path import layered_fourier_budget
+                    _, _, count, lower = layered_fourier_budget(self.layered_envelope, epsilon)
+                    costs['layered'] = F(count, lower)
                 method = min(costs, key=costs.get)
+        if method == 'layered':
+            from layered_column_bases_on_the_physical_xor_path import layered_count_interval
+            return layered_count_interval(self, internal, epsilon)
         if method == 'distance':
             distance = system.distance_from_bases(disjoint_bases)
             error = ((1 << system.rank)-1)*self.eta**distance
@@ -289,13 +309,13 @@ class AffineParityPath:
             hi += upper
         return lo, hi
 
-    def observation_probability(self, epsilon, method='auto', disjoint_bases=()):
+    def observation_probability(self, epsilon, method='auto', disjoint_bases=(), *, internal=None):
         accuracy = F(epsilon)/4
-        lo, hi = self.count_interval(accuracy, method, disjoint_bases)
+        lo, hi = self.count_interval(accuracy, method, disjoint_bases, internal=internal)
         base_lo, base_hi = local_interval(self.local.stage, accuracy)
         return F(lo, base_hi), min(F(1), F(hi, base_lo))
 
-    def atom_probability(self, parents, completion, epsilon, method='auto', disjoint_bases=()):
+    def atom_probability(self, parents, completion, epsilon, method='auto', disjoint_bases=(), *, internal=None):
         mass = self.local.stage.atom_weight(parents, completion)
         if not mass:
             return F(0), F(0)
@@ -304,7 +324,7 @@ class AffineParityPath:
                    for i, group in enumerate(self.local.stage.edge_groups))
         if not self.system.accepts(word):
             return F(0), F(0)
-        lo, hi = self.count_interval(epsilon, method, disjoint_bases)
+        lo, hi = self.count_interval(epsilon, method, disjoint_bases, internal=internal)
         return F(mass, hi), min(F(1), F(mass, lo))
 
     def _word(self, bits):
@@ -339,11 +359,16 @@ class AffineParityPath:
         stages = (self.stage_at(self.system.mask, word) for word in self.system.solutions())
         return disjoint_stage_sampler(self.local.body, stages)
 
-    def prepare_sampler(self, method='auto', disjoint_bases=()):
+    def prepare_sampler(self, method='auto', disjoint_bases=(), *, internal=None):
         system = self.system
+        if internal is not None and method != 'layered':
+            raise ValueError('an internal column set requires the layered method')
         if not system.consistent:
             raise ValueError('the affine observation is inconsistent')
         if not system.rank:
+            if method == 'layered' and internal is not None:
+                from layered_column_bases_on_the_physical_xor_path import path_envelope
+                path_envelope(self, internal)
             return self.local.prepare_sampler()
         rates = [self.eta**len(bank) for bank in system.banks]
         if method == 'auto':
@@ -351,12 +376,19 @@ class AffineParityPath:
             costs = {'pivots': pivot_cost, 'enumerate': 1 << system.nullity}
             if system.nullity:
                 costs['packing'] = self.packed_envelope.normalizer/self.packed_envelope.lower
+            if min(costs.values()) > 2 and all(self.layered_envelope.ranks):
+                costs['layered'] = self.layered_envelope.normalizer/self.layered_envelope.lower
             method = min(costs, key=costs.get)
         if method == 'enumerate':
             choose = self._enumeration_sampler()
             return lambda rng=None: choose(SystemRandom() if rng is None else rng)
-        if method not in ('pivots', 'distance', 'packing', 'reject'):
+        if method not in ('pivots', 'distance', 'packing', 'layered', 'reject'):
             raise ValueError('unknown sampling method')
+        if method == 'packing':
+            envelope = self.packed_envelope
+        if method == 'layered':
+            from layered_column_bases_on_the_physical_xor_path import path_envelope
+            envelope = self.layered_envelope if internal is None else path_envelope(self, internal)
         distance = system.distance_from_bases(disjoint_bases) if method == 'distance' else 1
         base_draw = self.local.prepare_sampler()
         bank_mask = sum(1 << i for bank in system.banks for i in bank)
@@ -370,11 +402,11 @@ class AffineParityPath:
                     if system.accepts(word):
                         return bits, colors
                     continue
-                if method in ('distance', 'packing'):
+                if method in ('distance', 'packing', 'layered'):
                     entries = self.output_entries(system.support, bits, colors)
                     means = {i: prod(1-2*p for _, p in seq) for i, seq in entries.items()}
-                    if method == 'packing':
-                        dual, weight = self.packed_envelope.propose(rng)
+                    if method != 'distance':
+                        dual, weight = envelope.propose(rng)
                         chosen = complete_flagged_syndromes(system, means, dual, weight, rng)
                     else:
                         chosen = flagged_syndromes(system, means, self.eta, distance, rng)
