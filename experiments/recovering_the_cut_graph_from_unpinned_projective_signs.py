@@ -62,7 +62,24 @@ def voted_weak_model(geometry, signs, ratio=Q(1, 2)):
     center = solve_gf2(equations)
     if center is None:
         raise ValueError("corrected all-strong line equations are inconsistent")
-    return WeakProjectiveSites(geometry, signs, center, ratio, weak)
+    try:
+        return WeakProjectiveSites(geometry, signs, center, ratio, weak)
+    except ValueError:
+        if not weak or len(weak) > 2 * (n.bit_length() - 1) or 12 * len(weak) >= n:
+            raise
+    # Different fillings leave the corrected strong section fixed and can lower the outside degree.
+    sites = sorted(weak)
+    strong = [geometry.stars[a] for a in range(1, n) if a not in weak]
+    errors = geometry.syndrome(center) ^ signs
+    word = center
+    for step in range(1, 1 << len(sites)):
+        a = sites[(step & -step).bit_length() - 1]
+        word ^= 1 << (a - 1)
+        errors ^= geometry.stars[a]
+        degree = max((errors & star).bit_count() for star in strong)
+        if 12 * (degree + len(weak)) < n:
+            return WeakProjectiveSites(geometry, signs, word, ratio, weak)
+    raise ValueError("all fillings of the measured weak set fail the outside defect bound")
 
 
 def candidate_clusters(geometry, weak):

@@ -16,10 +16,10 @@ from sampling_signed_projective_line_quartets import complete_minimum_source_wor
 from winding_at_signed_five_row_junctions import complete_source_word, floor_log2
 
 
-def odds_denominator(ratio, four_times_price, cap):
-    exponent = floor_log2(1 / ratio) * four_times_price // 4
+def odds_denominator(ratio, price_numerator, cap, *, divisor=4):
+    exponent = floor_log2(1 / ratio) * price_numerator // divisor
     if exponent < cap:
-        exponent = floor_log2(1 / ratio**four_times_price) // 4
+        exponent = floor_log2(1 / ratio**price_numerator) // divisor
     return 1 << min(cap, exponent)
 
 
@@ -144,24 +144,26 @@ class BipartiteClusterLaw:
 
 
 class BipartiteNativeGenerator:
-    def __init__(self, geometry, signs, ratio, weight, fill, minimize):
+    weak_solver = staticmethod(BipartiteClusterLaw)
+
+    def __init__(self, geometry, signs, ratio, weight, fill, minimize, **law_options):
         self.geometry, self.weight, self.ratio = geometry, weight, ratio
         self.fill, self.minimize = fill, minimize
         self.graph = RecoveredCutGraph(geometry, signs, ratio if ratio < 1 else Q(1, 2))
-        self.weak = BipartiteClusterLaw(self.graph)
+        self.weak = self.weak_solver(self.graph, **law_options)
 
     @classmethod
-    def joined(cls, source, t=COLD):
+    def joined(cls, source, t=COLD, **law_options):
         t = Q(t)
         _, slices, transfer = inner_tables(source.decorated, t)
         def fill(port, rng):
             values = source._sources(port, rng, slices)
             return source._output(complete_source_word(source.rows, source.decorated, t, values, rng))
         return cls(source.geometry, source.signs, transfer.ratio, transfer.fixed_anchor[0],
-                   fill, source.complete_at_ports)
+                   fill, source.complete_at_ports, **law_options)
 
     @classmethod
-    def single(cls, rows, decorated=False, t=COLD, coordinates=None):
+    def single(cls, rows, decorated=False, t=COLD, coordinates=None, **law_options):
         t = Q(t)
         if not 0 < t <= 1:
             raise ValueError("physical activity must lie in (0,1]")
@@ -178,14 +180,14 @@ class BipartiteNativeGenerator:
             return output(complete_source_word(rows, decorated, t, bits(port), rng))
         def minimize(port):
             return output(complete_minimum_source_word(rows, decorated, bits(port)))
-        return cls(geometry, signs, bad / good, good, fill, minimize)
+        return cls(geometry, signs, bad / good, good, fill, minimize, **law_options)
 
     @classmethod
-    def from_printed(cls, printed, t=COLD, *, joined=True):
+    def from_printed(cls, printed, t=COLD, *, joined=True, **law_options):
         if joined:
-            return cls.joined(ProjectivePortSource.from_printed(printed), t)
+            return cls.joined(ProjectivePortSource.from_printed(printed), t, **law_options)
         rows, decorated, coordinates = recover_printed_junctions(printed)
-        return cls.single(rows, decorated, t, coordinates)
+        return cls.single(rows, decorated, t, coordinates, **law_options)
 
     def minimum_word(self):
         return self.minimize(self.weak.ground)
