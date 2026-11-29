@@ -110,7 +110,13 @@ def physical_grid_sweeps(repetition, free_degree=4):
     except ValueError:
         # The split-block Dirichlet comparison is uniform over whole-cell pins.
         if type(repetition) is int and repetition >= 1 and free_degree in range(5):
-            gain, _, _, _ = calibrated_bounds()
-            if repetition * gain <= F(2, 5):
+            gain, maximum, _, _ = calibrated_bounds()
+            beta = repetition*gain
+            if beta <= F(2, 5):
                 return 64
+            if repetition <= maximum and free_degree <= 2:
+                # An interval refresh contracts on each free path or cycle. Splicing
+                # two interval words transfers the bound to the original cell update.
+                length = 1 << (2+ceil(3*beta))
+                return 4*length*(1 << ceil(24*beta))
         raise
