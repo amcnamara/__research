@@ -4,6 +4,10 @@
 
 For every raw assignment on the numbered side-thirteen lift, Lean checks $2V(\mathrm{dec}(w))\le H(w)-4G$ from the explicit $12/13$ MGG spectral gap. The actual integer-site encoder attains equality and recovers each old literal for either reference bit. All six audited declarations use only propext and Quot.sound. The external gap is a parameter of the lower bound. The clean replay matched 224,256 signed triples, 64 full encodings and 24 damaged or boundary words. [Proof and literal replay](branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
 
+## Six and seven occurrences without a girth condition · November 29, 2026
+
+For connected pair-linear sources with at most six occurrences and at least 370 sites, one deterministic signed-pair cut or its complement passes the original $3s/32$ test on every signing. A missed cut on a smaller input leaves a clique forest for exact ternary optimization. On connected degree-seven Steiner systems joined by proper triples, a polynomial menu using only relative signs within rows has exponentially small passing probability on some perfect signing. The full source gives a perfect word directly, including after physical renaming and switches. [Sharp pair-data boundary and native words](branches/a-signed-cut-or-an-exact-clause-forest-at-the-ordinary-cutoff.md)
+
 ## Projective field scores through shared variables · November 29, 2026
 
 Returning zero predicts the exact witness score with error at most $\exp[-\alpha N/(q+1)^3]$ on every signed ternary formula whose scopes have a fractional matching of weight $\alpha N$. All regular ternary scopes have $\alpha=1/3$, even at unbounded occurrence. At a single hub the exact support on signed stars vanishes whenever $q=o(N)$. With a bounded set of shared variables and bounded residual components a projective table computes the exact probability in polynomial time in input length and field order. The unrestricted field exponent remains open. [Bound, exact star and counter](branches/typical-zero-field-scores-after-separating-shared-variables.md)
