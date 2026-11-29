@@ -2295,3 +2295,7 @@ Signed 008af927 gives $\log_2 s+O(1)$ worst optimal reads at width two and a mix
 ## November 29, 2026 · Randomized witness search and stopped lists
 
 Signed 5667f218 gives distributional expected $\Omega(sv^{2-o(1)})$ true classical queries for bounded-error search on uniquely answered tables. Signed ff75e18c charges improvement over any prior list to its mean stopped cost. Five clean-archive suites passed, including 50,582 flagged prefixes, 278 likelihood reversals, 131,072 full block tuples, 192 stopped references and 51 optimized list payoffs. Array addressing through a coherent oracle and efficient ordinary-time witnesses retain separate obligations. [Proofs](../branches/randomized-query-lower-bounds-for-bounded-witness-relations.md) · [List tradeoff](../branches/stopped-search-with-a-list-of-possible-cubic-defects.md)
+
+## November 29, 2026 · Coherent cubic defect search with verified names
+
+Signed f2e464aa proves the square-root unique-defect locator bound and the exact $K_4$ read curve $1/4,1/4,3/4,1$. Signed cf96ecd7 prices arbitrary Boolean inner functions and their named cell retrieval, including $\Omega(\sqrt s\,v^{1.5-o(1)})$ hard verified relations. Five clean suites passed, including 49,664 fiber means, 256 true circuit outputs, 30,048 signed adversary entries and 4,064 actual cell extractions. The conditional ordinary-time objective remains open. [Proof and circuits](../branches/coherent-queries-to-a-uniquely-violated-cubic-charge.md) · [Named relation](../branches/pricing-a-quantum-cell-name-after-a-cubic-defect-search.md)
