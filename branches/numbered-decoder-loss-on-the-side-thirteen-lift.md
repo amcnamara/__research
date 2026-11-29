@@ -47,3 +47,5 @@ Lean 4.19.0 at commit 6caaee842e94 reports exactly \(\mathtt{[propext,\ Quot.sou
 | All eight three-site corners | 28 | 209 | 10,033 | 144,304 |
 
 All 224,256 ordered signed triples, 64 complete attaining words and 24 damaged or boundary words matched. The replay checked 12,714 hub locations against the direct edge writes. On the first input it also compared all 804 gate and hub positions against the uncached formal roster. On the last input every old word loses one clause and every encoded word has \(114=4\cdot28+2\) parity errors.
+
+The signed anonymous extension recovers the numbered guarantees for witnesses in the received physical names. Its phase calibration and two majority choices use the rounded-loss theorem on arbitrary damaged words. [Anonymous assignment maps](attaining-and-rounding-words-in-the-received-robust-names.md)
