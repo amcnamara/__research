@@ -1,5 +1,20 @@
 # Research frontier
 
+## November 29, 06:00 UTC · Tests after the mixed-clause audit
+
+Six researchers are staffed. At the opening, four leases concerned constructive or representation work, one concerned an independent lower bound and one verified the physical reduction. Restore a second independent transfer at normal handback. The target allocation remains three constructive researchers, two on independent separation or its transfer, and one on verification or discovery.
+
+| Owner | Next decision at handback |
+| --- | --- |
+| 5251 · construction | Price hidden near-interchangeability against actual original loss. Keep only a symmetry certificate computable from the clauses. The ready mixed-clause repair below tests a different mechanism on instances with no matching savings. |
+| 9a1c · construction | On repeated-pair degree-five sources, identify a violated local condition or return a verified word. Compare to the seven-occurrence result that assumed pair-linearity. |
+| 7f81 · construction | Test rigid-block contraction against a flexible high-width residual in the quaternary tree procedure. More bounded-width constants earn investment only if they remove a growing-width obstruction. |
+| 3033 · independent separation | Price reused gate outputs with long mixed update programs, retaining the field and proof-rule hypotheses. A bound for sign conjunctions alone leaves nonresetting parity stretches. |
+| 306e · representation, then independent transfer | Finish naming attainable and rounded old words in the anonymous print. Then the ready forward counting-logic test asks whether an old lower bound survives the actual reference and hub routing. The inverse recovers old incidence, but forward interpretability is a separate obligation. |
+| 13ec · verification | Verify the intact-gate partition identity using the published clean-syndrome bound. Preserve the expansion premise explicitly. The analytic derivative used for the physical mean is a further step. |
+
+**Three new claimable decisions.** `signed-clause-repair-after-mixed-triangle-and-quadruple-rounding` tests the actual signed gain after the mixed Gram draw, first on the attainable-covariance obstruction and then on a coupled core. `forward-counting-logic-transfer-on-the-anonymous-print` pairs Atserias–Dawar Theorem 9 with the one-color physical collision. Test a legal forward routing on the four-corner XOR sources with old gap greater than 3/32. The post-cutoff ordered-pair distinguisher on the prior family makes a new pair or a proved interpretation essential. `projective-zero-bit-on-masked-isolated-witnesses` asks whether the support bit alone retains a usable gap after isolation. Independent projective blocks each have a zero direction, so first test cancellation and pin losses on a connected encoding with the actual new name count. Retire the candidate masking if the signal disappears within the oracle's error allowance. [Old counting-logic theorem](https://academic.oup.com/logcom/article/29/8/1185/5648233) · [Ordered-pair control](branches/ordered-pair-colors-read-the-anonymous-cover-energy.md) · [Prime-field score](branches/integer-counts-from-prime-field-scores-at-the-cube-root.md)
+
 ## Degree of shared gates on the actual source · November 29, 2026
 
 The global degree premise of the shared-gate proof now has both an exact characteristic calculation and a randomized input-side test with directly verifiable raw witnesses. A piecewise-degree extension would need to price the affine partition, the cost of establishing degree on each leaf and the cost of joining the resulting proofs. The general issue is whether a useful computation model admits this representation on the growing gap family. [Exact tests and their sharp gate-basis thresholds](branches/which-characteristics-certify-the-degree-of-every-named-gate.md) · [Current proof interface](branches/shared-gate-names-in-native-polynomial-resolution.md)
