@@ -4,13 +4,10 @@ import argparse
 import ast
 from collections import Counter
 from itertools import product
-import os
-from pathlib import Path
 from random import Random
 import re
-import subprocess
-import tempfile
 
+from checked_lean_closure import checked_lean
 from sampler_local_views import mgg_edges
 
 
@@ -91,28 +88,7 @@ def check_graph(side):
 
 
 def build(executable, expected):
-    root = Path(__file__).resolve().parents[1]/"lean"
-    version = subprocess.check_output([executable, "--version"], cwd=root, text=True).strip()
-    assert "4.19.0" in version and "6caaee842e94" in version
-    with tempfile.TemporaryDirectory() as out:
-        options = dict(cwd=root, env=dict(os.environ, LEAN_PATH=out), check=True, text=True)
-        command = [executable, "-t", "0", "-s", "131072", "--root=."]
-        built = set()
-
-        def compile_module(name):
-            if name in built:
-                return
-            path = root/(name+".lean")
-            source = path.read_text()
-            code = re.sub(r"/-.*?-/|--[^\n]*", " ", source, flags=re.DOTALL)
-            assert re.search(r"\b(?:sorry|admit|axiom)\b", code) is None, path
-            for dep in re.findall(r"^import (\w+)$", code, re.MULTILINE):
-                if (root/(dep+".lean")).is_file():
-                    compile_module(dep)
-            subprocess.run(command+["-o", str(Path(out)/(name+".olean")), path.name], **options)
-            built.add(name)
-
-        compile_module("RobustMGGMean")
+    with checked_lean(executable, "RobustMGGMean") as (version, count, query):
         names = ["MGG.reverse_steps", "MGG.afp_arcs_eq", "MGG.arcs_as_forward", "MGG.three_way_norm",
                  "MGG.energy_is_dirichlet", "MGG.rational_radius", "MGG.gap_of_afp",
                  "Positive.numbered_interval_of_afp"]
@@ -120,14 +96,14 @@ def build(executable, expected):
             f"#print axioms RobustLift.{name}\n" for name in names)
         probe = "".join(f"#eval IO.println ((vertices {s}).map (fun v => (List.finRange 8).map (neighbor {s} v)))\n"
                         for s in expected)
-        output = subprocess.run(command+["--stdin"], input=declarations+probe, capture_output=True, **options)
-        assumptions = re.findall(r"'RobustLift\.([^']+)' depends on axioms: \[([^]]*)\]", output.stdout)
+        output = query(declarations+probe)
+        assumptions = re.findall(r"'RobustLift\.([^']+)' depends on axioms: \[([^]]*)\]", output)
         assert [name for name, _ in assumptions] == names
         for _, used in assumptions:
             assert set(used.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
-        tables = [ast.literal_eval(line) for line in output.stdout.splitlines() if line.startswith("[")]
+        tables = [ast.literal_eval(line) for line in output.splitlines() if line.startswith("[")]
         assert tables == list(expected.values())
-        print(version, len(built), "kernel-checked local modules,", sum(8*len(x) for x in tables),
+        print(version, count, "kernel-checked local modules,", sum(8*len(x) for x in tables),
               "Lean neighbor entries")
         print("\n".join(f"{name}: {used}" for name, used in assumptions))
 
