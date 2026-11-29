@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict, deque
 from fractions import Fraction
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from math import isqrt, prod
 
 from high_girth_near_parity_gap import walk
@@ -173,12 +173,47 @@ def rectangle_error(rows, size):
 
 
 
-def find_palette(size, arity, colors, layer_count, radius, retained_count, box_tolerance):
+def excludes_short_row_dependencies(tuples, size, max_weight):
+    """Test the unsigned ternary rows of one star's clone table after trimming."""
+    if size < 1 or max_weight < 0:
+        raise ValueError("positive alphabet and nonnegative weight required")
+    if not tuples or not max_weight:
+        return True
+    arity = len(tuples[0])
+    if arity < 2 or arity % 2:
+        raise ValueError("paired exterior slots required for the distance certificate")
+    columns = []
+    for pivot, row in enumerate(tuples):
+        if len(row) != arity or any(not 0 <= x < size for x in row):
+            raise ValueError("invalid clone tuple")
+        pivot_bit = 1 << (arity*size+pivot)
+        for slot in range(0, arity, 2):
+            first = 1 << (slot*size+row[slot])
+            second = 1 << ((slot+1)*size+row[slot+1])
+            columns.append(pivot_bit | first | second)
+    # All dependencies have even size, by their private pivot coordinates.
+    # Two different short sums agree exactly when their difference is a dependency.
+    seen = {0}
+    for length in range(1, min(max_weight, len(columns))//2 + 1):
+        for subset in combinations(columns, length):
+            syndrome = 0
+            for column in subset:
+                syndrome ^= column
+            if syndrome in seen:
+                return False
+            seen.add(syndrome)
+    return True
+
+
+def find_palette(size, arity, colors, layer_count, radius, retained_count, box_tolerance,
+                 *, max_dependency_weight=0):
     """Finite deterministic enumeration at the specified size, with all box certificates checked."""
     if min(size,arity,colors,layer_count,retained_count)<1 or radius<0:
         raise ValueError("positive table parameters and nonnegative radius are required")
     if retained_count>size*layer_count:
         raise ValueError("retained count exceeds the layer size")
+    if max_dependency_weight < 0 or (max_dependency_weight and arity % 2):
+        raise ValueError("the dependency test needs paired slots and a nonnegative weight")
     orders=tuple(permutations(range(size)))
     for columns in product(orders,repeat=arity*colors*layer_count):
         iterator=iter(columns)
@@ -188,6 +223,10 @@ def find_palette(size, arity, colors, layer_count, radius, retained_count, box_t
         if len(clean[0])<retained_count:
             continue
         clean=[rows[:retained_count] for rows in clean]
+        if max_dependency_weight and not all(
+            excludes_short_row_dependencies(rows, size, max_dependency_weight) for rows in clean
+        ):
+            continue
         if all(rectangle_error(rows,size)<=box_tolerance for rows in clean):
             return clean
     return None
