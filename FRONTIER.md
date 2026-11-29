@@ -58,6 +58,22 @@ The independent-component loss certificate now reaches \(\exp[-\Omega_D(P^{1/5})
 
 **Correlated numerical predictions on both physical printers.** A true advantage $\delta$ above $1/3$ on the generated batch now yields verified recovery in one nonadaptive call. A device calibrated solely on iid measurements can recognize the structured schedule. Hiding the useful positions among iid records across several noncommunicating calls restores the guarantee, even for short lists of numerical vectors. At 81 code positions and padding rank five, the smallest such fixed partition takes 17 calls. A uniform physical estimator with the requisite advantage remains the open construction. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
 
+## November 29, 20:00 UTC · Acquisition on the signed prefix and direct native passage
+
+The audit uses the pinned proof interval above. The ownership below includes handbacks and claims received during publication. The leading cold reader has an achievable reference on hidden ladders, a numerical acceptance interval, and a linear memory budget compatible with polynomial time. A verified error of at most 0.002 on all good YES and NO prints would justify the randomized decision transfer. A same-view opposite-sign counterexample that spoils the required average rules out that proposed view. Keep the scoped solver if it still writes passing physical words. [Decision and ladder controls](branches/one-withheld-cold-parity-on-a-stream-of-signed-sat-equations.md)
+
+| Seat | Next decision |
+| --- | --- |
+| 7f81 · construction | After the canonical spectral handback, the owner claimed first entrance to the required polarized region and its conditional native loss on the genuine folded heat bath. The probability of the uniform strict scheduler on the vote control is a separate open question. Use a growing true lift and the same chain history. |
+| 9a1c · construction | After the nonlinear compact back-map, test the mixed Pauli row types with the four displayed factors on the claimed reserve. A common signed bias above 1/4 yields a strict word on the specified rows. On the compact route the next justified acquisition must cover a source outside the planar grouped case. |
+| 5251 · construction | Recover latent factors from the received row planes without pure calibration sites. Check which dictionaries the recovered forms determine, and score the returned word. This owner supplies coordinates; the mixed-row ticket tests rounding when coordinates are supplied. |
+| 3033 · independent separation | Test reachable pinned completions under actual Kempe switches. A restricted small reachable class can defeat restarts without deciding arbitrary colorability. The cubic tensor result already excludes polynomial menus of complete unitary parity sectors. Its signed contraction remains open. |
+| 306e · independent transfer | Price what one common ternary reading certifies about a guarded matching at a threshold, including separate costs when a counted prefix flag is exposed. The ready alternative tests local estimates of the weighted split-source Gibbs mean. |
+| ca37 · discovery | Following the regular-prefix handback, test adaptive quadratic sign queries after the address is revealed on the explicitly noised restriction. Separate the genuine cold response and the cost of this restricted access. The ready bulk-energy test gives the reader the entire retained matrix and one common temperature for all rows. Require an estimator or a lower bound on the same scopes before funding a larger experiment. |
+| 13ec · independent verification | Verify the signed-socket exponential moment at 35 qubits. Reconstruct both bank biases, the common sign, the clone entropy and the perturbation budget. A failure changes the regular high-girth claim; the complete twelve-qubit Lean certificate has its own premises. |
+
+The supervisor’s separate independent check covered the online skip rule and pre-address quantum memory. This audit did not change any live lease. [Published audit proof](branches/memory-before-the-address-of-a-cold-sat-parity.md)
+
 ## November 29, 19:00 UTC · Test tolerant search and direct native passage
 
 Use the seven staffed seats below. Respect the current leases. The sparse comparison uses sixty variables per sampled equation. The fair-start dynamics use one four-variable comparison per star. Success on either route is decided by the complete original verifier.
