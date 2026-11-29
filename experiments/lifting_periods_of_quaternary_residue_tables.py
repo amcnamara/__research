@@ -2,7 +2,8 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
-from itertools import product
+from itertools import combinations, product
+from random import SystemRandom
 
 from learning_quaternary_witness_codes import QuaternaryGroup, QuaternarySubgroup
 from sampling_closed_quaternary_additions import named_digit_word
@@ -21,6 +22,26 @@ def _enlarge(old, generator):
     new.even = old.even.copy()
     new.insert(generator)
     return new
+
+
+def _block_options(group, rows, indices):
+    options = []
+    for digits in product(range(4),repeat=len(indices)):
+        word = value = 0
+        for i,d in zip(indices,digits):
+            word |= d << (2*i)
+            value = group.multiply(value,rows[i][d])
+        options.append(_Option(word,value))
+    return options
+
+
+def _checked_rows(group, rows, target):
+    rows = tuple(tuple(row) for row in rows)
+    if type(target) is not int or not 0 <= target < group.N or any(
+            len(row) != 4 or any(type(x) is not int or not 0 <= x < group.N for x in row)
+            for row in rows):
+        raise ValueError("each row needs four packed residues in the same finite group")
+    return rows
 
 
 def _split(old, options):
@@ -55,48 +76,9 @@ def _split(old, options):
     return None
 
 
-class PeriodicResidueLaw:
-    """Rows give four packed (Z/4)^g values. Optional fixed blocks partition row indices."""
-
-    def __init__(self, dimension, rows, target, *, blocks=None):
-        self.group = group = QuaternaryGroup(dimension)
-        self.rows = tuple(tuple(row) for row in rows)
-        self.target = target
-        if type(target) is not int or not 0 <= target < group.N or any(
-                len(row) != 4 or any(type(x) is not int or not 0 <= x < group.N for x in row)
-                for row in self.rows):
-            raise ValueError("each row needs four packed residues in the same finite group")
-        self.blocks = ([tuple([j]) for j in range(len(self.rows))] if blocks is None
-                       else [tuple(block) for block in blocks])
-        if (any(not b for b in self.blocks)
-                or sorted(i for b in self.blocks for i in b) != list(range(len(self.rows)))):
-            raise ValueError("blocks must be a partition of all four-digit factors")
-        options = []
-        masks = []
-        for block in self.blocks:
-            mask = sum(3 << (2*i) for i in block)
-            masks.append(mask)
-            local = []
-            for digits in product(range(4),repeat=len(block)):
-                word = value = 0
-                for i,d in zip(block,digits):
-                    word |= d << (2*i)
-                    value = group.multiply(value,self.rows[i][d])
-                local.append(_Option(word,value))
-            options.append(local)
-
-        subgroup = QuaternarySubgroup(group)
-        self.steps = []
-        while True:
-            for j,local in enumerate(options):
-                split = _split(subgroup,local)
-                if split is not None:
-                    period,options[j],previous = split
-                    self.steps.append((subgroup,masks[j],previous))
-                    subgroup = _enlarge(subgroup,period)
-                    break
-            else:
-                break
+class _QuotientRanks:
+    def __init__(self, group, subgroup, options, target):
+        self.group = group
         self.subgroup = subgroup
         self.options = options
         differences = _enlarge(subgroup,0)
@@ -130,7 +112,7 @@ class PeriodicResidueLaw:
 
     def unrank(self, rank):
         if type(rank) is not int or not 0 <= rank < self.count:
-            raise ValueError("rank outside the original residue fiber")
+            raise ValueError("rank outside the quotient residue fiber")
         group = self.group
         residue = self.residue
         word = total = 0
@@ -146,6 +128,48 @@ class PeriodicResidueLaw:
                 rank -= number
             else:
                 raise AssertionError("a positive quotient rank lost all its choices")
+        return word,total
+
+
+class PeriodicResidueLaw:
+    """Rows give four packed (Z/4)^g values. Optional fixed blocks partition row indices."""
+
+    def __init__(self, dimension, rows, target, *, blocks=None):
+        self.group = group = QuaternaryGroup(dimension)
+        self.rows = _checked_rows(group,rows,target)
+        self.target = target
+        self.blocks = ([(j,) for j in range(len(self.rows))] if blocks is None
+                       else [tuple(block) for block in blocks])
+        if (any(not b for b in self.blocks)
+                or sorted(i for b in self.blocks for i in b) != list(range(len(self.rows)))):
+            raise ValueError("blocks must be a partition of all four-digit factors")
+        options = []
+        masks = []
+        for block in self.blocks:
+            mask = sum(3 << (2*i) for i in block)
+            masks.append(mask)
+            options.append(_block_options(group,self.rows,block))
+
+        subgroup = QuaternarySubgroup(group)
+        self.steps = []
+        while True:
+            for j,local in enumerate(options):
+                split = _split(subgroup,local)
+                if split is not None:
+                    period,options[j],previous = split
+                    self.steps.append((subgroup,masks[j],previous))
+                    subgroup = _enlarge(subgroup,period)
+                    break
+            else:
+                break
+        self.subgroup = subgroup
+        self.quotient = _QuotientRanks(group,subgroup,options,target)
+        self.quotient_size = self.quotient.quotient_size
+        self.count = self.quotient.count
+
+    def unrank(self, rank):
+        group = self.group
+        word,total = self.quotient.unrank(rank)
         for old,mask,previous in reversed(self.steps):
             alternatives = previous[word & mask]
             outside = group.subtract(total,alternatives[0].value)
@@ -185,3 +209,106 @@ class PeriodicForestLaw(AlignedForestSource):
         assigned = zip(self.free,self.residual.unrank(rank),strict=True)
         values = self._finish(assigned,self.order,self.pivot)
         return named_digit_word(self.registers,self.tables,self.padding,values,padding)
+
+
+class OverlappingResidueLaw:
+    """Count and sample using periods from all subsets of at most a fixed number of rows."""
+
+    def __init__(self, dimension, rows, target, *, max_block=2):
+        self.group = group = QuaternaryGroup(dimension)
+        self.rows = _checked_rows(group,rows,target)
+        self.target = target
+        if type(max_block) is not int or max_block < 1:
+            raise ValueError("positive block size required")
+        singletons = [_block_options(group,self.rows,(i,)) for i in range(len(self.rows))]
+        subgroup = QuaternarySubgroup(group)
+        self.steps = []
+        while True:
+            active = [i for i,row in enumerate(self.rows) if any(
+                not subgroup.contains(group.subtract(x,row[0])) for x in row[1:]
+            )]
+            found = False
+            for size in range(1,min(max_block,len(active))+1):
+                for block in combinations(active,size):
+                    local = singletons[block[0]] if size == 1 else _block_options(group,self.rows,block)
+                    split = _split(subgroup,local)
+                    if split is None:
+                        continue
+                    period,_,orbits = split
+                    by_word = {opt.word: (opt.value,alternatives) for alternatives in orbits.values()
+                               for opt in alternatives}
+                    mask = sum(3 << (2*i) for i in block)
+                    self.steps.append((subgroup,mask,by_word))
+                    subgroup = _enlarge(subgroup,period)
+                    found = True
+                    break
+                if found:
+                    break
+            if not found:
+                break
+        self.subgroup = subgroup
+        self.quotient = _QuotientRanks(group,subgroup,singletons,target)
+        self.quotient_size = self.quotient.quotient_size
+        self.count,remainder = divmod(self.quotient.count,subgroup.size)
+        if remainder:
+            raise AssertionError("overlapping repairs must have equal preimage counts")
+
+    def repair_rank(self, quotient_rank):
+        """Every true word has exactly |H| preimages among these quotient ranks."""
+        group = self.group
+        word,total = self.quotient.unrank(quotient_rank)
+        for old,mask,by_word in reversed(self.steps):
+            previous,alternatives = by_word[word & mask]
+            outside = group.subtract(total,previous)
+            for opt in alternatives:
+                candidate = group.multiply(outside,opt.value)
+                if old.contains(group.subtract(self.target,candidate)):
+                    word,total = (word & ~mask) | opt.word,candidate
+                    break
+            else:
+                raise AssertionError("no original block word matched the finer residue")
+        if total != self.target:
+            raise AssertionError("overlapping repairs missed the original target")
+        return tuple((word >> (2*i))&3 for i in range(len(self.rows)))
+
+    def draw(self, rng):
+        if not self.count:
+            raise ValueError("the system has zero original words")
+        return self.repair_rank(rng.randrange(self.quotient.count))
+
+
+class OverlappingForestLaw(AlignedForestSource):
+    """A deterministic first word plus full uniform named and physical sampling."""
+
+    def __init__(self, rows, *, names=None, max_block=2):
+        super().__init__(rows,names=names)
+        group = QuaternaryGroup(len(self.roots))
+        vectors = [[group.pack(v) for v in row] for row in self.contributions]
+        self.residual = OverlappingResidueLaw(len(self.roots),vectors,group.pack(self.target),
+                                             max_block=max_block)
+        self.count = self.residual.count << len(self.padding)
+
+    def _lift(self, digits, padding):
+        values = self._finish(zip(self.free,digits,strict=True),self.order,self.pivot)
+        return named_digit_word(self.registers,self.tables,self.padding,values,padding)
+
+    def witness(self, *, excluded=()):
+        if not self.count:
+            return None
+        first = self._lift(self.residual.repair_rank(0),0)
+        known = {w for w in excluded if type(w) is int and 0 <= w < 1 << self.names}
+        if first not in known:
+            return first
+        if len(known) >= self.count:
+            from adaptive_implication_pins import satisfies
+            valid = sum(satisfies(w,self.rows) for w in known)
+            if valid == self.count:
+                return None
+        while True:
+            word = self.draw()
+            if word not in known:
+                return word
+
+    def draw(self, rng=None):
+        rng = SystemRandom() if rng is None else rng
+        return self._lift(self.residual.draw(rng),rng.getrandbits(len(self.padding)))
