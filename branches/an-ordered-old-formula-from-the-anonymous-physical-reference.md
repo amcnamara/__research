@@ -46,6 +46,8 @@ If \(P=NP\), on the ordered old instance find its minimum clause loss \(v\) by b
 
 For search, take any deterministic solver on ordered old formulas that returns a verified word on each covered input. Solve the least numerical code once and transport the word back in every chart that yields that code. This is a deterministic, equivariant **set of at most \(A\) actual old words**, all with the supplied verifier guarantee. Uniform choice among the distinct tied charts gives an equivariant word law. A rejection draw of a uniform integer in this bounded range takes a constant expected number of fair bits. The computation can enumerate charts in any input numbering, since the output law is uniform on the chart set. On four-corner sources binary elimination supplies the perfect-word solver on YES unconditionally. The unprinted sunflower can require extensively many fair bits under its old symmetries. The reference occupations of the physical input reduce the symmetry acting on old names. [Old-scope orbit lower bound](random-bits-for-passing-witnesses-on-anonymous-xor-companions.md)
 
+The physical translation on a homogeneous companion gives an exact distinction between an ordered numerical witness and a single deterministic word in the actual names. Its invariant complete minimum is $4G+M/4$ on a perfect input. [Fixed-word theorem](the-complete-loss-of-a-word-fixed-by-a-reference-translation.md)
+
 ## Reproduction
 
 ~~~sh

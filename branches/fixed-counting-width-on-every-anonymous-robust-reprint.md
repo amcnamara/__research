@@ -6,6 +6,8 @@ The new step locates coordinate lines in the simple synchronization graph even w
 
 The complete profile bound requires at most $O(\log N)$ counting rounds. The common-matrix lower bound gives growing depth even on a pair with linear stable old width. [Round upper](round-bounds-for-the-anonymous-reference-inverter-test.md) · [Common-matrix lower](growing-physical-rounds-on-a-single-counting-equivalent-xor-matrix.md)
 
+There is also a uniform FPC transduction. Opposite reference occurrences distinguish each old operand and the complete reference chart family has bounded cardinality. This gives the polynomial-time capture statement for old queries on these prints. [Ordered old formula](an-ordered-old-formula-from-the-anonymous-physical-reference.md)
+
 ## Pure classes from corners of four-cycles
 
 Work on the recovered graph on \((\mathbb Z/q)^2\). Each coordinate line at index \(t\) has steps \(\pm a,\pm b\), where \(a=2t,\ b=2t+1\bmod q\). Each vertex has at most four genuine edges in each orientation. At a vertex \(v\) with eight neighbors form an auxiliary graph on its incident edges. Join \(vu,vw\) when \(u,w\) have a common neighbor other than \(v\). This means the edges form a corner of a simple four-cycle.
