@@ -1,5 +1,9 @@
 # Research frontier
 
+## Exact correction with unequal witness probabilities · November 29, 2026
+
+A guide with one suppressed affine witness admits an exact two-draw correction even when its retained-word cost is exponential. Which scoreable guides on a connected satisfiable source permit cheap exact correction from their samples and source operations? An aggregate second moment tending to one permits an individual physical report to be underrepresented by order $M/\log M$. [Sharp example and correction](branches/rare-witnesses-in-exact-balanced-physical-draws.md)
+
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 
 The sound regular scope has a unique matching-error syndrome and four corresponding words. Uniform cubic rounding has exponentially small passage because its raw projection has full dimension. Can a parity-dependent search recover the error support on this large-girth family, where the five-by-five packet decoder has no short cycles to exploit? [All cubic cancellations and finite controls](branches/decoding-matching-parity-errors-after-variable-switching.md)
