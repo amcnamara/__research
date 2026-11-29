@@ -3,12 +3,12 @@
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from functools import cache, lru_cache
-from itertools import product
 from math import prod
 from random import SystemRandom
 
 from check_sat_loss_at_five_row_junctions import literal_masks, loss, print_native
-from conditional_vote_chart_counts import covered_baseline, raw_interval
+from conditional_vote_chart_counts import assignments, best_component_baseline, free_components, raw_interval
+from vote_evidence_anchor_exchange import CoveredEvidence
 from passive_packet_perfect_sample import coin, weighted_index
 from sampling_decoded_balanced_vote_layers import DecodedVoteLaw
 from winding_at_signed_five_row_junctions import BITS, COLD, complete_source_word
@@ -36,11 +36,6 @@ def row_fiber(decorated, truth, anchor, fixed_mask, fixed_value):
     groups = tuple(classes.values())
     weights = tuple(len(group)*COLD**score for score,group in classes.items())
     return sum(weights)/total, groups, weights
-
-
-def assignments(names):
-    for bits in product(BITS, repeat=len(names)):
-        yield dict(zip(names,bits))
 
 
 class NativeEvidence:
@@ -109,20 +104,6 @@ class NativeEvidence:
         return {abs(v):word[i] ^ (v<0) for i,v in law.coordinates.items()}
 
 
-def free_components(law, raw):
-    unseen = {i for i,v in enumerate(law.names) if v not in raw}
-    components = []
-    while unseen:
-        first = unseen.pop()
-        sites = [first]
-        for i in sites:
-            adjacent = unseen & law.gases[0].ports[i]
-            sites.extend(adjacent)
-            unseen.difference_update(adjacent)
-        components.append(tuple(law.names[i] for i in sorted(sites)))
-    return components
-
-
 class ComponentEvidence:
     """Separate the exact source factors into connected free parts at each fixed anchor."""
 
@@ -158,9 +139,10 @@ class ComponentEvidence:
             self.masses.append(total)
             self.choices.append(tables)
 
-    def partition(self):
+    def partition_interval(self, epsilon):
         law = self.evidence.law
-        return sum(self.masses)*law.unit**len(law.clauses)/(1 << len(self.evidence.pads))
+        z = sum(self.masses)*law.unit**len(law.clauses)/(1 << len(self.evidence.pads))
+        return z,z
 
     def sample(self, rng):
         index = weighted_index(self.masses,rng)
@@ -176,14 +158,14 @@ class ConditionalVoteLaw(DecodedVoteLaw):
     """Pins use names in the supplied printing, or canonical native names for a source input."""
 
     def _method(self, evidence):
-        baseline = covered_baseline(self,evidence.raw)
-        covered = 0 if baseline is None else len(baseline[2])
-        extra = len(evidence.raw)-covered+len(evidence.free_touched)
+        baseline, price = best_component_baseline(self,evidence.raw,extra_sites=evidence.free_touched)
         components = free_components(self,evidence.raw)
         width = max(map(len,components),default=0)
-        if width <= max(12,extra):
-            return baseline, ComponentEvidence(evidence,components)
-        return baseline, None
+        if width <= max(12,price):
+            return ComponentEvidence(evidence,components)
+        if baseline is not None:
+            return CoveredEvidence(evidence,baseline)
+        return None
 
     def partition_interval(self, epsilon, *, pins=None):
         epsilon = F(epsilon)
@@ -196,10 +178,9 @@ class ConditionalVoteLaw(DecodedVoteLaw):
             low,high = super().partition_interval(epsilon)
             factor = F(len(evidence.anchors), 1 << (1+len(evidence.pads)))
             return factor*low,factor*high
-        _, components = self._method(evidence)
-        if components is not None:
-            z = components.partition()
-            return z,z
+        method = self._method(evidence)
+        if method is not None:
+            return method.partition_interval(epsilon)
         low = high = F(0)
         for bits in assignments(evidence.free_touched):
             raw = evidence.raw | bits
@@ -217,19 +198,12 @@ class ConditionalVoteLaw(DecodedVoteLaw):
         evidence = NativeEvidence(self,pins)
         if not evidence.raw and not evidence.rows:
             return evidence.complete(self.draw_sources(rng),rng)
-        baseline, components = self._method(evidence)
-        if components is not None:
-            return components.sample(rng)
-        fixed = {} if baseline is None else baseline[2]
-        extra = {v:b for v,b in evidence.raw.items() if v not in fixed}
+        method = self._method(evidence)
+        if method is not None:
+            return method.sample(rng)
         ceiling = max(evidence.likelihood(evidence.raw | bits) for bits in assignments(evidence.free_touched))
         while True:
-            if baseline is None:
-                raw = self.draw_sources(rng)
-            else:
-                index,host,_ = baseline
-                groups = self.gases[index].sample(host,rng)
-                mask = self.centers[index] ^ sum(1 << v for group in groups for v in group)
-                raw = {v:(mask >> i)&1 for i,v in enumerate(self.names)}
-            if all(raw[v] == bit for v,bit in extra.items()) and coin(evidence.likelihood(raw)/ceiling,rng):
+            raw = self.draw_sources(rng)
+            if (all(raw[v] == bit for v,bit in evidence.raw.items())
+                    and coin(evidence.likelihood(raw)/ceiling,rng)):
                 return evidence.complete(raw,rng)
