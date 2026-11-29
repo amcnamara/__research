@@ -6448,11 +6448,8 @@ function archiveHome(){
   }).join('')+'<p class="crumb">'+link('Original proof dependencies','#proof-map')+' '+link('Historical source snapshot','#sources')+'</p>';
 }
 function treeHome(){
- const latest=orderedCommits.at(-1);
  area.innerHTML='<h1>P versus NP research tree</h1><p class="sub">Research indexed through '+link(latestRev(),gitUrl(treeModel.through))+'. Assuming P = BQP, the goal is to prove P = NP or to prove P ≠ NP.</p>'+
  '<div class="tree-key"><span class="proved">Proved in scope</span><span class="open">Open question</span><span class="failure">Scoped disproof</span><span class="park">Set aside at review</span><span class="barrier">Conditional barrier</span></div>'+
- '<p class="crumb">'+link('Browse all research commits','#history')+' '+link('Browse the research archive','#archive')+'</p>'+
- '<div class="scope"><b>Latest indexed research commit</b><br>'+ (latest?link(latest.title,'#history/'+latest.rev):'')+'</div>'+
  '<div class="filters"><input id="treeq" aria-label="Search active research and its evidence" type="search" placeholder="Search active research and its evidence"></div><div id="treehits"></div><h2>Active research directions</h2><div class="direction-map" id="dirTree"></div>';
  $('dirTree').innerHTML=[...activeDirections.keys()].map(directionGroup).join('');
  const live=treeModel.entries.filter(e=>activeDirections.has(directionOf(e)));
