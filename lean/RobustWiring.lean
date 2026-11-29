@@ -44,7 +44,7 @@ private theorem keep_all (es rs : List (Nat × Nat)) (a b : Nat) (h : rep rs a=r
   | nil => exact h
   | cons e es ih => exact ih (glue rs e) (glue_keeps rs e a b h)
 
-private theorem all_glued (es rs : List (Nat × Nat)) (e : Nat × Nat) (h : e ∈ es) :
+theorem all_glued (es rs : List (Nat × Nat)) (e : Nat × Nat) (h : e ∈ es) :
     rep (es.foldl glue rs) e.1=rep (es.foldl glue rs) e.2 := by
   induction es generalizing rs with
   | nil => cases h
