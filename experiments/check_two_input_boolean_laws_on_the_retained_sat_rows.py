@@ -1,6 +1,5 @@
 """Independent finite checks of nonlinear features, graph reductions and thermal affine tests."""
 
-from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import prod

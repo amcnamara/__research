@@ -1,6 +1,6 @@
 """Exhaust local Fano obstructions and replay both native signed printers."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
 from random import Random
