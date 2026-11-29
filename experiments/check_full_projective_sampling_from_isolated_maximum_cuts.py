@@ -15,6 +15,7 @@ from dual_channel_decoding_for_an_affine_bank_of_ors import walsh
 from estimating_full_projective_means_from_the_weak_pair_table import energy_census
 from full_projective_sampling_from_isolated_maximum_cuts import (
     EvenCliqueOptima, IsolatedCutLaw, IsolatedNativeGenerator, UniformOptimalCutSource, optimal_cut_from_full_draw,
+    transfer_relative_count,
 )
 from marked_temperature_response_of_native_parity_rows import COLD, parity_polynomials
 from planar_optimal_cuts_for_projective_sampling import PlanarOptimalCuts
@@ -155,6 +156,16 @@ def weak_atoms(length, dimension, ratio, method):
     for eps in (Q(1, 32), Q(1, 1 << 20), Q(1, 1 << 96)):
         value = law.relative_sum(eps)
         assert value <= total <= (1 + eps) * value
+    if length == 4:
+        for eps in (Q(1, 10), Q(1, 1 << 30)):
+            outer = 1 + graph.model.outside_tail
+            assert outer <= 1 + eps / 16
+            forward = transfer_relative_count(graph, law.optimum.uncut, eps, lambda tol: len(words),
+                                              to_native=True, method=method)
+            backward = transfer_relative_count(graph, law.optimum.uncut, eps, lambda tol: total * outer,
+                                               to_native=False, method=method)
+            assert forward / (1 + eps) <= total and total * outer <= forward * (1 + eps)
+            assert len(words) / (1 + eps) <= backward <= len(words) * (1 + eps)
     return sum(hist.values()), checked, near, far, minimum
 
 

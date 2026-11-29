@@ -2,8 +2,10 @@
 
 from collections import Counter
 from fractions import Fraction as Q
+from functools import partial
 from itertools import combinations, product
 from math import comb
+from types import SimpleNamespace
 
 from estimating_full_projective_means_from_the_weak_pair_table import WeakPairTable, energy_census
 from full_projective_laws_from_recovered_bipartite_cut_graphs import BipartiteNativeGenerator, odds_denominator
@@ -41,6 +43,20 @@ class UniformOptimalCutSource:
         return ()
 
 
+def correction_odds(graph, method=None):
+    odd = all(len(neighbors) % 2 for neighbors in graph.adj)
+    ratio = graph.model.ratio
+    mode = method or ("subcubes" if not odd or ratio < Q(1, 4) else "matching")
+    if mode == "matching" and not odd:
+        raise ValueError("the matching correction needs every old degree odd")
+    if mode not in ("matching", "subcubes"):
+        raise ValueError("choose the subcube or the matching correction")
+    length, k = graph.length, len(graph.model.weak)
+    copy = odds_denominator(ratio, length, max(32, k + length), divisor=6 if mode == "matching" else 2)
+    far = odds_denominator(ratio, length**2, 2 * k + 2 * length**2 + 32)
+    return mode, copy, far
+
+
 class IsolatedCutLaw:
     def __init__(self, graph, *, optimum=None, method=None):
         self.graph, self.model = graph, graph.model
@@ -56,16 +72,7 @@ class IsolatedCutLaw:
         odd = all(len(neighbors) % 2 for neighbors in graph.adj)
         if not odd and self.optimum.tied_vertices():
             raise ValueError("two old maximum-cut words differ at one vertex")
-        ratio = self.model.ratio
-        self.method = method or ("subcubes" if not odd or ratio < Q(1, 4) else "matching")
-        if self.method == "matching":
-            if not odd:
-                raise ValueError("the matching correction needs every old degree odd")
-        elif self.method != "subcubes":
-            raise ValueError("choose the subcube or the matching correction")
-        self.copy_den = odds_denominator(ratio, self.length, max(32, self.k + self.length),
-                                         divisor=6 if self.method == "matching" else 2)
-        self.far_den = odds_denominator(ratio, self.length**2, 2 * self.k + 2 * self.length**2 + 32)
+        self.method, self.copy_den, self.far_den = correction_odds(graph, method)
         self.far_slots = 1 << (self.q if self.method == "matching" else self.k)
         self.far_mass = Q(self.far_slots, self.far_den)
         index = {a: i for i, a in enumerate(self.model.weak)}
@@ -158,11 +165,11 @@ class IsolatedCutLaw:
                         counts[self.table.loss(local) - self.minimum] += 1
         return counts
 
-    def relative_sum(self, epsilon):
+    def relative_sum(self, epsilon, *, known_count=None):
         epsilon = Q(epsilon)
         if not 0 < epsilon <= 1:
             raise ValueError("relative tolerance must lie in (0,1]")
-        ground = self.ground_count
+        ground = self.ground_count if known_count is None else known_count
         step = Q(self.k, self.copy_den)
         if step < 1:
             excess = step / (1 - step)
@@ -188,6 +195,33 @@ class IsolatedCutLaw:
 
 class IsolatedNativeGenerator(BipartiteNativeGenerator):
     weak_solver = staticmethod(IsolatedCutLaw)
+
+
+def transfer_relative_count(graph, uncut, epsilon, estimate, *, to_native, method=None):
+    """Exchange relative counts given just the optimum value on the promised isolated instance."""
+    epsilon = Q(epsilon)
+    if not 0 < epsilon <= 1:
+        raise ValueError("relative tolerance must lie in (0,1]")
+    mode, copy_den, far_den = correction_odds(graph, method)
+    q, k = len(graph.groups), len(graph.model.weak)
+    step = Q(k, copy_den)
+    if step < 1:
+        copy = 1 / (1 - step)
+        far = Q(1 << (q if mode == "matching" else k), far_den)
+        weak = copy + far * (copy if mode == "matching" else 1)
+        if weak * (1 + graph.model.outside_tail) <= 1 + epsilon / 4:
+            return estimate(epsilon / 4)
+    target = len(graph.edges) - uncut
+    words = [bits for bits in product((0, 1), repeat=q) if graph.cut_size(bits) == target]
+    ground = len(words)
+    if not ground:
+        raise ValueError("no old word attains the supplied optimum value")
+    if not to_native:
+        return Q(ground)
+    source = UniformOptimalCutSource(graph, words[0], lambda rng: rng.choice(words), isolated=True)
+    law = IsolatedCutLaw(graph, optimum=source, method=mode)
+    weak = SimpleNamespace(minimum=law.minimum, relative_sum=partial(law.relative_sum, known_count=ground))
+    return graph.model.relative_orbit_sum(epsilon, weak)
 
 
 def optimal_cut_from_full_draw(decoded, draw_full, uncut):
