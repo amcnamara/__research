@@ -184,6 +184,9 @@ def hall_controls():
             all_split = {graph.old_word(m) for m in matchings(graph)}
             assert len(all_split) == 2 * 3**t and sum(not split.defects(w) for w in all_split) == (
                 0 if reverse else 3**t)
+            probed, (sieved,) = attained_by_alias_rank(source, (matrix,), (1, 1), 0, rng,
+                                                      rounds=3, rank_budget=1)
+            assert probed.directions == hull.directions and set(sieved) == set(found)
         records.append((t, len(source.clauses), len(hull.pivots), len(found)))
     return records
 
