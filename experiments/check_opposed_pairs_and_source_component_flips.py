@@ -162,6 +162,23 @@ def exact_reachability():
     return checks
 
 
+def agreement_bias():
+    rows = loose_packet_tree(1,MIXED_CORNERS)
+    checks = 0
+    for seed in (1,2,3,4,5,6):
+        for weight in (F(1,4), F(1,2), F(2,3), F(3,4), F(1)):
+            options = [opposed_pairs(row,seed) or (None,) for row in rows]
+            perfect = F(0)
+            for pairs in product(*options):
+                chance = prod(weight if truth(pair[0],seed) == truth(pair[1],seed) else 1-weight
+                              for pair in pairs if pair is not None)
+                if ComponentRepair(rows,seed,pairs).minimum()[0] == 0:
+                    perfect += chance
+            assert perfect == weight**4
+            checks += 1
+    return checks
+
+
 def suites_and_tails():
     rng = Random(1641)
     printed = words = 0
@@ -206,5 +223,6 @@ if __name__ == "__main__":
     print("seed and cut sign-frame comparisons",crossing_frames(),flush=True)
     print("exact uniform-pair target reachabilities and repeated-round optima",
           exact_reachability(),repeated_rounds(),flush=True)
+    print("signed edge-preference controls on mixed equality packets",agreement_bias(),flush=True)
     print("reported words, native rows, two k=256 passing probabilities, bridge failure upper bound,"
           " k=64 bridge minimum density",suites_and_tails(),flush=True)
