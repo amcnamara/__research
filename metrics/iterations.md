@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Pairing adjacent Fano cutoff draws, November 29, 2026.** Signed f763941a certifies 5,856 mass exchanges, 3,312 finite-prefix floor checks, 12,544 conditional variance intervals and ten hard-cap reports. Two registered full six-block draws gave 7,741,483 and 10,063,915 named bits. The actual bare/decorated log-cost coefficients fall from .98039156/.96335679 to .96610574/.95690440. [Two-block proof and sampler](../branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
+
 **Boolean gates in matching explanations, November 29, 2026.** Signed `31466dd6` checked 32 gate tables, 104 direct literal parity solves, 24 raw witnesses and 6,944 rows across six finite networks. Two equal-size named-row tests gave $6/7$ and zero. Both supplied perfect words scored zero over 872,960 native clause evaluations across the two inputs. [Proof and signed checker](../branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
 
 **Matching across disconnected clean components, November 29, 2026.** Signed `a051e71a` covers 128 local identities, 8,192 adjacent-group tests, 192 recovered errors on the 3,072-row control, and 135,168 printed witness clauses there. One block has 16 globally feasible lists out of 32, and two have 256 out of 1,024. A six-group control has both passing and failing representatives of the same errors. [Proof and archived checker](../branches/matching-and-global-lift-constraints-for-four-row-fibers.md)

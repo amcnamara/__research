@@ -1,5 +1,9 @@
 # Research state
 
+## Two-block cutoff costs on the stitched Fano source · November 29, 2026
+
+On either positive 1,024-repeat Fano printer with an even number of blocks, one locally ordered cutoff candidate can save $u$ edits below the endpoint and achieve full log reverse moment asymptotic to $cu^2/m$ for $\sqrt m\ll u\ll m$. Coupling adjacent blocks gives $.96610574<c<.96610575$ bare and $.95690440<c<.95690441$ decorated, including failed-cap output and all private coordinates. The universal lower coefficient is at least $128/135$. [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
+
 ## Joint spectral rounding on a high-girth wrong-vote source · November 29, 2026
 
 On connected typed lifts of any prescribed incidence girth, a centered signed-pair eigenvector gives a passing raw word under every hidden matching. All six whole-shore vote pins fail even after $n/96$ edits on the held shore. The color recovered from the observable 000 clause pairs gives clean loss $5s/64$ and the scopes retain $7D/36$ parity soundness. On the original 17,152-row controls, the unweighted pair matrix gives certified losses 17 and 745. The general high-girth proposal for the full physical law remains open. [Growing proof and exact pinned optima](branches/three-shore-spectral-rounding-on-a-high-girth-vote-trap.md) · [Finite spectral certificates](branches/rounding-the-signed-pair-spectrum-of-a-wrong-vote-source.md)

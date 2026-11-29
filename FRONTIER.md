@@ -1,5 +1,9 @@
 # Research frontier
 
+## Best cost at the moderate Fano edit deficit · November 29, 2026
+
+At $u=\sqrt{m\log m}$ the bare and decorated one-candidate exponents now have upper bounds .96610575 and .95690441. Both exceed the universal floor $128/135$. Can a growing block transport equalize the conditional cost means while remaining a legal sequential cutoff law, or can a second signed test separate the attainable exponent from that floor? [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
+
 The six-module consistency test now implements NAND on bounded-degree connected lifts. Even with a known perfect matching explanation, uniform sampling of the compatible lists has a SAT-hard named-row probability. The reduction prices a law conditioned on the discrepancies forming a matching. How does weighting the signed literal rows within that sector change the gate and its tagged marginal? The native unconditioned objective remains open. [Gate proof](branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md) · [Local-to-global comparison](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
 
 Three ordinary raw pins per edge in a degree-six four-row lift select a uniform vertex cover. With an additional root pin, one raw site separates the upstream SAT promises by constant probability. Does an efficient uniform procedure produce that bit with additive bias at most $1/8$ on every compiled graph? Counting is tractable with logarithmic address-query rank; the minimum rank of the graph construction is its vertex-cover number. [Graph law](branches/vertex-covers-in-pinned-four-row-explanations.md) · [Readout and scope](branches/one-pinned-raw-matching-bit-on-an-always-feasible-graph-lift.md)

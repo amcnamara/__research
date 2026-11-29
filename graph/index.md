@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Cost fluctuations of adjacent Fano blocks.** A rectangle of tight candidate and target pairs preserves the outer seams jointly with the cost. Its signed first moments sum to zero at each fixed left target, preserving the two-state Poisson correction. Reducing the variance of conditional means by $-\Delta$ decreases the actual moderate-cost coefficient to $1/[2(v-v_H-2\Delta)]$. [Two-block proof and sampler](../branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
+
 **A Boolean gate from four crossing matching errors.** Identical labels on the third pair of clean modules remove two quadratic terms of the Pasch dependency. Moving the first minority to address 101 adds the output bit. Consecutive occurrences share a passive-shore fiber, which transmits the twin difference while allowing independent gate high bits. Each accepted list has exactly $2^{3G+v+1}$ raw lifts. [Parsimonious circuit map](../branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
 
 **Optimizing the number of windable sectors.** Short exact decision trees give local leaf counts 1 through 4. Integral end-pair matching minimizes their product exactly. Asking about both internal bits at once yields a second exponential reduction on a fourteen-clause fixture, while a three-word packing prevents it on the seven-clause fixture. [Adaptive and predicate sectors](../branches/adaptive-internal-pins-for-winding-sector-sampling.md)
