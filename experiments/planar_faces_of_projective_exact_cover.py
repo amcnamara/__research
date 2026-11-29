@@ -158,22 +158,27 @@ def face_core_words(rows, names, boundary_limit=4):
         yield word
 
 
-def face_core_score(rows, names, weights, prime, boundary_limit=4):
-    instance = signed_incidence(tuple(rows), tuple(names))
-    if instance is None:
-        return 0
-    model = FaceCovers(instance.rows, instance.size, boundary_limit)
+def incidence_word_sum(instance, words, weights, prime):
+    """Sum all listed component assignments using the activities of every original physical site."""
     pairs = [[1, 1] for _ in range(instance.size+1)]
     for v, (col, flip) in instance.readout.items():
         for bit in (0, 1):
             pairs[col][bit] = pairs[col][bit]*weights[v][bit ^ flip] % prime
     scalar = 0
-    for word in model.words():
+    for word in words:
         value = pairs[0][0]
         for j, pair in enumerate(pairs[1:]):
             value = value*pair[word >> j & 1] % prime
         scalar = (scalar+value) % prime
     return scalar
+
+
+def face_core_score(rows, names, weights, prime, boundary_limit=4):
+    instance = signed_incidence(tuple(rows), tuple(names))
+    if instance is None:
+        return 0
+    model = FaceCovers(instance.rows, instance.size, boundary_limit)
+    return incidence_word_sum(instance, model.words(), weights, prime)
 
 
 def face_padded_score(rows, weights, prime, boundary_limit=4):
