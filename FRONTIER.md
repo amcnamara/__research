@@ -1,5 +1,9 @@
 # Research frontier
 
+## Recognizing useful group operations on the original witnesses · November 29, 2026
+
+Exact uniformization is now available from independent samples on a hidden coset in a known group, including quaternary codes on Boolean names. Can the original signed clauses expose such an operation, efficient generated-subgroup arithmetic and a guide with a provable escape rate on a promise-hard family? The separate hidden-outlier test prices the absence of this structure. [Constructive bound and nonlinear fixture](branches/learning-and-exactly-sampling-a-hidden-group-coset.md)
+
 ## Closing the depth gap on the alternating-head ring · November 29, 2026
 
 The full-cost upper bound has fallen to $O(\sqrt{k\log k})$ native layers with a coherent anchor. A square-root-depth construction would require a cheaper way to identify each successive marker, or a way to orient the marked intervals without sequentially broadcasting those identifiers. A matching lower bound would have to price message content beyond the existing count of anchor histories. [Current proof](branches/streaming-a-marker-address-between-native-heads.md)

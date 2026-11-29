@@ -1,5 +1,9 @@
 # Research state
 
+## Exact sampling from a guide on hidden witness sets · November 29, 2026
+
+For an unknown subgroup coset in a known finite group of size $N$, independent guide samples suffice to produce an exactly uniform witness in $O(D(1+\log N))$ expected guide calls, given a reverse-moment bound $D$ and efficient operations on generated subgroups. A lower bound on the chance of leaving every proper subcoset also suffices when the guide omits legal words. The order is necessary on binary witnesses in the classical oracle model. A three-word guide generated the sixteen solutions of quaternary addition with carry, and both native printers reproduced the ordinary loss on 16,384 lifts. For general SAT, constructing a suitable guide and identifying a tractable structure on the named witnesses remain open. [Learned coset proof](branches/learning-and-exactly-sampling-a-hidden-group-coset.md) · [Independent Fourier construction](branches/exact-uniform-affine-hull-from-independent-draws.md) · [Oracle lower bound](branches/relative-scores-on-an-unknown-affine-witness-set.md)
+
 ## Full physical cost of local binary cutoffs on the stitched Fano source · November 29, 2026
 
 At the registered 1,024 repetitions, adaptive decreasing local score profiles give full second moment at least $[8(1-\xi)^2]^m/R$ on both printers for $m$ seven-bit blocks, $R$ complete candidates and $\xi=2^{-20000}$. Polynomial retries still cost exponentially after $41m/32$ informed bit edits. A two-state cyclic transfer draws the entire physical word exactly in expected polynomial time. Using its desired source word to program the profiles gives full cost $1+e^{-\Omega(m)}$ above $3/2+96\xi$ edits per block. [Proof and registered full draws](branches/full-physical-cost-of-local-binary-score-cutoffs.md)
