@@ -92,17 +92,18 @@ class BaseComponent:
         return tuple(Fraction(value, scale) for value in total)
 
 
-class DiamondBulkLaw:
-    """Verify local boundary polynomials and sum the surviving bounded components."""
+class DiamondFactors:
+    """Recover the four private spins and the two terminals of every received block."""
 
     @classmethod
-    def from_masks(cls, records, component_limit=None):
+    def from_masks(cls, records, *args, **kwargs):
+        records = tuple(records)
         _, scopes = restricted_scope_kinds([row for row, _ in records])
         if any(len(s) != 2 for s in scopes):
             raise ValueError("each row must link two identifiable groups of identical columns")
-        return cls([(tuple(s), sign) for s, (_, sign) in zip(scopes, records, strict=True)], component_limit)
+        return cls([(tuple(s), sign) for s, (_, sign) in zip(scopes, records, strict=True)], *args, **kwargs)
 
-    def __init__(self, records, component_limit=None):
+    def __init__(self, records):
         self.records = tuple((edge_key(*edge), sign) for edge, sign in records)
         counts = defaultdict(lambda: [0, 0])
         for edge, sign in self.records:
@@ -139,7 +140,14 @@ class DiamondBulkLaw:
         if not self.blocks or set(counts) != self.lookup.keys() or parents & internal:
             raise ValueError("the complete received graph must be covered by two-terminal factors")
         self.parents = tuple(sorted(parents))
-        limit = 1+4*(len(parents)+1).bit_length()
+
+
+class DiamondBulkLaw(DiamondFactors):
+    """Verify local boundary polynomials and sum the surviving bounded components."""
+
+    def __init__(self, records, component_limit=None):
+        super().__init__(records)
+        limit = 1+4*(len(self.parents)+1).bit_length()
         if component_limit is not None:
             limit = min(component_limit, limit)
         active = nx.Graph()
