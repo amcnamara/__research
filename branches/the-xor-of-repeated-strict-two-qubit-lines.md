@@ -41,3 +41,62 @@ Give roles \(1,2,4,6\) to the first team and the other four to the second. Each 
 | \(12,12\) | 3 | \(19/90\) | \(17/20\) |
 
 For each last component, with \(D_x=\operatorname{diag}(p_x)\), \(D_y=\operatorname{diag}(p_y)\) and \(W=(w(x,y))\), the rational matrix \((17/20)^2D_x-WD_y^{-1}W^\top\) has twelve strictly positive successive Schur pivots. All entries are specified by the six permutation signs and the three gluing sets above. The checker generates the components directly, with 36 positive rational pivots in total. Thus the one-coordinate weighted upper bound is \(11/30+(19/30)(17/20)=181/200\). Taking the fourth root for the two inequalities after the first conditional square proves the claimed second-moment bound. One further Cauchy–Schwarz gives the aggregate XOR estimate. [Exact rational reconstruction](../experiments/check_aggregate_xor_on_strict_two_qubit_lines.py)
+
+## A paired response that constructs a passing SAT word
+
+For two axes \(a,b\in\{1,\ldots,15\}\), let \(U(a,b)=(-1)^{\text{bit }15(a-1)+b-1}\) of the following integer, with least significant bit zero-indexed.
+
+    0x1d60764c313d9288024f0f9a4b7f126558063cd65aa3b9e3ab33acebb
+
+On two independent strict lines use the same \(U\) in each of the three roles. Directly summing all 8,100 tests gives signed correlation \(4116/8100=343/675\), exceeding \((3/5)^2\). This is a concrete witness found by alternating sign maximization. Its optimality is open. For a pair of pivot directions \(q,z\), multiply its conditional two-exterior sum by \(U(q,z)\). Among the 225 pairs the 36-term signed sums and their multiplicities are as follows.
+
+| Signed sum | 4 | 8 | 12 | 16 | 20 | 24 | 28 | 32 | 36 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Pivot pairs | 6 | 12 | 36 | 72 | 51 | 12 | 18 | 12 | 6 |
+
+In particular the exact second moment is \(199/675\). A single leftover factor uses the all-positive section, with conditional absolute bias 1 at six points and \(1/3\) at the other nine.
+
+**Arbitrary proper formulas with the supplied tensor table.** Suppose every named literal carries its signed tensor of \(r\) two-qubit Paulis. Every signed row has product \(-I\) and every factor displays a strict line in every row. Split the coordinates into pairs and a possible singleton. In each coordinate take a fresh uniform Clifford frame, including its Hermitian section signs. On every name multiply the section signs, its named sign, the responses \(U\) of the pairs, and the single leftover response \(+1\). Symplectic transitivity sends any ordered input line to a uniform ordered line. Consequently every row has correct-minus-incorrect parity bias
+\[
+ B_r=(343/675)^{\lfloor r/2\rfloor}(3/5)^{r\bmod2}.
+\]
+For any phase-wrong row a uniform global binary character distributes the four wrong-parity corners uniformly, because its first two directions are linearly independent. Expected actual OR loss is \(s(1-B_r)/8\). To fix the frames deterministically, first maximize the conditional signed score over the 720 choices of the left frame of a pair. Compute its conditional contribution from the mean over the 90 possible ordered right lines. Then maximize over the 720 right frames against the now fixed transformed left lines. All future pairs and a possible singleton have the same positive mean at each row, so this maximization preserves the lower bound on the final sum. A singleton uses its one-frame conditional score. Apply the existing conditional-character algorithm to the resulting named bits. The work is polynomial in the displayed input and \(r\). [Executable deterministic constructor](../experiments/coupled_two_qubit_tables_for_strict_pauli_lines.py)
+
+At three factors the guaranteed loss is \(391s/4500\). At four it is \(42247s/455625<3s/32\). This eight-qubit procedure works on arbitrary occurrences of strict lines, including adversarially correlated rows. Locally degenerate lines give a different distribution and the universal four-factor bound above uses the strictness assumption.
+
+**The complete folded source.** Use the paired \(U\) directly on every signed exterior and choose each pivot by actual minimum bank loss. Condition on its pivot tuple and pivot sign. The independent signs of the old pair copies make the expressed literal marginals fair. Their signed product correlation is the product of the pointwise biases of the pairs and the leftover single factor, up to a common pivot sign and a reversal between the two banks. This follows by multiplying the two displayed exterior signs. Their product contains the literal signs, the pivot sign, and the prescribed canonical product phase. The original literal signs cancel in the two expressed bits. The operator row signs and line draws are independent across all positions even after conditioning on the old indexed tuple. The critical counts have exactly the two binomial laws in \(g(t)=\mathbb E\min\{\operatorname{Bin}(15,(1+t)/4),\operatorname{Bin}'(15,(1-t)/4)\}/30\).
+
+Writing \(g(t)=\sum_{j=0}^{15}c_jt^{2j}\), the exact complete core score of the emitted word per clause is
+\[
+ \sum_{j=0}^{15} c_j
+       (\mathbb E t_{\rm pair}^{2j})^{\lfloor r/2\rfloor}
+       (\mathbb E t_{\rm single}^{2j})^{r\bmod2}.
+\]
+The following decimal displays come from exact rational comparisons.
+
+| Factors | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|
+| Paired word and cheapest pivot | .09276494 | .09337036 | .09356275 | .09374446 | .09380262 |
+
+All \(r\le11\) pass. The score exceeds the cutoff for 12 and 13 and hence for all larger \(r\), separately on the even and odd subsequences, by the monotonicity of \(g\) as the absolute bias decreases. At eleven the margin exceeds \(5.5\cdot 10^{-6}\), so sufficiently dilute connectors preserve passage. At and above twelve these complete cores include genuine YES cases where this reader misses the verifier despite a perfect honest assignment. On the original-degree lift the particular coherent exterior copies reproduce each prescribed slot's output. Recompute the pivot minima on their actual stars. Raw signed socket matchings and the admissible same-type switches preserve the base row types. The earlier regular construction's small connector allowance also preserves the eleven-factor strict margin. This argument for a coherent word uses the preserved types; the general soundness proof below also charges incoherent clone words. [Original regularization](exact-exterior-sign-balance-on-the-complete-regular-gap-reduction.md)
+
+## The genuine gap at a fixed number of the smallest contextual factors
+
+At fixed \(r\) the reduced printer draws \(Q_i\) uniformly from 15 nonzero directions and independently chooses one of the six strict first directions through each \(Q_i\) per slot. All digits have constant alphabet size and exact finite weights. Copy indices, old query signs, fresh common pivot sign, row-by-row signs and honest projection are those of the complete folded SAT printer. For the odd part of two arbitrary signed-name tables use the conditional-square bound at the start of this note. Jensen over the actual old pair records gives \(\mathbb E_Q t_{v\sigma Q}^2\le(181/200)^{r/4}\) separately at every original pivot and bank \(v,\sigma\). For the even part fix the two direction tuples and polarize the old folded signed form. This supplies the inherited TV allowance \(\xi\le2^{-53}\) including collisions. The bank signs have a shared pivot flip and can have unequal magnitudes. Apply the parent full-square and tilted inequalities in exactly that model. [Original even-part and signed-law proof](the-folded-sat-gap-with-a-public-fixed-width-pauli-realization.md) · [Kernel-checked normal two-bank coefficient](kernel-checking-the-two-bank-native-loss-on-the-public-pauli-gap.md)
+
+Write \(\mu=g(0)\), let \(H_0\) be the fair two-tilt base mass, and use the original costs \(z,u,D\), with \(D=3{,}571{,}320\). The normal and tilted secant constants satisfy \(C<0.15548\) and \(C_H<0.023235\). For **280** two-qubit factors the complete NO loss per row is at least
+\[
+ \mu-0.15548(181/200)^{70}-2^{-54}
+ >3/32+1.04\cdot10^{-5}.
+\]
+Allow sufficiently small connector dilution within this margin. At **896** factors the signed-socket exponent per pivot, after union over all signed copies, is bounded below by
+\[
+ 30(3/32+10^{-12})\log z
+ -\log\!\left(H_0+0.023235(181/200)^{224}+u^{30}2^{-53}\right)
+ -60\log(2)/D >4.1\cdot10^{-13}.
+\]
+The checker uses outward rational logarithms. The original polynomial replication absorbs conditioning on the prescribed signed pool sizes. The sparse, separated same-type repairs and the one-sided fallback remain applicable. In a connector there are at most two prescribed axes per local factor. Their simultaneous perpendicular in the four-dimensional binary symplectic space has at least four points. Removing zero and the at most two prescribed axes leaves a valid strict pivot. All fresh local rows extend to distinct commuting points; choose named signs and private Boolean bits as in the parent connector. The fallback uses two fixed distinct commuting axes on its shores and their product at the pivots. Both transformations preserve perfect YES, balanced literal counts and the 30-row star structure. The randomized second transformation also retains the original degree and logarithmic ordinary girth. The register widths are 560 and 1,792. These are sufficient factor counts.
+
+On supported, signed tuples from the genuine five-occurrence folded test, the four-factor deterministic word lost 33 of 600 clauses. The disguised bare and decorated prints each had the same 33 losses on 11,400 and 15,000 physical clauses respectively, against the common cutoff \(56.25\). At eleven factors the paired and pivot-repaired word scored 126 on both physical prints, against 135. The two high-width fixtures checked 5,280 named microscopic masks and their honest words. These finite samples exercise the printer and scorer. The complete rational score and the NO guarantee concern the weighted input laws. [Independent literal scores and rational certificates](../experiments/check_coupled_two_qubit_words_on_the_folded_sat_gap.py)
+
+Producing one strict native word on all genuine YES images at either hard count would decide SAT in BQP if the production is uniform quantum polynomial time with bounded error. The conditional implication \(P=NP\) would then use the external premise \(P=\mathrm{BQP}\). A general production procedure is still missing.
