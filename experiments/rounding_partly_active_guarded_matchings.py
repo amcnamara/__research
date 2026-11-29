@@ -143,10 +143,15 @@ class GuardDecoder:
 class DefectBudget:
     """A proper ternary formula with one auxiliary completion per split word of cost at most the cap."""
 
-    def __init__(self, decoder, cap):
+    def __init__(self, decoder, cap, *, order=None):
         split = decoder.repairs.split
         if type(cap) is not int or not 0 <= cap <= len(split.masters):
             raise ValueError("invalid alias budget")
+        indices = range(len(split.masters))
+        self.order = indices if order is None else tuple(order)
+        if order is not None and (any(type(j) is not int for j in self.order)
+                                  or sorted(self.order) != list(indices)):
+            raise ValueError("the budget must count every alias exactly once")
         self.decoder, self.cap = decoder, cap
         self.base = split.source.variables
         pads = tuple(range(self.base+1,self.base+4))
@@ -154,7 +159,8 @@ class DefectBudget:
         rows = list(split.source.clauses)+zero_pad_rows(pads)
         previous = [-pads[0]]+[pads[0]]*(cap+1)
         self.flags = []
-        for j,master in enumerate(split.masters):
+        for j in self.order:
+            master = split.masters[j]
             d = next(fresh)
             rows.extend(sorted(xor_clauses((master+1,split.original.variables+j+1,d),0)))
             following = [-pads[0]]
@@ -173,7 +179,7 @@ class DefectBudget:
             raise ValueError("invalid split word")
         defects = self.decoder.repairs.split.defects(raw)
         prefix = 0
-        for j,(d,flags) in enumerate(self.flags):
+        for j,(d,flags) in zip(self.order,self.flags,strict=True):
             value = (defects >> j) & 1
             raw |= value << (d-1)
             prefix += value

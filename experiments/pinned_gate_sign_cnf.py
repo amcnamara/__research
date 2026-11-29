@@ -8,15 +8,16 @@ def zero_pad_rows(zeros):
 
 
 class PinnedGateCNF:
-    def __init__(self, width, word):
+    def __init__(self, width, word, *, pin_inputs=True):
         if type(width) is not int or width < 1 or type(word) is not int or not 0 <= word < 1 << width:
             raise ValueError("expected a positive width and a packed input word of that width")
         self.values = [0, *((word >> i) & 1 for i in range(width)), 0, 0, 0]
         zeros = tuple(range(width+1, width+4))
         self.pad, self.second, _ = zeros
         self.rows = zero_pad_rows(zeros)
-        for v in range(1, width+1):
-            self.rows.append((v if self.values[v] else -v, self.pad, self.second))
+        if pin_inputs:
+            for v in range(1, width+1):
+                self.rows.append((v if self.values[v] else -v, self.pad, self.second))
 
     def _forbid(self, names, mask):
         self.rows.append(tuple(-v if mask >> i & 1 else v for i, v in enumerate(names)))
