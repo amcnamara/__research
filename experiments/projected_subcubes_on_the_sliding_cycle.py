@@ -34,18 +34,45 @@ def subset_coefficients(heights):
                  for j in range(4))
 
 
-class ProjectedSubcubeCycle:
+class NativeSlidingCycle:
+    """Complete and score a raw source law using the common positive-cycle printer."""
+
     def __init__(self, n, degree, decorated=False):
         if n < 3 or not 0 <= degree <= n:
             raise ValueError("expected at least three sites and a raw degree between zero and n")
         self.n, self.degree, self.decorated = n, degree, decorated
         self.heights = thermal_table(decorated)
+        self.rows = tuple(tuple(1+(i+j) % n for j in range(3)) for i in range(n))
+
+    def draw_native(self, rng):
+        raw = self.draw_raw(rng)
+        source = {i+1: (raw >> i) & 1 for i in range(self.n)}
+        return complete_source_word(self.rows, self.decorated, COLD, source, rng)
+
+    @cached_property
+    def native_printer(self):
+        _, last, blocks = print_native(self.rows, self.decorated)
+        return last, literal_masks(row for block in blocks for row in block)
+
+    def native_atom(self, word):
+        last, masks = self.native_printer
+        if set(word) != set(range(1, last+1)) or any(b not in (0, 1) for b in word.values()):
+            raise ValueError("expected every named native spin exactly once")
+        bits = sum(bit << (i-1) for i, bit in word.items())
+        raw = bits & ((1 << self.n)-1)
+        source_weight = prod(self.heights[sum(word[v] for v in row)] for row in self.rows)
+        conditional = COLD**loss(masks, bits)/((1 << (self.n+1))*source_weight)
+        return self.raw_atom(raw)*conditional
+
+
+class ProjectedSubcubeCycle(NativeSlidingCycle):
+    def __init__(self, n, degree, decorated=False):
+        super().__init__(n, degree, decorated)
         coefficients = integer_weights(subset_coefficients(self.heights))
         if min(coefficients) <= 0:
             raise ValueError("the positive true-subset decomposition requires positive coefficients")
         common = gcd(*coefficients)
         self.coefficients = tuple(c//common for c in coefficients)
-        self.rows = tuple(tuple(1+(i+j) % n for j in range(3)) for i in range(n))
 
         # A state records pending marks on the current site and its successor.
         self.steps = []
@@ -120,23 +147,3 @@ class ProjectedSubcubeCycle:
         hist = self.pin_histogram((1 << self.n)-1)
         pin_sum = sum(m*(w << (self.n-m)) for (m, _), w in hist.items())
         return Fraction(pin_sum, 2*self.n*self.partition)
-
-    def draw_native(self, rng):
-        raw = self.draw_raw(rng)
-        source = {i+1: (raw >> i) & 1 for i in range(self.n)}
-        return complete_source_word(self.rows, self.decorated, COLD, source, rng)
-
-    @cached_property
-    def native_printer(self):
-        _, last, blocks = print_native(self.rows, self.decorated)
-        return last, literal_masks(row for block in blocks for row in block)
-
-    def native_atom(self, word):
-        last, masks = self.native_printer
-        if set(word) != set(range(1, last+1)) or any(b not in (0, 1) for b in word.values()):
-            raise ValueError("expected every named native spin exactly once")
-        bits = sum(bit << (i-1) for i, bit in word.items())
-        raw = bits & ((1 << self.n)-1)
-        source_weight = prod(self.heights[sum(word[v] for v in row)] for row in self.rows)
-        conditional = COLD**loss(masks, bits)/((1 << (self.n+1))*source_weight)
-        return self.raw_atom(raw)*conditional
