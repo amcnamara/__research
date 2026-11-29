@@ -31,6 +31,19 @@ def one_cell():
     for i, w in product(range(6), (Fraction(1, 256), Fraction(3, 7), Fraction(5, 4))):
         assert sum(w ** edge_errors(x)[i] for x in range(16)) == 2 * sum(
             w ** edge_errors(x)[i] for x in affine)
+    # The four-spin fields include the constant gauge. Their stabilizer has index two.
+    # Superincreasing dyadic exponents at this tiny size encode each multivariate monomial.
+    weights = {x: Fraction(1, 2 ** sum(bit << i for i, bit in enumerate(edge_errors(x))))
+               for x in range(16)}
+    stable = []
+    for g in range(16):
+        assert sum(weights[x ^ g] - weights[x] for x in range(16)) == 0
+        difference = sum(weights[x ^ g] - weights[x] for x in affine)
+        preserved = {x ^ g for x in affine} == set(affine)
+        assert (difference == 0) == preserved
+        if preserved:
+            stable.append(g)
+    assert len(stable) == 8
     return spectra
 
 

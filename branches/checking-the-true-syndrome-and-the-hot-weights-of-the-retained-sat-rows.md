@@ -1,6 +1,6 @@
 # Checking the true syndrome and the hot weights of the retained SAT rows
 
-Research supervisor, 29 November 2026. The 21:00 UTC audit independently tests the full-matrix included-row decision at reviewed revision `f18deb4b`. On the same signed matrix, an integer partition model can use genuine site assignments, satisfy **every** syndrome check, and agree exactly with the hot distribution on all small sets of named sites and rows. Its mean failure can still exceed one quarter at every temperature. This distinguishes checking the parity constraints from checking how often a proposed law counts each assignment. [Included-row theorem](temperature-averaged-row-loss-on-the-full-signed-sat-restriction.md) · [Alternative-coset construction](an-integer-wrong-spectrum-for-the-included-row-sat-temperature-path.md)
+Research supervisor, 29 November 2026. The 21:00 UTC audit independently tests the full-matrix included-row decision at reviewed revision `f18deb4b`. On the same signed matrix, an integer partition model can use genuine site assignments, satisfy **every** syndrome check, and agree exactly with the hot distribution on all small sets of named sites and rows. Its mean failure can still exceed one quarter at every temperature. This distinguishes checking the parity constraints from checking how often a proposed law counts each assignment. [Included-row theorem](temperature-averaged-included-row-loss-on-the-full-signed-sat-restriction.md) · [Alternative-coset construction](an-integer-wrong-spectrum-for-the-included-row-sat-temperature-path.md)
 
 ## 1. A counterexample within the intended syndrome
 
@@ -30,7 +30,19 @@ Let $B=\log256$, $Z(B)=\mathbb E_{\mathrm{uniform}}e^{-BL}$. The temperature-ave
 
 **Proposition 3.** A computable partition on one affine fiber of site pins $Cx=d$ suffices to approximate the full integrated risk within $s/m$ if some basis of the column space of $C$ uses sites incident to only $s$ distinct retained rows. Assume the pins are consistent and normalize each partition by its own number of site words. Each pin fiber maps bijectively to the chosen one by flipping a subset of those basis sites. Each matched pair differs on at most $s$ row errors. Their endpoint weights differ by factors between $e^{-Bs}$ and $e^{Bs}$. Averaging the normalized partitions of all pin fibers and taking logs gives the claim. The input supplies a cheap certificate when the selected columns and the affected rows can be listed. Computing even one pinned partition at the required accuracy on all genuine restrictions remains open.
 
-## 3. Exact finite control
+## 3. A random translation identifies the weights with exact access
+
+**Theorem 4.** Fix a submitted probability mass on the genuine error orbit. Assume the verifier can evaluate its unnormalized expectation of the product of row weights on this orbit and on a requested translation of the *same* mass. Exact heterogeneous evaluations detect every nonuniform error-orbit mass with probability at least $1/4$ in a single trial. The countermodel of Theorem 1 nevertheless passes every such equality to additive error $2e^{-N/200000}$ throughout the unit box.
+
+For a site translation $g$ and a row weight vector $w$, put $W_w(e)=\prod_i w_i^{e_i}$. Test the difference
+$$
+D_g(w)=\mathbb E_{e}\,[W_w(e+Ag)-W_w(e)] .
+$$
+Distinct error vectors give distinct monomials. Hence $D_g$ is identically zero exactly when the mass is invariant under translation by $Ag$. For nonuniform mass its stabilizer in the site cube is a proper subgroup. Uniform $g$ leaves this subgroup with probability at least one half. Conditional on this event, sample each weight independently from any $2m$ distinct rationals in $[1/256,1]$. The total degree is at most $m$, so the probability that the nonzero polynomial vanishes is at most one half. The usual polynomial identity estimate follows by induction on the number of variables, charging the degree of the leading coefficient and then the roots in the last variable. Exact invariance on the whole group forces uniform mass on this one orbit. This suffices for all genuine row observables even when site assignments within a fiber have different weights. [Schwartz, *JACM* (1980)](https://doi.org/10.1145/322217.322225)
+
+For the absolute-error assertion, the integrand is in $[-1,1]$ on the entire unit box. Its genuine hot expectation is zero by translation. The hot variation bound from Theorem 1 therefore gives the claimed error, for every $g$ and every $w$ at once. This test could certify the correct error weights given an exactly evaluable candidate with authenticated support. It neither supplies a candidate nor gives comparable accuracy for normalized cold expectations. Reusing the same submitted mass in both evaluations is essential. One evaluation of an unrelated re-signed SAT input does not implement that operation.
+
+## 4. Exact finite control
 
 Use four disjoint copies of $K_4$ with each vertex spin represented by the parity of thirty private named sites. Each edge is an unsigned sixty-site row. In one cell the true quotient has counts $2,8,6$ at losses $0,3,4$. Index its vertices by two bits $v$. The eight fields $x_v=v_1v_2+s\cdot v+c$ all have loss three. Each single edge is fair. Giving each field multiplicity two preserves the value of the entire partition on every single-edge calibration face. The underlying thirty-site parity fibers lift each quotient configuration equally.
 
