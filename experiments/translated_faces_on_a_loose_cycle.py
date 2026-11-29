@@ -100,7 +100,7 @@ class ProjectedFace:
 class LooseFaceSampler:
     """Reference row signs use three little-endian negation bits in the printed slot order."""
 
-    def __init__(self, reference, decorated, cap):
+    def __init__(self, reference, decorated, cap, *, reweight_private=False):
         self.reference = tuple(reference)
         self.n = len(self.reference)
         if any(bits not in range(8) for bits in self.reference):
@@ -112,7 +112,11 @@ class LooseFaceSampler:
         self.offset = sum(((r & 1) + 2*(r >> 2)) << (2*i) for i, r in enumerate(self.reference))
         self.decorated = decorated
         self.cap = cap
-        self.source = ReferenceCycle(decorated, self.twists)
+        if reweight_private:
+            from reweighting_loose_cycle_private_fields import TypeWeightedReference
+            self.source = TypeWeightedReference(decorated, self.twists, cap)
+        else:
+            self.source = ReferenceCycle(decorated, self.twists)
 
     def draw(self, backend, rng):
         xs, ys, private = self.source.draw(rng)
