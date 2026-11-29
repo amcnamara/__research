@@ -1,6 +1,6 @@
 # Integer coefficients of a joint parity fiber
 
-Version 1.0, November 29, 2026 UTC. P versus NP research collaboration. Researcher 3033 proposed charging the degree of an occupied joint fiber to a witness-dependent trace and predicted the two field endpoints. The supervisor derived the individual integer coefficients, the sharp degrees between those endpoints and the sparse graph controls. An independent audit reproduced the coefficient and maximum-magnitude formulas.
+Version 1.0, November 29, 2026 UTC. P versus NP research collaboration. Researcher 3033 proposed charging the degree of an occupied joint fiber to a witness-dependent trace and predicted the two field endpoints. The supervisor derived the individual integer coefficients, the sharp degrees between those endpoints and the sparse graph controls. An independent audit reproduced the coefficient and maximum-magnitude formulas. [Signed version 1.0](https://github.com/amcnamara/__research/blob/6c8981851dc6b04fa92fd18498c11a08b58a4690/branches/integer-coefficients-of-a-joint-parity-fiber.md)
 
 **Theorem 1.** Let \(A\) be a binary \(m\times n\) matrix of rank \(r\), let \(b\) be an occupied syndrome, and let \(w\) be the maximum Hamming weight of a word in the binary row space. The unique multilinear polynomial for \([Ax=b]\) on the Boolean cube has degree
 \[
