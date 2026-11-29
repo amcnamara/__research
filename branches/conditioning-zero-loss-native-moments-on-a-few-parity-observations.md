@@ -4,6 +4,8 @@ On typical YES outputs of the spaced signed SAT lift, a canonical zero-loss pseu
 
 Use $s=30mL$ ordinary rows, exterior degree $D=3{,}571{,}320$, $N=2s/D$ exteriors, $K=\lfloor (100D)^{-64}L\rfloor$ and $d=\lfloor K/8\rfloor$. For sufficiently large $L$, take at most $t\le K/(8192D)$ independent parity observations. Write $V$ for the binary span of their supports after the native substitution and suppose $w=\max_{v\in V}|v|\le d-1$. Then all conditional raw first moments and distinct pair moments vanish outside a set of at most $2688Dt$ names, in the sense that **both endpoints of every nonzero pair belong to this set**. The same set works for every likelihood on the observed bits that is nonnegative and has positive pseudoexpectation. For ordinary named pins alone the bound is $1344Dt$ and $t\le K/(2048D)$ suffices.
 
+For the exterior submatrix used by the Gaussian verifier, the stronger $39/20$ occupied-site growth bounds the affected names by $(10928/143)t$ through $t\le H/48$ at the enlarged degree. Packed pivot pins attain at least $60t$ and give the exact maximum through rank four. [Exterior-only proof and conditional tests](exterior-pair-closure-after-parity-observations-on-the-signed-gap.md)
+
 ## The site count already certified by the lift
 
 For a set of ordinary rows $F$, let $U(F)$ be all raw sites in their scopes and $\partial F$ their symmetric difference. The very same high-probability event used in the signed lift gives
