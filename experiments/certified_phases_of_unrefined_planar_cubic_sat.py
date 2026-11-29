@@ -150,7 +150,7 @@ class PhaseKernel:
             raise ValueError("state does not satisfy the received rows")
         return bits
 
-    def solve(self,weights=None,modulus=None,witness=False,order=None):
+    def solve(self,weights=None,modulus=None,witness=False,order=None,*,allowed=None):
         """Sum original site activities. A separate unweighted nonnegative sum can return a witness."""
         if witness and (weights is not None or modulus is not None):
             raise ValueError("use unweighted integer support when reconstructing a witness")
@@ -160,6 +160,11 @@ class PhaseKernel:
             weights = [(1,1)]*self.n
         if len(weights)!=self.n:
             raise ValueError("expected one activity pair per raw variable")
+        if allowed is not None:
+            if len(allowed)!=self.n or any(len(mask)!=2 or any(x not in (0,1) for x in mask)
+                                           for mask in allowed):
+                raise ValueError("expected a binary domain mask for every raw variable")
+            weights=[(a*keep[0],b*keep[1]) for (a,b),keep in zip(weights,allowed)]
         def reduce(value):
             return value if modulus is None else value%modulus
         unary = {c:[1]*len(dom) for c,dom in self.domains.items()}
