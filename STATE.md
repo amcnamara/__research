@@ -1,5 +1,9 @@
 # Research state
 
+## A public two-copy proof on both sides of an NP-hard old gap · November 29, 2026
+
+From $m$ Feige clauses the deterministic kernel construction prints $4900m$ connected proper degree-five clauses with the exact same minimum number of failures. Its numbered rows reveal every compatible two-copy three-label answer. Completing that supplied proof to three copies on every YES is SAT-search complete. A second parser produces a near-word giving strict native passage on both promises through $7\cdot10^{14}$ repetitions at the stated inner noise. The fractional hard gap is divided by 4,900. [Exact old gap with a public two-copy proof](branches/old-gap-sat-remains-hard-with-every-two-copy-three-label-answer-supplied.md) · [Positive-noise repetition price](branches/how-many-repetitions-detect-a-nonwitness-on-the-signed-sat-test.md)
+
 ## Uniform component words under nonlinear coupling · November 29, 2026
 
 A polynomial-time constructor learned a nonlinear coupling of two uniform three-bit words and returned zero failures on both concealed native prints. On the connected field family the sharp limiting share of designated pairs requiring nonlinear laws for mean passage is $0.5136994545\ldots$. On a common high-probability event of the actual compact SAT cover, independent groups of at most $B\le K/16384$ complete uniform components have optimum fresh-draw passage $\exp[-\Theta(S/B)]$ on YES, where $K=\Theta(S^{3/4})$. The lower construction takes a supplied perfect word. Overlapping classical and quantum resources obey a separate obstruction at $aB\le K/16384$. A general reduced YES constructor remains open. [Nonlinear transport](branches/nonlinear-couplings-of-uniform-words-on-compact-exterior-components.md) · [Cover reach and sharp probability](branches/how-many-whole-components-can-one-source-reach-in-the-random-sat-cover.md)
