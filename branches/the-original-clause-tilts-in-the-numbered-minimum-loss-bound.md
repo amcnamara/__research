@@ -17,8 +17,13 @@ This includes the cost of all nonminimal private assignments. [Minimizing-subcub
 
 The numbered wire list consists of the common zero, every distinct original site used, the negation wire at each positive literal, and one carry per clause. The proof checks membership against the six signal positions of every compiled gate. All private lists are disjoint by their owning clause. Reordering distinct names preserves a full Boolean sum, and products on disjoint named lists can be summed independently. [Printed wire roster](../lean/RobustClauseRoster.lean) · [Finite named sums](../lean/FiniteNamedBitSums.lean)
 
-Lean 4.19.0 revision 6caaee842e94 rebuilds these statements at trust zero. The finite native-odds declaration uses no axioms. The clause and fixed-word bounds report only propext and Quot.sound. The independent compiler replay enumerates 1,216 private assignments, 26 distinct gate profiles and 176 fixed-word comparisons, with original optima zero and one. Run the following command from the repository root with Python 3.12 or later and NetworkX. [Reproducer](../experiments/check_lean_original_clause_tilts.py)
+For either native activity choice, fixing the common zero removes exactly one source bit. For each fixed original word, summing a private list gives its clause polynomial. The named-product identity therefore identifies $Z$ and $Z'$ above with the two centered wire sums $J(a,b)$ and $J(2a,b)$. This identity holds for every nonempty printed formula, including repeated original site names. Invoking the integer calibration and the physical transfer gives the following numbered mean bound. Let $h=4G+2v$, let $s_C$ count clean parity rows, and let $H$ count failed parity rows on a raw word $w$. For the full numbered mass $M(w)$ at the registered temperature,
+\[
+1491\cdot2^{125}\sum_w M(w)H(w)
+\;\le\;\big[(1491h+6m+8v)2^{125}+1491s_C\big]\sum_w M(w).
+\]
+The wire identity and the centered bound are unconditional. The physical theorem takes the MGG Poincaré inequality as an explicit premise and takes a minimizing original assignment as data. Computing that assignment remains open on unrestricted inputs. [Centered wire sums and numbered mean](../lean/RobustCenteredOldSum.lean)
+
+Lean 4.19.0 revision 6caaee842e94 rebuilds the declarations at trust zero. The finite native-odds declaration uses no axioms. The centered identity, the centered minimum bound and the numbered physical mean report only `propext` and `Quot.sound`. An independent compiler replay checked 1,216 private assignments, 26 distinct gate profiles and 176 fixed-word comparisons. It also evaluated the full gate-failure histogram directly on centered wire cubes of sizes 32, 2,048 and 8,388,608. The last cube uses all eight signed clauses on a shared triple. Its attained minimum is one. Every histogram agreed with separate elimination over the original words. [Reproducer](../experiments/check_lean_original_clause_tilts.py)
 
     python3 -B experiments/check_lean_original_clause_tilts.py --lean /path/to/lean
-
-The remaining identity evaluates the centered numbered-wire sum using these original and private lists. The physical comparison retains the explicit MGG Poincaré premise.

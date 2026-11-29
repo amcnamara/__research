@@ -62,6 +62,53 @@ def literal_check():
     return assignments, len(shapes), checked
 
 
+def named_wire_check():
+    """Count all centered wire assignments simultaneously, using one bit per assignment."""
+    corners = [tuple(i*s for i, s in enumerate(signs, 1))
+               for signs in product((-1, 1), repeat=3)]
+    fixtures = [[(-31, 7, -19)], [(-7, 19, -31), (31, -7, 19), (-11, -19, 7)], corners]
+    totals = []
+    for rows in fixtures:
+        gates = [gate for block in clause_gate_blocks(rows) for gate in block]
+        names = list(dict.fromkeys(s for gate in gates for s in gate[:3] if s))
+        assignments = 1 << len(names)
+        mask = (1 << assignments)-1
+        values = {0: 0}
+        for index, name in enumerate(names):
+            if index < 3:
+                tile = bytes([(0xaa, 0xcc, 0xf0)[index]])
+            else:
+                length = 1 << (index-3)
+                tile = bytes(length)+b"\xff"*length
+            values[name] = int.from_bytes(tile*(assignments//(8*len(tile))), "little")
+        planes = [0]*len(gates).bit_length()
+        for left, right, out, inverse in gates:
+            carry = (values[left] & values[right]) ^ values[out] ^ (mask if inverse else 0)
+            for j, bit in enumerate(planes):
+                planes[j], carry = bit ^ carry, bit & carry
+            assert carry == 0
+        bins = [mask]
+        for bit in planes:
+            bins = [cell & (mask ^ bit) for cell in bins]+[cell & bit for cell in bins]
+        actual = Counter({j: cell.bit_count() for j, cell in enumerate(bins) if cell})
+        old = sorted({abs(s) for row in rows for s in row})
+        expected = Counter()
+        for bits in product((0, 1), repeat=len(old)):
+            word = dict(zip(old, bits))
+            counts = Counter({0: 1})
+            for row in rows:
+                updated = Counter()
+                for e, ways in enumerate(clause_flags(row, word)):
+                    for g, previous in counts.items():
+                        updated[g+e] += ways*previous
+                counts = updated
+            expected.update(counts)
+        assert expected == actual and sum(actual.values()) == assignments
+        totals.append((assignments, min(actual)))
+    assert [loss for _, loss in totals] == [0, 0, 1]
+    return totals
+
+
 def lean_build(executable):
     root = Path(__file__).resolve().parents[1]/"lean"
     version = subprocess.check_output([executable, "--version"], cwd=root, text=True)
@@ -70,9 +117,10 @@ def lean_build(executable):
     new = ("DyadicThermalMean", "FiniteRootOverhead", "RobustThermalSecant", "FiniteIntegerPowerMean",
            "RobustOldThermalTables", "RobustOldSubcube", "OldLossMomentTransfer",
            "RobustLiteralClauseTilt", "RobustOldWordTilt", "RobustMinimizingOldMoment",
-           "FiniteNamedBitSums", "RobustClauseRoster")
+           "FiniteNamedBitSums", "RobustClauseRoster", "RobustCenteredOldSum")
     names = ("native_clause_odds", "cold_clause_bounds", "warm_clause_bound", "old_word_bounds",
-             "factored_minimum_bound", "reorder_named", "named_product", "complete_roster")
+             "factored_minimum_bound", "reorder_named", "named_product", "complete_roster",
+             "centered_factored", "centered_minimum_bound", "numbered_mean_of_original_minimum")
     with tempfile.TemporaryDirectory() as out:
         env = dict(os.environ, LEAN_PATH=out)
         cmd = [executable, "-t", "0", "-s", "131072", "--root=."]
@@ -80,7 +128,7 @@ def lean_build(executable):
             subprocess.run([*cmd, "-o", str(Path(out)/(module+".olean")), module+".lean"],
                            cwd=root, env=env, check=True)
         names = tuple("RobustLift.Positive."+s for s in names)
-        src = "import RobustClauseRoster\n"+"".join(f"#print axioms {s}\n" for s in names)
+        src = "import RobustCenteredOldSum\n"+"".join(f"#print axioms {s}\n" for s in names)
         report = subprocess.check_output([*cmd, "--stdin"], input=src, cwd=root, env=env, text=True)
         for name in names:
             assert any(line in report.splitlines() for line in (
@@ -95,3 +143,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     lean_build(args.lean)
     print("Named private assignments, profile shapes, fixed-old-word moment comparisons:", literal_check())
+    print("Complete centered wire cubes (assignments, minimum gate loss):", named_wire_check())
