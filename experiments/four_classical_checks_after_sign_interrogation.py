@@ -19,32 +19,43 @@ class PivotPadding:
                                         for mask, i in addresses.items()})
 
 
-class FourCheckedTags(OutlierCorrection):
-    """Interrogate an ordinary or pivot-relative prefix, then test its four completions."""
+class CoordinateFaceChecks(OutlierCorrection):
+    """Interrogate an ordinary or pivot-relative prefix and test each suffix."""
 
-    def __init__(self, base_sites, cells, witness_count, reads, *, folded=False):
-        super().__init__(base_sites, cells, witness_count, reads, 4)
-        self.circuit = TagInterrogation(cells-2, min(reads, cells-2))
-        self.coverage = self.circuit.hit
+    def __init__(self, base_sites, cells, witness_count, reads, free_bits, *, folded=False):
+        if not 1 <= free_bits <= cells:
+            raise ValueError("the suffix must occupy at least one printed cell")
+        super().__init__(base_sites, cells, witness_count, reads, 1 << free_bits)
+        self.prefix_bits = cells-free_bits
+        self.circuit = (TagInterrogation(self.prefix_bits, min(reads, self.prefix_bits))
+                        if self.prefix_bits else None)
+        self.coverage = self.circuit.hit if self.circuit else F(1)
         self.folded = folded
-        self.probes = 4
+        self.probes = 1 << free_bits
         self.identify = self.coverage == 1
 
     def query_oracle(self, oracle):
-        return PivotPadding(oracle, self.cells-2) if self.folded else oracle
+        return PivotPadding(oracle, self.prefix_bits) if self.folded else oracle
 
     def inspect(self, oracle, point_test, rng):
-        prefix = self.circuit.measure(self.query_oracle(oracle), rng)
-        first = rng.randrange(4)
-        for i in range(4):
-            suffix = (first+i) % 4
-            tag = prefix | (suffix << (self.cells-2))
+        prefix = self.circuit.measure(self.query_oracle(oracle), rng) if self.circuit else 0
+        first = rng.randrange(self.probes)
+        for i in range(self.probes):
+            suffix = (first+i) % self.probes
+            tag = prefix | (suffix << self.prefix_bits)
             if self.folded and suffix & 1:
-                tag ^= (1 << (self.cells-2))-1
+                tag ^= (1 << self.prefix_bits)-1
             candidate = outlier_word(self.base_sites, self.cells, tag)
             if point_test(candidate):
                 return candidate
         return None
+
+
+class FourCheckedTags(CoordinateFaceChecks):
+    """Interrogate an ordinary or pivot-relative prefix, then test its four completions."""
+
+    def __init__(self, base_sites, cells, witness_count, reads, *, folded=False):
+        super().__init__(base_sites, cells, witness_count, reads, 2, folded=folded)
 
 
 def four_hit(cells, reads):
