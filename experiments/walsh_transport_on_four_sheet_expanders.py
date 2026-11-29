@@ -176,6 +176,28 @@ def separating_probe(native,chart):
     return None
 
 
+def draw_omitting_raw_edges(law,edge_indices,rng=None):
+    """Draw the full proposal that replaces the specified raw edge factors by one."""
+    indices = tuple(edge_indices)
+    if len(set(indices))!=len(indices) or any(not 0<=i<len(law.edges) for i in indices):
+        raise ValueError("expected distinct recovered edge indices")
+    rng = SystemRandom() if rng is None else rng
+    edges = [law.edges[i][:2] for i in indices]
+    names = {}
+    for u in {v for edge in edges for v in edge}:
+        if law.output_coordinates is None:
+            names[u] = law.blocks[u]
+        else:
+            names[u] = tuple((1 if v>0 else -1)*law.output_coordinates[abs(v)] for v in law.blocks[u])
+    floor = relative_edge(law.ratio,0)**len(edges)
+    while True:
+        word = law.sample_exact(rng)
+        raw = {u:sum((word[abs(v)]^(v<0))<<i for i,v in enumerate(block)) for u,block in names.items()}
+        weight = prod(relative_edge(law.ratio,abs(law.edge_score(u,v,raw[u],raw[v]))) for u,v in edges)
+        if bernoulli(floor/weight,rng):
+            return word
+
+
 class FixedOrbitWalshLaw(TwoSidedHadamardLaw):
     """Full microscopic law when all orbit covers expand and a common phase exists."""
 
@@ -209,22 +231,4 @@ class FixedOrbitWalshLaw(TwoSidedHadamardLaw):
         return power_sum(left,permute_raw(right,self.transport[u,v]))
 
     def sample_omitting(self,edge_indices,rng=None):
-        """Draw the full proposal that replaces the specified raw edge factors by one."""
-        indices = tuple(edge_indices)
-        if len(set(indices))!=len(indices) or any(not 0<=i<len(self.edges) for i in indices):
-            raise ValueError("expected distinct recovered edge indices")
-        rng = SystemRandom() if rng is None else rng
-        edges = [self.edges[i][:2] for i in indices]
-        names = {}
-        for u in {v for edge in edges for v in edge}:
-            if self.output_coordinates is None:
-                names[u] = self.blocks[u]
-            else:
-                names[u] = tuple((1 if v>0 else -1)*self.output_coordinates[abs(v)] for v in self.blocks[u])
-        floor = relative_edge(self.ratio,0)**len(edges)
-        while True:
-            word = self.sample_exact(rng)
-            raw = {u:sum((word[abs(v)]^(v<0))<<i for i,v in enumerate(block)) for u,block in names.items()}
-            weight = prod(relative_edge(self.ratio,abs(self.edge_score(u,v,raw[u],raw[v]))) for u,v in edges)
-            if bernoulli(floor/weight,rng):
-                return word
+        return draw_omitting_raw_edges(self,edge_indices,rng)
