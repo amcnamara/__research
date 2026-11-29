@@ -13,8 +13,8 @@ from check_affine_xor_path_evidence import direct_loss
 from check_paired_winding_at_native_junctions import integer_h, minimum_word, ratio_floor
 from check_three_junction_winding_on_five_external_bits import verify_cone
 from degree_matching_for_three_junction_paths import MissingPathCover, select_end_pairs, tied_packet_centers
-from paired_winding_at_native_junctions import windable, winding_products
-from three_junction_winding_on_five_external_bits import ThreeJunctionWinding, pinned_product_rows
+from paired_winding_at_native_junctions import native_signature, windable, winding_products
+from three_junction_winding_on_five_external_bits import ThreeJunctionWinding, pinned_product_rows, scaled_signature
 from winding_at_signed_five_row_junctions import BITS, TRIPLES, signed_groups, thermal_table
 
 
@@ -120,6 +120,19 @@ def absent_role_cover():
         h = integer_h(dec)
         assert windable(tuple(h[x.bit_count()]**8 for x in range(8))) and windable((1,)*8)
     return sizes
+
+
+def repeated_scope_scales():
+    h = (F(2,3), F(5,7), F(11,13), F(17,19))
+    checked = 0
+    for primitive, copies, neutral in product(((0,1,2,0,4,1,0,7), (0,)*8), (1,2,9), (0,1,3)):
+        counts = tuple(neutral+copies*k for k in primitive)
+        assert native_signature(counts,h) == scaled_signature(counts,h)
+        checked += 1
+    cold = thermal_table(False)
+    counts = tuple(9*(0,3,8,6)[sum(x)] for x in TRIPLES)
+    assert native_signature(counts,cold) == scaled_signature(counts,cold)
+    return checked+1
 
 
 def scope_map(edges):
@@ -261,6 +274,7 @@ if __name__ == '__main__':
     rng = Random(4492)
     print("feasible, infeasible and named Hall tests", exhaustive_menus(), flush=True)
     print("lobes preventing any center assignment on the cubic control", absent_role_cover(), flush=True)
+    print("direct primitive values and absolute scales for repeated scopes", repeated_scope_scales(), flush=True)
     print("native cone and pin menus, single and adjacent-pair deficit log floors", literal_menus(), flush=True)
     print("K3,3 histograms, role choices, literal weights, exact counts, full draws and lifted rows",
           bipartite_controls(rng), flush=True)

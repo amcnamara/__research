@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
-from math import prod
+from math import gcd, prod
 from random import SystemRandom
 
 from degree_matching_for_three_junction_paths import select_end_pairs, tied_packet_centers
@@ -101,7 +101,13 @@ def windable_up_to_five(values):
 def scaled_signature(counts, hs):
     # A batch containing all eight corners has the same likelihood at every raw word.
     uniform = min(counts)
-    values, scale = native_signature(tuple(c-uniform for c in counts), hs)
+    residual = tuple(c-uniform for c in counts)
+    copies = gcd(*residual)
+    if copies > 1:
+        primitive, base = native_signature(tuple(c//copies for c in residual), hs)
+        values, scale = tuple(v**copies for v in primitive), base**copies
+    else:
+        values, scale = native_signature(residual, hs)
     if uniform:
         scale *= (hs[0]*hs[1]**3*hs[2]**3*hs[3])**uniform
     return values, scale
