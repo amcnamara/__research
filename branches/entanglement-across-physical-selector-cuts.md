@@ -20,6 +20,8 @@ $$
 $$
 In particular a bounded second moment requires linear mean von Neumann entropy, while $B=N^2$ permits entropy tending to zero. The upper bound is a representation that may use the exact target in its state preparation.
 
+The same measured-state transfer now applies to a separate guarded matching law on every balanced split of its individual binary and ternary registers. Its actual directed guard order realizes the expanding connections, and its six-entry conditional tables have sharp worst low-temperature power $B+1$ at original occurrence degree $B$. [Native matching-guard theorem](balanced-cuts-of-the-native-thermal-matching-guard.md)
+
 ## Product affinity on every balanced cut
 
 Fix a placement and let $P=\pi_{X,T}$. Across this cut let $L$ be the operator norm of the entrywise square root of its probability matrix. This equals the maximum affinity with a product law because the maximum in the bilinear form of a nonnegative matrix is attained by nonnegative unit vectors. We prove $L\le2^{-g/2}$.
