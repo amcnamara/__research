@@ -1,5 +1,9 @@
 # Research state
 
+## Noisy pivot labels and public defaults on compact SAT · November 29, 2026
+
+On every nontrivial compact YES image, a uniformly sampled third of the honest pivot bits with up to 49% conditional noise suffices for a polynomial-time native word with failure at most $\exp(-P/10^6)$. The fitter enumerates each received exterior component, then rewrites every pivot. A 27-label regression gave zero loss on both full prints despite ten wrong observations. Public majority on the full folded left table has insufficient uniform honest correlation. On a switched 99-variable satisfiable source, the honest and canonical right words both optimize one-exception training before trimming. Their final sparse errors are below $4.45\cdot10^{-16}$, yet the latter loses more than $0.0939023S$ after all pivot and private optimization. The all-YES acquisition step is open. [Learning bound](branches/learning-the-compact-sat-exterior-from-noisy-pivot-labels.md) · [Public-label test](branches/public-pivot-defaults-on-a-satisfiable-folded-sat-source.md)
+
 ## Wrong-mark forcing on the genuine folded SAT lift · November 29, 2026
 
 At the permitted fixed positive-noise precision, a fair first sweep on typical actual signed SAT lifts leaves every feasible exterior above $0.317P$ marked errors, even on YES. The fresh uniform word averages above $0.408P$ and the other retained rows force over 48% of initially wrong marks. This rules out acquiring the $0.30967P$ certificate by optimizing the retained affine space or restarting it polynomially often. Direct native passage still occurs outside this certificate. On the finite folded-prefix control, 14 of 32 actual first fills passed while all missed over 49.9% of marks. The probability of such a direct passage on the growing SAT-dependent image stays open. [Truthful sweep, quotient proof and native scores](branches/the-initially-satisfied-affine-sweep-misses-the-marked-cutoff-on-genuine-folded-sat-inputs.md)
