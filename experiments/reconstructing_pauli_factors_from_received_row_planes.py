@@ -1,5 +1,6 @@
 """Read latent two-qubit factors from the vector spaces of alternating forms on named row planes."""
 
+from collections import Counter
 from functools import reduce
 from operator import xor
 
@@ -12,7 +13,7 @@ from inferring_pauli_operators_from_signed_clause_parities import (
 from recovering_signed_five_row_paths import recover_printed_junctions
 from recovering_small_tensor_factors_from_signed_stars import solve_signs
 from rounding_linear_assignments_on_signed_literals import echelon
-from rounding_named_pauli_clause_measurements import ordinary_loss
+from rounding_named_pauli_clause_measurements import multiply, ordinary_loss
 from rounding_products_of_contextual_pauli_lines import construct
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
 from visible_sharing import kernel_basis
@@ -90,13 +91,17 @@ def factors(clauses, ambient=None, pivot_names=None):
         labels = {v: ambient[v] for v in names}
         if any(a < 0 for a in labels.values()):
             raise ValueError("binary directions must be nonnegative")
-        d = max(a.bit_length() for a in labels.values())
-    planes = set()
+        pivots = sorted(echelon(set(labels.values())))
+        d = len(pivots)
+        if pivots != list(range(d)):
+            compress = {a: sum(((a >> p) & 1) << i for i, p in enumerate(pivots)) for a in set(labels.values())}
+            labels = {v: compress[a] for v, a in labels.items()}
+    pairs = set()
     for (a, b, c), _ in relations:
         if labels[a] ^ labels[b] != labels[c]:
             raise ValueError("a row fails its unsigned direction equation")
-        planes.add(wedge(labels[a], labels[b], d))
-    forms = kernel_basis(planes, d*(d-1)//2)
+        pairs.add(tuple(sorted((labels[a], labels[b]))))
+    forms = kernel_basis((wedge(a, b, d) for a, b in pairs), d*(d-1)//2)
     probes = (canonical_span(labels[v] for v in pivot_names) if pivot_names is not None
               else tuple(1 << i for i in range(d)))
     maps = []
@@ -126,6 +131,34 @@ def factors(clauses, ambient=None, pivot_names=None):
     return {v: tuple(axes) for v, axes in digits.items()}, (d, len(forms), len(maps))
 
 
+def recover_signs(clauses, digits):
+    """Private once-used names can absorb their row phase without entering the shared elimination."""
+    counts = Counter(abs(v) for row in clauses for v in row)
+    if min(counts.values()) > 1:
+        return solve_signs(clauses, digits)
+    shared = []
+    private = []
+    for row in clauses:
+        leaf = next((abs(v) for v in row if counts[abs(v)] == 1), None)
+        if leaf is None:
+            shared.append(row)
+        else:
+            private.append((row, leaf))
+    table = {v: (a, 0) for v, a in digits.items()}
+    names = {abs(v) for row in shared for v in row}
+    table.update(solve_signs(shared, {v: digits[v] for v in names}))
+    for row, leaf in private:
+        a, b, c = (digits[abs(v)] for v in row)
+        if any((x ^ y) != z for x, y, z in zip(a, b, c)):
+            raise ValueError("a row with a private name has an incorrect direction")
+        phase = sum(multiply(x, y, 2) for x, y in zip(a, b))
+        if phase % 2:
+            raise ValueError("a private row anticommutes")
+        bit = (1 + phase//2 + sum((v < 0) + table[abs(v)][1] for v in row)) % 2
+        table[leaf] = (digits[leaf], bit)
+    return table
+
+
 def cheapest_pivots(groups, word):
     word = dict(word)
     for pivot, rows in groups.items():
@@ -137,10 +170,9 @@ def cheapest_pivots(groups, word):
     return word
 
 
-def read_star_word(clauses, ambient=None):
-    groups = role_rows(clauses)
+def _read_factors(clauses, groups, ambient):
     digits, dimensions = factors(clauses, ambient, None if ambient is not None else groups)
-    table = solve_signs(clauses, digits)
+    table = recover_signs(clauses, digits)
     r = len(next(iter(digits.values())))
     strict = all(len({a, b, c, 0}) == 4 for row in clauses
                  for a, b, c in zip(*(digits[abs(v)] for v in row)))
@@ -158,9 +190,30 @@ def read_star_word(clauses, ambient=None):
     return word, r, dimensions
 
 
-def read_native_word(printed):
-    clauses, decorated, mapping = recover_printed_junctions(printed)
-    word, r, dimensions = read_star_word(clauses)
+def read_star_word(clauses, ambient=None):
+    groups = role_rows(clauses)
+    try:
+        result = _read_factors(clauses, groups, ambient)
+    except ValueError as failure:
+        result = None
+        reason = failure
+    if result is not None and 32*ordinary_loss(clauses, result[0]) < 3*len(clauses):
+        return result
+    # The fixed structural fallback has a scalar full-product assignment.
+    names = {abs(v) for row in clauses for v in row}
+    try:
+        scalar = recover_signs(clauses, {v: () for v in names})
+    except ValueError:
+        if result is None:
+            raise reason
+        return result
+    return {v: bit for v, (_, bit) in scalar.items()}, 0, None
+
+
+def read_native_word(printed, ambient=None):
+    hints = () if ambient is None else ambient
+    clauses, decorated, mapping = recover_printed_junctions(printed, source_hints=hints)
+    word, r, dimensions = read_star_word(clauses, ambient)
     score = ordinary_loss(clauses, word)
     physical = _physical_word(printed, clauses, decorated, mapping, word, score)
     return physical, r, dimensions
