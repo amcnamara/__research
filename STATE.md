@@ -1,5 +1,9 @@
 # Research state
 
+## Source-derived clause labels at the compact verifier · November 29, 2026
+
+A coherent right proof that evaluates each clause question at one satisfying label passes whenever two labels drawn at the same variable question have projection collision above 0.001657523. Passing requires collision above 0.00097999. For coordinatewise choices, fifteen exact moments give the full tuple loss. Two label policies on one genuine YES input have the same collision and opposite final native outcomes. A planar grouped clause–site graph admits a polynomial constructor from the signed old input and its own compiler map. On nine fits with the plant withheld, the side-four native control lost seven versus cutoff 180. General input-only label acquisition remains open. [Price, extraction and planar construction](branches/projected-clause-labels-at-the-compact-sat-verifier.md)
+
 On the complete twelve-qubit Pauli-labelled SAT reduction, Lean now verifies the optimized two-bank loss throughout the real bias square. Averaging the sharp quadratic lower bound and charging the published printing allowance gives a NO margin of $2.17300410206\cdot10^{-6}$ above $3/32$. The Pauli squared-bias estimate and the folded-to-printed loss comparison are the two explicit premises. [Kernel proof and exact native margin](branches/kernel-checking-the-two-bank-native-loss-on-the-public-pauli-gap.md)
 
 ## Native passage after dependent truthful updates · November 29, 2026
