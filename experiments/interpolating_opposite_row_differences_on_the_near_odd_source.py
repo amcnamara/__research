@@ -32,7 +32,9 @@ class Candidate:
 
 
 class CrossRowSampler:
-    def __init__(self, rows, designation=None):
+    def __init__(self, rows, designation=None, *, samples_per_rank=3):
+        if type(samples_per_rank) is not int or samples_per_rank < 1:
+            raise ValueError("samples per rank must be a positive integer")
         groups = role_rows(rows,designation)
         self.rows = tuple(row for star in groups.values() for row in star)
         self.names = sorted({abs(v) for _,a,b in self.rows for v in (a,b)})
@@ -50,7 +52,7 @@ class CrossRowSampler:
             first = sides[0][0][0]
             generators.extend(first^mask for side in sides for mask,_ in side)
         self.rank = rank(generators)
-        self.draws = 3*(self.rank+1)
+        self.draws = samples_per_rank*(self.rank+1)
         self.pair_count = 225*len(self.stars)
 
     def equation(self, address):
@@ -106,7 +108,7 @@ class CrossRowSampler:
         return None
 
 
-def passing_printed(printed, trials, rng=None, designated_names=None):
+def passing_printed(printed, trials, rng=None, designated_names=None, *, samples_per_rank=3):
     printed = tuple(tuple(row) for row in printed)
     rows,decorated,mapping = recover_printed_junctions(printed)
     designation = None
@@ -115,7 +117,7 @@ def passing_printed(printed, trials, rng=None, designated_names=None):
         designation = {v for v,image in mapping.items() if abs(image) in supplied}
         if len(designation)!=len(supplied):
             raise ValueError("a supplied pivot name was not recovered")
-    result = CrossRowSampler(rows,designation).passing_word(trials,rng)
+    result = CrossRowSampler(rows,designation,samples_per_rank=samples_per_rank).passing_word(trials,rng)
     if result is None:
         return None
     word = _physical_word(printed,rows,decorated,mapping,result.word,result.errors)
