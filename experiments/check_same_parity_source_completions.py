@@ -61,7 +61,27 @@ def check_overlapping_tree():
     return checks
 
 
+def check_transcript_likelihoods():
+    tree = [(0, 1, 2), (2, 3, 4), (4, 5, 6)]
+    ring = [(0, 1, 3), (1, 2, 4), (2, 0, 5)]
+    verified = 0
+    for scopes, nsites, is_ring in [(tree, 7, False), (ring, 6, True)]:
+        restrictions = [[sum(((w >> v) & 1) << j for j, v in enumerate(row))
+                         for row in scopes] for w in range(1 << nsites)]
+        for corners in product(range(8), repeat=len(scopes)):
+            good = sum(all((bits ^ f) not in (0, 7) for bits, f in zip(word, corners))
+                       for word in restrictions)
+            numerator = 27
+            if is_ring:
+                cycle_parity = sum(weight(f & 3) for f in corners) % 2
+                numerator -= (-1) ** cycle_parity
+            assert 64 * good == (1 << nsites) * numerator
+            verified += 1
+    return verified
+
+
 if __name__ == "__main__":
     signings, masks = check_frozen_rows()
     print(f"{signings} complete signings, {masks} frozen sets, "
           f"{check_overlapping_tree()} signed tree transcripts")
+    print(f"{check_transcript_likelihoods()} exact forest and ring likelihoods")
