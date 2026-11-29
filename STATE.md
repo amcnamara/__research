@@ -1,5 +1,9 @@
 # Research state
 
+## One verifier budget on several exterior components · November 29, 2026
+
+A single global allowance now has exact counts and uniform pivot draws on the connected signed four-bin family. At optimum, separate allowances need $(q+1)^k$ allocations for full coverage. At $q=32$ any one covers less than $0.14^k$ of the optimal law. On the unchanged hard compact input, fair two-event resampling at the verifier budget requires signed repeat and chord charges exceeding $0.02112s$. For every partition, over 11% of original clauses lie in blocks with fair sublevel probability at most $\exp(-m_B/18000)$. Even 6% informed edits of fresh fair pivots leave exponentially small strict passage. The general reduced YES word remains open. [Arbitrary grouped budgets](branches/sharing-a-verifier-loss-budget-across-compact-exterior-components.md) · [Exact total-loss sampler](branches/counting-and-sampling-the-true-joint-loss-on-named-pivot-cells.md)
+
 ## A near-minimum bias law can be harder to find than a perfect word · November 29, 2026
 
 Choosing the exterior law within a fixed small allowance above the sharp total deficit is NP-hard even with arbitrary singleton biases, connected pair-linear scopes, growing ordinary incidence girth, and the compact reduction's exterior density and all-word demand bounds. The two sampler promises have an input-only perfect word on both microscopic encodings. Every positive sampler instance has a certificate of 2,048 named exterior words. On the opposite promise every eligible independent-component law passes with probability at most $\exp[-\Omega(s/\sqrt{\log(s+3)})]$. The hard inputs here encode matching. Constructing a passing word on the entire compact SAT image remains open. [Guarded joint cells](branches/guarding-all-four-critical-corners-before-pivot-selection.md) · [High-girth transfer and fixed list](branches/arbitrary-pair-probabilities-on-a-high-girth-pivot-lift.md)
