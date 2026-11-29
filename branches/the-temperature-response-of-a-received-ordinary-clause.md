@@ -52,3 +52,49 @@ For both polynomials all coefficients of \(P,Q\) are positive, and \(4P(1)=Q(1)\
 The full enumerator evaluated 16,384 bare and 131,072 decorated private words, including both anchor values. It checked 640 whole raw-word and anchor conditionals in three shared-row systems, including opposite signs on the same triple, at activities \(2^{-256},1/8,1/2,7/8,1\). The two ways of computing the marked received mean agreed as exact fractions. At the registered cold activity, \(1-10t<\Delta(t)<1\) and \(0<u(t)<27t\). Run the checker from the repository root with Python 3.12 or later and SymPy. [Finite reproducer](../experiments/check_marked_temperature_response.py)
 
     python3 -B experiments/check_marked_temperature_response.py
+
+## Repetition at any temperature below unit activity
+
+**Theorem 2.** For either printer and each rational \(0<t<1\), repeat each parity orbit \(L\) times with fresh private names and the same raw bits and anchor. There is an explicit \(L=O((1-t)^{-4})\) for which estimating the ordinary-clause failure fraction to \(\Delta(t)2^{-25}\) decides the entire registered robust gap. At the registered activity \(t_c=2^{-256}\), one copy suffices at the coarser absolute error \(2^{-25}\). The physical comparison uses the same MGG premise as the numbered interval theorem. The estimator itself remains open at these parameters. [Repetition count, row generator and threshold](../experiments/marked_temperature_response_of_native_parity_rows.py)
+
+Let \(q=\rho(t)^L\). On the raw words the exact weight is proportional to \(q^H\), and the expected failure fraction remains \((u+\Delta\,\mathbb E_q H/s)/(4a)\) because the received row count also increases by \(L\). For every distribution of raw words resolved by \(H\), its Gibbs expectation of \(H\) is increasing in the odds. Indeed the derivative with respect to the log odds is the variance of \(H\). Thus \(q\le\rho(t_c)\) suffices to retain the earlier upper bound, and the pointwise lower bound applies to every word. Put \(G=2m+P\), where \(P\) counts positive literal occurrences in the \(m\) old clauses. On a YES input,
+\[
+ \mathbb E_q H\le 4G+2m/497+s\,2^{-125}.
+\]
+On a NO input every word has \(H\ge4G+3m/16\). The reduction knows \(m,G,s\) when constructing the query. It uses the rational threshold \((u+\Delta(4G+3m/32)/s)/(4a)\). [Complete numbered minimum interval](the-original-clause-tilts-in-the-numbered-minimum-loss-bound.md)
+
+The size inequality \(s\le29936m\) improves the previous uniform \(39920m\). To see it, count the square-padded occurrence lists of the actual wires. An original bit contributes two occurrences when its literal is positive and one when negative. Their combined \(3m+P\) occurrences need at most \(2(3m+P)\) hub vertices, since \(\lceil\sqrt j\rceil^2\le2j\) for positive integers \(j\). Each of the \(P\) private negations and \(m\) carries occurs three times and needs exactly four hubs. The common zero occurs \(2G+2m\le12m\) times and needs at most \(16m\) hubs. For \(m\ge4\) this last bound follows from \((\sqrt{12m}+1)^2\le16m\), and \(m=1,2,3\) give \(16,25,36\) or fewer. Altogether there are at most \(44m\) hubs and \(5m\) gates. Each hub prints 624 parity rows and each gate contributes another 496, so \(s\le29936m\). One all-positive clause attains equality. The two sides of the threshold have margin at least \(\Delta(t)\) times
+\[
+ b=\frac{3/32-2/497}{100\cdot29936}-\frac{2^{-125}}{76}
+   > 2.99725\cdot10^{-8} > 2^{-25}.
+\]
+At \(t_c\), even \((199/200)b>2^{-25}\), and Theorem 1 gives \(\Delta(t_c)>199/200\). [Actual square padding and row counts](exact-matching-repair-loss-on-synchronized-four-row-lifts.md)
+
+Conversely, knowing the minimum of the *received* clauses suffices to approximate the same observable. That minimum equals \(L(4G+2v)\) for original loss \(v\), since each private block attains its own minimum for either anchor. With \(N=4aLs\), return
+\[
+          \frac{u(t)}{4a}+\Delta(t)\frac{\min F}{N}.
+\]
+By the numbered bound the error is at most \(\Delta(t)[2/(497\cdot8480)+2^{-125}]/76<\Delta(t)2^{-27}\). A SAT oracle finds \(\min F\) by binary search on the received clause list. This calculation uses the printer type and the activity, and is invariant under consistent renaming, switching and reordering. For either fixed printer a uniform bounded-error polynomial-time quantum estimator at the stated accuracy is therefore equivalent to SAT in BQP. The implication from \(P=\mathrm{BQP}\) also requires construction of the estimator. The same equivalence holds for a polynomial-time computable rational activity schedule with inverse-polynomial \(1-t\) and polynomial bit length. The reduction and precision then both have polynomial cost. [Original anonymous observable reduction](the-unconditioned-energy-of-an-unordered-robust-reprint.md)
+
+## The cost as the activity approaches one
+
+Integration of Theorem 1 gives
+\[
+ \frac{(1-t)^4}{16}\ \le\ -\log\rho(t)
+ =\int_t^1\frac{\Delta(x)}x\,dx\ \le\ \frac{(1-t)^4}{4t}.
+\]
+In fact \(-\log\rho(t)\sim(1-t)^4/16\). Hence the least repetition count attaining the registered raw odds is
+\[
+ L_{\min}=\left\lceil\frac{\log(1/\rho(t_c))}{\log(1/\rho(t))}\right\rceil,\qquad
+ \lim_{t\uparrow1}(1-t)^4 L_{\min}=16\log(1/\rho(t_c)).
+\]
+The code uses rational comparisons. When \(\rho(t)\le1/2\), an integral dyadic bound on its reciprocal suffices. Otherwise \(\lceil176/(1-\rho(t))\rceil\) copies meet the target since \(-\log \rho\ge1-\rho\) and \(253\log 2<176\). The exact counts at \(t=7/8\), certified by outward logarithm enclosures, are 9,374,284 bare and 9,307,291 decorated. The checker constructs two complete small repeated prints at \(t=2^{-132}\). These prints have 456 and 600 received clauses. [Exact budget and printer controls](../experiments/check_repeating_native_parities_toward_unit_activity.py)
+
+There are two converse statements about this observable. First, for any repetition count, the input-independent value \((u+\Delta/2)/(4a)\) has error at most \(\Delta/(8a)\). This prices the order of the precision even when \(L\) can be arbitrarily large. Second, suppose the unrepeated raw parity system has maximum site degree \(D\). Given all other raw bits, flipping one site in a tested row interchanges agreement and disagreement at that row and changes the total loss by at most \(D\). The conditional odds lie between \(q^D\) and \(q^{-D}\). Therefore
+\[
+ |p-1/2|\le \tfrac12\tanh\big(DL\log(1/\rho)/2\big)
+        \le DL\log(1/\rho)/4 .
+\]
+This holds for every row and every signing on the full raw law. The side-thirteen compiler has \(D\le48\), irrespective of old occurrences. Thus when \(t\uparrow1\) and \(L=o((1-t)^{-4})\), the same input-independent value attains error \(o(\Delta)\). In particular it eventually answers all instances to \(\Delta2^{-25}\). The bound concerns what the numerical oracle reply must reveal. [Native degree bound](exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Conditional-odds tests](../experiments/check_repeating_native_parities_toward_unit_activity.py)
+
+    python3 -B experiments/check_repeating_native_parities_toward_unit_activity.py

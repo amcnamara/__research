@@ -6,7 +6,8 @@ from functools import cache
 
 from sympy import Poly, Rational, Symbol, cancel, fraction
 
-from check_sat_loss_at_five_row_junctions import clause_weight
+from check_sat_loss_at_five_row_junctions import clause_weight, print_native
+from signed_pair_summaries_on_affine_sat import clauses_for
 
 
 T = Symbol("t")
@@ -62,3 +63,47 @@ def mean_from_parity(decorated, activity, wrong_fraction):
         raise ValueError("invalid parity failure probability")
     _, _, baseline, contrast = parity_polynomials(decorated).evaluate(activity)
     return (baseline+contrast*probability)/(4*(19+6*decorated))
+
+
+def cold_repetitions(decorated, activity):
+    """Return a sufficient rationally certified repetition count at 0<t<1."""
+    t = Fraction(activity)
+    if not 0 < t < 1:
+        raise ValueError("activity must lie strictly between zero and one")
+    if t <= COLD:
+        return 1
+    good, bad, _, _ = parity_polynomials(decorated).evaluate(t)
+    inverse = good/bad
+    power = inverse.numerator.bit_length()-inverse.denominator.bit_length()
+    if inverse.numerator < inverse.denominator << power:
+        power -= 1
+    if power:
+        return (253+power-1)//power
+    bound = 176/(1-1/inverse)
+    return -(-bound.numerator//bound.denominator)
+
+
+def repeated_native_rows(parities, decorated, repetitions):
+    """Stream both native formats using one shared anchor and fresh private block names."""
+    if not isinstance(repetitions, int) or repetitions < 1:
+        raise ValueError("positive integer repetition count required")
+    parities = tuple(parities)
+    if not parities or any(len(scope) != 3 or len(set(scope)) != 3 or min(scope) < 1
+                           or rhs not in (0, 1) for scope, rhs in parities):
+        raise ValueError("expected proper signed parity rows on positive names")
+    anchor = 1+max(max(scope) for scope, _ in parities)
+    template_root, last, (template,) = print_native([(1, 2, 3)], decorated)
+    first_private = anchor+1
+    private_count = last-template_root
+    for scope, rhs in parities:
+        orbit = clauses_for((scope,), rhs)
+        for _ in range(repetitions):
+            for clause in orbit:
+                names = (0, *clause, anchor, *range(first_private, first_private+private_count))
+                yield from (tuple(names[abs(x)] if x > 0 else -names[-x] for x in row) for row in template)
+                first_private += private_count
+
+
+def signed_gap_threshold(decorated, activity, clauses, gates, parity_rows):
+    """Ordinary-clause decision threshold when the repeated parity odds reach the cold value."""
+    return mean_from_parity(decorated, activity, (4*gates+Fraction(3*clauses, 32))/parity_rows)
