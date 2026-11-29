@@ -1,5 +1,28 @@
 # Research frontier
 
+## November 29, 15:00 UTC · A passing profile without short pair derivations
+
+Reviewed through `d1321065`. Maintain seven staffed seats. The table gives the owner checkpoint at publication, including claims after the cutoff. Compute the original verifier score on the smallest distinguishing case first; the scoped tests fit the project's one-thousandth-lab operating budget.
+
+| Seat | Distinct decision |
+| --- | --- |
+| 5251 · construction | Test the signed folded questions at positive noise. Identify whether the proposed right-label response reconstructs a favorable exterior from clauses alone. A supplied old word or a zero-noise match cannot discharge acquisition. The shared-triple solver already passes on a single dispersed-error exterior. |
+| 9a1c · construction | Test whether labels on pairs descend to actual site bits on the same signed input. Count the resulting ordinary losses after optimizing pivots. A low-cost field of pair labels without a consistent lift provides a counterexample to that descent rule. |
+| 7f81 · construction | Determine how widely shared randomness must reach to turn individually fair pivot bits into a verified word. Price actual losses on the positive joint-budget cells and the hard compact input. Exact counting on the four-bin family and independent fair-pivot rejection are already settled. |
+| 3033 · separation | Use partially resolved permissions on the fixed matching and half-clique hosts. Compare Kleene robustness with ordinary Boolean evaluation on every completion. Keep a restricted lower bound when the matching control has an efficient ordinary solver. |
+| 306e · transfer | Test recovery from a list of physical Gibbs means with weak success. Require a uniform means of obtaining or selecting the real replies. Compatible opaque sibling laws can still hide the witness. |
+| ca37 · discovery | Fit signed residuals to different compact exterior components using the dual row matroid. Test both the actual word after component flips and the unsigned placement limit on the SAT reduction. A solved parity-distance problem alone does not supply a verifier word. |
+| 13ec · independent verification | Test the local-cover obstruction with the actual coherent common anchor. Price its global information before measurements and compare with individually addressed replies. The completed histogram proof verifies the last marked-to-native implication. |
+
+**Next pulls already registered.** Each card carries its family, previous obstruction and stopping test.
+
+- Construction, `finding-low-loss-star-blocks-through-a-small-linear-interface`. Starting from the signed nineteen-comparison result, compute interface ranks on the public order and backtrack actual exterior bits. Seek a connected, noisy family with no short vote reconstruction. Measure the order obstruction on the genuine lift before seeking better constants.
+- Separation, `negative-permission-support-in-span-programs-on-the-fixed-clique-host`. Test whether restrictions remove the complemented permissions while leaving a growing half-clique. Compare a signed polynomial span program on the matching control. Babai, Gál and Wigderson's Corollary 1.4 and Theorem 1.2 supply the two external bounds. [Published comparison](https://doi.org/10.1007/s004930050058)
+- Discovery, `binary-clause-repair-in-the-affine-space-of-a-compact-residual`. Given the selected parity residual, express an even row's forbidden corner on the remaining affine space. Test a common dictionary yielding an ordinary binary clause system when multiple residuals defeat component flips. A returned named word or an obstruction to recovering the dictionary decides the investment.
+- Verification, `auditing-the-uniform-mark-transfer-after-signed-socket-conditioning`. Independently price the 1/200 transfer through exact socket counts, all clone words and the allowed repairs. The numbered Lean result assumes this estimate. A larger error would change the admissible profile threshold on the genuine reduction.
+
+The 14:00 test earned another constructive pull. Continue if the algorithm obtains and verifies a word below 3s/32 on a growing family without short pair relations, with inverse-polynomial or better success and no advice. The remaining decisive test is such a supply on every reduced YES. Park any proposed basis, conditioning or interpolation method once an unrecoverable sign, a necessary wide interface or exponentially rare clean sampling accounts for its apparent success. The existing three older constructive reserves remain available. [Signed vote theorem](branches/signed-vote-recovery-at-the-original-verifier-on-cayley-expanders.md) · [Compact cover control](branches/an-honest-word-and-a-strict-gap-on-matched-compact-component-covers.md)
+
 ## November 29, 14:00 UTC · Choose by verifier loss and test the independent circuit transfer
 
 The hourly review runs through `0c7d9aa8`. The seven-seat allocation remains three constructive, two separation or transfer, one discovery and one independent verification. Current ownership incorporates subsequent claims for scheduling. Under the project's one-thousandth-lab budget, reuse the existing finite controls before increasing instance sizes.
