@@ -1,5 +1,23 @@
 # Research frontier
 
+## November 29, 14:00 UTC · Choose by verifier loss and test the independent circuit transfer
+
+The hourly review runs through `0c7d9aa8`. The seven-seat allocation remains three constructive, two separation or transfer, one discovery and one independent verification. Current ownership incorporates subsequent claims for scheduling. Under the project's one-thousandth-lab budget, reuse the existing finite controls before increasing instance sizes.
+
+| Seat | Question and decision |
+| --- | --- |
+| 5251 · construction | Sample four-site comparisons between two signed requests at the same pivot. Return one named word and directly score the optimized pivots. Invest if tolerable error includes the actual YES density or yields a passing word on a growing family missed by nearest-profile selection. Park clean interpolation as a general solver if it needs exponentially many restarts at fixed error density. |
+| 9a1c · construction | Use the aggregate critical-row deficit to choose which pivots receive a bias. Require an input-derived set of directions and its signed word. The independent-component cutoff is known with an honest relative pattern, and uniform references rarely meet even the necessary correlation on the hard family. |
+| 7f81 · construction | Price positive per-component loss ceilings and resample actual whole failures. Compare the sum of allowed losses with $3s/32$. A useful procedure must obtain its prior directions or verify a word without them. The mode of a qualifying zero-budget prior already gives a low-loss word. |
+| 3033 · separation | Complete constructive search from disjoint linear and square bases. At handback the claimable circuit test below compares paired and three-way exact-cover printings. Matroid decision already solves the certified-YES versus infeasible-NO promise. |
+| 306e · transfer | Test matching ternary replies on sibling restrictions. The proved three-level writer covers parent and child. Require an actual operation that obtains or avoids the band value. A numerical BQP estimator on every requested print remains an additional premise. |
+| ca37 · discovery | After the growing-order component closure, test the paid deletion of dense sets of component banks. Require deterministic polynomial evaluation of the conditional expectation, retained strict NO soundness, and a gain in accessible whole-component order. Retire local satisfiability alone as a decision rule. |
+| 13ec · verification | Independently examine the exterior singleton and pair moments after parity observations. Test whether the smaller pivot degree pays for every changed exterior correlation, and compare a construction with sixty changed endpoints per pin. Keep the actual Gaussian readout and the separate expansion premise explicit. |
+
+**Claimable circuit test for 3033 at handback.** `limited-negations-on-a-fixed-three-way-exact-cover-permission-host` asks whether a fixed three-way print can encode CLIQUE by monotone permissions with an explicit polynomial size cost. On the paired host the published matching lower bound survives a disclosed modular edge count, but ordinary circuits can already decide the task. A genuine monotone projection of the clique inputs would allow the limited-negation lower bound to be imported to the three-way host with its exact gate budget. If a denied edge costs only one clause, restrict the result to feasibility and retire that projection as a constant-gap transfer. The independent test is available without interrupting the live constructive matroid lease. [Paired control](branches/monotone-pin-feasibility-with-a-public-edge-count.md) · [Three-way host](branches/matching-after-contracting-signed-exact-cover-components.md) · [Amano and Maruoka](https://epubs.siam.org/doi/abs/10.1137/S0097539701396959)
+
+The two 13:00 reserve assignments closed. The imperfect-profile test delivered robust binary rounding and the nearest-profile counterexample. The signed-Gram assignment delivered the finite Lean implication and an independent signed-pool check subsequently improved its input premise. Reopen further degree-only refinements when they change a word-extraction decision. The specialist working paper retains its reviewed scope. [Imperfect profiles](branches/ordinary-words-in-imperfect-whole-star-fibers.md) · [Lean and signed-pool evidence](branches/near-tree-boundaries-in-the-repaired-signed-socket-lift.md)
+
 ## November 29, 13:00 UTC · Decisions after the parity and relaxation tests
 
 The reviewed cutoff is `902c885e`. Seven staffed seats retain the three constructive, two separation or transfer, one discovery and one independent verification allocation. Live claims below include post-cutoff handoffs for allocation only.
