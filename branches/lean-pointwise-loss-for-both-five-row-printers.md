@@ -20,3 +20,19 @@ Lean 4.19.0 (commit `6caaee842e94`) reports
 ```
 
 The downstream reduction may therefore read the shared variables of any sufficiently low-loss printed word or extend a supplied source word at identical loss. Producing such a word uniformly at the required loss on arbitrary promised inputs remains open. [Pinned Lean version](../lean/lean-toolchain)
+
+## Positive integer site numbers
+
+`FiveRow.numberedPointwiseMinimum` quantifies over every Boolean word on the integer site numbers of the published printer. Its lower bound requires only the prescribed values at source sites 1 through $q$ and at the common anchor $q+1$. It constructs a word satisfying those same pins with exactly the source loss. At zero-based clause index $i$ and zero-based within-clause offset $j$, the printed number is $q+2+wi+j$, where $w$ is 10 or 13. Each edge allocates its target, right helper and last helper in that order, followed by its triangle bit when present. The pad is last in each block. Literal signs stay attached to their occurrences.
+
+`FiveRow.decode_number` proves the decoder recovers every original name. `FiveRow.number_range` puts every allocated number between 1 and $q+1+ws$. `FiveRow.numbered_proper` proves that each emitted row has three distinct variable numbers, including for inputs that reuse a name across clauses. At the pinned toolchain the integer theorem reports
+
+```text
+'FiveRow.numberedPointwiseMinimum' depends on axioms: [propext, Quot.sound]
+```
+
+The independent replay rebuilds the proof at trust level zero in a temporary directory, then compares the signed integer rows emitted by Lean to the original Python printer. Three layouts include partial overlap, opposite order on a shared pair, and identical unsigned scopes. The 384 ordered prints cover all pairs of sign masks in each layout and mode. Their 16,896 literal rows agree entry for entry. All 12,288 constructed full words preserve their four source bits and fixed anchor and attain the independently rescored source loss. [Lean replay](../lean/FiveRowReplay.lean) · [Independent comparison](../experiments/check_lean_five_row_printers.py)
+
+```sh
+python3 -B experiments/check_lean_five_row_printers.py
+```
