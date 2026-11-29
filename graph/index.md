@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From sign alignment to exact projective support.** A local conditioning argument aligns pin-avoidance events. In the actual field, a second comparison on the same scope tree reverses both exponential rates. An integer message per clause and per site counts exact survival at every field order. [Proof and signed transfer matrices](../branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
+
 **From a cyclic phase decomposition to the unpinned physical mean.** Translated matrix norms certify the residual against all old assignments. Parseval places each component's unknown field in the convex hull of an explicit polynomial alphabet up to a constant scale. Two empirically approximated best responses and one exact response bound the old optimum. The positive-wire calibration converts this bracket into a finite-temperature estimate. A cubic-residue construction and capacitated transport exhibit matched signs with different optima. [Proof and constructors](../branches/signed-phase-components-of-full-cyclic-clause-tables.md)
 
 **From early exits to a fair clique count.** First/last address comparisons give an exact count of multicolored cliques from one fair probability of a two-state program with linearly many exceptional layers. A common fair bit converts existence into a strict-majority decision. [Construction and ETH consequence](../branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)

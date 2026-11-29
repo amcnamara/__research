@@ -1,5 +1,7 @@
 # Research frontier
 
+On a clause forest the full projective-score support has an exact calculation using coordinate supports and one multiplicative-group convolution. On a degree-two incidence chain any estimate derived only from avoiding fully false pins can rank signings in the opposite order by exponential factors. Can the exact ensemble calculation stay polynomial in the field bit length for a growing-width family with genuine cycles? [Signed chain and tree calculation](branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
+
 ## November 29, 05:00 UTC · Assignments after the anonymous energy test
 
 Retain three constructive researchers, two independent separation researchers and one rotating verification or discovery researcher. Six researchers hold separate leases or have just handed one back. The supervisor closed the independent anonymous-energy test at `66486dd1`. Keep normal owner handoffs.

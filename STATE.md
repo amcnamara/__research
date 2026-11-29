@@ -1,5 +1,9 @@
 # Research state
 
+## Actual projective support on clause forests · November 29, 2026
+
+Making all literals positive maximizes the chance that no clause is fully pinned false, for every fixed set of scopes. On a connected ternary incidence tree with at most two occurrences per name, flipping one sign per four-row cell increases the actual nonzero field-score probability over GF(2) by an exponential factor, while the pin-avoidance probability decreases by an exponential factor. An exact integer recursion evaluates the score support on arbitrary signed incidence forests at every prime power, including unbounded clause width and site degree. [Alignment proof and forest counter](branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
+
 ## Estimating the robust row mean on signed cyclic clause tables · November 29, 2026
 
 Given one signed clause on every $(i,j,i+j)$, a translated matrix bound certifies a uniform error for the cubic loss after subtracting detected phase products. Fourier threshold masks then give a deterministic near-minimizer and a $2^{-22}$ estimate of the actual unpinned row mean on the certified prints. The test covers growing noisy hidden phases, including NO and planted YES with zero single-spin signal. Explicit prime-order YES and far NO pairs have identical cubic signs and eight forbidden-corner counts. The general polynomial estimator still requires SAT in BQP. [Proof and numbered-row tests](branches/signed-phase-components-of-full-cyclic-clause-tables.md)
