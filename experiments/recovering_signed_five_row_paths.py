@@ -24,12 +24,16 @@ def recover_printed_junctions(printed):
         singleton = [lit for lit in row if degree[abs(lit)] == 1]
         if not singleton:
             continue
-        pad = [lit for lit in row if degree[abs(lit)] == 3]
-        names = [lit for lit in row if degree[abs(lit)] > 3]
-        if len(singleton) != 1 or len(pad) != 1 or len(names) != 1 or abs(pad[0]) in gadgets:
+        if len(singleton) != 1:
             raise ValueError("ambiguous private-helper clause")
-        gadgets[abs(pad[0])] = (names[0],pad[0],singleton[0])
-        sources.add(abs(names[0]))
+        # A once-used source and the private right bit enter all five rows symmetrically.
+        pair = sorted((lit for lit in row if lit != singleton[0]),
+                      key=lambda lit: (degree[abs(lit)],abs(lit)))
+        right, source = pair
+        if degree[abs(right)] != 3 or degree[abs(source)] < 3 or abs(right) in gadgets:
+            raise ValueError("ambiguous private-helper clause")
+        gadgets[abs(right)] = (source,right,singleton[0])
+        sources.add(abs(source))
     if not gadgets:
         raise ValueError("no private-helper clauses")
 
@@ -58,10 +62,13 @@ def recover_printed_junctions(printed):
     for pad,(a,b,step) in wires.items():
         links[a].append((b,pad,step))
         links[b].append((a,pad,step))
-    roots = [v for v,ls in links.items() if len(ls)>2]
-    if len(roots) != 1 or len(wires) != len(gadgets):
+    roots = set(next(iter(closings), ()))
+    for endpoints in closings:
+        roots.intersection_update(endpoints)
+    roots = [v for v in roots if 3*len(links[v]) == len(gadgets)]
+    if not roots or len(wires) != len(gadgets):
         raise ValueError("expected disjoint three-edge paths from one common anchor")
-    root = roots[0]
+    root = min(roots)  # Either endpoint works on a single three-edge path.
     decorated = bool(decorations)
     anchor = max(sources)+1
     cursor = anchor
