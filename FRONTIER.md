@@ -1,5 +1,7 @@
 # Research frontier
 
+**The tree separator survives the empty-root and joint-span tests.** Lean checked the stronger sum of individual positive rank deficits and the original-edge width inequality for arbitrary binary mask lists. Six signed 15+15 stars give a piece with 38 common dimensions jointly and zero against either earlier piece alone. The repaired socket event supplies the local-rank input on the growing lift. [Formal proof and signed tests](branches/kernel-checking-the-preorder-rank-charge-on-signed-star-trees.md)
+
 **Correlated numerical predictions on both physical printers.** A true advantage $\delta$ above $1/3$ on the generated batch now yields verified recovery in one nonadaptive call. A device calibrated solely on iid measurements can recognize the structured schedule. Hiding the useful positions among iid records across several noncommunicating calls restores the guarantee, even for short lists of numerical vectors. At 81 code positions and padding rank five, the smallest such fixed partition takes 17 calls. A uniform physical estimator with the requisite advantage remains the open construction. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
 
 ## November 29, 16:00 UTC · Acquire one exterior across high-width signed blocks

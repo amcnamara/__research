@@ -1,5 +1,9 @@
 # Research state
 
+## Formal verification of the signed-star tree separator · November 29, 2026
+
+Lean proves the separator inequality $a(19n-N)_+\le nW$ for actual binary comparison masks on a tree with $n$ retained stars. The greedy grouping records the two shores of each original edge and permits an empty root. The module derives the global rank bound from the $N$ named exterior columns. Local independence through $b$ stars comes from the repaired socket theorem. A separate declaration counts the target records covered by arbitrary sound Cartesian edge states. [Formal proof and signed tests](branches/kernel-checking-the-preorder-rank-charge-on-signed-star-trees.md)
+
 ## One shared comparison and extensive local pin choices · November 29, 2026
 
 A deterministic algorithm tries each received comparison, measures the independent coefficient parts after fixing its parity, and makes their local Fano and graph choices separately. A single global $2^{-20}P$ bad-star budget suffices on every recognized structure. On a connected nonplanar family, converting the whole system to a graph requires linearly many arbitrary pins even after a sixteenth of the pivots are deleted. One found comparison synchronizes all local words and both numbered native printers pass. On the original spaced lift, more than 99.998% of columns in every direct sum remain in individually expensive graphic parts even after logarithmically many common pins. The general SAT readout remains open. [Partition rank cost on the actual SAT lift](branches/where-the-graphic-rank-cost-remains-after-splitting-comparison-stars.md) · [Shared readout and native controls](branches/synchronizing-local-graph-cuts-through-one-received-comparison.md)
