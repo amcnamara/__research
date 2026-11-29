@@ -135,20 +135,40 @@ def domains_and_error(classes, types, mesh, perfect=False):
     return domains, error
 
 
-def population_minimum(classes, types, domains, order=None):
-    """Eliminate population coordinates and retain a minimizing state for each separator."""
+def population_coefficients(clauses, classes):
+    """Project the original signed Fourier table, including cancellations between printed scopes."""
+    totals = Counter()
+    for term, coefficient in coefficients(clauses).items():
+        kind = tuple(sorted(classes.index[v] for v in term))
+        if any(c in classes.parity and kind.count(c) < len(classes.members[c]) for c in kind):
+            continue
+        totals[kind] += coefficient * (-1)**sum(classes.gauge[v] for v in term)
+    return {kind: weight for kind, weight in totals.items() if weight}
+
+
+def character_mean(size, population, degree, parity):
+    if parity:
+        return (-1)**population if size == degree else 0
+    value = sum((-1)**ones * comb(population, ones) * comb(size-population, degree-ones)
+                for ones in range(degree+1))
+    return Fraction(value, comb(size, degree))
+
+
+def population_minimum(clauses, classes, domains, order=None):
+    """Contract surviving signed Fourier interactions and record a minimizing grid state."""
     grouped = defaultdict(list)
-    for kind, count in types.items():
-        grouped[tuple(c for c, _, _ in kind)].append((kind, count))
-    factors, trace, peak = [], [], 1
+    for kind, weight in population_coefficients(clauses, classes).items():
+        powers = tuple(sorted(Counter(kind).items()))
+        grouped[tuple(c for c, _ in powers)].append((powers, weight))
+    factors = [((), {(): Fraction(len(clauses), 8)})]
+    trace, peak = [], 1
     for scope, entries in grouped.items():
         table = {}
         for values in product(*(domains[c] for c in scope)):
-            q = 0
-            for kind, count in entries:
-                q += count * prod(pinned_probability(len(classes.members[c]), h, z, o, c in classes.parity)
-                                  for (c, z, o), h in zip(kind, values))
-            table[values] = q
+            score = sum(weight * prod(character_mean(len(classes.members[c]), h, r, c in classes.parity)
+                                      for (c, r), h in zip(powers, values))
+                        for powers, weight in entries)
+            table[values] = Fraction(score, 8)
         factors.append((scope, table))
         peak = max(peak, len(table))
     remaining = set(domains)
@@ -240,7 +260,7 @@ def solve(clauses, *, mesh=1024, unit=1, perfect=False, order=None):
     classes = recognize(clauses, unit)
     types = clause_types(clauses, classes)
     domains, grid_error = domains_and_error(classes, types, mesh, perfect)
-    mean, state, peak = population_minimum(classes, types, domains, order)
+    mean, state, peak = population_minimum(clauses, classes, domains, order)
     word = named_word(clauses, classes, state)
     upper = loss(clauses, word)
     lower = max(0, ceil(mean-classes.error-grid_error))
