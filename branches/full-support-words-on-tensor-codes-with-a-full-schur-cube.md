@@ -6,7 +6,7 @@ There are growing, connected, simple column matroids on which Ragavan and Shutty
 
 Let $B_0$ be a full-row-rank $r_0$ by $m_0$ matrix with projectively distinct nonzero columns, distance $d_0$ in its row code, and Schur dimensions $a_2,a_3$. The numerical seeds have the following proved parameters.
 
-| Field | $r_0$ | $m_0$ | $d_0$ | $a_2$ | $a_3$ | First certified tensor power |
+| Field | $r_0$ | $m_0$ | $d_0$ | $a_2$ | $a_3$ | First power meeting the coarse distance test |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | $\mathbb F_{1009}$ | 4 | 14 | 11 | 10 | 14 | 3 |
 | $\mathbb F_3$ | 6 | 56 | 30 | 21 | 56 | 2 |
@@ -70,6 +70,6 @@ Fix one such base, for example by increasing $r_0$ and enumerating the finite ca
 
 ## Verification and consequence
 
-On three relabelings of each numerical seed the checker verified 65 recovered ternary blocks on 47,385 arbitrary local configurations and 54 shifted words across both fields. The axis solver returned 15 complete words, totaling 18,438 coordinates. Independent materialized matrix products checked 876,120 entries across the trials. The largest words run at the first certified powers, of lengths 2,744 and 3,136. A ternary answer also supplied all intermediate addition states and all bit names for a 4,258-clause proper SAT encoding of its field checks. Four original lifts at both anchor values passed 374,704 native clause evaluations. A separate test checks the shattering bound on 144 translated Boolean samples and all 729 target syndromes of a planted example with an additional uncovered column. [Clean reproduction](../experiments/check_tensor_syndrome_words_with_full_schur_cube.py)
+On three relabelings of each numerical seed the checker verified 65 recovered ternary blocks on 47,385 arbitrary local configurations and 54 shifted words across both fields. The axis solver returned 15 complete words, totaling 18,438 coordinates. Independent materialized matrix products checked 876,120 entries across the trials. The largest words run at the first powers meeting the coarse distance test, of lengths 2,744 and 3,136. A ternary answer also supplied all intermediate addition states and all bit names for a 4,258-clause proper SAT encoding of its field checks. Four original lifts at both anchor values passed 374,704 native clause evaluations. A separate test checks the shattering bound on 144 translated Boolean samples and all 729 target syndromes of a planted example with an additional uncovered column. [Clean reproduction](../experiments/check_tensor_syndrome_words_with_full_schur_cube.py)
 
 This removes the failure of the published cubic sampler as evidence of classical hardness on these simple, connected examples. A SAT transfer through a different matrix class would still need its worst-case map, its NO condition and a verified bounded-error decision on all YES images. In the certified-YES/infeasible-NO formulation it also faces the independent $\mathrm{NP}=\mathrm{coNP}$ consequence. [Dual certificate for the NO promise](a-dual-word-certificate-for-infeasible-full-support-syndromes.md)
