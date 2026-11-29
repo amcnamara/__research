@@ -54,8 +54,8 @@ def rewire_numbered_print(rows, *, to_expander):
     return rows[:start]+tuple(filler_rows(count, to_expander))
 
 
-def split_five_occurrences(clauses):
-    """The direct tenfold print, together with the occurrence lists for lifting and rounding."""
+def split_occurrences_on_expander(clauses):
+    """The tenfold print on clause occurrences, with one directed cycle per semantic variable."""
     if not proper(clauses) or len(clauses)<8:
         raise ValueError("expected at least eight proper ternary clauses")
     occurrences=defaultdict(list)
@@ -65,8 +65,8 @@ def split_five_occurrences(clauses):
         for z,lit in zip(clones,row):
             occurrences[abs(lit)].append(z)
         rows.append(tuple(z if lit>0 else -z for z,lit in zip(clones,row)))
-    if any(len(group)!=5 for group in occurrences.values()):
-        raise ValueError("every original variable must occur exactly five times")
+    if any(len(group)<2 for group in occurrences.values()):
+        raise ValueError("each semantic variable needs at least two occurrences")
     next_clone={z:w for group in occurrences.values() for z,w in zip(group,group[1:]+group[:1])}
     total=3*len(clauses)
     for z in range(1,total+1):
@@ -74,3 +74,11 @@ def split_five_occurrences(clauses):
         rows.extend(((-z,next_clone[z],h),(-z,next_clone[z],-h)))
     rows.extend(filler_rows(len(clauses),True))
     return tuple(rows),dict(occurrences)
+
+
+def split_five_occurrences(clauses):
+    """The direct five-occurrence reduction and its majority-rounding occurrence lists."""
+    rows,groups=split_occurrences_on_expander(clauses)
+    if any(len(group)!=5 for group in groups.values()):
+        raise ValueError("every original variable must occur exactly five times")
+    return rows,groups
