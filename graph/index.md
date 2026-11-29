@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Nonidentity shear cycles at visible-chart escape.** Last star writes give the zero-start entrance exclusion. The finite-change cut bound, shadow-color likelihood, deletion of inconsistent vertices and a logarithmic-radius ball partition give disjoint primitive-generator cycles in every eligible macroscopic escape. [Shell and cycle proof](../branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
+
 **Counts with extensive conflicting geometry evidence.** Independent short-component choices at separated mandatory names permit a zero-free expansion over the remaining components. Filtering the endpoint labels recovers the printed partition deterministically. A separate signed-gap contraction handles arbitrary pin values and private-state pins when three fixed private matrices lie between successive free neighborhoods. [Required-name proof](../branches/deterministic-counts-with-separated-conflicting-triangle-records.md) · [Pinned transfers and full sampling](../branches/native-record-counts-across-pinned-gaps.md)
 
 **Visible strict selector charts.** The 72 half/residue signatures leave 20 tables. Small affine edge sets on two sheets give compact conditional defects, which feed the killed Dirichlet test. The two-generator tree yields a linear cut increase on finite changes of the \(4/9\) square or \(5/9\) cross. [Physical and combinatorial proofs](../branches/which-three-residue-selector-patterns-can-persist.md)

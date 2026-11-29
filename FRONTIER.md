@@ -1,5 +1,9 @@
 # Research frontier
 
+## Can the cold scan build many disjoint shear returns? · November 29, 2026
+
+After a late close observation of the \(4/9\) square or \(5/9\) cross, any fixed-fraction shell visit at strong fixed coupling requires a linear number of sites on disjoint nonidentity shear cycles of logarithmic length. At all original strengths the cold process also misses an explicit smaller ball at every mixed strict table through polynomial time. Source passage at larger radii remains unresolved. [Actual entrance and departure bounds](branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
+
 ## Does the cold scan approach the five-ninths selector cross? · November 29, 2026
 
 All strict tables visible in the two half labels and the residues modulo three are classified. A finite change with consistent linear parts pays at least \(2/7\) cut per site on the surviving square and cross. Actual first entry from microscopic zero, changes with nontrivial linear returns, and passage away from these tables remain to be priced. [Benchmarked visible charts](branches/which-three-residue-selector-patterns-can-persist.md)

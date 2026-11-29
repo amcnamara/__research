@@ -1,5 +1,9 @@
 # Research state
 
+## Cold entry and escape for the strict residue templates · November 29, 2026
+
+From microscopic zero each of the eighteen nonuniform strict templates has exponential mean entrance time into a ball of explicit positive radius at every original benchmark strength. On the \(4/9\) square and \(5/9\) cross, a late close observation at sufficiently large fixed \(J\) also constrains escape. A later fixed-fraction Hamming shell must contain \(\Omega(N/\log N)\) vertex-disjoint, logarithmic-length cycles of current disagreements with nonidentity linear shear product. Both estimates are for the actual physical scan. [Star writes, shell comparison and cycle extraction](branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
+
 ## Deterministic counts with conflicting triangle records · November 29, 2026
 
 On the positive-helper wall-promised laps, fixing at least half of the names to one record and placing conflicting pins at open-host distance at least 201 now gives deterministic relative counts of the full printed partition. The method averages over independent short components at the required names, proves that the partition polynomial has no roots in a disk of radius 1.001, and restores all printed joins. On arbitrary signed lap orders, five printed steps between successive free slots also suffice for exact full draws and deterministic relative counts, allowing arbitrary private-state pins. Every order permits at least $(n-12)/25$ free names by this spacing rule. [Separated conflicting pins](branches/deterministic-counts-with-separated-conflicting-triangle-records.md) · [Separated free slots](branches/native-record-counts-across-pinned-gaps.md)

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Actual cold chart entrance and shear returns, November 29, 2026.** Signed 513f11ba checks 402,976 finite incidences, 288 cut inequalities, 3,359 disjoint nonidentity cycles and 14,120 cycle vertices, 12,288 endpoint comparison extrema, and 14,016 literal pin, reward and implication odds. [Strength and initialization controls](../branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
+
 **Visible residue charts on the native cold cycle, November 29, 2026.** Signed proof 75397ec7 and its clean replay scored 18,874,368 half-dependent star comparisons, 509,568 native affine edge incidences, 383,904 work comparisons and 128 two-generation parent tests. Two signed-source predecessor suites passed, including 7,680 actual microscopic updates and 147,840 true local forcing bounds. [Proof, constructors and scorer](../branches/which-three-residue-selector-patterns-can-persist.md)
 
 **Input-only matching recovery on four-row lifts, November 29, 2026.** Signed `d751fe8c` recovers all 1,154 and 386 hidden errors in scrambled sources of 1,329,408 and 148,224 rows. The returned perfect words have zero native loss across 58,493,952 and 6,521,856 clauses, respectively, accounted for by the actual private packet bytes. The checker also exhausts 512 single-group corrections and 1,024 exact matching explanations on a fixed connected 60-row input. [Proof and replay](../branches/recovering-a-hidden-matching-from-four-row-fibers.md)
