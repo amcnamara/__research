@@ -6,7 +6,7 @@ For \(u\le B\le1\), every such mixture with weights \(w_j\) has full reverse sec
 \[
  C\ \ge\ \frac{\exp(2^{-24}mB^2)}{(\sum_j\sqrt{w_j})^2}.
 \]
-A single chart implemented by independent calls to the exact pinned sampler achieves \(C\le\exp(9mB^2)\). These give matching order in the exponent for one chart. For polynomial-size menus the necessary and sufficient scale for polynomial moment in this range is \(mB^2=O(\log(m+1))\). At the registered calibration the lower bound with a positive rate extends down to \(b=36\,438\,880\,179\,317\,305\,245\,696\,000\,000\,001\). This integer is a sufficient threshold for the error estimate used here.
+A single chart implemented by independent calls to the exact pinned sampler achieves \(C\le\exp(9mB^2)\). These give matching order in the exponent for one chart. For polynomial-size menus the necessary and sufficient scale for polynomial moment in this range is \(mB^2=O(\log(m+1))\). At the registered calibration the lower bound with a positive rate extends down to \(b=36\,438\,880\,179\,317\,305\,245\,696\,000\,000\,001\). This integer is a sufficient threshold using only the one-cell error estimate. Pricing two-spacer covariances in the indexed order extends the quadratic comparison to one printed repetition. [All-repetition proof](separating-physical-grid-pairs-at-one-repetition.md)
 
 ## The pair law after a prefix
 
