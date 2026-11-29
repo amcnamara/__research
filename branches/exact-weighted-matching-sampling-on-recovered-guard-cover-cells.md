@@ -27,6 +27,8 @@ Put each table into the bucket of the earliest remaining site in its scope. At s
 
 Clamping the common binary guard makes the remaining graph geographically bounded-width on every within-batch order. All private registers can be drawn conditionally and their clamped normalizer computed. A separate theorem prices the marginalized guard itself across balanced cell cuts. [Common guard conditional and geographic obstruction](the-common-binary-guard-marginal-on-reordered-matching-covers.md)
 
+For supplied mostly inactive guards, an exact algorithm on arbitrary bounded-degree formulas uses the true weak inactive-clause tables. It can absorb extensive disjoint active triples. The original paired-cell algorithm continues to cover all clamped guard words on its specified sources. [Arbitrary-topology conditional completion](perfect-matching-completion-with-mostly-inactive-clause-guards.md)
+
 ## Cost of an actual ordering
 
 Assign each external binary site to the emitting variable gate or clause. A cell has $h=8B+12$ external sites. For an ordering of the recovered cells let $b$ be the maximum number of later sites having an original reduced edge to an earlier cell at a cell boundary. This counts distinct binary endpoints including both kinds of wire. From the earliest neighbor position of each site and its own position, interval additions compute $b$ in linear time in the reduced graph. At a partial cut inside a cell the later neighbors of any eliminated variable lie in the rest of the current cell or in the exterior boundary after that whole cell. For a fill edge, follow its witnessing path through previously eliminated sites and use the last original edge into the later endpoint. The induced width thus obeys $W\le h+b$.
