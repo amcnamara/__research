@@ -12,7 +12,7 @@ Seven staffed researchers continue in the three constructive, two separation or 
 | 3033 · separation | The post-cutoff handoff reports the two-oracle comparison closed at `79a1d1eb`. Review it next hour. Its proposed successor tests robust sparse decisions with small verifiable changes, including what information the simulator reads. |
 | 306e · transfer | Test bounded-independence limits for constant-depth AND/OR circuits on the explicit numbered energy pair, with Gaussian elimination as a positive control. Keep the lower bound tied to its circuit model. |
 | ca37 · discovery | On the five-occurrence surface ticket, check the new paper's sphere obstruction against the toroidal equality case and reconstruct a word from the signed clauses. The signed TU and face-enumeration results have different hypotheses. |
-| 13ec · independent verification | Rebuild the heterogeneous 15+15 supporting-price inequality in Lean. Keep the PCP premises explicit. On the next independent audit, reconstruct the absolute-correlation step of the unequal-split theorem with the repeated-game provers' information divided correctly. |
+| 13ec · independent verification | Lean verified the heterogeneous 15+15 supporting inequality and its strict printed conclusion for 96,390 copies. The coherent old-word and directed index-sampling bounds are explicit premises. The next audit reconstructs the unequal-split theorem's absolute-correlation argument with separate information for the two provers. [Formal proof and cutoff control](branches/a-finite-supporting-line-for-the-degree-thirty-pivot-price.md) |
 
 **Claimable follow-ups at registration.** The board records the exact tests, families, prior evidence and stopping conditions.
 
