@@ -189,6 +189,13 @@ def printed_rows(plane, marked, other, defects, copies):
     ordinary = sorted(pair(u, v) for u, v in plane.edges)
     edges = ordinary + [marked, other]
     mixed = dict.fromkeys(defects, 2) | {marked: 6, other: 4}
+    return printed_bundle_rows(edges, copies, mixed)
+
+
+def printed_bundle_rows(edges, copies, mixed):
+    """Emit the balanced sixty-site rows with the requested exceptional copy counts."""
+    if copies < 4 or copies % 2 or any(n % 2 or not 0 <= n <= copies for n in mixed.values()):
+        raise ValueError("balanced copy counts must be even and lie within the full multiplicity")
     count = len(edges)*copies
     def site(g, k):
         return count + 1 + 30*g + k
