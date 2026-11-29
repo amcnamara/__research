@@ -169,6 +169,69 @@ def paths_by_multiplicity(groups, incidences):
     return tuple(tuple(sorted(bits)) for bits in marked.values() if len(bits) == 2)
 
 
+def paths_by_signed_fields(groups):
+    """Read the one distinguished end port or the two distinguished middle ports."""
+    middles = []
+    marked_ends = Counter()
+    for scope, counts in groups.items():
+        slopes = [abs(sum((2 * corner[j] - 1) * k for corner, k in counts.items()))
+                  for j in range(3)]
+        low, mid, high = sorted(slopes)
+        if low and (mid, high) == (low, 7 * low):
+            marked_ends[scope[slopes.index(high)]] += 1
+        elif low and (mid, high) == (3 * low, 3 * low):
+            middles.append(tuple(v for v, slope in zip(scope, slopes) if slope == high))
+        else:
+            return ()
+    internal = Counter(v for pair in middles for v in pair)
+    if internal != marked_ends or any(n != 1 for n in internal.values()):
+        return ()
+    return tuple(middles)
+
+
+def torus_paths_by_eight_cycles(scopes):
+    """Recover the canonical split-torus paths using only the unsigned incidence graph."""
+    incidences = defaultdict(list)
+    for scope in scopes:
+        for v in scope:
+            incidences[v].append(scope)
+    if any(len(ends) != 2 for ends in incidences.values()):
+        raise ValueError("every torus bit must join two scopes")
+    graph = defaultdict(dict)
+    for v, (a, b) in incidences.items():
+        graph[a][b] = graph[b][a] = v
+    if any(len(neighbors) != 3 for neighbors in graph.values()):
+        raise ValueError("expected a simple cubic scope graph")
+
+    def cycle_count(root):
+        seen = {root}
+
+        def visit(site):
+            if len(seen) == 8:
+                return int(root in graph[site])
+            total = 0
+            for other in graph[site]:
+                if other not in seen:
+                    seen.add(other)
+                    total += visit(other)
+                    seen.remove(other)
+            return total
+
+        return visit(root) // 2
+
+    counts = {scope: cycle_count(scope) for scope in graph}
+    if set(counts.values()) != {5, 6}:
+        raise ValueError("expected the two canonical torus cycle counts")
+    if any(sum(counts[other] == 6 for other in graph[end]) != 1
+           for end in graph if counts[end] == 5):
+        raise ValueError("each torus end must have one middle neighbor")
+    paths = [tuple(v for other, v in graph[middle].items() if counts[other] == 5)
+             for middle in graph if counts[middle] == 6]
+    if any(len(pair) != 2 for pair in paths):
+        raise ValueError("each torus middle must have two end neighbors")
+    return tuple(paths)
+
+
 class ThreeJunctionWinding:
     def __init__(self, clauses, decorated=False, paths=None, pins=None, t=COLD):
         self.clauses = tuple(tuple(row) for row in clauses)
@@ -193,7 +256,7 @@ class ThreeJunctionWinding:
             signatures[scope] = values
             self.scales[scale] += 1
         if paths is None:
-            paths = paths_by_multiplicity(groups, incidences)
+            paths = paths_by_multiplicity(groups, incidences) or paths_by_signed_fields(groups)
         self.paths = tuple(JoinedPath(pair, incidences, signatures, self.pins) for pair in paths)
         covered = Counter(scope for path in self.paths for scope in path.scopes)
         if set(covered) != set(groups) or any(n != 1 for n in covered.values()):
@@ -219,7 +282,7 @@ class ThreeJunctionWinding:
         return (1 << (len(self.clauses)+1))*prod(s**k for s, k in self.scales.items())*counted
 
 
-def printed_path(boundary, internal, far):
+def printed_path(boundary, internal, far, *, relocated=False):
     """The two promises have the same numbers of clauses at each of the three scopes."""
     a, b, c, d, e = boundary
     u, v = internal
@@ -227,19 +290,21 @@ def printed_path(boundary, internal, far):
     rows = []
     for i, scope in enumerate(scopes):
         base = (1, 2, 4)
-        if i != 1:
-            position = 2 if i == 0 else 0
-            base += tuple(x for x in range(8) if TRIPLES[x][position])*3
+        if i == 1:
+            fields = (0, 2) if relocated else ()
+        else:
+            fields = (2 if i == 0 else 0,) * (2 if relocated else 3)
+        for position in fields:
+            base += tuple(x for x in range(8) if TRIPLES[x][position])
         corners = base+tuple(range(8))*len(base) if far else base*9
         rows.extend(tuple(-site if bit else site for site, bit in zip(scope, TRIPLES[x])) for x in corners)
     return rows
 
 
-def three_path_torus(side, far):
+def torus_path_layout(side):
     if side < 6 or side % 2:
         raise ValueError("the torus side must be even and at least six")
     volume = side**2
-    rows, paths = [], []
 
     def site(i, j):
         return (i % side)*side+j % side
@@ -249,6 +314,12 @@ def three_path_torus(side, far):
         internal = (5*volume//2+2*pos+1, 5*volume//2+2*pos+2)
         boundary = (site(i-1, j)+1, volume+site(i, j-1)+1,
                     2*volume+(i % (side//2))*side+j+1, pos+1, volume+pos+1)
-        rows.extend(printed_path(boundary, internal, far))
+        yield boundary, internal
+
+
+def three_path_torus(side, far, *, relocated=False):
+    rows, paths = [], []
+    for boundary, internal in torus_path_layout(side):
+        rows.extend(printed_path(boundary, internal, far, relocated=relocated))
         paths.append(internal)
     return tuple(rows), tuple(paths)
