@@ -150,10 +150,11 @@ def local_chart(rows, shared):
     return tuple(names[a] for a in order[1:]),gauge
 
 
-class JoinedProjectiveLines:
-    def __init__(self, rows, decorated=False, t=COLD):
+class ProjectivePortSource:
+    """Recover both geometries and lift any given port word on unrestricted outer signs."""
+    def __init__(self, rows, decorated=False):
         self.rows = tuple(tuple(r) for r in rows)
-        self.decorated,self.t = decorated,Q(t)
+        self.decorated = decorated
         self.output_coordinates = None
         _,assigned,shared = split_private_blocks(self.rows)
         self.charts = [local_chart(block,shared) for block in assigned]
@@ -163,20 +164,21 @@ class JoinedProjectiveLines:
             for corner in range(8):
                 if corner.bit_count()%2 != preference:
                     virtual.append(tuple(-v if corner>>i&1 else v for i,v in enumerate(names[:3])))
-        g,self.names,signs = recognize_quartets(virtual)
+        self.geometry,self.names,self.signs = recognize_quartets(virtual)
         if set(self.names[1:])!=shared:
             raise ValueError("the outer geometry must cover all shared point sites")
-        self.inner,self.slices,self.transfer = inner_tables(decorated,self.t)
-        self.outer = OuterLineLaw(g,signs,self.transfer.ratio)
+        self.inner = ProjectiveLines(4)
 
     @classmethod
-    def from_printed(cls, printed,t=COLD):
+    def from_printed(cls, printed,*args):
         rows,decorated,coordinates = recover_printed_junctions(printed)
-        model = cls(rows,decorated,t)
+        model = cls(rows,decorated,*args)
         model.output_coordinates = coordinates
         return model
 
-    def _sources(self, outer_word, rng=None):
+    def _sources(self, outer_word, rng=None, slices=None):
+        if type(outer_word) is not int or not 0<=outer_word<1<<self.geometry.points:
+            raise ValueError("expected the complete recovered outer point word")
         values = {v:outer_word>>(a-1)&1 for a,v in enumerate(self.names) if a}
         for names,gauge in self.charts:
             pattern = (gauge&7)^sum(values[v] << i for i,v in enumerate(names[:3]))
@@ -184,25 +186,40 @@ class JoinedProjectiveLines:
                 local = self.inner.linear[pattern&3]
                 local ^= (local^pattern)&4
             else:
-                local = self.slices[pattern].sample_junction(rng)
+                local = slices[pattern].sample_junction(rng)
             word = local^gauge
             values.update((v,word>>i&1) for i,v in enumerate(names))
         return values
-
-    def minimizing_sources(self):
-        return self._sources(self.outer.minimizing_word())
 
     def _output(self, word):
         if self.output_coordinates is None:
             return word
         return {abs(v):word[a] ^ (v<0) for a,v in self.output_coordinates.items()}
 
+    def complete_at_ports(self,word):
+        return self._output(complete_minimum_source_word(self.rows,self.decorated,self._sources(word)))
+
+
+class JoinedProjectiveLines(ProjectivePortSource):
+    def __init__(self, rows,decorated=False,t=COLD):
+        super().__init__(rows,decorated)
+        self.t = Q(t)
+        self.inner,self.slices,self.transfer = inner_tables(decorated,self.t)
+        self.outer = OuterLineLaw(self.geometry,self.signs,self.transfer.ratio)
+
+    @classmethod
+    def from_printed(cls,printed,t=COLD):
+        return super().from_printed(printed,t)
+
+    def minimizing_sources(self):
+        return self._sources(self.outer.minimizing_word())
+
     def minimum_word(self):
-        return self._output(complete_minimum_source_word(self.rows,self.decorated,self.minimizing_sources()))
+        return self.complete_at_ports(self.outer.minimizing_word())
 
     def sample_exact(self, rng=None):
         rng = SystemRandom() if rng is None else rng
-        points = self._sources(self.outer.sample(rng),rng)
+        points = self._sources(self.outer.sample(rng),rng,self.slices)
         return self._output(complete_source_word(self.rows,self.decorated,self.t,points,rng))
 
     def partition_factors(self, epsilon):
