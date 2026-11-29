@@ -7,8 +7,10 @@ from itertools import count
 from math import prod
 
 from equality_of_recoded_physical_measurement_replies import collision_word
-from physical_gibbs_comparisons_on_signed_matching_sources import exact_one_rows
+from input_pivots_for_projective_witness_tensors import independent_indices
+from physical_gibbs_comparisons_on_signed_matching_sources import checked_queries, checksum, exact_one_rows
 from reprinting_ordinary_loss_at_binary_rank import proper_rows
+from sound_difference_certificates_for_related_gibbs_queries import residue_indicator
 from weak_numerical_lists_for_isolated_sat_measurements import isolated_formula
 
 
@@ -234,6 +236,28 @@ class HiddenMatchingFace:
             options[0] = ()
         return PinnedRoutes(fallback, tuple(options))
 
+    def pinned_residues(self, pins, values, matrix, signs, offset):
+        """Find an actual word of every attained trit on the supplied face, at any query width."""
+        (matrix,), signs = checked_queries(self.width, (matrix,), signs, offset)
+        routes = self.pinned_routes(pins, values)
+        found = {}
+        if routes.fallback:
+            found[checksum(self.fallback, self.width, matrix, signs, offset)] = self.fallback
+        if not all(routes.options):
+            return found
+        slopes = tuple(row % (1 << self.width) for row in matrix)
+        constants = tuple(row >> self.width for row in matrix)
+        characters = sorted(set().union(*(residue_indicator(slopes, constants, signs, offset, t)
+                                          for t in range(3))))
+        prefixes = [self.common]
+        for deltas, options in zip(self.deltas, routes.options, strict=True):
+            children = [prefix ^ deltas[j] for prefix in prefixes for j in options]
+            vectors = ([2 if (w & c).bit_count() % 2 else 1 for c in characters] for w in children)
+            prefixes = [children[j] for j in independent_indices(vectors, 3)]
+        for word in prefixes:
+            found[checksum(word, self.width, matrix, signs, offset)] = word
+        return found
+
 
 def ordinary_parity_query(variables, fallback, target, pair, rng):
     """Condition an informative ordinary width-one query on its effective Boolean direction."""
@@ -283,3 +307,26 @@ def read_isolated_path(source, reports, rng, correlation, *, pair):
         return source.verify(sum(v << j for j, v in enumerate(bits)))
 
     return collision_word(source.variables, collision, correlation**2, verify, rng)
+
+
+def verified_from_hidden_faces(rows, variables, make_reports, rng, accuracy, *, pair, repeats=1, trials=None):
+    """Isolate one old word and return a checked SAT assignment using fresh callable Gibbs reports."""
+    rows, variables = proper_rows(rows, variables)
+    accuracy = Fraction(accuracy)
+    informative = Fraction(3, 8) if pair else Fraction(1, 2)
+    correlation = 1 - 2 * (1 - accuracy) / informative
+    if not 0 < correlation <= 1:
+        raise ValueError("the ordinary accuracy must exceed the fallback threshold")
+    count_trials = 16 * (variables + 1) if trials is None else trials
+    if type(count_trials) is not int or count_trials < 0:
+        raise ValueError("the trial count must be a nonnegative integer")
+    if not rows:
+        return (0,) * variables
+    for _ in range(count_trials):
+        count_rows = rng.randrange(1, variables + 2)
+        observations = tuple((rng.getrandbits(variables), rng.randrange(2)) for _ in range(count_rows))
+        source = HiddenMatchingFace(rows, variables, hash_rows=observations, repeats=repeats)
+        candidate = read_isolated_path(source, make_reports(source), rng, correlation, pair=pair)
+        if candidate is not None:
+            return candidate
+    return None

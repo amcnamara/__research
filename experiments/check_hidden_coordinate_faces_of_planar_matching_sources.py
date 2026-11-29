@@ -11,7 +11,7 @@ from check_physical_gibbs_comparisons_on_signed_matching_sources import marked_f
 from constructing_consistent_matchings import gf2_rank
 from equality_of_recoded_physical_measurement_replies import recoded_predicates
 from hidden_coordinate_faces_of_planar_matching_sources import (
-    HiddenMatchingFace, mask, ordinary_parity_query, read_isolated_path, zero_port)
+    HiddenMatchingFace, mask, ordinary_parity_query, read_isolated_path, verified_from_hidden_faces, zero_port)
 from mask_only_estimates_for_sparse_physical_checks import digit_intervals
 from physical_gibbs_categories_in_the_endpoint_names import binary_endpoint_probes, fixed_category_cuts, read_endpoint_word
 from physical_gibbs_comparisons_on_signed_matching_sources import checksum, exact_one_rows, matching_graph, read_source
@@ -190,6 +190,78 @@ def exact_queries():
     return singles, comparisons
 
 
+def conditional_requests():
+    """Compare complete emitted requests with the original law conditioned on the informative flags."""
+    class Tape:
+        def __init__(self, choices):
+            self.choices = iter(choices)
+
+        def choice(self, options):
+            return options[next(self.choices)]
+
+        def randrange(self, bound):
+            value = next(self.choices)
+            assert 0 <= value < bound
+            return value
+
+        def getrandbits(self, width):
+            return self.randrange(1 << width)
+
+    checked = 0
+    n = 3
+    for fallback, pair in product((0, 5), (False, True)):
+        for sign, offset in product((1, 2), range(3)):
+            expected = set()
+            for records in product(range(1 << (n + 1)), repeat=1 + pair):
+                high = max(offset, (offset + sign) % 3)
+                flags = tuple(checksum(fallback, n, (r,), (sign,), offset) == high for r in records)
+                if any(flags):
+                    expected.add((records, sign, offset, sum(flags) % 2))
+            received = Counter()
+            for x in range(1 << n):
+                random_parts = product(range(3), range(1 << n)) if pair else [()]
+                for extra in random_parts:
+                    query = ordinary_parity_query(n, fallback, x, pair, Tape((sign - 1, offset, *extra)))
+                    received[query] += 1
+            assert set(received) == expected and set(received.values()) == {1}
+            checked += len(received)
+    return checked
+
+
+def supplied_scores():
+    rng = Random(7157231)
+    source = HiddenMatchingFace(((1, 2, 3),), 3, pads=2)
+    actual = graph_words(source)
+    checked = returned = 0
+    for d in (1, 3, 8):
+        for _ in range(18):
+            pin = mask(rng.sample(range(1, source.width + 1), rng.randrange(8)))
+            val = rng.choice(sorted(actual)) & pin if rng.randrange(2) else rng.getrandbits(source.width) & pin
+            matrix = tuple(rng.getrandbits(source.width + 1) for _ in range(d))
+            signs, off = tuple(rng.choice((1, 2)) for _ in matrix), rng.randrange(3)
+            result = source.pinned_residues(pin, val, matrix, signs, off)
+            expected = {checksum(w, source.width, matrix, signs, off) for w in actual if w & pin == val}
+            assert set(result) == expected
+            assert all(w in actual and w & pin == val and t == checksum(w, source.width, matrix, signs, off)
+                       for t, w in result.items())
+            checked += 1
+            returned += len(result)
+    many = HiddenMatchingFace(((1, 2, 3),), 3, hash_rows=((1, 1), (2, 1), (4, 1)), pads=40)
+    pin, values = many.face_pins(7)
+    total = many.pinned_routes(pin, values).count()
+    assert total == 1 + (1 << 40)
+    arbitrary = rng.getrandbits(many.width + 1)
+    tests = [((arbitrary, arbitrary), (1, 2), 2, {2}), ((1 << (many.return_site-1),), (1,), 0, {0, 1})]
+    for matrix, signs, off, wanted in tests:
+        result = many.pinned_residues(pin, values, matrix, signs, off)
+        assert set(result) == wanted
+        for residue, word in result.items():
+            assert word & pin == values and not literal_score(tuple(many.clauses()), word, many.width)
+            assert all((r & word).bit_count() % 2 == 0 for r in many.observations)
+            assert checksum(word, many.width, matrix, signs, off) == residue
+    return checked, returned, total
+
+
 def complete_predicates(source, raw, row, sign, offset, observed, nested):
     width, with_observations = extend_xors(source.width, raw, source.observations)
     assert not literal_score(observed, with_observations, width)
@@ -270,10 +342,38 @@ def noisy_readout():
     return counts
 
 
+def full_search():
+    rng = Random(426502)
+    every_corner = tuple(tuple(-v if w >> (v - 1) & 1 else v for v in (1, 2, 3)) for w in range(8))
+    results = []
+    for pair, clauses in product((False, True), (every_corner[:4], every_corner)):
+        queried = []
+
+        def make_reports(source):
+            words = [source.fallback] + [source.lift(w) for w in range(8) if source.verify(w)]
+            queried.append(len(words))
+
+            def report(records, sign, offset):
+                trits = [min(checksum(w, source.width, (r,), (sign,), offset) for w in words) for r in records]
+                return (trits[0] != trits[1]) if pair else trits[0]
+            return report
+
+        word = verified_from_hidden_faces(clauses, 3, make_reports, rng, F(1), pair=pair, trials=16)
+        if clauses == every_corner:
+            assert word is None and set(queried) == {1}
+        else:
+            assert word is not None and not literal_score(clauses, sum(b << j for j, b in enumerate(word)), 3)
+        results.append((word, len(queried)))
+    return results
+
+
 if __name__ == "__main__":
     print("uniquely forced zero padding, literal checks", pad_control())
     print("planar matchings, hidden face sizes, path cycles, original rows, pins and draws", matching_controls())
     print("old words, verified paths, isolated controls and large pivot packing", general_formula())
     print("literal ordinary single categories and pair comparisons", exact_queries())
+    print("independently reconstructed informative public query requests", conditional_requests())
+    print("supplied face queries, returned residues and growing face size", supplied_scores())
     print("nested signed rows, complete calibrated Gibbs records and observed categories", physical_records())
     print("noisy single and pair numerical calls to recover verified 101", noisy_readout())
+    print("original SAT word and hash trials under exact finite record responses", full_search())
