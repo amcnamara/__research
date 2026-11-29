@@ -50,6 +50,8 @@ def allowed_relations(rows, pivots):
 
 def extend(rows, pivots):
     stars, relations = allowed_relations(rows, pivots)
+    coordinates = {site: index for index, site in enumerate(
+        sorted({site for scope in relations for site in scope}))}
     basis = {}
     for scope, allowed in relations.items():
         if not allowed:
@@ -60,7 +62,7 @@ def extend(rows, pivots):
         if len(allowed)*(len(normals)+1) != 16:
             return 'nonaffine', {}
         for t in normals:
-            mask = sum(1 << site for j, site in enumerate(scope) if t >> j & 1)
+            mask = sum(1 << coordinates[site] for j, site in enumerate(scope) if t >> j & 1)
             rhs = (t & anchor).bit_count() % 2
             while mask:
                 k = mask.bit_length()-1
@@ -77,14 +79,15 @@ def extend(rows, pivots):
         if (mask & word).bit_count() % 2 != rhs:
             word |= 1 << k
 
+    values = {site: bool((word >> index) & 1) for site, index in coordinates.items()}
+
     def true(lit):
-        return bool((word >> abs(lit)) & 1) == (lit > 0)
+        return values[abs(lit)] == (lit > 0)
 
     for pivot, (plus, minus) in stars.items():
-        if any(not any(map(true, edge)) for edge in plus):
-            word |= 1 << pivot
+        values[pivot] = any(not any(map(true, edge)) for edge in plus)
     assert all(any(map(true, row)) for row in rows)
-    return 'perfect', word
+    return 'perfect', values
 
 
 def cells(n, copies, flat=False):
@@ -124,6 +127,9 @@ def main():
     _, relations = allowed_relations(rows, pivots)
     assert len(relations) == 450 and all(len(a) == 8 for a in relations.values())
     assert extend(rows, pivots)[0] == 'perfect'
+    offset = 1 << 128
+    renamed = [tuple(v + (offset if v > 0 else -offset) for v in r) for r in rows]
+    assert extend(renamed, {p + offset for p in pivots})[0] == 'perfect'
     # A single 15+15 pivot has only one forbidden corner on each resolvent.
     pivot = min(pivots)
     only = [r for r in rows if pivot in map(abs, r)]
