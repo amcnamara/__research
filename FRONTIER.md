@@ -106,7 +106,11 @@ Every satisfiable proper source through $d_*=0.6148161360\ldots$ has a determini
 
 ## The error scale for hidden signed symmetry · November 29, 2026
 
-Above the cubic or quadratic orbit-size threshold the sufficient finite parameter is $(E/m)\sqrt{m/L}$. A sufficiently small value gives a named strict pass on YES or a calibrated all-input row estimate, respectively. At a larger fixed value three logical groups can have a perfect word and literal-majority loss $m/7$. At critical scaling, can the signed input recover a significant hidden gauge? Compare a one-group noisy planted ternary parity instance with the actual physical readout and the algorithm when that gauge is supplied. [Hidden-class bounds](branches/hidden-population-symmetry-and-the-ordinary-literal-majority.md) · [Deterministic physical reduction](branches/deterministic-shrinking-error-clone-tables-for-the-unpinned-mean.md)
+Above the cubic or quadratic orbit-size threshold the sufficient finite parameter is $(E/m)\sqrt{m/L}$. A sufficiently small value gives a named strict pass on YES or a calibrated all-input row estimate, respectively. At a larger fixed value three logical groups can have a perfect word and literal-majority loss $m/7$. On one noisy planted ternary parity class at critical density the full input now recovers the hidden gauge. A general worst-case constructor at equality remains open. [Hidden-class bounds](branches/hidden-population-symmetry-and-the-ordinary-literal-majority.md) · [Deterministic physical reduction](branches/deterministic-shrinking-error-clone-tables-for-the-unpinned-mean.md)
+
+## A physical certificate on perturbed noisy-parity rows · November 29, 2026
+
+One latent class on simple noisy ternary parities now has a named decoder and calibrated model readout at any fixed positive critical density. Deleting a vanishing fraction of rows can suppress all bounded products used by either procedure. Test whether a fixed-degree signed relaxation gives an input-checkable lower bound on actual old loss and a named word on the same perturbed instances. A strong refutation of random fair parities would need to control both planted sign noise and the discrepancy of the random scopes from a complete cubic. [Hidden gauge and critical readout](branches/one-hidden-permutation-gauge-at-the-critical-loss-error.md) · [Full critical-density decoder](branches/recovering-the-hidden-parity-word-at-every-fixed-critical-density.md)
 
 ## First tests under the research portfolio
 

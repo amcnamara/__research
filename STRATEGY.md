@@ -48,6 +48,8 @@ Pair even and odd false corners first. Their full signed three- and four-literal
 
 For approximate site symmetry, try the signed literal-majority word and the paired-corner constructor directly. Uniform closeness to an unknown signed permutation average controls both through the sum of the Euclidean norms of its coefficient errors at individual sites. The strict fixed-power regions are settled. At equality, a one-group noisy-parity test could measure what it costs to recover a useful sign gauge. [Hidden-class bounds](branches/hidden-population-symmetry-and-the-ordinary-literal-majority.md) · [Deterministic physical reduction](branches/deterministic-shrinking-error-clone-tables-for-the-unpinned-mean.md)
 
+On critical hidden-sign inputs, use the recoverable noisy word as a scored upper bound. Require the next estimator to certify a lower bound directly from the received old clauses and survive the connected deletion control. Fixed-order constraint products alone can all vanish there. [Hidden gauge and critical readout](branches/one-hidden-permutation-gauge-at-the-critical-loss-error.md) · [Full critical-density decoder](branches/recovering-the-hidden-parity-word-at-every-fixed-critical-density.md)
+
 ## Current program mandate
 
 The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)
