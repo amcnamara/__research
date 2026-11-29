@@ -26,6 +26,13 @@ class CrossClause:
     def value(self, word, active):
         return (self.active if active else self.inactive)[bit_index(self.sites, word)]
 
+    @property
+    def cutoff_size(self):
+        return EXCESS
+
+    def cutoff(self, word):
+        return self.value(word, False)-CLAUSE_SCALE
+
 
 def active_matching(rows, bits, n):
     """Group a greedy disjoint set of active triples. Repeated internal rows are absorbed too."""
@@ -76,6 +83,7 @@ class MostlyInactiveGuard:
 
     def __init__(self, rows, n, guard_word, *, blocks=None):
         self.native = native = NativeGuard(rows, n, BETA)
+        self.mark_denominator = MARK_DENOMINATOR
         self.fiber = fiber = GuardFiber(native, guard_word)
         rows = native.parent.original
         if blocks is None:
@@ -147,8 +155,8 @@ class MostlyInactiveGuard:
             proposed = self.independent_word(block, rng)
             marks = []
             for clause in self.incident[block]:
-                if rng.randrange(MARK_DENOMINATOR) == 0:
-                    marks.append((clause, rng.randrange(EXCESS)))
+                if rng.randrange(self.mark_denominator) == 0:
+                    marks.append((clause, rng.randrange(clause.cutoff_size)))
                     parents.update(clause.blocks)
             candidates.append((proposed, tuple(marks)))
             if not marks:
@@ -158,7 +166,7 @@ class MostlyInactiveGuard:
     @staticmethod
     def resolve(candidates, exterior):
         for word, marks in candidates:
-            if all(cut < clause.value(exterior | word, False)-CLAUSE_SCALE for clause,cut in marks):
+            if all(cut < clause.cutoff(exterior | word) for clause,cut in marks):
                 return word
         raise ArithmeticError("a native heat-bath map missed its unconditional candidate")
 
