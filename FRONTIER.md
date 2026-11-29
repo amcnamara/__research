@@ -10,7 +10,7 @@ The polynomial-cost deficit scale and the leading coefficient of the published s
 
 ## Can a signed binary residual pass when the matching cannot be repaired? · November 29, 2026, 02:00 UTC
 
-Every one of the six signed-vote pins has minimum above the passing cutoff on a growing high-girth balanced signing, even after a small linear number of edits on the held shore. The explicit 1,329,408-row linear source has a deterministic spectral certificate. Can the received unlabeled incidence and signs recover a passing word on that same source, or on the high-girth model, by correcting the parity equations without fixing a shore? [Simultaneous six-pin lower bound](branches/pinning-one-vote-color-on-switched-matching-sources.md) · [Previous vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md)
+Every one of the six signed-vote pins has minimum above the passing cutoff on a growing high-girth balanced signing, even after a small linear number of edits on the held shore. The explicit 1,329,408-row linear source has a deterministic spectral certificate. The received unlabeled incidence and signs now recover the entire matching and a perfect word on that explicit source. On the large-girth model, find a recovery rule from longer observable relations or an input-only independent route to passage. [Four-row correction and its ambiguity boundary](branches/recovering-a-hidden-matching-from-four-row-fibers.md) [Simultaneous six-pin lower bound](branches/pinning-one-vote-color-on-switched-matching-sources.md) · [Previous vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md)
 
 ## Exchange arity beyond bipartite matching witnesses · November 29, 2026
 

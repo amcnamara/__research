@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**A hidden matching from relative twin differences.** Cancellation of all six site bits in a four-row group identifies exactly the contaminated groups. Clean equations propagate relative twin differences. Their offsets predict the four clean values up to one common bit, so the minority locates the corrupt row. Binary elimination and direct printed scoring restore a verified word. [Correction theorem and disconnected-component control](../branches/recovering-a-hidden-matching-from-four-row-fibers.md)
+
 **Sparse permutation checks and the first column exchange.** Cyclic diagonals and disjoint adjacent swaps enforce complete rows or columns. Compatible-pair counting gives a distance bound for random checks. A proper ternary flag circuit transfers the number of failed checks to minimum native loss at every matrix. [Permutation constraints and printed loss](../branches/sparse-transversal-checks-for-row-and-column-exchange.md)
 
 **One free leaf per signed core edge.** The native pair table gives exact whole-word sampling and deterministic relative counts through the deletion-tree thresholds. At the next degrees a field-balanced bipartite closure retains an independent noisy report at each tested root. Exact conditional forest sampling carries the optimal read costs of the path to the full native word. [Thermal factors, boundary recursion and read transfer](../branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
