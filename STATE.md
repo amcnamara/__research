@@ -6,7 +6,7 @@ Given the center roles in a cubic source, a weighted matching minimizes the numb
 
 ## Which locally matched rows come from a single word? · November 29, 2026
 
-On connected four-row lifts with supplied or recognized fibers, shared-site matching constraints are linear in the relative twin bits. They resolve all $2^k$ clean-only alternatives on one degree-ten family. On a second degree-sixteen family, only $16^k$ of $32^k$ locally matched lists arise from a raw word. Each block contributes the exact consistency equation $XY+XZ+YZ=0$. A polynomial-time calculation identifies all matching locations when the odd groups each meet at most two clean components. On consistent all-odd inputs every local list extends. [Proof and signed native controls](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
+On connected four-row lifts with supplied or recognized fibers, shared-site matching constraints are linear in the relative twin bits. They resolve all $2^k$ clean-only alternatives on one degree-ten family. On a second degree-sixteen family, only $16^k$ of $32^k$ locally matched lists arise from a raw word. Each block contributes the exact consistency equation $XY+XZ+YZ=0$. When each odd group meets at most two clean components, binary elimination computes an affine description of all realizable matching lists. The signed input determines the hidden list uniquely when this nonempty image has dimension zero. On consistent all-odd inputs every local list extends. [Proof and signed native controls](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
 
 ## Recovering an addition network from globally shuffled clauses · November 29, 2026
 
