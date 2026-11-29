@@ -7,6 +7,7 @@ from random import Random
 
 import networkx as nx
 
+from a_satisfiable_charge_on_a_whole_component_cover import attach_charged_cycles, conjugate_cayley_graph
 from check_sat_loss_at_five_row_junctions import print_native
 from check_small_components_of_the_balanced_exterior import literal_score, pad, transformed
 from spreading_whole_compact_components import WholeComponentCover, certified_layers
@@ -188,6 +189,37 @@ def full_star_expectation():
     return len(model.rows), (min(base_costs), max(base_costs)), 2*expected
 
 
+def planted_charge():
+    rng = Random(12101)
+    base = cycle_clique(3, False, 15)
+    old = {abs(v) for row in base.rows for v in row}
+    passed, deficient = joint_odd_law(base)
+    assert passed and not deficient
+    record = []
+    for degree in (3, 4, 6):
+        graph = nx.complete_graph(4) if degree == 3 else conjugate_cayley_graph(degree)
+        girth = nx.girth(graph)
+        assert girth >= degree and nx.is_connected(graph)
+        half = 15 if degree < 6 else 2
+        source = base if half == 15 else cycle_clique(3, False, half)
+        names = old if half == 15 else {abs(v) for row in source.rows for v in row}
+        rows, core = attach_charged_cycles(source.rows, graph, half)
+        multiplicities = Counter(abs(v) for row in core for v in row)
+        assert set(multiplicities.values()) == {2} and sum(map(phase, core)) % 2 == 1
+        model = model_from_rows(rows, half)
+        assert nx.is_connected(model.interaction)
+        assert not next(WholeComponentCover(model, 1).squares(), None)
+        for _ in range(3):
+            raw = {v: rng.randrange(2) for v in names}
+            extended = {abs(v): raw.get(abs(v), 1) for row in rows for v in row}
+            assert literal_score(source.rows, raw) == literal_score(rows, extended)
+        if degree == 3:
+            assert joint_odd_law(model) == (None, None)
+            assert literal_score(rows, {abs(v): passed.get(abs(v), 1) for row in rows for v in row}) == 0
+        record.append((degree, len(graph), girth, len(rows), len(core)))
+    return record
+
+
 def complete_corner_model():
     """All corner patterns at four distinct components give an exactly priced balanced 2+2 toy."""
     corners = tuple(product(range(4), repeat=4))
@@ -282,3 +314,4 @@ if __name__ == "__main__":
     print("2+2 cost, exact fixed-word expectation and exhaustive two-layer minima", gap_charge(rng), flush=True)
     print("Full 15+15 base range and expected two-layer cost", full_star_expectation(), flush=True)
     print("Both renamed microscopic prints, actual verifier and forest price", native_passage(rng), flush=True)
+    print("Charged blocks: degree, core vertices and girth, all ordinary rows, XOR rows", planted_charge(), flush=True)
