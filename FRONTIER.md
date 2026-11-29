@@ -1,5 +1,9 @@
 # Research frontier
 
+## Degree of shared gates on the actual source · November 29, 2026
+
+The global degree premise of the shared-gate proof now has both an exact characteristic calculation and a randomized input-side test with directly verifiable raw witnesses. A piecewise-degree extension would need to price the affine partition, the cost of establishing degree on each leaf and the cost of joining the resulting proofs. The general issue is whether a useful computation model admits this representation on the growing gap family. [Exact tests and their sharp gate-basis thresholds](branches/which-characteristics-certify-the-degree-of-every-named-gate.md) · [Current proof interface](branches/shared-gate-names-in-native-polynomial-resolution.md)
+
 ## Field characteristic in the witness-score test · November 29, 2026
 
 The least prime at least \(32N^{1/3}\) suffices for recovery of arbitrary integer witness counts given exact scalar agreement with probability two thirds on every connected proper ternary formula of maximum occurrence eight. The evaluator may err on different activities on each formula. The small-field zero predictor works uniformly at the same power with a smaller constant. Determine the transition constants or identify a constructive input class with a correct large-field evaluator and an independently justified transfer to SAT. [Proof and explicit decoder](branches/integer-counts-from-prime-field-scores-at-the-cube-root.md)

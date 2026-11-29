@@ -1,5 +1,9 @@
 # Research state
 
+## Exact degree checks on shared gate names · November 29, 2026
+
+For a fixed degree cap \(d\), all characteristics in which every named gate passes on either native section are specified by one integer \(H\le2^d\). Zero includes every characteristic. A deterministic traversal computes \(H\). A second test uses evaluations on random disjoint blocks with a fixed-parameter running time, and every rejection supplies a Boolean face that can be replayed directly. At degree three characteristic five certifies every binary transcript, yet a primitive three-input multiplexer can hide a degree-four term. The proof-size lower bound still requires the specified resolution proof interface. [Gate degree and characteristics](branches/which-characteristics-certify-the-degree-of-every-named-gate.md) · [Proof substitution](branches/shared-gate-names-in-native-polynomial-resolution.md)
+
 ## Interchangeable sites on the original signed loss · November 29, 2026
 
 For a proper source with $m$ clauses, let $L$ be its smallest maximal class of sites interchangeable up to sign in the complete loss. A deterministic input-only constructor passes the strict old verifier on every YES when $L\ge c(m/\log(m+2))^{1/3}$. On every proper input $L\ge c\sqrt{m/\log(m+2)}$ gives the unpinned row mean on either registered side-thirteen reprint within $2^{-22}$. Every smaller fixed power is already SAT-hard for its respective task. The cube-root reduction retains the original NO loss. The square-root reduction uses $3M/128$ old failures and reads their separated physical mean. [Two size thresholds](branches/two-class-size-thresholds-for-signed-ternary-loss.md) · [Recognized class solver](branches/signed-population-classes-and-the-unpinned-row-mean.md)
