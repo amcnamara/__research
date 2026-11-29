@@ -201,8 +201,8 @@ def recover_sat(encoded, clauses, word):
     return {v:int(2*sum(bits) > len(bits)) for v, bits in groups.items()}
 
 
-def public_types_from_regular_print(rows):
-    """Read the proof types from the numbered five-occurrence SAT image alone."""
+def _regular_types_and_cycles(rows):
+    """Recover the numbered occurrence cycles and their admissible proof types."""
     if not rows or len(rows) % 4900:
         raise ValueError("the regular image has exactly 4900 rows per input clause")
     m = len(rows)//4900
@@ -268,4 +268,86 @@ def public_types_from_regular_print(rows):
     for a in used:
         for b in used:
             answer_to_types(a, b)
-    return tuple(types)
+    return tuple(types), root
+
+
+def public_types_from_regular_print(rows):
+    """Read the proof types from the numbered five-occurrence SAT image alone."""
+    return _regular_types_and_cycles(rows)[0]
+
+
+def original_from_regular_print(rows):
+    """Recover the Boolean source up to renaming and certify by exactly reprinting it."""
+    types, root = _regular_types_and_cycles(rows)
+    m = len(rows)//4900
+    node_for = {}
+    for cell in range(3*m):
+        for r in range(145*cell, 145*(cell+1)):
+            for z, sig in zip(rows[r], types[r][0]):
+                if node_for.setdefault(root[abs(z)], (cell, sig)) != (cell, sig):
+                    raise ValueError("a linear cell identity crosses two distinct node positions")
+
+    parent = list(range(3*m))
+    def representative(i):
+        while i != parent[i]:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def endpoints(start, count):
+        chain = rows[start:start+count-2]
+        leaves = [*chain[0][:2], *(r[1] for r in chain[1:-1]), *chain[-1][1:]]
+        result = []
+        for k in range(0, count, 3):
+            info = [node_for[root[abs(v)]] for v in leaves[k:k+3]]
+            j, a = info[0]
+            if a not in (1,2) or info != [(j,site(i,a)) for i in range(3)]:
+                raise ValueError("malformed Boolean endpoint on a printed color chain")
+            result.append((j,a))
+        return result
+
+    start = 435*m
+    for _ in range(12*m):
+        (p, _), (q, _) = endpoints(start, 6)
+        left, right = representative(p), representative(q)
+        parent[max(left, right)] = min(left, right)
+        start += 4
+    source = []
+    for k in range(m):
+        banned = endpoints(start, 9)
+        if [p for p,a in banned] != list(range(3*k,3*k+3)):
+            raise ValueError("a source clause uses the wrong occurrence positions")
+        source.append(tuple((representative(p)+1)*(1 if a == 1 else -1) for p,a in banned))
+        start += 7
+    encoded = from_sat(source)
+    if encoded.rows != tuple(map(tuple, rows)):
+        raise ValueError("the recovered source does not reproduce the supplied rows")
+    return tuple(source), encoded
+
+
+def seven_eighths_word(clauses):
+    """Set bits by conditional expectation of the number of failed ternary rows."""
+    if not proper(clauses):
+        raise ValueError("conditional costs require three distinct variables per clause")
+    incident = defaultdict(list)
+    for row in clauses:
+        for lit in row:
+            incident[abs(lit)].append(row)
+    word = {}
+    for v, nearby in incident.items():
+        costs = []
+        for bit in (0, 1):
+            word[v] = bit
+            price = 0
+            for row in nearby:
+                if not any(word.get(abs(t)) == (t > 0) for t in row):
+                    unknown = sum(abs(t) not in word for t in row)
+                    price += 1 << (3-unknown)
+            costs.append(price)
+        word[v] = int(costs[1] < costs[0])
+    return word
+
+
+def near_word_from_regular_print(rows):
+    source, encoded = original_from_regular_print(rows)
+    return lift_sat(encoded, source, seven_eighths_word(source))
