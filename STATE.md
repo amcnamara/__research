@@ -1,5 +1,9 @@
 # Research state
 
+## Finite-temperature limits on emitting signed comparison profiles · November 29, 2026
+
+On the successful spaced SAT lift, let a polynomial menu of polynomial-bond trees emit nineteen comparisons on each of at least $15P/16$ stars. At the registered activity $2^{-256}$, even an informed edit of a $2^{-864}$ fraction of those blocks leaves every consistent full completion with reverse second moment at least $2^{2^{-853}P}$ for all sufficiently large $P$. Both native printers, signed probability tensors and locally measured quantum tree states are covered. At a smaller fixed positive edit rate, total variation tends to one. A constructor that acquires one exterior globally may evaluate its comparisons directly. [Tree and Gibbs proof](branches/thermal-comparison-profiles-on-signed-star-trees.md) · [Explicit edit rate](branches/a-quantitative-thermal-edit-rate-for-signed-comparison-trees.md)
+
 ## Combining many different measured boundary parities · November 29, 2026
 
 Exact two-entry costs at seven-point comparison planes yield a polynomial native witness algorithm when the residual is graphic and at most $2^{-20}P$ stars must fail. For a singleton residual the admissible fraction improves to $1/270$. The connected nonplanar controls have 30, 45 and 63 interacting boundary parities, and every single observed pin leaves all but at most one private plane in a common component. Both native printers pass. On the genuine SAT lift, absorbing a fixed fraction of the original comparisons by such eliminations requires $\Omega_D(P^{4/5}\log P)$ common pin rank. The general quantum witness remains open. [Original-lift pin cost](branches/pin-cost-of-eliminating-small-comparison-planes-on-the-original-sat-lift.md) · [Exact boundary costs and native words](branches/pricing-many-different-measured-parities-before-a-native-star-graph-cut.md)
