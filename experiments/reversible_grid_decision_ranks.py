@@ -1,6 +1,7 @@
 """Two input-only decisions and their unique-witness signed 3-CNF restrictions."""
 
 from equality_sign_queries import rank
+from pinned_gate_sign_cnf import PinnedGateCNF
 from sampler_cut_mixtures import mgg_edges
 
 
@@ -57,50 +58,19 @@ class PairedDecision:
         """Return the proper 3-CNF and the deterministic extension of all pinned inputs."""
         if type(word) is not int or not 0 <= word <= self.all:
             raise ValueError("word lies outside the grid registers")
-        values = [0, *((word >> i) & 1 for i in range(2*self.n)), 0, 0, 0]
-        zeros = tuple(range(2*self.n+1, 2*self.n+4))
-        pad, second, _ = zeros
-        rows = []
-
-        def forbid(names, mask):
-            rows.append(tuple(-v if mask >> i & 1 else v for i, v in enumerate(names)))
-
-        def fresh(bit):
-            values.append(bit)
-            return len(values)-1
-
-        def xor(a, b):
-            output = fresh(values[a] ^ values[b])
-            for mask in (1, 2, 4, 7):
-                forbid((a, b, output), mask)
-            return output
-
-        for mask in range(1, 8):
-            forbid(zeros, mask)
-        for v in range(1, 2*self.n+1):
-            rows.append((v if values[v] else -v, pad, second))
+        circuit = PinnedGateCNF(2*self.n, word)
         outputs = list(range(self.n+1, 2*self.n+1))
         for layer in self.layers:
             for control, target in layer:
                 i = target-self.n
-                outputs[i] = xor(outputs[i], control+1)
+                outputs[i] = circuit.xor(outputs[i], control+1)
         if phase:
-            terms = []
-            for x, y in enumerate(outputs, start=1):
-                output = fresh(values[x] & values[y])
-                rows.extend(((-x, -y, output), (x, -output, pad), (y, -output, pad)))
-                terms.append(output)
-            while len(terms) > 1:
-                joined = [xor(terms[i], terms[i+1]) for i in range(0, len(terms)-1, 2)]
-                if len(terms) % 2:
-                    joined.append(terms[-1])
-                terms = joined
-            rows.append((terms[0], pad, second))
+            terms = [circuit.conjunction(x, y) for x, y in enumerate(outputs, start=1)]
+            circuit.require_true(circuit.parity(terms))
         else:
             for x, y in enumerate(outputs, start=1):
-                rows.extend(((-x, y, pad), (x, -y, pad)))
-        extension = sum(bit << (v-1) for v, bit in enumerate(values[1:], start=1))
-        return tuple(rows), extension
+                circuit.require_equal(x, y)
+        return circuit.finish()
 
 
 class GridDecision(PairedDecision):
