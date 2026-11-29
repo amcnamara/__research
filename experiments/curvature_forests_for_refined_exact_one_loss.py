@@ -162,7 +162,7 @@ def minimum_neutral_forest(edges,charge):
 class PlanePhase:
     """The rotation, dual graph and charges come solely from the numbered raw rows."""
 
-    def __init__(self,rows):
+    def __init__(self,rows,*,simple_dual=True):
         self.rows = tuple(tuple(row) for row in rows)
         m = self.m = len(rows)
         incidence = incidence_index(rows)
@@ -196,13 +196,13 @@ class PlanePhase:
                 self.charge[left] += offset
                 self.charge[right] -= offset
         if (any(a==b for a,b in self.dual_edges) or
-                len({tuple(sorted(e)) for e in self.dual_edges})!=len(self.dual_edges)):
+                (simple_dual and len({tuple(sorted(e)) for e in self.dual_edges})!=len(self.dual_edges))):
             raise ValueError("expected a simplicial dual triangulation")
         self.charge = [x%3 for x in self.charge]
         assert any(all(q==(sign*(len(f)//2))%3 for q,f in zip(self.charge,self.faces))
                    for sign in (1,-1))
 
-    def uncovered(self):
+    def certified_corners(self, clean=None):
         incident = incidence_index(self.rows)
         certified = Counter()
         for f in self.faces:
@@ -210,10 +210,16 @@ class PlanePhase:
                 continue
             corners = [v for v in f if v < self.m]
             central = [w-self.m for w in f if w>=self.m]
+            if clean is not None and any(j not in clean for j in central):
+                continue
             nearby = {i for j in central for v in self.rows[j] for i in incident[v]}
-            local = [self.rows[i] for i in nearby]
+            local = [self.rows[i] for i in nearby if clean is None or i in clean]
             if propagate(local,incidence_index(local),dict.fromkeys(corners,0)) is None:
                 certified.update(corners)
+        return certified
+
+    def uncovered(self):
+        certified = self.certified_corners()
         return sum(certified[b]<2 for b in range(self.m))
 
     def integrate(self,adjustment):
