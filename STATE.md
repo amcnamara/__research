@@ -1,5 +1,9 @@
 # Research state
 
+## Joint spectral rounding on a high-girth wrong-vote source · November 29, 2026
+
+On connected typed lifts of any prescribed incidence girth, a centered signed-pair eigenvector gives a passing raw word under every hidden matching. All six whole-shore vote pins fail even after $n/96$ edits on the held shore. The color recovered from the observable 000 clause pairs gives clean loss $5s/64$ and the scopes retain $7D/36$ parity soundness. On the original 17,152-row controls, the unweighted pair matrix gives certified losses 17 and 745. The general high-girth proposal for the full physical law remains open. [Growing proof and exact pinned optima](branches/three-shore-spectral-rounding-on-a-high-girth-vote-trap.md) · [Finite spectral certificates](branches/rounding-the-signed-pair-spectrum-of-a-wrong-vote-source.md)
+
 ## Boolean computation in four-row matching explanations · November 29, 2026
 
 Deciding whether a raw word has site-disjoint parity errors is NP-complete on connected linear tripartite four-row lifts of maximum degree sixteen. Counting their distinct feasible error lists is #P-complete by a parsimonious reduction with 496 signed rows per gate. All instances have an explicit ordinary perfect word. With a feasible matching and its perfect raw word also supplied, one named row has probability zero or at least $2/3$ under the uniform compatible-list law and under the uniform raw matching law. The 4,960-row controls give zero and $6/7$. [Proof, positive native controls and extractor](branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
