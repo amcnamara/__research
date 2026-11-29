@@ -1,5 +1,9 @@
 # Research state
 
+## Exact sector counts for adaptive winding tests · November 29, 2026
+
+Given the center roles in a cubic source, a weighted matching minimizes the number of windable sectors for tests of individual internal bits or of arbitrary predicates on one hidden pair. The native noise bridge samples the full law from the resulting sectors. On one connected family, both printers and both source promises need exactly $3^k$ local sectors at $k$ paths, including overlapping covers by arbitrary allowed products. On another, asking whether the hidden pair equals 10 reduces the minimum from $3^k$ to $2^k$. The latter matched inputs have zero or 14 minimum source losses per 126 clauses. These bounds concern the specified sector methods. [Proof, algorithms and physical checks](branches/adaptive-internal-pins-for-winding-sector-sampling.md) · [All scope powers](branches/adaptive-winding-pin-tests-at-every-scope-power.md)
+
 ## Which locally matched rows come from a single word? · November 29, 2026
 
 On connected four-row lifts with supplied or recognized fibers, shared-site matching constraints are linear in the relative twin bits. They resolve all $2^k$ clean-only alternatives on one degree-ten family. On a second degree-sixteen family, only $16^k$ of $32^k$ locally matched lists arise from a raw word. Each block contributes the exact consistency equation $XY+XZ+YZ=0$. A polynomial-time calculation identifies all matching locations when the odd groups each meet at most two clean components. On consistent all-odd inputs every local list extends. [Proof and signed native controls](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)

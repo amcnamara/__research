@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Optimizing the number of windable sectors.** Short exact decision trees give local leaf counts 1 through 4. Integral end-pair matching minimizes their product exactly. Asking about both internal bits at once yields a second exponential reduction on a fourteen-clause fixture, while a three-word packing prevents it on the seven-clause fixture. [Adaptive and predicate sectors](../branches/adaptive-internal-pins-for-winding-sector-sampling.md)
+
 **Matching on a shared two-site fiber.** Two odd groups must use opposite sites, yielding a linear equation on the other four twin differences. Corrected group intercepts introduce the quadratic terms. A four-row Pasch dependency detects a majority of three contrasts and leaves only half the local locations feasible. [Proof](../branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
 
 **Unlabelled quaternary registers.** A biased signed gate identifies its carry. Unique low-parity groups fix all high-XOR candidates, and their alternating cycles reduce to forced orientations or reciprocal choices. Register matching on degree-two graphs turns the remaining joint choice into 2-SAT. The conflicting named projection is invariant, so the previously labelled arithmetic sampler applies at the same rank. [Recognition proof and signed controls](../branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md)
