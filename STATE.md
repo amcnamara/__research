@@ -1,5 +1,9 @@
 # Research state
 
+## One parity per regular pivot separates SAT and recovers a supplied perfect fiber · November 29, 2026
+
+On the checked full signed lift, YES has a perfect word missing fewer than $30\cdot2^{-50}P$ of the $P$ star targets. On NO every exterior word misses more than $199P/400$ with probability at least $13/16$. A supplied satisfying profile recovers a perfect native word by elimination and 2-SAT. A one-error basis search also passed the hidden 651,000-row decorated control. The displayed exact target is inconsistent on both promises. On typical lifts every exterior pair requires $\Omega(P^{4/5})$ reads from an arbitrary attainable profile. [Gap and named constructor](branches/one-exterior-parity-per-pivot-on-the-complete-regular-reduction.md) · [Pair-query bounds](branches/how-many-lifted-star-checks-determine-one-exterior-pair.md)
+
 ## The Fourier equations of a perfect pivot word already exceed the verifier budget · November 29, 2026
 
 On the unmodified compact 15+15 SAT image, even a perfect word violates preferred Fourier equations of weight greater than $1.39314s$ after accounting for the uniform mean and all cancellations. The strict ordinary verifier allows fewer than $3s/32$ failures. Opposite noise biases on the true sum prove the bound. At improving compiler accuracy the nonconstant norm per row grows at least as $\exp(\Omega(1/\sqrt\eta))$. Decoding independent blocks of measured parity directions does return optimal named words on a growing frustrated torus. The four-cell control lost 92 on 11,520 ordinary rows and on both microscopic reconstructions. [Global bound and constructor](branches/the-signed-fourier-price-of-the-complete-pivot-loss.md)
