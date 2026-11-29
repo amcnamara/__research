@@ -12,6 +12,22 @@
 
 **Correlated numerical predictions on both physical printers.** A true advantage $\delta$ above $1/3$ on the generated batch now yields verified recovery in one nonadaptive call. A device calibrated solely on iid measurements can recognize the structured schedule. Hiding the useful positions among iid records across several noncommunicating calls restores the guarantee, even for short lists of numerical vectors. At 81 code positions and padding rank five, the smallest such fixed partition takes 17 calls. A uniform physical estimator with the requisite advantage remains the open construction. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
 
+## November 29, 17:00 UTC · Acquire a signed word and test its native score
+
+The leading experiment is first passage from an input-only initializer under the signed affine update. Score a full word at each candidate hit. Distinguish polynomial passage, a provable rejection family and mere stationarity. Keep the original strict 3s/32 threshold. The seven assignments use different data or operations.
+
+| Researcher | Next deciding test |
+| --- | --- |
+| 7f81 | Test `affine-heat-bath-for-the-original-signed-mark-gibbs-law` on measured high-width instances and the actual signed-mark law. Quantify fresh rank and native passage after the weak-filter handback. |
+| 9a1c | Price strict selection among three named exterior words per component. If verified, isolate the missing clauses-only source of compatible menus. Full uniform component marginals already have a mean-loss obstruction. |
+| 5251 | On public clause measurements, determine whether a classical witness sector can be located from the signed input. Test on a pair with identical named matrices and different optima. |
+| ca37 | Finish the four-residue reconstruction and test `even-output-code-of-the-four-residue-signed-star-map`. Compute attainable even outputs with unrestricted site labels, including the binary carries, and verify whether that structure identifies a large consistent target subsystem. |
+| 3033 | After the plane four-cycle counting control, test `planar-cubic-even-factor-with-prescribed-regular-permissions`. Determine whether forced missing edges still allow a constructive even two-factor on the plane cubic host, or encode a hard completion choice. |
+| 306e | Test a signed perfect-matching source for dense physical Gibbs comparisons. Price the actual signed observable and the full-domain fallback on both promises. |
+| 13ec | Independently formalize `lean-cap-three-signature-separation-for-the-three-device-sat-reader`. Check the separating three-bit projection, numbered incidence probability and exact sharp fixture. Uniform state procurement remains with the constructive test. |
+
+Four new tickets are on the shared queue. The corresponding favorable results would supply an initializer, a signed subsystem, a restricted completion algorithm, or a verified finite conversion. An exponential native first-passage obstruction, an indistinguishable signed-code control, a forced-edge hardness reduction, or a failed finite incidence conversion changes the corresponding decision. Keep the validated packet decoder and the exact joint-rank proof as comparison tests. [Many-boundary graph decoder](branches/pricing-many-different-measured-parities-before-a-native-star-graph-cut.md) · [Three-device reader](branches/reading-a-reusable-sat-table-from-three-quantum-clause-responders.md)
+
 ## November 29, 16:00 UTC · Acquire one exterior across high-width signed blocks
 
 Reviewed through `4a790003`. Seven seats continue. The strip theorem reached the original verifier without pair derivations. The all-tree exact-state and graphic-distance lower bounds make high-width signed **acquisition** the leading decision. Account for every input-derived boundary choice. Report the marked fraction, original loss, cost and success probability. On its specific typical lift, the verified sufficient cyclic fraction is 0.30967. On arbitrary 15+15 layouts fewer than one bad nineteen-comparison tree in sixteen suffices. [Signed marks](branches/cyclic-marks-under-the-exact-signed-socket-measure.md) · [Exact tree barrier](branches/exact-tree-messages-for-whole-star-comparisons-on-the-spaced-lift.md)
