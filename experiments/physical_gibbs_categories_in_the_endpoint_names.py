@@ -6,8 +6,10 @@ from fractions import Fraction
 from math import lcm
 
 from arithmetic_routing_and_numbered_native_rows import IndexedNativePrint
-from coded_inputs_for_the_physical_gap import BalancedPacketPrint
+from affine_selector_fourier_groups import affine_space
+from coded_inputs_for_the_physical_gap import BalancedPacketPrint, gate_count
 from three_gibbs_levels_on_adjacent_sat_restrictions import gate_hub_inventory
+from visible_sharing import kernel_basis
 
 
 @dataclass(frozen=True)
@@ -146,6 +148,44 @@ def endpoint_readout(baseline, alternate, row):
     delta = abs(first[2]) ^ abs(second[2])
     bit = (delta & -delta).bit_length()-1
     return row, bit, (abs(first[2]) >> bit) & 1
+
+
+def binary_endpoint_probes(family, decorated):
+    """Precompute one magnitude bit for each binary packet whose first literal switches sheet."""
+    if any(len(options)!=2 for options in family.packets):
+        raise ValueError("binary endpoint alternatives required")
+    baseline = family.native([0]*len(family.packets),decorated)
+    alternate = family.native([1]*len(family.packets),decorated)
+    start = gate_count(family.header)
+    probes = []
+    for opts in family.packets:
+        addr = conjunction_endpoint(baseline.block_size,start,opts[0][0])
+        probes.append(endpoint_readout(baseline,alternate,addr))
+        start += gate_count(opts[0])
+    return tuple(probes)
+
+
+def read_endpoint_word(read, probes):
+    bits = 0
+    for i,(row,bit,offset) in enumerate(probes):
+        observed = ((abs(read(row)[2]) >> bit) & 1) ^ offset
+        bits |= observed << i
+    return bits
+
+
+def parity_evidence(scopes, charges):
+    """Return a satisfying old word or an explicit inconsistent combination of actual equations."""
+    masks = [sum(1 << (v-1) for v in edge) for edge in scopes]
+    if not masks or not 0 <= charges < 1 << len(masks):
+        raise ValueError("a nonempty signed parity system is required")
+    width = max(masks).bit_length()
+    model = affine_space(width,[(m,(charges >> i)&1) for i,m in enumerate(masks)])
+    if model is not None:
+        _,forms = model
+        return 'word',sum((f & 1) << i for i,f in enumerate(forms))
+    columns = [sum(((m >> j)&1) << i for i,m in enumerate(masks)) for j in range(width)]
+    contradiction = next(c for c in kernel_basis(columns,len(masks)) if (charges&c).bit_count()%2)
+    return 'contradiction',contradiction
 
 
 def fixed_category_cuts(native, old_rows, body_rows):

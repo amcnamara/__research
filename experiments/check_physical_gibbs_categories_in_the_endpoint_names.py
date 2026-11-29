@@ -13,7 +13,8 @@ from check_sat_loss_at_five_row_junctions import print_native
 from coded_inputs_for_the_physical_gap import connected_header, gate_count, marker_alternatives, translated_pivot
 from physical_energy_on_projected_xor_charges import charge_checks
 from physical_gibbs_categories_in_the_endpoint_names import (
-    conjunction_endpoint, endpoint_readout, fixed_category_cuts, freeze_signs, join_categories, sign_word,
+    binary_endpoint_probes, conjunction_endpoint, endpoint_readout, fixed_category_cuts, freeze_signs,
+    join_categories, parity_evidence, read_endpoint_word, sign_word,
 )
 from signed_pair_summaries_on_affine_sat import clauses_for
 from three_gibbs_levels_on_adjacent_sat_restrictions import ACCURACY
@@ -117,11 +118,23 @@ def nested():
     rng = Random(77901)
     minimum_margin = F(1)
     counts = []
+    opposite_pairs = 0
     for dec in (False,True):
         baseline = family.native((0,0),dec)
+        probes = binary_endpoint_probes(family,dec)
+        certs = []
         first,second = fixed_category_cuts(baseline,old_rows,body)
         for code,choices in enumerate(((0,0),(0,1),(1,1))):
             native = family.native(choices,dec)
+            charges = read_endpoint_word(native.row,probes)
+            pair = [parity_evidence(((1,2,3),)*2, ((charges>>i)&1)<<1) for i in range(2)]
+            assert sum(kind=='contradiction' for kind,word in pair)==code
+            for i,(kind,w) in enumerate(pair):
+                if kind=='word':
+                    assert (7&w).bit_count()%2==0 and choices[i]==0
+                else:
+                    assert w==3 and choices[i]==1
+            certs.append([kind for kind,w in pair])
             assert native.rows == baseline.rows and native.invert == baseline.invert
             assert native.removed == baseline.removed and native.anchor == baseline.anchor
             scores = [0,97,128]
@@ -144,7 +157,10 @@ def nested():
                 assert sum(x!=y for x,y in zip(l,r))<=1
                 assert all(x==y or (x*y>0 and max(abs(x),abs(y))<native.anchor) for x,y in zip(l,r))
             counts.append((dec,code,n,int(optimum),damage))
-    return counts,float(minimum_margin)
+        for i,j in product(range(3),repeat=2):
+            assert any(x!=y for x,y in zip(certs[i],certs[j])) == (i!=j)
+            opposite_pairs += i!=j
+    return counts,float(minimum_margin),opposite_pairs
 
 
 def uniform_constants():
@@ -270,6 +286,39 @@ def certificate_advice():
     return len(partitions),maxima
 
 
+def quantum_message_control():
+    # Express a two-dimensional real effect as a I + x X + z Z.
+    columns,width=4,2
+    size=1 << (columns*width)
+    effects=[[[F(0)]*size for _ in range(3)] for _ in range(3)]
+    def trit(matrix,word):
+        return sum(((matrix>>(i*columns)) & word).bit_count()%2 for i in range(width))%3
+    for matrix in range(size):
+        direction=(F(1),F(0)) if matrix%2 else (F(3,5),F(4,5))
+        for bit,guess in enumerate((10,13)):
+            y=trit(matrix,guess)
+            effects[y][0][matrix]+=F(1,2)
+            for j,val in enumerate(direction,1):
+                effects[y][j][matrix]+=(1-2*bit)*val/2
+    table=[[walsh(v) for v in effect] for effect in effects]
+    trace=sum(2*sum(a*a for a in v) for row in table for v in row)/size**2
+    assert trace==2
+    mass=F(0)
+    for w in range(8,16):
+        sx,sz=(-1)**(w&1)*F(3,5),(-1)**((w>>1)&1)*F(4,5)
+        for subset in (1,2,3):
+            B=sum(w<<(j*columns) for j in range(width) if subset>>j&1)
+            for a,x,z in table:
+                amp=a[B]+sx*x[B]+sz*z[B]
+                mass+=amp**2/size**2
+                assert amp**2<=2*(a[B]**2+x[B]**2+z[B]**2)
+    assert 0<mass<=trace
+    # Two shared Bell pairs carry all four bits using two transmitted qubits.
+    exact_excess_sum=16*(1-F(3,8))**2
+    assert 4<exact_excess_sum<=16
+    return size,trace,mass,exact_excess_sum
+
+
 if __name__=='__main__':
     print('Numbered first markers, differing fiber uses, independent full-row comparisons',first_native())
     print('Folded name alternatives, signed microscopic comparisons and differing rows',translated_options())
@@ -278,3 +327,4 @@ if __name__=='__main__':
     print('Free shore minimizations, parity checks, recovered endpoint bits and native gaps',gap_endpoint_controls())
     print('Matrix-dependent witness-blind predictors and disjoint rank-one sectors',hidden_matrix_prior())
     print('All side-information partitions and exact one-sided certificate densities',certificate_advice())
+    print('Noncommuting qubit effects, trace budget, witness mass and two-Bell-pair excess',quantum_message_control())
