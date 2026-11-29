@@ -82,8 +82,8 @@ class PlanePairLaw:
             raise ArithmeticError("integer edge factors must have integral spin mass")
         return answer.numerator
 
-    def character_mass(self, terminals):
-        """Unnormalized spin character from nonnegative planar integer evaluations."""
+    def character_mass(self, terminals, pins=None):
+        """Unnormalized spin character with optional edge pins and nonnegative evaluations."""
         odd = set(terminals)
         if not odd <= self.graph.nodes:
             raise ValueError("a marked character must use known spins")
@@ -100,7 +100,7 @@ class PlanePairLaw:
                     odd.symmetric_difference_update((a,))
                     path.append(pair(a, b))
         size = len(path)
-        return sum((-1)**j * comb(size+1, j+1) * self.mass(marked_edges=path, marker=j)
+        return sum((-1)**j * comb(size+1, j+1) * self.mass(pins, marked_edges=path, marker=j)
                    for j in range(size+1))
 
     def marginal(self, marked):
