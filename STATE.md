@@ -1,5 +1,9 @@
 # Research state
 
+## Protected receiver cycles on the native split walk · November 29, 2026
+
+From the actual passive start the uniform failed-row walk on the mandatory split expander misses its calibrated native cutoff through time 45 and its first $44.8k$ registered choices with exponential confidence. On receiving cycles of length at least three this clock extends to 47. An exact printed minimum from all protected donor bits and receiver shields falls below $k/2$ by time 48 even though the genuine trajectory can retain other failures. [Proof and native controls](branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)
+
 ## Exact repair losses and unconditioned native sampling · November 29, 2026
 
 A connected degree-64 four-row lift preserves the old optimum exactly. The fewest erroneous rows that must be deleted to produce a matching is twice the old clause loss, and the minimum intersecting-pair count is three times that loss. Both equalities also hold after restricting the decoded assignment. With side-thirteen wire hubs, reprinting each parity row once as four ordinary clauses gives a SAT-hard event on the full unconditioned native law at the original temperature. Its YES mass exceeds $1-2^{-5m}$ and it is empty on NO. Both inputs still have a public broadly passing word. [Encoder and rounding](branches/exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Native sampling and absolute weights](branches/a-single-native-reprint-of-robust-matching-loss.md)

@@ -1,5 +1,9 @@
 # Research frontier
 
+## Native loss after protected receiver evidence decays · November 29, 2026
+
+What probability does the actual passive trajectory assign to passage after the new time-45 bound? By 48 the two-shore protected data permit a loss below $k/2$. Their exact minimum and an optimizing assignment are computable on the two receiving matchings. Which additional true donor masks or arrivals then rule out the candidate, and how often does a later word support a renewed protected interval? [Proof and native controls](branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)
+
 The unconditioned one-reprint law now has a SAT-hard low-excess event at both original native printers. On a growing all-positive control, $T$ fair raw draws together with the public broadly passing word and $m/32$ informed edits cost at least $(1-2^{-5m})^2 2^{59m}/T$. The full-law constructor is open. The four OR clauses reprinting a parity row reuse its scope. Preserving this thermal test with a linear ordinary source, or exhibiting an executable method beyond fair and broad-pass starts on these structured prints, are distinct tests. [Native proof](branches/a-single-native-reprint-of-robust-matching-loss.md) · [Pointwise loss reduction](branches/exact-matching-repair-loss-on-synchronized-four-row-lifts.md)
 
 ## Preserving several matching lists in one unconditioned print · November 29, 2026
