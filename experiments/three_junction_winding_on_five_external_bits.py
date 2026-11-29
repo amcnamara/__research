@@ -3,9 +3,11 @@
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from functools import cache
-from itertools import product
+from itertools import combinations, product
 from math import prod
 from random import SystemRandom
+
+from degree_matching_for_three_junction_paths import select_end_pairs, tied_packet_centers
 
 from paired_winding_at_native_junctions import as_index, native_signature, windable
 from perfect_fano_winding import exact_boundary, exact_choice
@@ -143,6 +145,7 @@ class JoinedPath:
         self.external = tuple(j for j in self.boundary if j not in pins)
         ordered = [reorder(scope, signatures[scope], order)
                    for scope, order in zip(self.scopes, ((a, b, u), (u, c, v), (v, d, e)))]
+        self.ordered = tuple(ordered)
         self.terms = path_terms(*ordered, tuple(pins.get(j) for j in self.internal))
         table = {}
         for bits in product(BITS, repeat=len(self.external)):
@@ -156,6 +159,64 @@ class JoinedPath:
         weights = self.terms[as_index(word[j] for j in self.boundary)]
         pair = exact_choice(tuple(product(BITS, repeat=2)), weights, rng)
         return dict(zip(self.internal, pair))
+
+
+def passes_internal_pins(path, pins):
+    """With one interior pin, only the three-bit factor on its far side needs a test."""
+    if any(v in pins for v in path.internal):
+        # The constructor tested the supplied evidence. Pinning both interiors
+        # leaves a product of two binary factors and a unary.
+        return True
+    a, b, c, d, e = path.boundary
+    return _single_pin_tests(path.ordered, not {c, d, e} & pins.keys(), not {a, b, c} & pins.keys())
+
+
+@cache
+def _single_pin_tests(ordered, check_far, check_near):
+    left, middle, right = ordered
+    for fixed in BITS:
+        if check_far:
+            far = tuple(sum(middle[4*fixed+2*x+v]*right[4*v+2*y+z] for v in BITS)
+                        for x,y,z in TRIPLES)
+            if not windable(far):
+                return False
+        if check_near:
+            near = tuple(sum(left[4*x+2*y+u]*middle[4*u+2*z+fixed] for u in BITS)
+                         for x,y,z in TRIPLES)
+            if not windable(near):
+                return False
+    return True
+
+
+def paths_by_center_matching(groups, incidences, signatures, pins, centers):
+    """Test actual contractions and select a compatible cover valid under every further source pin."""
+    centers = {tuple(sorted(scope)) for scope in centers}
+    if not centers <= groups.keys():
+        raise ValueError("center roles must name original source scopes")
+    ends = groups.keys() - centers
+    sites, menus = {}, {}
+    for center in sorted(centers):
+        neighbors = {}
+        for v in center:
+            for other in incidences[v]:
+                if other in ends:
+                    if other in neighbors:
+                        raise ValueError("parallel center/end incidences are outside the simple scope graph")
+                    neighbors[other] = v
+        sites[center] = neighbors
+        menus[center] = set()
+        for near, far in combinations(sorted(neighbors), 2):
+            if set(near) & set(far):
+                continue
+            pair = (neighbors[near], neighbors[far])
+            try:
+                path = JoinedPath(pair, incidences, signatures, pins)
+            except ValueError:
+                continue
+            if passes_internal_pins(path, pins):
+                menus[center].add(frozenset((near, far)))
+    selected = select_end_pairs(ends, menus)
+    return tuple(tuple(sites[c][v] for v in sorted(chosen)) for c, chosen in selected.items())
 
 
 def paths_by_multiplicity(groups, incidences):
@@ -233,7 +294,7 @@ def torus_paths_by_eight_cycles(scopes):
 
 
 class ThreeJunctionWinding:
-    def __init__(self, clauses, decorated=False, paths=None, pins=None, t=COLD):
+    def __init__(self, clauses, decorated=False, paths=None, pins=None, t=COLD, *, centers=None):
         self.clauses = tuple(tuple(row) for row in clauses)
         self.decorated, self.t = decorated, F(t)
         self.pins = dict(pins or {})
@@ -255,8 +316,15 @@ class ThreeJunctionWinding:
             values, scale = scaled_signature(tuple(counts[x] for x in TRIPLES), hs)
             signatures[scope] = values
             self.scales[scale] += 1
+        if paths is not None and centers is not None:
+            raise ValueError("supply either a path partition or its center roles")
         if paths is None:
-            paths = paths_by_multiplicity(groups, incidences) or paths_by_signed_fields(groups)
+            if centers is None:
+                paths = paths_by_multiplicity(groups, incidences) or paths_by_signed_fields(groups)
+                if not paths:
+                    centers = tied_packet_centers(groups)
+            if centers is not None:
+                paths = paths_by_center_matching(groups, incidences, signatures, self.pins, centers)
         self.paths = tuple(JoinedPath(pair, incidences, signatures, self.pins) for pair in paths)
         covered = Counter(scope for path in self.paths for scope in path.scopes)
         if set(covered) != set(groups) or any(n != 1 for n in covered.values()):
