@@ -183,27 +183,35 @@ class ProjectiveQuartetLaw:
         base_weight = self.good**(n_lines-minimum) * self.bad**minimum
         return (1 << (len(self.rows)+1+len(self.free_names))) * base_weight * self.relative_source_sum(epsilon)
 
-    def minimum_word(self):
-        """Return an attaining full named word whenever the sign decoder succeeded."""
+    def minimizing_junction(self):
         if self.t == 1:
-            base, _ = recover_line_signs(self.geometry, self.signs)
-        else:
-            base = self.base
-        word = self.source_bits(base)
-        cursor = max(word) + 1
-        word[cursor] = 0
-        for row in self.rows:
-            first = next((j for j, lit in enumerate(row) if word[abs(lit)] == (lit > 0)), None)
-            current = 0
-            for j in range(3):
-                following = current ^ (j == first)
-                word[cursor+1], word[cursor+2], word[cursor+3] = following, 1, 1
-                cursor += 3
-                if self.decorated:
-                    cursor += 1
-                    word[cursor] = 1-current
-                current = following
-            cursor += 1
-            word[cursor] = 0
+            return recover_line_signs(self.geometry, self.signs)[0]
+        return self.base
+
+    def minimum_word(self):
+        """Return an attaining full named word whenever the sign decoder succeeds."""
+        sources = self.source_bits(self.minimizing_junction())
+        word = complete_minimum_source_word(self.rows, self.decorated, sources)
         word.update((v, 0) for v in self.free_names)
         return word
+
+
+def complete_minimum_source_word(rows, decorated, sources):
+    """Attain the ordinary source loss in the actual native order with anchor zero."""
+    word = dict(sources)
+    cursor = max(word) + 1
+    word[cursor] = 0
+    for row in rows:
+        first = next((j for j, lit in enumerate(row) if word[abs(lit)] == (lit > 0)), None)
+        current = 0
+        for j in range(3):
+            following = current ^ (j == first)
+            word[cursor+1], word[cursor+2], word[cursor+3] = following, 1, 1
+            cursor += 3
+            if decorated:
+                cursor += 1
+                word[cursor] = 1-current
+            current = following
+        cursor += 1
+        word[cursor] = 0
+    return word
