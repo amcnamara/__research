@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from grouped_tree_selection import rank
+from grouped_tree_selection import insert, rank
 from reading_a_named_boolean_word_from_four_residue_star_sums import SignedFourChecks
 from recovering_signed_five_row_paths import recover_printed_junctions
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
@@ -65,6 +65,23 @@ class EvenOutputCode:
         if any(s != 2*parity(row&coefficients) for s,row in zip(residues,self.rows)):
             raise ArithmeticError("the divided code disagrees with its quaternary realization")
         return values,residues.count(2)
+
+    def extend_target_basis(self, colors):
+        """Choose independent target-one equations preserving every prior success."""
+        residues = self.sums(colors)
+        if any(v%2 for v in residues):
+            raise ValueError("the proposed output needs to be even in every row")
+        pivots = {}
+        selected = []
+        for wanted in (2,0):
+            for i,row in enumerate(self.rows):
+                if residues[i]==wanted and insert(pivots,row):
+                    selected.append(i)
+        word,_ = binary_system([(self.rows[i],1) for i in selected],
+                               self.variables+len(self.kernel))
+        if word is None or len(selected)!=self.dimension:
+            raise ArithmeticError("independent signed targets did not yield a full basis")
+        return selected,self.colors(word)
 
 
 def modal_native_word(printed):
