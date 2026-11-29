@@ -10,11 +10,11 @@ from check_physical_gibbs_categories_in_the_endpoint_names import xor_options
 from decoding_one_correlated_batch_of_native_gibbs_means import ternary_field
 from equality_of_recoded_physical_measurement_replies import recoded_predicates
 from physical_gibbs_categories_in_the_endpoint_names import (
-    EndpointPackets, binary_endpoint_probes, fixed_category_cuts, freeze_signs, join_categories,
+    EndpointPackets, binary_endpoint_probes, fixed_category_cuts, freeze_signs, join_categories, read_endpoint_word,
 )
 from physical_gibbs_comparisons_on_signed_matching_sources import (
-    RecordFrame, WeightedMatchings, attained_categories, checksum, matching_graph, read_source,
-    report_from_endpoints,
+    RecordFrame, WeightedMatchings, attained_categories, checksum, full_domain_categories,
+    guarded_three_contact_source, matching_graph, padded_three_contact_source, read_source, report_from_endpoints,
 )
 from three_gibbs_levels_on_adjacent_sat_restrictions import ACCURACY
 
@@ -219,6 +219,7 @@ def original_records(source, matrix):
             choices = bits+tuple(int(not b) for b in checks)
             native = family.native(choices, decorated)
             # The reader gets only these 107 input bits, not the independently printed predicate choices.
+            assert read_endpoint_word(native.row, probes) == data
             estimate, found = report_from_endpoints(native.rows, native.row, probes, frame, rng, rounds=3)
             assert set(found) == attainable and set(found.values()) <= possible
             old_count = len(family.source(choices))
@@ -254,9 +255,93 @@ def torus(side):
     return n, len(src.clauses), 1 << (side*side)
 
 
+def propagate_packet_tables(source, initial):
+    """Intersect each literal truth table with all established site pins."""
+    pins = dict(initial)
+    while True:
+        old_size = len(pins)
+        for scope in source.packets:
+            available = [tuple(flip ^ int(selected == j) for j,(_,flip) in enumerate(scope))
+                         for selected in range(3)]
+            compatible = [a for a in available if all(i not in pins or a[j] == pins[i]
+                                                      for j,(i,_) in enumerate(scope))]
+            if not compatible:
+                return None
+            for j,(i,_) in enumerate(scope):
+                if all(a[j] == compatible[0][j] for a in compatible):
+                    pins[i] = compatible[0][j]
+        if len(pins) == old_size:
+            return pins
+
+
+def cubic_boundary():
+    clauses = tuple(tuple(-v if corner >> (v-1) & 1 else v for v in (1,2,3)) for corner in range(8))
+    rng = Random(655247)
+    small = 0
+    for subset in range(1,256):
+        rows = tuple(c for j,c in enumerate(clauses) if subset >> j & 1)
+        legal = words(rows,3)
+        query = ((3,12),(7,8))
+        expected = [{checksum(v,3,xx,(1,2),1) for v in legal} for xx in query]
+        found = full_domain_categories(rows,3,query,(1,2),1,rng,rounds=4)
+        assert [set(a) for a in found] == expected and all(set(a.values()) <= legal for a in found)
+        small += len(query)
+    decisions = []
+    tier_checks = 0
+    for base in (clauses[:-1]+(clauses[0],), clauses):
+        gadget = guarded_three_contact_source(base,3)
+        source = read_source(gadget.clauses,gadget.width)
+        frequencies = Counter(i for packet in source.packets for i,_ in packet)
+        assert set(frequencies.values()) == {1,3}
+        assert len(source.shared) == len(gadget.helpers) == 102
+        assert (gadget.width, len(gadget.clauses)) == (231,725)
+        queries = gadget.queries()
+        names = (1 << gadget.width)-1
+        assert all(7*(row[0] & names).bit_count() >= 3*gadget.width for row in queries)
+        achieved = [set(),set()]
+        for x,active in product(range(8),(0,1)):
+            pins = {gadget.guard_copy-1: active}
+            pins.update((gadget.copies[j][0]-1,(x >> (j-1)) & 1) for j in (1,2,3))
+            completion = propagate_packet_tables(source,pins)
+            legal = x in words(base,3) if active else x == 0
+            assert (completion is not None) == legal
+            tier_checks += 1
+            if legal:
+                w = gadget.lift(x if active else None)
+                assert all(((w >> i) & 1) == bit for i,bit in completion.items())
+                assert active or len(completion) == gadget.width
+                assert all(any(((w >> (abs(v)-1)) & 1) == (v>0) for v in row) for row in gadget.clauses)
+                assert gadget.decode(w) == x
+                for answer,query in zip(achieved,queries,strict=True):
+                    answer.add(checksum(w,gadget.width,query,(1,),0))
+        decisions.append(tuple(min(s) for s in achieved))
+    assert decisions == [(1,0),(1,1)]
+    return small, tier_checks, decisions
+
+
+def passive_padding():
+    origin = ((1,2,3),)
+    results = []
+    for blocks in (0,1,2):
+        gadget = padded_three_contact_source(origin,3,blocks)
+        options = [(x,j) for x in range(8) for j in range(3) if x >> j & 1]
+        lifted = set()
+        for choices in product(options,repeat=blocks+1):
+            old = sum(x << (3*i) for i,(x,_) in enumerate(choices))
+            w = gadget.lift(old,selections=[j for _,j in choices])
+            assert gadget.decode(w) == old and w >> (gadget.guard_copy-1) & 1
+            assert all(any(((w >> (abs(v)-1)) & 1) == (v>0) for v in c) for c in gadget.clauses)
+            lifted.add(w)
+        assert len(lifted) == 12**(blocks+1) and gadget.lift() not in lifted
+        results.append(len(lifted)+1)
+    return results
+
+
 if __name__ == '__main__':
     checks, src, query = dense_tests()
     print("literal filtered Pfaffians and K3,3 six-word / sixteen-word hull", checks)
     print("enumerated raw assignments, queries, verified witnesses, branched sources", literal_controls())
     print("torus raw sites, original rows, guaranteed words", torus(3))
     print("native clause counts, categories, nested predicates, endpoint bits", original_records(src,query))
+    print("full-domain queries, guarded pin tests and dense three-contact pairs", cubic_boundary())
+    print("verified padded old-word counts including fallback", passive_padding())

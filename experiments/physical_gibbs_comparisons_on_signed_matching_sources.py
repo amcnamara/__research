@@ -9,7 +9,7 @@ from learning_pfaffian_signs_on_actual_matchings import alternating_elimination
 from mask_only_estimates_for_sparse_physical_checks import digit_intervals, native_counts, printer_width
 from physical_gibbs_categories_in_the_endpoint_names import read_endpoint_word
 from reprinting_ordinary_loss_at_binary_rank import proper_rows
-from signed_degree_factor_prediction import signed_degree_list
+from signed_degree_factor_prediction import UnsupportedPackets, signed_degree_list
 from sound_difference_certificates_for_related_gibbs_queries import residue_indicator
 
 
@@ -34,7 +34,7 @@ def read_source(clauses, variables):
     for scope, bad in sorted(forbidden.items()):
         flips, degrees = signed_degree_list(scope, bad)
         if degrees != (1,):
-            raise ValueError("a signed exact-one truth table is required on each used scope")
+            raise UnsupportedPackets("a signed exact-one truth table is required on each used scope")
         packet = tuple((name-1, bit) for name, bit in zip(scope, flips, strict=True))
         packets.append(packet)
         for name, _ in packet:
@@ -193,16 +193,21 @@ class WeightedMatchings:
         return graph.old_word(selected)
 
 
-def attained_categories(source, matrices, signs, offset, rng, *, rounds=2, shared_budget=0):
-    """Return old witnesses for attained residues, with per-residue miss probability at most 12^-rounds."""
+def checked_queries(variables, matrices, signs, offset):
     matrices, signs = tuple(tuple(matrix) for matrix in matrices), tuple(signs)
-    if not matrices or not signs or offset not in (0,1,2) or any(a not in (1,2) for a in signs):
+    if variables < 1 or not matrices or not signs or offset not in (0,1,2) or any(a not in (1,2) for a in signs):
         raise ValueError("nonempty queries and nonzero ternary coefficients are required")
     if any(len(matrix) != len(signs) for matrix in matrices):
         raise ValueError("all queries use the same coefficient vector")
-    if any(type(x) is not int or not 0 <= x < 1 << (source.variables+1)
+    if any(type(x) is not int or not 0 <= x < 1 << (variables+1)
            for matrix in matrices for x in matrix):
         raise ValueError("affine measurement outside the old width")
+    return matrices, signs
+
+
+def attained_categories(source, matrices, signs, offset, rng, *, rounds=2, shared_budget=0):
+    """Return old witnesses for attained residues, with per-residue miss probability at most 12^-rounds."""
+    matrices, signs = checked_queries(source.variables, matrices, signs, offset)
     if type(rounds) is not int or rounds < 1 or len(source.shared) > shared_budget:
         raise ValueError("insufficient trials or shared-name budget")
     attained = tuple({} for _ in matrices)
@@ -282,9 +287,7 @@ class RecordFrame:
                 raise ValueError("each encoded scope must be a distinct triple")
             scopes.add(mask)
             names = [i+1 for i in range(self.variables) if mask >> i & 1]
-            for word in range(8):
-                if (word ^ center).bit_count() != 1:
-                    clauses.append(tuple(-v if word >> j & 1 else v for j,v in enumerate(names)))
+            clauses.extend(exact_one_rows(tuple(-v if center >> j & 1 else v for j,v in enumerate(names))))
         matrix, signs = [], []
         for _ in range(self.measurements):
             matrix.append(take(self.variables+1))
@@ -308,3 +311,112 @@ def report_from_endpoints(rows, read, public_probes, frame, rng, *, rounds=2, sh
     bounds = digit_intervals(rows, *native_counts(rows, read, width))
     low, high = bounds[category]
     return (low+high)/2, found
+
+
+def full_domain_categories(clauses, variables, matrices, signs, offset, rng, *, rounds=2, shared_budget=0):
+    """Use the matching algorithm on its recognized domain and exact old-word enumeration elsewhere."""
+    rows, variables = proper_rows(clauses, variables)
+    matrices, signs = checked_queries(variables, matrices, signs, offset)
+    try:
+        source = read_source(rows, variables)
+    except UnsupportedPackets:
+        source = None
+    if source is not None and len(source.shared) <= shared_budget:
+        return attained_categories(source, matrices, signs, offset, rng, rounds=rounds,
+                                   shared_budget=shared_budget)
+    found = tuple({} for _ in matrices)
+    for word in range(1 << variables):
+        if all(any(((word >> (abs(lit)-1)) & 1) == (lit > 0) for lit in row) for row in rows):
+            for matrix, answer in zip(matrices, found, strict=True):
+                answer.setdefault(checksum(word, variables, matrix, signs, offset), word)
+    return found
+
+
+def exact_one_rows(literals):
+    return tuple(tuple(-v if corner >> j & 1 else v for j,v in enumerate(literals))
+                 for corner in (0,3,5,6,7))
+
+
+@dataclass(frozen=True)
+class GuardedSource:
+    original: tuple
+    variables: int
+    clauses: tuple
+    copies: tuple
+    helpers: tuple
+    guard_copy: int
+    width: int
+
+    def queries(self):
+        # Equality-cycle helpers vanish on every legal word.
+        first = (1 << self.width) | sum(1 << (v-1) for v in self.helpers)
+        return ((first,), (first ^ (1 << (self.guard_copy-1)),))
+
+    def decode(self, word):
+        return sum(((word >> (self.copies[v][0]-1)) & 1) << (v-1) for v in range(1,self.variables+1))
+
+    def lift(self, original_word=None, *, selections=None):
+        """Lift the inactive fallback or a supplied satisfying original assignment."""
+        active = original_word is not None
+        word = original_word if active else 0
+        if not 0 <= word < 1 << self.variables:
+            raise ValueError("original word outside the source")
+        if selections is not None and (not active or len(selections) != len(self.original)):
+            raise ValueError("one chosen true literal per clause is required for an active lift")
+        bits = [0] + [(word >> i) & 1 for i in range(self.variables)] + [int(active)]
+        bits.extend(int(active)-((word >> i) & 1) for i in range(self.variables))
+        for index,row in enumerate(self.original):
+            truths = [bits[abs(v)] ^ (v < 0) for v in row]
+            if active and 1 not in truths:
+                raise ValueError("an active lift needs an original satisfying word")
+            selected = truths.index(1) if active else -1
+            if selections is not None:
+                selected = selections[index]
+                if selected not in (0,1,2) or not truths[selected]:
+                    raise ValueError("a selected literal must be true")
+            picks = [int(j == selected) for j in range(3)]
+            bits.extend((*picks, picks[0]+picks[1], *(x-y for x,y in zip(truths,picks,strict=True))))
+        return sum(bits[name] << (site-1) for name, sites in enumerate(self.copies) for site in sites)
+
+
+def guarded_three_contact_source(clauses, variables):
+    """An always-feasible signed exact-one source with a known inactive word and at most three contacts."""
+    rows, variables = proper_rows(clauses, variables)
+    if not rows or {abs(v) for row in rows for v in row} != set(range(1,variables+1)):
+        raise ValueError("use a nonempty formula with consecutive used names")
+    guard = variables+1
+    logical = [(v, -guard, guard+v) for v in range(1,variables+1)]
+    fresh = guard+variables+1
+    for row in rows:
+        a,b,c,partial = range(fresh,fresh+4)
+        logical.extend(((a,b,-partial),(partial,c,-guard)))
+        logical.extend((pick,-lit,fresh+4+j) for j,(pick,lit) in enumerate(zip((a,b,c),row,strict=True)))
+        fresh += 7
+    copies = [[] for _ in range(fresh)]
+    scopes = []
+    site = 0
+    for row in logical:
+        local = []
+        for v in row:
+            site += 1
+            copies[abs(v)].append(site)
+            local.append(site if v > 0 else -site)
+        scopes.append(tuple(local))
+    helpers = []
+    for group in copies:
+        if len(group) > 1:
+            for a,b in zip(group, group[1:]+group[:1], strict=True):
+                site += 1
+                scopes.append((a,-b,site))
+                helpers.append(site)
+    printed = tuple(row for scope in scopes for row in exact_one_rows(scope))
+    return GuardedSource(rows, variables, printed, tuple(map(tuple,copies)), tuple(helpers),
+                         copies[guard][0], site)
+
+
+def padded_three_contact_source(clauses, variables, blocks):
+    if type(blocks) is not int or blocks < 0:
+        raise ValueError("a nonnegative pad size is required")
+    rows, variables = proper_rows(clauses, variables)
+    pads = tuple(tuple(variables+3*i+j for j in (1,2,3)) for i in range(blocks))
+    return guarded_three_contact_source(rows+pads, variables+3*blocks)
