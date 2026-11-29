@@ -37,6 +37,8 @@ Fixed agreement-preserving base labels alone need only the private tail. Informe
 
 At the literal native target \(P(z)\propto (2^{-256})^{V'(z)}\), the perfect word contributes one to its unnormalized partition. There are at most \(16S+1\) bits on either print, so \(P(V<3S/32)\ge P(V'<3S/32)\ge1-2^{1-8S}\). If a proposal passes the source test with probability at most \(b\), irrespective of how it fills the remaining bits, its full reverse moment is at least \((1-2^{1-8S})^2/b\) by Cauchy–Schwarz. A run with a perfect word alone certifies the original verifier objective.
 
+On the same perfect covers, an individually addressed classical port network gathers and returns the verified word in constant rounds. More generally the sharp fixed-depth scale for \(m\) bounded-range angles of available action \(A\) is \(m\log(1+A/m)=\Theta(S)\) at the optimal resource cost. [Action lower bound, attaining programs and actual port loads](individual-anchor-ports-and-the-action-of-programmed-native-rotations.md)
+
 ## Choosing continuous angles after seeing the names
 
 Write \(H=\prod_jd_j\) for the number of classical control histories. For fixed naming and history, purify the private circuit and project onto its accepted outcomes. If the resulting amplitude vector is \(\psi(\theta)=\sum_{v\in\mathcal V}e^{iv\cdot\theta}u_v\) with \(F\) distinct integer frequencies, then
