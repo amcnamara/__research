@@ -72,8 +72,8 @@ def quotient(law):
     return charges, edges
 
 
-def root_distribution(charges, edges, root):
-    """Return the exact four residual masses, or None if the root-preserving reduction stops."""
+def suppress_regions(charges, edges, root=None):
+    """Preserve normalized mass while suppressing leaves and two-neighbor vertices."""
     charges = dict(charges)
     edges = dict(edges)
     adjacent = {v: set() for v in charges}
@@ -85,6 +85,8 @@ def root_distribution(charges, edges, root):
         v = ready.pop()
         if v not in adjacent:
             continue
+        if len(adjacent) == 1:
+            break
         neighbors = sorted(adjacent.pop(v))
         if not neighbors:
             raise ValueError("the quotient must be connected")
@@ -101,21 +103,17 @@ def root_distribution(charges, edges, root):
             adjacent[u].add(w)
             adjacent[w].add(u)
         ready.extend(w for w in neighbors if w != root and len(adjacent[w]) <= 2)
+    return charges, edges
+
+
+def root_distribution(charges, edges, root):
+    """Return the exact four residual masses, or None if the root-preserving reduction stops."""
+    charges, _ = suppress_regions(charges, edges, root)
     return charges[root] if len(charges) == 1 else None
 
 
-class SeriesParallelRootLaw:
-    """Use the original fair spanning-tree trials once their passing support is certified."""
-
-    def __init__(self, rows, *, names=None):
-        self.law = ClosedQuaternaryLaw(rows, names=names)
-        charges, edges = quotient(self.law)
-        root = self.law.owner[self.law.graph.order[0]]
-        self.residual = root_distribution(charges, edges, root)
-        if self.residual is None:
-            raise ValueError("the quotient has an unreduced block")
-        if not self.residual[0]:
-            raise ValueError("the root equation is infeasible")
+class CertifiedTreeDraw:
+    """Shared exact tree proposal and named balanced completion on a certified law."""
 
     def draw(self, rng=None):
         rng = SystemRandom() if rng is None else rng
@@ -128,3 +126,17 @@ class SeriesParallelRootLaw:
         from completing_balanced_physical_witnesses import balanced_full_sampler
         return balanced_full_sampler(self.law.names, self.law.rows, retained, self.draw,
                                     tolerance=tolerance)
+
+
+class SeriesParallelRootLaw(CertifiedTreeDraw):
+    """Use the original fair spanning-tree trials once their passing support is certified."""
+
+    def __init__(self, rows, *, names=None):
+        self.law = ClosedQuaternaryLaw(rows, names=names)
+        charges, edges = quotient(self.law)
+        root = self.law.owner[self.law.graph.order[0]]
+        self.residual = root_distribution(charges, edges, root)
+        if self.residual is None:
+            raise ValueError("the quotient has an unreduced block")
+        if not self.residual[0]:
+            raise ValueError("the root equation is infeasible")
