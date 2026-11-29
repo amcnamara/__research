@@ -134,7 +134,7 @@ def torus(side):
     return rows
 
 
-def repeated_tables(rules, copies=2):
+def repeated_tables(rules, copies=2, dictator_gauge=None):
     # The generator's identities and gauges remain on the checker side.
     rng = Random(53267)
     n = 1+max(v for scope, _ in rules for v in scope)
@@ -163,6 +163,8 @@ def repeated_tables(rules, copies=2):
                 if key not in parents:
                     parents[key] = len(parents)+1
                     gauges[parents[key]] = rng.randrange(2)
+                    if len(essential) == 1 and dictator_gauge is not None:
+                        gauges[parents[key]] = dictator_gauge
                 q = parents[key]
                 ids[q] = (axes, f)
                 if len(essential) == 1:
