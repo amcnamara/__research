@@ -1,6 +1,7 @@
 """Recover finite signed query laws through conditioning on observed records of a star."""
 
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, product
 from math import prod
@@ -204,18 +205,37 @@ def extend_bridges(stars, word):
     return word | {v: (solution >> j) & 1 for v, j in index.items()}
 
 
+@dataclass
+class NativeQueryBanks:
+    printed: tuple
+    clauses: list
+    decorated: bool
+    mapping: dict
+    pauli: object
+    indices: object
+    supports: dict
+
+    @classmethod
+    def read(cls, printed, anchor_size=5):
+        printed = tuple(tuple(row) for row in printed)
+        clauses, decorated, mapping = recover_printed_junctions(printed)
+        pauli = recover(clauses)
+        indices = remove_indices(pauli.weights)
+        observed = ObservedBanks.from_signed_stars(indices.weights)
+        return cls(printed, clauses, decorated, mapping, pauli, indices, observed.identify(anchor_size))
+
+    def lift(self, raw):
+        indexed = {v: raw[abs(w)] ^ (w < 0) for v, w in self.indices.signed_name.items()}
+        fine = self.pauli.lift(extend_bridges(self.pauli.weights, indexed))
+        return _physical_word(self.printed, self.clauses, self.decorated, self.mapping, fine, 0)
+
+
 def native_selector_word(printed, anchor_size=5, repeated=False):
-    clauses, decorated, mapping = recover_printed_junctions(printed)
-    pauli = recover(clauses)
-    indices = remove_indices(pauli.weights)
-    observed = ObservedBanks.from_signed_stars(indices.weights)
-    supports = observed.identify(anchor_size)
+    source = NativeQueryBanks.read(printed, anchor_size)
     if repeated:
         from witness_consistency_on_repeated_folded_scopes import repeated_word
-        _, relations = selector_relations(supports)
+        _, relations = selector_relations(source.supports)
         raw, mode = repeated_word(relations)
     else:
-        raw, _, mode = select_word(supports, len(clauses).bit_length()+2)
-    indexed = {v: raw[abs(w)] ^ (w < 0) for v, w in indices.signed_name.items()}
-    fine = pauli.lift(extend_bridges(pauli.weights, indexed))
-    return _physical_word(printed, clauses, decorated, mapping, fine, 0), mode
+        raw, _, mode = select_word(source.supports, len(source.clauses).bit_length()+2)
+    return source.lift(raw), mode
