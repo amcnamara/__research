@@ -11,7 +11,7 @@ from check_paired_winding_at_native_junctions import integer_h
 from check_sat_loss_at_five_row_junctions import print_native
 from check_winding_at_signed_five_row_junctions import conditional_atom
 from native_heat_bath_with_unbounded_source_degree import (
-    BITS, COLD, QUEUE_WEIGHT, TIME_WEIGHT, TRIPLES, NativeSourceHeatBath, thermal_table,
+    BITS, COLD, MOMENT_PAIRS, QUEUE_WEIGHT, TIME_WEIGHT, TRIPLES, NativeSourceHeatBath, thermal_table,
 )
 from sampler_local_views import mgg_edges
 
@@ -190,6 +190,35 @@ def mixed_and_large_degree(rng):
     return checks
 
 
+def sharp_reciprocal_densities():
+    a, b = MOMENT_PAIRS[1]
+    base = F(15, 7)
+    assert all(b*(1+(a**(2*r)-1)/(1+base**r)) < a for r in (1, 2))
+    assert base > 2*a*a and b*(1+F(3,4)*(a-1)/a) < a
+    results = []
+    for dec, d in ((0, 237), (1, 187)):
+        hs = thermal_table(dec)
+        ratios = [v/u for u, v in zip(hs, hs[1:])]
+        low, high = min(ratios), max(ratios)
+        C = low**(d-1)/high
+        beta = a**(2*d)/C
+        assert beta < F(1,2) and a*a/low < F(1,2)
+        assert b*(1+2*d*beta*(a-1)/a) < a
+        means = []
+        for r in (d-1, d):
+            rows = [(1 if j else -1, 2*j+2, 2*j+3) for j in range(r)]
+            law = NativeSourceHeatBath(rows, dec)
+            head = law.updates[0]
+            least, greatest = low**(r-1)/high, high**(r-1)/low
+            assert head.low == least/(1+least) and head.high == greatest/(1+greatest)
+            mean = 2*r*(head.high-head.low)
+            assert (mean < 1) == (r == d)
+            assert law.counting_certificate() == (r == d)
+            means.append(round(float(mean), 8))
+        results.append((dec, d, *means))
+    return results
+
+
 if __name__ == "__main__":
     rng = Random(24493)
     print("maximizing disjoint star occurrence and sharp full-neighborhood read mean", bounds(), flush=True)
@@ -199,3 +228,5 @@ if __name__ == "__main__":
           expander_controls(rng), flush=True)
     print("neutral promise payload, edges and pinned physical draws", neutral_promise_controls(rng), flush=True)
     print("mixed 512-neighbor centers and complete source sizes", mixed_and_large_degree(rng), flush=True)
+    print("sharp reciprocal minority fractions, previous and successful center means",
+          sharp_reciprocal_densities(), flush=True)

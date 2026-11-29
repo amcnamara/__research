@@ -17,6 +17,7 @@ from winding_at_signed_five_row_junctions import BITS, COLD, TRIPLES, complete_s
 
 QUEUE_WEIGHT = F(65, 64)
 TIME_WEIGHT = F(4097, 4096)
+MOMENT_PAIRS = ((QUEUE_WEIGHT, TIME_WEIGHT), (F(8193, 8192), F(262145, 262144)))
 
 
 def probability(odds):
@@ -132,9 +133,14 @@ class NativeSourceHeatBath:
     def mean_reads(self):
         return max(len(u.neighbors)*(u.high-u.low) for u in self.updates)
 
+    def _moment_pair(self):
+        for a, b in MOMENT_PAIRS:
+            if all(b*(1+(u.high-u.low)*(a**len(u.neighbors)-1)) <= a for u in self.updates):
+                return a, b
+        return None
+
     def counting_certificate(self):
-        return all(TIME_WEIGHT * (1+(u.high-u.low)*(QUEUE_WEIGHT**len(u.neighbors)-1)) <= QUEUE_WEIGHT
-                   for u in self.updates)
+        return self._moment_pair() is not None
 
     def _previous(self, time, parents):
         return tuple(time - 1 - ((time - 1 - j) % len(self.names)) for j in parents)
@@ -214,13 +220,14 @@ class NativeSourceHeatBath:
                     settled[1] += mass*chance*p
         return settled[1], 1-settled[0]
 
-    def _marginal(self, site, tolerance):
+    def _marginal(self, site, tolerance, moment_pair):
         cap = 1
+        a, b = moment_pair
         while True:
             low, high = self.marginal_interval(site, cap, tolerance/(2*cap))
             if high-low <= tolerance:
                 return low, high
-            if QUEUE_WEIGHT <= tolerance/2 * TIME_WEIGHT**cap:
+            if a <= tolerance/2 * b**cap:
                 raise ArithmeticError("unsettled mass exceeds the certified history tail")
             cap *= 2
 
@@ -229,14 +236,15 @@ class NativeSourceHeatBath:
         epsilon = F(epsilon)
         if not 0 < epsilon <= 1:
             raise ValueError("relative accuracy must belong to (0,1]")
-        if not self.counting_certificate():
+        moment_pair = self._moment_pair()
+        if moment_pair is None:
             raise ValueError("the backward history fails its exponential moment certificate")
         free = [v for v in self.names if v not in self.pins]
         tolerance = epsilon / (8*max(1, len(free)))
         model = self
         lower = upper = F(1)
         for v in free:
-            a, b = model._marginal(v, tolerance)
+            a, b = model._marginal(v, tolerance, moment_pair)
             bit = int(a+b >= 1)
             if not bit:
                 a, b = 1-b, 1-a
