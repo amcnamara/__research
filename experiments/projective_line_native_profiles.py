@@ -27,6 +27,8 @@ class ProjectiveLines:
         return self.index[tuple(sorted((a, b, a ^ b)))]
 
     def syndrome(self, point_word):
+        if type(point_word) is not int or not 0 <= point_word < 1 << self.points:
+            raise ValueError("point word outside the named projective space")
         value = 0
         for i in active_bits(point_word):
             value ^= self.stars[i + 1]
