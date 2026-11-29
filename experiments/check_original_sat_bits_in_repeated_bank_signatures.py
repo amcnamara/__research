@@ -19,7 +19,7 @@ def local_tables():
     return [(q, f) for q in product(range(3), range(3, 6)) for f in range(2, 16, 2)]
 
 
-def marked_records():
+def marked_records(inspect_cycles=None):
     rng = Random(611378)
     queries = local_tables()
     tables = [sum((f >> restriction(y, q) & 1) << y for y in range(64)) for q, f in queries]
@@ -91,6 +91,10 @@ def marked_records():
         residual = {word[v] ^ flip ^ (g >> y & 1) for g, (v, flip) in names.items()}
         assert len(residual) == 1
     (_, (colors, paths, cycles)), = read_marked_scopes(supplied)
+    if inspect_cycles is not None:
+        encoded = {sum(b << i for i,b in enumerate(label(y))):y for y in range(64)}
+        received_masks = {site:mask for mask,(site,_) in names.items()}
+        inspect_cycles(supplied, tuple(scopes[0][1]), encoded, colors, cycles, received_masks)
     index = {c: j for j, c in enumerate(colors)}
     units = [1 << index[sum(b << i for i, b in enumerate(label(y)))] for y in range(64)]
     successes = total = 0

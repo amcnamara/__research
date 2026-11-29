@@ -339,6 +339,59 @@ theorem named_word_on_canonical {ν : Type} (u : List ι) (simple : u.Nodup)
     word (name a) = (g (name a) ^^ ((word (name empty) ^^ g (name empty)) ^^ dot u c a)) :=
   word_on_canonical u simple ds valid _ c _ (named_pullback ds name g E recognized c word fits) d hd a ha
 
+structure Move (ι : Type) where
+  domain : Domain ι
+  color : ι
+
+def isFold (e : Move ι) : Bool := decide (e.color = e.domain.top)
+
+def follow : List (Move ι) → Mask ι → Mask ι
+  | [], a => a
+  | e :: es, a => follow es (step e.domain a e.color)
+
+def colorSum : List (Move ι) → Mask ι
+  | [] => empty
+  | e :: es => add (point e.color) (colorSum es)
+
+def foldedDomains : List (Move ι) → Mask ι
+  | [] => empty
+  | e :: es => add (fun i => isFold e && content e.domain i) (foldedDomains es)
+
+private theorem color_step (e : Move ι) (separate : e.domain.lower e.domain.top = false)
+    (a : Mask ι) (i : ι) :
+    point e.color i = ((a i ^^ step e.domain a e.color i) ^^ (isFold e && content e.domain i)) := by
+  by_cases top : e.color = e.domain.top
+  · by_cases here : i = e.domain.top
+    · subst i
+      simp [point, step, isFold, content, add, top, separate]
+    · simp only [point, step, isFold, content, add, top, here, decide_false, decide_true,
+        if_true, Bool.false_or, Bool.true_and]
+      cases a i <;> cases e.domain.lower i <;> rfl
+  · simp [step, add, isFold, top, cancel_left]
+
+private theorem splice (a b c s t : Bool) :
+    ((a ^^ b ^^ s) ^^ (b ^^ c ^^ t)) = ((a ^^ c) ^^ (s ^^ t)) := by
+  cases a <;> cases b <;> cases c <;> cases s <;> cases t <;> rfl
+
+theorem color_path (moves : List (Move ι))
+    (separate : ∀ e ∈ moves, e.domain.lower e.domain.top = false) (a : Mask ι) (i : ι) :
+    colorSum moves i = ((a i ^^ follow moves a i) ^^ foldedDomains moves i) := by
+  induction moves generalizing a with
+  | nil => simp [colorSum, follow, foldedDomains, empty]
+  | cons e es ih =>
+    have tail := ih (fun f hf => separate f (by simp [hf])) (step e.domain a e.color)
+    simp only [colorSum, add, follow, foldedDomains]
+    rw [color_step e (separate e (by simp)) a i, tail]
+    exact splice _ _ _ _ _
+
+/-- The observed color incidence of a closed walk is the sum of its actual folded domains.
+    The walk may repeat tokens or follow any surviving subgraph. -/
+theorem closed_color_sum (moves : List (Move ι))
+    (separate : ∀ e ∈ moves, e.domain.lower e.domain.top = false)
+    (a : Mask ι) (closed : follow moves a = a) : colorSum moves = foldedDomains moves := by
+  funext i
+  simpa [closed] using color_path moves separate a i
+
 #print axioms compatible_iff_odd
 #print axioms word_on_canonical
 #print axioms unique_up_to_complement
@@ -347,5 +400,6 @@ theorem named_word_on_canonical {ν : Type} (u : List ι) (simple : u.Nodup)
 #print axioms domain_at_exact_count
 #print axioms named_compatible_iff_odd
 #print axioms named_word_on_canonical
+#print axioms closed_color_sum
 
 end FoldedMaskCycle
