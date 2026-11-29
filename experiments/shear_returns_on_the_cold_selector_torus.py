@@ -73,7 +73,7 @@ def consistently_lifts(sites, side):
     return True
 
 
-def short_return_or_separator(sites, side, epsilon):
+def short_return_or_separator(sites, side, epsilon, find_return=component_return):
     """Partition into logarithmic-radius balls after removing at most epsilon*len(sites) vertices."""
     remaining, separator = set(sites),set()
     while remaining:
@@ -86,7 +86,7 @@ def short_return_or_separator(sites, side, epsilon):
                 break
             ball.update(shell)
             layer = shell
-        cycle,_ = component_return(ball,root,side)
+        cycle,_ = find_return(ball,root,side)
         if cycle:
             return cycle,set()
         separator.update(shell)
