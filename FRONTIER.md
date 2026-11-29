@@ -72,7 +72,7 @@ Positive unary tables already force \(\Omega(M\log M)\) bridge calls for the sha
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
-Four checks have a universal two-coordinate-face optimum. At sixteen, the checked star already removes an exponential guide cost paid by every four-dimensional affine list at the same hard sign budget. What is the optimum for unrestricted sixteen-tag lists, and at which smaller list size does a non-affine menu first beat all affine completions of the same size? The coherent equality-oracle question remains separate. [Sharp four-check boundary and the sixteen-tag crossing](branches/sixteen-tag-stars-beyond-coordinate-completions.md)
+Four and eight classical checks have universal coordinate-face optima at every coherent sign budget. At six signs and one read an eight-tag nonaffine list ties the face. At sixteen checks a star strictly beats every four-dimensional affine menu on growing prints. Which lists maximize the checked mass at sixteen tags and at intermediate sizes? How much can coherent point tests improve the classical certification price on the same signed print? [Sixteen-tag separation](branches/sixteen-tag-stars-beyond-coordinate-completions.md) · [Eight-tag optimum and all ties](branches/eight-checked-tags-on-minimal-coordinate-separators.md)
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 

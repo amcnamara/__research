@@ -70,6 +70,8 @@ On a connected source with 1,344 hidden signs, 336 coherent reads and zero tag c
 
 After \(b\) coherent sign reads, four classical equality checks have optimal hit probability \(\Pr[\mathrm{Bin}(k-2,1/2)\le b]\) on this common-code source. This prices exact uniform witness generation for every finite budget. At 671 signs and 190 coherent reads four checks give zero guide calls, while one costs over \(2^{88}\) expected guide calls. [Sharp four-check price, all maximizing lists and literal circuits](branches/four-classical-checks-after-coherent-sign-interrogation.md)
 
+Eight classical checks have exact optimum \(\Pr[\mathrm{Bin}(k-3,1/2)\le b]\) for every sign budget. A center with its six unit neighbors and antipode ties the ordinary face at six signs and one read. On a growing connected family eight checks supply exact uniform witnesses without a guide while any four require exponentially many guide calls on some signing. The 2,754-sign example costs over \(2^{508}\). [Proof, equality cases and complete-output price](branches/eight-checked-tags-on-minimal-coordinate-separators.md)
+
 At sixteen classical checks a center and fifteen neighbors beat every four-dimensional affine list. On a bounded-gap growing sequence with \(b=k/4\), an explicit integer-amplitude circuit gives exact uniform witnesses with zero guide draws. An affine-list reporter costs \(2^{\Omega(k)}\) mean guide draws on some signing. The 2,756-sign print gives a lower bound above \(2^{508}\) for uniform witnesses and for a hard-budget retained full report. [Star circuit, code-dimension rounding and native guide floors](branches/sixteen-tag-stars-beyond-coordinate-completions.md)
 
 ## Majority pins and exact best responses on a bipartite residual · November 29, 2026
