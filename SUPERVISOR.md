@@ -16,6 +16,8 @@ Read the current project briefs on each invocation. They define the budget, allo
 
 Either implication from P = BQP to a resolution immediately completes the conditional objective. Publish it with the premise explicit and review whether to discharge the premise or pursue an independent route. The program continues until the unconditional criterion in AGENTS.md is met.
 
+When publishing that implication, issue a dated, versioned preprint with a stable theorem number so another paper can cite the precise result. Identify the authors and their contributions, credit earlier lemmas at the point of use, and link the proof to its exact repository revision. Add a root `CITATION.cff` whose preferred citation names the preprint and its DOI or arXiv identifier once assigned. Apply the same citation practice to a proved intermediate lemma released on its own.
+
 Before commissioning a lemma, provisionally grant each outcome that leads to a different decision. Follow both signs, or both sides of the relevant numerical threshold, until a usable operation, new input family or surviving obstruction is explicit. Use the evidence to keep, redirect, combine, or retire intermediate objectives. For the leading direction, identify one result that would justify investing more and one that would justify moving on.
 
 Record the reviewed revision and substantive findings in STATE.md. Update STRATEGY.md and FRONTIER.md when the guidance changes, preserving concurrent work. Report the strongest result, your judgment of its novelty and leverage, and the team’s next priority. If little changed, say so briefly and identify the outstanding test.
