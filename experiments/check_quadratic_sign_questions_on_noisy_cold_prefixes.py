@@ -178,9 +178,11 @@ def genuine_wrapper(rng):
 
 
 def printed_noise(rng, decorated):
-    reader, active, query, masks, groups = hidden_problem(rng, decorated, 2)
-    edges = [reader.edges[i] for i in active]
-    graph = nx.Graph(edges)
+    return noisy_profile(rng, hidden_problem(rng, decorated, 2))
+
+
+def reference_probe(reader, active, query, groups):
+    graph = nx.Graph(reader.edges[i] for i in active)
     hidden_spin = {}
     for start in graph:
         if start in hidden_spin:
@@ -193,7 +195,17 @@ def printed_noise(rng, decorated):
                for a, b in graph.edges)
     u, v = reader.edges[query]
     clean_bit = hidden_spin[u] ^ hidden_spin[v]
-    query = groups[reader.edges[query]][clean_bit][0]
+    return groups[reader.edges[query]][clean_bit][0], clean_bit
+
+
+def noisy_profile(rng, instance, repeats=1):
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError("each training label must receive a positive number of independent reads")
+    reader, base, query, masks, groups = instance
+    active = list(base)*repeats
+    edges = [reader.edges[i] for i in active]
+    query, clean_bit = reference_probe(reader, base, query, groups)
+    u, v = reader.edges[query]
     site = {v:i for i, v in enumerate(reader.checks.sites)}
     gauge = rng.getrandbits(len(site))
     bundle_shift = {j: sum((gauge >> site[v]) & 1 for v in bundle) % 2

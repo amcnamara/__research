@@ -145,12 +145,19 @@ def exact_planar_characters(rng):
 
 
 def truncated_cube(side):
+    return truncated_box(side, side, side)
+
+
+def truncated_box(length, width, height=1):
+    limits = (length, width, height)
+    if any(type(n) is not int or n < 1 for n in limits):
+        raise ValueError("each box dimension must be a positive integer")
     squares = []
     for axis in range(3):
         others = [j for j in range(3) if j != axis]
-        for which in (0, side):
-            for a in range(side):
-                for b in range(side):
+        for which in (0, limits[axis]):
+            for a in range(limits[others[0]]):
+                for b in range(limits[others[1]]):
                     points = []
                     for da, db in ((0, 0), (1, 0), (1, 1), (0, 1)):
                         x = [0]*3
@@ -163,20 +170,21 @@ def truncated_cube(side):
             old, new = square[j-1], square[(j+1) % 4]
             graph.add_edge((u, old), (u, new))
             graph.add_edge((u, new), (new, u))
-    s, t = (0, 0, side), (side, side, side)
-    b, d = (0, 0, side-1), (side, side, side-1)
+    s, t = (0, 0, height), (length, width, height)
+    b, d = (0, 0, height-1), (length, width, height-1)
     removed = [((s, b), (b, s)), ((t, d), (d, t))]
     graph.remove_edges_from(removed)
     names = {p: i for i, p in enumerate(sorted(graph))}
     plane = nx.relabel_nodes(graph, names)
+    nx.set_node_attributes(plane, {i:p[0] for p,i in names.items()}, "grid")
     marked, other = pair(names[s, b], names[t, d]), pair(names[b, s], names[d, t])
     defects = set()
-    for x in range(side):
-        for y in range(side):
+    for x in range(length):
+        for y in range(width):
             center = (x, y, 0)
             defects.add(pair(names[center, (x+1, y, 0)], names[center, (x, y+1, 0)]))
-    assert len(defects) == side**2 and all(plane.has_edge(*e) for e in defects)
-    assert nx.check_planarity(plane)[0] and nx.shortest_path_length(plane, *marked) >= 2*side
+    assert len(defects) == length*width and all(plane.has_edge(*e) for e in defects)
+    assert nx.check_planarity(plane)[0] and nx.shortest_path_length(plane, *marked) >= length+width
     complete = plane.copy()
     complete.add_edges_from([marked, other])
     assert set(dict(complete.degree()).values()) == {3}
@@ -214,7 +222,11 @@ def printed_bundle_rows(edges, copies, mixed):
 
 
 def hidden_problem(rng, decorated, side):
-    plane, marked, other, defects = truncated_cube(side)
+    return hidden_geometry(rng, decorated, truncated_cube(side))
+
+
+def hidden_geometry(rng, decorated, geometry):
+    plane, marked, other, defects = geometry
     packs = print_native(printed_rows(plane, marked, other, defects, 12), decorated)[2]
     hidden, _ = transformed([clause for pack in packs for clause in pack], rng)
     reader = NativePlanePairs(hidden)
