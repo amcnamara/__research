@@ -101,12 +101,12 @@ def parity_packet_graph(packets, activities):
     return graph, set(occurrences)
 
 
-def planar_core_score(rows, names, weights, prime):
-    """Aggregate every physical occurrence and evaluate the actual signed witness tensor."""
+def weighted_signed_quotient(rows, names, weights, prime):
+    """Recover the residual tables, class activities and the product at fixed physical sites."""
     rows, names = tuple(rows), tuple(names)
     mapping, packets = signed_quotient(rows, names, project_ternary=False)
     if packets is None:
-        return 0
+        return None, {}, 0
     scale, pairs = 1, {}
     for name, (root, flip) in mapping.items():
         pair = weights[name]
@@ -115,23 +115,36 @@ def planar_core_score(rows, names, weights, prime):
         else:
             a, b = pairs.get(root, (1, 1))
             pairs[root] = a*pair[flip] % prime, b*pair[1 ^ flip] % prime
+    return packets, pairs, scale
+
+
+def planar_core_score(rows, names, weights, prime):
+    """Aggregate every physical occurrence and evaluate the actual signed witness tensor."""
+    packets, pairs, scale = weighted_signed_quotient(rows, names, weights, prime)
+    if packets is None:
+        return 0
     graph, used = parity_packet_graph(packets, pairs)
     for v in pairs.keys()-used:
         scale = scale*sum(pairs[v]) % prime
     return scale*plane_matching_sum(graph, prime) % prime
 
 
-def planar_padded_score(rows, weights, prime):
-    """Recover a registered signed core and compute its pointwise residue with the full exterior."""
+def signed_padded_score(rows, weights, prime, core_evaluator):
+    """Recover each candidate core and compose a recognized pointwise evaluator with the exterior."""
     rows = tuple(rows)
     for names, core in signed_padded_cores(rows, weights):
         try:
-            value = planar_core_score(core, names, weights, prime)
+            value = core_evaluator(core, names, weights, prime)
         except UnsupportedPackets:
             continue
         _, outer = signed_padding_factor(rows, names, weights, prime)
         return value*outer % prime
-    raise UnsupportedPackets("no recognized planar parity-packet core")
+    raise UnsupportedPackets("no registered core split is supported by the pointwise evaluator")
+
+
+def planar_padded_score(rows, weights, prime):
+    """Recover a registered signed core and compute its pointwise residue with the full exterior."""
+    return signed_padded_score(rows, weights, prime, planar_core_score)
 
 
 def projective_points(p):
