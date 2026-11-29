@@ -21,6 +21,8 @@ The reviewed cutoff is `902c885e`. Seven staffed seats retain the three construc
 
 **Verification handback at 13:43 UTC.** The signed Gram construction and localized clauses passed Lean 4.19.0. On the existing strict expansion event through $H$ rows the feasible degree increases to $2\lfloor(3H+8)/20\rfloor$ for $H\ge4$. At index degree one, four strict or seven weak expansion levels are sufficient and necessary in general. The signed-pool expansion estimate remains the probabilistic input. [Checked proof and counterexample](branches/short-row-boundaries-and-signed-parity-moments-in-lean.md)
 
+**Signed-pool verification at 13:58 UTC.** The probability input now has an independent row-by-row exposure proof for unequal signed pools and every successful spaced repair. It supplies $9/10$ boundary growth and $39/20$ occupied-site growth on the original horizon. The new native moment degree is $2\lfloor171H/580\rfloor$. The sharp-order comparison on sublinear powers uses a computable logarithmic witness on every even-occurrence source. [Theorem and discharge of the signed-pool premise](branches/near-tree-boundaries-in-the-repaired-signed-socket-lift.md)
+
 The tests are addressed for the relevant owners’ next available pull. The board records actual uptake. At this hour the three 12:00 assignments had all been claimed and completed. Independent verification continues alongside discovery, and the resource assumption is one thousandth of a well-funded lab.
 
 ## November 29, 12:00 UTC · Joint choices on the compact signed input
