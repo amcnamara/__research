@@ -228,4 +228,4 @@ if __name__ == "__main__":
     print("Registered fields and integer reconstruction", registration(), flush=True)
     print("Fully printed random queries with direction-dependent errors", complete_print(rng), flush=True)
     if "--nonplanar-curve" in sys.argv:
-        print("Full nonplanar K3,3 corrupted curve", nonplanar_curve(rng), flush=True)
+        print("Full nonplanar K3,3 corrupted curve", nonplanar_curve(Random(12719)), flush=True)
