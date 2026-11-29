@@ -146,13 +146,13 @@ def binary_gates(stats):
                 bounded = {s ^ t for s in low for t in v}
                 fiber_low = {s ^ t for s in low for t in space}
                 parents = [t for t,mask in enumerate(support) if mask <= bounded]
-                # All these small sketches have V=W. Below, a six-bit example
-                # checks a strict subspace and failure of an actual gate.
                 possible_children = {t for t,mask in enumerate(support) if mask <= fiber_low}
                 allowed = {t for t,mask in enumerate(support) if mask <= bounded}
                 for a,b in combinations(parents,2):
+                    product_support = {s ^ t for s in support[a] | {0} for t in support[b] | {0}}
                     for table in range(16):
                         child = apply_binary(table,a,b,universe)
+                        assert support[child] <= product_support
                         assert child not in possible_children or child in allowed
                         stats["binary gate tables on admitted parents"] += 1
                 for a in parents:
@@ -160,6 +160,38 @@ def binary_gates(stats):
                         child = apply_binary(table,a,a,universe)
                         assert child not in possible_children or child in allowed
                         stats["binary gate tables on admitted parents"] += 1
+
+
+def strict_two_generator_closure(stats):
+    n = 6
+    small, large = 3, 60
+    space = span((small,large))
+    short = span(w for w in space if w.bit_count() <= 3)
+    assert short == {0,small} and large not in short
+    ball = {0,*(1 << j for j in range(n))}
+    low = {s ^ h for s in ball for h in short}
+    all_low = {s ^ h for s in ball for h in space}
+    cols = [sum(((x >> j) & 1) << x for x in range(1 << n)) for j in range(n)]
+    universe = (1 << (1 << n))-1
+    parents = {0,universe,*cols,*(c ^ universe for c in cols)}
+    parents.update(apply_binary(table,cols[0],cols[1],universe) for table in range(16))
+    parents.update((cols[0] ^ cols[1]) ^ c for c in cols)
+    children = {apply_binary(table,a,b,universe) for a,b in product(parents,repeat=2)
+                for table in range(16)}
+    coeffs = {f:walsh(f,n) for f in children}
+    target = sum(parity(x & large) << x for x in range(1 << n))
+    assert target not in children and parents <= children
+    cells = [[x for x in range(1 << n) if (parity(x & small),parity(x & large)) == syndrome]
+             for syndrome in product((0,1),repeat=2)]
+    for p in (3,5):
+        models = [PolynomialRestrictions(cell,n,1,p) for cell in cells]
+        assert all(model.contains(project_table(target,cell)) for model,cell in zip(models,cells))
+        for f,row in coeffs.items():
+            supp = {h for h,c in enumerate(row) if c % p}
+            passed = all(model.contains(project_table(f,cell)) for model,cell in zip(models,cells))
+            assert (supp <= all_low) == passed and (not passed or supp <= low)
+            assert f not in parents or passed
+            stats["children on a proper short-check subspace"] += 1
 
 
 def xor_thresholds(stats):
@@ -219,6 +251,56 @@ def pair_union_interpolation(stats):
                         assert child in simple
                     stats["two-fiber binary gate continuations"] += 1
             stats["union Boolean tables independently interpolated"] += 1 << len(union)
+
+
+def quantitative_union_ranks(stats):
+    def checks(model, sample_positions, width):
+        for grouped in model.checks:
+            row = [0]*width
+            for coeff,mask in grouped:
+                for i,j in enumerate(sample_positions):
+                    if mask >> i & 1:
+                        row[j] = coeff
+            yield row
+
+    def rank(rows,p):
+        echelon = {}
+        for row in rows:
+            work = list(row)
+            for i,x in enumerate(work):
+                if not x:
+                    continue
+                if i in echelon:
+                    work[i:] = [(a-x*b) % p for a,b in zip(work[i:],echelon[i])]
+                else:
+                    echelon[i] = [(a*pow(x,-1,p)) % p for a in work[i:]]
+                    break
+        return len(echelon)
+
+    for d in (4,5,6):
+        n = d+1
+        large = (1 << d)-1
+        for short_value in (0,1):
+            union = [x for x in range(1 << n) if x >> d == short_value]
+            halves = [[i for i,x in enumerate(union) if parity(x & large) == side]
+                      for side in (0,1)]
+            for p in (3,5):
+                for arity in range(2,d-1):
+                    e = 1
+                    threshold = d-arity*e
+                    on_union = PolynomialRestrictions(union,n,arity*e,p)
+                    low_union = PolynomialRestrictions(union,n,e,p)
+                    for i in (0,1):
+                        first,second = halves[i],halves[i^1]
+                        good = PolynomialRestrictions([union[j] for j in first],n,e,p)
+                        other = PolynomialRestrictions([union[j] for j in second],n,threshold-1,p)
+                        constraints = list(checks(on_union,range(len(union)),len(union)))
+                        constraints.extend(checks(good,first,len(union)))
+                        constraints.extend(checks(other,second,len(union)))
+                        before = rank(constraints,p)
+                        constraints.extend(checks(low_union,range(len(union)),len(union)))
+                        assert rank(constraints,p) == before
+                        stats["quantitative pair-union linear implications"] += 1
 
 
 def affine_alias_points():
@@ -283,8 +365,8 @@ def one_target_block(stats):
 
 if __name__ == "__main__":
     totals = Counter()
-    for test in (all_fiber_and_subset_tests, binary_gates, xor_thresholds,
-                 pair_union_interpolation, one_target_block):
+    for test in (all_fiber_and_subset_tests, binary_gates, strict_two_generator_closure,
+                 xor_thresholds, pair_union_interpolation, quantitative_union_ranks, one_target_block):
         test(totals)
     for title,count in totals.items():
         print(title, count)
