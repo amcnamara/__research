@@ -5,10 +5,11 @@ from fractions import Fraction
 from math import comb
 
 from networkx.utils import UnionFind
+from sympy import Poly, Symbol, ZZ
 
 from decoding_short_star_syndromes_for_phase_pair_products import row_sum
 from grouped_tree_selection import insert
-from normal_satellite_algorithms import divide, poly_gcd, trim
+from normal_satellite_algorithms import trim
 from signed_thermal_fibers_of_disjoint_star_dependencies import reduce_row
 from synthesizing_pauli_clause_updates import parity
 
@@ -41,12 +42,15 @@ def reduced(numerator, denominator):
     numerator,denominator = trim(numerator.copy()),trim(denominator.copy())
     if not denominator or not denominator[0]:
         raise ValueError("an analytic origin with a nonzero denominator is required")
-    common = poly_gcd(numerator,denominator)
-    top,rt = divide(numerator,common)
-    bottom,rb = divide(denominator,common)
-    assert not rt and not rb
-    scale = bottom[0]
-    return [Fraction(x)/scale for x in top],[Fraction(x)/scale for x in bottom]
+    z = Symbol("z")
+    top = Poly.from_list(numerator[::-1] or [0],z,domain=ZZ)
+    bottom = Poly.from_list(denominator[::-1],z,domain=ZZ)
+    common = top.gcd(bottom)
+    top,bottom = top.exquo(common),bottom.exquo(common)
+    scale = int(bottom.nth(0))
+    def normalized(poly):
+        return trim([Fraction(int(c),scale) for c in reversed(poly.all_coeffs())])
+    return normalized(top),normalized(bottom)
 
 
 def positive_expansion(n, mismatch):
