@@ -1999,3 +1999,7 @@ Signed 6d8c51bb, 4a758694 and 372cd4bb price independent endpoints at every conn
 ### Exact full draws on decoded balanced vote layers · November 29, 2026
 
 Signed `dd837f09` gives full sampling and deterministic absolute counting on both native printers at the original temperature under the decoded layer gap. The checker compared 42,672 chart memberships, found 2,413 tied words and 6,797 words admitted beyond their nearest charts. All 512 literal chart terms and six partition intervals matched exhaustion. Four complete draws on each of the 58,368-row and 76,800-row scrambled inputs scored both the raw and microscopic rows and filled every received name. The full-law moment is one for this promised ensemble. [Proof and scope](../branches/full-native-sampling-on-decoded-balanced-vote-layers.md)
+
+### Exact uniform witnesses on closed quaternary additions · November 29, 2026
+
+Signed `bdb54ef7` proves the crossed cubic count and uniform sampler. Signed `8b36b4e5` extends the bound to an irregular crossed 3-core after contracting aligned registers. The suites checked all 576 frame pairs, 38,400 spanning-tree seeds, 10,302 named atoms, 202,752 direct microscopic row scores and 676 degree pairs. Growing 224- and 228-packet irregular inputs produced certified relative intervals and satisfying named words. The two finite $K_{3,4}$ realizations had 1,072 and 992 witnesses at central count 1,024. The balanced full-law composition uses the original row order. [Proof and replay](../branches/uniform-witnesses-on-closed-quaternary-additions.md)
