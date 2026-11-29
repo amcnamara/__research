@@ -16,7 +16,7 @@ def parity_orbit(triple, good_parity):
 class NativeCollisionPenalties:
     """An explicit row stream on a proper linear source, with a free reference bit."""
 
-    def __init__(self, clauses, repetition, reference_repeats):
+    def __init__(self, clauses, repetition, reference_repeats, *, pair_repetitions=None):
         if any(type(n) is not int or n < 1 for n in (repetition, reference_repeats)):
             raise ValueError("both repeat counts must be positive integers")
         self.base = tuple(tuple(row) for row in clauses)
@@ -39,6 +39,12 @@ class NativeCollisionPenalties:
         if len(set(pairs)) != len(pairs):
             raise ValueError("two source rows share multiple sites")
         self.pairs = tuple(sorted(pairs))
+        overrides = {} if pair_repetitions is None else dict(pair_repetitions)
+        if overrides.keys() - set(self.pairs):
+            raise ValueError("repetition override requires an intersecting base-row pair")
+        if any(type(n) is not int or n < 1 for n in overrides.values()):
+            raise ValueError("each named pair repetition must be a positive integer")
+        self.pair_repetitions = tuple(overrides.get(pair, repetition) for pair in self.pairs)
         self.repetition = repetition
         self.reference_repeats = reference_repeats
         self.reference = max(incident) + 1
@@ -57,10 +63,10 @@ class NativeCollisionPenalties:
     def rows(self):
         """Iterate over the full augmented ordinary source, keeping repeats explicit."""
         yield from self.base
-        for (a, b, c, d), parity, mediator in self.channels():
+        for channel, ((a, b, c, d), parity, mediator) in enumerate(self.channels()):
             orbit = (*parity_orbit((a, b, mediator), 0),
                      *parity_orbit((c, d, mediator), parity))
-            for _ in range(self.repetition):
+            for _ in range(self.pair_repetitions[channel // 3]):
                 yield from orbit
         u, v = self.variables-1, self.variables
         for _ in range(self.reference_repeats):
@@ -97,3 +103,33 @@ def guarded_collision_source(clauses, variables, padding=1, extra_precision=0):
     source = NativeCollisionPenalties(lift.signed_rows(), 11*scale, 21*scale)
     baseline = source.extend_minimum(lift.raw_witness(valuation(0)))
     return source, marked, baseline, source.repetition*len(source.pairs) + 4*gates
+
+
+def rows_pinning_supplied_list(lift, matching_raw, precision_bits):
+    """Preserve the complete base fiber of the supplied matching at the original temperature.
+
+    For a FlatMatchingCircuitLift, after the new private sites are discarded the
+    target conditional law has reverse moment at most exp(2^(-precision_bits)).
+    """
+    if type(precision_bits) is not int or precision_bits < 0:
+        raise ValueError("precision bits must be a nonnegative integer")
+    if type(matching_raw) is not int or not 0 <= matching_raw < 1 << (2*lift.fibers):
+        raise ValueError("matching word lies outside its packed raw register")
+    base = list(lift.signed_rows())
+    corrected = []
+    occupied = set()
+    for row in base:
+        names = tuple(abs(literal) for literal in row)
+        parity = sum((matching_raw >> (site-1)) & 1 for site in names) % 2
+        rhs = (1 + sum(literal < 0 for literal in row)) % 2
+        if parity != rhs:
+            if occupied.intersection(names):
+                raise ValueError("supplied word has intersecting parity errors")
+            occupied.update(names)
+        corrected.append((names, parity))
+    yield from base
+    repeats = 350 + len(base).bit_length() + precision_bits
+    for names, parity in corrected:
+        orbit = tuple(parity_orbit(names, parity))
+        for _ in range(repeats):
+            yield from orbit
