@@ -24,6 +24,8 @@ Multiply each projected proof product by these guard factors, keeping them separ
 
 ## Matching linear upper bound from the original clauses
 
+The carry-verifier construction already gives one parsimonious quadratic auxiliary for a single forbidden ternary corner. Here the auxiliary is a named Boolean gate of the extended proof input. Its literal defining clauses and the original clause supply the two equations used below. [Single-corner carry construction](quadratic-carry-rank-through-the-original-boolean-verifier.md#reading-ternary-scopes)
+
 For one raw clause let \(\alpha,\beta,\gamma\) be the Boolean indicators that its three literals are false, in their input order. Add the binary truth table defining \(z=\alpha\beta\), sharing the name whenever the same signed pair recurs. The four defining row failures partition the assignments with an inconsistent \(z\). Their sum over \(\mathbb F_2\) therefore gives exactly the quadratic \(z+\alpha\beta\). Derive its zero equation by binary sums (and a semantic rewrite to this representation). From this equation and the raw clause \(\alpha\beta\gamma=0\) derive \(z\gamma=0\), since
 
 \[
