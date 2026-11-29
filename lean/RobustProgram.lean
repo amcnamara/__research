@@ -68,7 +68,7 @@ def propagate (F : Formula n) (x : Nat → Bool) : Wire n → Bool
   | .negated i j => !(x (localLiteral (F i) j).site)
   | .both i => failedLit x (F i).1 && failedLit x (F i).2.1
 
-private def localCost (a b c x y z h k l u : Bool) :=
+def localCost (a b c x y z h k l u : Bool) :=
   (if a then 0 else (gateError x x h true).toNat) +
   (if b then 0 else (gateError y y k true).toNat) +
   (if c then 0 else (gateError z z l true).toNat) +
@@ -82,7 +82,7 @@ private theorem encode_table : ∀ a b c x y z : Bool,
     localCost a b c x y z (!x) (!y) (!z) (!(x ^^ a) && !(y ^^ b)) =
       ((!(x ^^ a) && !(y ^^ b)) && !(z ^^ c)).toNat := by decide
 
-private theorem program_cost (F : Formula n) (i : Fin n) (v : Wire n → Bool) (hz : v .zero=false) :
+theorem program_cost (F : Formula n) (i : Fin n) (v : Wire n → Bool) (hz : v .zero=false) :
     let c := F i
     total (fun j => gateLoss (atGate F (i,j)) v) (nodes c) =
       localCost c.1.negative c.2.1.negative c.2.2.negative
