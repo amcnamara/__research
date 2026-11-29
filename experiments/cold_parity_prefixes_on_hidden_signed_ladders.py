@@ -35,9 +35,7 @@ def online_cold_trial(rows, target, variables, rng, unsigned_bit, cap=128):
                 degrees[v] += 1
 
 
-def restricted_omitted_probability(records, marked, weight=Fraction(1, 256)):
-    """Read P(marked parity = 1) from prefix records without omitted signs or a full ladder."""
-    masks = [row for row, _ in records] + [marked]
+def restricted_scope_kinds(masks):
     by_site = defaultdict(int)
     for i, row in enumerate(masks):
         for v in indices(row):
@@ -47,6 +45,13 @@ def restricted_omitted_probability(records, marked, weight=Fraction(1, 256)):
     for site, occurrences in enumerate(kinds):
         for i in indices(occurrences):
             edges[i].append(site)
+    return kinds, edges
+
+
+def restricted_omitted_probability(records, marked, weight=Fraction(1, 256)):
+    """Read P(marked parity = 1) from prefix records without omitted signs or a full ladder."""
+    masks = [row for row, _ in records] + [marked]
+    kinds, edges = restricted_scope_kinds(masks)
     if any(not 1 <= len(e) <= 2 for e in edges):
         return None
     factors = {tuple(e):[1, 1] for e in edges}
@@ -105,26 +110,54 @@ def weighted_choice(values, rng):
     raise ArithmeticError("invalid integer sampling mass")
 
 
+def complete_bundle_edges(checks):
+    occurrence = defaultdict(list)
+    for i, p in enumerate(checks.pivots):
+        slots = {abs(v) for v in checks.slots[p]}
+        if len(slots) != 60:
+            raise ValueError("each observed star must contain sixty distinct sites")
+        for v in slots:
+            occurrence[v].append(i)
+    by_column = defaultdict(list)
+    for v, col in occurrence.items():
+        by_column[tuple(col)].append(v)
+    bundles = sorted((sorted(g) for g in by_column.values()), key=tuple)
+    if not bundles or any(len(g) != 30 for g in bundles):
+        raise ValueError("the exterior columns must group in sets of thirty")
+    group = {v:j for j, sites in enumerate(bundles) for v in sites}
+    edges = [tuple(sorted({group[abs(v)] for v in checks.slots[p]})) for p in checks.pivots]
+    if any(len(e) != 2 for e in edges):
+        raise ValueError("a complete pivot must contain two full exterior bundles")
+    return bundles, edges
+
+
+def native_bundle_preimage(checks, bundles, edges, bundle):
+    result = native_opposite_word(checks)
+    if result is None or result[0]:
+        return None
+    _, raw = result
+    edge_of = dict(zip(checks.pivots, edges, strict=True))
+    partners = defaultdict(lambda: defaultdict(set))
+    for p, a, b in checks.model.rows:
+        part = partners[edge_of[abs(p)]]
+        part[abs(a)].add(abs(b))
+        part[abs(b)].add(abs(a))
+    high = {v:1 ^ raw[v] for v in checks.sites}
+    for j, sites in enumerate(bundles):
+        if sum(high[v] for v in sites) % 2 == bundle[j]:
+            continue
+        incident = [part for edge, part in partners.items() if j in edge]
+        free = next((v for v in sites if all(len(part[v]) > 1 for part in incident)), None)
+        if free is None:
+            return None
+        high[free] ^= 1
+    return checks.round_word({v:1+2*bit for v, bit in high.items()})
+
+
 class SignedLadder:
     def __init__(self, checks):
         self.checks = checks
-        occurrence = defaultdict(list)
-        for i, p in enumerate(checks.pivots):
-            slots = {abs(v) for v in checks.slots[p]}
-            if len(slots) != 60:
-                raise ValueError("each observed star must contain sixty distinct sites")
-            for v in slots:
-                occurrence[v].append(i)
-        by_column = defaultdict(list)
-        for v, col in occurrence.items():
-            by_column[tuple(col)].append(v)
-        self.bundles = sorted((sorted(g) for g in by_column.values()), key=tuple)
-        if not self.bundles or any(len(g) != 30 for g in self.bundles):
-            raise ValueError("the exterior columns must group in sets of thirty")
-        group = {v:j for j, sites in enumerate(self.bundles) for v in sites}
-        self.edges = [tuple(sorted({group[abs(v)] for v in checks.slots[p]})) for p in checks.pivots]
-        if any(len(e) != 2 for e in self.edges):
-            raise ValueError("a complete pivot must contain two full exterior bundles")
+        self.bundles, self.edges = complete_bundle_edges(checks)
         graph = nx.Graph(self.edges)
         if not nx.is_connected(graph) or any(degree != 3 for _, degree in graph.degree()):
             raise ValueError("the distinct edge types must form a connected cubic graph")
@@ -217,23 +250,4 @@ class SignedLadder:
         return Fraction(missed, total)
 
     def native_preimage(self, bundle):
-        result = native_opposite_word(self.checks)
-        if result is None or result[0]:
-            return None
-        _, raw = result
-        edge_of = dict(zip(self.checks.pivots, self.edges, strict=True))
-        partners = defaultdict(lambda: defaultdict(set))
-        for p, a, b in self.checks.model.rows:
-            part = partners[edge_of[abs(p)]]
-            part[abs(a)].add(abs(b))
-            part[abs(b)].add(abs(a))
-        high = {v:1 ^ raw[v] for v in self.checks.sites}
-        for j, sites in enumerate(self.bundles):
-            if sum(high[v] for v in sites) % 2 == bundle[j]:
-                continue
-            incident = [part for edge, part in partners.items() if j in edge]
-            free = next((v for v in sites if all(len(part[v]) > 1 for part in incident)), None)
-            if free is None:
-                return None
-            high[free] ^= 1
-        return self.checks.round_word({v:1+2*bit for v, bit in high.items()})
+        return native_bundle_preimage(self.checks, self.bundles, self.edges, bundle)
