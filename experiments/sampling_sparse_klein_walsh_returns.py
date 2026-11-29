@@ -152,7 +152,7 @@ class SparseKleinWalshLaw(BipartiteHadamardLaw):
         self.n = len(self.blocks)
         self.neighbors = tuple(tuple(sorted(graph[v])) for v in range(self.n))
         self.edges = tuple(e[:4] for e in recovered)
-        gauge,self.disputed,self.bit_minima = recover_klein_gauge(self.neighbors,recovered,gap=F(3,2))
+        gauge,self.disputed = self.fit_gauge(recovered)
         self.to_native = tuple(inverse_action(dual_return(g) if side==0 else g)
                                for side,g in zip(self.shores,gauge))
         self.transport = {(u,v):a for u,v,_,_,a in recovered}
@@ -163,6 +163,10 @@ class SparseKleinWalshLaw(BipartiteHadamardLaw):
             raise ValueError("the flat reference requires the original cold weights")
         self.flat = _FlatCoreReference(self)
         self.floor = relative_edge(self.ratio,0)**len(self.disputed)
+
+    def fit_gauge(self,recovered):
+        gauge,disputed,self.bit_minima = recover_klein_gauge(self.neighbors,recovered,gap=F(3,2))
+        return gauge,disputed
 
     def edge_score(self,u,v,left,right):
         return power_sum(left,permute_raw(right,self.transport[u,v]))
