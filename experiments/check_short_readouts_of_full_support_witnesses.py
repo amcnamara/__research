@@ -100,6 +100,25 @@ def repeated_blocks(rank):
     return width, tv
 
 
+def heralded_bounds():
+    # Use the least allowed inner-decoder success for each tested fine bound.
+    # Check the inequalities in squared form, using exact integer fractions.
+    cases = 0
+    gamma = Fraction(13, 20)
+    for rank in range(1, 41):
+        for q in (3, 5, 9):
+            for fine in (Fraction(1, 10000), Fraction(1, 2), Fraction(999999, 1000000)):
+                inner = 1 - fine / (2 * q**rank)
+                error_squared = q**rank * (1 - inner) / inner
+                assert inner > Fraction(5, 6) and error_squared < Fraction(3, 5)
+                # sqrt(gamma) - sqrt(error_squared) > 1/40.
+                residual = gamma - error_squared - Fraction(1, 1600)
+                assert residual > 0 and residual**2 > error_squared / 400
+                assert inner / 1600 > Fraction(1, 1920)
+                cases += 1
+    return cases
+
+
 if __name__ == '__main__':
     for q, repeats in ((3, 5), (5, 3)):
         cols = [(1, 0), (0, 1), (1, 1), (1, q - 1)] * repeats
@@ -108,3 +127,4 @@ if __name__ == '__main__':
         print(f'F_{q}: {tested} counted prefixes, greatest tested transcript TV {worst}, Q={fine}')
     controls = [repeated_blocks(r) for r in range(1, 41)]
     print(f'40 certified block matrices, detecting widths {controls[0][0]} to {controls[-1][0]}')
+    print(f'{heralded_bounds()} exact heralded-event parameter controls')
