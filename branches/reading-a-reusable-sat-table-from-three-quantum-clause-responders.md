@@ -1,5 +1,7 @@
 # Reading a reusable SAT table from three quantum clause responders
 
+For singleton responses this readout also rounds an imperfect level-$2m$ word matrix at the improved old-loss coefficient. At perfection, the first detecting level equals that of classical clause-assignment sums of squares. On one expanding fixed-gap print it grows linearly in the number of clauses. [Partial Hilbert-space readout](rounding-imperfect-finite-word-moments-to-a-singleton-sat-word.md) · [Same-level classical correspondence](perfect-three-device-moments-and-classical-clause-moments-at-the-same-level.md)
+
 Let $Q=m^3$ be the number of three-copy right questions on a connected proper ternary source of $m$ clauses and exactly five occurrences per variable. Three noncommunicating devices share a finite-dimensional state. Choose a pair uniformly, draw two right questions independently conditional on a common full left variable tuple, and ask each chosen device for an odd list of at most three locally satisfying assignments. It sees only its own clause question. Write $\delta$ for the probability that the two projected lists disagree. One device can now be read successively to produce a **single classical table** with expected disagreement at most
 \[
             [1+2250(1+\sqrt{2(Q-1)})^2]\delta .

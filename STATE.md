@@ -1,5 +1,9 @@
 # Research state
 
+## Finite quantum moments for three singleton clause devices · November 29, 2026
+
+At every level $t\ge2$, perfect three-device word moments exist exactly when the classical seven-valued clause-assignment hierarchy has feasible degree-$2t$ moments. On the connected fixed-gap family with $M=15360n$ clauses the first level detecting unsatisfiability is $\Theta(M)$, where $M$ is the printed clause count. At level $2M$, an imperfect matrix with mean rejection $\delta$ gives an assignment of expected fractional loss at most $3[3/2+9(1+\sqrt{2(M-1)})^2]\delta$. [Exact same-level correspondence](branches/perfect-three-device-moments-and-classical-clause-moments-at-the-same-level.md) · [Fixed-gap lower bound](branches/the-first-detecting-quantum-moment-level-for-singleton-clause-answers.md) · [Finite-level rounding](branches/rounding-imperfect-finite-word-moments-to-a-singleton-sat-word.md)
+
 ## SAT information in fixed quantum clause measurements · November 29, 2026
 
 From explicit rational measurement matrices, a deterministic classical algorithm finds all perfect joint answer sectors and rounds an approximately optimal shared state to a scored old assignment. The public four-dimensional table has identical state-optimized acceptance on opposite expanding SAT inputs at every repetition. A different, five-local controlled table has optimized one-copy rejection exactly $(7-\sqrt6)/108$ times the minimum raw loss fraction. Its optimizing states must already carry minimizing raw words. The residual repeated quantum state has a constructive polynomial histogram description given such a word. [Explicit matrix decoder](branches/classical-witness-sectors-of-explicit-quantum-clause-measurements.md) · [Opposite-promise spectrum](branches/the-same-state-optimized-clause-operator-on-opposite-sat-promises.md) · [Exact controlled optimum](branches/the-exact-sat-loss-in-succinct-local-clause-measurements.md)
