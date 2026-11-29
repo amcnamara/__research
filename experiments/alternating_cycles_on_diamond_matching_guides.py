@@ -8,6 +8,33 @@ from completing_balanced_physical_witnesses import BalancedMaxima, balanced_full
 from retained_witnesses_for_exact_balanced_completion import GuideOrientationLaw
 
 
+def named_exact_one_groups(edge_count, groups):
+    """Print proper ternary clauses with a unique extension of each exactly-one choice."""
+    names = edge_count
+    clauses = []
+    flags = []
+    for group in groups:
+        if not 1 <= len(group) <= 4:
+            raise ValueError("expected between one and four choices on each side")
+        zero = tuple(range(names+1, names+4))
+        names += 3
+        for bits in product((0, 1), repeat=3):
+            if any(bits):
+                clauses.append(tuple(-v if bit else v for v, bit in zip(zero, bits)))
+        for a, b in combinations(group, 2):
+            clauses.append((-a, -b, zero[0]))
+        if len(group) <= 3:
+            clauses.append(tuple(group)+zero[:3-len(group)])
+        else:
+            a, b, c, d = group
+            names += 1
+            flag = names
+            flags.append((flag, a, b))
+            clauses.extend(((-a, flag, zero[0]), (-b, flag, zero[0]),
+                                 (a, b, -flag), (flag, c, d)))
+    return names, clauses, flags
+
+
 class MatchingSource:
     """Edge indicators with a unique proper-ternary extension for every perfect matching."""
 
@@ -23,28 +50,7 @@ class MatchingSource:
                 raise ValueError("an arc endpoint is outside the declared graph")
             groups[u].append(i)
             groups[size+v].append(i)
-        self.names = len(self.arcs)
-        self.clauses = []
-        self.flags = []
-        for group in groups:
-            if not 1 <= len(group) <= 4:
-                raise ValueError("expected between one and four choices on each side")
-            zero = tuple(range(self.names+1, self.names+4))
-            self.names += 3
-            for bits in product((0, 1), repeat=3):
-                if any(bits):
-                    self.clauses.append(tuple(-v if bit else v for v, bit in zip(zero, bits)))
-            for a, b in combinations(group, 2):
-                self.clauses.append((-a, -b, zero[0]))
-            if len(group) <= 3:
-                self.clauses.append(tuple(group)+zero[:3-len(group)])
-            else:
-                a, b, c, d = group
-                self.names += 1
-                flag = self.names
-                self.flags.append((flag, a, b))
-                self.clauses.extend(((-a, flag, zero[0]), (-b, flag, zero[0]),
-                                     (a, b, -flag), (flag, c, d)))
+        self.names, self.clauses, self.flags = named_exact_one_groups(len(self.arcs), groups)
 
     def word(self, cover):
         if len(cover) != self.size or len(set(cover)) != self.size:
