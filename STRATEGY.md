@@ -10,6 +10,8 @@ Keep two independent separation tests funded. The barriers from reused gates and
 
 For ordinary source witnesses through occurrence 108, the local Gaussian route now has both a sharp deterministic radius and a bounded-bit physical implementation with short-cycle tolerance. At higher degrees the common-correlation limit exceeds the strict loss budget. Test signed cycles, unequal local correlations or use of the omitted odd clause terms on an input outside this coverage. A better average cut on the same regular cover must lead to an actual word passing the source verifier. [Degree boundary and physical controls](branches/gaussian-passing-words-on-signed-clause-trees.md) · [Finite-radius optimization](branches/the-minimum-gaussian-radius-for-the-ordinary-clause-cutoff.md)
 
+The side-thirteen decoder inequality and its attaining encoder can now be used as checked inputs to the unconditioned parity readout. The inequality takes the $12/13$ MGG Poincaré bound as its only external parameter. The constructive task remains estimating the row mean from the general signed print or producing a witness at the original budget. [Proof and literal replay](branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
+
 ## Current program mandate
 
 The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)

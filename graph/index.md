@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From the MGG spectral gap to excess numbered parity loss.** Signed quartets give the local charges, hub gluings pay for disagreeing occurrences, and the complete clause program gives $2V(\mathrm{dec}(w))\le H(w)-4G$. Exact attainment and source recovery are independent of the spectral parameter. [Proof and literal replay](../branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
+
 **From clause incidence to random field-score support.** Fractional matching controls simultaneous forbidden pins even on overlapping signed rows. At a supplied separator, multiplying component tables projectively counts the full nonzero probability, including cancellations. A signed star admits a closed formula. [Proof and exact algorithm](../branches/typical-zero-field-scores-after-separating-shared-variables.md)
 
 **From clean syndromes to the actual law.** Summing six active high bits leaves two positive gate weights. A marked gate costs at most two crossing rows and at least four clean errors can be charged per marked gate in aggregate. Coset partition comparison, a convex pressure secant, and a subcube of old minimizers put the actual mean in a universal interval narrower than $2^{-21}$. Planar layer deletion on recovered old tables then provides the midpoint and a scored raw word. [Proof and input-only algorithms](../branches/positive-wire-contraction-for-the-unpinned-robust-row-mean.md)
