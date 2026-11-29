@@ -142,13 +142,18 @@ def compare_spans():
     return comparisons
 
 
-def complete_paths():
+def complete_paths(elect=False):
     checked = 0
     for decorated, accepted in product((False, True), (False, True)):
-        comp = ScoredTokenCompiler(4, 2, decorated)
+        comp = ScoredTokenCompiler(4, 2, decorated, elect=elect)
         # A conflicting ID forces the fair fallback. The accepted fixture has two walls.
         ids = (9, 4, 11, 3) if accepted else (4, 4, 11, 3)
         inputs = (10, 1, 5, 9, ids)
+        if elect:
+            # Site zero wins either election. The second fixture has a
+            # duplicated nonminimum ID, discovered only during traversal.
+            ids = (0, 4, 11, 3) if accepted else (0, 4, 11, 4)
+            inputs = (11, 0, 5, 9, ids)
         state = comp.program.initial(*inputs)
         actual = replay(comp, split_stars(comp.gates()), physical_word(comp, state))
         logical = comp.program.evaluate(comp.program.gates(), state.copy())
@@ -166,3 +171,4 @@ if __name__ == "__main__":
     print("Sizes, allocated private sites, native layers and anchor Hadamards", count_layouts(), flush=True)
     print("Literal comparison spans preserving all other registers", compare_spans(), flush=True)
     print("Complete accepted and fallback native paths", complete_paths())
+    print("Complete elected and losing-ID-collision native paths", complete_paths(elect=True))
