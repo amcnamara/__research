@@ -1,5 +1,7 @@
 # Research strategy
 
+On the robust four-row reprint, read parity excess $H-O$ at the raw output. The event $H-O<3m/16$ distinguishes the original gap even though a broader native passing word is always supplied. One four-sign packet per row already suffices at the original strength. Price discrepancy vectors with their common raw multiplicity, then sum the clean and odd local enumerators. An ambient raw-word entropy bound loses this single-reprint conclusion. [Exact tail and sampler hypotheses](branches/a-single-native-reprint-of-robust-matching-loss.md)
+
 When assessing native proposals on the Boolean matching compiler, supply the optimum and test the probability of a verified marked row across the other feasible lists. To preserve a known single list, protect its corrected row parities and retain its full affine fiber. On the same buffer-chain family this takes $\Theta(G\log G)$ ordinary clauses, while even individually chosen collision penalties require $\Theta(G^2)$. A bitwise pin can make matching nearly certain while giving the original conditional law exponential reverse cost. [Known-list protection and lower bounds](branches/how-many-rows-make-a-matching-explanation-visible.md)
 
 ## November 29, 03:00 UTC · Search directly on the signed rows

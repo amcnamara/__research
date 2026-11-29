@@ -1,5 +1,7 @@
 # Research frontier
 
+The unconditioned one-reprint law now has a SAT-hard low-excess event at both original native printers. On a growing all-positive control, $T$ fair raw draws together with the public broadly passing word and $m/32$ informed edits cost at least $(1-2^{-5m})^2 2^{59m}/T$. The full-law constructor is open. The four OR clauses reprinting a parity row reuse its scope. Preserving this thermal test with a linear ordinary source, or exhibiting an executable method beyond fair and broad-pass starts on these structured prints, are distinct tests. [Native proof](branches/a-single-native-reprint-of-robust-matching-loss.md) · [Pointwise loss reduction](branches/exact-matching-repair-loss-on-synchronized-four-row-lifts.md)
+
 ## Preserving several matching lists in one unconditioned print · November 29, 2026
 
 At the original strengths, every augmentation of the sign-balanced source needs $\Omega(G\log G)$ rows for inverse-polynomial matching probability. A known list attains that order with its native conditional intact. An input-only collision penalty preserves all lists at quadratic size and gives an unconditioned SAT-hard readout even with a supplied optimum. Can a smaller unconditioned construction retain every list without enumerating them? A first controlled case gives an injective affine description of the feasible list family. [Size bounds](branches/how-many-rows-make-a-matching-explanation-visible.md) · [Marked-row hardness](branches/finite-native-penalties-for-intersecting-matching-errors.md)

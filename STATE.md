@@ -1,5 +1,9 @@
 # Research state
 
+## Exact repair losses and unconditioned native sampling · November 29, 2026
+
+A connected degree-64 four-row lift preserves the old optimum exactly. The fewest erroneous rows that must be deleted to produce a matching is twice the old clause loss, and the minimum intersecting-pair count is three times that loss. Both equalities also hold after restricting the decoded assignment. With side-thirteen wire hubs, reprinting each parity row once as four ordinary clauses gives a SAT-hard event on the full unconditioned native law at the original temperature. Its YES mass exceeds $1-2^{-5m}$ and it is empty on NO. Both inputs still have a public broadly passing word. [Encoder and rounding](branches/exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Native sampling and absolute weights](branches/a-single-native-reprint-of-robust-matching-loss.md)
+
 ## Sampling with a public optimum on both native printers · November 29, 2026
 
 The guarded Boolean matching compiler now has deterministic signed rows giving every valid raw explanation the same native weight. Adding ordinary ternary clauses makes the valid sector have probability greater than $1-2^{-260G}$ in the full unconditioned print, with $G$ Boolean gates. A globally optimal word and its exact loss are available on every instance. A verified row still reveals SAT, and a public normalization recovers the hidden count from the partition. A uniform polynomial-cost sampler on this family is equivalent to SAT in BQP in the quantum model. The sampler remains open. [Flat signed rows](branches/flat-native-weights-on-boolean-matching-explanations.md) · [Unconditioned construction and absolute normalization](branches/finite-native-penalties-for-intersecting-matching-errors.md)
