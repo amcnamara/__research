@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Unlabelled additions, November 29, 2026.** Signed `887a8d6c` reconstructs the original 832-packet expander from all 20,200 shuffled signed rows. The archive checked 13,824 frame presentations, 6,553,600 literal row scores, 1,048 exhaustive bridge choices, 1,280 named witnesses across competing covers and 141,824 balanced row scores. It drew 12 full microscopic words on the two-orientation miniature. Constructing the first genuine packet's complete registered print would require 10,417,356,768 program rows before replication. [Proof, original input and physical interface](../branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md)
+
 **Actual cold chart entrance and shear returns, November 29, 2026.** Signed 513f11ba checks 402,976 finite incidences, 288 cut inequalities, 3,359 disjoint nonidentity cycles and 14,120 cycle vertices, 12,288 endpoint comparison extrema, and 14,016 literal pin, reward and implication odds. [Strength and initialization controls](../branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
 
 **Visible residue charts on the native cold cycle, November 29, 2026.** Signed proof 75397ec7 and its clean replay scored 18,874,368 half-dependent star comparisons, 509,568 native affine edge incidences, 383,904 work comparisons and 128 two-generation parent tests. Two signed-source predecessor suites passed, including 7,680 actual microscopic updates and 147,840 true local forcing bounds. [Proof, constructors and scorer](../branches/which-three-residue-selector-patterns-can-persist.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering an addition network from globally shuffled clauses · November 29, 2026
+
+When each carry has an identifiable low XOR, the signed clauses determine a usable partition into quaternary addition packets and two-bit registers in polynomial time. This includes linear register-incidence networks and the original 20,200-row expander. All compatible generator decompositions preserve the projected conflict rank. The expander gives four branches and exactly $2^{834}$ named witnesses, supplying the uniform callback for exact balanced native sampling. [Decoder, reciprocal switches and full-output scope](branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md)
+
 ## Cold entry and escape for the strict residue templates · November 29, 2026
 
 From microscopic zero each of the eighteen nonuniform strict templates has exponential mean entrance time into a ball of explicit positive radius at every original benchmark strength. On the \(4/9\) square and \(5/9\) cross, a late close observation at sufficiently large fixed \(J\) also constrains escape. A later fixed-fraction Hamming shell must contain \(\Omega(N/\log N)\) vertex-disjoint, logarithmic-length cycles of current disagreements with nonidentity linear shear product. Both estimates are for the actual physical scan. [Star writes, shell comparison and cycle extraction](branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)

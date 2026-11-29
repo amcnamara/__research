@@ -30,7 +30,7 @@ For polynomially many stored independent fair masks, what is the additive correc
 
 ## Finding or eliminating signed register packets · November 29, 2026
 
-Quaternary addition on named two-bit registers gives an exact sampler when supplied packet boundaries lead to a logarithmic conflict projection. Can the grouping and private sites be recovered from unlabelled proper signed rows? At large projection dimension, can the original relations expose a functional elimination order covering interacting conflicts on a growing family? Independent crossed cells already require four legal affine charts per cell and have a direct witness sampler. [Input promises and crossed-cell test](branches/recognizing-quaternary-addition-on-signed-source-registers.md)
+Can repeated carry arguments with several possible low-parity groups be assigned jointly from the signed clauses? With a unique low XOR per carry, polynomial recognition now covers even reciprocal packet cycles, and the projected rank is independent of every valid register pairing. When this rank is large, can a functional elimination order still give exact named witnesses on interacting conflicts, or do recognizable bounded-occurrence additions already encode a complete Boolean search problem? [Unlabelled recovery](branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md) · [Direct crossed-cell sampler](branches/recognizing-quaternary-addition-on-signed-source-registers.md)
 
 ## Recovering a switched matching beyond common local hulls · November 29, 2026
 
