@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering an old assignment despite missing right answers · November 29, 2026
+
+With $E$ missing contexts and compatible odd lists of size at most $K$ on $K=1,3,5$ copies, a deterministic algorithm returns an old word losing at most $E^{1/K}$ clauses. On three copies, uniform omissions in each one-clause or two-clause slice improve the fractional bound to the square root or the first power of the missing fraction. All three exponents are attained up to constants on connected proper five-occurrence formulas. Seven filters recover a perfect old word if fewer than $\min(m,294)$ contexts are missing. The seven-cell positive control had five omissions in every two-clause slice and passed both concealed printers. [Decoder and connected counterexamples](branches/recovering-an-old-sat-word-from-partial-three-copy-right-tables.md) · [Seven filters and native scores](branches/seven-linear-filters-on-a-partially-answered-three-copy-sat-test.md)
+
 ## Recovering a witness from correlated physical measurements · November 29, 2026
 
 A single nonadaptive batch of $O(n^2/\delta^4)$ full-length affine measurements recovers the uniquely isolated old word with probability at least $3\delta/(4-3\delta)$ if the expected fraction of accurate native means on that batch is at least $1/3+\delta$. The verifier checks the returned word on the original clauses. A separate construction uses an unrestricted list predictor calibrated only on independent inputs, by hiding useful measurements across several invocations prepared in one round. Both native printers recovered the witness from 17 such invocations on the finite fixture. Constructing a uniform predictor with this advantage on every isolated source remains open. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
