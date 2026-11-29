@@ -12,6 +12,8 @@ Can a polynomial decoder exploit actual signed literals or long-range consistenc
 
 On disjoint clauses the sharp vanishing-variation rate for the full draw is known, and an exact draw needs almost $7n/8$ queries even on this source. What is the least hard cap giving polynomial reverse second moment? On connected overlapping old scopes, determine how the shared raw bits and row covers alter the cost of the 27 private fields. [Thresholds, rare conditioning and circuits](branches/whole-row-queries-for-the-complete-five-row-output.md)
 
+The complete optimum is now evaluable at each finite query cap. At zero penalty the rounded critical mean already has bounded cost. At the registered positive penalty, determine the cost at the critical sequence itself in addition to rates with fixed slack. An additive approximation in total variation can leave rare private label strings uncovered. [Finite dual](branches/finite-query-optima-for-complete-private-field-outputs.md) · [Boundary at zero penalty](branches/query-caps-on-the-native-private-faces.md)
+
 ## Exact edit cost on the positive Fano cycle · November 29, 2026
 
 Both thermal printers have a sharp hard edit rate $b_*=21/16-\mathbb E_{\rm stat} f$ for one candidate from adaptive local cutoffs. Full second moment is bounded at the integer endpoint and converges to one exponentially above it. Below it every polynomial menu of whole candidates costs exponential moment. The next finite-size question is how far below $m b_*$ polynomial cost persists when the edit deficit grows sublinearly. [Exact constructive threshold](branches/the-exact-edit-threshold-for-local-fano-cutoffs.md) · [Signed-distance converse](branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
