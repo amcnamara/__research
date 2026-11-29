@@ -34,6 +34,27 @@ def local_fugacity_certificate(heights, floor):
     return count
 
 
+def critical_enclosure(heights, lower, upper):
+    """Bound the central zero probability for every exterior of a 17-site interval."""
+    for border in product((0, 1), repeat=4):
+        masses = []
+        for center in (0, 1):
+            table = {border[:2]: 1}
+            for i in range(19):
+                bits = (0, 1)
+                if i == 8:
+                    bits = (center,)
+                elif i >= 17:
+                    bits = (border[i-15],)
+                following = Counter()
+                for (a, b), w in table.items():
+                    for c in bits:
+                        following[b, c] += w*heights[a+b+c]
+                table = following
+            masses.append(sum(table.values()))
+        assert lower < F(1, 2)-F(masses[0], sum(masses)) < upper
+
+
 def raw_weights(n, heights):
     return [prod(heights[sum((word >> ((i+j) % n)) & 1 for j in range(3))]
                  for i in range(n)) for word in range(1 << n)]
@@ -86,6 +107,8 @@ def word_controls(n, decorated):
     if n <= 4:
         assert enumerated_marks(model) == unions
     assert sum(weights) == model.partition
+    zero_count = sum((n-x.bit_count())*w for x, w in enumerate(weights))
+    assert model.finite_critical_fraction() == F(1, 2)-F(zero_count, n*model.partition)
     pin_pgf = Counter()
     for pins, weight in enumerate(unions):
         m = pins.bit_count()
@@ -94,6 +117,12 @@ def word_controls(n, decorated):
         y = 2/(1+z)
         assert sum(w*y**m for m, w in pin_pgf.items()) == y**n*sum(
             w*z**(n-x.bit_count()) for x, w in enumerate(weights))
+        if z:
+            tilted = [(n-x.bit_count(), w*z**(n-x.bit_count())) for x, w in enumerate(weights)]
+            mass = sum(w for _, w in tilted)
+            mean = sum(k*w for k, w in tilted)/mass
+            variance = sum(k*k*w for k, w in tilted)/mass-mean*mean
+            assert variance < n*z/6 < n*z/(1+z)**2
     total, cost = F(0), F(0)
     for x in range(1 << n):
         hist = Counter()
@@ -160,9 +189,14 @@ def main():
         exact, atoms = literal_table(decorated)
         assert all(x*exact[3] == y*heights[3] for x, y in zip(heights, exact))
         a = F(heights[2], heights[3])**3
+        odds = max(F(left, right) for left, right in zip(heights, heights[1:]))**3
+        assert odds < F(1, 10)
         assert 0 < a < F(1, 5) and F(1, 2)-floor < d < (1-a)/2
+        interval = ((F(45024179240, 10**11), F(45024179241, 10**11)) if decorated else
+                    (F(41815608, 10**8), F(41815612, 10**8)))
+        critical_enclosure(heights, *interval)
         print('decorated', decorated, 'uniform threshold', float((1-a)/2),
-              'full-moment sufficient fraction', float(F(1, 2)-floor))
+              'full-moment threshold bounds', [float(value) for value in interval])
         micro += atoms
         conditions += local_fugacity_certificate(heights, floor)
         words += sum(word_controls(n, decorated) for n in (3, 4, 5, 6))
@@ -170,7 +204,8 @@ def main():
         draws += new_draws
         rows += new_rows
     print('literal packet words', micro, 'Walsh kernels', walsh, 'raw atom scores', words,
-          'fugacity inequalities', conditions, 'full native draws', draws, 'printed rows', rows)
+          'fugacity inequalities', conditions, 'threshold boundary pairs', 32,
+          'full native draws', draws, 'printed rows', rows)
 
 
 if __name__ == '__main__':

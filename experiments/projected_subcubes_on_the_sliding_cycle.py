@@ -115,6 +115,12 @@ class ProjectedSubcubeCycle:
                  for (m, h), weight in self.pin_histogram(word).items())
         return sum(terms)/self.partition
 
+    def finite_critical_fraction(self):
+        """Half the expected density of pins in the exact subcube decomposition."""
+        hist = self.pin_histogram((1 << self.n)-1)
+        pin_sum = sum(m*(w << (self.n-m)) for (m, _), w in hist.items())
+        return Fraction(pin_sum, 2*self.n*self.partition)
+
     def draw_native(self, rng):
         raw = self.draw_raw(rng)
         source = {i+1: (raw >> i) & 1 for i in range(self.n)}
