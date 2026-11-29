@@ -1,5 +1,9 @@
 # Research state
 
+## Lean-checked pointwise loss at five-row junctions · November 29, 2026
+
+At either fixed anchor, both printers preserve the exact minimum loss at every fixed shared source assignment. Lean 4.19.0 verifies the universal lower bound, an explicit attaining physical word, the integer address decoder and the distinctness of all three names in every printed row. `FiveRow.pointwiseMinimum` uses `propext`. The positive-integer version `FiveRow.numberedPointwiseMinimum` uses `propext` and `Quot.sound`. An independent replay matched 16,896 signed rows and rescored 12,288 complete words. The remaining constructive step is to find the source assignment at the required absolute loss. [Theorems, pinned build and source argument](branches/lean-pointwise-loss-for-both-five-row-printers.md)
+
 ## Genuine split-walk donors beyond the earlier receiver certificate · November 29, 2026
 
 Through time 49 and the first $46.8k$ registered updates the actual passive-start walk still exceeds $.50025k$ native failures with exponential confidence. Its original lower donor observations already permit loss below $.4992k$ throughout $[48,49]$. At $60\log k$ those observations have disappeared with high probability while at least $k^{1/3}$ true donors survive. The improved native lower coefficient for the sparse-threshold clock is $90.093129616\ldots$. [True path and exact clock controls](branches/honest-split-donors-after-the-protected-evidence-disappears.md)

@@ -21,7 +21,7 @@ Fix any source assignment \(x\) and either anchor value. If a source clause is t
 \[
  \min_{\text{other bits}} V_{\rm printed}(x,\text{other bits})=V_F(x).
 \]
-Reading the named source bits of any printed word gives a source assignment with at most the printed loss. At the usual printed \(m/16\) tolerance all of these inputs have a trivial passing word, including source NO instances. Zero differences on every path and the preceding helper choices cost exactly \(s<m/16\). The construction preserves *absolute* optimum.
+Reading the named source bits of any printed word gives a source assignment with at most the printed loss. At the usual printed \(m/16\) tolerance all of these inputs have a trivial passing word, including source NO instances. Zero differences on every path and the preceding helper choices cost exactly \(s<m/16\). The construction preserves *absolute* optimum. The positive-integer printer, its lower bound for every completion, and its attaining assignment at each fixed source and anchor have been checked in Lean 4.19.0. [Formal theorem, axiom audit and literal comparison](lean-pointwise-loss-for-both-five-row-printers.md)
 
 The minimum-loss identity also gives a comparison of Boolean sum-of-squares energy bounds. For every even degree $D\ge8$, the printed bound lies between the source bounds at degrees $D$ and $2D$. Odd-parity source corner constraints lift at the same degree. [Degree transfer and literal checks](local-degree-transfer-for-five-row-source-loss.md)
 
