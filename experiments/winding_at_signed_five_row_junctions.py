@@ -140,14 +140,16 @@ class WindingJunctions:
         return complete_source_word(self.clauses, self.decorated, self.t, sources, rng)
 
 
-def complete_source_word(clauses, decorated, t, sources, rng):
+def complete_source_word(clauses, decorated, t, sources, rng, *, anchor=None):
     """Draw every native path, private helper, retained decoration and pad given the named sources."""
     names = {abs(v) for row in clauses for v in row}
     if set(sources) != names or any(b not in BITS for b in sources.values()):
         raise ValueError("expected a Boolean value for each source junction")
     word = dict(sources)
     cursor = max(sources)+1
-    root = word[cursor] = rng.randrange(2)
+    if anchor is not None and anchor not in BITS:
+        raise ValueError("expected a Boolean shared anchor")
+    root = word[cursor] = rng.randrange(2) if anchor is None else anchor
     for row in clauses:
         truth = tuple(sources[abs(lit)] ^ (lit < 0) for lit in row)
         diffs = exact_choice(TRIPLES, difference_weights(truth, t, decorated), rng)
