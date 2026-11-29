@@ -45,6 +45,12 @@ For a disconnected repaired selection, apply the bound to each connected compone
 
 At the registered \(L\ge(100D)^{4096}\), \(D^{16\cdot320}\le L\), hence \(g\ge320\). For \(q\le H\) the denominator exceeds \(63\log(96D)\), since \((100D)^{64}>4D(96D)^{63}\). The two deductions total at most \(1/20+1/21<1/10\). The integer inequality \((180\cdot128)^{12}(4D)^{16}<L\) makes the failure bound smaller than \(1/128\). This replaces the parent ternary-expansion event in its union bound. The bounded fair shuffle, the accepted repair criteria, the SAT soundness events and the literal substitution retain their published analyses.
 
+If $U(F)$ counts all distinct ordinary sites of the repaired selection, changing $t$ endpoints can reduce the original count by at most $t$. Thus on the same event
+\[
+       |U(F)|>(2-8/g-\theta_q)q .
+\]
+The tree case gives $2q+1$ sites. Since $8/g\le 1/40$ and $\theta_H<1/42$, every selection through $H$ meets more than $39q/20$ distinct sites. This stronger site count is available to the conditioned-moment argument on the same inputs. [Earlier site-count premise](conditioning-zero-loss-native-moments-on-a-few-parity-observations.md#the-site-count-already-certified-by-the-lift)
+
 ## Moment degree and a computable upper control
 
 Suppose strict boundary growth with factor \(1/2\le\rho\le1\) holds through \(H\). For positive integer \(d\), the same \(4d\)-cap moment construction is valid whenever
@@ -55,7 +61,7 @@ Indeed consider any set of \(s\le4d/\rho\) rows with boundary at most \(2d\). If
 
 The boundary deficit cannot vanish faster than order \(1/\log L\) on polynomially sublinear horizons. All pivot and exterior occurrence counts are even. Pair the incident rows at each site and make a graph with a vertex for each row and an edge for each pair. Every vertex has degree three. Multiple edges are kept, and proper ternary rows give no loops. For \(s=30mL\) rows, set \(R=\lceil\log_2 s\rceil+2\). The radius-\(R\) ball at any row contains at least two edges outside a breadth-first tree. Otherwise its last layer has at least \(3\cdot2^{R-1}-2\cdot2^{R-1}=2^{R-1}>s\) vertices. The subtraction accounts for the two child slots consumed by the single possible extra edge. Every vertex at depth less than \(R\) has all its neighbors in the ball.
 
-Choose two extra edges and the tree paths to their four endpoints. Their vertices give at most \(4R+1\) rows, say \(q\), with at least \(q+1\) internal paired edges. Those edges consume two equal-site incidences each. The \(3q\) total incidences therefore have at most \(q-2\) odd sites. The certificate and its literal boundary are available by a linear-time search. At fixed \(0<\alpha<1\), this \(q\) is eventually below \(L^\alpha\). The probability bound supplies the reverse estimate for every \(q\le L^\alpha\), since \(g=\Theta_D(\log L)\). This proves the claimed order of the minimum boundary ratio. It gives a short signed moment query. Finding a full word below the original verifier threshold by using such queries remains open.
+Choose two extra edges and the tree paths to their four endpoints. Their vertices give at most \(4R+1\) rows, say \(q\), with at least \(q+1\) internal paired edges. Those edges consume two equal-site incidences each. The \(3q\) total incidences therefore have at most \(q-2\) odd sites. Each internal pair also removes at least one distinct site from the count of \(3q\) incidences, so the selected rows have at most \(2q-1\) distinct sites. The certificate and its literal boundary are available by a linear-time search. At fixed \(0<\alpha<1\), this \(q\) is eventually below \(L^\alpha\). The probability bound supplies the reverse estimate for every \(q\le L^\alpha\), since \(g=\Theta_D(\log L)\). This proves the claimed order of the minimum boundary ratio. It gives a short signed moment query. Finding a full word below the original verifier threshold by using such queries remains open.
 
 ## Exact checks
 

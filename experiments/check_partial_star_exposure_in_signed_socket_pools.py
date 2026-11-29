@@ -119,9 +119,12 @@ def bicycle_witness(rows):
                 v = parent[v]
     assert max(depth[i] for i in selected) <= limit and len(selected) <= 4*limit+1
     boundary = set()
+    occupied = set()
     for i in selected:
+        occupied.update(rows[i])
         boundary.symmetric_difference_update(rows[i])
     assert len(boundary) <= len(selected)-2
+    assert len(occupied) <= 2*len(selected)-1
     return len(selected), len(boundary)
 
 
@@ -247,15 +250,18 @@ def literal_controls():
             moved = [sum(x != y for x,y in zip(a,b)) for a,b in zip(initial,final)]
             masks = [sum(1 << (x+4) for x in row) for row in final]
             cuts = [0]
+            occupied = [0]
             changes = [0]
             for mask in range(1, 256):
                 i = (mask & -mask).bit_length()-1
                 cuts.append(cuts[mask & (mask-1)] ^ masks[i])
+                occupied.append(occupied[mask & (mask-1)] | masks[i])
                 changes.append(changes[mask & (mask-1)] + moved[i])
                 q = mask.bit_count()
                 boundary = cuts[-1].bit_count()
                 t = changes[-1]
                 assert 2*vertices[mask-1] <= 3*q + boundary + 2*t
+                assert vertices[mask-1] <= occupied[-1].bit_count() + t
                 split += int(after_counts[mask-1] == 1 and counts[mask-1] > 1)
                 changed += 1
     assert surplus and split
@@ -270,6 +276,7 @@ def numerical_controls():
     assert delta_den > U*(2*A)**63
     assert (180*128)**12 * U**16 < lower_L
     assert 1-Fraction(16,320)-Fraction(3,63) > Fraction(9,10)
+    assert 2-Fraction(8,320)-Fraction(3,2*63) > Fraction(39,20)
     # Interpolated collision count and the deterministic post-repair threshold.
     tests = 0
     for q in range(1, 257):
