@@ -11,10 +11,25 @@ from projective_line_native_profiles import recognize_quartets
 from winding_at_signed_five_row_junctions import COLD, complete_source_word, floor_log2, thermal_table
 
 
+def consistent_section(geometry, signs):
+    """Use zero basis values and verify every received parity, including redundant lines."""
+    word = 0
+    for a in range(1, geometry.order):
+        generator = a & -a
+        other = a ^ generator
+        if other:
+            bit = (word >> (other-1) ^ signs >> geometry.line_index(generator, other)) & 1
+            word |= bit << (a-1)
+    return word if geometry.syndrome(word) == signs else None
+
+
 def recover_line_signs(geometry, signs):
     """Return a section of the closest consistent codeword throughout the unique radius."""
     if type(signs) is not int or not 0 <= signs < 1 << len(geometry.lines):
         raise ValueError("a Boolean sign is required on each projective line")
+    direct = consistent_section(geometry, signs)
+    if direct is not None:
+        return direct, 0
     corrected = 0
     n = geometry.order
     for j, (a, b, c) in enumerate(geometry.lines):
@@ -28,15 +43,9 @@ def recover_line_signs(geometry, signs):
             ones += (signs >> i ^ signs >> k ^ signs >> h) & 1
         bit = (signs >> j & 1) if 2*ones == n-4 else int(2*ones > n-4)
         corrected |= bit << j
-    word = 0
-    for a in range(1, n):
-        generator = a & -a
-        other = a ^ generator
-        if other:
-            bit = (word >> (other-1) ^ corrected >> geometry.line_index(generator, other)) & 1
-            word |= bit << (a-1)
+    word = consistent_section(geometry, corrected)
     errors = corrected ^ signs
-    if geometry.syndrome(word) != corrected or errors.bit_count() > n//4-1:
+    if word is None or errors.bit_count() > n//4-1:
         raise ValueError("no projective-line signing within the unique decoding radius")
     return word, errors
 
