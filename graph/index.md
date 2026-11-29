@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Hamilton cycles keep the negative ring lengths equal.** Choose paired terminal deletions in the complement of a Hamilton cycle in the Sly–Sun base. The unchanged cycle lifts to two equal cycles, and all intercopy edges complete the third perfect matching. One matching switch attaches an arbitrarily long easy filler with a constant change in normalized hard-event probabilities. [Proof and padding controls](../branches/equal-cycles-in-the-cubic-private-leaf-hard-family.md)
+
 **Reversible recoding and decision ranks.** The binary span intersection for an affine relation equals the cut rank of its fundamental graph. The square grid with one leaf per site has linear-in-side cut rank on every balanced cut. The same cut rank counts the flat singular values of the quadratic sign table. Four directional XOR layers reduce both decisions to disjoint pair tests, each with a parsimonious signed 3-SAT print. [Proof](../branches/four-reversible-layers-erase-all-balanced-grid-ranks.md)
 
 **From code projections to a reversible gate budget.** Nonzero extensions of diagonal syndrome representatives preserve an identity submatrix under any permutation fixing the observed coordinates. A square tile with few writable positions has a large such submatrix in the middle third of every ordering. Erasing strip seams attains the resulting gate-width tradeoff. [All-field proof](../branches/gate-budgets-for-recoding-ordered-grid-decisions.md)

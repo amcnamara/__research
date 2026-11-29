@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Equal negative cycles, supplied low-loss words and positive joins, November 29, 2026.** Signed be2a642f restricts the cubic pinned-leaf equivalence to one varying perfect matching with an explicit near-satisfying word and a residual order. Four connected joins and five padded graphs through 1,024 sites passed exact factor and girth checks. Full hardness uses external phase convergence and random cubic Hamiltonicity. [Derivation](../branches/equal-cycles-in-the-cubic-private-leaf-hard-family.md)
+
 **Reversible grid decision ranks, November 29, 2026.** Signed `c5a60bea` checked 1,280 finite-field matrix ranks, 262,404 word/recoding comparisons and 904 signed 3-CNFs across 161,240 original rows. Sixty vertical seams attained the exact crossing-CNOT lower bound. Nineteen correlation witnesses saturated the individual-cut real-rank inequality. [Proof and checker](../branches/four-reversible-layers-erase-all-balanced-grid-ranks.md)
 
 **Observed raw leaves, November 29, 2026.** Signed proof `972de211` locates the general pinned sampler threshold at degree three, conditional on the classical or quantum decision-class premise. Exact controls covered 147,456 literal native words, 2,016 cubic weights, 864 matching-preserving joins, 3,072 path/cycle atoms and 240 padded-prefix bounds. Two finite connected prints verified the boundary-only response. The separated-pin fixtures contained 1,305 and 5,005 signed edges. [Physical proof and replay](../branches/evidence-on-private-leaves-of-the-native-sampler.md)

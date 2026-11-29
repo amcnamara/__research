@@ -1,5 +1,9 @@
 # Research state
 
+## A single matching carries the pinned cubic sampling question · November 29, 2026
+
+At either native printer, a uniform quantum proposal of polynomial reverse moment on equal-length negative cycles joined by one positive matching is equivalent to SAT in BQP. The result holds at arbitrary fixed core girth with all source leaves observed false. For every fixed $\alpha>0$ it survives supplying a word failing at most $n^\alpha$ ordinary clauses and a set of that many positive edges whose deletion leaves a given constant-cutwidth order. At logarithmically many edges and bounded remaining width, exact transfer recovers the full law in polynomial time. [Proof and native checks](branches/equal-cycles-in-the-cubic-private-leaf-hard-family.md)
+
 ## Degree three and degree four under reused XOR gates · November 29, 2026
 
 Every named binary XOR circuit preserves a feasible degree-three Boolean moment table on the connected ordinary gap-NO sources, including all original three-site marginals. At degree four, a polynomially constructed circuit of $O(s\log s)$ gates at logarithmic depth forces any zero-loss solution to change an original unary or pair moment by at least $1/(3r)$ on a contradictory dependency of $r$ rows. Feasibility with other moments on the single-corner ordinary NO remains open. The parity encoding that forbids all four wrong corners already has a complete degree-four refutation. [Degree-three extension and actual unsatisfiable control](branches/three-moment-extensions-through-arbitrary-reused-xor-gates.md) · [Four-wire identity and polynomial circuit](branches/a-degree-four-test-of-shared-xor-gates-on-the-ordinary-gap.md)
