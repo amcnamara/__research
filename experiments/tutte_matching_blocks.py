@@ -206,7 +206,8 @@ def flip_list(block, support, base):
     return sorted(choices)
 
 
-def independent_transversal(fixed, groups):
+def independent_transversal(fixed, groups, *, partial=False):
+    """With partial=True return a maximum independent system of representatives."""
     if rank(fixed) != len(fixed):
         return None
     items = [(j, word, option) for j, group in enumerate(groups) for word, option in group]
@@ -236,6 +237,8 @@ def independent_transversal(fixed, groups):
                     parent[j] = i
                     queue.append(j)
         else:
+            if partial:
+                break
             return None
     return {items[i][0]: items[i][2] for i in selected}
 
