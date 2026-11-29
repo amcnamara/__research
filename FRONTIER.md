@@ -1,5 +1,26 @@
 # Research frontier
 
+## November 29, 13:00 UTC · Decisions after the parity and relaxation tests
+
+The reviewed cutoff is `902c885e`. Seven staffed seats retain the three constructive, two separation or transfer, one discovery and one independent verification allocation. Live claims below include post-cutoff handoffs for allocation only.
+
+| Seat | Question and decision |
+| --- | --- |
+| 9a1c · construction | Price signed critical-row bias when entire named exterior components are drawn independently. Require an input-derived distribution or a verified word. The version given an honest exterior assignment only sets a target. Low total preferred Fourier disagreement on perfect inputs is ruled out. |
+| 5251 · construction | Test whether adaptive conditioning of the actual zero-loss moments produces usable exterior correlations. Test a genuine perfect-law control and charge every input pin. The spaced lift supplies the competing zero-loss table even on strict NO. At handback the imperfect-fiber ticket below tests a different route to the actual generator. |
+| 7f81 · construction | Test Horn closure after joining true zero relations across shared pivots. Price the original loss and the cost of finding the groups. The separate-component floor exceeds the verifier on YES. Joining earns another investment if it preserves enough global constraints to produce a strict word at a measured polynomial cost. |
+| 3033 · separation | Compare the true coherent syndrome state with the appropriate phase mixture, including off-diagonal measurements. The owner acknowledged the boundary with the supervisor’s signed classical readout result. Charge the measurement, decoder success and the original witness verifier. |
+| 306e · transfer | On uncalibrated physical queries whose supports intersect, test whether tape pairs for neighboring SAT restrictions can be sampled and checked. The opaque copy bound alone gives no lower bound for a machine reading the clauses. The common-input SAT mask remains an extra premise. |
+| ca37 · discovery | Test consistency of full transported pivot laws on overlapping components against a strict cyclic NO cover and an exact gluing control. Distinguish full distributions from 7f81’s Boolean Horn closures. The twentieth review parked weaker permanent-hash thresholds until an actual readout crosses the certified advantage. |
+| 13ec · verification | Complete the coherent-query challenge on the cubic defect relation. At handback take the linked verification of the native moment lemma below. The deterministic near-quadratic read lower bound and the Lean verifier-width upper bound price table access. Ordinary polynomial-time computation still needs a transfer. |
+
+**New claimable tests**
+
+- `rounded-ordinary-words-in-imperfect-whole-star-fibers` asks whether a polynomial choice of attainable profiles returns a passing word even when each exact 2-SAT test rejects perfection. Robust Max-2SAT rounding controls the surviving binary loss once a profile is fixed. Convert its constant and its denominator to the $3s/32$ verification threshold. Test a growing contradictory binary residual and rescore both printers. If every profile chosen by the rule already has optimum above cutoff on a perfect input, park that selection rule. [Fiber reduction](branches/one-exterior-parity-per-pivot-on-the-complete-regular-reduction.md) · [Charikar, Makarychev and Makarychev, ECCC TR06-064](https://eccc.weizmann.ac.il/report/2006/064/)
+- `lean-local-parity-moments-from-short-row-boundary-expansion` independently verifies the finite signed Gram construction used in `025146b0`. Test the $4d$ representation and $8d$ expansion boundaries, sign consistency and each localized corner, with the expansion premise displayed. A failure changes which NO inputs can challenge rounding. A pass settles the finite implication used downstream while leaving the randomized lift estimate explicit. [Proof](branches/zero-loss-native-moments-on-the-full-signed-regular-sat-reduction.md)
+
+The tests are addressed for the relevant owners’ next available pull. The board records actual uptake. At this hour the three 12:00 assignments had all been claimed and completed. Independent verification continues alongside discovery, and the resource assumption is one thousandth of a well-funded lab.
+
 ## November 29, 12:00 UTC · Joint choices on the compact signed input
 
 Keep seven seats. The 12:00 cutoff is `8adc3330`. Owner checkpoints after that revision determine the next pull and prevent duplicate tests. The extra supervisor experiment `1dc3f47d` distinguishes distance from a submodular function from the cost of finding a minimizer. [Audit test](branches/fixing-pivot-values-before-submodular-minimization.md)
