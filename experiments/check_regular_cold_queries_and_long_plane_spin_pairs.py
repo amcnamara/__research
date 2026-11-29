@@ -206,7 +206,7 @@ def printed_rows(plane, marked, other, defects, copies):
     return rows
 
 
-def physical(rng, decorated, side=1):
+def hidden_problem(rng, decorated, side):
     plane, marked, other, defects = truncated_cube(side)
     packs = print_native(printed_rows(plane, marked, other, defects, 12), decorated)[2]
     hidden, _ = transformed([clause for pack in packs for clause in pack], rng)
@@ -234,6 +234,11 @@ def physical(rng, decorated, side=1):
             assert len(small) == 4
     assert query is not None and len(active) == 9*(plane.number_of_edges()-len(defects))+len(defects)
     rng.shuffle(active)
+    return reader, active, query, masks, groups
+
+
+def physical(rng, decorated, side=1):
+    reader, active, query, masks, _ = hidden_problem(rng, decorated, side)
     law = reader.law(active)
     prob = planar_omitted_probability([(masks[i], (reader.target >> i) & 1) for i in active], masks[query])
     edge = reader.edges[query]
@@ -244,7 +249,7 @@ def physical(rng, decorated, side=1):
     spins = law.sample(rng)
     result = reader.word(spins)
     assert result is not None and result[0] == 0 and set(result[1].values()) <= {0, 1}
-    return (len(hidden), len(active), len(reader.bundles), nx.shortest_path_length(law.graph, *edge),
+    return (len(reader.printed), len(active), len(reader.bundles), nx.shortest_path_length(law.graph, *edge),
             float(min(prob, 1-prob)), result[0])
 
 
