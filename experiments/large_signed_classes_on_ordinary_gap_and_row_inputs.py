@@ -8,22 +8,32 @@ from finite_signed_triangle_rounding import conditional_hyperplane, hyperplane_w
 from signed_population_classes_on_robust_row_inputs import loss, recognize
 
 
-def split_pairs(clauses):
-    """Separate unbalanced cubic scopes and convert each balanced even/odd pair to an NAE triangle."""
+def grouped_corners(clauses):
+    """Index each physical false corner by its scope and sign parity."""
     rows = defaultdict(lambda: ([], []))
     for clause in clauses:
         ordered = tuple(sorted(clause, key=abs))
         scope = tuple(map(abs, ordered))
         rows[scope][sum(x < 0 for x in ordered) % 2].append(ordered)
     reference = 1+max(v for scope in rows for v in scope)
+    return rows, reference
+
+
+def paired_triangle(left, right, reference):
+    common = tuple(x for x, y in zip(left, right) if x == y)
+    return (*common, reference) if common else left
+
+
+def split_pairs(clauses):
+    """Separate unbalanced cubic scopes and convert each balanced even/odd pair to an NAE triangle."""
+    rows, reference = grouped_corners(clauses)
     fixed, triangles = [], []
     for even, odd in rows.values():
         if len(even) != len(odd):
             fixed.extend(even+odd)
             continue
         for left, right in zip(even, odd):
-            common = tuple(x for x, y in zip(left, right) if x == y)
-            triangles.append((*common, reference) if common else left)
+            triangles.append(paired_triangle(left, right, reference))
     return tuple(fixed), tuple(triangles), reference
 
 

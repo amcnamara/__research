@@ -39,10 +39,11 @@ def ldlt_or_direction(matrix):
     return (lower, pivots), None
 
 
-def integer_vectors(factor, diagonal):
+def integer_vectors(factor, diagonal, scale=None):
     """Approximate each unit Gram row coordinate within 1/scale using integer square roots."""
     lower, pivots = factor
-    scale = 1024*(len(pivots)+1)
+    if scale is None:
+        scale = 1024*(len(pivots)+1)
     vectors = []
     for row in lower:
         vector = []
