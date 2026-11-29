@@ -137,22 +137,23 @@ def expand_at(Q, c, field):
     return {key: value for key, value in out.items() if value}
 
 
-def polynomial_roots(Q, k, field):
-    """Enumerate the first k coefficients by recursive power-series root finding."""
-    def extend(poly, prefix):
+def polynomial_roots(Q, k, field, expand=expand_at):
+    """Enumerate the first k coefficients by power-series lifting in the supplied field."""
+    pending, roots = [(Q, ())], set()
+    while pending:
+        poly, prefix = pending.pop()
         if len(prefix) == k:
-            # Without dividing, prior substitutions give Q(X,P(X)+X^k Y).
-            # Cancellation of common X powers cannot change whether Y=0 is a root.
+            # Common powers of X do not change whether Y=0 is a polynomial root.
             if all(b for _, b in poly):
-                yield prefix
-            return
+                roots.add(prefix)
+            continue
         shift = min(a for a, _ in poly)
         normalized = {(a-shift, b): v for (a, b), v in poly.items()}
         at_zero = [normalized.get((0, b), 0) for b in range(1+max(b for _, b in poly))]
         for c in range(field.q):
             if field.evaluate(at_zero, c) == 0:
-                yield from extend(expand_at(normalized, c, field), prefix+(c,))
-    return set(extend(Q, ()))
+                pending.append((expand(normalized, c, field), prefix+(c,)))
+    return roots
 
 
 def compose(Q, message, field):
