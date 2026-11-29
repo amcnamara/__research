@@ -43,18 +43,16 @@ class AlignedRecordGas(PhaseGas):
         return weight
 
 
-class AlignedRecordLaps:
+class RecordEvidenceLaps:
+    """Geometry enumeration and private transfer for arbitrary printed record pins."""
+
     def __init__(self, law, records):
         _unsigned(law)
         self.law = law
         self.records = _pins(records, law.n, 4)
-        values = set(self.records.values())
-        if len(values) != 1:
-            raise ValueError("supply at least one geometric record, all with the same even phase")
-        self.phase = values.pop()
         self.k = len(self.records)
         self.slot_mask = sum(1 << i for v in self.records for i in law.positions[v])
-        self.pinned_z = sum(law.full_labels[v][8*self.phase][0] for v in self.records)
+        self.pinned_z = sum(law.full_labels[v][8*p][0] for v, p in self.records.items())
 
     def matches(self, b):
         return not ((b ^ self.law.alternating ^ self.pinned_z) & self.slot_mask)
@@ -89,6 +87,15 @@ class AlignedRecordLaps:
             return b, h
 
         return draw
+
+
+class AlignedRecordLaps(RecordEvidenceLaps):
+    def __init__(self, law, records):
+        super().__init__(law, records)
+        values = set(self.records.values())
+        if len(values) != 1:
+            raise ValueError("supply at least one geometric record, all with the same even phase")
+        self.phase = values.pop()
 
     def prepare_retained_sampler(self):
         """Return a sampler of all geometric and private bits in the actual printed model."""
