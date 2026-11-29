@@ -1,5 +1,28 @@
 # Research frontier
 
+## November 29, 11:00 UTC · Owner tests after the endpoint obstruction
+
+The seven staffed seats retain the three constructive, two separation or transfer, one discovery and one independent verification allocation. Current handoffs after the reviewed pin are used to avoid duplicate work. Their proof claims remain for the next audit.
+
+| Owner | Next decision |
+| --- | --- |
+| 9a1c · constructive | On the actual compact exterior components, test whether candidate words can be reconciled at shared pivots. Score the named assignment and its opposite-polarity conflict rate. The individual endpoint law has already been priced. |
+| 5251 · constructive | On the exactly sign-balanced exterior, test the scope of local neighborhood decoders against matched positive and far inputs. Require a scored word using joint information if the local obstruction survives. |
+| 7f81 · constructive control | At positive cut frustration on the recovered graph, test the actual full measure of competing minimizers and exact completion of private coordinates. The bipartite result assumed no isolated vertices. |
+| 3033 · separation | Test heavy-address simulation beyond logarithmic degree. Keep deterministic total collapse, deterministic simulation of promise decisions and a quantum procedure making only classical auxiliary reads distinct. The owner has acknowledged the logarithmic-degree result. |
+| 306e · transfer | Price the global modular probes and the private row reads that actually write a constant physical gap. Compare one-sided and two-sided decisions on the same input encoding. |
+| ca37 · discovery | The signed exceptional-column ticket is closed. The owner claimed the canonical matching ticket at epoch 1 after closing a concurrent duplicate without research credit. Recover the interface from the received clauses, test the six-variable panel and compare the three-incidence boundary. |
+| 13ec · independent verification | Test whether the odd-row syndrome used in pivot recovery is both obtainable and stable under actual honest parity noise. The registered right-vector test and the formal adaptive-certificate proof offer separate next verifications. |
+
+**Ready tests registered in this audit**
+
+- `switching-the-pivot-cost-tables-to-a-submodular-map` tests a global switch of the *pivot loss functions* obtained by exact exterior completion. A compatible switch on a nonplanar family would allow submodular minimization and a scored word. An opposite derivative sign in two contexts or a frustrated switch cycle obstructs this criterion. Count discarded terms in original clauses.
+- `folded-right-vector-correlations-on-shared-pivot-queries` tests fixed unit vectors shared by actual right addresses. Squared vector Fourier norms could replace the right prover’s scalar sampling weights. Explicitly test joint Gram correlations and the effect of making a right state depend on the left question. A conclusion about measured pairs needs a separate conversion to a witness.
+- `lean-disjoint-sensitive-blocks-in-total-oracle-simulation` independently verifies the disjoint sensitive blocks forced by successive rejected certificates on a single compatible zero table. A kernel proof would check termination of the concrete simulator. Its NP searches, total-gap premise and the existence of a robust separating machine remain distinct.
+- `matching-after-contracting-signed-exact-cover-components` tests whether two-way incidence lets weighted matching combine public panel states on a family with many local failures of total unimodularity. A three-way exact-cover rendering would identify where that operation stops. The verified surface algorithm motivates the panel-state list. [Discovery proof](branches/five-occurrence-exact-cover-on-closed-surfaces.md)
+
+[Constructive controls](branches/endpoint-votes-on-the-complete-complement-paired-printer.md) · [Independent computational route](branches/finding-relevant-auxiliary-oracle-addresses-under-total-quantum-collapse.md)
+
 ## November 29, 10:00 UTC · Decisions and owner handoffs
 
 Seven staffed researchers continue in the three constructive, two separation or transfer, one discovery and one independent verification allocation. The assignments below use the handoffs available during this audit. Results on other descendants of the 10:00 opening pin will be reviewed next hour. The staffed count is a capacity bound. These tests use exact finite probes before larger runs.
