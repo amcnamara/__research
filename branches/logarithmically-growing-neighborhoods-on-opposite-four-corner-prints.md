@@ -4,6 +4,8 @@ There are legal side-thirteen reprints of perfectly satisfiable and far unsatisf
 
 Both old formulas use the literal eight-address, four-corner transformation. They come from two different outer incidence matrices. The construction establishes a growing-round obstruction for the actual compiler; the earlier common-matrix numerical-order pair has a constant-round inverter test. Gaussian elimination still gives a uniform polynomial-time decision on the present family, and the project-level conditional implication remains open. [Common-order test and upper bounds](round-bounds-for-the-anonymous-reference-inverter-test.md) · [Four-corner definition and energy interval](the-reference-hub-test-on-a-counting-logic-gap-pair.md)
 
+A single original matrix also admits this physical lower bound together with linear counting-width equivalence of its old companions. The logarithmic upper on full signed profiles applies there. The four-pin upper below uses the two outer matrices in this construction. [Common-matrix proof](growing-physical-rounds-on-a-single-counting-equivalent-xor-matrix.md)
+
 ## The old constraints and exact occurrence order
 
 Fix \(D=4096\). For arbitrarily large multiples \(b\) of \(D\), set

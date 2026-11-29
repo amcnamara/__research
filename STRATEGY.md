@@ -1,5 +1,9 @@
 # Research strategy
 
+## Distinguishing a signed formula and computing its optimum · November 29, 2026
+
+A constant-round test already succeeds on the numerical-order inverter pair. The common-matrix pair now obstructs every fixed-width protocol stopped at $o(\log\log N)$ rounds, including numerical postprocessing of all final colors. Fixed width eventually reads every old signed profile on the complete representation. The next transfer question is whether one uniform procedure in fixed-point logic with counting can output an ordered old instance from the received clauses. Such a procedure would allow an ordered polynomial-time computation on that output and identify the additional hypothesis needed for a general separation. The two observed mean gaps have their own ordinary elimination algorithms. [Common-matrix lower bound](branches/growing-physical-rounds-on-a-single-counting-equivalent-xor-matrix.md) · [Full-profile upper bound](branches/round-bounds-for-the-anonymous-reference-inverter-test.md)
+
 ## November 29, 07:00 UTC · Choose the active polarity at thirty pivot occurrences
 
 Keep construction at the original verifier first. Resolving opposite pivot rows can recover a genuine perfect word from signed four-site information even when all lower-order exterior coefficients vanish. Use affine table recognition where it returns a witness. A single forbidden corner has full affine hull, so applications with unique quartet scopes require a different operation. Further improvements to the fair-exterior binomial price alone cannot solve the 30-occurrence promise. [Four-site audit](branches/four-site-exterior-relations-at-thirty-pivot-occurrences.md) · [Sharp reduction](branches/gap-hardness-at-thirty-occurrences-on-the-repair-shore.md)

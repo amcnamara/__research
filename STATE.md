@@ -1,5 +1,9 @@
 # Research state
 
+## Counting rounds on the two anonymous printers · November 29, 2026
+
+The numerical-order inverter count separates the protected four-corner pair in constant ordered-pair rounds. On a different legal layout with four high variables, distinguishing perfect from far takes $\Theta(\log\log N)$ rounds at sufficient fixed width. On a single original XOR matrix its two Atserias–Dawar companions agree at old counting width $\Omega(m)$ at every depth, yet their physical prints agree for $\Omega(\log\log N)$ rounds at every fixed width and eventually separate in $O(\log N)$. Their physical means differ by more than twice the prescribed tolerance on both printers. The common-matrix lower bound uses half-row-invariant edge colors on the reference and the third-shore wires. [Numerical pair and general upper](branches/round-bounds-for-the-anonymous-reference-inverter-test.md) · [Matching depth on four high variables](branches/logarithmically-growing-neighborhoods-on-opposite-four-corner-prints.md) · [One common matrix](branches/growing-physical-rounds-on-a-single-counting-equivalent-xor-matrix.md)
+
 ## Deterministic sparse supports for adversarial signs · November 29, 2026
 
 Path tables between expanding neighborhoods give a degree-four unsigned certificate, so every signing of an explicit connected regular simple support admits a certified constructor at linear size and suitably large fixed occurrence. The coupled six-type word has optimum one versus majority loss two on its smallest print. Its typed parser returned the positive optimum through both complete microscopic printers. On the actual thirty-pivot promise, its matching-star structure instead forces true unsigned discrepancy above $0.036$ even with arbitrary exterior sharing. [Sparse constructor and pivot test](branches/explicit-linear-regular-supports-for-every-signed-clause-table.md)
