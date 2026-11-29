@@ -32,11 +32,31 @@ def raw_table(a, b, c):
 RAW_TABLES = [raw_table(i & 3, (i >> 2) & 3, i >> 4) for i in range(64)]
 
 
+def clause_gate_blocks(clauses):
+    """Yield the ordered gates for each old clause, using the printer's wire names."""
+    fresh = max(abs(v) for clause in clauses for v in clause) + 1
+    for clause in clauses:
+        gates = []
+        false_bits = []
+        for literal in clause:
+            if literal < 0:
+                false_bits.append(-literal)
+            else:
+                gates.append((literal, literal, fresh, 1))
+                false_bits.append(fresh)
+                fresh += 1
+        gates.append((false_bits[0], false_bits[1], fresh, 0))
+        gates.append((fresh, false_bits[2], 0, 0))
+        fresh += 1
+        yield gates
+
+
 class RobustMatchingLift(MatchingCircuitLift):
-    def __init__(self, clauses, hub_side=17):
+    def __init__(self, clauses, hub_side=17, reference_links=colored_links):
         if type(hub_side) is not int or hub_side < 7 or hub_side % 2 == 0:
             raise ValueError("the clean synchronization module needs odd side at least seven")
         self.hub_side = hub_side
+        self.reference_links = reference_links
         self.clauses = tuple(tuple(c) for c in clauses)
         if (not self.clauses or any(len(c) != 3 or any(type(x) is not int or not x for x in c)
                                    for c in self.clauses)):
@@ -45,22 +65,10 @@ class RobustMatchingLift(MatchingCircuitLift):
         gates = []
         self.derived = []
         self.clause_gates = []
-        fresh = max(self.variables) + 1
-        for clause in self.clauses:
+        for block in clause_gate_blocks(self.clauses):
             start = len(gates)
-            false_bits = []
-            for lit in clause:
-                if lit < 0:
-                    false_bits.append(-lit)
-                else:
-                    gates.append((lit, lit, fresh, 1))
-                    self.derived.append(gates[-1])
-                    false_bits.append(fresh)
-                    fresh += 1
-            gates.append((false_bits[0], false_bits[1], fresh, 0))
-            self.derived.append(gates[-1])
-            gates.append((fresh, false_bits[2], 0, 0))
-            fresh += 1
+            gates.extend(block)
+            self.derived.extend(block[:-1])
             self.clause_gates.append((start, len(gates)))
         super().__init__(gates)
         for mod in self.modules[len(self.labels):]:
@@ -80,7 +88,8 @@ class RobustMatchingLift(MatchingCircuitLift):
                 self.modules.append([[next_cell + q*s + i for i in range(q)] for s in range(3)])
                 next_cell += 3*q
                 self.hub_for.append(wire)
-            for a, b, color in colored_links(side):
+            links = self.reference_links if wire == 0 else colored_links
+            for a, b, color in links(side):
                 shore, coord = divmod(color, 6)
                 self.modules[start+b][shore][coord] = self.modules[start+a][shore][coord]
             for i, m in enumerate(path):
