@@ -1,6 +1,6 @@
 """Exact positive-cell, tensor-return, signed circuit and complete native moment controls."""
 
-from collections import Counter, defaultdict
+from collections import defaultdict
 from fractions import Fraction as F
 from itertools import product
 from math import comb, prod
@@ -172,6 +172,9 @@ def native_checks(decorated):
     floor = (576986754966,598926380368)[decorated]
     assert F(floor,10**12) < kappa < face < F(floor+1,10**12)
     assert t**9/129600 > F(1,2**2322)
+    rare_word = prod(F(groups[z][7],sum(groups[z]))**6 for z in ((1,1,1),(2,2,2)))
+    assert rare_word == (1+t)**-18 * (1+t*t)**-18
+    assert rare_word**2 / F(85,8**12) > 808_000_000
     field_index = [sum(v*s for v,s in zip(private_fields(z,decorated),(9,3,1)))
                    for z in range(len(packet.weights))]
     rng = Random(2026)
