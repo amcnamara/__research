@@ -1,5 +1,9 @@
 # Research state
 
+## A graph constructor and the price of covering the balanced reduction · November 29, 2026
+
+A graphic representation of the original ternary rows gives a deterministic strict passing word whenever some assignment has at most $s/4096$ parity errors. Exact minimization of those errors is NP-hard even on connected, growing-girth 15+15 inputs with a perfect ordinary word. On the actual nonempty balanced reduction, a single smoothed star eventually requires thirty regular matroid pieces, by Knauer’s v2 circuit-basis theorem. Thirty independent pieces suffice across the entire pure formula. The labels shared by those pieces still need one compatible word. [Signed-cut constructor and hardness](branches/signed-cut-decoding-on-cographic-row-syndromes.md) · [Sharp cover on the actual tables](branches/thirty-regular-parts-are-necessary-in-a-single-balanced-clone-table.md)
+
 ## Exact graph correction and its exclusion on the balanced source · November 29, 2026
 
 A labelled graph realizing the row-error syndrome can be recovered from the signed clauses and gives an exact minimum parity correction by a minimum $T$-join. Every nonempty hard balanced core, including its almost-odd YES signings, already has too many independent dependencies to admit that graph. At growing girth any graphic subset retains at most a $1/30+\delta+o(1)$ fraction of the prejoin core, with the explicit square-cloud correction $\delta$. On separate connected 15+15 prisms the method decodes nonzero syndromes without an exterior transport chart. [Graphic row syndromes on the actual hard core](branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md)

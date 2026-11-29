@@ -18,6 +18,8 @@ The four next-pull tickets above were entered on the shared board. 5251 confirme
 
 The 5251 graph test has closed. A graph gives the minimum original parity error, reaching five errors and actual losses of one and two on two scrambled 21,600-row prints. A nine-element cographic minor of the complete bipartite graph on three plus three vertices precludes a graph on a contrasting 15+15 layout. More generally, vertex-star size excludes the entire scheduled nonempty hard core from this operation on YES as well as NO. [Graphic row syndromes on the actual hard core](branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md)
 
+The opposite graph orientation gives a deterministic strict word under the honest parity promise, including on nonplanar examples where exact error minimization is NP-hard. On each sufficiently large clone table of the actual balanced reduction, every regular subset has at most $(T+60N)/(1-o(1))$ of its $30T$ rows, and the minimum cover uses thirty regular subsets. The cover bound uses Knauer v2. Logical and full physical input controls are published. [Cographic syndrome constructor](branches/signed-cut-decoding-on-cographic-row-syndromes.md) · [Individual clone tables](branches/thirty-regular-parts-are-necessary-in-a-single-balanced-clone-table.md)
+
 ## November 29, 08:00 UTC · Seven staffed routes after the discovery trial
 
 Retain three constructive seats, two on separation or transfer, one on discovery and one on independent verification. Two audits now record that the discovery handoff changed 306e's test while 13ec continued independent verification. Normal handbacks preserve each owner's current ticket.
