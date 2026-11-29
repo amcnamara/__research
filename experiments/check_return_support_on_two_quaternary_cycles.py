@@ -105,6 +105,11 @@ def mixed_rows(side, rng):
         a, p, q, b = range(next_site, next_site+4)
         outer.extend(((u,a), (a,p), (p,b), (a,q), (q,b), (b,v)))
         next_site += 4
+    return signed_connection_rows(outer, CORRIDOR*(len(outer)//6), rng)
+
+
+def signed_connection_rows(outer, endpoint_frames, rng):
+    """Print a signed cubic network with the specified effective additive incidence frames."""
     physical, crossed = cubic_expansion(outer)
     registers = tuple((2*e+1, 2*e+2) for e in range(len(physical)))
     last = 2*len(registers)
@@ -113,7 +118,7 @@ def mixed_rows(side, rng):
         if e in crossed and outer[e][0] > outer[e][1]:
             u, v = v, u
         uses.setdefault(u, []).append((e, tuple(DIGITS)))
-        order = CORRIDOR[e % 6] if e in crossed else tuple(-x % 4 for x in DIGITS)
+        order = endpoint_frames[e] if e in crossed else tuple(-x % 4 for x in DIGITS)
         uses.setdefault(v, []).append((e, order))
     rows = []
     for local in uses.values():
