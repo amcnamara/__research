@@ -99,12 +99,13 @@ class WeakProjectiveSites:
     def weak_law(self):
         return WeakEnergyTable(self)
 
-    def relative_orbit_sum(self, epsilon):
+    def relative_orbit_sum(self, epsilon, weak_law=None):
         epsilon=Q(epsilon)
         if not 0<epsilon<=1:
             raise ValueError("relative tolerance must belong to (0,1]")
+        law=self.weak_law if weak_law is None else weak_law
         if self.outside_tail<=epsilon/3:
-            return self.weak_law.relative_sum(epsilon/3)
+            return law.relative_sum(epsilon/3)
         free = [a for a in range(1,self.g.order) if a&(a-1)]
         syn = self.signs
         hist=Counter()
@@ -113,7 +114,7 @@ class WeakProjectiveSites:
                 a=free[(i&-i).bit_length()-1]
                 syn ^= self.g.stars[a]
             hist[syn.bit_count()] += 1
-        return sum(n*self.ratio**(e-self.weak_law.minimum) for e,n in hist.items())
+        return sum(n*self.ratio**(e-law.minimum) for e,n in hist.items())
 
 
 class WeakEnergyTable:
