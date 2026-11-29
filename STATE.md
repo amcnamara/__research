@@ -1,5 +1,9 @@
 # Research state
 
+## Parent arity on three-partite exact covers · November 29, 2026
+
+A connected degree-three hypergraph has \(2r\) given matchings that cover every triple. Fewer than \(r\) valid parents cannot create an absent column type, while two rounds with \(r\) parents generate every witness. On a 34,400-bit proper source a child allowed to insert new triples beyond its entire parent union needs 138 insertions to reach a first column with three parents and 142 to reach every witness. Two parents need 396 and 404. Directly reusable independent fair masks have their own logarithmic arity threshold. [Construction and full costs](branches/prescribed-parent-arity-in-three-partite-exact-covers.md) · [Exact insertion budgets and fair parents](branches/repairing-the-union-of-exact-cover-parents.md)
+
 ## The explicit vote-pin obstruction decodes from its received clauses · November 29, 2026
 
 Identical primal neighborhoods expose the paired sites in the explicit linear slope source. Clean four-row groups reveal pairwise differences between the paired bits, and a three-to-one comparison locates each corrupted row. After arbitrary renamings, sign switches and literal permutations, the decoder recovered all 1,154 hidden matching errors on the 1,329,408-row input and gave a perfect word with zero loss on both full native witness extensions. The criterion also works on general paired-site lifts whose clean groups connect the required differences. One bounded-degree connected input has $4^k$ indistinguishable matching explanations with perfect words. [Decoder, proof and complete native checks](branches/recovering-a-hidden-matching-from-four-row-fibers.md)
