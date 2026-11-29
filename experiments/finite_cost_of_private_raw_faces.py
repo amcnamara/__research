@@ -79,18 +79,20 @@ def face_bounds(masses, rows, cap, bits=128):
 
 def native_tables(decorated):
     packet = native_packet(decorated)
-    warm, cold = Counter(), Counter()
+    warm, cold, private = Counter(), Counter(), Counter()
     maximum = max(max(row) for row in packet.weights)
     for z, row in enumerate(packet.weights):
         fields = private_fields(z, decorated)
         face = [y for y in range(8) if all(not d or y >> i & 1 for i, d in enumerate(fields))]
         assert all(row[y] == row[7] for y in face)
         warm[len(face)] += len(face) * row[7]
+        private[len(face)] += sum(row)
         if row[7] == maximum:
             assert sum(w == maximum for w in row) == len(face)
             cold[len(face)] += len(face)
     return ({k: Fraction(w, packet.total) for k,w in warm.items()},
-            {k: Fraction(w, sum(cold.values())) for k,w in cold.items()}, dict(cold))
+            {k: Fraction(w, sum(cold.values())) for k,w in cold.items()}, dict(cold),
+            {k: Fraction(w, packet.total) for k,w in private.items()})
 
 
 def exact_small_faces():
@@ -116,10 +118,51 @@ def exact_small_faces():
     return checks
 
 
+def translated_face_controls():
+    """Check all conditional outputs of two projected translated faces on two rows."""
+    from raw_bit_degree_for_independent_or_clauses import walsh_transform
+    fields = ((1,0,0), (0,2,1))
+    odds = Fraction(1,4)
+    words = tuple(product(range(8), repeat=2))
+    counts = [sum(bool(m) for m in word) for word in words]
+    eligible = []
+    for field in fields:
+        forced = sum(1 << i for i, d in enumerate(field) if d)
+        orientations = []
+        for v in range(8):
+            if v & ~forced:
+                continue
+            probability = prod((1 if v >> i & 1 else odds**d)/(1+odds**d)
+                               for i,d in enumerate(field) if d)
+            orientations.append((v, forced, probability))
+        eligible.append(orientations)
+    checks = 0
+    for cap in range(3):
+        target = [Fraction(0) for _ in words]
+        proposal = [Fraction(0) for _ in words]
+        hit = Fraction(return_numerator((4,2),(1,1),cap),64)
+        for choice in product(*eligible):
+            weight = prod(p for _,_,p in choice)
+            inside = [all(y & mask == v for y,(v,mask,_) in zip(word,choice)) for word in words]
+            spec = walsh_transform(list(map(int,inside)))
+            amp = walsh_transform([v if j<=cap else 0 for v,j in zip(spec,counts)])
+            norm = sum(v*v for v in amp)
+            for i,v in enumerate(amp):
+                target[i] += weight * inside[i]/sum(inside)
+                proposal[i] += weight * v*v/norm
+        assert sum(target) == sum(proposal) == 1
+        for want,got in zip(target,proposal):
+            assert got >= hit*want > 0
+            checks += 1
+    return checks
+
+
 if __name__ == "__main__":
-    print("Exact projected face atoms", exact_small_faces())
+    print("Exact projected face atoms and translated thermal comparisons",
+          exact_small_faces(), translated_face_controls())
     for decorated, floor in ((False,153404999825689160536), (True,161979633765869272695)):
-        warm, cold, ground = native_tables(decorated)
+        warm, cold, ground, private = native_tables(decorated)
+        assert sum(private.values()) == 1 and 0 < private[8] < Fraction(2**16, 2**256)
         lower, upper = face_bounds(warm, 2, 1, bits=320)
         assert Fraction(floor,10**20) < lower <= upper < Fraction(floor+1,10**20)
         assert upper-lower < Fraction(2,10**75)
