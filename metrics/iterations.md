@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Unrestricted-occurrence projective field threshold, November 29, 2026.** Signed 8b536679 passed 3,360 subset capacity checks, 660 pin alignments, 56,592 literal scores over three fields, 1,867 restrictions, 92,400 connected clause evaluations and 32,714 growing printed rows. Both earlier path and parity-reduction suites passed from the same archive. The updated scorer exercised both exact endpoints for two precision budgets. [Proof and checker](../branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md)
+
 **Sign alignment on actual signed field scores, November 29, 2026.** Signed bb85406e reproduced 2,986 ranks, the sign difference at fourteen prime powers, twelve two-port transfer matrices and eight exhaustive two-cell counts. The forest counter passed 1,325,324 direct activities and the complete mixed chain of 1,025 names. [Proof and finite controls](../branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
 
 **Signed phases in full cyclic clause tables, November 29, 2026.** Signed 88161927 passed clean-archive replay of 33,024 translated identities, 256 Fourier decompositions, six recovery fixtures, 24 empirical response menus, 471 obstruction cells, 7,656 quadratic translations, 8,256 mixed polynomial degrees and 1,329,280 numbered parity rows. A 264-bit prime has a compressed analytic far-NO certificate. The small YES companions were checked against exact corner inventories. [Proof and literal replay](../branches/signed-phase-components-of-full-cyclic-clause-tables.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## The cube-root field threshold on all signed occurrences · November 29, 2026
+
+For every signed 3-CNF on $N$ named bits over any finite field, the exact witness scalar is nonzero on at most $\exp[-N/(224(q+1)^3)]$ of uniform independent projective activities. At width two the denominator is $12(q+1)^2$. Over binary fields, connected proper bounded-occurrence examples attain $\exp[-\Theta(1/(q+1)+N/(q+1)^w)]$ for both widths. This closes the field exponent for two-thirds full-score prediction at arbitrary occurrence. The upper and parity-hard sides use different constant multiples of the cube root. Uniform quantum prediction on the hard side remains open. [Graded packing and matching connected inputs](branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md)
+
 ## Actual projective support on clause forests · November 29, 2026
 
 Making all literals positive maximizes the chance that no clause is fully pinned false, for every fixed set of scopes. On a connected ternary incidence tree with at most two occurrences per name, flipping one sign per four-row cell increases the actual nonzero field-score probability over GF(2) by an exponential factor, while the pin-avoidance probability decreases by an exponential factor. An exact integer recursion evaluates the score support on arbitrary signed incidence forests at every prime power, including unbounded clause width and site degree. [Alignment proof and forest counter](branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
@@ -24,7 +28,7 @@ For connected pair-linear sources with at most six occurrences and at least 370 
 
 ## Projective field scores through shared variables · November 29, 2026
 
-Returning zero predicts the exact witness score with error at most $\exp[-\alpha N/(q+1)^3]$ on every signed ternary formula whose scopes have a fractional matching of weight $\alpha N$. All regular ternary scopes have $\alpha=1/3$, even at unbounded occurrence. At a single hub the exact support on signed stars vanishes whenever $q=o(N)$. With a bounded set of shared variables and bounded residual components a projective table computes the exact probability in polynomial time in input length and field order. The unrestricted field exponent remains open. [Bound, exact star and counter](branches/typical-zero-field-scores-after-separating-shared-variables.md)
+Returning zero predicts the exact witness score with error at most $\exp[-\alpha N/(q+1)^3]$ on every signed ternary formula whose scopes have a fractional matching of weight $\alpha N$. All regular ternary scopes have $\alpha=1/3$, even at unbounded occurrence. At a single hub the exact support on signed stars vanishes whenever $q=o(N)$. With a bounded set of shared variables and bounded residual components a projective table computes the exact probability in polynomial time in input length and field order. Graded clause packings now prove the cube-root exponent on all incidences. [Graded packing and matching connected inputs](branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md) [Bound, exact star and counter](branches/typical-zero-field-scores-after-separating-shared-variables.md)
 
 ## Calibrating the full robust row mean from original loss · November 29, 2026
 
@@ -82,7 +86,7 @@ At degree two, exact transfer draws every bit with arbitrary leaf evidence. At d
 
 ## Typical field scores on fully named proper 3-CNFs · November 29, 2026
 
-For every formula the full scalar is nonzero on at most $\exp[-N/(5(q+1)^6)]$ of independent projective weights. A clause-based deterministic scorer also achieves error $2^{-b}$ in $2^{O((q+1)^5 b)}\operatorname{poly}(|F|,q,b)$ time. On connected maximum-occurrence-eight prints a cube-root field order marks a sharp power. Below a sufficiently small multiple of $N^{1/3}$, zero is correct on two thirds of queries. Above a sufficiently large multiple, a uniform quantum scorer at that accuracy would compute parity-P. All newly printed path and pad activities are included. [Support, ternary padding and the parity reduction](branches/typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
+The initial matching-cover recursion supplies a uniform bound at every occurrence degree. The strengthened scorer achieves error $2^{-b}$ in $2^{O((q+1)^3 b)}\operatorname{poly}(|F|,q,b)$ time. On connected maximum-occurrence-eight prints a cube-root field order marks a sharp power. Below a sufficiently small multiple of $N^{1/3}$, zero is correct on two thirds of queries. Above a sufficiently large multiple, a uniform quantum scorer at that accuracy would compute parity-P. All newly printed path and pad activities are included. [Support, ternary padding and the parity reduction](branches/typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
 
 ## Product-weight parity queries to SAT witnesses · November 29, 2026
 

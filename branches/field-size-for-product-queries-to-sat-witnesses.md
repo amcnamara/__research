@@ -87,7 +87,7 @@ For just the nonzero flag at \(q\ge8n\), every YES has flag one with probability
 
 ## Smaller fields on named clauses
 
-On connected proper 3-CNFs of maximum occurrence eight, a ternary NAE path extends the preceding average-score parity reduction to fields above a sufficiently large multiple of $N^{1/3}$. Disjoint clauses give a uniform zero predictor below a small multiple of the same scale. At unrestricted degree a matching-cover recursion proves typical zero below field power $1/6$. [Proof and actual path weights](typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
+On connected proper 3-CNFs of maximum occurrence eight, a ternary NAE path extends the preceding average-score parity reduction to fields above a sufficiently large multiple of $N^{1/3}$. Disjoint clauses give a uniform zero predictor below a small multiple of the same scale. At unrestricted degree the subsequent graded-packing proof gives the same cube-root upper power. [Unrestricted support theorem](the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md) [Proof and actual path weights](typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
 
 ## Reproducible checks
 
