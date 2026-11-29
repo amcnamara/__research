@@ -143,16 +143,20 @@ class ParityHeatBath:
         else:
             state[i] = -1
 
-    def draw(self, rng):
-        n = len(self.names)
-        if self.uniform:
-            return {v: rng.randrange(2) for v in self.names}
+    def draw(self, rng, pins=None):
+        pins = {} if pins is None else pins
+        if not pins.keys() <= set(self.names) or any(v not in (0, 1) for v in pins.values()):
+            raise ValueError("expected Boolean pins on raw source names")
+        free = [i for i, name in enumerate(self.names) if name not in pins]
+        if self.uniform or not free:
+            return {v: pins[v] if v in pins else rng.randrange(2) for v in self.names}
+        initial = [pins.get(v, -1) for v in self.names]
         newer = []
         while True:
-            state = [-1]*n
+            state = initial.copy()
             block = []
             for _ in range(self.block_length):
-                i = rng.randrange(n)
+                i = free[rng.randrange(len(free))]
                 mark = self.tables[i].draw(rng)
                 self.apply(state, i, mark)
                 block.append((i, mark))
@@ -186,9 +190,9 @@ class WarmParityReprint:
         law.coordinates = coordinates
         return law
 
-    def sample_exact(self, rng=None):
+    def sample_exact(self, rng=None, *, pins=None):
         rng = SystemRandom() if rng is None else rng
-        word = complete_source_word(self.clauses, self.decorated, self.t, self.raw.draw(rng), rng)
+        word = complete_source_word(self.clauses, self.decorated, self.t, self.raw.draw(rng, pins), rng)
         if self.coordinates is None:
             return word
         return {abs(v): word[i] ^ (v < 0) for i, v in self.coordinates.items()}
