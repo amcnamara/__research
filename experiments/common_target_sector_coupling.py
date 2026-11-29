@@ -5,26 +5,28 @@ def forward_block(count, steps, accept, rng):
     """Return the composed image of every origin, evaluating only reachable sources."""
     if count < 1 or steps < 0:
         raise ValueError("expected a positive sector count and nonnegative block length")
-    origins = {i: [i] for i in range(count)}
+    origins = [(i, [i]) for i in range(count)]
     for _ in range(steps):
         target = rng.randrange(count)
         arrivals = []
-        for source in tuple(origins):
-            if source != target and accept(source, target):
-                arrivals.append(origins.pop(source))
+        following = []
+        for source, group in origins:
+            if source == target or accept(source, target):
+                arrivals.append(group)
+            else:
+                following.append((source, group))
         if arrivals:
-            if target in origins:
-                arrivals.append(origins.pop(target))
             # Only the smaller lists move. Each copied origin at least doubles
             # its containing list size before it can be copied again.
             largest = max(arrivals, key=len)
             for group in arrivals:
                 if group is not largest:
                     largest.extend(group)
-            origins[target] = largest
+            following.append((target, largest))
+        origins = following
 
     image = [0]*count
-    for state, group in origins.items():
+    for state, group in origins:
         for start in group:
             image[start] = state
     return tuple(image)
