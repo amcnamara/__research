@@ -52,12 +52,15 @@ def isolated_formula(clauses, variables, masks, targets):
     return tuple(rows)
 
 
-def residue_predicates(clauses, coefficients, offset):
+def residue_predicates(clauses, coefficients, offset, *, sites=None):
     """Return proper broad and narrow formulas for residues {0,1} and {0}."""
     original, largest = proper_rows(clauses, None)
     if offset not in (0,1,2) or any(v not in (0,1,2) for v in coefficients):
         raise ValueError("invalid ternary measurement")
-    first = max(largest, len(coefficients)) + 1
+    sites = tuple(range(1,len(coefficients)+1)) if sites is None else tuple(sites)
+    if len(sites)!=len(coefficients) or len(set(sites))!=len(sites) or any(type(v) is not int or v<1 for v in sites):
+        raise ValueError("expected distinct positive checksum sites")
+    first = max(largest, max(sites,default=0)) + 1
     pads = tuple(range(first, first+3))
     rows = list(original) + zero_pad_rows(pads)
     state = tuple(range(first+3, first+6))
@@ -69,8 +72,8 @@ def residue_predicates(clauses, coefficients, offset):
             break
         following = tuple(x+3 for x in state)
         for j, present in enumerate(state):
-            rows.append((-present, i+1, following[j]))
-            rows.append((-present, -(i+1), following[(j+coefficients[i]) % 3]))
+            rows.append((-present, sites[i], following[j]))
+            rows.append((-present, -sites[i], following[(j+coefficients[i]) % 3]))
         state = following
     return (tuple(rows + [(-state[2], pads[0], pads[1])]),
             tuple(rows + [(state[0], pads[0], pads[1])]))
