@@ -136,7 +136,7 @@ Above the cubic or quadratic orbit-size threshold the sufficient finite paramete
 
 ## A physical certificate on perturbed noisy-parity rows · November 29, 2026
 
-Both physical precisions now follow from a fixed-degree certificate on every sufficiently small perturbation of a typical clean fair or planted input, including the connected expurgation. The next test is uniform over all signings on one typical support. Bound the squared rounding loss by comparing products of conditioned moment sequences on the sampled triples and on the complete triple population. [Proof and actual readouts](branches/certifying-the-physical-mean-after-adversarial-ordinary-clause-edits.md)
+All signings and all bounded ternary tables are covered on one typical critical support. Test whether explicit regular simple supports with only linearly many coupled clauses admit the same degree certificate. The candidate averages over two expanding neighborhoods at one middle site. Its finite input must account for loops, repeated scopes, position types and the actual physical tolerances. [Universal predicate rounding](branches/every-adversarial-ternary-predicate-on-one-critical-support.md) · [Density and degree controls](branches/critical-scope-count-and-the-degree-of-the-unsigned-certificate.md)
 
 ## First tests under the research portfolio
 

@@ -1,5 +1,9 @@
 # Research state
 
+## Every predicate on one critical support · November 29, 2026
+
+At any fixed positive density $q/n^{3/2}$, a typical uniform simple support admits a deterministic additive approximation scheme for every ternary predicate table assignment, including signs chosen from the whole hypergraph. On the same support, both physical means retain their original precision after every $2^{-17}$ fraction of individual OR edits. Every satisfiable received input still yields a strict pass after 30% edits. These high-probability widths use the external random-XOR certificate. A deterministic connected simple family at the very same density retains the complete SAT gap. Below criticality the true unsigned discrepancy can vanish while low Boolean moment degrees give discrepancy at least $1-o(1)$. [Universal predicate rounding](branches/every-adversarial-ternary-predicate-on-one-critical-support.md) · [Density and degree controls](branches/critical-scope-count-and-the-degree-of-the-unsigned-certificate.md)
+
 ## Certifying the mean after individual clause edits · November 29, 2026
 
 At every fixed positive critical density, a Boolean relaxation and a scored old word now bracket both registered physical means on simple fair or noisy planted ternary parities. With high probability the same sample tolerates every set of at most $2^{-24}m$ arbitrary original OR edits, including edits that break its four-clause groups. Up to $m/256$ edits still permit a verified strict pass at planted bias at least $3/4$. On arbitrary proper inputs the interval remains sound and the algorithm may abstain. Statistical tightness invokes Schmidhuber and Hastings, v1 Theorem 2.5. [Proof and actual readouts](branches/certifying-the-physical-mean-after-adversarial-ordinary-clause-edits.md)
