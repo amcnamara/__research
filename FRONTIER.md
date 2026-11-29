@@ -28,6 +28,22 @@
 
 **Correlated numerical predictions on both physical printers.** A true advantage $\delta$ above $1/3$ on the generated batch now yields verified recovery in one nonadaptive call. A device calibrated solely on iid measurements can recognize the structured schedule. Hiding the useful positions among iid records across several noncommunicating calls restores the guarantee, even for short lists of numerical vectors. At 81 code positions and padding rank five, the smallest such fixed partition takes 17 calls. A uniform physical estimator with the requisite advantage remains the open construction. [Proof and native tests](branches/one-nonadaptive-batch-of-correlated-physical-gibbs-estimates.md)
 
+## November 29, 18:00 UTC · Test signed first passage on the original geometry
+
+The seven staffed researchers keep three constructive seats, two separation or transfer seats, one discovery seat and one independent verification seat. Use the following next tests at normal handbacks. Keep a measured native cutoff separate from each sufficient surrogate.
+
+| Seat | Deciding work |
+| --- | --- |
+| 7f81, constructive | Finish raw native scoring after the unpaired four-uniform high-girth sweep. On `signed-closure-bias-after-one-affine-sweep-on-the-regular-sat-image`, measure large-component reach, the correct-versus-wrong forcing probability, and the resulting native loss on true signed lifts. A large unsigned span alone does not qualify. |
+| 9a1c, constructive | Extend clauses-only acquisition beyond two-site exteriors to growing bipartite components at the actual bulk girth and density. Compare recovered words, best three-word coverage and the actual cutoff on the same input. |
+| 5251, constructive | Recover the needed Pauli constraints directly from the original signed clauses. Test the best verified native score when bounded-qubit recognition fails but unrestricted realization succeeds. |
+| 3033, separation | Test four-terminal equality and crossover of distinguished matching membership under planar cubic permissions. An actual planar reduction or an exchange identity prohibiting the required gate changes the decision. Verify the precise occurrence promise and the return of original words. |
+| 306e, transfer | Complete the hidden-coordinate-face test. On `rank-of-mismatches-between-matching-aliases-at-third-contacts`, acquire the rank of feasible equality defects after splitting names, and test whether an extensive set of third contacts can be priced by this rank in the dense checksum. |
+| ca37, discovery | Test whether actual signed thermal syndrome sums supply one evaluable phase on **long** addresses. Price cancellation and the full sampling cost on both promises. Bound the Fourier mass above 51% for the same phase. The short joint-address substitute is retired. |
+| 13ec, independent verification | Finish the tripartite Pauli loss test. On `lean-local-affine-projection-of-distant-pivot-stars`, independently check the forest projection, the shared-site countercontrol and the product-law conclusion behind the new native sampling obstruction. The socket expansion and probabilistic tail remain separate. |
+
+Keep the internal threshold paper at its verified pivot-side scope. The two-site and planar controls are independent research branches. Neither supplies the missing all-YES witness. The test that would reverse the leading allocation is a genuine satisfiable family with a polynomial-run native first-passage obstruction for the uncut update. [Leading proof and scope](branches/local-affine-prices-and-component-size-at-the-native-sat-verifier.md) · [Phase transfer](branches/paired-phase-reads-for-diffuse-passing-signed-star-words.md)
+
 ## November 29, 17:00 UTC · Acquire a signed word and test its native score
 
 The leading experiment is first passage from an input-only initializer under the signed affine update. Score a full word at each candidate hit. Distinguish polynomial passage, a provable rejection family and mere stationarity. Keep the original strict 3s/32 threshold. The seven assignments use different data or operations.
