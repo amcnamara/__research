@@ -1,5 +1,9 @@
 # Research state
 
+## Ordinary words in imperfect whole-star fibers · November 29, 2026
+
+Given an attainable profile with $b$ surviving binary rows and optimum $k$, two robust Max-2SAT rounds give a strict original word with probability at least $3/4$ when $bk\le s^2/25600$. A received-name rule produced passing words even when two-SAT rejected perfection. On a connected near-odd perfect control at the original degree and logarithmic girth, every sixty-approximate nearest whole-star profile still fails after 1% exterior edits. Its unique nearest profile misses just $2h$ checks across $h$ sheets. The complete SAT-dependent input still needs a method for choosing a profile with low ordinary loss. [Imperfect fibers](branches/ordinary-words-in-imperfect-whole-star-fibers.md) · [Numerical rounding](branches/a-numerical-robust-max-2sat-bound-for-a-whole-star-fiber.md) · [Nearest-profile obstruction](branches/the-nearest-whole-star-profile-can-force-native-failure-at-logarithmic-girth.md)
+
 ## Conditioning the regular SAT moments · November 29, 2026
 
 On typical satisfiable spaced lifts, only $O(Dt)$ site names can acquire a first or pair correlation after $t$ adaptive parity observations on the canonical zero-loss solution, provided the span of their supports fits its degree. The rank can grow proportionally to the lift replication before a fresh conditional Gaussian has more than exponentially small verifier success. This allows a positive fraction of exterior edits after the draw. In a different connected family, one pivot fixes all pair differences, and signed-window reconstruction from the clauses gives a perfect microscopic word on both printers despite an unavoidable $s/60$ parity errors. [Rank bound and verifier](branches/conditioning-zero-loss-native-moments-on-a-few-parity-observations.md) · [Input-only constructor](branches/one-pivot-unlocks-independent-exterior-pairs-in-a-signed-window.md)
