@@ -50,7 +50,7 @@ A public packing of possible errors now gives a linear-read decoder on a high-gi
 
 ## Can the eligible-path likelihood certify a native split-walk pass? · November 29, 01:34 UTC
 
-A logarithmic bound on recurrent cells per individual lineage gives a perfect printed word in polynomial time. Each successful eligible path has an exactly computable likelihood under the original uniform marked walk. Does a polynomial fraction of the eligible measure pass at inverse-polynomial weight for any such bound, or can one directly control the population of large recurrent lineages? At 131,072 updates on a 64-cell control the aggregate graph was strongly connected while the largest component on a live ancestry had only three cells. [Honest histories and six priced paths](branches/ancestral-returns-before-passage-in-the-native-split-walk.md)
+Does the unrestricted resplit walk reach the sparse-core or near-cutoff region in polynomial time? From the passive law, any fixed hop veto has exponentially small pass weight on every layout even with a small linear allowance of exceptions. A family of registered expanders gives the corresponding obstruction for bounded individual recurrence. A logarithmic component cap still finds perfect printed words, and its pass weight at that larger budget remains open. [Ancestral algorithm](branches/ancestral-returns-before-passage-in-the-native-split-walk.md) · [First fixed-clock witnesses and pass mean](branches/early-ancestral-routes-and-the-price-of-a-no-veto-pass.md)
 
 ## How often is the receiving pair occupied on a passive downward excursion? · November 29, 01:16 UTC
 
