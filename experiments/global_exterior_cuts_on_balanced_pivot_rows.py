@@ -161,8 +161,10 @@ class GroupedCycleLift:
 
     def signing(self, kind, rng, swaps=()):
         """Return signed old rows and their specified perfect word, including any chosen paired edits."""
-        if kind not in ("positive","failing","reoriented"):
+        if kind not in ("positive","failing","reoriented","weak"):
             raise ValueError("unknown signing")
+        if kind == "weak" and self.repeats % 256:
+            raise ValueError("the weakly biased signing needs complete batches of 256")
         swaps = set(swaps)
         if kind == "positive" and swaps:
             raise ValueError("paired edits use the near-odd signing")
@@ -170,6 +172,12 @@ class GroupedCycleLift:
             raise ValueError("unknown pivot-sign swap")
         rows, plant = [], {}
         for star in range(self.stars):
+            batch = (star//15)%256
+            count = 3 if kind == "positive" else 7
+            false = 3
+            if kind == "weak":
+                count = 7 if batch < 130 else 8
+                false = 3 if batch < 65 else 4
             for sheet in range(self.sheets):
                 p = 1 + star*self.sheets+sheet
                 z = plant[p] = rng.randrange(2)
@@ -181,7 +189,7 @@ class GroupedCycleLift:
                     x,y = self.sheet_bit(a),self.sheet_bit(b)
                     layer = x ^ y
                     slot = (r-star) % 15
-                    wrong = slot < (3 if kind=="positive" else 7)
+                    wrong = slot < count
                     if kind == "positive":
                         plant[a] = plant[b] = 0
                         n = pivot_bits[r]
@@ -190,13 +198,15 @@ class GroupedCycleLift:
                         plant[a],plant[b] = x,y
                         n = z ^ layer ^ wrong
                         if wrong:
-                            sa = int(kind == "reoriented" or slot >= 3)
+                            sa = int(kind == "reoriented" or slot >= false)
                         else:
                             positive_edges[layer].append(r)
                             sa = 1^x if layer else rng.randrange(2)
                     sb = sa ^ (not wrong)
                     group.append([(-p if n else p), (-a if sa else a), (-b if sb else b)])
                 if kind != "positive":
+                    if count == 8 and (p,7) in swaps:
+                        raise ValueError("there are seven available sign swaps at an eight-reversal pivot")
                     for j,(u,v) in enumerate(zip(*positive_edges)):
                         if (p,j) in swaps:
                             group[u][0] *= -1
