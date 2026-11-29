@@ -1,5 +1,7 @@
 # Research strategy
 
+When renewing a passive-start split-walk bound, retain successive live bits on the same lane at each receiver. A run through a pinned occurrence can force an additional actual failure outside the earlier receiver-cycle calculation. At sparse thresholds, disjoint two-recipient stars nearly double the established lower coefficient. Persistent population at the fixed calibrated fraction still requires recurrent input. [True path and exact clock controls](branches/honest-split-donors-after-the-protected-evidence-disappears.md)
+
 For the sign-balanced three-channel matching compiler at variable temperature, include both legal reference orientations in the known partition scale. Complement the base word when the reference is one, then verify its errors. This avoids an extensive reference penalty and keeps the YES readout valid. The raw parity alone approaches fair when $L(1-t)^4\to0$. [Temperature bounds and exact readouts](branches/temperature-prices-on-the-native-matching-compiler.md)
 
 On a closed degree-two addition network, test the permutation induced by a nonzero digit around a simple cycle. A reflected return fixes one digit. With consistent signs the remaining cycle test is divisibility by three after edge subdivision, which gives a bounded-width prefix sufficient for finding a new word. At degree three even one untranslated output order suffices for Boolean search outside the two known references. [Algorithm and sharp change of degree](branches/a-single-port-order-for-quaternary-witness-search.md)

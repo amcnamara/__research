@@ -1,5 +1,9 @@
 # Research state
 
+## Genuine split-walk donors beyond the earlier receiver certificate · November 29, 2026
+
+Through time 49 and the first $46.8k$ registered updates the actual passive-start walk still exceeds $.50025k$ native failures with exponential confidence. Its original lower donor observations already permit loss below $.4992k$ throughout $[48,49]$. At $60\log k$ those observations have disappeared with high probability while at least $k^{1/3}$ true donors survive. The improved native lower coefficient for the sparse-threshold clock is $90.093129616\ldots$. [True path and exact clock controls](branches/honest-split-donors-after-the-protected-evidence-disappears.md)
+
 ## One auxiliary source bit per intersecting pair · November 29, 2026
 
 On the sign-balanced matching compiler, each pair of intersecting parity rows needs only one private binary mediator. Summing its two values gives an exact table whose remaining single-error factor is constant on every legal matching. Both original printers retain the supplied optimum and the unconditioned SAT readout. Each ten-gate test has 787,806,208 ordinary clauses and the same optimum of 49,125,160. On a connected product control, each cell whose four outer sites share no hidden component costs a sharp factor of approximately 1.2322411 in reverse second moment. [Construction and sharp lower bound](branches/matching-penalties-with-one-private-mediator-and-no-reference.md)
