@@ -8,7 +8,7 @@ from math import comb
 from operator import xor
 from random import Random
 
-from pivots_from_received_row_parities import PivotParityFiber, parity
+from pivots_from_received_row_parities import PivotParityFiber, expected_minority, fair_parity_word, parity
 
 
 def faces():
@@ -133,6 +133,9 @@ def finite_complete_chart(all_faces):
     solver = PivotParityFiber(clauses)
     assert solver.fixed == set(pivots)
     assert len(solver.basis) == len(solver.names) - len(solver.components)
+    named, loss, guarantee = fair_parity_word(clauses, solver.fixed)
+    assert loss == sum(reduce(xor, (named[abs(v)] for v in row)) != signed_rhs(row) for row in clauses)
+    assert loss <= guarantee == F(len(clauses), 4)
     tested = 0
     for target in (pivots[0], pivots[179], pivots[-1]):
         proof = solver.certificate(target)
@@ -286,6 +289,21 @@ def four_bank_kernel():
     return cases
 
 
+def parity_guarantees():
+    cases = 0
+    for d in range(2, 41):
+        m = d // 2
+        threshold = (1 - F(comb(2*m, m), 4**m)) / 2
+        assert expected_minority(d, 0, d) == d*threshold
+        for unknown in range(1, d+1):
+            for ones in range(d-unknown+1):
+                left = expected_minority(d, ones, unknown-1)
+                right = expected_minority(d, ones+1, unknown-1)
+                assert left + right == 2*expected_minority(d, ones, unknown)
+                cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     family = faces()
     cases, words, members = actual_certificates(family)
@@ -295,6 +313,6 @@ if __name__ == "__main__":
     print(f"{cases} exact five-row certificates, {words} lifted bits, {members} genuine indexed rows, "
           f"{rows} shuffled chart clauses, {fibers} full fiber words, {noise} honest noise atoms, "
           f"{edits} copy perturbations, {pairs} honest-word distances, {four_bank_kernel()} four-index kernel tests, "
-          f"and {three_quantum_queries()} quantum parity controls. "
+          f"{three_quantum_queries()} quantum parity controls and {parity_guarantees()} minority recurrences. "
           f"{retained} retained pair types; opposite honest pivot words have normalized syndrome "
           f"distance {float(distance):.9f}.")

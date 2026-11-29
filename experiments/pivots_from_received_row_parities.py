@@ -1,10 +1,64 @@
 """Read forced sites and optimize ordinary clause loss on a supplied feasible parity fiber."""
 
+from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations
+from math import comb
 
 
 def parity(mask):
     return mask.bit_count() & 1
+
+
+@lru_cache(maxsize=32768)
+def expected_minority(size, required_ones, undecided):
+    total = sum(comb(undecided, k) * min(required_ones + k, size - required_ones - k)
+                for k in range(undecided + 1))
+    return Fraction(total, 1 << undecided)
+
+
+def fair_parity_word(clauses, pivots):
+    """Derandomize fair exterior bits, minimizing parity discrepancies at each star."""
+    groups = {}
+    touching = {}
+    for row in clauses:
+        selected = [abs(v) for v in row if abs(v) in pivots]
+        if len(row) != 3 or len(selected) != 1:
+            raise ValueError("expected a ternary row with one designated pivot")
+        pivot, = selected
+        a, b = [abs(v) for v in row if abs(v) != pivot]
+        rhs = 1 ^ (sum(v < 0 for v in row) & 1)
+        groups.setdefault(pivot, []).append((a, b, rhs))
+        for name in (a, b):
+            local = touching.setdefault(name, set())
+            if pivot in local:
+                raise ValueError("exterior positions must have distinct names within each star")
+            local.add(pivot)
+    values = {}
+
+    def state(pivot):
+        ones = unknown = 0
+        for a, b, rhs in groups[pivot]:
+            if a not in values or b not in values:
+                unknown += 1
+            else:
+                ones += rhs ^ values[a] ^ values[b]
+        return len(groups[pivot]), ones, unknown
+
+    guarantee = sum(expected_minority(len(rows), 0, len(rows)) for rows in groups.values())
+    for name, affected in touching.items():
+        costs = []
+        for bit in (0, 1):
+            values[name] = bit
+            costs.append(sum(expected_minority(*state(pivot)) for pivot in affected))
+        values[name] = int(costs[1] < costs[0])
+    loss = 0
+    for pivot in groups:
+        size, ones, _ = state(pivot)
+        values[pivot] = int(2 * ones > size)
+        loss += min(ones, size - ones)
+    assert loss <= guarantee
+    return values, loss, guarantee
 
 
 class PivotParityFiber:
