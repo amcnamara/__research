@@ -9,7 +9,7 @@ from correcting_failed_three_scope_paths import CorrectedPathWinding
 from degree_matching_for_three_junction_paths import tied_packet_centers
 from paired_winding_at_native_junctions import as_index, windable
 from three_junction_winding_on_five_external_bits import (
-    JoinedPath, ThreeJunctionSource, paths_by_center_matching,
+    JoinedPath, ThreeJunctionSource, paths_by_center_matching, windable_up_to_five,
 )
 from windable_table_exchange import windable_exchange_steps
 from winding_at_signed_five_row_junctions import BITS, COLD
@@ -69,10 +69,45 @@ def adaptive_leaves(path, pins):
     return visit(())
 
 
+def hidden_mask(path, pins):
+    """Assignment j corresponds to the two-bit expansion of j in path.internal order."""
+    return sum(1 << j for j, bits in enumerate(product(BITS, repeat=2))
+               if all(v not in pins or pins[v] == bit for v, bit in zip(path.internal, bits)))
+
+
+def predicate_leaves(path, pins):
+    """Find a smallest partition of the feasible hidden words into windable sums."""
+    active = hidden_mask(path, pins)
+    if path.windable():
+        return ((active, path.table),)
+    terms = {}
+    for x in path.table:
+        word = pins | dict(zip(path.external, x))
+        terms[x] = path.terms[as_index(word[v] for v in path.boundary)]
+    allowed = {}
+    for subset in range(1, 16):
+        if subset == active or subset & ~active:
+            continue
+        table = {x: sum(a for j, a in enumerate(weights) if subset & (1 << j))
+                 for x, weights in terms.items()}
+        # A singleton hidden word separates the three factors into arities 2, 1, 2.
+        if subset.bit_count() == 1 or windable_up_to_five(tuple(table.values())):
+            allowed[subset] = table
+
+    @cache
+    def partition(remaining):
+        if not remaining:
+            return ()
+        first = remaining & -remaining
+        return min(((subset,) + partition(remaining ^ subset) for subset in allowed
+                    if subset & first and not subset & ~remaining), key=len)
+    return tuple((subset, allowed[subset]) for subset in partition(active))
+
+
 class AdaptivePathWinding(CorrectedPathWinding):
     """Price each local leaf separately at the supplied evidence and optimize their product."""
 
-    def __init__(self, clauses, decorated=False, pins=None, t=COLD, *, centers=None):
+    def __init__(self, clauses, decorated=False, pins=None, t=COLD, *, centers=None, local_predicates=False):
         ThreeJunctionSource.__init__(self, clauses, decorated, pins, t)
         if centers is None:
             centers = tied_packet_centers(self.groups)
@@ -83,7 +118,8 @@ class AdaptivePathWinding(CorrectedPathWinding):
         trees = {}
 
         def score(path):
-            tree = adaptive_leaves(path, self.pins)
+            tree = (predicate_leaves(path, self.pins) if local_predicates
+                    else adaptive_leaves(path, self.pins))
             trees[path.internal] = tree
             return costs[len(tree)]
 
@@ -91,11 +127,18 @@ class AdaptivePathWinding(CorrectedPathWinding):
                                           centers, minimum_defects=True, pair_cost=score)
         self.paths = tuple(JoinedPath(pair, self.incidences, self.signatures, self.pins,
                                       require_windable=False) for pair in chosen)
-        self.trees = tuple(trees[path.internal] for path in self.paths)
+        partitions = tuple(trees[path.internal] for path in self.paths)
+        self.trees = None if local_predicates else partitions
+        if local_predicates:
+            self.hidden_sectors = partitions
+        else:
+            self.hidden_sectors = tuple(
+                tuple((hidden_mask(path, self.pins | dict(setting)), table) for setting, table in tree)
+                for path, tree in zip(self.paths, partitions))
         self.failed = []
         self.good_tables = []
         self.factors = []
-        for path, tree in zip(self.paths, self.trees):
+        for path, tree in zip(self.paths, partitions):
             if len(tree) == 1:
                 self.good_tables.append((path.external, path.table))
             else:
