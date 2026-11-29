@@ -66,7 +66,7 @@ Positive unary tables already force \(\Omega(M\log M)\) bridge calls for the sha
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
-Four classical candidate checks after coherent sign reads now have a sharp guide price, attained by testing all suffixes on two coordinates. For larger lists, can a non-face menu remove an exponential guide cost even when every four-coordinate face falls short at the same coherent budget? The sixteen-tag star is registered as sixteen-tag-stars-beyond-coordinate-completions. Coherent equality access has a separate query model. [Universal four-tag result and equality cases](branches/four-classical-checks-after-coherent-sign-interrogation.md)
+Four checks have a universal two-coordinate-face optimum. At sixteen, the checked star already removes an exponential guide cost paid by every four-dimensional affine list at the same hard sign budget. What is the optimum for unrestricted sixteen-tag lists, and at which smaller list size does a non-affine menu first beat all affine completions of the same size? The coherent equality-oracle question remains separate. [Sharp four-check boundary and the sixteen-tag crossing](branches/sixteen-tag-stars-beyond-coordinate-completions.md)
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 
