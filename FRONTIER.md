@@ -1,5 +1,9 @@
 # Research frontier
 
+## Field characteristic in the witness-score test · November 29, 2026
+
+The least prime at least \(32N^{1/3}\) suffices for recovery of arbitrary integer witness counts given exact scalar agreement with probability two thirds on every connected proper ternary formula of maximum occurrence eight. The evaluator may err on different activities on each formula. The small-field zero predictor works uniformly at the same power with a smaller constant. Determine the transition constants or identify a constructive input class with a correct large-field evaluator and an independently justified transfer to SAT. [Proof and explicit decoder](branches/integer-counts-from-prime-field-scores-at-the-cube-root.md)
+
 On a clause forest the full projective-score support has an exact calculation using coordinate supports and one multiplicative-group convolution. On a degree-two incidence chain any estimate derived only from avoiding fully false pins can rank signings in the opposite order by exponential factors. Can the exact ensemble calculation stay polynomial in the field bit length for a growing-width family with genuine cycles? [Signed chain and tree calculation](branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
 
 ## November 29, 05:00 UTC · Assignments after the anonymous energy test

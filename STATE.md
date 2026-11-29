@@ -1,5 +1,9 @@
 # Research state
 
+## Counting witnesses from a cube-root schedule of prime fields · November 29, 2026
+
+For independent projective activities on an arbitrary three-literal formula the weighted witness sum is nonzero with probability at most \(\exp[-N/(224(q+1)^3)]\). Connected formulas of maximum occurrence eight attain the exponent over every finite field. At the single schedule \(p(N)=\min\{p\text{ prime}:p\ge32N^{1/3}\}\), computing the exact score with probability at least two thirds on each connected bounded-occurrence formula is equivalent, by bounded-error polynomial-time reductions, to computing its full integer witness count on arbitrary inputs. A uniform quantum evaluator remains an additional premise. [Uniform support bound](branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md) · [Prime-field integer reduction](branches/integer-counts-from-prime-field-scores-at-the-cube-root.md)
+
 ## The cube-root field threshold on all signed occurrences · November 29, 2026
 
 For every signed 3-CNF on $N$ named bits over any finite field, the exact witness scalar is nonzero on at most $\exp[-N/(224(q+1)^3)]$ of uniform independent projective activities. At width two the denominator is $12(q+1)^2$. Over binary fields, connected proper bounded-occurrence examples attain $\exp[-\Theta(1/(q+1)+N/(q+1)^w)]$ for both widths. This closes the field exponent for two-thirds full-score prediction at arbitrary occurrence. The upper and parity-hard sides use different constant multiples of the cube root. Uniform quantum prediction on the hard side remains open. [Graded packing and matching connected inputs](branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md)

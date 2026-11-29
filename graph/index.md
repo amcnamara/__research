@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From uniform prime-field activities to integer witness counts.** A finite certificate without exceptional primes controls extinction on a ternary path. Formula lengths select distinct characteristics on a single cube-root schedule. Decoding noisy field evaluations on quadratic curves and combining the residues recovers an arbitrary integer count, including the endpoints zero and \(2^m\). [Integer recovery](../branches/integer-counts-from-prime-field-scores-at-the-cube-root.md) · [Small-field support](../branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md)
+
 **From clause codegrees to projective scalar support.** Pin sign alignment and Janson price a significant packing. Delaying each saturated set until its removal reaches the next relevant clause arity leaves independent unary forms. This proves the uniform $N/(q+1)^w$ exponent at every fixed width. For widths two and three the two low-extinction path transfers give matching extremal rates on connected binary-field inputs. [Proof and checker](../branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md)
 
 **From sign alignment to exact projective support.** A local conditioning argument aligns pin-avoidance events. In the actual field, a second comparison on the same scope tree reverses both exponential rates. An integer message per clause and per site counts exact survival at every field order. [Proof and signed transfer matrices](../branches/sign-alignment-and-actual-field-scores-on-clause-trees.md)
