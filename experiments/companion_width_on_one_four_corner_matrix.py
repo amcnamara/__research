@@ -1,13 +1,15 @@
 """A common 3-XOR matrix with address-ordered companion prints and legal half-row routings."""
 
+from array import array
 from dataclasses import dataclass
 from itertools import product
+from math import isqrt
 
 from counting_logic_through_reference_hubs import four_corners
 from counting_rounds_on_doubled_four_corner_prints import short_mixed_edges, with_low_ports
 from robust_matching_repairs_on_four_row_lifts import RobustMatchingLift
 from sampler_local_views import mgg_edges
-from stable_signed_colors_on_robust_reprints import translated_links
+from stable_signed_colors_on_robust_reprints import reference_translate, translated_links
 
 
 @dataclass(frozen=True)
@@ -89,3 +91,40 @@ def locally_flat_rhs(background,edges,width,cycle_limit,rng):
     start = len(background)
     frozen = {row for wire,row in short_mixed_edges(graph,start,cycle_limit) if wire>=start+width}
     return [0 if row in frozen else rng.randrange(2) for row in range(len(edges))],frozen,graph
+
+
+def sheet_map(layout, start, finish, delta, b_flips):
+    """Map an entire print when the B-shore charges come from a vector of site flips."""
+    gates = []
+    for index, (_, _, _, sheet) in enumerate(layout.packets()):
+        other = index + (1 - 2*sheet) * layout.batch * delta
+        gates.extend(range(14*other, 14*other+14))
+    modules = array("i", [-1]) * len(start.modules)
+    for g, other in enumerate(gates):
+        for j in range(6):
+            modules[6*g+j] = 6*other+j
+    wires = {0: 0}
+    for i in range(3*layout.width):
+        shore, position = divmod(i, layout.width)
+        flip = (delta, delta ^ b_flips[position], 0)[shore]
+        for bit in (0, 1):
+            wires[1+2*i+bit] = 1+2*i+(bit ^ flip)
+    for g, k in enumerate(gates):
+        if start.gates[g][2]:
+            wires[start.gates[g][2]] = finish.gates[k][2]
+    for wire, hubs in start.hubs.items():
+        dest = finish.hubs[wires[wire]]
+        side = isqrt(len(hubs))
+        if len(hubs) != len(dest) or len(hubs) != side*side:
+            raise ValueError("the mapped wires must have matching square grids")
+        translate = delta and (wire == 0 or 4*layout.width < wire <= 6*layout.width)
+        for j, module in enumerate(hubs):
+            modules[module] = dest[reference_translate(j, side) if translate else j]
+    fibers = array("i", [-1]) * start.fibers
+    for module, dest in enumerate(modules):
+        for left, right in zip(start.modules[module], finish.modules[dest]):
+            for f, k in zip(left, right):
+                if fibers[f] not in (-1, k):
+                    raise ValueError("the proposed sheet map disagrees across a seam")
+                fibers[f] = k
+    return gates, modules, fibers

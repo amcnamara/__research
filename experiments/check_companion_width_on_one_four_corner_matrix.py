@@ -1,13 +1,11 @@
 """Check shared old scopes, the half-row actions, and sparse parity consequences."""
 
-from array import array
 from collections import Counter, defaultdict
 from itertools import combinations, product
-from math import isqrt
 from random import Random
 
 from check_sat_loss_at_five_row_junctions import print_native
-from companion_width_on_one_four_corner_matrix import CompanionLayout, locally_flat_rhs
+from companion_width_on_one_four_corner_matrix import CompanionLayout, locally_flat_rhs, sheet_map
 from counting_logic_through_reference_hubs import expand_base
 from counting_rounds_on_doubled_four_corner_prints import ball_gauge, layer_edges
 from robust_matching_repairs_on_four_row_lifts import clause_gate_blocks, colored_links
@@ -179,37 +177,8 @@ def full_native():
     assert len(finish.gates)==gates==14*8*layout.rows
     counts = Counter()
     for delta in (0,1):
-        gate_map = []
-        for index,(_,_,_,r) in enumerate(layout.packets()):
-            other = index+(1-2*r)*layout.batch*delta
-            gate_map.extend(range(14*other,14*other+14))
-        modules = array('i',[-1])*len(start.modules)
-        for g,other in enumerate(gate_map):
-            for i in range(6):
-                modules[6*g+i] = 6*other+i
-        wires = {0:0}
-        for i in range(3*layout.width):
-            shore,position = divmod(i,layout.width)
-            change = (delta,delta^(position%2),0)[shore]
-            for bit in (0,1):
-                wires[1+2*i+bit] = 1+2*i+(bit^change)
-        for g,k in enumerate(gate_map):
-            if start.gates[g][2]:
-                wires[start.gates[g][2]] = finish.gates[k][2]
-        for w,path in start.hubs.items():
-            dest = finish.hubs[wires[w]]
-            side = isqrt(len(path))
-            assert len(path)==len(dest)==side*side
-            translated = w==0 or 4*layout.width+1<=w<=6*layout.width
-            for j,m in enumerate(path):
-                modules[m] = dest[reference_translate(j,side) if delta and translated else j]
+        gate_map,modules,fibers = sheet_map(layout,start,finish,delta,[j%2 for j in range(layout.width)])
         assert len(set(modules))==len(finish.modules)
-        fibers = array('i',[-1])*start.fibers
-        for u,v in enumerate(modules):
-            for left,right in zip(start.modules[u],finish.modules[v]):
-                for f,k in zip(left,right):
-                    assert fibers[f] in (-1,k)
-                    fibers[f] = k
         assert -1 not in fibers and len(set(fibers))==finish.fibers
         for g,(key,mask) in enumerate(start.base):
             if g<124*gates:
