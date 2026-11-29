@@ -1,5 +1,7 @@
 # Research frontier
 
+On the genuine strong expansion event, the local cold equations permit both the true forecast and a fair one through index degree $12b$. This remains true with the single-site response to each row weight and the exact online updates. The mean width of a valid probability interval on good YES exceeds 0.01125. A method that selects the global Gibbs branch from the received prefix could still meet the 0.002 target. [Local cold Gibbs equations and controls](branches/local-detailed-balance-for-one-withheld-cold-sat-parity.md)
+
 At final star-graph girth greater than $g$, every accepted layout supports perfect declared-mask answers through $\lfloor3^j/[16(j+1)]\rfloor$, $j=\lfloor g/4\rfloor$. The separate spaced-repair event gives level $\Omega_D(L)$ at the same 35-qubit width. Determining whether the free anchor ever strictly raises the first rejecting level by one remains open. [High-girth moments and inverse transfer](branches/three-device-moments-on-the-high-girth-pauli-socket-lift.md)
 
 The regular thirty-five-qubit exponent has passed independent Lean verification. The common sign is drawn once for both banks. Signed-group mode conditioning costs at most $(1+60P)^G$ at $P$ stars and the repairs cost less than $2^{-48}/15$ in normalized loss. [Signed-socket tilt proof and replay](branches/kernel-checking-the-signed-socket-tilt-at-thirty-five-pauli-qubits.md)
