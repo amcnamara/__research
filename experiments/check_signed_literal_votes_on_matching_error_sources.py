@@ -3,13 +3,13 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations,product
-from math import comb
+from math import comb,prod
 from random import Random
 
 from check_parity_scores_at_five_row_junctions import realize_source_word
 from odd_bases_on_signed_source_clauses import odd_equation
 from signed_literal_votes_on_matching_error_sources import (
-    MajorityParityRepair,linear_type_fixture,switched_corners,typed_configuration)
+    MajorityParityRepair,balanced_layer_corner,linear_type_fixture,switched_corners,typed_configuration)
 
 
 def literal_loss(rows,word):
@@ -129,6 +129,83 @@ def packet_inventory():
     return len(typed),64
 
 
+def rounding_controls():
+    rng = Random(992571)
+    masks_by_layer = [balanced_layer_corner(int(j>=33),j if j<33 else j-33) for j in range(64)]
+    assert Counter(masks_by_layer)=={0:7,1:8,2:8,3:8,4:8,5:8,6:8,7:9}
+    counts = 0
+    for shares in product(range(9),repeat=3):
+        # Each part may choose an arbitrary common probability of flipping its votes.
+        loss = sum(prod(n if (h>>i)&1 else 8-n for i,n in enumerate(shares)) for h in masks_by_layer)
+        assert loss>=7*8**3
+        counts += 1
+    assert F(127,128)*F(5,512)-F(1,128)-F(2,12288)>0
+    assert F(7,64)-F(1,128)-F(1,12288)-F(1,512)-F(3,32)>F(1,256)
+    reports = []
+    for family in ("linear","regular layers"):
+        if family=="linear":
+            half = 67
+            typed = list(linear_type_fixture(half,33,31))
+            assigned = Counter()
+            masks = []
+            for _,typ,_ in typed:
+                masks.append(balanced_layer_corner(typ.bit_count()%2,assigned[typ]//half))
+                assigned[typ] += 1
+            errors = match_all_types(typed,half)
+        else:
+            half = 2
+            typed = list(typed_configuration(2*half,8,rng))
+            masks = [masks_by_layer[(i//(48*half))%64] for i in range(len(typed))]
+            taken = set()
+            errors = []
+            for e,(row,_,_) in enumerate(typed):
+                if not taken.intersection(row):
+                    errors.append(e)
+                    taken.update(row)
+        switch = rng.getrandbits(6*half)
+        out = []
+        for assignment in (None,masks):
+            rows = switched_corners(typed,errors,switch,rng,relative_masks=assignment)
+            model = MajorityParityRepair(rows)
+            center = model.literal_vote(rng)
+            rounded,mean = model.quarter_rounding(center)
+            hist = Counter(sum(((center>>(abs(v)-1))&1)==(v>0) for v in row) for row in rows)
+            assert mean==sum(F(3**(3-i),64)*v for i,v in hist.items())
+            actual = model.ordinary_loss(rounded)
+            assert actual<=mean and model.passing_word(rng) is None and model.ordinary_loss(switch)==0
+            if assignment is None:
+                assert 256*mean<=21*len(rows) and 32*actual<3*len(rows)
+            else:
+                assert rounded==center and 32*actual>=3*len(rows)
+            out.append((str(mean),actual))
+        reports.append((family,len(typed),len(errors),out))
+    return counts,reports
+
+
+def exact_rounding_prefixes():
+    rows = [(a+1,(-1 if a else 1)*(b+3),(-1 if b^c else 1)*(c+5))
+            for a,b,c in product(range(2),repeat=3)]
+    model = MajorityParityRepair(rows)
+    losses = [literal_loss(rows,word) for word in range(64)]
+    checks = 0
+    for center in range(64):
+        rounded,mean = model.quarter_rounding(center)
+        weights = [3**(6-(word^center).bit_count()) for word in range(64)]
+        assert mean==F(sum(m*l for m,l in zip(weights,losses)),4**6)
+        prefix = 0
+        for site in range(6):
+            costs = []
+            for bit in (0,1):
+                trial = prefix|(bit<<site)
+                words = range(trial,64,1<<(site+1))
+                costs.append(F(sum(weights[w]*losses[w] for w in words),sum(weights[w] for w in words)))
+            chosen = (center>>site)&1 if costs[0]==costs[1] else int(costs[1]<costs[0])
+            assert ((rounded>>site)&1)==chosen
+            prefix |= chosen<<site
+            checks += 1
+    return checks
+
+
 def match_all_types(table,half):
     found = Counter()
     chosen = []
@@ -207,4 +284,6 @@ if __name__=="__main__":
     print("six-subclass signed expectations",expectation_bounds(),flush=True)
     print("conditioned stub-column modes",conditioned_columns(),flush=True)
     print("typed stub rows and original degree-24 layers",*packet_inventory(),flush=True)
+    print("exhaustive word-summed rounding decisions",exact_rounding_prefixes(),flush=True)
+    print("part-dependent product biases and actual quarter-rounding outputs",*rounding_controls(),flush=True)
     print("full-matching fixtures, shuffles, kernel scores, basin runs and native rows",*finite_sources(),flush=True)

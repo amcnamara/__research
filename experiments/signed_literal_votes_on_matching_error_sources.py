@@ -1,6 +1,8 @@
 """Signed literal initialization and strict parity repair on proper regular OR sources."""
 
+from fractions import Fraction
 from itertools import product
+from math import prod
 from random import SystemRandom
 
 from affine_product_side_search import solve_rows
@@ -17,7 +19,8 @@ class MajorityParityRepair:
             raise ValueError("expected nonempty proper signed triples")
         self.names = tuple(sorted({abs(v) for row in received for v in row}))
         slots = {v:i+1 for i,v in enumerate(self.names)}
-        rows = [tuple(slots[abs(v)]*(1 if v>0 else -1) for v in row) for row in received]
+        rows = tuple(tuple(slots[abs(v)]*(1 if v>0 else -1) for v in row) for row in received)
+        self.rows = rows
         self.size = len(rows)
         self.incidences = [0]*len(slots)
         self.satisfied = [[0,0] for _ in slots]
@@ -86,6 +89,33 @@ class MajorityParityRepair:
                     return word^shift
         return None
 
+    def quarter_rounding(self,center=None,rng=None):
+        """Derandomize independent quarter flips by their actual conditional OR loss."""
+        if center is None:
+            center = self.literal_vote(SystemRandom() if rng is None else rng)
+        incident = [[] for _ in self.names]
+        weights = []
+        for j,row in enumerate(self.rows):
+            factors = []
+            for lit in row:
+                site = abs(lit)-1
+                forbidden = int(lit<0)
+                factor = 3 if ((center>>site)&1)==forbidden else 1
+                incident[site].append((j,forbidden,factor))
+                factors.append(factor)
+            weights.append(prod(factors))
+        mean = Fraction(sum(weights),64)
+        word = 0
+        for site,terms in enumerate(incident):
+            cost = [0,0]
+            for j,forbidden,factor in terms:
+                cost[forbidden] += 4*(weights[j]//factor)
+            bit = ((center>>site)&1) if cost[0]==cost[1] else int(cost[1]<cost[0])
+            word |= bit<<site
+            for j,forbidden,factor in terms:
+                weights[j] = 4*(weights[j]//factor) if bit==forbidden else 0
+        return word,mean
+
 
 def typed_configuration(side,packets,rng):
     """Each packet has 33 even and 31 odd layers of degree 24 on three full shores."""
@@ -120,7 +150,16 @@ def linear_type_fixture(half,even_degree,odd_degree):
             yield tuple(starts[j]+(i+j*slope)%half for j in range(3)),pattern,False
 
 
-def switched_corners(typed,errors,switch,rng,*,plant_votes=False):
+def balanced_layer_corner(parity,rank):
+    """The 33 even-type layers and 31 odd-type layers give 7/8/9 copies per relative corner."""
+    if parity==0 and 0<=rank<33:
+        return (1,2,4,7)[rank%4] if rank<32 else 7
+    if parity==1 and 0<=rank<31:
+        return (0,3,5,6)[rank%4] if rank<28 else (3,5,6)[rank-28]
+    raise ValueError("expected a layer rank in its even or odd group")
+
+
+def switched_corners(typed,errors,switch,rng,*,plant_votes=False,relative_masks=None):
     """Print a perfect planting with either strict wrong or strict planted signed votes."""
     errors = set(errors)
     seen = set()
@@ -136,6 +175,10 @@ def switched_corners(typed,errors,switch,rng,*,plant_votes=False):
             corner = rng.choice((1,2,4,7))
         elif plant_votes:
             corner = 7
+        elif relative_masks is not None:
+            corner = pattern^relative_masks[i]
+            if corner not in (1,2,4,7):
+                raise ValueError("the prescribed relative corner must preserve the row parity")
         elif pattern.bit_count()%2==0:
             corner = pattern^7
         else:
