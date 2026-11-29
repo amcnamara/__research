@@ -84,9 +84,8 @@ def original (F : Formula n) : Cell n → Nat
   | .hub k p => 90*(gates F).length + 39*total (fun t => side F t*side F t)
       ((wires F).take ((wires F).idxOf k)) + p
 
-def squash [DecidableEq α] : List α → List α
-  | [] => []
-  | x::xs => let rest := squash xs; if rest.head?=some x then rest else x::rest
+def squash [DecidableEq α] (xs : List α) : List α :=
+  xs.foldr (fun x rest => if rest.head?=some x then rest else x::rest) []
 
 private theorem head_mem' {xs : List α} (h : xs.head?=some x) : x ∈ xs := by
   cases xs with
@@ -97,7 +96,8 @@ theorem mem_squash [DecidableEq α] (xs : List α) (x : α) : x ∈ squash xs �
   induction xs with
   | nil => rfl
   | cons a xs ih =>
-    simp only [squash]; split
+    change x ∈ (if (squash xs).head?=some a then squash xs else a::squash xs) ↔ x ∈ a::xs
+    split
     · rename_i h
       have hit := head_mem' h
       constructor

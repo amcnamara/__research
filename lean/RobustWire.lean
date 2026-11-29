@@ -31,8 +31,8 @@ theorem opinion_none (w : Nat → Twin) (h : opinion w=none) : 22 ≤ cleanCharg
   unfold opinion at h; split at h
   · cases h
   · rename_i mixed
-    apply Classical.byContradiction; intro cheap
-    exact mixed (fun i => Classical.byContradiction (fun diff => cheap (mixed_hub_charge w i diff)))
+    apply Decidable.byContradiction; intro cheap
+    exact mixed (fun i => Decidable.byContradiction (fun diff => cheap (mixed_hub_charge w i diff)))
 
 theorem opinion_const (d : Bool) : opinion (fun _ => pair false d)=some d := by simp [opinion,pair,slope]
 

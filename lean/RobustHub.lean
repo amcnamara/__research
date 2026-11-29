@@ -19,13 +19,26 @@ theorem total_erase [DecidableEq α] (f : α → Nat) (xs : List α) (x : α) (h
       rw [List.erase_cons_tail (by simpa using Ne.symm eq)]
       simp only [total]; rw [ih mem]; omega
 
+private theorem keep_different [DecidableEq α] (xs : List α) (x y : α) (diff : y≠x) (hy : y ∈ xs) :
+    y ∈ xs.erase x := by
+  induction xs with
+  | nil => cases hy
+  | cons a xs ih =>
+    by_cases hit : a=x
+    · subst a; rw [List.erase_cons_head]
+      exact (List.mem_cons.mp hy).resolve_left diff
+    · rw [List.erase_cons_tail (by simpa using hit)]
+      rcases List.mem_cons.mp hy with eq|hm
+      · exact List.mem_cons.mpr (Or.inl eq)
+      · exact List.mem_cons_of_mem _ (ih hm)
+
 theorem subset_total [DecidableEq α] (f : α → Nat) (xs ys : List α) (unique : xs.Nodup)
     (included : ∀ x ∈ xs, x ∈ ys) : total f xs ≤ total f ys := by
   induction xs generalizing ys with
   | nil => simp [total]
   | cons x xs ih =>
     obtain ⟨fresh,rest⟩ := List.nodup_cons.mp unique
-    have le := ih (ys.erase x) rest (fun y hy => (List.mem_erase_of_ne (show y ≠ x from fun e => fresh (by simpa [e] using hy))).mpr
+    have le := ih (ys.erase x) rest (fun y hy => keep_different ys x y (fun e => fresh (by simpa [e] using hy))
       (included y (by simp [hy])))
     rw [total_erase f ys x (included x (by simp))]
     exact Nat.add_le_add_left le _
@@ -37,10 +50,10 @@ private theorem group_consistent (w : Nat → Twin) (s : Triple Nat)
     slope (w i)=slope (w s.1) := by
   have mix := (clean_cost (triple w s)).2
   have ab : slope (w s.1)=slope (w s.2.1) := by
-    apply Classical.byContradiction; intro h
+    apply Decidable.byContradiction; intro h
     have := mix (Or.inl h); omega
   have bc : slope (w s.2.1)=slope (w s.2.2) := by
-    apply Classical.byContradiction; intro h
+    apply Decidable.byContradiction; intro h
     have := mix (Or.inr h); omega
   simp only [has,Bool.or_eq_true,beq_iff_eq] at hi
   rcases hi with (h|h)|h <;> subst i
@@ -99,7 +112,7 @@ private theorem path_charge (w : Nat → Twin) (p : Nat) (different : slope (w p
     (has b.2.1 0=true ∧ has b.2.1 b.1=true) ∧ (has b.2.2 p=true ∧ has b.2.2 b.1=true))
   have ha := term_le _ c _ (stroll b).1
   have hb := term_le _ c _ (stroll b).2
-  apply Classical.byContradiction; intro small
+  apply Decidable.byContradiction; intro small
   change ¬2 ≤ total c (pool b) at small
   have ca : c b.2.1 < 2 := by omega
   have cb : c b.2.2 < 2 := by omega
