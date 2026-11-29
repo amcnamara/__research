@@ -100,6 +100,8 @@ At the original cold activity, two free-helper signings on the same typical dens
 
 On the positive-helper three-lap family, extensive geometry pins agreeing with one phase have an exact full conditional proposal of moment one. Rival strict sectors require every pin to be occupied at per-site weight at most \(1/2048\). A reweighted gas restores their true probabilities and the residual sampler keeps configurations whose private bits defeat every strict majority. [Aligned pin theorem, counts and rival controls](aligned-record-evidence-on-dense-frustrated-laps.md)
 
+With half the names fixed to \(\alpha\), requiring \(k\) further non-\(\alpha\) records at mutual distance 201 costs at least \(2^{31k-774}\) expected retries from the aligned native law. A sampler using the locations and records instead has full moment one. It integrates small required components, samples the remaining component list with an exact rational correction and restores all private bits and joins. [Aligned rejection and the input-aware full sampler](isolated-conflicting-records-on-dense-triangle-laps.md)
+
 ## Exact joint sampling on the same dense frustrated family
 
 On typical stratified all-$A$ orders the full native proposal has moment one, including on the simple expanders with the one-site and whole-lap bottlenecks below. It samples connected components of the joint deviations in all four phases, gives the remaining configurations a paid exhaustive branch, then restores three free start bits and the native joins. Ten complete draws through 1,224 printed clauses and 192 absolute microscopic atom checks exercised the construction. [Two wall bounds and the exact sampler](four-phase-sampling-on-dense-frustrated-triangle-laps.md)
