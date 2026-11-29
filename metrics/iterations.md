@@ -2201,3 +2201,7 @@ Signed 476dca08 independently classifies every forbidden four-coordinate face of
 ## November 29, 2026 · Linear dependency distance in a balanced clone table
 
 Signed 3d7fdb46 and f722e748 strengthen the palette search and prove the local perturbation bounds for at most 29 row sets. A clean archive checked 1,616 palettes, 336 exact mask probabilities, 11,312 distance comparisons, 255 trimmed tables, 32,901 sums of graph cycles, 484 tour samples and 1,471 cut supports. The original reduction suite again passed 15,072 old rows and 331,584 complete printed rows. The general regular charge uses Knauer v2. The linear graphic and cographic charge is elementary. [Local distance and perturbation bounds](branches/linear-dependency-distance-in-a-balanced-clone-table.md)
+
+## November 29, 2026 · Small-support subspaces of regular matroids
+
+Signed dced987d proves a linear perturbation lower bound for every regular model of a positive-rate, positive-distance code. A correct unordered decomposition and ordinary graph representations suffice for polynomial-time extraction of the independent syndromes. Every 29-part cover of a complete strengthened clone table incurs a linear local charge. Signed 5083d0ff gives the global charge at fixed retained excess. A clean archive checked 32,514 branch comparisons, 128 words of a mixed three-sum with both named minors, 256 words at two triangles, 1,898 pinned words and 480 weighted tree partitions. The table, graph and global-minor suites passed. [Regular theorem](branches/small-support-subspaces-in-regular-matroids.md)
