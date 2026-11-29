@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**All three shores must carry planting information.** Seven copies of every odd corner give a product-of-shore-means lower bound before matching changes. Uniform stub concentration transfers it to every assignment on a fixed regular high-girth scope. A separate cyclic convolution certificate verifies the same six-pin exclusion on a named linear incidence array. [Vote pins and matching errors](../branches/pinning-one-vote-color-on-switched-matching-sources.md)
+
 **Moderate deficits below the true Fano edit threshold.** The signed Lipschitz test and positive transfer give the universal quadratic converse. The exact conditional edit laws, stationary two-state Poisson variance and exponential tail control give the single-candidate coefficient \(1/[2(v-v_H)]\) for the actual returned word. [Finite full-moment bounds](../branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
 
 **One-shore best responses for signed binary residuals.** The expected loss after optimizing the remaining site is a binomial absolute deviation. Conditional expectation turns the signed means into a deterministic word. Enumerating all incident sign masks gives a matching worst-case completion price under a chosen majority pin. [The sharp degree-nine theorem](../branches/rounding-one-shore-after-literal-majority-pins.md)

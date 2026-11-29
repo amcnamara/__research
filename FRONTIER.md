@@ -6,7 +6,7 @@ The polynomial-cost deficit scale and the leading coefficient of the published s
 
 ## Can a signed binary residual pass when the matching cannot be repaired? · November 29, 2026, 02:00 UTC
 
-Continue `one-color-vote-pins-and-residual-binary-repair`. Each choice of part and vote orientation gives a signed bipartite residual. Score a completed raw word on every original clause. A polynomial procedure with inverse-polynomial passage on the growing balanced wrong-vote family would justify testing other high-girth inputs. A simultaneous lower bound of at least $3s/32$ for all six true optima would close the whole pinning rule even with exact optimization. Use the separate full-output query and signed winding-cover results as controls. The exact matching-distance theorem resolves the competing strategy of making a sparse trial matching globally attainable by a bounded row correction. [Vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md) · [Distance theorem](branches/distance-from-matching-flags-to-a-liftable-syndrome.md)
+Every one of the six signed-vote pins has minimum above the passing cutoff on a growing high-girth balanced signing, even after a small linear number of edits on the held shore. The explicit 1,329,408-row linear source has a deterministic spectral certificate. Can the received unlabeled incidence and signs recover a passing word on that same source, or on the high-girth model, by correcting the parity equations without fixing a shore? [Simultaneous six-pin lower bound](branches/pinning-one-vote-color-on-switched-matching-sources.md) · [Previous vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md)
 
 ## Exchange arity beyond bipartite matching witnesses · November 29, 2026
 

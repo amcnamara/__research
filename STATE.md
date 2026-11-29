@@ -1,5 +1,9 @@
 # Research state
 
+## Every one-color vote pin can forbid passage · November 29, 2026
+
+On connected regular satisfiable tripartite sources of arbitrarily prescribed girth, pinning one shore at its literal vote or complement forces failure of the original verifier. This holds for all six pins and after up to $n/18$ informed changes on the pinned shore of size $n$. An explicit proper linear 1,329,408-row source has minimum loss at least 125,209 under every pin, above cutoff 124,632. On the older 17,152-row fixture all six pins permit passing words on both wrong-vote signings. [Proof, residual optima and native controls](branches/pinning-one-vote-color-on-switched-matching-sources.md)
+
 ## Polynomial edit savings on the stitched Fano source · November 29, 2026
 
 A single local ordered-score candidate can save \(O(\sqrt{m\log m})\) edits below the exact thermal threshold and retain polynomial full second moment on either registered printer. A larger-order deficit costs superpolynomially for every such law, including polynomial whole-word retries. For \(\sqrt m\ll u\ll m\) the explicit sampler's log cost is asymptotic to \(c u^2/m\), with \(c\) between .98039156 and .98039157 bare and between .96335678 and .96335679 decorated. Every candidate law pays coefficient at least \(128/135\) before the retry factor. [Positive transfer, finite caps and full-law proof](branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
