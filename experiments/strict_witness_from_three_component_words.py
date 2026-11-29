@@ -149,15 +149,15 @@ class ThreeMenus:
         return self.named_word(labels)
 
 
-def moment_objective(rows, names):
+def moment_objective(rows, names, short_weight=F(439, 500)):
     positions = {v: 1 << i for i, v in enumerate(names)}
     score = Counter()
     for row in rows:
-        alpha = F(7, 8) if len(row) == 3 else F(439, 500)
+        weight = F(7, 8) if len(row) == 3 else short_weight
         for k in range(1, len(row)+1):
             for subset in combinations(row, k):
                 mask = sum(positions[abs(v)] for v in subset)
-                score[mask] -= alpha*prod(1 if v > 0 else -1 for v in subset)/2**len(row)
+                score[mask] -= weight*prod(1 if v > 0 else -1 for v in subset)/2**len(row)
     return score
 
 
@@ -175,9 +175,12 @@ def select_three(instance, *, near=False, precision=F(1, 1 << 23)):
         return 32*best[0] < 3*size
     if update(best) or update(instance.named_word(instance.conditional_labels())):
         return best
-    encodings = ([dict.fromkeys(instance.entries, j) for j in range(3)] if near
-                 else [instance.perfect_encoding()])
-    for encoding in encodings:
+    if near:
+        encodings = ((dict.fromkeys(instance.entries, j), weight)
+                     for weight in (F(19, 16), F(439, 500)) for j in range(3))
+    else:
+        encodings = [(instance.perfect_encoding(), None)]
+    for encoding, short_weight in encodings:
         rows = instance.compile(encoding)
         pins = {}
         if not near:
@@ -190,7 +193,7 @@ def select_three(instance, *, near=False, precision=F(1, 1 << 23)):
         names = sorted({abs(v) for row in rows for v in row})
         root = names[-1]+1
         if near:
-            objective = moment_objective(rows, names)
+            objective = moment_objective(rows, names, short_weight)
             _, _, moments, _ = optimize_moments(names, objective, size, 3, precision)
             vectors, root = anchored_vectors(names, conditioned_gram(moments, len(names), (), 0), precision)
         else:
