@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from itertools import repeat
 from math import comb
 
 import networkx as nx
@@ -23,7 +24,7 @@ def pair(u, v):
 class PlanePairLaw:
     """Integer factors at the two edge parities of an observed planar spin graph."""
 
-    def __init__(self, edges, signed_records, weight=Fraction(1, 256), vertices=()):
+    def __init__(self, edges, signed_records, weight=Fraction(1, 256), vertices=(), *, row_weights=None):
         weight = Fraction(weight)
         if not 0 < weight <= 1:
             raise ValueError("the row weight must be positive and at most one")
@@ -33,12 +34,18 @@ class PlanePairLaw:
         if nx.number_of_selfloops(self.graph) or not nx.check_planarity(self.graph)[0]:
             raise ValueError("distinct endpoints and a planar pair graph are required")
         self.factors = {pair(a, b): [1, 1] for a, b in self.graph.edges}
-        for edge, sign in signed_records:
+        if row_weights is None:
+            weighted_records = zip(signed_records, repeat(weight))
+        else:
+            weighted_records = zip(signed_records, map(Fraction, row_weights), strict=True)
+        for (edge, sign), row_weight in weighted_records:
             if sign not in (0, 1):
                 raise ValueError("a signed row has a Boolean target")
+            if not 0 < row_weight <= 1:
+                raise ValueError("each tuned row weight must be positive and at most one")
             factor = self.factors[pair(*edge)]
-            factor[sign] *= weight.denominator
-            factor[1 ^ sign] *= weight.numerator
+            factor[sign] *= row_weight.denominator
+            factor[1 ^ sign] *= row_weight.numerator
 
     def mass(self, pins=None, *, marked_edges=(), marker=1):
         """Contract the pinned edge parities before the signed plane Pfaffian."""

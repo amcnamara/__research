@@ -65,9 +65,9 @@ class ComplementRowCarrier:
 class PlanarPriorRows:
     """Read and sample a planar spin graph tilted by a table on supplied bundle parities."""
 
-    def __init__(self, records, features, table, weight):
+    def __init__(self, records, features, table, weight, *, row_weights=None):
         self.records = tuple(records)
-        self.plane = PlanePairLaw([e for e, _ in self.records], self.records, weight)
+        self.plane = PlanePairLaw([e for e, _ in self.records], self.records, weight, row_weights=row_weights)
         if not self.plane.graph or not nx.is_connected(self.plane.graph):
             raise ValueError("the physical quotient must be a nonempty connected plane graph")
         self.features = tuple(frozenset(feature) for feature in features)
