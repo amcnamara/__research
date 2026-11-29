@@ -85,18 +85,21 @@ class ProductMenu:
             raise ValueError("need a nonempty rectangular menu")
         self.orders = {}
 
+    def _first_wins(self, a, b, rng):
+        if (a, b) not in self.orders:
+            self.orders[a, b] = pilot_order(self.rows[a], self.rows[b], rng)
+        return product_contest(self.rows[a], self.rows[b], rng, self.orders[a, b])
+
     def draw(self, rng):
         size = len(self.rows)
         if size == 1:
             return 0
+        if not self.rows[0]:
+            return rng.randrange(size)
         images = list(range(size))
         while True:
             a, b = sorted(rng.sample(range(size), 2))
-            if (a, b) not in self.orders:
-                self.orders[a, b] = pilot_order(self.rows[a], self.rows[b], rng)
-            first_wins = product_contest(
-                self.rows[a], self.rows[b], rng, self.orders[a, b]
-            )
+            first_wins = self._first_wins(a, b, rng)
             # Prepend the earlier map. Its two changed inputs have the same image.
             winner = a if first_wins else b
             images[a] = images[b] = images[winner]
