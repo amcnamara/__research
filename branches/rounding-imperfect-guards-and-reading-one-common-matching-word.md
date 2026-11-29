@@ -101,6 +101,8 @@ For the unweighted model the actual thermal observable can give a false positive
 \]
 Every rounded assignment still loses exactly \(m/8\). Thus both the \(3m/32\) proxy threshold and the YES upper mean in (5) can be met on a true NO input at the stated activity when the occurrence weights are removed.
 
+A connected full-input reduction gives an explicit exponential passing estimate for the original gap word, even after fixing every site of an appended square. On both promises the square forces exponential full moment for native tensor trees. A polynomial quantum proposal with polynomial reverse moment on this family exists exactly when SAT is in BQP. [One common guard, native cuts and isolation sampler](full-gap-hard-sat-inputs-for-the-native-matching-guard.md)
+
 A later construction recovers the full threshold $\operatorname{OPT}(F)\le k$ for arbitrary $k$. It evaluates the guard and the simultaneous absence of wire discrepancies on one matching. The sharp raw row count at fixed $k$ is $\Theta_k(N^{\lfloor k/2\rfloor/2})$. Exposing the existing first threshold at a reordered wire prefix gives two rows at every positive cap. [Cost of both measurement interfaces](binding-bounded-wire-errors-with-one-physical-trit.md)
 
 Checking spaced positions on the clause guard and on high-frequency old variables instead permits harmless disagreements. The resulting raw trit already certifies the strict old verifier with polynomial width at logarithmic budgets. [Sharp cost for actual passage](one-ternary-check-for-original-passage-with-harmless-wire-errors.md)

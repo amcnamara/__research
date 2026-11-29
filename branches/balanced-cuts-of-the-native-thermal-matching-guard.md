@@ -65,4 +65,6 @@ At $B=16$, the native one-cell control has 958 registers and 1,188 binary–tern
 
 Lean 4.19.0 checks the bag-count and induced-matching constants given the stated balance, expansion and incidence charges. It also checks cancellation of the cheaper diagonal energy, the unary-field excess bound and the attaining gate arithmetic. The native graph identification and the tensor and entropy conclusions are proved above. From the repository's pinned `lean` directory, run `lean NativeMatchingGuardCuts.lean`. All five printed declarations use precisely `propext` and `Quot.sound`. [Kernel-checked declarations](../lean/NativeMatchingGuardCuts.lean)
 
+The same square embeds by six native contacts in a connected SAT gap reduction. Balance on its marked sites suffices for every native tree on the full input. The old verifier survives arbitrary pins on the whole square. [Complete-input transfer and converse generator](full-gap-hard-sat-inputs-for-the-native-matching-guard.md)
+
 An efficient full thermal sampler for the adverse orders and the general complexity implication remain open. The width and moment bounds concern native register layouts. They allow all signed input to be read before a proposal is chosen.
