@@ -86,7 +86,7 @@ def coherent_checks():
     return tests
 
 
-def native_ratio(decorated):
+def native_path(decorated):
     rng = Random(1911+decorated)
     length = 5
     edges = [(j,j+1) for j in range(length)]
@@ -125,6 +125,13 @@ def native_ratio(decorated):
     outcomes = [image(sector_masks,sum(((w>>j)&1)<<v for j,v in enumerate(bits)))
                 for w in range(1<<len(bits))]
     assert Counter(outcomes) == dict.fromkeys(range(1<<length),2)
+    return len(printed), reader, scopes, sector_masks, counts, outcomes, max(degrees.values())
+
+
+def native_ratio(decorated):
+    print_count, reader, _, sector_masks, counts, outcomes, degree = native_path(decorated)
+    length = len(sector_masks)
+    retained = sum(counts)
     all_flipped = (1<<length)-1
     checks = 0
     for w in (F(1),F(7,8),F(1,256)):
@@ -138,7 +145,7 @@ def native_ratio(decorated):
             x = 1/(1+ratio)
             assert x*masses[shift] == (1-x)*masses[shift^all_flipped]
             checks += len(outcomes)
-    return len(printed), len(sites), retained, max(degrees.values()), 8*retained, checks
+    return print_count, len(reader.checks.sites), retained, degree, 8*retained, checks
 
 
 if __name__ == "__main__":

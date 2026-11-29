@@ -4,6 +4,8 @@ One unknown qubit can make a specified cold row expensive to read even when its 
 
 ### Exact copy cost for two outcomes
 
+For a prescribed first basis row one can force the sign orientation needed by the native word constructor. Its actual \(2^{-32}\) and reversed-sign \(2^{-16}\) reads give a gap above 0.9279 at the latter call after the allowed 0.036 errors. On a connected native path even the first low call costs superpolynomially many copies for two fixed hot priors over uniform frames. [The first calibrated basis row](the-first-calibrated-basis-row-of-a-private-sat-program.md)
+
 Fix a frame. Let \(a_0,a_1>0\) be the probabilities of two distinct register values under the ordinary uniform-prior Gibbs law. Write \(t=a_1/a_0\ge1\). A fixed measurement of an unknown program produces one of the two values. The receiver lifts it uniformly to its named affine fiber. If the probability of the second outcome before heating is \(x\), its probability after heating is
 \[
                    f_t(x)=\frac{tx}{1+(t-1)x}.
