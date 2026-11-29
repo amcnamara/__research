@@ -36,9 +36,11 @@ class ReadRing:
     clauses: list
     fillers: list
 
-    def extend(self, word, *, matched=False):
+    def extend(self, word, *, matched=False, schedule=None):
+        if matched and schedule is not None:
+            raise ValueError("choose supplied or constructed matching sites")
         native = {}
-        selected = set()
+        selected = set() if schedule is None else set(schedule)
         for row, (scope, holes) in zip(self.clauses, self.fillers, strict=True):
             true = [i for i, a in enumerate(row) if word[abs(a.literal)] ^ (a.literal < 0)]
             if not true:
@@ -48,7 +50,9 @@ class ReadRing:
                 gap = next((i for i, a in enumerate(row) if word[abs(a.literal)] and any(k != i for k in true)), None)
                 if gap is None:
                     raise ValueError("this clause has no available value-one break")
-            nominee = next(k for k in true if k != gap)
+            elif schedule is not None:
+                gap, = (i for i, a in enumerate(row) if a.z in selected)
+            nominee = next((k for k in true if k != gap), true[0])
             for i, a in enumerate(row):
                 value = word[abs(a.literal)]
                 native[a.x] = value ^ a.flips[0]
@@ -60,8 +64,9 @@ class ReadRing:
                     else:
                         selected.add(a.y if value else a.x)
             allowed = set(range(8)) - holes
-            if matched:
-                k = scope.index(row[gap].t)
+            if matched or schedule is not None:
+                spare, = selected.intersection(scope)
+                k = scope.index(spare)
                 b = minority_pin(holes, k)
                 allowed = {v for v in allowed if v >> k & 1 == b}
             native.update(bits(min(allowed), scope))

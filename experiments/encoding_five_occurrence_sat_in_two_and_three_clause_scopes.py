@@ -48,7 +48,7 @@ class RingEncoding:
         return decoded
 
 
-def encode(clauses):
+def encode(clauses, *, occurrence_orders=None):
     old = tuple(tuple(row) for row in clauses)
     rings = defaultdict(list)
     out = []
@@ -69,6 +69,14 @@ def encode(clauses):
                     out.append(literal_row((x, y, z), corner))
         out.extend(literal_row(z_sites, h) for h in (0, 7))
         out.extend(literal_row(t_sites, h) for h in (1, 3, 5))
+    if occurrence_orders is not None:
+        if occurrence_orders.keys() != rings.keys():
+            raise ValueError("supply one cycle for every original variable")
+        for v, occurrences in rings.items():
+            cycle = list(occurrence_orders[v])
+            if sorted(cycle) != occurrences:
+                raise ValueError("a variable cycle must permute its own occurrence names")
+            rings[v] = cycle
     for ring in rings.values():
         if len(ring) < 2:
             raise ValueError("simple scope incidence requires at least two occurrences per old variable")
