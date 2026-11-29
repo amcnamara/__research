@@ -47,7 +47,7 @@ theorem sections_sum (a b : Nat) (d : Printer) (i : Fin s) (c : Row α) (x : α 
 def readTuple (t : List (Aux d → Bool)) : Completion s d :=
   fun i => t.getD i.val (fun _ => false)
 
-private theorem tuple_length (ds : β → List α) (bs : List β) (v : List α)
+theorem tuple_length (ds : β → List α) (bs : List β) (v : List α)
     (hv : v ∈ IndependentBlockSum.tuples ds bs) : v.length = bs.length := by
   induction bs generalizing v with
   | nil => simp [IndependentBlockSum.tuples] at hv; simp [hv]
@@ -56,18 +56,18 @@ private theorem tuple_length (ds : β → List α) (bs : List β) (v : List α)
         x :: w = v := by simpa [IndependentBlockSum.tuples] using hv
     simp [ih v' hv']
 
-private theorem readTuple_map (v : List (Aux d → Bool)) (hl : v.length = s) :
+theorem readTuple_map (v : List (Aux d → Bool)) (hl : v.length = s) :
     (List.finRange s).map (readTuple v) = v := by
   apply List.ext_getElem
   · simp [hl]
   · intro i h₁ h₂
     simp [readTuple, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h₂]
 
-private def localRowsWeight (a b : Nat) (d : Printer) (F : Fin s → Row α) (x : α → Bool)
+def localRowsWeight (a b : Nat) (d : Printer) (F : Fin s → Row α) (x : α → Bool)
     (root : Bool) (i : Fin s) (w : Aux d → Bool) :=
   rowsWeight a b (extend x root (fun _ => w)) (block d i (F i))
 
-private theorem printed_weight_list (a b : Nat) (d : Printer) (F : Fin s → Row α) (x : α → Bool)
+theorem printed_weight_list (a b : Nat) (d : Printer) (F : Fin s → Row α) (x : α → Bool)
     (root : Bool) (h : Completion s d) (indices : List (Fin s)) :
     rowsWeight a b (extend x root h) (indices.flatMap fun i => block d i (F i)) =
     IndependentBlockSum.weight (localRowsWeight a b d F x root) indices (indices.map h) := by
@@ -207,7 +207,7 @@ def numberedWord (x : Fin q → Bool) (root : Bool) (h : Completion s d) (v : Na
   | some n => extend x root h n
   | none => false
 
-private theorem weight_rename (a b : Nat) (w : β → Bool) (f : α → β) (cs : List (Row α)) :
+theorem weight_rename (a b : Nat) (w : β → Bool) (f : α → β) (cs : List (Row α)) :
     rowsWeight a b w (cs.map (fun c => c.rename f)) = rowsWeight a b (fun v => w (f v)) cs := by
   induction cs with
   | nil => rfl

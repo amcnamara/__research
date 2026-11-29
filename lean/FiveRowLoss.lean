@@ -355,7 +355,7 @@ theorem numbered_proper (d : Printer) (F : Fin s → Row (Fin q)) :
   exact ⟨fun eq => h₁ (number_inj eq), fun eq => h₂ (number_inj eq),
     fun eq => h₃ (number_inj eq)⟩
 
-private theorem loss_rename (rows : List (Row α)) (f : α → β) (w : β → Bool) :
+theorem loss_rename (rows : List (Row α)) (f : α → β) (w : β → Bool) :
     loss w (rows.map (fun c => c.rename f)) = loss (fun v => w (f v)) rows := by
   induction rows with
   | nil => rfl
