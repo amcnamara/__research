@@ -1,0 +1,72 @@
+# Recovering the Fourier labels still misses the marked Gibbs word on the SAT reduction
+
+November 29, 2026. Use the actual compiler marks, one signed four-site comparison per pivot on the regular SAT lift. The amplitude ratio \(98303/98305\) per failed mark already gives a normalized exterior law yielding a strict native word on every typical YES with probability at least \(1-\exp[-P/2{,}000{,}000]\). At exactly this ratio the **entire random string of Fourier labels can be recovered from its syndrome** in polynomial time with failure \(\exp[-\Omega((\log P)^2)]\) on the repaired logarithmic-girth graph. Nevertheless every quantum operation on those labels that retains their syndrome until the final Walsh transform has exponentially small joint probability of heralding success and producing the proved marked certificate. An equivalent factorization of the same ideal amplitude also gives an exponential obstruction at the *actual native cutoff*, with arbitrary pivot choices. The two input preparations are specified below. [Marked-to-native theorem](cyclic-marks-under-the-exact-signed-socket-measure.md) · [Original regular lift](zero-loss-native-moments-on-the-full-signed-regular-sat-reduction.md)
+
+## The ideal law at the original degree
+
+Write \(D=3{,}571{,}320\), \(P\) for the number of pivots, and \(N=60P/D\) for the number of exterior sites. Let \(a_i\) be the four-site mask, \(b_i\) its signed target, and \(W(x)=|\{i:a_i\cdot x\ne b_i\}|\). Set \(t=1/98304\), \(r=(1-t)/(1+t)\) and \(\beta=-2\log r\). The normalized ideal law is
+\[
+                \pi(x)=r^{2W(x)}\Big/\sum_y r^{2W(y)} .
+\]
+On YES there is an exterior with \(W\le\epsilon P\), \(\epsilon<2^{-48}\), at the scheduled compiler marks. Its single term lower-bounds the partition. Therefore \(\pi(W>0.30P)\le\exp[N\log 2-\beta(0.30-\epsilon)P]\). The exponent margin per pivot exceeds \(1/2{,}000{,}000\). On the published uniform marked-transfer event every such \(x\), even if chosen using all the signs, yields a strictly passing word by optimizing the pivots at \(x\) and its complement and taking the actual private filling. The fixed fallback of the randomized reduction retains its separate exact decoder. An efficient sampler within constant total variation of this ideal on every reduced YES would put SAT in BQP, and would give \(P=NP\) under the external premise \(P=BQP\). Existence of the normalized law supplies a target for acquisition. [Honest marked error and complete reduction](one-four-site-comparison-per-star-on-the-complete-regular-sat-reduction.md)
+
+The product Fourier experiment prepares \(P\) independent row labels in amplitudes \(c_e=(-1)^{b\cdot e}t^{|e|}/(1+t^2)^{P/2}\) and computes the exterior syndrome \(h(e)=\bigoplus_{i:e_i=1}a_i\). Measuring the labels gives iid Bernoulli \(p=t^2/(1+t^2)\). Define \(F_s=\sum_{h(e)=s}c_e\). The Walsh transform of \(F/\|F\|\) gives the desired word amplitudes. On a typical YES, Parseval and the honest word alone give
+\[
+ \|F\|^2\ \ge\ 2^{-N}\frac{(1+t)^{2P}}{(1+t^2)^P}\,r^{2\epsilon P}
+            \ >\ \exp(P/120000).
+\]
+The rows have unit input norm before the coherent sum. Jordan et al. use decoding to erase Fourier labels before a final transform. An earlier project construction on different degree-24 sheets controls the absolute collision terms as well as the ordinary label decoding error. Here the signed norm itself grows exponentially. Anschuetz et al. study sparse random instances through stability and overlap gaps. The bounds below use the explicit signed SAT reduction and apply to computationally unlimited syndrome-preserving operations. [Jordan et al., Nature 2025 and arXiv v5](https://arxiv.org/abs/2408.08292) · [Earlier constructive label and interference bounds](preparing-warm-loss-records-by-coherent-syndrome-decoding.md) · [Anschuetz et al., August 2026 preprint v2](https://arxiv.org/abs/2509.14509)
+
+## The original label decoder
+
+Consider the Tanner incidence graph with unknown marks \(i\) of degree four, and check sites of degree at most \(D\), whose received check bit is the syndrome there. A cycle through \(j\) different marks gives an ordinary incidence cycle of length at most \(4j\). For a pair of sites of a mark, use their common ordinary row if present. Otherwise connect their two rows through their common pivot. Different marks own different pivots and ordinary rows. This produces a simple cycle. Thus the marked graph has logarithmic girth on the successful original event. In particular neighborhoods of radius \(O(\log\log P)\) are trees for sufficiently large \(P\).
+
+Initialize all directed mark-to-check estimates to zero. A check suggests the value of its parent mark by XORing its syndrome with the estimates from its other marks. A mark predicts its value for a parent check using the other three check suggestions. During the first sixteen rounds use their AND. On a tree each suggestion has error probability at most \(D e_j\) if the previous directed error bound is \(e_j\). The three error indicators depend on disjoint child labels and are independent of the true parent bit. This follows by writing each suggestion as the true parent value plus the XOR of its children's prediction errors. Conditional on a zero, all three suggestions must err to produce a false one. Conditional on a one, any erroneous suggestion suffices. Starting with \(e_0=p\),
+\[
+        e_{j+1}\le D^3e_j^3+3pD e_j,\qquad D^3p^2+3Dp<1/2 .
+\]
+After sixteen rounds \(3D^2e_{16}\le 3D^2p/2^{16}<1/2\). Now take the majority of three suggestions. Two errors are necessary at either parent value, so \(e_{j+1}\le3D^2e_j^2\). After \(k\) further rounds \(e_{16+k}\le(3D^2)^{-1}2^{-2^k}\). Take \(k=\lceil2\log_2\log_2(P+2)\rceil\) and union-bound one directed estimate at every root. This gives simultaneous recovery with the claimed failure probability. An update uses the total incoming XOR at a check and subtracts the excluded neighbor, so all messages can be computed in polynomial time and the classical circuit can be run reversibly. The result holds for every signing of the certified scopes. [Implementation and exact arithmetic controls](../experiments/check_weak_filter_on_the_original_marked_sat_lift.py)
+
+For any decoder returning one label per syndrome the vector of correctly decoded amplitudes has squared norm at most one even after aggregation over those labels. Consequently, on YES the coherent sum of all *other* amplitudes has norm at least \(\|F\|-1\). For the decoder just proved, their input squared mass tends to zero faster than any inverse polynomial. This exhibits the obstruction to importing the degree-24 interference guarantee.
+
+## Arbitrary erasure and postselection at a fixed syndrome
+
+After computing \(s=h(e)\), allow any quantum instrument on all label and work registers controlled by \(s\), preserving its computational value. It may choose arbitrary phases using the complete signed instance, output classical advice and postselect. Apply the Walsh transform to the syndrome and measure an exterior. We bound the joint probability of the selected outcome and the specified word event. Equivalently one may dilate the instrument to a norm-nonincreasing block-diagonal map, keeping its outcome in a fresh register. The input is one normalized product preparation. Other access that writes unrestricted new syndromes before the transform gives a different experiment.
+
+If a part of the joint state is supported on \(K\) syndrome masks and has norm at most one, then after the Walsh transform its probability on any word set \(E\) is at most \(K\,|E|/2^N\). For each word the amplitude is a signed sum of at most \(K\) garbage vectors divided by \(2^{N/2}\). Vector Cauchy–Schwarz proves the bound for any environment. If the input squared norm outside these masks is at most \(\tau\), a syndrome-preserving map cannot increase either the support of the first part or the norm of the second. The total joint probability is at most
+\[
+                    \big(\sqrt{K\,\Pr_U(E)}+\sqrt\tau\big)^2 .
+\]
+Any advice-dependent correction within a fixed Hamming radius can be included by taking the full Hamming neighborhood of \(E\). This bound allows coherent residual records of failed decoding attempts as well as a clean success flag.
+
+More generally let \(Dp\le1/1024\). Except with probability at most \(\exp[-cP/D]\), \(c=((5/4)\log(5/4)-1/4)/1024\), the row label has weight at most \(5P/(4096D)\). This follows by the exponential generating function at parameter \(\log(5/4)\), including when the mean is smaller. Its syndrome then touches at most \(4(5P/(4096D))=N/12288\) sites. Hence \(\log K\le N h(1/12288)\), where \(h\) uses natural logarithms. This counts the possible *site masks*, removing a factor of \(\log D\) that a count of row subsets can introduce in the necessary degree scale.
+
+At a fair exterior each individual marked error is a fair bit. Every site is read by at most \(D\) such errors. The read-\(D\) Chernoff bound gives \(\Pr_U(W\le0.34P)\le\exp[-(\log2-h(0.34))P/D]\). One can get the same estimate by the generalized Hölder inequality applied to the product of the single-error exponential weights at exponent \(D\), followed by optimizing the scalar. The rational tests give
+\[
+ \log 2-h(0.34)-60h(1/12288)>1/40000,\qquad c>1/40000 .
+\]
+Thus the joint probability of a final word with \(W\le0.34P\) is at most \(4\exp[-P/(40000D)]\). Even an informed change to \(N/2000\) sites affects at most \(DN/2000=0.03P\) marks, and complementing the whole exterior preserves their four-site values. The same bound therefore applies to reaching the published \(0.30967 P\) marked certificate **after** these extra edits. The actual \(p=1/(98304^2+1)\) satisfies the hypothesis. In particular optimal recovery of the random label string with high probability leaves this obstacle intact. This bound prices the marked certificate. The earlier mean-to-native transfer guarantees passage below that threshold and makes no necessity claim for the original verifier at larger marked error. [Gavinsky, Lovett, Saks and Srinivasan, read-\(k\) tail theorem](https://arxiv.org/abs/1205.1478)
+
+There is also an exact information-theoretic optimum for heralding the ideal *pure state* with an arbitrarily expensive such instrument. Put \(M_s=\sum_{h(e)=s}|c_e|^2\). The optimal success probability is
+\[
+                  q_{\max}=\min_{s:F_s\ne0}\frac{M_s\|F\|^2}{|F_s|^2}.
+\]
+Each retained syndrome's output weight is bounded by \(M_s\). Conversely rotate its known normalized input fiber to common clean garbage, then use a controlled flag with amplitude \(\sqrt{q_{\max}}F_s/(\|F\|\sqrt{M_s})\). The magnitudes are at most one. Every fiber with zero target can send its whole input to failure. This gives simultaneous attainment without assuming efficient access to the fiber sums. The marked bound forces exponentially small exact preparation probability on the typical YES instances.
+
+## Identical ideal weights and an obstruction at the actual native loss
+
+Replace **each** mark factor by \(L_0=2^{24}\) equal factors with local parameter \(u=\tanh(\operatorname{artanh}(t)/L_0)\). Their product has exactly the original per-failure amplitude ratio \(r\) at every exterior word. Start with the \(L_0P\) independent normalized local label qubits and compute just the original combined syndrome, including all repetitions. Every subsequent quantum operation obeys the same syndrome-preserving interface. The parity of each bundle is now independently Bernoulli \(p'\). Since \(\tanh z\le z\) for \(z\ge0\) and \(\operatorname{artanh}t\le2t\) here,
+\[
+                  p'\le L_0u^2\le4t^2/L_0\le 2^{-33}/D .
+\]
+This algebraic choice involves fixed constants. Standard polynomial-bit approximations can have exponentially small total preparation error by telescoping over the \(L_0P\) factors.
+
+With a cutoff \(2P/(2^{33}D)\), a binomial upper tail has exponent at least \((2\log2-1)P/(2^{33}D)\). The corresponding site-mask fraction is \(2/(15\cdot2^{33})\). Under a fair exterior, at each pivot the two banks' numbers of vulnerable rows are independent \(\mathrm{Bin}(15,1/4)\). The optimal pivot loss has mean \(\mu=2.8171202669\ldots\) per pivot. One site edit changes the optimized total by at most \(D\), and the sum of the squared site influences is at most \(60DP\). Allow \(N/30000\) informed edits and both global orientations. Bounded differences and the union bound give fair probability at most \(2\exp[-P/(4{,}800{,}000D)]\) of actually losing fewer than \(3(30P)/32\), since \((\mu-45/16-60/30000)^2/30>1/4{,}800{,}000\). This uses the literal original loss and the stated site degrees. [Original fair-exterior and full-target price](the-source-law-after-one-literal-native-cost-pulse.md)
+
+The site-mask entropy satisfies \(60h(2/(15\cdot2^{33}))<2.42\cdot10^{-8}\). Both the net support exponent and the binomial exponent exceed \(1/2^{35}\) per \(P/D\). The joint actual passage probability on one refined preparation is at most \(6\exp[-P/(2^{35}D)]\), since \((\sqrt2+1)^2<6\). Polynomially many fresh attempts, adaptively selected instruments and a classical choice among their measured words cost the union factor \(T\), provided each fresh trial obeys the interface condition given the past. Every completion of a retained word on either numbered printer costs at least its optimized ordinary loss. On a satisfying input the full native Gibbs target at microscopic weight \(2^{-256V}\) passes with probability at least \(1-2^{1-8(30P)}\). Any such completed proposal with \(T\) attempts thus has reverse second moment at least
+\[
+       \frac{(1-2^{\,1-8(30P)})^2}{6T}\exp\!\left(\frac{P}{2^{35}D}\right).
+\]
+The ideal Gibbs target of the *source filter* is exactly identical under the two product factorizations. The native measured-law conclusion in this last bound is for the refined Fourier preparation. The unrestricted quantum algorithm for the SAT reduction remains open.
+
+The checker certifies the numerical bounds with outward rational logarithms, reproduces all 4,088 label words on its finite Tanner paths and all 288 branches of the one-round updating probabilities. Literal Walsh sums agree with 5,040 original word amplitudes, the exact heralding cap is saturated in 120 fiber sets, and twelve rational refinements preserve every ideal local weight ratio while reducing the syndrome's odd mass. [Reproducer](../experiments/check_weak_filter_on_the_original_marked_sat_lift.py)
