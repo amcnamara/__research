@@ -166,7 +166,7 @@ class PairedCornerCells:
         return result
 
     def draw(self, rng, *, optimum=False):
-        word = dict(self.padding)
+        word = {}
         retries = 0
         for i, j, q in self.cells:
             if optimum:
@@ -181,12 +181,18 @@ class PairedCornerCells:
             word.update({p: int(s < 0) ^ int(p not in active) for p, s in self.names[i].items()})
         for p in self.model.pivots-word.keys():
             word[p] = rng.randrange(2)
+        return self.complete(word, retries, ceilings=self.ceilings)
+
+    def complete(self, pivots, retries=0, *, ceilings=None):
+        if pivots.keys() != self.model.pivots or any(b not in (0, 1) for b in pivots.values()):
+            raise ValueError("a complete binary assignment on the received pivots is required")
+        word = {**self.padding, **pivots}
         total = 0
         for i, groups in enumerate(self.profiles):
             values = [sum(word[abs(p)] == (p < 0) for p in group) for group in groups]
             best = min(range(4), key=values.__getitem__)
             for c, sites, corners in self.members[i]:
-                if values[best] > self.ceilings[c]:
+                if ceilings is not None and values[best] > ceilings[c]:
                     raise ArithmeticError("a received component exceeded its actual loss allowance")
                 word.update(zip(sites, corners[best]))
                 total += values[best]
