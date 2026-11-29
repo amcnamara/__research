@@ -107,6 +107,8 @@ On the same shell, (5) gives \(F\ge3\lambda N/64\). The remaining factor \(t^{F/
 \]
 For the uniform legal target on YES this gives reverse second moment at least \(2^{4N-2}/(T+1)\) for reports selected among visited raw words. No initial equilibrium sample or restriction to split matchings is needed. Equations (4) and (7) price two specified dynamics on the source. A dynamics acting on the final side-thirteen microscopic variables would need its own invariant law and a comparison of its projected moves.
 
+A subsequent rounding theorem handles a single received imperfect matching without a supplied satisfying assignment. Its old loss is bounded by the inactive clause guards plus a weighted count of alias disagreements. On the plain compiler, a single trit on two affine rows tests the common dense pair $(1,0)$ down to the exact minimum disagreement $\min(\operatorname{OPT}(F),2)$. [Rounding and fixed-temperature comparison](rounding-imperfect-guards-and-reading-one-common-matching-word.md)
+
 ## Checks on the numbered inputs
 
 On the ungrafted compiler, 114 chosen active witnesses gave 15,545 one-cycle moves. Each path reached its specified word, with observed peak 15 on these fixtures. An additional 1,632,675 literal split-clause evaluations checked complete intermediate assignments. The 28-edge path at \(u=3/4\) has mean first passage 5,904.67 steps rounded to two decimals. Its literal Metropolis run used 12,327 steps. Three fixed heat-bath schedules passed 576 exact checks on four genuine guard bits and one coupled packet.
