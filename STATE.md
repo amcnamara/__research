@@ -24,6 +24,8 @@ For every raw assignment on the numbered side-thirteen lift, Lean checks $2V(\ma
 
 ## Six and seven occurrences without a girth condition · November 29, 2026
 
+Every connected proper ordinary source with logarithmic positive excess $(s/2+p-n)_+$ now admits a deterministic polynomial-time passing constructor on every YES, with $p$ the number of extra old pair occurrences. A wide residual clique supplies independent cubic coefficients under a balanced pairing of its sites. Four scored orientations account for the exterior, and a small residual bag permits exact old minimization. Both physical printers recover the same loss. The 511-site test passed at 1,454 losses among 57,568 old clauses. [Proof and constructor](branches/cubic-loss-on-unbounded-signed-cut-cliques.md)
+
 For connected pair-linear sources with at most six occurrences and at least 370 sites, one deterministic signed-pair cut or its complement passes the original $3s/32$ test on every signing. A missed cut on a smaller input leaves a clique forest for exact ternary optimization. On connected degree-seven Steiner systems joined by proper triples, a polynomial menu using only relative signs within rows has exponentially small passing probability on some perfect signing. The full source gives a perfect word directly, including after physical renaming and switches. [Sharp pair-data boundary and native words](branches/a-signed-cut-or-an-exact-clause-forest-at-the-ordinary-cutoff.md)
 
 ## Projective field scores through shared variables · November 29, 2026
