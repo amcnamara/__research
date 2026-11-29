@@ -1,5 +1,9 @@
 # All partial parity counts in the remainder of the original cyclic division
 
+## The field size of product weights
+
+The matching test gives the necessary field order $\Omega(n/\log n)$ for polynomially many arbitrary classical or coherent product-weight queries, including globally correlated choices. Independent projective activities give the matching sufficient order on all witness sets. After connecting a polynomial padding path, a quantum algorithm scoring random activities correctly on two thirds of queries per formula would place parity-P in BQP. The nonproduct determinant construction below has its own score requirement. [Minimax matching, random-score reduction and detector](field-size-for-product-queries-to-sat-witnesses.md)
+
 ## CR-ADDRESS. An address chooses the partial assignment
 
 Let F have n variables and use its actual CE tap list f, squared Frobenius exponent q, factored conductor L and tag r. Put H=1+f^(q−1), B=X^L+1 and write H=BQ+R for ordinary Euclidean division over F₂ with deg R<L. This division exists on positive and negative inputs. Previously the desired certificate was the exact quotient on negatives only. The **complete coefficient table of R** on the cyclic addresses is a repeated, systematic encoding of every restricted parity count of F. No extension-field arithmetic is needed to specify the address of any requested restriction. [Actual compiler and its residue masks](cyclic-euler-norms.md) · [Exact division certificates on negatives](cyclic-ideal-certificates.md)

@@ -84,6 +84,10 @@ Take $A$ to be all edge labelings of the grid. Fix all table weights to one and 
 
 There is a positive boundary for a promised sparse filter. If at most $K$ encodings are accepted, search their binary prefix tree, querying existence of an accepted extension at each visited node. There are at most $Km$ internal nodes with an accepted extension. Querying both children of each and testing the root takes at most $2Km+1$ existential queries with one filter lookup per verifier run. Enumerating the accepting leaves computes any explicitly evaluable weighted scalar exactly. In the grid application this uses polynomially many decisions when only polynomially many witnesses survive the restrictions. To assemble the full *formal* grid sum from such sparse evaluations via a linear combination of monomial masks needs at least $q^{|E|}/K$ summands: each masked sum contains at most $K$ distinct monomials and the grid has one distinct monomial per labeling. A useful remaining target is a succinct, nonlinear combination exploiting the visible local tables, with a charge for the arithmetic size of every intermediate operation.
 
+## Does weighted parity retain existence?
+
+A binary-extension product weight distinguishes even-witness YES from empty with inverse-polynomial probability at field order $\Omega(n/\log n)$. A hidden opposition matching gives the converse for classical and coherent adaptive evaluation access. The appropriate statistic at larger field order is the nonzero flag. Its uniform quantum prediction is SAT-equivalent, while exact average scalar prediction yields parity-P in BQP. [Field-order theorem and score reduction](field-size-for-product-queries-to-sat-witnesses.md)
+
 ## What if the scalar is an extremal witness cost?
 
 **TENSOR-TROP**. For the same family of explicit read-twice 3-CNFs $f$ consider the polynomial recording satisfying supports with unit coefficients,
