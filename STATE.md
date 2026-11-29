@@ -1,5 +1,9 @@
 # Research state
 
+## Deterministic passage on locally tree-like signed triples · November 29, 2026
+
+Every nonempty proper 3-CNF of maximum occurrence 108 and incidence girth at least 188 has a deterministic polynomial-time word losing strictly fewer than three clauses per 32. On the regular cover the sharp incidence radius for the Gaussian mean is 92 within equivariant linear readouts of independent Gaussian star vectors. Rational site coefficients of primal radius 46 attain the threshold, and finite integer hyperplane search finds a verified word. The runtime constant of that deterministic search is very large. [Finite certificate and deterministic constructor](branches/the-minimum-gaussian-radius-for-the-ordinary-clause-cutoff.md)
+
 ## Signed ratios on the unconditioned robust reprint · November 29, 2026
 
 After exactly summing the four-row checks, a uniform dual coset supplies any nonzero denominator or wrong-row numerator with probability at most $(33/64)^G$ on either cold printer. In a connected matched YES/NO pair the usable probability has $G$th root tending to $0.5019585681$ and the true means have disjoint $2^{-22}$ accuracy intervals. Even sampling directly with probability proportional to absolute coset weight misses the NO row mean with probability greater than $0.48$ for up to $2^{64m-60}$ draws. The signed ratio calculation accounts for the common numerator and denominator randomness. The unconditioned quantum row estimator stays open. [Proof and exact controls](branches/signed-dual-samples-after-summing-the-four-row-checks.md)

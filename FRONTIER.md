@@ -1,5 +1,7 @@
 # Research frontier
 
+A degree-108 ordinary reduction requiring NO loss at least $3s/32$ must leave the incidence-girth-188 regime. A deterministic signed-input constructor already passes throughout that regime. At higher occurrence or with many short incidence cycles, can a different local rule guarantee passage on YES while preserving the distinction from NO? The radius lower bound established here controls the Gaussian mean on the regular cover. [Finite Gaussian optimum and actual signed words](branches/the-minimum-gaussian-radius-for-the-ordinary-clause-cutoff.md)
+
 ## Mixed quaternary networks after exact subdivision · November 29, 2026
 
 Every closed four-digit network can be reproduced with an empty simple crossed 3-core, keeping the root acceptance exactly. Does any satisfiable network have superpolynomially small root acceptance? A negative bound or a sampler using additional structure must account for these unrestricted subdivisions. The exact elimination algorithms cover supplied logarithmic width and automatically recognize width two. [General reduction](branches/subdividing-every-register-of-a-closed-addition-network.md) · [Positive result](branches/exact-witness-counts-on-mixed-quaternary-component-graphs.md)
