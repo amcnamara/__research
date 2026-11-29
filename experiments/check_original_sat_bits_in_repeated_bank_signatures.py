@@ -7,10 +7,10 @@ from random import Random
 from check_projection_consistency_on_hidden_repeated_questions import guarded_cycle, restriction
 from check_qubit_thresholds_for_classical_sat_rounding import hidden_scores
 from check_tensor_products_of_small_pauli_line_tests import packed
-from identifying_left_queries_from_opposite_folded_banks import selector_relations
+from identifying_left_queries_from_opposite_folded_banks import bank_scopes
 from inferring_pauli_operators_from_signed_clause_parities import full_literal_parities, verify
 from public_pauli_labels_on_folded_sat_stars import FoldedStarPrint
-from recovering_original_clauses_from_repeated_query_evaluations import recover_original, union_evaluations
+from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, read_marked_scopes, recover_original
 from rounding_named_pauli_clause_measurements import ordinary_loss, symplectic
 from witness_consistency_on_repeated_folded_scopes import repeated_word
 
@@ -44,6 +44,13 @@ def marked_records():
             a, b = (rng.getrandbits(64) & common for _ in range(2))
             if a != b:
                 pairs.add((0, a ^ b))
+    for pair in tuple(pairs):
+        for mask in pair:
+            # Join every extra mask to the common empty mask through real one-entry moves.
+            while mask:
+                following = mask & (mask-1)
+                pairs.add((following, mask))
+                mask = following
     for pair in pairs:
         masks.update(pair)
     order = sorted(masks)
@@ -68,16 +75,37 @@ def marked_records():
                 assert all(edge not in arm for i in parity_queries for arm in arms[i])
                 hostile += 1
     supplied = [tuple(frozenset(arm) for arm in pair) for pair in arms]
-    banks, relations = selector_relations(supplied, len(queries))
-    assert len(relations) == 1
-    found = union_evaluations(banks, relations)[0]
+    banks, scopes = bank_scopes(supplied)
+    assert len(scopes) == 1
+    solved, marked = marked_relations(supplied)
+    found = marked[0]
     origin = {tuple(sorted(arm)): (i, side) for i, pair in enumerate(arms) for side, arm in enumerate(pair)}
     order = [origin[bank[0]] for bank in banks]
     def label(y):
         return tuple((tables[i] >> y & 1) ^ sides[i] ^ side for i, side in order)
     assert found == {label(y) for y in range(64) if any(D >> y & 1 for D in d)}
-    assert relations[0][1].keys() == {label(y) for y in range(64) if all(D >> y & 1 for D in d)}
-    return len(masks), len(pairs), hostile, len(found), len(relations[0][1])
+    common = [y for y in range(64) if all(D >> y & 1 for D in d)]
+    assert solved[0][1].keys() == {label(y) for y in common}
+    for y in common:
+        word = solved[0][1][label(y)]
+        residual = {word[v] ^ flip ^ (g >> y & 1) for g, (v, flip) in names.items()}
+        assert len(residual) == 1
+    (_, (colors, paths, cycles)), = read_marked_scopes(supplied)
+    index = {c: j for j, c in enumerate(colors)}
+    units = [1 << index[sum(b << i for i, b in enumerate(label(y)))] for y in range(64)]
+    successes = total = 0
+    for coeff in [*map(lambda j: 1 << j, range(64)), *(rng.getrandbits(64) for _ in range(512))]:
+        visible = sum(u for y, u in enumerate(units) if coeff >> y & 1)
+        feasible = all((visible & row).bit_count() % 2 == rhs for row, rhs in cycles)
+        assert feasible == all((coeff & D).bit_count() % 2 for D in d)
+        if feasible:
+            computed = {v: offset ^ ((linear & visible).bit_count() % 2)
+                        for v, (linear, offset) in paths.items()}
+            assert len({computed[v] ^ flip ^ ((g & coeff).bit_count() % 2)
+                        for g, (v, flip) in names.items()}) == 1
+        successes += feasible
+        total += 1
+    return len(masks), len(pairs), hostile, len(found), len(common), len(common)*len(masks), total, successes
 
 
 def latin():

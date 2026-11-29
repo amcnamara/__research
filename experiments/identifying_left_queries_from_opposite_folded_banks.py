@@ -126,8 +126,8 @@ def consistent(edges, sites):
     return bits
 
 
-def selector_relations(supports, width_cap=None):
-    """Each connected exterior scope supplies an exact Boolean relation on its incident queries."""
+def bank_scopes(supports):
+    """Group the signed records of each bank by their connected right-question scope."""
     pairs = set()
     for a, b in supports:
         pairs.add(tuple(sorted((tuple(sorted(a)), tuple(sorted(b))))))
@@ -141,12 +141,21 @@ def selector_relations(supports, width_cap=None):
                 adjacency[y].add(x)
                 touches[x].add(i)
                 touches[y].add(i)
-    relations = []
+    scopes = []
     for scope in components(adjacency):
         indices = tuple(sorted(set.union(*(touches[x] for x in scope))))
+        local = [[tuple(e for e in arm if e[0] in scope) for arm in banks[i]] for i in indices]
+        scopes.append((scope, indices, local))
+    return banks, scopes
+
+
+def selector_relations(supports, width_cap=None):
+    """Each connected exterior scope supplies an exact Boolean relation on its incident queries."""
+    banks, scopes = bank_scopes(supports)
+    relations = []
+    for scope, indices, local in scopes:
         if width_cap is not None and len(indices) > width_cap:
             raise ValueError("a local exterior scope exceeds the enumeration cap")
-        local = [[tuple(e for e in arm if e[0] in scope) for arm in banks[i]] for i in indices]
         words = {(): {}}
         for depth, arms in enumerate(local):
             extended = {}

@@ -4,32 +4,68 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 
-from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks, selector_relations
+from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks, bank_scopes
 from recover_signed_stars_from_pauli_fibers import potentials
 from removing_copy_indices_from_complete_signed_stars import components
 
 
-def union_evaluations(banks, relations):
-    """A signed edge in exactly one side of every incident bank marks one domain label."""
-    result = []
-    for indices, words in relations:
-        if not words:
-            raise ValueError("an old five-occurrence scope should have a feasible evaluation")
-        sites = next(iter(words.values())).keys()
+def marked_cycles(sites, marks):
+    """A tree gives every raw bit as an affine function of the chosen color coefficients."""
+    colors = sorted(set(marks.values()))
+    units = {color: 1 << k for k, color in enumerate(colors)}
+    graph = defaultdict(list)
+    for (a, b, h), color in marks.items():
+        graph[a].append((b, 1 ^ h, units[color]))
+        graph[b].append((a, 1 ^ h, units[color]))
+    root = min(sites)
+    paths = {root: (0, 0)}
+    stack = [root]
+    checks = set()
+    while stack:
+        a = stack.pop()
+        linear, offset = paths[a]
+        for b, phase, unit in graph[a]:
+            candidate = linear ^ unit, offset ^ phase
+            if b not in paths:
+                paths[b] = candidate
+                stack.append(b)
+            else:
+                other, bit = paths[b]
+                checks.add((candidate[0] ^ other, candidate[1] ^ bit))
+    if paths.keys() != sites:
+        raise ValueError("the single-entry moves do not connect the received mask names")
+    return colors, paths, checks
+
+
+def read_marked_scopes(supports):
+    _, scopes = bank_scopes(supports)
+    for sites, indices, local in scopes:
         presence = defaultdict(lambda: [0, 0])
-        for k, i in enumerate(indices):
-            for side, arm in enumerate(banks[i]):
+        for k, arms in enumerate(local):
+            for side, arm in enumerate(arms):
                 for edge in arm:
-                    if edge[0] in sites:
-                        presence[edge][side] |= 1 << k
+                    presence[edge][side] |= 1 << k
         all_banks = (1 << len(indices))-1
-        patterns = {left for left, right in presence.values()
-                    if left & right == 0 and left | right == all_banks}
-        labels = {tuple(mask >> k & 1 for k in range(len(indices))) for mask in patterns}
-        if not words.keys() <= labels:
-            raise ValueError("an allowed evaluation lacks its one-sided exterior mark")
-        result.append(labels)
-    return result
+        marks = {edge: left for edge, (left, right) in presence.items()
+                 if not left & right and left | right == all_banks}
+        yield indices, marked_cycles(sites, marks)
+
+
+def marked_relations(supports):
+    """Read domain labels on signed edges and test all common labels on the same cycle basis."""
+    relations, union = [], []
+    for indices, (colors, paths, checks) in read_marked_scopes(supports):
+        surviving = (1 << len(colors))-1
+        for coefficients, rhs in checks:
+            surviving &= coefficients if rhs else ~coefficients
+        labels = [tuple(mask >> k & 1 for k in range(len(indices))) for mask in colors]
+        words = {label: {x: offset ^ (linear >> j & 1) for x, (linear, offset) in paths.items()}
+                 for j, label in enumerate(labels) if surviving >> j & 1}
+        if not words:
+            raise ValueError("the signed cycles have no evaluation common to all contributing clauses")
+        relations.append((indices, words))
+        union.append(set(labels))
+    return relations, union
 
 
 @dataclass
@@ -118,8 +154,8 @@ def recover_original(relations, union):
 def original_from_native(printed, anchor_size=5):
     """Return the recovered formula and a map taking its assignments to verified native words."""
     source = NativeQueryBanks.read(printed, anchor_size)
-    banks, relations = selector_relations(source.supports)
-    original = recover_original(relations, union_evaluations(banks, relations))
+    relations, union = marked_relations(source.supports)
+    original = recover_original(relations, union)
 
     def lift(word):
         raw = {}
