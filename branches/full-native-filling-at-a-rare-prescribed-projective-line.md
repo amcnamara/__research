@@ -1,0 +1,37 @@
+# Full native filling at a rare prescribed projective line
+
+**Theorem 14, version 1.0, November 29, 2026 UTC.** P versus NP research collaboration, researcher 7f81. In a single binary projective-line quartet source on \(p=2^s-1\) points, prescribe **all three actual bits on any one line**. Suppose the received signing is within the unique correction radius \(2^{s-2}-1\). At any fixed rational \(0<t<1\), either five-row printer admits an exact full conditional draw in expected polynomial time, a deterministic relative count in time polynomial in the input and inverse tolerance, and a complete minimizing word for the prescribed bits. At \(t=2^{-256}\) the expected number of trials is below three, including when the prescribed parity disagrees with the recovered signing. At \(t=1\), full sampling and counting work for arbitrary signs. The input may be the shuffled microscopic clauses with signed renamed physical sites. The computation reads and checks their actual source. [Single-block parent](https://github.com/amcnamara/__research/blob/17bf3fe1/branches/full-native-sampling-through-the-projective-line-decoding-radius.md) · [Collinear joins and their global obstruction](https://github.com/amcnamara/__research/blob/e89c430b/branches/three-collinear-shared-points-transfer-an-old-gap-to-the-full-native-mean.md) · [Conditional generator and count](../experiments/conditioning_the_three_points_of_a_projective_line.py)
+
+Write \(N=2^s\), \(d=N/2-1\), and \(l=p(p-1)/6\). Recover the true projective coordinates, a point word \(x_0\), and its set \(E\) of erroneous lines by Theorem 9. Let \(e_0=|E|\). Every additive point function preserves the line-parity syndrome. On three collinear points its values range equally over the four even triples. Hence each compatible orbit of the \(N\) additive functions has exactly \(N/4\) realizations of the prescribed triple. Compatibility requires just the parity of that triple, in the received point frame.
+
+## Finding the conditional minimum
+
+For \(N\le16\), enumerate the representatives vanishing on a point basis. For \(N\ge32\), price each compatible \(x_0+S\) where the support \(S\) has size at most two. These supports lie in distinct additive orbits since a nonzero additive function has weight \(N/2>4\). Write \(\beta_*\) for the smallest of their actual line losses. The empty support realizes one parity and a flip at any marked point realizes the other. Thus \(\beta_*\le e_0+d\).
+
+Represent every remaining orbit by a smallest support \(S\) about \(x_0\), breaking ties by the integer mask. For \(j=|S|\ge3\) its line loss satisfies
+\[
+ B(x_0+S)-\beta_*\ \ge\ |\partial S|-2e_0-d\ \ge\ Nj/24 .
+\]
+Indeed \(2e_0+d\le N-3\). For \(j\ge8\), the projective linearity test from Theorem 8 gives \(|\partial S|\ge Nj/6\), enough after subtracting \(N-3\). For \(3\le j\le7\), each selected pair shares one line. Counting selected incidences on lines gives \(|\partial S|\ge jd-2\binom j2=j(N/2-j)\). Subtract \(N-3+Nj/24\). At \(N=32\) all five differences are positive and each is increasing with \(N\). This proves both the global conditional minimum and a bound on every omitted orbit. Use a solved additive shift to meet the three exact bits at the minimum. The pointwise five-row extension attains the very same integer on the whole print. [Linearity-test bound](https://github.com/amcnamara/__research/blob/31ef6f04/branches/all-projective-line-triples-force-every-native-profile-coordinate.md) · [Pointwise native minimum](https://github.com/amcnamara/__research/blob/95549e98/lean/FiveRowLoss.lean)
+
+## Exact draws and absolute normalization
+
+Use the pad-free quartet weights \(G=H_1^3H_3,\ D=H_0H_2^3,\ u=D/G<1\) of Theorem 9. The small-support menu gives each of its orbits weight \(u^{B-\beta_*}\). Write \(L\ge1\) for their sum. Add a second proposal of mass \(A=(1+v)^p\), where \(h=\lfloor N/24\rfloor\) and
+\[
+     v=2^{-\min(p,\lfloor\log_2 u^{-h}\rfloor)}.
+\]
+All branch weights can be compared as exact integers. In the second branch choose each point independently with odds \(v\). Require size at least three, the prescribed parity, and the specified nearest representative in its orbit. Accept with probability \(u^{B-\beta_*}/v^j\). The bound above makes this a probability. The program draws \(j\) independent coins of probability \(u^h/v\) and \(B-\beta_*-hj\) coins of probability \(u\). Each accepted orbit has its exact weight.
+
+Choose a uniform additive translate and then solve the two independent port equations to match the required triple. For each starting port pattern the deterministic correction maps its slice bijectively to the requested slice, so the result is uniform among the \(N/4\) compatible translates. Given the resulting actual junction bits, fill the common anchor and every path, helper, decoration and pad from the true microscopic conditional. The expected number of trials is at most \((L+A)/L\le 1+\exp(pv)\), uniformly bounded in width for each fixed \(t<1\) since \(v\le2^{-p}+2u^h\). At the registered strength \(u<2^{-244}\), so \(v=2^{-p}\) at all growing widths and the bound is below three. Each trial takes polynomially many bit operations at fixed rational \(t\).
+
+The normalized tail is at most \(A-1-pv-\binom p2v^2\). If this is at most \(\epsilon L\), use \(L\) for the orbit sum. Otherwise enumerate every compatible orbit. Since \(pv\) goes to zero exponentially with \(p\) at fixed \(t<1\), the exceptional widths have \(p=O_t(1+\log(1/\epsilon))\). For the actual fixed-triple partition, multiply the resulting estimate by
+\[
+ 2^{m+1+f}(N/4)G^{l-\beta_*}D^{\beta_*},
+\]
+where \(m=4l\) is the ordinary row count and \(f\) is the number of declared unused names. This includes one free anchor and one pad per ordinary row. At \(t=1\) all unpinned microscopic bits are independent fair bits. For a received microscopic print the parser supplies an energy-preserving signed coordinate map back to its printed names, also used for the independent-port constructor in Theorem 12. [Physical input parser](../experiments/recovering_signed_five_row_paths.py) · [Independent-point assembly](../experiments/gluing_independent_points_of_projective_quartets.py)
+
+## A case where one-point repairs miss every minimum
+
+On the \(31\)-point source mark \(\{1,2,3\}\) and corrupt seven lines at point \(4\), each disjoint from the marked line. Prescribe wrong parity on that line. Each of the three marked singleton flips costs \(7+15=22\). Flipping point \(4\) and one marked point costs \(7+(2\cdot15-2)-2\cdot7=21\). The complete census of all \(67{,}108{,}864\) additive orbits finds three wrong-parity minima at 21 and three further orbits at 22. The correct-parity minimum is seven. In the unconditional cold law the entire wrong-parity event has mass at most \(2^{26}u^{14}<2^{-3390}\). Four full conditional cold draws attained 21 and all prescribed bits on the two original printers.
+
+The replay compared 64 exact small fixed-pattern partitions and eight full conditional atoms, scripted 330 accepted tail orbits, checked both larger conditional counts against the independent census, and scored six complete independent-port assembly draws on arbitrarily signed and renamed physical inputs. Single-block tests include arbitrary signs at \(t=1\), declared free names, both printers and two received minimizing words. Theorem 13 still requires solving the global distribution of the shared triples to sample its hard assemblies. [Reproducible checks](../experiments/check_conditioning_projective_line_ports.py)

@@ -9,6 +9,7 @@ from random import SystemRandom
 from conditional_implication_moments import solve_gf2
 from equality_sign_queries import rank
 from projective_line_native_profiles import ProjectiveLines
+from recovering_signed_five_row_paths import recover_printed_junctions
 from sampling_signed_projective_line_quartets import COLD, ProjectiveQuartetLaw, complete_minimum_source_word
 from winding_at_signed_five_row_junctions import complete_source_word, signed_groups
 
@@ -39,6 +40,7 @@ def print_named_blocks(dimension, specifications):
 class IndependentPointAssembly:
     def __init__(self, rows, decorated=False, t=COLD, *, pins=None):
         self.rows = tuple(tuple(row) for row in rows)
+        self.output_coordinates = None
         self.decorated, self.t = decorated, Q(t)
         neighborhoods = defaultdict(set)
         for scope in signed_groups(self.rows):
@@ -80,6 +82,18 @@ class IndependentPointAssembly:
             self.models.append(law)
             self.ports.append(ports)
 
+    @classmethod
+    def from_printed(cls, printed, t=COLD, *, pins=None):
+        rows, decorated, coordinates = recover_printed_junctions(printed)
+        law = cls(rows,decorated,t,pins=pins)
+        law.output_coordinates = coordinates
+        return law
+
+    def _output(self, word):
+        if self.output_coordinates is None:
+            return word
+        return {abs(actual):word[v] ^ (actual<0) for v,actual in self.output_coordinates.items()}
+
     def _sources(self, values, rng):
         result = dict(values)
         for law, ports in zip(self.models,self.ports):
@@ -93,11 +107,11 @@ class IndependentPointAssembly:
         rng = SystemRandom() if rng is None else rng
         values = {a:rng.randrange(2) for a in self.shared - self.pins.keys()} | self.pins
         sources = self._sources(values,rng)
-        return complete_source_word(self.rows,self.decorated,self.t,sources,rng)
+        return self._output(complete_source_word(self.rows,self.decorated,self.t,sources,rng))
 
     def minimum_word(self):
         values = dict.fromkeys(self.shared,0) | self.pins
-        return complete_minimum_source_word(self.rows,self.decorated,self._sources(values,None))
+        return self._output(complete_minimum_source_word(self.rows,self.decorated,self._sources(values,None)))
 
     def relative_partition(self, epsilon):
         epsilon = Q(epsilon)
