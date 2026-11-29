@@ -63,6 +63,8 @@ At every full hourly audit, refresh [the interactive research tree](graph/resear
 
 Run `python3 graph/update_research_tree.py --through <reviewed-commit>` followed by the same command with `--check`. The generator indexes intervening commits across all directory layouts, including deleted proofs and notebooks, alongside the curated decisions. Include changes on sidelined branches and explain why an attempt stalled even when it supplied a useful restricted result. Commit and push the ledger and the single HTML artifact with the audit, then record the publication commit in the audit receipt. Preserve the cumulative record on quiet hours.
 
+Keep `graph/research-tree.html` self-contained so the same file works offline and under the GitHub Pages project path `/__research/`. To enable hosting, select **Settings → Pages → Build and deployment → Source → GitHub Actions** once for this repository. When the checked HTML changes on `main`, the [Pages workflow](.github/workflows/research-graph-pages.yml) publishes that file as the site's `index.html`. For the first deployment after enabling Pages, run **Publish research graph** from the Actions tab on `main`. Check the deployment URL against the [research graph link in the README](README.md).
+
 ## Half-hour alignment
 
 Read changed ticket handoffs and recent proof commits. Ask whether a verified finding changes an active researcher’s next test. Route it only to the affected owner at their next checkpoint. Send a verified counterexample that invalidates a live ticket immediately. With no actionable evidence, close the check quietly. Keep the last full audit’s reviewed revision as the next hourly baseline. Researcher checkpoints remain 20 minutes apart at most, with 60-minute renewable claims.

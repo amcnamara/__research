@@ -1,0 +1,42 @@
+name: Publish research graph
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - graph/research-tree.html
+      - .github/workflows/research-graph-pages.yml
+  workflow_dispatch:
+
+concurrency:
+  group: research-graph-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.repository.has_pages)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: graph/research-tree.html
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage the checked graph
+        run: |
+          mkdir -p _site
+          cp graph/research-tree.html _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

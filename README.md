@@ -1,5 +1,7 @@
 # P versus NP research
 
+[Explore the interactive research graph](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. A [standalone HTML copy](graph/research-tree.html) is also available.
+
 ## License and attribution
 
 Alex McNamara licenses the original material in this repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This includes research notes, proofs, Lean files, and experimental code. Third-party material retains its own terms. [Full license](LICENSE)
