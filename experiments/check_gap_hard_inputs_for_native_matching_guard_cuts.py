@@ -113,6 +113,25 @@ def seam_controls(layout,whole,bags,seed):
     return tested
 
 
+def boundary_readings(bags,contacts):
+    assert len({v for c in contacts for v in (c.binary,c.packet)})==12
+    def sides(word,inside):
+        state = {}
+        for j,c in enumerate(contacts):
+            value = word>>j&1
+            if (c.binary in bags.owner)==inside:
+                state[c.binary] = value
+            else:
+                state[c.packet] = c.position if value^c.sign else (c.position+1)%3
+        return state
+    for a,b in product(range(64),repeat=2):
+        values = sides(a,True)|sides(b,False)
+        cost = sum(c.weight*c.mismatch(values[c.binary],values[c.packet]) for c in contacts)
+        assert cost==sum(c.weight for j,c in enumerate(contacts) if (a^b)>>j&1)
+    assert sum(c.weight for c in contacts)==20
+    return 64**2
+
+
 def actual_image(yes):
     rows = corner_cores(yes)
     layout = pad_gap(rows,6)
@@ -145,6 +164,7 @@ def actual_image(yes):
     assert bags.spectral_cut_bound(range(4))==Fraction(12,169)
     boundary = [c for (v,p),c in law.pairs.items() if (v in bags.owner)!=(p in bags.owner)]
     assert sorted(c.weight for c in boundary)==[1,1,1,1,8,8]
+    patterns = boundary_readings(bags,boundary)
     contacts = set()
     for j,bank in enumerate(bags.banks[:4]):
         for i in range(4):
@@ -167,7 +187,7 @@ def actual_image(yes):
         safe = [(v,p) for v,p in pairs if all(u in bags.owner for u in (*bags.adj[v],*bags.adj[p]))]
         assert 169*crossings>=12 and crossings<=18*len(pairs)
         assert len(safe)>=len(pairs)-6
-    return sizes,seam_controls(layout,factors,bags,8789+yes)
+    return sizes,seam_controls(layout,factors,bags,8789+yes),patterns
 
 
 def all_small_hashes():
@@ -259,7 +279,7 @@ def native_hash_fibers():
 
 if __name__=='__main__':
     for yes in (True,False):
-        print("complete fixture, binary/ternary sites, weight ceiling, tagged width, native splice checks",
+        print("complete fixture, binary/ternary sites, weight ceiling, tagged width, splice and boundary checks",
               yes,actual_image(yes),flush=True)
     print("exhaustive affine hash and nonempty support combinations",all_small_hashes(),flush=True)
     print("fixed native exterior at beta 256, three costs, dyadic tag powers and width",
