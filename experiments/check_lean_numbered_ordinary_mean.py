@@ -147,14 +147,15 @@ def kernel(executable):
         "RobustLift.Positive.Native.received_sums_eq", "RobustLift.Positive.Native.received_ordinary_mean",
     )
     with checked_lean(executable, "RobustOrdinaryMean") as (version, modules, query):
-        commands = "import RobustOrdinaryMean\n" + "".join(f"#print axioms {name}\n" for name in names)
+        commands = "import RobustOrdinaryMean\nset_option pp.width 200\n" + "".join(
+            f"#print axioms {name}\n" for name in names)
         output = query(commands)
-        for name in names:
-            line = next(line for line in output.splitlines() if line.startswith(f"'{name}' "))
-            axioms = re.findall(r"\[([^]]*)\]", line)
-            assert ("does not depend on any axioms" in line or len(axioms) == 1), line
-            if axioms:
-                assert set(axioms[0].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
+        reports = re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])",
+                             output)
+        assert tuple(name for name, _ in reports) == names
+        for name, axioms in reports:
+            used = {axiom.strip() for axiom in axioms.split(",") if axiom.strip()}
+            assert used <= {"propext", "Classical.choice", "Quot.sound"}, (name, used)
         print(version, modules, "kernel-checked modules")
         print(output.rstrip())
 
