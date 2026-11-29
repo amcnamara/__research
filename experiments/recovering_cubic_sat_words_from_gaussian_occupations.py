@@ -55,6 +55,7 @@ class GaussianOccupationSearch:
         return self.local.search_ball(self.baseline,self.radius(edits,rho,total_error))
 
     def heavy(self,rho):
+        """Use the exact-one entropy bound to list at most rho^(-13/12) raw candidates."""
         rho = self.local.mass_floor(rho)
         factors = []
         for group in self.local.occurrences:
@@ -66,11 +67,11 @@ class GaussianOccupationSearch:
         # On the entire repeated cube the sum of the cube roots of these products is at most one.
         stack = [(0,0,Fraction(1))]
         nodes = leaves = 0
-        threshold = rho**6
+        threshold = rho**13
         while stack:
             i,word,mass = stack.pop()
             nodes += 1
-            if mass*suffix[i] < threshold:
+            if (mass*suffix[i])**4 < threshold:
                 continue
             if i == len(factors):
                 leaves += 1
