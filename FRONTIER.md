@@ -36,6 +36,10 @@ The sound regular scope has a unique matching-error syndrome and four correspond
 
 A public packing of possible errors now gives a linear-read decoder on a high-girth subfamily, even though a small linear number of full literal observations is exactly uniform. The unresolved case has an arbitrary hidden matching and no promised containing set whose complement spans. Can the full signed input identify a clean spanning set in polynomial time? [Separated errors and the scope of the decoder](branches/reading-switched-literal-signs-with-separated-matching-errors.md)
 
+## Can the eligible-path likelihood certify a native split-walk pass? · November 29, 01:34 UTC
+
+A logarithmic bound on recurrent cells per individual lineage gives a perfect printed word in polynomial time. Each successful eligible path has an exactly computable likelihood under the original uniform marked walk. Does a polynomial fraction of the eligible measure pass at inverse-polynomial weight for any such bound, or can one directly control the population of large recurrent lineages? At 131,072 updates on a 64-cell control the aggregate graph was strongly connected while the largest component on a live ancestry had only three cells. [Honest histories and six priced paths](branches/ancestral-returns-before-passage-in-the-native-split-walk.md)
+
 ## How often is the receiving pair occupied on a passive downward excursion? · November 29, 01:16 UTC
 
 Count only the live tail's addressed pair, giving weight seven to tails on $P$ and one to those on $Q$. Descending from $1.57k$ to $1.55k$ units of labelled core charge needs an integral of this count minus $k$ exceeding $3k$ except with exponentially small probability. Can the original passive trajectory accumulate it while approaching the verifier, or does a positive drift persist on its typical excursions? Even with arbitrary within-side dependence, a low-rank model across one balanced cut loses the early endpoint law. [Charge and receiving slots](branches/receiving-pair-occupation-and-growth-in-the-native-split-walk.md) · [Measured early correlations](branches/exchanging-two-native-walk-endpoints-across-a-balanced-cut.md)
