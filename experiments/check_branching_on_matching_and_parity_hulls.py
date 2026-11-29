@@ -143,6 +143,62 @@ def atom_control(check, pin, pool, closed, rhs):
     return atoms
 
 
+@cache
+def pair_profile(sizes, first_rhs, second_rhs):
+    """Rational layer mixtures for one rank-two syndrome at mean 1/3 per slot.
+
+    The three nonzero column types are 10,01,11. Their parity words are
+    (first_rhs,second_rhs,0) and its complement. At most one class has size
+    zero or one because the sum of every two sizes is a nonzero check weight
+    and is at least three. Force its odd probability to zero or 1/3. If a
+    class has size two, a singleton odd layer has size one; its needed mean
+    2/3 is feasible exactly when its odd probability is at most 2/3. A zero
+    class cannot coexist with a size-two class. Larger classes allow mean
+    size/3 even at either fixed parity.
+    """
+    base = (first_rhs,second_rhs,0)
+    flip = F(1,2)
+    for i, size in enumerate(sizes):
+        assert all(size+other >= 3 for j,other in enumerate(sizes) if j != i)
+        if size < 2:
+            required_odd = F(size,3)
+            flip = 1-required_odd if base[i] else required_odd
+    for size, bit in zip(sizes, base):
+        odd = 1-flip if bit else flip
+        min_mean = odd
+        max_mean = size - (1-odd if size%2 else odd)
+        desired = F(size,3)
+        assert min_mean <= desired <= max_mean
+        high = (desired-min_mean)/(max_mean-min_mean) if max_mean > min_mean else F(0)
+        # Given the parity, mix its lowest and highest layers with this same
+        # high-layer probability, then choose uniformly in the chosen layer.
+        actual = F(0)
+        for parity, prob in ((0,1-odd), (1,odd)):
+            if prob:
+                largest = size-((size-parity)%2)
+                assert parity <= largest
+                actual += prob*((1-high)*parity+high*largest)
+        assert actual == desired
+    return True
+
+
+def pair_restrictions(selected, pin_rhs, groups, size):
+    types = [0]+[collapse(c,groups,size) for c in selected]
+    targets = [0]+[(c & pin_rhs).bit_count()%2 for c in selected]
+    weights = [v.bit_count() for v in types]
+    tested = 0
+    for i in range(1,len(types)):
+        for j in range(i+1,len(types)):
+            # Enumerate each rank-two check space once, via its two least IDs.
+            if i ^ j <= j:
+                continue
+            both = (types[i] & types[j]).bit_count()
+            assert pair_profile((weights[i]-both,weights[j]-both,both),targets[i],targets[j])
+            tested += 1
+    assert 6*tested == len(selected)*(len(selected)-1)
+    return tested
+
+
 def branch_control(bits, max_depth):
     rows, rhs, private, planted, closed = cycle_source(bits)
     checks = kernel(rows)
@@ -178,7 +234,7 @@ def branch_control(bits, max_depth):
             if check:
                 selected.append(check)
 
-    stats = [0,0,0,0,0]
+    stats = [0,0,0,0,0,0]
     delta = max(x.bit_count()-1 for x in closed)
     def visit(pins, zeros, deleted, depth):
         forbidden = zeros | pins
@@ -206,6 +262,8 @@ def branch_control(bits, max_depth):
                 stats[4] += atom_control(c,pins,pool,closed,rhs)
                 atom_profiles.add((size_check,parity))
             stats[0] += 1
+        if bits == 4:
+            stats[5] += pair_restrictions(selected,rhs ^ pins,groups,size)
         stats[1] += 1
         if depth == max_depth:
             stats[2] += 1
@@ -268,7 +326,7 @@ if __name__ == "__main__":
     count, budget, rank, successes = hash_control(checks,rhs,private,k)
     print("rank, distinct cheaper discrepancies, hash budget, hashes succeeding out of 128:",
           rank, count, budget, successes)
-    print("single-check hulls, nodes, leaves, forced neighbors, enumerated matching atoms:", short, long)
+    print("single-check hulls, nodes, leaves, forced neighbors, matching atoms, rank-two hulls:", short, long)
     for delta in range(8):
         for depth in range(1,9):
             assert abstract_leaves(depth-1,(delta+1)*(depth-1),delta) >= 1 << depth
