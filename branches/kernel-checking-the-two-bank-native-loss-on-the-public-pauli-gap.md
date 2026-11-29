@@ -8,7 +8,7 @@ Condition on the base pivot and Pauli direction. A fair-marginal pair of signed 
 \[
  G_*(x,y)=\tfrac12[G(x,y)+G(-x,-y)].
 \]
-The formalization proves normalization and nonnegativity of the binomial weights, the cost identity, and invariance under bank exchange and simultaneous sign reversal. Separate sign draws change the score. At \((1,-1)\) the common-sign cost is zero, whereas the average over two independent signs is \(57414019/1073741824>1/20\). Lean also evaluates the unequal pairs \((1/3,-2/5)\) and \((1/3,2/5)\) exactly. [Binomial expectation](../lean/TwoBankNativeCost.lean) · [Rational controls](../lean/PauliBankBiasControls.lean)
+Lean scores the actual signed OR rows for both choices of the pivot. Summing the independent hit-record masses over all subsets of fifteen slots of a given size gives the binomial law. The proof derives its hit probability from the four joint literal masses, then verifies normalization, the cost identity, and invariance under bank exchange and simultaneous sign reversal. Separate sign draws change the score. At \((1,-1)\) the common-sign cost is zero, whereas the average over two independent signs is \(57414019/1073741824>1/20\). Lean also evaluates the unequal pairs \((1/3,-2/5)\) and \((1/3,2/5)\) exactly. [Literal clauses and independent records](../lean/PauliBankLiteralRows.lean) · [Binomial expectation](../lean/TwoBankNativeCost.lean) · [Rational controls](../lean/PauliBankBiasControls.lean)
 
 ## A sharp inequality on the whole square
 
@@ -61,4 +61,4 @@ python3 -B experiments/check_lean_two_bank_native_margin.py
 python3 -B experiments/check_a_public_pauli_table_on_the_full_folded_sat_gap.py
 ```
 
-The first command rebuilds all nine local modules into an empty temporary directory with **--trust=0**. It requires the axiom reports for **binomial_cost**, **two_bank_minorant**, **twelve_qubit_native_margin** and **unequal_signs** to contain exactly **[propext, Classical.choice, Quot.sound]**. The third command replays the parent folded and Pauli controls and uses NumPy. [Cold build driver](../experiments/verify_two_bank_lean_certificate.py) · [Parent finite checks](../experiments/check_a_public_pauli_table_on_the_full_folded_sat_gap.py)
+The first command rebuilds all ten local modules into an empty temporary directory with **--trust=0**. It requires the axiom reports for **binomial_cost**, **two_bank_minorant**, **twelve_qubit_native_margin**, **unequal_signs**, **optimized_literal_loss** and **counted_bernoulli_records** to contain exactly **[propext, Classical.choice, Quot.sound]**. The third command replays the parent folded and Pauli controls and uses NumPy. [Cold build driver](../experiments/verify_two_bank_lean_certificate.py) · [Parent finite checks](../experiments/check_a_public_pauli_table_on_the_full_folded_sat_gap.py)

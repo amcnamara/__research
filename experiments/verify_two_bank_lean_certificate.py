@@ -13,8 +13,10 @@ MODULES = (
     "PositiveTriangleBankPolynomials", "TwoBankNativeCost", "PauliBankTriangleGeometry",
     "PackedTriangleComparison", "PauliBankCutoffTransfer", "PauliBankPositiveMass",
     "PauliBankPackedNumbers", "PauliBankTriangleCertificate", "PauliBankBiasControls",
+    "PauliBankLiteralRows",
 )
-THEOREMS = {"binomial_cost", "two_bank_minorant", "twelve_qubit_native_margin", "unequal_signs"}
+THEOREMS = {"binomial_cost", "two_bank_minorant", "twelve_qubit_native_margin", "unequal_signs",
+            "optimized_literal_loss", "counted_bernoulli_records"}
 
 
 def main():
