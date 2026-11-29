@@ -24,6 +24,12 @@ For either native activity choice, fixing the common zero removes exactly one so
 \]
 The wire identity and the centered bound are unconditional. The physical theorem takes the MGG Poincaré inequality as an explicit premise and takes a minimizing original assignment as data. Computing that assignment remains open on unrestricted inputs. [Centered wire sums and numbered mean](../lean/RobustCenteredOldSum.lean)
 
+Let $s$ be the number of parity rows. The six distinct attachment positions per gate inject into the printed hubs. Thus $s\ge4240G$, and the clean list has $s_C=s-16G$ rows. On the zero original word, every failed clause has three positive literals, giving $2m+3v\le G$. Each native mass is positive. The pointwise decoder gives the lower endpoint $h/s$ for the normalized mean. Using $s$ in place of $s_C$ in the upper endpoint gives a rational interval with half-width
+\[
+\frac{3m+4v}{1491s}+2^{-126}<2^{-22}.
+\]
+Lean verifies both endpoints and the strict comparison on the actual lists. The three independent printed controls contained 15,840, 56,128 and 144,304 parity rows. [Numbered interval and strict radius](../lean/RobustNumberedMinimumInterval.lean)
+
 Lean 4.19.0 revision 6caaee842e94 rebuilds the declarations at trust zero. The finite native-odds declaration uses no axioms. The centered identity, the centered minimum bound and the numbered physical mean report only `propext` and `Quot.sound`. An independent compiler replay checked 1,216 private assignments, 26 distinct gate profiles and 176 fixed-word comparisons. It also evaluated the full gate-failure histogram directly on centered wire cubes of sizes 32, 2,048 and 8,388,608. The last cube uses all eight signed clauses on a shared triple. Its attained minimum is one. Every histogram agreed with separate elimination over the original words. [Reproducer](../experiments/check_lean_original_clause_tilts.py)
 
     python3 -B experiments/check_lean_original_clause_tilts.py --lean /path/to/lean

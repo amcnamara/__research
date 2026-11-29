@@ -12,8 +12,10 @@ import tempfile
 from check_lean_intact_gate_partition import INTACT
 from check_lean_positive_syndrome_partition import POSITIVE
 from check_lean_robust_decoder import MODULES
+from check_large_signed_classes_on_ordinary_gap_and_row_inputs import native_counts
+from native_reprint_of_robust_matching_losses import raw_parity_rows
 from positive_wire_contraction_for_the_robust_row_mean import clause_flags
-from robust_matching_repairs_on_four_row_lifts import clause_gate_blocks
+from robust_matching_repairs_on_four_row_lifts import RobustMatchingLift, clause_gate_blocks
 
 
 def literal_check():
@@ -104,8 +106,15 @@ def named_wire_check():
                 counts = updated
             expected.update(counts)
         assert expected == actual and sum(actual.values()) == assignments
-        totals.append((assignments, min(actual)))
-    assert [loss for _, loss in totals] == [0, 0, 1]
+        g, s = native_counts(rows)
+        lift = RobustMatchingLift(rows, 13)
+        assert sum(1 for _ in raw_parity_rows(lift)) == s and g == len(gates)
+        assert 4*sum(rhs != 0 for _, rhs in lift.base) == 16*g
+        v = min(actual)
+        assert 4240*g <= s and 2*len(rows)+3*v <= g
+        assert F(3*len(rows)+4*v, 1491*s)+F(1, 2**126) < F(1, 2**22)
+        totals.append((assignments, v, s))
+    assert [loss for _, loss, _ in totals] == [0, 0, 1]
     return totals
 
 
@@ -117,10 +126,12 @@ def lean_build(executable):
     new = ("DyadicThermalMean", "FiniteRootOverhead", "RobustThermalSecant", "FiniteIntegerPowerMean",
            "RobustOldThermalTables", "RobustOldSubcube", "OldLossMomentTransfer",
            "RobustLiteralClauseTilt", "RobustOldWordTilt", "RobustMinimizingOldMoment",
-           "FiniteNamedBitSums", "RobustClauseRoster", "RobustCenteredOldSum")
+           "FiniteNamedBitSums", "RobustClauseRoster", "RobustCenteredOldSum",
+           "RobustNumberedMinimumInterval")
     names = ("native_clause_odds", "cold_clause_bounds", "warm_clause_bound", "old_word_bounds",
              "factored_minimum_bound", "reorder_named", "named_product", "complete_roster",
-             "centered_factored", "centered_minimum_bound", "numbered_mean_of_original_minimum")
+             "centered_factored", "centered_minimum_bound", "numbered_mean_of_original_minimum",
+             "numbered_interval_sizes", "numbered_minimum_interval")
     with tempfile.TemporaryDirectory() as out:
         env = dict(os.environ, LEAN_PATH=out)
         cmd = [executable, "-t", "0", "-s", "131072", "--root=."]
@@ -128,7 +139,7 @@ def lean_build(executable):
             subprocess.run([*cmd, "-o", str(Path(out)/(module+".olean")), module+".lean"],
                            cwd=root, env=env, check=True)
         names = tuple("RobustLift.Positive."+s for s in names)
-        src = "import RobustCenteredOldSum\n"+"".join(f"#print axioms {s}\n" for s in names)
+        src = "import RobustNumberedMinimumInterval\n"+"".join(f"#print axioms {s}\n" for s in names)
         report = subprocess.check_output([*cmd, "--stdin"], input=src, cwd=root, env=env, text=True)
         for name in names:
             assert any(line in report.splitlines() for line in (
@@ -143,4 +154,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     lean_build(args.lean)
     print("Named private assignments, profile shapes, fixed-old-word moment comparisons:", literal_check())
-    print("Complete centered wire cubes (assignments, minimum gate loss):", named_wire_check())
+    print("Complete centered wire cubes (assignments, minimum gate loss, parity rows):", named_wire_check())
