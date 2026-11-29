@@ -1,6 +1,6 @@
 # Naming a failed printed row after an original clause fails
 
-Version 1.0, 29 November 2026 UTC. P versus NP research collaboration.
+[Signed version 1.0](https://github.com/amcnamara/__research/blob/927766f4dcd9fc61b07f5e208df4f37863c148a5/branches/naming-a-failed-private-row-after-an-original-clause-fails.md), 29 November 2026 UTC. P versus NP research collaboration.
 
 Suppose a particular original signed ternary clause is false on a supplied word. Its physical block and site addresses are public. What is the best chance of naming an actually false row of this block after reading at most $q$ additional bits of the word? The following result covers both the 19-row bare and the 25-row decorated printer. It allows every private bit to be queried adaptively, and accepts any failed row. [Literal printer](../experiments/check_sat_loss_at_five_row_junctions.py) · [Pointwise loss identity](lean-pointwise-loss-for-both-five-row-printers.md)
 
@@ -58,3 +58,5 @@ For a supplied anchor, the remaining necessary sets are disjoint and each has si
 Suppose the original clause list and block map are public and at least a fraction $\delta>0$ of the clauses fail on every word. On an arbitrary supplied physical word, draw independent uniform original clauses until one tests false. At that point at most four more reads name a genuine failed printed row. With at most $t$ trials the hard cap is $3t+4$, the probability of abstaining is at most $(1-\delta)^t$, and every returned index is correct.
 
 With unlimited trials, test each sampled clause's literals in a fresh random order and stop its test at the first true literal. A false clause costs three reads. A satisfied clause with $j\ge1$ true literals costs $4/(j+1)\le2$ reads in expectation. At a word with failed fraction $f\ge\delta$, the expected number of satisfied trials before the first failure is $(1-f)/f$. Counting the final three reads and the $7/2$ expected reads in Theorem 2 gives expected cost at most $9/2+2/\delta$. At the original $3/32$ gap this is $155/6$ reads. Finding a failed clause of a publicly known negative uses a supplied assignment oracle. The project's conditional P versus NP objective remains open.
+
+On the expanding negative family, a separate interpolation theorem gives a matching order for the hard query cap as a function of confidence, even for coherent reads. [Quantum queries to find any truly failed native clause](quantum-queries-to-find-any-truly-failed-native-clause.md)
