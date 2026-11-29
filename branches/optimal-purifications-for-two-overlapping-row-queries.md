@@ -33,3 +33,9 @@ Set each magnitude ratio to 36/5, so \(h_x=36^{|x|}5^{3-|x|}\). For equal ratios
  \frac{113037198390}{621214956905481529}.
 \]
 Thus even on this two-row geometry the relative magnitudes govern whether real sign choices suffice.
+
+## Three consecutive loose rows
+
+On three consecutive loose ternary rows with arbitrary pins leaving at most four raw sites free, a real sign pattern also attains the minimum over all purifications, for every native conditional field. The outer rows each have two private raw sites and one shared site. The middle row has one private raw site and the two shared sites. Single occurrences have field magnitude at most two and shared sites have combined magnitude at most four. The tied-bit reduction above deletes zero fields exactly. Complements remove signs. This leaves 488 configurations up to permutations of the private outer sites and reversal of the path, including 294 of dimension four. The constant table with no sites left has zero cost.
+
+For each remaining table, enumerate its Fourier-mask costs by taking the cheapest of the eight subsets of the three rows that covers the mask. Starting at the heaviest raw word, assign a candidate sign when its field from already assigned words strictly dominates the sum of the absolute unassigned interactions. The exact grounded-cofactor test independently proves global optimality of each candidate against vector amplitudes. It gives 5,544 strictly positive Schur pivots, with 252 configurations requiring a sign change. This is a finite result on the specified conditional tables. [Complete three-row certificates](../experiments/check_real_phase_certificates_on_three_query_rows.py)
