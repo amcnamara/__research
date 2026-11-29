@@ -195,7 +195,7 @@ def projections(dims):
     return fibers
 
 
-def received_trace(model, rng, pivots=24):
+def received_trace(model, rng, pivots=24, *, core_weight=4):
     # Two distinct support choices at each of five tagged outer sites. Use
     # thirty different tuples. Every selected sequence has positive probability.
     roles = defaultdict(dict)
@@ -203,7 +203,7 @@ def received_trace(model, rng, pivots=24):
         scope = tuple(sorted(map(abs, row)))
         f = local_word(scope, {abs(v): int(v < 0) for v in row})
         for j, v in enumerate(scope):
-            kind = int(model.labels.weights[scope] == 4)
+            kind = int(model.labels.weights[scope] == core_weight)
             roles[v].setdefault(kind, []).append((scope, j, f))
     names, addresses, first_masks, rows = {}, {}, {}, []
     full = (1 << 32768)-1
@@ -213,6 +213,11 @@ def received_trace(model, rng, pivots=24):
         f = rng.randrange(1, 2**31)
         for slot, pattern in enumerate([0]+rng.sample(range(1, 32), 29)):
             tokens = [rng.choice(roles[v][pattern >> j & 1]) for j, v in enumerate(sites)]
+            if slot == 0 and core_weight == 3:
+                if p % 2:
+                    shared_exterior = tokens
+                else:
+                    tokens = shared_exterior
             scopes, dims, bad = map(tuple, zip(*tokens))
             domain = full
             for j, x in enumerate(bad):
