@@ -79,6 +79,8 @@ One swapped output order already gives general Boolean search at degree three. A
 
 The all-crossed root acceptance is within $(53/64)^{p/6}/4$ of $1/4$, for every port permutation in that class. On mixed inputs, a small number of aligned components permits exact unranking. A large 3-core of distinct crossed neighbors yields another polynomial regime. What is the least positive root acceptance when many aligned components have only one or two distinct crossed neighbors, and can their boundary relations be eliminated efficiently? [Signed sum and irregular count bound](branches/uniform-witnesses-on-closed-quaternary-additions.md)
 
+An attached series/parallel region cannot make a feasible root exponentially unlikely on its own series/parallel quotient. Any nonempty crossed 3-core, before or after effective-edge testing, also certifies a constant floor through arbitrary attachments. The remaining test is a mixed irreducible quotient whose effective connections admit no such core. The four-state tables give the exact acceptance on reducible controls. [Proof, scope and actual tree draws](branches/root-acceptance-through-quaternary-series-and-parallel-regions.md)
+
 ## Best cost at the moderate Fano edit deficit · November 29, 2026
 
 At $u=\sqrt{m\log m}$ the four-block upper exponents are .96605430 bare and .95684754 decorated. For every grouping, the new lower coefficient exceeds the earlier variance-corrected value by more than $2^{-31098}$ and $2^{-34779}$, respectively. Whether one can attain the new converse by flattening the target-conditional edit cost remains open. Both printed families already admit exact sampling. [Proof, sampler and printed scores](branches/growing-blocks-and-the-thermal-gap-at-the-fano-edit-deficit.md)
