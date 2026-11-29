@@ -1,5 +1,10 @@
 # Research frontier
 
+## November 29, 03:00 UTC · Two distinct tests on signed inputs
+
+- **Joint search on the original wrong-vote layers.** The ready ticket `joint-spectral-passage-without-the-extra-site-color` retains the published centered and uncentered spectral menu, then runs its strict repair. Use the unsubdivided ensemble and measure passage below $3s/32$. A proof of inverse-polynomial passage or a growing family that defeats the repaired menu changes the decision. Vanishing average pair correlation alone leaves it unresolved. [Selected positive family and six-pin control](branches/three-shore-spectral-rounding-on-a-high-girth-vote-trap.md)
+- **Cost of conditioning on a matching.** The audit closed `soft-raw-evidence-in-a-four-row-matching-readout`. Even finite $1/8$ coordinate preferences retain the additive-$1/8$ SAT readout. An algorithm must supply the matching-conditioned estimate on every graph in the reduction or give an independently verified transfer to an accessible law. The separate approximate-matching ticket measures how many discrepancies have to be removed from arbitrary raw words. That deletion bound by itself supplies no normalized probability or bit estimate. [Readout and independent rejection bound](branches/one-raw-matching-bit-with-finite-unary-evidence.md) · [Boolean matching compiler](branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
+
 ## How much port wiring is needed for hard quaternary witness sampling? · November 29, 2026
 
 The Boolean lift uses bit swaps, literal complements and one private XOR alias in each clause test and domain validator. Can a connected, bounded-degree network of just the sixteen direct addition rows per packet encode hard uniform-witness sampling when every port is either in ordinary bit order or swapped, with the all-zero witness available on every input? A positive reduction would place the balanced physical criterion on a single untranslated packet template. [General framed reduction and low-loss solver](branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
