@@ -70,6 +70,10 @@ On the growing batched pair **under the default reference coloring**, both third
 
 In a gate module the two used active coordinates have degree five, the passive attachment has degree sixteen, and every other degree is four. A hub coordinate has degree twelve, twenty-four on a hub seam, or sixteen at a gate attachment. The multiset of complete ordered passive-shore paths determines all hub masks and attachments, including padding, for deterministic default coloring by grid side. The gate and crossing profiles are fixed by \(G\). The paired presentations have the same passive paths with multiplicity even if the reference coloring fails to respect translation. This proves equality of the actual degree inventories and third-round multiplicities. In a joint dictionary for the small fixtures and the \(h=32\) growing pair, the bare small-fixture distinguishing color has **zero** representatives on either growing input. The decorated one has exactly 1,668,797,088 on each. A default reference coloring can carry different information at larger radii.
 
+## An input-only readout of the larger pair
+
+Joint ordered-pair refinement distinguishes these same inputs in logarithmically many rounds. A deterministic decoder also recovers the old signed clauses from unsigned scopes and obtains a thermal interval with checkable width. [Signed formula inverse](reading-the-old-signed-formula-from-unsigned-robust-clauses.md) · [Ordered-pair readout](ordered-pair-colors-read-the-anonymous-cover-energy.md)
+
 ## Reproduction
 
 ~~~sh

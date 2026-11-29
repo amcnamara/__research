@@ -70,6 +70,8 @@ Choose opposite high values on the two base \(C\) sites and use the same pair on
 \]
 The YES width is smaller. The algorithm uses the received clauses throughout. The Walsh calculation proves coverage of the whole family. [Growing pair and its original signs](stable-signed-colors-on-the-anonymous-robust-reprint.md)
 
+The interpreted clause-to-site signs also have a description by joint ordered-pair colors. Logarithmically many rounds suffice to price the preceding growing family. [Pair operations and finite controls](ordered-pair-colors-read-the-anonymous-cover-energy.md)
+
 ## Reproduction
 
 ~~~sh

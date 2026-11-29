@@ -1,5 +1,9 @@
 # Research state
 
+## Inverting both anonymous robust prints · November 29, 2026
+
+The unsigned microscopic clause scopes with multiplicity recover the complete old signed proper formula in deterministic polynomial time on every legal side-thirteen routing. The old optimum still controls the latent thermal mean after erasing the printed signs. On the growing pair with equal stable vertex colors, a four-pin spectral certificate gives the required $2^{-26}$ estimate on both promises. Joint ordered-pair refinement also identifies the promise in $O(\log N)$ rounds and yields a calibrated midpoint there. No general old-clause optimizer or uniform estimator follows. [Unsigned inverse and certificate](branches/reading-the-old-signed-formula-from-unsigned-robust-clauses.md) · [Pair interpretation and readout](branches/ordered-pair-colors-read-the-anonymous-cover-energy.md)
+
 ## A strict pass with 61.48 percent unpaired clauses · November 29, 2026
 
 For $D$ the sum of absolute cubic coefficients in $8V$ and $m$ the number of original clauses, an input-only deterministic polynomial constructor passes on every YES with $D/m\le0.6148161360\ldots$, where the exact threshold is given by the mixed angle formula. Every exact rational density above $2/3$ already contains the original SAT gap on connected sources with distinct signed rows. On the intervening range, even second moments of a distribution supported on perfect words can produce exponentially few passes through sitewise balanced Gaussian decoding. Its exact critical marginal bias at density $2/3$ lies between $0.01710006$ and $0.01710007$ on the constructed family. [Mixed constructor](branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)

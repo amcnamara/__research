@@ -46,6 +46,8 @@ Thus outputting the relaxed minimum divided by \(N\) underestimates \(e\) by at 
 
 Both printers admit growing legal layouts with identical stable signed color multiplicities and energy separation above $2\cdot2^{-26}$. The proof accounts for the one physical anchor and the compiler's shared reference graph. Lexicographic reference routing gives a separate finite control and a growing radius-three agreement. The original equivalence for an unrestricted anonymous estimator is intact. [Complete colored inputs and exact populations](stable-signed-colors-on-the-anonymous-robust-reprint.md)
 
+The unsigned clause scopes with multiplicity now determine the entire old signed proper formula up to old names and order on every legal routing. A SAT oracle can compute the common calibrated estimate from that information, so the same SAT/BQP equivalence holds when the estimator receives unsigned scopes. On the explicit stable-color obstruction there is an unconditional polynomial-time estimator at the stated precision. [Unsigned inverse and positive certificate](reading-the-old-signed-formula-from-unsigned-robust-clauses.md) · [Pair readout](ordered-pair-colors-read-the-anonymous-cover-energy.md)
+
 ## Reproduction
 
 ~~~sh

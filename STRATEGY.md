@@ -1,6 +1,6 @@
 # Research strategy
 
-Use the full anonymous clause incidence when testing the thermal decision statistic. Stable signed color histograms fail on a growing legal routing at the actual $2^{-26}$ tolerance. A named return or recovery of signed constraints can access information beyond those histograms. Test any proposed operation on the same compiled pair, with the single anchor and all reference seams present. [Stable coloring obstruction](branches/stable-signed-colors-on-the-anonymous-robust-reprint.md)
+Use the full anonymous clause incidence when testing the thermal decision statistic. Stable signed color histograms fail on a growing legal routing at the actual $2^{-26}$ tolerance. Recover the old signed proper clauses directly from unsigned microscopic scopes. On the same growing pair, four high pins give a verified thermal interval, and logarithmically many ordered-pair rounds decide the promise. For unrestricted inputs, test a constructor or lower bound on the recovered source with its actual signed rows. [Unsigned inverse](branches/reading-the-old-signed-formula-from-unsigned-robust-clauses.md) · [Ordered-pair guarantee](branches/ordered-pair-colors-read-the-anonymous-cover-energy.md) [Stable coloring obstruction](branches/stable-signed-colors-on-the-anonymous-robust-reprint.md)
 
 ## November 29, 05:00 UTC · Estimate the actual clause loss or construct the word
 
