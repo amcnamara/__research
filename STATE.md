@@ -1,5 +1,9 @@
 # Research state
 
+## An input-only witness at unbounded exact Pauli width · November 29, 2026
+
+A deterministic reader recovers two-qubit factors from anonymous signed $15+15$ stars of growing minimum width $2n$ and returns a word below $3s/32$. It works on both native printers and on successful original-degree logarithmic-girth lifts with the full product dictionary. On a 566,160-row input its actual loss was 25,044, with 6,000 of 18,872 marked comparisons missed. The proof uses the factor geometry to obtain loss at most $2s/25$. A separate genuine SAT reduction remains hard with twelve fully coupled three-qubit factors, or 39 at the original fixed degree. [Input-only factor recovery and native scores](branches/recovering-hidden-tensor-factors-on-growing-width-sat-stars.md) · [Product rounding and the strict-line SAT gap](branches/rounding-products-of-contextual-lines-on-the-folded-sat-test.md)
+
 ## Noisy pivot labels and public defaults on compact SAT · November 29, 2026
 
 On every nontrivial compact YES image, a uniformly sampled third of the honest pivot bits with up to 49% conditional noise suffices for a polynomial-time native word with failure at most $\exp(-P/10^6)$. The fitter enumerates each received exterior component, then rewrites every pivot. A 27-label regression gave zero loss on both full prints despite ten wrong observations. Public majority on the full folded left table has insufficient uniform honest correlation. On a switched 99-variable satisfiable source, the honest and canonical right words both optimize one-exception training before trimming. Their final sparse errors are below $4.45\cdot10^{-16}$, yet the latter loses more than $0.0939023S$ after all pivot and private optimization. The all-YES acquisition step is open. [Learning bound](branches/learning-the-compact-sat-exterior-from-noisy-pivot-labels.md) · [Public-label test](branches/public-pivot-defaults-on-a-satisfiable-folded-sat-source.md)
