@@ -32,13 +32,16 @@ class AlternatingChart(BipartiteHadamardLaw):
         hits = sum(u in touched or v in touched for u,v in self.internal)
         return super().component_term(phase,vertices,words) * (1 << (8*hits))
 
+    def singleton_profile(self,phase,v):
+        within = sum(self.shores[u] == self.shores[v] for u in self.neighbors[v])
+        return within,(phase[0]^phase[1]).bit_count()
+
     def activity(self,phase,component):
         if len(component) != 1:
             return super().activity(phase,component)
         v = next(iter(component))
-        within = sum(self.shores[u] == self.shores[v] for u in self.neighbors[v])
+        within,distance = self.singleton_profile(phase,v)
         across = len(self.neighbors[v])-within
-        distance = (phase[0]^phase[1]).bit_count()
         total = F(0)
         for differ in range(distance+1):
             for agree in range(33-distance):
@@ -88,16 +91,25 @@ class UpperGapHadamardLaw(TwoSidedHadamardLaw):
         super().__init__(clauses,decorated)
         self.alternating = tuple(phase for phase in bent_phases() if phase[0] != phase[1])
 
+    def find_cut(self,budget):
+        return minimum_within(self.neighbors,budget)
+
+    def alternating_chart(self,sides):
+        return AlternatingChart(self,sides)
+
+    def bad_count(self,raw):
+        return sum(abs(self.edge_score(u,v,raw[u],raw[v])) != 64 for u,v,_,_ in self.edges)
+
     def alternating_attempt(self,rng):
         budget = 0
         while rng.randrange(32) == 0:
             budget += 1
         if budget > len(self.edges):
             return None
-        found = minimum_within(self.neighbors,budget)
+        found = self.find_cut(budget)
         if found is None or found[0] != budget:
             return None
-        chart = AlternatingChart(self,found[1])
+        chart = self.alternating_chart(found[1])
         phase = rng.choice(self.alternating)
         prefactor = F(16,31 << (3*budget))
         if budget == 0:
@@ -115,20 +127,20 @@ class UpperGapHadamardLaw(TwoSidedHadamardLaw):
         if untouched and not bernoulli(chart.internal_ratio(phase)**untouched,rng):
             return None
         raw = chart.fill_chart(phase,components,rng)
-        return raw if 16*bad_edges(raw,self.edges) < 3*self.n else None
+        return raw if 16*self.bad_count(raw) < 3*self.n else None
 
     def residual_probability(self,raw):
-        if self.majority(raw) is not None or 16*bad_edges(raw,self.edges) < 3*self.n:
+        if self.majority(raw) is not None or 16*self.bad_count(raw) < 3*self.n:
             return F(0)
         return (1 << (185*self.n))*self.core_weight(raw)
 
     def draw_cores(self,rng=None):
         rng = SystemRandom() if rng is None else rng
         # The extra tickets share Xi of the first self-dual orbit.
-        activities = [partial(self.activity,(orbit[0],orbit[0])) for orbit in self.orbits]
+        activities = [partial(self.activity,self.phase_for(orbit[0])) for orbit in self.orbits]
         extra = 2*len(self.alternating)
         sizes = list(map(len,self.orbits))
-        weights = [sizes[0]+extra,sizes[1],F(1,1 << (154*self.n))]
+        weights = [sizes[0]+extra,*sizes[1:],F(1,1 << (154*self.n))]
         while True:
             group = choose_chart(self.neighbors,[*activities,lambda _:F(0)],weights,
                                  rng,fast_decay=True)
@@ -143,16 +155,17 @@ class UpperGapHadamardLaw(TwoSidedHadamardLaw):
                     if raw is not None:
                         return raw
                 else:
-                    f = self.orbits[group][label]
-                    components = self.gas((f,f),rng)
+                    phase = self.phase_for(self.orbits[group][label])
+                    components = self.gas(phase,rng)
                     if 2*sum(map(len,components)) < self.n:
-                        return self.fill_chart((f,f),components,rng)
+                        return self.fill_chart(phase,components,rng)
 
     def partition_factors(self,epsilon):
         epsilon = F(epsilon)
         if not 0 < epsilon <= 1:
             raise ValueError("expected a positive relative tolerance at most one")
         n,s = self.n,len(self.clauses)
+        fixed,alternate = len(self.phases),len(self.alternating)
         top = self.ratio**192*(1+self.ratio**64)**2
         factors = ((2,s+1+n),(self.base,s//4),(top,len(self.edges)))
         residual = F(1,1 << (154*n))
@@ -164,38 +177,38 @@ class UpperGapHadamardLaw(TwoSidedHadamardLaw):
         # For a small total activity, certify the count directly from the empty charts.
         # Every nonsymmetric empty chart on a nonbipartite host pays at least one bad edge.
         activity_bound = 2*448*n*PROXY_ENVELOPE
-        if activity_bound+residual+428*F(1,1 << 990) <= epsilon/8:
-            bipartite = minimum_within(self.neighbors,0) is not None
-            ground = F(448 if bipartite else 20)
-            extra = F(0) if bipartite else 428*F(1,1 << 990)
+        if activity_bound+residual+alternate*F(1,1 << 990) <= epsilon/8:
+            consistent = self.find_cut(0) is not None
+            ground = F(fixed+alternate if consistent else fixed)
+            extra = F(0) if consistent else alternate*F(1,1 << 990)
             return factors,(ground,ground+activity_bound+extra+residual)
 
         # Each omitted alternating chart costs at most 2^(-7k) times Xi_reference.
         limit = 0
-        while 428*F(1,1 << (7*(limit+1))) > epsilon/64:
+        while alternate*F(1,1 << (7*(limit+1))) > epsilon/64:
             limit += 1
-        found = minimum_within(self.neighbors,limit)
+        found = self.find_cut(limit)
         precision = 0
         while n*F(1,1 << (90+64*precision)) > epsilon/(1 << 20):
             precision += 1
         low = high = F(0)
         for i,orbit in enumerate(self.orbits):
-            a,b = partition_bounds(self.neighbors,partial(self.activity,(orbit[0],orbit[0])),
+            a,b = partition_bounds(self.neighbors,partial(self.activity,self.phase_for(orbit[0])),
                                    precision,fast_decay=True)
             low += len(orbit)*a
             high += len(orbit)*b
             if i == 0:
                 ref_upper = b
         if found is None:
-            high += 428*F(1,1 << (7*(limit+1)))*ref_upper
+            high += alternate*F(1,1 << (7*(limit+1)))*ref_upper
         else:
             _,sides = found
-            chart = AlternatingChart(self,sides)
+            chart = self.alternating_chart(sides)
             for phase in self.alternating:
                 a,b = corrected_partition_bounds(chart,phase,precision)
                 low += a
                 high += b
-        bounds = max(F(20),low-discarded),high+residual
+        bounds = max(F(fixed),low-discarded),high+residual
         if bounds[1] > (1+epsilon)*bounds[0]:
             raise ArithmeticError("phase partition enclosures exceeded the certified width")
         return factors,bounds

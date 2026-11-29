@@ -7,12 +7,14 @@ import networkx as nx
 from affordable_source_cuts_on_walsh_expanders import edge_clauses, edges_of
 from budgeted_cuts_on_euler_clause_orders import certified_visits
 from parity_scores_at_five_row_junctions import COLD, thermal_table
+from rare_cut_search_for_walsh_phases import minimum_within
 from regular_sector_spectral_sampler import semidefinite
 from sampling_the_bipartite_hadamard_source import (
-    WALSH, bent_phases, compressed_walsh_slices, named_walsh_blocks, power_sum, project,
+    WALSH, bent_phases, compressed_walsh_slices, named_walsh_blocks, power_sum, project, relative_edge,
     starting_frame)
 from sampling_the_rank_one_walsh_source import sign
 from self_dual_phases_on_two_sided_walsh_expanders import TwoSidedHadamardLaw, frames_from
+from walsh_sampling_with_a_rare_maximum_cut import BACKGROUND, AlternatingChart, UpperGapHadamardLaw
 
 
 IDENTITY = tuple(range(1,17))
@@ -112,8 +114,62 @@ def recover_frames(clauses):
     return named,tuple(edges),shores,graph,frozenset(twisted),actions
 
 
-class TwistedWalshLaw(TwoSidedHadamardLaw):
-    """Base-word sampler with all invariant bent phases and a uniform residual."""
+def minimum_twists_within(neighbors,twisted,budget):
+    """A length-two cut path charges one miss exactly when an equality is violated."""
+    graph = [[] for _ in neighbors]
+    for u,row in enumerate(neighbors):
+        for v in row:
+            if v <= u:
+                continue
+            if (u,v) in twisted:
+                graph[u].append(v)
+                graph[v].append(u)
+            else:
+                aux = len(graph)
+                graph.append([u,v])
+                graph[u].append(aux)
+                graph[v].append(aux)
+    found = minimum_within(graph,budget)
+    if found is None:
+        return None
+    cost,sides = found
+    return cost,sides[:len(neighbors)]
+
+
+class TwistedAlternatingChart(AlternatingChart):
+    """Apply a minimizing sheet gauge to both the proxy factors and its returned raw bits."""
+
+    def __init__(self,law,switches):
+        self.n,self.edges,self.neighbors,self.ratio = law.n,law.edges,law.neighbors,law.ratio
+        self.shores,self.actions,self.switches = law.shores,law.actions,tuple(switches)
+        self.internal = frozenset((min(u,v),max(u,v)) for u,v,_,_ in self.edges
+                                  if (switches[u]^switches[v]) != ((min(u,v),max(u,v)) in law.twisted))
+
+    def edge_score(self,u,v,left,right):
+        if (min(u,v),max(u,v)) in self.internal:
+            right = permute_raw(right,self.actions[self.shores[v]])
+        return power_sum(left,right)
+
+    def singleton_profile(self,phase,v):
+        within = sum((min(u,v),max(u,v)) in self.internal for u in self.neighbors[v])
+        side = self.shores[v]
+        preferred = phase[side]
+        return within,(preferred^permute_raw(preferred,self.actions[side])).bit_count()
+
+    def internal_ratio(self,phase):
+        magnitude = abs(power_sum(phase[0],permute_raw(phase[1],self.actions[1])))
+        return relative_edge(self.ratio,magnitude)/BACKGROUND
+
+    def original_coordinates(self,raw):
+        return tuple(permute_raw(x,self.actions[side]) if switch else x
+                     for x,side,switch in zip(raw,self.shores,self.switches))
+
+    def fill_chart(self,phase,components,rng):
+        return self.original_coordinates(super().fill_chart(phase,components,rng))
+
+
+class TwistedWalshLaw(UpperGapHadamardLaw):
+    """Sample recovered base variables, including noninvariant phases when a lift has a small gap."""
 
     def __init__(self,clauses,decorated=False):
         self.clauses = tuple(tuple(row) for row in clauses)
@@ -138,9 +194,33 @@ class TwistedWalshLaw(TwoSidedHadamardLaw):
         elif signed_ceiling(g,self.twisted,F(23,4)):
             self.residual_bits = 30
         else:
-            raise ValueError("the direct uniform residual needs a signed lift gap of at least one quarter")
+            self.residual_bits = 154
+        self.use_cut = self.residual_bits == 154
+        if self.use_cut:
+            self.alternating = tuple(phase for phase in bent_phases() if phase[0] not in self.labels[0])
 
     def edge_score(self,u,v,left,right):
         if (min(u,v),max(u,v)) in self.twisted:
             right = permute_raw(right,self.actions[self.shores[v]])
         return power_sum(left,right)
+
+    def find_cut(self,budget):
+        return minimum_twists_within(self.neighbors,self.twisted,budget)
+
+    def alternating_chart(self,sides):
+        return TwistedAlternatingChart(self,sides)
+
+    def draw_cores(self,rng=None):
+        if self.use_cut:
+            return super().draw_cores(rng)
+        return TwoSidedHadamardLaw.draw_cores(self,rng)
+
+    def residual_probability(self,raw):
+        if self.use_cut:
+            return super().residual_probability(raw)
+        return TwoSidedHadamardLaw.residual_probability(self,raw)
+
+    def partition_factors(self,epsilon):
+        if self.use_cut:
+            return super().partition_factors(epsilon)
+        return TwoSidedHadamardLaw.partition_factors(self,epsilon)

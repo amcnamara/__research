@@ -8,9 +8,11 @@ from random import Random
 import networkx as nx
 
 from check_recovering_signed_five_row_paths import literal_loss, scramble
+from check_rare_cut_walsh_sampling import singleton_dp
 from sampling_the_bipartite_hadamard_source import MASK, bent_phases, power_sum, project, relative_edge
 from sampling_walsh_sources_with_two_sheet_twists import (
-    IDENTITY,TwistedWalshLaw,dual_return,permute_raw,signed_ceiling,two_sheet_source)
+    IDENTITY,TwistedWalshLaw,dual_return,minimum_twists_within,permute_raw,signed_ceiling,two_sheet_source)
+from walsh_sampling_with_a_rare_maximum_cut import BACKGROUND
 
 
 SWAP = tuple((v&12)|((v&1)<<1)|((v&2)>>1) for v in range(16))
@@ -157,10 +159,107 @@ def native(decorated):
     return len(printed),len(word),loss
 
 
+def signed_cut_controls():
+    budgets = boundaries = 0
+    for graph in (nx.cycle_graph(4),nx.complete_bipartite_graph(2,3),nx.complete_bipartite_graph(3,3)):
+        n = len(graph)
+        edges = tuple(graph.edges())
+        neighbors = tuple(tuple(graph[v]) for v in range(n))
+        for mask in range(0,1<<len(edges),7 if n==6 else 1):
+            tau = frozenset(e for j,e in enumerate(edges) if mask>>j&1)
+            def misses(sides):
+                return {e for e in edges if sides[e[0]]^sides[e[1]] != (e in tau)}
+            k = min(len(misses((0,*bits))) for bits in product((0,1),repeat=n-1))
+            for budget in range(k+2):
+                answer = minimum_twists_within(neighbors,tau,budget)
+                assert (answer is None)==(budget<k)
+                if answer:
+                    cost,sides = answer
+                    failed = misses(sides)
+                    assert len(failed)==cost==k
+                    for sub in range(1,1<<(n-1)):
+                        cut = {e for e in edges if ((sub>>e[0])^(sub>>e[1]))&1}
+                        assert 2*len(cut-failed)>=len(cut)
+                        boundaries += 1
+                budgets += 1
+    return budgets,boundaries
+
+
+def weak_lift():
+    graph = nx.complete_bipartite_graph(8,8)
+    graph.remove_edges_from((i,8+(i+j)%8) for i in range(8) for j in (0,1))
+    marked = {(0,10)}
+    assert not signed_ceiling(graph,marked,F(23,4))
+    # Apply a nonconstant sheet gauge before printing. Its minimum defect is still one.
+    marked ^= {(u,v) for u,v in graph.edges() if (u%3==0) != (v%3==0)}
+    rows = two_sheet_source(graph,marked,SWAP)
+    law = TwistedWalshLaw(rows)
+    assert law.use_cut and len(law.phases)==32 and len(law.alternating)==416
+    assert law.find_cut(0) is None
+    k,switches = law.find_cut(1)
+    chart = law.alternating_chart(switches)
+    assert k==len(chart.internal)==1
+    raw_graph = nx.Graph()
+    raw_graph.add_edges_from((u,v) for u,v,_,_ in law.edges)
+    rng = Random(6719)
+    target_ratio = law.ratio
+    law.ratio = chart.ratio = F(1,8)
+    assignments = single = 0
+    for phase in law.alternating[::31]:
+        for h in (0,1,2,4):
+            defects = set(rng.sample(range(law.n),h))
+            raw = [phase[s]^(MASK if rng.randrange(2) else 0) for s in law.shores]
+            for v in defects:
+                raw[v] ^= 1<<rng.randrange(32)
+            w = BACKGROUND**k
+            for component in nx.connected_components(raw_graph.subgraph(defects)):
+                sites = sorted(component)
+                w *= chart.component_term(phase,sites,[raw[v] for v in sites])
+            untouched = sum(not defects.intersection(e) for e in chart.internal)
+            assert w*chart.internal_ratio(phase)**untouched==law.core_weight(chart.original_coordinates(raw))
+            assignments += 1
+        for v,s in enumerate(law.shores):
+            within = sum(v in edge for edge in chart.internal)
+            counts = singleton_dp((phase[s],permute_raw(phase[s],law.actions[s])))
+            expected = sum(m*relative_edge(law.ratio,4*abs(16-x))**(6-within)
+                           *relative_edge(law.ratio,4*abs(16-y))**within
+                           for (x,y),m in counts.items() if 0<x<32)
+            assert chart.activity(phase,frozenset({v})) == expected/(2*BACKGROUND**within)
+            single += 1
+
+    class OneMiss:
+        def __init__(self):
+            self.budget = iter((0,1))
+            self.root = 0
+        def randrange(self,stop):
+            if stop==32:
+                return next(self.budget)
+            if stop==2:
+                return 0
+            assert stop==law.n
+            self.root = (self.root+1)%stop
+            return self.root
+        def choice(self,items):
+            return items[0]
+        def getrandbits(self,bits):
+            return 0
+    law.ratio = target_ratio
+    raw = law.alternating_attempt(OneMiss())
+    assert raw is not None and law.majority(raw) is None and law.bad_count(raw)==1
+    assert law.residual_probability(raw)==0
+    _,(lo,hi) = law.partition_factors(F(1,1<<128))
+    assert 0 < lo==32 <= hi <= (1+F(1,1<<128))*lo
+    source = law.draw_sources(rng)
+    assert literal_loss(rows,source)==3*len(rows)//32
+    return assignments,single,len(raw),len(rows),len(source)
+
+
 if __name__=="__main__":
     print("orthogonal involution/phase tests and fixed-coordinate/phase counts",
           *orthogonal_involutions(),flush=True)
     print("base words, no-majority charges, squared kernels and deck orientations",*small_cover(),flush=True)
     print("shuffled clause scores, phase edges and cycle twists",*recovered(),flush=True)
+    print("signed cut budgets and optimality boundaries",*signed_cut_controls(),flush=True)
+    print("weak lift component products, singleton sums, rare return, rows, source names",*weak_lift(),flush=True)
     for decorated in (False,True):
         print("full microscopic rows, original names and native loss",decorated,*native(decorated),flush=True)
