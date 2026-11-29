@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering quaternary addition from signed packets · November 29, 2026
+
+A signed packet table determines the opposite pairing of its four values at each register. With the grouping of raw bits and packet boundaries supplied, compatible pairings yield exact modular counts and uniform named witnesses. With disagreements, the work is $2^\rho\operatorname{poly}(N)$ for the dimension $\rho$ of the binary projection on the conflicting registers. Four cases counted $2^{834}$ witnesses on a 20,200-clause expander. The uniform draws supply the exact balanced physical sampler on YES. A separate connected chain has a linear direct sampler but needs exactly $4^k$ legal quaternary cosets to cover its $64^k$ witnesses. [Recognition, sampler and sharp cover](branches/recognizing-quaternary-addition-on-signed-source-registers.md)
+
 ## Joint parity and matching hulls with common local laws · November 29, 2026
 
 On the connected high-girth switched sources with a linear planted matching, each group of a small linear number of row-dependency checks has a distribution on actual matchings satisfying all its checks. Those distributions can share every marginal through a small linear number of named rows with one sparse matching law. A relaxation using these hulls and common marginals still certifies at most half the genuine minimum on shallow branches. Predicates on $w$ error bits require $2^{\Omega(s/w)}$ leaves under the specified rule. The result prices matching recovery; an ordinary passing word can have a different error pattern. [Common local laws](branches/locally-identical-matching-laws-on-large-parity-sectors.md) · [Constructive colored bases and exact grouped rank](branches/joint-matching-and-parity-hulls-after-row-decisions.md)

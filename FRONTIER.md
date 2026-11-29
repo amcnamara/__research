@@ -1,5 +1,9 @@
 # Research frontier
 
+## Finding or eliminating signed register packets · November 29, 2026
+
+Quaternary addition on named two-bit registers gives an exact sampler when supplied packet boundaries lead to a logarithmic conflict projection. Can the grouping and private sites be recovered from unlabelled proper signed rows? At large projection dimension, can the original relations expose a functional elimination order covering interacting conflicts on a growing family? Independent crossed cells already require four legal affine charts per cell and have a direct witness sampler. [Input promises and crossed-cell test](branches/recognizing-quaternary-addition-on-signed-source-registers.md)
+
 ## Recovering a switched matching beyond common local hulls · November 29, 2026
 
 Can a polynomial decoder exploit actual signed literals or long-range consistency to recover an unknown matching on the unglued high-girth controls? Even exact matching distributions within each small linear-rank check group can share all small linear-order marginals with a cheaply generated sparse law. The overlapping-patch decoder already succeeds when local topology reveals the errors. [Obstruction](branches/locally-identical-matching-laws-on-large-parity-sectors.md) · [Positive patch family](branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)

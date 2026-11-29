@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Quaternary packet recognition, November 29, 2026.** Signed `77972393` recovers all 432 relations from 13,824 port presentations and prices every legal chart on the crossed five-register cell. The checker verified 122,850 modular assignments, 120 pinned cycles, 3,040 rooted cosets, all 243 coordinate-pairing choices and 283,648 balanced row scores. A 5,178-bit expander used four branches for 64 conflicts and returned $2^{834}$ witnesses. Eighteen complete microscopic miniature draws exercised the correction. [Proof and reproducer](../branches/recognizing-quaternary-addition-on-signed-source-registers.md)
+
 **All parity checks on switched matching errors, November 29, 2026.** Signed `41bcc9dc` separates complete coset and matching marginals on an unbounded-width grid. The archive checked all 4,095 Latin checks and 32,768 raw words, 34,020 two-check hulls, 1,080 pinned affine mixtures and 237,600 native rows. The 720-clause grid gave verified losses $0,26,27,27$ after sixteen leaf tests. [Theorem and executable controls](../branches/all-parity-check-relaxations-for-switched-matching-errors.md)
 
 **November 29, 01:36 UTC.** Signed `e8e7b451` attains the signed converse `e4629fa2` at the exact edit threshold on both physical Fano printers. Checks cover 1,632 tight pairs, 2,048 marginal identities, 28 two-step moments, 512 compensated paths, 3,096 registered cells and 84,672 printed source rows from six full draws. [Full endpoint proof](../branches/the-exact-edit-threshold-for-local-fano-cutoffs.md)
