@@ -58,11 +58,12 @@ def complete_tree(cells, bits):
 
 
 class SharedMatchingSource:
-    def __init__(self, clauses, variables, copies):
+    def __init__(self, clauses, variables, copies, *, disjoint_checks=False):
         self.old = read_source(clauses,variables)
         if type(copies) is not int or copies < 2 or not self.old.packets:
             raise ValueError("a nonempty signed source and at least two shares are required")
         self.copies = copies
+        self.stages = 2 if disjoint_checks else 1
         self.groups = 3*len(self.old.packets)
         self.members = [[] for _ in range(variables)]
         self.flips = []
@@ -77,10 +78,34 @@ class SharedMatchingSource:
             raise ValueError("every old name must be used")
         self.pairs = tuple((group[0],copy) for group in self.members for copy in group[1:])
         self.target = sum((self.flips[a]^self.flips[b]) << i for i,(a,b) in enumerate(self.pairs))
-        shares = range(self.groups+1, self.groups*(1+copies)+1)
+        if disjoint_checks and any(len(group)>3 for group in self.members):
+            raise ValueError("two stages cover old names with at most three contacts")
+        used = [0]*self.groups
+        self.check_blocks = []
+        for a,b in self.pairs:
+            self.check_blocks.append((self.stages*a + (used[a] if disjoint_checks else 0),
+                                      self.stages*b + (used[b] if disjoint_checks else 0)))
+            used[a] += 1
+            used[b] += 1
+        self.blocks = self.stages*self.groups
+        shares = range(self.groups+1, self.groups+copies*self.blocks+1)
         fresh = count(shares.stop)
-        self.local = tuple(parity_tree((group+1,*self.share_names(group)),0,fresh) for group in range(self.groups))
-        self.sink = parity_tree(shares,len(self.split_scopes)%2,fresh)
+        local, outputs, terminals = [], [], []
+        for group in range(self.groups):
+            incoming = group+1
+            for step in range(self.stages):
+                block = self.stages*group+step
+                data = self.share_names(block)
+                local.append(parity_tree((incoming,*data),0,fresh))
+                if disjoint_checks:
+                    outgoing = next(fresh)
+                    outputs.append((group+1,outgoing))
+                    local.append(parity_tree((outgoing,*data),0,fresh))
+                    incoming = outgoing
+            terminals.append(incoming)
+        self.local, self.outputs = tuple(local), tuple(outputs)
+        self.terminals = tuple(terminals) if disjoint_checks else shares
+        self.sink = parity_tree(self.terminals,len(self.split_scopes)%2,fresh)
         self.width = next(fresh)-1
 
     def share_names(self, group):
@@ -100,11 +125,12 @@ class SharedMatchingSource:
     def observation_rows(self):
         """Zero-based coordinates refer to the contiguous array of share bits."""
         block = (1 << self.copies)-1
-        return tuple((block << (a*self.copies)) | (block << (b*self.copies)) for a,b in self.pairs)
+        return tuple((block << (a*self.copies)) | (block << (b*self.copies)) for a,b in self.check_blocks)
 
     def basis_certificate(self):
-        leaves = sum(1 << (b*self.copies) for _,b in self.pairs)
-        return tuple(leaves << j for j in range(self.copies))
+        sides = (0,1) if self.stages == 2 else (1,)
+        return tuple(sum(1 << (pair[k]*self.copies+j) for pair in self.check_blocks)
+                     for k in sides for j in range(self.copies))
 
     def observed_formula(self):
         rows = tuple(mask << self.groups for mask in self.observation_rows())
@@ -126,7 +152,7 @@ class SharedMatchingSource:
         first = 1 << self.width
         for helper in guarded.helpers:
             group = self.members[helper-1][0]
-            first |= block << (self.share_names(group).start-1)
+            first |= block << (self.share_names(self.stages*group).start-1)
             first ^= self.flips[group] << self.width
         possible = self.members[guarded.guard_copy-1]
         guard = next((i for i in possible if not self.flips[i]), possible[0])
@@ -137,26 +163,29 @@ class SharedMatchingSource:
         choices, random_parts = tuple(choices), tuple(random_parts)
         if len(choices) != len(self.split_scopes) or any(j not in (0,1,2) for j in choices):
             raise ValueError("one of the three literals is required at each split scope")
-        if len(random_parts) != self.groups:
+        if len(random_parts) != self.blocks:
             raise ValueError("one random part per share group is required")
         bits = bytearray(self.width+1)
         for scope,j in zip(self.split_scopes,choices,strict=True):
             for k,site in enumerate(scope):
                 bits[site] = int(k == j)
-        for group,(part,tree) in enumerate(zip(random_parts,self.local,strict=True)):
+        for old,out in self.outputs:
+            bits[out] = bits[old]
+        for block,part in enumerate(random_parts):
             if not 0 <= part < 1 << (self.copies-1):
                 raise ValueError("share randomness outside the declared width")
-            names = self.share_names(group)
+            names = self.share_names(block)
             for j,site in enumerate(names[:-1]):
                 bits[site] = (part >> j) & 1
-            bits[names[-1]] = bits[group+1] ^ (part.bit_count() % 2)
+            bits[names[-1]] = bits[block//self.stages+1] ^ (part.bit_count() % 2)
+        for tree in self.local:
             complete_tree(tree,bits)
         complete_tree(self.sink,bits)
         return pack(bits)
 
     def draw_base(self, rng):
         return self.complete((rng.randrange(3) for _ in self.split_scopes),
-                             (rng.getrandbits(self.copies-1) for _ in range(self.groups)))
+                             (rng.getrandbits(self.copies-1) for _ in range(self.blocks)))
 
     def lift(self, old_word, random_parts):
         if not 0 <= old_word < 1 << self.old.variables:
@@ -171,7 +200,7 @@ class SharedMatchingSource:
 
     def path_bags(self):
         """A path decomposition of the actual Boolean primal before the additional observations."""
-        length = self.groups*self.copies
+        length = self.blocks*self.copies
         life = {}
 
         def include(site, lo, hi):
@@ -180,12 +209,16 @@ class SharedMatchingSource:
 
         for j,scope in enumerate(self.split_scopes):
             for v in scope:
-                include(abs(v),3*j*self.copies,3*(j+1)*self.copies-1)
+                include(abs(v),3*j*self.stages*self.copies,3*(j+1)*self.stages*self.copies-1)
         for j in range(length):
             include(self.groups+1+j,j,j)
+        terminal_time = {v:(j+1)*self.stages*self.copies-1 for j,v in enumerate(self.terminals)} if self.outputs else {}
         for tree in (*self.local,self.sink):
             for cell in tree:
-                t = max(v-self.groups-1 for v in cell.outside if self.groups < v <= self.groups+length)
+                if tree is self.sink and terminal_time:
+                    t = max(terminal_time[v] for v in cell.outside if v in terminal_time)
+                else:
+                    t = max(v-self.groups-1 for v in cell.outside if self.groups < v <= self.groups+length)
                 for v in (*cell.outside,*cell.inside):
                     include(v,t,t)
         start, finish = [[] for _ in range(length)], [[] for _ in range(length)]

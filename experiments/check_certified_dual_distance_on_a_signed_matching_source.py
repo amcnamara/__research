@@ -3,10 +3,13 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product
+from math import prod
 from random import Random
 
-from affine_physical_xor_path import AffineSystem
+from affine_physical_xor_path import AffineSystem, from_affine_clauses
 from certified_dual_distance_on_a_signed_matching_source import ParityCell, SharedMatchingSource
+from constructing_consistent_matchings import gf2_rank
+from check_physical_gate_graph import body_fixture
 from check_physical_gibbs_comparisons_on_signed_matching_sources import K4, marked_family, signed_formula, words
 from equality_of_recoded_physical_measurement_replies import recoded_predicates
 from mask_only_estimates_for_sparse_physical_checks import digit_intervals
@@ -63,32 +66,39 @@ def geometry(source):
         for v in adjacency[queue.pop()]-seen:
             seen.add(v)
             queue.append(v)
-    assert len(seen) == len(first) == source.width == source.groups*(9*source.copies-4)-9
-    assert set(occurrences.values()) == {2} and maximum <= 15
-    assert count_scopes == len(source.split_scopes) + 3*(source.groups*(2*source.copies-1)-2)
+    span = 9*source.copies-4 if source.stages == 1 else 18*source.copies-13
+    cells_per_group = 2*source.copies-1 if source.stages == 1 else 4*source.copies-3
+    assert len(seen) == len(first) == source.width == source.groups*span-9
+    assert set(occurrences.values()) == {2} and maximum <= (15 if source.stages == 1 else 24)
+    assert count_scopes == len(source.split_scopes) + 3*(source.groups*cells_per_group-2)
     return maximum-1, count_scopes
 
 
 def certificate(source, exhaustive, rng):
     rows = source.observation_rows()
     rank = len(rows)
-    system = AffineSystem(source.groups*source.copies,
+    system = AffineSystem(source.blocks*source.copies,
                           [(x,(source.target >> j)&1) for j,x in enumerate(rows)],{})
     assert rank == system.rank == source.groups-source.old.variables
-    assert system.distance_from_bases(source.basis_certificate()) == source.copies
+    certified = system.distance_from_bases(source.basis_certificate())
+    assert certified == source.copies*source.stages
+    if source.stages == 2:
+        assert sum(row.bit_count() for row in rows) == system.mask.bit_count()
     assert all(x.bit_count() == 2*source.copies for x in rows)
     combinations_to_check = range(1,1 << rank) if exhaustive else [rng.randrange(1,1 << rank) for _ in range(128)]
     checked = 0
     for dual in combinations_to_check:
         combined = projected = 0
-        for j,((a,b),row) in enumerate(zip(source.pairs,rows,strict=True)):
+        for j,((a,b),row) in enumerate(zip(source.check_blocks,rows,strict=True)):
             if dual >> j & 1:
                 combined ^= row
                 projected ^= (1 << a) | (1 << b)
         assert projected.bit_count() >= 2 and projected.bit_count()%2 == 0
         assert combined.bit_count() == source.copies*projected.bit_count()
+        if source.stages == 2:
+            assert combined.bit_count() == 2*source.copies*dual.bit_count()
         checked += 1
-    return rank, source.copies, checked
+    return rank, certified, checked
 
 
 def small_law():
@@ -154,7 +164,7 @@ def predicate_lift(source, constrained, raw, query, positive, nested):
     return sum(map(len,nested))
 
 
-def guarded_controls():
+def guarded_controls(disjoint_checks):
     rng = Random(112901)
     eight = tuple(tuple(-v if x >> (v-1) & 1 else v for v in (1,2,3)) for x in range(8))
     family, body = marked_family(2)
@@ -162,7 +172,7 @@ def guarded_controls():
     common = None
     for instance,original in enumerate((eight[:-1]+eight[:1], eight)):
         parent = guarded_three_contact_source(original,3)
-        source = SharedMatchingSource(parent.clauses,parent.width,3)
+        source = SharedMatchingSource(parent.clauses,parent.width,3,disjoint_checks=disjoint_checks)
         printed = tuple(source.clauses())
         if common is None:
             common = printed, source.observation_rows(), source.target
@@ -176,10 +186,10 @@ def guarded_controls():
             legal.extend(parent.lift(w,selections=p) for p in product(*choices))
         assert len(set(legal)) == len(legal)
         queries = source.dense_queries(parent)
-        assert all(40*(q[0] % (1 << source.width)).bit_count() >= source.width for q in queries)
+        assert all(40*source.stages*(q[0] % (1 << source.width)).bit_count() >= source.width for q in queries)
         representatives = {}
         for old in legal:
-            raw = source.lift(old,[rng.getrandbits(2) for _ in range(source.groups)])
+            raw = source.lift(old,[rng.getrandbits(2) for _ in range(source.blocks)])
             assert source.decode(raw) == old and source.evidence(raw) == source.target
             assert not literal_score(printed,raw,source.width)
             for query in queries:
@@ -215,18 +225,107 @@ def guarded_controls():
     return observations, exact, predicate_rows, numerical
 
 
-def growing_bank():
+def growing_bank(disjoint_checks):
     parent = guarded_three_contact_source(((1,2,3),),3)
-    source = SharedMatchingSource(parent.clauses,parent.width,40)
+    source = SharedMatchingSource(parent.clauses,parent.width,20 if disjoint_checks else 40,
+                                  disjoint_checks=disjoint_checks)
     rank,distance,_ = certificate(source,False,Random(321))
     assert (rank,distance) == (36,40)
     product_budget = F((1 << rank)-1, 1 << distance)
     scaled_mass = F(13*(1 << rank),3**len(source.split_scopes))
     assert product_budget < F(1,16) and scaled_mass < F(3,8)
-    return rank,distance,2*distance,geometry(source),scaled_mass
+    return rank,distance,2*source.copies,geometry(source),scaled_mass
+
+
+def disjoint_bank_marginals():
+    source = SharedMatchingSource(signed_formula(((1,2,3),(1,4,5),(1,6,7)),(0,0,0),Random(75831)),
+                                  7,3,disjoint_checks=True)
+    assert certificate(source,True,Random(16)) == (2,6,3)
+    geometry(source)
+    blocks = tuple(i for pair in source.check_blocks for i in pair)
+    banks = source.basis_certificate()
+    masks = [a | b for a,b in combinations(banks,2)]
+    joint = Counter()
+    marginals = 0
+    for picks in product(range(3),repeat=3):
+        projected = []
+        for parts in product(range(4),repeat=len(blocks)):
+            tape = [0]*source.blocks
+            for block,part in zip(blocks,parts,strict=True):
+                tape[block] = part
+            w = source.complete(picks,tape)
+            joint[source.evidence(w)] += 1
+            projected.append(w >> source.groups)
+        for mask in masks:
+            counts = Counter(w & mask for w in projected)
+            assert len(counts) == 16 and set(counts.values()) == {16}
+            marginals += 1
+    law = tuple(F(joint[j],joint.total()) for j in range(4))
+    assert law == (F(1,3),F(2,9),F(2,9),F(2,9))
+    return joint.total(), marginals, law
+
+
+def actual_path():
+    edges = [(j,j+1) for j in range(8) for _ in range(24)]
+    rows, _, parents = body_fixture(9,edges,None,1,1,670232)
+    full = [(parents[j],parents[j+1]) for j in range(8)]
+    target = from_affine_clauses(rows,2,17,{},[(full,0)],{},0)
+    assert target.system.distance_from_bases([1 << i for i in range(8)]) == 8
+    body,stage = target.local.body,target.local.stage
+    bits = {abs(v): 0 for row in rows for v in row}
+    colors = [0]*(3*len(rows))
+    tau = tuple(bits[v] for v in body.selector_ids)
+    parent_bits = tuple(bits[v] for v in body.parent_ids)
+    for group in stage.edge_groups:
+        for g in group:
+            ids = body.work_ids[g]
+            local = stage.parent_group(g,parent_bits)
+            for gates in product((0,1),repeat=len(ids)-1):
+                c0,c1 = (local.controls(tau,(y,*gates)) for y in (0,1))
+                if c0 != c1:
+                    break
+            else:
+                raise AssertionError("no gate setting exposes this path output")
+            bits.update(zip(ids[1:],gates,strict=True))
+            for j,slot in stage.base.positions[g]:
+                if c0[slot] != c1[slot]:
+                    colors[3*j:3*j+2] = (c1[slot],1)
+    entries = target.output_entries(range(8),bits,colors)
+    means = [prod(1-2*p for _,p in entries[i]) for i in range(8)]
+    assert all(len(entries[i])==24 and 0 < abs(means[i]) <= target.eta for i in range(8))
+    bias = prod(means)
+    even = sum(prod((1+(-1)**((w >> i)&1)*m)/2 for i,m in enumerate(means))
+               for w in range(256) if w.bit_count()%2==0)
+    assert 2*even-1 == bias and 0 < bias <= target.eta**8
+    return len(rows), sum(map(len,entries.values())), bias.denominator.bit_length()-bias.numerator.bit_length()
+
+
+def raw_mask_control():
+    rng = Random(298751)
+    clauses = signed_formula(((1,2,3),(1,4,5)),(0,0),rng)
+    source = SharedMatchingSource(clauses,5,2,disjoint_checks=True)
+    old = sorted(words(clauses,5))
+    models = {source.lift(w,parts) for w in old for parts in product((0,1),repeat=source.blocks)}
+    assert len(models) == len(old) << source.blocks
+    anchor = min(models)
+    raw_rank = gf2_rank([w ^ anchor for w in models])
+    assert raw_rank >= source.blocks
+    hits = 0
+    for d in (1,2,5):
+        for _ in range(32):
+            rows = tuple(rng.getrandbits(source.width+1) for _ in range(d))
+            signs,offset = tuple(rng.choice((1,2)) for _ in range(d)),rng.randrange(3)
+            floor = min((offset+sum(sign for j,sign in enumerate(signs) if y >> j & 1))%3 for y in range(1 << d))
+            hits += any(checksum(w,source.width,rows,signs,offset)==floor for w in models)
+    return len(old), len(models), raw_rank, hits
 
 
 if __name__ == '__main__':
     print("literal parity-cell assignments and low-order raw marginals", cells(), small_law())
-    print("certified banks, exact ambient distance, primal width and scaled evidence", growing_bank())
-    print("guarded original-word mass, signed predicate rows and both full printers", guarded_controls())
+    print("actual 24-copy path rows, conditional output odds, parity-bias bit scale", actual_path())
+    print("disjoint row samples, pairs of whole banks conditional on every split, syndrome law", disjoint_bank_marginals())
+    print("consistent old words, complete lifts, affine dimension, full-mask minimum hits out of 96", raw_mask_control())
+    for disjoint in (False,True):
+        print("disjoint, certified banks, exact ambient distance, primal width and scaled evidence",
+              disjoint,growing_bank(disjoint))
+        print("guarded original-word mass, signed predicate rows and both full printers", guarded_controls(disjoint))
