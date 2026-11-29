@@ -9,12 +9,16 @@ from synthesizing_pauli_clause_updates import binary_system, parity
 
 
 LAST_HOT_CELL = 2666
-LAST_NOISY_HOT_CELL = 2775
+LAST_ARBITRARY_CENTER_NOISY_CELL = 2775
+LAST_NOISY_HOT_CELL = 2777
 COLD_CELL = 4095
 
 
 def hot_row_probability(records, address, weight, *, noisy=False):
-    """Read a hot address. The longer interval assumes the original iid 1/1025 noise."""
+    """Read a hot address on the genuine signing with its optional iid 1/1025 noise.
+
+    For arbitrary pre-noise signs the noisy guarantee ends at cell 2775.
+    """
     weight = Fraction(weight)
     last = LAST_NOISY_HOT_CELL if noisy else LAST_HOT_CELL
     if not 0 <= address < len(records) or not grid_weight(last) <= weight <= 1:

@@ -12,7 +12,7 @@ from check_unconditioned_three_occurrence_native_sources import literal_score, t
 from check_whole_retained_fibers_at_the_sat_temperature_transition import entropy_upper, signed_stars
 from decoding_short_star_syndromes_for_phase_pair_products import row_sum
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import (
-    HardEquations, LAST_NOISY_HOT_CELL, affine_subset_draw, hot_row_probability,
+    HardEquations, LAST_ARBITRARY_CENTER_NOISY_CELL, affine_subset_draw, hot_row_probability,
 )
 from included_rows_at_one_common_sat_temperature import grid_weight
 from reading_a_named_boolean_word_from_four_residue_star_sums import SignedFourChecks
@@ -177,8 +177,9 @@ def occupied_sockets():
     return cells, len(prices)
 
 
-def native_outputs(decorated):
-    rng = Random(221338+decorated)
+def native_outputs(decorated, cells=(2667, 2775, 2777, 2778), *,
+                   last_affine=LAST_ARBITRARY_CENTER_NOISY_CELL, seed=221338):
+    rng = Random(seed+decorated)
     old = signed_stars()
     printed, _ = transformed([r for block in print_native(old, decorated)[2] for r in block], rng)
     source, kind, mapping = recover_printed_junctions(printed)
@@ -191,9 +192,9 @@ def native_outputs(decorated):
     damaged = rng.randrange(len(keep))
     records = tuple((r, b^(i==damaged)) for i,(r,b) in enumerate(clean))
     result = []
-    for j in (2667, 2775, 2777, 2778):
+    for j in cells:
         w = grid_weight(j)
-        if j <= LAST_NOISY_HOT_CELL:
+        if j <= last_affine:
             assert hot_row_probability(records, damaged, w, noisy=True) == w/(1+w)
             x, _, _ = affine_subset_draw(records, len(names), w, rng)
         else:
