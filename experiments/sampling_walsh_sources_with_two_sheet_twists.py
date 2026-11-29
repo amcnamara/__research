@@ -27,14 +27,25 @@ def two_sheet_source(graph,twisted,permutation):
         or any(((permutation[i]&permutation[j]).bit_count()^(i&j).bit_count())&1
                for i in range(16) for j in range(16))):
         raise ValueError("the twist must be an involutive dot-product preserving permutation")
-    edges = edges_of(graph)
     twisted = {tuple(sorted(edge)) for edge in twisted}
-    if not twisted.issubset(edges):
+    return transported_walsh_source(graph,{edge:permutation for edge in twisted})
+
+
+def transported_walsh_source(graph,actions):
+    """Print independently specified orthogonal transports on edges oriented by vertex order."""
+    actions = {edge:tuple(perm) for edge,perm in actions.items()}
+    edges = edges_of(graph)
+    if not set(actions).issubset(edges):
         raise ValueError("a marked connector is absent from the base")
+    for perm in set(actions.values()):
+        if (sorted(perm)!=list(range(16)) or any(((perm[i]&perm[j]).bit_count()^(i&j).bit_count())&1
+                                                 for i in range(16) for j in range(16))):
+            raise ValueError("each edge action must preserve the binary dot product")
     rows = []
     for k,(u,v) in enumerate(edges):
+        permutation = actions.get((u,v))
         for a,b,c in edge_clauses(len(graph),k,u,v,True):
-            if (u,v) in twisted:
+            if permutation is not None:
                 coord,twin = divmod(abs(b)-32*v-1,2)
                 b = sign(b)*(32*v+2*permutation[coord]+twin+1)
             rows.append((a,b,c))
@@ -79,17 +90,16 @@ def signed_ceiling(graph,twisted,bound):
         -1 if (min(i,j),max(i,j)) in twisted else 1) for j in range(n)] for i in range(n)])
 
 
-def recover_frames(clauses):
+def recover_edge_frames(clauses):
+    """Recover signed names and every projective Walsh return in one spanning-tree gauge."""
     blocks,graph,twins,matrices,ports = compressed_walsh_slices(clauses)
     certified_visits(graph)
     if not nx.is_bipartite(graph):
-        raise ValueError("two-sheet edge transport requires a bipartite base")
+        raise ValueError("alternating edge transport requires a bipartite base")
     distances = nx.single_source_shortest_path_length(graph,0)
     shores = tuple(distances[i]%2 for i in range(len(graph)))
     start = starting_frame(matrices[0,min(graph[0])])
     frames = frames_from(graph,matrices,0,start)
-    right = None
-    twisted = set()
     edges = []
     for (u,v),(p,q) in ports.items():
         if shores[u]:
@@ -100,17 +110,27 @@ def recover_frames(clauses):
         action = walsh_return(matrix)
         scalar = sign(action[0])
         action = tuple(scalar*i for i in action)
+        edges.append((u,v,p*scalar,q*scalar,action))
+    named = named_walsh_blocks(blocks,twins,frames)
+    return named,tuple(edges),shores,graph
+
+
+def recover_frames(clauses):
+    named,recovered,shores,graph = recover_edge_frames(clauses)
+    right = None
+    twisted = set()
+    edges = []
+    for u,v,p,q,action in recovered:
         if action!=IDENTITY:
             if right is not None and right!=action:
                 raise ValueError("the closed paths generate more than one nonidentity frame return")
             right = action
             twisted.add((min(u,v),max(u,v)))
-        edges.append((u,v,p*scalar,q*scalar))
+        edges.append((u,v,p,q))
     right = IDENTITY if right is None else right
     if tuple(sign(a)*right[abs(a)-1] for a in right)!=IDENTITY:
         raise ValueError("the common signed return must be an involution")
     actions = (dual_return(right),right)
-    named = named_walsh_blocks(blocks,twins,frames)
     return named,tuple(edges),shores,graph,frozenset(twisted),actions
 
 
