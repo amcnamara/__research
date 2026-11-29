@@ -1,5 +1,6 @@
 """Check the free selector class on literal torus edges, gate clauses and finite color runs."""
 
+from collections import Counter
 from fractions import Fraction as F
 from itertools import product
 from math import factorial
@@ -8,7 +9,7 @@ from random import Random
 from congruence_classes_on_the_cold_selector_torus import origin_class, whole_cycle
 from interior_selector_marginal import bridge, mul, private
 from native_loss_after_pin_reversal import trailing_rows
-from releasing_one_selector_class_on_the_cold_cycle import adjacent_cycles, limiting_loss, zero_work_native
+from releasing_one_selector_class_on_the_cold_cycle import adjacent_cycles, limiting_loss, selector, zero_work_native
 from sampler_cut_mixtures import mgg_edges
 from transposing_a_strict_selector_majority import gate_loss
 from visible_residue_selector_patterns import CROSS, label, move, neighbors
@@ -183,6 +184,23 @@ def fixed_strength_bounds():
     return R, dirty
 
 
+def stopped_readouts():
+    margin = F(1,250000)
+    lam = F(1,2**40)
+    assert F(34,100)/3600+1024*lam+2*margin < F(1,7000)
+    assert F(56,100)/3600-2*margin > F(1,7000)
+    assert F(56,100)*F(99,100)/3600-F(1,7000) > F(1,100000)
+    profiles = []
+    for changed in ({(0,0)}, {(0,0),(0,1)}):
+        def bit(v):
+            return selector(*v,60,changed)
+        degrees = Counter(sum(bit(neighbor)==bit(v) for neighbor in neighbors(v))
+                          for v in product(range(60),repeat=2))
+        assert min(degrees) == 5 and sum(degrees.values()) == 3600
+        profiles.append(dict(sorted(degrees.items())))
+    return profiles
+
+
 if __name__ == "__main__":
     print("Adjacent-class cut identities, native edges and single-bit sweep steps", graph_checks(), flush=True)
     print("Simultaneous partial core and two arbitrary adjacent classes", mixed_core_checks(), flush=True)
@@ -190,3 +208,4 @@ if __name__ == "__main__":
     print("Conditional color-bridge comparisons with both exterior colors fixed", trace_checks(), flush=True)
     print("Full cyclic zero-work counts and native-loss totals", partition_checks(), flush=True)
     fixed_strength_bounds()
+    print("Strict stopped-observation profiles in a full 60 by 60 period", stopped_readouts(), flush=True)
