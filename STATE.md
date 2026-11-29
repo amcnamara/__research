@@ -1,5 +1,9 @@
 # Research state
 
+## Selecting an original SAT word from three candidates per component · November 29, 2026
+
+On the compact 15+15 SAT reduction, three supplied named exterior words per component suffice for deterministic polynomial-time strict passage whenever their best joint choice misses at most $S/111$ of the $S$ ordinary clauses. Encoding a distinguished choice twice gives an exact sum of unit, binary and ternary losses. The bound uses the measured number of critical list entries and a common hyperplane. Both physical words passed on an even-sided torus whose lists force $18S/2040$ failures. The source still has to supply such lists on arbitrary YES inputs. [Selection theorem and native controls](branches/strict-native-witness-selection-from-three-component-words.md)
+
 ## Sharp agreement constants for three quantum clause devices · November 29, 2026
 
 For the original three-copy SAT test, let $e$ be mean signature disagreement on an equal question and $\delta$ the actual rejection probability, averaged over device pairs. Lean checked the three-address separation and all 125 numbered completions, giving $e\le1125\delta$ for arbitrary question-pair laws. Quantum answer vectors improve the coefficient to $27/2$ for the three-device average and 18 for an individual pair. Both values are attained on growing connected degree-five formulas. The sequential reader now has expected table disagreement at most $[1+27(1+\sqrt{2(Q-1)})^2]\delta$. Supplying the devices on every YES input remains open. [Kernel-checked hidden slots](branches/kernel-checking-hidden-addresses-in-three-device-clause-signatures.md) · [Sharp quantum coefficients](branches/sharp-same-question-agreement-for-three-quantum-clause-devices.md)
