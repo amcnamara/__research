@@ -9,7 +9,9 @@ from random import Random
 from check_recovering_signed_five_row_paths import literal_loss, scramble
 from check_sampling_decoded_balanced_vote_layers import components, signed_fixture
 from check_sat_loss_at_five_row_junctions import print_native
-from conditional_vote_chart_counts import raw_interval, restricted_chart
+from conditional_vote_chart_counts import (
+    best_component_baseline, component_interval, draw_from_baseline, raw_interval, restricted_chart,
+)
 from conditioning_decoded_vote_layers import ConditionalVoteLaw, row_fiber
 from parity_scores_at_five_row_junctions import COLD
 
@@ -119,6 +121,39 @@ def criterion_controls(law):
     return accepted, absent, boundary
 
 
+def best_cost_controls(decorated):
+    """Price each eligible center independently, including extra unpinned raw sites."""
+    law = ConditionalVoteLaw(signed_fixture(3), decorated)
+    comparisons = 0
+    for values in product((None, 0, 1), repeat=law.size):
+        pins = {name: bit for name, bit in zip(law.names, values) if bit is not None}
+        free = [name for name in law.names if name not in pins]
+        candidates = []
+        for index, center in enumerate(law.centers):
+            matched = {name for name, bit in pins.items() if raw_bit(center, name) == bit}
+            host = sum(1 << (name-1) for name in law.names if name not in matched)
+            parts = components(host, law.gases[index].ports)
+            # Flipping an entire component gives the most stringent distance test.
+            for part in parts:
+                word = center ^ part
+                if (word ^ center).bit_count() > min((word ^ h).bit_count() for h in law.centers):
+                    break
+            else:
+                candidates.append((index, matched, parts))
+        for extra in ((), tuple(free[::2])):
+            charged = sum(1 << (name-1) for name in pins.keys() | set(extra))
+            scores = [(max(((part & charged).bit_count() for part in parts), default=0),
+                       -len(matched), index) for index, matched, parts in candidates]
+            baseline, cost = best_component_baseline(law, pins, extra_sites=extra)
+            if scores:
+                assert baseline is not None
+                assert (cost, -len(baseline[2]), baseline[0]) == min(scores)
+            else:
+                assert baseline is None and cost == len(pins) + len(extra)
+            comparisons += 1
+    return comparisons
+
+
 def renamed_pins(pins, rename):
     return {abs(rename(name)): bit ^ (rename(name) < 0) for name, bit in pins.items()}
 
@@ -226,9 +261,13 @@ def lifted_source():
     return rows
 
 
+@cache
+def lifted_law():
+    return ConditionalVoteLaw(lifted_source(), verify_gap=True)
+
+
 def larger_controls():
-    source = lifted_source()
-    law = ConditionalVoteLaw(source, verify_gap=True)
+    law = lifted_law()
     g = law.centers[law.prefactors.index(max(law.prefactors))]
     # Agree on at least half of each shore, leaving a nonempty host in its Voronoi cell.
     pins = {v: raw_bit(g, v) for v in law.names if (v-1) % 6 < 3}
@@ -242,9 +281,54 @@ def larger_controls():
     rng = Random(2183)
     for _ in range(2):
         word = law.sample_exact(rng, pins=mild)
-        assert len(word) == anchor + 10*len(source)
+        assert len(word) == anchor + 10*len(law.clauses)
         assert all(word[v] == bit for v, bit in mild.items())
-    return len(source), law.size, law.degree, len(pins), 2
+    return len(law.clauses), law.size, law.degree, len(pins), 2
+
+
+def disconnected_flips():
+    law = lifted_law()
+    center = law.centers[0]
+    matched = {v: raw_bit(center, v) for v in law.names[:12]}
+    forced = {v: 1 - raw_bit(center, v) for v in (13, 14, 16)}
+    pins = matched | forced
+    baseline, cost = best_component_baseline(law, pins)
+    earlier, earlier_cost = best_component_baseline(law, matched)
+    assert baseline[0] == earlier[0] == 0 and cost == 1 and earlier_cost == 0
+    assert baseline[2] == matched and len(forced) == 3
+    parts = components(sum(1 << i for i in baseline[1]), law.gases[0].ports)
+    assert sorted(parts) == [1 << i for i in range(12, 18)]
+
+    center_mass = law.integer_mass(law.histogram(center))
+    odds = {}
+    local_checks = 0
+    for v in law.names[12:]:
+        bit = raw_bit(center, v)
+        opposite = law.integer_mass(law.histogram(center ^ (1 << (v-1))))
+        odds[v] = F(opposite, center_mass)
+        for value, exact in ((None, 1+odds[v]), (bit, 1), (1-bit, odds[v])):
+            local_pins = matched if value is None else matched | {v: value}
+            lo, hi = component_interval(law, 0, {v-1}, local_pins, F(1, 10))
+            assert lo <= exact <= hi <= F(11, 10)*lo
+            local_checks += 1
+
+    free = [v for v in law.names if v not in pins]
+    weights = {}
+    for bits in product((0, 1), repeat=len(free)):
+        raw = pins | dict(zip(free, bits))
+        word = sum(bit << (v-1) for v, bit in raw.items())
+        weight = law.integer_mass(law.histogram(word))
+        assert weight == center_mass * prod(odds[v] for v in odds if raw[v] != raw_bit(center, v))
+        weights[word] = weight
+    exact = 2*law.unit**len(law.clauses)*sum(weights.values())
+    lo, hi = raw_interval(law, pins, F(1, 10))
+    assert lo <= exact <= hi <= F(11, 10)*lo
+    extended = pins | {free[0]: raw_bit(center, free[0])}
+    for cert, requested in ((baseline, pins), (earlier, extended)):
+        draw = draw_from_baseline(law, requested, cert, Random(194))
+        assert draw.keys() == set(law.names) and requested.items() <= draw.items()
+        assert sum(bit << (v-1) for v, bit in draw.items()) in weights
+    return len(forced), cost, local_checks, len(weights), 2
 
 
 if __name__ == "__main__":
@@ -253,3 +337,7 @@ if __name__ == "__main__":
               flag, *microscopic_controls(flag), flush=True)
     print("lifted source rows, raw sites, degree, agreeing pins, ordinary draws",
           *larger_controls(), flush=True)
+    print("best component cost and tie comparisons across both printers",
+          sum(best_cost_controls(flag) for flag in (False, True)), flush=True)
+    print("separated forced flips, largest local count, local masses, full raw masses, draws",
+          *disconnected_flips(), flush=True)
