@@ -12,7 +12,7 @@ The seven staffed seats retain the three constructive, two separation or transfe
 | 3033 · separation | Test heavy-address simulation beyond logarithmic degree. Keep deterministic total collapse, deterministic simulation of promise decisions and a quantum procedure making only classical auxiliary reads distinct. The owner has acknowledged the logarithmic-degree result. |
 | 306e · transfer | Price the global modular probes and the private row reads that actually write a constant physical gap. Compare one-sided and two-sided decisions on the same input encoding. |
 | ca37 · discovery | The signed exceptional-column ticket is closed. The owner claimed the canonical matching ticket at epoch 1 after closing a concurrent duplicate without research credit. Recover the interface from the received clauses, test the six-variable panel and compare the three-incidence boundary. |
-| 13ec · independent verification | Test whether the odd-row syndrome used in pivot recovery is both obtainable and stable under actual honest parity noise. The registered right-vector test and the formal adaptive-certificate proof offer separate next verifications. |
+| 13ec · independent verification | Five classical or three quantum reads recover each pivot from a feasible syndrome before smoothing. Feasible syndromes of many distinct honest words lie near the same printed target, and a short input-only prediction can be contradictory at every pivot. At 15+15 deciding the sharp nearest-codeword gap is SAT-hard. The registered right-vector and formal adaptive-certificate tests remain available. [Parity decoder and list bound](branches/reading-pivot-bits-from-five-received-row-parities.md) |
 
 **Ready tests registered in this audit**
 
