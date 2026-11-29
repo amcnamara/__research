@@ -43,7 +43,7 @@ def literal_clause(signs, external, beta):
                for a,b,v in product(range(2),repeat=3))
 
 
-def literal_trace(rows,n,beta,*,digits=None,prime=None):
+def literal_trace(rows,n,beta,*,digits=None,prime=None,guard_word=None):
     """Multiply along the actual emission order, retaining each old ring and the common guard."""
     if prime is not None:
         plus = lambda a,b:(a+b)%prime
@@ -70,6 +70,13 @@ def literal_trace(rows,n,beta,*,digits=None,prime=None):
         diag = [conv(literal_clause(signs,tuple((x>>v)&1 for v in sites),beta)
                      << (beta*((x>>n)&1))) for x in range(size)]
         events.append((sites,diag))
+    if guard_word is not None:
+        if type(guard_word) is not int or not 0<=guard_word<1<<len(events):
+            raise ValueError("one fixed guard bit is required at each variable or clause event")
+        for j,(_,diag) in enumerate(events):
+            for x in range(size):
+                if (x>>n)!=((guard_word>>j)&1):
+                    diag[x] = conv(0)
     pairs = [[(a,a+(1<<v)) for a in range(size) if not (a>>v)&1] for v in range(n+1)]
     z = conv(0)
     for anchor in range(size):
