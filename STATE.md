@@ -1,5 +1,9 @@
 # Research state
 
+## Combining many different measured boundary parities · November 29, 2026
+
+Exact two-entry costs at seven-point comparison planes yield a polynomial native witness algorithm when the residual is graphic and at most $2^{-20}P$ stars must fail. For a singleton residual the admissible fraction improves to $1/270$. The connected nonplanar controls have 30, 45 and 63 interacting boundary parities, and every single observed pin leaves all but at most one private plane in a common component. Both native printers pass. On the genuine SAT lift, absorbing a fixed fraction of the original comparisons by such eliminations requires $\Omega_D(P^{4/5}\log P)$ common pin rank. The general quantum witness remains open. [Original-lift pin cost](branches/pin-cost-of-eliminating-small-comparison-planes-on-the-original-sat-lift.md) · [Exact boundary costs and native words](branches/pricing-many-different-measured-parities-before-a-native-star-graph-cut.md)
+
 ## Recovering an old word from conflicting clause answers · November 29, 2026
 
 A polynomial decoder takes complete three-label replies with full shared-name disagreement $\delta$ and returns an old word losing fraction at most $(36\delta/\gamma)^{1/3}$ at clause-walk gap $\gamma$. For singletons the bound is $3\delta$ on every graph. Permuting filler endpoints gives the exact five-occurrence NP-hard kernel image $\gamma>1/170000$ while preserving its public two-copy proof. A clauses-only responder on explicit opposite promises has the same disagreement $2.36937\ldots\,10^{-10}$ on both. Every sitewise choice from its reports still loses one old clause per 73,500 on the YES. [Conflicting-list decoder](branches/recovering-a-sat-word-from-disagreements-on-repeated-clause-questions.md) · [Expanding hard print](branches/an-expanding-clause-walk-on-the-hard-gap-with-public-two-copy-answers.md) · [Exact three-label price](branches/the-exact-three-label-price-of-using-an-incorrect-sat-word.md)
