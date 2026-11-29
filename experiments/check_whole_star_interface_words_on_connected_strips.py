@@ -60,10 +60,15 @@ def strip(h, length, seed, spacing=3):
             vertex_count += 2
             edges.extend((u, v, pos, noisy and pos == 0)
                          for pos, (u, v) in enumerate(zip(path, path[1:])))
+    rows, noisy_count, _, _ = connected_sheets(edges, vertex_count, range(h*length), rng)
+    return rows, noisy_count, vertex_count
 
+
+def connected_sheets(edges, vertex_count, gluing_sites, rng):
+    """Make the literal thirty-sheet formula for a triply subdivided bridgeless base."""
     label = [1 << (30 + i) for i in range(vertex_count)]
     sites = [[30 * i + j for j in range(30)] for i in range(vertex_count)]
-    originals = list(range(h * length))
+    originals = list(gluing_sites)
     rng.shuffle(originals)
     chain = (0, *range(2, 30), 1)
     for i, (j, k) in enumerate(zip(chain, chain[1:])):
@@ -104,7 +109,7 @@ def strip(h, length, seed, spacing=3):
             rows.append(tuple(row))
         noisy_count += noisy
     assert literal_loss(rows, planted) == 0
-    return rows, noisy_count, vertex_count
+    return rows, noisy_count, {exterior[v]: label for v, label in colors.items()}, planted
 
 
 def graphic_checks():
