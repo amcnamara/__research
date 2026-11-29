@@ -163,6 +163,12 @@ def decoded_odd_word(rows,half=15):
         x |= (b ^ ((m & x).bit_count()%2)) << j
     word = {v:(x >> i)&1 for v,i in where.items()}
     original = loss(model.rows,word)
+    optimize_component_orientations(model,word)
+    return word,loss(model.rows,word),original,tuple(defects)
+
+
+def optimize_component_orientations(model,word):
+    """Choose the lower literal loss in each exterior component without changing any row parity."""
     for c,sites in model.sites.items():
         local = model.by_component[c]
         first = loss(local,word)
@@ -171,7 +177,6 @@ def decoded_odd_word(rows,half=15):
         if loss(local,word) >= first:
             for v in sites:
                 word[v] ^= 1
-    return word,loss(model.rows,word),original,tuple(defects)
 
 
 def native_decoded_word(printed,half=15):

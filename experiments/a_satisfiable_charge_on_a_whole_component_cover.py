@@ -31,18 +31,23 @@ def has_short_relation(generators, modulus, limit):
     return False
 
 
-def conjugate_cayley_graph(degree, modulus=None):
+def conjugate_cayley_graph(degree, modulus=None, *, girth=None):
     """Right action of A^i B A^-i and its inverses, choosing a certified finite modulus."""
     if degree < 4 or degree % 2:
         raise ValueError("a positive even degree at least four is needed")
+    target = degree if girth is None else girth
+    if target < 3:
+        raise ValueError("the girth target must be at least three")
     generators = []
     for i in range(1, degree//2+1):
         # A=[[1,2],[0,1]], B=[[1,0],[2,1]].
         a, b, c, d = 1+4*i, -8*i*i, 2, 1-4*i
         generators.extend(((a, b, c, d), (d, -b, -c, a)))
     if modulus is None:
-        bound = (3*(1+degree)**2)**degree+2
-        modulus = next(m for m in range(3, bound+1) if not has_short_relation(generators, m, degree-1))
+        bound = (3*(1+degree)**2)**target+2
+        modulus = next(m for m in range(3, bound+1) if not has_short_relation(generators, m, target-1))
+    elif girth is not None and has_short_relation(generators,modulus,target-1):
+        raise ValueError("the supplied modulus does not attain the requested girth")
     identity = (1, 0, 0, 1)
     queue, labels = deque([identity]), {identity: 0}
     graph = nx.Graph()
