@@ -11,9 +11,8 @@ from check_physical_energy_on_projected_xor_charges import literal_from_group
 from check_sat_loss_at_five_row_junctions import print_native
 from coded_inputs_for_the_physical_gap import (
     BalancedPacketPrint, connected_header, marker_alternatives, modular_code_forms,
-    translated_pivot,
+    translated_pivot, xor_packet,
 )
-from signed_pair_summaries_on_affine_sat import clauses_for
 
 
 def code_distances():
@@ -102,11 +101,6 @@ def adaptive_pin_test():
                 costs.append(loss)
             assert min(costs) == (guess != (right if selector else left))
     return comparisons
-
-
-def xor_packet(repetitions):
-    base = tuple(clauses_for(((1, 2, 3),), 0)) * repetitions
-    return base, tuple((-a, b, c) for a, b, c in base)
 
 
 def marked_gap():

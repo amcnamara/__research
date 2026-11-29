@@ -6,6 +6,7 @@ from itertools import product
 from math import isqrt
 
 from arithmetic_routing_and_numbered_native_rows import IndexedNativePrint
+from signed_pair_summaries_on_affine_sat import clauses_for
 
 
 def polynomial_remainder(coefficients, modulus, p):
@@ -71,6 +72,12 @@ def marker_alternatives(marker, left, right):
     """Both ordered pairs can always be satisfied by setting left to one."""
     return (((-marker, left, right), (marker, left, right)),
             ((marker, left, right), (-marker, left, right)))
+
+
+def xor_packet(repetitions):
+    """Return the two equal-inventory parity choices on three public sites."""
+    base = tuple(clauses_for(((1, 2, 3),), 0)) * repetitions
+    return base, tuple((-a, b, c) for a, b, c in base)
 
 
 def connected_header(sites):
