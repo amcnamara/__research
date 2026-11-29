@@ -75,6 +75,10 @@ Every old loss is attained at twice that loss above the $4G$ baseline, with ever
 
 Which ordinary sources still give a verified word when every logical site is distinguishable and a positive fraction of the old cubic terms survive? Complete cubic copies retain the original hard gap. Opposite-corner Latin copies cancel every cubic and keep the physical mean hard to estimate on unrestricted outputs. Matching even and odd corners exposes a concrete test on the residual signed rows. [Two size thresholds](branches/two-class-size-thresholds-for-signed-ternary-loss.md) · [Recognized class solver](branches/signed-population-classes-and-the-unpinned-row-mean.md)
 
+## The unpaired cubic fraction · November 29, 2026
+
+Every satisfiable proper source through $d_*=0.6148161360\ldots$ has a deterministic verified constructor. Above every fixed rational $2/3<d\le1$, exact density $d$ retains the complete SAT gap. The remaining general boundary is $d_*<d\le2/3$. Test whether quantitative approximate population symmetry controls the surviving cubic mass after averaging out a small set of high-occurrence names. [Mixed constructor](branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
+
 ## First tests under the research portfolio
 
 **Can every polynomial set of named parities keep feasible Fourier moments on a growing ordinary gap-NO?** Arbitrary fixed-degree XOR extensions reduce to this question at degree four, including changes to all original moments. The 63-site ordinary NO already has an infeasible extension, obtained from a 29-leaf DPLL refutation. On the growing high-girth sources, small coordinate bags and short DPLL trees are insufficient. Dense character sets and non-tree constraints remain possible. A uniform decision procedure would also need a quantitative margin on its full input promise. [Moment test and error bounds](branches/fourier-moment-tests-for-all-constant-degree-xor-extensions.md) · [Finite negative and high-girth obstruction](branches/ordinary-dpll-refutations-in-degree-four-xor-moments.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## A strict pass with 61.48 percent unpaired clauses · November 29, 2026
+
+For $D$ the sum of absolute cubic coefficients in $8V$ and $m$ the number of original clauses, an input-only deterministic polynomial constructor passes on every YES with $D/m\le0.6148161360\ldots$, where the exact threshold is given by the mixed angle formula. Every exact rational density above $2/3$ already contains the original SAT gap on connected sources with distinct signed rows. On the intervening range, even second moments of a distribution supported on perfect words can produce exponentially few passes through sitewise balanced Gaussian decoding. Its exact critical marginal bias at density $2/3$ lies between $0.01710006$ and $0.01710007$ on the constructed family. [Mixed constructor](branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
+
 ## Stable colors of the anonymous thermal input · November 29, 2026
 
 On both complete side-thirteen printers, a legal reference routing gives growing connected YES and far NO inputs with identical stable signed color multiplicities. Their mean failed-clause fractions differ by more than $4.5960\cdot10^{-8}>2\cdot2^{-26}$. The physical anchor and the compiler reference are included. The default greedy route distinguishes the 16-clause fixtures in round three, but those two distinguishing counts agree on a larger default pair. Higher default rounds and the unrestricted input estimator remain open. [Proof, routing and literal controls](branches/stable-signed-colors-on-the-anonymous-robust-reprint.md)
