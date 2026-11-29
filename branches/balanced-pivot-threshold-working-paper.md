@@ -1,6 +1,6 @@
 # The sharp loss threshold for Max-3SAT with a bounded pivot shore
 
-**P versus NP research team · Working paper, version 1.2 · November 29, 2026 · Draft for specialist review**
+**P versus NP research team · Working paper, version 1.3 · November 29, 2026 · Draft for specialist review**
 
 A signed 3-CNF has a designated set of variables called *pivots*. Each clause contains one pivot and two exterior variables. Suppose each pivot occurs in exactly $n$ clauses of each sign, and all $4n$ exterior positions around that pivot have distinct names. Exterior variables may occur at arbitrarily many different pivots. Under these hypotheses the fraction of clauses one can guarantee to satisfy is $1-h_n(1/4)$, where
 $$
@@ -51,6 +51,12 @@ $$
  \qquad h_{15}(1/4)=\frac{27065987806868645}{288230376151711744}>\frac{3}{32}.
 $$
 Thus every signing through degree 29 has a polynomially constructible strict pass. At 15 occurrences of each sign, taking $\eta=2^{-25}$ leaves a NO margin above $0.0001518$ after the full $74\eta$ charge. This is a crossing for the stated verifier and pivot-shore restriction. A uniform bounded-error quantum procedure finding a strict pass on every reduced YES would decide SAT by scoring its output. Under the external hypothesis P = BQP, that additional constructor would give P = NP. Constructing it on all reduced YES inputs remains open.
+
+## Extension to every fixed sign split
+
+For $a,b\ge1$, write $X\sim\mathrm{Bin}(a,1/4)$ and $Y\sim\mathrm{Bin}(b,1/4)$ independently. The sharp loss fraction with exactly $a$ positive and $b$ negative rows at each pivot is $\mathbb E\min(X,Y)/(a+b)$. The conditional-expectation algorithm above attains it. For every fixed positive slack below that fraction, matching hardness holds with perfect completeness. For example, the algorithmic extremum through degree 29 in Corollary 2 is also the hardness threshold up to arbitrarily small slack, attained on the 14-positive, 15-negative family.
+
+For unequal counts, the diagonal binomial price can fail to have a supporting tangent at $1/4$. The stronger reduction controls the absolute conditional correlation of the two right answers, averaged over the signed left queries of Håstad's verifier. In the Fourier proof the empty left coefficient has a fixed-sign right multiplier. The nonempty coefficients give a strategy for the repeated game if their contribution is large. Keeping exterior-complement rows in pairs then controls the distribution of **all** signed exterior bits. The same reduced NO instance has nearly the fair average for every bounded score on a star and every exterior assignment. [Unequal-star proof and decoder constants](unequal-pivot-stars-from-the-folded-three-query-test.md) · [Complete signed words](the-whole-signed-exterior-word-in-a-pivot-star.md) · [Exact curvature criterion](curvature-of-the-unequal-pivot-star-price.md)
 
 ## Comparison and reproducibility
 
