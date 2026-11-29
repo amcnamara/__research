@@ -116,3 +116,24 @@ def inner_prices(labels,coordinates,target,noise):
         if v != target:
             inactive_removed *= factor
     return (1-attenuated)/2,(1-inactive_removed)/8
+
+
+def middle_level_pass_certificate(clauses,model,repetitions,noise_exponent=25):
+    """A rational sufficient test using the quiet half of Håstad's dyadic schedule at c=1/35."""
+    if type(repetitions) is not int or repetitions<1 or type(noise_exponent) is not int or noise_exponent<25:
+        raise ValueError("supply positive outer repetition and the registered dyadic noise exponent")
+    scopes = [tuple(sorted(map(abs,row))) for row in clauses]
+    if not scopes:
+        raise ValueError("the old source must contain a clause")
+    simple = shared = 0
+    for scope in scopes:
+        if local_word(scope,model.word) not in model.allowed[scope]:
+            if len(model.allowed[scope])==7:
+                simple += 1
+            else:
+                shared += 1
+    ln_two_lower = Fraction(69,100)
+    generic = Fraction(2*repetitions*(simple+shared),len(scopes))/ln_two_lower
+    paired = 1+Fraction(repetitions*(33*simple+40*shared),20*len(scopes))/ln_two_lower
+    middle_exponent = noise_exponent+(71*noise_exponent+35)*(1<<(noise_exponent-1))
+    return min(generic,paired)+2 <= middle_exponent
