@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From the zero-word thermal mass to a strict edit surcharge.** All local Fano cutoffs have signed-distance mean at least $21/16$; both true transfers give strictly negative stationary mean. A tilt of the positive transfer converts the difference into exponential full cost below the raised budget. [Proof and positive enclosures](../branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
+
 **From independent guide draws to a uniform coset witness.** A reverse-moment bound forces guide mass outside every proper subcoset. Samples generate an inner coset, and a one-sided test with known success probability corrects every possible undersized result. The resulting uniform witness supplies the balanced physical completion. Hidden binary directions force a linear dependence on ambient bit length in the sample-only model. [Coset algorithm](../branches/learning-and-exactly-sampling-a-hidden-group-coset.md) · [Balanced completion](../branches/completing-uniform-witnesses-on-the-balanced-physical-template.md)
 
 **From local score cutoffs to a full physical sample on the Fano cycle.** Enumerating the Fano order sublevels bounds the chance of a perfect block and the mean distance to the seven thermally favored words. A comparison across both stitched rows transfers those bounds to the full second moment under adaptive draws and hard source edits. The two-state transfer and exact private completion provide the full-law control. [Proof and sampler](../branches/full-physical-cost-of-local-binary-score-cutoffs.md)

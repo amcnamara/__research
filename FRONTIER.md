@@ -1,5 +1,9 @@
 # Research frontier
 
+## Matching rare arrivals in the Fano edit budget · November 29, 2026
+
+What is the exact hard edit rate for bounded full cost on the complete positive-temperature Fano cycle? The stationary lower exceeds $21/16$ by approximately two thirds of the zero-word density. A construction must also price imperfect words and the conditional fluctuations of its edits along the stitched cycle. [Stationary gain and finite event bound](branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
+
 ## Recognizing useful group operations on the original witnesses · November 29, 2026
 
 Exact uniformization is now available from independent samples on a hidden coset in a known group, including quaternary codes on Boolean names. Can the original signed clauses expose such an operation, efficient generated-subgroup arithmetic and a guide with a provable escape rate on a promise-hard family? The separate hidden-outlier test prices the absence of this structure. [Constructive bound and nonlinear fixture](branches/learning-and-exactly-sampling-a-hidden-group-coset.md)
