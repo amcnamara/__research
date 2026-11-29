@@ -1,7 +1,12 @@
 """Literal controls for average-loss certificates on the original registered printers."""
 
+import argparse
 from fractions import Fraction as F
 from itertools import product
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 
 from affine_average_loss_for_the_robust_row_mean import (
     automatic_affine_mean, numbered_affine_mean, prescribed_affine_mean,
@@ -85,6 +90,26 @@ def replica_bounds():
     return checks
 
 
+def formal_normalization(executable):
+    lean = Path(__file__).resolve().parents[1]/"lean"
+    version = subprocess.check_output([executable, "--version"], cwd=lean, text=True)
+    if "4.19.0" not in version or "6caaee842e94" not in version:
+        raise ValueError("use the pinned Lean 4.19.0 compiler")
+    command = [executable, "-t", "0", "--root=."]
+    with tempfile.TemporaryDirectory() as compiled:
+        env = dict(os.environ, LEAN_PATH=compiled)
+        for name in ("RobustQuartet", "RobustModules", "RobustGate", "RobustHub",
+                     "RobustWire", "DyadicThermalMean"):
+            subprocess.run([*command, "-o", str(Path(compiled)/(name+".olean")), name+".lean"],
+                           cwd=lean, env=env, check=True)
+        names = ("RobustLift.Dyadic.cold_tangent", "RobustLift.Dyadic.cold_mean_normalization")
+        source = "import DyadicThermalMean\n"+"".join(f"#print axioms {n}\n" for n in names)
+        report = subprocess.check_output([*command, "--stdin"], input=source, cwd=lean, env=env, text=True)
+        for name in names:
+            assert f"'{name}' depends on axioms: [propext, Quot.sound]" in report.splitlines()
+        print(report.rstrip())
+
+
 def physical_ratios():
     sources = [[(1, 2, 3)], [(1, 2, 3), (1, -2, -3)],
                parity_rows((1, 2, 3), 1), parity_rows((1, 2, 3), 0)+parity_rows((1, 2, 3), 1)]
@@ -150,6 +175,11 @@ def growing():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", help="compile and check the finite normalization with pinned Lean")
+    args = parser.parse_args()
+    if args.lean:
+        formal_normalization(args.lean)
     print("Finite weighted replica comparisons:", replica_bounds())
     print("Nonempty chart comparisons, incompatible restrictions:", chart_controls())
     print("Native gate ratios, including fractional original means:", physical_ratios())

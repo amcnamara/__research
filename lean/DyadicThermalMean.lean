@@ -123,4 +123,87 @@ theorem mean_of_ratio (p d : Nat)
     rw [zero,Nat.mul_zero]; exact Nat.zero_le _
 
 end
+
+/-- The cold rational weight with the common denominator cleared at a loss cap. -/
+def coldWeight (a b m x : Nat) := a^x*b^(m-x)
+
+theorem cold_tangent (a b m x j : Nat) (cold : 2*a≤b) (cap : j≤m) :
+    (j+1)*coldWeight a b m j ≤ coldWeight a b m x+x*coldWeight a b m j := by
+  by_cases le : x≤j
+  · obtain ⟨d,rfl⟩ : ∃ d, j=x+d := ⟨j-x, by omega⟩
+    have linear (i : Nat) : i+1≤2^i := by
+      induction i with
+      | zero => decide
+      | succ i ih => rw [Nat.pow_succ]; omega
+    have bound : (d+1)*a^d≤b^d := by
+      calc
+        _ ≤ 2^d*a^d := Nat.mul_le_mul_right _ (linear d)
+        _ = (2*a)^d := (Nat.mul_pow ..).symm
+        _ ≤ b^d := Nat.pow_le_pow_left cold _
+    have step : (d+1)*coldWeight a b m (x+d)≤coldWeight a b m x := by
+      unfold coldWeight
+      have split : m-x=d+(m-(x+d)) := by omega
+      rw [Nat.pow_add a x d,split,Nat.pow_add b d]
+      calc
+        _ = (a^x*b^(m-(x+d)))*((d+1)*a^d) := by ac_rfl
+        _ ≤ (a^x*b^(m-(x+d)))*b^d := Nat.mul_le_mul_left _ bound
+        _ = _ := by ac_rfl
+    calc
+      _ = (d+1)*coldWeight a b m (x+d)+x*coldWeight a b m (x+d) := by
+        rw [←Nat.add_mul]; congr 1; omega
+      _ ≤ _ := Nat.add_le_add_right step _
+  · exact Nat.le_trans (Nat.mul_le_mul_right _ (by omega : j+1≤x)) (Nat.le_add_left _ _)
+
+private theorem cold_copies (xs : List α) (w e : α → Nat) (a b m cap : Nat)
+    (bounded : ∀ x ∈ xs, e x≤m) (d t : Nat) (room : t+d*m≤cap) :
+    copies xs w e (coldWeight a b cap) d t =
+    (a^t*b^(cap-(t+d*m)))*(total (fun x => w x*coldWeight a b m (e x)) xs)^d := by
+  induction d generalizing t with
+  | zero => simp [copies,coldWeight]
+  | succ d ih =>
+    simp only [Nat.succ_mul] at room ⊢
+    let rest := (total (fun x => w x*coldWeight a b m (e x)) xs)^d
+    let common := a^t*b^(cap-(t+(d*m+m)))
+    calc
+      _ = total (fun x => (common*rest)*(w x*coldWeight a b m (e x))) xs := by
+        unfold copies
+        apply total_congr; intro x hx
+        have size := bounded x hx
+        rw [ih (t+e x) (by omega)]
+        have split : cap-(t+e x+d*m)=(cap-(t+(d*m+m)))+(m-e x) := by omega
+        simp only [common,rest,coldWeight,Nat.pow_add a t (e x),split,Nat.pow_add]
+        ac_rfl
+      _ = _ := by rw [total_mul,Nat.pow_succ]; dsimp only [common,rest]; ac_rfl
+
+/-- At any rational upper bound j/d on mean old loss, the finite normalization
+dominates the corresponding rational cold activity to power j. All denominators
+are cleared. Zero-mass outcomes and nonidentical loss multiplicities are allowed. -/
+theorem cold_mean_normalization (xs : List α) (w e : α → Nat) (a b m d j : Nat)
+    (cold : 2*a≤b) (zp : 0<total w xs) (cap : j≤d*m)
+    (bounded : ∀ x ∈ xs, e x≤m)
+    (mean : d*total (fun x => w x*e x) xs ≤ j*total w xs) :
+    (total w xs)^d*coldWeight a b (d*m) j ≤
+      (total (fun x => w x*coldWeight a b m (e x)) xs)^d := by
+  let z := total w xs
+  let base := coldWeight a b (d*m) j
+  have first : copies xs w e (fun h => h) d 0 ≤ j*z^d := by
+    apply Nat.le_of_mul_le_mul_left (c := z) _ zp
+    calc
+      _ = z^d*(d*total (fun x => w x*e x) xs) := by
+        simpa only [z,Nat.zero_mul,Nat.zero_add] using first_moment xs w e d 0
+      _ ≤ z^d*(j*z) := Nat.mul_le_mul_left _ mean
+      _ = _ := by ac_rfl
+  have tangentBound := monotone xs w e (fun _ => (j+1)*base)
+    (fun h => coldWeight a b (d*m) h+base*h)
+    (fun h => by simpa only [base,Nat.mul_comm h] using cold_tangent a b (d*m) h j cold cap) d 0
+  rw [constant,additive,scaled,cold_copies xs w e a b m (d*m) bounded d 0 (by omega)] at tangentBound
+  simp only [Nat.zero_add,Nat.sub_self,Nat.pow_zero,Nat.mul_one,Nat.one_mul] at tangentBound
+  have lin := Nat.mul_le_mul_left base first
+  have h := Nat.le_trans tangentBound (Nat.add_le_add_left lin _)
+  change ((j+1)*base)*z^d ≤ _+base*(j*z^d) at h
+  have eq : ((j+1)*base)*z^d=z^d*base+base*(j*z^d) := by
+    rw [Nat.add_mul,Nat.one_mul,Nat.add_mul]; ac_rfl
+  rw [eq] at h
+  exact Nat.le_of_add_le_add_right h
+
 end RobustLift.Dyadic
