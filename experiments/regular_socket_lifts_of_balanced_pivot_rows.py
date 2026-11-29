@@ -202,6 +202,13 @@ def parameters(stars, degree=2**27, deviation=Fraction(147, 10**6),
     else:
         raise ValueError("logarithm upper bound was too close to certify")
     rate = (60 if by_sign else 15) * deviation**2 - 60 * log_two_upper / degree
+    return parameters_at_rate(stars,degree,repair_fraction,rate,by_sign)
+
+
+def parameters_at_rate(stars,degree,repair_fraction,rate,by_sign,condition_groups=0):
+    """Select replication and cycle budgets at a proved per-star exponential rate."""
+    if stars<1 or degree<2 or degree%2 or repair_fraction<=0 or condition_groups<0:
+        raise ValueError("invalid lift parameters")
     if rate <= 0:
         raise ValueError("degree does not pay for the uniform word bound")
     delta = max(60, degree)
@@ -220,7 +227,8 @@ def parameters(stars, degree=2**27, deviation=Fraction(147, 10**6),
         while delta**(8 * (length + 1)) <= copies:
             length += 1
         budget = min(int(repair_fraction * total), copies // (4 * length))
-        if (copies >= 2 * length and rate * total >= 4
+        conditioning = condition_groups * (60*total+1).bit_length()
+        if (copies >= 2 * length and rate * total >= 4+conditioning
                 and 16 * delta**(length + 3) < copies
                 and 64 * delta**(length + 1) * stars <= budget):
             return copies, length, budget
