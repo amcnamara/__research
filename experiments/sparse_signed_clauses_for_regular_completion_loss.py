@@ -13,12 +13,9 @@ from regular_completions_on_half_clique_permissions import factor_cycles
 from winding_at_signed_five_row_junctions import complete_source_word
 
 
-class WireColors:
-    def __init__(self, original):
-        original = tuple(tuple(row) for row in original)
-        if any(len(set(map(abs, row))) != 3 for row in original):
-            raise ValueError("the three sites of each original clause must be distinct")
-        self.graph = graph = ClauseCompletions(original)
+class SwitchWireColors:
+    def __init__(self, graph):
+        self.graph = graph
         self.mode_names = {name: i for i, name in enumerate(graph.switches, 1)}
         neighbors = defaultdict(list)
         for a, b in graph.forced:
@@ -45,7 +42,8 @@ class WireColors:
                 u, p = self.ends[a]
                 for delta in (0, 1):
                     v, q = self.ends[right[(i + delta) % len(right)]]
-                    assert u != v
+                    if u == v:
+                        raise ValueError("the comparison needs two distinct fixed paths")
                     for equal_color in (0, 1):
                         self.rows.append((-mode if delta else mode,
                                           -u if equal_color ^ p else u,
@@ -104,6 +102,14 @@ class WireColors:
         assert inactive == 1
         colors = self.color_word(settings, activity=active, rng=rng)
         return complete_source_word(self.rows, True, t, colors, rng, anchor=anchor)
+
+
+class WireColors(SwitchWireColors):
+    def __init__(self, original):
+        original = tuple(tuple(row) for row in original)
+        if any(len(set(map(abs, row))) != 3 for row in original):
+            raise ValueError("the three sites of each original clause must be distinct")
+        super().__init__(ClauseCompletions(original))
 
     def decorated_draw_given_original(self, original, t, rng, *, anchor=None):
         """Draw also the mergers, conditional only on the named original variables."""
