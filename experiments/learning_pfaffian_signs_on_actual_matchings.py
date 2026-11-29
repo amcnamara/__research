@@ -27,14 +27,18 @@ def inv8(a):
 
 
 def pfaffian(matrix, binary):
-    """Alternating elimination with signed row/column swaps. The empty minor is one."""
-    n = len(matrix)
-    if n % 2:
-        return 0
     add = xor if binary else lambda a, b: (a + b) % 3
     mul = mul8 if binary else lambda a, b: a * b % 3
     neg = (lambda a: a) if binary else lambda a: -a % 3
     inv = inv8 if binary else lambda a: a  # both ternary units are self-inverse
+    return alternating_elimination(matrix, add, mul, neg, inv)
+
+
+def alternating_elimination(matrix, add, mul, neg, inv):
+    """Pfaffian over a field with zero and one encoded as 0 and 1."""
+    n = len(matrix)
+    if n % 2:
+        return 0
     A = [row.copy() for row in matrix]
     value = 1
     for i in range(0, n, 2):
