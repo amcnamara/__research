@@ -105,6 +105,7 @@ def self_dual_orbits():
 
 class TwoSidedHadamardLaw(BipartiteHadamardLaw):
     decoder = staticmethod(decode_two_sided)
+    residual_bits = 340
 
     def __init__(self, clauses, decorated=False):
         self.clauses = tuple(tuple(row) for row in clauses)
@@ -124,11 +125,14 @@ class TwoSidedHadamardLaw(BipartiteHadamardLaw):
         if not 0 < self.ratio < F(1,1 << 248):
             raise ValueError("expected the original cold coefficient")
 
+    def phase_for(self,first):
+        return self.phases[self.labels[0][first]]
+
     def choose_phase(self,rng):
-        activities = [partial(self.activity,(orbit[0],orbit[0])) for orbit in self.orbits]
+        activities = [partial(self.activity,self.phase_for(orbit[0])) for orbit in self.orbits]
         sizes = list(map(len,self.orbits))
         group = choose_chart(self.neighbors, [*activities, lambda _: F(0)],
-                             sizes+[F(1,1 << (340*self.n))], rng, fast_decay=True)
+                             sizes+[F(1,1 << (self.residual_bits*self.n))], rng, fast_decay=True)
         if group == len(self.orbits):
             return len(self.phases)
         return sum(sizes[:group])+rng.randrange(sizes[group])
@@ -150,7 +154,7 @@ class TwoSidedHadamardLaw(BipartiteHadamardLaw):
     def residual_probability(self,raw):
         if self.majority(raw) is not None:
             return F(0)
-        return (1 << (371*self.n))*self.core_weight(raw)
+        return (1 << ((31+self.residual_bits)*self.n))*self.core_weight(raw)
 
     def partition_factors(self,epsilon):
         epsilon = F(epsilon)
@@ -160,7 +164,7 @@ class TwoSidedHadamardLaw(BipartiteHadamardLaw):
         top = self.ratio**192*(1+self.ratio**64)**2
         factors = ((2,s+1+n),(self.base,s//4),(top,len(self.edges)))
         discarded = F(h,1 << (349*n))
-        residual = F(1,1 << (340*n))
+        residual = F(1,1 << (self.residual_bits*n))
         if discarded+residual > epsilon/8:
             result = sum(self.core_weight(raw) for raw in named_assignments(n))/(1 << n)
             return factors,(result,result)
@@ -172,7 +176,7 @@ class TwoSidedHadamardLaw(BipartiteHadamardLaw):
             budget += 1
         low = high = F(0)
         for orbit in self.orbits:
-            lo,hi = partition_bounds(self.neighbors,partial(self.activity,(orbit[0],orbit[0])),
+            lo,hi = partition_bounds(self.neighbors,partial(self.activity,self.phase_for(orbit[0])),
                                      budget,fast_decay=True)
             low += len(orbit)*lo
             high += len(orbit)*hi

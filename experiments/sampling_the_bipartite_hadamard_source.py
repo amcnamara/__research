@@ -121,6 +121,18 @@ def compressed_walsh_slices(clauses):
     return blocks,graph,twins,matrices,ports
 
 
+def named_walsh_blocks(blocks, twins, frames):
+    """Place the two signed original names at each coordinate of a verified local frame."""
+    named = []
+    for v,block in enumerate(blocks):
+        names = []
+        for index in frames[v]:
+            for copy in twins[v][abs(index)-1]:
+                names.append(sign(index)*sign(copy)*block[abs(copy)-1])
+        named.append(tuple(names))
+    return tuple(named)
+
+
 def named_walsh_frames(blocks, graph, twins, matrices, ports, frames):
     """Verify every signed edge, and map homogeneous Walsh spins to original names."""
     edges = []
@@ -130,15 +142,8 @@ def named_walsh_frames(blocks, graph, twins, matrices, ports, frames):
         if any(i != scalar*j for i,j in zip(transported,frames[v])):
             raise ValueError("a closed path permutes the Walsh coordinates")
         edges.append((u,v,scalar*p,scalar*q))
-    named = []
-    for v,block in enumerate(blocks):
-        names = []
-        for index in frames[v]:
-            for copy in twins[v][abs(index)-1]:
-                names.append(sign(index)*sign(copy)*block[abs(copy)-1])
-        named.append(tuple(names))
     neighbors = tuple(tuple(sorted(graph[v])) for v in range(len(blocks)))
-    return tuple(named),tuple(edges),neighbors
+    return named_walsh_blocks(blocks,twins,frames),tuple(edges),neighbors
 
 
 def decode_bipartite_walsh(clauses):
@@ -199,9 +204,12 @@ class BipartiteHadamardLaw:
         counts = Counter(self.labels[side].get(project(word)) for word,side in zip(raw,self.shores))
         return next((i for i,count in counts.items() if i is not None and 2*count > self.n), None)
 
+    def edge_score(self,u,v,left,right):
+        return power_sum(left,right)
+
     def core_weight(self, raw):
         """Port-summed word weight relative to one oriented optimal word."""
-        counts = Counter(abs(power_sum(raw[u],raw[v])) for u,v,_,_ in self.edges)
+        counts = Counter(abs(self.edge_score(u,v,raw[u],raw[v])) for u,v,_,_ in self.edges)
         return prod(relative_edge(self.ratio,b)**k for b,k in counts.items())
 
     def component_term(self, phase, vertices, words):
@@ -217,7 +225,7 @@ class BipartiteHadamardLaw:
                 if v in values and v < u:
                     continue
                 outside = values.get(v,phase[self.shores[v]])
-                counts[abs(power_sum(values[u],outside))] += 1
+                counts[abs(self.edge_score(u,v,values[u],outside))] += 1
         return prod(relative_edge(self.ratio,b)**k for b,k in counts.items())
 
     def activity(self, phase, component):
@@ -276,7 +284,7 @@ class BipartiteHadamardLaw:
         word = {abs(v):((value >> i) & 1) ^ (v < 0) for value,block in zip(raw,self.blocks)
                 for i,v in enumerate(block)}
         for u,v,p,q in self.edges:
-            b = power_sum(raw[u],raw[v])
+            b = self.edge_score(u,v,raw[u],raw[v])
             for port in (p,q):
                 word[abs(port)] = int(sign(port)*b > 0) ^ port_error(self.ratio,abs(b),rng)
         return word
