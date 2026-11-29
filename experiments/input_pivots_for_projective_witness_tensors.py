@@ -321,8 +321,8 @@ class WitnessProducts:
         return int(self.accepts(0))
 
 
-def padded_cross_score(rows, core_order, weights, prime, cover_budget, width_bound):
-    """Recover the signed path and connector from the print using the supplied core names."""
+def signed_padding_factor(rows, core_order, weights, prime):
+    """Separate the core rows and compute the signed exterior factor with all named activities."""
     core_names = set(core_order)
     core_rows, joins = [], []
     packets = defaultdict(set)
@@ -403,6 +403,12 @@ def padded_cross_score(rows, core_order, weights, prime, cover_budget, width_bou
     if core_names | used | set(pads) != weights.keys():
         raise ValueError("activities must name exactly the core, path and pads")
     outer = sum(values.values()) * prod(weights[v][bit] for v, bit in fixed.items()) % prime
+    return core_rows, outer
+
+
+def padded_cross_score(rows, core_order, weights, prime, cover_budget, width_bound):
+    """Recover the signed path and connector from the print using the supplied core names."""
+    core_rows, outer = signed_padding_factor(rows, core_order, weights, prime)
     core = WitnessProducts(core_rows, core_order, cover_budget)
     minors = core.pivots(prime, width_bound)
     return outer * core.cross_score([weights[v] for v in core_order], prime, minors) % prime

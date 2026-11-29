@@ -16,7 +16,7 @@ class DirectionBudgetExceeded(ValueError):
     pass
 
 
-def affine_core_count(rows, order, direction_budget):
+def affine_core_count(rows, order, direction_budget, pins=()):
     """Count unweighted witnesses and lift one, enumerating independent directions of live holes."""
     if direction_budget < 0:
         raise ValueError("expected a nonnegative direction bound")
@@ -31,6 +31,16 @@ def affine_core_count(rows, order, direction_budget):
         mask = sum(1 << position[v] for v in scope)
         for bad in forbidden:
             clauses.append((mask, sum(bit << position[v] for v, bit in zip(scope, bad))))
+    for name, bit in pins:
+        root, flip = mapping[name]
+        if bit not in (0, 1):
+            raise ValueError("a coordinate pin needs a Boolean value")
+        required = bit ^ flip
+        if root:
+            mask = 1 << position[root]
+            clauses.append((mask, 0 if required else mask))
+        elif required:
+            return 0, None, 0
     chart = affine_closure(clauses, len(roots))
     if chart is None:
         return 0, None, 0
@@ -124,8 +134,8 @@ def _check_signed_path(scopes, corners):
     return False
 
 
-def predict_signed_padded_bit(rows, names, direction_budget):
-    """Read the cubic print with no supplied core subset, layout, activities or witness."""
+def signed_padded_cores(rows, names):
+    """Find every valid core split on the registered signed print, without a supplied layout."""
     rows, names = tuple(rows), set(names)
     n = _registered_core_size(len(names))
     d = len(names)-n-3
@@ -190,11 +200,17 @@ def predict_signed_padded_bit(rows, names, direction_budget):
             if len(core) != n:
                 continue
             core_rows = [r for r, s in zip(rows, scopes) if core.issuperset(s)]
-            try:
-                count, _, _ = affine_core_count(core_rows, sorted(core), direction_budget)
-            except DirectionBudgetExceeded:
-                continue
-            return bool(count)
+            yield sorted(core), core_rows
+
+
+def predict_signed_padded_bit(rows, names, direction_budget):
+    """Read the cubic print with no supplied core subset, layout, activities or witness."""
+    for order, core_rows in signed_padded_cores(rows, names):
+        try:
+            count, _, _ = affine_core_count(core_rows, order, direction_budget)
+        except DirectionBudgetExceeded:
+            continue
+        return bool(count)
     raise ValueError("no recognized core at the requested affine direction budget")
 
 
@@ -231,8 +247,8 @@ def permanent_host(side):
     return 2*side*length, edges
 
 
-def compiled_flow_core(vertices, edges, charges, extra_triples=0):
-    """Print a binary incidence syndrome with deterministic helpers and designated edge copies."""
+def flow_source(vertices, edges, charges, extra_triples=0):
+    """Print a binary incidence syndrome with deterministic zero pads on low-degree vertices."""
     if len(charges) != vertices or any(b not in (0, 1) for b in charges) or extra_triples < 0:
         raise ValueError("expected one binary syndrome per vertex")
     at = [[] for _ in range(vertices)]
@@ -255,6 +271,12 @@ def compiled_flow_core(vertices, edges, charges, extra_triples=0):
     for _ in range(extra_triples):
         rows.extend(zero_pad_rows(range(sites+1, sites+4)))
         sites += 3
+    return rows, sites
+
+
+def compiled_flow_core(vertices, edges, charges, extra_triples=0):
+    """Compile a connected degree-eight syndrome with designated edge copies."""
+    rows, sites = flow_source(vertices, edges, charges, extra_triples)
     first = {}
     for physical, lit in enumerate((v for row in rows for v in row), 1):
         first.setdefault(abs(lit), physical)
@@ -262,11 +284,13 @@ def compiled_flow_core(vertices, edges, charges, extra_triples=0):
     return core, size, join, [first[e] for e in range(1, len(edges)+1)]
 
 
-def registered_moduli(initial_size, edges):
-    """Each extra source triple of fixed bits adds exactly 93 physical core names."""
+def registered_moduli(initial_size, edges, stride=93):
+    """Iterate the actual registered primes on an arithmetic progression of physical core sizes."""
+    if stride < 1:
+        raise ValueError("registered core sizes must increase")
     modulus, previous, q = 1, None, 0
     while modulus <= 1 << edges:
-        p = registered_prime(initial_size+93*q)
+        p = registered_prime(initial_size+stride*q)
         if p != previous:
             yield q, p
             modulus *= p
