@@ -265,7 +265,8 @@ def geometry_controls():
     return n,m,pairs,len(tight),graph_count
 
 
-def physical(rng,decorated):
+def native_restrictions(rng, decorated):
+    """Decode both matched signed restrictions from one independently relabeled print."""
     groups = decorate(nx.complete_bipartite_graph(3,3))
     edges = [e for group in groups for e in group]
     copies = 16
@@ -285,7 +286,6 @@ def physical(rng,decorated):
         pool[e,(reader.target>>i)&1].append(i)
     assert set(map(len,pool.values()))=={8}
     gauge = [rng.randrange(2) for _ in reader.bundles]
-    scopes,reports = [],[]
     for far in (False,True):
         used = Counter()
         ids = []
@@ -296,6 +296,12 @@ def physical(rng,decorated):
             used[key] += 1
         rng.shuffle(ids)
         records=[(masks[i],(reader.target>>i)&1) for i in ids]
+        yield printed, reader, len(sites), far, ids, records
+
+
+def physical(rng,decorated):
+    scopes,reports = [],[]
+    for printed,reader,site_count,far,ids,records in native_restrictions(rng,decorated):
         curve=SignedBlockCurve.from_masks(records)
         scopes.append(sorted(m for m,_ in records))
         occurrences=Counter()
@@ -318,7 +324,7 @@ def physical(rng,decorated):
         assert 1 in cycle_parities
         parents,steps=chain.terminal_draw(rng)
         spins=chain.completed_spins(parents,rng)
-        high=fill_named_high_bits(records,len(sites),spins,rng)
+        high=fill_named_high_bits(records,site_count,spins,rng)
         for i,(mask,_) in zip(ids,records,strict=True):
             a,b=reader.edges[i]
             assert (high & mask).bit_count()%2 == spins[to_hidden[a]]^spins[to_hidden[b]]
