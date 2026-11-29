@@ -47,7 +47,8 @@ def one_cell():
     return spectra
 
 
-def more_cells(count=4):
+def altered_cell_multiplicities(count=4):
+    """Return the quotient error table and the frozen 0/1/2 density from the audit."""
     # Quotient out the all-ones spin in each cell by setting its first spin to zero.
     # The slope translations preserve every single edge's full hot projection.
     slopes = tuple(sum(((v & s).bit_count() % 2) << (v - 1) for v in (1, 2, 3))
@@ -67,10 +68,17 @@ def more_cells(count=4):
     assert 0 < len(bad) < len(good)
     multiplicities = {y: 1 + (index < len(bad))
                       for index, orbit in enumerate(good) for y in orbit}
+    return outcomes, len(bad), len(good), multiplicities
+
+
+def more_cells(count=4):
+    outcomes, removed, surviving, multiplicities = altered_cell_multiplicities(count)
     size = 8 ** count
+    cutoff = 6 * count // 4
     assert sum(multiplicities.values()) == size
-    assert min(sum(costs[v] for v in y) for y in multiplicities) > cutoff
-    errors = {y: tuple(bit for v in y for bit in outcomes[v]) for y in seen}
+    assert min(sum(sum(outcomes[v]) for v in y) for y in multiplicities) > cutoff
+    errors = {y: tuple(bit for v in y for bit in outcomes[v])
+              for y in product(range(8), repeat=count)}
     for i in range(6 * count):
         assert sum(mult * errors[y][i] for y, mult in multiplicities.items()) == size // 2
     triangle_checks = 0
@@ -95,7 +103,7 @@ def more_cells(count=4):
             return normalized.ln() / (6 * count * w.ln())
         real, edited = map(integrated, (true_spectrum, fake_spectrum))
         assert real < Decimal('.063') and edited > Decimal('.25')
-    return len(bad), len(good), str(real)[:14], str(edited)[:14], triangle_checks
+    return removed, surviving, str(real)[:14], str(edited)[:14], triangle_checks
 
 
 def temperature_stability():
