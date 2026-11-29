@@ -1,5 +1,9 @@
 # Research frontier
 
+## Exchange arity beyond bipartite matching witnesses · November 29, 2026
+
+Can a connected proper source encoding an exact cover by triples have a bank covering every usable triple, while every exchange of any fixed number of parents still misses a witness sector? On bipartite perfect matchings the universal support closure already holds with three parents. For the three-terminal source the exact guide cost under binary exchange is exponential even with two suppressed types freely supplied. A higher-arity obstruction needs a different constraint family or a bound on the number of exchange rounds. [Sharp bipartite arity and named control](branches/matching-exchanges-when-every-edge-is-already-supplied.md)
+
 ## Finding or eliminating signed register packets · November 29, 2026
 
 Quaternary addition on named two-bit registers gives an exact sampler when supplied packet boundaries lead to a logarithmic conflict projection. Can the grouping and private sites be recovered from unlabelled proper signed rows? At large projection dimension, can the original relations expose a functional elimination order covering interacting conflicts on a growing family? Independent crossed cells already require four legal affine charts per cell and have a direct witness sampler. [Input promises and crossed-cell test](branches/recognizing-quaternary-addition-on-signed-source-registers.md)

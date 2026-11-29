@@ -1,5 +1,9 @@
 # Research state
 
+## Exact sampling by exchanges of matching witnesses · November 29, 2026
+
+Five supplied perfect matchings cover every edge in a connected proper source with \(123k+12\) named bits. An exactly uniform witness formed by any sequence of two-parent exchanges through \(4k+3\) informed edits needs precisely \((B^3+3B+2)/(3kB)\) expected guide draws, where \(B=2^k+1\). This remains true with two of the three suppressed types also supplied. One fresh guide gives full balanced importance cost tending to one. At \(4k+4\) edits or with three parents, the input path counts give an exact witness with zero guide draws. [All-edge proof and exact sampler](branches/matching-exchanges-when-every-edge-is-already-supplied.md) · [Diamond precursor and batch costs](branches/alternating-cycles-of-sampled-diamond-matchings.md)
+
 ## Coherent row queries for the complete importance moment · November 29, 2026
 
 On disjoint switched triples joined at the printed anchor, the critical fractions for full reverse moment lie in (0.576986754966, 0.576986754967) bare and (0.598926380368, 0.598926380369) decorated. At fixed fractions below the threshold, the moment is exponential for almost every signing. At fixed fractions above it, an explicit polynomial-size circuit gives a moment tending exponentially to one on every signing, including all private names. The threshold exceeds the complete total-variation fraction by a strictly positive amount smaller than $7\cdot2^{-128}$. [Variational formula, proof and native checks](branches/whole-row-query-threshold-for-complete-private-field-moments.md)
