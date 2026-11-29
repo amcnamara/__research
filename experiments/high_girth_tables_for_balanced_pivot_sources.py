@@ -23,10 +23,17 @@ def product_price(star, probabilities):
     """Mean minimized loss at independent exterior bits with rational one-probabilities."""
     if len(set(map(abs,star)))!=len(star) or len(star)%4:
         raise ValueError("a balanced star on distinct exterior names is required")
-    half=len(star)//4
     critical=[]
     for a,b in zip(star[::2],star[1::2]):
         critical.append(prod(probabilities[abs(v)] if v<0 else 1-probabilities[v] for v in (a,b)))
+    return demand_price(critical)
+
+
+def demand_price(critical):
+    """Expected lesser signed demand for independent rows, positive bank followed by negative."""
+    if len(critical) % 2:
+        raise ValueError("the two signed sides require equal size")
+    half=len(critical)//2
     tails=[]
     for signed_side in (critical[:half],critical[half:]):
         mass=[1]
