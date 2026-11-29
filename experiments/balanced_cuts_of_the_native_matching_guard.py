@@ -37,13 +37,39 @@ def square_order(side, repeats=2):
     return permutation_order(rows,t,banks),6*t
 
 
+def emission_owners(law,emitted):
+    """Assign each directed wire packet to its starting copy, and each logical packet locally."""
+    owners = {v:emitted(v) for v,color in law.colors.items() if color[0]==2}
+    for p,color in law.colors.items():
+        if color[0]!=3:
+            continue
+        starts = [v for _,port,_,_,v in law.adjacency[p] if port==1]
+        if starts:
+            v, = starts
+            owners[p] = owners[v]
+        else:
+            owner, = {owners[v] for *_,v in law.adjacency[p]}
+            owners[p] = owner
+    return owners
+
+
 class NativeBags:
     def __init__(self,rows,n):
-        self.cells = cells = recover_cells(rows,n)
-        self.law = law = LocalGuardLaw(rows,n)
+        cells = recover_cells(rows,n)
+        self._read(LocalGuardLaw(rows,n),cells,cells.emitted)
+
+    @classmethod
+    def designated(cls,law,cells,emitted):
+        """Read a designated guard block inside a combined law; all exterior neighbors remain visible."""
+        obj = cls.__new__(cls)
+        obj._read(law,cells,emitted)
+        return obj
+
+    def _read(self,law,cells,emitted):
+        self.cells,self.law = cells,law
         self.banks = []
         t = cells.count
-        for first in range(0,len(rows),2*t):
+        for first in range(0,len(cells.clauses),2*t):
             batch = cells.clauses[first:first+2*t]
             a,b = batch[::2],batch[1::2]
             if len(set(a))==len(set(b))==t:
@@ -51,28 +77,13 @@ class NativeBags:
                 self.banks.append(tuple(mapping[i] for i in range(t)))
             else:
                 self.banks.append(None)
-        owners = {}
-        for v,color in law.colors.items():
-            if color[0]==2:
-                owners[v] = cells.emitted(v)
-        for p,color in law.colors.items():
-            if color[0]!=3:
-                continue
-            # Each directed wire has a binary start on port one. A logical packet
-            # uses only binary sites emitted in its own variable gate or old clause.
-            starts = [v for _,port,_,_,v in law.adjacency[p] if port==1]
-            if starts:
-                v, = starts
-                owners[p] = owners[v]
-            else:
-                owner, = {owners[v] for *_,v in law.adjacency[p]}
-                owners[p] = owner
-        self.owner = owners
+        owners = emission_owners(law,emitted)
+        self.owner = {v:c for v,c in owners.items() if c is not None}
         self.bags = [set() for _ in range(t)]
-        for v,c in owners.items():
+        for v,c in self.owner.items():
             self.bags[c].add(v)
         self.adj = {v:tuple(row[-1] for row in adj) for v,adj in law.adjacency.items()}
-        self.edges = tuple(law.pairs)
+        self.edges = tuple((x,p) for x,p in law.pairs if x in self.owner and p in self.owner)
         load = 58*len(self.banks)+30
         for group in self.bags:
             if len(group)!=load:
