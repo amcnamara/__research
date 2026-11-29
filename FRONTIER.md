@@ -14,6 +14,8 @@ A guide with one suppressed affine witness admits an exact two-draw correction e
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 
+On a connected grid of sound patches, testing matching consensus on all connected $O(\log s)$-row sets now gives all four true candidates without supplied boundaries. The untouched regular control gives both possible error values on every linear-size neighborhood below its dependency distance. The open case is parity-dependent recovery there from the unrestricted right sides. [Overlapping patches and the same-family scale separation](branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)
+
 The sound regular scope has a unique matching-error syndrome and four corresponding words. Uniform cubic rounding has exponentially small passage because its raw projection has full dimension. Can a parity-dependent search recover the error support on this large-girth family, where the five-by-five packet decoder has no short cycles to exploit? [All cubic cancellations and finite controls](branches/decoding-matching-parity-errors-after-variable-switching.md)
 
 A public packing of possible errors now gives a linear-read decoder on a high-girth subfamily, even though a small linear number of full literal observations is exactly uniform. The unresolved case has an arbitrary hidden matching and no promised containing set whose complement spans. Can the full signed input identify a clean spanning set in polynomial time? [Separated errors and the scope of the decoder](branches/reading-switched-literal-signs-with-separated-matching-errors.md)

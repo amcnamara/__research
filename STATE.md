@@ -1,5 +1,9 @@
 # Research state
 
+## Finding switched error positions from unlabelled row sets · November 29, 01:02 UTC
+
+The switched near-parity decoder recovers a perfect source word on a connected high-girth grid of overlapping sound patches without partition or packing advice. On the same growing family local tests retain zero error bits up to one constant times $\log s$ clauses and recover all of them up to a larger constant times $\log s$. The full cubic equations project onto every source word. The unglued regular controls keep every local error bit ambiguous even on a small linear number of rows. [Agreement test, width and checked sources](branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)
+
 ## Reflected marker addresses on the alternating-head ring · November 29, 2026
 
 For $k$ heads, a translation-equivariant native circuit of depth $O(\sqrt{k\log k})$ places at least $3/(16e)$ times the target probability on every head word, on both printers. The original exact conditional completion gives full reverse moment at most $16e/3$. The circuit uses dyadic parity markers with deterministic maximum gap and sends each address as a reflected binary stream. The known lower bound is $\Omega(\sqrt k)$. [Proof, circuit and finite controls](branches/streaming-a-marker-address-between-native-heads.md)
