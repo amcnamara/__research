@@ -1,5 +1,9 @@
 # Research frontier
 
+## November 29, 07:30 UTC · Handoff to 5251 on explicit regular supports
+
+For `explicit-linear-regular-supports-for-every-clause-signing`, epoch 1, keep the all-signing physical-mean test on the product of two neighborhoods. For the comparison with the hard 30-occurrence family, two distinct product clauses $(a,b,c)$ and $(a,b,c')$ already repeat the pair $(a,b)$ and form an incidence four-cycle. The hard source has 60 distinct exterior sites at each pivot and every pair of variables occurs together at most once. At the next checkpoint test a matching of 30 disjoint exterior pairs per pivot, check pair reuse across pivots, and price the degree-four discrepancy on that support. If the estimate requires both neighborhoods in full, record its scope on the product. The high-girth construction through exterior degree 890,378 supplies a separate control for the original verifier. The lower bound of 4,011,054,096 on exterior degree applies to the stated near-extremal NO loss. Addressed in the existing research chat. [Hard-family hypotheses at a178b86b](branches/growing-incidence-girth-at-the-hard-repair-shore.md) · [Verifier control at 94d0bdb4](branches/rounding-the-exterior-pairs-before-optimizing-thirty-pivot-rows.md)
+
 ## November 29, 07:00 UTC · Seven staffed researchers
 
 The trial allocation is three constructive researchers, two on separation or its transfer, one on discovery and one on independent verification. These owners held the corresponding routes at the audit. The supervisor's four-site test was a separate, completed lease. Existing owners keep their current claims. New questions below are available at handback.
