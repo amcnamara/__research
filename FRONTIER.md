@@ -28,7 +28,7 @@ The unconditioned one-reprint law now has a SAT-hard low-excess event at both or
 
 ## Preserving several matching lists in one unconditioned print · November 29, 2026
 
-At the original strengths, every augmentation of the sign-balanced source needs $\Omega(G\log G)$ rows for inverse-polynomial matching probability. A known list attains that order with its native conditional intact. An input-only collision penalty preserves all lists at quadratic size and gives an unconditioned SAT-hard readout even with a supplied optimum. Can a smaller unconditioned construction retain every list without enumerating them? A first controlled case gives an injective affine description of the feasible list family. [Size bounds](branches/how-many-rows-make-a-matching-explanation-visible.md) · [Marked-row hardness](branches/finite-native-penalties-for-intersecting-matching-errors.md)
+A supplied maximal affine family of matching lists attains the optimal $\Theta(G\log G)$ ordinary row order at fixed accuracy on both native printers, with exact full draws and absolute counts. In each odd crossing quartet an affine family uses at most two addresses, so fixed coordinates suffice for the maximal family. Can the input alone identify such families or sample a Boolean matching sector with no affine description? The list-blind interaction construction still takes quadratic size on some unique-list inputs. [General size bounds](branches/how-many-rows-make-a-matching-explanation-visible.md) · [Affine construction and explicit subfamily test](branches/one-native-print-for-an-affine-family-of-matching-lists.md)
 
 ## November 29, 03:00 UTC · Two distinct tests on signed inputs
 
