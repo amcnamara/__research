@@ -96,8 +96,25 @@ def nonsymmetric_support():
     return F(1,2), F(hit,mass)
 
 
+def finite_deficit_checks():
+    # The two equal raw halves have target odds 1:16; 4 and 1 are their sqrt weights.
+    a, bound = F(7, 10), F(10017, 10000)
+    low, high = F(7653, 10000), F(10692, 10000)
+    assert all(a*d*d < bound for d in (low, high))
+    assert sum((1-a)*d*d/(2*(bound-a*d*d)) for d in (low,high)) <= 1
+    mean = (low+16*high)/17
+    kappa = 1-F((1+4)**2, 2*(1+16))
+    mgf = 1+kappa*(1/a-1)
+    assert mean**2 <= (low**2+16*high**2)/17 <= bound*mgf
+    for deficit in range(12):
+        cap = 11-deficit
+        assert (mean**2/bound)**40 * a**cap > (1/a)**deficit
+    return kappa, 12
+
+
 if __name__ == "__main__":
     _, lower, upper = rational_certificate()
     print("One-query rational primal-dual bracket inside (1.103782214428, 1.103782214429); gap", upper-lower)
     print("Positive complete atoms and forbidden two-row amplitudes", positive_joint_law())
     print("Best symmetric and unrestricted one-query hit probabilities", nonsymmetric_support())
+    print("Finite positive tilt and near-critical budget checks", finite_deficit_checks())

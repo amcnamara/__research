@@ -48,3 +48,25 @@ A witness uses the degree-one amplitude $(2+r,1,1,-r)$ at $r=704451932/10^9$. It
 On two rows with the same private label, the difference of the two low-bit Walsh characters is an antisymmetric cap-one amplitude supported entirely on opposite low bits. A symmetric cap-one amplitude has the form $c+h(y_1)+h(y_2)$. Its squared density has nonnegative correlation with the product of the low-bit characters, since the only surviving terms contribute $2|\mathbb E h\chi|^2$. Thus every symmetric amplitude puts at most half its mass on the opposite event. A dual test equal to $6/5$ there and $1/5$ elsewhere passes the symmetric-subspace inequality and violates the true inequality. Allowing mixtures and symmetrizing their laws preserves optimality. Restricting every individual amplitude to the symmetric subspace can change the answer.
 
 These finite results price access to a known switched family. They leave construction of a uniform passing procedure on the complete SAT reduction image open.
+
+## A necessary query budget at positive temperature
+
+The [strict-fraction theorem](whole-row-query-threshold-for-complete-private-field-moments.md) proves that each registered positive printer has a reverse-moment threshold $\Theta$ strictly above its total-variation threshold $\kappa$. Its variational supremum is attained at a positive, finite tilt $s_*$. For every finite $n,T$ the worst-switch cost therefore obeys
+\[
+                   C_T(p^{\otimes n})\ \ge\ \exp[s_*(n\Theta-T)].
+\]
+In particular bounded cost requires $(n\Theta-T)_+=O(1)$, and polynomial cost requires $(n\Theta-T)_+=O(\log n)$. These one-sided bounds leave the sufficiency of the rounded cap open. The wider necessary windows for the zero-temperature laws arise at a different variational endpoint. [Ground-state window and positive-temperature upper comparison](query-caps-on-the-native-private-faces.md)
+
+Write $J=I-|+\rangle\langle+|$, $B_s=e^{-sJ}$ and $u_z(y)=\sqrt{p(y\mid z)}$. Normalize each nonnegative test $D_z=\operatorname{diag}(d_{zy})$ by $D_zB_sD_z\preceq I$. This condition is equivalent to $D_z^2\preceq B_s^{-1}$ by comparing a matrix times its transpose in the two orders and applying congruence by $B_s^{-1/2}$. Cauchy–Schwarz and the exact inverse give
+\[
+   (\mathbb E_p d)^2\le \mathbb E_p d^2
+    \le \sum_z p_z\langle u_z,B_s^{-1}u_z\rangle
+    =1+\kappa(e^s-1).
+\]
+The log of the last expression has derivative $\kappa$ at zero and second derivative bounded by $1/4$ at every $s$, since it is the log moment generating function of a Bernoulli variable. Thus the optimized ratio $2\log\mathbb E_p d/s$ is at most $\kappa+s/8$. Also $B_s\succeq|+\rangle\langle+|$ gives $\sum_y d_{zy}^2\le8$, so the ratio is at most $\log(8)/s$. The strict gap excludes maximizing sequences tending to either endpoint. The remaining $s,d$ lie in a compact set after allowing zero diagonal entries, which are limits of positive tests by convex mixing with $I$. The constraints are closed and their objective is continuous at any maximizing sequence with positive mean. This proves attainment and the explicit estimates
+\[
+    8(\Theta-\kappa)\le s_*\le\log(8)/\Theta .
+\]
+At the registered penalty the left bound exceeds $2^{-2319}$ on either printer.
+
+Now use the maximizing product test on the finite cap. For its switch average, the expected squared test under any proposal is at most $e^{s_*T}$, while its target mean on every switch is $e^{n s_*\Theta/2}$. This follows by inserting $e^{-s_*\sum J_i/2}e^{s_*\sum J_i/2}$ on a cap-supported amplitude. It also supplies a feasible witness for (1) after dividing by $e^{s_*T/2}$. For an arbitrary algorithm and a deficit $b=n\Theta-T>0$, Markov's inequality gives cost at least $e^{s_*b/2}$ on a fraction at least $1-e^{-s_*b/2}$ of switches. Thus even sublinear deficits growing faster than $\log n$ give superpolynomial cost on most switches. On the published positive eight-letter toy, a rational test already certifies cost greater than $(10/7)^j$ at $40$ rows and $11-j$ queries for every integer $0\le j\le11$. [Finite transfer and deficit checks](../experiments/check_finite_private_query_examples.py)
