@@ -70,3 +70,27 @@ class HardEquations:
             raise ValueError("invalid weight or total number of rows")
         size = self.selected.bit_count()
         return self.uniform_mass() * (1 - weight) ** size * weight ** (count - size)
+
+
+def affine_subset_draw(records, variables, weight, rng):
+    """Sample the hot named law to the proved TV error using one bounded affine solve.
+
+    Return the named word, the selected row mask, and whether that mask was compatible.
+    """
+    weight = Fraction(weight)
+    if variables < 0 or not 0 < weight <= 1:
+        raise ValueError("need nonnegative site count and a positive weight at most one")
+    if any(row < 0 or row.bit_length() > variables or sign not in (0, 1)
+           for row, sign in records):
+        raise ValueError("invalid received signed row")
+    activity = (1-weight)/(1+weight)
+    if activity == 0:
+        return rng.getrandbits(variables), 0, True
+    m = len(records)
+    bits = variables + m + (m+1).bit_length() + activity.denominator.bit_length() + 3
+    threshold = (activity.numerator << bits) // activity.denominator
+    selected = sum((rng.getrandbits(bits) < threshold) << i for i in range(m))
+    fiber = HardEquations(records, variables, selected)
+    if fiber.particular is None:
+        return rng.getrandbits(variables), selected, False
+    return fiber.draw(rng), selected, True

@@ -4,6 +4,8 @@ At the last of the original 4,096 common weights, a single addressed failure pro
 
 There is an unconditional reader for the first **2,667** grid weights. It returns \(w/(1+w)\) and has exponentially small error simultaneously at every address and every signing on typical genuine restrictions. At the very next grid weight the clean YES mean already differs by more than \(0.00030\). One weight later the difference exceeds \(0.013\). All grid indices below start at zero.
 
+The same interval admits a bounded-time full site sampler and a uniform preparation of the pure Gibbs state after any deletion of rows. The sampler has a pointwise probability lower bound through cell 2174. Its reverse moment is exponential on genuine clean YES at cell 2666. [Full algorithm and atom prices](one-affine-solve-prepares-the-genuine-hot-sat-state.md)
+
 ## The signed matching and the unsigned partition
 
 Write \(n_0\) for the number of base stars, \(L\) for their common replication, \(P=n_0L=59522N\), and \(D=3571320\). There are \(N\) exterior clones. A base exterior type \(v\) occurring \(d_v\) times has \(n_v=Ld_v/D\) clones. The printer matches the two signed socket pools separately and each clone has \(D/2\) sockets of each sign. A base star has sixty distinct exterior types, and its all-odd binary target is fixed by their literal signs. A common site gauge is absorbed by translating the site word. We use the original checked separated-switch constructor, including \(n_0\le L^{1/4}\), its original success events and its explicit fallback. [Signed pools](exact-exterior-sign-balance-on-the-complete-regular-gap-reduction.md) · [Separated repairs](zero-loss-native-moments-on-the-full-signed-regular-sat-reduction.md#separating-the-places-where-sockets-move)
