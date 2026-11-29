@@ -95,6 +95,38 @@ def graph_checks(vertices, edges):
     return entries, sorted(degree_profiles)
 
 
+def adaptive_corner_control():
+    def transcript(word):
+        if word[0] == 0:
+            return ((0, 0), (1, word[1]))
+        if word[2] == 1:
+            return ((0, 1), (2, 1))
+        return ((0, 1), (2, 0), (3, word[3]))
+
+    words = list(product((0, 1), repeat=4))
+    leaves = {transcript(word) for word in words}
+    identities = local_sums = 0
+    for word in words:
+        guards = 0
+        for leaf in leaves:
+            pins = dict(leaf)
+            guard = int(all(word[site] == value for site, value in leaf))
+            assert guard == (transcript(word) == leaf)
+            guards += guard
+            free = [site for site in range(4) if site not in pins]
+            local = 0
+            for suffix in product((0, 1), repeat=len(free)):
+                reduced = int(all(word[site] == value for site, value in zip(free, suffix)))
+                full = pins | dict(zip(free, suffix))
+                assert guard * reduced == int(all(word[i] == full[i] for i in range(4)))
+                local += reduced
+                identities += 1
+            assert local == 1
+            local_sums += 1
+        assert guards == 1
+    return sorted(map(len, leaves)), identities, local_sums
+
+
 if __name__ == "__main__":
     entries = sum(verify(columns, 2, syndrome) for columns in product(range(4), repeat=4)
                   for syndrome in range(4))
@@ -110,3 +142,4 @@ if __name__ == "__main__":
     print("Triangular prism", graph_checks(6, prism))
     print("Disconnected graph with loop, isolated vertex and parallel edges",
           graph_checks(6, [(0,1),(0,1),(1,2),(2,0),(3,4),(3,3)]))
+    print("Adaptive leaf depths, guarded input identities, local sums", adaptive_corner_control())
