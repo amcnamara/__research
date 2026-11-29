@@ -1,4 +1,4 @@
-"""Name a prime-side reference graph from a bounded tuple in the anonymous graph."""
+"""Name synchronization hubs from a tuple of vertices in the anonymous reference graph."""
 
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -88,8 +88,34 @@ def merge_dense_contacts(graph,parts):
     return joined
 
 
-def order_seed_line(graph,relation,first,second,q,steps=(1,2)):
-    line = relation[first] & relation[second]
+def rooted_line(graph,first,edge_seeds):
+    """The connected component of first in the union of the supplied opposite-edge classes."""
+    reached = {frozenset(e) for e in edge_seeds}
+    pending = list(reached)
+    while pending:
+        u,v = pending.pop()
+        for w in graph[u]-{v}:
+            for z in (graph[v]&graph[w])-{u}:
+                e = frozenset((w,z))
+                if e not in reached:
+                    reached.add(e)
+                    pending.append(e)
+    neighbors = defaultdict(set)
+    for u,v in reached:
+        neighbors[u].add(v)
+        neighbors[v].add(u)
+    result = {first}
+    pending = [first]
+    while pending:
+        for w in neighbors[pending.pop()]-result:
+            result.add(w)
+            pending.append(w)
+    return result
+
+
+def order_seed_line(graph,relation,first,second,q,steps=(1,2),line=None):
+    if line is None:
+        line = relation[first] & relation[second]
     if len(line)!=q:
         raise ValueError("the two seed vertices do not expose the required reference line")
     neighbors = {v:graph[v]&line for v in line}
@@ -172,37 +198,69 @@ def name_intersections(graph,relation,h,v,regular,peel,pivot,exceptions,missing_
     return names
 
 
-def power_indices(q):
-    factor = next((p for p in range(2,isqrt(q)+1) if q%p==0),q)
-    rest = q
-    while rest>1 and rest%factor==0:
-        rest //= factor
-    if rest!=1 or q<64:
-        raise ValueError("expected a prime-power side of at least 64")
-    bad = {t for t in range(q) if min(q//gcd(2*t,q),q//gcd(2*t+1,q))<=8 or (4*t+1)%q==0}
+def reference_indices(q):
+    if q<64:
+        raise ValueError("the exceptional-coordinate test uses side at least 64")
+    bad = {t for t in range(q) if min(q//gcd(2*t,q),q//gcd(2*t+1,q))<=8 or (4*t+1)%q==0
+           or min(gcd(2*t,q),gcd(2*t+1,q))>1}
     regular = [t for t in range(q) if t not in bad]
     differences = {(a-b)%q for a in bad for b in bad}
     peel = [t for t in regular if all(u%q not in differences for u in (2*t+1,4*t+2,4*t+1))]
-    if factor==2:
+    if q&(q-1)==0:
         peel = regular
     remaining = set(range(q))-set(peel)
     exceptional = sorted((a,b) for a in remaining for b in remaining if a in bad or b in bad)
     return regular,peel,exceptional
 
 
-def named_power_reference(graph,seed,exceptions):
+def require_prime_power(q):
+    if q<64:
+        raise ValueError("expected a prime-power side of at least 64")
+    factor = next((p for p in range(2,isqrt(q)+1) if q%p==0),q)
+    while q%factor==0:
+        q //= factor
+    if q!=1:
+        raise ValueError("expected a prime-power side")
+
+
+def power_indices(q):
+    require_prime_power(q)
+    return reference_indices(q)
+
+
+def named_reference(graph,seed,exceptions,axis_edges=None):
     q = isqrt(len(graph))
     if q*q!=len(graph):
         raise ValueError("reference vertex count must be square")
-    regular,peel,exceptional = power_indices(q)
+    regular,peel,exceptional = reference_indices(q)
     if len(exceptions)!=len(exceptional):
         raise ValueError("the supplied tuple has the wrong exceptional cardinality")
     relation,_ = line_relation(graph,heavy=True)
-    h = order_seed_line(graph,relation,*seed[:2],q,steps=(2,3))
-    v = order_seed_line(graph,relation,*seed[2:],q,steps=(2,3))
+    h_line = v_line = None
+    if 1 not in regular:
+        if axis_edges is None:
+            raise ValueError("the nonregular seed axes need their edge-class representatives")
+        h_line = rooted_line(graph,seed[0],axis_edges[0])
+        v_line = rooted_line(graph,seed[2],axis_edges[1])
+    h = order_seed_line(graph,relation,*seed[:2],q,steps=(2,3),line=h_line)
+    v = order_seed_line(graph,relation,*seed[2:],q,steps=(2,3),line=v_line)
     if set(h)&set(v)!={h[1]} or v[1]!=h[1]:
         raise ValueError("the marked oriented lines must cross at index one")
-    return name_intersections(graph,relation,h,v,regular,peel,1,exceptions,17)
+    return name_intersections(graph,relation,h,v,regular,peel,1,exceptions,q-len(regular))
+
+
+def named_power_reference(graph,seed,exceptions):
+    require_prime_power(isqrt(len(graph)))
+    return named_reference(graph,seed,exceptions)
+
+
+def arbitrary_side_line_tuple(q,t):
+    """Coordinate positions for a line certificate. The verifier receives their graph vertices."""
+    a,b = 2*t%q,(2*t+1)%q
+    if 0 in (a,b) or a==(-b)%q:
+        return None
+    return ([(i,(i+a)%q) for i in range(gcd(b,q))]
+            + [(i,(i+b)%q) for i in range(gcd(a,q))])
 
 
 def received_reference(geo):
