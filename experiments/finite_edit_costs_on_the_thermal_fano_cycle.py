@@ -61,7 +61,8 @@ def trace(matrix, ar):
     return ar.total(matrix[i][i] for i in range(2))
 
 
-def conditional_costs(h, ratio, b):
+def preferred_joint(h, ratio, b):
+    """Nominal joint mass of each preferred target and cutoff input at a fixed prefix ratio."""
     weights = [F(0)]*128
     for y in GOOD:
         if y in ONE:
@@ -71,13 +72,26 @@ def conditional_costs(h, ratio, b):
         else:
             weights[y] = F(1)
     _, _, components = disintegrate(weights, b)
+    denominator = sum(weights)
     result = {}
     for y in GOOD:
-        pmf = [F(0)]*4
+        row = defaultdict(F)
         for policy, mass in components:
-            for x, joint in policy.joint.get(y, {}).items():
-                pmf[(x ^ y).bit_count()] += mass*joint/weights[y]
-        assert sum(pmf) == 1
+            if mass:
+                for x, joint in policy.joint.get(y, {}).items():
+                    row[x] += mass*joint/denominator
+        assert sum(row.values()) == weights[y]/denominator
+        result[y] = dict(row)
+    return result
+
+
+def conditional_costs(h, ratio, b):
+    result = {}
+    for y, row in preferred_joint(h, ratio, b).items():
+        total = sum(row.values())
+        pmf = [F(0)]*4
+        for x, mass in row.items():
+            pmf[(x ^ y).bit_count()] += mass/total
         result[y] = pmf
     return result
 
