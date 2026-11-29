@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**The full signed address law recovers the old stars.** The two-site marginal is a common multiple of the old signed count with the two received gauges. A random canonical mask agreeing on one fiber separates old questions even across overlapping domains. A unit mask difference forces one exterior parity. Comparing neighbor slices therefore gives the old indexed names and signed star weights. Bounded elimination width then yields an actual named word. [Old signed source recovery and native words](../branches/recovering-the-old-signed-stars-from-an-anonymous-pauli-refinement.md)
+
 The signed-pool expansion and the 35-qubit soundness estimate feed a same-level affine transfer through both microscopic printers. Girth alone supplies a smaller growing level on each structurally successful print. The inverse reads three old literal values from a middle row and one common anchor value. [Declared-mask transfer and inverse](../branches/three-device-moments-on-the-high-girth-pauli-socket-lift.md)
 
 The original quartic bias and folded perturbation estimates feed a kernel-verified real-square tilt envelope and the regular all-clone-word exponent. The binomial mode, replica size and signed loss debit give the finite NO transfer. The outstanding computational input is a passing-word generator on reduced YES inputs. [Signed-socket tilt proof and replay](../branches/kernel-checking-the-signed-socket-tilt-at-thirty-five-pauli-qubits.md)
