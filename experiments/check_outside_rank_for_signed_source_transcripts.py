@@ -42,14 +42,19 @@ def local_priority_check():
     return sum(two_rounds), priority_mass(one_round), priority_mass(two_rounds)
 
 
-def incidence_girth(rows, n):
+def incidence_profile(rows, n):
+    """Girth and component count after discarding isolated nodes."""
     graph = [[] for _ in range(n+len(rows))]
     for i, row in enumerate(rows, start=n):
         for v in indices(row):
             graph[i].append(v)
             graph[v].append(i)
     best = inf
+    reached = set()
+    components = 0
     for start in range(len(graph)):
+        if not graph[start]:
+            continue
         parent = {start: None}
         distance = {start: 0}
         queue = deque([start])
@@ -62,7 +67,10 @@ def incidence_girth(rows, n):
                     queue.append(w)
                 elif parent[v] != w:
                     best = min(best, 1+distance[w]+distance[v])
-    return best
+        if start not in reached:
+            components += 1
+            reached.update(distance)
+    return best, components
 
 
 def petersen_controls():
@@ -71,7 +79,7 @@ def petersen_controls():
              + [(i, 5+i) for i in range(5)])
     rows = [sum(1 << j for j, e in enumerate(edges) if i in e) for i in range(10)]
     n = len(edges)
-    assert incidence_girth(rows, n) == 10
+    assert incidence_profile(rows, n) == (10, 1)
     # Deleting any columns retains their degree and cannot introduce a short cycle.
     ranks = [rank(row & cols for row in rows) for cols in range(1 << n)]
     assert ranks[-1] == 9
@@ -93,7 +101,7 @@ def petersen_controls():
         degrees = Counter(v for row in bank for v in indices(row))
         assert len(degrees) == width and min(degrees.values()) >= 2
         assert max(degrees.values()) >= 3 and max(row.bit_count() for row in bank) <= 3
-        assert incidence_girth(bank, width) == 10
+        assert incidence_profile(bank, width) == (10, 1)
         r = rank(bank)
         assert r >= RHO*width
         summaries.append((width, r))
@@ -112,6 +120,9 @@ def expansion_controls(rows, n):
         assert 8*union.bit_count() > 15*h.bit_count()
     ranks = []
     nonempty_outside = 0
+    union_profiles = [incidence_profile([rows[i] for i in indices(h)], n)
+                      for h in range(len(combinations))]
+    forest = Counter()
     for observed in range(1 << n):
         supported = [i for i, word in enumerate(combinations) if not word & ~observed]
         dim = len(supported).bit_length()-1
@@ -126,10 +137,29 @@ def expansion_controls(rows, n):
         assert rank(outside) >= RHO*len(degrees)
         assert dim == union.bit_count()-rank(outside)
         assert 15*dim <= 8*observed.bit_count()
+        girth, components = union_profiles[union]
+        if girth == inf:
+            neighbors = neighborhoods[union]
+            outside_columns = neighbors & ~observed
+            subset = outside_columns
+            while subset:
+                assert any((row & subset).bit_count() == 1 for row in outside)
+                forest['leaf_subsets'] += 1
+                subset = (subset-1) & outside_columns
+            o = outside_columns.bit_count()
+            a = (observed & ~neighbors).bit_count()
+            t = observed.bit_count()
+            assert rank(outside) == o
+            assert neighbors.bit_count() == 2*union.bit_count() + components
+            assert 2*(t-dim)-t == a + components + o
+            forest['supports'] += 1
+            forest['disconnected'] += components > 1
+            forest['outside'] += o > 0
         nonempty_outside += bool(degrees)
         ranks.append(dim)
     assert nonempty_outside
-    return ranks, nonempty_outside
+    assert forest['disconnected'] and forest['outside']
+    return ranks, nonempty_outside, forest
 
 
 def adaptive_transcripts(rows, n, ranks, planted):
@@ -178,24 +208,63 @@ def adaptive_transcripts(rows, n, ranks, planted):
     return visits
 
 
+def loose_triples(h, cycle=False):
+    core = h if cycle else h+1
+    return [(1 << i) | (1 << ((i+1) % core)) | (1 << (core+i)) for i in range(h)]
+
+
 def support_and_transcript_checks():
     results = []
+    forest = Counter()
     for cycle in (False, True):
         h = 5
-        core = h if cycle else h+1
-        rows = [(1 << i) | (1 << ((i+1) % core)) | (1 << (core+i)) for i in range(h)]
-        n = core+h
-        assert incidence_girth(rows, n) == (10 if cycle else inf)
-        ranks, nonempty = expansion_controls(rows, n)
+        rows = loose_triples(h, cycle)
+        n = max(rows).bit_length()
+        girth, components = incidence_profile(rows, n)
+        assert girth == (10 if cycle else inf) and components == 1
+        ranks, nonempty, checks = expansion_controls(rows, n)
+        forest.update(checks)
+        for t in range(1, n+1):
+            if 8*t >= 3*girth:
+                continue
+            best = max(r for s, r in enumerate(ranks) if s.bit_count() == t)
+            assert best == (t-1)//2
+            # One site suffices as the zero-row starting interval for t=1 or 2.
+            observed = 1
+            for row in rows[:best]:
+                observed |= row
+            if t % 2 == 0:
+                observed |= 1 << next(indices(((1 << n)-1) ^ observed))
+            assert observed.bit_count() == t and ranks[observed] == best
+            forest['exact_size_maxima'] += 1
         totals = Counter()
         for planted in (0, 0b101101, (1 << n)-1):
             totals.update(adaptive_transcripts(rows, n, ranks, planted))
         results.append((len(ranks), nonempty, totals['viable'], totals['impossible']))
-    return results
+    return results, forest
+
+
+def growing_path_extrema():
+    result = []
+    for j in (1, 2, 4, 8, 16, 64, 256):
+        rows = loose_triples(j+2)
+        observed = 0
+        for row in rows[:j]:
+            observed |= row
+        # The last two rows have distinct private sites outside either observation.
+        for extra in (0, 1 << (j+1)):
+            sites = observed | extra
+            t = sites.bit_count()
+            r = rank(rows)-rank(row & ~sites for row in rows)
+            assert t == 2*j+1+bool(extra) and r == j == (t-1)//2
+            result.append((t, r))
+    return result
 
 
 if __name__ == '__main__':
     print('Forced local subsets and one-/two-round masses', local_priority_check())
     print('Petersen column subsets, rank, unlimited recovery and higher degrees', petersen_controls())
-    print('Coordinate supports, nonempty restricted matrices and transcript atoms',
-          support_and_transcript_checks())
+    supports, forest = support_and_transcript_checks()
+    print('Coordinate supports, nonempty restricted matrices and transcript atoms', supports)
+    print('Forest rank identities, leaf subsets and exact maxima by size', dict(forest))
+    print('Queried sites and attained rank on growing loose paths', growing_path_extrema())
