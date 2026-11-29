@@ -1,5 +1,9 @@
 # Research state
 
+## One quaternary packet order at degree three · November 29, 2026
+
+Every packet can be the same untranslated sixteen-row addition with its output bits swapped. A connected linear network of register degree three then has precisely two constant references plus one named witness per Boolean solution. Changing one input port removes the digit-one reference. At degree two a polynomial algorithm returns a word outside the valid constant references when one exists, using a nonzero cycle or exact separator counts. The known-reference balanced physical sampling criterion already holds for the single packet order. [Proof, degree boundary and literal checks](branches/a-single-port-order-for-quaternary-witness-search.md)
+
 ## Equal cuts with opposite native outcomes on the cold selector torus · November 29, 2026
 
 Turning on the sites where both coordinates are multiples of a fixed spacing $m$ preserves the cut of the passing $5/9$ cross and raises its physical marginal weight by at least $(9/8)^{N/m^2}$. At every original strength the modified chart overwhelmingly fails for $m=12,24,36,48$ and overwhelmingly passes for every multiple of twelve from 60 onward. On prime quotient tori, a late transition between the charts at sufficiently strong fixed coupling requires a linear number of exterior disagreements, with exponentially high confidence. Departure from the original square or cross requires disjoint pairs of noncommuting shear returns. The unrestricted native passing probability from microscopic zero remains open. [Exact charts and physical readouts](branches/equal-cut-selector-crosses-with-opposite-native-readouts.md) · [Transition estimates for the actual scan](branches/noncommuting-returns-and-flat-class-crossings-on-the-cold-torus.md)
