@@ -127,7 +127,7 @@ def printed_controls(rng):
                 for row in packet(scope, 0 if i in (0,3) else -2 if i in (4,5) else 1, far)]
         rows = [tuple(-v if abs(v) in switch else v for v in rng.sample(row,3))
                 for row in rng.sample(rows,len(rows))]
-        law = CorrectedPathWinding(rows, decorated)
+        law = CorrectedPathWinding(rows, decorated, pin_both=True)
         assert len(law.failed) == 1 and law.sectors == 4 and set(law.failed[0].scopes) == {scopes[i] for i in (0,4,5)}
         assert all(sum(group.values()) == 351 for group in signed_groups(rows).values())
         # The failed contraction has four disjoint interior assignments at every boundary word.

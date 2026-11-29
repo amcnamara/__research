@@ -12,6 +12,7 @@ from thermal_fano_exterior_sampling import ceil_log2
 from three_junction_winding_on_five_external_bits import (
     JoinedPath, ThreeJunctionSource, passes_internal_pins, paths_by_center_matching,
 )
+from windable_table_exchange import fewest_interior_pins, windable_exchange_steps
 from winding_at_signed_five_row_junctions import COLD, complete_source_word
 
 
@@ -56,20 +57,28 @@ def exchange_steps(start, finish, reverse=False):
 class CorrectedPathWinding(ThreeJunctionSource):
     """Choose a minimum-defect cover and retain every original thermal factor."""
 
-    def __init__(self, clauses, decorated=False, pins=None, t=COLD, *, centers=None):
+    def __init__(self, clauses, decorated=False, pins=None, t=COLD, *, centers=None, pin_both=False):
         super().__init__(clauses, decorated, pins, t)
         if centers is None:
             centers = tied_packet_centers(self.groups)
             if centers is None:
                 raise ValueError("supply fixed center roles for unrecognized packets")
+        def width(path):
+            return len(fewest_interior_pins(path, self.pins)[0])
+
         pairs = paths_by_center_matching(self.groups, self.incidences, self.signatures,
-                                         self.pins, centers, minimum_defects=True)
+                                         self.pins, centers, minimum_defects=True,
+                                         defect_width=None if pin_both else width)
         self.paths = tuple(JoinedPath(pair, self.incidences, self.signatures, self.pins,
                                       require_windable=False) for pair in pairs)
         self.failed = tuple(path for path in self.paths
                             if not path.windable() or not passes_internal_pins(path, self.pins))
         self.good_tables = [(p.external, p.table) for p in self.paths if p not in self.failed]
-        self.sector_sites = tuple(v for p in self.failed for v in p.internal if v not in self.pins)
+        self.local_sectors = None if pin_both else [fewest_interior_pins(path, self.pins) for path in self.failed]
+        if pin_both:
+            self.sector_sites = tuple(v for p in self.failed for v in p.internal if v not in self.pins)
+        else:
+            self.sector_sites = tuple(v for sites, _ in self.local_sectors for v in sites)
         self.sectors = 1 << len(self.sector_sites)
         self.maxima = [max(p.table.values()) for p in self.failed]
         envelopes = [(p.external, dict.fromkeys(p.table, m)) for p, m in zip(self.failed, self.maxima)]
@@ -77,6 +86,8 @@ class CorrectedPathWinding(ThreeJunctionSource):
 
     def sector_factors(self, label):
         fixed = self.pins | {v: (label >> i) & 1 for i, v in enumerate(self.sector_sites)}
+        if self.local_sectors is not None:
+            return [table[tuple(fixed[v] for v in sites)] for sites, table in self.local_sectors]
         tables = []
         for path in self.failed:
             for scope in path.scopes:
@@ -100,13 +111,17 @@ class CorrectedPathWinding(ThreeJunctionSource):
                       for i in range(self.sectors)]
             label = exact_choice(range(self.sectors), masses, rng)
         else:
+            bridge = exchange_steps if self.local_sectors is None else windable_exchange_steps
+
             def accept(source, target):
                 lo, hi = sorted((source, target))
                 ratio = F(1)
-                for tables, scope, previous, following in exchange_steps(
+                for tables, scope, previous, following in bridge(
                         self.sector_factors(lo), self.sector_factors(hi), source == hi):
-                    word = exact_boundary(self.boundary_law(self.good_tables + list(tables)), rng)
-                    bits = tuple(word[v] for v in scope)
+                    bits = ()
+                    if scope:
+                        word = exact_boundary(self.boundary_law(self.good_tables + list(tables)), rng)
+                        bits = tuple(word[v] for v in scope)
                     ratio *= following[bits]/previous[bits]
                 return rational_coin(ratio, rng)
 
