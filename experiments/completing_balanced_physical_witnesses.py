@@ -45,6 +45,7 @@ class BalancedMaxima:
 
     def __init__(self, n, formula, tolerance=None):
         self.n = n
+        self.tolerance = tolerance
         self.formula = tuple(tuple(row) for row in formula)
         self.padded = max(3, n+2)
         self.registers, rows = balanced_source(n, self.formula)
@@ -210,10 +211,9 @@ class GrowingParityStage(ParityStage):
         return super().prepare_full_sampler(ring_type=GrowingOutputRing)
 
 
-def balanced_full_sampler(n, formula, retained, witness, *, tolerance=None):
-    """Prepare an exact sampler on the explicitly printed body. witness(rng) returns an original word."""
-    maxima = BalancedMaxima(n, formula, tolerance)
-    layout, bounds = balanced_physical_layout(n, maxima.formula, retained, tolerance=tolerance)
+def balanced_orientation_sampler(maxima, retained, law):
+    """Complete the sampled orientation with its exact conditional on the explicitly printed body."""
+    layout, bounds = balanced_physical_layout(maxima.n, maxima.formula, retained, tolerance=maxima.tolerance)
     clauses = [layout.row(j) for j in range(layout.ring.total)]
     path = from_parity_clauses(clauses, bounds['spacer'], layout.demand_after, {})
     order = named_indices(path, ((j+1, j+2) for j in range(layout.code.width)))
@@ -224,11 +224,17 @@ def balanced_full_sampler(n, formula, retained, witness, *, tolerance=None):
         pins = {path.stage.scopes[i]: z for i, z in zip(order, sites, strict=True)}
         return GrowingParityStage(path.stage.source, pins)
 
+    return prepare_physical_draw(law, fixed, path.body)
+
+
+def balanced_full_sampler(n, formula, retained, witness, *, tolerance=None):
+    """Prepare an exact full sampler from an independent uniform witness generator."""
+    maxima = BalancedMaxima(n, formula, tolerance)
     error = registered_error(maxima.m, retained)[1] if tolerance is None else Q(tolerance)/8
     envelope = 4 << ceil(2*error)
     law = UniformMaximumCorrection(maxima.width, lambda rng: maxima.draw(witness(rng), rng),
                                    maxima.is_maximum, envelope)
-    return prepare_physical_draw(law, fixed, path.body)
+    return balanced_orientation_sampler(maxima, retained, law)
 
 
 def affine_chain(cells):
