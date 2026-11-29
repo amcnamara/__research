@@ -45,14 +45,14 @@ class ColumnPacking:
     obstruction: frozenset
 
 
-def pack_copies(columns, rank, copies):
-    """Return disjoint bases, or a set U proving |E-U| < copies*(rank-rank(U))."""
+def pack_copies(columns, rank, copies, *, cover=False):
+    """Pack disjoint bases, or partition every element into independent sets when cover is set."""
     if copies < 0:
         raise ValueError("the requested number of bases must be nonnegative")
     groups = [set() for _ in range(copies)]
     spans = [LinearBasis() for _ in groups]
     owner = {}
-    capacity = copies*rank
+    capacity = len(columns) if cover else copies*rank
     for element, vector in columns.items():
         for j, span in enumerate(spans):
             if len(groups[j]) < rank and span.insert(vector, element):
