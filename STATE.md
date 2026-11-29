@@ -1,5 +1,9 @@
 # Research state
 
+## Signed-row queries for all microscopic outputs · November 29, 2026
+
+On disjoint switched triples connected through the printed anchor, the sharp coherent query fractions for vanishing total variation are 0.576987 bare and 0.598926 decorated for the complete physical law. The corresponding raw fractions are 0.209183 and 0.229528. Below each threshold by a fixed margin, most switches give exponential reverse moment. Above it a polynomial circuit draws the selected outputs to exponential accuracy. Three private field values per clause suffice to restore all named bits without additional sign queries. The original promise-hard inputs remain open. [Proof and exact controls](branches/whole-row-queries-for-the-complete-five-row-output.md)
+
 ## The thermal edit threshold on the stitched Fano cycle · November 29, 2026
 
 On the full positive-temperature cycle, $21/16$ informed source edits per seven-bit block still give exponential reverse second moment for adaptive decreasing local-score proposals and polynomial whole-word retries. A signed distance charges the rare zero perfect word; the stationary increase in the necessary rate exceeds $2^{-31098}$ on the bare printer and $2^{-34779}$ on the decorated printer. The two available perfect-word targets also have an exact two-action recursion for every hard edit budget and a sharp lower-tail prefactor. [Physical lower bound](branches/the-signed-distance-budget-on-the-stitched-fano-source.md) · [Optimal adaptive probabilities](branches/optimal-adaptive-distance-tails-for-the-fano-cutoffs.md)

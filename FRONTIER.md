@@ -1,5 +1,9 @@
 # Research frontier
 
+## Signed-row access to microscopic laws on overlapping clauses · November 29, 2026
+
+On disjoint clauses the sharp vanishing-variation rate for the full draw is known, and an exact draw needs almost $7n/8$ queries even on this source. What is the least hard cap giving polynomial reverse second moment? On connected overlapping old scopes, determine how the shared raw bits and row covers alter the cost of the 27 private fields. [Thresholds, rare conditioning and circuits](branches/whole-row-queries-for-the-complete-five-row-output.md)
+
 ## Matching rare arrivals in the Fano edit budget · November 29, 2026
 
 What is the exact hard edit rate for bounded full cost on the complete positive-temperature Fano cycle? The stationary lower exceeds $21/16$ by approximately two thirds of the zero-word density. A construction must also price imperfect words and the conditional fluctuations of its edits along the stitched cycle. [Stationary gain and finite event bound](branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
