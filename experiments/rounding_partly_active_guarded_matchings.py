@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import count
 from alternating_cycle_distance_for_dense_gibbs_checks import is_matching
 from pinned_gate_sign_cnf import zero_pad_rows
-from physical_gibbs_comparisons_on_signed_matching_sources import checksum
+from physical_gibbs_comparisons_on_signed_matching_sources import checksum, read_source
 from semilinear_shift_grouping import xor_clauses
 from temporary_disagreements_on_guarded_matching_sources import GuardedRepairs
 
@@ -21,13 +21,13 @@ class RoundedWord:
     helper_ones: int
 
 
-class GuardDecoder:
-    """Use the indexed incidence map generated from the original proper SAT instance."""
+class GuardInteractions:
+    """Read the weighted terms directly from the signed occurrence packets."""
 
-    def __init__(self, parent):
+    def __init__(self, parent, source=None):
         self.parent = parent
-        self.repairs = GuardedRepairs(parent)
-        source = self.repairs.old
+        self.source = source if source is not None else read_source(parent.clauses, parent.width)
+        source = self.source
         packets = {tuple(sorted(i+1 for i,_ in p)): j for j,p in enumerate(source.packets)}
         self.weights = [1]*len(source.packets)
         self.wire_packets = set()
@@ -52,11 +52,19 @@ class GuardDecoder:
 
     def interactions(self):
         """Enumerate (binary site, ternary packet, selected position, sign, disagreement cost)."""
-        shared = set(self.repairs.old.shared)
-        for j,packet in enumerate(self.repairs.old.packets):
+        shared = set(self.source.shared)
+        for j,packet in enumerate(self.source.packets):
             for position,(site,sign) in enumerate(packet):
                 if site in shared:
                     yield site,j,position,sign,self.weights[j]
+
+
+class GuardDecoder(GuardInteractions):
+    """Use the indexed incidence map generated from the original proper SAT instance."""
+
+    def __init__(self, parent):
+        self.repairs = GuardedRepairs(parent)
+        super().__init__(parent, self.repairs.old)
 
     def project(self, split_word):
         p = self.parent
