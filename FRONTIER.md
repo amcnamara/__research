@@ -58,6 +58,8 @@ The all-positive degree-109 control has an immediate perfect word but exponentia
 
 ## Mixed quaternary networks after exact subdivision · November 29, 2026
 
+With whole register values supplied, draw each residual connected component independently. Higher-occurrence registers pose a different question when their values must first be selected in proportion to the product of their completion counts. For disjoint tables on nonseparating registers, retaining two disjoint crossed chords in their respective chorded cycles gives an eight-trial bound without computing those weights. [Componentwise full counts](branches/componentwise-witness-sampling-with-pinned-quaternary-registers.md) · [Selection by one residual trial](branches/joint-digit-evidence-away-from-two-quaternary-chords.md)
+
 Every closed four-digit network can be reproduced with an empty simple crossed 3-core, keeping the root acceptance exactly. All feasible inputs now have an absolute fair-tree floor, including every such subdivision. The sharp minimum and the transition to growing numbers of higher-occurrence registers are separate questions. [Uniform tree theorem](branches/constant-fair-tree-acceptance-on-all-closed-quaternary-additions.md) · [Pinned decision and named construction](branches/deciding-and-solving-every-closed-signed-quaternary-addition-network.md) The exact elimination algorithms cover supplied logarithmic width and automatically recognize width two. [General reduction](branches/subdividing-every-register-of-a-closed-addition-network.md) · [Positive result](branches/exact-witness-counts-on-mixed-quaternary-component-graphs.md)
 
 ## November 29, 04:00 UTC · Six researchers and three proof routes
