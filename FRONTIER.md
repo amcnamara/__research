@@ -43,7 +43,7 @@ One swapped output order already gives general Boolean search at degree three. A
 
 ## Best cost at the moderate Fano edit deficit · November 29, 2026
 
-At $u=\sqrt{m\log m}$ the bare and decorated one-candidate exponents now have upper bounds .96610575 and .95690441. Both exceed the universal floor $128/135$. Can a growing block transport equalize the conditional cost means while remaining a legal sequential cutoff law, or can a second signed test separate the attainable exponent from that floor? [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
+At $u=\sqrt{m\log m}$ the four-block upper exponents are .96605430 bare and .95684754 decorated. For every grouping, the new lower coefficient exceeds the earlier variance-corrected value by more than $2^{-31098}$ and $2^{-34779}$, respectively. Whether one can attain the new converse by flattening the target-conditional edit cost remains open. Both printed families already admit exact sampling. [Proof, sampler and printed scores](branches/growing-blocks-and-the-thermal-gap-at-the-fano-edit-deficit.md)
 
 The six-module consistency test now implements NAND on bounded-degree connected lifts. Even with a known perfect matching explanation, uniform sampling of the compatible lists has a SAT-hard named-row probability. The reduction prices a law conditioned on the discrepancies forming a matching. How does weighting the signed literal rows within that sector change the gate and its tagged marginal? The native unconditioned objective remains open. [Gate proof](branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md) · [Local-to-global comparison](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
 

@@ -52,6 +52,10 @@ The guarded Boolean matching compiler now has deterministic signed rows giving e
 
 Connected networks of ordinary signed addition packets encode Boolean solutions one for one at register degree ten. A formula with $m$ clauses and $n$ variables uses $372m+52n$ actual OR rows and has projected rank $4m+n$. Its minimum loss at each Boolean word equals the original loss. Every recognized network nevertheless has a deterministic word losing at most $s/16$ of its $s$ rows. On the balanced physical images, even supplying a perfect reference on every input leaves polynomial reverse moment equivalent to SAT in BQP for a quantum sampler. [Reduction, cutoffs and physical criterion](branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
 
+## A strict thermal gap for grouped Fano cutoffs · November 29, 2026
+
+With a deficit $\sqrt m\ll u\ll m$ from the physical edit threshold, four-block sampling gives full log second moment asymptotic to $cu^2/m$ with $c$ in $(.96605428,.96605430)$ bare and $(.95684751,.95684754)$ decorated. Every further fixed doubling admits a strict decrease. A perturbed signed distance prices the positive thermal mass of the zero-side words and gives a strict lower bound above the previous $1/(270/256-v_P)$ for every grouping and candidate menu, even at growing size. The sharp cost in the remaining interval is open. [Proof, sampler and printed scores](branches/growing-blocks-and-the-thermal-gap-at-the-fano-edit-deficit.md)
+
 ## Two-block cutoff costs on the stitched Fano source · November 29, 2026
 
 On either positive 1,024-repeat Fano printer with an even number of blocks, one locally ordered cutoff candidate can save $u$ edits below the endpoint and achieve full log reverse moment asymptotic to $cu^2/m$ for $\sqrt m\ll u\ll m$. Coupling adjacent blocks gives $.96610574<c<.96610575$ bare and $.95690440<c<.95690441$ decorated, including failed-cap output and all private coordinates. The universal lower coefficient is at least $128/135$. [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
