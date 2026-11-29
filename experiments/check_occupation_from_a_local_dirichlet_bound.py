@@ -118,6 +118,33 @@ def boolean_certificate(weights, kernel, potential, remainder):
     return positive_matrix(matrix)
 
 
+def check_discrete_sandwich(weights, kernel, potential, remainder):
+    n = len(weights).bit_length() - 1
+    v = potential / n
+    # exp(v/2) <= 1/(1-v/2). The larger rational diagonal here still obeys
+    # d²(1-v)<=1, so it tests the one-attempt norm and dominates the true tilt.
+    d = 1 / (1-v/2)
+    assert v == F(1, 10) and d**2 * (1-v) < 1
+    limit = 1 + d**2 * remainder / n
+    factors = [d if x == 0 else F(1) for x in range(len(weights))]
+    tilted = [{y: p * factors[x] * factors[y] for y, p in row.items()}
+              for x, row in enumerate(kernel)]
+    matrix = [[weights[x] * (limit * (x == y) - row.get(y, 0))
+               for y in range(len(weights))] for x, row in enumerate(tilted)]
+    count = positive_matrix(matrix)
+    prefix = [F(1)] * len(weights)
+    inner = [1 / f for f in factors]
+    for steps in range(7):
+        for x, mass in enumerate(weights):
+            assert prefix[x] == factors[x] * inner[x]
+            assert prefix[x]**2 * mass <= d**2 * limit**(2*steps) * sum(weights)
+        # Count the state immediately before each attempted refresh.
+        prefix = [factors[x]**2 * sum(p * prefix[y] for y, p in row.items())
+                  for x, row in enumerate(kernel)]
+        inner = [sum(p * inner[y] for y, p in row.items()) for row in tilted]
+    return count, 7 * len(weights)
+
+
 def literal_histogram(outcomes, start, depth):
     """Histogram of visits to zero, counting both ends of the path."""
     hist = [F(0)] * (depth+2)
@@ -214,6 +241,7 @@ def check_path_laws(weights, kernel, outcomes, potential, remainder):
 
 def main():
     killed = radial = full = histogram = poisson = 0
+    discrete_pivots = endpoints = 0
     for n in (16, 32, 64, 96, 128):
         k, r = radial_certificate(n)
         killed += k
@@ -229,10 +257,14 @@ def main():
         kernel, outcomes = literal_refresh(weights)
         potential, remainder = F(1, 2), F(1, 16)
         full += boolean_certificate(weights, kernel, potential, remainder)
+        pivots, words = check_discrete_sandwich(weights, kernel, potential, remainder)
+        discrete_pivots += pivots
+        endpoints += words
         h, p = check_path_laws(weights, kernel, outcomes, potential, remainder)
         histogram += h
         poisson += p
     print(f"{killed} killed and {radial} full radial LDL pivots, {full} full-word pivots")
+    print(f"{discrete_pivots} discrete tilted pivots and {endpoints} endpoint identities")
     print(f"{histogram} literal path histograms and tilted transfers, "
           f"{poisson} continuous-time occupation coefficients, two stationary MGF enclosures")
 
