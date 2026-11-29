@@ -89,6 +89,13 @@ class ThreeLevelPrint:
 
 def combine_gap_sources(parent, child):
     """Each supplied compiler output has minimum zero or at least GAP times its length."""
+    return weighted_gap_print(parent, child, (31, 97), ThreeLevelPrint)
+
+
+def weighted_gap_print(parent, child, shares, layout_type):
+    """Join disjoint proper blocks at positive integer weights summing to 128."""
+    if len(shares) != 2 or any(type(j) is not int or j <= 0 for j in shares) or sum(shares) != 128:
+        raise ValueError("expected two positive shares totaling 128")
     parent, first = _compact(parent, 1)
     child, second = _compact(child, len(first) + 1)
     adj = defaultdict(set)
@@ -104,7 +111,7 @@ def combine_gap_sources(parent, child):
     unit *= lift
     body = 128 * unit
     weighted = Counter()
-    for rows, share in ((parent, 31), (child, 97)):
+    for rows, share in zip((parent, child), shares):
         for row in rows:
             weighted[row] += share * unit // len(rows)
     weighted.update(bridges)
@@ -120,7 +127,7 @@ def combine_gap_sources(parent, child):
         if copies == 1 << 14:
             raise ArithmeticError("square padding exceeds the uniform bound")
         copies *= 2
-    return ThreeLevelPrint(tuple(current.items()), copies * body, copies * old, gates, hubs, gauge, copies)
+    return layout_type(tuple(current.items()), copies * body, copies * old, gates, hubs, gauge, copies)
 
 
 def scaled_band(symbol, old_per_body=1 + F(1, 256), rows_per_old=MAX_DECORATED_ROWS_PER_OLD,
@@ -129,6 +136,11 @@ def scaled_band(symbol, old_per_body=1 + F(1, 256), rows_per_old=MAX_DECORATED_R
     if symbol not in range(3) or edit_fraction < 0:
         raise ValueError("invalid energy symbol or edit fraction")
     share = (F(0), CHILD_SHARE, F(1))[symbol]
+    return scaled_share_band(share, old_per_body, rows_per_old, accuracy, edit_fraction)
+
+
+def scaled_share_band(share, old_per_body, rows_per_old, accuracy, edit_fraction):
+    """Loss interval for any total body share occupied by gap-NO blocks."""
     lo, hi = share * GAP, share / 8
     density = rows_per_old * old_per_body
     if edit_fraction:
