@@ -69,8 +69,10 @@ def lean_build(executable):
         raise ValueError("expected the pinned Lean 4.19.0 compiler")
     new = ("DyadicThermalMean", "FiniteRootOverhead", "RobustThermalSecant", "FiniteIntegerPowerMean",
            "RobustOldThermalTables", "RobustOldSubcube", "OldLossMomentTransfer",
-           "RobustLiteralClauseTilt", "RobustOldWordTilt")
-    names = ("native_clause_odds", "cold_clause_bounds", "warm_clause_bound", "old_word_bounds")
+           "RobustLiteralClauseTilt", "RobustOldWordTilt", "RobustMinimizingOldMoment",
+           "FiniteNamedBitSums", "RobustClauseRoster")
+    names = ("native_clause_odds", "cold_clause_bounds", "warm_clause_bound", "old_word_bounds",
+             "factored_minimum_bound", "reorder_named", "named_product", "complete_roster")
     with tempfile.TemporaryDirectory() as out:
         env = dict(os.environ, LEAN_PATH=out)
         cmd = [executable, "-t", "0", "-s", "131072", "--root=."]
@@ -78,7 +80,7 @@ def lean_build(executable):
             subprocess.run([*cmd, "-o", str(Path(out)/(module+".olean")), module+".lean"],
                            cwd=root, env=env, check=True)
         names = tuple("RobustLift.Positive."+s for s in names)
-        src = "import RobustOldWordTilt\n"+"".join(f"#print axioms {s}\n" for s in names)
+        src = "import RobustClauseRoster\n"+"".join(f"#print axioms {s}\n" for s in names)
         report = subprocess.check_output([*cmd, "--stdin"], input=src, cwd=root, env=env, text=True)
         for name in names:
             assert any(line in report.splitlines() for line in (
