@@ -1,5 +1,7 @@
 # Research state
 
+On both promises of the complete Pauli-labelled SAT reduction, an explicit conflicting sum uses at most 1,572 ordinary or 6,288 microscopic parity masks. Randomizing these sums gives a positive density of failed masks for classical words and a positive joint error floor for three contextual quantum devices tested on shared names. Both bounds are uniform in every label width $q\ge4$ at fixed folded-source parameters. Two devices sharing a Bell state pass the mask and agreement tests perfectly. [Printed contradictions](branches/short-printed-parity-refutations-on-the-public-pauli-sat-gap.md) · [Three-device error bound](branches/three-contextual-devices-on-short-printed-parity-refutations.md)
+
 A table on pairs of two-qubit Pauli axes gives a deterministic word of loss at most $42247s/455625<3s/32$ on any supplied four-factor strict-line formula. The actual paired reader with cheapest pivots passes the genuine complete folded core through eleven factors. On both hidden eleven-factor prints it lost 126 clauses against a cutoff of 135. The genuine SAT gap survives 280 strict factors deterministically and 896 at the original balanced regular degree and logarithmic girth. The all-YES word generator at the hard parameters remains open. [Signed line test, coupled constructor and genuine SAT gap](branches/the-xor-of-repeated-strict-two-qubit-lines.md)
 
 ## Source-derived clause labels at the compact verifier · November 29, 2026

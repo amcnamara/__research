@@ -1,5 +1,7 @@
 # Research frontier
 
+The complete Pauli-labelled bulk has short parity contradictions with a packing cost uniform in $q\ge4$. They survive sparse row changes and force positive observed error for three devices on both physical printers, including answers jointly measured across repeated coordinates. The successful high-girth socket lift changes the named sharing; its hierarchy and the regularization tilt need separate checks. [Named rows](branches/short-printed-parity-refutations-on-the-public-pauli-sat-gap.md) · [Incidence-weighted quantum bound](branches/three-contextual-devices-on-short-printed-parity-refutations.md)
+
 **Locally satisfying labels suffice on planar grouped old scopes.** The band fit and supplied compiler addresses give a passing word on this growing family. On general inputs, obtaining a legal right proof with projected collision above 0.001657523 would suffice. An arbitrary passing coordinatewise policy already returns an old word below $17.33/u$ fractional loss. The same-collision control prevents deciding the remaining interval by that statistic alone. [Full native test](branches/projected-clause-labels-at-the-compact-sat-verifier.md)
 
 The two-bank Lean audit reproduces the complete twelve-qubit NO margin. Its global certificate compares 992 degree-thirty coefficients on two triangles, including both signs of the same pivot. The thirty-five-qubit count tilt remains a separate verification task. [Real-square certificate and replay](branches/kernel-checking-the-two-bank-native-loss-on-the-public-pauli-gap.md)
