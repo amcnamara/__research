@@ -2,7 +2,9 @@
 
 from collections import Counter
 from functools import cache
-from itertools import product
+from itertools import combinations_with_replacement, product
+
+from bounded_witnesses_on_unknown_tables import solve
 
 
 @cache
@@ -29,6 +31,13 @@ def all_histories(masks, orders, stats):
     cap = max(sum((m >> z) & 1 for m in masks) for z in tables)
     width = max(len(set(verifier_path(m, order, z)[1]))
                 for m, order in zip(masks, orders) for z in tables)
+    profile = [max(sum(verifier_path(m, order, z)[0] and
+                       len(set(verifier_path(m, order, z)[1])) >= j
+                       for m, order in zip(masks, orders)) for z in tables)
+               for j in range(1, width+1)]
+    budget = sum(j*n for j, n in enumerate(profile, 1))
+    if budget < cap*width*(width+1)//2:
+        stats["finite families with a strict profile improvement"] += 1
 
     def check(actual, seen, rows):
         for ref in tables:
@@ -58,6 +67,7 @@ def all_histories(masks, orders, stats):
                         stats["complete adaptive paths replayed on color tables"] += 1
                 assert sum(r[1].bit_count() for r in trace) == (seen | fresh).bit_count()
                 assert (seen | fresh).bit_count() <= cap*width*(width+1)//2
+                assert (seen | fresh).bit_count() <= budget
                 assert sum(bool(r[1]) for r in trace) <= cap*width
                 stats["arbitrary consistent reference rounds"] += 1
                 if any(r[3] == name and r[4] != walk for r in rows):
@@ -97,12 +107,43 @@ def negative_controls(stats):
     stats["fresh-only classes falsely counting one witness twice"] += 1
 
 
+def attaining_profile(widths, stats):
+    def decode(g, read):
+        width = widths[g]
+        for j in range(width):
+            if not read((g, j, 0)):
+                filler = tuple(read((g, j, t)) for t in range(1, width-j))
+                return g, j, filler
+        return g, width, ()
+
+    def propose(reference):
+        options = [decode(g, reference.__contains__) for g in range(len(widths))]
+        return next((w for w in options if w[1] < widths[w[0]]), options[0])
+
+    def verify(w, read):
+        return w == decode(w[0], read)
+
+    def truth(address):
+        return address[2] == 0
+
+    witness, observed, paths = solve(propose, verify, truth, max(widths), len(widths))
+    assert verify(witness, truth) and not paths[-1][2]
+    profile = [sum(d >= j for d in widths) for j in range(1, max(widths)+1)]
+    budget = sum(j*n for j, n in enumerate(profile, 1))
+    assert budget == sum(d*(d+1)//2 for d in widths) == len(observed)
+    stats["heterogeneous width profiles attaining the bound"] += 1
+    stats["actual reads on the attaining profile policies"] += len(observed)
+
+
 def main():
     stats = Counter()
     orders = ((0, 1, 2), (1, 2, 0), (2, 0, 1))
     for mask in range(256):
         all_histories((mask, 255 ^ mask, (73*mask + 51) & 255), orders, stats)
     negative_controls(stats)
+    for groups in range(1, 6):
+        for widths in combinations_with_replacement(range(6), groups):
+            attaining_profile(widths, stats)
     for label, count in stats.items():
         print(f"{count:,} {label}")
 

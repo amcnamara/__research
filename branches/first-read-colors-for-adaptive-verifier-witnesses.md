@@ -22,7 +22,23 @@ Under the honest rule itself, take a depth-two verifier asking a root and then o
 
 The independent enumeration tried every compatible reference and accepted name on 256 three-bit families, including adaptive branching and repeated actual queries. It checked 94,961 rounds, 25,382 repeats of a name on different paths, 56,764 complete path replays and 59,485 final certificates on all extensions. Seven inconsistent histories with depths three through nine exceed the claimed budget when old pins are ignored. [Independent finite enumeration](../experiments/check_colored_verifier_transcripts.py)
 
+## Sharp cost from the widths of jointly valid witnesses
+
+For \(j\ge1\), let \(s_j\) bound the number of distinct names which are valid on any one table **and whose verifier on that table actually reads at least \(j\) different addresses**. The sharper Lean theorem `profiled_reads` gives the hard bound
+\[
+                         \sum_{j=1}^v j\,s_j .
+\]
+It needs no bound on the number of zero-read names. Acceptance and path width are both evaluated on the same table.
+
+Indeed a paid path of width \(\ell\) and color \(c\) costs at most \(\ell-c\). Give it one unit at each integer level \(c<j\le\ell\). At level \(j\) only \(j\) colors can contribute. Within each color every contributing name accepts on its common table, with its entire original deterministic path and therefore its original width. Each color can contribute at most \(s_j\). Summing proves the formula. Constant \(s_j=s\) recovers the original triangle. Any true-query lower bound on a total relation must fit under this profile budget for every total verified refinement with a read-free answer map.
+
+The bound is sharp for arbitrary nonincreasing integer profiles, as a guarantee for all legal reference choices. Take \(s_j-s_{j+1}\) disjoint groups of width \(j\), with \(s_{v+1}=0\). In a width-\(d\) group the unique valid name gives the first zero among \(d\) designated bits together with the \(d-t\) private filler bits behind that first zero at position \(t\), or gives a default if none is zero. Checking a name can run the group decoder and compare, using precisely \(d\) distinct addresses on every accepting path. Therefore the number of width-at-least-\(j\) valid names is exactly \(s_j\) at every table. At a truth with all designated bits one and fillers zero, the known-ones reference can exhaust each group in turn. Its fresh reads in that group are \(d,d-1,\ldots,1\), with a final free default. Summing their triangles gives exactly \(\sum_j j s_j\). At the all-zero profile a zero-read default suffices for totality.
+
+For \(v^2\) groups of width one and one group of width \(v\), the sharp cost is \(v^2+v(v+1)/2\). The old maximum multiplicity and width alone give \((v^2+1)v(v+1)/2\). The sharp policy statement permits any eligible name at each reference. A policy deliberately committing to the easiest group has its own guarantee.
+
 ## Reproduction and scope
+
+The profile checker found a strict improvement on 87 of the 256 three-bit families. It exercised 461 attaining policies with heterogeneous widths, covering 11,550 actual reference reads.
 
 The project pins Lean 4.19.0. From the repository root run the following commands.
 
@@ -30,4 +46,4 @@ The project pins Lean 4.19.0. From the repository root run the following command
     python3 -B experiments/check_colored_verifier_transcripts.py
     python3 -B experiments/check_bounded_witnesses_on_unknown_tables.py
 
-The nine axiom reports list only `propext`, `Classical.choice` and `Quot.sound` as applicable. The kernel checks finite read accounting and replay. Efficiently obtaining an accepted name at each explicitly represented reference is a separate computational hypothesis. With such a finder the original simulation uses its guarantee on the references and the certified cap on actual table queries. A robust ordinary separation or either desired implication from \(\mathrm P=\mathrm{BQP}\) remains open.
+The ten axiom reports list only `propext`, `Classical.choice` and `Quot.sound` as applicable. The kernel checks finite read accounting and replay. Efficiently obtaining an accepted name at each explicitly represented reference is a separate computational hypothesis. With such a finder the original simulation uses its guarantee on the references and the certified cap on actual table queries. A robust ordinary separation or either desired implication from \(\mathrm P=\mathrm{BQP}\) remains open.

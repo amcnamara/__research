@@ -461,6 +461,122 @@ theorem matched_certificate {es : List (Entry ι ν)} (r : Trial ι ν)
   | some p => exact (honest _ _ h).symm
   | none => exact (matched i (by simp [make, newSites, asked, h])).symm
 
+/-- At depth j, bound only names accepting at that table whose actual verifying
+path queries at least j distinct addresses. -/
+def DepthProfile (ver : ν → Tree ι) (s : Nat → Nat) : Prop :=
+  ∀ j > 0, ∀ x : Word ι, ∀ names : List ν, names.Nodup →
+    (∀ w ∈ names, ((ver w).walk x).1 = true ∧ j ≤ (support ver ⟨w, x⟩).length) →
+    names.length ≤ s j
+
+def profileBudget (s : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | j+1 => (j+1) * s (j+1) + profileBudget s j
+
+private def active (j : Nat) (e : Entry ι ν) : Bool :=
+  !e.fresh.isEmpty && decide (e.color < j) && decide (j ≤ e.sites.length)
+
+omit [DecidableEq ι] in
+private theorem active_spec {e : Entry ι ν} {j : Nat} :
+    active j e = true ↔ e.fresh ≠ [] ∧ e.color < j ∧ j ≤ e.sites.length := by
+  cases h : e.fresh <;> simp [active, h]
+
+private theorem depth_class_limit {es : List (Entry ι ν)} (run : History ver actual initial v es)
+    {s : Nat → Nat} (lim : DepthProfile ver s) (j c : Nat) (pos : 0 < j) :
+    (group (es.filter (active j)) c).length ≤ s j := by
+  let names := (group (es.filter (active j)) c).map (fun e => e.name)
+  have sub : (group (es.filter (active j)) c).Sublist (group es c) :=
+    List.filter_sublist.filter (inClass c)
+  have nd : names.Nodup := (sub.map (fun e => e.name)).nodup (color_names_nodup run c)
+  have b := lim j pos (filled initial actual es c) names nd (by
+    intro name member
+    obtain ⟨e, hm, rfl⟩ := List.mem_map.mp member
+    obtain ⟨mem, inColor⟩ := List.mem_filter.mp hm
+    obtain ⟨he, enough⟩ := List.mem_filter.mp mem
+    have data := path_facts run e he
+    have repr := color_replay run he
+    have col := (inClass_iff.mp inColor).1
+    constructor
+    · rw [← col, repr]
+      exact data.accepted
+    · change j ≤ (distinct ((ver e.name).walk (filled initial actual es c)).2).length
+      rw [← col, repr]
+      have width := (active_spec.mp enough).2.2
+      simpa [data.tracked, support] using width)
+  simpa [names] using b
+
+private theorem level_count {es : List (Entry ι ν)} (run : History ver actual initial v es)
+    {s : Nat → Nat} (lim : DepthProfile ver s) (j : Nat) (pos : 0 < j) :
+    (es.filter (active j)).length ≤ j*s j := by
+  let selected := es.filter (active j)
+  have a := pay_le_capacity selected (fun _ => 1) j (fun _ => 1)
+    (fun _ hm no => ((active_spec.mp (List.mem_filter.mp hm).2).1 no).elim)
+    (fun _ hm _ => ⟨(active_spec.mp (List.mem_filter.mp hm).2).2.1, Nat.le_refl _⟩)
+  have b := capacity_le selected (fun _ => 1) (s j) j 0 (fun c => depth_class_limit run lim j c pos)
+  have ones : (selected.map (fun _ => 1)).sum = selected.length := by
+    change (selected.map (Function.const _ 1)).sum = _
+    rw [List.map_const, List.sum_replicate_nat, Nat.mul_one]
+  rw [ones] at a
+  rw [unitWeight, Nat.mul_comm] at b
+  exact Nat.le_trans a b
+
+private def layers (es : List (Entry ι ν)) : Nat → Nat
+  | 0 => 0
+  | j+1 => (es.filter (active (j+1))).length + layers es j
+
+private def marks (e : Entry ι ν) : Nat → Nat
+  | 0 => 0
+  | j+1 => (if active (j+1) e then 1 else 0) + marks e j
+
+omit [DecidableEq ι] in
+private theorem layers_cons (e : Entry ι ν) (es : List (Entry ι ν)) (v : Nat) :
+    layers (e :: es) v = marks e v + layers es v := by
+  induction v with
+  | zero => rfl
+  | succ v ih =>
+    cases h : active (v+1) e <;> simp [layers, marks, List.filter_cons, h, ih] <;> omega
+
+omit [DecidableEq ι] in
+private theorem marks_formula (e : Entry ι ν) (v : Nat) (nonempty : e.fresh ≠ []) :
+    marks e v = min v e.sites.length - e.color := by
+  induction v with
+  | zero => simp [marks]
+  | succ v ih =>
+    by_cases a : e.color < v+1 ∧ v+1 ≤ e.sites.length
+    · have cond := active_spec.mpr ⟨nonempty, a⟩
+      simp only [marks, cond, if_true, ih, Nat.min_def]
+      split <;> split <;> omega
+    · have cond : active (v+1) e ≠ true := fun h => a (active_spec.mp h).2
+      simp only [marks, if_neg cond, Nat.zero_add, ih, Nat.min_def]
+      split <;> split <;> omega
+
+private theorem cost_layers (es : List (Entry ι ν)) (v : Nat)
+    (price : ∀ e ∈ es, e.fresh.length + e.color ≤ e.sites.length ∧ e.sites.length ≤ v) :
+    (es.map (fun e => e.fresh.length)).sum ≤ layers es v := by
+  induction es with
+  | nil => simp
+  | cons e es ih =>
+    have tail := ih (fun a h => price a (by simp [h]))
+    rw [List.map_cons, List.sum_cons, layers_cons]
+    by_cases no : e.fresh = []
+    · simp [no]
+      omega
+    · obtain ⟨localBound, width⟩ := price e (by simp)
+      rw [marks_formula e v no, Nat.min_eq_right width]
+      omega
+
+/-- Sharp depth-dependent bound. Zero-read names do not enter this budget. -/
+theorem profiled_reads {es : List (Entry ι ν)} (run : History ver actual initial v es)
+    {s : Nat → Nat} (lim : DepthProfile ver s) :
+    (es.flatMap Entry.fresh).length ≤ profileBudget s v := by
+  have byDepth : ∀ n, layers es n ≤ profileBudget s n := by
+    intro n
+    induction n with
+    | zero => exact Nat.le_refl 0
+    | succ n ih => exact Nat.add_le_add (level_count run lim (n+1) (by omega)) ih
+  rw [List.length_flatMap]
+  exact Nat.le_trans (cost_layers es v (fun e he =>
+    ⟨(path_facts run e he).localPrice, (path_facts run e he).width⟩)) (byDepth v)
+
 #print axioms color_replay
 #print axioms color_names_nodup
 #print axioms class_limit
@@ -470,5 +586,6 @@ theorem matched_certificate {es : List (Entry ι ν)} (r : Trial ι ν)
 #print axioms paid_rounds
 #print axioms failed_pays
 #print axioms matched_certificate
+#print axioms profiled_reads
 
 end ColoredVerifier
