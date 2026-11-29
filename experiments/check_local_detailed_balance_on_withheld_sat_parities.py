@@ -278,7 +278,7 @@ def heterogeneous_temperatures():
     return comparisons
 
 
-def physical_cut(decorated, rng):
+def received_complete_cut(decorated, rng):
     raw = complete_stars(61)
     clauses = []
     for i, row in enumerate(raw):
@@ -297,11 +297,16 @@ def physical_cut(decorated, rng):
     rows = [sum(1 << positions[abs(v)] for v in checks.slots[p]) for p in checks.pivots]
     labels = odd_target(checks.model.rows, checks.pivots)
     assert (labels.bit_count() % 2) == int(not decorated)
+    return len(hidden), rows, labels
+
+
+def physical_cut(decorated, rng):
+    row_count, rows, labels = received_complete_cut(decorated, rng)
     results = full_face_checks(rows, labels, rng)
     histories = local_draws(rows, labels, rng)
     true = phase(labels & (1 << 60)) * cut_expectation(rows, 60, labels, rows[-1])
     assert true == phase(labels) * BIAS ** 60 and abs(true)/2 > F(3128, 10000)
-    return len(hidden), results, histories, float(true)
+    return row_count, results, histories, float(true)
 
 
 if __name__ == "__main__":
