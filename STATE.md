@@ -1,5 +1,9 @@
 # Research state
 
+## Coherent row queries for the complete importance moment · November 29, 2026
+
+On disjoint switched triples joined at the printed anchor, the critical fractions for full reverse moment lie in (0.576986754966, 0.576986754967) bare and (0.598926380368, 0.598926380369) decorated. At fixed fractions below the threshold, the moment is exponential for almost every signing. At fixed fractions above it, an explicit polynomial-size circuit gives a moment tending exponentially to one on every signing, including all private names. The threshold exceeds the complete total-variation fraction by a strictly positive amount smaller than $7\cdot2^{-128}$. [Variational formula, proof and native checks](branches/whole-row-query-threshold-for-complete-private-field-moments.md)
+
 ## Optimal conditional phases on overlapping signed-row queries · November 29, 2026
 
 On two consecutive rows with both outer sites pinned, a single sign reversal at the translated word 010 minimizes the mean Fourier-mask query cost among all purifications whenever every conditional field is nonzero. With a zero field the positive amplitude attains the minimum. Real signs also attained the vector optimum in all 488 native configurations of three loose rows with at most four free sites. At an intermediate field ratio an explicit complex phase improves on every real sign choice. [Local proof and certificates](branches/optimal-purifications-for-two-overlapping-row-queries.md)
