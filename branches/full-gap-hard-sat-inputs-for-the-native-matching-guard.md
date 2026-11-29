@@ -63,6 +63,8 @@ A cut balancing only the total number of registers can be inexpensive. Take two 
 
 On the bounded-degree gap core, the all-one clamp itself retains the verified old word on YES. Extending one even-degree occurrence ring by a connected inactive path preserves its projected law to a constant factor while diluting the active density to a negative power of size. The all-zero clamp on that same family has an exact expected-polynomial sampler. [Sparse active hardness and the complementary easy clamp](perfect-matching-completion-with-mostly-inactive-clause-guards.md)
 
+A separate connected compiler puts the search information in the all-zero guard conditional itself by repeating signed literal packets. The highest necessary input degree of that construction is \(O(2^{2\beta})\); the exact low-degree completion on arbitrary topology reaches the same order with a smaller constant. [Entirely inactive guard](the-occurrence-degree-scale-of-an-entirely-inactive-matching-guard.md)
+
 ## Constructing a proposal under the converse premise
 
 The integer energy bound \(L=m'+\sum_e w_e\) is polynomial in the input size, including with unbounded initial occurrences. Encode a matching by its \(H\) binary bits and its \(P\) two-bit ternaries, excluding the invalid value three. Attach \(\beta L\) bits encoding a nonnegative integer \(u\), and allow \(u<2^{\beta(L-E)}\). At \(\beta=256\) this is a polynomial-time public relation on \(D=H+2P+\beta L\) bits. Each represented unit has exactly one word, and forgetting \(u\) in a uniform valid record returns precisely \(\pi\). Write \(S\) for the nonempty set of records and \(s=|S|\). The algorithm does not require \(s\).
