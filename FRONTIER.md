@@ -667,6 +667,8 @@ The other live questions at allocation concern late microscopic cycle escape, vi
 
 ## Coupled output observations on a repeated XOR path
 
+On nonaligned observations, the packed dual law gives exact full draws when $r\eta^t=O(\log k)$ with $t$ automatically computed. Connected examples have all columns distinct and logarithmic row-space distance. The true-distance threshold itself is coNP-complete even with a separate efficient sampler on every input produced by the reduction. The general first-edge SAT readout still requires treating short equations of overlapping support. [Physical algorithm](branches/packing-column-bases-on-the-physical-xor-path.md) · [Exact recognition boundary](branches/recognizing-the-true-distance-test-for-physical-xor-evidence.md)
+
 Logarithmic rank or logarithmic nullity on the involved edges now gives exact full sampling and deterministic relative counts under coupled affine evidence. Many repeated pivot columns also permit a linked family of rank $\Theta(k/\log k)$. An extensive matching and all single rounds of disjoint tables on up to three parities admit exact full draws at every original strength. For overlapping signed binary equalities, can one sample the physical orientation of a growing connected component without enumerating all component orientations? [Disjoint-table result](branches/sampling-disjoint-tables-of-physical-path-parities.md) [Coupled parity theorem](branches/conditioning-the-physical-xor-path-on-coupled-parities.md) · [Local parity theorem](branches/observing-the-parity-of-the-physical-xor-outputs.md)
 
 ## Native loss on longer cold trajectories · November 28, 2026
