@@ -7,9 +7,14 @@ from random import Random
 
 
 def perfect_matching(graph):
-    """Return mates in a perfect matching, or None; blossom contractions per search."""
+    """Return mates in a perfect matching, or None."""
+    return maximum_matching(graph, require_perfect=True)
+
+
+def maximum_matching(graph, *, require_perfect=False):
+    """Return maximum-cardinality mates, with -1 at each exposed vertex."""
     n = len(graph)
-    if n % 2:
+    if require_perfect and n % 2:
         return None
     mate = [-1] * n
 
@@ -70,7 +75,7 @@ def perfect_matching(graph):
         return False
 
     for v in range(n):
-        if mate[v] == -1 and not augment(v):
+        if mate[v] == -1 and not augment(v) and require_perfect:
             return None
     return mate
 

@@ -87,7 +87,7 @@ def registered_prime(core_size):
     return p
 
 
-def _check_signed_path(scopes, corners):
+def _signed_path_word(scopes, corners):
     by_pair = defaultdict(list)
     for scope in scopes:
         for pair in combinations(scope, 2):
@@ -95,14 +95,14 @@ def _check_signed_path(scopes, corners):
     adjacent = {scope: [] for scope in scopes}
     for pair_scopes in by_pair.values():
         if len(pair_scopes) > 2:
-            return False
+            return None
         if len(pair_scopes) == 2:
             a, b = pair_scopes
             adjacent[a].append(b)
             adjacent[b].append(a)
     ends = [scope for scope in scopes if len(adjacent[scope]) <= 1]
     if not ends or any(len(a) > 2 for a in adjacent.values()):
-        return False
+        return None
     chain = [ends[0]]
     while True:
         following = [s for s in adjacent[chain[-1]] if len(chain) == 1 or s != chain[-2]]
@@ -110,13 +110,13 @@ def _check_signed_path(scopes, corners):
             break
         chain.append(following[0])
     if len(chain) != len(scopes):
-        return False
+        return None
     gauge = dict(zip(chain[0], next(iter(corners[chain[0]]))))
     for scope in chain[1:]:
         corner = next(iter(corners[scope]))
         shift = {gauge[v] ^ bit for v, bit in zip(scope, corner) if v in gauge}
         if len(shift) != 1:
-            return False
+            return None
         flip, = shift
         gauge.update((v, bit ^ flip) for v, bit in zip(scope, corner))
     for start in permutations(chain[0]):
@@ -130,12 +130,12 @@ def _check_signed_path(scopes, corners):
             sequence.append(v)
             seen.add(v)
         else:
-            return True
-    return False
+            return {v: gauge[v] ^ (i % 2) for i, v in enumerate(sequence)}
+    return None
 
 
-def signed_padded_cores(rows, names):
-    """Find every valid core split on the registered signed print, without a supplied layout."""
+def signed_padded_layouts(rows, names):
+    """Find each valid core split together with a satisfying assignment of its exterior."""
     rows, names = tuple(rows), set(names)
     n = _registered_core_size(len(names))
     d = len(names)-n-3
@@ -175,7 +175,8 @@ def signed_padded_cores(rows, names):
         if len(sites) == d:
             path, path_names = component, sites
             break
-    if path is None or len(path) != d-2 or not _check_signed_path(path, corners):
+    path_word = _signed_path_word(path, corners) if path is not None and len(path) == d-2 else None
+    if path_word is None:
         raise ValueError("no signed consecutive padding path of the registered length")
     mixed = [row for row, scope in zip(rows, scopes) if scope not in path and not path_names.isdisjoint(scope)]
     if len(mixed) != 1 or len(set(map(abs, mixed[0])) & path_names) != 1:
@@ -200,7 +201,13 @@ def signed_padded_cores(rows, names):
             if len(core) != n:
                 continue
             core_rows = [r for r, s in zip(rows, scopes) if core.issuperset(s)]
-            yield sorted(core), core_rows
+            yield sorted(core), core_rows, {**path_word, **dict(zip(pads, allowed))}
+
+
+def signed_padded_cores(rows, names):
+    """Find every valid core split on the registered signed print, without a supplied layout."""
+    for order, core_rows, _ in signed_padded_layouts(rows, names):
+        yield order, core_rows
 
 
 def predict_signed_padded_bit(rows, names, direction_budget):

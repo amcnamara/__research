@@ -43,7 +43,7 @@ def implication_components(edges):
         yield component
 
 
-def signed_quotient(rows, order):
+def signed_quotient(rows, order, *, project_ternary=True):
     """Return x_v = x_root XOR flip, with root 0 fixed to zero, and residual signed packets."""
     mapping = {name: (name, 0) for name in order}
     if len(mapping) != len(order) or any(v <= 0 for v in order):
@@ -78,6 +78,8 @@ def signed_quotient(rows, order):
                 if all(w[i] == allowed[0][i] for w in allowed):
                     relations[0].append((v, allowed[0][i]))
                     relations[v].append((0, allowed[0][i]))
+            if len(scope) == 3 and not project_ternary:
+                continue
             for (i, v), (j, w) in combinations(enumerate(scope), 2):
                 projected = {(word[i], word[j]) for word in allowed}
                 for a, b in product((0, 1), repeat=2):
