@@ -96,3 +96,26 @@ class DisjointThermalPhase:
         if any(parity(word & d) for d in self.dependencies):
             raise ArithmeticError("Fourier sampling returned an unattainable profile")
         return word
+
+
+
+class RepeatedCircuitPhase:
+    """Collapse identical augmented rows and recognize unchanged majority phases."""
+
+    def __init__(self, rows):
+        positions = {}
+        for i,row in enumerate(rows):
+            positions.setdefault(row,[]).append(i)
+        self.groups = list(positions.values())
+        self.phase_on_types = DisjointThermalPhase(positions)
+        for d in self.phase_on_types.odd:
+            counts = sorted(len(group) for i,group in enumerate(self.groups) if d & (1 << i))
+            if counts[0] != counts[-1] and not (len(counts) == 3 and counts[0] == counts[1]):
+                raise ValueError("the repeated odd circuit needs a verified majority rule")
+
+    def phase(self, syndrome):
+        return self.phase_on_types.phase(syndrome)
+
+    def sample_word(self, rng):
+        types = self.phase_on_types.sample_word(rng)
+        return sum(1 << p for i,group in enumerate(self.groups) if types & (1 << i) for p in group)
