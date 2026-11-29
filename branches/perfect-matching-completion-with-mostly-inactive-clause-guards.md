@@ -47,6 +47,8 @@ For any fixed rational \(0<\alpha<1\), take total size \(m=\Theta(s^{1/\alpha})\
 
 The all-zero specialization now has a sharper degree bound. After removing the actual unary fields, the residual is bounded by \(32d^2\); at large fixed occurrence degree, signed repetitions of the same table encode the original SAT loss even with every guard zero. [Uniform degree theorem for \(\beta\ge128\)](the-occurrence-degree-scale-of-an-entirely-inactive-matching-guard.md)
 
+A stronger pin gives an all-degree algorithm when the clause guards are inactive. Supplying the single variable-gate copy of every old name, including words unlikely under the marginal, permits exact full sampling and deterministic relative counting of that word’s physical clamped mass. [All-degree gate-copy sampler and counter](full-matching-completion-from-one-gate-copy-per-old-name.md)
+
 ## Native and formal checks
 
 All 1,024 outer weights on the sixteen guard clamps of a signed one-clause source matched a direct lane decomposition. Each summed clamped partition matched an independent literal trace. Sixteen complete one-clause draws and four residual-active two-clause draws were checked through every private conditional and the full normalized atom identity. Fifteen positive-probability maps had a marked clause whose exterior changed the accepted candidate. Sixteen full heat-bath tables agreed for every exterior on that input.
