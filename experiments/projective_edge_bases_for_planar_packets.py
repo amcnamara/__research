@@ -101,12 +101,8 @@ def parity_packet_graph(packets, activities):
     return graph, set(occurrences)
 
 
-def weighted_signed_quotient(rows, names, weights, prime):
-    """Recover the residual tables, class activities and the product at fixed physical sites."""
-    rows, names = tuple(rows), tuple(names)
-    mapping, packets = signed_quotient(rows, names, project_ternary=False)
-    if packets is None:
-        return None, {}, 0
+def physical_activity_products(mapping, weights, prime):
+    """Combine original named activities under a signed equality readout with root zero fixed."""
     scale, pairs = 1, {}
     for name, (root, flip) in mapping.items():
         pair = weights[name]
@@ -115,18 +111,30 @@ def weighted_signed_quotient(rows, names, weights, prime):
         else:
             a, b = pairs.get(root, (1, 1))
             pairs[root] = a*pair[flip] % prime, b*pair[1 ^ flip] % prime
+    return pairs, scale
+
+
+def weighted_signed_quotient(rows, names, weights, prime):
+    """Recover the residual tables, class activities and the product at fixed physical sites."""
+    rows, names = tuple(rows), tuple(names)
+    mapping, packets = signed_quotient(rows, names, project_ternary=False)
+    if packets is None:
+        return None, {}, 0
+    pairs, scale = physical_activity_products(mapping, weights, prime)
     return packets, pairs, scale
+
+
+def planar_table_score(packets, pairs, scale, prime):
+    graph, used = parity_packet_graph(packets, pairs)
+    for v in pairs.keys()-used:
+        scale = scale*sum(pairs[v]) % prime
+    return scale*plane_matching_sum(graph, prime) % prime
 
 
 def planar_core_score(rows, names, weights, prime):
     """Aggregate every physical occurrence and evaluate the actual signed witness tensor."""
     packets, pairs, scale = weighted_signed_quotient(rows, names, weights, prime)
-    if packets is None:
-        return 0
-    graph, used = parity_packet_graph(packets, pairs)
-    for v in pairs.keys()-used:
-        scale = scale*sum(pairs[v]) % prime
-    return scale*plane_matching_sum(graph, prime) % prime
+    return 0 if packets is None else planar_table_score(packets, pairs, scale, prime)
 
 
 def signed_padded_score(rows, weights, prime, core_evaluator):
