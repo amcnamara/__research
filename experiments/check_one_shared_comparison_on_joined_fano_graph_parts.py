@@ -60,24 +60,15 @@ def interface_and_rounding_controls():
     return partitions, probes
 
 
-def joined_input(q, seed, *, replicas=2, minority_spacing=16):
-    rng = Random(seed)
-    rows, _, labels, planted = padded_clique(q, rng, None, connect_blocks=True)
-    main = len(rows)//30
-    t = (2*main + 9*replicas - 1)//(9*replicas)
-    # Read the two special ordinary rows of one existing elementary edge.
-    p, = set(map(abs, rows[0])) & set(map(abs, rows[1]))
-    u, v = (tuple(abs(x) for x in row if abs(x) != p) for row in rows[:2])
-    common = labels[u[0]] ^ labels[u[1]]
-    assert labels[v[0]] ^ labels[v[1]] == common
-    first_bit = sum(planted[x] for x in (*u, *v)) % 2
-    all_labels = set(labels.values())
-    degrees = Counter(abs(x) for row in rows for x in row)
-    anchors = [x for x, c in labels.items() if degrees[x] == 2 and (c ^ common) not in all_labels]
-    rng.shuffle(anchors)
-    assert len(anchors) >= t*(1+63*replicas)
-    anchor = iter(anchors)
-    offset = max(c.bit_length() for c in all_labels)
+def special_pairs(rows, index):
+    first = rows[30*index:30*index+2]
+    p, = set(map(abs, first[0])) & set(map(abs, first[1]))
+    return tuple(tuple(abs(x) for x in row if abs(x) != p) for row in first)
+
+
+def attach_comparison_planes(rows, labels, planted, ports, replicas, anchor, rng):
+    """Attach seven primary directions and two joining comparisons at each port."""
+    offset = max(c.bit_length() for c in labels.values())
     fresh = max(planted) + 1
     def new_name(label=None):
         nonlocal fresh
@@ -95,8 +86,9 @@ def joined_input(q, seed, *, replicas=2, minority_spacing=16):
     basis = next((d[1], b, c) for b in points for c in points
                  if b != d[1] and c not in (b, d[1], b ^ d[1]))
     order = (1, 2, 8, 3, 9, 4, 5, 6, 7)
-    minority = 0
-    for i in range(t):
+    for i, (u, v, wrong, damaged) in enumerate(ports):
+        common = labels[u[0]] ^ labels[u[1]]
+        assert labels[v[0]] ^ labels[v[1]] == common
         images = (common, 1 << (offset+2*i), 1 << (offset+2*i+1))
         phi = {0: 0}
         for b, c in zip(basis, images):
@@ -110,13 +102,35 @@ def joined_input(q, seed, *, replicas=2, minority_spacing=16):
         left, right = primary[1]
         primary[8], primary[9] = [left, u], [right, v]
         direction = {a: phi[d[a]] for a in points} | {8: common, 9: common}
-        wrong = i % minority_spacing == 0
-        minority += wrong
-        for _ in range(replicas):
-            append_balanced_squares(rows, order, primary, direction, {9} if wrong else set(),
+        for copy in range(replicas):
+            errors = {9} if wrong else set()
+            if damaged and copy == 0:
+                errors.add(1)
+            append_balanced_squares(rows, order, primary, direction, errors,
                                     anchor, labels, planted, new_name, rng)
     assert len(set(labels.values())) == len(labels)
     assert literal_loss(rows, planted) == 0
+
+
+def joined_input(q, seed, *, replicas=2, minority_spacing=16):
+    rng = Random(seed)
+    rows, _, labels, planted = padded_clique(q, rng, None, connect_blocks=True)
+    main = len(rows)//30
+    t = (2*main + 9*replicas - 1)//(9*replicas)
+    # Read the two special ordinary rows of one existing elementary edge.
+    u, v = special_pairs(rows, 0)
+    common = labels[u[0]] ^ labels[u[1]]
+    assert labels[v[0]] ^ labels[v[1]] == common
+    first_bit = sum(planted[x] for x in (*u, *v)) % 2
+    all_labels = set(labels.values())
+    degrees = Counter(abs(x) for row in rows for x in row)
+    anchors = [x for x, c in labels.items() if degrees[x] == 2 and (c ^ common) not in all_labels]
+    rng.shuffle(anchors)
+    assert len(anchors) >= t*(1+63*replicas)
+    anchor = iter(anchors)
+    ports = [(u, v, i % minority_spacing == 0, False) for i in range(t)]
+    attach_comparison_planes(rows, labels, planted, ports, replicas, anchor, rng)
+    minority = sum(wrong for _, _, wrong, _ in ports)
     return rows, main, t, minority, first_bit
 
 

@@ -17,7 +17,7 @@ from signed_cut_decoding_when_original_rows_are_graphic import cut_errors, tree_
 from small_components_of_the_balanced_exterior import ExteriorComponents
 
 
-def padded_clique(q, rng, spacing, *, connect_blocks=False):
+def padded_clique(q, rng, spacing, *, connect_blocks=False, macro_order=None):
     # The grid supplies distinct gluing sites at every finite clique size.
     base = [(2*x, 2*x+1) for x in range(30)]
     base.extend((2*x+y, 2*x+2+y) for x in range(29) for y in range(2))
@@ -30,6 +30,8 @@ def padded_clique(q, rng, spacing, *, connect_blocks=False):
              if spacing and (k*i+j) % spacing == 0}
     # Each such edge has a separate triangle through clique[2k+(i+j) mod k].
     rng.shuffle(macros)
+    if macro_order is not None:
+        macro_order.extend(macros)
     edges = []
     vertex = 59 + q
     for u, v in macros:
