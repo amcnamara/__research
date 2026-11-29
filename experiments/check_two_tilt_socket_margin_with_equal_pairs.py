@@ -3,7 +3,7 @@
 from fractions import Fraction as F
 from functools import cache
 from itertools import product
-from math import comb
+from math import comb, prod
 
 from check_lean_two_bank_native_margin import MASS,LARGE,SMALL,evaluate,plus,power,scale,times
 from exact_exterior_sign_balance_on_the_complete_pivot_reduction import COST_TILT as Z, COUNT_TILT as U
@@ -115,7 +115,43 @@ def rates(center):
     return results
 
 
+def short_literal_records():
+    """Compare grouping by equal pairs against every literal word on two slots per bank."""
+    rows = tuple(product((0, 1), repeat=2))
+    checks = 0
+    for x, y in ((F(1, 3), F(-2, 5)), (F(1), F(-1)), (F(0), F(1, 2))):
+        for sign in (1, -1):
+            biases = [sign*x, sign*y]
+            direct = grouped = F(0)
+            for word in product(rows, repeat=4):
+                hits = [word[:2].count((0, 0)), word[2:].count((0, 0))]
+                count = sum(2-left-right for left, right in word)
+                probability = prod((1 + (1 if a == b else -1)*biases[i//2])/4
+                                   for i, (a, b) in enumerate(word))
+                direct += probability * Z**min(hits) * U**(count-4)
+                checks += 1
+            for m, n in product(range(3), repeat=2):
+                pm, pn = [(1+bias)/2 for bias in biases]
+                outer = comb(2,m)*pm**m*(1-pm)**(2-m)*comb(2,n)*pn**n*(1-pn)**(2-n)
+                for i,j in product(range(m+1), range(n+1)):
+                    grouped += (outer * comb(m,i)*comb(n,j)/2**(m+n)
+                                * Z**min(i,j)*U**(2*(i+j)-m-n))
+            assert direct == grouped
+    return checks
+
+
+def signed_group_modes():
+    checks = 0
+    for n in range(1, 50):
+        for k in range(n+1):
+            masses = [comb(n,j)*k**j*(n-k)**(n-j) for j in range(n+1)]
+            assert sum(masses) == n**n and masses[k] == max(masses)
+            assert (1+n)*masses[k] >= n**n
+            checks += 1
+    return checks
+
 if __name__=="__main__":
+    print("Concrete two-slot literal words and signed-group modes", short_literal_records(), signed_group_modes())
     actual=conditional_table(False)
     upper=conditional_table(True)
     assert all(0 <= upper[i][j]-actual[i][j] <= F(1,UNIT)
