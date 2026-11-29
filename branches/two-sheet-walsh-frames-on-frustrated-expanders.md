@@ -59,7 +59,13 @@ Let \(C=\sum_x\pi(x)^2/Q(x)\) for the full native target \(\pi\) and proposal \(
                               C\ge 2^{22n}/(33^2 M).
 \]
 
-Even coverage of all 32 fixed phases can fail on a weak lift. Give a growing Ramanujan base just one twisted edge. This edge lies on a cycle since the base is connected and even-regular. The minimizing cost is one, while \(\lambda_{\max}(A_\tau)\ge6-4/n\). A nonfixed phase constant in this gauge has all-preferred mass \(g_j\ge R^{64}\), with a different preferred label from every fixed phase at every site. The preceding gas bounds give \(\sum W\le449\exp(n2^{-5257})\). For the same selection and edit class using fixed-phase strict majorities, the full moment is therefore at least \(2^{22n}R^{128}/(449^2M)\). With zero uniform candidates either omitted event gives infinite moment. The rare nonfixed charts account for these words in the exact sampler.
+Even coverage of all 32 fixed phases can fail on a weak lift. For each nonidentity involution the largest one-edge magnitude of any nonfixed phase is exactly 32. For the seven involutions fixing eight coordinates, the multiplicities at magnitudes \(0,32,64\) are \(32,384,32\). For the twelve fixing four coordinates, the multiplicities at \(0,16,32,64\) are \(96,256,64,32\). These are the same exhaustive 8,960 comparisons, retaining the actual absolute inner product. Frame conjugation preserves the spectrum.
+
+Choose a nonfixed phase attaining 32 in a minimizing gauge. The event that all \(n\) blocks equal its preferred projective type has unpartitioned mass exactly \(\rho(32)^k\). Its type differs from every fixed phase at every site even after undoing the gauge. The gas bounds give \(\sum W\le449\exp(n2^{-5257})\), including the flat case separately. On any nonflat twist assignment, the same selection and edit class using only fixed-phase strict majorities and \(M\) uniform candidates therefore has
+\[
+                     C\ \ge\ \frac{2^{22n}\rho(32)^{2k}}{449^2 M}.
+\]
+At the original fixed strengths this is exponential whenever \(k=o(n)\) and \(M\) is polynomial. In particular, a single twisted edge on a growing Ramanujan base has \(k=1\) because every edge of a connected even-regular graph lies on a cycle, and \(\lambda_{\max}(A_\tau)\ge6-4/n\). With zero uniform candidates either omitted event gives infinite moment. The rare nonfixed charts account for these words in the exact sampler.
 
 ## Reproducing the finite checks
 

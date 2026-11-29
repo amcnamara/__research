@@ -21,6 +21,7 @@ SWAP = tuple((v&12)|((v&1)<<1)|((v&2)>>1) for v in range(16))
 def orthogonal_involutions():
     odd = [v for v in range(16) if v.bit_count()%2]
     types = Counter()
+    spectra = Counter()
     examined = 0
     for basis in permutations(odd,4):
         if any((a&b).bit_count()%2 for a,b in combinations(basis,2)):
@@ -33,14 +34,20 @@ def orthogonal_involutions():
         action = tuple(j+1 for j in p)
         assert dual_return(action)==action
         fixed = 0
+        scores = Counter()
         for a,b in bent_phases():
             l,r = [project(permute_raw(v,action)) for v in (a,b)]
             assert (a==l)==(b==r) and (l,r) in bent_phases()
             fixed += l==a
+            scores[abs(power_sum(a,r))] += 1
             examined += 1
         types[sum(i==j for i,j in enumerate(p)),fixed] += 1
+        assert scores[64]==fixed
+        spectra[tuple(sorted(scores.items()))] += 1
     assert types=={(16,448):1,(8,32):7,(4,32):12}
-    return examined,sorted(types.items())
+    assert spectra=={((64,448),):1,((0,32),(32,384),(64,32)):7,
+                      ((0,96),(16,256),(32,64),(64,32)):12}
+    return examined,sorted(types.items()),sorted(spectra.items())
 
 
 def small_cover():
@@ -185,6 +192,30 @@ def signed_cut_controls():
     return budgets,boundaries
 
 
+def intermediate_gap():
+    graph = nx.complete_bipartite_graph(6,6)
+    marked = {(0,6)}
+    assert not signed_ceiling(graph,marked,F(9,2)) and signed_ceiling(graph,marked,F(23,4))
+    law = TwistedWalshLaw(two_sheet_source(graph,marked,SWAP))
+    assert not law.use_cut and law.residual_bits==30
+    k,switches = law.find_cut(1)
+    assert k==1
+    chart = law.alternating_chart(switches)
+    types = Counter()
+    for phase in bent_phases():
+        raw = chart.original_coordinates(tuple(phase[side] for side in law.shores))
+        magnitude = min(abs(law.edge_score(u,v,raw[u],raw[v])) for u,v,_,_ in law.edges)
+        types[magnitude] += 1
+        if magnitude==64:
+            assert law.majority(raw) is not None
+        elif types[magnitude]==1:
+            probability = law.residual_probability(raw)
+            assert 0 < probability <= 1
+            assert probability == (1<<(61*law.n))*relative_edge(law.ratio,magnitude)
+    assert sum(types.values())==448 and types[64]==32
+    return sorted(types.items())
+
+
 def weak_lift():
     graph = nx.complete_bipartite_graph(8,8)
     graph.remove_edges_from((i,8+(i+j)%8) for i in range(8) for j in (0,1))
@@ -260,6 +291,7 @@ if __name__=="__main__":
     print("base words, no-majority charges, squared kernels and deck orientations",*small_cover(),flush=True)
     print("shuffled clause scores, phase edges and cycle twists",*recovered(),flush=True)
     print("signed cut budgets and optimality boundaries",*signed_cut_controls(),flush=True)
+    print("intermediate lift magnitudes and phase counts",intermediate_gap(),flush=True)
     print("weak lift component products, singleton sums, rare return, rows, source names",*weak_lift(),flush=True)
     for decorated in (False,True):
         print("full microscopic rows, original names and native loss",decorated,*native(decorated),flush=True)
