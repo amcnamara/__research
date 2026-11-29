@@ -1,5 +1,9 @@
 # Research state
 
+## A second-level quantum certificate for the private parity squares · November 29, 2026
+
+In a connected print of $M=240q$ clauses with $k$ contradictory private squares, the first quantum word level passes perfectly and the second has rejection at least $k/(547560000M)$. A deterministic legal table gives matching order $k/M$. A separate transfer prices the degree and normalized coefficient mass of any supplied classical clause refutation, including fractional packings of overlapping proofs. The 168 private rows have an explicit degree-14 circuit with mass at most $2696855312167$. [Second-level certificate](branches/the-second-quantum-moment-level-detects-the-printed-parity-square.md) · [General transfer](branches/quantum-rejection-from-a-supplied-short-classical-clause-refutation.md) · [Literal proof circuit](branches/seven-quantum-word-levels-detect-the-split-parity-square-blocks.md)
+
 ## One affine sweep on distinct signed comparisons · November 29, 2026
 
 At the original degree and weak temperature, one fair-start affine sweep passes on connected expanding-cell inputs with every four-site mark distinct and measured rank fraction below $2/D$. The input-only sampler needs neither a planted reference nor a cell partition. Balanced signed half-edges give exponentially small conditional native failure after the marked fraction falls below $0.27$. This covers perfect sources with an extensive number of honest exceptions below density $2^{-48}$ on which both published uniform global interpolation rules are exponentially unlikely to be consistent. The graph on bags can have logarithmic girth; two measured raw sites still co-occur at each bag. [Distinct-mark component bound](branches/one-affine-sweep-on-distinct-four-site-marks-in-expanding-cells.md) · [Direct native word and interpolation costs](branches/direct-native-passage-with-balanced-half-edge-signs-on-distinct-marks.md)

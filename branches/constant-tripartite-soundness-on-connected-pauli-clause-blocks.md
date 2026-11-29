@@ -1,5 +1,7 @@
 # Constant tripartite soundness on connected Pauli clause blocks
 
+For singleton outputs the original private-square print is detected at level two of the quantum word hierarchy. The bound $k/(547560000M)$ allows $k$ contradictory squares mixed with even ones. Level one has an explicit perfect positive pair table, and the complete classical dilution strategy shows the $k/M$ dependence is sharp. [First detecting word level](the-second-quantum-moment-level-detects-the-printed-parity-square.md) · [Literal degree-14 refutation](seven-quantum-word-levels-detect-the-split-parity-square-blocks.md)
+
 There are growing connected proper five-occurrence formulas with old loss fraction $1/240$, a clause-walk gap uniformly bounded below, and an explicit perfect pair of quantum singleton responders. Every strategy for three quantum devices has a positive constant error in the original randomly selected pair test, even with three-label outputs. A separate satisfiable input shows that the $Q$ factor in the expected disagreement of the random-order sequential recording procedure is sharp in order. The first bound applies to every three-device strategy. The second applies to a specified extraction procedure on a supplied strategy. [Tripartite test and sequential reader](reading-a-reusable-sat-table-from-three-quantum-clause-responders.md)
 
 ## Local subgames at a constant density
