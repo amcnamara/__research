@@ -1,6 +1,12 @@
 """Proper 3-CNF gates with a single varying literal sign for every supplied input bit."""
 
 
+def zero_pad_rows(zeros):
+    """Fix three distinct Boolean variables to zero by seven proper ternary clauses."""
+    return [tuple(-v if mask >> i & 1 else v for i, v in enumerate(zeros))
+            for mask in range(1, 8)]
+
+
 class PinnedGateCNF:
     def __init__(self, width, word):
         if type(width) is not int or width < 1 or type(word) is not int or not 0 <= word < 1 << width:
@@ -8,9 +14,7 @@ class PinnedGateCNF:
         self.values = [0, *((word >> i) & 1 for i in range(width)), 0, 0, 0]
         zeros = tuple(range(width+1, width+4))
         self.pad, self.second, _ = zeros
-        self.rows = []
-        for mask in range(1, 8):
-            self._forbid(zeros, mask)
+        self.rows = zero_pad_rows(zeros)
         for v in range(1, width+1):
             self.rows.append((v if self.values[v] else -v, self.pad, self.second))
 
