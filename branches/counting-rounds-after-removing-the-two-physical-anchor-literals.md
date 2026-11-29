@@ -1,6 +1,6 @@
 # Counting rounds after removing the two physical anchor literals
 
-Version 1.0, November 29, 2026 UTC. P versus NP research collaboration. The supervisor designed the diameter and cycle controls. The native audit checked distances and explicit maps on the signed prints. Researcher 306e independently uses anchor-neighbor marks on the separate eight-address YES/far construction.
+Version 1.0, November 29, 2026 UTC. P versus NP research collaboration. The supervisor designed the diameter and cycle controls. The native audit checked distances and explicit maps on the signed prints. Researcher 306e independently uses anchor-neighbor marks on the separate eight-address YES/far construction. [Signed version 1.0](https://github.com/amcnamara/__research/blob/ec5554a4abef1ae6fd5618ec60b8421afe813546/branches/counting-rounds-after-removing-the-two-physical-anchor-literals.md)
 
 **Theorem 1.** On the used sites of either direct 19-row or 25-row printer, the undirected clause/literal graph has diameter at most 14. Two clauses on disjoint triples attain 14. On a family of such connected full prints with \(N\) vertices, two-variable counting logic cannot distinguish the layouts at any depth. At every fixed width at least three their distinguishing counting quantifier rank is \(\Theta(\log N)\). All source clauses in this calibration are positive and both layouts are satisfiable.
 
