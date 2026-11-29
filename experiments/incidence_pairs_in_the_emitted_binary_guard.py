@@ -81,9 +81,14 @@ class EmittedIncidences:
 
 def focal_ring_table(length,item,outside,beta=256):
     """Every incident ring wire including a direct seam wire, and the focal clause unary."""
+    return pair_ring_table(length,item.pair,outside,beta)
+
+
+def pair_ring_table(length,pair,outside,beta=256):
+    """Public ring factors for two emitted addresses without supplying their signed incidence."""
     w = integrated_guard_wire(beta)
-    a_site,c_site = item.pair
-    starts = {v for v in item.pair}|{(v-1)%length for v in item.pair}
+    a_site,c_site = pair
+    starts = set(pair)|{(v-1)%length for v in pair}
     base = outside&~((1<<a_site)|(1<<c_site))
     rows = []
     for a in (0,1):
