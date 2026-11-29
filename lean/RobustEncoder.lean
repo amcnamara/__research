@@ -49,7 +49,7 @@ theorem read_hub_section (F : Formula n) (c : Colors n) (x : Nat → Bool) (r : 
   rw [read_section F c x r _ (hub_listed F c h hh i hi)]
   rfl
 
-private theorem clean_local (q : Nat) (w v : Nat → Twin) (same : ∀ i, i<3*q → w i=v i) :
+theorem clean_local (q : Nat) (w v : Nat → Twin) (same : ∀ i, i<3*q → w i=v i) :
     cleanCharge q w = cleanCharge q v := by
   apply total_congr; intro s hs
   obtain ⟨a,ha,bs⟩ := List.mem_flatMap.mp hs

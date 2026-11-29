@@ -20,3 +20,19 @@ For any assignment of the active twin bits, let the preferred bit of each of its
 The theorem accepts any function from losses to natural weights. Specializing to \(a^h b^{16-h}\) and dividing by \(b^{16}\) gives \(8z^4(1+6z^4+z^8)\) and \(8z^4(4z^2+4z^6)\) at \(z=a/b\). The eight preimages per even orientation and the absolute multiplicities are retained. Lean also checks a local pairing. The differences of the first three preferences determine a high-bit shift matching them. At most one crossing remains different, so the total crossing cost changes by at most two. Shifting both local records by the same high choices leaves the alignment unchanged, including when the two arguments are exchanged. [Exact gate sum and pairing](../lean/RobustPositiveGate.lean)
 
 The independent archive replay of the original calculation returned 223 true syndrome slices, including 180 with a changed gate table, and all nine absolute partition comparisons from 3,072 literal crossing words. The absolute tests include both original native activities and \(z=1/8\). [Finite replay](../experiments/check_positive_wire_contraction_for_the_robust_row_mean.py)
+
+## An involution on the full raw word
+
+Fix a representative \(u\) of any feasible syndrome. First add a clean word to \(u\) so its wire slopes agree with the rounded wire majorities and its six gate high bits cancel the representative's high bits at the selected module sites. The result \(d\) vanishes on the active twin bits of every unmarked gate. The clean word uses the actual shared gate attachments and hub seams. The six high bits at each gate are free even after all the wire slopes have been chosen. [Numbered section](../lean/RobustSyndromeSection.lean)
+
+For an arbitrary word \(x\), compare the four crossing preferences at \(x\) and \(x+d\). Add the clean high-bit shift that aligns their first three preferences, independently at every gate. Call the result \(T_u x\). The same shift works after exchanging the two words and adding the common high-bit shift. Thus \(T_u^2 x=x\). It toggles the clean syndrome by that of \(u\) and changes the crossing loss by at most \(2b\), where \(b\) counts the marked gates of \(u\). Packing all raw sites in their numbered order gives a permutation of the finite Boolean cube. In particular every feasible clean syndrome has exactly the zero-syndrome multiplicity, including all free hub variables. [Row identity and involution](../lean/RobustSyndromePairing.lean) · [Named finite fibers](../lean/RobustSyndromeFiber.lean)
+
+If \(x\) has the same syndrome as \(u\), of Hamming weight \(k\), then
+
+\[
+ k-2b\ \le\ H(x)-H(T_u x)\ \le\ k+2b,\qquad 4b\le k.
+\]
+
+The paired words therefore give the pointwise lower bound \(k-2\lfloor k/4\rfloor\) on this difference, and each syndrome slice has mass at most \(z^{\lceil k/2\rceil}Z_0(z)\) for \(0\le z\le1\). This includes exact cumulative counts below any integer loss threshold by transporting the counted words through the same permutation. No activity enters its construction. [Matched losses and masses](../lean/RobustPositivePartition.lean)
+
+Write \(z=a/b'\) with \(b'>0\). Lean proves the division-free partition comparison for every rational upper bound \(u'/v\in[0,1]\) with \(a v^2\le b' u'^2\). If \(s_C\) counts the clean rows, the two homogeneous numerators satisfy \(Z_0\le Z\) and \(v^{s_C} Z\le (v+u')^{s_C}Z_0\). The proof partitions the actual raw cube by every clean row bit, gives empty slices weight zero, and sums the resulting binomial bound. Taking rational upper bounds decreasing to \(\sqrt z\) yields \(Z\le(1+\sqrt z)^{s_C}Z_0\). Polynomial continuity extends the statement from rational activities to all real \(z\in[0,1]\). The integer inequalities are the kernel-checked declarations. [Finite binomial sum](../lean/PositiveSyndromeSum.lean) · [Full comparison](../lean/RobustPositivePartition.lean)

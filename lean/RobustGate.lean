@@ -88,7 +88,7 @@ theorem gate_baseline (w : LocalBits) (inv : Bool) : 4 ≤ gateCharge w inv := b
 private theorem reconstruct (p : Twin) : pair p.1 (slope p)=p := by
   rcases p with ⟨a,b⟩; cases a <;> cases b <;> rfl
 
-private theorem active_uniform (w : LocalBits) (d : Fin 6 → Bool) (m : Fin 6) (t : Bool)
+theorem active_uniform (w : LocalBits) (d : Fin 6 → Bool) (m : Fin 6) (t : Bool)
     (hc : cleanCharge 5 (w m)=0) (hd : slope (w m (attachIndex m))=d m) :
     active w m t=pair (w m (5*(m.val/2))).1 (d m) := by
   have geom : ∀ (j : Fin 6) (t : Bool), activeIndex j t < 15 ∧
@@ -159,10 +159,10 @@ def gateSection (r x y z inv : Bool) : LocalBits := fun m =>
   let d := wireSlopes r x y z
   moduleSection m (exportHigh d inv m) (d m)
 
-private theorem section_clean : ∀ (m : Fin 6) (a d : Bool),
+theorem section_clean : ∀ (m : Fin 6) (a d : Bool),
     cleanCharge 5 (moduleSection m a d) = 0 := by decide
 
-private theorem section_active : ∀ (m : Fin 6) (t a d : Bool),
+theorem section_active : ∀ (m : Fin 6) (t a d : Bool),
     moduleSection m a d (activeIndex m t) = pair a d := by decide
 
 theorem section_attach : ∀ (m : Fin 6) (a d : Bool),

@@ -15,8 +15,18 @@ CHECKED = (
     "RobustLift.four_charged_hubs", "RobustLift.Positive.five_gap",
     "RobustLift.Positive.marks_paid", "RobustLift.Positive.literal_gate_sum",
     "RobustLift.Positive.paired_cross_charge", "RobustLift.Positive.align_same_shift",
+    "RobustLift.Positive.free_active", "RobustLift.Positive.free_clean",
+    "RobustLift.Positive.mate_twice", "RobustLift.Positive.mate_row",
+    "RobustLift.Positive.paired_cross_loss", "RobustLift.Positive.kernel_multiplicity",
+    "RobustLift.Positive.matched_loss", "RobustLift.Positive.matched_atom",
+    "RobustLift.Positive.coset_mass", "RobustLift.Positive.all_slices",
+    "RobustLift.Positive.partition_comparison",
 )
-POSITIVE = ("RobustSyndromeCharge", "RobustPositiveGate")
+POSITIVE = (
+    "RobustSyndromeCharge", "RobustPositiveGate", "RobustSyndromeSection",
+    "PositiveSyndromeSum", "RobustSyndromePairing", "RobustSyndromeFiber",
+    "RobustPositivePartition",
+)
 
 
 def verify(executable):
