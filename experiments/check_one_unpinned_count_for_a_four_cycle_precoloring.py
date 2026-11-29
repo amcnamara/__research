@@ -18,7 +18,7 @@ from planar_four_terminal_coloring_relations import primitives
 from regular_completions_on_half_clique_permissions import color_from_half_set, half_set_from_color
 
 
-def contract(graph):
+def contract(graph,pins=()):
     """Contract literal degree-three vertex tensors over actual named physical edges."""
     net = graph.copy()
     values = np.zeros((3,3,3),dtype=object)
@@ -26,7 +26,19 @@ def contract(graph):
         values[order] = 1
     labels = {v:tuple(edge(v,w) for w in graph[v]) for v in graph}
     scopes = {v:set(slots) for v,slots in labels.items()}
+    marked = frozenset(pins)
+    if not marked<=set().union(*scopes.values()):
+        raise ValueError("pin outside the physical graph")
     tensors = dict.fromkeys(graph,values)
+    for v in graph:
+        if marked & scopes[v]:
+            tensor = values.copy()
+            for slot,e in enumerate(labels[v]):
+                if e in marked:
+                    indexer = [slice(None)]*3
+                    indexer[slot] = 2
+                    tensor[tuple(indexer)] = 0
+            tensors[v] = tensor
     index = max(graph)+1
     widest = 3
     while len(net)>1:
