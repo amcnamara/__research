@@ -56,7 +56,7 @@ private theorem rounded_slope (F : Formula n) (c : Colors n) (w : Nat → Bool) 
   have bit : ∀ a b : Bool, (a ^^ (b ^^ a))=b := by decide
   exact bit _ _
 
-private theorem good_touch (F : Formula n) (c : Colors n) (w : Nat → Bool) (g : GateID n)
+theorem good_touch (F : Formula n) (c : Colors n) (w : Nat → Bool) (g : GateID n)
     (h : badTouches F c w g=0) (m : Fin 6) :
     slope (gateBits F c w g m (attachIndex m)) = offset F c w (label F (g,m)) := by
   let p := placed F (g,m)
@@ -85,18 +85,23 @@ private theorem gate_bill (F : Formula n) (c : Colors n) (w : Nat → Bool) (g :
     have cap : gateLoss (atGate F g) (decoded F c w)≤1 := bit _
     omega
 
-private theorem all_bills (gap : MGGGap) (F : Formula n) (c : Colors n) (w : Nat → Bool) :
-    2*total (badHub F c w) (hubs F) ≤ total (atHubCost F c w) (hubs F) := by
+theorem four_hub_bills (gap : MGGGap) (F : Formula n) (c : Colors n) (w : Nat → Bool) :
+    4*total (badHub F c w) (hubs F) ≤ total (atHubCost F c w) (hubs F) := by
   rw [←total_mul,hubs,paired,total_flatMap,total_flatMap]
   apply total_le; intro k _
   rw [total_map,total_map,total_mul]
-  apply charged_hubs gap (side F k) (square_bounds _).1 (fun v => hubBits F c w (k,v))
+  apply four_charged_hubs gap (side F k) (square_bounds _).1 (fun v => hubBits F c w (k,v))
   intro v hv j a b ha hb
   obtain ⟨i,shared⟩ := common_wire_pin F c k v hv j
   have same := congrArg (fun q => slope (readPair w q)) shared
   exact (opinion_some _ ha i).symm.trans (same.trans (opinion_some _ hb i))
 
-private theorem touch_sum (F : Formula n) (c : Colors n) (w : Nat → Bool) :
+private theorem all_bills (gap : MGGGap) (F : Formula n) (c : Colors n) (w : Nat → Bool) :
+    2*total (badHub F c w) (hubs F) ≤ total (atHubCost F c w) (hubs F) := by
+  have bound := four_hub_bills gap F c w
+  omega
+
+theorem touch_sum (F : Formula n) (c : Colors n) (w : Nat → Bool) :
     total (badHub F c w) ((occurrences F).map (placed F)) = total (badTouches F c w) (gates F) := by
   rw [total_map,occurrences,paired,total_flatMap]
   apply total_congr; intro g _

@@ -152,9 +152,9 @@ private theorem missed_count (xs : List Nat) (t : Nat → Opinion) (d : Bool) :
   | none => cases d <;> decide
   | some b => cases b <;> cases d <;> decide
 
-theorem charged_hubs (gap : MGGGap) (s : Nat) (hs : 0<s) (h : Nat → Nat → Twin)
+theorem four_charged_hubs (gap : MGGGap) (s : Nat) (hs : 0<s) (h : Nat → Nat → Twin)
     (agree : ∀ v ∈ vertices s, ∀ j, compatible (opinion (h v)) (opinion (h (neighbor s v j)))) :
-    2*total (fun v => missed (opinion (h v)) (majority (vertices s) (fun u => opinion (h u)))) (vertices s) ≤
+    4*total (fun v => missed (opinion (h v)) (majority (vertices s) (fun u => opinion (h u)))) (vertices s) ≤
     total (fun v => cleanCharge 13 (h v)) (vertices s) := by
   let t := fun v => opinion (h v)
   let xs := vertices s
@@ -169,16 +169,23 @@ theorem charged_hubs (gap : MGGGap) (s : Nat) (hs : 0<s) (h : Nat → Nat → Tw
     by_cases empty : t v=none
     · simpa [empty] using opinion_none (h v) empty
     · simp [empty]
-  change 2*total (fun v => missed (t v) (majority xs t)) xs ≤ _
+  change 4*total (fun v => missed (t v) (majority xs t)) xs ≤ _
   rw [missed_count]
   by_cases lt : a<b
   · have d : majority xs t=true := decide_eq_true lt
     rw [d,Nat.min_eq_left (by omega : a≤b)] at *
-    change 2*(f+a) ≤ total (fun v => cleanCharge 13 (h v)) xs
+    change 4*(f+a) ≤ total (fun v => cleanCharge 13 (h v)) xs
     omega
   · have d : majority xs t=false := decide_eq_false lt
     rw [d,Nat.min_eq_right (by omega : b≤a)] at *
-    change 2*(f+b) ≤ total (fun v => cleanCharge 13 (h v)) xs
+    change 4*(f+b) ≤ total (fun v => cleanCharge 13 (h v)) xs
     omega
+
+theorem charged_hubs (gap : MGGGap) (s : Nat) (hs : 0<s) (h : Nat → Nat → Twin)
+    (agree : ∀ v ∈ vertices s, ∀ j, compatible (opinion (h v)) (opinion (h (neighbor s v j)))) :
+    2*total (fun v => missed (opinion (h v)) (majority (vertices s) (fun u => opinion (h u)))) (vertices s) ≤
+    total (fun v => cleanCharge 13 (h v)) (vertices s) := by
+  have bound := four_charged_hubs gap s hs h agree
+  omega
 
 end RobustLift
