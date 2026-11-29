@@ -1,0 +1,45 @@
+# Boolean search on a single closed quaternary packet tree
+
+There is a polynomial-time reduction from Boolean 3-SAT to perfect satisfiability of the original shuffled signed addition clauses with the following joint guarantees. All packets have precisely sixteen ternary clauses and distinct registers. Two packets share at most one register. Delete the registers occurring at least three times. Every remaining register occurs twice, and these registers form **one tree** on all the packets. Every feasible assignment to the deleted registers has exactly one completion. Deciding whether any such assignment exists is NP-complete. Counting the named witnesses recovers the exact number of satisfying Boolean words by a known power-of-two division.
+
+The finite term-equation problem has an established complexity literature. We give the compiled terms explicitly because the repeated-variable incidences, tree promise, private multiplicity and native loss are part of this statement. An earlier degree-three quaternary search reduction has a different incidence promise. The present construction allows some of the original Boolean registers to have growing occurrence. [Gorazd and Krzaczkowski, *Term Equation Satisfiability over Finite Algebras*](https://doi.org/10.1142/S021819671000600X) · [Degree-three reference reduction](a-single-port-order-for-quaternary-witness-search.md) · [Positive small-cluster theorem](uniform-quaternary-witnesses-with-repeated-registers.md)
+
+## Repeated leaves with a legal named print
+
+Represent Boolean \(b\) by \(2b\in\mathbb Z/4\), and let \(\sigma\) swap a digit's two ordinary bits. Complementing a Boolean uses the permitted frame \(z\mapsto z+2\). At a literal occurrence on the original raw register \(x\), introduce two fresh external digits \(d,e\). Form the left-associated sum of the twelve operands \((x,d,e)^4\), subtracting the fourth \(x\). There are eleven additions, and the result is \(2x\bmod4\) for all 64 assignments. The subtraction \(w=u-x\) is printed as \(w+x=u\). A negative literal complements the resulting wire by its frame. For a constant-zero term take \((d,e,f)^4\) with three independent fresh digits and all plus signs. All external digits in either term occur at least four times. None is pinned.
+
+The first packet of a term uses two distinct external digits. The next uses the third one. Each later packet uses one external digit and two fresh-tree wires, and two consecutive such packets use different external digits. Nonconsecutive packets can share only one external digit. Distinct literal terms have separate private external digits and can share only \(x\). The constant terms have their own digits. The tags “external” and “private” here refer respectively to occurrence in the residual construction and to allocation by this occurrence. All digits and both helper bits of every packet belong to the ordinary received witness.
+
+For Boolean-valued terms \(u,v\), use the identity
+
+\[
+   {\rm AND}(u,v)=2\,\sigma\bigl(\sigma(u)+\sigma(v)\bmod4\bigr)\bmod4 .
+\]
+
+The inner sum of two digits in \(\{0,1\}\) has high bit one exactly when both bits are one. The swap moves that bit to the low position, and doubling projects it. Implement the doubling by constructing two fresh copies of the entire inner sum, applying the output swap to each, and adding them. Each copy allocates fresh literal-term auxiliary digits and fresh internal wires. Only the actual Boolean input digits are shared. Use De Morgan's identity for OR. All four-value frames used by the printer are bit swaps and bit complements, which require no XOR-alias clauses.
+
+Balance the conjunction of the clauses and use a depth-two OR for each clause. If there are \(m\) clauses, a clause is expanded into at most \(2^{\lceil\log_2m\rceil}\le2m\) copies during conjunction expansion. One clause needs ten literal terms, including repeated occurrences in its OR evaluation. Thus the final number \(K\) of expanded literal terms is at most \(20m^2\). Place two fresh zero terms \(A,B\) at the root and print \(F+A=B+2\). This last packet passes exactly when \(F=2\).
+
+The combining tree above the \(K\) literal terms has \(K-1\) binary addition nodes. Including the leaf terms, zero terms and root gives \(P=12K+22\) packets, \(16P\) original clauses and \(P-1\) internal wires. Each of those wires has precisely one use at its child and one at its parent. They connect all packets in a tree. Every other register occurs at least four times. All upper packets use distinct wires and meet only their adjacent packets along those wires. Together with the term-level check this proves the promised linearity. The usual packet recognition recovers the cover from shuffled clauses: on this linear alias-free family the carry and bridge assignment is unique, and two different bare registers cannot have the same incidence footprint because each footprint has at least two packets. [Decoder and uniqueness argument](recovering-quaternary-registers-from-unlabelled-signed-clauses.md) · [Formula printer and named lift](../experiments/boolean_formulas_in_one_quaternary_tree.py)
+
+## Multiplicity, verifier and physical readout
+
+For \(v\) original Boolean variables, fixing their low bits leaves \(2^v\) choices of high bits and \(4^{2K+6}\) free auxiliary external assignments. Given all these digits, evaluate the tree once. Functional invertibility also applies at the reversed subtraction packet. Every proper calculation has a unique completion of the two private arithmetic bits per packet. The exact count is
+
+\[
+               2^v\,4^{2K+6}\,\#\mathrm{SAT}(F).
+\]
+
+No unused names are required. For every fixed set of external digits the minimum literal loss equals the indicator that the Boolean word fails. If the word passes, the evaluation attains loss zero. If it fails, any zero-loss fill would have to agree on every computational wire and then satisfy the root, which is impossible. The honest evaluation in this case disagrees only on the high output bit at the root, losing one of its four closing rows. Both bare and decorated five-row native printers preserve this exact minimum, with either anchor orientation, by their per-clause lower bound and attaining map. Thus the broad three-per-32 verifier admits an immediate passing word even on NO. The hardness here concerns perfect words. [Native attaining map and per-clause bound](../experiments/learning_quaternary_witness_codes.py)
+
+For an always-feasible instance introduce a Boolean switch \(s\) and use the balanced formula
+
+\[
+        (\neg s\land\textstyle\bigwedge_j\neg x_j)\ \lor\ (s\land F(x)).
+\]
+
+It still has logarithmic depth and polynomial expansion. At \(s=0\) there is one Boolean word, and at \(s=1\) there are \(\#\mathrm{SAT}(F)\). All have equal full named multiplicity, and the all-zero external assignment supplies a known complete reference. Under uniform witnesses the switch-one probability is \(\#\mathrm{SAT}(F)/(1+\#\mathrm{SAT}(F))\). Free auxiliary digits give many different named realizations of the reference Boolean word, so the deciding event verifies the switch and the source formula.
+
+On the balanced physical image let \(A\) be the maximizing orientations, \(M\) the program row count and \(\eta\) the within-maximum log distortion. Every Boolean low word has the same number of maximizing lifts. On YES the target probability of a verified switch-one maximum is at least \(1/[2(e^\eta+e^{-16M})]\). On NO it is zero. This is the previous native mass comparison applied to the displayed fibers. For any proposal of polynomial reverse second moment \(C\), its event probability on YES is at least the square of this target bound divided by \(C\). The switch and the original CNF can be checked from the proposed decoded bits. A uniform polynomial quantum generator satisfying this bound on every such YES input would place SAT in BQP by repetition, hence imply \(\mathrm{P}=\mathrm{NP}\) under the external premise \(\mathrm{P}=\mathrm{BQP}\). Existence of that generator is a further unproved hypothesis. A classical exact polynomial-expected uniform witness sampler on this always-feasible class would put SAT in RP by truncation and verification. [Balanced physical multiplicities and complementary mass](completing-uniform-witnesses-on-the-balanced-physical-template.md)
+
+The checker reads the unlabelled scopes, verifies every register pair's incidence, and scores 365,504 original clauses and 399,872 bare/decorated microscopic clauses. The one-clause example has 142 packets and seven feasible Boolean words. The two-clause contradiction has 502 packets and none. A switched one-variable positive and a switched contradiction have respectively two and one accepted switch/input words. A separate three-clause instance has 19,552 rows and five accepted words. The same supplied lift attains its zero-or-one loss after row and literal shuffling, and the small positive example was also independently renamed. [Literal checker](../experiments/check_boolean_formulas_in_one_quaternary_tree.py)
