@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**One-shore best responses for signed binary residuals.** The expected loss after optimizing the remaining site is a binomial absolute deviation. Conditional expectation turns the signed means into a deterministic word. Enumerating all incident sign masks gives a matching worst-case completion price under a chosen majority pin. [The sharp degree-nine theorem](../branches/rounding-one-shore-after-literal-majority-pins.md)
+
 **From overlapping row covers to the optimal full sampling fraction.** A six-state transfer counts the marks in the positive square-root amplitude, including the exceptional winding case. Fair shared bits split the general purification energy into finite segment programs. Their diagonal duals yield the query converse, and the primal states give a polynomial preparation at every fixed margin. A two-row phase change proves strict suboptimality of the positive state. [Proof and controls](../branches/whole-row-queries-on-a-switched-loose-clause-cycle.md)
 
 **Coherent queries and rare private-field types.** The signed-row Walsh restriction yields a diagonal tensor test. Perron scaling on each field gives a matching return exponent for joint empirical types. Integer Walsh sums on those types prepare the rare branches at a hard query cap, and sign-free conditional filling transfers the reverse-moment bound to the entire printed word. [Threshold and proof](../branches/whole-row-query-threshold-for-complete-private-field-moments.md)

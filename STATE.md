@@ -1,5 +1,9 @@
 # Research state
 
+## Majority pins and exact best responses on a bipartite residual · November 29, 2026
+
+On a tripartite ternary source, pin one shore by literal majority. If the residual graph is simple and its maximum degree on either remaining shore is at most nine, deterministic conditional rounding produces a word strictly below the original 3s/32 cutoff. The guarantee is sharp: a connected linear satisfiable source at degree ten has pinned minimum 19,300 against cutoff 19,296. Both wrong-vote signings of the 17,152-row fixture admit passing words for all 24 pin and orientation choices. [Decoder, scores and original physical lifts](branches/rounding-one-shore-after-literal-majority-pins.md)
+
 ## Whole-row queries on an overlapping clause cycle · November 29, 2026
 
 The optimal coherent fractions for a full draw in vanishing total variation on the positive loose clause cycle are 0.387281238291724 bare and 0.409525820768864 decorated, to the displayed precision. Raw-only draws use at most 0.208012145372 and 0.240378346075, respectively. A positive density of length-two segments proves that the square-root projection has strictly higher cost, by less than $2^{-127}$ per row. A six-state transfer and finite segment optimizations certify the full fractions to 35 decimal places. Below threshold by a fixed margin most switches have exponential reverse moment. [Theorem, gates and exact controls](branches/whole-row-queries-on-a-switched-loose-clause-cycle.md)
