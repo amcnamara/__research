@@ -1,5 +1,9 @@
 # Research state
 
+## Certifying the mean after individual clause edits · November 29, 2026
+
+At every fixed positive critical density, a Boolean relaxation and a scored old word now bracket both registered physical means on simple fair or noisy planted ternary parities. With high probability the same sample tolerates every set of at most $2^{-24}m$ arbitrary original OR edits, including edits that break its four-clause groups. Up to $m/256$ edits still permit a verified strict pass at planted bias at least $3/4$. On arbitrary proper inputs the interval remains sound and the algorithm may abstain. Statistical tightness invokes Schmidhuber and Hastings, v1 Theorem 2.5. [Proof and actual readouts](branches/certifying-the-physical-mean-after-adversarial-ordinary-clause-edits.md)
+
 ## One hidden gauge at critical uniform error · November 29, 2026
 
 On $q$ distinct uniform ternary parity scopes with either fair labels or a planted sign word at $1/8$ noise, the best one-class loss error is $\Theta(\sqrt{qn})$ with high probability. Both physical means separate at the original precision. At every fixed $q/n^{3/2}\to c>0$, boundedly many label reads suffice for the readout after inspecting the scopes, and a polynomial computation using the entire input recovers all planted bits. Below the scale the label moments match through order $\Omega(n^3/q^2)$ with high probability. On a connected family with $o(\sqrt{qn})$ discarded scopes, every small product with at most two exposed signs disappears while the physical gap persists. [Hidden gauge and critical readout](branches/one-hidden-permutation-gauge-at-the-critical-loss-error.md) · [Full critical-density decoder](branches/recovering-the-hidden-parity-word-at-every-fixed-critical-density.md)

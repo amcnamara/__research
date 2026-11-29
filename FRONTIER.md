@@ -112,7 +112,7 @@ Above the cubic or quadratic orbit-size threshold the sufficient finite paramete
 
 ## A physical certificate on perturbed noisy-parity rows · November 29, 2026
 
-One latent class on simple noisy ternary parities now has a named decoder and calibrated model readout at any fixed positive critical density. Deleting a vanishing fraction of rows can suppress all bounded products used by either procedure. Test whether a fixed-degree signed relaxation gives an input-checkable lower bound on actual old loss and a named word on the same perturbed instances. A strong refutation of random fair parities would need to control both planted sign noise and the discrepancy of the random scopes from a complete cubic. [Hidden gauge and critical readout](branches/one-hidden-permutation-gauge-at-the-critical-loss-error.md) · [Full critical-density decoder](branches/recovering-the-hidden-parity-word-at-every-fixed-critical-density.md)
+Both physical precisions now follow from a fixed-degree certificate on every sufficiently small perturbation of a typical clean fair or planted input, including the connected expurgation. The next test is uniform over all signings on one typical support. Bound the squared rounding loss by comparing products of conditioned moment sequences on the sampled triples and on the complete triple population. [Proof and actual readouts](branches/certifying-the-physical-mean-after-adversarial-ordinary-clause-edits.md)
 
 ## First tests under the research portfolio
 
