@@ -11,6 +11,7 @@ from joint_projection_clause_forest import binary_word, horn_word, minimal_claus
 from recover_signed_stars_from_pauli_fibers import recover
 from recovering_signed_five_row_paths import recover_printed_junctions
 from removing_copy_indices_from_complete_signed_stars import components, remove_indices
+from rounding_named_pauli_clause_measurements import ordinary_loss
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
 
 
@@ -233,10 +234,17 @@ class NativeQueryBanks:
         observed = ObservedBanks.from_signed_stars(indices.weights)
         return cls(printed, clauses, decorated, mapping, pauli, indices, observed.identify(anchor_size))
 
-    def lift(self, raw):
+    def lift_with_loss(self, raw):
         indexed = {v: raw[abs(w)] ^ (w < 0) for v, w in self.indices.signed_name.items()}
         fine = self.pauli.lift(extend_bridges(self.pauli.weights, indexed))
-        return _physical_word(self.printed, self.clauses, self.decorated, self.mapping, fine, 0)
+        lost = ordinary_loss(self.clauses, fine)
+        return _physical_word(self.printed, self.clauses, self.decorated, self.mapping, fine, lost), lost
+
+    def lift(self, raw):
+        word, lost = self.lift_with_loss(raw)
+        if lost:
+            raise ArithmeticError("the selected evaluations did not give a perfect native word")
+        return word
 
 
 def native_selector_word(printed, anchor_size=5, repeated=False):
