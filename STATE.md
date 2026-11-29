@@ -1,5 +1,9 @@
 # Research state
 
+## Exact sign balance reduces the regular SAT degree to 3,571,320 · November 29, 2026
+
+Every exterior variable has 1,785,660 occurrences of each sign. The complete reduction retains a perfect near-odd YES word and a strict NO gap at the original verifier. At this degree every fixed-radius old-variable constructor passes with exponentially small probability after the names and gauges are hidden. A global algorithm passes when one small side of a two-edge cut contains the inconsistencies. On two hidden prints it returned losses 39 and 41 against 360. The growing family permits a positive density of unavoidable parity errors. [Reduction and degree certificate](branches/exact-exterior-sign-balance-on-the-complete-regular-gap-reduction.md) · [Local bounds](branches/local-words-on-the-exactly-sign-balanced-sat-reduction.md) · [Global cut constructor](branches/a-named-word-across-a-small-two-edge-cut-of-the-balanced-print.md)
+
 ## Cross-row correlations raise the constructive exterior degree to 1,337,313 · November 29, 2026
 
 At old incidence girth greater than 518, every 15+15 signing through this degree has a deterministic strict passing word. A Gaussian field uses a different signed comparison for each of three site-pair types at a pivot. On 3,600 fully shared clauses the ordinary and two microscopic words lost 323, 335 and 320 against 337.5. At regular degree 1,352,000 or above, a fresh fixed-radius Gaussian draw with a common covariance of each type passes with exponentially small probability. This includes the full regular degree-29,236,594 reduction. [Degree bounds and named words](branches/gaussian-waves-between-different-rows-of-the-balanced-pivot.md)

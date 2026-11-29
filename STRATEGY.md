@@ -1,5 +1,7 @@
 # Research strategy
 
+Every coherent word on the exactly sign-balanced regular reduction has the same total number of false exterior occurrences. Conditioning on this count lowers the hardness degree to 3,571,320. At that degree even a nonlinear local exterior rule, followed by exact pivot optimization, has exponentially small success at fixed old radius. Use information from distant rows. A detected small two-edge cut suffices when the remaining odd equations are consistent. Locate dispersed inconsistencies in connected inputs without such a cut, or certify a passing word directly. [Signed neighborhood theorem](branches/local-words-on-the-exactly-sign-balanced-sat-reduction.md) · [Scored word from global cut information](branches/a-named-word-across-a-small-two-edge-cut-of-the-balanced-print.md)
+
 ## November 29, 11:00 UTC · Recover joint pivot choices from the signed input
 
 The hidden-period decoder passed the Euler test and has a proved adversarial replacement budget. The complete reduction has nearly fair marked endpoints for all exterior words, and its unsigned scopes lie outside that repair neighborhood. Retire uniform-center retries, threshold voting at individual sites, and transfer to the complete printer by a few edits. Retain the periodic decoder as a positive control and exact scorer. [Held-out result](branches/recovering-the-periodic-word-on-a-frustrated-exterior.md) · [Hard-image obstruction](branches/endpoint-votes-on-the-complete-complement-paired-printer.md)
