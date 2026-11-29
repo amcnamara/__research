@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering an ordinary SAT witness from contextual lists · November 29, 2026
+
+With $u$ copies and compatible odd right lists of size $K\le u$, at most $(m+c)(K+1)/2$ sparse replies recover an exact old witness deterministically on a formula with $m$ clauses and $c$ incidence components. A clauses-only mixed-sign ring gives three contextual labels whose one-site marginals miss at least $2m/5$ rows. The decoded dictator loses zero on both native prints. At cap three the repetition threshold is sharp. An explicit connected five-occurrence family of minimum loss $m/1470$ has a shared width-three answer to every two-copy question. [Exact sparse-list decoder](branches/extracting-an-old-sat-witness-from-small-odd-lists-on-repeated-questions.md) · [Sharp three-copy threshold](branches/three-odd-labels-can-answer-two-copies-of-an-unsatisfiable-degree-five-formula.md)
+
 ## What one cyclic mark certifies on the actual signed lift · November 29, 2026
 
 The compiler's fixed mark estimates all 225 opposite-bank comparisons to within $1/400$ for every exterior word simultaneously. Reordering entire copies preserves the exact signed matching even for disagreeing clones. A separate lower-tail estimate from the 66 possible pivot counts certifies a strict native pass for any attainable marked profile of weight at most $30967P/100000$, with failure at most $\exp(-7\cdot10^{-8}P)$ over the matching and with all successful repairs covered. The error bound verifies the sampling premise of the earlier $337/1100$ Lean theorem. [Exact matching, finite counterexample and numbered threshold](branches/cyclic-marks-under-the-exact-signed-socket-measure.md)
