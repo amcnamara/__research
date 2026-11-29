@@ -216,6 +216,56 @@ def canonical_splices():
     return cases,seams
 
 
+def separated_pairs():
+    """Condition the two physical reward bonds on both neighboring separator values."""
+    counted = averaged = 0
+    strength = 3
+    weak = F(65,64)
+    for gauge in range(4):
+        strip = RewardStrip(1,6,[(gauge>>(v%2))&1 for v in range(6)],2,strength)
+        first,second = strip.unary[1:3]
+        link = strip.links[1,2]
+        x,y = next((x,y) for x,y in product(STATES,repeat=2) if first[x]==max(first)
+                   and second[y]==max(second) and link[x][y]==strength**2)
+        assert [link[x][y],link[x^15][y],link[x][y^15],link[x^15][y^15]]==[
+            strength**2,1,1,strength**2]
+        for left,right in product(STATES,repeat=2):
+            a = [first[i]*strip.links[0,1][left][i] for i in STATES]
+            b = [second[j]*strip.links[2,3][j][right] for j in STATES]
+            total = sum(a[i]*b[j]*link[i][j] for i,j in product(STATES,repeat=2))
+            face = [a[i]*b[j]*link[i][j] for i,j in ((x,y),(x^15,y),(x,y^15),(x^15,y^15))]
+            assert face[0]*face[3]==strength**4*face[1]*face[2]
+            assert min(face)*256*strength**6>=total
+            counted += 1
+        # Couple these two cells weakly to the other free pair; explicitly average
+        # over its entire state, a one-cell prefix, or a completely revealed pair.
+        left,right = 2,9
+        hidden = {(i,j):strip.unary[4][i]*strip.unary[5][j]
+                   *strip.links[3,4][right][i]*strip.links[4,5][i][j]
+                   for i,j in product(STATES,repeat=2)}
+        for pins in ((),(7,),(7,13)):
+            bins = [sum(w for ij,w in hidden.items() if ij[:len(pins)]==pins
+                        and ((ij[0]^ij[1])&1)==bit) for bit in (0,1)]
+            table = []
+            for i in STATES:
+                row = []
+                for j in STATES:
+                    parity = (i^j)&1
+                    row.append(strip.unary[1][i]*strip.unary[2][j]*link[i][j]
+                               *strip.links[0,1][left][i]*strip.links[2,3][j][right]
+                               *(weak*bins[parity]+bins[1-parity]))
+                table.append(row)
+            total = sum(map(sum,table))
+            face = [table[i][j] for i,j in ((x,y),(x^15,y),(x,y^15),(x^15,y^15))]
+            assert face[0]*face[3]>=F(strength**4,weak**2)*face[1]*face[2]
+            assert min(face)*256*strength**6*weak>=total
+            ratios = [sum(table[i])*sum(row[j] for row in table)/(total*table[i][j])
+                      for i,j in ((x,y),(x^15,y),(x,y^15),(x^15,y^15))]
+            assert min(ratios)<=F(1,2) or max(ratios)>=2
+            averaged += 256
+    return counted,averaged
+
+
 def original_strengths():
     g,h,u,v = calibrated_bounds()
     assert g*h==64
@@ -255,5 +305,6 @@ if __name__=="__main__":
     print("corridor pin sets, coverage tests, exterior-window counts, double contacts",
           *arbitrary_pins(),flush=True)
     print("splice pairs and prefix comparisons",*canonical_splices(),flush=True)
+    print("ground-orientation odds across separator pins and averaged pair atoms",*separated_pairs(),flush=True)
     print("registered length and sweep exponents, printed multiplicity bits, free caller cells",
           *original_strengths(),flush=True)
