@@ -10,9 +10,10 @@ def clause_code(row, width):
     return (a << (2*width)) | (b << width) | c
 
 
-def recover_printed_junctions(printed):
+def recover_printed_junctions(printed, *, source_hints=()):
     """Return observed source literals, decoration, and a certified signed native-name map."""
     rows = tuple(printed)
+    source_hints = frozenset(source_hints)
     degree = Counter()
     for row in rows:
         if len(row) != 3 or len(set(map(abs,row))) != 3 or 0 in row:
@@ -28,7 +29,7 @@ def recover_printed_junctions(printed):
             raise ValueError("ambiguous private-helper clause")
         # A once-used source and the private right bit enter all five rows symmetrically.
         pair = sorted((lit for lit in row if lit != singleton[0]),
-                      key=lambda lit: (degree[abs(lit)],abs(lit)))
+                      key=lambda lit: (degree[abs(lit)], abs(lit) in source_hints, abs(lit)))
         right, source = pair
         if degree[abs(right)] != 3 or degree[abs(source)] < 3 or abs(right) in gadgets:
             raise ValueError("ambiguous private-helper clause")

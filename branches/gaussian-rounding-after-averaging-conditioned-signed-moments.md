@@ -1,0 +1,81 @@
+# Rounding a Gaussian after averaging conditioned SAT moments
+
+Let a procedure choose any weighted collection of positive parity transcripts on the canonical moments of the spaced signed SAT lift, average their conditional correlation matrices, and round **one Gaussian with that average matrix**. At mean transcript rank at most \(r\) and maximum rank \(T\le H/48\), the best possible probability of passing the original verifier on a typical satisfiable lift has negative logarithm of order
+\[
+                       \min\{N,\ N^2/(rT)\}.
+\]
+Here \(N\) is the number of exterior names. Interpret the expression at \(rT=0\) as \(N\). The upper probability bound allows arbitrary choices of transcripts, weights and measurements, informed exterior edits and optimal pivot and private completion. The attaining construction uses a supplied perfect exterior word. The statement is about the Gaussian readout of the averaged matrix. It also applies when the number of terms is unbounded.
+
+Write \(s=30mL,\ D=3{,}571{,}320,\ N=2s/D,\ H=\lfloor(100D)^{-64}L\rfloor,\ d=\lfloor171H/580\rfloor\), as in the repaired reduction. Each transcript has pulled-back parity span width at most \(d-1\). Direct use of the printed moment table needs the same bound before substitution. We use the same successful expansion event and the canonical zero-loss moments on either native printer. The constants in the order statement may depend on the fixed degree. The upper bound survives up to \(\Delta N/8\) further informed exterior edits. Here the best loss of a fair independent exterior word has mean \((3/32+\Delta)s\) with \(\Delta=44390042645669/288230376151711744\). Every flipped exterior changes that optimum by at most \(D\). [Geometric hypotheses and native degree](near-tree-boundaries-in-the-repaired-signed-socket-lift.md) · [Fair loss and verifier](rounding-an-exterior-correlation-row-at-the-original-verifier.md)
+
+In a single transcript of rank \(t_j\) all nonzero exterior first moments and distinct exterior pair moments are confined to a set \(S_j\) of size \(n_j\le(10928/143)t_j\). If the procedure first chose a transcript and then drew its Gaussian, one could couple to a fair word by replacing just those sites. When the averaging precedes the draw, all exterior pairs can acquire correlations, and replacing the union of the sets can cost the whole word. [Single-transcript theorem and its exact rank-one cases](exterior-pair-closure-after-parity-observations-on-the-signed-gap.md)
+
+## A bound in terms of the first two support-size moments
+
+Let \(A=\mathbb E_j n_j\), \(B=\mathbb E_j n_j^2\), and \(\eta=\Delta/32\). If \(A\le\eta^2 N/4\), the averaged Gaussian gives the following explicit upper bound:
+\[
+  \Pr(\mathrm{pass})\ \le\
+  2e^{-\Delta^2 N/8}+e^{-2\eta^2N}
+     +e^{-\eta^3 N^2/(8B)}.                                      \tag{1}
+\]
+The last term is zero at \(B=0\). No restriction on how unlikely a chosen positive transcript was is needed. The registered rank cap implies the hypothesis on \(A\), since \(A\le77r\le77H/48\), \(N=60mL/D\) and \(\Delta>10^{-4}\). Also \(B\le77^2\mathbb E_j t_j^2\le77^2rT\).
+
+To prove (1), write \(p_i=\Pr_j(i\in S_j)\). Every component's exterior matrix is the identity outside its marked principal block, with zero entries between that block and its complement. The exterior block of the averaged matrix is therefore
+\[
+                  \Sigma=\operatorname{diag}(1-p_i)+K ,
+\]
+where \(K\) is positive semidefinite, \(K_{ii}=p_i\) and \(\operatorname{tr}K=A\). Each entry in a marked block has magnitude at most one. Hence its averaged absolute row sum is bounded by \(u_i=\mathbb E_j[n_j{\bf1}_{i\in S_j}]\), and \(\sum_i u_i=B\). These identities also follow by integration for a continuous weighting of transcripts.
+
+Omit sites with \(p_i>1/2\) or \(u_i>B/(\eta N)\). There are at most \(2A+\eta N\le2\eta N\) of them. On the remaining set the positive principal matrix of \(K\) has operator norm at most \(\Lambda=B/(\eta N)\). Generate the Gaussian there as \(\sqrt{1-p_i}\,Z_i+Y_i\) with independent standard normals \(Z_i\) and an independent Gaussian vector \(Y\) with that principal covariance. Complete the \(Z_i\) on the omitted sites with fresh independent normals. The coupling can be extended to the omitted original coordinates and their anchor by their conditional Gaussian law. A global anchor reversal is handled by testing both signs of the fair comparison word.
+
+For \(\Lambda>0\), diagonalizing \(K\) on the retained sites and using the one-dimensional Gaussian-square integral gives
+\[
+      \mathbb E\exp(\|Y\|^2/(4\Lambda))
+      =\prod_\ell(1-\lambda_\ell/(2\Lambda))^{-1/2}
+      \le \exp(A/(2\Lambda)).
+\]
+Here \(-\log(1-x)\le2x\) for \(0\le x\le1/2\). Thus \(\Pr(\|Y\|^2>\eta^2N)\le e^{-\eta^3 N^2/(8B)}\). On the complementary event, conditional on \(Y\), the sign at each retained site differs from \(\operatorname{sign} Z_i\) with probability at most \(|Y_i|/\sqrt{2\pi(1-p_i)}\le |Y_i|\). The differences are independent under this conditioning. Their conditional mean sum is at most \(\sqrt N\|Y\|\le\eta N\). Hoeffding's bound makes the probability of more than \(2\eta N\) differences at most \(e^{-2\eta^2N}\). The omitted sites bring the total to at most \(4\eta N=\Delta N/8\).
+
+With a further \(\Delta N/8\) informed edits the total loss change is at most \(\Delta s/2\). For either orientation the independent word's lower deviation by \(\Delta s/2\) has probability at most \(e^{-\Delta^2N/8}\), by bounded differences and \(DN=2s\). This proves (1). It permits arbitrary pivot choices and completions since the comparison uses the optimal loss for the resulting exterior. A union bound applies to fresh Gaussian draws after adaptive choices of the next average.
+
+A black-box Gaussian comparison available in this setting is the covariance-order Hölder inequality for arbitrary measurable functions of Gaussian blocks. The diagonal decomposition above instead couples the actual signed words and retains the second moment \(B\) of the number of marked names. The only probability estimates it needs are the scalar Gaussian integral and independent bounded differences. [Chen, Dafnis and Paouris, Theorem 1(i), revised 2013, published in *Advances in Mathematics*](https://arxiv.org/pdf/1306.2410#page=2)
+
+## Averaging with the actual transcript probabilities
+
+For a fixed list of observations, average all its positive outcomes with their own pseudoexpectation masses. Summing the conditioned moment numerators returns the original moment, because the outcome indicators add to one. The same holds on any finite adaptive tree whose queries satisfy the degree requirements on each path. At each node the two child indicators sum to the parent indicator; a zero-mass child has zero numerator on low forms by the measured-character coset rule. A randomized choice of such a policy preserves this identity. Thus honest outcome averaging leaves exactly the original identity exterior matrix and its independent fair Gaussian readout. The examples below select the signs of the measured outcomes.
+
+## Pin records that produce a common Gaussian direction
+
+Give the constructor exterior bits of a word with optimal ordinary loss at most \(s/32\); a perfect word satisfies this condition. Form the conflict graph on exterior names in which two names are adjacent when they belong to the same pivot's sixty ports. The maximum degree is at most \(59D\). Greedy coloring gives \(C\le59D+1\) nonempty classes. A set in one color meets every pivot neighborhood at most once.
+
+For any set \(S\) of at most \(T\) names in a single color, its hard pin outcomes are uniform, and the conditioned exterior matrix is exactly the identity outside the pinned principal block. The block is the outer product of the specified signs and its first moments are those signs. To verify this for the actual truncated functional, let \(Q\) be empty or a low exterior support and \(u\subset S\). A putative short representative for \(Q+u\) has only exterior boundary, of size \(b\). Every pivot has even selected incidence. At least \(b-2\) distinct boundary sites are in the chosen color; one row from each gives distinct touched pivots. Consequently a nonempty representative uses at least \(2(b-2)\) rows and fewer than \(10b/9\). Thus \(b\le4\) and there are at most four rows. The forest leaf bound and even pivot counts allow only two rows at a common pivot with four different exterior endpoints. At most one of those four is in \(S\); at most two more can belong to \(Q\). This excludes every nonempty representative. Only \(Q=u\) contributes to the hard-outcome Fourier sum, which proves the claim. This argument uses no global solution of the literal odd equations. [Short representations and four-endpoint classification](exterior-pair-closure-after-parity-observations-on-the-signed-gap.md)
+
+For \(2\le T\le H/48,\ 0<r\le T\) activate the pin menu with probability \(\theta=r/T\), using the unconditioned matrix otherwise. Choose one color uniformly. Pad its ordered sites by dummy positions to a common prime \(q\) at least the maximum of \(T\) and the largest class size, with \(q\le2N\). Choose a uniform affine permutation \(j\mapsto aj+b\) of the prime field, \(a\ne0\). Pin the genuine positions in the image of \(0,\ldots,T-1\). The signed outcomes are the guide restricted to those sites or its global opposite, with equal probability. Each pair of distinct positions has a unique affine permutation taking it to any prescribed ordered pair. The actual rank is at most \(T\), and its mean equals \(\theta TN/(Cq)\le r\). Each chosen outcome is legal regardless of the guide. This menu has at most \(1+2Cq(q-1)\) weighted records. All weights and all entries of the averaged matrix have direct rational formulas for rational \(\theta\).
+
+Write \(x_i\in\{-1,1\}\) for a guide sign. The average first moments are zero. Off-diagonal entries are zero between colors and \(\rho x_i x_j\) within a color, where
+\[
+                      \rho=\frac{\theta T(T-1)}{Cq(q-1)} .
+\]
+Before the independent anchor reversal, the rounded signs therefore come from
+\[
+         x_i\big(\sqrt{\rho}\,Z_{c(i)}+\sqrt{1-\rho}\,G_i\big)
+\]
+with independent standard normals \(Z_c,G_i\). If every \(Z_c\ge4/\sqrt\rho\), each conditional error probability is at most \(e^{-8}\). Markov's inequality gives at least \(3/4\) probability of at most \(N/64\) wrong exterior signs. Their total cost is at most \(DN/64=s/32\); optimizing the pivots and completing the private sites then gives loss at most \(s/16<3s/32\). The anchor is favorable with probability \(1/2\). Integrating the one-dimensional normal density on an interval of length one above the threshold gives \(\Pr(Z_c\ge4/\sqrt\rho)\ge e^{-16/\rho}\). Hence
+\[
+        \Pr(\mathrm{pass})\ge \tfrac14 e^{-16C/\rho}
+               \ge \tfrac14 \exp[-128C^2N^2/(rT)] .                \tag{2}
+\]
+The same construction also gives at least \(2^{-N-C-1}\) probability of reproducing the guide exactly by requiring every common normal nonnegative and the favorable anchor. At \(T=0,1\) or \(r=0\), the original identity exterior matrix alone gives at least \(2^{-N}\) probability of drawing a specified perfect exterior. These estimates and (1) give the stated order uniformly, for all sufficiently large registered lifts. In particular the constants from (1) absorb its finite prefactors even at the largest allowed cap by the fixed replication ratio.
+
+The hard records and their average can be specified in polynomial time with the guide. Pivot selection, both native completions and literal loss checking are polynomial. The supplied executable uses rational covariance entries and ordinary floating-point Gaussian draws. For an inverse-polynomial target error \(\varepsilon\), the mathematical sign sampler also admits a polynomial bit implementation. Quantize each of the \(N+C\) independent one-dimensional normals on a mesh of width \(h=O(\varepsilon/(N+C))\) inside \([-B,B]\), where \(B=O(\sqrt{\log((N+C)/\varepsilon)})\). The total omitted tail can be made at most \(\varepsilon/4\). The integrals of the density in all bins can be approximated to total error \(O(\varepsilon/(N+C))\) per normal by bounded-derivative Riemann sums at inverse-polynomial spacing and rational Taylor evaluation of the exponential. Compute the two square roots to error \(O(h/(B+1))\). Under a coupling to the true normals each field is then perturbed by \(O(h)\) except on an event of probability \(O(\varepsilon)\); each true marginal is standard normal and has probability \(O(h)\) of such a sign ambiguity. The union bound gives total output error \(O(\varepsilon)\). This implementation claim concerns polynomial accuracy and gives no large-deviation evidence from simulation.
+
+## Consequences for the source and for the required information
+
+Polynomially many fresh rounded trials can succeed with inverse-polynomial probability only if \(rT=\Omega_D(N^2/\log N)\). Above that order the pin construction with a supplied good word achieves inverse-polynomial one-draw success whenever the cap fits the moment domain. For a uniform rank budget this threshold is \(T=\Omega_D(N/\sqrt{\log N})\). With the full registered budget \(r=T=\lfloor H/48\rfloor\), \(N/T=\Theta_D(m)\) as the replication grows. The optimal one-draw negative log probability on typical YES is then \(\Theta_D(m^2)\), using \(m\le L^{1/4}\) so \(m^2=O_D(N)\). At fixed polynomial replication in a growing base input this still excludes a polynomial Gaussian search. Holding the base size fixed and increasing the legal replication yields a different limit: the best averaged Gaussian has success bounded below independently of \(L\), whereas each separately rounded low-rank transcript has exponentially small success in \(N\). The guide is used to select the outcome signs. The SAT-dependent task of selecting useful signs from the input alone remains open.
+
+On a small exchangeable control, averaging and rounding can be distinguished exactly. On \(n\) independent sites choose a uniformly random pin subset of one of two adjacent sizes, with their weights chosen so the probability of jointly pinning a fixed pair is \(1/2\). Pins point together to a supplied guide or its opposite. In the resulting Gaussian the common and independent terms have equal coefficients. Conditional on the common normal \(Z\), the probability of a correct guide sign is \(\Phi(Z)\), uniform on \([0,1]\). Integrating the binomial mass shows that each number of misses from zero to \(n\) occurs with probability \(1/(n+1)\). Drawing a record first leaves the other sites independent fair. At \(n=256\) the probabilities of at most eight misses are respectively \(9/257\) and less than \(2.86\cdot10^{-13}\). This control tests the order of the two operations on named signs. Equations (1) and (2) price the SAT verifier.
+
+## Reproduction
+
+Run `python3 -B experiments/check_gaussian_signs_from_averaged_parity_transcripts.py` with NetworkX installed. Exact controls cover 105 positive marked matrices, 15,240 quadratic forms on signs, 3,780 trimmed quadratic bounds, 184 separated pin sets and 133,406 conditional entries. Adaptive averaging recovered all 1,980 original exterior moments across 167 stopped leaves and 62 impossible children. The affine menus sum to the claimed exact matrix on 167,620 pairs in 12,242 records. The contradictory padded Petersen control supplies 2,011,440 direct two-pin numerators in its degree-four table. This finite numerator test only uses characters actually present at degree four. On the same control, three draws of each shuffled complete printer assigned every named bit. The bare scores were 14, 17 and 19 on 2,850 printed rows; the decorated scores were 9, 16 and 13 on 3,750. A once-used source on this finite fixture is interchangeable with its private right bit in the literal rows. Passing the supplied public source names to the existing decoder resolves that tie; the regular growing family has exterior degree \(D\). The legacy full-decoder checks also pass without hints. [Matrix and full-word construction](../experiments/gaussian_signs_from_averaged_parity_transcripts.py) · [Finite controls](../experiments/check_gaussian_signs_from_averaged_parity_transcripts.py)
+
