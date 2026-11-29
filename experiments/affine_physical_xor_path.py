@@ -2,10 +2,12 @@
 
 from collections import Counter
 from fractions import Fraction as F
+from functools import cached_property
 from itertools import combinations, product
 from math import comb, prod
 from random import SystemRandom
 
+from binary_column_base_packing import BasisEnvelope, maximum_packing
 from compressing_native_right_extension_messages import reduce_equations
 from interior_selector_marginal import A
 from known_parent_xor_gas import BITS, chart_factors, chart_selector
@@ -134,47 +136,61 @@ class AffineSystem:
         return max(1, count)
 
 
-def fourier_interval(system, eta, epsilon, pin_interval):
+def fourier_budget(system, eta, epsilon, packing=None):
+    """Bound the discarded character mass and the number of distinct retained characters."""
+    rank = system.rank
+    if packing is None:
+        rates = [eta**len(bank) for bank in system.banks]
+        lower_factor, rate, multiplicity = prod(1-x for x in rates), max(rates), 1
+    else:
+        lower_factor, rate, multiplicity = packing.lower, packing.rate, len(packing.blocks)
+    tail_terms = [comb(rank, j)*rate**j for j in range(rank+1)]
+    height = rank
+    tail = F(0)
+    while height > 0 and tail+tail_terms[height] <= epsilon*lower_factor/64:
+        tail += tail_terms[height]
+        height -= 1
+    count = min(1 << rank, 1+multiplicity*sum(comb(rank, j) for j in range(1, height+1)))
+    return height, tail, count, lower_factor
+
+
+def fourier_interval(system, eta, epsilon, pin_interval, packing=None):
     """Recover the affine mass using only relative intervals on positive local pin patterns."""
     if not system.consistent:
         return F(0), F(0)
     if not system.rank:
         return pin_interval(0, 0, epsilon)
     rank = system.rank
-    rates = [eta**len(bank) for bank in system.banks]
-    lower_factor = prod(1-rate for rate in rates)
-    max_rate = max(rates)
-    tail_terms = [comb(rank, j)*max_rate**j for j in range(rank+1)]
-    height = rank
-    tail = F(0)
-    while height > 0 and tail+tail_terms[height] <= epsilon*lower_factor/64:
-        tail += tail_terms[height]
-        height -= 1
-    count = sum(comb(rank, j) for j in range(height+1))
+    height, tail, count, lower_factor = fourier_budget(system, eta, epsilon, packing)
     accuracy = epsilon*lower_factor/(64*count)
     base_lo, base_hi = pin_interval(0, 0, accuracy)
     lo, hi = base_lo-tail*base_hi, base_hi+tail*base_hi
-    for size in range(1, height+1):
-        for subset in combinations(system.basis, size):
-            mask = sign = 0
-            for row, rhs in subset:
-                mask ^= row
-                sign ^= rhs
-            bias = eta**mask.bit_count()
-            if bias <= accuracy:
-                lo -= bias*base_hi
-                hi += bias*base_hi
-                continue
-            indices = sites(mask)
-            for bits in product(BITS, repeat=len(indices)):
-                pattern = sum(b << j for b, j in zip(bits, indices))
-                low, high = pin_interval(mask, pattern, accuracy)
-                if parity(pattern) ^ sign:
-                    lo -= high
-                    hi -= low
-                else:
-                    lo += low
-                    hi += high
+    if packing is None:
+        words = (sum(1 << j for j in subset) for size in range(1, height+1)
+                 for subset in combinations(range(rank), size))
+    else:
+        words = packing.light_words(height)
+    for dual in words:
+        mask = sign = 0
+        for j in sites(dual):
+            row, rhs = system.basis[j]
+            mask ^= row
+            sign ^= rhs
+        bias = eta**mask.bit_count()
+        if bias <= accuracy:
+            lo -= bias*base_hi
+            hi += bias*base_hi
+            continue
+        indices = sites(mask)
+        for bits in product(BITS, repeat=len(indices)):
+            pattern = sum(b << j for b, j in zip(bits, indices))
+            low, high = pin_interval(mask, pattern, accuracy)
+            if parity(pattern) ^ sign:
+                lo -= high
+                hi -= low
+            else:
+                lo += low
+                hi += high
     return max(lo, lower_factor*base_lo)/(1 << rank), min(base_hi, hi/(1 << rank))
 
 
@@ -183,8 +199,13 @@ def flagged_syndromes(system, means, eta, distance, rng):
     rank = system.rank
     nonzero_weight = ((1 << rank)-1)*eta**distance
     dual = rng.randrange(1, 1 << rank) if coin(nonzero_weight/(1+nonzero_weight), rng) else 0
+    return complete_flagged_syndromes(system, means, dual, eta**distance if dual else F(1), rng)
+
+
+def complete_flagged_syndromes(system, means, dual, envelope_weight, rng):
+    """Thin one proposed dual word and draw the compatible fair bits at this exterior."""
     forced = {i for i, col in system.columns.items() if parity(dual & col)}
-    if dual and not coin(prod(abs(means[i]) for i in forced)/eta**distance, rng):
+    if dual and not coin(prod(abs(means[i]) for i in forced)/envelope_weight, rng):
         return None
     fair = preferred = 0
     for i in system.support:
@@ -219,6 +240,14 @@ class AffineParityPath:
         envelope = 1 << ((letters+199)//200)
         self.eta = F(envelope-1, envelope+1)**self.copies
 
+    @cached_property
+    def basis_packing(self):
+        return maximum_packing(self.system.columns, self.system.rank)
+
+    @cached_property
+    def packed_envelope(self):
+        return BasisEnvelope(self.system.columns, self.system.rank, self.basis_packing.bases, self.eta)
+
     def stage_at(self, mask, word):
         if not mask:
             return self.local.stage
@@ -233,7 +262,13 @@ class AffineParityPath:
         if not system.consistent:
             return F(0), F(0)
         if method == 'auto':
-            method = 'enumerate' if system.nullity < system.rank else 'fourier'
+            method = 'enumerate'
+            if system.rank and system.nullity:
+                costs = {'enumerate': 1 << system.nullity}
+                for name, packing in (('fourier', None), ('packing', self.packed_envelope)):
+                    _, _, count, lower = fourier_budget(system, self.eta, epsilon, packing)
+                    costs[name] = F(count, lower)
+                method = min(costs, key=costs.get)
         if method == 'distance':
             distance = system.distance_from_bases(disjoint_bases)
             error = ((1 << system.rank)-1)*self.eta**distance
@@ -241,9 +276,10 @@ class AffineParityPath:
                 lo, hi = local_interval(self.local.stage, epsilon/8)
                 return lo*(1-error)/(1 << system.rank), hi*(1+error)/(1 << system.rank)
             method = 'fourier'
-        if method == 'fourier':
+        if method in ('fourier', 'packing'):
+            packing = self.packed_envelope if system.rank and method == 'packing' else None
             return fourier_interval(system, self.eta, epsilon,
-                                    lambda mask, bits, err: local_interval(self.stage_at(mask, bits), err))
+                                    lambda mask, bits, err: local_interval(self.stage_at(mask, bits), err), packing)
         if method != 'enumerate':
             raise ValueError('unknown counting method')
         lo = hi = 0
@@ -312,11 +348,14 @@ class AffineParityPath:
         rates = [self.eta**len(bank) for bank in system.banks]
         if method == 'auto':
             pivot_cost = prod((1+x)/(1-x) for x in rates)
-            method = 'enumerate' if (1 << system.nullity) < pivot_cost else 'pivots'
+            costs = {'pivots': pivot_cost, 'enumerate': 1 << system.nullity}
+            if system.nullity:
+                costs['packing'] = self.packed_envelope.normalizer/self.packed_envelope.lower
+            method = min(costs, key=costs.get)
         if method == 'enumerate':
             choose = self._enumeration_sampler()
             return lambda rng=None: choose(SystemRandom() if rng is None else rng)
-        if method not in ('pivots', 'distance', 'reject'):
+        if method not in ('pivots', 'distance', 'packing', 'reject'):
             raise ValueError('unknown sampling method')
         distance = system.distance_from_bases(disjoint_bases) if method == 'distance' else 1
         base_draw = self.local.prepare_sampler()
@@ -331,10 +370,14 @@ class AffineParityPath:
                     if system.accepts(word):
                         return bits, colors
                     continue
-                if method == 'distance':
+                if method in ('distance', 'packing'):
                     entries = self.output_entries(system.support, bits, colors)
                     means = {i: prod(1-2*p for _, p in seq) for i, seq in entries.items()}
-                    chosen = flagged_syndromes(system, means, self.eta, distance, rng)
+                    if method == 'packing':
+                        dual, weight = self.packed_envelope.propose(rng)
+                        chosen = complete_flagged_syndromes(system, means, dual, weight, rng)
+                    else:
+                        chosen = flagged_syndromes(system, means, self.eta, distance, rng)
                     if chosen is None:
                         continue
                     for i, seq in entries.items():
