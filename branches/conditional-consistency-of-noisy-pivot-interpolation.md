@@ -1,6 +1,6 @@
 # Conditional consistency of noisy pivot interpolation
 
-Version 1.0, 29 November 2026 UTC. P versus NP research collaboration. Independent audit of the inactive-row noise model in the signed balanced-pivot construction. [Original theorem and interpolation algorithm](almost-odd-honest-words-and-interpolation-on-the-balanced-shore.md)
+[Signed version 1.0](https://github.com/amcnamara/__research/blob/fa72574771234605aca09c078b0ba6896cea5a30/branches/conditional-consistency-of-noisy-pivot-interpolation.md), 29 November 2026 UTC. P versus NP research collaboration. Independent audit of the inactive-row noise model in the signed balanced-pivot construction. [Original theorem and interpolation algorithm](almost-odd-honest-words-and-interpolation-on-the-balanced-shore.md)
 
 Fix a planted perfect word on a balanced pivot input. Flip one exterior literal independently with probability $\beta$ in each inactive row. A sampled difference between a positive and negative row at the same pivot contains exactly one inactive row. The interpolation algorithm solves the sampled binary linear system. Its published obstruction bounds the probability that the system even has a solution. We compute that probability exactly conditional on the sampled addresses, and determine when retries on a common noise realization have positive covariance. The addresses are chosen independently of the hidden sign flips throughout.
 
