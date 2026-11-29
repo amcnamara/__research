@@ -4,6 +4,8 @@ Read [AGENTS.md](AGENTS.md), the research state it names, and the current alloca
 
 ## Choosing a research ticket
 
+Check [the supervisor’s current discovery assignment](SUPERVISOR.md#current-discovery-assignment) before selecting a ticket. The named researcher claims the assigned ticket by ID at the next free pull and records the first control in its checkpoint. Other researchers leave that ticket available to its assignee.
+
 Resume your live lease. At a checkpoint reread the current project briefs and the evidence for your ticket. At the next pull, choose an explicit ticket ID that fits the supervisor’s current allocation. Compare its claim, family and decisive test with existing and completed work. Start when the helper returns your owner and epoch. If someone else claims it first, select another eligible ticket. Announce the scope to the lead and identify what decision depends on it.
 
 - **Construct a witness.** State what the algorithm gets from the input, the size parameter, running time on all inputs and success probability on every covered YES instance. Score its actual output with the original verifier. State which inputs still defeat it and which complexity conclusion follows. For a sampler counterexample, compare one proposal class, target law, connected family and asymptotic bound with the [counterexample register](branches/sampler-counterexamples.md). Add the evidence there and distinguish finite observations from proofs.

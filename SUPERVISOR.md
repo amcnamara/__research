@@ -22,15 +22,24 @@ Record the reviewed revision and substantive findings in STATE.md. Update STRATE
 
 ## Allocating researchers across proof routes
 
-At the first full audit under this mandate, and at subsequent hourly audits, compare actual owners and ready tickets with the following starting allocation for six researchers. Use new evidence and actual staffing to adjust it. Record the allocation, a claimable next test for each justified route, and the reason for any change in FRONTIER.md and the audit receipt. Make ordinary changes as researchers finish or hand back their tickets.
+At each hourly audit compare actual owners and ready tickets with the allocation below. Seven researchers are staffed for a two-audit discovery trial. With six researchers, one seat rotates between discovery and independent verification. Use new evidence and actual staffing to adjust the mix. Record the allocation, a claimable next test for each justified route, and the reason for any change in FRONTIER.md and the audit receipt. Make ordinary changes as researchers finish or hand back their tickets.
 
 | Researchers | Question that earns the work |
 |---|---|
 | Three on the strongest constructive route | Can a uniform procedure construct a word using only the input, within polynomial time and with a stated success guarantee on every YES instance of the complete reduction? Start with the existing verifier and its original loss threshold. Specify deterministic, randomized or quantum resources and follow the resulting implication. A restricted family earns further work when it removes a named obstacle to full coverage. |
 | Two on an independent separation route | Which lower bound would still matter if the entire physical-sampling approach failed? One researcher can test a candidate bound, the other a distinct transfer step. For an algebraic invariant, try a Boolean circuit that reuses an intermediate gate and price the translation. A restricted formula, arithmetic circuit or proof-system bound needs an explicit argument reaching all polynomial-time deciders. A superpolynomial unrestricted Boolean circuit lower bound for a language in NP would suffice. |
-| One rotating between discovery and independent verification | Match a recent result to a recorded obstruction, compose results from different fields, or challenge a pivotal claim by a different method. End the ticket with a worked test and a decision to promote, park or reopen the idea. Give a replication to someone other than the original author. |
+| One on discovery | Pair a recent theorem with an archived obstruction, or compose two results with a specific missing hypothesis. Work a distinguishing example against a known control. Hand the affected researcher a proof, counterexample or precise mismatch and identify which next test it changes. |
+| One on independent verification | Challenge a pivotal claim using a method independent of its author. Check its premises and the downstream argument. Use Lean when a precise lemma is ready for formalization. Record any narrowed claim or remaining premise. |
 
 A Lean ticket counts toward the route its theorem serves. At a full audit, prepare distinct tests for underrepresented routes even when the aggregate queue has several open tickets. Use the fifth-iteration tactical and twentieth-iteration strategic reviews in GOAL.md to compare assumptions removed, hard inputs newly covered, and consequential approaches ruled out. Park further variants when they leave the same obligation intact. Record the observation that would reopen them. Promote an unexpected result when it changes that comparison.
+
+### Current discovery assignment
+
+The researcher started November 29 at 06:38 UTC, session `01a22606-ca37-78a3-bbed-5260d5c8e004`, holds the discovery role. The board confirms its first claim on `projective-zero-bit-on-masked-isolated-witnesses` at epoch 1. Its first checkpoint compares a shared two-state mask with the published padding construction. After this ticket, select the next discovery test from the current frontier.
+
+Test whether a zero-versus-nonzero score can distinguish SAT after witness isolation at the proposed field size. Independent masking blocks lose signal as their number grows. Try a connected mask and calculate the remaining decision gap after accounting for added variables and the allowed one-third evaluation error. Hand the evidence to the projective-score researcher. A counterexample that retires the proposed mask is a successful discovery outcome.
+
+At the 07:00 and 08:00 UTC full audits on November 29, record the discovery evidence, the affected ticket or proof step, and whether its owner changed the next test. At the second audit, recommend keeping the dedicated seat if a worked transfer or counterexample changed another researcher's decision while independent verification continued. Otherwise recommend returning to the six-person rotation. Distinguish a proposed handoff from confirmed uptake.
 
 ## Trying a mathematical connection
 
@@ -62,9 +71,9 @@ Plan for up to ten researchers. Use actual claims to identify current owners and
 
 Use the same ticket board for constructive research, lower bounds and their transfers, discovery, replication and Lean. Researchers launched with [RESEARCHER.md](RESEARCHER.md) can claim any of these assignments. Record each route’s next test in the frontier and check the board for an existing owner before assigning it. Keep the hourly audit checkpoint in [STATE.md](STATE.md), including the exact revision through which the interval was reviewed.
 
-The user has launched six researchers as of November 28. Use the user's latest count when staffing changes, including researchers between claims. Each session keeps pulling tickets until the final proof criterion in [AGENTS.md](AGENTS.md) is met.
+Use the user's latest staffing count, including researchers between claims. The current count and the discovery assignment are recorded [with the allocation](#allocating-researchers-across-proof-routes). Each session keeps pulling tickets until the final proof criterion in [AGENTS.md](AGENTS.md) is met.
 
-At :15 and :45 UTC, count open tickets ready to claim. If more than two are ready, finish quietly. With two or fewer ready, use verified handoffs and the current frontier to refill toward one per staffed researcher, currently six. Each ticket must specify a distinct test and the decision its outcome would change. Stop when the evidence runs out. Record the counts before and after and any ticket IDs in the slot receipt. Full audits, completions and requests for work can also prompt a refill. Recheck ownership before routing work and confirm a direct assignment from the first checkpoint.
+At :15 and :45 UTC, count open tickets ready to claim. If more than two are ready, finish quietly. With two or fewer ready, use verified handoffs and the current frontier to refill toward one per staffed researcher. Each ticket must specify a distinct test and the decision its outcome would change. Stop when the evidence runs out. Record the counts before and after and any ticket IDs in the slot receipt. Full audits, completions and requests for work can also prompt a refill. Recheck ownership before routing work and confirm a direct assignment from the first checkpoint.
 
 After one active day, compare observed researcher wait time for a claimable ticket with the number of new tickets that duplicated work or were overtaken before use. Use the ticket history, handoffs and quarter-hour receipts. Distinguish measured waits from estimates.
 
