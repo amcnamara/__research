@@ -71,10 +71,30 @@ def group_control():
 
 def minimum_control(rows, graph, actions):
     # With full sign blocks, every edge incident to a nonbent block costs at least 8.
-    norms = Counter(sum(map(abs, transform([1-2*((mask >> i) & 1) for i in range(16)])))
-                    for mask in range(1 << 15))
+    norms = Counter()
+    maximizing_mate = {}
+    all_bits = (1 << 16)-1
+    for mask in range(1 << 15):
+        transformed = transform([1-2*((mask >> i) & 1) for i in range(16)])
+        norm = sum(map(abs,transformed))
+        norms[norm] += 1
+        if norm == 56:
+            assert all(transformed)
+            sign_word = sum(int(c<0) << i for i,c in enumerate(transformed))
+            maximizing_mate[mask] = min(sign_word,sign_word^all_bits)
     assert norms.pop(64) == 448 and max(norms) == 56
     phases = bent_phases()
+    # Compare the actual signs of all nonzero Fourier coefficients, including flips
+    # of the coordinate used to select the projective representative.
+    single_flips = {}
+    for left,right in phases:
+        label,dual = [sum(((word >> (2*i)) & 1) << i for i in range(16)) for word in (left,right)]
+        for i in range(16):
+            flipped = label^(1<<i)
+            key = min(flipped,flipped^all_bits)
+            assert key not in single_flips
+            single_flips[key] = min(dual,dual^all_bits)
+    assert len(single_flips) == 7168 and single_flips == maximizing_mate
     right_labels = [b for _, b in phases]
     assert min(min(d, 16-d) for a,b in combinations(right_labels,2)
                for d in ((a^b).bit_count()//2,)) == 4
@@ -109,7 +129,7 @@ def minimum_control(rows, graph, actions):
         word[first], word[first+1] = int(score>0), int(score<0)
     attained = literal_loss(rows,word)
     assert attained == 3*len(rows)//32+48 == 6960
-    return sum(norms.values())+448, sum(poles.values()), perfect_on_one, attained
+    return sum(norms.values())+448, len(single_flips), sum(poles.values()), perfect_on_one, attained
 
 
 def ordinary_scores(rows, law, graph, actions):
@@ -198,7 +218,7 @@ if __name__ == "__main__":
     print("Dihedral order, generator fixed counts, common phases:",group_control(),flush=True)
     graph,actions = fixture()
     rows = transported_walsh_source(graph,actions)
-    print("Sign blocks, bent phases, single-chord pole counts and attained raw minimum:",
+    print("Sign blocks, single-flip mates, bent phases, single-chord pole counts and attained raw minimum:",
           minimum_control(rows,graph,actions),flush=True)
     law = SparseGroupWalshLaw(rows)
     print("Signed port choices, literal rows, agreeing edge scores:",
