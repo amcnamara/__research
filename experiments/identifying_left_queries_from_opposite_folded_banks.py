@@ -125,7 +125,7 @@ def consistent(edges, sites):
     return bits
 
 
-def selector_relations(supports, width_cap):
+def selector_relations(supports, width_cap=None):
     """Each connected exterior scope supplies an exact Boolean relation on its incident queries."""
     pairs = set()
     for a, b in supports:
@@ -143,14 +143,22 @@ def selector_relations(supports, width_cap):
     relations = []
     for scope in components(adjacency):
         indices = tuple(sorted(set.union(*(touches[x] for x in scope))))
-        if len(indices) > width_cap:
+        if width_cap is not None and len(indices) > width_cap:
             raise ValueError("a local exterior scope exceeds the enumeration cap")
         local = [[tuple(e for e in arm if e[0] in scope) for arm in banks[i]] for i in indices]
-        words = {}
-        for choices in product((0, 1), repeat=len(indices)):
-            word = consistent((e for arms, j in zip(local, choices) for e in arms[j]), scope)
-            if word is not None:
-                words[choices] = word
+        words = {(): {}}
+        for depth, arms in enumerate(local):
+            extended = {}
+            for prefix in words:
+                prior = [edges[side] for edges, side in zip(local[:depth], prefix)]
+                for side, edges in enumerate(arms):
+                    word = consistent((e for block in [*prior, edges] for e in block), scope)
+                    if word is not None:
+                        extended[prefix+(side,)] = word
+            words = extended
+            # Every feasible prefix agrees with an evaluation in any one contributing domain.
+            if width_cap is None and len(words) > len(scope).bit_length():
+                raise ValueError("too many feasible prefixes for a complete folded scope")
         relations.append((indices, words))
     return banks, relations
 
@@ -196,13 +204,18 @@ def extend_bridges(stars, word):
     return word | {v: (solution >> j) & 1 for v, j in index.items()}
 
 
-def native_selector_word(printed, anchor_size=5):
+def native_selector_word(printed, anchor_size=5, repeated=False):
     clauses, decorated, mapping = recover_printed_junctions(printed)
     pauli = recover(clauses)
     indices = remove_indices(pauli.weights)
     observed = ObservedBanks.from_signed_stars(indices.weights)
     supports = observed.identify(anchor_size)
-    raw, _, mode = select_word(supports, len(clauses).bit_length()+2)
+    if repeated:
+        from witness_consistency_on_repeated_folded_scopes import repeated_word
+        _, relations = selector_relations(supports)
+        raw, mode = repeated_word(relations)
+    else:
+        raw, _, mode = select_word(supports, len(clauses).bit_length()+2)
     indexed = {v: raw[abs(w)] ^ (w < 0) for v, w in indices.signed_name.items()}
     fine = pauli.lift(extend_bridges(pauli.weights, indexed))
     return _physical_word(printed, clauses, decorated, mapping, fine, 0), mode
