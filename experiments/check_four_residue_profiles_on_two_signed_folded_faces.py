@@ -273,13 +273,16 @@ def printers(rng):
         hidden,names = transformed(source,rng)
         result,cost,even = native_word(hidden,{abs(names[p]):t for p,t in target.items()})
         assert literal_score(hidden,result) == cost and even == 2 and cost in costs
+        subset = {abs(names[p]):2 for p,t in target.items() if t == 2}
+        partial,partial_cost,_ = native_word(hidden,subset,partial=True)
+        assert literal_score(hidden,partial) == partial_cost and 32*partial_cost > 3*len(good)
         raw = [r for block in print_native(bad,decorated)[2] for r in block]
         hostile,labels = transformed(raw,rng)
         rows,kind,mapping = recover_printed_junctions(hostile)
         renamed = {abs(labels[v]):bit ^ int(labels[v]<0) for v,bit in word.items()}
         actual = _physical_word(hostile,rows,kind,mapping,renamed,baseline)
         assert literal_score(hostile,actual) == baseline
-        outputs.append((len(hidden),cost,len(hostile),baseline))
+        outputs.append((len(hidden),cost,partial_cost,len(hostile),baseline))
     return costs,outputs
 
 

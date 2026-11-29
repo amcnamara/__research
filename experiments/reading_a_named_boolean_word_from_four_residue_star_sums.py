@@ -24,12 +24,16 @@ class SignedFourChecks:
         return {p:sum((1 if lit>0 else -1)*colors[abs(lit)] for lit in self.slots[p]) % 4
                 for p in self.pivots}
 
-    def realize(self, target):
-        if set(target) != set(self.pivots) or any(v not in range(4) for v in target.values()):
-            raise ValueError("one residue is required for each named pivot")
+    def realize(self, target, *, partial=False):
+        names = set(target)
+        available = set(self.pivots)
+        if not names <= available or (not partial and names != available):
+            raise ValueError("the prescribed residues must use the named pivots")
+        if any(t not in range(4) for t in target.values()):
+            raise ValueError("each prescribed value must be a residue from zero to three")
         position = {v:i for i,v in enumerate(self.sites)}
         equations = []
-        for p in self.pivots:
+        for p in sorted(names):
             row = [0]*len(self.sites)
             for lit in self.slots[p]:
                 row[position[abs(lit)]] += 1 if lit>0 else -1
@@ -38,7 +42,8 @@ class SignedFourChecks:
         if solution is None:
             return None
         colors = dict(zip(self.sites,solution,strict=True))
-        if self.profile(colors) != target:
+        realized = self.profile(colors)
+        if any(realized[p] != t for p,t in target.items()):
             raise ArithmeticError("the modular preimage failed on the stated signed slots")
         return colors
 
@@ -53,13 +58,13 @@ class SignedFourChecks:
         return loss(self.model.rows,word),word
 
 
-def native_word(printed,profile):
+def native_word(printed,profile, *, partial=False):
     rows,kind,mapping = recover_printed_junctions(printed)
     checks = SignedFourChecks(rows)
     named = {abs(mapping[p]):p for p in checks.pivots}
-    if set(profile) != set(named):
+    if not set(profile) <= set(named) or (not partial and set(profile) != set(named)):
         raise ValueError("the profile must be indexed by the observed physical pivot names")
-    colors = checks.realize({named[v]:t for v,t in profile.items()})
+    colors = checks.realize({named[v]:t for v,t in profile.items()},partial=partial)
     if colors is None:
         return None
     cost,word = checks.round_word(colors)
