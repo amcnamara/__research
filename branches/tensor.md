@@ -1,5 +1,9 @@
 # When the multilinear representative of an easy decision is hard
 
+## Fixed-coordinate Boolean transfer
+
+The grid control has large rank on every balanced named-input cut over every field. A companion nearly balanced decision also has large approximate real rank. Both have linear-size Boolean circuits on a fixed-scope, uniquely witnessed 3-SAT restriction. A four-layer reversible change of the input signs removes the grid interactions. An explicit expander gives a linear rank exponent before constant-depth recoding. Any transfer using this fixed-coordinate statistic needs an additional argument about preprocessing available to the decision circuit. [Proof and Boolean circuit controls](four-reversible-layers-erase-all-balanced-grid-ranks.md)
+
 ## External input and question
 
 **EXT-GRID**. OpenAI, *Paths, trees and grids separate Valiant's hierarchy*, November 24, 2026 release, main theorem, grid row. On the square grid with side length and edge alphabet both equal to $n$, the polynomial $Z$ below requires arithmetic circuit size $n^{\Omega((\log n)^{1/12})}$ over every field, even in the manuscript's degree-component border model. Here we use its consequence for ordinary division-free circuits with field constants. This project accepts the public preprint provisionally. [Authors' theorem and definitions](https://raw.githubusercontent.com/openai/math/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/intro.tex)

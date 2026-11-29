@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Reversible recoding and decision ranks.** The binary span intersection for an affine relation equals the cut rank of its fundamental graph. The square grid with one leaf per site has linear-in-side cut rank on every balanced cut. The same cut rank counts the flat singular values of the quadratic sign table. Four directional XOR layers reduce both decisions to disjoint pair tests, each with a parsimonious signed 3-SAT print. [Proof](../branches/four-reversible-layers-erase-all-balanced-grid-ranks.md)
+
 **From code projections to a reversible gate budget.** Nonzero extensions of diagonal syndrome representatives preserve an identity submatrix under any permutation fixing the observed coordinates. A square tile with few writable positions has a large such submatrix in the middle third of every ordering. Erasing strip seams attains the resulting gate-width tradeoff. [All-field proof](../branches/gate-budgets-for-recoding-ordered-grid-decisions.md)
 
 **From the numbered partition to the exact parity deficit.** Summing each private section of the literal print gives twice its three-difference table. A disjoint enumeration of those sections recovers the full fixed-source partition. A quartic identity and positive polynomial coefficients give the sharp bounds $(1-t)^4/16<1-r<(1-t)^4$ on both printers. [Formal transfer and temperature certificate](../branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)

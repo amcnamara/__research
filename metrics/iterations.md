@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Reversible grid decision ranks, November 29, 2026.** Signed `c5a60bea` checked 1,280 finite-field matrix ranks, 262,404 word/recoding comparisons and 904 signed 3-CNFs across 161,240 original rows. Sixty vertical seams attained the exact crossing-CNOT lower bound. Nineteen correlation witnesses saturated the individual-cut real-rank inequality. [Proof and checker](../branches/four-reversible-layers-erase-all-balanced-grid-ranks.md)
+
 **Observed raw leaves, November 29, 2026.** Signed proof `972de211` locates the general pinned sampler threshold at degree three, conditional on the classical or quantum decision-class premise. Exact controls covered 147,456 literal native words, 2,016 cubic weights, 864 matching-preserving joins, 3,072 path/cycle atoms and 240 padded-prefix bounds. Two finite connected prints verified the boundary-only response. The separated-pin fixtures contained 1,305 and 5,005 signed edges. [Physical proof and replay](../branches/evidence-on-private-leaves-of-the-native-sampler.md)
 
 **Reversible preprocessing and ordered grid width, November 29, 2026.** Signed 09d30155 gives the tight polynomial-width gate budget on the oriented square grid. The clean controls cover 8,192 literal ranks over two fields, 73 input-dependent reversible maps and 1,257,836 entries of projected identity minors. This limits the use of named-coordinate decision ranks in the unrestricted separation route. [Proof](../branches/gate-budgets-for-recoding-ordered-grid-decisions.md)

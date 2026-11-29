@@ -4,6 +4,10 @@
 
 At degree two, exact transfer draws every bit with arbitrary leaf evidence. At degree three, already on connected cores with one supplied matching and every leaf pinned false, polynomial reverse-moment quantum proposals exist exactly if SAT belongs to BQP. Before conditioning, setting the private literals true satisfies every clause. When false pins form a matching the sampler is exact through degree 5 bare and 7 decorated, and the first excluded degrees admit a persistent root response to distant leaf values alone. [Degree thresholds and cut readout](branches/evidence-on-private-leaves-of-the-native-sampler.md)
 
+## Decision ranks under a reversible change of inputs · November 29, 2026
+
+Every balanced named-input cut of a linear-size grid predicate has exact rank $2^{\Omega(\sqrt N)}$ over every field. A nearly balanced companion requires the same order of real rank even to predict its signed value on uniform inputs with a fixed advantage. Four layers of disjoint local CNOTs reduce both signed/equality representations to paired-order rank two. Both decisions occur on proper 3-SAT instances with at most one witness and one varying literal sign per input. A bounded-degree expander gives a linear exponent before constant-depth recoding. [Ranks, circuits and signed SAT controls](branches/four-reversible-layers-erase-all-balanced-grid-ranks.md)
+
 ## Input gates needed for polynomial decision-diagram size · November 29, 2026
 
 For the affine predicate on an open square grid of $N=m^2$ sites, the smallest achievable maximum prefix log rank $w_g$ after $g$ reversible two-bit input gates obeys $1+w_g=\Theta(1+N/(m+g))$ over every field. The middle third of any ordering already contains a witnessing cut. Thus polynomial-size ordered decision diagrams require and admit $\Theta(N/\log N)$ such gates on this predicate. Four layers of near-neighbor XORs suffice at that budget. The predicate itself has linear Boolean circuit size. [Grid proof and finite checks](branches/gate-budgets-for-recoding-ordered-grid-decisions.md)
