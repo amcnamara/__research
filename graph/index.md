@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From strict Boolean width to a formal multilinear circuit.** The established two-state reset recurrence gives signed-graph pieces. Sharing component products gives sharp finite-field circuit order. Counting affine transcripts prices early exits and Fourier discrepancy separates three reversible states. The implication from EXT-GRID enters only at the distinct read-twice CNF arithmetic lower bound. [Proof and checker](../branches/canonical-polynomials-of-strict-two-state-decisions.md)
+
 **From the MGG spectral gap to excess numbered parity loss.** Signed quartets give the local charges, hub gluings pay for disagreeing occurrences, and the complete clause program gives $2V(\mathrm{dec}(w))\le H(w)-4G$. Exact attainment and source recovery are independent of the spectral parameter. [Proof and literal replay](../branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
 
 **From clause incidence to random field-score support.** Fractional matching controls simultaneous forbidden pins even on overlapping signed rows. At a supplied separator, multiplying component tables projectively counts the full nonzero probability, including cancellations. A signed star admits a closed formula. [Proof and exact algorithm](../branches/typical-zero-field-scores-after-separating-shared-variables.md)

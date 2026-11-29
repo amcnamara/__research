@@ -1,5 +1,7 @@
 # Research state
 
+**Canonical arithmetic cost of shared two-state decisions.** Every strict program on $n$ named bits gives a syntactically multilinear circuit of size $O(n^2/\log(2+n))$ in every characteristic, regardless of length or rereads. Counting matches the order over fixed finite fields. Allowing $b$ early-exit layers gives at most $4^{b+1}\binom{n+b+1}{b+1}$ affine transcripts. The conjunction of disjoint two-bit ORs needs linearly many such layers. Three reversible states already separate bounded-error prediction from two states with sublinear exits. Under the external grid preprint, a different three-state scan has a superpolynomial canonical lift on a uniquely witnessed SAT restriction. [Proof and checker](branches/canonical-polynomials-of-strict-two-state-decisions.md)
+
 ## A machine-checked decoder for the unconditioned row reduction · November 29, 2026
 
 For every raw assignment on the numbered side-thirteen lift, Lean checks $2V(\mathrm{dec}(w))\le H(w)-4G$ from the explicit $12/13$ MGG spectral gap. The actual integer-site encoder attains equality and recovers each old literal for either reference bit. All six audited declarations use only propext and Quot.sound. The external gap is a parameter of the lower bound. The clean replay matched 224,256 signed triples, 64 full encodings and 24 damaged or boundary words. [Proof and literal replay](branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)

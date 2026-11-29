@@ -8,6 +8,10 @@ The grid control has large rank on every balanced named-input cut over every fie
 
 The balanced trace $\operatorname{Tr}(x^7)$ has a cubic Boolean representative. Every affine balanced cut has exponential signed rank even at fixed uniform prediction advantage. Its second derivative has a radical of dimension at most four, which bounds the fourth singular moment on arbitrary pairs of affine subspaces. With free affine gates, the forward nonlinear budget for polynomial rank has linear order. Field powering reduces the bit to a linear trace, and the sign-template SAT restriction has a direct polynomial-time witness algorithm. [Derivative calculation and degree-two boundary](a-balanced-decision-of-large-rank-in-every-affine-basis.md)
 
+## Sharing within a two-state computation
+
+Strict two-state deterministic evaluations allow arbitrary rereads and state-dependent addresses, with canonical circuits of size $O(n^2/\log(2+n))$ over every field. The order is sharp over fixed finite fields. Three-state scans and two-register weighted evaluations already implement the conditionally hard TENSOR-2READ representative below. A separate unconditional pair-sum example gives a reversible three-state prediction advantage over randomized two-state programs with sublinear early-exit layers. [Proof and checker](canonical-polynomials-of-strict-two-state-decisions.md)
+
 ## External input and question
 
 **EXT-GRID**. OpenAI, *Paths, trees and grids separate Valiant's hierarchy*, November 24, 2026 release, main theorem, grid row. On the square grid with side length and edge alphabet both equal to $n$, the polynomial $Z$ below requires arithmetic circuit size $n^{\Omega((\log n)^{1/12})}$ over every field, even in the manuscript's degree-component border model. Here we use its consequence for ordinary division-free circuits with field constants. This project accepts the public preprint provisionally. [Authors' theorem and definitions](https://raw.githubusercontent.com/openai/math/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/intro.tex)
