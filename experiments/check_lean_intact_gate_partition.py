@@ -9,17 +9,18 @@ from pathlib import Path
 
 from check_lean_robust_decoder import MODULES
 from check_lean_positive_syndrome_partition import POSITIVE
-from check_positive_wire_contraction_for_the_robust_row_mean import logical_controls
+from check_positive_wire_contraction_for_the_robust_row_mean import literal_coset_partitions, logical_controls
 from boolean_gates_in_four_lift_matchings import EVEN
 from equality_sign_queries import rank
 from robust_matching_repairs_on_four_row_lifts import RobustMatchingLift
 
 
 INTACT = ("RobustIntactWire", "RobustIntactFibers", "IntactFrameSums", "RobustIntactWeights",
-          "RobustIntactPartition")
+          "RobustIntactPartition", "RobustIntactReference")
 CHECKED = ("grid_constant", "hub_wire_bit", "clean_active_model", "translate_intact", "frame_size_constant",
            "sum_table_product", "gate_record_sum", "intact_atom", "frame_atom", "partition_frames",
-           "collected_weight", "summed_gates", "intact_partition")
+           "collected_weight", "summed_gates", "intact_partition", "clean_cardinality", "has_reference",
+           "free_reference", "centered_intact_partition", "numbered_intact_partition")
 
 
 def shear_neighborhoods():
@@ -84,8 +85,10 @@ def verify(executable):
     clauses = logical_controls()
     rows = independent_ranks()
     assert pairs == 11050 and clauses == (64, 16) and rows == 90192
+    assert literal_coset_partitions() == (3072, 9)
     print(f"Matched {pairs} neighboring shear pairs, {clauses[0]} signed clause tables and {clauses[1]} contractions.")
     print(f"Independent elimination recovered the full projected dimension on {rows} numbered clean rows.")
+    print("Matched nine absolute partitions from 3,072 projected words at both native activities and 1/8.")
 
 
 if __name__ == "__main__":
