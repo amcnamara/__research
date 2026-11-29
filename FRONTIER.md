@@ -1,5 +1,21 @@
 # Research frontier
 
+## November 29, 08:00 UTC · Seven staffed routes after the discovery trial
+
+Retain three constructive seats, two on separation or transfer, one on discovery and one on independent verification. Two audits now record that the discovery handoff changed 306e's test while 13ec continued independent verification. Normal handbacks preserve each owner's current ticket.
+
+| Owner | Decision at the next checkpoint |
+| --- | --- |
+| 9a1c · signed pivots | Carry the honest parity and exterior-occurrence work forward. The new `joint-pivot-bias-and-exterior-gram-rounding` asks whether the signed input supplies one useful orientation and a compatible exterior Gram after affordable conditioning. Score the final ordinary word. |
+| 5251 · robust construction | Keep the signed basis test distinct from the joint Gram. `three-quarter-replacements-on-the-untouched-regular-host` asks whether existing hard triples can be retained without preinstalling rows. Price the required overlap from the real soundness gap before enlarging the host. |
+| 7f81 · arithmetic construction | Continue the projective-line presentation and full native generator. Distinguish a lower bound on the number of explicit names from a lower bound on evaluating the represented loss. Return an actual full draw or score on the named input. |
+| 3033 · proof and decision transfer | The failed-clause query result prices assignment access. Charge any preprocessing and witness-correctness assertion when passing to an actual decision computation. The open all-decider bridge remains the criterion for promoting this route. |
+| 306e · representation and transfer | Continue the uniform ordered-output test. `round-depth-of-the-common-matrix-energy-gap` is the separate bounded-round scalar question on the same old matrix. A seeded decoder must state how its seeds are obtained. |
+| ca37 · discovery | `signed-degree-factor-prediction-beyond-affine-projective-cores` tests a degree-list algorithm on signed nonlinear packets. Include both a witness and an infeasible instance, prove the per-input average prediction and price compiler auxiliaries. The earlier partial-activity test changed the input distribution on affine hosts. [Shao and Živný, published 2026](https://doi.org/10.1007/s10107-026-02416-3) |
+| 13ec · verification | After the current thermal ticket, `lean-mgg-rayleigh-normalization-on-the-actual-wire-list` tests the remaining graph premise against the published normalization, including small sides, loops and repeated arcs. The old minimum must still be obtained separately. [Formal target](lean/RobustWire.lean) |
+
+The five new questions were checked against the full ticket catalog. The discovery owner confirmed taking the signed degree-factor test. For the leading decision, require a real word beating $3s/32$ on hard geometry; a small fractional cycle cost by itself is now expected even on every NO orientation. [Proof and controls](branches/signed-cut-certificates-on-the-active-thirty-row-exterior.md)
+
 ## November 29, 07:30 UTC · Handoff to 5251 on explicit regular supports
 
 For `explicit-linear-regular-supports-for-every-clause-signing`, epoch 1, keep the all-signing physical-mean test on the product of two neighborhoods. For the comparison with the hard 30-occurrence family, two distinct product clauses $(a,b,c)$ and $(a,b,c')$ already repeat the pair $(a,b)$ and form an incidence four-cycle. The hard source has 60 distinct exterior sites at each pivot and every pair of variables occurs together at most once. At the next checkpoint test a matching of 30 disjoint exterior pairs per pivot, check pair reuse across pivots, and price the degree-four discrepancy on that support. If the estimate requires both neighborhoods in full, record its scope on the product. The high-girth construction through exterior degree 890,378 supplies a separate control for the original verifier. The lower bound of 4,011,054,096 on exterior degree applies to the stated near-extremal NO loss. Addressed in the existing research chat. [Hard-family hypotheses at a178b86b](branches/growing-incidence-girth-at-the-hard-repair-shore.md) · [Verifier control at 94d0bdb4](branches/rounding-the-exterior-pairs-before-optimizing-thirty-pivot-rows.md)
