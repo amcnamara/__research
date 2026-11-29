@@ -11,6 +11,13 @@ from matching_offsets_on_four_lift_components import odd_address, parity
 EVEN = (0, 3, 5, 6)
 
 
+def clean_module_groups(module):
+    side = len(module[0])
+    for a, b in product(range(side), repeat=2):
+        if a != b:
+            yield (module[0][a], module[1][b], module[2][(2*b-a) % side]), 0
+
+
 class MatchingCircuitLift:
     """Each gate (x,y,z,c) imposes z=c XOR (x AND y). Wire zero supplies a constant zero."""
 
@@ -25,12 +32,7 @@ class MatchingCircuitLift:
         for m, w in enumerate(self.labels):
             self.occurrences[w].append(m)
             self.modules.append([[15*m + 5*s + i for i in range(5)] for s in range(3)])
-        self.predecessor = {}
-        for path in self.occurrences.values():
-            for a, b in zip(path, path[1:]):
-                shore = next(i for i in range(3) if i not in ((a % 6)//2, (b % 6)//2))
-                self.modules[b][shore][4] = self.modules[a][shore][3]
-                self.predecessor[b] = a, shore
+        self._connect_wires()
         original = sorted({i for mod in self.modules for side in mod for i in side})
         compact = {i: j for j, i in enumerate(original)}
         self.fibers = len(original)
@@ -41,9 +43,7 @@ class MatchingCircuitLift:
         for gate, (_, _, _, invert) in enumerate(self.gates):
             start = 6 * gate
             for mod in self.modules[start:start+6]:
-                for a, b in product(range(5), repeat=2):
-                    if a != b:
-                        self.base.append(((mod[0][a], mod[1][b], mod[2][(2*b-a)%5]), 0))
+                self.base.extend(clean_module_groups(mod))
             used = [0] * 6
             self.first_group.append(len(self.base))
             for i, j in product(range(2), repeat=2):
@@ -56,6 +56,14 @@ class MatchingCircuitLift:
                 rhs = (1 << initial) ^ (0x69 if i == j == 0 and invert else 0)
                 self.crossings[len(self.base)] = initial, modules
                 self.base.append((key, rhs))
+
+    def _connect_wires(self):
+        self.predecessor = {}
+        for path in self.occurrences.values():
+            for a, b in zip(path, path[1:]):
+                shore = next(i for i in range(3) if i not in ((a % 6)//2, (b % 6)//2))
+                self.modules[b][shore][4] = self.modules[a][shore][3]
+                self.predecessor[b] = a, shore
 
     def signed_rows(self, also_perfect=0):
         """Make raw zero and the supplied raw word satisfy every literal OR row."""
@@ -111,14 +119,11 @@ class MatchingCircuitLift:
             raise ValueError("the globally corrected high equations are inconsistent")
         return values
 
-    def raw_witness(self, values, common=0):
-        """Choose the high bits gate by gate, then join both raw sites at each wire seam."""
-        if common not in (0, 1) or not self.values_ok(values):
-            raise ValueError("a satisfying wire assignment is required")
+    def _gate_exports(self, values, common, equations_per_gate):
         exports = []
         for gate, first in enumerate(self.first_group):
             equations = []
-            for g in range(first, first+4):
+            for g in range(first, first+equations_per_gate):
                 _, modules = self.crossings[g]
                 d = sum((values[self.labels[m]] ^ common) << j for j, m in enumerate(modules))
                 rhs = self.base[g][1]
@@ -128,6 +133,13 @@ class MatchingCircuitLift:
             if solution is None:
                 raise ArithmeticError("a satisfied gate did not lift")
             exports.extend((solution[0] >> i) & 1 for i in range(6))
+        return exports
+
+    def raw_witness(self, values, common=0):
+        """Choose the high bits gate by gate, then join both raw sites at each wire seam."""
+        if common not in (0, 1) or not self.values_ok(values):
+            raise ValueError("a satisfying wire assignment is required")
+        exports = self._gate_exports(values, common, 4)
         highs = [[None]*3 for _ in self.modules]
         bits = 0
         for wire, path in self.occurrences.items():
