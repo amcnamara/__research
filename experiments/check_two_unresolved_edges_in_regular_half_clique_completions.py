@@ -12,7 +12,7 @@ import networkx as nx
 import numpy as np
 
 from check_clique_permissions_on_a_three_occurrence_cover import old_loss
-from clique_permissions_on_a_three_occurrence_cover import CliqueNetwork, PermissionHost, cubic_rows
+from clique_permissions_on_a_three_occurrence_cover import CliqueNetwork, PermissionHost, best_inside, cubic_rows
 from disjoint_switches_for_almost_regular_half_clique import addressed_permission
 from pinned_gate_sign_cnf import zero_pad_rows
 from regular_completions_on_half_clique_permissions import factor_cycles, normalized
@@ -218,7 +218,7 @@ def small_solver():
     return partials, finals, accepted, wide
 
 
-def complete_native_word(n, chosen, missing):
+def complete_native_word(n, chosen, missing, expected_loss=0):
     """Construct the entire numbered word, scoring table rows in equal truth-pattern groups."""
     network = CliqueNetwork(n, n//2)
     raw = np.frombuffer(network.evaluate({v+1 for v in chosen}), dtype=np.uint8)
@@ -235,13 +235,13 @@ def complete_native_word(n, chosen, missing):
     first = np.full(4*m+1, 18*m+1, dtype=np.int32)
     histogram = np.zeros(64, dtype=np.int64)
     offsets = np.array([[(r+j)%6 for j in range(3)] for r in range(6)])
+    inside = np.array([best_inside(tuple(mask >> j & 1 for j in range(3))) for mask in range(8)])
     for start in range(0, m, 8192):
         part = triples[start:start+8192]
         count = len(part)
         truth = values[np.abs(part)] ^ (part < 0)
-        assert np.all(truth.sum(axis=1) == 1)
         private = np.arange(m+3*start+1, m+3*(start+count)+1, dtype=np.int32).reshape(-1, 3)
-        values[private] = truth[:, [1, 2, 0]]
+        values[private] = inside[truth @ np.array([1, 2, 4], dtype=np.int32)]
         ring = np.empty((count, 6), dtype=np.int32)
         ring[:, ::2], ring[:, 1::2] = private, part
         occurrences = ring[:, offsets].reshape(-1, 3)
@@ -282,7 +282,7 @@ def complete_native_word(n, chosen, missing):
         _, final_rows, fields = addressed_permission(n, j, enabled, both)
         assert all(word[site] == v for site, v in fields.items())
         loss += old_loss(final_rows, word)
-    assert loss == 0
+    assert loss == expected_loss
     return word, 154*m + 8*len(network.edges)
 
 

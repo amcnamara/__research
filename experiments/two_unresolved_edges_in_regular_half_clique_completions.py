@@ -30,7 +30,7 @@ def bounded_occurrences(rows):
 class RoutedCompletion:
     """Each switch matches A_i to B_i or to B_(i+1) on a single optional cycle."""
 
-    def __init__(self, clauses, dual=False):
+    def __init__(self, clauses, dual=False, separate_clauses=False):
         self.rows = tuple(tuple(r) for r in clauses) or ((1, -1, 1),)
         if any(len(r) != 3 or any(type(v) is not int or not v for v in r) for r in self.rows):
             raise ValueError("expected three signed nonzero occurrences per row")
@@ -58,7 +58,8 @@ class RoutedCompletion:
             wired.update((*pair1, *pair2))
 
         seen = Counter()
-        start = previous = None
+        boundaries = []
+        previous = None
         for g, row in enumerate(self.rows):
             entries, good, bad = [], [], []
             for literal in row:
@@ -69,9 +70,7 @@ class RoutedCompletion:
                 entries.append(a[i])
                 good.append(b[i + int(literal > 0)])
                 bad.append(b[i + int(literal < 0)])
-            if previous is None:
-                start = entries[0]
-            else:
+            if previous is not None and not separate_clauses:
                 join(previous, entries[0])
             join(bad[0], entries[1])
             join(bad[1], entries[2])
@@ -84,8 +83,12 @@ class RoutedCompletion:
             join(left_out[1], root[0])
             join(right_out[1], root[1])
             previous = end[1]
-        self.boundary = (*start, *previous)
-        wired.update(self.boundary)
+            boundaries.append((entries[0], previous))
+        first, last = boundaries[0][0], boundaries[-1][1]
+        self.boundary = (*first, *last)
+        boundary_pairs = boundaries if separate_clauses else [(first, last)]
+        for start, target in boundary_pairs:
+            wired.update((*start, *target))
         for a, b in self.switches.values():
             for side in (a, b):
                 length = len(side)//2
@@ -93,11 +96,9 @@ class RoutedCompletion:
                     assert (v in wired) == (twin in wired)
                     if v not in wired:
                         links.append((v, twin, 3))
-        if dual:
-            marked = tuple(zip(start, previous, strict=True))
-        else:
-            marked = (start, previous)
-        links.extend((a, b, 2) for a, b in marked)
+        for start, target in boundary_pairs:
+            marked = zip(start, target, strict=True) if dual else (start, target)
+            links.extend((a, b, 2) for a, b in marked)
         assert sorted(v for a, b, _ in links for v in (a, b)) == list(range(self.terminals))
         self.n = self.terminals
         fixed = []
@@ -112,7 +113,7 @@ class RoutedCompletion:
         self.forced = normalized(fixed)
         self.optional = normalized((v, b[(i+x) % len(b)]) for a, b in self.switches.values()
                                    for i, v in enumerate(a) for x in (0, 1))
-        assert self.n == 2*self.terminals - 2 and not self.forced & self.optional
+        assert self.n == 2*self.terminals - len(self.marks) and not self.forced & self.optional
 
     def factor(self, settings):
         chosen = []
@@ -121,32 +122,36 @@ class RoutedCompletion:
             chosen.extend((v, b[(i+offset) % len(b)]) for i, v in enumerate(a))
         return self.forced | normalized(chosen)
 
+    def clause_passes(self, g, settings):
+        valid = [j for j, lit in enumerate(self.rows[g])
+                 if bool(settings.get(("variable", abs(lit)), False)) == (lit > 0)]
+        if not valid:
+            return False
+        first = valid[0]
+        if first < 2 and bool(settings.get(("merge", g, 0), False)) != (first == 0):
+            return False
+        if first == 2 and not settings.get(("merge", g, 1), False):
+            return False
+        return bool(settings.get(("merge", g, 2), False)) == (first < 2)
+
     def trace_passes(self, settings):
         """Evaluate the directed literal tests and mergers without inspecting the graph."""
-        for g, row in enumerate(self.rows):
-            valid = [j for j, lit in enumerate(row)
-                     if bool(settings.get(("variable", abs(lit)), False)) == (lit > 0)]
-            if not valid:
-                return False
-            first = valid[0]
-            if first < 2 and bool(settings.get(("merge", g, 0), False)) != (first == 0):
-                return False
-            if first == 2 and not settings.get(("merge", g, 1), False):
-                return False
-            if bool(settings.get(("merge", g, 2), False)) != (first < 2):
-                return False
-        return True
+        return all(self.clause_passes(g, settings) for g in range(len(self.rows)))
 
-    def settings_for(self, assignment):
+    def best_settings(self, assignment):
         settings = {("variable", v): bool(value) for v, value in assignment.items()}
         for g, row in enumerate(self.rows):
             good = [j for j, lit in enumerate(row) if bool(assignment.get(abs(lit), False)) == (lit > 0)]
             if not good:
-                return None
+                continue
             settings[("merge", g, 0)] = good[0] == 0
             settings[("merge", g, 1)] = good[0] == 2
             settings[("merge", g, 2)] = good[0] < 2
         return settings
+
+    def settings_for(self, assignment):
+        settings = self.best_settings(assignment)
+        return settings if self.trace_passes(settings) else None
 
     def legal_reference(self):
         settings = self.settings_for({})
