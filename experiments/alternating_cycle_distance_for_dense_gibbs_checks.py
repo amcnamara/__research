@@ -316,15 +316,29 @@ class IncidenceReprint:
                 | sum(1 << (group[0]-1) for i, group in enumerate(self.ports) if row >> i & 1))
 
 
-def disjoint_packet_reprint(original):
-    """Every original packet becomes one K4, each shared variable a four- or six-cycle."""
+def disjoint_packet_reprint(original, *, added_sites=0, equalities=()):
+    """Separate packet choices from variable cycles, with optional forced-zero binary equalities."""
+    if type(added_sites) is not int or added_sites < 0:
+        raise ValueError("the number of added sites must be nonnegative")
+    equalities = tuple(equalities)
     totals = [0]*original.variables
     for packet in original.packets:
         for site, _ in packet:
             totals[site] += 1
     if any(not 1 <= n <= 3 for n in totals):
         raise ValueError("each old site must meet one, two or three signed packets")
-    zeros = tuple(range(1, 1+sum(n for n in totals if n > 1)))
+    totals.extend([0]*added_sites)
+    for a, b in equalities:
+        if a == b or any(type(i) is not int or not 0 <= i < len(totals) for i in (a, b)):
+            raise ValueError("each equality needs two distinct named sites")
+        totals[a] += 1
+        totals[b] += 1
+    if any(n == 0 for n in totals):
+        raise ValueError("an added site must have a contact")
+    # Give even a new degree-one vertex its own cycle and a separate logical contact.
+    extra_ports = [i for i in range(original.variables, len(totals)) if totals[i] == 1]
+    structural = sum(n for n in totals if n > 1) + 2*len(extra_ports)
+    zeros = tuple(range(1, 1+structural+len(equalities)))
     fresh = count(len(zeros)+1)
     ports = [[] for _ in totals]
     scopes = []
@@ -335,6 +349,13 @@ def disjoint_packet_reprint(original):
             ports[site].append(port)
             row.append(-port if flip else port)
         scopes.append(tuple(row))
+    for (a, b), z in zip(equalities, zeros[structural:], strict=True):
+        left, right = next(fresh), next(fresh)
+        ports[a].append(left)
+        ports[b].append(right)
+        scopes.append((left, -right, z))
+    for i in extra_ports:
+        ports[i].append(next(fresh))
     guards = iter(zeros)
     for group in ports:
         if len(group) > 1:
