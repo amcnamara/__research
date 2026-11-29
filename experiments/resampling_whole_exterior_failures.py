@@ -4,9 +4,9 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
-from itertools import combinations
 from math import prod
 
+from capped_exterior_cost_profiles import EliminatedCosts, EnumeratedCosts, elimination_scopes, interpolate
 from choosing_pivot_polarities_before_exterior_pairs import named_two_sat
 from recovering_signed_five_row_paths import recover_printed_junctions
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
@@ -19,14 +19,7 @@ class EnumeratedFailure:
                             is None for mask in range(1 << len(pairs)))
 
     def probability(self, active):
-        values = self.values
-        for q in active:
-            if q == 0 or q == 1:
-                values = values[int(q)::2]
-            else:
-                a, b = q.numerator, q.denominator
-                values = [(b-a)*u + a*v for u, v in zip(values[::2], values[1::2])]
-        return Fraction(values[0], prod(q.denominator for q in active))
+        return interpolate(self.values, active)
 
 
 @cache
@@ -46,47 +39,14 @@ def relation_maps(size, positions):
 class EliminatedFailure:
     """Distribution of the entire feasible relation on each remaining separator."""
     def __init__(self, sites, pairs, width, order=None):
-        neighbors = {v: set() for v in sites}
-        pending = defaultdict(set)
-        scopes = []
         self.active_relations = []
         self.steps = []
-        for i, pair in enumerate(pairs):
+        for pair in pairs:
             a, b = sorted(pair, key=abs)
-            u, v = abs(a), abs(b)
-            neighbors[u].add(v)
-            neighbors[v].add(u)
-            pending[u].add(i)
-            pending[v].add(i)
-            scopes.append((u, v))
-            false = int(a < 0) + 2*int(b < 0)
-            self.active_relations.append(15 ^ (1 << false))
-        order = None if order is None else tuple(order)
-        if order is not None and (len(order) != len(sites) or set(order) != set(sites)):
-            raise ValueError("the supplied elimination order must contain every exterior site once")
-        for j in range(len(sites)):
-            v = min(neighbors, key=lambda u: (len(neighbors[u]), u)) if order is None else order[j]
-            adjacent = sorted(neighbors.pop(v))
-            if len(adjacent) > width:
-                raise ValueError("exterior elimination exceeds the specified width")
-            bag = tuple(sorted([v, *adjacent]))
-            children = sorted(pending.pop(v))
-            lifts = []
-            for i in children:
-                positions = tuple(bag.index(u) for u in scopes[i])
-                lifts.append(relation_maps(len(bag), positions)[0])
-            positions = tuple(bag.index(u) for u in adjacent)
-            self.steps.append((tuple(zip(children, lifts)), relation_maps(len(bag), positions)[1]))
-            for u in adjacent:
-                pending[u].difference_update(children)
-                pending[u].add(len(scopes))
-                neighbors[u].remove(v)
-            for a, b in combinations(adjacent, 2):
-                neighbors[a].add(b)
-                neighbors[b].add(a)
-            scopes.append(tuple(adjacent))
-        if not self.steps or any(not scopes[len(pairs)+i] for i in range(len(self.steps)-1)):
-            raise ValueError("the elimination law takes one connected exterior component")
+            self.active_relations.append(15 ^ (1 << (int(a < 0) + 2*int(b < 0))))
+        for _, size, inputs, remaining in elimination_scopes(sites, pairs, width, order):
+            lifts = tuple((i, relation_maps(size, positions)[0]) for i, positions in inputs)
+            self.steps.append((lifts, relation_maps(size, remaining)[1]))
 
     def probability(self, active):
         laws = []
@@ -120,13 +80,18 @@ def coin(probability, rng):
 
 
 class ComponentEvent:
-    def __init__(self, rows, sites, prior, table_limit, width, order=None):
+    def __init__(self, rows, sites, prior, table_limit, width, order=None, *, ceiling=0):
+        self.ceiling = ceiling
         self.literals = tuple(p for p, _, _ in rows)
         self.pairs = tuple((a, b) for _, a, b in rows)
         self.sites = sites
         self.q = tuple(prior[abs(p)] if p < 0 else 1-prior[p] for p in self.literals)
-        self.law = (EnumeratedFailure(sites, self.pairs) if len(rows) <= table_limit
-                    else EliminatedFailure(sites, self.pairs, width, order))
+        if ceiling:
+            self.law = (EnumeratedCosts(sites, self.pairs, ceiling) if len(rows) <= table_limit
+                        else EliminatedCosts(sites, self.pairs, width, order, ceiling))
+        else:
+            self.law = (EnumeratedFailure(sites, self.pairs) if len(rows) <= table_limit
+                        else EliminatedFailure(sites, self.pairs, width, order))
         self.mass = self.law.probability(self.q)
         self.essential = []
         pins = list(self.q)
@@ -137,6 +102,9 @@ class ComponentEvent:
             pins[i] = q
 
     def failed(self, word):
+        if self.ceiling:
+            active = tuple(word[abs(p)] == (p < 0) for p in self.literals)
+            return self.law.minimum(active)[0] > self.ceiling
         pairs = [pair for p, pair in zip(self.literals, self.pairs) if word[abs(p)] == (p < 0)]
         return named_two_sat(self.sites, pairs) is None
 
@@ -168,11 +136,16 @@ class WordDraw:
     word: dict | None
     calls: int
     phases: int
+    loss: int | None = None
 
 
 class WholeEventSystem:
-    def __init__(self, rows, prior=None, *, half=15, table_limit=12, width=2, orders=None):
+    def __init__(self, rows, prior=None, *, half=15, table_limit=12, width=2, orders=None, ceilings=None):
         self.model = ExteriorComponents(rows, half)
+        ceilings = {} if ceilings is None else ceilings
+        if not set(ceilings) <= self.model.sites.keys() or any(type(d) is not int or d < 0 for d in ceilings.values()):
+            raise ValueError("loss ceilings must be nonnegative integers on observed components")
+        self.cost_laws = {}
         orders = {} if orders is None else orders
         if not set(orders) <= self.model.sites.keys():
             raise ValueError("elimination orders must refer to observed exterior components")
@@ -190,7 +163,12 @@ class WholeEventSystem:
                 raise ValueError("each pivot must have one row per exterior component")
             if len(local) == 1 or named_two_sat(sites, [(a, b) for _, a, b in local]) is not None:
                 continue
-            event = ComponentEvent(local, sites, self.prior, table_limit, width, orders.get(c))
+            ceiling = min(ceilings.get(c, 0), len(local))
+            event = ComponentEvent(local, sites, self.prior, table_limit, width, orders.get(c), ceiling=ceiling)
+            if ceiling:
+                self.cost_laws[c] = (ceiling, event.law)
+                if not event.mass:
+                    continue
             self.events[c] = event
             for i in event.essential:
                 owners[event.literals[i]].add(c)
@@ -221,9 +199,18 @@ class WholeEventSystem:
             if not blocked:
                 break
             phases += 1
+        loss = 0
         for c, sites in self.model.sites.items():
             local = self.model.by_component[c]
-            if len(local) == 1:
+            if c in self.cost_laws:
+                ceiling, law = self.cost_laws[c]
+                active = tuple(word[abs(p)] == (p < 0) for p, _, _ in local)
+                cost, exterior = law.minimum(active)
+                if cost > ceiling:
+                    raise ArithmeticError("a resampled component exceeded its measured ceiling")
+                loss += cost
+                word.update(exterior)
+            elif len(local) == 1:
                 _, a, b = local[0]
                 word.update({abs(a): int(a > 0), abs(b): int(b > 0)})
             else:
@@ -232,9 +219,9 @@ class WholeEventSystem:
                 if exterior is None:
                     raise ArithmeticError("a remaining whole component failed its literal completion")
                 word.update(exterior)
-        if any(all(word[abs(v)] == (v < 0) for v in row) for row in self.model.rows):
-            raise ArithmeticError("the returned word fails a received ordinary clause")
-        return WordDraw(word, calls, phases)
+        if sum(all(word[abs(v)] == (v < 0) for v in row) for row in self.model.rows) != loss:
+            raise ArithmeticError("the returned word has a different ordinary loss")
+        return WordDraw(word, calls, phases, loss)
 
 
 def native_whole_word(printed, rng, call_limit, prior=None, **options):
@@ -242,5 +229,5 @@ def native_whole_word(printed, rng, call_limit, prior=None, **options):
     rows, decorated, mapping = recover_printed_junctions(printed)
     result = WholeEventSystem(rows, prior, **options).draw(rng, call_limit)
     if result.word is not None:
-        result.word = _physical_word(printed, rows, decorated, mapping, result.word, 0)
+        result.word = _physical_word(printed, rows, decorated, mapping, result.word, result.loss)
     return result
