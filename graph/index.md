@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Labelled core traffic after occurrence splitting.** Honest matched-cell resets and sharp count-rate extrema imply extinction of the universal lower process. Adjacent singleton creation and directed expansion imply fixation of the least upper process. Conditional independence given tick ownership permits exact lane posteriors with all auxiliary spins hidden. [Count comparisons](../branches/fixation-of-the-upper-paired-count-comparison.md) · [Posterior and first-passage comparison](../branches/filtering-the-two-native-core-lanes-from-counts.md)
+
 **Native circuit depth on a cycle.** Signed quartet contraction gives the exact even wall law. A coherent anchor history expansion followed by Hölder over translated disjoint supports gives the edited-candidate moment lower bound. An addressed native parity computation gives the constant-cost linear-depth upper bound. [Proof and scope](../branches/alternating-heads-in-native-phase-circuits.md)
 
 **Depth with a fixed or dephased cycle anchor.** Local orientation labels propagate along the sampled edge differences. The probability of consistent labels and coverage of every window is at least $(4e)^{-\lceil k/\lfloor L/2\rfloor\rceil}$. Independent-cone lower bounds have the matching exponential order in $k/L$. [Reversible circuit and full-support guarantee](../branches/windowed-marked-orientations-on-the-native-cycle.md)

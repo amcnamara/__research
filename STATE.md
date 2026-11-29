@@ -1,5 +1,9 @@
 # Research state
 
+## Paired core counts in the passive-start split walk · November 29, 2026, 00:17 UTC
+
+From the true passive counts, the sharp universal lower Markov comparison empties in logarithmic clock time. The sharp upper comparison fills all $26k$ core occurrences on the same time scale, with any prescribed polynomial confidence. The honest walk has a polynomial-time exact filter using the site that owns each tick, its registration flag and the paired slot counts. This gives the terminal native pass probability at each observed history. The probability of reaching a diffuse low-loss history in polynomial time remains open. [Extremal comparisons](branches/fixation-of-the-upper-paired-count-comparison.md) · [Exact posterior](branches/filtering-the-two-native-core-lanes-from-counts.md)
+
 ## Hourly research audit · November 29, 2026, 00:00 UTC
 
 The team now has a polynomial-time source-word test that succeeds on every proper ternary formula with two complementary satisfying assignments. It applies to a new connected, high-girth YES family on which the full system of clause parities and any forest of literal-sign reads can also occur on the far-NO side. This moves the search from deciding whether a parity system is consistent to using the signed clauses to produce a word. A second family shows why the pair signs used by the new test cannot suffice for all inputs. [Signed-cut algorithm and second family](branches/signed-triangle-cuts-at-the-five-row-source-verifier.md) · [Fixed-parity construction](branches/same-parity-signings-on-the-five-row-gap.md)
