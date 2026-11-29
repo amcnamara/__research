@@ -271,7 +271,61 @@ def ambiguous_middle():
     return cases
 
 
+def unrestricted_native_middle_answers():
+    """Read the middle row of every locally legal word, also allowing the free closing pad."""
+    complete = passing = patch = joins = 0
+    for decorated in (False,True):
+        stride = 7 if decorated else 5
+        outcomes = defaultdict(set)
+        for signs in product((1,-1), repeat=3):
+            clause = tuple(s*v for v,s in enumerate(signs,1))
+            anchor, end, blocks = print_native([clause],decorated)
+            block = blocks[0]
+            equations = []
+            for row, mask in zip(block,mask_list(decorated), strict=True):
+                subset = [v for i,v in enumerate(row) if mask >> i & 1]
+                equations.append((sum(1 << (abs(v)-1) for v in subset),target(subset)))
+            def admissible(word, queries):
+                return all((word & equations[j][0]).bit_count()%2 == equations[j][1]
+                           for j in queries)
+            def bit(word, literal):
+                return word >> (abs(literal)-1) & 1
+            def decode(word):
+                previous, after, second = block[stride]
+                c = bit(word,anchor)
+                truths = bit(word,previous)^c, bit(word,second)^(second<0), bit(word,after)^c^1
+                return tuple(x^(v<0) for x,v in zip(truths,clause))
+            fibers = Counter()
+            for word in range(1 << end):
+                complete += 1
+                if admissible(word,range(len(block))):
+                    raw = tuple(bit(word,v) for v in clause)
+                    assert decode(word) == raw and sum(raw)%2 == target(clause)
+                    fibers[bit(word,anchor),raw] += 1
+                    passing += 1
+            assert len(fibers) == 8 and set(fibers.values()) == {2}
+            for role,queries in enumerate(((stride,0), (stride,), (stride,2*stride,3*stride))):
+                sites = {anchor} | {abs(v) for j in queries for v in block[j]}
+                for bits in product(range(2),repeat=len(sites)):
+                    word = sum(b << (v-1) for b,v in zip(bits,sorted(sites)))
+                    if admissible(word,queries):
+                        exposed = bit(word,clause[role])
+                        inferred = decode(word)[role]
+                        assert inferred == exposed
+                        outcomes[signs,role].add((bit(word,anchor),exposed,inferred))
+                        patch += 1
+        for left,right in product(outcomes.values(), repeat=2):
+            for ca,va,a in left:
+                for cb,vb,b in right:
+                    if ca == cb and va == vb:
+                        assert a == b
+                        joins += 1
+    return complete, passing, patch, joins
+
+
 if __name__ == '__main__':
     print("Full source Gram, signed classes and affine native word checks", moment_controls())
     print("Hidden middle-row readings on the two anchor branches", hidden_ports(), ambiguous_middle())
+    print("All native words, legal completions, partial records and two-block joins",
+          unrestricted_native_middle_answers())
     print("Supported 35-qubit ordinary rows and both signed-socket native extensions", full_star_controls())
