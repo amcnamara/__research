@@ -57,6 +57,8 @@ Full-mask quantum examples for parity with output depolarization and coherent no
 
 ## Literal controls
 
+Measuring the numerical register still allows the independent-flip recovery guarantee if one coherent coordinate carries the known affine bit. A separate Gram-matrix calculation prices work registers that retain address information. [Measured numerical output and residual mask coherence](reading-a-measured-gibbs-number-with-a-coherent-mask.md)
+
 The checker sums complete pure-state outer products before applying the exchangeable average. It reproduced 120 density tables with 6,160 exact entries and 360 failed positivity tests for attempted simulations from a noisier bit. It checked 3,888 feasible measurement bounds, 432 attaining effects and 8,896 literal flip-table measurements at four dyadic precisions.
 
 Eight distinct uniquely satisfying three-bit clause systems provided the old words. The two complete indexed printers have 2,578,216,704 and 3,392,390,400 rows. Reading their changing endpoint names identifies the nested-predicate choices and certified numerical levels. On these fixtures 3,072 numerical labels and 1,536 fixed-count filtered profiles matched the native categories. The receiver verified all sixteen old words using 1,150 simulated records across both printers. A separate 25-bit test with seven coherent mask bits verified eight words with independently flipped labels. The physical checks address actual indexed rows and use the established intervals for the true means. [Receiver and literal-record simulator](../experiments/coherent_slices_of_passive_physical_gibbs_reports.py) · [Independent density and physical-word tests](../experiments/check_coherent_slices_of_passive_physical_gibbs_reports.py)
