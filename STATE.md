@@ -1,5 +1,9 @@
 # Research state
 
+## Wrong-mark forcing on the genuine folded SAT lift · November 29, 2026
+
+At the permitted fixed positive-noise precision, a fair first sweep on typical actual signed SAT lifts leaves every feasible exterior above $0.317P$ marked errors, even on YES. The fresh uniform word averages above $0.408P$ and the other retained rows force over 48% of initially wrong marks. This rules out acquiring the $0.30967P$ certificate by optimizing the retained affine space or restarting it polynomially often. Direct native passage still occurs outside this certificate. On the finite folded-prefix control, 14 of 32 actual first fills passed while all missed over 49.9% of marks. The probability of such a direct passage on the growing SAT-dependent image stays open. [Truthful sweep, quotient proof and native scores](branches/the-initially-satisfied-affine-sweep-misses-the-marked-cutoff-on-genuine-folded-sat-inputs.md)
+
 On the support-preserving complete Pauli-labelled SAT gap, even choosing every named projective measurement and the tripartite state gives three-copy shared-site acceptance only \(0.416666701\) on the ordinary bulk, \(0.563723673\) on the bare bulk and \(0.555528751\) on the decorated bulk at twelve qubits, to nine decimals. These are exact full-parity or specified protective-mask strategies with one singleton per question. The same optima occur on both promises and change by at most \(3\xi\) on adding a fraction \(\xi\) of exceptional rows. Satisfiable inputs still admit perfect agreement on local OR satisfaction alone. [Agreement spectra](branches/three-device-agreement-on-the-public-pauli-labelled-sat-gap.md) [Named representation theorem](branches/all-exact-named-operator-tables-on-the-complete-pauli-labelled-sat-gap.md)
 
 ## The folded SAT gap with public local quantum measurements · November 29, 2026
