@@ -23,9 +23,19 @@ class TypedTwoSiteExteriors:
         self.model = model
         self.leaves = {c for c, rows in model.by_component.items() if len(rows) == 1}
         counts = Counter(abs(model.by_component[c][0][0]) for c in self.leaves)
-        if any(counts[p] not in (2, 4) for p in model.pivots):
-            raise ValueError("each pivot must have two or four pendant exterior pairs")
-        self.kinds = {p: int(counts[p] == 4) for p in model.pivots}
+        if self.leaves:
+            if any(counts[p] not in (2, 4) for p in model.pivots):
+                raise ValueError("each marked pivot must have two or four pendant exterior pairs")
+            self.kinds = {p: int(counts[p] == 4) for p in model.pivots}
+        else:
+            degrees = sorted({len(rows) for rows in model.by_component.values()})
+            if len(degrees) != 2:
+                raise ValueError("the unmarked source must have two core degrees")
+            low = Counter(abs(p) for rows in model.by_component.values() if len(rows) == degrees[0]
+                          for p, _, _ in rows)
+            if any(low[p] not in (12, 14) for p in model.pivots):
+                raise ValueError("unmarked pivots must meet twelve or fourteen lower-degree cores")
+            self.kinds = {p: int(low[p] == 12) for p in model.pivots}
         self.pivot_index = {p: i for i, p in enumerate(sorted(model.pivots))}
         self.component_index = {}
         first = len(self.pivot_index)

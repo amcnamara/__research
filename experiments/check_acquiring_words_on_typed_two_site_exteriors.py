@@ -29,12 +29,13 @@ def layered_host(n, layers, rng):
     return stars
 
 
-def planted_rows(n, stars, rng):
+def planted_rows(n, stars, rng, *, leaves=True):
     plant = [(rng.randrange(2), rng.randrange(2)) for _ in range(n)]
     rows = []
     fresh = 2*n+len(stars)+1
     for j, (kind, contacts) in enumerate(stars):
-        if len(contacts) != 2*(14-kind) or len(contacts) != len(set(contacts)):
+        k = 14-kind if leaves else 15
+        if len(contacts) != 2*k or len(contacts) != len(set(contacts)):
             raise ValueError("the core contacts must be distinct and balanced")
         p = 2*n+j+1
         h = rng.randrange(2)
@@ -46,7 +47,7 @@ def planted_rows(n, stars, rng):
             a = 2*c+1
             rows.append(((-1)**negative*p, (-1)**corner[0]*a, (-1)**corner[1]*(a+1)))
         for sign in (1, -1):
-            for _ in range(1+kind):
+            for _ in range(1+kind if leaves else 0):
                 rows.append((sign*p, rng.choice((-1, 1))*fresh, rng.choice((-1, 1))*(fresh+1)))
                 fresh += 2
     return rows
