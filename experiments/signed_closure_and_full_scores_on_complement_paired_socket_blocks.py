@@ -80,10 +80,10 @@ def bulk_score(address_counts, draw_ones):
     return int(sizes[..., 0].sum()), int((sizes.sum(axis=(0, 3))*minima).sum())
 
 
-def bulk_native_orientations(number, draw_ones):
+def bulk_native_orientations(number, draw_ones, *, initial=None, pairs=range(30)):
     """Jointly count the optimized loss of a word and its global complement."""
-    sizes = np.full((1, 1, 1, 1), number, dtype=np.int64)
-    for pair in range(30):
+    sizes = np.full((1, 1, 1, 1), number, dtype=np.int64) if initial is None else initial
+    for pair in pairs:
         bank = 0 if pair < 15 else 2
         first = draw_ones(2*pair, sizes)
         parts = np.stack((sizes-first, first))

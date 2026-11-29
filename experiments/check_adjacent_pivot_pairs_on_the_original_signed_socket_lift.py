@@ -54,9 +54,12 @@ def coefficient_controls():
     return checks
 
 
-def paired_observations(seed, pair_count=1210):
+def paired_observations(seed, pair_count=1210, *, lift=None, frame_at=None):
     """The simulator supplies signed named rows, public pivot twins and their marks."""
-    lift = FoldedLift(seed)
+    if lift is None:
+        lift = FoldedLift(seed)
+    if frame_at is None:
+        frame_at = lambda j: lift.frames[j//lift.copies]
     rng = Random(seed+90884)
     names = list(range(1, lift.names+1))
     rng.shuffle(names)
@@ -69,7 +72,7 @@ def paired_observations(seed, pair_count=1210):
             pair.append(p)
             seen.add(j)
             pivot_gauge = rng.randrange(2)
-            frame = lift.frames[j//lift.copies]
+            frame = frame_at(j)
             literals = []
             for slot, literal in enumerate(frame):
                 site = lift.slot(j, slot)
