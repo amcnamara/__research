@@ -103,6 +103,8 @@ Every rounded assignment still loses exactly \(m/8\). Thus both the \(3m/32\) pr
 
 A later construction recovers the full threshold $\operatorname{OPT}(F)\le k$ for arbitrary $k$. It evaluates the guard and the simultaneous absence of wire discrepancies on one matching. The sharp raw row count at fixed $k$ is $\Theta_k(N^{\lfloor k/2\rfloor/2})$. Exposing the existing first threshold at a reordered wire prefix gives two rows at every positive cap. [Cost of both measurement interfaces](binding-bounded-wire-errors-with-one-physical-trit.md)
 
+Checking spaced positions on the clause guard and on high-frequency old variables instead permits harmless disagreements. The resulting raw trit already certifies the strict old verifier with polynomial width at logarithmic budgets. [Sharp cost for actual passage](one-ternary-check-for-original-passage-with-harmless-wire-errors.md)
+
 ## Exact controls
 
 The independent counter fixes a discrepancy port and sums the resulting signed local tables. Cutting its affected occurrence wire at the changed literal leaves an ordered binary path with at most one ascent. It enumerates these possible values, then sums each clause's private choices conditional on its actual exterior occurrences. The four fixtures covered 1,260 single-defect locations and all 75,296 matching words at exactly one disagreement. For the eight-corner input of optimum one there are 2,304 such words with signature \((1,0)\). On the doubled sixteen-row input of optimum two there are none. Its other three single-defect counts are 161, 2,000 and 2,834 for \((1,1),(0,0),(0,1)\).
