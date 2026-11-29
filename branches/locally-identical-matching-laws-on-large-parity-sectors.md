@@ -63,3 +63,13 @@ A necessary limit follows from any nonzero dependency of weight at most $d$: its
 ## Finite sector controls
 
 The exact verifier uses ten conflict vertices obtained from the edges of a three-edge path and seven disjoint edges. Its 54 compatible monomials include all singles and pairs. It computes both random stages, the unnormalized sector laws, the Gram correction and the full pattern probabilities over the rationals. A single weight-ten check and two jointly imposed checks of dual distance six give six positive corrected sector laws in total. A weight-one check demonstrates the need for a distance assumption. The small inputs certify positivity by their actual matrices; the asymptotic entropy condition gives the growing-family result independently. [Exact rational sector checks](../experiments/check_common_local_matching_moments.py)
+
+## Recovery of the planted matching by local draws
+
+Let the true matching $E$ have $k\ge c s$ rows in the switched-source example. Any distribution with the common marginals above has $\Pr(T\subseteq Y)\le(\tau/2)^t$ for each $t$-subset $T\subseteq E$, $t\le d$: all its rows must be seeded and retained by the fair thinning. For $t=\min(d,\lfloor k/4\rfloor)$, averaging over $T$ gives
+$$
+\Pr\{|Y\cap E|\ge 3k/4\}
+\le (\tau/2)^t\binom{k}{t}/\binom{\lceil3k/4\rceil}{t}
+\le\tau^t .
+$$
+Consequently, even choosing among $R$ conditionally valid group draws and making $k/4$ informed changes to their named row indicators recovers $E$ with probability at most $R\tau^t$. The optimizer can know the full signing. This is an exponential obstruction to exact error-mask recovery by these specific completion laws; a source word can pass its ordinary verifier without recovering that mask.
