@@ -10,6 +10,7 @@ from unittest.mock import patch
 from check_componentwise_pinned_quaternary_trials import native_check
 from check_sampling_closed_quaternary_additions import cycle_matching, make_rows
 from check_sat_loss_at_five_row_junctions import literal_masks, loss
+from quadratic_toss_product_contests import QuadraticProductMenu
 from recovering_quaternary_addition_from_signed_packets import DIGITS, signed_packet
 from sampling_quaternary_additions_with_repeated_registers import BoundaryTrial, RepeatedQuaternaryLaw
 
@@ -135,9 +136,10 @@ def piece_tests():
                 draws += 1
             if sites <= 4:
                 scores += native_check(rows,w)
-        if copies == 7:
+        if copies in (7,40):
             w = law.draw(rng)
             assert not loss(literal_masks(rows), w) and law.clusters[0].menu.orders
+            assert isinstance(law.clusters[0].menu, QuadraticProductMenu)
             draws += 1
         if (sites,copies) == (1,1):
             estimate = law.relative_named_count(F(1,2),2,rng=rng)

@@ -9,6 +9,7 @@ from random import SystemRandom
 from boolean_search_in_quaternary_additions import registered_packets
 from componentwise_pinned_quaternary_trials import _ComponentTrials
 from exact_selection_from_products_of_local_coins import ProductMenu
+from quadratic_toss_product_contests import QuadraticProductMenu
 from recovering_quaternary_addition_from_signed_packets import DIGITS, PacketTable
 from reducing_all_closed_quaternary_additions import reduce_component
 from root_support_on_mixed_quaternary_additions import _put, point
@@ -110,7 +111,8 @@ class _Cluster:
         if self.rows:
             active = [j for j, piece in enumerate(self.pieces) if piece.tree.chords
                       and any(row[j] is not self.rows[0][j] for row in self.rows[1:])]
-            self.menu = ProductMenu([[row[j].coin for j in active] for row in self.rows])
+            menu_type = QuadraticProductMenu if len(active) > 6 else ProductMenu
+            self.menu = menu_type([[row[j].coin for j in active] for row in self.rows])
 
     def assignment(self, rng):
         index = self.menu.draw(rng) if self.menu.rows[0] else rng.randrange(len(self.words))
