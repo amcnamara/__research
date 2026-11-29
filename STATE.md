@@ -1,5 +1,9 @@
 # Research state
 
+## A fair-start native witness at logarithmic ordinary girth · November 29, 2026
+
+At degree 3,571,320, one signed affine sweep on a growing family with genuine four-site marks, logarithmic incidence girth and exact sign balance gives $W<0.252P$ and a raw native loss below $45P/16$ with probability tending to one. The measured matrix has growing width in every star order. Each clean cell has four equally weighted neighborhoods in the retained affine solution space. The construction concentrates the four marked sockets at every pivot on one fifteenth of the exterior names. In a separate full-degree cyclic control, one of four completely scored words passed across 261,599,190 pivots. [Four-phase proof](branches/four-affine-phases-in-a-retained-four-uniform-cell-at-logarithmic-ordinary-girth.md) · [Native passage](branches/a-fair-start-affine-sweep-passes-the-regular-native-word-at-logarithmic-girth.md) · [Complete degree control](branches/scoring-a-full-degree-cyclic-four-uniform-affine-word-on-both-printers.md)
+
 ## A second-level quantum certificate for the private parity squares · November 29, 2026
 
 In a connected print of $M=240q$ clauses with $k$ contradictory private squares, the first quantum word level passes perfectly and the second has rejection at least $k/(547560000M)$. A deterministic legal table gives matching order $k/M$. A separate transfer prices the degree and normalized coefficient mass of any supplied classical clause refutation, including fractional packings of overlapping proofs. The 168 private rows have an explicit degree-14 circuit with mass at most $2696855312167$. [Second-level certificate](branches/the-second-quantum-moment-level-detects-the-printed-parity-square.md) · [General transfer](branches/quantum-rejection-from-a-supplied-short-classical-clause-refutation.md) · [Literal proof circuit](branches/seven-quantum-word-levels-detect-the-split-parity-square-blocks.md)
