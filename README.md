@@ -1,6 +1,6 @@
 # P versus NP research
 
-[Explore the interactive research graph](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. A [standalone HTML copy](graph/research-tree.html) is also available.
+[Explore the interactive research graph](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence.
 
 ## License and attribution
 
