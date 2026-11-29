@@ -221,6 +221,7 @@ def grid_checks():
         signed, true_mask, plant, order, leaf_names = marked_grid(side, rng)
         rhs = tuple(odd_equation(row)[1] for row in signed)
         rhs_mask = sum(b << i for i, b in enumerate(rhs))
+        native_masks = literal_masks(signed)
         instance = PatchParity(signed, rhs)
         assert instance.rank == len(instance.names) - 2
         pairs = [tuple(sorted(pair)) for row in instance.scopes for pair in combinations(row, 2)]
@@ -253,6 +254,11 @@ def grid_checks():
             errors = {order[i] for i, row in enumerate(signed) if
                       ((odd_equation(row)[0] & word).bit_count() % 2) ^ rhs[i]}
             assert errors == expected
+            native_loss = loss(native_masks, word)
+            assert native_loss <= len(errors)
+            if not touched:
+                assert len(errors) == 4 * cells
+                assert 32 * native_loss < 3 * len(signed)
             for _ in range(18):
                 h = 0
                 for v in dual_basis:
@@ -270,7 +276,7 @@ def grid_checks():
                 assert all((x % 45 - 20) % 6 != 0 for x in errors)
         words, found_errors, groups = decode_marked_leaves(signed)
         assert found_errors == true_mask and len(words) == 4 and plant in words
-        scores = sorted(loss(literal_masks(signed), word) for word in words)
+        scores = sorted(loss(native_masks, word) for word in words)
         k = true_mask.bit_count()
         assert scores == [0, k // 3, (k + 1) // 3, (k + 2) // 3]
         assert all(32 * cost < 3 * len(signed) for cost in scores)
