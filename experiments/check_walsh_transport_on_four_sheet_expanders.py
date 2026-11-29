@@ -11,7 +11,7 @@ import networkx as nx
 
 from check_recovering_signed_five_row_paths import literal_loss,scramble
 from sampling_the_bipartite_hadamard_source import MASK,WALSH,bent_phases,power_sum,project,relative_edge
-from sampling_walsh_sources_with_two_sheet_twists import permute_raw,transported_walsh_source
+from sampling_walsh_sources_with_two_sheet_twists import dual_return,permute_raw,transported_walsh_source
 from walsh_transport_on_four_sheet_expanders import (
     FixedOrbitWalshLaw,LPSKleinCover,WalshOrbitCertificate,bit_permutation,klein_actions,
     multiply,orbit_tables,separating_probe)
@@ -134,8 +134,56 @@ def exact_frame_distance(codes):
     return best
 
 
+def project_frame_controls(codes):
+    group = tuple(map(active_indices,klein_actions()))
+    plain = group[0]
+    def compose(first,second):
+        return tuple((1 if v>0 else -1)*second[abs(v)-1] for v in first)
+    def normalize(frame):
+        return tuple((1 if frame[0]>0 else -1)*v for v in frame)
+    anchors = [tuple((i+1)*(-1 if (i&j).bit_count()%2 else 1) for i in range(16)) for j in (0,1,5)]
+    rng = Random(447015)
+    tests = agreeing = invalid = 0
+    for trial in range(48):
+        frames = []
+        projected = []
+        for vertex in range(12):
+            anchor = anchors[rng.randrange(3)] if trial%3 else plain
+            frame = compose(anchor,group[rng.randrange(4)])
+            if vertex<6:
+                frame = dual_return(frame)
+                if trial%4==1 and vertex==2:
+                    frame = tuple(-v if i==3 else v for i,v in enumerate(frame))
+                try:
+                    logical = dual_return(frame)
+                except ValueError:
+                    logical = plain
+                    invalid += 1
+            else:
+                logical = frame
+            frames.append(frame)
+            orbit = [normalize(compose(logical,g)) for g in group]
+            projected.append(orbit.index(min(orbit)))
+        incorrect = 0
+        for (u,v),code in codes.items():
+            flat = [[0]*16 for _ in range(16)]
+            for i,a in enumerate(frames[u]):
+                for j,b in enumerate(frames[v]):
+                    flat[abs(a)-1][abs(b)-1] = WALSH[i][j]*(1 if a*b>0 else -1)
+            ok = all(flat[i][j]*flat[0][0]==WALSH[i][group[code][j]-1]
+                     for i,j in product(range(16),repeat=2))
+            hits = projected[u]^projected[v]==code
+            assert not ok or hits
+            agreeing += ok
+            incorrect += not hits
+            tests += 1
+        assert incorrect>=17
+    assert agreeing and invalid==12
+    return tests,agreeing,invalid
+
+
 def corrected_moments():
-    # Enumerate binary and ternary endpoint variables, keeping arbitrary exterior fields.
+    # Enumerate ternary endpoint variables, keeping arbitrary exterior fields.
     checked = 0
     states = list(product(range(3),repeat=4))
     edges = [(0,1),(0,3),(2,1),(2,3)]
@@ -176,6 +224,7 @@ def literal_cases():
     minimum = exact_frustration(codes)
     disputed = exact_frame_distance(codes)
     assert (minimum,disputed)==(10,17)
+    frames = project_frame_controls(codes)
     checked = 0
     fixed_counts = []
     for mode in ("unfixed","fixed","noncommuting"):
@@ -216,7 +265,7 @@ def literal_cases():
                 assert any(p[q[i]]!=q[p[i]] for _,tables in certificate.orbits
                            for p in tables for q in tables for i in range(len(p)))
     assert fixed_counts[:2]==[0,8]
-    return 6**6,minimum,4**6,disputed,checked,fixed_counts
+    return 6**6,minimum,4**6,disputed,frames,checked,fixed_counts
 
 
 def four_word_probe():
