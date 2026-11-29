@@ -11,14 +11,12 @@ from passive_packet_perfect_sample import coin
 from signed_pair_summaries_on_affine_sat import clauses_for
 
 
-class ScoredAffineUniform:
-    """Use a known reverse-moment or total-variation bound on the same named affine set."""
+class ScoredLatinUniform:
+    """Correct a scored guide on a Latin square with supplied product and left division."""
 
-    def __init__(self, size, origin, guide_draw, score, *, moment_bound=None, tv_bound=None):
-        if type(size) is not int or size < 1 or size & (size-1):
-            raise ValueError("the witness count must be a positive power of two")
-        if type(origin) is not int or origin < 0:
-            raise ValueError("the affine origin must be a named Boolean word")
+    def __init__(self, size, combine, left_divide, guide_draw, score, *, moment_bound=None, tv_bound=None):
+        if type(size) is not int or size < 1:
+            raise ValueError("the witness count must be a positive integer")
         if moment_bound is not None and tv_bound is not None:
             raise ValueError("specify one certificate for the guide")
         if tv_bound is not None:
@@ -33,7 +31,8 @@ class ScoredAffineUniform:
                 raise ValueError("a reverse-moment upper bound must be at least one")
             cap_rate = F(1) if bound <= F(10, 9) else F(2, 3)/bound
             retained = F(5, 6)
-        self.origin = origin
+        self.combine = combine
+        self.left_divide = left_divide
         self.guide_draw = guide_draw
         self.score = score
         self.cap = cap_rate/size
@@ -57,7 +56,7 @@ class ScoredAffineUniform:
 
     def missing_coin(self, candidate, rng):
         other = self.capped_draw(rng)
-        translated = self.origin ^ other ^ candidate
+        translated = self.left_divide(other, candidate)
         value = self.probability(translated)
         return value < self.cap and coin(1-value/self.cap, rng)
 
@@ -80,9 +79,25 @@ class ScoredAffineUniform:
         while True:
             first = self.capped_draw(rng)
             second = self.capped_draw(rng)
-            candidate = self.origin ^ first ^ second
+            candidate = self.combine(first, second)
             if self.accept(candidate, rng):
                 return candidate
+
+
+class ScoredAffineUniform(ScoredLatinUniform):
+    """Use a known reverse-moment or total-variation bound on a named binary affine set."""
+
+    def __init__(self, size, origin, guide_draw, score, *, moment_bound=None, tv_bound=None):
+        if type(size) is not int or size < 1 or size & (size-1):
+            raise ValueError("the witness count must be a positive power of two")
+        if type(origin) is not int or origin < 0:
+            raise ValueError("the affine origin must be a named Boolean word")
+        self.origin = origin
+
+        def add(x, y):
+            return origin ^ x ^ y
+
+        super().__init__(size, add, add, guide_draw, score, moment_bound=moment_bound, tv_bound=tv_bound)
 
 
 def full_sampler_from_scored_guide(sites, clauses, retained, size, origin, guide_draw, score,
