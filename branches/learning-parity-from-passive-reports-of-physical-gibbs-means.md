@@ -4,6 +4,8 @@ At one measured binary parity, an independently sampled calibrated numerical rep
 
 Keeping both measured numbers gives a different experiment. With independent error \(1/4\) on each numerical category, the pair transcript is equivalent to passive LPN at error \(1/10\). Keeping just the difference between the same two readings gives error \(3/8\) on informative pairs. These are exact simulations for every hidden word. They make no hardness assumption about learning parity. [Channel conversions](../experiments/passive_reports_of_noisy_physical_witness_parities.py)
 
+A supplied record can retain a quantum superposition of the masks in one public coset. The residual error count then controls the best retained parity, even if the numerical category itself is measured. The constructions use the same calibrated representatives and include a fully dephased control. [Coherent-slice decoder](passive-physical-gibbs-reports-coherent-on-one-affine-slice.md) · [Measured number and remaining mask](reading-a-measured-gibbs-number-with-a-coherent-mask.md)
+
 ## The measured transcript
 
 Let \(w\in\mathbb F_2^n\) be the unique old word on a successful isolation attempt and \(w_*=(w,1)\). The writer receives the original formula. For a uniform \(X=(u,k)\in\mathbb F_2^{n+1}\), a uniform \(r\in\{1,2\}\), and a uniform \(b\in\mathbb F_3\), its category is \(b+r(X\cdot w_*)\pmod3\). In a paired record, \(t\in\mathbb F_2^{n+1}\) and \(a\in\{0,1\}\) are independent and uniform. The second row is \(X'=X+at\) and both records use the same \(r,b\). Their true categories differ exactly when \(a(t\cdot w_*)=1\). The final affine coordinate makes this true difference have probability \(1/4\) for every \(w\).
