@@ -62,7 +62,7 @@ Positive unary tables already force \(\Omega(M\log M)\) bridge calls for the sha
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
-One classical membership check and \(b\) coherent sign reads give an exact mean guide price \((p-h)_+/e\) on the registered hidden outlier. Without a check, unverified reports can achieve near-unit full physical importance cost at a strictly smaller query fraction. Can a coherent equality oracle or a list of several classical checks close the remaining exact-generation gap at a priced verification cost? The one-check posterior depends on the Fourier projector at the rejected and reported tags. [Exact sampler and posterior](branches/certifying-one-hidden-witness-after-coherent-sign-reads.md) · [Importance threshold](branches/the-importance-cost-of-an-unverified-witness-tag.md)
+Four classical candidate checks after coherent sign reads now have a sharp guide price, attained by testing all suffixes on two coordinates. For larger lists, can a non-face menu remove an exponential guide cost even when every four-coordinate face falls short at the same coherent budget? The sixteen-tag star is registered as sixteen-tag-stars-beyond-coordinate-completions. Coherent equality access has a separate query model. [Universal four-tag result and equality cases](branches/four-classical-checks-after-coherent-sign-interrogation.md)
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 
