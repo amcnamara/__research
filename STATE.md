@@ -1,5 +1,9 @@
 # Research state
 
+## Polynomial edit savings on the stitched Fano source · November 29, 2026
+
+A single local ordered-score candidate can save \(O(\sqrt{m\log m})\) edits below the exact thermal threshold and retain polynomial full second moment on either registered printer. A larger-order deficit costs superpolynomially for every such law, including polynomial whole-word retries. For \(\sqrt m\ll u\ll m\) the explicit sampler's log cost is asymptotic to \(c u^2/m\), with \(c\) between .98039156 and .98039157 bare and between .96335678 and .96335679 decorated. Every candidate law pays coefficient at least \(128/135\) before the retry factor. [Positive transfer, finite caps and full-law proof](branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
+
 ## Majority pins and exact best responses on a bipartite residual · November 29, 2026
 
 On a tripartite ternary source, pin one shore by literal majority. If the residual graph is simple and its maximum degree on either remaining shore is at most nine, deterministic conditional rounding produces a word strictly below the original 3s/32 cutoff. The guarantee is sharp: a connected linear satisfiable source at degree ten has pinned minimum 19,300 against cutoff 19,296. Both wrong-vote signings of the 17,152-row fixture admit passing words for all 24 pin and orientation choices. [Decoder, scores and original physical lifts](branches/rounding-one-shore-after-literal-majority-pins.md)

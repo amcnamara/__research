@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Moderate deficits below the true Fano edit threshold.** The signed Lipschitz test and positive transfer give the universal quadratic converse. The exact conditional edit laws, stationary two-state Poisson variance and exponential tail control give the single-candidate coefficient \(1/[2(v-v_H)]\) for the actual returned word. [Finite full-moment bounds](../branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
+
 **One-shore best responses for signed binary residuals.** The expected loss after optimizing the remaining site is a binomial absolute deviation. Conditional expectation turns the signed means into a deterministic word. Enumerating all incident sign masks gives a matching worst-case completion price under a chosen majority pin. [The sharp degree-nine theorem](../branches/rounding-one-shore-after-literal-majority-pins.md)
 
 **From overlapping row covers to the optimal full sampling fraction.** A six-state transfer counts the marks in the positive square-root amplitude, including the exceptional winding case. Fair shared bits split the general purification energy into finite segment programs. Their diagonal duals yield the query converse, and the primal states give a polynomial preparation at every fixed margin. A two-row phase change proves strict suboptimality of the positive state. [Proof and controls](../branches/whole-row-queries-on-a-switched-loose-clause-cycle.md)

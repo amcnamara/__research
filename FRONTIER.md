@@ -1,5 +1,9 @@
 # Research frontier
 
+## Which Fano transport has the least moderate edit cost? · November 29, 2026
+
+The polynomial-cost deficit scale and the leading coefficient of the published sampler are determined. For the best one-candidate proposal the universal lower coefficient is at least \(128/135\), against constructive upper values .98039157 bare and .96335679 decorated. A sharper test would change the conditional transports or prove a stronger converse in this gap. [Variance formula, candidate scope and actual fallback](branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
+
 ## Can a signed binary residual pass when the matching cannot be repaired? · November 29, 2026, 02:00 UTC
 
 Continue `one-color-vote-pins-and-residual-binary-repair`. Each choice of part and vote orientation gives a signed bipartite residual. Score a completed raw word on every original clause. A polynomial procedure with inverse-polynomial passage on the growing balanced wrong-vote family would justify testing other high-girth inputs. A simultaneous lower bound of at least $3s/32$ for all six true optima would close the whole pinning rule even with exact optimization. Use the separate full-output query and signed winding-cover results as controls. The exact matching-distance theorem resolves the competing strategy of making a sparse trial matching globally attainable by a bounded row correction. [Vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md) · [Distance theorem](branches/distance-from-matching-flags-to-a-liftable-syndrome.md)
