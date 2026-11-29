@@ -50,3 +50,20 @@ For fixed \(x\), the ratio \(R(y)=p(y\mid x)/p_Y(y)\) has maximum-to-minimum rat
  C_{\rm full}\le\cosh^{2m}(2B+u)\le\exp\!\left(m(2B+u)^2\right).
 \]
 The last inequality follows by integrating \(\tanh t\le t\). In particular the sampler realizes the claimed quadratic upper rate using exact microscopic completion. [Sampler and finite checks](../experiments/small_signal_corridor_pairs.py)
+
+## A stronger rate when the connectors are strong
+
+On the same row, at \(1\le\beta=bg\le64\), every chart mixture above satisfies
+\[
+ C_{\rm full}\ \ge\ \exp(m e^{-2\beta}/128)/(\sum_j\sqrt{w_j})^2 .
+\]
+The dependence on \(\beta\) follows by choosing a face that changes different corners of the two cells. In northwest, northeast, southeast, southwest order, the four maximizing states of a cell with sign \(s\) have the form \((S\oplus s,S,S,Q)\), of internal reward \(9A\) with \(A=Hg\gamma^2>63\). All other states have reward at most \(6A\). On a horizontal pair the upper joining bond prefers \(S_L=S_R\), the lower \(S_L\ne Q_R\).
+
+Fix the left cell's \(Q_L\) to satisfy its outer bond if present. Use \(S_L=i\) for row \(i\) and \(Q_R=1-j\) for column \(j\). If the two outer bonds on the right agree in their preferred \(S_R\), choose that value. If they split or are absent, choose \(S_R\) opposite the left outer vote on \(S_L\) when that vote exists, and arbitrarily otherwise. Both diagonals now lose at most two of the available connector bonds. Indeed the lower joining bond and the outer vote on \(Q_L\) are satisfied. If the right votes agree both are satisfied, leaving at most the two votes on \(S_L\) unsatisfied. If they split, they cost one, and the upper joining bond and left outer vote on \(S_L\) cost exactly one between them when both exist. At a missing boundary the same choices cost at most two. Switching columns at fixed row loses precisely the lower joining bond.
+
+Let \(p_{ij}\) be the full pair probabilities on the selected face. The two internal normalizers, bounded in units of the maximum by \((4+12e^{-3A})^2\), and the possible connector rewards give
+\[
+ p_{ii}\ge\frac{e^{-2B-2u}}{(4+12e^{-3A})^2},\qquad
+ \frac{p_{i,1-i}}{p_{ii}}\le e^{-B+u}.
+\]
+The factors involving \(u\) follow from the one-cell and two-cell comparisons for \(F\) above, even after integrating unrevealed pairs. Factor the amplitude face as \(\operatorname{diag}(\sqrt{p_{00}},\sqrt{p_{11}})(I+T)\), with \(T\) off-diagonal. The operator norm of \(T\) is at most \(e^{(-B+u)/2}\). The least singular value of \(I+T\) is at least \(1-\lVert T\rVert\). For \(\beta\ge1\), \(B-u>0.96\), \(e^{0.48}>8/5\), \(e^{-2u}>0.99\), and \((4+12e^{-3A})^2<17\). Consequently the squared least singular value exceeds \(e^{-2\beta}/128\). Apply the face and mixture argument to all \(m\) pairs. Independent checks cover 8,712 signed separator settings, including both ends, and 26,136 comparisons with a revealed or marginalized perturbation. [Asymmetric face checks](../experiments/check_asymmetric_corridor_faces.py)
