@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Mixed selector entrances from zero, November 29, 2026.** Signed `7536a111` bounds both $8N/9$ template entrances through a logarithmic horizon. The clean archive checked 198 template floors, 128 selector neighborhoods, 7,680 literal microscopic updates, 147,840 finite-energy bounds and both templates on six labeled tori. A replay of both original suites covered 8,192 native losses and 2,018 complete printed rooms. [Theorem and reproducer](../branches/entrance-to-periodic-mixed-selectors-from-microscopic-zero.md)
+
 **November 29, 01:10 UTC.** Signed `752a452a` prices every decreasing local binary score profile on the 1,024-fold stitched Fano input. The checks cover 5,040 orders, 2,835 score prefixes, 32,768 two-block source atoms, 24 hard edit budgets and two complete registered draws of 2,580,495 and 3,354,639 named bits. The full second moment is exponential with polynomial whole-word retries at $41m/32$ informed edits, on both printers. [Finite certificates and bounds](../branches/full-physical-cost-of-local-binary-score-cutoffs.md)
 
 **Matching-error consensus without patch labels, November 29, 2026.** Signed `d5577aeb` gives logarithmic lower and upper patch sizes on one unbounded-width, high-girth family and a linear-size ambiguity control. The clean archive reproduced 29 attainable masks and 232 actual words in the cubic-invisible example, 4,845 local witnesses, and 140,448 literal grid-row lifts. [Theorem and signed controls](../branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)
