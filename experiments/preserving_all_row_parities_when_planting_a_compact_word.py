@@ -2,11 +2,12 @@
 
 from collections import Counter
 
-from whole_component_pivot_laws import model_from_rows,phase
+from small_components_of_the_balanced_exterior import ExteriorComponents
+from whole_component_pivot_laws import phase
 
 
 def directed_rows(rows,half=15):
-    model = model_from_rows(rows,half)
+    model = ExteriorComponents(rows,half)
     return [(p,a,b) if abs(a) < abs(b) else (p,b,a) for p,a,b in model.rows]
 
 
@@ -31,7 +32,7 @@ def head_weights(rows,word,half=15):
 
 
 def read_plant(rows,half=15):
-    model = model_from_rows(rows,half)
+    model = ExteriorComponents(rows,half)
     word = {v:0 for row in model.rows for v in map(abs,row)}
     votes = {}
     for _,a,_ in directed_rows(model.rows,half):
