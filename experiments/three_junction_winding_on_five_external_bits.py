@@ -7,7 +7,7 @@ from itertools import combinations, product
 from math import gcd, prod
 from random import SystemRandom
 
-from degree_matching_for_three_junction_paths import select_end_pairs, tied_packet_centers
+from degree_matching_for_three_junction_paths import minimum_cost_end_pairs, select_end_pairs, tied_packet_centers
 
 from paired_winding_at_native_junctions import as_index, native_signature, windable
 from perfect_fano_winding import exact_boundary, exact_choice
@@ -131,7 +131,7 @@ def path_terms(left, middle, right, fixed):
 
 
 class JoinedPath:
-    def __init__(self, internal, incidences, signatures, pins):
+    def __init__(self, internal, incidences, signatures, pins, *, require_windable=True):
         u, v = internal
         ends_u, ends_v = set(incidences[u]), set(incidences[v])
         common = ends_u & ends_v
@@ -158,8 +158,11 @@ class JoinedPath:
             word = pins | dict(zip(self.external, bits))
             table[bits] = F(sum(self.terms[as_index(word[j] for j in self.boundary)]))
         self.table = table
-        if not windable_up_to_five(tuple(int(x) for x in table.values())):
+        if require_windable and not self.windable():
             raise ValueError("the five-bit path contraction fails a winding constraint")
+
+    def windable(self):
+        return windable_up_to_five(tuple(int(x) for x in self.table.values()))
 
     def restore(self, word, rng):
         weights = self.terms[as_index(word[j] for j in self.boundary)]
@@ -194,13 +197,13 @@ def _single_pin_tests(ordered, check_far, check_near):
     return True
 
 
-def paths_by_center_matching(groups, incidences, signatures, pins, centers):
-    """Test actual contractions and select a compatible cover valid under every further source pin."""
+def paths_by_center_matching(groups, incidences, signatures, pins, centers, *, minimum_defects=False):
+    """Select a fixed-role cover, optionally minimizing failures of the all-further-pins test."""
     centers = {tuple(sorted(scope)) for scope in centers}
     if not centers <= groups.keys():
         raise ValueError("center roles must name original source scopes")
     ends = groups.keys() - centers
-    sites, menus = {}, {}
+    sites, costs = {}, {}
     for center in sorted(centers):
         neighbors = {}
         for v in center:
@@ -210,18 +213,19 @@ def paths_by_center_matching(groups, incidences, signatures, pins, centers):
                         raise ValueError("parallel center/end incidences are outside the simple scope graph")
                     neighbors[other] = v
         sites[center] = neighbors
-        menus[center] = set()
+        costs[center] = {}
         for near, far in combinations(sorted(neighbors), 2):
             if set(near) & set(far):
                 continue
             pair = (neighbors[near], neighbors[far])
-            try:
-                path = JoinedPath(pair, incidences, signatures, pins)
-            except ValueError:
-                continue
-            if passes_internal_pins(path, pins):
-                menus[center].add(frozenset((near, far)))
-    selected = select_end_pairs(ends, menus)
+            path = JoinedPath(pair, incidences, signatures, pins, require_windable=False)
+            passes = path.windable() and passes_internal_pins(path, pins)
+            costs[center][frozenset((near, far))] = int(not passes)
+    if minimum_defects:
+        selected, _ = minimum_cost_end_pairs(ends, costs)
+    else:
+        menus = {c: [pair for pair, cost in table.items() if cost == 0] for c, table in costs.items()}
+        selected = select_end_pairs(ends, menus)
     return tuple(tuple(sites[c][v] for v in sorted(chosen)) for c, chosen in selected.items())
 
 
@@ -299,8 +303,10 @@ def torus_paths_by_eight_cycles(scopes):
     return tuple(paths)
 
 
-class ThreeJunctionWinding:
-    def __init__(self, clauses, decorated=False, paths=None, pins=None, t=COLD, *, centers=None):
+class ThreeJunctionSource:
+    """Read the original clauses and keep their absolute native signature scales."""
+
+    def __init__(self, clauses, decorated=False, pins=None, t=COLD):
         self.clauses = tuple(tuple(row) for row in clauses)
         self.decorated, self.t = decorated, F(t)
         self.pins = dict(pins or {})
@@ -322,6 +328,25 @@ class ThreeJunctionWinding:
             values, scale = scaled_signature(tuple(counts[x] for x in TRIPLES), hs)
             signatures[scope] = values
             self.scales[scale] += 1
+        self.groups, self.incidences, self.signatures = groups, incidences, signatures
+        self.names = set(incidences)
+        single_flip = max(max(a/b, b/a) for a, b in zip(hs, hs[1:]))
+        self.flip_bits = ceil_log2(single_flip)*max(sum(counts.values()) for counts in groups.values())
+
+    def boundary_law(self, tables):
+        free = {v for scope, _ in tables for v in scope}
+        g = max(1, (self.flip_bits+2)//3)
+        energy = (2*len(free)*self.flip_bits+g-1)//g
+        return TableLaw(tables, {}, F(1, 1 << g), energy)
+
+    def full_scale(self):
+        return (1 << (len(self.clauses)+1))*prod(s**k for s, k in self.scales.items())
+
+
+class ThreeJunctionWinding(ThreeJunctionSource):
+    def __init__(self, clauses, decorated=False, paths=None, pins=None, t=COLD, *, centers=None):
+        super().__init__(clauses, decorated, pins, t)
+        groups, incidences, signatures = self.groups, self.incidences, self.signatures
         if paths is not None and centers is not None:
             raise ValueError("supply either a path partition or its center roles")
         if paths is None:
@@ -336,13 +361,7 @@ class ThreeJunctionWinding:
         if set(covered) != set(groups) or any(n != 1 for n in covered.values()):
             raise ValueError("supply a disjoint path partition covering every original triple")
         tables = [(path.external, path.table) for path in self.paths]
-        self.names = set(incidences)
-        free = self.names-self.pins.keys()-{v for path in self.paths for v in path.internal}
-        single_flip = max(max(a/b, b/a) for a, b in zip(hs, hs[1:]))
-        self.flip_bits = ceil_log2(single_flip)*max(sum(counts.values()) for counts in groups.values())
-        g = max(1, (self.flip_bits+2)//3)
-        energy = (2*len(free)*self.flip_bits+g-1)//g
-        self.boundary = TableLaw(tables, {}, F(1, 1 << g), energy)
+        self.boundary = self.boundary_law(tables)
 
     def sample_exact(self, rng=None):
         rng = SystemRandom() if rng is None else rng
@@ -353,7 +372,7 @@ class ThreeJunctionWinding:
 
     def relative_partition(self, epsilon, failure, rng=None):
         counted = self.boundary.relative_partition(epsilon, failure, rng)
-        return (1 << (len(self.clauses)+1))*prod(s**k for s, k in self.scales.items())*counted
+        return self.full_scale()*counted
 
 
 def printed_path(boundary, internal, far, *, relocated=False):

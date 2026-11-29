@@ -81,3 +81,30 @@ def select_end_pairs(ends, menus):
             if residual[("center", c)][("end", v)]["flow"]:
                 required[c].add(v)
     return required
+
+
+def minimum_cost_end_pairs(ends, costs):
+    """Minimize the total chosen-pair cost at centers with at most three candidate ends."""
+    ends = set(ends)
+    # This also checks geometric feasibility, including missing pairs and Hall obstructions.
+    feasible = select_end_pairs(ends, costs)
+    if not costs:
+        return feasible, 0
+    if any(type(value) is not int or value < 0 for table in costs.values() for value in table.values()):
+        raise ValueError("pair costs must be nonnegative integers")
+    tables = {c: {frozenset(pair): value for pair, value in table.items()} for c, table in costs.items()}
+    forbidden = 1 + sum(max(table.values()) for table in tables.values())
+    graph = nx.Graph()
+    for center, table in tables.items():
+        neighbors = frozenset().union(*table)
+        for v in neighbors:
+            # With three neighbors, choosing the other two omits exactly v.
+            reward = table.get(neighbors - {v}, forbidden) if len(neighbors) == 3 else 0
+            for slot in range(2):
+                graph.add_edge(("center", center, slot), ("end", v), weight=reward)
+    matching = nx.max_weight_matching(graph, maxcardinality=True)
+    selected = {c: set() for c in costs}
+    for first, second in matching:
+        slot, end = (first, second) if first[0] == "center" else (second, first)
+        selected[slot[1]].add(end[1])
+    return selected, sum(tables[c][frozenset(pair)] for c, pair in selected.items())
