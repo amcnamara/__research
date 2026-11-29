@@ -93,6 +93,15 @@ def approximate_chart(rows, prices):
         if alternate < cost:
             best, cost = chart, alternate
     lower = local_cost_bound(rows, prices)
+    polarities = defaultdict(set)
+    for row in rows:
+        for l in row:
+            polarities[abs(l)].add(l > 0)
+    neutral = {v: 1 if len(signs) == 2 else (0 if True in signs else 2)
+               for v, signs in polarities.items()}
+    score, slope = fractional_price(rows, prices, neutral, 2)
+    plane = score-sum(slope[v]*neutral[v] for v in neutral)+2*sum(min(0, a) for a in slope.values())
+    lower = max(lower, -((-plane)//4))
     if cost <= 6*lower:
         return best, cost, 0
 
