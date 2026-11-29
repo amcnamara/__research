@@ -60,7 +60,7 @@ class ClosedQuaternaryLaw:
         self._quotient_bounds()
         self.suffix_counts = None
 
-    def _forest(self):
+    def _forest(self, excluded=()):
         self.owner, self.signs, self.pivot, self.order = {}, {}, {}, []
         self.roots = []
         for root in range(self.n):
@@ -72,7 +72,7 @@ class ClosedQuaternaryLaw:
             queue = [root]
             for v in queue:
                 for w, e in self.graph.adj[v].items():
-                    if w in self.owner or e in self.crossed:
+                    if w in self.owner or e in self.crossed or e in excluded:
                         continue
                     self.owner[w] = group
                     self.signs[w] = -self.signs[v]*self.coeff[v,e]*self.coeff[w,e]
@@ -203,16 +203,28 @@ class ClosedQuaternaryLaw:
                 index -= count
         return self._finish(digits, self.order, self.pivot)
 
+    def component_elimination(self, order=None):
+        from eliminating_closed_quaternary_components import QuotientElimination
+        return QuotientElimination(self, order)
+
+    def _narrow_counter(self):
+        if not hasattr(self, "_bounded_counter"):
+            engine = self.component_elimination()
+            self._bounded_counter = engine if engine.width <= 2 else None
+        return self._bounded_counter
+
     def draw_digits(self, rng):
         if self._error_at_most(F(15,16)):
             while True:
                 values = self.tree_trial(rng.randrange(4) for _ in self.chords)
                 if values is not None:
                     return values
-        count = self.forest_count()
+        engine = self._narrow_counter()
+        count = engine.count() if engine is not None else self.forest_count()
         if not count:
             raise ValueError("no satisfying register word")
-        return self.forest_unrank(rng.randrange(count))
+        index = rng.randrange(count)
+        return engine.unrank(index) if engine is not None else self.forest_unrank(index)
 
     def named_word(self, values, padding=0):
         bits = sum(((values[i] >> j)&1) << (name-1)
@@ -233,7 +245,10 @@ class ClosedQuaternaryLaw:
         middle = 1 << (self.n+len(self.padding))
         if self._error_at_most(radius):
             return (1-radius)*middle, (1+radius)*middle
-        if 2*len(self.roots) <= self.n+2:
+        engine = self._narrow_counter()
+        if engine is not None:
+            count = engine.count()
+        elif 2*len(self.roots) <= self.n+2:
             count = self.forest_count()
         else:
             count = sum(self.tree_trial(d) is not None for d in product(DIGITS, repeat=len(self.chords)))
@@ -242,6 +257,8 @@ class ClosedQuaternaryLaw:
 
     def physical_sampler(self, retained, *, tolerance=None):
         from completing_balanced_physical_witnesses import balanced_full_sampler
-        if all(bound >= 1 for _,bound in self.error_bounds) and not self.forest_count():
-            raise ValueError("a balanced witness completion requires a satisfiable input")
+        if all(bound >= 1 for _,bound in self.error_bounds):
+            engine = self._narrow_counter()
+            if not (engine.count() if engine is not None else self.forest_count()):
+                raise ValueError("a balanced witness completion requires a satisfiable input")
         return balanced_full_sampler(self.names, self.rows, retained, self.draw, tolerance=tolerance)
