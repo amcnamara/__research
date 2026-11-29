@@ -27,7 +27,8 @@ def full_atom(law, word):
     for row, (u, v, leaf) in zip(law.clauses, law.edges):
         j = (word[abs(u)] ^ (u < 0)) + (word[abs(v)] ^ (v < 0))
         truth = tuple(word[abs(lit)] ^ (lit < 0) for lit in row)
-        mass *= law.h[sum(truth)] / law.g[j]
+        if abs(leaf) not in law.pins:
+            mass *= law.h[sum(truth)] / law.g[j]
         previous = root
         differences = []
         for a in truth:
