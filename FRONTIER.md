@@ -1,5 +1,9 @@
 # Research frontier
 
+## Mixed signed leaf bonds beyond the tree threshold · November 29, 2026
+
+At degrees 10 bare and 14 decorated, distant switched pins can change a root probability by a constant even though the pinned examples have polynomial exact forest completion. Can full access to the signs and pins give a polynomial native sampler on cyclic, growing-width cores at these same degrees, including frustrated signings? A positive result must price the complete physical law. The boundary lower bound already determines the cost of committing roots before reading their switches. [Uniform range and first excluded degrees](branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
+
 ## Which Fano transport has the least moderate edit cost? · November 29, 2026
 
 The polynomial-cost deficit scale and the leading coefficient of the published sampler are determined. For the best one-candidate proposal the universal lower coefficient is at least \(128/135\), against constructive upper values .98039157 bare and .96335679 decorated. A sharper test would change the conditional transports or prove a stronger converse in this gap. [Variance formula, candidate scope and actual fallback](branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)

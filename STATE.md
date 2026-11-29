@@ -1,5 +1,9 @@
 # Research state
 
+## Summing private leaves on signed expander cores · November 29, 2026
+
+At the original cold penalty, one free raw leaf per signed core edge gives exact expected-polynomial draws of every native bit and deterministic relative counts through degree 9 bare or 13 decorated, with arbitrary core pins. At degrees 10 and 14, balanced fields allow pins at unbounded distance to change a root probability by more than .377543561305 or .327431149072. On connected collections of these tree balls, exact completion after reporting the roots transfers the noisy-bit read threshold to the full physical moment. Every source in the family is satisfiable. [Proof and executable sampler](branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
+
 ## Every one-color vote pin can forbid passage · November 29, 2026
 
 On connected regular satisfiable tripartite sources of arbitrarily prescribed girth, pinning one shore at its literal vote or complement forces failure of the original verifier. This holds for all six pins and after up to $n/18$ informed changes on the pinned shore of size $n$. An explicit proper linear 1,329,408-row source has minimum loss at least 125,209 under every pin, above cutoff 124,632. On the older 17,152-row fixture all six pins permit passing words on both wrong-vote signings. [Proof, residual optima and native controls](branches/pinning-one-vote-color-on-switched-matching-sources.md)
