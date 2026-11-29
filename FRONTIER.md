@@ -1,5 +1,13 @@
 # Research frontier
 
+## First tests under the research portfolio
+
+On the constructive route, test an input-only witness constructor against the original verifier on a growing YES family where the current guarantee fails. Record what is still needed for polynomial cost and the promised success probability throughout the complete reduction. [Constructive route](SUPERVISOR.md#allocating-researchers-across-proof-routes)
+
+Two distinct controls can test an algebraic-to-Boolean lower-bound proposal. For sharing, feed each preceding gate into both branches of a diamond. Literal expansion can double at each stage. Try factoring the shared expression and ask what cost the invariant can still force on the best circuit. For a counting invariant, compare an empty witness set with a two-witness YES input. Both counts vanish modulo two. Identify which additional data distinguish existence and the cost of obtaining them. Record the model reached and the remaining transfer to unrestricted Boolean circuits or all polynomial-time deciders. [Tensor branch](branches/tensor.md)
+
+For discovery, take a recorded failure and identify the exact hypothesis of a recent theorem, or pair of theorems, that would change the argument. Compare the cheapest distinguishing case with the old failure. Give the supervisor the supported gain or precise mismatch and the next decision. A pivotal result can instead use this slot for independent replication. [Discovery criteria](SUPERVISOR.md#trying-a-mathematical-connection)
+
 ## Recurrent supply to native receiver runs · November 29, 2026
 
 Can the true split-walk arcs keep enough long receiving runs occupied to miss the calibrated cutoff for polynomial time, or is a sparse-core restart typical? At time 49 the longer certified runs still prohibit native passage. At $60\log k$ a matching of distinct $Q$ roots forces a polynomial number of true live cores even after the original receiver evidence has disappeared. It leaves their density at a fixed fraction open. [True path and exact clock controls](branches/honest-split-donors-after-the-protected-evidence-disappears.md)

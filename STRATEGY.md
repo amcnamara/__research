@@ -1,5 +1,11 @@
 # Research strategy
 
+## Current program mandate
+
+The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)
+
+Protect work on an input-only witness constructor and an independent route toward separation. Give discovery time to recent theorems that could invalidate an archived obstruction and to pairs of results that could supply a missing hypothesis. Check the predicted consequence before proving a general translation. Move a precise lemma into Lean when a live argument depends on it.
+
 When renewing a passive-start split-walk bound, retain successive live bits on the same lane at each receiver. A run through a pinned occurrence can force an additional actual failure outside the earlier receiver-cycle calculation. At sparse thresholds, disjoint two-recipient stars nearly double the established lower coefficient. Persistent population at the fixed calibrated fraction still requires recurrent input. [True path and exact clock controls](branches/honest-split-donors-after-the-protected-evidence-disappears.md)
 
 For the sign-balanced three-channel matching compiler at variable temperature, include both legal reference orientations in the known partition scale. Complement the base word when the reference is one, then verify its errors. This avoids an extensive reference penalty and keeps the YES readout valid. The raw parity alone approaches fair when $L(1-t)^4\to0$. [Temperature bounds and exact readouts](branches/temperature-prices-on-the-native-matching-compiler.md)
