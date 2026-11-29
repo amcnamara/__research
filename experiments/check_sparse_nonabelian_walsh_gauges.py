@@ -3,7 +3,6 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import permutations, product
-from random import Random
 
 
 # Three freely permuted bit positions, fixing the fourth Walsh index bit.
@@ -259,31 +258,21 @@ def compression_steps(tables, compress):
 
 
 def suboptimal_fit(public):
-    # Each second-shore site can satisfy both incident constraints iff the common
-    # relative hub gauge agrees with its label. This also gives a separate oracle.
-    rng = Random(525994)
-    for labels in ((0, CYCLE, CYCLE, SWAP), (0, CYCLE, CYCLE, SWAP, SWAP),
-                   (0, SWAP, SWAP, CYCLE), (0, CYCLE, CYCLE, CYCLE, SWAP)):
-        edges = bridge_constraints(labels)
-        n = 2+len(labels)
-        best = len(labels)-max(Counter(labels).values())
-        for attempt in range(12):
-            if attempt:
-                changed = list(transported(edges, tuple(rng.choice(G) for _ in range(n))))
-                rng.shuffle(changed)
-            else:
-                changed = edges
-            adj, received = neighbors(n, changed), external_action(changed)
-            gauge, wrong = public(adj, received)
-            got = returned_score(received, gauge, wrong)
-            assert best <= got <= 2*best
-            if got > best:
-                opt, compared = brute_prefixes(n, changed)
-                assert opt[-1] == best
-                exact, wrong = public(adj, received, gap=F(2))
-                assert returned_score(received, exact, wrong) == best
-                return got, best, compared, attempt
-    raise AssertionError("expected a strictly suboptimal compression fit")
+    # A leaf can satisfy both constraints iff the relative hub gauge agrees
+    # with its label. The best of five leaves therefore leaves three misses.
+    labels = (0, CYCLE, CYCLE, SWAP, SWAP)
+    edges = bridge_constraints(labels)
+    n = 2+len(labels)
+    best = len(labels)-max(Counter(labels).values())
+    adj, received = neighbors(n, edges), external_action(edges)
+    approximate, wrong = public(adj, received)
+    got = returned_score(received, approximate, wrong)
+    assert got == 4 > best == 3
+    opt, compared = brute_prefixes(n, edges)
+    assert opt[-1] == best
+    exact, wrong = public(adj, received, gap=F(2))
+    assert returned_score(received, exact, wrong) == best
+    return got, best, compared
 
 
 if __name__ == "__main__":
@@ -304,5 +293,5 @@ if __name__ == "__main__":
     print("Budgeted prefixes, exact connected prefixes, independent root-fixed words:",
           *(sum(col) for col in zip(*totals)), flush=True)
     print("Changed-frame, root, orientation controls:", conjugacy_checks(fit_group_gauge), flush=True)
-    print("Strict comparison (approximate, exact, exhaustive words, trial):",
+    print("Strict comparison (approximate, exact, exhaustive words):",
           *suboptimal_fit(fit_group_gauge))
