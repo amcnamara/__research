@@ -1,5 +1,7 @@
 # Research frontier
 
+Mixed clean and odd four-row groups can impose a genuinely quadratic restriction on matching explanations. The six-module construction realizes $XY+XZ+YZ=0$ on three relative bits, eliminating half the local lists in each block. Can connecting modules impose a general Boolean gate while leaving the needed high bits free? This concerns exact matching identification. Ordinary verifier passage on promised linear four-lifts already has an input-only algorithm. [Matching consistency](branches/matching-and-global-lift-constraints-for-four-row-fibers.md) · [Ordinary passage](branches/completing-the-free-fibers-of-dirty-quartets.md)
+
 ## Can the cold scan build many disjoint shear returns? · November 29, 2026
 
 After a late close observation of the \(4/9\) square or \(5/9\) cross, any fixed-fraction shell visit at strong fixed coupling requires a linear number of sites on disjoint nonidentity shear cycles of logarithmic length. At all original strengths the cold process also misses an explicit smaller ball at every mixed strict table through polynomial time. Source passage at larger radii remains unresolved. [Actual entrance and departure bounds](branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)

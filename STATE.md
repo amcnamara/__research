@@ -1,5 +1,9 @@
 # Research state
 
+## Which locally matched rows come from a single word? · November 29, 2026
+
+On connected four-row lifts with supplied or recognized fibers, shared-site matching constraints are linear in the relative twin bits. They resolve all $2^k$ clean-only alternatives on one degree-ten family. On a second degree-sixteen family, only $16^k$ of $32^k$ locally matched lists arise from a raw word. Each block contributes the exact consistency equation $XY+XZ+YZ=0$. A polynomial-time calculation identifies all matching locations when the odd groups each meet at most two clean components. On consistent all-odd inputs every local list extends. [Proof and signed native controls](branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
+
 ## Recovering an addition network from globally shuffled clauses · November 29, 2026
 
 When each carry has an identifiable low XOR, the signed clauses determine a usable partition into quaternary addition packets and two-bit registers in polynomial time. This includes linear register-incidence networks and the original 20,200-row expander. All compatible generator decompositions preserve the projected conflict rank. The expander gives four branches and exactly $2^{834}$ named witnesses, supplying the uniform callback for exact balanced native sampling. [Decoder, reciprocal switches and full-output scope](branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md)

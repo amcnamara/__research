@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Matching on a shared two-site fiber.** Two odd groups must use opposite sites, yielding a linear equation on the other four twin differences. Corrected group intercepts introduce the quadratic terms. A four-row Pasch dependency detects a majority of three contrasts and leaves only half the local locations feasible. [Proof](../branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
+
 **Unlabelled quaternary registers.** A biased signed gate identifies its carry. Unique low-parity groups fix all high-XOR candidates, and their alternating cycles reduce to forced orientations or reciprocal choices. Register matching on degree-two graphs turns the remaining joint choice into 2-SAT. The conflicting named projection is invariant, so the previously labelled arithmetic sampler applies at the same rank. [Recognition proof and signed controls](../branches/recovering-quaternary-registers-from-unlabelled-signed-clauses.md)
 
 **Nonidentity shear cycles at visible-chart escape.** Last star writes give the zero-start entrance exclusion. The finite-change cut bound, shadow-color likelihood, deletion of inconsistent vertices and a logarithmic-radius ball partition give disjoint primitive-generator cycles in every eligible macroscopic escape. [Shell and cycle proof](../branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
