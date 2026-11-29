@@ -1,5 +1,9 @@
 # Research state
 
+## Projective field scores through shared variables · November 29, 2026
+
+Returning zero predicts the exact witness score with error at most $\exp[-\alpha N/(q+1)^3]$ on every signed ternary formula whose scopes have a fractional matching of weight $\alpha N$. All regular ternary scopes have $\alpha=1/3$, even at unbounded occurrence. At a single hub the exact support on signed stars vanishes whenever $q=o(N)$. With a bounded set of shared variables and bounded residual components a projective table computes the exact probability in polynomial time in input length and field order. The unrestricted field exponent remains open. [Bound, exact star and counter](branches/typical-zero-field-scores-after-separating-shared-variables.md)
+
 ## Calibrating the full robust row mean from original loss · November 29, 2026
 
 On every registered robust reprint, the old minimum clause loss $v$ known to $2^{-18}m$ determines a rational estimate of the unpinned signed row failure mean within $2^{-22}$ on either original printer. A positive comparison prices every clean-syndrome slice and bounds the full pressure derivative uniformly. Thus the general quantum estimator exists exactly if SAT is in BQP. Direct polynomial estimators and scored old words exist at logarithmic supplied old elimination width and at arbitrary width for planar incidence after grouping tables on their essential variables. The unrestricted constructive operation and the conditional complexity implication remain open. [Universal midpoint and planar algorithm](branches/positive-wire-contraction-for-the-unpinned-robust-row-mean.md)

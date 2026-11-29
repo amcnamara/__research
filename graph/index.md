@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From clause incidence to random field-score support.** Fractional matching controls simultaneous forbidden pins even on overlapping signed rows. At a supplied separator, multiplying component tables projectively counts the full nonzero probability, including cancellations. A signed star admits a closed formula. [Proof and exact algorithm](../branches/typical-zero-field-scores-after-separating-shared-variables.md)
+
 **From clean syndromes to the actual law.** Summing six active high bits leaves two positive gate weights. A marked gate costs at most two crossing rows and at least four clean errors can be charged per marked gate in aggregate. Coset partition comparison, a convex pressure secant, and a subcube of old minimizers put the actual mean in a universal interval narrower than $2^{-21}$. Planar layer deletion on recovered old tables then provides the midpoint and a scored raw word. [Proof and input-only algorithms](../branches/positive-wire-contraction-for-the-unpinned-robust-row-mean.md)
 
 **From finite shell determinants to an ordinary passing word.** Tree incidences reduce the Gaussian mean to four tridiagonal Rayleigh quotients. Exact inertia rules out incidence radius 91 in the independent star-seed model. A rational radius-46 site rule, bounded coloring of seed supports and exact hyperplane search supply a signed word under the actual strict cutoff. [Derivation, code and original row checks](../branches/the-minimum-gaussian-radius-for-the-ordinary-clause-cutoff.md)
