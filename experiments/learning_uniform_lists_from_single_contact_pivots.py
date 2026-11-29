@@ -160,7 +160,12 @@ class SingleContactSource:
                 if c in index[p]:
                     raise ValueError("a pivot visits an exterior component twice")
                 index[p][c] = row
-        core = {c for c, sites in self.model.sites.items() if len(sites) > 2}
+        larger = {c for c, sites in self.model.sites.items() if len(sites) > 2}
+        if not index:
+            raise ValueError("a nonempty dense pivot core is required")
+        first_contacts = next(iter(index.values()))
+        core = (set(self.model.sites)-larger if len(first_contacts.keys() & larger) == 28
+                else larger)
         graph = nx.Graph()
         for p, contacts in index.items():
             pair = sorted(contacts.keys() & core)
