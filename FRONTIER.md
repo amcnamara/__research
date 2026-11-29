@@ -1,5 +1,9 @@
 # Research frontier
 
+## Can a signed binary residual pass when the matching cannot be repaired? · November 29, 2026, 02:00 UTC
+
+Continue `one-color-vote-pins-and-residual-binary-repair`. Each choice of part and vote orientation gives a signed bipartite residual. Score a completed raw word on every original clause. A polynomial procedure with inverse-polynomial passage on the growing balanced wrong-vote family would justify testing other high-girth inputs. A simultaneous lower bound of at least $3s/32$ for all six true optima would close the whole pinning rule even with exact optimization. Use the separate full-output query and signed winding-cover results as controls. The exact matching-distance theorem resolves the competing strategy of making a sparse trial matching globally attainable by a bounded row correction. [Vote trap](branches/signed-literal-votes-at-a-wrong-parity-minimum.md) · [Distance theorem](branches/distance-from-matching-flags-to-a-liftable-syndrome.md)
+
 ## Exchange arity beyond bipartite matching witnesses · November 29, 2026
 
 Can a connected proper source encoding an exact cover by triples have a bank covering every usable triple, while every exchange of any fixed number of parents still misses a witness sector? On bipartite perfect matchings the universal support closure already holds with three parents. For the three-terminal source the exact guide cost under binary exchange is exponential even with two suppressed types freely supplied. A higher-arity obstruction needs a different constraint family or a bound on the number of exchange rounds. [Sharp bipartite arity and named control](branches/matching-exchanges-when-every-edge-is-already-supplied.md)
