@@ -23,8 +23,8 @@ def consistent_section(geometry, signs):
     return word if geometry.syndrome(word) == signs else None
 
 
-def recover_line_signs(geometry, signs):
-    """Return a section of the closest consistent codeword throughout the unique radius."""
+def majority_line_section(geometry, signs):
+    """Vote on every line and return a verified binary section when the votes agree."""
     if type(signs) is not int or not 0 <= signs < 1 << len(geometry.lines):
         raise ValueError("a Boolean sign is required on each projective line")
     direct = consistent_section(geometry, signs)
@@ -45,7 +45,13 @@ def recover_line_signs(geometry, signs):
         corrected |= bit << j
     word = consistent_section(geometry, corrected)
     errors = corrected ^ signs
-    if word is None or errors.bit_count() > n//4-1:
+    return word, errors
+
+
+def recover_line_signs(geometry, signs):
+    """Return a section of the closest consistent codeword throughout the unique radius."""
+    word,errors = majority_line_section(geometry,signs)
+    if word is None or errors.bit_count() > geometry.order//4-1:
         raise ValueError("no projective-line signing within the unique decoding radius")
     return word, errors
 

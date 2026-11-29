@@ -37,40 +37,46 @@ def print_named_blocks(dimension, specifications):
     return tuple(rows), tuple(charts)
 
 
+def split_private_blocks(rows):
+    """Assign rows by the private point neighborhoods of equal-width complete blocks."""
+    neighborhoods = defaultdict(set)
+    for scope in signed_groups(rows):
+        for a,b in combinations(scope,2):
+            neighborhoods[a].add(b)
+            neighborhoods[b].add(a)
+    if not neighborhoods:
+        raise ValueError("expected a nonempty assembly")
+    p = 1 + min(map(len,neighborhoods.values()))
+    if p < 7 or p & (p+1):
+        raise ValueError("the private neighborhoods do not have a common projective width")
+    blocks = sorted({tuple(sorted(neighbors | {a})) for a,neighbors in neighborhoods.items()
+                     if len(neighbors) == p-1})
+    owners = defaultdict(set)
+    for i, block in enumerate(blocks):
+        for a in block:
+            owners[a].add(i)
+    if set(owners) != set(neighborhoods):
+        raise ValueError("a printed point has no private-neighborhood block")
+    shared = {a for a,uses in owners.items() if len(uses) > 1}
+    assigned = [[] for _ in blocks]
+    for row in rows:
+        a,b,c = map(abs,row)
+        uses = owners[a] & owners[b] & owners[c]
+        if len(uses) != 1:
+            raise ValueError("each clause must have a unique projective block")
+        assigned[next(iter(uses))].append(row)
+    return blocks,assigned,shared
+
+
 class IndependentPointAssembly:
     def __init__(self, rows, decorated=False, t=COLD, *, pins=None):
         self.rows = tuple(tuple(row) for row in rows)
         self.output_coordinates = None
         self.decorated, self.t = decorated, Q(t)
-        neighborhoods = defaultdict(set)
-        for scope in signed_groups(self.rows):
-            for a,b in combinations(scope,2):
-                neighborhoods[a].add(b)
-                neighborhoods[b].add(a)
-        if not neighborhoods:
-            raise ValueError("expected a nonempty assembly")
-        p = 1 + min(map(len,neighborhoods.values()))
-        if p < 7 or p & (p+1):
-            raise ValueError("the private neighborhoods do not have a common projective width")
-        blocks = sorted({tuple(sorted(neighbors | {a})) for a,neighbors in neighborhoods.items()
-                         if len(neighbors) == p-1})
-        owners = defaultdict(set)
-        for i, block in enumerate(blocks):
-            for a in block:
-                owners[a].add(i)
-        if set(owners) != set(neighborhoods):
-            raise ValueError("a printed point has no private-neighborhood block")
-        self.shared = {a for a,uses in owners.items() if len(uses) > 1}
+        blocks,assigned,self.shared = split_private_blocks(self.rows)
         self.pins = {} if pins is None else dict(pins)
         if not self.pins.keys() <= self.shared or any(bit not in (0,1) for bit in self.pins.values()):
             raise ValueError("pins must fix Boolean values on shared sites")
-        assigned = [[] for _ in blocks]
-        for row in self.rows:
-            a,b,c = map(abs,row)
-            uses = owners[a] & owners[b] & owners[c]
-            if len(uses) != 1:
-                raise ValueError("each clause must have a unique projective block")
-            assigned[next(iter(uses))].append(row)
         self.models, self.ports = [], []
         for block, local_rows in zip(blocks, assigned):
             law = ProjectiveQuartetLaw(local_rows, decorated, self.t)
