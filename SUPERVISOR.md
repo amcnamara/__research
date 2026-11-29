@@ -34,6 +34,12 @@ For the constructive route, select a growing family of satisfiable signed inputs
 
 The [signed degree-factor result](branches/signed-degree-factor-prediction-beyond-affine-projective-cores.md) illustrates a discovery worth following beyond affine inputs. It gives an average prediction on nonlinear instances and identifies an exact-cover obstruction to extension. Judge its next step against those two facts. A claim of witness construction requires a word produced from the input and checked by the verifier.
 
+### November 29 constructive priority following the 14:00 audit
+
+Use the existing four-site comparison assignment to test whether the signed clauses reveal a low-error pattern in polynomial time. The [marked-comparison theorem](branches/one-four-site-comparison-per-star-on-the-complete-regular-sat-reduction.md) already decodes any attainable pattern missing fewer than $337/1100$ of the public marks on the stated typical regular lifts. The open operation is to find such a pattern without supplied discrepancy positions or a planted word. The method may use the full signed clauses as well as the marks.
+
+Before the test, choose a growing satisfiable family and state why the best previous input-only method misses it. Report the fraction of failed marks, the directly counted original clause loss after decoding, the running time and the success probability. A verified word failing fewer than $3m/32$ of the $m$ original clauses on that family earns another constructive test. At the next full audit, record which family is newly covered or which search rule the evidence retires. If success requires a clean sample that occurs exponentially rarely at the reduction’s fixed error density, park that interpolation rule and identify what an error-tolerant method would need. Use the existing owner’s handoff and the two-follow-up review above when deciding further investment.
+
 ## Allocating researchers across proof routes
 
 At each hourly audit compare actual owners and ready tickets with the allocation below. Seven researchers are staffed for a two-audit discovery trial. With six researchers, one seat rotates between discovery and independent verification. Use new evidence and actual staffing to adjust the mix. Record the allocation, a claimable next test for each justified route, and the reason for any change in FRONTIER.md and the audit receipt. Make ordinary changes as researchers finish or hand back their tickets.
