@@ -119,6 +119,19 @@ class Decoding:
     loss: int
 
 
+def word_with_parities(names,masks,labels):
+    """Recover one old word from a consistent evaluation of all original row vectors."""
+    eq = {}
+    for m,t in zip(masks,labels):
+        if not insert(eq,m,t):
+            raise ArithmeticError("the proposed row labels are inconsistent")
+    assignment = 0
+    for i,(m,b) in sorted(eq.items()):
+        if ((m&assignment).bit_count()%2)^b:
+            assignment |= 1 << i
+    return {v:assignment>>i & 1 for i,v in enumerate(names)}
+
+
 def decode(rows,recognizer=None,force_recognition=False):
     """Return minimum parity error and a literal word, or None for a nongraphic matroid."""
     rows = tuple(tuple(r) for r in rows)
@@ -130,16 +143,8 @@ def decode(rows,recognizer=None,force_recognition=False):
         return None
     targets = [odd_target(r) for r in rows]
     errors = minimum_join(edges,targets)
-    eq = {}
-    for i,(m,t) in enumerate(zip(masks,targets)):
-        if not insert(eq,m,t ^ (i in errors)):
-            raise ArithmeticError("the join failed its original parity constraints")
-    assignment = 0
-    for i,(m,b) in sorted(eq.items()):
-        if ((m&assignment).bit_count()%2)^b:
-            assignment |= 1 << i
-    word = {v:assignment>>i & 1 for i,v in enumerate(names)}
-    actual = {i for i,(m,b) in enumerate(zip(masks,targets)) if (m&assignment).bit_count()%2!=b}
+    word = word_with_parities(names,masks,[b ^ (i in errors) for i,b in enumerate(targets)])
+    actual = {i for i,(r,b) in enumerate(zip(rows,targets)) if sum(word[abs(v)] for v in r)%2!=b}
     value = loss(rows,word)
     if actual!=errors or value>len(errors):
         raise ArithmeticError("decoded word failed its literal certificate")
