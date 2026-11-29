@@ -22,6 +22,7 @@ def literal_route(model, k, initial, route, cap=None):
     for j, printed in zip(model.packet, model.printed):
         packets[j].append(printed)
     by_mark = dict(route.arrivals)
+    traced = [route.cells[0]]
     for index, (j, mark) in enumerate(route.marks, 1):
         word = proc.full_word()
         false = [row for row in packets[j] if failed(row, word)]
@@ -44,8 +45,10 @@ def literal_route(model, k, initial, route, cap=None):
                 local_lines[bit] = prior if prior and prior[-1] == cell else (*prior, cell)
         if index in by_mark:
             assert by_mark[index] == bit
-            assert proc.age[bit] == sum(t <= index for t, _ in route.arrivals)
-            assert local_lines[bit] == route.cells[:proc.age[bit]+1]
+            if traced[-1] != proc.cells.cell[bit]:
+                traced.append(proc.cells.cell[bit])
+            assert proc.age[bit] == len(traced)-1
+            assert local_lines[bit] == tuple(traced)
     return len(route.marks), proc
 
 
@@ -129,6 +132,36 @@ def switched_graphs():
     return examples, literal, cut_checks
 
 
+def incoming_routes():
+    rng = Random(4578)
+    total = inside = paths = 0
+    for k in (4, 10, 21):
+        arcs = oriented_graph(k, rng)
+        model = SplitRows(frontend(k, arcs))
+        lanes = ExternalLanes(model, k)
+        for u, v in arcs:
+            initial = [rng.randrange(2) for _ in range(model.sites)]
+            initial[model.fibers[2*u+1][0]-1] = 1
+            route = lanes.follow(initial, (u, v))
+            _, proc = literal_route(model, k, initial, route)
+            assert proc.vetoes == 0
+            total += len(route.marks)
+            inside += int(route.cells[0] == route.cells[1])
+        seeds = rng.sample(range(2*k), k//2)
+        parent = lanes.paths_from(seeds)
+        assert len(parent) == 2*k
+        for dest in set(parent)-set(seeds):
+            walk = [dest]
+            while parent[walk[-1]] is not None:
+                walk.append(parent[walk[-1]])
+            walk.reverse()
+            assert walk[0] in seeds and all(b in lanes.arcs[a] for a, b in zip(walk, walk[1:]))
+            route = lanes.follow(canonical(model, k), walk)
+            literal_route(model, k, canonical(model, k), route)
+            paths += 1
+    return total, inside, paths
+
+
 def negative_paths():
     rng = Random(29241)
     marks = complete = 0
@@ -164,5 +197,6 @@ def arithmetic():
 if __name__ == "__main__":
     print("Honest marked instructions, external hops and within-route revisits", honest_routes())
     print("Switched return circuits, literal steps and enumerated cuts", switched_graphs())
+    print("Incoming marked steps, within-cell crossings and paths from active sets", incoming_routes())
     print("Complete all-negative paths and genuine printed marks", negative_paths())
     print("Finite clock floors", arithmetic())
