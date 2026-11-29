@@ -83,6 +83,24 @@ def private_switches():
     return checked
 
 
+def private_excess():
+    checked = 0
+    for decorated in (False, True):
+        _, _, (rows,) = print_native(((1, 2, 3),), decorated)
+        private = [row for row in rows if min(map(abs, row)) > 4]
+        a, b = next((a, b) for a in private for b in private
+                    if len(set(map(abs, a)) | set(map(abs, b))) == 5 and set(a) & set(b))
+        sites = sorted(set(map(abs, a)) | set(map(abs, b)))
+        for word in product((0, 1), repeat=5):
+            simultaneous = 0
+            for switches in product((0, 1), repeat=5):
+                signed_word = dict(zip(sites, (v ^ s for v, s in zip(word, switches))))
+                simultaneous += not any(signed_word[abs(x)] ^ (x < 0) for x in a + b)
+                checked += 1
+            assert simultaneous == 1
+    return checked
+
+
 def literal_suite(old,decorated,seed,sparse=False):
     lift = RobustMatchingLift(old,13,reference_links=alternate_links)
     physical_rows = lambda: print_rows(reprinted_clauses(lift),2*lift.fibers,decorated,seed)
@@ -131,6 +149,7 @@ if __name__ == '__main__':
     if not args.literal_only:
         print('Raw name, switch and routing controls',raw_controls(),flush=True)
         print('Disjoint private-row sign switches',private_switches(),flush=True)
+        print('Private two-row excess under a hidden signing', private_excess(), flush=True)
     print('Complete bare print',literal_suite([(-1,-2,-3)],False,503),flush=True)
     print('Complete decorated print with 71-bit site names',literal_suite([(1,-2,3)],True,809,True),flush=True)
     if args.full_no:

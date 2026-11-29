@@ -2,11 +2,32 @@
 
 from array import array
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import cache
 from itertools import product
 
 from decoding_signed_nae_on_triangulated_surfaces import affine_solve
 from recover_old_clauses_from_robust_reprints import block_structure, decode_scopes
+
+
+# Numbers of minimum private assignments for zero through three true raw literals.
+MINIMUM_COUNTS = {19: (162, 36, 96, 208), 25: (270, 72, 192, 512)}
+
+
+def optimum_private_probability(parity_rows, wrong, rows_per_block, unread):
+    """Exact one-shot probability of attaining the supplied loss with unread private signs."""
+    if not 0 <= wrong <= parity_rows or not 0 <= unread <= 4*parity_rows:
+        raise ValueError("invalid parity inventory or unread-block budget")
+    counts = MINIMUM_COUNTS[rows_per_block]
+    dimension = 10 if rows_per_block == 19 else 13
+    multiplicities = (wrong, 3*(parity_rows-wrong), 3*wrong, parity_rows-wrong)
+    numerator = 1
+    remaining = unread
+    for count, copies in sorted(zip(counts, multiplicities), reverse=True):
+        take = min(copies, remaining)
+        numerator *= count**take
+        remaining -= take
+    return Fraction(numerator, 1 << (dimension*unread))
 
 
 def signed_buffer(rows):
@@ -61,10 +82,12 @@ class ReceivedBlocks:
                 if x < 0 and abs(x) in contacts[r]:
                     corners[r] |= 1 << contacts[r].index(-x)
         by_scope = defaultdict(set)
+        self.forbidden = {}
         for r, sites in contacts.items():
             signed = {v: (corners[r] >> j)&1 for j,v in enumerate(sites)}
             key = tuple(sorted(sites))
             by_scope[key].add(sum(signed[v] << j for j,v in enumerate(key)))
+            self.forbidden[r] = tuple(-v if bit else v for v,bit in signed.items())
         self.charges = {}
         for key, forbidden in by_scope.items():
             parity = {c.bit_count()%2 for c in forbidden}
@@ -75,33 +98,57 @@ class ReceivedBlocks:
     def name(self,v):
         return v if self.external is None else self.external[v]
 
-    def complete(self, raw, anchor):
+    def _best_private_bits(self, sites, rows, values):
+        ids = {v:i for i,v in enumerate(sites)}
+        all_words, masks = private_masks(len(sites))
+        zero = one = all_words
+        for row in rows:
+            sat = 0
+            for x in row:
+                v = abs(x)
+                if v in ids:
+                    sat |= masks[ids[v]][x<0]
+                elif values[v] ^ (x<0):
+                    sat = all_words
+                    break
+            one = (one & sat) | zero
+            zero &= sat
+        allowed = zero or one
+        if not allowed:
+            raise ValueError("no private word with its native block minimum")
+        return (allowed & -allowed).bit_length()-1
+
+    def original_signs(self, row_ids):
+        """A full block query returns a 3-bit negative-literal mask per received row."""
+        return [sum(int(x<0)<<j for j,x in enumerate(self.data[3*i:3*i+3])) for i in row_ids]
+
+    def complete(self, raw, anchor, *, unread=0, read_signs=None, rng=None):
         if anchor not in (0,1):
             raise ValueError("expected a Boolean physical anchor")
+        if not 0 <= unread <= len(self.block_rows) or (unread and rng is None):
+            raise ValueError("expected a valid unread-block budget and randomness for blind fills")
         values = bytearray(self.largest+1)
         values[self.anchor] = anchor
         for v, bit in raw.items():
             values[v] = bit
-        for root, rows in self.block_rows.items():
+        blind = set()
+        if unread:
+            counts = MINIMUM_COUNTS[self.block_size]
+            def minimum_count(root):
+                return counts[sum(raw[abs(x)]^(x<0) for x in self.forbidden[root])]
+            blind.update(sorted(self.block_rows, key=minimum_count, reverse=True)[:unread])
+        for root, offsets in self.block_rows.items():
             sites = self.private[root]
-            ids = {v:i for i,v in enumerate(sites)}
-            all_words, masks = private_masks(len(sites))
-            zero = one = all_words
-            for start in rows:
-                sat = 0
-                for x in self.data[start:start+3]:
-                    v = abs(x)
-                    if v in ids:
-                        sat |= masks[ids[v]][x<0]
-                    elif values[v] ^ (x<0):
-                        sat = all_words
-                        break
-                one = (one & sat) | zero
-                zero &= sat
-            allowed = zero or one
-            if not allowed:
-                raise ValueError("no private word with its native block minimum")
-            chosen = (allowed & -allowed).bit_length()-1
+            if root in blind:
+                chosen = rng.getrandbits(len(sites))
+            elif read_signs is None:
+                chosen = self._best_private_bits(sites,(self.data[i:i+3] for i in offsets),values)
+            else:
+                signs = read_signs(tuple(i//3 for i in offsets))
+                rows = [tuple(-abs(x) if mask & (1<<j) else abs(x)
+                              for j,x in enumerate(self.data[i:i+3]))
+                        for i,mask in zip(offsets,signs,strict=True)]
+                chosen = self._best_private_bits(sites,rows,values)
             for j,v in enumerate(sites):
                 values[v] = (chosen>>j)&1
         return {self.name(v):values[v] for v in self.present}
@@ -296,8 +343,10 @@ class AnonymousWordMaps:
         self.raw = AnonymousRawMaps(b.scopes,b.charges,b.printed_rows,b.block_size)
         self.source = self.raw.source
 
-    def encode(self,old_word,anchor=0):
-        return self.blocks.complete(self.raw.encode(old_word),anchor)
+    def encode(self,old_word,anchor=0, *, unread=0, read_signs=None, rng=None):
+        """With a block oracle, private input signs may be erased before construction."""
+        return self.blocks.complete(self.raw.encode(old_word),anchor,unread=unread,
+                                    read_signs=read_signs,rng=rng)
 
     def round(self,physical_word):
         values = {v:physical_word[self.blocks.name(v)] for v in self.raw.base}

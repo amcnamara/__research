@@ -43,6 +43,8 @@ The unsigned scopes suffice to recover \(V\). Producing a full witness also uses
 
 Every old word admits a signed section of loss at most \(4G+2m\le5G\), since each of the \(m\) clauses has at least two gates. Also \(s\ge496G\). Even allowing up to \(s/16\) informed bit edits per proposed word, success at loss at most \(5G\) requires its uninspected failed selected rows to number at most \(5G+s/16\le s/8\). A bit edit can fix at most one of these disjoint rows. The binomial lower-tail bound is at most \(\exp(-s/32)\) per word. For a list of \(T\) proposals prepared from the transcript, the bound is \(T\exp(-s/32)\), allowing subsequent full-information selection and edits. Averaging supplies an adverse signing on the same printed scopes. This gives an information lower bound for classical access confined to those blocks. A full signed input is available to the polynomial-time section.
 
+For a supplied old word the exact price of skipping any given number of private blocks is computable. The two printers have different local minimum multiplicities. On either one, inverse-polynomial worst-case success requires leaving at most logarithmically many blocks unread. [Exact minimax law and its attaining signed-query procedure](how-many-private-sign-blocks-can-an-attaining-word-skip.md)
+
 ## Reproduction
 
 ~~~sh
