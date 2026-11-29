@@ -1,5 +1,9 @@
 # Research state
 
+## A strict signed word on every regular binary row matroid · November 29, 2026
+
+If the original clause rows form a regular matroid, a deterministic polynomial algorithm returns a word with normalized parity error at most $\sqrt{\mathrm{OPT}}+\eta$ for each inverse-polynomial precision $\eta$. The bound holds across arbitrary decomposition depth and degree. Matching three spin means determines the whole law at an even triangle. An odd XOR mixture transforms cographic and exceptional atoms by the same arcsine function as a graphic hyperplane. Tree backtracking then supplies one consistent assignment on all named rows. The strengthened balanced SAT tables require linear rank to enter this class. [General theorem](branches/arcsine-rounding-decodes-nearby-words-on-every-regular-row-matroid.md) · [Many-port literal constructor](branches/exact-signed-edge-costs-for-a-graph-with-many-triangle-interfaces.md)
+
 ## A periodic witness after concentrated changes to the signed clauses · November 29, 2026
 
 The hidden 60-cycle classes and site gauges yield a perfect word on both the weak exterior lift and its Euler reorientation. A deterministic Gram decoder still passes after any $s/400{,}000{,}000$ ordinary row replacements, allowing new site names and changed scopes before either native print. At this budget, the original failed-row fraction is at most 0.0917053, below $3/32$. The 230,400-row Euler control went from 28,770 failures under literal voting to zero. The result uses the circle and signed spectral gaps of these covers. The complete balanced reduction remains open. [Proof and constructor](branches/recovering-the-periodic-word-on-a-frustrated-exterior.md) · [Literal-vote comparison](branches/repairing-a-certified-exterior-cut-by-literal-votes.md)
