@@ -3,11 +3,11 @@
 .live-card{padding:7px 10px;margin:6px 0;border-left:3px solid #738e94;background:#f7f9f8}.live-card.proved,.tree-key .proved{border-color:#26815c}.live-card.open,.tree-key .open{border-color:#a5791e}.live-card.failure,.tree-key .failure{border-color:#ad3944}.live-card.park,.tree-key .park{border-color:#ad3944;border-left-style:dotted}.live-card.barrier,.tree-key .barrier{border-color:#81619a}.live-card.correction,.live-card.reopened{border-color:#426e9a}.badge{font-size:12px;font-weight:650;color:#486066}.live-card a{font-weight:550}.tree-key{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.tree-key span{border-left:3px solid;padding:3px 7px;background:#f5f7f7}#proofHolder img{max-width:100%;height:auto}#content h2{margin-top:20px}
 .direction-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start;margin:12px 0 4px}
 .map-group{min-width:0;padding:14px 16px 18px;border:1px solid #c8d7d3;border-radius:8px;background:#f6f9f8}
-.map-group h3{margin:0;font-size:19px;line-height:1.25}
-.map-group h3 a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:5px;padding:12px 14px;color:white;background:#204f55;text-decoration:none}
-.map-group h3 a:hover{background:#163e43}
-.map-arrow{font-size:21px;font-weight:400;line-height:1}
-.map-caption{margin:8px 0 0 14px;color:#4c6568;font-size:13px}
+.map-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 12px;padding:14px 16px 17px;border-radius:5px;background:#204f55;color:#fff;text-decoration:none}
+.map-heading:hover,.map-heading:focus-visible{background:#163e43}
+.map-heading h3{margin:0;color:#d2e8e5;font-size:15px;font-weight:600;line-height:1.35}
+.map-arrow{color:#d2e8e5;font-size:19px;line-height:1}
+.map-objective{grid-column:1/-1;margin:0;color:#fff;font-size:clamp(20px,1.5vw,24px);font-weight:650;line-height:1.28;text-wrap:pretty}
 .map-nodes{padding:0;margin:0 0 0 16px;list-style:none;max-width:850px}
 .map-nodes li{position:relative;padding:10px 0 0 19px}
 .map-nodes li::before,.map-nodes li::after{content:"";position:absolute;left:0;pointer-events:none}
@@ -6383,9 +6383,9 @@ function directionData(key){
  const starts=current.filter(e=>e.id===key||e.parent===key||e.parent.startsWith('case/'));
  return {prior,current,starts};
 }
-function mapGroup(title,href,caption,records){
- return '<section class="map-group"><h3><a href="'+esc(href)+'"><span>'+esc(title)+'</span><span class="map-arrow" aria-hidden="true">→</span></a></h3>'+
-   '<p class="map-caption">'+esc(caption)+'</p>'+
+function mapGroup(title,href,objective,records){
+ return '<section class="map-group"><a class="map-heading" href="'+esc(href)+'"><h3>'+esc(title)+'</h3><span class="map-arrow" aria-hidden="true">→</span>'+
+   '<p class="map-objective">'+esc(objective)+'</p></a>'+
    (records.length?'<ul class="map-nodes">'+records.map(mapNode).join('')+'</ul>':'')+'</section>';
 }
 function directionGroup(key){
