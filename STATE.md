@@ -1,5 +1,9 @@
 # Research state
 
+## The balanced SAT gap on a graph with disjoint two-edge interfaces · November 29, 2026
+
+Splitting each pivot into two graph vertices represents the complete hard source on a simple bipartite hub of growing girth with private triangle leaves. Each remaining joint parity is a four-site character. Matching the two one-bit laws gives a perfect relaxed score on every signing. A deterministic constructor resolves these characters when logarithmically many vertex comparisons suffice. Its comparison rank is within a sharp factor of three of the closest graph in the supplied coordinates. A rank-one Fano example gave zero failures on both full prints. The explicit hub of the bounded-degree reduction needs linearly many comparisons. [Proof and named outputs](branches/two-independent-edge-ports-already-carry-the-original-balanced-sat-gap.md)
+
 ## A strict signed word on every regular binary row matroid · November 29, 2026
 
 If the original clause rows form a regular matroid, a deterministic polynomial algorithm returns a word with normalized parity error at most $\sqrt{\mathrm{OPT}}+\eta$ for each inverse-polynomial precision $\eta$. The bound holds across arbitrary decomposition depth and degree. Matching three spin means determines the whole law at an even triangle. An odd XOR mixture transforms cographic and exceptional atoms by the same arcsine function as a graphic hyperplane. Tree backtracking then supplies one consistent assignment on all named rows. The strengthened balanced SAT tables require linear rank to enter this class. [General theorem](branches/arcsine-rounding-decodes-nearby-words-on-every-regular-row-matroid.md) · [Many-port literal constructor](branches/exact-signed-edge-costs-for-a-graph-with-many-triangle-interfaces.md)
