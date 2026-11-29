@@ -32,7 +32,7 @@ The full-cost upper bound has fallen to $O(\sqrt{k\log k})$ native layers with a
 
 ## Recognizing winding partitions from the signed junctions · November 29, 2026
 
-Equal scope counts now permit exact recognition and full native sampling on three-scope paths with distinct signed port sums. Arbitrary external attachments admit incompatible tilings even on the same torus, and subexponential unsigned partition menus fail on the independent cell choices. Can a polynomial algorithm find a windable cover when several locally valid five-bit contractions overlap and every scope has tied first signed sums? [Equal-count recognition and incompatible tiles](branches/reading-three-junction-tiles-from-equal-count-signed-rows.md)
+An integral matching now selects compatible three-scope winding paths when the center roles are supplied or recoverable, including a growing family with every first signed sum tied. On 30 cubic scopes no choice of roles gives a three-path cover even though the individual factors wind. For indistinguishable roles, can a mixture of singletons, adjacent pairs and three-scope paths be recognized in polynomial time when the three-scope cover alone fails? [Fixed-role algorithm, tied alphabet and role-free control](branches/choosing-windable-three-scope-paths-by-matching.md)
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
