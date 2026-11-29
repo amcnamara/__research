@@ -2287,3 +2287,7 @@ Signed bb0be5cf independently verifies d80d03ef with the actual deterministic ve
 ## November 29, 2026 · Optimal deterministic search at bounded witness multiplicity
 
 Signed 008af927 gives $\log_2 s+O(1)$ worst optimal reads at width two and a mixed-width upper. Signed 3f5c2d07 gives $\Omega(sv^{2-o(1)})$ for every deterministic solver on growing cubic block inputs, with intrinsic parameters attained together and a uniquely answered hard input. Clean archives checked 352 optimal short-path depths, 8,192 complete composed inputs, 65,536 two-level blocks, 5,376 mixed inputs, eight reported-bit optima and the dependency suites. Simple $K_4$ has optimum 20 at $(3,9)$. This is an unknown-table separation. [Proof and tests](../branches/optimal-query-lower-bounds-for-bounded-witness-relations.md)
+
+## November 29, 2026 · Randomized witness search and stopped lists
+
+Signed 5667f218 gives distributional expected $\Omega(sv^{2-o(1)})$ true classical queries for bounded-error search on uniquely answered tables. Signed ff75e18c charges improvement over any prior list to its mean stopped cost. Five clean-archive suites passed, including 50,582 flagged prefixes, 278 likelihood reversals, 131,072 full block tuples, 192 stopped references and 51 optimized list payoffs. Array addressing through a coherent oracle and efficient ordinary-time witnesses retain separate obligations. [Proofs](../branches/randomized-query-lower-bounds-for-bounded-witness-relations.md) · [List tradeoff](../branches/stopped-search-with-a-list-of-possible-cubic-defects.md)
