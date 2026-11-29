@@ -61,11 +61,15 @@ def prefix(old, new, what):
         raise ValueError(f"{what} changed or disappeared. Append a linked correction instead.")
 
 
-def validate_entries(rows, through, legacy):
+def reviewed_entries(rows, through, legacy):
+    # Evidence from a concurrently merged branch may be outside the review snapshot.
+    # Only a suffix can wait: the offline publication retains the ledger's exact order.
+    later = set(git("rev-list", f"{through}..HEAD").decode().splitlines())
+    first_pending = len(rows)
     seen = set(legacy)
     checked = set()
     checked_commits = set()
-    for row in rows:
+    for index, row in enumerate(rows):
         key = row["id"]
         if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in seen:
             raise ValueError(f"invalid or duplicate ID {key}")
@@ -80,13 +84,19 @@ def validate_entries(rows, through, legacy):
             if not re.fullmatch("[a-f0-9]{40}", rev) or not path or path.startswith("/"):
                 raise ValueError(f"expected a commit-pinned file for {key}")
             if rev not in checked_commits:
-                git("merge-base", "--is-ancestor", rev, through)
+                if rev not in later:
+                    git("merge-base", "--is-ancestor", rev, through)
                 checked_commits.add(rev)
+            if rev in later:
+                first_pending = min(first_pending, index)
             if evidence not in checked:
                 if git("cat-file", "-t", evidence).strip() != b"blob":
                     raise ValueError(f"missing evidence for {key}: {evidence}")
                 checked.add(evidence)
         seen.add(key)
+    if first_pending < len(rows):
+        git("merge-base", "--is-ancestor", through, "HEAD")
+    return rows[:first_pending]
 
 
 def history(revisions):
@@ -141,7 +151,8 @@ def update(through, check):
     model = read_model(page)
     old = model["through"]
     git("merge-base", "--is-ancestor", old or LEGACY_REV, through)
-    rows = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    ledger = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    rows = reviewed_entries(ledger, through, legacy)
     prefix(model["entries"], rows, "Published decisions")
     previous = read_committed(HTML)
     if previous:
@@ -149,7 +160,6 @@ def update(through, check):
         prefix(saved["commits"], model["commits"], "Published research commits")
         prefix(saved["entries"], rows, "Committed decisions")
         git("merge-base", "--is-ancestor", saved["through"], old)
-    validate_entries(rows, through, legacy)
     backfill = model.get("coverage") != "repository-v1"
     new = history(through if backfill or not old else f"{old}..{through}")
     archived = {r["rev"] for r in model["commits"]}
@@ -182,8 +192,9 @@ def update(through, check):
                 os.replace(name, HTML)
             finally:
                 Path(name).unlink(missing_ok=True)
+    pending = len(ledger) - len(rows)
     print(f"{cutoff[:12]} · {len(rows)} decisions · {len(records)} research commits · "
-          f"{len(additions)} newly indexed")
+          f"{len(additions)} newly indexed" + (f" · {pending} pending" if pending else ""))
 
 
 if __name__ == "__main__":
