@@ -122,7 +122,7 @@ def corrected_cold_mask_bit(records, marked, draw, rng, *, universe=None, failur
         return rng.randrange(2)
     blueprint = calibration_blueprint(masks, universe)
     circuits = sorted(set().union(*blueprint.values()))
-    reads = 1 + 16*(failure_bits + (len(circuits)-1).bit_length())
+    reads = 1 + 16*(failure_bits + (max(1, len(circuits))-1).bit_length())
     word = {}
     weight = Fraction(1, 256)
     for circuit in circuits:
