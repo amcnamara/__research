@@ -1,5 +1,9 @@
 # Research state
 
+## Deterministic sparse supports for adversarial signs · November 29, 2026
+
+Path tables between expanding neighborhoods give a degree-four unsigned certificate, so every signing of an explicit connected regular simple support admits a certified constructor at linear size and suitably large fixed occurrence. The coupled six-type word has optimum one versus majority loss two on its smallest print. Its typed parser returned the positive optimum through both complete microscopic printers. On the actual thirty-pivot promise, its matching-star structure instead forces true unsigned discrepancy above $0.036$ even with arbitrary exterior sharing. [Sparse constructor and pivot test](branches/explicit-linear-regular-supports-for-every-signed-clause-table.md)
+
 ## Every predicate on one critical support · November 29, 2026
 
 At any fixed positive density $q/n^{3/2}$, a typical uniform simple support admits a deterministic additive approximation scheme for every ternary predicate table assignment, including signs chosen from the whole hypergraph. On the same support, both physical means retain their original precision after every $2^{-17}$ fraction of individual OR edits. Every satisfiable received input still yields a strict pass after 30% edits. These high-probability widths use the external random-XOR certificate. A deterministic connected simple family at the very same density retains the complete SAT gap. Below criticality the true unsigned discrepancy can vanish while low Boolean moment degrees give discrepancy at least $1-o(1)$. [Universal predicate rounding](branches/every-adversarial-ternary-predicate-on-one-critical-support.md) · [Density and degree controls](branches/critical-scope-count-and-the-degree-of-the-unsigned-certificate.md)

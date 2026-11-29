@@ -144,7 +144,7 @@ Above the cubic or quadratic orbit-size threshold the sufficient finite paramete
 
 ## A physical certificate on perturbed noisy-parity rows · November 29, 2026
 
-All signings and all bounded ternary tables are covered on one typical critical support. Test whether explicit regular simple supports with only linearly many coupled clauses admit the same degree certificate. The candidate averages over two expanding neighborhoods at one middle site. Its finite input must account for loops, repeated scopes, position types and the actual physical tolerances. [Universal predicate rounding](branches/every-adversarial-ternary-predicate-on-one-critical-support.md) · [Density and degree controls](branches/critical-scope-count-and-the-degree-of-the-unsigned-certificate.md)
+The linear-size deterministic family now has an all-signing constructor, and a two-round signed parser gives a positive optimum on the actual coupled six-type prints. The remaining edit-rate test is to price a common hyperplane on the arbitrary rows and on the nearly forced retained literals of one conditioned solution. Establish a matching hard corruption fraction if the original good support is given. [Sparse constructor and pivot test](branches/explicit-linear-regular-supports-for-every-signed-clause-table.md)
 
 ## First tests under the research portfolio
 
