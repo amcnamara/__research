@@ -1,5 +1,9 @@
 # Research state
 
+## Equal cuts with opposite native outcomes on the cold selector torus · November 29, 2026
+
+Turning on the sites where both coordinates are multiples of a fixed spacing $m$ preserves the cut of the passing $5/9$ cross and raises its physical marginal weight by at least $(9/8)^{N/m^2}$. At every original strength the modified chart overwhelmingly fails for $m=12,24,36,48$ and overwhelmingly passes for every multiple of twelve from 60 onward. On prime quotient tori, a late transition between the charts at sufficiently strong fixed coupling requires a linear number of exterior disagreements, with exponentially high confidence. Departure from the original square or cross requires disjoint pairs of noncommuting shear returns. The unrestricted native passing probability from microscopic zero remains open. [Exact charts and physical readouts](branches/equal-cut-selector-crosses-with-opposite-native-readouts.md) · [Transition estimates for the actual scan](branches/noncommuting-returns-and-flat-class-crossings-on-the-cold-torus.md)
+
 ## Protected receiver cycles on the native split walk · November 29, 2026
 
 From the actual passive start the uniform failed-row walk on the mandatory split expander misses its calibrated native cutoff through time 45 and its first $44.8k$ registered choices with exponential confidence. On receiving cycles of length at least three this clock extends to 47. An exact printed minimum from all protected donor bits and receiver shields falls below $k/2$ by time 48 even though the genuine trajectory can retain other failures. [Proof and native controls](branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)

@@ -31,7 +31,7 @@ The robust matching gap now separates high-degree relaxation from generation on 
 
 ## Can the cold scan build many disjoint shear returns? · November 29, 2026
 
-After a late close observation of the \(4/9\) square or \(5/9\) cross, any fixed-fraction shell visit at strong fixed coupling requires a linear number of sites on disjoint nonidentity shear cycles of logarithmic length. At all original strengths the cold process also misses an explicit smaller ball at every mixed strict table through polynomial time. Source passage at larger radii remains unresolved. [Actual entrance and departure bounds](branches/entrance-and-shear-returns-at-the-visible-cold-charts.md)
+At strong fixed coupling, a late departure from the $4/9$ square or $5/9$ cross to a fixed-fraction shell requires $\Omega(N/\log N)$ disjoint supports, each carrying two noncommuting based shear returns of maximum length $\Theta(\log N)$. On prime quotient tori a halfway transition to the heavier equal-cut congruence chart requires a linear number of additional exterior discrepancies. Can the unforced cold scan produce this population from zero, or reach a native passing word elsewhere? At every original strength the modified clamped readout already changes between spacings 48 and 60. [Conditional readouts and early entrance](branches/equal-cut-selector-crosses-with-opposite-native-readouts.md) · [Actual shell and crossing bounds](branches/noncommuting-returns-and-flat-class-crossings-on-the-cold-torus.md)
 
 ## Does the cold scan approach the five-ninths selector cross? · November 29, 2026
 
