@@ -65,6 +65,10 @@ A fresh codegree-two support makes hidden pair recovery equivalent to graph thre
 
 Every old loss is attained at twice that loss above the $4G$ baseline, with every old site recovered on the same integer print. The lower bound holds on all raw words. A new estimator must exploit information about the old signed loss or its equivalent unpinned row mean on unrestricted inputs. [Proof and literal replay](branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
 
+## Signed ternary loss after population contraction · November 29, 2026
+
+Which ordinary sources still give a verified word when every logical site is distinguishable and a positive fraction of the old cubic terms survive? Complete cubic copies retain the original hard gap. Opposite-corner Latin copies cancel every cubic and keep the physical mean hard to estimate on unrestricted outputs. Matching even and odd corners exposes a concrete test on the residual signed rows. [Two size thresholds](branches/two-class-size-thresholds-for-signed-ternary-loss.md) · [Recognized class solver](branches/signed-population-classes-and-the-unpinned-row-mean.md)
+
 ## First tests under the research portfolio
 
 **Can every polynomial set of named parities keep feasible Fourier moments on a growing ordinary gap-NO?** Arbitrary fixed-degree XOR extensions reduce to this question at degree four, including changes to all original moments. The 63-site ordinary NO already has an infeasible extension, obtained from a 29-leaf DPLL refutation. On the growing high-girth sources, small coordinate bags and short DPLL trees are insufficient. Dense character sets and non-tree constraints remain possible. A uniform decision procedure would also need a quantitative margin on its full input promise. [Moment test and error bounds](branches/fourier-moment-tests-for-all-constant-degree-xor-extensions.md) · [Finite negative and high-girth obstruction](branches/ordinary-dpll-refutations-in-degree-four-xor-moments.md)

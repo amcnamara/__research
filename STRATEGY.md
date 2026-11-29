@@ -24,6 +24,8 @@ For cycle-rich sparse inputs use the full signed clauses after the signed-pair c
 
 The side-thirteen decoder inequality and its attaining encoder can now be used as checked inputs to the unconditioned parity readout. The inequality takes the $12/13$ MGG Poincaré bound as its only external parameter. The constructive task remains estimating the row mean from the general signed print or producing a witness at the original budget. [Proof and literal replay](branches/numbered-decoder-loss-on-the-side-thirteen-lift.md)
 
+Compute signed transpositions after summing the full old loss. Branching on $O(\log m)$ classes touched by nonzero cubics and solving the balanced residual triangles gives a verified word. With $O(\log m)$ classes in nonconstant interactions the signed population grid estimates the full unpinned row mean. All-input estimation on Latin copies already contains SAT below the square-root class exponent. For a route beyond exact symmetries, test how much uncanceled cubic loss the full verifier tolerates. [Two size thresholds](branches/two-class-size-thresholds-for-signed-ternary-loss.md) · [Recognized class solver](branches/signed-population-classes-and-the-unpinned-row-mean.md)
+
 ## Current program mandate
 
 The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)

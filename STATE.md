@@ -1,5 +1,9 @@
 # Research state
 
+## Interchangeable sites on the original signed loss · November 29, 2026
+
+For a proper source with $m$ clauses, let $L$ be its smallest maximal class of sites interchangeable up to sign in the complete loss. A deterministic input-only constructor passes the strict old verifier on every YES when $L\ge c(m/\log(m+2))^{1/3}$. On every proper input $L\ge c\sqrt{m/\log(m+2)}$ gives the unpinned row mean on either registered side-thirteen reprint within $2^{-22}$. Every smaller fixed power is already SAT-hard for its respective task. The cube-root reduction retains the original NO loss. The square-root reduction uses $3M/128$ old failures and reads their separated physical mean. [Two size thresholds](branches/two-class-size-thresholds-for-signed-ternary-loss.md) · [Recognized class solver](branches/signed-population-classes-and-the-unpinned-row-mean.md)
+
 ## Repairing Gaussian words on high-girth signed clauses · November 29, 2026
 
 Every proper signed ternary source with maximum occurrence 110 and incidence girth at least 518 now has a deterministic polynomial-time word losing fewer than $3s/32$ clauses. Both shuffled five-row prints have verified completions. One round of positive-gain flips on a greedy independent set works even with $2^{-16}$ of occurrences at sites with cyclic radius-258 neighborhoods. At degree 111 a balanced, perfectly satisfiable cover has exponentially small passing probability under the specified fair one-round procedure. [Proof, finite-bit version and literal controls](branches/repairing-a-gaussian-clause-word-on-an-independent-set.md)
