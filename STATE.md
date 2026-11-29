@@ -1,5 +1,9 @@
 # Research state
 
+## Observing private leaves in both native printers · November 29, 2026
+
+At degree two, exact transfer draws every bit with arbitrary leaf evidence. At degree three, already on connected cores with one supplied matching and every leaf pinned false, polynomial reverse-moment quantum proposals exist exactly if SAT belongs to BQP. Before conditioning, setting the private literals true satisfies every clause. When false pins form a matching the sampler is exact through degree 5 bare and 7 decorated, and the first excluded degrees admit a persistent root response to distant leaf values alone. [Degree thresholds and cut readout](branches/evidence-on-private-leaves-of-the-native-sampler.md)
+
 ## Input gates needed for polynomial decision-diagram size · November 29, 2026
 
 For the affine predicate on an open square grid of $N=m^2$ sites, the smallest achievable maximum prefix log rank $w_g$ after $g$ reversible two-bit input gates obeys $1+w_g=\Theta(1+N/(m+g))$ over every field. The middle third of any ordering already contains a witnessing cut. Thus polynomial-size ordered decision diagrams require and admit $\Theta(N/\log N)$ such gates on this predicate. Four layers of near-neighbor XORs suffice at that budget. The predicate itself has linear Boolean circuit size. [Grid proof and finite checks](branches/gate-budgets-for-recoding-ordered-grid-decisions.md)

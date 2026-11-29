@@ -63,6 +63,8 @@ All strict tables visible in the two half labels and the residues modulo three a
 
 ## Mixed signed leaf bonds beyond the tree threshold · November 29, 2026
 
+For a false-pin matching, the first degrees with persistent boundary influence are 6 bare and 8 decorated. Full forest transfer still samples the examples that establish this boundary. Does full access to these matching pins suffice on cyclic cores at the same degrees? The cubic Ising reduction uses adjacent false pins throughout and therefore leaves that question open. [Boundary construction and reduction geometry](branches/evidence-on-private-leaves-of-the-native-sampler.md)
+
 At degrees 10 bare and 14 decorated, distant switched pins can change a root probability by a constant even though the pinned examples have polynomial exact forest completion. Can full access to the signs and pins give a polynomial native sampler on cyclic, growing-width cores at these same degrees, including frustrated signings? A positive result must price the complete physical law. The boundary lower bound already determines the cost of committing roots before reading their switches. [Uniform range and first excluded degrees](branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
 
 ## Which Fano transport has the least moderate edit cost? · November 29, 2026
