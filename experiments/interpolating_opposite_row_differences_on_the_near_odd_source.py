@@ -61,17 +61,20 @@ class CrossRowSampler:
         (a,i),(b,j) = self.stars[star][0][positive], self.stars[star][1][negative]
         return a^b,i^j
 
-    def score(self, bits):
+    def pair_fraction(self, bits):
         wrong = 0
         for positive,negative in self.stars:
             left = sum(((mask&bits).bit_count()%2)^offset for mask,offset in positive)
             right = sum(((mask&bits).bit_count()%2)^offset for mask,offset in negative)
             wrong += left*(15-right)+(15-left)*right
+        return F(wrong,self.pair_count)
+
+    def score(self, bits):
         external = {v:(bits>>i)&1 for i,v in enumerate(self.names)}
         choices = [optimal_word(self.rows,external),
                    optimal_word(self.rows,{v:1-b for v,b in external.items()})]
         best = min(choices,key=lambda word:loss(self.rows,word))
-        return Candidate(best,loss(self.rows,best),F(wrong,self.pair_count))
+        return Candidate(best,loss(self.rows,best),self.pair_fraction(bits))
 
     def interpolate(self, addresses):
         solution = solve_gf2(self.equation(index) for index in addresses)
