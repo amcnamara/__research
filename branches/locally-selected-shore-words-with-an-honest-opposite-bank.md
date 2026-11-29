@@ -1,0 +1,51 @@
+# Locally selected shore words when an honest bank has opposite literals
+
+On the compact SAT reduction an honest word makes every exterior pair opposite whenever the pivot literal is false. The independent-untested-literal signing priced in the local-list theorem does not require this. Here the same connected, growing-girth geometry supports the honest opposition property, a perfect clauses-only projection, and a locally generated three-word list that fails the strict native test even after unrestricted joint selection and completion. More strongly, the conclusion holds for **every** signing-independent local rule of the stated list size, with high probability under the planting. The minimum distance to the all-odd row equations can simultaneously be a positive fraction of the source. [Honest folded predicate](the-whole-signed-exterior-word-in-a-pivot-star.md) · [Compact geometry and local model](how-many-local-shore-words-reach-the-compact-native-cutoff.md)
+
+## Two hidden exterior words on the same rows
+
+Use the preceding bipartite components, with \(q\) tested sites of degree \(D\) and \(2q\) untested sites of degree \(L=D/2\) in each. Each exterior edge joins \(\ell\) to \(r\), and its slot at \(p\) has pivot sign bit \(s\). Independently choose fair \(t_\ell,d_\ell,u_r,h_p\). On half the pivots fix \(k_p=0\), on the others \(k_p=1\). The number of pivots is even. Print false bit values
+\[
+        f_{\ell,e}=1\oplus h_p\oplus s\oplus t_\ell,\qquad
+        f_{r,e}=u_r\oplus d_\ell\oplus k_p .
+\]
+The tested-shore decoder recovers a perfect word for every signing. There is also an honest word with tested bits \(t_\ell\oplus d_\ell\), untested bits \(u_r\), and pivot bits \(h'_p=h_p\oplus k_p\). Its three literal truth values have odd parity. In particular its two exterior truth values differ on the entire bank where \(h'_p\oplus s=0\). The perturbed construction below keeps that bank unchanged.
+
+For fixed full exterior \(x\), put \(a_\ell=x_\ell\oplus t_\ell\), and \(b_e=d_\ell\oplus(x_r\oplus u_r)\). Write \(w_{ij}\) for the fraction of internal edges with \((a_\ell,b_e)=(i,j)\). A random contact for sign \(s\) is critical at \(p\) with ideal probability \(w_{1\oplus h_p\oplus s,k_p}\). Thus independent contacts give two independent binomial counts per pivot with these parameters and fifteen trials. Their minimum is the true optimized old loss there. As before the without-replacement mean differs by \(o(1)\) after normalization. The signed-slot transposition bound and the union bound over every exterior word apply conditional on all latent bits. Unsigned switches cost \(o(S)\) uniformly.
+
+The same argument gives small values of all three signed endpoint moments for all word and marker choices. Each term containing the tested sign has a factor \((-1)^{h_p+s}\) or \((-1)^{h_p+s+k_p}\) of mean zero over the slots of \(p\). This cancellation uses the random assignment of a fixed internal edge to those slots. A term containing only the untested sign instead averages \((-1)^{k_p}\) over equal-sized pivot stars. Thus each normalized moment has mean zero before repair. The increment and union estimates from the independent-sign proof still hold, using just the slot permutation. Choose a typical fixed unsigned host for all these bounds and the optimized cost bound. [Marked moment definitions](endpoint-votes-on-the-complete-complement-paired-printer.md)
+
+## Price with every untested site chosen afterwards
+
+Let \(\delta=2^{-18}\), \(\eta=2^{-25}\), and \(\epsilon=\eta/16\). Choose \(D\) divisible by 120 with \(D\epsilon^2\ge400\) and \(1/\sqrt L\le\delta\). These are fixed constants. Grant the local list rule even the entire \(d,u,k\) as side information. On a tree of observed contacts all untested literals are then determined, and the independent edge comparisons leave the \(q\) root bits \(t_\ell\) independent fair conditional on those data. This follows by independently flipping the bit of each comparison component touching the root. The same argument for disjoint neighborhoods applies to their joint no-signalling reports. The unknown \(h\) and \(t\) are independent of the granted data.
+
+In a component, at untested site \(r\) write \(N_j(r)\) for the number of its \(L\) neighbors with \(d_\ell=j\), and \(N_{1j}(r)\) for those with that \(d_\ell\) and \(a_\ell=1\). Define
+\[
+ B_d=\frac1{2qL}\sum_r|N_1(r)-L/2|,\qquad
+ B_a=\frac1{2qL}\sum_r\sum_{j=0}^1|N_{1j}(r)-N_j(r)/2| .
+\]
+The internally simple graph gives \(L\) distinct neighbors. For independent \(d\), \(\mathbb E B_d\le1/(2\sqrt L)\) by binomial variance. Given \(d\), the observed data and one root output, its error coordinates \(a_\ell\) are independent fair. Therefore \(\mathbb E B_a\le1/\sqrt{2L}\) by the two conditional variances and Cauchy–Schwarz. Each flip of one sampled site changes the corresponding statistic by at most \(D/(2qL)=1/q\). Each bound exceeds its mean by \(\delta\) with probability at most \(\exp(-2q\delta^2)\).
+
+Allow up to \(2^{q/2^{37}}\) entries per root. Conditional on its list and observed data, a union bound leaves probability at most \(\exp(-q\delta^2)\) that any entry has \(B_a>2\delta\). The \(B_d\) bound holds first on the independent rooted components. Conditional on all the granted data and on the observations and outputs of one color, root errors for each *specified* entry per component come from independent uniform root words. The event that any listed entry at a root is bad depends only on its root word once its list is fixed. Thus the color and binomial-tail argument applies to these bad-root indicators. With probability \(1-\exp[-\Omega(n^{7/8}q)]\), all but a \(\delta\) fraction of components have both \(B_d,B_a\le2\delta\) for every listed entry. One may charge \(\delta/2\) to each exceptional set. The argument holds for the growing observation radii in the preceding theorem.
+
+For any untested assignment and a target pair \((i,j)\), the untested bit selects one of the two \(d\) groups at each of its sites. The density of the corresponding \(a=i\) neighbors differs from \(1/4\) by at most \(B_a+B_d/2\) on average over the component. Hence for **all** joint selections and all untested assignments, all four edge masses \(w_{ij}\) differ from \(1/4\) by at most \(4\delta=1/65536\), counting the exceptional components at full cost. Each optimized bank pair is bounded below in expectation by thinning to parameter \(p=1/4-1/65536\). After the uniform price transfer its combined normalized loss is at least
+\[
+               h_{15}(p)-\epsilon-o(1),\qquad
+ h_{15}(p)=\frac1{30}\mathbb E\min\{\operatorname{Bin}(15,p),\operatorname{Bin}'(15,p)\}.
+\]
+This uses the actual free choice of pivots and the complete microscopic loss identity. [Conditional signs, neighbor counts and both printed words](../experiments/check_local_shore_lists_with_honest_opposition.py)
+
+## Positive unavoidable parity distance
+
+Set \(\theta=\eta/16\). Use the construction on \(n-\lfloor\theta n\rfloor\) components and a separately connected copy on the remaining \(\lfloor\theta n\rfloor\), with the same \(q=\lfloor\sqrt{\log n}\rfloor\). Put \(S_b=Dq\lfloor\theta n\rfloor\). In the smaller copy add an independent fair flip to the untested literal in precisely the bank where the honest pivot literal is true, independently on each of those \(S_b/2\) slots. The honest word remains perfect and every honest active pair is opposite. The tested comparisons are unchanged. The honest odd-loss upper bound from these flips is \(S_b/2\).
+
+On the smaller copy, conditional on the entire clean signing, the wrong parities of any fixed word on the randomized half are independent fair bits. There are at most \(2^{(1/30+3/D)S_b}\) old words there. A Hamming ball of radius \(S_b/8\) on that half has mass at most \(2^{-S_b(1-H_2(1/4))/2}\). Since \(3^{12}>2^{19}\), \(H_2(1/4)<13/16\), and the union bound is less than \(2^{-S_b/20}\). With that exception **every** old word has at least \(S_b/8\) wrong odd equations. One far swap between a clean slot in each formerly disjoint contact graph joins both comparison graphs. Recompute the two rows by the displayed rule with the noise retained at its own pivot slot. The even degrees and absence of short cycles give the same girth and connectedness conclusions. At most two old row scores change for any word.
+
+Only \(o(n)\) component centers can see a joining slot within their allowed radius. Omit those centers in the locality estimate on the larger copy, allowing an additional \(o(1)\) density error. The unperturbed root data of the other centers have the same law as before and the smaller copy has independent original randomness. The final global selector may see everything. From the larger copy alone the full normalized loss of the best local-list word is at least
+\[
+            (1-\theta)\bigl[h_{15}(1/4-1/65536)-\epsilon\bigr]-o(1)
+                    >0.093896-o(1)>3/32
+\]
+at large sizes. Both old and native unrestricted optimal loss are zero. The minimum all-odd loss is between \((\theta/8-o(1))S\) and \((\theta/2+o(1))S\). All three endpoint moment tolerances remain at most \(\epsilon+\theta+o(1)\), since each slot contributes at most one in absolute value. In particular the demand and exterior-density bounds used on the genuine compact image hold here. On the identical final unsigned host a completely independent signing of both exterior literals has far loss above \(3S/32\), by the previous all-word union bound. The constructor's sufficient comparison equations have not been derived on arbitrary hard YES images. [Original bulk restrictions](choosing-compatible-local-words-on-the-complete-balanced-printer.md)
+
+The finite control has 2,880 ordinary rows with 1,440 genuine active-bank oppositions. Ten disjoint eight-row dependencies each have an inconsistent signed odd sum. The honest witness has exactly ten wrong odd checks, so the global optimum for **that diagnostic** is exactly ten. Both the signed comparison solver and the honest assignment score zero on each of the 54,720- and 72,000-row switched physical prints. The checker also compares all 65,536 untested-shore settings and neighbor patterns in its control with eight untested sites, as well as 4,096 literal bank words. [Full checker](../experiments/check_local_shore_lists_with_honest_opposition.py)
