@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations,product
+from math import comb
 from random import Random
 
 from check_parity_scores_at_five_row_junctions import realize_source_word
@@ -81,17 +82,30 @@ def expectation_bounds():
         diff = [F(counts[i+1]-counts[i],4) for i in (0,2,4)]
         assert 1-2*expectation==avg[0]*avg[1]*avg[2]+diff[0]*diff[1]*diff[2]/32
         tested += 1
-    # Use e<3 in the support union and 3 ln(2)<3 for the all-word tail.
+    # The support union uses e<3. The Bernoulli comparison conditions on
+    # an integer mean in every typed stub column.
     alpha = F(1,1<<16)
-    degree = 1<<45
+    degree = 12288
     assert 4096*3*alpha<F(1,4)
-    assert 9/alpha*(4096*3*alpha)**16<F(1,2) and degree//512>=16
-    assert degree*alpha**2/1536>3 and F(31,96)-F(7,36)>F(1,8)
+    assert 9/alpha*(4096*3*alpha)**(degree//512)<F(1,2)
+    assert 9/alpha*(64*3*alpha)**(1536//8)<F(1,2)
+    assert (F(37,93)**2)*F(31,192)>F(1,40)
+    assert 9/alpha<2**20 and 1536>40*20
     assert F(255,256)-2*F(31,64)-F(2,degree)>F(1,64)
     assert F(255,256)-F(31,64)-F(1,degree)>F(1,2)
     assert F(127,128)*F(33,64)-F(1,degree)>F(1,2)
     assert (F(127,128)*F(31,64)-F(1,degree))/4-alpha-F(1,64)>F(3,32)
     return tested
+
+
+def conditioned_columns():
+    cases = 0
+    for n in range(1,49):
+        for k in range(n+1):
+            weights = [comb(n,j)*k**j*(n-k)**(n-j) for j in range(n+1)]
+            assert weights[k]==max(weights) and (n+1)*weights[k]>=sum(weights)==n**n
+            cases += 1
+    return cases
 
 
 def packet_inventory():
@@ -191,5 +205,6 @@ def finite_sources():
 if __name__=="__main__":
     print("literal tape/first-move cases and legal flipped edges",*independent_steps(),flush=True)
     print("six-subclass signed expectations",expectation_bounds(),flush=True)
+    print("conditioned stub-column modes",conditioned_columns(),flush=True)
     print("typed stub rows and original degree-24 layers",*packet_inventory(),flush=True)
     print("full-matching fixtures, shuffles, kernel scores, basin runs and native rows",*finite_sources(),flush=True)
