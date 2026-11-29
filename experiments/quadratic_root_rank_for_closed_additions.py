@@ -18,15 +18,13 @@ def _planes(digits):
     return tuple(sum(((v >> k) & 1) << i for i, v in enumerate(digits)) for k in (0, 1))
 
 
-class QuadraticRootLaw(CertifiedTreeDraw):
-    """Build the affine chart in polynomial time and price 2^rank character sums."""
+class QuadraticFiber:
+    """Reduce affine and quadratic binary equations and count or unrank their common zeros."""
 
-    def __init__(self, rows, *, names=None):
-        self.law = ClosedQuaternaryLaw(rows, names=names)
-        self.terms = [tuple(map(_planes, values)) for values in self.law.contributions]
-        self.shift = _planes(tuple(-t % 4 for t in self.law.target))
-        self.dimension = 2*len(self.terms)
-        self.groups = len(self.law.roots)
+    def __init__(self, dimension, groups, residual):
+        self.residual = residual
+        self.dimension = dimension
+        self.groups = groups
         self.origin = 0
         self.basis = [1 << i for i in range(self.dimension)]
         self.masks = [1 << i for i in range(self.groups)]
@@ -43,15 +41,6 @@ class QuadraticRootLaw(CertifiedTreeDraw):
             if self.empty or not self.masks or not self._integrate_radical():
                 break
         self.rank = len(self.masks)
-
-    def residual(self, word):
-        low, high = self.shift
-        for values in self.terms:
-            a, b = values[word & 3]
-            high ^= b ^ (a & low)
-            low ^= a
-            word >>= 2
-        return low, high
 
     def _restrict_affine(self, columns, rhs):
         solve, kernel = solver(columns)
@@ -111,13 +100,6 @@ class QuadraticRootLaw(CertifiedTreeDraw):
             if self.empty:
                 return
 
-    def tree_floor(self):
-        """A lower bound when the root is feasible, with known affine contradictions excluded."""
-        if self.empty:
-            return F(0)
-        exponent = 2*self.groups-2-self.low_rank-self.radical_rank-self.affine_rank-2*self.rank
-        return min(F(1), F(2)**exponent)
-
     def _fiber(self, origin, basis):
         d = len(basis)
         total = 1 << d
@@ -135,7 +117,7 @@ class QuadraticRootLaw(CertifiedTreeDraw):
                            self._fiber(self.origin, self.basis) << self.free_radical_bits)
         return self._total
 
-    def unrank(self, index):
+    def unrank_bits(self, index):
         index = integer_index(index)
         if not 0 <= index < self.count():
             raise IndexError("index outside the satisfying register words")
@@ -150,6 +132,45 @@ class QuadraticRootLaw(CertifiedTreeDraw):
             radical_index, child = divmod(radical_index, 1 << len(free))
             solution = inverse(_project(masks, self.residual(word)[1]))
             word ^= linear(directions, solution ^ linear(free, child))
+        return word
+
+
+class DigitCarryFiber(QuadraticFiber):
+    """Add per-digit contributions in parallel binary planes, with one carry per equation."""
+
+    def __init__(self, terms, shift, groups):
+        self.terms = terms
+        self.shift = shift
+        super().__init__(2*len(terms), groups, self._digit_residual)
+
+    def _digit_residual(self, word):
+        low, high = self.shift
+        for values in self.terms:
+            a, b = values[word & 3]
+            high ^= b ^ (a & low)
+            low ^= a
+            word >>= 2
+        return low, high
+
+
+class QuadraticRootLaw(DigitCarryFiber, CertifiedTreeDraw):
+    """Build the closed-network root chart and price its 2^rank character sums."""
+
+    def __init__(self, rows, *, names=None):
+        self.law = ClosedQuaternaryLaw(rows, names=names)
+        terms = [tuple(map(_planes, values)) for values in self.law.contributions]
+        shift = _planes(tuple(-t % 4 for t in self.law.target))
+        super().__init__(terms, shift, len(self.law.roots))
+
+    def tree_floor(self):
+        """A lower bound when the root is feasible, with known affine contradictions excluded."""
+        if self.empty:
+            return F(0)
+        exponent = 2*self.groups-2-self.low_rank-self.radical_rank-self.affine_rank-2*self.rank
+        return min(F(1), F(2)**exponent)
+
+    def unrank(self, index):
+        word = self.unrank_bits(index)
         digits = ((e, (word >> (2*j)) & 3) for j, e in enumerate(self.law.free))
         return self.law._finish(digits, self.law.order, self.law.pivot)
 
