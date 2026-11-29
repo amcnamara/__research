@@ -80,7 +80,21 @@ def protect_legacy(page):
     if hashlib.sha256("\0".join(parts).encode()).hexdigest() != LEGACY_DIGEST:
         raise ValueError("the historical map, cases, Mermaid or source snapshot changed")
     metadata = json.loads(gzip.decompress(base64.b64decode(parts[1])))
-    return {"case/" + record["id"] for record in metadata["entries"]}
+    return metadata["entries"]
+
+
+def case_evidence_times(cases):
+    # The frozen register groups records by source, not by date. Date each cited line
+    # at the frozen revision, so later edits to the working documents cannot reorder it.
+    files = {}
+    times = {}
+    for case in cases:
+        path = case["src"]
+        if path not in files:
+            blame = git("blame", "--line-porcelain", LEGACY_REV, "--", path)
+            files[path] = re.findall(rb"^committer-time (\d+)$", blame, re.MULTILINE)
+        times[case["id"]] = int(files[path][case["line"] - 1])
+    return times
 
 
 def prefix(old, new, what):
@@ -183,7 +197,8 @@ def js_json(value):
 def update(through, check):
     through = git("rev-parse", "--verify", through + "^{commit}").decode().strip()
     page = HTML.read_text()
-    legacy = protect_legacy(page)
+    cases = protect_legacy(page)
+    legacy = {"case/" + row["id"] for row in cases}
     model = migrate_publication_index(read_model(page))
     old = model["through"]
     git("merge-base", "--is-ancestor", old or LEGACY_REV, through)
@@ -211,7 +226,8 @@ def update(through, check):
         order = [r["rev"] for r in records if r["rev"] not in known] + order
     else:
         order = model["order"] + [r["rev"] for r in additions]
-    contents = ('{"coverage":"repository-v2","order":' + js_json(order) + ',"through":' + js_json(cutoff) + ',"entries":[\n' +
+    contents = ('{"coverage":"repository-v2","caseTimes":' + js_json(case_evidence_times(cases)) +
+                ',"order":' + js_json(order) + ',"through":' + js_json(cutoff) + ',"entries":[\n' +
                 ',\n'.join(map(js_json, rows)) + '\n],"commits":[\n' +
                 ',\n'.join(map(js_json, records)) + '\n],"refs":' + js_json(refs) +
                 ',"blobs":' + js_json(blobs) + '}')
