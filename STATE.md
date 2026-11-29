@@ -1,5 +1,9 @@
 # Research state
 
+## Which copied pivot labels a verified word needs · November 29, 2026
+
+On the checked complete regular SAT lift, every exterior word whose star parities repeat on base blocks is constant on each exterior cloud. With the copied-pivot partition supplied, elimination recovered the full signed quotient and scored 633,600 microscopic clauses at zero loss. Exact duplicate labels can require linear information even when their coarse grouping suffices. On a separate 28,800-row control one observable pivot orientation gave a perfect word with no supplied grouping. The same unsigned refinement stops at the exterior-pair components on the actual support-preserving tuples. [Coherence and signed quotient](branches/repeated-star-parities-rigidify-the-full-signed-socket-lift.md) · [Partition-free word and boundary](branches/which-copied-pivot-labels-a-passing-word-actually-needs.md)
+
 ## A hidden exterior mark finds dispersed rows on an expanding, near-odd source · November 29, 2026
 
 At the full signed degree 3,571,320, a growing connected family has logarithmic girth, conductance above $1/31000$ and linear distance from the signed odd equations. Two unknown exterior positions at every pivot identify a consistent row subsystem. The received unsigned kernel recovers this mark, and conditional filling gives a native word of loss at most $s/30$. On both hidden 4,800-clause controls the complete words lost zero. On the complete unsmoothed SAT printer, every such mark is a union of exterior-pair components; a consistent residual after row erasure requires erasing at least half the rows under support-preserving trimming. [Expanding family and constructor](branches/recovering-dispersed-rows-from-a-hidden-mark-on-a-balanced-expander.md) · [Actual complete-printer scope](branches/which-even-exterior-marks-survive-on-the-complete-star-printer.md)
