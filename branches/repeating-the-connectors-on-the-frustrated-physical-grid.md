@@ -13,6 +13,8 @@ locates the crossing of the **full physical single-cell Dobrushin row sum** to w
 * For \(\beta_*+2^{-200}\le\beta\le gH\), an interior cell has influence row sum strictly greater than one. A \(3\)-by-\(3\) array of cells with its four corner cells pinned suffices. The same five free cells can be embedded in arbitrarily large grids. The conclusion concerns the one-step influence criterion.
 * At every \(1\le b\le H\) the exact sampler still works when each free cell has at most one free neighbor. The high-coupling example uses four free neighbors.
 
+A separate comparison of conditional variances gives the same whole-cell heat bath spectral gap at least \(1/(64f)\) through \(bg=2/5\), with \(f\) free cells, and extends the exact sampler beyond the one-step crossing. [Spectral gap from subcell updates](a-spectral-gap-beyond-single-cell-contraction-on-the-frustrated-grid.md)
+
 The proof uses the actual normalized sixteen-state conditionals summed over both selector majorities. Near the crossing there are two coherent strong-path orientations and a free fourth corner. Their two independent spin conditionals give an explicit influence calculation with a uniform error. [Original physical grid and exact correction](full-known-order-sampling-on-frustrated-physical-grid-cells.md) · [Repeated-connector sampler](../experiments/repeated_connectors_on_the_physical_grid.py)
 
 ## The error on each cell at the original strengths
