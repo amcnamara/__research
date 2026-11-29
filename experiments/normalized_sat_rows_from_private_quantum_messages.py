@@ -24,6 +24,23 @@ def endpoint_envelope(rows, dimension, visible_deficit, trim=0.5, sectors=1):
     return lower, upper
 
 
+def draw_with_known_sector_masses(masses, measure_fresh_program, rng):
+    """Normalize an unknown outcome law using the known relative reference masses."""
+    weights = tuple(map(Fraction, masses))
+    if not weights or min(weights) <= 0:
+        raise ValueError("reference sector masses must be positive")
+    largest = max(weights)
+    trials = 0
+    while True:
+        value = measure_fresh_program(rng)
+        if not 0 <= value < len(weights):
+            raise ValueError("the measurement returned an unknown sector")
+        trials += 1
+        keep = weights[value] / largest
+        if rng.randrange(keep.denominator) < keep.numerator:
+            return value, trials
+
+
 class MeasuredAffineRows:
     """A fixed measurement emits k affine-register bits and a private uniform lift."""
 
