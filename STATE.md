@@ -1,5 +1,9 @@
 # Research state
 
+## Loss nearly invariant under hidden signed permutations · November 29, 2026
+
+Write $L\ge m^\alpha$ for the minimum latent class size and $E/m\le\kappa m^{-\nu}$ for the worst loss error after averaging signed permutations. When $\alpha+2\nu>1$, the old signed clauses alone give a deterministic strict pass on every YES for $\alpha>1/3$. For $\alpha>1/2$ the ordinary signed literal-majority assignment gives the $2^{-22}$ physical mean on every input at sufficiently large sizes, with a finite-size exact fallback. Below either task's vertical threshold, or below $\alpha+2\nu=1$, the respective restriction admits a SAT reduction. Physical-estimation hardness is deterministic throughout. Shrinking-error full-gap hardness below the slope uses randomized matching tables. [Hidden-class bounds](branches/hidden-population-symmetry-and-the-ordinary-literal-majority.md) · [Deterministic physical reduction](branches/deterministic-shrinking-error-clone-tables-for-the-unpinned-mean.md)
+
 ## Inverting both anonymous robust prints · November 29, 2026
 
 The unsigned microscopic clause scopes with multiplicity recover the complete old signed proper formula in deterministic polynomial time on every legal side-thirteen routing. The old optimum still controls the latent thermal mean after erasing the printed signs. On the growing pair with equal stable vertex colors, a four-pin spectral certificate gives the required $2^{-26}$ estimate on both promises. Joint ordered-pair refinement also identifies the promise in $O(\log N)$ rounds and yields a calibrated midpoint there. No general old-clause optimizer or uniform estimator follows. [Unsigned inverse and certificate](branches/reading-the-old-signed-formula-from-unsigned-robust-clauses.md) · [Pair interpretation and readout](branches/ordered-pair-colors-read-the-anonymous-cover-energy.md)

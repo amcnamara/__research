@@ -94,7 +94,11 @@ Which ordinary sources still give a verified word when every logical site is dis
 
 ## The unpaired cubic fraction · November 29, 2026
 
-Every satisfiable proper source through $d_*=0.6148161360\ldots$ has a deterministic verified constructor. Above every fixed rational $2/3<d\le1$, exact density $d$ retains the complete SAT gap. The remaining general boundary is $d_*<d\le2/3$. Test whether quantitative approximate population symmetry controls the surviving cubic mass after averaging out a small set of high-occurrence names. [Mixed constructor](branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
+Every satisfiable proper source through $d_*=0.6148161360\ldots$ has a deterministic verified constructor. Above every fixed rational $2/3<d\le1$, exact density $d$ retains the complete SAT gap. The remaining general boundary is $d_*<d\le2/3$. The hidden-class bound now controls the surviving mass under the stated uniform error and class-size conditions. [Mixed constructor](branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
+
+## The error scale for hidden signed symmetry · November 29, 2026
+
+Above the cubic or quadratic orbit-size threshold the sufficient finite parameter is $(E/m)\sqrt{m/L}$. A sufficiently small value gives a named strict pass on YES or a calibrated all-input row estimate, respectively. At a larger fixed value three logical groups can have a perfect word and literal-majority loss $m/7$. At critical scaling, can the signed input recover a significant hidden gauge? Compare a one-group noisy planted ternary parity instance with the actual physical readout and the algorithm when that gauge is supplied. [Hidden-class bounds](branches/hidden-population-symmetry-and-the-ordinary-literal-majority.md) · [Deterministic physical reduction](branches/deterministic-shrinking-error-clone-tables-for-the-unpinned-mean.md)
 
 ## First tests under the research portfolio
 
