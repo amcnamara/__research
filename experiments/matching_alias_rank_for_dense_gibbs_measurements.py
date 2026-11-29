@@ -27,19 +27,31 @@ class SplitContacts:
     masters: tuple
 
     @classmethod
-    def from_source(cls, original):
-        """Keep each original site's first two contacts together, then take consecutive pairs."""
+    def from_source(cls, original, *, singletons=None):
+        """Take consecutive pairs, with optional singleton occurrence choices at triple contacts."""
         n = original.variables
+        singletons = dict(singletons or {})
+        counts = Counter(i for packet in original.packets for i, _ in packet)
+        if any(counts[i] != 3 or type(index) is not int or not 0 <= index < 3
+               for i, index in singletons.items()):
+            raise ValueError("a singleton choice names one of three distinct contacts")
         seen = [0] * n
         current = list(range(n))
         packets, masters = [], []
         for packet in original.packets:
             sites = []
             for site, flip in packet:
-                if seen[site] and seen[site] % 2 == 0:
-                    current[site] = n + len(masters)
-                    masters.append(site)
-                sites.append((current[site], flip))
+                if site in singletons:
+                    assigned = site
+                    if seen[site] == singletons[site]:
+                        assigned = n + len(masters)
+                        masters.append(site)
+                else:
+                    if seen[site] and seen[site] % 2 == 0:
+                        current[site] = n + len(masters)
+                        masters.append(site)
+                    assigned = current[site]
+                sites.append((assigned, flip))
                 seen[site] += 1
             packets.append(tuple(sites))
         clauses = tuple(row for packet in packets for row in exact_one_rows(
@@ -225,14 +237,15 @@ def learn_hull(split, graph, upper, rng, rounds):
                       arcs is not None or len(directions) == upper_rank)
 
 
-def attained_by_alias_rank(source, matrices, signs, offset, rng, *, pins=None, rounds=3, rank_budget=None):
+def attained_by_alias_rank(source, matrices, signs, offset, rng, *, pins=None, rounds=3, rank_budget=None,
+                          singletons=None):
     """Return the acquired hull and one independently verified original word per attained residue."""
     matrices, signs = checked_queries(source.variables, matrices, signs, offset)
     if type(rounds) is not int or rounds < 1 or (
             rank_budget is not None and (type(rank_budget) is not int or rank_budget < 0)):
         raise ValueError("invalid matching trial count or rank budget")
     pins = dict(pins or {})
-    split = SplitContacts.from_source(source)
+    split = SplitContacts.from_source(source, singletons=singletons)
     prepared = split.prepare(pins)
     attained = tuple({} for _ in matrices)
     if prepared is None:
@@ -334,13 +347,13 @@ def component_options(graph, reference, cutoff):
     return parts
 
 
-def attained_on_matching_components(source, matrices, signs, offset, *, pins=None, cutoff=8):
+def attained_on_matching_components(source, matrices, signs, offset, *, pins=None, cutoff=8, singletons=None):
     """Exact alternative when every component is a path, an even cycle, or of bounded size."""
     matrices, signs = checked_queries(source.variables, matrices, signs, offset)
     if type(cutoff) is not int or cutoff < 0:
         raise ValueError("invalid component enumeration bound")
     pins = dict(pins or {})
-    split = SplitContacts.from_source(source)
+    split = SplitContacts.from_source(source, singletons=singletons)
     prepared = split.prepare(pins)
     found = tuple({} for _ in matrices)
     if prepared is None:

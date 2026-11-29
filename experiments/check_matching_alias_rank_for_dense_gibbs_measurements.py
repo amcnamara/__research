@@ -302,6 +302,73 @@ def guarded_controls():
     return checks, outcomes
 
 
+def guarded_ports(model, source):
+    helpers = {h-1 for h in model.helpers}
+    ports = {i: {} for i in source.shared}
+    for p, packet in enumerate(source.packets):
+        helper = next((i for i, _ in packet if i in helpers), None)
+        for slot, (i, flip) in enumerate(packet):
+            if i in ports:
+                role = "logical" if helper is None else "incoming" if flip else "outgoing"
+                assert role not in ports[i]
+                ports[i][role] = (len(ports[i]), p, slot, helper)
+    assert all(set(by_role) == {"logical", "incoming", "outgoing"} for by_role in ports.values())
+    start = 2*model.variables+2
+    groups = [tuple(i-1 for g in model.copies[base:base+4] for i in g)
+              for base in range(start, start+7*len(model.original), 7)]
+    assert all(len(group) == 8 for group in groups)
+    return ports, groups
+
+
+def arbitrary_pairing_controls():
+    rng = Random(289671)
+    corners = tuple(tuple(-(j+1) if bits >> j & 1 else j+1 for j in range(3)) for bits in range(8))
+    cases = rows_checked = axes = 0
+    for clauses in ((corners[0],), corners, corners[:-1]+corners[:1]):
+        model = guarded_three_contact_source(clauses, 3)
+        source = read_source(model.clauses, model.width)
+        ports, groups = guarded_ports(model, source)
+        if len(clauses) == 1:
+            # Every possible choice on the eight clause-private triple contacts.
+            policies = (dict(zip(groups[0], roles, strict=True))
+                        for roles in product(("logical", "incoming", "outgoing"), repeat=8))
+        else:
+            policies = [{i: role for i in ports} for role in ("logical", "incoming", "outgoing")]
+            policies += [{i: rng.choice(("logical", "incoming", "outgoing")) for i in ports} for _ in range(25)]
+        for policy in policies:
+            singleton = {site: ports[site][role][0] for site, role in policy.items()}
+            split = SplitContacts.from_source(source, singletons=singleton)
+            inactive = split.equal_extension(model.lift())
+            toggles = []
+            for group in groups:
+                incoming = next((i for i in group if policy[i] == "incoming"), None)
+                flips = [(incoming, "incoming")] if incoming is not None else [
+                    (group[0], "logical"), (group[6], "logical")]
+                raw_delta = defect = 0
+                for site, role in flips:
+                    _, p, s, _ = ports[site][role]
+                    raw_delta |= 1 << split.source.packets[p][s][0]
+                    defect |= 1 << split.masters.index(site)
+                    if role == "incoming" or policy[site] == "outgoing":
+                        _, _, _, helper = ports[site]["incoming"]
+                        raw_delta |= 1 << helper
+                toggles.append((raw_delta, defect))
+            assert len(tuple(independent_indices([d for _, d in toggles]))) == len(clauses)
+            selections = [1] if len(clauses) == 1 else [
+                (1 << len(clauses))-1, *(1 << j for j in range(len(clauses))), rng.getrandbits(len(clauses))]
+            for bits in selections:
+                w, expected = inactive, 0
+                for j, (delta, defect) in enumerate(toggles):
+                    if bits >> j & 1:
+                        w ^= delta
+                        expected ^= defect
+                assert split.defects(w) == expected and not literal_score(split.source.clauses, w, split.source.variables)
+                rows_checked += len(split.source.clauses)
+            axes += len(toggles)
+            cases += 1
+    return cases, axes, rows_checked
+
+
 def physical_controls():
     rng = Random(912530)
     n = 5
@@ -355,4 +422,5 @@ if __name__ == "__main__":
     print("extensive Gaussian rank on the Hall cycles", hall_controls(), flush=True)
     print("literal pins and attained checksums", literal_small(), flush=True)
     print("guarded independent defects", guarded_controls(), flush=True)
+    print("arbitrary triple-contact pairing", arbitrary_pairing_controls(), flush=True)
     print("complete physical records", physical_controls(), flush=True)
