@@ -100,16 +100,22 @@ def compress(n, edges, old_cover, k):
     return None
 
 
+def pins_within(n, edges, k):
+    """Find a signed odd-cycle transversal of size at most k by iterative compression."""
+    pins = set()
+    for i in range(n):
+        partial = [(a, b, d) for a, b, d in edges if max(a, b) <= i]
+        if signing(set(range(i+1))-pins, partial) is not None:
+            continue
+        pins = compress(i+1, partial, pins | {i}, k)
+        if pins is None:
+            return None
+    return pins
+
+
 def find_pins(n, edges):
     for k in range(n+1):
-        pins = set()
-        for i in range(n):
-            partial = [(a, b, d) for a, b, d in edges if max(a, b) <= i]
-            if signing(set(range(i+1))-pins, partial) is not None:
-                continue
-            pins = compress(i+1, partial, pins | {i}, k)
-            if pins is None:
-                break
+        pins = pins_within(n, edges, k)
         if pins is not None:
             return pins
     raise AssertionError("deleting all vertices is always feasible")

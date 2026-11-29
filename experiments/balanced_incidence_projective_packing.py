@@ -75,23 +75,68 @@ def signed_incidence(rows, names):
     return Incidence(size, tuple(constraints), readout)
 
 
-def balanced_incidence(rows, size):
-    """Test the actual signed matrix with the CMR regular-matroid decomposition algorithm."""
+def _cmr_test(rows, size, certificate):
     if not rows:
-        return True
+        return True, []
     lines = [f"{len(rows)} {size}"]
     for row in rows:
         coefficients = [0] * size
         for lit in row:
             coefficients[abs(lit)-1] = 1 if lit > 0 else -1
         lines.append(" ".join(map(str, coefficients)))
-    result = subprocess.run([os.environ.get("CMR_TU", "cmr-tu"), "-", "--algo", "decomposition"],
-                            input="\n".join(lines)+"\n", capture_output=True, text=True, check=True)
+    command = [os.environ.get("CMR_TU", "cmr-tu"), "-", "--algo", "decomposition"]
+    if certificate:
+        command.extend(("-N", "-"))
+    matrix = "\n".join(lines)+"\n"
     answers = {"Matrix IS totally unimodular.": True, "Matrix IS NOT totally unimodular.": False}
-    for line in result.stdout.splitlines():
-        if line.strip() in answers:
-            return answers[line.strip()]
+    # CMR 1.4 can fail its simple three-separation search on a valid signed matrix.
+    for options in ((), ("--no-simple-sepa",)):
+        result = subprocess.run([*command, *options], input=matrix, capture_output=True, text=True)
+        if result.returncode == 0:
+            output = result.stdout.splitlines()
+            for i, line in enumerate(output):
+                if line.strip() in answers:
+                    return answers[line.strip()], output[:i]+output[i+1:]
+    result.check_returncode()
     raise RuntimeError(f"unrecognized CMR verdict: {result.stdout!r} {result.stderr!r}")
+
+
+def balanced_incidence(rows, size):
+    """Test the actual signed matrix with the CMR regular-matroid decomposition algorithm."""
+    return _cmr_test(rows, size, False)[0]
+
+
+def forbidden_cycle(rows, size):
+    """Read and verify a signed determinant-two submatrix. Return its row and column indices."""
+    balanced, output = _cmr_test(rows, size, True)
+    if balanced:
+        return None
+    dims, row_ids, col_ids = [tuple(map(int, line.split())) for line in output if line.strip()]
+    order = len(row_ids)
+    if (dims != (len(rows), size, order, order) or order < 2 or len(set(row_ids)) != order
+            or len(col_ids) != order or len(set(col_ids)) != order or not all(1 <= i <= len(rows) for i in row_ids)
+            or not all(1 <= j <= size for j in col_ids)):
+        raise ArithmeticError("invalid CMR submatrix indices")
+    selected = set(col_ids)
+    neighbors = {j: [] for j in col_ids}
+    signed_sum = 0
+    for i in row_ids:
+        kept = [v for v in rows[i-1] if abs(v) in selected]
+        if len(kept) != 2:
+            raise ArithmeticError("forbidden submatrix row is not two-regular")
+        a, b = map(abs, kept)
+        neighbors[a].append(b)
+        neighbors[b].append(a)
+        signed_sum += sum(1 if v > 0 else -1 for v in kept)
+    seen, stack = {col_ids[0]}, [col_ids[0]]
+    while stack:
+        for v in neighbors[stack.pop()]:
+            if v not in seen:
+                seen.add(v)
+                stack.append(v)
+    if seen != selected or any(len(adj) != 2 for adj in neighbors.values()) or signed_sum % 4 != 2:
+        raise ArithmeticError("CMR indices do not select one forbidden signed cycle")
+    return row_ids, col_ids
 
 
 def propagate(rows, fixed):
@@ -180,11 +225,11 @@ def packing_core_word(rows, names):
     return word
 
 
-def padded_packing_word(rows, names):
+def padded_packing_word(rows, names, core_solver=packing_core_word):
     rows = tuple(rows)
     for order, core, exterior in signed_padded_layouts(rows, names):
         try:
-            word = packing_core_word(core, order)
+            word = core_solver(core, order)
         except UnsupportedPackets:
             continue
         if word is not None:
