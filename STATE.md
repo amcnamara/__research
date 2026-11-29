@@ -1,5 +1,9 @@
 # Research state
 
+## Recovering switched clause parities with matching errors · November 29, 00:30 UTC
+
+On the regular near-parity family, precisely four raw words have pairwise disjoint parity errors. At incidence girth at least 14, degree-two elimination and all its degree-three multiples admit every raw word in projection. Uniform rounding then has exponentially small signed passage on each input. On the 361-clause Latin example, quadratic elimination from the switched right sides finds three perfect words and one with loss one. The same algorithm recovers four true candidates on a growing connected degree-15 packet family under every switch and matching. [Proof and executable extraction](branches/decoding-matching-parity-errors-after-variable-switching.md)
+
 ## Paired core counts in the passive-start split walk · November 29, 2026, 00:17 UTC
 
 From the true passive counts, the sharp universal lower Markov comparison empties in logarithmic clock time. The sharp upper comparison fills all $26k$ core occurrences on the same time scale, with any prescribed polynomial confidence. The honest walk has a polynomial-time exact filter using the site that owns each tick, its registration flag and the paired slot counts. This gives the terminal native pass probability at each observed history. The probability of reaching a diffuse low-loss history in polynomial time remains open. [Extremal comparisons](branches/fixation-of-the-upper-paired-count-comparison.md) · [Exact posterior](branches/filtering-the-two-native-core-lanes-from-counts.md)

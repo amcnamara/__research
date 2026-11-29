@@ -1,5 +1,9 @@
 # Research frontier
 
+## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
+
+The sound regular scope has a unique matching-error syndrome and four corresponding words. Uniform cubic rounding has exponentially small passage because its raw projection has full dimension. Can a parity-dependent search recover the error support on this large-girth family, where the five-by-five packet decoder has no short cycles to exploit? [All cubic cancellations and finite controls](branches/decoding-matching-parity-errors-after-variable-switching.md)
+
 ## Which labelled arrivals sustain the passive-start split walk? · November 29, 00:17 UTC
 
 At a site with no doubles, a new double requires neighboring singleton counts in opposite lanes. A completely empty site can also receive a birth from a single live donor lane. A continuing nonpassing native trajectory needs these events at a linear number of distinct sites across each sufficiently long pair of windows. The two coordinatewise count comparisons fix at opposite extremes within logarithmic time. The remaining question is the probability of these events along the honest path, where a common marked row ties the donor deletion and receiver birth rates. [Two-shore inequality](branches/keeping-lane-identities-on-the-native-split-walk.md) · [Comparison fixation](branches/fixation-of-the-upper-paired-count-comparison.md)

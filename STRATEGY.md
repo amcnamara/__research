@@ -1,5 +1,7 @@
 # Research strategy
 
+When missed odd equations must form a matching, measure the raw projection before rounding a binary lifted system. Girth at least 14 makes every cubic cancellation a repeated-factor or three-row identity and leaves the projected cube unrestricted. On five-by-five Latin packets, quadratic elimination determines the four genuine translated words from the signed right sides. Checking them on the full clauses gives a verified source. [Elimination, signed passage and scope](branches/decoding-matching-parity-errors-after-variable-switching.md)
+
 For the original equal-rate split expander, keep the two core lanes coupled when an inlet receives a signal. A singly occupied donor can send to one of two slots even though both coordinatewise lower rates vanish. Preserve the donor posterior by recording tick ownership, or retain the simultaneous relation between the two possible receiving slots in a block comparison. Test the actual rate of double regeneration and singly occupied donors across two honest clearing windows. [Required native events](branches/keeping-lane-identities-on-the-native-split-walk.md) · [Exact conditional path calculation](branches/filtering-the-two-native-core-lanes-from-counts.md)
 
 ## Reading signs to generate a source word · November 29, 2026
