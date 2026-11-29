@@ -298,6 +298,11 @@ class IsolatedRecordLaps(RecordEvidenceLaps):
             return self.law.complete(*retained(rng), rng)
         return draw
 
+    def partition_interval(self, epsilon):
+        """Deterministic rational bounds on the full printed partition."""
+        from counting_separated_conflicting_records import separated_partition_interval
+        return separated_partition_interval(self, epsilon)
+
     def relative_partition(self, epsilon, failure=F(1, 4), rng=None):
         """Randomized relative count by optional-root vacancies and the averaged joins."""
         eps, failure = _accuracy(epsilon), F(failure)
