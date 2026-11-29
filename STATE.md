@@ -1,5 +1,9 @@
 # Research state
 
+## Optimal conditional phases on overlapping signed-row queries · November 29, 2026
+
+On two consecutive rows with both outer sites pinned, a single sign reversal at the translated word 010 minimizes the mean Fourier-mask query cost among all purifications whenever every conditional field is nonzero. With a zero field the positive amplitude attains the minimum. Real signs also attained the vector optimum in all 488 native configurations of three loose rows with at most four free sites. At an intermediate field ratio an explicit complex phase improves on every real sign choice. [Local proof and certificates](branches/optimal-purifications-for-two-overlapping-row-queries.md)
+
 ## Optimal matching reports under a hard guide-call cap · November 29, 2026
 
 For calibrated guide types that can be reported only when observed, with a free default and exact target-conditional filling, the full reverse moment at every finite call cap is given by a lower convex envelope. On the three-site matching construction the five supplied even parents cover every edge. A single draw gives excess witness moment asymptotic to 1/k, while exact uniform witness output requires an exponentially large cap. The 330-clause fixture has 38 witnesses. [Proof and selector](branches/hard-guide-call-caps-for-observed-matching-types.md)
