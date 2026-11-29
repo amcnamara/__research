@@ -94,6 +94,8 @@ The conditioned hyperplane gives strict passage below three quarters corruption 
 
 Price any chosen original parity basis by its literal fundamental circuits and affine loss. On aligned groups use the signed graph of exterior differences through an odd transport orbit. The grouped constructor does not cover growing incidence girth. For the robust-support route test the exact three-quarters endpoint on the untouched original host, beginning with the overlap required by the actual hard soundness. [Original basis](branches/when-an-original-row-parity-basis-survives-honest-errors.md) · [Graphical repair](branches/repairing-the-noisy-pivot-basis-by-graphical-exterior-differences.md)
 
+At exactly three quarters on the unchanged regular host, retire the critical-density lift with independent filler extension. Its explicit coherent word forces more reuse than the original hard-site degree budget. For sparse candidates, check the odd-parity average on the retained positive clauses and the restricted cubic coefficients. A sound equality obstruction needs to survive these actual-word tests. [Exact cost of retaining hard clauses](branches/which-hard-rows-can-be-retained-on-the-untouched-regular-host.md)
+
 ## Current program mandate
 
 The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)

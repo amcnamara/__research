@@ -1,5 +1,9 @@
 # Research state
 
+## The exact replacement budget on the untouched regular host · November 29, 2026
+
+With exact filler extension, a hard subsystem of optimum $v$ on $b$ distinct scopes needs at least $b-8v$ unchanged positive hard clauses. The coherent base word in the critical parabola lift exceeds the reuse capacity of every fixed-degree original host, so the existing reduction admits a strict passing word on its nonconstant NO inputs at the three-quarters budget. Forest reuse gives an actual word losing at most one eighth of the paid hard clauses. It improves strictly on high-girth sources or pair-linear sources with matching reuse. A single even matching block also recovers strict passage from a flat parity mean under a checkable exterior-contact condition. The unrestricted equality question on the exact design remains open. [Exact cost of retaining hard clauses](branches/which-hard-rows-can-be-retained-on-the-untouched-regular-host.md)
+
 ## Honest parity errors on an original basis and its graphical repair · November 29, 2026
 
 A full original parity basis has an exact computable affine mean and a constructive circuit-load guarantee. Fifteen inactive errors on one selected tree bridge can force every basis interpolation above the strict native cutoff, even after all pivots are reoptimized. An input-only signed graph repair on transported odd exterior orbits returns a strict pass through fixed positive honest noise. It returns zero on the same 71,940 scrambled rows where a canonical basis word lost 6,886. Arbitrary twists reduce to finite-alphabet Unique Games at sufficiently small fixed honest error. The grouped family has an incidence eight-cycle, excluding the complete growing-girth reduction. [Original basis](branches/when-an-original-row-parity-basis-survives-honest-errors.md) · [Graphical repair](branches/repairing-the-noisy-pivot-basis-by-graphical-exterior-differences.md)
