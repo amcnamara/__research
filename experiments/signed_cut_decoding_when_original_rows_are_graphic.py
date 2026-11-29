@@ -89,11 +89,11 @@ def conditional_cut_word(vectors,edges,targets,atoms):
     return {v:solved[i] for v,i in index.items()}
 
 
-def signed_graph_word(edges,targets,coins=None,*,deterministic=False):
+def signed_graph_word(edges,targets,coins=None,*,deterministic=False,early_fraction=F(3,32)):
     """Return a signed cut using conditional expectations or two finite-normal draws."""
     best = tree_signs(edges,targets)
     errors = cut_errors(edges,targets,best)
-    if 32*len(errors)<3*len(edges):
+    if len(errors)<early_fraction*len(edges):
         return best,errors
     vectors,_ = cut_vectors(edges,targets,best)
     if vectors is None:
@@ -104,7 +104,7 @@ def signed_graph_word(edges,targets,coins=None,*,deterministic=False):
         for j in range(n):
             word = {v:int(row[j]<0) for v,row in vectors.items()}
             found = cut_errors(edges,targets,word)
-            if 32*len(found)<3*len(edges):
+            if len(found)<early_fraction*len(edges):
                 return word,found
         word = conditional_cut_word(vectors,edges,targets,(grid.quantile(i) for i in range(grid.mesh)))
         found = cut_errors(edges,targets,word)
