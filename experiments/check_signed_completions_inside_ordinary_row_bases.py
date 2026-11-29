@@ -14,7 +14,7 @@ from odd_bases_on_signed_source_clauses import basis_fiber, greedy_basis, join_c
 from sign_queries_for_odd_source_cells import ROTATIONS, oriented_cell
 from signed_completions_inside_ordinary_row_bases import (
     conditional_library_choices, draw_repaired_signing, high_girth_rank_scopes,
-    latin_five_fixture, plant_zero_basis, signed_corners,
+    latin_five_fixture, plant_zero_basis, signed_corners, trap_latin_basis,
 )
 
 
@@ -34,19 +34,32 @@ def latin_certificate():
     assert sorted(points(basis_fiber(rows, basis))) == [11277, 12274, 20498, 21485]
     good_basis = greedy_basis(rows, [j for j, row in enumerate(rows) if odd_equation(row)[1]==0])
     assert len(good_basis) == len(basis) == 13
+    all_equations = [odd_equation(row) for row in rows]
+    shifts = (0, 31 | (31<<5), 31 | (31<<10), (31<<5) | (31<<10))
+    excluded = []
+    for x in range(1 << 15):
+        orbit = [x ^ shift for shift in shifts]
+        if x != min(orbit) or min(loss(masks, u) for u in orbit) < 3:
+            continue
+        compatible = tuple(i for i,(a,b) in enumerate(all_equations) if (a&x).bit_count()%2 == b)
+        if len(compatible) >= 13 and len(greedy_basis(rows,compatible)) == 13:
+            assert len(compatible) == 13
+            excluded.append(compatible)
+    assert len(excluded) == 3 and basis in excluded
     printed = 0
     for x in (0, (1<<15)-1, *points(basis_fiber(rows,basis))):
         for decorated in (False, True):
             printed += realize_source_word(rows,x,decorated)
     for copies in (2, 3, 8):
         joined = join_cells([rows]*copies)
-        indices = tuple(i+25*b for b in range(copies) for i in basis)+tuple(range(25*copies,len(joined)))
+        indices = (tuple(i+25*b for b in range(copies) for i in excluded[b%3])
+                   +tuple(range(25*copies,len(joined))))
         assert len(indices) == len(greedy_basis(joined, range(len(joined))))
         assert 3*copies*32 > 3*len(joined)
         if copies <= 3:
             scores = [loss(literal_masks(joined), x) for x in points(basis_fiber(joined, indices))]
             assert len(scores) == 4**copies and set(scores) == {3*copies}
-    return tuple(minimum[:4]), printed
+    return tuple(minimum[:4]), len(excluded), printed
 
 
 def first_moment_and_repairs():
@@ -79,6 +92,21 @@ def first_moment_and_repairs():
             expected = F(6**4*64*comb(rank,error),2**rank)*F(1 if failed else 7,8)
             assert table[error,failed] == expected
     return minimal, len(totals)*(rank+1)*2, 6**4*64*len(bases)
+
+
+def arbitrary_latin_bases():
+    rng = Random(80526)
+    scopes = tuple(tuple(map(abs,row)) for row in latin_five_fixture())
+    checked = set()
+    for _ in range(160):
+        order = rng.sample(range(25),25)
+        basis = greedy_basis(scopes, order)
+        rows = trap_latin_basis(basis)
+        costs = [loss(literal_masks(rows),u) for u in points(basis_fiber(rows,basis))]
+        assert costs == [3]*4
+        assert loss(literal_masks(rows),0) == loss(literal_masks(rows),(1<<15)-1) == 0
+        checked.add(tuple(sorted(basis)))
+    return len(checked)
 
 
 def scaffold_controls():
@@ -153,7 +181,8 @@ def constants():
 
 
 if __name__ == "__main__":
-    print("Latin fixture minima by basis errors and printed rows", latin_certificate(), flush=True)
+    print("Latin minima by basis errors, all excluded full bases, printed rows", latin_certificate(), flush=True)
+    print("distinct unsigned Latin bases trapped at optimum three", arbitrary_latin_bases(), flush=True)
     print("minimal rank repairs, first-moment bins and literal word/basis cases",
           first_moment_and_repairs(), flush=True)
     print("connected scaffold controls, printed scopes and repaired draws", scaffold_controls(), flush=True)

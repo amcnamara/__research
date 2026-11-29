@@ -8,6 +8,9 @@ from girth_in_the_truth_heat_bath_barrier import ball
 from odd_bases_on_signed_source_clauses import greedy_basis
 
 
+LATIN_FIVE_SCOPES = tuple((1+i, 6+j, 11+(i+j)%5) for i, j in product(range(5), repeat=2))
+
+
 def high_girth_rank_scopes(part_size, degree, girth, packs=32):
     """Build connected three-partite rows, disjoint independent sets, then maximal density."""
     if part_size < 1 or part_size % 2 == 0 or degree < 2 or girth < 1 or packs < 1:
@@ -126,6 +129,42 @@ def conditional_library_choices(bad, library):
 
 
 def latin_five_fixture():
-    scopes = tuple((1+i, 6+j, 11+(i+j)%5) for i, j in product(range(5), repeat=2))
     corners = (1,1,3,1,3, 3,1,3,1,3, 3,3,2,3,5, 1,1,3,5,2, 1,1,1,3,1)
+    return signed_corners(LATIN_FIVE_SCOPES, corners)
+
+
+def trap_latin_basis(basis):
+    """Sign the same 25 scopes against any prescribed full row basis."""
+    scopes = LATIN_FIVE_SCOPES
+    basis = tuple(basis)
+    if (len(basis) != 13 or any(i not in range(25) for i in basis)
+            or len(greedy_basis(scopes, basis)) != 13):
+        raise ValueError("expected a full 13-row basis of the cyclic Latin square of order five")
+    unused = [j for j in range(25) if j not in basis]
+    shifts = (0, 3, 5, 6)
+    for word in range(1 << 15):
+        local = [sum(((word >> (v-1)) & 1) << i for i, v in enumerate(row)) for row in scopes]
+        possible = [[j for j in unused if (local[j] ^ h) not in (0, 7)] for h in shifts]
+        if min(map(len, possible)) >= 3:
+            break
+    else:
+        raise AssertionError("no word meets the proved mixed-corner quotas")
+    match = {}
+
+    def assign(slot, seen):
+        for j in possible[slot//3]:
+            if j in seen:
+                continue
+            seen.add(j)
+            if j not in match or assign(match[j], seen):
+                match[j] = slot
+                return True
+        return False
+
+    for slot in range(12):
+        if not assign(slot, set()):
+            raise AssertionError("the four mixed-corner neighborhoods violate Hall's condition")
+    corners = [1 if val.bit_count() % 2 == 0 else 3 for val in local]
+    for j, slot in match.items():
+        corners[j] = local[j] ^ shifts[slot//3]
     return signed_corners(scopes, corners)
