@@ -64,6 +64,8 @@ For all cyclic consecutive positive OR triples, the critical raw Fourier degree 
 
 A scored mixture of projected source subcubes on this same interacting cycle has a sharp full native moment threshold at half the mean density of marked sites. The critical fractions are approximately 0.418156 and 0.4502417924 on the plain and decorated printers. The full moment stays bounded at a deficit of order \(\sqrt n\), tends exponentially to one above any fixed positive margin, and grows exponentially at a fixed negative margin. [Two-printer theorem and exact microscopic scores](branches/full-raw-moment-on-the-sliding-triple-cycle.md)
 
+Across all squared raw-degree mixtures, the sharp fixed-fraction threshold for approximate native sampling in total variation is \(0.2286995\ldots\) plain and \(0.2833204993\ldots\) decorated. A rational projection of the Gibbs amplitude gives exponentially accurate native draws above it. Uniform exponential full-moment lower bounds now reach \(0.2416n\) and \(0.2988n\), strictly above these thresholds. [Actual source observables and native scores](branches/total-variation-and-full-cost-at-raw-gibbs-degree.md)
+
 On the same cycle a raw-degree fraction of $0.002$ suffices for exponentially high verifier passage. At every degree up to $n/5$, the full native importance second moment is at least $(36/35)^n/(T9^k)$ for $T$ trials and $k$ source edits. This includes polynomial retries and edits to one percent of all sites. The bound holds on either five-row printer. [Full-law proof and native controls](branches/unate-source-bits-in-the-full-five-row-law.md)
 
 ## Polynomial degree on individual truth bits · November 28, 2026, 21:35 UTC
