@@ -9,13 +9,15 @@ from synthesizing_pauli_clause_updates import binary_system, parity
 
 
 LAST_HOT_CELL = 2666
+LAST_NOISY_HOT_CELL = 2775
 COLD_CELL = 4095
 
 
-def hot_row_probability(records, address, weight):
-    """Uniform approximation on the proved hot interval for typical genuine restrictions."""
+def hot_row_probability(records, address, weight, *, noisy=False):
+    """Read a hot address. The longer interval assumes the original iid 1/1025 noise."""
     weight = Fraction(weight)
-    if not 0 <= address < len(records) or not grid_weight(LAST_HOT_CELL) <= weight <= 1:
+    last = LAST_NOISY_HOT_CELL if noisy else LAST_HOT_CELL
+    if not 0 <= address < len(records) or not grid_weight(last) <= weight <= 1:
         raise ValueError("need an included address and a weight in the certified interval")
     return weight / (1 + weight)
 
