@@ -18,8 +18,9 @@ LEDGER = HERE / "research-tree.jsonl"
 MARK = '<script type="application/json" id="research-history">'
 # Include every era and directory, including files subsequently renamed or deleted.
 # Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
-PATHS = [".", ":(exclude)graph/research-tree.html", ":(exclude)graph/research-tree.jsonl",
-         ":(exclude)graph/update_research_tree.py"]
+PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl",
+                     "graph/update_research_tree.py", ".github/workflows/research-graph-pages.yml"}
+PUBLICATION_GUIDES = {"README.md", "SUPERVISOR.md"}
 FAMILIES = set("WSJTDBGPAKFM")
 STATUSES = {"direction", "record", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}
 LEGACY_DIGEST = "9196836738983bea17d237228a22ec44c7d260544f4fedcb5e9cab5c0e2b8ad9"
@@ -34,6 +35,32 @@ def read_model(page):
     if page.count(MARK) != 1:
         raise ValueError("expected the research history in the published HTML")
     return json.loads(page.split(MARK, 1)[1].split("</script>", 1)[0])
+
+
+def publication_only(paths):
+    paths = set(paths)
+    return bool(paths & PUBLICATION_FILES) and paths <= PUBLICATION_FILES | PUBLICATION_GUIDES
+
+
+def publication_entry(row):
+    return publication_only(ref.split(":", 1)[1] for ref in row["evidence"])
+
+
+def migrate_publication_index(model):
+    # The first repository-wide index included the Pages setup as a research finding.
+    if model.get("coverage") != "repository-v1":
+        return model
+    discarded = [row for row in model["entries"] if publication_entry(row)]
+    entries = [row for row in model["entries"] if not publication_entry(row)]
+    commits = [r for r in model["commits"] if not publication_only(p for _, p in r["files"])]
+    revs = {r["rev"] for r in commits}
+    unused = {ref for row in discarded for ref in row["evidence"]}
+    unused.difference_update(ref for row in entries for ref in row["evidence"])
+    refs = {key: blob for key, blob in model["refs"].items() if key not in unused}
+    used_blobs = set(refs.values())
+    return {**model, "coverage": "repository-v2", "entries": entries, "commits": commits,
+            "order": [rev for rev in model["order"] if rev in revs], "refs": refs,
+            "blobs": {key: blob for key, blob in model["blobs"].items() if key in used_blobs}}
 
 
 def read_committed(page):
@@ -102,7 +129,7 @@ def reviewed_entries(rows, through, legacy):
 def history(revisions):
     raw = git("-c", "log.showSignature=false", "log", "--full-history",
               "--diff-merges=first-parent", "--reverse", "--topo-order", "--no-renames",
-              "-z", "--format=%x1e%H%x00%cs%x00%s", "--name-status", revisions, "--", *PATHS)
+              "-z", "--format=%x1e%H%x00%cs%x00%s", "--name-status", revisions, "--", ".")
     records = []
     for section in raw.split(b"\x1e")[1:]:
         parts = section.rstrip(b"\0").split(b"\0", 3)
@@ -111,10 +138,19 @@ def history(revisions):
         fields = paths.lstrip(b"\n").split(b"\0") if paths.strip(b"\n") else []
         if len(fields) % 2:
             raise ValueError(f"invalid Git path list for {sha!r}")
-        if fields:
-            records.append({"rev": sha.decode(), "date": date.decode(), "title": subject.decode(),
-                            "files": [[kind.decode(), os.fsdecode(path)] for kind, path in
-                                      zip(fields[::2], fields[1::2])]})
+        files = [[kind.decode(), os.fsdecode(path)] for kind, path in zip(fields[::2], fields[1::2])]
+        changed = {path for _, path in files}
+        if not files or publication_only(changed):
+            continue
+        if changed == {"README.md"}:
+            patch = git("show", "--format=", "--no-show-signature", "--unified=0", sha.decode(), "--", "README.md")
+            lines = [line[1:] for line in patch.splitlines() if line.startswith((b"+", b"-"))
+                     and not line.startswith((b"+++", b"---")) and line[1:].strip()]
+            if lines and all(b"graph/research-tree.html" in line or
+                             b"amcnamara.github.io/__research/" in line for line in lines):
+                continue
+        records.append({"rev": sha.decode(), "date": date.decode(), "title": subject.decode(),
+                        "files": [f for f in files if f[1] not in PUBLICATION_FILES]})
     return records
 
 
@@ -148,19 +184,20 @@ def update(through, check):
     through = git("rev-parse", "--verify", through + "^{commit}").decode().strip()
     page = HTML.read_text()
     legacy = protect_legacy(page)
-    model = read_model(page)
+    model = migrate_publication_index(read_model(page))
     old = model["through"]
     git("merge-base", "--is-ancestor", old or LEGACY_REV, through)
     ledger = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    ledger = [row for row in ledger if not publication_entry(row)]
     rows = reviewed_entries(ledger, through, legacy)
     prefix(model["entries"], rows, "Published decisions")
     previous = read_committed(HTML)
     if previous:
-        saved = read_model(previous)
+        saved = migrate_publication_index(read_model(previous))
         prefix(saved["commits"], model["commits"], "Published research commits")
         prefix(saved["entries"], rows, "Committed decisions")
         git("merge-base", "--is-ancestor", saved["through"], old)
-    backfill = model.get("coverage") != "repository-v1"
+    backfill = model.get("coverage") != "repository-v2"
     new = history(through if backfill or not old else f"{old}..{through}")
     archived = {r["rev"] for r in model["commits"]}
     additions = [r for r in new if r["rev"] not in archived]
@@ -174,7 +211,7 @@ def update(through, check):
         order = [r["rev"] for r in records if r["rev"] not in known] + order
     else:
         order = model["order"] + [r["rev"] for r in additions]
-    contents = ('{"coverage":"repository-v1","order":' + js_json(order) + ',"through":' + js_json(cutoff) + ',"entries":[\n' +
+    contents = ('{"coverage":"repository-v2","order":' + js_json(order) + ',"through":' + js_json(cutoff) + ',"entries":[\n' +
                 ',\n'.join(map(js_json, rows)) + '\n],"commits":[\n' +
                 ',\n'.join(map(js_json, records)) + '\n],"refs":' + js_json(refs) +
                 ',"blobs":' + js_json(blobs) + '}')
