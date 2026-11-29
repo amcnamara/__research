@@ -128,6 +128,11 @@ def parity_from_random_scores(field, rows, sites, total, evaluator, rng):
     if field.q < 256*(sites+1) or field.q**2 < 256*total:
         raise ValueError("field too small for the stated decoding and padding bounds")
     printed = padded_formula(rows, sites, total)
+    return correct_padded_parity(field, printed, sites, total, padding_score, evaluator, rng)
+
+
+def correct_padded_parity(field, printed, sites, total, denominator_score, evaluator, rng):
+    """Apply the shared curve decoder after a caller certifies its padding denominator."""
     linear = [rng.randrange(field.q) for _ in range(sites)]
     quadratic = [rng.randrange(field.q) for _ in range(sites)]
     samples = []
@@ -136,7 +141,7 @@ def parity_from_random_scores(field, rows, sites, total, evaluator, rng):
         core = [(1, 1 ^ field.table[t][a] ^ field.table[t2][b])
                 for a, b in zip(linear, quadratic)]
         extra = [projective_point(rng.randrange(field.q+1), field) for _ in range(total-sites)]
-        denominator = padding_score(field, extra)
+        denominator = denominator_score(field, extra)
         candidate = evaluator(printed, core+extra) if denominator else 0
         value = field.table[candidate][field.power(denominator, field.q-2)] if denominator else 0
         samples.append((t, value))
