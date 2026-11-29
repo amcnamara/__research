@@ -44,7 +44,7 @@ An integral matching now selects compatible three-scope winding paths when the c
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
-The classical guide price is exact for hard sign-read and arbitrary point-probe budgets on the hidden nonaffine outlier. How does that price change when the hidden literal signs can be read coherently before a classical membership check? The exact target requires zero false reports of the outlier, even though that output has mass only $1/M$. A Latin operation with computable division already gives a positive result on a separate nonaffine family. [Printed benchmark and exact generator](branches/one-hidden-witness-on-identical-nonaffine-scopes.md)
+One classical membership check and \(b\) coherent sign reads give an exact mean guide price \((p-h)_+/e\) on the registered hidden outlier. Without a check, unverified reports can achieve near-unit full physical importance cost at a strictly smaller query fraction. Can a coherent equality oracle or a list of several classical checks close the remaining exact-generation gap at a priced verification cost? The one-check posterior depends on the Fourier projector at the rejected and reported tags. [Exact sampler and posterior](branches/certifying-one-hidden-witness-after-coherent-sign-reads.md) · [Importance threshold](branches/the-importance-cost-of-an-unverified-witness-tag.md)
 
 ## Can a switched matching of parity errors be located at high girth? · November 29, 00:30 UTC
 
