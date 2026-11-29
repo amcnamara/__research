@@ -34,6 +34,9 @@ def checked_lean(executable, module):
         build(module)
 
         def query(source):
-            return subprocess.run(command + ["--stdin"], input=source, capture_output=True, **options).stdout
+            try:
+                return subprocess.run(command + ["--stdin"], input=source, capture_output=True, **options).stdout
+            except subprocess.CalledProcessError as error:
+                raise RuntimeError(error.stdout + error.stderr) from error
 
         yield version, len(built), query

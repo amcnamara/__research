@@ -147,7 +147,7 @@ def kernel(executable):
         "RobustLift.Positive.Native.received_sums_eq", "RobustLift.Positive.Native.received_ordinary_mean",
     )
     with checked_lean(executable, "RobustOrdinaryMean") as (version, modules, query):
-        commands = "import RobustOrdinaryMean\nset_option pp.width 200\n" + "".join(
+        commands = "import RobustOrdinaryMean\n" + "".join(
             f"#print axioms {name}\n" for name in names)
         output = query(commands)
         reports = re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])",
