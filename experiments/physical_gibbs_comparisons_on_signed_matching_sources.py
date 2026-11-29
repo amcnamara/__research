@@ -67,7 +67,7 @@ class MatchingGraph:
         return tuple(residue_indicator(masks, constants, signs, offset, j) for j in range(3))
 
 
-def matching_graph(source, fixed):
+def matching_graph(source, fixed, *, local_slack=False):
     """Propagate fixed port values and compile the remaining local choices to perfect matchings."""
     pins = dict(fixed)
     if any(not 0 <= i < source.variables or v not in (0,1) for i,v in pins.items()):
@@ -119,10 +119,37 @@ def matching_graph(source, fixed):
         else:
             edges.extend(((first, vertices), (second, vertices)))
             vertices += 1
-    if slack and vertices % 2:
-        slack.append(vertices)
-        vertices += 1
-    edges.extend(combinations(slack, 2))
+    if local_slack and slack:
+        # Independent raw components may complete their optional vertices separately.
+        neighbors = [[] for _ in range(vertices)]
+        for a, b in edges:
+            neighbors[a].append(b)
+            neighbors[b].append(a)
+        optional = set(slack)
+        seen = set()
+        for root in slack:
+            if root in seen:
+                continue
+            seen.add(root)
+            pending, local, size = [root], [], 0
+            while pending:
+                a = pending.pop()
+                size += 1
+                if a in optional:
+                    local.append(a)
+                for b in neighbors[a]:
+                    if b not in seen:
+                        seen.add(b)
+                        pending.append(b)
+            if size % 2:
+                local.append(vertices)
+                vertices += 1
+            edges.extend(combinations(local, 2))
+    else:
+        if slack and vertices % 2:
+            slack.append(vertices)
+            vertices += 1
+        edges.extend(combinations(slack, 2))
     edges = tuple((min(a,b), max(a,b)) for a,b in edges)
     incident = [0]*vertices
     for index,(a,b) in enumerate(edges):
