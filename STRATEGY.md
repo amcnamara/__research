@@ -1,5 +1,7 @@
 # Research strategy
 
+Compute the retained literals and units of any proposed pair of ring matchings before searching its local labels. The signed input now supplies all switches on the global-matching obstruction, and a binary reduced formula handles mixed inputs with no forced faces. Test how to select one retained positive head per clause from the signs when a locally selected break makes the residual formula Horn. [Input-derived local switches](branches/reading-two-matching-choices-from-the-signed-sat-verifier.md) · [Exact shortened clauses](branches/what-two-local-matching-choices-retain-from-a-signed-sat-clause.md)
+
 A single favored-pin matching can fail after the complete signing and even a witness are known. Two matchings selected separately at each queried high suffice given a parent witness, and every parent fiber has an exactly computable minimum coherent exception count. The active construction test must obtain the named pair, local choices and verified native word from the received print itself. [Sharp pin budget on satisfiable rings](branches/the-price-of-adaptive-favored-pins-on-satisfiable-sat-rings.md)
 
 For a recognized folded scope, compute the coefficient rank before aligning the raw coordinates. Once the signed coordinates are available, transform a cycle basis to recover every domain appearing in it. A loss of one rank can hide at most one domain. The weighted occurrence records are still needed to recover multiplicities. [Decoder and deletion guarantee](branches/reading-missing-corner-products-from-surviving-folded-sat-cycles.md)

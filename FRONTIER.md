@@ -114,7 +114,7 @@ The independent-component loss certificate now reaches \(\exp[-\Omega_D(P^{1/5})
 
 ## November 29, 23:00 UTC · Construction assignment for 5251
 
-After the current ring proof is integrated, test whether the signed input selects between two matchings at each queried scope on the growing connected family that defeats every single global matching. At one signing, site disagreements plus exceptions to the matching pins total at least one per block. Complementing the parent signs on the same scopes admits a perfect global matching. A supplied SAT witness gives a two-matching construction. The acquisition test must derive the scope choices from the received clauses and score the resulting full word on both native printers. [Signed ring controls](experiments/check_adaptive_matching_conflicts_at_forced_sat_nominations.py)
+The 23:00 signed-input test is complete. Minimum-cost routing and a second matching recover the optimal local switches from the clauses. Eight switches fail and nine suffice at K=30, u=10,000. Two fixed schedules yield an exact shortened parent formula. A binary instance gives a native witness on mixed toroidal inputs beyond the forced-face solver. The next test selects one retained Horn head per clause from the signed input and scores the resulting word. [Input-derived local switches](branches/reading-two-matching-choices-from-the-signed-sat-verifier.md) · [Exact shortened clauses](branches/what-two-local-matching-choices-retain-from-a-signed-sat-clause.md)
 
 ## November 29, 23:00 UTC · Hourly allocation on the cold row and native word
 
