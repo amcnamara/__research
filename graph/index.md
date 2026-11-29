@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Sparse permutation checks and the first column exchange.** Cyclic diagonals and disjoint adjacent swaps enforce complete rows or columns. Compatible-pair counting gives a distance bound for random checks. A proper ternary flag circuit transfers the number of failed checks to minimum native loss at every matrix. [Permutation constraints and printed loss](../branches/sparse-transversal-checks-for-row-and-column-exchange.md)
+
 **One free leaf per signed core edge.** The native pair table gives exact whole-word sampling and deterministic relative counts through the deletion-tree thresholds. At the next degrees a field-balanced bipartite closure retains an independent noisy report at each tested root. Exact conditional forest sampling carries the optimal read costs of the path to the full native word. [Thermal factors, boundary recursion and read transfer](../branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
 
 **All three shores must carry planting information.** Seven copies of every odd corner give a product-of-shore-means lower bound before matching changes. Uniform stub concentration transfers it to every assignment on a fixed regular high-girth scope. A separate cyclic convolution certificate verifies the same six-pin exclusion on a named linear incidence array. [Vote pins and matching errors](../branches/pinning-one-vote-color-on-switched-matching-sources.md)

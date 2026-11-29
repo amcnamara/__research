@@ -1,5 +1,9 @@
 # Research state
 
+## Sparse tests for exchange among matrix rows and columns · November 29, 2026
+
+On an $r$ by $r$ Boolean matrix, an explicit family of $O(r\log r)$ permutation checks reads every cell equally often and accepts exactly the $2r$ full lines. Starting with all rows, the first column requires $r$ parents when a child can use only cells in their union. A separate sampled family of the same size bounds the distance to a line by its number of failed checks, restricting exchanges even with approximate intermediates. In both junction printers the minimum loss at each fixed matrix equals its exact number of failed checks. The fraction of failed printed rows can vanish as $r$ grows. [Construction, soundness and native transfer](branches/sparse-transversal-checks-for-row-and-column-exchange.md)
+
 ## Summing private leaves on signed expander cores · November 29, 2026
 
 At the original cold penalty, one free raw leaf per signed core edge gives exact expected-polynomial draws of every native bit and deterministic relative counts through degree 9 bare or 13 decorated, with arbitrary core pins. At degrees 10 and 14, balanced fields allow pins at unbounded distance to change a root probability by more than .377543561305 or .327431149072. On connected collections of these tree balls, exact completion after reporting the roots transfers the noisy-bit read threshold to the full physical moment. Every source in the family is satisfiable. [Proof and executable sampler](branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
