@@ -100,6 +100,24 @@ class ObservedBanks:
             result[support] = (mass, means if pure or mixed_means else None)
         return result
 
+    def identify_supports(self, anchor_size):
+        """Union fresh tokens after each witnessed anchor without using relative star weights."""
+        events = {}
+        for left, right, _ in self.stars:
+            arms = []
+            for bag in (left, right):
+                if not 0 <= anchor_size < sum(bag.values()):
+                    raise ValueError("leave a fresh token in each witnessed bank")
+                marks = set(combinations(sorted(bag.elements()), anchor_size))
+                arms.append([(m, (bag-Counter(m)).keys()) for m in marks])
+            for (a, fresh_a), (b, fresh_b) in product(*arms):
+                pair = events.setdefault((a, b), (set(), set()))
+                pair[0].update(fresh_a)
+                pair[1].update(fresh_b)
+        patterns = {(frozenset(a), frozenset(b)) for a, b in events.values()}
+        return {(a, b): (None, None) for a, b in patterns
+                if not any(c <= a and d <= b and (c, d) != (a, b) for c, d in patterns)}
+
 
 def consistent(edges, sites):
     links = defaultdict(dict)
@@ -226,12 +244,14 @@ class NativeQueryBanks:
     supports: dict
 
     @classmethod
-    def read(cls, printed, anchor_size=5, *, mixed_means=False):
+    def read(cls, printed, anchor_size=5, *, mixed_means=False, support_only=False):
         printed = tuple(tuple(row) for row in printed)
         clauses, decorated, mapping = recover_printed_junctions(printed)
         pauli = recover(clauses)
         indices = remove_indices(pauli.weights)
         observed = ObservedBanks.from_signed_stars(indices.weights)
+        if support_only:
+            return cls(printed, clauses, decorated, mapping, pauli, indices, observed.identify_supports(anchor_size))
         return cls(printed, clauses, decorated, mapping, pauli, indices,
                    observed.identify(anchor_size, mixed_means=mixed_means))
 
