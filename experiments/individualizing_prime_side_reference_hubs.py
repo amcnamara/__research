@@ -203,10 +203,14 @@ def reference_indices(q):
         raise ValueError("the exceptional-coordinate test uses side at least 64")
     bad = {t for t in range(q) if min(q//gcd(2*t,q),q//gcd(2*t+1,q))<=8 or (4*t+1)%q==0
            or min(gcd(2*t,q),gcd(2*t+1,q))>1}
+    return peeling_indices(q,bad,all_regular=q&(q-1)==0)
+
+
+def peeling_indices(q,bad,all_regular=False):
     regular = [t for t in range(q) if t not in bad]
     differences = {(a-b)%q for a in bad for b in bad}
     peel = [t for t in regular if all(u%q not in differences for u in (2*t+1,4*t+2,4*t+1))]
-    if q&(q-1)==0:
+    if all_regular:
         peel = regular
     remaining = set(range(q))-set(peel)
     exceptional = sorted((a,b) for a in remaining for b in remaining if a in bad or b in bad)

@@ -90,7 +90,7 @@ def power_inventories():
     return checks,worst
 
 
-def physical(seed,charge,aligned=False):
+def physical(seed,charge,aligned=False,name_hubs=None):
     old = source_pair((charge,),aligned)
     lift = RobustMatchingLift(old,13,reference_links=reverse_colors if seed%2 else colored_links)
     perm = list(range(1,2*lift.fibers+1))
@@ -103,7 +103,8 @@ def physical(seed,charge,aligned=False):
               for h in lift.hubs[0]]
     q = isqrt(len(labels))
     assert q==17 and graph==graph_fixture(q,labels)
-    names = named_prime_reference(graph,*parameters(q,labels,False))
+    names = (named_prime_reference(graph,*parameters(q,labels,False))
+             if name_hubs is None else name_hubs(graph,labels))
     measured = signed_profiles(geo.final_clauses,attached,names)
     gates = [b-1 for a,b in lift.clause_gates]
     expected_attached = {g:[labels[i] for i,m in enumerate(lift.occurrences[0]) if m//6==g] for g in gates}
