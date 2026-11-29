@@ -57,7 +57,7 @@ class ClosedQuaternaryLaw:
         aligned = len(self.graph.edges)-len(self.crossed)
         self.error_bounds = [(6, 32**(6*aligned)*F(53,64)**self.n)]
         self._forest()
-        self._regular_quotient_bound()
+        self._quotient_bounds()
         self.suffix_counts = None
 
     def _forest(self):
@@ -101,20 +101,36 @@ class ClosedQuaternaryLaw:
             self.contributions.append(tuple(values))
         self.target = tuple(-x % 4 for x in constants)
 
-    def _regular_quotient_bound(self):
+    def _quotient_bounds(self):
         neighbors = [set() for _ in self.roots]
+        simple = True
         for e in self.crossed:
             (v,_), (w,_) = self.graph.uses[e]
             u, t = self.owner[v], self.owner[w]
-            if u == t or t in neighbors[u]:
-                return
+            if u == t:
+                simple = False
+                continue
+            if t in neighbors[u]:
+                simple = False
             neighbors[u].add(t)
             neighbors[t].add(u)
         degrees = {len(ns) for ns in neighbors}
-        if len(degrees) == 1 and (d := degrees.pop()) >= 3:
+        if simple and len(degrees) == 1 and (d := degrees.pop()) >= 3:
             a = F(1, 1 << ((d+1)//2-1))
             base = a**(2*d)*(2*(1+1/a)**d-1)
             self.error_bounds.append((2*d, base**len(self.roots)))
+        # The irregular inequality needs only three distinct remaining neighbors.
+        remaining = set(range(len(neighbors)))
+        queue = [v for v in remaining if len(neighbors[v]) < 3]
+        for v in queue:
+            remaining.remove(v)
+            for w in neighbors[v] & remaining:
+                neighbors[w].remove(v)
+                if len(neighbors[w]) == 2:
+                    queue.append(w)
+        if remaining:
+            removed = len(self.roots)-len(remaining)
+            self.error_bounds.append((7, (1 << (7*removed))*F(107,128)**len(remaining)))
 
     def _error_at_most(self, radius):
         return any(bound <= radius**power for power,bound in self.error_bounds)
