@@ -7,7 +7,7 @@ from math import isqrt
 from alternating_cycle_distance_for_dense_gibbs_checks import (
     IncidenceReprint, alternating_cycles, disjoint_packet_reprint, matching_for_word, set_bits)
 from matching_alias_rank_for_dense_gibbs_measurements import SplitContacts
-from physical_gibbs_comparisons_on_signed_matching_sources import MatchingSource, read_source
+from physical_gibbs_comparisons_on_signed_matching_sources import MatchingSource, matching_graph, read_source
 from sampler_cut_mixtures import mgg_edges
 
 
@@ -95,8 +95,10 @@ class GuardedRepairs:
         self.old = read_source(parent.clauses, parent.width)
         self.printed = disjoint_packet_reprint(self.old)
         self.split = SplitContacts.from_source(self.printed.source)
-        self.graph, _ = self.split.prepare({})
         n = self.printed.source.variables
+        data = {p-1 for group in self.printed.ports for p in group}
+        # The read-two tree forces every remaining original site to zero before any alias equality.
+        self.graph = matching_graph(self.split.source, {i: 0 for i in range(n) if i not in data}, local_slack=True)
         alias = {p: n+j for j,p in enumerate(self.split.masters)}
         available = [iter(g) for g in self.printed.ports]
         self.logical = []
