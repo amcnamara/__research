@@ -1,6 +1,7 @@
 """Vote on exterior differences using received four-site comparisons, then score both orientations."""
 
 from collections import defaultdict
+from fractions import Fraction
 from itertools import groupby, product
 from math import gcd, lcm
 
@@ -110,6 +111,14 @@ def rational_power_words(names, votes, rounds):
         yield {v:int(value<0) for v,value in zip(names,values)}
 
 
+def sufficient_power_rounds(site_count, precision):
+    """Guarantee a column within additive precision of the least signed Rayleigh quotient."""
+    precision = Fraction(precision)
+    if type(site_count) is not int or site_count<1 or not 0<precision<1:
+        raise ValueError("a positive site count and accuracy in (0,1) are required")
+    return (2/precision).__ceil__() * (4*site_count/precision).__ceil__().bit_length()
+
+
 def best_orientation(rows, exterior):
     choices = [optimal_word(rows,exterior),optimal_word(rows,{v:1-b for v,b in exterior.items()})]
     return min(((word,loss(rows,word)) for word in choices),key=lambda pair:pair[1])
@@ -121,12 +130,12 @@ def decode_rows(rows, marks=None, *, power_rounds=0):
     ordered = tuple(row for star in groups.values() for row in star)
     names,votes = difference_votes(groups,marks)
     word,cost = best_orientation(ordered,majority_forest(names,votes))
-    if 32*cost>=3*len(rows) and power_rounds:
+    if cost and power_rounds:
         for exterior in rational_power_words(names,votes,power_rounds):
             other,actual = best_orientation(ordered,exterior)
             if actual<cost:
                 word,cost = other,actual
-            if 32*cost<3*len(rows):
+            if cost == 0:
                 break
     return word,cost,votes
 
