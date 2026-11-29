@@ -1,5 +1,9 @@
 # Research state
 
+## A periodic witness after concentrated changes to the signed clauses · November 29, 2026
+
+The hidden 60-cycle classes and site gauges yield a perfect word on both the weak exterior lift and its Euler reorientation. A deterministic Gram decoder still passes after any $s/400{,}000{,}000$ ordinary row replacements, allowing new site names and changed scopes before either native print. At this budget, the original failed-row fraction is at most 0.0917053, below $3/32$. The 230,400-row Euler control went from 28,770 failures under literal voting to zero. The result uses the circle and signed spectral gaps of these covers. The complete balanced reduction remains open. [Proof and constructor](branches/recovering-the-periodic-word-on-a-frustrated-exterior.md) · [Literal-vote comparison](branches/repairing-a-certified-exterior-cut-by-literal-votes.md)
+
 ## What a signed exterior cut recovers on growing balanced stars · November 29, 2026
 
 On one connected high-girth signing the top signed exterior eigenvector recovers a perfect word even though every odd-parity fit misses at least a quarter of the rows. On the same geometry another perfectly satisfiable signing has a unique maximizing cut up to complement, with optimized losses $s/10$ and $2s/15$. Independent exterior flips of rate $1/8$ followed by conditional expectations recover strict passage there. A third near-odd signing defeats every uniform Hamming radius about the cut, even with $10^{-5}N$ further exterior edits. These results score the original clauses and both native printers. The complete balanced reduction still needs a witness algorithm. [Signed cut and scopes](branches/an-optimal-exterior-cut-can-pass-or-fail-the-signed-pivot-verifier.md) · [Radius theorem](branches/choosing-the-hamming-radius-of-a-certified-exterior-cut.md)
