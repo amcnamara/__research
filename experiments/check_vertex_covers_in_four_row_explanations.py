@@ -10,8 +10,17 @@ from matching_errors_in_four_lift_quartets import ReceivedFourLift
 
 def graph_lift(n, edges, seed=0):
     """Print the named ternary clauses, the marked ports, and ordinary evidence."""
+    received, rows, evidence, address, _ = graph_lift_layout(n, edges, seed)
+    return received, rows, evidence, address
+
+
+def graph_lift_layout(n, edges, seed=0, *, copies=1):
+    """Also expose the unused spine pairs and allow distinct port copies of each edge."""
+    if not isinstance(copies, int) or copies < 1:
+        raise ValueError("expected a positive edge multiplicity")
     if not edges or any(not 0 <= i < j < n for i, j in edges) or len(set(edges)) != len(edges):
         raise ValueError("expected a nonempty simple graph with ordered ends")
+    edges = tuple(edges) * copies
     modules = [[] for _ in range(n + 1)]
     for number, (i, j) in enumerate(edges):
         for module, shore in ((i, 0), (j, 1), (n, 2)):
@@ -26,11 +35,14 @@ def graph_lift(n, edges, seed=0):
 
     groups = []
     ports = [[] for _ in edges]
+    spines = []
     for module, sites in enumerate(modules):
         link_shore = 0 if module == n else 2
         before = site(link_shore)
+        spines.append([before])
         for number, shore in sites:
             port, after = site(shore), site(link_shore)
+            spines[-1].append(after)
             for neighbor in (before, after):
                 slack = site(3 - link_shore - shore)
                 groups.append((port, neighbor, slack))
@@ -67,7 +79,8 @@ def graph_lift(n, edges, seed=0):
         frozenset(names[i:i+2]) for i in range(0, len(names), 2)}
     assert max(Counter(abs(v) for row in rows for v in row).values()) == 6
     assert received.size == 28 * len(edges)
-    return received, rows, evidence, address
+    named_spines = [[(names[2*f], names[2*f+1]) for f in spine] for spine in spines]
+    return received, rows, evidence, address, named_spines
 
 
 def _cover_mask(edges, address, errors):
