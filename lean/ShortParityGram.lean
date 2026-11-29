@@ -1,4 +1,4 @@
-import ShortParityBoundary
+import ShortParityCriterion
 
 /-! The truncated matrix is a direct sum of signed rank-one blocks. -/
 namespace ShortParity
@@ -12,6 +12,9 @@ variable {r n d : Nat} {X : System r n}
 def Related (X : System r n) (i j : Index n d) := HasRep X d (sx i.val j.val)
 noncomputable def gram (X : System r n) (i j : Index n d) := moment X d (sx i.val j.val)
 
+theorem index_budget (i j : Index n d) : weight (sx i.val j.val) ≤ 2*d := by
+  have := weight_sx i.val j.val; have := i.property; have := j.property; omega
+
 theorem related_refl (X : System r n) (i : Index n d) : Related X i i := by
   exact ⟨emptyMask, by simp [Rep]⟩
 
@@ -21,58 +24,54 @@ theorem related_symm {i j : Index n d} (h : Related X i j) : Related X j i := by
 theorem gram_symm (i j : Index n d) : gram X i j = gram X j i :=
   congrArg (moment X d) (sx_comm _ _)
 
-theorem rep_join (h : Expansion X d) {i j k : Index n d} {F G : Mask r}
+theorem rep_join (h : Criterion X d) {i j k : Index n d} {F G : Mask r}
     (hF : Rep X d (sx i.val j.val) F) (hG : Rep X d (sx j.val k.val) G) :
     Rep X d (sx i.val k.val) (sx F G) := by
-  have hb : boundary X (sx F G) = sx i.val k.val := by
-    rw [boundary_sx, hF.2, hG.2, sx_join]
-  have lim := weight_sx F G
-  have hc := h (sx F G) (by have := hF.1; have := hG.1; omega)
-  rw [hb] at hc
-  have hs := weight_sx i.val k.val
-  exact ⟨by have := i.property; have := k.property; omega, hb⟩
+  have hc := h.join (index_budget i j) (index_budget j k)
+    (by rw [sx_join]; exact index_budget i k) hF hG
+  simpa only [sx_join] using hc
 
-theorem related_trans (h : Expansion X d) {i j k : Index n d}
+theorem related_trans (h : Criterion X d) {i j k : Index n d}
     (ij : Related X i j) (jk : Related X j k) : Related X i k := by
   obtain ⟨F, hF⟩ := ij
   obtain ⟨G, hG⟩ := jk
   exact ⟨sx F G, rep_join h hF hG⟩
 
-theorem gram_join (h : Expansion X d) {i j k : Index n d} (ij : Related X i j)
+theorem gram_join (h : Criterion X d) {i j k : Index n d} (ij : Related X i j)
     (jk : Related X j k) : gram X i k = gram X i j * gram X j k := by
   obtain ⟨F, hF⟩ := ij
   obtain ⟨G, hG⟩ := jk
-  simp only [gram, moment_of_rep h (rep_join h hF hG), moment_of_rep h hF,
-    moment_of_rep h hG, dot_sx, spin_xor]
+  simp only [gram, h.value (index_budget i k) (rep_join h hF hG), h.value (index_budget i j) hF,
+    h.value (index_budget j k) hG, dot_sx, spin_xor]
 
-def classes (h : Expansion X d) : Setoid (Index n d) where
+def classes (h : Criterion X d) : Setoid (Index n d) where
   r := Related X
   iseqv := ⟨related_refl X, related_symm, related_trans h⟩
 
-abbrev Label (h : Expansion X d) := Quotient (classes h)
-def label (h : Expansion X d) (i : Index n d) : Label h := Quotient.mk _ i
+abbrev Label (h : Criterion X d) := Quotient (classes h)
+def label (h : Criterion X d) (i : Index n d) : Label h := Quotient.mk _ i
 
-theorem label_eq (h : Expansion X d) {i j : Index n d} :
+theorem label_eq (h : Criterion X d) {i j : Index n d} :
     label h i = label h j ↔ Related X i j :=
   ⟨@Quotient.exact _ (classes h) i j, @Quotient.sound _ (classes h) i j⟩
 
-noncomputable def reference (h : Expansion X d) (c : Label h) : Index n d :=
+noncomputable def reference (h : Criterion X d) (c : Label h) : Index n d :=
   Classical.choose (Quotient.exists_rep c)
 
-theorem reference_label (h : Expansion X d) (c : Label h) : label h (reference h c) = c :=
+theorem reference_label (h : Criterion X d) (c : Label h) : label h (reference h c) = c :=
   Classical.choose_spec (Quotient.exists_rep c)
 
-noncomputable def gauge (h : Expansion X d) (i : Index n d) : Int :=
+noncomputable def gauge (h : Criterion X d) (i : Index n d) : Int :=
   gram X i (reference h (label h i))
 
-theorem gauge_is_sign (h : Expansion X d) (i : Index n d) :
+theorem gauge_is_sign (h : Criterion X d) (i : Index n d) :
     gauge h i = 1 ∨ gauge h i = -1 := by
   have rel := (label_eq h).mp (reference_label h (label h i)).symm
   obtain ⟨F, hF⟩ := rel
-  rw [gauge, gram, moment_of_rep h hF]
+  rw [gauge, gram, h.value (index_budget _ _) hF]
   cases dot F X.charge <;> decide
 
-theorem signed_block (h : Expansion X d) (i j : Index n d) :
+theorem signed_block (h : Criterion X d) (i j : Index n d) :
     gram X i j = (if label h i = label h j then gauge h i * gauge h j else 0) := by
   classical
   split
@@ -180,10 +179,10 @@ private theorem total_one_cell [DecidableEq α] (L : ScalarLaws K) (cs : List α
     · subst x; simp [away, L.add_zero]
     · simp [same, L.zero_add]
 
-noncomputable def feature (L : ScalarLaws K) (h : Expansion X d) (i : Index n d) (c : Label h) : K :=
+noncomputable def feature (L : ScalarLaws K) (h : Criterion X d) (i : Index n d) (c : Label h) : K :=
   if label h i = c then L.embed (gauge h i) else 0
 
-private theorem entry_features (L : ScalarLaws K) (h : Expansion X d) (cs : List (Label h))
+private theorem entry_features (L : ScalarLaws K) (h : Criterion X d) (cs : List (Label h))
     (hn : cs.Nodup) (i j : Index n d) (mem : label h i ∈ cs) :
     total cs (fun c => feature L h i c * feature L h j c) = L.embed (gram X i j) := by
   calc
@@ -198,14 +197,14 @@ private theorem entry_features (L : ScalarLaws K) (h : Expansion X d) (cs : List
       · simp [feature, hit, L.zero_mul]
     _ = _ := (total_one_cell L cs hn (label h i) (L.embed (gram X i j))).trans (if_pos mem)
 
-noncomputable def blockLabels (h : Expansion X d) (xs : List (Index n d)) : List (Label h) :=
+noncomputable def blockLabels (h : Criterion X d) (xs : List (Index n d)) : List (Label h) :=
   distinctList (xs.map (label h))
 
-noncomputable def blockMass (L : ScalarLaws K) (h : Expansion X d) (xs : List (Index n d))
+noncomputable def blockMass (L : ScalarLaws K) (h : Criterion X d) (xs : List (Index n d))
     (a : Index n d → K) (c : Label h) := total xs (fun i => a i * feature L h i c)
 
 /-- Exact quadratic factorization for any finite index list, including repetitions. -/
-theorem gram_squares (L : ScalarLaws K) (h : Expansion X d) (xs : List (Index n d))
+theorem gram_squares (L : ScalarLaws K) (h : Criterion X d) (xs : List (Index n d))
     (a : Index n d → K) :
     total xs (fun i => total xs (fun j => a i * L.embed (gram X i j) * a j)) =
     total (blockLabels h xs) (fun c => blockMass L h xs a c * blockMass L h xs a c) := by
@@ -235,7 +234,7 @@ theorem gram_squares (L : ScalarLaws K) (h : Expansion X d) (xs : List (Index n 
         _ = _ := total_right L xs _ _
 
 /-- Specializes to each ordered commutative ring with its ordinary integer embedding. -/
-theorem gram_psd [LE K] (L : ScalarLaws K) (h : Expansion X d)
+theorem gram_psd [LE K] (L : ScalarLaws K) (h : Criterion X d)
     (hz : (0:K) ≤ 0) (ha : ∀ x y : K, 0 ≤ x → 0 ≤ y → 0 ≤ x+y)
     (hs : ∀ x : K, 0 ≤ x*x) (xs : List (Index n d)) (a : Index n d → K) :
     0 ≤ total xs (fun i => total xs (fun j => a i * L.embed (gram X i j) * a j)) := by
@@ -262,7 +261,7 @@ def intScalars : ScalarLaws Int where
   mul_assoc := Int.mul_assoc
   mul_add := Int.mul_add
 
-theorem integer_gram_psd (h : Expansion X d) (xs : List (Index n d)) (a : Index n d → Int) :
+theorem integer_gram_psd (h : Criterion X d) (xs : List (Index n d)) (a : Index n d → Int) :
     0 ≤ total xs (fun i => total xs (fun j => a i * gram X i j * a j)) := by
   apply gram_psd intScalars h (Int.le_refl _) (fun _ _ => Int.add_nonneg) _ xs a
   intro x

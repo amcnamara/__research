@@ -1,4 +1,4 @@
-import ShortParityBoundary
+import ShortParityCriterion
 
 /-! Exact annihilation of all forbidden ternary corners after monomial multiplication. -/
 namespace ShortParity
@@ -55,7 +55,7 @@ noncomputable def cornerNumerator (X : System r n) (d : Nat) (T : Mask n) (a b c
     (u v w : Bool) : Int :=
   sumBool (fun i => sumBool (fun j => sumBool (fun k => cornerTerm X d T a b c u v w i j k)))
 
-theorem false_corner (X : System r n) (h : Expansion X d)
+theorem false_corner (X : System r n) (h : Criterion X d)
     (rowId : Fin r) (a b c : Fin n) (scope : X.row rowId = subword a b c true true true)
     (u v w : Bool) (wrong : (u ^^ (v ^^ w)) ≠ X.charge rowId)
     (T : Mask n) (budget : weight T + 3 ≤ 2*d) :
@@ -69,7 +69,7 @@ theorem false_corner (X : System r n) (h : Expansion X d)
     have comp : sx (sx T (subword a b c i j k)) (X.row rowId) =
         sx T (subword a b c (!i) (!j) (!k)) := by
       rw [scope, sx_assoc, ←subword_complement]
-    have toggled := moment_toggle h (by omega) rowId (limit i j k) (by rw [comp]; apply limit)
+    have toggled := h.toggle_value (by omega) rowId (limit i j k) (by rw [comp]; apply limit)
     rw [comp] at toggled
     unfold cornerTerm
     rw [toggled, cornerPhase_complement]
