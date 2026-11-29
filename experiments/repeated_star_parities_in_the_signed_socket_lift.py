@@ -20,7 +20,7 @@ from shared_quantum_phases import homogeneous_kernel
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
 
 
-def disjoint_repairs(lift,girth_cutoff,vertex_budget):
+def disjoint_repairs(lift,girth_cutoff,vertex_budget,*,separated=False):
     """Remove short cycles using signed switches touching each vertex at most once."""
     bad = defaultdict(set)
     addresses = {}
@@ -35,12 +35,18 @@ def disjoint_repairs(lift,girth_cutoff,vertex_budget):
         return None
     selected = []
     seen = set()
+    reserved = set()
     for a,x in addresses:
         if a in seen:
             continue
         component = ball(bad,[a],len(bad))
         if len(component)>girth_cutoff:
             return None
+        if separated:
+            nearby = ball(lift.graph,component,girth_cutoff)
+            if any(v in bad and v not in component for v in nearby):
+                return None
+            reserved.update(nearby)
         seen.update(component)
         selected.append(addresses[a,x])
     used = set(bad)
@@ -49,13 +55,20 @@ def disjoint_repairs(lift,girth_cutoff,vertex_budget):
         i,j = port
         key = lift.base[i//lift.copies][j]
         pool = lift.groups[key if lift.by_sign else abs(key)]
-        blocked = used.union(ball(lift.graph,lift.edge(port),girth_cutoff))
+        blocked = reserved if separated else used.union(ball(lift.graph,lift.edge(port),girth_cutoff))
         other = next((p for p in pool if all(v not in blocked for v in lift.edge(p))),None)
         if other is None:
             return None
-        used.update(lift.edge(other))
-        lift.swap(port,other)
+        if separated:
+            # Select all partners in the original graph before changing any edge.
+            reserved.update(ball(lift.graph,lift.edge(other),girth_cutoff))
+        else:
+            used.update(lift.edge(other))
+            lift.swap(port,other)
         result.append((port,other))
+    if separated:
+        for first,second in result:
+            lift.swap(first,second)
     return result
 
 
@@ -64,12 +77,17 @@ def copy_kernel(masks,blocks,width):
     return homogeneous_kernel(width,differences)
 
 
-def sizing(base_count,groups,degree=DEGREE):
+def sizing(base_count,groups,degree=DEGREE,*,separated=False,replication_power=4):
     if base_count<1 or groups<1 or degree!=DEGREE:
         raise ValueError("expected the registered regular reduction and a nonempty base")
     price = conditioned_rate(degree,PRE_JOIN_FRACTION)[0]
     delta = max(degree,60)
-    copies = degree*((max(2**16*degree,(base_count+1)**4)+degree-1)//degree)
+    if type(replication_power) is not int or replication_power<4:
+        raise ValueError("a fixed replication power of at least four is required")
+    minimum = max(2**16*degree,(base_count+1)**replication_power)
+    if separated:
+        minimum = max(minimum,(100*delta)**4096)
+    copies = degree*((minimum+degree-1)//degree)
     while True:
         g = 4
         while delta**(16*(g+1))<=copies:
@@ -77,27 +95,31 @@ def sizing(base_count,groups,degree=DEGREE):
         total = base_count*copies
         explore = 2*delta**(g+3)
         budget = min(int(REPAIR*total),copies//(16*delta))
+        overlap_explore = explore
+        if separated:
+            overlap_explore = 2*delta**(2*g+3)
+            budget = min(budget,copies//(32*delta**(g+3)))
         nmin = copies//degree
         # L >= 2A bounds the per-exposure collision probability by 2 Delta A/L.
         if (copies>=200*base_count and 16*delta*explore<copies
                 and 512*base_count*delta*explore**2<=budget
-                and 1024*base_count*delta**2*explore**4<copies
+                and 1024*base_count*delta**2*overlap_explore**4<copies
                 and nmin**4>=512*groups and isqrt(nmin)>=4*nmin.bit_length()
                 and price*total>=6+groups*(60*total+1).bit_length()):
             return copies,g,budget
         copies *= 2
 
 
-def regularized_rows(stars,rng=None):
+def regularized_rows(stars,rng=None,*,separated=False,replication_power=4):
     """A checked disjoint-repair variant of the one-sided full SAT reduction."""
     base = connect_and_complement(stars,2*31**2*BASE_ERROR.denominator,complete_connectors=True)
     groups = len({v for s in base for v in s})
-    copies,g,budget = sizing(len(base),groups)
+    copies,g,budget = sizing(len(base),groups,separated=separated,replication_power=replication_power)
     try:
         lift = SocketLift(base,copies,DEGREE,rng=rng,by_sign=True)
     except TimeoutError:
         return balanced_fallback(DEGREE)
-    if disjoint_repairs(lift,g,budget) is None:
+    if disjoint_repairs(lift,g,budget,separated=separated) is None:
         return balanced_fallback(DEGREE)
     width = sum(len(c) for c in lift.clouds.values())
     masks = [sum(1<<(v-1) for v in star) for star in lift.labels]
