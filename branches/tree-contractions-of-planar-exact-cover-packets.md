@@ -4,6 +4,8 @@ Contract any finite tree containing both ternary equality \(E=|000\rangle+|111\r
 
 This extends the earlier single-edge obstruction to contractions of arbitrary tree size. An infinite satisfiable planar family excludes every connected partition into blocks of size at most five, including cyclic blocks. A different planar family admits exact pointwise contraction after a cyclic grouping recovered from the signed clauses. [Parent edge obstruction and projective distribution](projective-edge-bases-for-signed-planar-degree-packets.md)
 
+The earlier CA-CYCLE theorem already excludes every mixed unweighted cactus, including every mixed tree, over characteristic zero in the inherited boundary order of a disk. It uses a contiguous rank-three cut. The result here treats arbitrary boundary orders and live finite-field weights, characterizes all parity-producing boundary bases, gives an explicit complementary-word pinning, and computes a positive cyclic control from the signed print. [Earlier cactus and tree rank obstruction](cactus-tensor-ports.md) · [Earlier fused-pair calculation](one-in-three-matchgate-gauges.md)
+
 ## Transporting parity across a tree
 
 Write \(Z=\operatorname{diag}(1,-1)\). If bases \(S_i\) give the nonzero boundary tensor \(T\) one parity, then \((\bigotimes_i P_i)T=\epsilon T\) with \(P_i=S_i^{-1}ZS_i\) and \(\epsilon=\pm1\). Each boundary \(P_i\) is a nonscalar involution.
