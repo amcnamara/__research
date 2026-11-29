@@ -1,5 +1,9 @@
 # Research state
 
+## Sharp edit radius for a verified original-clause word · November 29, 2026
+
+A common hyperplane on conditioned moments constructs a strict passing word on every satisfiable received formula at each fixed edit fraction below three quarters of a sufficiently accurate original support. It uses only the received clauses. Above three quarters, finding such a word is SAT-hard even with the clean explicit host and edit locations supplied. At equality every positive discrepancy tolerance admits a simple connected hard example by installing a small positive part of the hard instance in the original. Equality on the exact regular design or the uniform critical sample remains open. [Three-quarters edit theorem](branches/the-three-quarters-edit-threshold-for-a-strict-passing-word.md)
+
 ## Counting rounds on the two anonymous printers · November 29, 2026
 
 The numerical-order inverter count separates the protected four-corner pair in constant ordered-pair rounds. On a different legal layout with four high variables, distinguishing perfect from far takes $\Theta(\log\log N)$ rounds at sufficient fixed width. On a single original XOR matrix its two Atserias–Dawar companions agree at old counting width $\Omega(m)$ at every depth, yet their physical prints agree for $\Omega(\log\log N)$ rounds at every fixed width and eventually separate in $O(\log N)$. Their physical means differ by more than twice the prescribed tolerance on both printers. The common-matrix lower bound uses half-row-invariant edge colors on the reference and the third-shore wires. [Numerical pair and general upper](branches/round-bounds-for-the-anonymous-reference-inverter-test.md) · [Matching depth on four high variables](branches/logarithmically-growing-neighborhoods-on-opposite-four-corner-prints.md) · [One common matrix](branches/growing-physical-rounds-on-a-single-counting-equivalent-xor-matrix.md)

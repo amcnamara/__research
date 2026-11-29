@@ -146,7 +146,7 @@ Above the cubic or quadratic orbit-size threshold the sufficient finite paramete
 
 ## A physical certificate on perturbed noisy-parity rows · November 29, 2026
 
-The linear-size deterministic family now has an all-signing constructor, and a two-round signed parser gives a positive optimum on the actual coupled six-type prints. The remaining edit-rate test is to price a common hyperplane on the arbitrary rows and on the nearly forced retained literals of one conditioned solution. Establish a matching hard corruption fraction if the original good support is given. [Sparse constructor and pivot test](branches/explicit-linear-regular-supports-for-every-signed-clause-table.md)
+The verified-word edit boundary on certified supports is three quarters. For exact clean hosts equality remains open. A separate question on the thirty-pivot inputs is whether adaptive deletion, choice of a bounded-density reference and arbitrary hidden original clauses can defeat the matching-star obstruction on a positive fraction of retained rows. [Three-quarters edit theorem](branches/the-three-quarters-edit-threshold-for-a-strict-passing-word.md)
 
 ## First tests under the research portfolio
 
