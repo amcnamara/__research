@@ -205,16 +205,23 @@ def colder_controls():
     return tests, tuple(map(float,mid))
 
 
-def physical(decorated,rng):
+def socket_fixture(decorated,rng,copies=32):
     first = tuple(v if v%2 else -v for v in range(1,61))
     other = first[11:]+first[:11]
     base = first,tuple(-v for v in first),other,tuple(-v for v in other)
-    lifted = SocketLift(base,32,64,rng=rng,by_sign=True)
+    lifted = SocketLift(base,copies,64,rng=rng,by_sign=True)
     original = ordinary_rows(tuple(lifted.materialize()))
     printed,_ = transformed([r for block in print_native(original,decorated)[2] for r in block],rng)
     native = LastCellNativeWords(printed)
     n = len(native.sites)
     _,keep = near_square_sample(native.rows,n,rng)
+    return native,keep
+
+
+def physical(decorated,rng):
+    native,keep = socket_fixture(decorated,rng)
+    n = len(native.sites)
+    printed = native.printed
     assert (len(native.rows),n,len(keep))==(128,120,125)
     all_names = {abs(v) for row in printed for v in row}
     clean = native.restriction(keep)
