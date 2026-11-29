@@ -36,21 +36,22 @@ def signed(site, negate):
     return -site if negate else site
 
 
-def square_sites(formula, contexts):
+def square_sites(formula, contexts, *, scalar=False):
     sites = {}
     for indices, _, matrices, _ in contexts[:3]:
         for i, matrix in zip(indices, matrices):
-            sites[i] = formula.site(scale(8, matrix), 0)
+            sites[i] = formula.site(UNIT if scalar else scale(8, matrix), 0)
     return sites
 
 
-def guarded(old_rows, contexts):
+def guarded(old_rows, contexts, *, old_word=None, scalar_satisfied_squares=False):
     form = Formula()
-    for _ in range(max(abs(v) for row in old_rows for v in row)):
-        form.site(UNIT, 0)
+    for site in range(1,1+max(abs(v) for row in old_rows for v in row)):
+        bit=0 if old_word is None else old_word[site]
+        form.site(scale(1-2*bit,UNIT),bit)
     for old in old_rows:
-        square = square_sites(form, contexts)
-        old_bits = tuple(int(v < 0) for v in old)
+        old_bits = tuple(form.bits[abs(v)] ^ (v<0) for v in old)
+        square = square_sites(form, contexts, scalar=scalar_satisfied_squares and any(old_bits))
         for indices, parity, _, projectors in contexts:
             for missing in BITS3:
                 if sum(missing) % 2 == parity:
