@@ -137,3 +137,30 @@ def middle_level_pass_certificate(clauses,model,repetitions,noise_exponent=25):
     paired = 1+Fraction(repetitions*(33*simple+40*shared),20*len(scopes))/ln_two_lower
     middle_exponent = noise_exponent+(71*noise_exponent+35)*(1<<(noise_exponent-1))
     return min(generic,paired)+2 <= middle_exponent
+
+
+def bounded_incompatibility_seed(clauses):
+    """Deterministically put at most 3/7 of the old clauses on incompatible signed scopes."""
+    clauses = tuple(clauses)
+    model = SharedRightCharacters(clauses)
+    weights = Counter(tuple(sorted(map(abs,row))) for row in clauses)
+    fixed = {}
+    for scope,allowed in model.allowed.items():
+        if len(allowed)<=4:
+            choice = min(allowed)
+            fixed.update((v,(choice>>i)&1) for i,v in enumerate(scope))
+    light = [(scope,allowed,weights[scope]) for scope,allowed in model.allowed.items()
+             if fixed.keys().isdisjoint(scope)]
+    for v in sorted(model.word.keys()-fixed.keys()):
+        costs = []
+        for bit in (0,1):
+            fixed[v] = bit
+            cost = Fraction()
+            for scope,allowed,weight in light:
+                if v in scope:
+                    possible = [x for x in range(8) if all(site not in fixed or fixed[site]==(x>>i)&1
+                                                           for i,site in enumerate(scope))]
+                    cost += Fraction(weight*sum(x not in allowed for x in possible),len(possible))
+            costs.append(cost)
+        fixed[v] = int(costs[1]<costs[0])
+    return fixed
