@@ -1,5 +1,9 @@
 # Research state
 
+## Signed ratios on the unconditioned robust reprint · November 29, 2026
+
+After exactly summing the four-row checks, a uniform dual coset supplies any nonzero denominator or wrong-row numerator with probability at most $(33/64)^G$ on either cold printer. In a connected matched YES/NO pair the usable probability has $G$th root tending to $0.5019585681$ and the true means have disjoint $2^{-22}$ accuracy intervals. Even sampling directly with probability proportional to absolute coset weight misses the NO row mean with probability greater than $0.48$ for up to $2^{64m-60}$ draws. The signed ratio calculation accounts for the common numerator and denominator randomness. The unconditioned quantum row estimator stays open. [Proof and exact controls](branches/signed-dual-samples-after-summing-the-four-row-checks.md)
+
 ## Exact witness draws on mixed degree-two networks · November 29, 2026
 
 On a closed signed four-digit addition network the simple graph of aligned components permits exact witness counts and uniform draws in polynomial time at logarithmic supplied elimination width. Width two is recognized directly, and bounded width tolerates logarithmically many arbitrary observations on named source bits. An empty crossed 3-core alone still contains the general problem. Subdividing every register puts every input in that class, with precisely sixteen extensions per inserted cell and unchanged spanning-tree root acceptance. [Counting and conditioning](branches/exact-witness-counts-on-mixed-quaternary-component-graphs.md) · [Subdivision proof](branches/subdividing-every-register-of-a-closed-addition-network.md)
