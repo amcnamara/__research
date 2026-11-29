@@ -199,11 +199,14 @@ def honest_perturbation():
     return inspected, marked, error*(1-error)/2
 
 
-def native_draw(seed):
+def printed_folds():
     frames, names = common_types()
     index = {v: j for j, v in enumerate(names)}
-    signed = [[(index[abs(v)], v < 0) for v in frame] for frame in frames]
-    run = measure_named_frames(signed, 4*DEGREE, seed, both_orientations=True)
+    return [[(index[abs(v)], v < 0) for v in frame] for frame in frames]
+
+
+def native_draw(seed):
+    run = measure_named_frames(printed_folds(), 4*DEGREE, seed, both_orientations=True)
     examples = run.pop('examples')
     opposite = [(j, ids, signs, [1-b for b in truths]) for j, ids, signs, truths in examples]
     private = scored_private(examples)+scored_private(opposite)
@@ -212,10 +215,28 @@ def native_draw(seed):
     return run, private
 
 
+def native_batch():
+    signed = printed_folds()
+    passing = []
+    marked = []
+    private = 0
+    for seed in range(2400, 2432):
+        run = measure_named_frames(signed, 4*DEGREE, seed, probes=0)
+        errors, loss = run['full']
+        assert 1000*errors > 499*run['pivots']
+        private += scored_private(run['examples'])
+        marked.append(errors)
+        if 16*loss < 45*run['pivots']:
+            passing.append((seed, errors, loss))
+    assert len(passing) == 14 and (2424, 28592306, 154850671) in passing
+    return len(marked), len(passing), (min(marked), max(marked)), min(passing, key=lambda row: row[2]), private
+
+
 if __name__ == '__main__':
     print('Minority, unmatched mass, all-word, mean and wrong-closure bounds', constants(), flush=True)
     print('Doubled availability and exact Walsh-price checks', doubled_types(), modal_price(), flush=True)
     print('All actual leave-one-out counts at the original degree', full_forcing(2191), flush=True)
     print('Literal losses in the joint orientation histogram', literal_both_orientations(), flush=True)
     print('Perturbations of a perfect ordinary word', honest_perturbation(), flush=True)
-    print('Independent full native draw at the same degree', native_draw(2193))
+    print('Independent full native draw at the same degree', native_draw(2193), flush=True)
+    print('Actual one-sweep passage outside the certified marked region', native_batch())
