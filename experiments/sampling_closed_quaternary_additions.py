@@ -27,6 +27,14 @@ def edge_frames(left, right):
     raise AssertionError("the two double cosets cover the four-digit permutations")
 
 
+def named_digit_word(registers, tables, padding_names, values, padding=0):
+    bits = sum(((values[i] >> j)&1) << (name-1)
+               for i,pair in enumerate(registers) for j,name in enumerate(pair))
+    for table in tables:
+        bits |= table.lift(values)
+    return bits | sum(((padding >> j)&1) << (name-1) for j,name in enumerate(padding_names))
+
+
 class ClosedQuaternaryLaw:
     """The packet partition is recovered from the received signed source rows."""
 
@@ -227,11 +235,7 @@ class ClosedQuaternaryLaw:
         return engine.unrank(index) if engine is not None else self.forest_unrank(index)
 
     def named_word(self, values, padding=0):
-        bits = sum(((values[i] >> j)&1) << (name-1)
-                   for i,pair in enumerate(self.registers) for j,name in enumerate(pair))
-        for p in self.tables:
-            bits |= p.lift(values)
-        return bits | sum(((padding >> j)&1) << (name-1) for j,name in enumerate(self.padding))
+        return named_digit_word(self.registers, self.tables, self.padding, values, padding)
 
     def draw(self, rng=None):
         rng = SystemRandom() if rng is None else rng

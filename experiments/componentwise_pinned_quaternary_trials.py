@@ -26,8 +26,8 @@ class _ComponentTrials:
             inverse = tuple(own.index(j) for j in range(4))
             self.tree.append((v, parent, edge, inverse, other))
 
-    def tree_trial(self, digits, *, shifts=None):
-        """Test this seed with the compiled shifts or a replacement on every vertex."""
+    def tree_trial(self, digits, *, shifts=None, free_root=False):
+        """Solve up to the root, which may be a free exterior vertex of an open piece."""
         result = dict(zip(self.chords, digits, strict=True))
         residual = dict(self.shifts if shifts is None else shifts)
         if shifts is not None and residual.keys() != self.shifts.keys():
@@ -41,7 +41,7 @@ class _ComponentTrials:
             x = inverse[-residual[v] % 4]
             result[edge] = x
             residual[parent] += other[x]
-        return result if residual[self.root] % 4 == 0 else None
+        return result if free_root or residual[self.root] % 4 == 0 else None
 
     def random_trial(self, rng):
         return self.tree_trial(rng.randrange(4) for _ in self.chords)
