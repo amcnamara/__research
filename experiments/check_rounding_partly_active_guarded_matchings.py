@@ -2,10 +2,9 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import product
 from random import Random
 
-from alternating_cycle_distance_for_dense_gibbs_checks import matching_for_word
 from check_certified_dual_distance_on_a_signed_matching_source import extend_xors, literal_score
 from check_physical_gibbs_comparisons_on_signed_matching_sources import marked_family
 from equality_of_recoded_physical_measurement_replies import recoded_predicates
