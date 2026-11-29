@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**November 29, 01:36 UTC.** Signed `e8e7b451` attains the signed converse `e4629fa2` at the exact edit threshold on both physical Fano printers. Checks cover 1,632 tight pairs, 2,048 marginal identities, 28 two-step moments, 512 compensated paths, 3,096 registered cells and 84,672 printed source rows from six full draws. [Full endpoint proof](../branches/the-exact-edit-threshold-for-local-fano-cutoffs.md)
+
 **Whole-row queries for a complete native draw, November 29, 2026.** Signed `4baf6dde` determines the two full and two raw thresholds on the switched disjoint clauses. The clean archive verified 1,181,184 switched literal block scores, 22,224 Fourier preparation or readout controls, 240 quadratic identities and 144 physical projection scores. At 102 queries on 256 clauses the raw projection discards less than $2^{-30}$ while the full projection retains less than $2^{-24}$ on both printers. [Proof and checker](../branches/whole-row-queries-for-the-complete-five-row-output.md)
 
 **Mixed selector entrances from zero, November 29, 2026.** Signed `7536a111` bounds both $8N/9$ template entrances through a logarithmic horizon. The clean archive checked 198 template floors, 128 selector neighborhoods, 7,680 literal microscopic updates, 147,840 finite-energy bounds and both templates on six labeled tori. A replay of both original suites covered 8,192 native losses and 2,018 complete printed rooms. [Theorem and reproducer](../branches/entrance-to-periodic-mixed-selectors-from-microscopic-zero.md)

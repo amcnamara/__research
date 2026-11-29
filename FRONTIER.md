@@ -8,9 +8,9 @@ Can a polynomial decoder exploit actual signed literals or long-range consistenc
 
 On disjoint clauses the sharp vanishing-variation rate for the full draw is known, and an exact draw needs almost $7n/8$ queries even on this source. What is the least hard cap giving polynomial reverse second moment? On connected overlapping old scopes, determine how the shared raw bits and row covers alter the cost of the 27 private fields. [Thresholds, rare conditioning and circuits](branches/whole-row-queries-for-the-complete-five-row-output.md)
 
-## Matching rare arrivals in the Fano edit budget · November 29, 2026
+## Exact edit cost on the positive Fano cycle · November 29, 2026
 
-What is the exact hard edit rate for bounded full cost on the complete positive-temperature Fano cycle? The stationary lower exceeds $21/16$ by approximately two thirds of the zero-word density. A construction must also price imperfect words and the conditional fluctuations of its edits along the stitched cycle. [Stationary gain and finite event bound](branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
+Both thermal printers have a sharp hard edit rate $b_*=21/16-\mathbb E_{\rm stat} f$ for one candidate from adaptive local cutoffs. Full second moment is bounded at the integer endpoint and converges to one exponentially above it. Below it every polynomial menu of whole candidates costs exponential moment. The next finite-size question is how far below $m b_*$ polynomial cost persists when the edit deficit grows sublinearly. [Exact constructive threshold](branches/the-exact-edit-threshold-for-local-fano-cutoffs.md) · [Signed-distance converse](branches/the-signed-distance-budget-on-the-stitched-fano-source.md)
 
 ## Recognizing useful group operations on the original witnesses · November 29, 2026
 
@@ -98,7 +98,7 @@ The best-completion test is closed for sign-blind libraries on a family with a f
 
 The unrestricted high-girth decision requires finding which orientation choices can be fixed coherently from the signed clauses. The local-seed cover and the loss-moment tests give independent constraints. [High-girth decision](branches/high-girth-source-junctions-at-nine-bits.md) · [Signed covers](branches/ordinary-signed-covers-with-identical-junction-messages.md) · [Moment certificates](branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
 
-On the seven-site stitched Fano source, how many informed source edits permit polynomial full second moment after one draw from adaptive ordered local score profiles? The necessary rate is at least $21/16-4\xi$ per block and every rate above $3/2+96\xi$ suffices, with $\xi=2^{-20000}$. The target is exactly sampleable by a two-state transfer. Blockwise retries already reach bounded full cost at zero edits. [Edit bounds and proposal definitions](branches/full-physical-cost-of-local-binary-score-cutoffs.md)
+On this seven-site example the exact edit threshold for full physical sampling is known, including for the two strictly positive printers. Extending the source generator to coupled signed groups on the original hard promise requires controlling the joint law on their shared bits. [Fano endpoint and full law](branches/the-exact-edit-threshold-for-local-fano-cutoffs.md)
 
 Can the signed input select local groups of clauses and score cutoffs whose joint source law gives inverse-polynomial passage on every hard YES? A single informed variable order, even with an arbitrary decreasing weight on binary loss, has exponential failure on fixed-girth satisfiable sources. An independent eight-word cutoff per group succeeds on the explicit repeated Fano family at every growing size. Per-row choices between an order and its reverse already recover the original Max-SAT objective, so a uniform constructor must explain how it chooses compatible local words. [Ordered optima and the row-choice identity](branches/near-optimal-binary-projections-that-fail-the-source-verifier.md) · [Positive local cutoff and global obstruction](branches/all-temperature-sampling-from-ordered-binary-loss.md)
 

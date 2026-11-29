@@ -6,7 +6,7 @@ Each proposal block uses an order on its seven variables and draws from a nonneg
 
 * At \(B=0\), \(C(P,Q)\ge[8(1-\xi)^2]^m/R\). A constructible one-candidate profile has \(C(P,Q)\le[8(1+15\xi)]^m\).
 * At \(B\le41m/32\), \(C(P,Q)\ge(1-2^{-77m})^2 e^{m/32768}/R\). More generally the cost is exponential for polynomial \(R\) at every fixed edit rate \(B/m<21/16-4\xi\).
-* At every fixed rate \(B/m>3/2+96\xi\), a single constructible candidate with hard cap \(B\) and exact completion has \(C(P,Q)=1+e^{-\Omega(m)}\) as an upper bound. The constants \(21/16\) and \(3/2\) are edits per seven-bit block. The intervening rates remain unresolved.
+* At every fixed rate \(B/m>3/2+96\xi\), a single constructible candidate with hard cap \(B\) and exact completion has \(C(P,Q)=1+e^{-\Omega(m)}\) as an upper bound. The constants \(21/16\) and \(3/2\) are edits per seven-bit block. The subsequent signed-distance converse and reverse transfer resolve the full interval, including bounded cost at its exact endpoint. [Sharp threshold and complete sampler](the-exact-edit-threshold-for-local-fano-cutoffs.md)
 
 ## Two different local laws on the same seven bits
 
