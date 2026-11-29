@@ -1,5 +1,9 @@
 # Research state
 
+## One affine sweep on distinct signed comparisons · November 29, 2026
+
+At the original degree and weak temperature, one fair-start affine sweep passes on connected expanding-cell inputs with every four-site mark distinct and measured rank fraction below $2/D$. The input-only sampler needs neither a planted reference nor a cell partition. Balanced signed half-edges give exponentially small conditional native failure after the marked fraction falls below $0.27$. This covers perfect sources with an extensive number of honest exceptions below density $2^{-48}$ on which both published uniform global interpolation rules are exponentially unlikely to be consistent. The graph on bags can have logarithmic girth; two measured raw sites still co-occur at each bag. [Distinct-mark component bound](branches/one-affine-sweep-on-distinct-four-site-marks-in-expanding-cells.md) · [Direct native word and interpolation costs](branches/direct-native-passage-with-balanced-half-edge-signs-on-distinct-marks.md)
+
 ## Finite quantum moments for three singleton clause devices · November 29, 2026
 
 At every level $t\ge2$, perfect three-device word moments exist exactly when the classical seven-valued clause-assignment hierarchy has feasible degree-$2t$ moments. On the connected fixed-gap family with $M=15360n$ clauses the first level detecting unsatisfiability is $\Theta(M)$, where $M$ is the printed clause count. At level $2M$, an imperfect matrix with mean rejection $\delta$ gives an assignment of expected fractional loss at most $3[3/2+9(1+\sqrt{2(M-1)})^2]\delta$. [Exact same-level correspondence](branches/perfect-three-device-moments-and-classical-clause-moments-at-the-same-level.md) · [Fixed-gap lower bound](branches/the-first-detecting-quantum-moment-level-for-singleton-clause-answers.md) · [Finite-level rounding](branches/rounding-imperfect-finite-word-moments-to-a-singleton-sat-word.md)
