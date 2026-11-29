@@ -65,3 +65,18 @@ class SignedPairStart:
                 if orientation >> j & 1:
                     word ^= mask
             yield word
+
+    def centered_power_signs(self, corner, exponent):
+        """Exact signs of the longest column of a centered integer matrix power."""
+        if exponent < 1:
+            raise ValueError("use a positive integer exponent")
+        side = len(self.shores[0])
+        if any(len(group) != side for group in self.shores):
+            raise ValueError("integer centering here assumes equally sized shores")
+        projection = side * np.eye(3*side, dtype=object)
+        for group in self.shores:
+            projection[np.ix_(group, group)] -= 1
+        matrix = projection @ self.blocks[corner].astype(object) @ projection
+        columns = np.linalg.matrix_power(matrix, exponent)
+        index = max(range(3*side), key=lambda i: sum(v*v for v in columns[:, i]))
+        return tuple((value > 0) - (value < 0) for value in columns[:, index])
