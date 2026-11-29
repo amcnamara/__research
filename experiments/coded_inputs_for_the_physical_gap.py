@@ -19,12 +19,12 @@ def polynomial_remainder(coefficients, modulus, p):
     return tuple(result[:degree])
 
 
-def modular_code_forms(p, n):
-    """The scalar forms at all evaluation points and all inner linear functionals."""
-    if n < 1 or p < 2 or any(p % d == 0 for d in range(2, isqrt(p) + 1)):
+def extension_tables(p, n, *, packed=False):
+    if type(n) is not int or n < 1 or type(p) is not int or p < 2 or any(
+            p % d == 0 for d in range(2, isqrt(p) + 1)):
         raise ValueError("a positive input length and prime modulus are required")
     degree = 1
-    while p ** degree < 2 * n:
+    while p ** degree < 2 * ((n + degree - 1) // degree if packed else n):
         degree += 1
     divisors = [v + (1,) for d in range(1, degree // 2 + 1)
                 for v in product(range(p), repeat=d)]
@@ -32,16 +32,26 @@ def modular_code_forms(p, n):
     modulus = next(v + (1,) for v in elements
                    if all(any(polynomial_remainder(v + (1,), divisor, p))
                           for divisor in divisors))
+    return elements, modulus
+
+
+def evaluation_powers(point, terms, modulus, p):
+    degree = len(point)
+    power = (1,) + (0,) * (degree - 1)
+    for _ in range(terms):
+        yield power
+        coefficients = [0] * (2 * degree - 1)
+        for i, x in enumerate(power):
+            for j, y in enumerate(point):
+                coefficients[i + j] += x * y
+        power = tuple(v % p for v in polynomial_remainder(coefficients, modulus, p))
+
+
+def modular_code_forms(p, n):
+    """The scalar forms at all evaluation points and all inner linear functionals."""
+    elements, modulus = extension_tables(p, n)
     for point in elements:
-        power = (1,) + (0,) * (degree - 1)
-        powers = []
-        for _ in range(n):
-            powers.append(power)
-            coefficients = [0] * (2 * degree - 1)
-            for i, x in enumerate(power):
-                for j, y in enumerate(point):
-                    coefficients[i + j] += x * y
-            power = tuple(v % p for v in polynomial_remainder(coefficients, modulus, p))
+        powers = list(evaluation_powers(point, n, modulus, p))
         for functional in elements:
             yield tuple(sum(a * b for a, b in zip(value, functional)) % p
                         for value in powers)
