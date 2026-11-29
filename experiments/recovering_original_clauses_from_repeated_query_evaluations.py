@@ -37,8 +37,8 @@ def marked_cycles(sites, marks):
     return colors, paths, checks
 
 
-def read_marked_scopes(supports):
-    _, scopes = bank_scopes(supports)
+def colored_scope_edges(scopes):
+    """Keep tokens that select exactly one arm of every incident bank."""
     for sites, indices, local in scopes:
         presence = defaultdict(lambda: [0, 0])
         for k, arms in enumerate(local):
@@ -48,6 +48,12 @@ def read_marked_scopes(supports):
         all_banks = (1 << len(indices))-1
         marks = {edge: left for edge, (left, right) in presence.items()
                  if not left & right and left | right == all_banks}
+        yield sites, indices, marks
+
+
+def read_marked_scopes(supports):
+    _, scopes = bank_scopes(supports)
+    for sites, indices, marks in colored_scope_edges(scopes):
         yield indices, marked_cycles(sites, marks)
 
 

@@ -78,7 +78,7 @@ class ObservedBanks:
         variance = tuple(diagonal[i]/hits-sum(p*p for p in means[i].values()) for i in (0, 1))
         return hits/self.mass, means, variance
 
-    def identify(self, anchor_size):
+    def identify(self, anchor_size, *, mixed_means=False):
         events = set()
         for a, b, _ in self.stars:
             choices = [set(combinations(sorted(arm.elements()), anchor_size)) for arm in (a, b)]
@@ -97,7 +97,7 @@ class ObservedBanks:
                 raise ValueError("the remaining draws violate the conditional mixture identity")
             pure = not any(variance)
             mass = probability/prod(arm[e] for arm, marks in zip(means, event) for e in marks) if pure else None
-            result[support] = (mass, means if pure else None)
+            result[support] = (mass, means if pure or mixed_means else None)
         return result
 
 
@@ -226,13 +226,14 @@ class NativeQueryBanks:
     supports: dict
 
     @classmethod
-    def read(cls, printed, anchor_size=5):
+    def read(cls, printed, anchor_size=5, *, mixed_means=False):
         printed = tuple(tuple(row) for row in printed)
         clauses, decorated, mapping = recover_printed_junctions(printed)
         pauli = recover(clauses)
         indices = remove_indices(pauli.weights)
         observed = ObservedBanks.from_signed_stars(indices.weights)
-        return cls(printed, clauses, decorated, mapping, pauli, indices, observed.identify(anchor_size))
+        return cls(printed, clauses, decorated, mapping, pauli, indices,
+                   observed.identify(anchor_size, mixed_means=mixed_means))
 
     def lift_with_loss(self, raw):
         indexed = {v: raw[abs(w)] ^ (w < 0) for v, w in self.indices.signed_name.items()}
