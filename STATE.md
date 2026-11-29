@@ -1,5 +1,9 @@
 # Research state
 
+## The Fourier equations of a perfect pivot word already exceed the verifier budget · November 29, 2026
+
+On the unmodified compact 15+15 SAT image, even a perfect word violates preferred Fourier equations of weight greater than $1.39314s$ after accounting for the uniform mean and all cancellations. The strict ordinary verifier allows fewer than $3s/32$ failures. Opposite noise biases on the true sum prove the bound. At improving compiler accuracy the nonconstant norm per row grows at least as $\exp(\Omega(1/\sqrt\eta))$. Decoding independent blocks of measured parity directions does return optimal named words on a growing frustrated torus. The four-cell control lost 92 on 11,520 ordinary rows and on both microscopic reconstructions. [Global bound and constructor](branches/the-signed-fourier-price-of-the-complete-pivot-loss.md)
+
 ## Which copied pivot labels a verified word needs · November 29, 2026
 
 On the checked complete regular SAT lift, every exterior word whose star parities repeat on base blocks is constant on each exterior cloud. With the copied-pivot partition supplied, elimination recovered the full signed quotient and scored 633,600 microscopic clauses at zero loss. Exact duplicate labels can require linear information even when their coarse grouping suffices. On a separate 28,800-row control one observable pivot orientation gave a perfect word with no supplied grouping. The same unsigned refinement stops at the exterior-pair components on the actual support-preserving tuples. [Coherence and signed quotient](branches/repeated-star-parities-rigidify-the-full-signed-socket-lift.md) · [Partition-free word and boundary](branches/which-copied-pivot-labels-a-passing-word-actually-needs.md)
