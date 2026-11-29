@@ -1,5 +1,7 @@
 # Research frontier
 
+With uniform interaction repetitions, the unconditioned matching print has a polynomial-size verified SAT readout up to inverse-polynomial distance from $t=1$. On a uniquely satisfiable family, $2^{m+1}$ erroneous explanations each pay only twelve collisions against three valid lists. This prices undersized candidate distributions at both native printers. Other interaction designs require their own mass comparison. [Sharp repetition order](branches/temperature-prices-on-the-native-matching-compiler.md)
+
 ## Native loss after protected receiver evidence decays · November 29, 2026
 
 What probability does the actual passive trajectory assign to passage after the new time-45 bound? By 48 the two-shore protected data permit a loss below $k/2$. Their exact minimum and an optimizing assignment are computable on the two receiving matchings. Which additional true donor masks or arrivals then rule out the candidate, and how often does a later word support a renewed protected interval? [Proof and native controls](branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)

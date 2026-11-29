@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Fourth-order native parity price.** The third finite difference of four log clause weights cancels their one-literal contributions. The remaining positive series gives $-\log(E/O)\sim(1-t)^4/16$. Complementing every base site sends the matching histogram to its reversal and multiplies its weight by $(E/O)^{440G}$. Together with twelve-collision competitors this determines the repetition order and the full partition scale. [Proof](../branches/temperature-prices-on-the-native-matching-compiler.md)
+
 **Two idempotents of a single addition operation.** Seven output-swapped packets have exactly the constant digits zero and one. Three degree-two outlets transmit a common phase through another such packet. At phase zero duplication and a bit swap compute Boolean products, while at phase one a two-step equation fixes every free input to digit one. This gives a linear-size degree-three lift. [Tile, circuit and return maps](../branches/a-single-port-order-for-quaternary-witness-search.md)
 
 **Native costs around receiving cycles.** A site with a nonempty protected six-bit core charges its two inactive recipients by its exact minimum over all 64 extensions. Filling connected active edges reduces the global minimum to counting unmarked paths on the receiving matchings. A two-state trace gives the full conditional generating function. A 24-state killed core gives the logarithmic lifetime of the last forced defect. [Proof and native controls](../branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)

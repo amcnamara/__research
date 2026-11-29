@@ -1,5 +1,9 @@
 # Research state
 
+## Temperature of the unconditioned matching readout · November 29, 2026
+
+On both native printers with $\epsilon=1-t\downarrow0$, the parity log odds are $\epsilon^4/16+O(\epsilon^5)$ and the reference log odds are $3\epsilon+O(\epsilon^2)$. A raw complement decodes either legal reference orientation with identical list weights. For constant error the three-channel construction needs $\Theta(G\epsilon^{-4})$ repetitions per leg in the worst case, already on uniquely satisfiable inputs. One reference group suffices. A uniform quantum sampler in this regime remains open. [Proof and absolute partition](branches/temperature-prices-on-the-native-matching-compiler.md)
+
 ## One quaternary packet order at degree three · November 29, 2026
 
 Every packet can be the same untranslated sixteen-row addition with its output bits swapped. A connected linear network of register degree three then has precisely two constant references plus one named witness per Boolean solution. Changing one input port removes the digit-one reference. At degree two a polynomial algorithm returns a word outside the valid constant references when one exists, using a nonzero cycle or exact separator counts. The known-reference balanced physical sampling criterion already holds for the single packet order. [Proof, degree boundary and literal checks](branches/a-single-port-order-for-quaternary-witness-search.md)

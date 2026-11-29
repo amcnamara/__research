@@ -1,5 +1,7 @@
 # Research strategy
 
+For the sign-balanced three-channel matching compiler at variable temperature, include both legal reference orientations in the known partition scale. Complement the base word when the reference is one, then verify its errors. This avoids an extensive reference penalty and keeps the YES readout valid. The raw parity alone approaches fair when $L(1-t)^4\to0$. [Temperature bounds and exact readouts](branches/temperature-prices-on-the-native-matching-compiler.md)
+
 On a closed degree-two addition network, test the permutation induced by a nonzero digit around a simple cycle. A reflected return fixes one digit. With consistent signs the remaining cycle test is divisibility by three after edge subdivision, which gives a bounded-width prefix sufficient for finding a new word. At degree three even one untranslated output order suffices for Boolean search outside the two known references. [Algorithm and sharp change of degree](branches/a-single-port-order-for-quaternary-witness-search.md)
 
 For the split-expander repair walk, compute the minimum compatible native loss around each receiver cycle when observing protected cores. Its two-state generating matrix prices the entire snapshot distribution. After time 48 the original passive-start shadows alone admit a completion below the largest calibrated cutoff, so a longer obstruction needs evidence of additional actual core activity, or new observations during the run. [Proof and native controls](branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)
