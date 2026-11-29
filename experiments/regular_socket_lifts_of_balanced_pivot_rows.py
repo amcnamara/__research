@@ -37,7 +37,7 @@ def bounded_shuffle(labels, rng, attempts):
 
 
 class SocketLift:
-    def __init__(self, base, copies, degree, rng=None, placements=None):
+    def __init__(self, base, copies, degree, rng=None, placements=None, by_sign=False):
         self.base = tuple(tuple(star) for star in base)
         if not self.base or not self.base[0] or len(self.base[0]) % 4:
             raise ValueError("a nonempty balanced source is required")
@@ -49,8 +49,10 @@ class SocketLift:
             raise ValueError("all stars must have the same width and distinct nonzero types")
         self.copies = copies
         self.degree = degree
+        self.by_sign = by_sign
         self.labels = []
         self.positions = defaultdict(list)
+        self.groups = defaultdict(list)
         self.clouds = {}
         self.graph = defaultdict(set)
         for star in self.base:
@@ -59,8 +61,9 @@ class SocketLift:
                 self.labels.append([0] * width)
                 for port, literal in enumerate(star):
                     self.positions[abs(literal)].append((index, port))
-        if placements is not None and set(placements) != set(self.positions):
-            raise ValueError("a placement is required for each base type")
+                    self.groups[literal if by_sign else abs(literal)].append((index, port))
+        if placements is not None and set(placements) != set(self.groups):
+            raise ValueError("a placement is required for each occurrence group")
         if rng is None:
             rng = SystemRandom()
         attempts = (16 * width * len(self.labels)).bit_length()
@@ -71,16 +74,25 @@ class SocketLift:
                 raise ValueError("type occurrence count must be divisible by the degree")
             self.clouds[site] = range(first, first + count)
             first += count
+        for group, ports in sorted(self.groups.items()):
+            cloud = self.clouds[abs(group)]
+            quotas = [degree] * len(cloud)
+            if by_sign:
+                positive = len(self.groups.get(abs(group), ()))
+                whole, extra = divmod(positive, len(cloud))
+                quotas = [whole + (i < extra) for i in range(len(cloud))]
+                if group < 0:
+                    quotas = [degree - quota for quota in quotas]
             if placements is None:
-                indices = [i for i in range(count) for _ in range(degree)]
+                indices = [i for i, quota in enumerate(quotas) for _ in range(quota)]
                 if not bounded_shuffle(indices, rng, attempts):
                     raise TimeoutError("fair-bit shuffle exhausted its cap")
             else:
-                indices = placements[site]
-                if Counter(indices) != dict.fromkeys(range(count), degree):
-                    raise ValueError("each clone must occur exactly degree times")
+                indices = placements[group]
+                if Counter(indices) != {i: quota for i, quota in enumerate(quotas) if quota}:
+                    raise ValueError("each clone must use its exact socket quota")
             for (index, port), offset in zip(ports, indices, strict=True):
-                clone = self.clouds[site][offset]
+                clone = cloud[offset]
                 self.labels[index][port] = clone
                 self.graph[~index].add(clone)
                 self.graph[clone].add(~index)
@@ -106,9 +118,10 @@ class SocketLift:
         j, v = second
         a, x = self.edge(first)
         b, y = self.edge(second)
-        if (a == b or x == y or
-                abs(self.base[i // self.copies][u]) != abs(self.base[j // self.copies][v])):
-            raise ValueError("need distinct stars and clones of the same base type")
+        source = self.base[i // self.copies][u]
+        target = self.base[j // self.copies][v]
+        if a == b or x == y or abs(source) != abs(target) or (self.by_sign and source != target):
+            raise ValueError("need distinct stars and clones from the same occurrence group")
         for left, right in ((a, x), (b, y)):
             self.graph[left].remove(right)
             self.graph[right].remove(left)
@@ -126,7 +139,7 @@ class SocketLift:
         if length < 2 or budget < 0:
             raise ValueError("invalid cycle cutoff or repair budget")
         switches = []
-        for ports in self.positions.values():
+        for ports in self.groups.values():
             for port in ports:
                 while self.on_short_cycle(port, length):
                     if len(switches) >= budget:
@@ -156,7 +169,7 @@ class SocketLift:
             return v
 
         switches = []
-        for ports in self.positions.values():
+        for ports in self.groups.values():
             anchor = ports[0]
             for other in ports[1:]:
                 a = find(component[~anchor[0]])
@@ -171,7 +184,8 @@ class SocketLift:
 
 
 def parameters(stars, degree=2**27, deviation=Fraction(147, 10**6),
-               repair_fraction=Fraction(1, 2**25), log_two_upper=Fraction(694, 1000)):
+               repair_fraction=Fraction(1, 2**25), log_two_upper=Fraction(694, 1000),
+               by_sign=False):
     """Compute a polynomial lift size using rational tests for the two bad events."""
     if stars < 1 or degree < 2 or degree % 2 or deviation <= 0 or repair_fraction <= 0:
         raise ValueError("invalid lift parameters")
@@ -187,14 +201,22 @@ def parameters(stars, degree=2**27, deviation=Fraction(147, 10**6),
             break
     else:
         raise ValueError("logarithm upper bound was too close to certify")
-    rate = 15 * deviation**2 - 60 * log_two_upper / degree
+    rate = (60 if by_sign else 15) * deviation**2 - 60 * log_two_upper / degree
     if rate <= 0:
         raise ValueError("degree does not pay for the uniform word bound")
     delta = max(60, degree)
+    minimum_length = 4
+    if by_sign:
+        # A radius-2j tree around one star has at least (59 * (D-1))^j stars.
+        growth = 59 * (degree - 1)
+        level = growth
+        while level * repair_fraction < 1:
+            minimum_length += 4
+            level *= growth
     copies = degree * (((stars + 1)**4 + degree - 1) // degree)
     while True:
         total = stars * copies
-        length = 4
+        length = minimum_length
         while delta**(8 * (length + 1)) <= copies:
             length += 1
         budget = min(int(repair_fraction * total), copies // (4 * length))
@@ -221,18 +243,27 @@ def fixed_yes(degree, rows_per_pivot=30):
 
 
 def randomized_rows(base, rng=None, degree=2**27, deviation=Fraction(147, 10**6),
-                    repair_fraction=Fraction(1, 2**25), log_two_upper=Fraction(694, 1000)):
+                    repair_fraction=Fraction(1, 2**25), log_two_upper=Fraction(694, 1000),
+                    by_sign=False):
     """One-sided randomized reduction from connected, pure 15+15 stars to signed triples."""
     base = tuple(tuple(star) for star in base)
     if not base or any(len(star) != 60 for star in base):
         raise ValueError("the source must contain pure 30-row pivots")
     copies, length, budget = parameters(len(base), degree, deviation, repair_fraction,
-                                        log_two_upper)
+                                        log_two_upper, by_sign)
     try:
-        lift = SocketLift(base, copies, degree, rng=rng)
+        lift = SocketLift(base, copies, degree, rng=rng, by_sign=by_sign)
     except TimeoutError:
         return fixed_yes(degree)
     if lift.remove_short_cycles(length, budget) is None:
         return fixed_yes(degree)
     lift.join_components()
     return iter(ordinary_rows(tuple(lift.materialize())))
+
+
+def sign_stratified_rows(base, rng=None):
+    """Small fixed degree obtained by rounding the positive occurrence quota of each clone."""
+    return randomized_rows(base, rng=rng, degree=29_236_594,
+                           deviation=Fraction(153974692877, 10**15),
+                           repair_fraction=Fraction(1, 2**50),
+                           log_two_upper=Fraction(69314718056, 10**11), by_sign=True)

@@ -1,8 +1,8 @@
 # A regular exterior shore in the randomized balanced gap reduction
 
-There is a one-sided randomized polynomial-time reduction from SAT to connected signed ordinary triples with 15 positive and 15 negative rows at each pivot and **exactly 134,217,728 occurrences at every exterior variable**. The incidence girth of the ordinary triples is \(\Omega(\log(s+2))\), where \(s\) is their number. Each pivot has 60 distinct exterior variables. On a YES input every output has a perfect word with fewer than \(2^{-50}s\) even-parity literal triples, all on the inactive pivot sides. On a NO input the minimum loss exceeds \((3/32+0.0000047116)s\) with probability at least \(13/16\). The reduction also works for the two full native printers with the original \(3s/32\) cutoff. Its large constants are fixed independently of the SAT input.
+There is a one-sided randomized polynomial-time reduction from SAT to connected signed ordinary triples with 15 positive and 15 negative rows at each pivot and **exactly 29,236,594 occurrences at every exterior variable**. The incidence girth of the ordinary triples is \(\Omega(\log(s+2))\), where \(s\) is their number. Each pivot has 60 distinct exterior variables. On a YES input every output has a perfect word with fewer than \(2^{-50}s\) even-parity literal triples, all on the inactive pivot sides. On a NO input the minimum loss exceeds \((3/32+1.4980\cdot10^{-12})s\) with probability at least \(13/16\). A simpler version at degree \(2^{27}=134,217,728\) gives a larger margin of \(0.0000047116s\). The reduction also works for the two full native printers with the original \(3s/32\) cutoff. Its large constants are fixed independently of the SAT input.
 
-For NO loss approaching the extremal fraction \(\mu=h_{15}(1/4)\), exterior degree of order \(\epsilon^{-2}\) is necessary and sufficient to reach \(\mu-\epsilon\) on growing-girth families under this randomized reduction. The available leading coefficients range from \(0.0211223\ldots\) in the necessary bound to \(4\log 2\) in the sufficient bound. At the fixed verifier threshold the earlier all-signing constructor works through degree 890,378 for sufficiently large girth. These results leave an interval of degrees and the general input-only constructor open. [Exterior Gaussian upper bound on loss](rounding-the-exterior-pairs-before-optimizing-thirty-pivot-rows.md)
+For NO loss approaching the extremal fraction \(\mu=h_{15}(1/4)\), exterior degree of order \(\epsilon^{-2}\) is necessary and sufficient to reach \(\mu-\epsilon\) on growing-girth families under this randomized reduction. The available leading coefficients range from \(0.0211223\ldots\) in the necessary bound to \(\log 2\) in the sufficient bound. At the fixed verifier threshold the earlier all-signing constructor works through degree 890,378 for sufficiently large girth. These results leave an interval of degrees and the general input-only constructor open. [Exterior Gaussian upper bound on loss](rounding-the-exterior-pairs-before-optimizing-thirty-pivot-rows.md)
 
 ## Preserve every coherent word and price every other word
 
@@ -66,3 +66,42 @@ For any small fixed \(\epsilon>0\), take the base and repair errors \(O(\epsilon
 If a bounded-error polynomial-time quantum algorithm outputs a strictly passing word on every reduced YES input, amplify its success, then run the original verifier. On SAT inputs completeness can exceed \(2/3\), and on unsatisfiable inputs false acceptance is at most \(3/16\). The supplied reduction randomness is classical and can be used inside BQP. Such a constructor would therefore put SAT in BQP and give \(P=NP\) under the external premise \(P=\mathrm{BQP}\). Constructing it remains open.
 
 The checker exhausts 1,296 four-type placements and all 256 clone words, records all 1,280 conditional exposure ranges on a mixed-sign example, and attains width two. On three regular lifts 21 switches remove every cycle of length at most six. On a connected 7,320-clause output, a coherent word loses zero and an independently chosen exterior loses 681 after optimizing its pivots. The two original five-row printers reproduce these losses in 644,160 microscopic row evaluations after gauge and name changes. These are finite tests of the operations. The stated degree and asymptotic soundness use the inequalities above. [Regular lift and row generator](../experiments/regular_socket_lifts_of_balanced_pivot_rows.py) · [Reproducible checks](../experiments/check_regular_socket_lifts_of_balanced_pivot_rows.py)
+
+## Match positive and negative occurrences separately
+
+Let a type \(v\) have \(K=Ld_v/D\) clones and \(S_+=Ld_v^+\) positive ports. Give each clone \(i\) either \(\lfloor S_+/K\rfloor\) or \(\lceil S_+/K\rceil\) positive sockets, using the larger count on the first \(S_+\bmod K\) clones. Its other sockets are negative. Match the two groups separately. This preserves both total degrees and all coherent literal truth vectors.
+
+For an arbitrary clone word \(x\), the positive and negative occurrences may now have different mean bits. Let \(p\) be the unweighted clone mean, \(p_\sigma\) the socket-weighted mean at sign \(\sigma\), and \(S_\sigma\) the size of that sign group. Omit empty groups. In the positive quota write \(q_i=\lfloor S_+/K\rfloor+h_i\). The two signed discrepancies \(S_\sigma(p_\sigma-p)\) sum to zero and the positive one equals \(K\operatorname{Cov}_i(h_i,x_i)\). The covariance of two zero-one variables under the uniform clone index has magnitude at most \(1/4\). Thus
+\[
+ \sum_\sigma S_\sigma|p_\sigma-p|\le K/2 .
+\]
+Independence between different base names within a star is preserved. Replacing every sign-specific bit mean by \(p\) via independent monotone couplings costs at most the sum of the absolute changes, because each coordinate changes optimized loss by at most one. Summing \(K/2\) over types and dividing by \(30P\) charges at most \(1/D\). The original product decoder using the unweighted means still applies.
+
+Now reveal minority positions separately in each **signed** group. Exchanging two placements at the same sign moves one literal from false to true and the other from true to false. At any values of the other ports, optimizing its pivot makes each star cost nonincreasing in the truth of that literal. Its change is zero or one in the appropriate direction. The sum therefore changes by at most one in magnitude. Conditional expectation at the next reveal has range at most one. The \(30P\) exposure bound is unchanged, so the bad-event probability becomes
+\[
+ \exp[-60P(a^2-\log(2)/D)].
+\]
+This is an estimate on the original minimized star scores, including the dependence between both critical counts within a pivot.
+
+Use only switches within one signed group. Each nonempty group has at least \(L\) ports. The cycle count, existence of a distant partner, and the zero-new-short-cycles argument all apply. A switch now costs at most one old failure and preserves each clone's positive and negative counts. For a base type having both signs, there is at least one clone with both positive and negative sockets. In fact the positive quotas are consecutive integers, sum strictly between \(0\) and \(KD\), and \(D\ge2\). The component containing such a clone links every component meeting the same type through a common signed group, possibly in two steps. The signed-group graph of components is consequently connected by the previous base connectivity argument.
+
+The join cost can be made arbitrarily small at fixed degree. For \(g\ge4j\), paths from a star through distance \(2j\) do not meet again in the graph with the short cycles removed. Two distinct paths would give a cycle of length at most \(4j\). At depth \(2j\) there are at least \([59(D-1)]^j\) distinct stars. Include the fixed condition \([59(D-1)]^{\lfloor g/4\rfloor}\ge1/\tau\) when choosing \(L\). At most \(\tau P\) switches remove short cycles and fewer than \(\tau P\) join the remaining components. Their combined normalized cost is at most \(\tau/15\). The shuffle cap, logarithmic girth, fallback and \(13/16\) probability still hold. The inverse price above a final fraction \(b\) is now \(b+1/D+a+\tau/15\).
+
+Set \(\delta=\mu-3/32\). In the limit of arbitrarily small fixed base and repair errors, this proof certifies any even degree with
+\[
+  \delta>1/D+\sqrt{\log(2)/D}.
+\]
+The first even integer satisfying this specific bound is **29,236,594**. For \(D=29,236,594\) take
+\[
+ a=153974692877/10^{15},\qquad \tau=\eta=2^{-50}.
+\]
+Using \(0.69314718056\) as a rational upper bound for \(\log 2\) gives positive tail coefficient \(2.89195\cdot10^{-14}\) and
+\[
+ \mu-3/32-1/D-a-77\eta-\tau/15
+   =1.4980619249\ldots\cdot10^{-12}.
+\]
+The pure reverse inequality through the original PCP also survives at \(h_{15}(1/4-2^{-39})\). For \(D-2\) the value \((D-2)(\delta-1/(D-2))^2\) is strictly below the first 16 terms of the positive series \(2\sum_{j\ge0}3^{-2j-1}/(2j+1)=\log2\). The right side of the displayed degree condition decreases in \(D\). This locates the boundary of the estimate. The best degree obtainable by any reduction is open.
+
+At a target loss \(\mu-\epsilon\), choose \(a=(1-\sqrt\epsilon)\epsilon\), base and repair errors \(o(\epsilon^{3/2})\), and an even \(D\) just above \((1+\sqrt\epsilon)\log(2)/a^2\). Then \(1/D=O(\epsilon^2)\) and \(\limsup_{\epsilon\downarrow0}\epsilon^2 D\le\log 2\). This improves the sufficient coefficient while retaining the \(\epsilon^{-2}\) scale required by the exterior rounding result.
+
+The signed checker exhausts 117,782 quota words and attains the bias bound 112 times. It tests 576 signed layouts, 36,864 exchanges including 8,320 with unit change, and all 64 product prices of the focal clone words. Eleven joins in a source with mixed and single-sign clones and 183 short-cycle repairs retain all prescribed signed degrees. Both native printers give losses zero and 59 on 720 old clauses in 63,360 microscopic evaluations. The degree endpoint is a rational inequality, separate from these miniature prints. [Signed layout, endpoint, and native checks](../experiments/check_signed_socket_quotas_on_the_balanced_shore.py) · [Full signed row generator](../experiments/regular_socket_lifts_of_balanced_pivot_rows.py)
