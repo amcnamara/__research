@@ -1,5 +1,9 @@
 # Research state
 
+## A near-minimum bias law can be harder to find than a perfect word · November 29, 2026
+
+Choosing the exterior law within a fixed small allowance above the sharp total deficit is NP-hard even with arbitrary singleton biases, connected pair-linear scopes, growing ordinary incidence girth, and the compact reduction's exterior density and all-word demand bounds. The two sampler promises have an input-only perfect word on both microscopic encodings. Every positive sampler instance has a certificate of 2,048 named exterior words. On the opposite promise every eligible independent-component law passes with probability at most $\exp[-\Omega(s/\sqrt{\log(s+3)})]$. The hard inputs here encode matching. Constructing a passing word on the entire compact SAT image remains open. [Guarded joint cells](branches/guarding-all-four-critical-corners-before-pivot-selection.md) · [High-girth transfer and fixed list](branches/arbitrary-pair-probabilities-on-a-high-girth-pivot-lift.md)
+
 ## Learning dispersed parity errors on one connected exterior · November 29, 2026
 
 Two observed pivot comparisons sharing three sites give a vote on their remaining pair. On a linear, connected regular source with distinct marked supports, strict edge majorities recover a perfect word despite a positive minimum density of errors spread across the single exterior component. A Cayley expander version permits arbitrary corruption of $1/1024$ of all votes at the original degree. Integer signed-walk powers then give original loss at most $17s/256<3s/32$. The actual spaced SAT lift has no exterior pair derivation using at most $H/2$ comparisons, even with all 225 opposite-bank choices per pivot. [Three-site majority and the SAT-image obstruction](branches/learning-one-connected-exterior-from-overlapping-four-site-comparisons.md) · [Signed expander readout](branches/signed-vote-recovery-at-the-original-verifier-on-cayley-expanders.md)
