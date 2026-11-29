@@ -1,5 +1,7 @@
 # Quantum moment levels for singleton answers to the three-copy clause test
 
+The first detecting level on this family is $\Theta(M)$. At perfect acceptance there is a level-preserving correspondence with classical moments on the seven legal assignments to each individual clause. It also improves the lower cutoff below from $\lfloor w/18\rfloor$ to $\lfloor w/6\rfloor$ by tensoring independent copies. [Exact correspondence and universal upper bound](perfect-three-device-moments-and-classical-clause-moments-at-the-same-level.md)
+
 On the connected proper five-occurrence NO formulas with $M=15360n$ clauses constructed from twelve signed XOR layers, every word level through a positive constant times $M$ accepts a perfect three-device singleton strategy in the relaxation. The lower bound uses all positive semidefinite constraints and all projector-word identities at that level. In particular it applies to a hierarchy allowed to use all three devices jointly. These very same NO formulas admit an actual perfect pair of quantum responders. Their minimum classical fractional loss is at least $1/17694720$. [Expanding guarded family and its two-device strategy](many-nonsignalling-clause-responders-on-the-same-two-device-quantum-gap.md)
 
 ## The hierarchy and the observations it must pass
