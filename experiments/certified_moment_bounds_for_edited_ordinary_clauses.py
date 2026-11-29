@@ -166,9 +166,9 @@ def certify_old(clauses, level, *, accuracy=F(1,1 << 22), step_limit=None, enume
     return ScoreBounds(max(0,ceil(m*(1-upper)/8)),hi,word,"Boolean moments",count)
 
 
-def numbered_result(parities, level, **options):
+def numbered_result(parities, level, *, solver=certify_old, **options):
     clauses,gates,rows = recover_source(parities)
-    result = certify_old(clauses,level,**options)
+    result = solver(clauses,level,**options)
     m,lo,hi = len(clauses),result.lower,result.upper
     interval = (F(4*gates+2*lo,rows),
                 F(4*gates+2*hi,rows)+2*(m+F(4*hi,3))/(497*rows)+F(1,1<<123))
@@ -176,9 +176,9 @@ def numbered_result(parities, level, **options):
     return result, interval, center
 
 
-def anonymous_result(microscopic_clauses, level, **options):
+def anonymous_result(microscopic_clauses, level, *, solver=certify_old, **options):
     source = decode_native(microscopic_clauses)
-    result = certify_old(source.clauses,level,**options)
+    result = solver(source.clauses,level,**options)
     interval = energy_interval(source,result.lower,result.upper)
     center = sum(interval)/2 if (interval[1]-interval[0])*(1<<25) <= 1 else None
     return result, interval, center
