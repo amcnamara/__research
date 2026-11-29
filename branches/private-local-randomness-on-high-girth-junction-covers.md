@@ -4,6 +4,8 @@ There are pairs of connected, bounded-degree ordinary source formulas of logarit
 
 The locality graph here is the **source incidence graph** carrying the exact contracted three-bit clause weights. The statistic and importance moment concern the entire printed law, with any conditional completion of the reported source bits. The original microscopic printer also has a common retained anchor. Allowing unrestricted communication through that anchor changes the locality graph. [Native law and readout](sat-loss-at-five-row-private-junctions.md) · [Ordinary covers with identical deterministic messages](ordinary-signed-covers-with-identical-junction-messages.md)
 
+The word and physical-moment obstruction also holds on the microscopic graph for $p\le c\log s$ coherent native cost layers and local mixers, with globally fitted common angles, at a sufficiently small $c>0$. Fixing the hub's control history recovers a bounded-propagation circuit on the punctured print, and the full estimate pays for both coherent histories and angle selection on concealed names. [Physical common-anchor proof](coherent-anchor-pulses-on-matched-native-verifier-covers.md)
+
 ## A dense high-girth source with a short spanning tree
 
 Let \(D=3072\), let \(n\) be sufficiently large and odd, and put \(L=\lfloor(\log_{6145} n)/2\rfloor\). Start with scopes \((v,2v,2v+1)\) for \(1\le v\le(n-1)/2\). The incidence graph of these scopes is a tree. It contains every variable, has source degrees at most two, and all its sites lie within \(2\lceil\log_2(n+1)\rceil+1\) incidence edges of the root. Retain these scopes throughout.
