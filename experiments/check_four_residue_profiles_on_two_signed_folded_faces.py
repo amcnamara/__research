@@ -6,6 +6,8 @@ from itertools import combinations, permutations, product
 from math import comb, prod
 from random import Random
 
+import networkx as nx
+
 from check_imperfect_whole_star_fibers import cyclic_cells
 from check_pivots_from_received_row_parities import faces
 from check_sat_loss_at_five_row_junctions import print_native
@@ -55,6 +57,7 @@ def observed(ports,colors,truth):
     values = Counter()
     critical = 0
     even = 0
+    even_character = 0
     total = 0
     for first,second,weight in ports:
         a,sa = fold(first)
@@ -63,7 +66,9 @@ def observed(ports,colors,truth):
         values[(sa*colors[a]+sb*colors[b])%4] += weight
         critical += weight*int(sa*truth[a] < 0 and sb*truth[b] < 0)
         even += weight*int(colors[a]%2 == 0)
-    return [F(values[t],total) for t in range(4)],F(critical,total),F(even,total)
+        if colors[a]%2 == colors[b]%2 == 0:
+            even_character += weight*sign((colors[a]+colors[b])%4 == 2)
+    return [F(values[t],total) for t in range(4)],F(critical,total),F(even,total),F(even_character,total)
 
 
 def face_checks(rng):
@@ -74,16 +79,16 @@ def face_checks(rng):
     tested = 0
     r = F(3,4)
     for beta in range(128):
-        if beta.bit_count()%2:
-            continue
         eigenvalues = []
         for f,ports in zip((forced,complement),laws):
             total = sum(w for _,_,w in ports)
             value = F(sum(w*sign((beta&(a^b)).bit_count()%2) for a,b,w in ports),total)
             assert value == sign((beta&f).bit_count()%2)*r**((beta&(127^f)).bit_count())
             eigenvalues.append(value)
-        assert eigenvalues[0]*eigenvalues[1] == r**beta.bit_count()
-        assert abs(eigenvalues[0]-eigenvalues[1]) <= 1
+        parity = sign(beta.bit_count()%2)
+        assert eigenvalues[0]*eigenvalues[1] == parity*r**beta.bit_count()
+        gap = abs(eigenvalues[0]-parity*eigenvalues[1])
+        assert gap == abs(r**((beta&forced).bit_count())-r**((beta&complement).bit_count())) <= 1
         tested += 1
     beta1,beta2 = forced,complement | 1
     def soft(x):
@@ -102,7 +107,7 @@ def face_checks(rng):
     for i in range(48):
         colors = {v:rng.choice((0,2) if i%3 == 0 else (1,3) if i%3 == 1 else range(4)) for v in range(64)}
         truth = {v:1 if t == 1 else -1 if t == 3 else rng.choice((-1,1)) for v,t in colors.items()}
-        m,q,p = zip(*(observed(ports,colors,truth) for ports in laws))
+        m,q,p,even_mean = zip(*(observed(ports,colors,truth) for ports in laws))
         phi = [mass[0]-mass[2] for mass in m]
         assert p[0] == p[1] and abs(phi[0]-phi[1]) <= 2-p[0]
         assert all(row[1] == row[3] for row in m)
@@ -110,6 +115,10 @@ def face_checks(rng):
         delta = 1+prod(phi)**15
         cost = demand_price([q[0]]*15+[q[1]]*15)/30
         assert cost <= F(107,500)*delta
+        even_difference = abs(even_mean[0]-even_mean[1])
+        odd_sum = abs(4*(q[0]+q[1])-2)
+        assert abs(phi[0]-phi[1]) <= 2*(1-p[0])+even_difference
+        assert cost <= F(941,10000)*delta+(even_difference+odd_sum)/8
         star = [power_sum(law,15) for law in m]
         target = sum(star[0][j]*star[1][(2-j)%4] for j in range(4))
         second = prod(sum(sign(t%2)*law[t] for t in range(4)) for law in m)**15
@@ -131,6 +140,42 @@ def constants():
     assert r1 > F(3,10**6) and r2 > F(7,10**7)
     assert F(107,250)*F(21,100)+F(19,5000)+F(1,100000)+F(4,2**48) < F(3,32)
     return h,r1,r2
+
+
+def sharpened_price():
+    coefficient = F(941,10000)
+    split = F(81,100)
+    h = demand_price([F(1,4)]*30)/30
+    assert h == F(27065987806868645,288230376151711744)
+    assert (3-2*split-split**2)/8 < h < coefficient*(1-split**30)
+    assert coefficient*(1+2*split) > F(1,8)
+    # The binomial tail product is maximal at equal probabilities with this sum.
+    probabilities = [F(i,12) for i in range(13)]
+    for n,a,b in product((1,2,5,15),probabilities,probabilities):
+        for k in range(1,n+1):
+            def tail(p):
+                return sum(comb(n,j)*p**j*(1-p)**(n-j) for j in range(k,n+1))
+            assert tail(a)*tail(b) <= tail((a+b)/2)**2
+    variants = 0
+    for qs in ((F(1,10),F(1,2),F(3,4),F(1,3)), (F(2,5),F(1,7),F(8,9),F(1,11))):
+        mass = {word:prod(q if bit else 1-q for q,bit in zip(qs,word)) for word in product(range(2),repeat=4)}
+        price = {word:min(sum(word[:2]),sum(word[2:])) for word in mass}
+        mean = sum(mass[w]*price[w] for w in mass)
+        var = sum(mass[w]*(price[w]-mean)**2 for w in mass)
+        replacement = sum(mass[w]*q*(1-q)*(price[w[:i]+(0,)+w[i+1:]]-price[w[:i]+(1,)+w[i+1:]])**2
+                          for i,q in enumerate(qs) for w in mass)
+        assert var <= replacement <= len(qs)*F(1,4)
+        variants += 1
+    displacement = F(3,2000)
+    width = F(1,2)+2*coefficient
+    assert F(913,10000)**2 > F(1,120)
+    variance = (F(913,10000)+coefficient)**2
+    rate = displacement**2/(2*(variance+width*displacement/3))
+    rate -= F(60*1792,1000*3571320)+5*F(501,10**14)
+    assert rate > F(2,10**6)
+    assert 2*coefficient*F(49,100)+displacement+F(1,100000)+F(4,2**48) < F(3,32)
+    assert 2*coefficient*F(498,1000)+F(1,100000) < F(3,32)
+    return h,variants,rate
 
 
 def modular_elimination(rng):
@@ -203,12 +248,25 @@ def omission_source():
 
 def printers(rng):
     good,target,costs = omission_source()
-    bad = cyclic_cells(61,14)
+    # Each base edge has two copies. Exchange one equally signed endpoint
+    # across sheets on a cycle, retaining every local signed occurrence.
+    base = cyclic_cells(61,14)
+    stride = max(abs(v) for row in base for v in row)
+    bad = []
+    for sheet in range(2):
+        for i,row in enumerate(base):
+            bad.append(tuple((1 if v>0 else -1)*(abs(v)+stride*(sheet^int(i==0 and j==1)))
+                             for j,v in enumerate(row)))
+    incidence = nx.Graph()
+    incidence.add_edges_from((abs(p),abs(v)) for p,a,b in bad for v in (a,b))
+    assert nx.is_connected(incidence)
+    assert Counter(tuple((1 if v>0 else -1)*((abs(v)-1)%stride+1) for v in row)
+                   for row in bad) == Counter({r:2*n for r,n in Counter(base).items()})
     adverse = SignedFourChecks(bad)
     colors = dict.fromkeys(adverse.sites,1)
     assert set(adverse.profile(colors).values()) == {2}
     baseline,word = adverse.round_word(colors)
-    assert baseline == 14*61 and 32*baseline > 3*len(bad)
+    assert baseline == 28*61 and 32*baseline > 3*len(bad)
     outputs = []
     for decorated in (False,True):
         source = [r for block in print_native(good,decorated)[2] for r in block]
@@ -227,8 +285,9 @@ def printers(rng):
 
 if __name__ == "__main__":
     rng = Random(39481)
-    print("Actual even-set eigenvalues, opposite kernel means and mixed-color star laws",face_checks(rng),flush=True)
+    print("Actual even and odd eigenvalues, opposite kernel means and mixed-color star laws",face_checks(rng),flush=True)
     print("Finite balance threshold and fixed-quota exponents",constants(),flush=True)
+    print("Opposite-bank cap and 49 percent verifier rounding",sharpened_price(),flush=True)
     print("Mod-four elimination versus all candidate words",modular_elimination(rng),flush=True)
     print("Exact unrestricted target on the complete signed triangle pair",inconsistent_two_face_target(),flush=True)
-    print("All compatible omission words and two hidden signed-printer controls",printers(rng),flush=True)
+    print("All compatible omission words and connected two-sheet signed-printer controls",printers(rng),flush=True)
