@@ -1,5 +1,9 @@
 # Research state
 
+## Repairing Gaussian words on high-girth signed clauses · November 29, 2026
+
+Every proper signed ternary source with maximum occurrence 110 and incidence girth at least 518 now has a deterministic polynomial-time word losing fewer than $3s/32$ clauses. Both shuffled five-row prints have verified completions. One round of positive-gain flips on a greedy independent set works even with $2^{-16}$ of occurrences at sites with cyclic radius-258 neighborhoods. At degree 111 a balanced, perfectly satisfiable cover has exponentially small passing probability under the specified fair one-round procedure. [Proof, finite-bit version and literal controls](branches/repairing-a-gaussian-clause-word-on-an-independent-set.md)
+
 ## Counting witnesses from a cube-root schedule of prime fields · November 29, 2026
 
 For independent projective activities on an arbitrary three-literal formula the weighted witness sum is nonzero with probability at most \(\exp[-N/(224(q+1)^3)]\). Connected formulas of maximum occurrence eight attain the exponent over every finite field. At the single schedule \(p(N)=\min\{p\text{ prime}:p\ge32N^{1/3}\}\), computing the exact score with probability at least two thirds on each connected bounded-occurrence formula is equivalent, by bounded-error polynomial-time reductions, to computing its full integer witness count on arbitrary inputs. A uniform quantum evaluator remains an additional premise. [Uniform support bound](branches/the-cube-root-field-threshold-at-unrestricted-clause-occurrence.md) · [Prime-field integer reduction](branches/integer-counts-from-prime-field-scores-at-the-cube-root.md)
