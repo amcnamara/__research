@@ -132,8 +132,8 @@ def reference_charts(target):
 class OrderedOldFormula:
     """Recover an ordered clause matrix and its actual old wire names in each reference chart."""
 
-    def __init__(self, geometry):
-        self.graph, hubs, self.final_hubs = received_reference(geometry)
+    def __init__(self, geometry, *, reference=None):
+        self.graph, hubs, self.final_hubs = received_reference(geometry) if reference is None else reference
         self.clauses = geometry.final_clauses
         old = {abs(x) for clause in self.clauses.values() for x in clause}
         self.operand_hubs = {v: [] for v in old}
