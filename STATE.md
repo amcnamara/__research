@@ -1,5 +1,9 @@
 # Research state
 
+## A five-ninths passing chart on the cold selector torus · November 29, 2026
+
+Among all 262,144 raw-half and clause-half residue tables, exactly 20 have a strict local majority throughout the bulk. Ten pass the native verifier under their full clamped laws at every original benchmark strength. Sixteen nonuniform charts admit compact work-preserving cut improvements, so the unforced scan occupies fixed positive Hamming neighborhoods of their union for only bounded total time through an exponential horizon, from any state. The remaining \(4/9\) square and \(5/9\) cross cost at least \(2/7\) equality cut per finite changed site on the affine cover. Sufficient time near the cross gives an actual pass. [Classification, physical repairs and pathwise bounds](branches/which-three-residue-selector-patterns-can-persist.md)
+
 ## Parent arity on three-partite exact covers · November 29, 2026
 
 A connected degree-three hypergraph has \(2r\) given matchings that cover every triple. Fewer than \(r\) valid parents cannot create an absent column type, while two rounds with \(r\) parents generate every witness. On a 34,400-bit proper source a child allowed to insert new triples beyond its entire parent union needs 138 insertions to reach a first column with three parents and 142 to reach every witness. Two parents need 396 and 404. Directly reusable independent fair masks have their own logarithmic arity threshold. [Construction and full costs](branches/prescribed-parent-arity-in-three-partite-exact-covers.md) · [Exact insertion budgets and fair parents](branches/repairing-the-union-of-exact-cover-parents.md)

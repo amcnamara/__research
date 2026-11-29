@@ -1,5 +1,9 @@
 # Research frontier
 
+## Does the cold scan approach the five-ninths selector cross? · November 29, 2026
+
+All strict tables visible in the two half labels and the residues modulo three are classified. A finite change with consistent linear parts pays at least \(2/7\) cut per site on the surviving square and cross. Actual first entry from microscopic zero, changes with nontrivial linear returns, and passage away from these tables remain to be priced. [Benchmarked visible charts](branches/which-three-residue-selector-patterns-can-persist.md)
+
 ## Mixed signed leaf bonds beyond the tree threshold · November 29, 2026
 
 At degrees 10 bare and 14 decorated, distant switched pins can change a root probability by a constant even though the pinned examples have polynomial exact forest completion. Can full access to the signs and pins give a polynomial native sampler on cyclic, growing-width cores at these same degrees, including frustrated signings? A positive result must price the complete physical law. The boundary lower bound already determines the cost of committing roots before reading their switches. [Uniform range and first excluded degrees](branches/summing-private-leaves-on-mixed-sign-native-expanders.md)
