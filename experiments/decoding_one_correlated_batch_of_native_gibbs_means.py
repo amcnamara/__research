@@ -6,11 +6,12 @@ from functools import cache, reduce
 from itertools import product
 from math import comb, gcd
 
+from full_support_on_regular_column_directions import echelon
 from reprinting_ordinary_loss_at_binary_rank import proper_rows
 from subfield_lines_for_affine_full_support_words import ExtensionField
 from weak_literal_advice import polynomial_roots
 from weak_numerical_lists_for_isolated_sat_measurements import (
-    isolated_formula, printed_record, residue_print,
+    conditional_matrix, digits, dot, isolated_formula, printed_record, residue_print,
 )
 
 
@@ -186,6 +187,51 @@ class AffineBatch:
         field = self.pad_field
         return field.mul(address, field.evaluate(coeffs, address)) % 3
 
+    def iid_groups(self, capacity):
+        """Minimum partition into groups of independent padding evaluations of bounded size."""
+        if type(capacity) is not int or capacity < 1:
+            raise ValueError("a device must have at least one input position")
+        size = len(self.masks)
+        if self.locality == 1 or capacity == 1:
+            return [(z,) for z in range(size)]
+        field = self.pad_field
+        rows = [(1, *(field.mul(p, basis) % 3
+                      for p in field.powers_of(z, self.locality)[1:] for basis in field.powers))
+                for z in range(size)]
+        width = len(rows[0])
+        rank = min(capacity, len(echelon(rows, width, 3)[1]))
+        # Translation transitivity attains the whole-set density bound in matroid partition.
+        classes = [set() for _ in range((size+rank-1)//rank)]
+        def independent(indices):
+            if len(indices) > rank:
+                return False
+            return len(echelon([rows[i] for i in indices], width, 3)[1]) == len(indices)
+
+        for root in range(size):
+            # A shortest exchange path inserts the new address, moving one old address per arc.
+            queue, parent = [root], {root: None}
+            for x in queue:
+                destination = next((j for j, group in enumerate(classes)
+                                    if x not in group and independent(group | {x})), None)
+                if destination is not None:
+                    classes[destination].add(x)
+                    while parent[x] is not None:
+                        previous, j = parent[x]
+                        classes[j].remove(x)
+                        classes[j].add(previous)
+                        x = previous
+                    break
+                for j, group in enumerate(classes):
+                    if x in group:
+                        continue
+                    for y in sorted(group):
+                        if y not in parent and independent((group-{y}) | {x}):
+                            parent[y] = (x, j)
+                            queue.append(y)
+            else:
+                raise ArithmeticError("the translated bases did not cover the padding rows")
+        return [tuple(sorted(group)) for group in classes]
+
     def decode(self, digits, advantage, verify):
         if len(digits) != len(self.masks) or any(v not in (0, 1, 2) for v in digits):
             raise ValueError("expected one reply per scheduled record")
@@ -224,6 +270,51 @@ class AffineBatch:
         reports = tuple(joint_estimate(tuple(record(w, decorated) for w in layouts)))
         digits = tuple(w.symbol(v, decorated) for w, v in zip(layouts, reports, strict=True))
         return self.decode(digits, advantage, verify)
+
+
+def iid_list_round(batch, isolated, gap_compiler, joint_lists, decorated, verify, advantage, rng,
+                   *, group_size, vector_width=1, list_limit=1, record=printed_record):
+    """Place code measurements at private random positions of entirely iid device invocations.
+
+    Each invocation receives group_size groups, each of vector_width numerical records.
+    Its output supplies one list of candidate numerical vectors per group.
+    """
+    if (type(group_size) is not int or type(vector_width) is not int or type(list_limit) is not int
+            or min(group_size, vector_width, list_limit) < 1 or list_limit >= 3**vector_width):
+        raise ValueError("expected positive group and vector sizes and a proper numerical list limit")
+    if not 0 < advantage <= 1-Fraction(list_limit, 3**vector_width):
+        raise ValueError("invalid advantage above the random numerical list")
+    scheduled = []
+    for indices in batch.iid_groups(group_size):
+        private = dict(zip(rng.sample(range(group_size), len(indices)), indices))
+        block, inputs = [], []
+        for j in range(group_size):
+            idx = private.get(j)
+            target = (tuple(rng.randrange(3) for _ in range(batch.code.variables))
+                      if idx is None else batch.masks[idx])
+            a = digits(rng.randrange(1, 3**vector_width), vector_width)
+            matrix = conditional_matrix(target, a, rng)
+            offsets = tuple(rng.randrange(3) for _ in matrix)
+            layouts = tuple(residue_print(isolated, r, b, gap_compiler) for r, b in zip(matrix, offsets))
+            block.append((idx, a, offsets, layouts, rng.randrange(list_limit)))
+            inputs.append(tuple(record(w, decorated) for w in layouts))
+        scheduled.append((block, tuple(inputs)))
+
+    projected = [0]*len(batch.masks)
+    for block, inputs in scheduled:
+        replies = joint_lists(inputs)
+        for (idx, a, offsets, layouts, pick), options in zip(block, replies, strict=True):
+            if len(options) > list_limit:
+                raise ValueError("a returned list exceeds its declared bound")
+            if idx is None:
+                continue
+            point = (0,)*vector_width
+            if pick < len(options):
+                point = tuple(w.symbol(v, decorated) for w, v in zip(layouts, options[pick], strict=True))
+            projected[idx] = (dot(a, point)-dot(a, offsets)+batch.offsets[idx]) % 3
+    alphabet = 3**vector_width
+    delta = 2*alphabet*Fraction(advantage)/(3*list_limit*(alphabet-1))
+    return batch.decode(projected, delta, verify)
 
 
 def isolated_native_attempt(clauses, variables, advantage, locality, gap_compiler, joint_estimate,

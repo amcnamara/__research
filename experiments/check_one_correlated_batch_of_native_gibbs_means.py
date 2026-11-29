@@ -10,7 +10,8 @@ from check_matching_energy_queries_on_sibling_restrictions import gap_control, s
 from check_three_gibbs_levels_on_adjacent_sat_restrictions import CORNERS, check_literal_block
 from check_weak_numerical_lists_for_isolated_sat_measurements import NativeBank
 from decoding_one_correlated_batch_of_native_gibbs_means import (
-    AffineBatch, MeasurementCode, expand_ternary, interpolate, isolated_native_attempt, ternary_field,
+    AffineBatch, MeasurementCode, expand_ternary, iid_list_round, interpolate, isolated_native_attempt,
+    ternary_field,
 )
 from full_support_on_regular_column_directions import echelon
 from weak_literal_advice import polynomial_roots
@@ -246,9 +247,80 @@ def retains(w, seed):
     return all((m&packed).bit_count() % 2 == v for m, v in zip(masks, values))
 
 
+def iid_placements():
+    code = MeasurementCode(3, ternary_field(2))
+    field = ternary_field(4)
+    ranks, groups_checked, affine_seeds, projections = [], 0, 0, 0
+    for order in (1, 2, 3, 4):
+        batch = AffineBatch(code, order, Random(124))
+        rows = [[1]+[field.mul(a, basis) % 3 for a in field.powers_of(z, order)[1:]
+                     for basis in field.powers] for z in range(81)]
+        ranks.append(len(echelon(rows, len(rows[0]), 3)[1]))
+        for capacity in (1, 3, 6, 12):
+            slots = batch.iid_groups(capacity)
+            assert sorted(z for group in slots for z in group) == list(range(81))
+            allowance = min(ranks[-1], capacity)
+            assert len(slots) == (81+allowance-1)//allowance
+            for group in slots:
+                assert len(group) <= capacity
+                assert len(echelon([rows[z] for z in group], len(rows[0]), 3)[1]) == len(group)
+                groups_checked += 1
+                if order == 2 and capacity == 6:
+                    counts = Counter(tuple((b+field.mul(a, z)) % 3 for z in group)
+                                     for b, a in product(range(3), range(81)))
+                    assert len(counts) == 3**len(group) and len(set(counts.values())) == 1
+                    affine_seeds += counts.total()
+    assert ranks == [1, 5, 9, 9]
+    for width in range(1, 5):
+        nonzero = list(product(range(3), repeat=width))[1:]
+        for error in nonzero:
+            assert sum(dot(a, error) == 0 for a in nonzero) == 3**(width-1)-1
+            projections += len(nonzero)
+    return ranks, groups_checked, affine_seeds, projections
+
+
+def iid_native_lists():
+    w = (1, 0, 1)
+    clauses = tuple(row for row in CORNERS if satisfies((row,), w))
+    code = MeasurementCode(3, ternary_field(2))
+    runs = []
+    for decorated in (False, True):
+        batch = AffineBatch(code, 2, Random(859))
+        bank = NativeBank(decorated)
+        calls = good = prepared = 0
+        def make_record(layout, option):
+            nonlocal prepared
+            assert calls == 0
+            prepared += 1
+            return bank.record(layout, option)
+        def joint(records):
+            nonlocal calls, good
+            assert prepared == 204
+            assert len(records) == 6 and all(len(group) == 2 for group in records)
+            actual = [bank.actual(group) for group in records]
+            # A single error location depends on the actual records from the entire invocation.
+            wrong = sum(sum(digits) for digits in actual) % len(records)
+            calls += 1
+            menus = []
+            for j, (x, y) in enumerate(actual):
+                first = ((x+1) % 3, y) if j == wrong else (x, y)
+                second = (x, (y+1) % 3)
+                menus.append(tuple(tuple(bank.values[d] for d in point) for point in (first, second)))
+                good += j != wrong
+            return tuple(menus)
+        word = iid_list_round(batch, clauses, gap_control, joint, decorated, lambda v: satisfies(clauses, v),
+                              F(11, 18), Random(501), group_size=6, vector_width=2, list_limit=2,
+                              record=make_record)
+        assert word == w and calls == 17 and good == 85
+        runs.append((calls, good, calls*6*2, word))
+    return runs
+
+
 if __name__ == "__main__":
     print("Exact field-root comparisons, inner weights and interpolation scores", soft_checks())
     print("Independent restrictions, adaptive transcripts, digit rank and structured words", padding_checks())
     print("Correlated error patterns, agreement counts and independent prefix factor", correlated_words())
     print("Shared-seed probability of any decodable block across twelve trials", persistent_event())
     print("Joint corrupted batches, complete indexed records, literal cells and row counts", physical_batches())
+    print("Padding ranks, independent groups, exact affine seeds and nonzero projections", iid_placements())
+    print("Entire iid invocations, correct lists, indexed records and verified words", iid_native_lists())
