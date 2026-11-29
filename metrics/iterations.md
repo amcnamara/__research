@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Boolean search in unlabelled addition packets, November 29, 2026.** Signed `279f6c88` checked 65,536 zero-tile words, 13,824 signed port assignments, 576 named lifts, nine reconstructed ranks and 2,000 perturbed words. The split audit scored all 8,728 clone words. Independent nine-register optimization checked 262,144 assignments. On 8,056 original rows the reconstructed rank was 95 and a deterministic word lost 146. [Proof, actual fibers and scope of the balanced sampler](../branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
+
 **Pairing adjacent Fano cutoff draws, November 29, 2026.** Signed f763941a certifies 5,856 mass exchanges, 3,312 finite-prefix floor checks, 12,544 conditional variance intervals and ten hard-cap reports. Two registered full six-block draws gave 7,741,483 and 10,063,915 named bits. The actual bare/decorated log-cost coefficients fall from .98039156/.96335679 to .96610574/.95690440. [Two-block proof and sampler](../branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
 
 **Boolean gates in matching explanations, November 29, 2026.** Signed `31466dd6` checked 32 gate tables, 104 direct literal parity solves, 24 raw witnesses and 6,944 rows across six finite networks. Two equal-size named-row tests gave $6/7$ and zero. Both supplied perfect words scored zero over 872,960 native clause evaluations across the two inputs. [Proof and signed checker](../branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)

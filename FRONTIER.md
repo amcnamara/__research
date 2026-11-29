@@ -1,5 +1,9 @@
 # Research frontier
 
+## How much port wiring is needed for hard quaternary witness sampling? · November 29, 2026
+
+The Boolean lift uses bit swaps, literal complements and one private XOR alias in each clause test and domain validator. Can a connected, bounded-degree network of just the sixteen direct addition rows per packet encode hard uniform-witness sampling when every port is either in ordinary bit order or swapped, with the all-zero witness available on every input? A positive reduction would place the balanced physical criterion on a single untranslated packet template. [General framed reduction and low-loss solver](branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
+
 ## Best cost at the moderate Fano edit deficit · November 29, 2026
 
 At $u=\sqrt{m\log m}$ the bare and decorated one-candidate exponents now have upper bounds .96610575 and .95690441. Both exceed the universal floor $128/135$. Can a growing block transport equalize the conditional cost means while remaining a legal sequential cutoff law, or can a second signed test separate the attainable exponent from that floor? [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Quaternary addition realizes each Boolean clause loss.** Eight homogeneous sums modulo four force a private zero tile. Doubling any digit and swapping its bits extracts its low Boolean bit, even with a malformed high bit. A final three-register equality excludes the value three with a single failed printed high gate. These identities yield a parsimonious bounded-degree lift and a supplied-reference physical sampling criterion. [Proof and independent literal controls](../branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
+
 **Cost fluctuations of adjacent Fano blocks.** A rectangle of tight candidate and target pairs preserves the outer seams jointly with the cost. Its signed first moments sum to zero at each fixed left target, preserving the two-state Poisson correction. Reducing the variance of conditional means by $-\Delta$ decreases the actual moderate-cost coefficient to $1/[2(v-v_H-2\Delta)]$. [Two-block proof and sampler](../branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
 
 **A Boolean gate from four crossing matching errors.** Identical labels on the third pair of clean modules remove two quadratic terms of the Pasch dependency. Moving the first minority to address 101 adds the output bit. Consecutive occurrences share a passive-shore fiber, which transmits the twin difference while allowing independent gate high bits. Each accepted list has exactly $2^{3G+v+1}$ raw lifts. [Parsimonious circuit map](../branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)

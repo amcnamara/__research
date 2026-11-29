@@ -1,5 +1,9 @@
 # Research state
 
+## Boolean witnesses in recognizable quaternary additions · November 29, 2026
+
+Connected networks of ordinary signed addition packets encode Boolean solutions one for one at register degree ten. A formula with $m$ clauses and $n$ variables uses $372m+52n$ actual OR rows and has projected rank $4m+n$. Its minimum loss at each Boolean word equals the original loss. Every recognized network nevertheless has a deterministic word losing at most $s/16$ of its $s$ rows. On the balanced physical images, even supplying a perfect reference on every input leaves polynomial reverse moment equivalent to SAT in BQP for a quantum sampler. [Reduction, cutoffs and physical criterion](branches/boolean-search-inside-recognizable-quaternary-addition-networks.md)
+
 ## Two-block cutoff costs on the stitched Fano source · November 29, 2026
 
 On either positive 1,024-repeat Fano printer with an even number of blocks, one locally ordered cutoff candidate can save $u$ edits below the endpoint and achieve full log reverse moment asymptotic to $cu^2/m$ for $\sqrt m\ll u\ll m$. Coupling adjacent blocks gives $.96610574<c<.96610575$ bare and $.95690440<c<.95690441$ decorated, including failed-cap output and all private coordinates. The universal lower coefficient is at least $128/135$. [Two-block proof and sampler](branches/pairing-fano-blocks-at-the-moderate-edit-budget.md)
