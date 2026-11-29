@@ -1,5 +1,9 @@
 # Research state
 
+## What a signed exterior cut recovers on growing balanced stars · November 29, 2026
+
+On one connected high-girth signing the top signed exterior eigenvector recovers a perfect word even though every odd-parity fit misses at least a quarter of the rows. On the same geometry another perfectly satisfiable signing has a unique maximizing cut up to complement, with optimized losses $s/10$ and $2s/15$. Independent exterior flips of rate $1/8$ followed by conditional expectations recover strict passage there. A third near-odd signing defeats every uniform Hamming radius about the cut, even with $10^{-5}N$ further exterior edits. These results score the original clauses and both native printers. The complete balanced reduction still needs a witness algorithm. [Signed cut and scopes](branches/an-optimal-exterior-cut-can-pass-or-fail-the-signed-pivot-verifier.md) · [Radius theorem](branches/choosing-the-hamming-radius-of-a-certified-exterior-cut.md)
+
 ## A graph constructor and the price of covering the balanced reduction · November 29, 2026
 
 A graphic representation of the original ternary rows gives a deterministic strict passing word whenever some assignment has at most $s/4096$ parity errors. Exact minimization of those errors is NP-hard even on connected, growing-girth 15+15 inputs with a perfect ordinary word. On the actual nonempty balanced reduction, a single smoothed star eventually requires thirty regular matroid pieces, by Knauer’s v2 circuit-basis theorem. Thirty independent pieces suffice across the entire pure formula. The labels shared by those pieces still need one compatible word. [Signed-cut constructor and hardness](branches/signed-cut-decoding-on-cographic-row-syndromes.md) · [Sharp cover on the actual tables](branches/thirty-regular-parts-are-necessary-in-a-single-balanced-clone-table.md)
