@@ -85,6 +85,10 @@ Conversely each binary coordinate of a prescribed field score is an \(\oplus\mat
 
 For just the nonzero flag at \(q\ge8n\), every YES has flag one with probability at least \(7/8\) by (1). NO always has flag zero. A \(2/3\)-correct average predictor outputs one with probability at least \(13/24\) on YES and at most \(1/3\) on NO, so independent trials decide SAT. Conversely an amplified SAT decision predicts the flag at the required accuracy by returning the decision. This locates the remaining computational requirement for that flag. Establishing the existence of the uniform quantum predictor would give \(\mathrm{SAT}\in\mathrm{BQP}\) and, under the external premise \(\mathrm P=\mathrm{BQP}\), \(\mathrm P=\mathrm{NP}\). A field-size or oracle-query bound alone leaves that existence open.
 
+## Smaller fields on named clauses
+
+On connected proper 3-CNFs of maximum occurrence eight, a ternary NAE path extends the preceding average-score parity reduction to fields above a sufficiently large multiple of $N^{1/3}$. Disjoint clauses give a uniform zero predictor below a small multiple of the same scale. At unrestricted degree a matching-cover recursion proves typical zero below field power $1/6$. [Proof and actual path weights](typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
+
 ## Reproducible checks
 
 The checker enumerates 842,597 matching/histogram comparisons, 39,975 projective scores on all nonempty small witness sets, 266 microscopic product scores from the two proper prints with 224,896 named clause/word entries, and 235,200 amplitude entries from four Grover rotations on all 105 eight-site matchings. It checks 12,380 path scores against literal independent sets, 90 bounded-distance corrections and 1,344 paired curve evaluations. Three complete reductions over \(\mathbb F_{1024}\) recovered the parity from the actual printed formulas with 762 noisy score calls in total. The large-size claims follow from the displayed inequalities. [Score and reduction code](../experiments/product_witness_field_queries.py) · [Finite controls](../experiments/check_product_witness_field_queries.py)
