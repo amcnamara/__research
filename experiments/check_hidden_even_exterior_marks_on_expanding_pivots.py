@@ -99,9 +99,10 @@ def noisy_rows(sites,mixed,ordinary,rng):
     occurrences = defaultdict(lambda:([],[]))
     rows = []
     all_signed = Counter()
+    first_pivot = 1+max(v for s in sites for v in s)
     for i,s in enumerate(sites):
         for h in range(30):
-            p = ordinary+3+i
+            p = first_pivot+i
             a,b = s[2*h:2*h+2]
             na,nb = signs[30*i+h]
             row = (-p if h>=15 else p,-a if na else a,-b if nb else b)

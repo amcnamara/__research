@@ -62,13 +62,20 @@ def complete(size):
         return len(rows),len(basis)
     assert len(basis)==len(component_words)==4
     surviving = Counter()
+    consistent_row_erasures = []
     for erase in range(16):
         eq = {}
         keep = [i for i,tag in enumerate(tags_at) if not tag&erase]
         consistent = all(insert(eq,masks[i],rhs[i]) for i in keep)
         assert consistent==(not keep)
+        # With one row in each bank a singly retained row can always use its
+        # private pivot. Only completely unmarked stars still couple two rows.
+        erased_rows = sum((tag&erase).bit_count() for tag in tags_at)
+        if consistent:
+            consistent_row_erasures.append(erased_rows)
         surviving[bool(keep)] += 1
-    return len(rows),len(basis),dict(surviving)
+    assert min(consistent_row_erasures)==len(rows)//2
+    return len(rows),len(basis),dict(surviving),min(consistent_row_erasures)
 
 
 if __name__=="__main__":

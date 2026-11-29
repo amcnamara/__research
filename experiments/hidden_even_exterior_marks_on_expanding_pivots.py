@@ -14,22 +14,26 @@ def star_matrix(grouped):
                   for v,rows in grouped.items()}
 
 
-def construct(rows,budget_power=1):
-    """Use at most O(P**budget_power) kernel words and verify each returned assignment."""
+def kernel_words(masks,budget_power):
     if not isinstance(budget_power,int) or budget_power<0:
         raise ValueError("expected an integer enumeration exponent")
+    yield 0
+    basis = homogeneous_kernel(max(m.bit_length() for m in masks.values()),tuple(masks.values()))
+    if 1<<len(basis)>2*len(masks)**budget_power:
+        return
+    word = 0
+    for i in range(1,1<<len(basis)):
+        word ^= basis[(i & -i).bit_length()-1]
+        yield word
+
+
+def construct(rows,budget_power=1):
+    """Use at most O(P**budget_power) kernel words and verify each returned assignment."""
     grouped = role_rows(rows)
     _,masks = star_matrix(grouped)
-    def candidates():
-        yield frozenset()
-        basis = homogeneous_kernel(max(m.bit_length() for m in masks.values()),tuple(masks.values()))
-        if 1<<len(basis)>2*len(masks)**budget_power:
-            return
-        word = 0
-        for i in range(1,1<<len(basis)):
-            word ^= basis[(i & -i).bit_length()-1]
-            yield frozenset(v for v,mask in masks.items() if word&mask)
-    return first_punctured_word(grouped,candidates())
+    candidates = (frozenset(v for v,mask in masks.items() if word&mask)
+                  for word in kernel_words(masks,budget_power))
+    return first_punctured_word(grouped,candidates)
 
 
 def construct_printed(printed,budget_power=1):
