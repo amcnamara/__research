@@ -363,10 +363,32 @@ def one_target_block(stats):
     stats["two-target uniformly good syndromes"] = len(good_syndromes[0])*len(good_syndromes[1])
 
 
+def odd_prime_window_tests(stats):
+    for prime in (3, 5, 7, 11, 17):
+        width = 1 + (prime-1).bit_length()
+        full = (1 << width)-1
+        costs = [0]+[1]*(full-1)+[2]
+        assert all(costs[m]+costs[m ^ full] == 2 for m in range(full+1))
+        for side in (0, 1):
+            words = [word for word in range(full+1) if parity(word) == side]
+            covered = set()
+            for start in range(len(words)):
+                window = {words[(start+i) % len(words)] for i in range(prime)}
+                assert len(window) == prime
+                table = sum(1 << word for word in window)
+                spectrum = walsh(table, width)
+                assert spectrum[0] == prime and spectrum[full] == (-1)**side * prime
+                assert all(costs[m] <= 1 for m, val in enumerate(spectrum) if val % prime)
+                covered.update(window)
+                stats["odd-prime window spectra"] += 1
+            assert covered == set(words)
+
+
 if __name__ == "__main__":
     totals = Counter()
     for test in (all_fiber_and_subset_tests, binary_gates, strict_two_generator_closure,
-                 xor_thresholds, pair_union_interpolation, quantitative_union_ranks, one_target_block):
+                 xor_thresholds, pair_union_interpolation, quantitative_union_ranks,
+                 one_target_block, odd_prime_window_tests):
         test(totals)
     for title,count in totals.items():
         print(title, count)
