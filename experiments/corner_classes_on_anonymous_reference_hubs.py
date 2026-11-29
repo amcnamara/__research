@@ -87,7 +87,7 @@ class CornerRelation:
         return result
 
 
-def name_with_corner_relation(graph, relation, missing_levels, seed, axis_edges, exceptions):
+def name_with_corner_relation(graph, relation, missing_levels, seed, axis_edges, exceptions, *, compact_names=False):
     """Use side-dependent missing levels and the actual supplied graph vertices as parameters."""
     q = isqrt(len(graph))
     regular,peel,extra = peeling_indices(q,missing_levels)
@@ -101,7 +101,8 @@ def name_with_corner_relation(graph, relation, missing_levels, seed, axis_edges,
     h,v = axes
     if set(h)&set(v)!={h[1]} or v[1]!=h[1]:
         raise ValueError("the oriented axes must meet at index one")
-    return name_intersections(graph,relation,h,v,regular,peel,1,exceptions,len(missing_levels))
+    return name_intersections(graph,relation,h,v,regular,peel,1,exceptions,len(missing_levels),
+                              compact_names=compact_names)
 
 
 def twice_solutions(q, value):

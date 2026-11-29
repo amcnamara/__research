@@ -154,7 +154,7 @@ def named_prime_reference(graph,seed,exceptions):
     return name_intersections(graph,relation,h,v,regular,regular,pivot,exceptions,3)
 
 
-def name_intersections(graph,relation,h,v,regular,peel,pivot,exceptions,missing_limit):
+def name_intersections(graph,relation,h,v,regular,peel,pivot,exceptions,missing_limit,*,compact_names=False):
     q = len(h)
     center = h[pivot]
     names = {u:('axis-x',i) for i,u in enumerate(h)}
@@ -178,6 +178,7 @@ def name_intersections(graph,relation,h,v,regular,peel,pivot,exceptions,missing_
             missing = line-names.keys()
             if len(line)!=q or len(missing)>missing_limit:
                 raise ValueError("failed to recover a regular reference line")
+            stage = 0
             while missing:
                 classes = defaultdict(list)
                 for a in missing:
@@ -187,9 +188,10 @@ def name_intersections(graph,relation,h,v,regular,peel,pivot,exceptions,missing_
                 if not singles:
                     # The supplied intersection parameters can finish a resonant line.
                     break
-                for sig,a in singles:
-                    names[a] = ('line',axis,i,sig)
+                for rank,(sig,a) in enumerate(singles):
+                    names[a] = ('line',axis,i,stage,rank) if compact_names else ('line',axis,i,sig)
                     missing.remove(a)
+                stage += 1
     for i,a in enumerate(exceptions):
         if a not in names:
             names[a] = ('exception',i)
