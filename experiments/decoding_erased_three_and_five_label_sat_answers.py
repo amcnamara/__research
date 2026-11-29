@@ -110,3 +110,46 @@ def decode_erased(clauses, copies, cap, answers, history=None):
     else:
         section = answers
     return solve_at_cap(clauses, section, cap, sites, history)
+
+
+def seven_form_word(clauses, answers):
+    """Score the fourteen two-copy words reconstructed at each violated anchor clause."""
+    from collections import defaultdict
+
+    best = decode_erased(clauses, 3, 3, answers)
+    best_cost = len(omitted_rows(clauses, best))
+    if not best_cost:
+        return best
+    sites = tuple(sorted({abs(v) for row in clauses for v in row}))
+    base = singleton_words(clauses, answers, 3, sites)
+    for anchor in range(3):
+        other = tuple(j for j in range(3) if j != anchor)
+        failed = set(omitted_rows(clauses, base[anchor]))
+        by_row = defaultdict(list)
+        for q, labels in answers.items():
+            if q[anchor] in failed:
+                by_row[q[anchor]].append((q,labels))
+        for r in failed:
+            default = sum(base[anchor][abs(v)] << i for i, v in enumerate(clauses[r]))
+            candidates = {(j,form):{} for j in other for form in range(1,8)}
+            for q, labels in by_row[r]:
+                start = [((y >> (3*anchor)) & 7) ^ default for y in labels]
+                for form in range(1,8):
+                    bits = 0
+                    for delta, y in zip(start, labels):
+                        if (form & delta).bit_count() % 2 == 0:
+                            bits ^= y
+                    for j in other:
+                        part = candidates[j,form]
+                        for i, v in enumerate(clauses[q[j]]):
+                            bit = (bits >> (3*j+i)) & 1
+                            if part.setdefault(abs(v), bit) != bit:
+                                raise ListPromiseError("a partial linear filter has inconsistent named bits")
+            for (j, _), part in candidates.items():
+                word = {v:part.get(v, base[j][v]) for v in sites}
+                cost = len(omitted_rows(clauses, word))
+                if cost < best_cost:
+                    best, best_cost = word, cost
+            if not best_cost:
+                return best
+    return best
