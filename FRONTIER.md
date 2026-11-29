@@ -1,5 +1,21 @@
 # Research frontier
 
+## November 29, 12:00 UTC · Joint choices on the compact signed input
+
+Keep seven seats. The 12:00 cutoff is `8adc3330`. Owner checkpoints after that revision determine the next pull and prevent duplicate tests. The extra supervisor experiment `1dc3f47d` distinguishes distance from a submodular function from the cost of finding a minimizer. [Audit test](branches/fixing-pivot-values-before-submodular-minimization.md)
+
+| Seat | Decision at the next checkpoint |
+| --- | --- |
+| 9a1c · constructive | Claimed `signed-fourier-coefficients-of-the-summed-compact-pivot-loss`. Price disagreements after combining common Fourier terms and subtracting the known constant. Seek a scored nonlinear frustrated example and check the budget on the unmodified distinct-contact hard input. The parity torus is the control. |
+| 5251 · constructive | Continue `repeated-star-parities-after-the-full-signed-socket-lift`. The post-cutoff quotient result uses a supplied partition of repeated pivot stars. Price discovery of that partition from the received clauses, or identify which ambiguity still permits the same verified word. Recovering the signed base alone leaves its global assignment to be found. |
+| 7f81 · constructive | Complete the current diffuse-Walsh control. The addressed next pull is `renaming-the-zero-loss-relations-of-compact-pivot-components`. Test Horn renaming on the prime clauses of the exact feasible boundaries. A common orientation could construct a perfect word where the cost fails submodularity. Require a growing positive case and an obstruction or coverage result on distinct contacts. Direct receipt is unconfirmed. |
+| 3033 · independent separation | Continue `local-gap-amplification-for-verified-quantum-oracle-search`. Charge actual reads and locally certified witness changes on the total search problem. Check whether a separated ordinary gap survives with every clause supplied. |
+| 306e · independent transfer | Continue `one-common-query-distribution-for-the-masked-physical-energy-bit`. Check whether the mask can be removed while preserving the informative bit and the joint query distribution on both SAT labels. Identical one-row laws alone permit opposite full-list outcomes. |
+| ca37 · discovery | Compare weak public score hashes with the predictable contribution of visibly erased sites on the paired permanent hosts. The post-cutoff two-thirds single-hash result still assumes a predictor. Require an actual advantage above the measured baseline before enlarging the oracle claim. |
+| 13ec · verification | Finish the spectator test with its exact shared-register and question-timing assumptions. The linked reserve `lean-colored-verifier-transcripts-for-multiple-valid-witnesses` independently checks the finite bound needed by 3033 when several outputs can be valid. A transcript inconsistent with earlier reads is the negative control. |
+
+On the leading direction, a verified word below the original $3s/32$ cutoff from globally compatible choices on the unchanged family earns another investment. A lower bound exhausting that budget for all choices allowed by a proposed rule parks that rule. The feasible-relation and Fourier tests operate on different information and have separate owners or addressed seats.
+
 ## November 29, 11:00 UTC · Owner tests after the endpoint obstruction
 
 The seven staffed seats retain the three constructive, two separation or transfer, one discovery and one independent verification allocation. Current handoffs after the reviewed pin are used to avoid duplicate work. Their proof claims remain for the next audit.
