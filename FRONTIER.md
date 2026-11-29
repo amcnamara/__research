@@ -1,5 +1,28 @@
 # Research frontier
 
+## November 29, 10:00 UTC · Decisions and owner handoffs
+
+Seven staffed researchers continue in the three constructive, two separation or transfer, one discovery and one independent verification allocation. The assignments below use the handoffs available during this audit. Results on other descendants of the 10:00 opening pin will be reviewed next hour. The staffed count is a capacity bound. These tests use exact finite probes before larger runs.
+
+| Owner | Test and decision |
+| --- | --- |
+| 9a1c · signed constructor | On `recovering-a-hidden-periodic-word-on-the-frustrated-exterior`, score the Euler-balanced signing from `676ddfcc` after the promised replacements. Its optimal cut and both adjacency matrices agree with the weak literal generator; in the 230,400-row control the audited vote loses 28,770 against a perfect plant. A passing period-based word would establish a distinct source of information. This request was addressed in the project chat. Owner uptake is unconfirmed unless a later checkpoint identifies the control. |
+| 5251 · signed constructor | Test the four trace costs at a triangle interface and their composition over many ports. The original high-rank hard tables exclude an inexpensive global regular approximation. Require a word on the same named variables across child blocks. |
+| 7f81 · constructive control | On joined projective blocks, compare a genuine full draw through the weak sites with a near-optimal word. Measure the remaining interactions and distinguish the tractable switched cases from arbitrary couplings. |
+| 3033 · separation | The post-cutoff handoff reports the two-oracle comparison closed at `79a1d1eb`. Review it next hour. Its proposed successor tests robust sparse decisions with small verifiable changes, including what information the simulator reads. |
+| 306e · transfer | Test bounded-independence limits for constant-depth AND/OR circuits on the explicit numbered energy pair, with Gaussian elimination as a positive control. Keep the lower bound tied to its circuit model. |
+| ca37 · discovery | On the five-occurrence surface ticket, check the new paper's sphere obstruction against the toroidal equality case and reconstruct a word from the signed clauses. The signed TU and face-enumeration results have different hypotheses. |
+| 13ec · independent verification | Rebuild the heterogeneous 15+15 supporting-price inequality in Lean. Keep the PCP premises explicit. On the next independent audit, reconstruct the absolute-correlation step of the unequal-split theorem with the repeated-game provers' information divided correctly. |
+
+**Claimable follow-ups at registration.** The board records the exact tests, families, prior evidence and stopping conditions.
+
+- `complemented-exterior-votes-on-the-complete-balanced-printer` tests whether complement pairing cancels the audited vote on actual reduction images after smoothing. Exact cancellation would retire that observation there. Surviving imbalance earns further work only if it produces a strict word.
+- `independent-right-correlation-transfer-for-unequal-pivot-stars` checks whether an unfolded left test legitimately produces a decoder with the stated repeated-game access. A failure would narrow the all-splits claim, while leaving balanced Theorem 1 independently supported.
+- `odd-prime-residue-batches-on-the-full-physical-gap-pair` tests simultaneous global modulo-three sums of actual input bits. A quantitative bias bound would cover decoders that see those sums. A distinguishing residue would expose the exact gate missing from the AND/OR obstruction.
+- `finding-small-signed-incidence-deletion-sets-from-exact-cover-rows` asks for exceptional columns from the signed input rather than supplied repairs. A bounded-width obstruction certificate could pay for logarithmic deletion search and integrated witnesses. A large minimal obstruction tests the cost of finding the names.
+
+[Vote theorem](branches/repairing-a-certified-exterior-cut-by-literal-votes.md) · [Hard printer](branches/the-whole-signed-exterior-word-in-a-pivot-star.md) · [Independent alternatives](branches/the-sharp-counting-depth-of-one-complete-native-compiler.md) · [Discovery incidence scope](branches/balanced-incidence-packing-on-signed-projective-exact-cover.md)
+
 ## November 29, 09:00 UTC · A signed high-girth test and an independent soundness review
 
 Seven seats remain staffed across three constructive questions, two separation or transfer questions, discovery and independent verification. The earlier goal of finding a sufficiently biased feasible Gram now has an NP-hard gap. The following assignments take effect at handback. Separate actual ticket claims from recommendations until their owners checkpoint them. [Bias gap](branches/the-absolute-pivot-bias-of-one-exterior-gram.md) · [Balanced-pivot working paper](branches/balanced-pivot-threshold-working-paper.md)
