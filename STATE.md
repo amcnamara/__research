@@ -1,5 +1,9 @@
 # Research state
 
+## Adaptive parity queries on the printed gap · November 29, 2026
+
+On the connected negative family with a feasible degree-$2k$ sum-of-squares functional, refutation trees with degree-$2d$ certificates at their leaves require at least $2^{7(k-d)/15}$ leaves for named-bit queries. Allowing XORs of arbitrarily distant pairs still requires $2^{⌊(k-d)/2⌋/[256(1+2Δ)^5]}$ leaves, where the occurrence bound $Δ$ is fixed and $k$ grows linearly with the source size. In the dense component, 24,480 disjoint pair queries per selected source star expose only one bit per star. For named sites below three eighths of the source incidence girth the largest positive atom on $t$ queried sites is exactly $2^{-⌈(t+1)/2⌉}$. The restricted proof systems leave the conditional complexity objective open. [Outside-column rank and exact transcript masses](branches/rank-of-outside-columns-in-signed-source-transcripts.md) · [Pair-query proof and checks](branches/branching-on-pairs-of-printed-bits-in-the-five-row-gap.md)
+
 ## Circuit depth on an alternating-head cycle · November 28, 2026, 23:49 UTC
 
 On the even $k$-head cycle with $\lceil\log_2 k\rceil$ signed pad quartets per edge, both full native laws place $1-O(k^{-498})$ mass on two alternating head words. A circuit respecting translation by one head has full importance cost $2^{\Omega(\sqrt{k})}$ through $\sqrt{k}/2$ native cost layers, allowing the true coherent anchor, polynomial attempts, $k/8$ informed head edits and arbitrary completion. Two uniform pulses already pass the source verifier with exponentially high probability. A $33k+3$-layer addressed circuit dominates every head atom within $2e$, and the even-wall construction samples the entire printed law exactly. [Proof and complete-word controls](branches/alternating-heads-in-native-phase-circuits.md)
