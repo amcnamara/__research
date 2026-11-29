@@ -1,0 +1,79 @@
+# Generating a passing source word from indexed clause signs
+
+There are growing connected proper 3-SAT scopes on \(q\) sites and \(s\) clauses, of bounded occurrence and logarithmic incidence girth, with the following property. Fix the scopes, all signed odd-parity equations, and an ordering of four corners at each clause. These data can be public. For each hidden \(y\in\{0,1\}^q\) the construction below prints a satisfiable ordinary formula \(F_y\). Every assignment misses at least \(63s/128\) of the public parity equations. Let \(V_y(x)\) count the actual failed ordinary clauses. On this one fixed family, simultaneously for all plants,
+
+\[
+ B(y,\lfloor q/4\rfloor)\ \subseteq\ \{x:V_y(x)<3s/32\} \subseteq\ \{x:|x\oplus y|<3q/8\}.                                      \tag{1}
+\]
+
+An algorithm may query whole clause corners in coherent superposition, use unlimited computation with the public data and produce a source word. With at most \(q/256\) such calls, its success averaged over uniform plants is at most \((99991/100000)^q\), even after \(q/64\) source-bit edits chosen with the entire input. Classical adaptive algorithms with \(q/32\) complete-corner calls also have exponentially small average success. These bounds give exponential full importance cost on typical plants with either five-row printer at its original cold penalty.
+
+A polynomial-time deterministic decoder on the same family passes the strict source verifier on **every plant** by reading one actual literal from each of at most \(221q\le221s/8160\) distinct clauses. A shorter version reads at most \(17q\) literals and passes on all but an exponentially small fraction of plants. Both lower and upper bounds are linear in the number of named source sites. The upper bounds address verifier passage. The general source search and sampling objective remains open. [Five-row source verifier and physical weights](sat-loss-at-five-row-private-junctions.md) · [Odd-parity source moments](linear-degree-zero-loss-on-the-printed-five-row-gap.md)
+
+## Choose the whole family before any plant
+
+On \(n\) sites take \(m=Dn\) independent, uniform proper triples with \(D=8192\). In each row independently choose a fair bit \(b_C\), the parity of the forbidden corner. Permute the four corners of that parity uniformly. At plant \(y\) choose the first corner \(f_C(y)\) on this list different from the restriction \(y_C\). For any given plant and parity vector this generates independent, uniform choices among the allowed corners in each clause. Fixing the entire set of orderings later makes the formulas for different plants a coupled family. In a fixed ordering with first two entries \(a_C,a'_C\), the answer is \(a'_C\) exactly when \(y_C=a_C\) and is \(a_C\) otherwise. Print a positive literal at a zero of \(f_C(y)\) and a negative literal at a one. Then \(y\) satisfies all clauses, and the public sufficient parity on each scope is \(\bigoplus_{i\in C}x_i=1\oplus b_C\).
+
+For fixed words \(x,y\), conditional on an unsigned triple, averaging over its parity and ordering gives loss probabilities
+\[
+  0,\quad 1/8,\quad 1/6,\quad 1/8
+\]
+at respective triple distances \(0,1,2,3\). At distance two the candidate and plant share parity, so once the relevant parity is chosen the candidate is one of three available corners. At odd distance there are four. If the three mismatch indicators are \(z_1,z_2,z_3\), this table equals \(\sum_i z_i/8-\sum_{i<j}z_i z_j/12\). Thus for \(d=|x\oplus y|,\ p=d/n\) the single-row mean is exactly
+\[
+ K_n(p)=\frac{3d}{8n}-\frac{d(d-1)}{4n(n-1)}
+       =\frac{3p-2p^2}{8}+\frac{p(1-p)}{4(n-1)}.                          \tag{2}
+\]
+Each fixed pair sees independent rows. The probability that **any** of the \(4^n\) ordered pairs has loss fraction differing from (2) by more than \(1/100\) is at most \(2\cdot4^n e^{-2m/10000}=o(1)\). Dependence between the different plants in the public construction causes no change to this union bound.
+
+## Keep the loss calibration on a connected high-girth scope
+
+Cap the degree at \(6D\) in row order and remove each subsequent row that would close an incidence cycle of length at most \(2\lfloor \log n/(4\log(12D))\rfloor\). For the first deletions the original surplus \(U=\sum_i(\deg_i-6D)_+\) has \(EU/m\le3(e/4)^{3D}<1/65536\), and replacing one independent row changes \(U\) by at most six. Bounded differences give \(U<m/32768\) with probability tending to one. The expected number of original short cycles is at most \(2n^{1/4}\), and each cycle deletion can be charged a different original cycle. Hence the total removed is less than \(m/16384\) with probability tending to one. Properness, pair linearity, bounded degree and the logarithmic girth follow. The same scope can retain the earlier small-row expansion and its degree-linear signed source functional. [Surplus, cycle and expansion estimates](linear-degree-zero-loss-on-the-printed-five-row-gap.md#a-sparse-scope-with-enough-loss-after-editing)
+
+A cut with minority fraction \(z\in[1/4096,1/2]\) is crossed by a uniform proper triple with probability \(3nz(1-z)/(n-1)\). Its expected crossing count \(\mu\) exceeds \(5n\). The probability that any such cut has at most \(\mu/4\) crossings is at most \(2^n e^{-45n/32}=o(1)\). The deletions remove fewer than \(n/2\) rows. Therefore no surviving union of components has size between \(n/4096\) and \(n/2\). Including isolated vertices, this forces a component of size \(q>4095n/4096\). Indeed a component between half the sites and that threshold would have a forbidden complement, while components each below \(n/4096\) could be joined in a union reaching the forbidden interval. Off this component at most \(6Dn/(3\cdot4096)=m/2048\) surviving rows remain. Keep the large component, of size \(s>(1-9/16384)m\). In particular \(q/s<1/8160\).
+
+This component also realizes the earlier choice by maximum row density. A set of \(u\le n/4096\) sites spans at least \(Lu\) sampled rows, \(L=D/2\), with union bound over all such sets of size \(u\) at most \([e(eD/L)^L (u/n)^{2L-1}]^u\). This tends to zero for fixed \(u\) and is bounded by a summable geometric sequence over the range. Every other component has density below \(L\) with probability tending to one. Conditional on the graph, fair independent \(b_C\)'s remain fair on the retained rows. With probability at least \(1-2^q e^{-s/8192}\) every word misses at least \(63s/128\) public parities. The graph, orientation, and calibration events thus hold simultaneously with probability tending to one.
+
+Extend each pair of words on the component with identical bits on all outside sites. If the distance on the component is at most \(q/4\), (2) is at most \(5/64+1/[16(n-1)]\). Even including \(m/100\) fluctuation this gives fewer than \(3s/32\) failures for large \(n\). If the distance is at least \(3q/8\), the original distance fraction lies between \((3/8)(4095/4096)\) and one. Concavity gives \((3p-2p^2)/8\ge27/256-1/8192\) on that interval. After paying the fluctuation and all removed rows, the excess above \(3m/32\) per initial row is at least
+\[
+      27/256-1/8192-1/100-9/16384-3/32=429/409600>0.
+\]
+This proves (1) with its strict endpoint.
+
+## Coherent queries, informed edits and native cost
+
+The full corner oracle maps \(\lvert C,z\rangle\) to \(\lvert C,z\oplus f_C(y)\rangle\). The entries of this unitary are functions of just three plant bits at a fixed address. Starting with plant-independent advice, after \(h\) calls every final amplitude as a function of \(y\) has Walsh degree at most \(3h\). This follows by multiplying by a three-variable function at a query and taking linear combinations during all public operations. It includes intermediate measurements by retaining their records coherently. One indexed literal-bit query also has this property directly. Each individual printed sign in the two five-row encodings depends on at most one source clause, given the public placement. Coherent access to a global verification score has a different query definition. [Source address convention and single-corner readout](reading-corners-on-near-parity-systems.md#recovering-the-syndrome-and-a-word-on-the-same-family)
+
+Let \(P_j\) project onto cube words of weight at most \(j\), and \(H\) be the one-qubit normalized Hadamard. For any guess \(x\), a component of its unnormalized measured state over uniform \(y\) has at most a fraction \(\|P_j H^{\otimes q}P_{3h}\|^2\) of its squared norm within distance \(j\) of \(x\). Translation changes just the Fourier phases. Summing over measurement branches and workspace gives the same upper bound for the algorithm's average probability. By (1), even omniscient edits of at most \(q/64\) bits require the original guess to have distance less than \(25q/64\). For \(h\le q/256\) the distance and frequency fractions satisfy
+\[
+       (1-2\cdot25/64)^2+(1-2\cdot3/256)^2=16409/16384>1.
+\]
+For an explicit exponent put \(a=123/128,\ b=107/128\), and \(D(a)=\mathrm{diag}(1,a)\). The squared norm of \(D(a)HD(b)\) is \(\nu=(T+\sqrt{T^2-4a^2b^2})/2\), where \(T=(1+a^2)(1+b^2)/2\). Inserting the two diagonal operators bounds the success by \((\nu a^{-50/64} b^{-6/256})^q\). The checker bounds the square root from above with dyadic arithmetic and verifies \(\nu^{256}<(99991/100000)^{256}a^{200}b^6\). This is an upper bound for these three-bit oracle responses. The corresponding complete calculation for the individual hidden-bit oracle is available separately. [Walsh projection and tensor bound](coherent-indexed-reads-of-signed-xor-clauses.md#the-probability-on-both-sides-of-the-threshold)
+
+For fixed classical coins the two possible records at each address give at most \(2^h\) leaves, even for adaptive full-corner reads and with the public orders known. Each leaf output has at most an \(e^{-49q/2048}\) fraction of all plants within the enlarged radius, by the fair-binomial tail. Thus for \(h\le q/32\) the classical bound is \((2^{1/32}e^{-49/2048})^q\).
+
+Write \(\rho\) for the applicable base, \(A_y=\{V_y<3s/32\}\) for the event on the named source sites, and \(\pi_y\) for the full cold law at \(t=2^{-256}\). The native weight bounds give \(\pi_y(A_y)>1-2^{-18s}\) on each satisfiable signing for either printer. An arbitrary full-sign selector among \(R\) candidate words and arbitrary microscopic completion preserving the repaired source word obey \(E_y Q_y(A_y)\le R\rho^q\), provided each candidate has a bounded-query marginal as specified above. They can share randomness. Feedback containing further sign information must be included in the query budget of a dependent candidate. Some plant then has
+\[
+        C(\pi_y,Q_y)=\sum_z\frac{\pi_y(z)^2}{Q_y(z)}
+               \ \ge\ \frac{(1-2^{-18s})^2}{R\rho^q}.
+\]
+Except on a fraction at most \(\rho^{q/2}\) of plants the same bound holds with \(\rho^{q/2}\) in the denominator. This includes a polynomial candidate menu. The proofs concern reading input signs to generate a physical source word. In the sum-of-squares branching model, a query instead asks for a bit or a pair parity of a candidate assignment. [Native concentration](sat-loss-at-five-row-private-junctions.md#what-an-estimator-or-sampler-must-retain) · [Assignment-pair branching](branching-on-pairs-of-printed-bits-in-the-five-row-gap.md)
+
+## A decoder using one actual literal at each address
+
+In the unedited source a site's degree has binomial mean \(3D\). Its probability of degree below \(6144\) is at most \(e^{-6912}\) by the lower tail. Resampling one scope changes the total count of these sites by at most six, so with probability tending to one their number is below \(n/2048\). At most \(3m/16384=3n/2\) incidences were deleted before choosing the large component. Thus fewer than \((3n/2)/(6144-662)\) further sites there can have final degree at most 662. In all, fewer than \(q/1024\) sites of the component have degree below 663.
+
+Give each site of degree at least 663 exactly 221 slots. Any set of such sites has at least 221 times its size in incident clauses, by counting incidences three per clause. Hall's condition also holds for any subset of the replicated slots. Use a fixed polynomial-time bipartite matching, with tie choices depending only on the scopes, to allocate distinct incident clauses to **all** slots across all sites. Guess zero at a low-degree site. At a matched site read the sign of its literal in each selected clause and vote for the bit opposite the forbidden value there.
+
+For any fixed plant and fixed retained scope, before fixing the public parities and orders, one vote is correct with probability \(7/12\). With probability \(1/2\) the plant lies in the forbidden parity, where two of the remaining three corners have the opposite coordinate. In the other parity half of the four do. All assigned addresses use independent clause records, so the votes are independent even across sites for this fixed plant. The exact probability of a wrong majority at an odd number \(v\) of votes is
+\[
+      p_v=12^{-v}\sum_{j=0}^{(v-1)/2}\binom vj 7^j5^{v-j}.
+\]
+In particular \(p_{221}<1/160\). If \(E\) counts high-degree site errors, \(\mathbb E 48^E\le(1+47/160)^q\). The probability that any one of the \(2^q\) plants has \(E\ge255q/1024\) is at most \([(207/80)48^{-255/1024}]^q\), exponentially small by the integer comparison \(207^{1024}<80^{1024}48^{255}\). On the resulting single fixed graph and fixed collection of parities and orders the total number of errors is below \(q/4\) on every plant. Now (1) gives strict passage. The algorithm uses only scopes for preprocessing and the one indicated literal at each selected address.
+
+The first 17 slots per matched site give \(p_{17}=0.24124628\ldots<255/1024\). For each fixed plant, the independent majorities exceed the error threshold with exponentially small probability by Hoeffding. Markov's inequality for the fraction of bad plants gives exponentially small failure fraction with probability tending to one over the public tables. Intersect this with all earlier events before fixing the family. The 221-read and 17-read conclusions therefore refer to the same public data. Equivalently, for a set of graphs and far parity vectors of probability tending to one, the conditional probability of a good ordering also tends to one, by Markov applied to its conditional failure probability. This yields the independent-corner planted ensemble with a fixed far parity vector as well as individual fixed public orders. Both yield algorithms for the ordinary sign input, and each read is available in a named literal of either printed five-row instance when the placement is supplied. The usual path section extends the resulting word with exactly its ordinary loss. [Literal section on every input word](local-degree-transfer-for-five-row-source-loss.md)
+
+## Reproducible controls
+
+The checker exhausts the 3,072 one-row literal losses and the 65,536 pairs on an eight-site full-order calibration. It checks the strict inclusions directly there. It evaluates 315,392 literal printed rows on both anchors and both printers, 1,024 cold projected masses, and 73,728 amplitude coefficients from interleaved whole-corner circuits. Products of one and two actual answer characters attain degrees three and six. A separate pair-linear scope with 1,995 sites and 440,895 clauses realizes 221 globally distinct vote addresses per site. On three plants the 17-read decoder lost 34,074, 34,411 and 34,700 clauses, and the 221-read decoder lost 1,045, 1,051 and 1,009. All six words passed the strict count. The finite examples test the identities and specified decoders. The high-girth simultaneous statement follows from the probability estimates above. [Exact checker and literal decoder](../experiments/coherent_corner_queries_on_a_planted_source.py)
+
+    python3 -B experiments/coherent_corner_queries_on_a_planted_source.py
