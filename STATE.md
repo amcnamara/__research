@@ -1,5 +1,9 @@
 # Research state
 
+## Joint parity and matching hulls with common local laws · November 29, 2026
+
+On the connected high-girth switched sources with a linear planted matching, each group of a small linear number of row-dependency checks has a distribution on actual matchings satisfying all its checks. Those distributions can share every marginal through a small linear number of named rows with one sparse matching law. A relaxation using these hulls and common marginals still certifies at most half the genuine minimum on shallow branches. Predicates on $w$ error bits require $2^{\Omega(s/w)}$ leaves under the specified rule. The result prices matching recovery; an ordinary passing word can have a different error pattern. [Common local laws](branches/locally-identical-matching-laws-on-large-parity-sectors.md) · [Constructive colored bases and exact grouped rank](branches/joint-matching-and-parity-hulls-after-row-decisions.md)
+
 ## Signed-row queries for all microscopic outputs · November 29, 2026
 
 On disjoint switched triples connected through the printed anchor, the sharp coherent query fractions for vanishing total variation are 0.576987 bare and 0.598926 decorated for the complete physical law. The corresponding raw fractions are 0.209183 and 0.229528. Below each threshold by a fixed margin, most switches give exponential reverse moment. Above it a polynomial circuit draws the selected outputs to exponential accuracy. Three private field values per clause suffice to restore all named bits without additional sign queries. The original promise-hard inputs remain open. [Proof and exact controls](branches/whole-row-queries-for-the-complete-five-row-output.md)

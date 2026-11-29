@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From long check dependencies to common matching marginals.** Isolating random seeds in the row-conflict graph and thinning them yields a matching with exponentially small heavy-parity biases. An explicit Gram-matrix bound permits an exact positive sector correction on all low-order observations. On the planted family this gives a branching lower bound and an exponential bound on exact matching recovery from the sector draws. [Proof](../branches/locally-identical-matching-laws-on-large-parity-sectors.md)
+
 **From a signed-row oracle to the complete physical output.** Fixing the reported private names leaves row Fourier degree at most the query count. A positive square identity and concentration of the joint product give the lower threshold. Preparing the truncated joint Walsh transform gives a polynomial circuit with the matching query rate. The three conditional false-literal costs retain all information required for private completion. [Theorem and implementation](../branches/whole-row-queries-for-the-complete-five-row-output.md)
 
 **From the zero-word thermal mass to a strict edit surcharge.** All local Fano cutoffs have signed-distance mean at least $21/16$; both true transfers give strictly negative stationary mean. A tilt of the positive transfer converts the difference into exponential full cost below the raised budget. [Proof and positive enclosures](../branches/the-signed-distance-budget-on-the-stitched-fano-source.md)

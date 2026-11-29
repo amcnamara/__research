@@ -1,5 +1,9 @@
 # Research frontier
 
+## Recovering a switched matching beyond common local hulls · November 29, 2026
+
+Can a polynomial decoder exploit actual signed literals or long-range consistency to recover an unknown matching on the unglued high-girth controls? Even exact matching distributions within each small linear-rank check group can share all small linear-order marginals with a cheaply generated sparse law. The overlapping-patch decoder already succeeds when local topology reveals the errors. [Obstruction](branches/locally-identical-matching-laws-on-large-parity-sectors.md) · [Positive patch family](branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)
+
 ## Signed-row access to microscopic laws on overlapping clauses · November 29, 2026
 
 On disjoint clauses the sharp vanishing-variation rate for the full draw is known, and an exact draw needs almost $7n/8$ queries even on this source. What is the least hard cap giving polynomial reverse second moment? On connected overlapping old scopes, determine how the shared raw bits and row covers alter the cost of the 27 private fields. [Thresholds, rare conditioning and circuits](branches/whole-row-queries-for-the-complete-five-row-output.md)
