@@ -54,10 +54,7 @@
 .archive-switch a:hover{text-decoration:underline}.archive-switch [aria-current]{border-bottom:3px solid #245e5c;color:#163f40;font-weight:650}
 .program-panel{padding:16px 18px;margin:10px 0;border-left:4px solid #739991;background:#f0f6f3;border-radius:4px}
 .program-panel h3{margin:0}.program-panel .recLinks{margin:10px 0}
-.archive-case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.archive-case-list .record{margin:0}
 .case-divider{border-top:1px solid #c4d3cf;margin-top:20px}
-@media(max-width:800px){.archive-case-list{grid-template-columns:1fr}}
 </style>
 <nav aria-label="Atlas navigation"><strong>Research atlas</strong><a href="#tree">Research tree</a><a href="#archive">Research archive</a><a href="#history">Research commits</a><a href="#cases">Case register</a><a href="#sources">Historical source snapshot</a></nav>
 <main><section id="map" hidden aria-labelledby="archive-title">
@@ -6421,7 +6418,8 @@ function archiveDirectionUI(slug){
  const remaining=prior.filter(e=>!featured.has(e.id)).sort(newestEvidenceFirst);
  area.innerHTML='<p class="crumb">'+link('Research archive','#archive')+'</p><h1>'+esc(familyName(key))+'</h1>'+
   nodeList('Featured historical cases',[...featured].map(id=>byId[id]))+
-  (remaining.length?'<section class="'+(featured.size?'case-divider':'')+'"><h2>'+(featured.size?'Other cases':'All cases')+' ('+remaining.length+')</h2><div class="archive-case-list">'+remaining.map(e=>rec(e)).join('')+'</div></section>':'')+
+  (remaining.length?'<section'+(featured.size?' class="case-divider"':'')+'>'+
+   nodeList((featured.size?'Other cases':'All cases')+' ('+remaining.length+')',remaining)+'</section>':'')+
   (activeDirections.has(key)?'<p>'+link('Current research in this direction',directionHref(key))+'</p>':nodeList('Research branches',starts))+
   (prior.length?'<p>'+link('Filter these cases in the register','#family/'+slug)+'</p>':'');
 }
