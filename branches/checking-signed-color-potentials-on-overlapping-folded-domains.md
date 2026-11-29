@@ -10,6 +10,8 @@ After removing the gauge, ordinary moves from the empty mask to \(a\) give the r
 
 The declarations \(\mathtt{compatible\_iff\_odd}\), \(\mathtt{word\_on\_canonical}\), \(\mathtt{unique\_up\_to\_complement}\), \(\mathtt{singleton\_compatible}\) and \(\mathtt{incident\_iff}\) are in the namespace \(\mathtt{FoldedMaskCycle}\). All compile with Lean 4.19.0 at trust level zero. The reported axioms are \(\mathtt{propext}\) and \(\mathtt{Quot.sound}\) for the first four, and \(\mathtt{propext}\) for the last. The premise supplied by the original reconstruction is that its selected signed tokens are exactly these moves on the correctly identified masks and colors. The Lean argument applies to arbitrary finite overlapping domains with a distinguished top. The seven-product domains of the printer are an instance. [Lean declarations](../lean/FoldedMaskCyclePotentials.lean)
 
+The declarations \(\mathtt{named\_compatible\_iff\_odd}\) and \(\mathtt{named\_word\_on\_canonical}\) take an arbitrary received vertex type. They expose the exact signed-token recognition hypothesis and require the supplied name decoder to invert only on canonical masks that occur. The named theorem uses one potential on all occurrences of a received name. For the multiplicity reader, \(\mathtt{domain\_at\_exact\_count}\) proves that equality of the observed incident-color count and a contributing domain's cardinality identifies its entire color list. When all domains have size \(7^u\), each domain at that mask has the same list. These three declarations report only \(\mathtt{propext}\) and \(\mathtt{Quot.sound}\).
+
 Run the pinned check from the repository's \(\mathtt{lean/}\) directory.
 
 ```sh

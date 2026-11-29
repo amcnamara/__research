@@ -272,10 +272,80 @@ theorem incident_iff (ds : List (Domain ι)) (g : Mask ι → Bool) (a : Mask ι
   · rintro ⟨d,hd,ha,hz⟩
     exact ⟨_,_,Or.inl ⟨d,hd,ha,hz,rfl,rfl⟩⟩
 
+def content (d : Domain ι) (z : ι) : Bool := decide (z = d.top) || d.lower z
+
+private theorem content_true (d : Domain ι) (z : ι) : content d z = true ↔ Has d z := by
+  simp [content, Has]
+
+/-- At the single-domain cardinality, every domain at the mask equals the observed color list. -/
+theorem domain_at_exact_count (u : List ι) (ds : List (Domain ι)) (g : Mask ι → Bool)
+    (a : Mask ι) (seen : Mask ι) (observed : ∀ z, seen z = true ↔ Incident (Marked ds g) a z)
+    (d : Domain ι) (hd : d ∈ ds) (ha : Canon d a)
+    (size : (u.filter seen).length = (u.filter (content d)).length) :
+    u.filter (content d) = u.filter seen := by
+  have incl (z : ι) (hz : content d z = true) : seen z = true :=
+    (observed z).mpr ((incident_iff ds g a z).mpr ⟨d,hd,ha,(content_true d z).mp hz⟩)
+  have rule : (fun z => content d z && seen z) = content d := by
+    funext z
+    cases h : content d z <;> simp_all
+  have sub := List.filter_sublist (p := content d) (l := u.filter seen)
+  rw [List.filter_filter, rule] at sub
+  exact sub.eq_of_length size.symm
+
+abbrev NamedTokens (ν ι : Type) := ν → ν → ι → Bool → Prop
+
+/-- Exact content of the upstream token recognition and name identification premise. -/
+def Recognizes {ν : Type} (E : NamedTokens ν ι) (ds : List (Domain ι))
+    (name : Mask ι → ν) (g : ν → Bool) : Prop :=
+  ∀ x y z h, E x y z h ↔
+    ∃ a b, name a = x ∧ name b = y ∧ Marked ds (fun s => g (name s)) a b z h
+
+def NamedFits {ν : Type} (E : NamedTokens ν ι) (c : Mask ι) (word : ν → Bool) : Prop :=
+  ∀ x y z h, E x y z h → (word x ^^ word y) = ((!h) ^^ c z)
+
+private theorem named_pullback {ν : Type} (ds : List (Domain ι)) (name : Mask ι → ν)
+    (g : ν → Bool) (E : NamedTokens ν ι) (recognized : Recognizes E ds name g)
+    (c : Mask ι) (word : ν → Bool) (fits : NamedFits E c word) :
+    Fits (Marked ds (fun a => g (name a))) c (fun a => word (name a)) := by
+  intro a b z h edge
+  exact fits _ _ z h ((recognized _ _ _ _).mpr ⟨a,b,rfl,rfl,edge⟩)
+
+/-- Sufficiency and necessity on arbitrary received names. Only used masks need decode exactly. -/
+theorem named_compatible_iff_odd {ν : Type} (u : List ι) (simple : u.Nodup)
+    (ds : List (Domain ι)) (valid : ∀ d ∈ ds, Valid u d)
+    (name : Mask ι → ν) (decode : ν → Mask ι)
+    (inverse : ∀ d ∈ ds, ∀ a, Canon d a → decode (name a) = a)
+    (g : ν → Bool) (E : NamedTokens ν ι) (recognized : Recognizes E ds name g) (c : Mask ι) :
+    (∃ word, NamedFits E c word) ↔ ∀ d ∈ ds, domainParity u d c = true := by
+  have decoded := compatible_iff_odd u simple ds valid (fun a => g (name a)) c
+  constructor
+  · rintro ⟨p,fit⟩
+    exact decoded.mp ⟨_,named_pullback ds name g E recognized c p fit⟩
+  · intro odd
+    obtain ⟨p,fit⟩ := decoded.mpr odd
+    refine ⟨fun v => p (decode v), ?_⟩
+    intro x y z h token
+    obtain ⟨a,b,rfl,rfl,edge⟩ := (recognized x y z h).mp token
+    obtain ⟨d,hd,ha,hz,rfl,literal⟩ := edge
+    dsimp only
+    rw [inverse d hd a ha, inverse d hd _ (step_canonical d a ha z hz)]
+    exact fit _ _ _ _ ⟨d,hd,ha,hz,rfl,literal⟩
+
+theorem named_word_on_canonical {ν : Type} (u : List ι) (simple : u.Nodup)
+    (ds : List (Domain ι)) (valid : ∀ d ∈ ds, Valid u d) (name : Mask ι → ν)
+    (g : ν → Bool) (E : NamedTokens ν ι) (recognized : Recognizes E ds name g)
+    (c : Mask ι) (word : ν → Bool) (fits : NamedFits E c word)
+    (d : Domain ι) (hd : d ∈ ds) (a : Mask ι) (ha : Canon d a) :
+    word (name a) = (g (name a) ^^ ((word (name empty) ^^ g (name empty)) ^^ dot u c a)) :=
+  word_on_canonical u simple ds valid _ c _ (named_pullback ds name g E recognized c word fits) d hd a ha
+
 #print axioms compatible_iff_odd
 #print axioms word_on_canonical
 #print axioms unique_up_to_complement
 #print axioms singleton_compatible
 #print axioms incident_iff
+#print axioms domain_at_exact_count
+#print axioms named_compatible_iff_odd
+#print axioms named_word_on_canonical
 
 end FoldedMaskCycle
