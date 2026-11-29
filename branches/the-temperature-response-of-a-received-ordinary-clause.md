@@ -98,3 +98,5 @@ There are two converse statements about this observable. First, for any repetiti
 This holds for every row and every signing on the full raw law. The side-thirteen compiler has \(D\le48\), irrespective of old occurrences. Thus when \(t\uparrow1\) and \(L=o((1-t)^{-4})\), the same input-independent value attains error \(o(\Delta)\). In particular it eventually answers all instances to \(\Delta2^{-25}\). The bound concerns what the numerical oracle reply must reveal. [Native degree bound](exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Conditional-odds tests](../experiments/check_repeating_native_parities_toward_unit_activity.py)
 
     python3 -B experiments/check_repeating_native_parities_toward_unit_activity.py
+
+On connected unrepeated parity systems, the entire vector of private loss counts can carry exponentially little information about opposite source promises throughout $3/4\le t\le1$. The signed projection and its moment boundary use the same literal polynomials. [Complete warm loss records](warm-private-loss-records-on-redundant-signed-parities.md)
