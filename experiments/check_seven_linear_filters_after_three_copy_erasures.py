@@ -130,6 +130,13 @@ def read_cell_bank(clauses):
 
 
 def noisy_dictator(clauses, word):
+    loss, *counts = noisy_right_word(clauses, word)
+    assert loss==0
+    return tuple(counts)
+
+
+def noisy_right_word(clauses, word, choose_question=None, choose_labels=None):
+    """Score an actual shared character and the given left dictator on both numbered prints."""
     from check_sat_loss_at_five_row_junctions import print_native
     from check_unconditioned_three_occurrence_native_sources import literal_score, transformed
     from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word
@@ -137,14 +144,16 @@ def noisy_dictator(clauses, word):
     rng = Random(416271)
     names, values = {}, {}
     stars = []
-    for _ in range(32):
-        outer = tuple(rng.randrange(len(clauses)) for _ in range(3))
+    for star_index in range(32):
+        outer = (tuple(rng.randrange(len(clauses)) for _ in range(3)) if choose_question is None
+                 else choose_question(rng, star_index))
         rows = tuple(clauses[i] for i in outer)
         scopes = tuple(tuple(map(abs,row)) for row in rows)
         domain = sum(1<<z for z in range(512) if all(
             any((z >> (3*j+i)) & 1 == (v > 0) for i,v in enumerate(row)) for j,row in enumerate(rows)))
         point = sum(word[v] << (3*j+i) for j,scope in enumerate(scopes) for i,v in enumerate(scope))
-        assert domain >> point & 1
+        labels = (point,) if choose_labels is None else choose_labels(clauses, word, outer)
+        assert all(domain >> y & 1 for y in labels)
         coords = tuple(rng.randrange(3) for _ in range(3))
         pi = [project(z,coords) for z in range(512)]
         f0 = rng.randrange(1,128)
@@ -162,7 +171,7 @@ def noisy_dictator(clauses, word):
                 pair = []
                 for t, addr in zip((g,h),addresses):
                     name = names.setdefault((scopes,addr),len(names)+1)
-                    bit = folded_right_bit((point,),domain,addr)
+                    bit = folded_right_bit(labels,domain,addr)
                     assert values.setdefault(name,bit)==bit
                     pair.append(name if t==addr else -name)
                 star.append((sign,*pair))
@@ -180,16 +189,16 @@ def noisy_dictator(clauses, word):
             mark += requests[u]!=requests[15+v]
             total += sum(x!=y for x in requests[:15] for y in requests[15:])
             ordinary.extend(local)
-    assert literal_score(ordinary,values)==0
+    loss = literal_score(ordinary,values)
     printed = []
     for decorated in (False,True):
         _,_,blocks = print_native(ordinary,decorated)
         received,rename = transformed([r for b in blocks for r in b],rng)
         full = lift_named_word(ordinary,values,decorated)
         named = {abs(v):full[u] ^ (v<0) for u,v in rename.items()}
-        assert literal_score(received,named)==0
+        assert literal_score(received,named)==loss
         printed.append(len(received))
-    return len(ordinary),mark,2*len(stars),total,450*len(stars),printed
+    return loss,len(ordinary),mark,2*len(stars),total,450*len(stars),printed
 
 
 def partial_acquisition():
