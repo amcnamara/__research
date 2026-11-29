@@ -14,7 +14,7 @@ The full-cost upper bound has fallen to $O(\sqrt{k\log k})$ native layers with a
 
 ## Recognizing winding partitions from the signed junctions · November 29, 2026
 
-The unbounded-width three-scope family identifies its path partition from unequal adjacent multiplicities. Which connected signed sources admit a polynomial algorithm to find a bounded-arity winding partition when all scope counts coincide? A successful algorithm would enlarge the family on which both hidden-bit restoration and full relative counting are available. [Explicit partition and the lower bound for every matching](branches/summing-three-native-junctions-beyond-every-adjacent-pair.md)
+Equal scope counts now permit exact recognition and full native sampling on three-scope paths with distinct signed port sums. Arbitrary external attachments admit incompatible tilings even on the same torus, and subexponential unsigned partition menus fail on the independent cell choices. Can a polynomial algorithm find a windable cover when several locally valid five-bit contractions overlap and every scope has tied first signed sums? [Equal-count recognition and incompatible tiles](branches/reading-three-junction-tiles-from-equal-count-signed-rows.md)
 
 ## Coherent sign access to one rare witness · November 29, 2026
 
