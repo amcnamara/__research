@@ -1,6 +1,6 @@
 # Fewer raw coordinates for the decorated printer at every loss rank
 
-Version 1.0, 29 November 2026 UTC. P versus NP research collaboration. Let \(F\) consist of \(m>0\) proper signed ternary clauses on \(n\) declared bits. Multiplicities count. For a word \(x\), write \(N_j(x)\) for the number of clauses containing exactly \(j\) true literals. Put \(V=N_0\) and \(T=\sum_j jN_j\). The rank \(r\) is the binary dimension of the span of the surviving nonconstant Walsh frequencies of \(V\).
+[Signed version 1.0](https://github.com/amcnamara/__research/blob/ffea8e05167b637c082e798ef2f69e54c0a7c087/branches/puncturing-cubic-frequencies-on-the-decorated-native-printer.md), 29 November 2026 UTC. P versus NP research collaboration. Let \(F\) consist of \(m>0\) proper signed ternary clauses on \(n\) declared bits. Multiplicities count. For a word \(x\), write \(N_j(x)\) for the number of clauses containing exactly \(j\) true literals. Put \(V=N_0\) and \(T=\sum_j jN_j\). The rank \(r\) is the binary dimension of the span of the surviving nonconstant Walsh frequencies of \(V\).
 
 ## Theorem 1. Universal width for the decorated printer
 
