@@ -64,23 +64,27 @@ class PairedCoreTopology:
         return internal + sum(((local >> tail) & 1) * (counts[dest][j] == 0)
                               for tail, dest, j in self.outgoing[site])
 
-    def extremal_rates(self, counts, site, slot):
-        """Lower birth and upper death rate, in thirds, over every hidden lane and guard assignment."""
+    def extremal_rates(self, counts, site, slot, *, upper=False):
+        """Sharp birth and death rates, in thirds, for the chosen coordinatewise comparison."""
         row = counts[site]
         here = row[slot]
-        birth = max(0, row[slot-1] - here)
-        death = min(here, 2-row[(slot+1) % len(row)])
+        prev, nxt = row[slot-1], row[(slot+1) % len(row)]
+        birth_min, birth_max = max(0, prev-here), min(prev, 2-here)
+        death_min, death_max = max(0, here-nxt), min(here, 2-nxt)
         if (site, slot) in self.incoming:
             src, tail = self.incoming[site, slot]
-            birth += 2 * (here == 0 and counts[src][tail % self.width[src]] == 2)
+            donor = counts[src][tail % self.width[src]]
+            birth_min += 2 * (here == 0 and donor == 2)
+            birth_max += 2 * (here == 0 and donor > 0)
         elif (site, slot) in self.receivers:
             empty = sum(counts[dest][j] == 0 for dest, j in self.receivers[site, slot])
-            death += min(here, empty)
+            death_min += max(0, here+empty-2)
+            death_max += min(here, empty)
         else:
             if site >= self.k or slot != 0:
                 raise ValueError("unrecognized core position")
-            death += here
-        return birth, death
+            death_max += here
+        return (birth_max, death_min) if upper else (birth_min, death_max)
 
 
 @dataclass

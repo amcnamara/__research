@@ -37,7 +37,7 @@ def printed_extrema():
                     seen.update((graph.names[owner][slot], graph.names[owner][slot+d]))
             indices = sorted(seen)
             coordinates = sorted(coordinates)
-            extremal = defaultdict(lambda: [6, 0])
+            extremal = defaultdict(lambda: [6, 0, 0, 6])
             expected = {}
             for assignment in range(1 << len(indices)):
                 bits = [0] * model.clones
@@ -49,7 +49,8 @@ def printed_extrema():
                     counts = [[0]*d for d in graph.width]
                     for (i, s), n in zip(coordinates, values):
                         counts[i][s] = n
-                    expected[values] = graph.extremal_rates(counts, site, j)
+                    expected[values] = (graph.extremal_rates(counts, site, j)
+                                        + graph.extremal_rates(counts, site, j, upper=True))
                 birth = death = 0
                 for row in rows:
                     if any(bits[abs(v)-1] ^ (v < 0) for v in row):
@@ -60,6 +61,8 @@ def printed_extrema():
                             death += v < 0
                 extremal[values][0] = min(extremal[values][0], birth)
                 extremal[values][1] = max(extremal[values][1], death)
+                extremal[values][2] = max(extremal[values][2], birth)
+                extremal[values][3] = min(extremal[values][3], death)
                 checked += 1
             assert {key: tuple(value) for key, value in extremal.items()} == expected
             patterns += len(expected)
