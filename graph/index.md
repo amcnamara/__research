@@ -18,6 +18,8 @@
 
 **Consistently signed raw variables.** Every preferred literal flip increases each incident five-row weight by a factor greater than $15/7$. Sequential exposure dominates independent biased bits. A two-state Fourier norm bounds the same count statistic for every raw polynomial of restricted degree, even with globally informed edits. [General selected-site proof](../branches/unate-source-bits-in-the-full-five-row-law.md)
 
+**Raw subcube projections and native susceptibility.** Positive Newton coefficients turn the clause weights into a four-state mark process. A tilt of its pin count is a zero-site fugacity in the native law. A single-site coupling bounds the susceptibility, which controls inverse binomial projection loss even at the critical raw degree. [Proof and atom transfer](../branches/full-raw-moment-on-the-sliding-triple-cycle.md)
+
 **Mixed fibers on the native active cut.** An outgoing arc from a full donor to an empty receiver creates a mixed copy fiber at all three literal choices. Bounded destruction and two depth counts exclude coherent balanced passing controls at linear edit distance on polynomial passive trajectories. [Cut drift, minority counts and printed controls](../branches/mixed-copy-fibers-on-the-active-split-expander-cut.md)
 
 **The first native passage with balanced donors.** A six-occurrence neutral shadow locates both the actual clock and the registered index at the strict threshold from dilute starts. A joint limit accounts for the number of holds as well as the number of descents. [First-passage clock and full registered counts](../branches/the-first-passing-clock-with-balanced-native-split-donors.md) · [Prescribed fiber counts](../branches/prescribed-fiber-counts-on-the-native-split-walk.md)
