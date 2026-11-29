@@ -33,7 +33,7 @@ theorem unpack_pack (w : Raw) (fit : Fits N w) : unpack (pack N w)=w := by
   | zero => exact (atSucc 0).trans fit.1.symm
   | succ j => exact atSucc j
 
-private theorem add_fits (x y : Raw) (hx : Fits N x) (hy : Fits N y) : Fits N (addRaw x y) := by
+theorem add_fits (x y : Raw) (hx : Fits N x) (hy : Fits N y) : Fits N (addRaw x y) := by
   exact ⟨by simp [addRaw,hx.1,hy.1],fun i hi => by simp [addRaw,hx.2 i hi,hy.2 i hi]⟩
 
 theorem section_fits (F : Formula n) (c : Colors n) (v : Wire n → Bool) (h : GateID n → Fin 6 → Bool) :
@@ -61,23 +61,26 @@ private theorem paired_twice (F : Formula n) (c : Colors n) (u : Raw) (hu : Fits
   change pack _ (mate _ _ _ (unpack (pairedWord F c u xs)))=xs
   rw [unpack_paired F c u hu xs hx,mate_twice,←hx,pack_unpack]
 
-theorem paired_total (F : Formula n) (c : Colors n) (u : Raw) (hu : Fits (width F c) u)
-    (weight : List Bool → Nat) :
-    total (fun xs => weight (pairedWord F c u xs)) (cube (width F c))=total weight (cube (width F c)) := by
-  let N := width F c
-  let P := pairedWord F c u
-  have inv (x) (hx : x ∈ cube N) : P (P x)=x := paired_twice _ _ u hu x ((cube_mem N x).mp hx)
+theorem cube_involution (N : Nat) (P : List Bool → List Bool)
+    (into : ∀ x ∈ cube N, P x ∈ cube N) (inv : ∀ x ∈ cube N, P (P x)=x) (weight : List Bool → Nat) :
+    total (fun x => weight (P x)) (cube N)=total weight (cube N) := by
   have bound (f : List Bool → Nat) : total (fun x => f (P x)) (cube N)≤total f (cube N) := by
     rw [←total_map]
     apply subset_total _ _ _ (nodup_map_on _ _ (cube_unique N) (fun x hx y hy eq =>
       (inv x hx).symm.trans ((congrArg P eq).trans (inv y hy))))
     intro x hx
-    obtain ⟨y,_,rfl⟩ := List.mem_map.mp hx
-    exact (cube_mem _ _).mpr (pack_length _ _)
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+    exact into y hy
   apply Nat.le_antisymm (bound weight)
   calc
     _ = total (fun x => weight (P (P x))) (cube N) := total_congr _ _ _ (fun x hx => by rw [inv x hx])
     _ ≤ _ := bound (fun x => weight (P x))
+
+theorem paired_total (F : Formula n) (c : Colors n) (u : Raw) (hu : Fits (width F c) u)
+    (weight : List Bool → Nat) :
+    total (fun xs => weight (pairedWord F c u xs)) (cube (width F c))=total weight (cube (width F c)) :=
+  cube_involution (width F c) (pairedWord F c u) (fun _ _ => (cube_mem _ _).mpr (pack_length _ _))
+    (fun x hx => paired_twice _ _ u hu x ((cube_mem _ _).mp hx)) weight
 
 def zeroMask (F : Formula n) (c : Colors n) := (cleanRows F c).map (fun _ => false)
 

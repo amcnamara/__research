@@ -9,3 +9,17 @@ Let \(s\ge1\) be the side of a logical wire's square. In a clean raw word the 39
 Lean proves that the single twin difference read at site zero of hub \((0,0)\) gives the value of every attachment on that wire. The literal clean equations of each side-five gate module then identify its active twin pairs with that difference and its own free high bit. This step uses the numbered equalities the incoming source actually carries. [Wire and gate normal form](../lean/RobustIntactWire.lean)
 
 The pinned Lean 4.19.0 checker runs at trust zero. Its first finite controls cover 11,050 pairs of shear endpoints through side 25, 64 signed clause tables and 16 exact contractions. [Reproduction](../experiments/check_lean_intact_gate_partition.py)
+
+## Absolute weight at every logical record
+
+Let \(W\) count the wire names and \(G\) the gates. A record contains one physically read difference per wire and one high bit per gate module. Adding the clean section with any prescribed record to every raw bit toggles exactly that record. It permutes the full finite cube, preserves each clean row and gives a bijection from any specified record in the clean sector to the all-zero record. Write \(M\) for the population at the all-zero record. The microscopic hub bits and all passive gate sites contribute to \(M\). [Fiber identity](../lean/RobustIntactFibers.lean)
+
+For \(s\) numbered parity rows and natural wrong/right weights \(a,b\), put \(w_h=a^h b^{16-h}\). After summing one gate's 64 high-bit words, its factor is \(8w_4+48w_8+8w_{12}\) when its original Boolean gate equation holds, and \(32w_6+32w_{10}\) when it fails. The bits in that gate equation are the three wire values relative to the common reference. Write \(L_g(v)\) for this factor at the wire assignment \(v\). The complete integer intact sum is exactly
+
+\[
+ b^{s-16G} M \sum_{v\in\{0,1\}^W}\prod_g L_g(v).
+\]
+
+Lean proves this equality by partitioning the raw cube over the complete lists of actual named records. The product over gate high-bit sums then follows from finite independent summation. The proof holds for every natural \(a,b\), including zeros, and does not call the MGG spectral inequality. [Literal gate weights](../lean/RobustIntactWeights.lean) · [Absolute partition identity](../lean/RobustIntactPartition.lean)
+
+Independent binary elimination adds the actual wire readings and active high-bit equations to 90,192 numbered clean rows across four prints. The clean dimensions are 38, 73, 88 and 70. Fixing the whole record leaves dimensions 21, 42, 50 and 40 respectively, in every case a difference of \(W+6G\). [Rank controls](../experiments/check_lean_intact_gate_partition.py)

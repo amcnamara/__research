@@ -103,6 +103,21 @@ def placed (F : Formula n) (o : Occ n) : Hub n :=
   (label F o,(onWire F (label F o)).idxOf o)
 def hubs (F : Formula n) : List (Hub n) := paired (wires F) (fun k => vertices (side F k))
 
+theorem wires_nodup (F : Formula n) : (wires F).Nodup := by
+  unfold wires
+  generalize (occurrences F).map (label F)=ks
+  induction ks with
+  | nil => exact List.nodup_nil
+  | cons k ks ih =>
+    apply List.nodup_cons.mpr
+    exact ⟨by simp,ih.filter _⟩
+
+theorem gates_nodup (F : Formula n) : (gates F).Nodup := by
+  apply paired_nodup _ _ (fin_nodup n)
+  intro i _
+  unfold nodes
+  cases (F i).1.negative <;> cases (F i).2.1.negative <;> cases (F i).2.2.negative <;> decide
+
 private theorem on_self (F : Formula n) (o : Occ n) (hm : o ∈ occurrences F) : o ∈ onWire F (label F o) := by
   simp [onWire,hm]
 
@@ -113,11 +128,7 @@ theorem placed_mem (F : Formula n) (o : Occ n) (hm : o ∈ occurrences F) : plac
 
 theorem placements_distinct (F : Formula n) : ((occurrences F).map (placed F)).Nodup := by
   apply nodup_map_on
-  · apply paired_nodup _ _ _ (fun _ _ => fin_nodup 6)
-    apply paired_nodup _ _ (fin_nodup n)
-    intro i _
-    unfold nodes
-    cases (F i).1.negative <;> cases (F i).2.1.negative <;> cases (F i).2.2.negative <;> decide
+  · exact paired_nodup _ _ (gates_nodup F) (fun _ _ => fin_nodup 6)
   · intro a ha b hb eq
     have labs := congrArg Prod.fst eq
     have ranks := congrArg Prod.snd eq

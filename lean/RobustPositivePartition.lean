@@ -65,13 +65,13 @@ theorem coset_mass (gap : MGGGap) (F : Formula n) (c : Colors n) (u : Raw)
       · simp [src,same]
     _ = _ := by rw [total_mul,paired_total F c u hu dst]
 
-private theorem exchange (xs : List α) (ys : List β) (f : α → β → Nat) :
+theorem exchange (xs : List α) (ys : List β) (f : α → β → Nat) :
     total (fun x => total (f x) ys) xs = total (fun y => total (fun x => f x y) xs) ys := by
   induction xs with
   | nil => exact (total_zero _ _ (fun _ _ => rfl)).symm
   | cons x xs ih => simp only [total,ih,total_add]
 
-private theorem one_hit (xs : List (List Bool)) (unique : xs.Nodup) (tag : List Bool)
+theorem one_hit [DecidableEq α] (xs : List α) (unique : xs.Nodup) (tag : α)
     (mem : tag ∈ xs) (value : Nat) : total (fun s => if tag=s then value else 0) xs=value := by
   induction xs with
   | nil => cases mem
