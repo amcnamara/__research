@@ -36,3 +36,19 @@ If \(x\) has the same syndrome as \(u\), of Hamming weight \(k\), then
 The paired words therefore give the pointwise lower bound \(k-2\lfloor k/4\rfloor\) on this difference, and each syndrome slice has mass at most \(z^{\lceil k/2\rceil}Z_0(z)\) for \(0\le z\le1\). This includes exact cumulative counts below any integer loss threshold by transporting the counted words through the same permutation. No activity enters its construction. [Matched losses and masses](../lean/RobustPositivePartition.lean)
 
 Write \(z=a/b'\) with \(b'>0\). Lean proves the division-free partition comparison for every rational upper bound \(u'/v\in[0,1]\) with \(a v^2\le b' u'^2\). If \(s_C\) counts the clean rows, the two homogeneous numerators satisfy \(Z_0\le Z\) and \(v^{s_C} Z\le (v+u')^{s_C}Z_0\). The proof partitions the actual raw cube by every clean row bit, gives empty slices weight zero, and sums the resulting binomial bound. Taking rational upper bounds decreasing to \(\sqrt z\) yields \(Z\le(1+\sqrt z)^{s_C}Z_0\). Polynomial continuity extends the statement from rational activities to all real \(z\in[0,1]\). The integer inequalities are the kernel-checked declarations. [Finite binomial sum](../lean/PositiveSyndromeSum.lean) · [Full comparison](../lean/RobustPositivePartition.lean)
+
+## The two complete microscopic prints
+
+For one signed parity row, the literal printer excludes the four unsigned corners of the opposite parity, in increasing corner order. Let \(h_j\) be the homogeneous one-clause weight at \(t=2^{-256}\) with \(j\) true literals and the private pad factor taken out. At a wrong row the four counts are \(0,2,2,2\) in some order. A correct row gives \(1,1,1,3\). Thus \(D=h_0h_2^3\), \(A=h_1^3h_3\), and the raw wrong-row activity is \(\rho=D/A\). For \(s\) parity rows and a fixed raw assignment \(x\), summing the private bits and both values of the shared anchor gives the homogeneous numerator
+
+\[
+             2^{4s+1} D^{H(x)} A^{s-H(x)}.
+\]
+
+The positive factor \(2^{4s+1} A^s\) is common to every raw word. The bare and decorated activities each satisfy \(2^{-253}<\rho<2^{-252}\), so \(2^{-126}\) is a certified upper bound for their square roots. Lean proves the comparison on the full literal private sum for every rational upper root, including this explicit value. It proves that every source site lies in the actual roster, that the signed literals retain their truth values under the finite indexing, and that the printed positive integer addresses give exactly the same fixed-anchor mass. [Native factors and cold specialization](../lean/RobustNativePositivePartition.lean) · [Complete integer prints](../lean/RobustNativeNumbering.lean) · [Private assignment multiplicity](../lean/FiveRowPartition.lean)
+
+## Reproduction and scope
+
+Run `python3 -B experiments/check_lean_positive_syndrome_partition.py --lean /path/to/lean` with the pinned Lean 4.19.0, revision `6caaee842e94`. The checker rebuilds the imports at trust zero in an empty directory. The axiom report for `literal_gate_sum`, `kernel_multiplicity`, `matched_loss`, `partition_comparison` and `numbered_partition_comparison` is `[propext, Quot.sound]`. The spectral inequality is an explicit argument to the charge and partition theorems. The finite control compares 6,160 actual microscopic rows at 35 positions on the 10,976-parity-row fixture across both prints, alongside the 262,144 high-bit assignments and the 223 syndrome and nine absolute-partition comparisons. [Build and finite controls](../experiments/check_lean_positive_syndrome_partition.py)
+
+The subsequent estimates of the mean energy use a separate finite-difference argument. Evaluating the intact partition or estimating that mean on arbitrary inputs remains an algorithmic obligation for the conditional complexity objective. [Downstream estimate](positive-wire-contraction-for-the-unpinned-robust-row-mean.md)
