@@ -1,5 +1,9 @@
 # Research state
 
+## Uniform component words under nonlinear coupling · November 29, 2026
+
+A polynomial-time constructor learned a nonlinear coupling of two uniform three-bit words and returned zero failures on both concealed native prints. On the connected field family the sharp limiting share of designated pairs requiring nonlinear laws for mean passage is $0.5136994545\ldots$. On a common high-probability event of the actual compact SAT cover, independent groups of at most $B\le K/16384$ complete uniform components have optimum fresh-draw passage $\exp[-\Theta(S/B)]$ on YES, where $K=\Theta(S^{3/4})$. The lower construction takes a supplied perfect word. Overlapping classical and quantum resources obey a separate obstruction at $aB\le K/16384$. A general reduced YES constructor remains open. [Nonlinear transport](branches/nonlinear-couplings-of-uniform-words-on-compact-exterior-components.md) · [Cover reach and sharp probability](branches/how-many-whole-components-can-one-source-reach-in-the-random-sat-cover.md)
+
 ## Recovering an ordinary SAT witness from contextual lists · November 29, 2026
 
 With $u$ copies and compatible odd right lists of size $K\le u$, at most $(m+c)(K+1)/2$ sparse replies recover an exact old witness deterministically on a formula with $m$ clauses and $c$ incidence components. A clauses-only mixed-sign ring gives three contextual labels whose one-site marginals miss at least $2m/5$ rows. The decoded dictator loses zero on both native prints. At cap three the repetition threshold is sharp. An explicit connected five-occurrence family of minimum loss $m/1470$ has a shared width-three answer to every two-copy question. [Exact sparse-list decoder](branches/extracting-an-old-sat-witness-from-small-odd-lists-on-repeated-questions.md) · [Sharp three-copy threshold](branches/three-odd-labels-can-answer-two-copies-of-an-unsatisfiable-degree-five-formula.md)
