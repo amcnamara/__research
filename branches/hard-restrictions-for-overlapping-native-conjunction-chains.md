@@ -1,0 +1,68 @@
+# Hard restrictions for overlapping native conjunction chains
+
+On the expanding single-corner 3-CNF family and either full five-row print, one may name all the prefixes of \(B=O(q)\) ordered conjunctions of signed old bits. Every syntactic polynomial-resolution refutation still has \(\exp(\Omega(q))\) nodes for each fixed prime \(p\) and proof degree \(r\). Here \(q\) counts source variables. The lists may have arbitrary finite lengths and arbitrary overlaps. They may repeat literal inputs and reuse identical prefix gates. Every name is available throughout the proof. The bound in \(q\) gives superpolynomial size in the printed input whenever the input length has logarithm \(o(q)\). The corresponding OR lists follow by complementation. A larger polynomial number of lists also admits a quantitative lower bound below.
+
+The underlying inputs have a linear range of small-set boundary expansion. Every source assignment fails at least \(116s/1025>3s/32\) clauses. The ordinary PC degree result uses Mikša and Nordström's published boundary theorem, and the syntactic size result uses Pang's external October 24 v2 degree–size theorem. [Source construction and both literal printers](polynomial-calculus-degree-on-both-full-five-row-gap-printers.md) · [Boundary theorem, Corollary 4.14](https://jakobnordstrom.se/docs/publications/GeneralizedMethodPCdegreeJournal.pdf) · [Fixed-prime size theorem and Remark 1.2](https://arxiv.org/html/2610.00837v2)
+
+## One random restriction that preserves ordinary PC degree
+
+The bounded-degree source incidence graph has variable and clause vertices, girth greater than eight, and at least \(15j/8\) sites in any collection of \(j\le b_0=\Theta(q)\) clauses. Independently mark every vertex with probability \(1/(2A)\), where \(A\) bounds the size of a radius-eight ball, including its center. Select a marked vertex if it has no other mark at distance at most eight. At each selected variable pin a fair bit. At each selected clause pin its three raw bits uniformly to one of the seven assignments satisfying that clause. Draw every vertex's prospective pin choice independently in advance. The selected clusters have disjoint supports and their fixed assignments agree on the old coordinate list.
+
+Erase satisfied clauses and remove false pinned literals from the others. Every surviving clause has size two or three. Indeed two pins in one surviving clause would come from different clusters too close to one another, or from two variables of one selected clause, producing a four-cycle. If two residual binary clauses shared a remaining site, their pinned variables would be joined through that site by a path of length four. Different clusters would again be too close. Within one clause cluster, its home clause supplies another path of length two between distinct pins. With the same pin there is already a four-cycle. These contradict the girth and the erasure of the home clause. Thus all residual binary pairs are disjoint. For \(j\le b_0\) surviving clauses, \(b\) of them binary, at least \(\max(2b,15j/8-b)\) free sites remain and the incidence count is \(3j-b\). The boundary consequently has size at least
+
+\[
+                     \max(5b-3j,\,3j/4-b)\ge j/8 .
+\]
+
+The singleton-clause boundary theorem gives no degree-\(L\) ordinary PC refutation of the residual, with \(L=\lfloor b_0/16\rfloor=\Omega(q)\), over every field. This holds for **every** realization. Arbitrary independent pins can set all three literals of an original clause false and produce an empty clause. Satisfying a selected clause as a whole and separating its neighborhood prevent that failure. [Residual boundary calculation](separated-raw-and-private-polynomials-on-the-five-row-gap.md)
+
+Fix an anchor and use the true native section with relative path \(0,u,u\lor v,1\) at the three signed literals of every source clause. Each old physical coordinate is a constant, a signed raw variable or a signed \(u\lor v\) on its home clause. This includes the helpers, closing pads and extra triangle names in both prints. Attach a nonconstant one-site signal to its raw vertex and a two-site signal to its home clause vertex. Every nonconstant signed letter has probability at least \(1/7\) to become identically false given selection of its center. For the two-site OR even the pattern with both first literals false is possible by satisfying the third. The same floor applies to its complement. Raw literals have conditional probability \(1/2\). Every old printed clause-failure polynomial on this section and the chosen pins is identically zero or a residual source-clause failure. Both statements use the actual physical section. [Native coordinates and degree transfer](polynomial-calculus-degree-on-both-full-five-row-gap-printers.md)
+
+For a fixed ordered list, ignore constant-true letters and truncate before its first originally constant-false letter. Take the first appearances of its distinct centers. For each designated appearance, selection and its assigned value make it false with probability at least \(1/(28A)\), since conditional on its mark the union bound gives at least \(1/2\) probability of isolation. Among the first \(j\) centers there are at least \(j/A_2\) at pairwise distances greater than sixteen, where \(A_2\) bounds a radius-sixteen ball. Their radius-eight mark neighborhoods and local choices are independent. If the list has fewer than \(j\) centers, a tail past \(j\) is impossible.
+
+After the restriction let \(J\) count the distinct centers of still nonconstant letters before the first identically false letter. In the absence of such a letter count through the end. The event \(J\ge j\) requires all the designated stops among the first \(j\) original centers to fail. Hence, for \(c=1/(28AA_2)>0\),
+
+\[
+                      \Pr[J\ge j]\le e^{-cj}.
+\]
+
+The probability is for one fixed list. Dependence across lists is unrestricted. All its nonzero specialized prefixes depend on at most \(3J\) unpinned source bits. For \(J\le d\) the number of distinct prefix functions is at most \(8d+2\): at each of its \(J\) centers track the local assignments still allowed by letters at that center. Each strict decrease removes at least one word from a set of at most eight. Without a local decrease the whole conjunction stays the same. The initial and terminal constant functions account for the additive two. This counts even very long repetitions.
+
+Call the union of the raw supports of all prefixes from lists with \(J>d\) the set \(U\), with \(u=|U|\). The tail sum and linearity of expectation give a simultaneous restriction with
+
+\[
+                u\le3B\left(d+1+{1\over1-e^{-c}}\right)e^{-cd}.       \tag{1}
+\]
+
+Here one can take the union over the nonzero functions, since zero has empty support. If a prefix occurs in more than one list, call it low whenever it belongs to any list with \(J\le d\). All low prefix functions have degree at most \(3d\). There are at most \((8d+2)B\) distinct ones. Every other named prefix is a function of \(U\).
+
+## Charging mixed gate premises to ordinary PC
+
+The next argument permits a high-degree output to be a parent of a low-degree one and conversely. On the selected raw section write \(N_0=O(q)\) for the old original or physical name count. Keep these names as independent coordinates of the projected proof. Give each distinct low function a new formal bit, identifying names with the same function on the section. For a leaf fixing \(U=\alpha\), send every other prefix name to its correct constant on that leaf and keep every original name. Extend this substitution formally on the proof equations. Thus all displayed degrees remain at most \(r\). Let \(G_\alpha\) be the disjunction of the opposite raw-coordinate tests.
+
+Use as projected input the unaltered old clauses and, for every leaf, each gate-defining or gate-Boolean clause under that substitution with \(G_\alpha\) added. These clauses can be false on an independent setting of the retained names. They are **input axioms of a new PC degree argument**. To analyze their multilinearized products, map every old name to its true section value after the initial restriction and map every retained bit to its true raw function. This map has degree at most \(a=\max(2,3d)\) per name. The product of a guarded projected definition vanishes on the entire residual raw cube. Outside its leaf a guard holds. On its leaf all old, low and high values are correct. Replacing the product by its Boolean multilinearization before this substitution gives the same function since all name images are Boolean. Old input products give zero or a residual failure. The Boolean axioms also vanish after substitution.
+
+Each input equation in the new ordinary PC base has degree at most \(u+w\) before substitution, where \(w=3\) covers the old inputs, the binary truth tables and the Boolean disjunctions. If \(a(u+w)\le L\), its specialized image is derivable through degree at most \(L\) from the residual and Boolean axioms by ordinary multilinear reduction. A PC proof of degree \(D=\lfloor L/a\rfloor\) would specialize to that same degree-\(L\) range. At a multiplication, expand the image of its variable into monomials of degree at most \(a\) and use ordinary multiplication on the previous operand. The low-degree contradiction on the residual is impossible.
+
+The projected syntactic proof on each leaf adds its guard to every line. Ordinary linear combination, multiplication, weakening and false-constant deletion carry the guard. Each leaf finishes with \(G_\alpha\). Resolving opposite coordinate equations between siblings and deleting the nonzero constant yields the parent guard and finally the empty clause. This needs at most \(C2^u(S+1)(u+2)\) nodes for an \(S\)-node augmented proof, including restoration of colliding disjuncts and contractions. The number of projected input axioms has no separate charge in the external theorem. Their weighted width is at most \((p-1)(u+w)\), explicitly charging the full guard. With \(N'\le N_0+(8d+2)B\) and \(h=(p-1)r\), Theorem 1.1 and Remark 1.2 now give
+
+\[
+ \ln\!\big(C2^u(S+1)(u+2)\big)\ \ge\
+       {D\over32p^2r}\left({D\over16N'}\right)^h ,
+ \qquad D\ge\max(32(p-1)^2r,8(p-1)(u+w)).                         \tag{2}
+\]
+
+This proof keeps track of an inconsistency that arises with shared prefixes. A retained prefix bit may be set incorrectly while its high child has already been replaced by a leaf constant. Its defining clause then fails at some enlarged-cube words. Assuming every such guarded clause was a Boolean tautology would lose the PC premise. [Earlier transfer with a predecessor-closed set and true enlarged-cube guards](retaining-some-gate-names-on-multiscale-conjunctions.md)
+
+For \(B\le C_0 q,\ L\ge\lambda q\), the right side of (2) is at least \(c_1q/d^{2h+1}\) for \(d\ge2\) and sufficiently large \(q\), with fixed \(c_1>0\) independent of \(d\). This follows from \(D=\Omega(q/d)\) and \(N'=O(dq)\). Choose \(d\) a sufficiently large **constant**. Equation (1) makes \(u/q=O((d+1)e^{-cd})\). This pays \(a(u+w)\le L\), the input-width condition in (2) and \(u\ln2\le c_1q/(4d^{2h+1})\). The remaining logarithmic factors are \(o(q)\). Hence \(\ln(S+1)=\Omega(q)\). For OR lists take complements at every prefix and negate its letters. The complemented gate definitions still have width at most three and their low representations use the corresponding complemented bit or constant.
+
+If \(B\le q^{1+\delta}\), choose \(d=\lceil(3+\delta)\ln(q)/c\rceil\). A union bound on the per-list tail gives a restriction with no exceptional list. Thus \(u=0,\ N'=O(Bd+q)\), and (2) yields \(\ln(S+1)=\Omega(q^{1-\delta h}/(\ln q)^{2h+1})\). This gives superpolynomial size in \(q\) for every fixed \(\delta<1/h\). Neither the proof nor the restriction algorithm reads an assignment satisfying the original negative.
+
+The sampled local alphabet matters. A new atom testing whether its entire home clause passes equals one on all seven allowed home assignments. Its failure therefore has no positive conditional probability under this selection. The stopping estimate above applies to the signed **old** physical coordinates. More general gates on two accumulated states and the use of polynomial-time SAT decisions as short refutations remain open.
+
+## Reproduction
+
+    python3 -B experiments/check_restricted_boundaries_and_native_prefix_tails.py
+    python3 -B experiments/check_overlapping_conjunctions_on_the_full_native_gap.py
+
+The first program checks 2,304 signed nonconstant native signals across all signs, literal orders and anchor choices, including 288 tight \(1/7\) cases. It checks 33,792 printed rows, 52,819 residual subfamily boundaries on the finite fixtures and 224 exact stopping probabilities by inclusion-exclusion over possibly overlapping mark neighborhoods. The second checks 901,360 guarded defining-row pullbacks, including 1,152 mixed premises that can fail on independent names, and 4,608 complete restricted circuit words. Its 3,116 kept prefix occurrences collapse to 92 functions across fixtures. For an explicit arithmetic control take \(A\le2^{128}, A_2\le2^{256}, c\ge2^{-389}, B\le q,\ N_0\le2^{18}q,\ L\ge2^{-180}q,\ d=2^{403}\). At symbolic \(q=2^{20000}\) all six prime/degree budget comparisons pass. The binary floor of the allowed case count exponent \(u\)'s upper bound is 4,020; the smallest binary floor of the remaining lower exponent after \(u\) and depth charges is 11,448. These are budget calculations at symbolic size. [Cluster and tail checker](../experiments/check_restricted_boundaries_and_native_prefix_tails.py) · [Mixed proof and budgets](../experiments/check_overlapping_conjunctions_on_the_full_native_gap.py)
