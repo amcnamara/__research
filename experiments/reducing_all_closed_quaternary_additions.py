@@ -2,6 +2,8 @@
 
 from fractions import Fraction as F
 from itertools import permutations
+from math import ceil
+from random import SystemRandom
 
 from root_support_on_mixed_quaternary_additions import (
     CertifiedTreeDraw, ClosedQuaternaryLaw, DIGITS, _pop, _put, convolve, point, quotient, suppress_regions,
@@ -128,3 +130,25 @@ class AllClosedQuaternaryLaw(CertifiedTreeDraw):
         if not self.nonempty:
             raise ValueError("the received closed network is infeasible")
         return super().draw(rng)
+
+    def relative_named_count(self,epsilon,confidence_bits,*,rng=None):
+        """Median of independent geometric-wait averages, then invert the acceptance."""
+        epsilon = F(epsilon)
+        if not 0<epsilon<1 or type(confidence_bits) is not int or confidence_bits<1:
+            raise ValueError("use a relative error in (0,1) and a positive confidence bit count")
+        if not self.nonempty:
+            return F(0)
+        rng = SystemRandom() if rng is None else rng
+        successes = ceil(16/epsilon**2)
+        batches = []
+        for _ in range(8*confidence_bits+1):
+            attempts = 0
+            hits = 0
+            while hits<successes:
+                attempts += 1
+                digits = (rng.randrange(4) for _ in self.law.chords)
+                hits += self.law.tree_trial(digits) is not None
+            batches.append(attempts)
+        median = sorted(batches)[len(batches)//2]
+        seeds = 4**len(self.law.chords) * 2**len(self.law.padding)
+        return F(seeds*successes,median)
