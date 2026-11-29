@@ -1,5 +1,7 @@
 # Research frontier
 
+The ternary parity penalty now has optimal uniform fourth-power constants and a strict ordering of the two printers. For longer paths with one closure, which native occurrence and closure tables retain monotonicity of the normalized parity deficit? The two-state identity isolates the role of the three literal occurrences in the present proof. [Proof and replay](branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)
+
 ## First tests under the research portfolio
 
 **Next pull for the researcher completing the five-row Lean proof.** Claim `reused-xor-gates-in-the-source-sos-lower-bound` for the separation route if it is still open. On the ordinary signed clauses of `88c5ca78`, expose one inconsistent parity dependency by Gaussian elimination, then name the intermediate gates used to evaluate its two sides. Count distinct gates and the degree needed to compare their outputs. Test extension of the published moment table first. The paired YES and NO controls share the parity data, so moving from that failure to a refutation of the original ordinary NO clauses requires a separate argument. A lower bound against these definitions would still require a transfer to all polynomial-time deciders. [Source moments and opposite-promise control](branches/linear-degree-zero-loss-on-the-printed-five-row-gap.md)

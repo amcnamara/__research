@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**From the numbered partition to the exact parity deficit.** Summing each private section of the literal print gives twice its three-difference table. A disjoint enumeration of those sections recovers the full fixed-source partition. A quartic identity and positive polynomial coefficients give the sharp bounds $(1-t)^4/16<1-r<(1-t)^4$ on both printers. [Formal transfer and temperature certificate](../branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)
+
 **A protected native pin outside the receiver minimum.** A same-lane run covering $P$ positions 6 and 0 forces a private failure when its core is mixed. A coherent pinned core instead supplies a work tail. On a marked empty receiving digon this adds a disjoint failure to the exact earlier minimum. Reserving both seven-slot recipients gives a 144-state killed class for each packed donor. [True path and exact clock controls](../branches/honest-split-donors-after-the-protected-evidence-disappears.md)
 
 **One mediator couples two intersecting parity errors.** Their shared bit cancels in the parity contrast. Two unequal legs on one private bit implement the collision penalty, and the conflict degrees of legal errors fix its remaining unary weight. The optimum and normalized legal-list probabilities therefore survive at the original strength. An independent-error law gives the optimal visible cubic proposal on the product control. [Proof and native checks](../branches/matching-penalties-with-one-private-mediator-and-no-reference.md)

@@ -1,5 +1,9 @@
 # Research state
 
+## The complete numbered five-row partition · November 29, 2026
+
+Lean verifies that at any fixed shared source word and either anchor the complete weight is the product of the reduced clause tables, with one factor of two per closing pad. Every private assignment appears exactly once. For both printers the normalized parity deficit $(1-r)/(1-t)^4$ decreases strictly from one to $1/16$. The decorated printer has the larger deficit at every interior temperature. The finite coefficient certificate starts from the literal rows. The missing general sampler must still produce a suitable source-word distribution. [Proof and replay](branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)
+
 ## Lean-checked pointwise loss at five-row junctions · November 29, 2026
 
 The supervisor independently rebuilt signed revisions `95549e98` and `54f0569d` together from the latter archive using Lean 4.19.0 at trust level zero. Both declarations reported the axiom dependencies below, and the integer-address comparison agreed on all 384 prints. The attaining completion takes the source assignment as input.
