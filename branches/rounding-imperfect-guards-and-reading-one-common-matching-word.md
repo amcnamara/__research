@@ -107,6 +107,8 @@ Checking spaced positions on the clause guard and on high-frequency old variable
 
 The entire histogram of signed term neighborhoods can agree through radius $c\log m$ across the promise gap in (5). An exact conditional on a pinned finite tree is computable, and the oscillation over unobserved boundary assignments remains positive on the growing covers. [Local means and the ordered guard](local-gibbs-means-on-signed-covers-of-the-guarded-matching-source.md)
 
+On even regular covers the binary variable-check gates alone give an original assignment of loss at most $2E$ without reading the incidence map. Their high Gibbs passing probability transfers an information bound to the complete indexed split-register law. [Public gate readout and its sharp example](coherent-incidence-access-and-verified-passage-on-guarded-covers.md#a-complete-positive-law-consequence-with-a-public-readout)
+
 ## Exact controls
 
 The independent counter fixes a discrepancy port and sums the resulting signed local tables. Cutting its affected occurrence wire at the changed literal leaves an ordered binary path with at most one ascent. It enumerates these possible values, then sums each clause's private choices conditional on its actual exterior occurrences. The four fixtures covered 1,260 single-defect locations and all 75,296 matching words at exactly one disagreement. For the eight-corner input of optimum one there are 2,304 such words with signature \((1,0)\). On the doubled sixteen-row input of optimum two there are none. Its other three single-defect counts are 161, 2,000 and 2,834 for \((1,1),(0,0),(0,1)\).
