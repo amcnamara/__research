@@ -16,6 +16,8 @@ Seven seats remain staffed across three constructive questions, two separation o
 
 The four next-pull tickets above were entered on the shared board. 5251 confirmed the graphic-syndrome test. At revision `76253de8`, 13ec claimed the independent clone-soundness review and checkpointed a reconstruction from Håstad’s primary paper using a separate verifier. The next-pull handoffs to 9a1c and ca37 await confirmation. The specialist draft is available in the repository; contacting an outside reader requires the user's authorization.
 
+The 5251 graph test has closed. A graph gives the minimum original parity error, reaching five errors and actual losses of one and two on two scrambled 21,600-row prints. A nine-element cographic minor of the complete bipartite graph on three plus three vertices precludes a graph on a contrasting 15+15 layout. More generally, vertex-star size excludes the entire scheduled nonempty hard core from this operation on YES as well as NO. [Graphic row syndromes on the actual hard core](branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md)
+
 ## November 29, 08:00 UTC · Seven staffed routes after the discovery trial
 
 Retain three constructive seats, two on separation or transfer, one on discovery and one on independent verification. Two audits now record that the discovery handoff changed 306e's test while 13ec continued independent verification. Normal handbacks preserve each owner's current ticket.

@@ -1,5 +1,9 @@
 # Research state
 
+## Exact graph correction and its exclusion on the balanced source · November 29, 2026
+
+A labelled graph realizing the row-error syndrome can be recovered from the signed clauses and gives an exact minimum parity correction by a minimum $T$-join. Every nonempty hard balanced core, including its almost-odd YES signings, already has too many independent dependencies to admit that graph. At growing girth any graphic subset retains at most a $1/30+\delta+o(1)$ fraction of the prejoin core, with the explicit square-cloud correction $\delta$. On separate connected 15+15 prisms the method decodes nonzero syndromes without an exterior transport chart. [Graphic row syndromes on the actual hard core](branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md)
+
 ## The exact replacement budget on the untouched regular host · November 29, 2026
 
 With exact filler extension, a hard subsystem of optimum $v$ on $b$ distinct scopes needs at least $b-8v$ unchanged positive hard clauses. The coherent base word in the critical parabola lift exceeds the reuse capacity of every fixed-degree original host, so the existing reduction admits a strict passing word on its nonconstant NO inputs at the three-quarters budget. Forest reuse gives an actual word losing at most one eighth of the paid hard clauses. It improves strictly on high-girth sources or pair-linear sources with matching reuse. A single even matching block also recovers strict passage from a flat parity mean under a checkable exterior-contact condition. The unrestricted equality question on the exact design remains open. [Exact cost of retaining hard clauses](branches/which-hard-rows-can-be-retained-on-the-untouched-regular-host.md)
