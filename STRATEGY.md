@@ -98,6 +98,8 @@ Price any chosen original parity basis by its literal fundamental circuits and a
 
 At exactly three quarters on the unchanged regular host, retire the critical-density lift with independent filler extension. Its explicit coherent word forces more reuse than the original hard-site degree budget. For sparse candidates, check the odd-parity average on the retained positive clauses and the restricted cubic coefficients. A sound equality obstruction needs to survive these actual-word tests. [Exact cost of retaining hard clauses](branches/which-hard-rows-can-be-retained-on-the-untouched-regular-host.md)
 
+Any new equality hardness embedding with exact filler extension must reuse overlapping hard clauses. The strict matching theorem covers arbitrary signed paid rows on distinct scopes, both orientations of interactions and all exterior contacts. [Strict improvement for every matching](branches/a-single-even-block-strictly-improves-flat-matching-reuse.md)
+
 ## Current program mandate
 
 The program pursues either unconditional resolution. Publish either proved implication from P = BQP immediately as a completed conditional objective and continue toward the unconditional theorem. Plan for one thousandth of a well-funded lab’s research resources. Use the live allocation in SUPERVISOR.md when reading earlier budgets and staffing decisions below. [Program criterion](AGENTS.md) · [Current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes)
