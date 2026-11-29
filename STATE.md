@@ -1,5 +1,9 @@
 # Research state
 
+## Cross-row correlations raise the constructive exterior degree to 1,337,313 · November 29, 2026
+
+At old incidence girth greater than 518, every 15+15 signing through this degree has a deterministic strict passing word. A Gaussian field uses a different signed comparison for each of three site-pair types at a pivot. On 3,600 fully shared clauses the ordinary and two microscopic words lost 323, 335 and 320 against 337.5. At regular degree 1,352,000 or above, a fresh fixed-radius Gaussian draw with a common covariance of each type passes with exponentially small probability. This includes the full regular degree-29,236,594 reduction. [Degree bounds and named words](branches/gaussian-waves-between-different-rows-of-the-balanced-pivot.md)
+
 ## The balanced SAT gap on a graph with disjoint two-edge interfaces · November 29, 2026
 
 Splitting each pivot into two graph vertices represents the complete hard source on a simple bipartite hub of growing girth with private triangle leaves. Each remaining joint parity is a four-site character. Matching the two one-bit laws gives a perfect relaxed score on every signing. A deterministic constructor resolves these characters when logarithmically many vertex comparisons suffice. Its comparison rank is within a sharp factor of three of the closest graph in the supplied coordinates. A rank-one Fano example gave zero failures on both full prints. The explicit hub of the bounded-degree reduction needs linearly many comparisons. [Proof and named outputs](branches/two-independent-edge-ports-already-carry-the-original-balanced-sat-gap.md)
