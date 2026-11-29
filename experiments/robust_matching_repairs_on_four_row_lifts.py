@@ -52,11 +52,12 @@ def clause_gate_blocks(clauses):
 
 
 class RobustMatchingLift(MatchingCircuitLift):
-    def __init__(self, clauses, hub_side=17, reference_links=colored_links):
+    def __init__(self, clauses, hub_side=17, reference_links=colored_links, *, wire_routings=None):
         if type(hub_side) is not int or hub_side < 7 or hub_side % 2 == 0:
             raise ValueError("the clean synchronization module needs odd side at least seven")
         self.hub_side = hub_side
         self.reference_links = reference_links
+        self.wire_routings = {} if wire_routings is None else dict(wire_routings)
         self.clauses = tuple(tuple(c) for c in clauses)
         if (not self.clauses or any(len(c) != 3 or any(type(x) is not int or not x for x in c)
                                    for c in self.clauses)):
@@ -88,7 +89,7 @@ class RobustMatchingLift(MatchingCircuitLift):
                 self.modules.append([[next_cell + q*s + i for i in range(q)] for s in range(3)])
                 next_cell += 3*q
                 self.hub_for.append(wire)
-            links = self.reference_links if wire == 0 else colored_links
+            links = self.reference_links if wire == 0 else self.wire_routings.get(wire,colored_links)
             for a, b, color in links(side):
                 shore, coord = divmod(color, 6)
                 self.modules[start+b][shore][coord] = self.modules[start+a][shore][coord]
