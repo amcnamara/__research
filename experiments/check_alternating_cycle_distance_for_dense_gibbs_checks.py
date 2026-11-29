@@ -7,7 +7,7 @@ from random import Random
 
 from alternating_cycle_distance_for_dense_gibbs_checks import (
     acquire_cycle_witnesses, all_matching_cycles, alternating_cycles, attained_on_cycles, complete_matching,
-    disjoint_packet_reprint, matching_for_word, radius_bound, sharp_cycle_source, sparse_word)
+    disagreement_groups, disjoint_packet_reprint, matching_for_word, radius_bound, sharp_cycle_source, sparse_word)
 from check_certified_dual_distance_on_a_signed_matching_source import extend_xors, literal_score
 from check_physical_gibbs_comparisons_on_signed_matching_sources import (
     marked_family, matchings, signed_formula, words)
@@ -160,6 +160,34 @@ def expected_guarded_distance(rows, variables, x, picks):
     return 3*variables + 7*len(rows) + 2*x.bit_count() + 3*occurrences + 5*early + negative
 
 
+def disagreement_controls():
+    rng = Random(417894)
+    pair_tests = 0
+    sizes = set()
+    collections = (((1, 2, 3), (3, 4, 5)), ((1, 2, 3), (3, 4, 5), (5, 6, 1)),
+                   ((1, 2, 3), (4, 5, 6), (7, 8, 9)))
+    for scopes in collections:
+        n = max(v for p in scopes for v in p)
+        for trial in range(3):
+            original = read_source(signed_formula(scopes, [rng.randrange(8) if trial else 0 for _ in scopes], rng), n)
+            legal = sorted(words(original.clauses, n))
+            reprint = disjoint_packet_reprint(original)
+            split = SplitContacts.from_source(reprint.source)
+            graph, _ = split.prepare({})
+            lifts = {w: matching_for_word(graph, split.equal_extension(reprint.lift(w))) for w in legal}
+            for left, right in product(legal, repeat=2):
+                groups = disagreement_groups(original, left, right)
+                sizes.add(len(groups))
+                expected = {w for w in legal if not (w ^ left) & ~(left ^ right)}
+                assert {left ^ d for d in submasks(groups)} == expected
+                cube = alternating_cycles(graph, lifts[left], lifts[right])
+                found = attained_on_cycles(split, graph, lifts[left], cube, (1,), (1,), 0)
+                assert all(w.alias_rank == len(cube)-len(groups) for w in found.values())
+                pair_tests += 1
+    assert {0, 1, 2, 3} <= sizes
+    return pair_tests, sorted(sizes)
+
+
 def guarded_controls():
     corners = tuple(tuple(-v if x >> (v-1) & 1 else v for v in (1, 2, 3)) for x in range(8))
     records = []
@@ -198,6 +226,7 @@ def guarded_controls():
                 rows_checked += len(old_rows) + len(reprint.source.clauses)
                 target = matching_for_word(graph, split.equal_extension(w))
                 cube = alternating_cycles(graph, ref, target)
+                assert disagreement_groups(old, parent.lift(), raw) == (parent.lift() ^ raw,)
                 assert len(cube) == expected_guarded_distance(old_rows, n, x, picks)
                 assert len(cube) >= 3*n + 8*len(old_rows) and set(cube) <= set(moves)
                 found = attained_on_cycles(split, graph, ref, cube, queries[1], (1,), 0)
@@ -278,5 +307,6 @@ if __name__ == "__main__":
     print("labeled allowed edges and difference cubes", graph_controls(), flush=True)
     print("sharp connected cycle radii", sharp_controls(), flush=True)
     print("input acquisition and prescribed nonlinear cubes", nonlinear_controls(), flush=True)
+    print("old disagreement components and exact cube ranks", disagreement_controls(), flush=True)
     print("guarded SAT moves, first possible distances and endpoint ranks", guarded_controls(), flush=True)
     print("physical matrix bits, nested literal scores and complete records", native_controls(), flush=True)

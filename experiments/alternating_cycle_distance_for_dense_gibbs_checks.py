@@ -343,3 +343,35 @@ def disjoint_packet_reprint(original):
     scopes.extend(zero_tree(zeros, fresh))
     source = read_source(tuple(c for s in scopes for c in exact_one_rows(s)), next(fresh)-1)
     return IncidenceReprint(source, tuple(map(tuple, ports)), zeros)
+
+
+def disagreement_groups(source, left, right):
+    """Connected sets of changed old names that can be switched independently between two legal words."""
+    if any(type(w) is not int or not 0 <= w < 1 << source.variables for w in (left, right)):
+        raise ValueError("word outside the old source")
+    changed = left ^ right
+    neighbors = {b.bit_length()-1: set() for b in set_bits(changed)}
+    for packet in source.packets:
+        for word in (left, right):
+            if sum(((word >> i) & 1) ^ sign for i, sign in packet) != 1:
+                raise ValueError("the disagreement decomposition needs two legal words")
+        switched = [i for i, _ in packet if (changed >> i) & 1]
+        if switched:
+            a, b = switched
+            neighbors[a].add(b)
+            neighbors[b].add(a)
+    parts = []
+    unvisited = set(neighbors)
+    while unvisited:
+        root = min(unvisited)
+        unvisited.remove(root)
+        stack, mask = [root], 0
+        while stack:
+            a = stack.pop()
+            mask |= 1 << a
+            for b in neighbors[a]:
+                if b in unvisited:
+                    unvisited.remove(b)
+                    stack.append(b)
+        parts.append(mask)
+    return tuple(parts)
