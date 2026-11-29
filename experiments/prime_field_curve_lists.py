@@ -76,7 +76,7 @@ def along(target, linear, quadratic, t, prime):
     return tuple((u+t*(a+t*b)) % prime for u, a, b in zip(target, linear, quadratic, strict=True))
 
 
-def anchored_labels(target, anchor, degree, prime, received, rng):
+def anchored_labels(target, anchor, degree, prime, received, rng, list_decoder=curve_list):
     """Return all unambiguously labeled curve constants at the same hidden field index."""
     r = rng.randrange(1, prime)
     inverse = pow(r, -1, prime)
@@ -84,13 +84,13 @@ def anchored_labels(target, anchor, degree, prime, received, rng):
     linear = [(a-u-r*r*b)*inverse % prime for u, a, b in zip(target, anchor, quadratic, strict=True)]
     samples = [(t, received(along(target, linear, quadratic, t, prime))) for t in range(1, prime)]
     matches = {}
-    for g in curve_list(samples, 2*degree, prime):
+    for g in list_decoder(samples, 2*degree, prime):
         label = _value(g, r, prime)
         matches[label] = None if label in matches else g[0]
     return {label: c for label, c in matches.items() if c is not None and c != 0}
 
 
-def corrected_anchor_table(target, anchor, degree, prime, received, rng):
+def corrected_anchor_table(target, anchor, degree, prime, received, rng, list_decoder=curve_list):
     """Use a separate curve to turn every average-good anchor trial into a pointwise oracle."""
     length = 16*(degree+1)+1
     if prime <= length:
@@ -98,7 +98,7 @@ def corrected_anchor_table(target, anchor, degree, prime, received, rng):
     linear = [rng.randrange(prime) for _ in target]
     quadratic = [rng.randrange(prime) for _ in target]
     tables = [anchored_labels(along(target, linear, quadratic, t, prime), anchor, degree, prime,
-                              received, rng) for t in range(1, length+1)]
+                              received, rng, list_decoder) for t in range(1, length+1)]
     result = {}
     for label in {y for table in tables for y in table}:
         samples = [(i, table.get(label, 0)) for i, table in enumerate(tables, 1)]
