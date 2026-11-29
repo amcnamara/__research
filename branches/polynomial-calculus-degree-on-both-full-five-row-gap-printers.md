@@ -1,0 +1,46 @@
+# Polynomial calculus degree on both full five-row gap printers
+
+The connected single-corner negative source and each of its two full numbered prints need exponentially many proof lines in unrestricted DAG resolution over parities. More generally, fix a prime \(p\) and degree \(r\ge1\). Resolution over disjunctions of degree-\(r\) polynomial equations over \(\mathbb F_p\), with Pang's syntactic inference rules, needs \(\exp(\Omega_{p,r}(s))\) lines on all three formulas. Here \(s\) counts the original ternary clauses. Every negative word loses at least \(116s/1025>3s/32\) source clauses. The lower bound on ordinary polynomial calculus degree transfers to the full native variables over **every field**. The size consequence uses the external degree–size theorem below. [Original gap family and edits](linear-degree-zero-loss-on-the-printed-five-row-gap.md) · [Previous bound with limited parity storage](affine-cover-bottlenecks-on-the-ordinary-five-row-gap.md)
+
+## The proof degree of the signed source
+
+Use the eight-row component joins of the original construction. With \(n\) initial raw sites and \(\beta=(256\cdot8192)^{-8}\), let \(b_0=\lfloor\beta n\rfloor\). Every \(1\le u\le b_0\) distinct source clauses use at least \(15u/8\) sites. At least \(2(15u/8)-3u=3u/4\) of the sites occur exactly once among these clauses. For the polynomial encoding, a positive literal has truth \(x\) and a negative literal has truth \(1-x\). A clause supplies the product of its false-literal indicators as an equation to zero. Include \(x^2-x=0\) for each bit.
+
+Apply the respectful boundary-expansion theorem with one clause per left vertex, one variable per right vertex, overlap one and empty additional constraint set. An occurrence is respectful because setting its one bit to satisfy its literal kills the whole clause polynomial. Boolean axioms are the intrinsic Boolean equations of polynomial calculus. The width-three support condition in Corollary 4.14 holds for all sufficiently large \(n\). Interchanging zero and one in the encoding is a degree-preserving substitution. Over any field the minimum refutation degree is strictly greater than \(3b_0/8\). This argument uses the actual single failed corner of each clause. [STD-PC-BOUNDARY, Mikša and Nordström, JACM 2024, Corollary 4.14](https://jakobnordstrom.se/docs/publications/GeneralizedMethodPCdegreeJournal.pdf)
+
+## A common degree-two section of the numbered variables
+
+Fix either anchor value \(a\). In a block with signed input truth bits \(u,v,w\), take the four successive path signals relative to the anchor to be
+
+\[
+                  0,\qquad u,\qquad u+v-uv,\qquad 1 .
+\]
+
+A physical path bit is the signal when \(a=0\) and its complement when \(a=1\). Set the two private helper bits of each junction to one, the closing pad to zero, and each decorative triangle bit to the complement of its physical left endpoint. Preserve every raw variable. Thus every named variable has an ordinary polynomial image of degree at most two with integer coefficients. Shared occurrences read the same raw variable.
+
+First leave the middle signal \(y\) free. The possible failures are a middle transition with \(v=0,\ y\ne u\), and a final transition with \(w=0,\ y=0\). Each contributes one failed row when it occurs, even if the other fails too. The auxiliary guards are satisfied by the indicated helpers. Both closing demands hold because the final signal is one. On setting \(y=u+v-uv\), the middle transition always passes, and exactly one fixed row at the last port can fail, precisely when \(u=v=w=0\). Its index within the two directed last-port guards depends on the fixed anchor. Every other row has zero failure on the Boolean cube. [Numbered rows and helper order](../experiments/check_sat_loss_at_five_row_junctions.py)
+
+These identities give bounded-degree polynomial calculus certificates. A substituted printed clause polynomial has degree at most six. Its multilinearization is zero or the signed source failure polynomial. A substituted Boolean axiom has degree at most four and zero multilinearization. For a polynomial \(g\), replacing a factor \(x_i^e\), \(e\ge2\), by \(x_i^{e-1}\) changes the term by a monomial multiple of \(x_i^2-x_i\) through degree at most \(\deg g\). This derives each substituted axiom from the raw axioms in degree at most six. The identities hold over the integers and therefore over every field.
+
+In a native degree-\(d\) derivation, substitute simultaneously in every line. Linear combinations remain linear combinations. To simulate multiplication by a native name, multiply the earlier line by each monomial of its image and sum with the appropriate coefficients. A nonzero multiplication step has original operand of degree at most \(d-1\) in the ordinary polynomial ring. The resulting degree ceiling is \(\max(6,2d)\), independently of reuse and depth. Thus the minimum native degree exceeds \(3b_0/16\) once \(3b_0/8\ge6\). The conclusion applies directly to refutations with the anchor free, since a proof on the full input specializes to either fixed-anchor section. The printed variable counts are \(N=q+1+10s\) and \(N=q+1+13s\), with \(q\) used raw sites. The source bounds give \(N,s,b_0=\Theta(n)\).
+
+## Size, parity states and the decision problem
+
+For any of the three actual inputs put \(D=\lfloor3b_0/16\rfloor\), and use its own variable count \(N\). Pang's Theorem 1.1, under \(D\ge\max(32(p-1)^2r,24)\), gives
+
+\[
+             \log S\ \ge\ {D\over32p^2r}
+                           \left({D\over16N}\right)^{(p-1)r}.
+\]
+
+This is linear in \(s\) for fixed \(p,r\), with small constants inherited from \(\beta\). Pang's Corollary 7.5 also gives exponential size for constant term width in \(\operatorname{Res}(k)\), and size at least \(\exp(s^{\Omega(1)})\) for \(k\le c\log s\) with a sufficiently small constant \(c>0\). With fixed-width numbered literals the input bit length is \(\Theta(s\log s)\). Thus the bound is exponential in the number of clauses and superpolynomial in the total input length. EXT-PC-SIZE is Shuo Pang's arXiv v2 of October 24, 2026, an external preprint. Its Theorem 7.2(a) already handles random unsimplified CNFs. Here the small-set expansion is certified after the graph edits, and the degree-two substitution handles both structured native inputs with their shared anchor. [EXT-PC-SIZE, Theorem 1.1 and Corollary 7.5](https://arxiv.org/html/2610.00837v2)
+
+For \(p=2,\ r=1\), this excludes small binary DAGs whose retained states are arbitrary affine subsets of **all** the printed variables. Every pair of children together covers the parent on its entire Boolean state, and every nonempty leaf lies in the failures of a specified printed clause. Complement each state into a linear clause by using at most \(N\) independent equations for the flat. A covering step becomes a sound inference from at most two earlier linear clauses. A failed-clause leaf follows by semantic weakening from the indicated input. In the binary field, two proper affine intersections covering a flat are complementary hyperplanes in it, so such a step reduces to two weakenings and one affine pivot. A single child covering the parent requires one weakening. Empty child states can be discarded and empty leaf states correspond to tautologies. Semantic affine weakening has a polynomial syntactic simulation, and the normalized clauses have polynomial bit length per node. This preserves an exponential lower bound on the number of distinct nodes. Storage, depth, repeated queries and sharing are unrestricted here. [Braun, Section 1.2 and Lemma 6.6](https://arxiv.org/pdf/2609.23015v2) · [Pang, Corollary 1.3 and preceding footnote](https://arxiv.org/html/2610.00837v2)
+
+The four-corner parity reprint has a linear-size parity refutation on the same minimum-loss promise. Summing its four failed-corner polynomials over \(\mathbb F_2\) derives the affine parity identity through degree three. Its incidence graph repeats scopes. This supplies a control for the role of the original clauses and their expansion. A general deterministic or quantum SAT decider can use internal states and a final rejection certificate outside these proof rules. To infer the requested complexity implication along this route would require a polynomial-cost translation of such a decider into a refutation on this family, or a lower bound on the decider itself. [Connected four-corner comparator](one-affine-residual-on-a-genuine-parity-gap.md)
+
+## Reproduction
+
+    python3 -B experiments/check_native_polynomial_calculus_sections.py
+
+The checker constructs integer cofactor certificates for 4,224 individual printed clause identities and 2,976 Boolean equations at all eight signings, six port orders, both anchors and both printers. The private-switch control scores 67,584 literal rows. The shared-source control scores 225,280 further literal rows across all private-switch settings. The final controls recover both characteristic-two parity identities and check 48 exact parameter substitutions. These checks certify the finite identities used in the transfer. The asymptotic conclusions use the boundary-expansion and degree–size theorems. [Reproducer](../experiments/check_native_polynomial_calculus_sections.py)
