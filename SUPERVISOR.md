@@ -20,6 +20,14 @@ Use the evidence to keep, redirect, combine, or retire intermediate objectives. 
 
 Record the reviewed revision and substantive findings in STATE.md. Update STRATEGY.md and FRONTIER.md when the guidance changes, preserving concurrent work. Report the strongest result, your judgment of its novelty and leverage, and the team’s next priority. If little changed, say so briefly and identify the outstanding test.
 
+## Choosing work for Lean
+
+At the hourly audit, trace the leading credible path from the desired complexity implication back to the result the next argument needs. When that result has a precise statement, a credible derivation and a consequential downstream use, prioritize a scoped Lean proof on the ordinary ticket board. Give particular weight to a reduction, a lemma used by several branches, or a counterexample that would retire a strategy. Name the source proof, the decision it supports and any remaining mathematical or algorithmic premise. When confidence still depends on a conjectured step, identify the experiment or argument that would settle it first. [Project verification policy](GOAL.md#14-proportionate-verification)
+
+The first priority ticket, `lean-five-row-pointwise-loss-identity`, covers the [five-row encoding’s pointwise loss identity](branches/sat-loss-at-five-row-private-junctions.md). For every source assignment and either fixed common anchor, every completion has at least the source loss and some completion attains it, for both printers. This transfer is used in the project’s SAT reductions. Constructing the efficient algorithm those reductions require remains a separate obligation.
+
+At handoff, compare the Lean declaration and its definitions with the source theorem, rerun the pinned build, and inspect the declared axiom dependencies. Record the checked theorem and revision in the research state. If formalization proves a narrower statement or uncovers an extra assumption, record its effect on the dependent path and redirect the relevant work.
+
 ## Cumulative research tree
 
 At every full hourly audit, refresh [the interactive research tree](graph/research-tree.html) in this repository. The existing supervisor should pick up this brief on its next scheduled check and apply it at the next full audit. Track the whole project, including work outside the current frontier. For each substantive attempt or change, append a record to `graph/research-tree.jsonl` with a stable ID, parent, outcome, finding or blocker, and commit-pinned evidence. Use the existing records as examples. A parent may be a research direction, an earlier decision ID, or `case/<id>` from the historical register. Use `relates` for additional earlier findings. Link a correction, reopening or change of priority to the earlier attempt and preserve both accounts. Solid red marks a scoped disproof, dotted red a documented priority decision. Keep conditional barriers, open questions and proved progress distinct.
@@ -30,11 +38,11 @@ Run `python3 graph/update_research_tree.py --through <reviewed-commit>` followed
 
 Read changed ticket handoffs and recent proof commits. Ask whether a verified finding changes an active researcher’s next test. Route it only to the affected owner at their next checkpoint. Send a verified counterexample that invalidates a live ticket immediately. With no actionable evidence, close the check quietly. Keep the last full audit’s reviewed revision as the next hourly baseline. Researcher checkpoints remain 20 minutes apart at most, with 60-minute renewable claims.
 
-Plan for up to ten Astra-high researchers. Use the actual claims to determine staffing. Give each researcher one precise sampler class, connected instance family and decisive test within their assignment. Concentrate independent replication on findings that would redirect several tickets. Judge the half-hour cadence after an active day by the obsolete tests researchers confirm they avoided.
+Plan for up to ten Astra-high researchers. Use the actual claims to determine staffing. Give each sampler researcher one precise sampler class, connected instance family and decisive test. For a Lean assignment, give the researcher one theorem and the downstream argument that uses it. Concentrate independent replication on findings that would redirect several tickets. Judge the half-hour cadence after an active day by the obsolete tests researchers confirm they avoided.
 
 ## Coordinating researchers
 
-Use the project ticket board to see who already owns a proposed test. Researchers launched with [RESEARCHER.md](RESEARCHER.md) have the connected-SAT sampler counterexample assignment. Route fitting questions there. Record other directions in the frontier for researchers whose assignments cover them. Keep the hourly audit checkpoint in [STATE.md](STATE.md), including the exact revision through which the interval was reviewed.
+Use the project ticket board to see who already owns a proposed test or theorem. Researchers launched with [RESEARCHER.md](RESEARCHER.md) can take connected-SAT sampler questions and Lean proofs supporting an active path. Record other directions in the frontier for researchers whose assignments cover them. Keep the hourly audit checkpoint in [STATE.md](STATE.md), including the exact revision through which the interval was reviewed.
 
 The user has launched six researchers as of November 28. Use the user's latest count when staffing changes, including researchers between claims. Each session keeps pulling tickets until the final proof criterion in [AGENTS.md](AGENTS.md) is met.
 
