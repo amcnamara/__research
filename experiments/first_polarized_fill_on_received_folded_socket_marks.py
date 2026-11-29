@@ -20,6 +20,25 @@ def moments(lift, word):
     return F(sum(u*u for u in counts),len(counts)*n**2), F(sum(u**4 for u in counts),len(counts)*n**4)
 
 
+def affine_step(lift, word, previous, seen):
+    rng = lift.rng
+    kept = []
+    opened = newly = reused = 0
+    for j in open_positions(lift.pivots,PENALTY,rng):
+        reused += j in seen
+        seen.add(j)
+        mask,target = lift.equation(j,j%225)
+        opened += 1
+        if (word&mask).bit_count()%2==target:
+            kept.append(mask)
+            newly += (previous&mask).bit_count()%2!=target
+    fair = rng.getrandbits(lift.names)
+    delta = linear_solve((mask,((word^fair)&mask).bit_count()%2) for mask in kept)
+    after = fair^delta
+    assert all(((after^word)&mask).bit_count()%2==0 for mask in kept)
+    return after, (opened,len(kept),newly,reused,(after^word).bit_count())
+
+
 def first_entry(seed, horizon):
     lift = FoldedLift(seed)
     rng = lift.rng
@@ -32,21 +51,8 @@ def first_entry(seed, horizon):
         entered = s>F(1,2500) and 4*r>s
         if entered or t==horizon:
             return lift, word, previous, t, entered, (s,r), record, seen
-        kept = []
-        opened = newly = reused = 0
-        for j in open_positions(lift.pivots,PENALTY,rng):
-            reused += j in seen
-            seen.add(j)
-            mask,target = lift.equation(j,j%225)
-            opened += 1
-            if (word&mask).bit_count()%2==target:
-                kept.append(mask)
-                newly += (previous&mask).bit_count()%2!=target
-        fair = rng.getrandbits(lift.names)
-        delta = linear_solve((mask,((word^fair)&mask).bit_count()%2) for mask in kept)
-        after = fair^delta
-        assert all(((after^word)&mask).bit_count()%2==0 for mask in kept)
-        record.append((opened,len(kept),newly,reused,(after^word).bit_count()))
+        after, counts = affine_step(lift, word, previous, seen)
+        record.append(counts)
         previous, word = word, after
 
 
