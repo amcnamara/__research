@@ -1,0 +1,24 @@
+# Scoring every pivot of a full-degree four-uniform affine draw
+
+November 29, 2026. An exact fair-start affine update at \(D=3571320\), \(u=(98303/98305)^2\), returned a complete indexed native word of loss **733,683,030** on a regular control with 261,599,190 distinct measured four-sets. The strict ordinary cutoff is 735,747,721.875. The two genuine printers have 149,111,538,300 and 196,199,392,500 clauses. Every numbered clause and every bit of the passing word is accessible from its defining input and seed. At the same fixed print two other runs had only two wrong marks and failed the native cutoff. This finite cyclic test and the separate growing logarithmic-girth theorem have different scope geometries. [Indexed input, draw and word](../experiments/scoring_one_affine_sweep_on_full_degree_cyclic_four_sets.py) · [Growing four-phase theorem](four-affine-phases-in-a-retained-four-uniform-cell-at-logarithmic-ordinary-girth.md)
+
+Use a cyclic active set of odd size \(n=293\). Sort cyclic four-sets by their lexicographically least rotation of the four positive gaps. A translate of a four-set has full orbit since \(\gcd(n,4)=1\). Take the first \(892830=D/4\) representatives, and all \(n\) translates in each. Every active name occurs \(D\) times, and the four sites of each mark are distinct. Give each pivot fourteen more rows of each polarity, with the two remaining rows using its four active sites. Use fourteen passive pools of \(n\) sites. Each pool contributes four distinct translated offsets to its two rows, giving exactly \(D\) occurrences per passive name. All sixty names of a pivot are different. The two tag rows are permuted into the actual compiler address.
+
+At zero planting, the positive tagged pair has opposite signs and the negative pair has equal signs. Alternate the latter's two choices between consecutive orbits. Each name consequently sees \(D/2\) occurrences of each sign. The untagged pool pairs use the same balance. Reverse a negative literal at site zero in one translate of each of the first two orbits, choosing its two opposite initial signs. These are the only two honest even rows, both on the inactive side, and the planted word is perfect. Three further undamaged orbits have rank 292, the full even subspace of the 293 active bits. The two reversed signs therefore make the full mark system infeasible.
+
+The sampler draws all retention opportunities by geometric skipping. A common dyadic uniform number compares consecutive powers \(u^g\) and \(u^{g+1}\) with outward-rounded integer arithmetic to get each gap. A floating logarithm supplies only a proposed starting index for the exact bracket search. Each opportunity is tested against the actual current word and its signed right-hand side. Gaussian elimination on the retained masks gives a uniform full active assignment. The passive sites are sampled independently and fairly. At seeds 314 through 317, all four retained matrices had rank 291. Their outputs were respectively the complemented current displacement, the one word, and twice the zero word. The complete unmarked exterior was independently redrawn on each attempt.
+
+| Seed | Opportunities | Retained marks | Failed marks | True ordinary loss | Strict pass |
+|---:|---:|---:|---:|---:|:---:|
+| 314 | 10,509 | 5,217 | 130,795,274 | 737,687,324 | No |
+| 315 | 10,828 | 5,447 | 2 | 739,709,659 | No |
+| 316 | 10,743 | 5,377 | 2 | 733,683,030 | Yes |
+| 317 | 10,685 | 5,307 | 2 | 743,057,759 | No |
+
+For the exact score, pack the \(n\) translations into bit positions. For each of sixteen periodic untagged sign/offset choices, compute the two untagged vulnerability counts \(A,B\) and the masks of \(A<B,A>B,A=B\). Use cyclic shifts of the actual exterior to compute the two tagged false-pair masks \(f,g\) for each individual orbit. The optimized loss per translation is
+\[
+ \min(A,B)+{\bf1}_{A<B}f+{\bf1}_{B<A}g+{\bf1}_{A=B}fg.
+\]
+Summing these bit counts scores every pivot and every unweighted signed row with its true multiplicity one. The indexed native word computes the optimal pivot on demand and uses the ordinary printer's actual local lift for its private bits and anchor. This gives an assignment on all of the enormous print, without allocating an array with one entry per clause.
+
+Three smaller fully materialized orbit prints matched 81,600 ordinary clause evaluations, all 224,400 indexed native clauses and all 118,456 indexed assignment bits. All 405 small exterior names had the required sign counts. The full-scale test additionally evaluated 168,960 individual numbered native clauses at sampled addresses across all four draws. The large aggregate losses in the table are exact, independently of these sampled checks. [Executable checks and all four seeds](../experiments/check_full_degree_four_uniform_sweep_and_indexed_native_words.py)
