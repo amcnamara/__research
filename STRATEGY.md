@@ -28,6 +28,8 @@ Keep the global consistency check for the all-odd equations, where it yields a p
 
 Use the signs when selecting which parity equations to retain. On the rank-repaired family, Gaussian elimination on the zero-right-side rows recovers a full basis through the perfect zero word. Deferring these reads until after selecting from a polynomial library can leave its best completion above the verifier cutoff. [Library separation and constructive control](branches/optimal-signed-completions-inside-unsigned-parity-bases.md)
 
+On the all-witness near-parity YES promise, use sign information before committing to a parity fiber. With isolated matching errors, taking a maximal independent subset of the zero-right-side rows in the displayed coordinates produces a perfect completion. Blind libraries fail because any short set of exterior parity predictions depends on a long combination of basis bits whose bias is exponentially small. [Long dependencies and optimal completions](branches/blind-parity-bases-on-sources-where-every-witness-is-near-parity.md)
+
 ## Cold counts on shared source variables · November 28, 20:00 UTC
 
 For a supplied planar pair core with signed five- and thirteen-row private packets, eliminate all incident endpoint requests together before pricing a junction. Sum the site secant errors, the private entropy and the final rounding against the literal row budget. This gives a deterministic decision on arbitrary private graphs when at least three quarters of the packets have thirteen rows. Use the measured error for other mixtures. Exact native generation remains a separate operation. [Algorithm and certificate](branches/cold-decision-with-shared-private-junctions.md)
