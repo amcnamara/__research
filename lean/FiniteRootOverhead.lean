@@ -3,7 +3,7 @@ import RobustNativePositivePartition
 /-! Rational certificates for the square-root envelope at doubled native activity. -/
 namespace RobustLift.Positive.Native
 
-private theorem geometric_bound (v u n : Nat) (space : n*u≤v) :
+theorem geometric_bound (v u n : Nat) (space : n*u≤v) :
     (v+u)^n*(v-n*u) ≤ v^(n+1) := by
   induction n with
   | zero => simp

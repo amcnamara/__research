@@ -88,6 +88,37 @@ def direct_gate_sums():
     return checks
 
 
+def pinned_old_words():
+    corners = [tuple(i*s for i, s in enumerate(signs, 1)) for signs in product((-1, 1), repeat=3)]
+    comparisons = 0
+    for clauses in ([row] for row in corners):
+        comparisons += check_all_completions(clauses)
+    for shift in range(8):
+        rows = [corners[shift], corners[(shift+1) % 8], (4, -5, 1), (-1, 2, -5)]
+        comparisons += check_all_completions(rows)
+    return comparisons
+
+
+def check_all_completions(clauses):
+    names = sorted({abs(v) for row in clauses for v in row})
+    words = [dict(zip(names, bits)) for bits in product((0, 1), repeat=len(names))]
+    checked = 0
+    for word in words:
+        true_sites = [[abs(v) for v in row if word[abs(v)] ^ (v < 0)] for row in clauses]
+        loss = sum(not sites for sites in true_sites)
+        pins = {sites[0] for sites in true_sites if sites}
+        assert len(pins) <= len(clauses)-loss
+        extensions = 0
+        for other in words:
+            if all(word[k] == other[k] for k in pins):
+                other_loss = sum(not any(other[abs(v)] ^ (v < 0) for v in row) for row in clauses)
+                assert other_loss <= loss
+                extensions += 1
+        assert extensions == 2**(len(names)-len(pins))
+        checked += extensions
+    return checked
+
+
 def padded(residual, far):
     names = sorted({abs(v) for row in residual for v in row})
     switch, second, last = range(max(names)+1, max(names)+4)
@@ -135,16 +166,22 @@ def formal(executable):
     version = subprocess.check_output([executable, "--version"], cwd=directory, text=True)
     assert "4.19.0" in version and "6caaee842e94" in version
     command = [executable, "-t", "0", "-s", "131072", "--root=."]
-    new_modules = ("FiniteIntegerPowerMean", "RobustOldThermalTables")
+    new_modules = ("DyadicThermalMean", "FiniteRootOverhead", "RobustThermalSecant", "FiniteIntegerPowerMean",
+                   "RobustOldThermalTables", "RobustOldSubcube", "OldLossMomentTransfer")
     declarations = ("RobustLift.Dyadic.integer_young", "RobustLift.Dyadic.power_mean",
                     "RobustLift.Positive.private_profile", "RobustLift.Positive.literal_private_loss",
-                    "RobustLift.Positive.Native.flag_odds", "RobustLift.Positive.Native.gate_tilt")
+                    "RobustLift.Positive.Native.flag_odds", "RobustLift.Positive.Native.gate_tilt",
+                    "RobustLift.Positive.witness_budget", "RobustLift.Positive.distinct_pin_budget",
+                    "RobustLift.Positive.protect_old_loss", "RobustLift.Positive.old_subcube_words",
+                    "RobustLift.Positive.collect_old_moment", "RobustLift.Positive.calibrate_1491",
+                    "RobustLift.Positive.registered_midpoint", "RobustLift.Positive.numbered_mean_of_original_budget")
     with tempfile.TemporaryDirectory() as temp:
         env = dict(os.environ, LEAN_PATH=temp)
         for name in (*MODULES, *POSITIVE, *INTACT, *new_modules):
             subprocess.run([*command, "-o", str(Path(temp)/(name+".olean")), name+".lean"],
                            cwd=directory, env=env, check=True)
-        source = "import RobustOldThermalTables\n" + "".join(f"#print axioms {name}\n" for name in declarations)
+        source = "import RobustOldSubcube\nimport OldLossMomentTransfer\n"
+        source += "".join(f"#print axioms {name}\n" for name in declarations)
         report = subprocess.check_output([*command, "--stdin"], cwd=directory, env=env, input=source, text=True)
         print(report.rstrip())
         for name in declarations:
@@ -160,4 +197,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     formal(args.lean)
     print("Clause tilts, finite power means, native pressure intervals:", local_profiles(), power_controls(), direct_gate_sums())
+    print("Original words respecting their fixed literals:", pinned_old_words())
     print("Residual clauses, far sign, parity rows, previous and subcube radii:", padded_controls())
