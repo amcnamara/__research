@@ -1,5 +1,9 @@
 # Research state
 
+## Full physical cost of local binary cutoffs on the stitched Fano source · November 29, 2026
+
+At the registered 1,024 repetitions, adaptive decreasing local score profiles give full second moment at least $[8(1-\xi)^2]^m/R$ on both printers for $m$ seven-bit blocks, $R$ complete candidates and $\xi=2^{-20000}$. Polynomial retries still cost exponentially after $41m/32$ informed bit edits. A two-state cyclic transfer draws the entire physical word exactly in expected polynomial time. Using its desired source word to program the profiles gives full cost $1+e^{-\Omega(m)}$ above $3/2+96\xi$ edits per block. [Proof and registered full draws](branches/full-physical-cost-of-local-binary-score-cutoffs.md)
+
 ## Finding switched error positions from unlabelled row sets · November 29, 01:02 UTC
 
 The switched near-parity decoder recovers a perfect source word on a connected high-girth grid of overlapping sound patches without partition or packing advice. On the same growing family local tests retain zero error bits up to one constant times $\log s$ clauses and recover all of them up to a larger constant times $\log s$. The full cubic equations project onto every source word. The unglued regular controls keep every local error bit ambiguous even on a small linear number of rows. [Agreement test, width and checked sources](branches/decoding-switched-matching-errors-from-overlapping-row-sets.md)
