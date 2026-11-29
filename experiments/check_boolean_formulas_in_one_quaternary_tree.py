@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import combinations, product
 from random import Random
 
-from boolean_formulas_in_one_quaternary_tree import QuaternaryFormulaTree, clause_formula
+from boolean_formulas_in_one_quaternary_tree import QuaternaryFormulaTree, balanced, clause_formula
 from boolean_search_in_quaternary_additions import registered_packets
 from check_sat_loss_at_five_row_junctions import print_native
 from learning_quaternary_witness_codes import _native_lift
@@ -106,7 +106,17 @@ def main():
             assert residual(renamed)[1] == hist and score(renamed,moved,tree.names) == 0
         shapes.append((len(rows),leaves,hist[2],accepted))
     assert [entry[-1] for entry in shapes] == [7,0,2,1,5]
-    return shapes,raw_scores,microscopic
+    conjunctions = []
+    for size in (2,4,8):
+        names = list(range(1,size+1))
+        tree = QuaternaryFormulaTree(names,balanced("and",names))
+        assert len(tree.packets) == 12*size**2+22
+        labels = range(1<<size) if size<=4 else (0,37,254,255)
+        for bits in labels:
+            w = tree.lift(bits,high=rng.getrandbits(size),dummy=rng.getrandbits(2*len(tree.dummies)))
+            assert score(tree.rows,w,tree.names) == (bits != (1<<size)-1)
+        conjunctions.append((size,len(tree.rows)))
+    return shapes,raw_scores,microscopic,conjunctions
 
 
 if __name__ == "__main__":

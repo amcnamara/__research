@@ -35,7 +35,55 @@ def named_digit_word(registers, tables, padding_names, values, padding=0):
     return bits | sum(((padding >> j)&1) << (name-1) for j,name in enumerate(padding_names))
 
 
-class ClosedQuaternaryLaw:
+class AdditiveForestCounts:
+    """Exact digit counts and unranking from independent residue vectors on tree roots."""
+
+    def _finish(self, fixed, order, pivots):
+        values = dict(fixed)
+        for v in reversed(order):
+            if v not in pivots:
+                continue
+            table, edge = self.tables[v], pivots[v]
+            j = table.ports.index(edge)
+            other = sum(port_sign(i)*table.frames[i][values[e]]
+                        for i,e in enumerate(table.ports) if i != j)
+            values[edge] = table.frames[j].index(-port_sign(j)*other % 4)
+        return values
+
+    def _prepare_counts(self):
+        if self.suffix_counts is not None:
+            return
+        suffix = [{(0,)*len(self.roots): 1}]
+        for values in reversed(self.contributions):
+            current = {}
+            for remainder, count in suffix[-1].items():
+                for delta in values:
+                    key = tuple((a+b) % 4 for a,b in zip(remainder, delta))
+                    current[key] = current.get(key, 0)+count
+            suffix.append(current)
+        self.suffix_counts = suffix[::-1]
+
+    def forest_count(self):
+        self._prepare_counts()
+        return self.suffix_counts[0].get(self.target, 0)
+
+    def forest_unrank(self, index):
+        if not 0 <= index < self.forest_count():
+            raise IndexError("index outside the solution fiber")
+        remaining = self.target
+        digits = {}
+        for i, (edge, values) in enumerate(zip(self.free, self.contributions)):
+            for d, delta in enumerate(values):
+                key = tuple((a-b) % 4 for a,b in zip(remaining, delta))
+                count = self.suffix_counts[i+1].get(key, 0)
+                if index < count:
+                    digits[edge], remaining = d, key
+                    break
+                index -= count
+        return self._finish(digits, self.order, self.pivot)
+
+
+class ClosedQuaternaryLaw(AdditiveForestCounts):
     """The packet partition is recovered from the received signed source rows."""
 
     def __init__(self, rows, *, names=None):
@@ -143,18 +191,6 @@ class ClosedQuaternaryLaw:
     def _error_at_most(self, radius):
         return any(bound <= radius**power for power,bound in self.error_bounds)
 
-    def _finish(self, fixed, order, pivots):
-        values = dict(fixed)
-        for v in reversed(order):
-            if v not in pivots:
-                continue
-            table, edge = self.tables[v], pivots[v]
-            j = table.ports.index(edge)
-            other = sum(port_sign(i)*table.frames[i][values[e]]
-                        for i,e in enumerate(table.ports) if i != j)
-            values[edge] = table.frames[j].index(-port_sign(j)*other % 4)
-        return values
-
     def tree_trial(self, digits):
         values = self._finish(zip(self.chords, digits, strict=True), self.graph.order, self.graph.pivot)
         root = self.tables[self.graph.order[0]]
@@ -178,38 +214,6 @@ class ClosedQuaternaryLaw:
                     sign = -sign
             total += sign << len(sites)
         return total
-
-    def _prepare_counts(self):
-        if self.suffix_counts is not None:
-            return
-        suffix = [{(0,)*len(self.roots): 1}]
-        for values in reversed(self.contributions):
-            current = {}
-            for remainder, count in suffix[-1].items():
-                for delta in values:
-                    key = tuple((a+b) % 4 for a,b in zip(remainder, delta))
-                    current[key] = current.get(key, 0)+count
-            suffix.append(current)
-        self.suffix_counts = suffix[::-1]
-
-    def forest_count(self):
-        self._prepare_counts()
-        return self.suffix_counts[0].get(self.target, 0)
-
-    def forest_unrank(self, index):
-        if not 0 <= index < self.forest_count():
-            raise IndexError("index outside the solution fiber")
-        remaining = self.target
-        digits = {}
-        for i, (edge, values) in enumerate(zip(self.free, self.contributions)):
-            for d, delta in enumerate(values):
-                key = tuple((a-b) % 4 for a,b in zip(remaining, delta))
-                count = self.suffix_counts[i+1].get(key, 0)
-                if index < count:
-                    digits[edge], remaining = d, key
-                    break
-                index -= count
-        return self._finish(digits, self.order, self.pivot)
 
     def component_elimination(self, order=None):
         from eliminating_closed_quaternary_components import QuotientElimination

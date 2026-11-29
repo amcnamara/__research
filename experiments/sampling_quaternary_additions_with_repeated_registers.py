@@ -125,8 +125,8 @@ class _Cluster:
         return sum(prod(estimates[chart] for chart in row) for row in self.rows)
 
 
-class RepeatedQuaternaryLaw:
-    """Recover signed packets from received rows. Complexity is poly(N, 4**max_cluster)."""
+class RegisteredQuaternarySource:
+    """Register pairs, signed packet tables and incidences recovered from received rows."""
 
     def __init__(self, rows, *, names=None):
         self.rows = tuple(map(tuple, rows))
@@ -143,6 +143,13 @@ class RepeatedQuaternaryLaw:
                 frame = tuple(port_sign(j)*x % 4 for x in table.frames[j])
                 self.uses[edge].append((v, frame))
         self.repeated = tuple(e for e, ports in enumerate(self.uses) if len(ports) > 2)
+
+
+class RepeatedQuaternaryLaw(RegisteredQuaternarySource):
+    """Exact named witnesses in time polynomial in N and 4**max_cluster."""
+
+    def __init__(self, rows, *, names=None):
+        super().__init__(rows, names=names)
         self.pieces = self._layout(set(self.repeated))
         self.clusters = self._clusters()
         self.nonempty = all(cluster.words for cluster in self.clusters)
