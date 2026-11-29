@@ -183,12 +183,13 @@ class ClauseLabelSource:
         return self.nearest_labels(word), word, report
 
 
-def complete_from_local_labels(printed, labels, addresses):
+def complete_from_local_labels(printed, labels, addresses, *, fresh_true_literals=()):
     """Map public compiler addresses to raw bits and score the full emitted native word.
 
     The scope list uses the compiler's order of tagged blocks. A fresh exterior site has
     address None. For inherited sites the address stores that list, its canonical mask,
     and the switch on the received name. The sign of a row is already in the print.
+    The compiler may designate a signed fresh leaf to satisfy each joining or padding row.
     """
     exterior = {}
     for site, address in addresses.items():
@@ -198,4 +199,10 @@ def complete_from_local_labels(printed, labels, addresses):
         scopes, mask, switch = address
         index = sum(labels[scope] << (3*i) for i, scope in enumerate(scopes))
         exterior[site] = ((mask >> index) & 1) ^ switch
+    leaves = {}
+    for lit in fresh_true_literals:
+        site, bit = abs(lit), int(lit > 0)
+        if site not in addresses or addresses[site] is not None or leaves.setdefault(site, bit) != bit:
+            raise ValueError("expected compatible signed literals on fresh exterior sites")
+    exterior.update(leaves)
     return complete_printed_exterior(printed, exterior)
