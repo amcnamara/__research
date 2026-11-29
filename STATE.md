@@ -1,5 +1,9 @@
 # Research state
 
+## Sublinear coherent depth for the full alternating-head law · November 29, 00:50 UTC
+
+A single native circuit on the even head cycle achieves full importance cost at most 16 at depth $O(\sqrt{k}\log^{3/2}k)$ with product input, one-site translation symmetry and the original common anchor. It broadcasts a marker identifier and orientation, then completes every microscopic variable from its exact target conditional. A measurable success flag gives exact draws within 16 expected trials. A translation-equivariant Clifford schedule has the frozen-anchor head-difference law even through arbitrary anchor rotations. [Native circuit and full law](branches/broadcasting-marker-orientations-on-the-native-alternating-cycle.md) · [Clifford obstruction and sharp pulse](branches/pricing-sparse-anchor-rotations-on-alternating-heads.md)
+
 ## Rare witness reports on the balanced physical template · November 29, 2026
 
 A scoreable affine witness guide gives full physical second moment $1+o(1)$ while an exact sampler must use $\Theta(M/\log M)$ guide or fair proposals if its reported word stays within $N/16384$ raw edits of a proposal. The connected positive-distance source has $M=2^{\Theta(N)}$ witnesses. On the original XOR path, the sharp proposal cost drops from exponential at one edit to $4/3+o(1)$ at two and $1+o(1)$ at three. A rational mixture of one guide draw and the affine sum of two restores exact uniform witnesses with at most two calls. [Full native event, exact edits and executable alternatives](branches/rare-witnesses-in-exact-balanced-physical-draws.md)
