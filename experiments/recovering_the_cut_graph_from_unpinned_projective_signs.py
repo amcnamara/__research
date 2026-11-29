@@ -300,6 +300,8 @@ class NativeRecoveredCut:
     def lift(self, cut):
         return self.complete(self.graph.point_word(cut))
 
+    def read_ports(self, full):
+        return sum((full[abs(v)] ^ (v < 0)) << i for i, v in enumerate(self.port_literals))
+
     def read_cut(self, full):
-        ports = sum((full[abs(v)] ^ (v < 0)) << i for i, v in enumerate(self.port_literals))
-        return self.graph.round_points(ports)
+        return self.graph.round_points(self.read_ports(full))

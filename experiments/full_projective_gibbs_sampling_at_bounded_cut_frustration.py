@@ -171,6 +171,10 @@ class FrustratedClusterLaw:
         positive = 2 * len(self.bases) * self.slots * (suffix - 1)
         return denominators, first, gap, (len(ground), len(hot) * self.ratio**gap, positive)
 
+    @property
+    def ground_count(self):
+        return len(self.zero_states[0])
+
     def sample(self, rng):
         ground, hot = self.zero_states
         denominators, first_masses, gap, classes = self.edit_masses
@@ -250,5 +254,4 @@ def native_ground_factors(law, decorated, *, joined):
         # A specified even triple has four additive fillings, and an odd one has twelve at loss seven.
         good, bad = 4 * good**35, 12 * good**28 * bad**7
     lines = len(law.model.g.lines)
-    ground, _ = law.zero_states
-    return ((2 * law.model.g.order * len(ground), 1), (good, lines - law.minimum), (bad, law.minimum))
+    return ((2 * law.model.g.order * law.ground_count, 1), (good, lines - law.minimum), (bad, law.minimum))

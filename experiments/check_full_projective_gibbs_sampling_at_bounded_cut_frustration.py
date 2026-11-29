@@ -223,20 +223,21 @@ def growing_bowties():
     return results
 
 
-def physical(g, signs):
+def physical(g, signs, *, generator=FrustratedNativeGenerator, options=None):
     rng = Random(401)
+    options = {"budget": 1} if options is None else options
     results = []
     for joined in (False, True):
         rows = join_signed_blocks(g, signs, rng) if joined else g.raw_rows(signs)
         for decorated in (False, True):
             if joined:
-                model = FrustratedNativeGenerator.joined(ProjectivePortSource(rows, decorated), budget=1)
+                model = generator.joined(ProjectivePortSource(rows, decorated), **options)
                 n = len(rows) * (25 if decorated else 19)
                 def score(word):
                     return direct_loss(canonical_rows(rows, decorated), word)
             else:
                 printed, _ = scramble(rows, decorated, rng)
-                model = FrustratedNativeGenerator.from_printed(printed, joined=False, budget=1)
+                model = generator.from_printed(printed, joined=False, **options)
                 n = len(printed)
                 def score(word):
                     return direct_loss(printed, word)
@@ -244,7 +245,7 @@ def physical(g, signs):
             optimum = (7 if joined else 1) * weak.minimum
             word = model.sample_exact(rng)
             assert score(word) == score(model.minimum_word()) == optimum
-            roots = len(weak.zero_states[0])
+            roots = weak.ground_count
             factors = model.partition_factors(Q(1, 100))
             assert factors[0][1] == 1 and 2 * g.order * roots <= factors[0][0] <= 2 * g.order * roots * Q(101, 100)
             assert factors[1] == (model.ratio, weak.minimum)
