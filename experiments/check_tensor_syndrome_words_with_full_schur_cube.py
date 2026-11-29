@@ -119,6 +119,10 @@ def native_checks(rng):
     blocks, _ = ternary_blocks(cols)
     z = ternary_word(cols,tuple((a-b) % 3 for a,b in zip(target,shift)),blocks)
     y = [(a+b) % 3 for a,b in zip(z,banned)]
+    return native_ternary_word(cols, target, banned, y)
+
+
+def native_ternary_word(cols, target, banned, y):
     # Two padding bits distinct from every field letter turn units and binaries into proper triples.
     clauses, values = [], [0,0]
 
@@ -137,7 +141,7 @@ def native_checks(rng):
     letters = [group(a) for a in y]
     for sites,beta in zip(letters,banned):
         force(-sites[beta])
-    for row in range(6):
+    for row in range(len(target)):
         total = 0
         previous = group(0)
         force(previous[0])
