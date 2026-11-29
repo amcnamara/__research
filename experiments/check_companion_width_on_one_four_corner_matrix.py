@@ -167,12 +167,13 @@ def consequence_spaces():
     return len(local),tests,forced
 
 
-def full_native():
+def full_native(lift_for=None):
     layout = CompanionLayout(1,1)
     edges = layer_edges(layout.width,layout.degree,Random(1977))
     charges = [j%2 for _,j in edges]
-    start = layout.lift(edges,[0]*layout.rows)
-    finish = layout.lift(edges,charges)
+    build = layout.lift if lift_for is None else lambda edges, rhs: lift_for(layout.clauses(edges, rhs))
+    start = build(edges,[0]*layout.rows)
+    finish = build(edges,charges)
     gates = len(start.gates)
     assert len(finish.gates)==gates==14*8*layout.rows
     counts = Counter()
