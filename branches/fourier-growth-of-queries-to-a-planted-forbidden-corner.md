@@ -55,4 +55,27 @@ The number \(W\) is the larger root with trace \((1+a^2)(1+z^{-2})/2\) and deter
 
 If some output can be edited at at most \(q/64\) sites into a passing word, and all passing words lie within \(3q/8\) of the hidden plant, that original output must lie within \(25q/64\) of the plant. The conclusion applies to the actual distribution of public data conditional on any plant-independent public seed. A separate estimate of the probability of failing the geometric premise can be added by a union bound, without making the conditioned prior uniform. For fresh calls across trials the query hypothesis concerns each candidate's marginal experiment or the total calls used to generate its list. The Fourier calculation alone uses no claim about which printed verifier has this geometry.
 
-[Exact reflection, full-corner query and circuit checks](../experiments/check_fourier_growth_of_corner_queries.py)
+There is now a growing connected, bounded-occurrence ordinary source with one fixed set of public data for which the geometric premise holds for **every** plant. This gives probability at most \(J(999/1000)^{q/288}\) of strict passage under the informed edits above, averaged over the uniform plant for a list of \(J\) candidates. On this family the true target of either printed law assigns the passing event probability greater than \(1-2^{-18s}\), where \(s\) counts clauses. For all but an exponentially small fraction of plants and polynomial \(J\), Markov's inequality and Cauchy–Schwarz on that event give an exponential lower bound on the full importance second moment, even allowing arbitrary completion of the source candidate. The same source admits a deterministic verifier-passing decoder with at most \(221q\) literal reads for each plant. [Fixed public geometry and readout guarantees](generating-native-source-words-from-coherent-corner-queries.md)
+
+The signed finite checker verifies 37,448 Walsh entries and all 384 combinations of answer character and public ordering on a parity class. A circuit with three coherent queries to overlapping triples has radius-one success probability \(43/128\) by direct enumeration and by a separate Fourier calculation. [Exact reflection, full-corner query and circuit checks](../experiments/check_fourier_growth_of_corner_queries.py)
+
+## Hidden sites even with the full answer table
+
+Suppose the scope is linear, meaning that two distinct triples share at most one variable. Give the estimator all answers for the hidden word, with no query restriction. Write \(d_i\) for the occurrence count of site \(i\), \(\Delta=\max_i d_i\), and \(K=1+4\Delta^2\). For any possibly randomized estimate \(\widehat w\) based on this table, put
+
+\[
+             m_*=\tfrac12\sum_{i=1}^q (3/4)^{d_i}.
+\]
+
+The mean Hamming error is at least \(m_*\), and
+
+\[
+       \Pr\big[\,|\widehat w\oplus w|\le m_*-\eta q\,\big]
+                         \le \exp(-2\eta^2q/K),\qquad \eta>0 .
+\]
+
+To prove this, call a site invisible if in every incident row the other two bits differ from the first public corner on at least one of those two sites. Then toggling that site cannot change any answer. Linearity makes the \(d_i\) neighbor pairs disjoint, so the invisibility event has probability \((3/4)^{d_i}\) for the uniform plant. If all other bits are revealed, site \(i\) is determined by the full answer table whenever it is visible and stays independent and fair whenever it is invisible. Thus the stated contribution to the mean is exact for the separate single-site estimation problem with these extra bits revealed.
+
+Join two sites when they share a row and color the square of this graph with at most \(K\) colors, padding with empty colors if needed. Its maximum degree is at most \((2\Delta)^2\). In each color class the sites' closed neighborhoods are mutually disjoint. Reveal all plant bits outside that class. The invisible subset of the class is now fixed, and the full answer table is unchanged under any subset of flips at those invisible sites. Even conditioning on the table and the estimator's randomness leaves the invisible labels independent and fair. Before revealing the outside bits, the invisibility flags in the class are mutually independent. Hence within the class the indicators of being both invisible and estimated incorrectly have the joint law of independent Bernoulli variables of means \((3/4)^{d_i}/2\). This reasoning also covers a quantum measurement because its outcome distribution depends only on the supplied table and public data.
+
+Sum these indicators over sites. Their sum lower-bounds the actual Hamming error. To bound its lower tail, apply Hölder's inequality to the product of the \(K\) exponentials for the color classes. In each factor use the centered Bernoulli moment bound \(E e^{v(E X-X)}\le e^{v^2/8}\) at \(v=K u\). This gives \(E\exp[u(m_*-\sum_i X_i)]\le\exp(Kq u^2/8)\), and \(u=4\eta/K\) gives the claim. For fixed \(\Delta\) this gives exponentially small probability of exact plant recovery, even from all clause answers. Verified passage and recovery of a different satisfying word can still be possible. [Full-table fiber and invisibility checks](../experiments/check_invisible_sites_in_corner_answers.py)
