@@ -1,5 +1,9 @@
 # Research frontier
 
+## Recognizing winding partitions from the signed junctions · November 29, 2026
+
+The unbounded-width three-scope family identifies its path partition from unequal adjacent multiplicities. Which connected signed sources admit a polynomial algorithm to find a bounded-arity winding partition when all scope counts coincide? A successful algorithm would enlarge the family on which both hidden-bit restoration and full relative counting are available. [Explicit partition and the lower bound for every matching](branches/summing-three-native-junctions-beyond-every-adjacent-pair.md)
+
 ## Exact correction with unequal witness probabilities · November 29, 2026
 
 A guide with one suppressed affine witness admits an exact two-draw correction even when its retained-word cost is exponential. Which scoreable guides on a connected satisfiable source permit cheap exact correction from their samples and source operations? An aggregate second moment tending to one permits an individual physical report to be underrepresented by order $M/\log M$. [Sharp example and correction](branches/rare-witnesses-in-exact-balanced-physical-draws.md)
