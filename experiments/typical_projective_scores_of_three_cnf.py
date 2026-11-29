@@ -30,7 +30,8 @@ def _score(field, rows, weights, error_bits):
         return score
 
     colors = field.q+1
-    if len(weights) >= 5*colors**6*error_bits:
+    graded_denominator = 12*colors**2 if width == 2 else 224*colors**3
+    if len(weights) >= min(5*colors**6, graded_denominator)*error_bits:
         return 0
     covered = set()
     matching_size = 0
