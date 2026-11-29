@@ -1,5 +1,9 @@
 # Research state
 
+## Graphic comparison systems after parity pins · November 29, 2026
+
+On balanced pivot inputs, finding a logarithmic sequence of seven-point Fano restrictions and recognizing the remaining labelled graphic system gives a deterministic strict native word whenever at most $2^{-20}P$ whole comparison stars must fail. A connected satisfiable family needs exactly $\lfloor\log_2q\rfloor$ arbitrary parity pins to become graphic despite width $\Omega(q)$ in every order. On the genuine spaced lift any $M\ge16N$ retained forest comparisons require rank perturbation $\Omega_D(P^{4/5})$ to become graphic, or $\Omega_D(P^{4/5}\log P)$ to become cographic. Knauer's September 2026 preprint extends the first lower bound to regular binary matroids. A general SAT readout is open. [Rank distance on the SAT lift](branches/rank-distance-of-the-original-sat-comparisons-from-graphic-matroids.md) · [Graph recovery and native words](branches/a-verified-graph-cut-word-after-finding-the-fano-parity-pins.md)
+
 ## A public two-copy proof on both sides of an NP-hard old gap · November 29, 2026
 
 From $m$ Feige clauses the deterministic kernel construction prints $4900m$ connected proper degree-five clauses with the exact same minimum number of failures. Its numbered rows reveal every compatible two-copy three-label answer. Completing that supplied proof to three copies on every YES is SAT-search complete. A second parser produces a near-word giving strict native passage on both promises through $7\cdot10^{14}$ repetitions at the stated inner noise. The fractional hard gap is divided by 4,900. [Exact old gap with a public two-copy proof](branches/old-gap-sat-remains-hard-with-every-two-copy-three-label-answer-supplied.md) · [Positive-noise repetition price](branches/how-many-repetitions-detect-a-nonwitness-on-the-signed-sat-test.md)
