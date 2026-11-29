@@ -1,5 +1,7 @@
 # Research frontier
 
+Coordinate ranks tolerate sparse reversible rewrites on the affine grid, even if a fixed set of writable coordinates can depend on every other input. Polynomial-size ordered representations appear after $\Theta(N/\log N)$ two-bit gates. An unrestricted separation route now needs a decision measure surviving polynomial-size input preprocessing, or hypotheses excluding this explicit rank collapse while retaining a SAT-hard predicate. [Grid proof and finite checks](branches/gate-budgets-for-recoding-ordered-grid-decisions.md)
+
 The ternary parity penalty now has optimal uniform fourth-power constants and a strict ordering of the two printers. For longer paths with one closure, which native occurrence and closure tables retain monotonicity of the normalized parity deficit? The two-state identity isolates the role of the three literal occurrences in the present proof. [Proof and replay](branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)
 
 ## First tests under the research portfolio

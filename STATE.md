@@ -1,5 +1,9 @@
 # Research state
 
+## Input gates needed for polynomial decision-diagram size · November 29, 2026
+
+For the affine predicate on an open square grid of $N=m^2$ sites, the smallest achievable maximum prefix log rank $w_g$ after $g$ reversible two-bit input gates obeys $1+w_g=\Theta(1+N/(m+g))$ over every field. The middle third of any ordering already contains a witnessing cut. Thus polynomial-size ordered decision diagrams require and admit $\Theta(N/\log N)$ such gates on this predicate. Four layers of near-neighbor XORs suffice at that budget. The predicate itself has linear Boolean circuit size. [Grid proof and finite checks](branches/gate-budgets-for-recoding-ordered-grid-decisions.md)
+
 ## The complete numbered five-row partition · November 29, 2026
 
 Lean verifies that at any fixed shared source word and either anchor the complete weight is the product of the reduced clause tables, with one factor of two per closing pad. Every private assignment appears exactly once. For both printers the normalized parity deficit $(1-r)/(1-t)^4$ decreases strictly from one to $1/16$. The decorated printer has the larger deficit at every interior temperature. The finite coefficient certificate starts from the literal rows. The missing general sampler must still produce a suitable source-word distribution. [Proof and replay](branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)

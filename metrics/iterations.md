@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Reversible preprocessing and ordered grid width, November 29, 2026.** Signed 09d30155 gives the tight polynomial-width gate budget on the oriented square grid. The clean controls cover 8,192 literal ranks over two fields, 73 input-dependent reversible maps and 1,257,836 entries of projected identity minors. This limits the use of named-coordinate decision ranks in the unrestricted separation route. [Proof](../branches/gate-budgets-for-recoding-ordered-grid-decisions.md)
+
 **Growing Fano groups, November 29, 2026.** Signed 958f2040 encloses both four-block exponents and proves a positive separation for all allowed group sizes. The signed archive verified 2,835 cutoffs, 20,740 signed atoms, 96 directed coin boundaries and 12,544 tilted intervals. Two complete eight-block draws used 24 and zero edits with 0 and 111,615 native failures across 45,416,448 scored rows. [Proof, sampler and printed scores](../branches/growing-blocks-and-the-thermal-gap-at-the-fano-edit-deficit.md)
 
 **Full source partition and parity calibration, November 29, 2026.** Signed 2a3e7323 and bb9bcf04 formalize the named partition and its positive-integer address realization at both printers. The cold parity interval uses no axioms. The monotonicity certificate has 44 bare and 52 decorated positive derivative coefficients, with 46 more in the between-printer comparison. The remaining algorithmic question is how to generate the interacting source word efficiently. [Proof](../branches/the-full-five-row-partition-and-its-quartic-parity-bound.md)
