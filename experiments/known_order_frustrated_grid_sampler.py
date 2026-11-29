@@ -12,7 +12,7 @@ from physical_xor_parent_law import decode_gate_body
 from planar_rewards_from_printed_rows import opposed_cycle_coordinates
 from relative_readouts_on_frustrated_grids import physical_repetition
 from repeated_connectors_on_the_physical_grid import (
-    connector_from_inventory,connector_sweeps,free_neighbor_degree)
+    connector_from_inventory,free_neighbor_degree,physical_grid_sweeps)
 from xor_output_parity_path import ParityStage
 
 
@@ -192,7 +192,7 @@ class PhysicalGridCells:
             return fixed | sum(((compact >> (4*j)) & 15) << (4*i) for j,i in enumerate(free))
         bits = self.booleans+16*len(free)+16
         degree = free_neighbor_degree(free,self.cell_shape)
-        steps = horizon(len(free),bits,connector_sweeps(self.connector_repetition,degree))
+        steps = horizon(len(free),bits,physical_grid_sweeps(self.connector_repetition,degree))
         if not rng.getrandbits(bits):
             masses = [self.individual(lift(w)).exact_count() for w in range(16**len(free))]
             return lift(weighted_index(residual_weights(masses,steps,bits),rng))

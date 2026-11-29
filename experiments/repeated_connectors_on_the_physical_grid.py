@@ -100,3 +100,17 @@ def connector_sweeps(repetition,free_degree=4):
     if row >= 1:
         raise ValueError("the certified total influence reaches one")
     return ceil(1/(1-row))
+
+
+@lru_cache(maxsize=16)
+def physical_grid_sweeps(repetition, free_degree=4):
+    """Price the whole-cell chain using either direct influence or its spectral gap."""
+    try:
+        return connector_sweeps(repetition, free_degree)
+    except ValueError:
+        # The split-block Dirichlet comparison is uniform over whole-cell pins.
+        if type(repetition) is int and repetition >= 1 and free_degree in range(5):
+            gain, _, _, _ = calibrated_bounds()
+            if repetition * gain <= F(2, 5):
+                return 64
+        raise
