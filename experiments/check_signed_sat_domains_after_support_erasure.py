@@ -257,7 +257,7 @@ def erased_two_rounds():
     return supports, words[center], (len(banks), len(names), sum(len(b) for a in raw for b in a))
 
 
-def supported_native(supports, exterior, frames_per_query=6, perfect=True):
+def supported_native(supports, exterior, frames_per_query=6, perfect=True, expect_blind_zero=True, extra_reader=None):
     """Emit retained records with sixty distinct injection positions and score the learned word."""
     rng = Random(92011)
     frames = []
@@ -298,8 +298,15 @@ def supported_native(supports, exterior, frames_per_query=6, perfect=True):
         if perfect:
             assert result[:2] == [0, 0]
         blind, blind_cost = retained_numbered_word(printed)
-        assert blind_cost == literal_score(printed, blind) == 0
-        scores.append((len(printed), tuple(result), blind_cost))
+        assert blind_cost == literal_score(printed, blind)
+        if expect_blind_zero:
+            assert blind_cost == 0
+        row = (len(printed), tuple(result), blind_cost)
+        if extra_reader is not None:
+            extra_word, extra_cost = extra_reader(printed)
+            assert extra_cost == literal_score(printed, extra_word) == 0
+            row += (extra_cost,)
+        scores.append(row)
     return scores
 
 
