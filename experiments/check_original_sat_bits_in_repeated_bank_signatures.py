@@ -207,7 +207,7 @@ def ordinary_solution(clauses):
     return repeated_word(relations)[0]
 
 
-def native_samples(rules, original, n, depth, factors):
+def native_samples(rules, original, n, depth, factors, *, score=hidden_scores):
     # Masks are actual affine functions on one product of seven-label clause domains.
     # Their coefficients specify them exactly even when writing the truth table would be infeasible.
     rng = Random(333158+depth)
@@ -248,7 +248,7 @@ def native_samples(rules, original, n, depth, factors):
     assert verify(printer.clauses, full_literal_parities(printer.clauses), 2*factors, printer.operators)
     result = printer.lift_word(old)
     assert ordinary_loss(printer.clauses, result) == 0
-    return depth, factors, len(sites), hidden_scores(printer.clauses, result, 62197+depth)
+    return depth, factors, len(sites), score(printer.clauses, result, 62197+depth)
 
 
 def recover_test(rules, physical=None):

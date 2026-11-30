@@ -9,6 +9,7 @@ from adaptive_matching_conflicts_at_forced_sat_nominations import calibrated_ord
 from check_anonymous_parent_and_matched_words_on_consistency_rings import disguise
 from check_imperfect_native_words_from_recovered_qhorn_charts import physical
 from check_original_sat_bits_in_repeated_bank_signatures import native_samples, repeated_tables, torus
+from check_qubit_thresholds_for_classical_sat_rounding import hidden_scores
 from check_signed_ring_loss_on_two_scope_sat_reductions import loss, scopes
 from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import encode
 from identifying_left_queries_from_opposite_folded_banks import ObservedBanks
@@ -37,7 +38,7 @@ def check_choices(rows, pair, switches, labels):
     return {v for v in values if len(values[v]) > 1}, {v: min(bits) for v, bits in values.items()}
 
 
-def native_from_selected(rows, labels, switches):
+def native_from_selected(rows, labels, switches, *, score=hidden_scores):
     rules = scopes(rows)
     rules.sort(key=lambda item: (tuple(v+1 for v in item[0]) not in switches, item[0]))
     word = {}
@@ -47,7 +48,7 @@ def native_from_selected(rows, labels, switches):
     assert not loss(rows, word)
     n = len(word)
     named = {j*n+v-1: bit for v, bit in word.items() for j in range(2)}
-    return native_samples(rules, named, n, 16, 896)
+    return native_samples(rules, named, n, 16, 896, score=score)
 
 
 def hard(blocks):

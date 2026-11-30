@@ -88,20 +88,24 @@ class ScopePolicy:
     sole_breaks: int
 
     def product_choices(self, original, relations):
-        incident = defaultdict(list)
-        for s in self.labels:
-            for v in s:
-                incident[v].append(s)
-        chosen = []
-        for axes, (_, feasible) in zip(original.local_axes, relations, strict=True):
-            names = {abs(a) for _, a in axes}
-            scopes = {s for v in names for s in incident[v] if names.issuperset(s)}
-            if len(scopes)*3 != len(names) or {v for s in scopes for v in s} != names:
-                raise ValueError("the named axes do not partition into the recovered raw scopes")
-            bits = {v: self.labels[s] >> k & 1 for s in scopes for k, v in enumerate(s)}
-            label, = (y for y in feasible if all(y[k] == bits[abs(a)] ^ (a < 0) for k, a in axes))
-            chosen.append(label)
-        return chosen
+        return product_choices_from_corners(self.labels, original, relations)
+
+
+def product_choices_from_corners(labels, original, relations):
+    incident = defaultdict(list)
+    for s in labels:
+        for v in s:
+            incident[v].append(s)
+    chosen = []
+    for axes, (_, feasible) in zip(original.local_axes, relations, strict=True):
+        names = {abs(a) for _, a in axes}
+        scopes = {s for v in names for s in incident[v] if names.issuperset(s)}
+        if len(scopes)*3 != len(names) or {v for s in scopes for v in s} != names:
+            raise ValueError("the named axes do not partition into the recovered raw scopes")
+        bits = {v: labels[s] >> k & 1 for s in scopes for k, v in enumerate(s)}
+        label, = (y for y in feasible if all(y[k] == bits[abs(a)] ^ (a < 0) for k, a in axes))
+        chosen.append(label)
+    return chosen
 
 
 def choose_by_scope(counts, switch_cap=None):
