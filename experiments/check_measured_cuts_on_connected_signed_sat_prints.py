@@ -14,6 +14,7 @@ from exact_exterior_sign_balance_on_the_complete_pivot_reduction import DEGREE
 from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word, loss
 from high_girth_tables_for_balanced_pivot_sources import optimal_word, ordinary_rows
 from measured_cuts_on_the_numbered_folded_sat_quotient import fit_measured_cuts, light_ball, numbered_cut_word
+from repeated_star_parities_in_the_signed_socket_lift import sizing
 
 
 def primal(scopes):
@@ -157,9 +158,29 @@ def numbered_replay():
     return result
 
 
+def registered_packet_sizes():
+    inventory = path_inventory(4, 4096, seed=7411)
+    base = sum(n for _, n in inventory)
+    signed_pools = len({lit for frame, _ in inventory for lit in frame})
+    reference = marked_counts(inventory, 450)
+    fit = fit_measured_cuts(reference, 3*((450*base).bit_length()-1))
+    assert fit.measured_loss == 1980
+    receipt = []
+    for separated in (False, True):
+        copies, girth, _ = sizing(base, signed_pools, separated=separated)
+        counts = marked_counts(inventory, copies)
+        errors = sum(w[1 ^ (sum(fit.word.get(v, 0) for v in scope) % 2)] for scope,w in counts.items())
+        costs, literal = literal_frame_costs(inventory, copies, fit.word)
+        assert costs == (13*copies,)*2
+        receipt.append((copies.bit_length(), girth, copies % 225, 225*errors-990*copies, literal))
+    assert receipt == [(683, 4, 150, -3375, 42240), (116376, 334, 0, 0, 42240)]
+    return receipt
+
+
 if __name__ == "__main__":
     print("Connected old sources and true chart support blocks", connected_sources(), flush=True)
     print("Measured cuts against exact optima", small_certificates(), flush=True)
     print("Full-bank charges and actual two-orientation splits", bank_inequality(), flush=True)
     print("Full cyclic packets, original-degree scales and private scores", cyclic_packets(), flush=True)
     print("Raw numbered replays", numbered_replay(), flush=True)
+    print("Frozen four-core word at the registered ordinary and separated sizes", registered_packet_sizes())
