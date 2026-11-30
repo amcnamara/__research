@@ -20,7 +20,7 @@ def old_clauses(swapped):
             for sites, holes in majority_rules(3, swapped) for hole in holes]
 
 
-def donation_records(frames):
+def donation_records(frames, choose_center=None):
     """Pick a missed old clause and a satisfied incident clause using the first printed owner."""
     graph = nx.Graph()
     for owner, frame in enumerate(frames[::2], 1):
@@ -33,7 +33,7 @@ def donation_records(frames):
         edges = [d for _, _, d in graph.subgraph(component).edges(data=True)]
         row = tuple(sorted((d["owner"]*(-1 if d["bank"] else 1) for d in edges), key=abs))
         occurrences[row].append({d["owner"]: (d["bank"], d["signed"]) for d in edges})
-    center = majority_word(occurrences)
+    center = majority_word(occurrences) if choose_center is None else choose_center(frames, occurrences)
     failed = [row for row in occurrences if all(center[abs(v)] == (v<0) for v in row)]
     first = min(failed, key=lambda c: tuple(map(abs, c)))
     owner = min(map(abs, first))
@@ -42,14 +42,19 @@ def donation_records(frames):
     return owner, center[owner], [(row, occurrences[row][0][owner]) for row in (first, second)], occurrences
 
 
-def diagnostic_frames(swapped, *, probes=12, frequency_votes=False):
+def diagnostic_frames(swapped, *, probes=12, frequency_votes=False, marker_rows=None,
+                      choose_center=None, scoring_repeats=1):
     """One original marker star per old site, two calibration stars, one set of scored stars."""
     if not 1 <= probes <= 14:
         raise ValueError("the donated row needs a free calibration slot")
-    marker_source = old_clauses(False if frequency_votes else swapped)
+    if type(scoring_repeats) is not int or scoring_repeats < 1:
+        raise ValueError("expected a positive number of scored frame groups")
+    if frequency_votes and (marker_rows is not None or scoring_repeats != 1):
+        raise ValueError("the frequency-vote fixture uses its two registered occurrence profiles")
+    marker_source = old_clauses(False if frequency_votes else swapped) if marker_rows is None else marker_rows
     frames, marker_checks, original_indices, original_owner = triangle_inventory(marker_source, 3726,
                                                                                  include_owners=True)
-    owner, bad_bit, records, occurrences = donation_records(frames)
+    owner, bad_bit, records, occurrences = donation_records(frames, choose_center)
     last = max(abs(v) for frame in frames for v in frame)
     first_new = last + 1
     checks = 0
@@ -146,7 +151,7 @@ def diagnostic_frames(swapped, *, probes=12, frequency_votes=False):
         total_indices += 58
         frames = frames + cal + scored*2 + votes
     else:
-        frames = frames + cal + scored
+        frames = frames + cal + scored*scoring_repeats
     assert total_indices <= 512
     return tuple(frames), (marker_checks, checks, total_indices, owner)
 

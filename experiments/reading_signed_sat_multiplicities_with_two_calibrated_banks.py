@@ -180,7 +180,7 @@ class NativeComparison:
     readouts: dict
 
 
-def numbered_occurrence_comparisons(printed):
+def numbered_occurrence_comparisons(printed, *, additional_centers=None):
     """Yield all recognized physical and quotient charts, with both complete words per rule."""
     printed = tuple(map(tuple, printed))
     record, decorated = record_from_native(printed)
@@ -204,6 +204,12 @@ def numbered_occurrence_comparisons(printed):
             centers["matched"] = distinct_representative_word(packet.counts)
         except ValueError:
             pass
+        for name, choose in (additional_centers or {}).items():
+            if name in ("weighted", "distinct", "matched"):
+                raise ValueError("the supplied center duplicates a built-in reader name")
+            word = choose(packet.counts)
+            if word is not None:
+                centers[name] = word
         readouts = {}
         for rule, center in centers.items():
             values = exterior_at_local_labels(packet, center)
