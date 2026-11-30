@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 import networkx as nx
 
+from clause_transversals_from_signed_horn_region_queries import NominationRegions
 from css_regular_recognition import linear_solve
 from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks
 from independent_separating_parities_for_two_scope_sat import read_scopes, residual_cycles
@@ -391,26 +392,36 @@ def acquire_horn_heads(counts, *, required_heads=()):
     return heads, policy, ", ".join(sorted(modes))
 
 
-def acquire_regional_horn_heads(counts):
+def acquire_regional_horn_heads(counts, *, matroid=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
-    source = regional_edge_word(signed_tables(work))
-    if source is None:
-        return None
+    tables = signed_tables(work)
+    if matroid:
+        source, missing, _, _ = NominationRegions(tables, rows=work).fit()
+        mode = "decoded direct matroid nominations"
+    else:
+        source = regional_edge_word(tables)
+        if source is None:
+            return None
+        missing = 0
+        mode = "decoded direct Horn regions"
     full = {v: source[g] for v, g in owner.items()} | dict.fromkeys(padding, 0)
     heads = heads_for_word(layer.old, full)
     policy = policy_for_heads(layer, counts, heads, full)
-    if policy[-1]:
-        raise ArithmeticError("the exact regional heads failed the shortened Horn formula")
-    return heads, policy, "decoded direct Horn regions"
+    if policy[-1] > missing:
+        raise ArithmeticError("the shortened Horn disagreement exceeded the regional word loss")
+    return heads, policy, mode
 
 
-def native_horn_head_word(printed, *, regions=False):
+def native_horn_head_word(printed, *, regions=False, matroid=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    result = acquire_regional_horn_heads(counts) if regions else acquire_horn_heads(counts)
+    if regions or matroid:
+        result = acquire_regional_horn_heads(counts, matroid=matroid)
+    else:
+        result = acquire_horn_heads(counts)
     if result is None:
         raise ValueError("the recognized direct region problem has no satisfying word")
     heads, (_, corners, _, _), mode = result
