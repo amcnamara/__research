@@ -33,7 +33,7 @@ def read_labels():
     return rules, local, (n, len(rows), sum(map(len, union)), len(original.clauses), charts)
 
 
-def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidden_scores):
+def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidden_scores, comparison=None):
     rng = Random(91651+depth+factors+(wanted or 0))
     legal = defaultdict(list)
     for sites, holes in rules:
@@ -48,6 +48,9 @@ def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidd
     options = {q: [a for a in range(1, 16) if a != q and not symplectic(a, q, 2)] for q in range(1, 16)}
     printer = FoldedStarPrint(2*factors)
     seen_scopes, old, names = set(), {}, {}
+    second_word = {}
+    zero_sites = [[v for v in legal if all(at(policy, s, v) == 0 for s, _ in legal[v])]
+                  for policy in policies] if wanted is not None else []
     counted = 0
     for star in range(8):
         raw_pivot = 10**7+star
@@ -55,10 +58,11 @@ def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidd
         if wanted is not None:
             variables[0] = target
             for i in range(1, depth):
-                variables[i] = rng.choice([v for v in legal if all(at(policies[i % 2], s, v) == 0 for s, _ in legal[v])])
+                variables[i] = rng.choice(zero_sites[i % 2])
         q = [rng.randrange(1, 16) for _ in range(factors)]
         indices = rng.sample(range(71), 60)
         critical = [0, 0]
+        other_critical = [0,0]
         rows = []
         for k in range(30):
             side = k//15
@@ -76,12 +80,16 @@ def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidd
                     break
             u = sum(1 << (3*i+s.index(v)) for i, (v, (s, _)) in enumerate(zip(variables, clauses)))
             label = sum(policies[i % 2][s] << (3*i) for i, (s, _) in enumerate(clauses))
+            if comparison is not None:
+                other_label = sum(comparison[i % 2][s] << (3*i) for i, (s, _) in enumerate(clauses))
             maximum = sum(max(set(range(8))-{h}) << (3*i) for i, (_, h) in enumerate(clauses))
             common_scope_sign = rng.randrange(2)
             def address(coefficient, constant):
                 key = scope, coefficient
                 site, gauge = names.setdefault(key, (len(names)+1, rng.randrange(2)))
                 old[site] = gauge ^ common_scope_sign ^ ((coefficient & (label ^ maximum)).bit_count() & 1)
+                if comparison is not None:
+                    second_word[site] = gauge ^ common_scope_sign ^ ((coefficient & (other_label ^ maximum)).bit_count() & 1)
                 return site, gauge ^ constant ^ ((coefficient & maximum).bit_count() & 1)
             coefficient = rng.getrandbits(3*depth)
             a, sa = address(coefficient, 0)
@@ -91,15 +99,21 @@ def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidd
             if wanted is not None:
                 assert failed == specified_false
             critical[side] += failed
+            if comparison is not None:
+                other_critical[side] += not (second_word[a] ^ sa ^ flip or second_word[b] ^ sb ^ flip)
             axis = packed([rng.choice(options[v]) for v in q], 2)
             rows.append((side, (-1)**(sa ^ flip)*a, (-1)**(sb ^ flip)*b, indices[2*k:2*k+2], axis, rng.randrange(2)))
         old[raw_pivot] = int(critical[1] < critical[0])
+        if comparison is not None:
+            second_word[raw_pivot] = int(other_critical[1] < other_critical[0])
         counted += min(critical)
         printer.star(raw_pivot, packed(q, 2), rng.randrange(2), rows)
     full = printer.lift_word(old)
     assert ordinary_loss(printer.clauses, full) == counted
     assert verify(printer.clauses, full_literal_parities(printer.clauses), 2*factors, printer.operators)
     native = score(printer.clauses, full, 71521+depth)
+    if comparison is not None:
+        native = native, score(printer.clauses, printer.lift_word(second_word), 71521+depth)
     if wanted is not None:
         assert counted == 8*wanted and (32*counted < 3*len(printer.clauses)) == (wanted == 2)
     return depth, factors, len(printer.clauses), counted, native

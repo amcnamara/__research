@@ -22,6 +22,7 @@ from signed_regular_circuits_for_antipodal_horn_words import regular_nomination_
 from ternary_edge_factors_from_signed_sat_clauses import edge_source_word, signed_tables, table_word
 from two_preselected_sat_ring_matchings_against_hidden_heads import labels_from_short_word, shortened_parent
 from weighted_joins_at_shared_signed_horn_orientations import block_nomination_word
+from pair_projections_of_matchings_on_signed_horn_requests import projected_nomination_word
 
 
 def gated_work(source):
@@ -398,11 +399,17 @@ def acquire_horn_heads(counts, *, required_heads=()):
 
 
 def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic=False, regular=False, common=False,
-                                blocks=False):
+                                blocks=False, conflicts=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
     tables = signed_tables(work)
-    if blocks or common:
+    if conflicts:
+        candidate = projected_nomination_word(tables, rows=work)
+        if candidate is None:
+            return None
+        source, missing, _ = candidate
+        mode = "decoded matching conflicts from the signed nominations"
+    elif blocks or common:
         solver = block_nomination_word if blocks else common_nomination_word
         candidate = solver(tables, rows=work)
         if candidate is None:
@@ -440,14 +447,14 @@ def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic
 
 
 def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False, cographic=False, regular=False,
-                          common=False, blocks=False):
+                          common=False, blocks=False, conflicts=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    if regions or matroid or modes or cographic or regular or common or blocks:
+    if regions or matroid or modes or cographic or regular or common or blocks or conflicts:
         result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes, cographic=cographic, regular=regular,
-                                             common=common, blocks=blocks)
+                                             common=common, blocks=blocks, conflicts=conflicts)
     else:
         result = acquire_horn_heads(counts)
     if result is None:
