@@ -49,6 +49,38 @@ def top_faces():
     return cases, masks
 
 
+def old_corner_condition():
+    checks = {}
+    for a,b in product(range(3),repeat=2):
+        face = sum(1 << z for z in range(8) if (z>>a)&(z>>b)&1)
+        checked = 0
+        for subset in range(1,256):
+            if subset.bit_count()>5:
+                continue
+            domains = [face & ~(1<<s) for s in range(8) if subset>>s&1]
+            has_odd_read = any(all((t&d).bit_count()%2 for d in domains)
+                               for t in range(256) if not t & ~face)
+            obstruction = (face & subset) == face and bool(subset & ~face)
+            assert has_odd_read != obstruction
+            checked += 1
+        checks[a,b] = checked
+    # A single axis possibly omitting the global top always admits direct evaluation
+    # on every positive-positive row, even if its whole top-face odd system fails.
+    special = 0
+    for a,b in product(range(3),repeat=2):
+        point = next(x for x in range(7) if (x>>a)&(x>>b)&1)
+        for missing in range(8):
+            domain = 255^(1<<missing)
+            masks = [x for x in range(256) if (x & ~domain)==0 and x < (domain^x)]
+            for r,s in combinations(masks,2):
+                for site in (a,b):
+                    values = {(r^s)>>x&1 for x in range(8) if x!=missing and x>>site&1}
+                    if len(values)==1:
+                        assert (r^s)>>point&1 == next(iter(values))
+                        special += 1
+    return sum(checks.values()),special
+
+
 def exact_audits():
     rng = Random(92116)
     trials = counterexamples = certificates = 0
@@ -201,6 +233,7 @@ def native(cells,constructor,copies, *, divided=False):
 
 if __name__ == "__main__":
     print("Joint top faces and the four actual canonical masks",top_faces())
+    print("Exact old-corner criterion and single-axis folded atom evaluations",old_corner_condition())
     print("Exhaustive orientation and block-certificate controls",exact_audits())
     print("Empty projections with an incompatible full orientation exactly at satisfiability",
           universal_projection_control())
