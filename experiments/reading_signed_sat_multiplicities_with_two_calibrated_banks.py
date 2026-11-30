@@ -23,6 +23,7 @@ class Incidence:
 @dataclass
 class MeasuredPacket:
     counts: Counter
+    frequency_votes: Counter
     # For each triangle, the signed clause and the edge, owner and bank of each side.
     triangles: tuple
     # Each paired observation reports an old scope and two complementary parity demands.
@@ -33,9 +34,11 @@ class MeasuredPacket:
 def read_packet(stars, coordinates):
     """Identify old selectors by their five triangle incidences, before inspecting masses."""
     signatures = {}
+    multiplicities = Counter()
     for pivot, star in sorted(stars.items()):
         banks = ordered_star_signature(star, coordinates)
-        signatures.setdefault(min(banks, banks[::-1]), pivot)
+        owner = signatures.setdefault(min(banks, banks[::-1]), pivot)
+        multiplicities[owner] += 1
     by_edge = defaultdict(list)
     for banks, owner in signatures.items():
         for bank, arm in enumerate(banks):
@@ -81,6 +84,7 @@ def read_packet(stars, coordinates):
     probes = []
     padding = []
     frames = {}
+    used_anchors = set()
     for edge, rows in by_edge.items():
         if edge in marker_edges:
             continue
@@ -94,6 +98,7 @@ def read_packet(stars, coordinates):
         if len(calibration) != 1 or len(tests) != 1:
             raise ValueError("missing a measured link to a unique old triangle")
         c, h = calibration[0], tests[0]
+        used_anchors.add(c.owner)
         clause, variable, shift = anchors[c.owner]
         cal_side = c.bank ^ shift
         setting = variable, 1 ^ cal_side ^ h.bank
@@ -102,18 +107,38 @@ def read_packet(stars, coordinates):
         probes.append((edge, clause, variable, cal_side, c.parity))
     if not probes or not anchors:
         raise ValueError("missing opposite-arm observations")
-    return MeasuredPacket(counts, tuple(triangles), tuple(probes), tuple(padding))
+    votes = Counter()
+    for owner, (row, _, _) in anchors.items():
+        if owner not in used_anchors:
+            votes[row] += multiplicities[owner]
+    if votes:
+        if votes.keys() != counts.keys():
+            raise ValueError("frequency observations must cover every signed clause")
+        totals = Counter()
+        for row, n in votes.items():
+            for v in row:
+                totals[abs(v)] += n
+        for row, n in votes.items():
+            estimates = {divmod(5*n, totals[abs(v)]) for v in row}
+            if len(estimates) != 1:
+                raise ValueError("the endpoints disagree on a measured occurrence count")
+            count, remainder = estimates.pop()
+            if remainder or not 1 <= count <= 5:
+                raise ValueError("the signature frequencies do not give a positive integral count")
+            counts[row] = count
+    return MeasuredPacket(counts, votes, tuple(triangles), tuple(probes), tuple(padding))
 
 
 def distinct_representative_word(clauses):
     """Satisfy each distinct signed clause using a different matched variable."""
+    support = {tuple(sorted(row, key=abs)) for row in clauses}
     graph = nx.Graph()
-    graph.add_edges_from((row, abs(v)) for row in clauses for v in row)
-    match = nx.algorithms.bipartite.maximum_matching(graph, top_nodes=set(clauses))
-    if any(row not in match for row in clauses):
+    graph.add_edges_from((row, abs(v)) for row in support for v in row)
+    match = nx.algorithms.bipartite.maximum_matching(graph, top_nodes=support)
+    if any(row not in match for row in support):
         raise ValueError("the distinct clauses have no saturating matching")
-    word = {abs(v): 0 for row in clauses for v in row}
-    for row in clauses:
+    word = {abs(v): 0 for row in support for v in row}
+    for row in support:
         v = match[row]
         word[v] = int(v in row)
     return word

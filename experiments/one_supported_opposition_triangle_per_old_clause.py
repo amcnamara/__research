@@ -9,7 +9,7 @@ def truth(bits, j):
     return (bits >> j) & 1
 
 
-def triangle_inventory(clauses, seed):
+def triangle_inventory(clauses, seed, *, include_owners=False):
     """Keep one moving clause and one disjoint frozen copy, with a common left dictator."""
     rows = [tuple(sorted(row, key=abs)) for row in clauses]
     if not rows or any(len(row) != 3 or 0 in row or len(set(map(abs, row))) != 3 for row in rows):
@@ -114,7 +114,10 @@ def triangle_inventory(clauses, seed):
                     flip = reverse ^ gauge[tag] ^ (mask != min(mask, domain ^ mask))
                     frame.append(-spelling[tag] if flip else spelling[tag])
         assert len(set(map(abs, frame))) == 60
-        source.append((tuple(frame), tuple(-s for s in frame)))
+        source.append((v, (tuple(frame), tuple(-s for s in frame))))
     rng.shuffle(source)
-    frames = [frame for pair in source for frame in pair]
-    return frames, measurements, max(indices.values()) + 1
+    frames = [frame for _, pair in source for frame in pair]
+    result = frames, measurements, max(indices.values()) + 1
+    if include_owners:
+        return (*result, tuple(v for v, _ in source))
+    return result

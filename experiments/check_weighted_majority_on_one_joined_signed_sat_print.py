@@ -1,6 +1,6 @@
 """Literal held-out check for acquired occurrence counts and their witnessed native prices."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import product
 from random import Random
 
@@ -8,7 +8,8 @@ import networkx as nx
 
 from charged_quartet_cuts_on_expanding_sat_sources import majority_word
 from check_charged_cycles_on_folded_numbered_sat_banks import printed_rows
-from check_punctured_endpoint_counts_on_signed_sat_prints import majority_rules
+from check_punctured_endpoint_counts_on_signed_sat_prints import majority_rules, traced_public_read
+from bank_conflicts_on_received_numbered_sat_stars import numbered_bank_pair
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from one_supported_opposition_triangle_per_old_clause import triangle_inventory
 from reading_signed_sat_multiplicities_with_two_calibrated_banks import numbered_occurrence_comparison
@@ -38,27 +39,29 @@ def donation_records(frames):
     owner = min(map(abs, first))
     second = next(c for c in sorted(occurrences) if -next(x for x in first if abs(x)==owner) in c
                   and any(center[abs(v)] != (v<0) for v in c))
-    return owner, center[owner], [(row, occurrences[row][0][owner]) for row in (first, second)]
+    return owner, center[owner], [(row, occurrences[row][0][owner]) for row in (first, second)], occurrences
 
 
-def diagnostic_frames(swapped, *, probes=12):
+def diagnostic_frames(swapped, *, probes=12, frequency_votes=False):
     """One original marker star per old site, two calibration stars, one set of scored stars."""
     if not 1 <= probes <= 14:
         raise ValueError("the donated row needs a free calibration slot")
-    frames, marker_checks, original_indices = triangle_inventory(old_clauses(swapped), 3726)
-    owner, bad_bit, records = donation_records(frames)
+    marker_source = old_clauses(False if frequency_votes else swapped)
+    frames, marker_checks, original_indices, original_owner = triangle_inventory(marker_source, 3726,
+                                                                                 include_owners=True)
+    owner, bad_bit, records, occurrences = donation_records(frames)
     last = max(abs(v) for frame in frames for v in frame)
     first_new = last + 1
     checks = 0
     heavy = [[], []]
     legal = {}
 
-    def fresh(row, side):
+    def fresh(row, side, query=owner):
         nonlocal last
         last += 2
         edge = last-1, last
         hole = tuple(int(v < 0) for v in row)
-        axis = tuple(map(abs, row)).index(owner)
+        axis = tuple(map(abs, row)).index(query)
         # Three independent frozen tags extend this moving chart to four copies.
         # Functions depend on the moving tag only. The other 7^3 labels are spectators.
         legal[edge] = tuple((z[axis], int(z[axis] == side)) for z in product((0,1),repeat=3)
@@ -116,8 +119,36 @@ def diagnostic_frames(swapped, *, probes=12):
     # Give each new name its own unused legal index, including pads. A donated
     # occurrence reuses the original pair with its original indices.
     total_indices = original_indices+last-first_new+1
+    if frequency_votes:
+        true_counts = Counter(old_clauses(swapped))
+        votes = []
+        for row in sorted(occurrences):
+            query = min(map(abs, row))
+            donor_bank, donor = occurrences[row][0][query]
+            banks = [[], []]
+            banks[donor_bank].append(donor)
+            for s, arm in enumerate(banks):
+                while len(arm) < 15:
+                    pair = fresh(row, s, query)
+                    certify(pair, s)
+                    arm.append(pair)
+            # Each permitted occurrence generates the same signed pair of frames.
+            # Only this producer knows the old query names. The reader sees their
+            # literal multiplicity and the one triangle edge shared with its owner.
+            actual = tuple(sorted((original_owner[abs(v)-1]*(1 if v<0 else -1) for v in row), key=abs))
+            frame = pack(banks)
+            assert true_counts[actual] >= 1
+            votes.extend((frame, tuple(-v for v in frame))*true_counts[actual])
+        assert len(votes) == 30
+        # Each of the nine distinct *unsigned* scopes has a fresh local index range.
+        # Different scopes may reuse indices; the same 58 indices suffice on each.
+        assert len({tuple(map(abs, row)) for row in occurrences}) == len(occurrences)
+        total_indices += 58
+        frames = frames + cal + scored*2 + votes
+    else:
+        frames = frames + cal + scored
     assert total_indices <= 512
-    return tuple(frames + cal + scored), (marker_checks, checks, total_indices, owner)
+    return tuple(frames), (marker_checks, checks, total_indices, owner)
 
 
 def literal_loss(rows, values):
@@ -126,7 +157,7 @@ def literal_loss(rows, values):
     return sum(all(values[abs(v)] == (v<0) for v in row) for row in rows)
 
 
-def switched_source(frames, copies):
+def switched_source(frames, copies, *, switch_pivots=True):
     if copies == 1:
         ordinary = ordinary_rows(tuple(enumerate(frames)))
     else:
@@ -134,7 +165,8 @@ def switched_source(frames, copies):
         lift = SocketLift(frames, copies, 2*copies, Random(90371), by_sign=True)
         ordinary = ordinary_rows(tuple(lift.materialize()))
     rng = Random(27415)
-    switches = {v for v in sorted({abs(x) for row in ordinary for x in row}) if rng.getrandbits(1)}
+    names = {abs(x) for row in ordinary for x in (row if switch_pivots else row[1:])}
+    switches = {v for v in sorted(names) if rng.getrandbits(1)}
     return [tuple(-x if abs(x) in switches else x for x in row) for row in ordinary]
 
 
@@ -164,6 +196,10 @@ def verify(swapped, copies=1):
         assert 16*min(costs["distinct"]) > 45*pivots
         if copies == 1:
             assert costs["distinct"] == (328, 328)
+            assert traced_public_read(native) == (0, (1,0,0,0,0,0))
+            previous = numbered_bank_pair(native)
+            assert tuple(literal_loss(native, w) for w in previous.words) == previous.costs
+            assert previous.costs == ((0,0) if swapped else (1,1))
         reports.append((len(native), result.length, old, costs))
     return pivots, support, reports
 
