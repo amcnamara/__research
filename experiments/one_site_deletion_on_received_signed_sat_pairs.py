@@ -72,6 +72,21 @@ class NativeSitePair:
     words: tuple
 
 
+def shared_pivots_after_deletion(rows, found):
+    """Choose a bank with no failed opposition equation at every pivot."""
+    bad_banks = {}
+    for p,a,b in rows:
+        pivot = abs(p)
+        bad = bad_banks.setdefault(pivot, 0)
+        if (found.exterior[abs(a)] ^ found.exterior[abs(b)]) != (1 ^ (a<0) ^ (b<0)):
+            if found.site not in (abs(a),abs(b)):
+                raise ArithmeticError("an edge outside the deletion failed")
+            bad_banks[pivot] = bad | (1 << (p<0))
+    if 3 in bad_banks.values():
+        raise ArithmeticError("a deleted site appeared in both banks of one pivot")
+    return {pivot: int(bool(bad & 1)) for pivot,bad in bad_banks.items()}
+
+
 def received_site_pair(printed):
     """Use only the numbered literal clauses, including every pivot and private address."""
     printed = tuple(printed)
@@ -80,18 +95,7 @@ def received_site_pair(printed):
     if found.exterior is None:
         return NativeSitePair(found,{},())
     bits = found.exterior
-    pivots = {}
-    for j, star in enumerate(source.stars):
-        bad = [False,False]
-        for p,a,b in source.rows[30*j:30*j+30]:
-            required = 1 ^ (a<0) ^ (b<0)
-            if (bits[abs(a)] ^ bits[abs(b)]) != required:
-                if found.site not in (abs(a),abs(b)):
-                    raise ArithmeticError("an edge outside the deletion failed")
-                bad[p<0] = True
-        if all(bad):
-            raise ArithmeticError("a deleted site appeared in both banks of one pivot")
-        pivots[star.pivot] = int(bad[0])
+    pivots = shared_pivots_after_deletion(source.rows, found)
     identity = {abs(v):abs(v) for row in printed for v in row}
     words = []
     for flip in (0,1):
