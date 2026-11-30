@@ -86,6 +86,8 @@ A sampler within total variation \(1/3\) therefore returns a passing original wo
 
 For any supplied gate-copy word, including the AND and filler names, the high-degree print now has exact full conditional sampling and deterministic relative single-word counts. A gate-word proposal pays exactly its marginal reverse moment when paired with this completion. [All-degree completion](full-matching-completion-from-one-gate-copy-per-old-name.md)
 
+At each fixed original SAT assignment this compiler now admits exact sampling of every remaining physical register and deterministic relative approximation of its individual unnormalized weight. The original-input proposal determines the attainable full reverse moment. [Sampling after only the original SAT pins](full-inactive-matching-sampling-from-only-the-original-sat-pins.md)
+
 ## Checks at the actual temperature
 
 The checker independently reconstructed all 29 coefficients of each of the eight positive clause tables by radix extraction, verified the coefficient sums and evaluated them with a separate literal contraction at five inverse temperatures. All seven parity products were tested at three temperatures. It checked 256 individual low-degree outer weights, four complete clamped partitions and 64 resolutions of forced positive-probability marked maps. Eight complete draws included cyclic occurrences and a three-row signed input.
