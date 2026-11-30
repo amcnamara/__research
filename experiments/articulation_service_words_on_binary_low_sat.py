@@ -82,7 +82,7 @@ def fit_block(ends, options, budget):
     return None
 
 
-def block_service_word(counts, trial_budget=None):
+def block_service_word(counts, trial_budget=None, *, solve_block=fit_block):
     """Return a perfect old word or None for infeasibility. Raise on an over-budget block."""
     source = BinaryLowSource(Counter(counts))
     budget = len(source.lows) + 1 if trial_budget is None else trial_budget
@@ -125,7 +125,7 @@ def block_service_word(counts, trial_budget=None):
             options = {h: allowed[h] for h in tree[node]}
             witnesses[node] = {}
             for mask in source.highs[parent].maximal:
-                modes = fit_block(rows[node], options | {parent: (mask,)}, budget)
+                modes = solve_block(rows[node], options | {parent: (mask,)}, budget)
                 if modes is not None:
                     witnesses[node][mask] = modes
         chosen[root] = allowed[root][0]
