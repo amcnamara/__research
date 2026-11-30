@@ -1,0 +1,134 @@
+"""Generate a fresh finite chart packet after changing signs on the old connected SAT source."""
+
+from collections import Counter
+from random import Random
+
+from check_sat_loss_at_five_row_junctions import print_native
+from check_unconditioned_three_occurrence_native_sources import literal_score
+from connected_five_clause_folded_sat_fixture import (
+    encode_frames, numbered_rows, old_chain, path_charts, path_frames, path_inventory, projection,
+)
+from high_girth_tables_for_balanced_pivot_sources import optimal_word
+from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
+from ordered_connected_words_from_weighted_signed_cuts import block_lengths, verified_ordered_cut_pair
+
+
+CORNERS = ((7, 0, 5, 3, 1), (0, 4, 7, 2, 3), (6, 5, 0, 7, 1))
+
+
+def changed_old_source(cores):
+    """Name a forbidden assignment at each signed old clause, before forming right charts."""
+    if cores not in (2, 3):
+        raise ValueError("the held finite signings use two or three cores")
+    return tuple(tuple(-abs(v) if CORNERS[i // 5][i % 5] & (1 << j) else abs(v)
+                       for j, v in enumerate(row)) for i, row in enumerate(old_chain(cores)))
+
+
+def check_old_source(rows):
+    # This truth assignment is used only to verify the old input, never to select a chart or word.
+    held = dict(enumerate((0, 1, 1, 1, 0, 0, 0, 1, 0)[:3 * (len(rows) // 5)], start=1))
+    reference = old_chain(len(rows) // 5)
+    assert literal_score(rows, held) == 0
+    assert literal_score(rows, dict.fromkeys(held, 1)) == len(rows) // 5
+    assert literal_score(rows, dict.fromkeys(held, 0)) > 0
+    assert tuple(tuple(map(abs, r)) for r in rows) == tuple(tuple(map(abs, r)) for r in reference)
+    assert set(Counter(abs(v) for row in rows for v in row).values()) == {5}
+
+    def sign_minimum(source, site):
+        signs = [v < 0 for row in source for v in row if abs(v) == site]
+        return min(sum(signs), len(signs) - sum(signs))
+
+    assert sign_minimum(rows, 1) == 1 and sign_minimum(reference, 1) == 2
+    assert sorted(sign_minimum(rows, v) for v in held) != sorted(sign_minimum(reference, v) for v in held)
+
+
+def expanded_table(cells, small):
+    """Fold a truth table on all 49 satisfying pairs at its first assignment."""
+    values = sum(((small >> cell) & 1) << i for i, cell in enumerate(cells))
+    sign = values & 1
+    folded = values ^ (((1 << len(cells)) - 1) if sign else 0)
+    assert all((((folded >> i) & 1) ^ sign) == ((small >> c) & 1) for i, c in enumerate(cells))
+    return folded, -1 if sign else 1
+
+
+def chart_inventory(old_rows, seed):
+    """Repeat each link once per actual right-chart assignment projecting to the zero cell."""
+    cores = len(old_rows) // 5
+    charts = path_charts(cores, old_source=old_rows)
+    frozen = tuple((3 * cores + abs(v)) * (-1 if v < 0 else 1) for v in charts[0])
+    multiplicities = []
+    for left, right in zip(charts, charts[1:]):
+        common = min(set(map(abs, left)).intersection(map(abs, right)))
+        multiplicities.append(projection(left, frozen, common).count(0))
+    # Link functions 0 and 10 depend only on the frozen bit. The opposed quartet uses
+    # the first variable of chart zero. These are actual 49-bit right truth tables.
+    tables = {}
+    for node, row in enumerate(charts):
+        cells = projection(row, frozen, abs(row[0]))
+        assert len(cells) == 49 and set(cells) == set(range(4))
+        for h in (0, 2, 4, 10):
+            tables[node, h] = expanded_table(cells, h)
+        assert len({tables[node, h][0] for h in (0, 2, 4, 10)}) == 4
+
+    actual = []
+    for i, (frame, weight) in enumerate(path_frames(charts, frozen, 1, True)):
+        lifted = []
+        for (node, small, index), sign in frame:
+            table, phase = tables[node, small]
+            lifted.append(((node, table, index), sign * phase))
+        actual.append((lifted, weight * (multiplicities[i] if i < len(multiplicities) else 1)))
+    return encode_frames(actual, seed), tuple(multiplicities)
+
+
+def verify_received(printed):
+    """This is the complete reader interface. The two word scores use the received clauses."""
+    result = verified_ordered_cut_pair(printed)
+    domain = {abs(lit) for row in printed for lit in row}
+    assert len(result.words) == 2 and all(word.keys() == domain for word in result.words)
+    costs = tuple(literal_score(printed, word) for word in result.words)
+    assert result.costs == costs
+    return result.method, result.block_length, result.measured_errors, result.charged_deletion, costs
+
+
+def diagnose_received(printed):
+    """Independently enumerate the accepted lengths after the scored selector call."""
+    raw, _ = record_from_native(printed)
+    candidates = block_lengths(len(raw.stars))
+    valid = tuple(length for length, _ in full_block_quotients(raw, candidates))
+    exterior = {abs(v) for row in raw.rows for v in row[1:]}
+    constant = tuple(literal_score(raw.rows, optimal_word(raw.rows, dict.fromkeys(exterior, b)))
+                     for b in (0, 1))
+    return valid, constant
+
+
+def replay(cores, copies, seed):
+    old_rows = changed_old_source(cores)
+    check_old_source(old_rows)
+    reference, before = chart_inventory(old_chain(cores), seed)
+    fresh, after = chart_inventory(old_rows, seed)
+    # Changing the old clauses alone in the fixed symbolic menu would not challenge a new print.
+    assert path_inventory(cores, seed=seed) == path_inventory(cores, seed=seed, old_source=old_rows)
+    pivots = sum(weight * copies for _, weight in fresh)
+    reference_pivots = sum(weight * copies for _, weight in reference)
+    assert pivots != reference_pivots
+    source = numbered_rows(fresh, copies)
+    assert len(source) == 30 * pivots
+    results = []
+    for decorated in (False, True):
+        printed = [row for block in print_native(source, decorated)[2] for row in block]
+        rng = Random(9017 + int(decorated))
+        rng.shuffle(printed)
+        for i, row in enumerate(printed):
+            shift = rng.randrange(3)
+            printed[i] = row[shift:] + row[:shift]
+        receipt = verify_received(printed)
+        assert all(32 * cost < 3 * len(source) for cost in receipt[-1]), receipt
+        valid, constant = diagnose_received(printed)
+        assert receipt[1] in valid
+        results.append((len(printed), receipt, valid, constant))
+    return before, after, reference_pivots, pivots, results
+
+
+if __name__ == "__main__":
+    for args in ((2, 3, 13217), (3, 3, 13217)):
+        print(args, replay(*args), flush=True)

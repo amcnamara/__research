@@ -17,8 +17,13 @@ def old_chain(cores):
                  for group in rows for corner, row in enumerate(group))
 
 
-def path_charts(cores):
-    rows = old_chain(cores)
+def path_charts(cores, *, old_source=None):
+    template = old_chain(cores)
+    rows = template if old_source is None else tuple(tuple(row) for row in old_source)
+    if (len(rows) != len(template) or
+            any(type(v) is not int for row in rows for v in row) or
+            any(tuple(map(abs, a)) != tuple(map(abs, b)) for a, b in zip(rows, template))):
+        raise ValueError("expected the exchanged five-occurrence path supports in producer order")
     return tuple(rows[5*i + (0 if outgoing else 2)]
                  for i in range(cores) for outgoing in range(1 + (i < cores-1)))
 
@@ -49,16 +54,10 @@ def check_pair(proj, false_mask, first, second, sign_first, sign_second):
     return flips, optional
 
 
-def path_inventory(cores, heavy=4096, *, seed=None, opposed=True):
-    """Return (signed sixty-end frame, repetition count) in compiler order.
-
-    The alternating weights and retained frame menu are finite test choices.
-    A seed hides the exterior names and their individual sign frames.
-    """
+def path_frames(charts, frozen, heavy, opposed):
+    """Choose the retained pairs on each actual two-copy chart before naming them."""
     if type(heavy) is not int or heavy < 1:
         raise ValueError("expected positive packet multiplicity")
-    charts = path_charts(cores)
-    frozen = tuple((1 if x > 0 else -1)*(3*cores + abs(x)) for x in charts[0])
     proto = []
     for i, (left, right) in enumerate(zip(charts, charts[1:])):
         common = min(set(map(abs, left)).intersection(map(abs, right)))
@@ -87,6 +86,12 @@ def path_inventory(cores, heavy=4096, *, seed=None, opposed=True):
                     index = reserved[table] if j in (0, 15) else next(spare)
                     frame.append(((0, table, index), -1 if sign else 1))
             proto.append((frame, 1))
+    return proto
+
+
+def encode_frames(proto, seed):
+    """Give each copied table a blinded physical name, then append whole-star complements."""
+    proto = tuple(proto)
     keys = sorted({key for frame, _ in proto for key, _ in frame})
     codes = list(range(1, len(keys) + 1))
     if seed is not None:
@@ -100,6 +105,17 @@ def path_inventory(cores, heavy=4096, *, seed=None, opposed=True):
         signed = tuple(names[key]*s for key, s in raw)
         result.extend(((signed, weight), (tuple(-v for v in signed), weight)))
     return tuple(result)
+
+
+def path_inventory(cores, heavy=4096, *, seed=None, opposed=True, old_source=None):
+    """Return (signed sixty-end frame, repetition count) in compiler order.
+
+    The alternating weights and retained frame menu are finite test choices.
+    A seed hides the exterior names and their individual sign frames.
+    """
+    charts = path_charts(cores, old_source=old_source)
+    frozen = tuple((1 if x > 0 else -1)*(3*cores + abs(x)) for x in charts[0])
+    return encode_frames(path_frames(charts, frozen, heavy, opposed), seed)
 
 
 def marked_counts(inventory, copies):
