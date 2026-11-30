@@ -86,8 +86,33 @@ def registered_prices():
         assert 4*xi < delta**2
 
 
+def majority_repair_prices():
+    """Integrate the literal majority and all three repaired dictators on one active arm."""
+    trials = 0
+    for noise in (Q(0), Q(1, 32), Q(1, 2**25)):
+        for distinct_changes in range(4):
+            excess = Q(0)
+            for optional in product((0, 1), repeat=distinct_changes):
+                for unflipped in product((0, 1), repeat=distinct_changes):
+                    prob = Q(1, 8 * 2**distinct_changes)
+                    for bit in unflipped:
+                        prob *= (1-noise) if bit else noise
+                    for old in product((0, 1), repeat=3):
+                        new = list(old)
+                        for j, (is_optional, was_spared) in enumerate(zip(optional, unflipped, strict=True)):
+                            new[j] ^= is_optional & was_spared
+                        majority_changed = (sum(old) >= 2) != (sum(new) >= 2)
+                        mean_change = Q(sum(a != b for a, b in zip(old, new)), 3)
+                        excess += prob * (majority_changed - mean_change)
+                        trials += 1
+            assert excess == (1-noise**distinct_changes)/8 - distinct_changes*(1-noise)/24
+            assert excess >= 0
+    return trials
+
+
 def main():
     registered_prices()
+    print("Weighted three-repair configurations", majority_repair_prices())
     print("Two-round designated equality queries and recovered labels", two_round_cycle())
     print("Signed weights and extra label on eight forbidden corners, erased edges", parity_trim())
     supports, _, removed = erased_one_round()
