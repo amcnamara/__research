@@ -79,6 +79,8 @@ Exact alternating best responses can also stop above the required threshold. Tak
 
 ## Received tests on both native printers
 
+An independent complete-source audit gives \(2.669P\) per word at the original \(3/(20u)\) arbitrary-edit budget, \(2.81P\) through \(159/(1000u)\), and a joint \(2.703P\) at \(1/(14u)\). Each edit density doubles under the close-pair reference hypothesis. On a separate 768-pivot socket realization, both reader outputs passed every clause after all three variable positions changed in 16 old clauses. [Sharper signed mass bound and independent literal replay](the-signed-bank-mass-and-native-cost-of-three-position-sat-edits.md)
+
 The pre-existing 336-pivot and 144-pivot four-copy cyclic fits gave \(952,952\) against 945 and \(428,428\) against 405. Both direct approaches now give zero on the original private clauses. The relaxed-binary section happened to integrate on its first try. Separately, with that shortcut disabled, the fractional native fit followed by one active-component refit also reached zero. The lower cyclic score, exact-interface backtrace and priced quartet columns provide independent comparisons on those same inputs. [Original cyclic failures](native-words-after-nonlocal-occurrence-exchanges-on-an-expanding-sat-subsource.md#literal-tests) · [Exact-interface comparison](rank-priced-quartet-backtraces-on-expanding-numbered-sat-inputs.md)
 
 | Pivots | Typed shared cost before the active-component refit | Crossing raw-row weight | Actual returned costs | Ordinary and decorated clauses separately verified |
