@@ -63,4 +63,26 @@ If the algorithm must respect an independently supplied classical frame and retu
 
 No finite deterministic cap on the number of queries can implement the exact marginal for \(j>0\). A bounded-query outcome probability for the rotation oracle is a trigonometric polynomial in \(\theta\), even with adaptive measurements and averaged unobserved frames. This follows by multiplying the degree-one entries of \(U_\theta\) or its inverse along either side of the density matrix. In (2) take \(S(Y)>0\). As a function of \(x\), each term \(f_t(x)\) for \(t=w^{-s_0}>1\) has a simple pole at \(-1/(t-1)\) with nonzero weight, distinct from all other positive-imbalance poles. The opposite term \(f_{1/t}\) has its pole above one. Substitution \(x=\sin^2\theta=(2-z^2-z^{-2})/4\) with \(z=e^{i\theta}\) leaves a pole at finite nonzero \(z\). A trigonometric polynomial is a Laurent polynomial in \(z\), which cannot have that pole. Agreement on the physical interval would force the two rational functions to agree identically. Random stopping is essential to the exact upper bound.
 
+## Disjoint late outputs give the exact order with ordinary stopped queries
+
+For a procedure that must work for any supplied reversible preparation with the stated label probabilities, the sharper frame-erased bound is
+\[
+                         Q_j(0)=\Theta_w(A_Q^j).                      \tag{5}
+\]
+The lower bound charges the **one common input** \(U_0=I\). It holds even for a single family of rotations \(U_\theta\) when the unknown angle can have either sign and range over a full period. The measured hot label then has \(x=\sin^2\theta\) for every real \(\theta\). Each run may use controlled calls, intermediate measurements and a random stopping time. Here one invocation of a controlled oracle counts as a call on the trajectory that invokes it.
+
+For every positive lattice atom \(s_0\) let \(p=\Pr(S=s_0)\) and \(t=w^{-s_0}\). The paired-frame identity holds for equality at \(s_0\) as well. Thus the **entire** probability of reporting \(S(Y)=s_0\) is \(p[1-f_t(x)+f_{1/t}(x)]\le p\) for every \(\theta\), and equals \(p\) at zero. Let \(q_L(\theta)\) be the probability of reporting this particular atom and halting within \(L\) physical queries. It is a nonnegative trigonometric polynomial of degree at most \(2L\), and \(q_L(\theta)\le p\) on the entire real circle. For infinite measurement records the bounded-query event follows by truncating all other operations and taking increasing limits. The trigonometric polynomials of a fixed degree form a finite-dimensional space, and pointwise convergence at \(4L+1\) distinct sample angles suffices for convergence of their coefficients.
+
+Any trigonometric polynomial \(q\) of degree \(D>0\) bounded by \(p\) on the circle has \(|q'|\le e Dp\) there. Indeed \(z^D q\), with \(z=e^{i\theta}\), is a polynomial of degree at most \(2D\). The maximum principle applied inside the disk to that polynomial and its reversal gives \(|q(u+iv)|\le p e^{D|v|}\). Cauchy's formula on a disk of radius \(1/D\) gives the derivative bound. A constant polynomial satisfies the bound with zero derivative.
+
+At \(\theta_s=\arctan(w^{s_0/2})\) the complete probability of this atom is at most \(3p/4\) by the same posterior comparison as in (4). Choose \(L=\lfloor1/(16e\theta_s)\rfloor\). Then \(q_L(0)\le3p/4+2eLp\theta_s\le7p/8\). Under the single baseline input, probability at least \(p/8\) both reports this atom and takes more than \(L\) queries. The events for different positive \(s_0\) are disjoint. Since \(L+1>1/(16e\theta_s)\) and \(\theta_s\le w^{s_0/2}\),
+\[
+ \mathbb E_0 T
+ \ \ge\ \frac{1}{128e}\sum_{s_0>0}\Pr(S=s_0)w^{-s_0/2}
+ \ \ge\ \frac{A_Q^j-1}{128e}.
+\]
+Together with the joint upper sampler this proves (5) for the canonical word alone. The same sum is valid without binomial independence for any symmetric imbalance law with the exact two-fiber translation.
+
+A promise specifying the nonnegative-angle implementation \(0\le\theta\le\pi/2\) only gives the small bound on \(q_L\) along that arc. For that narrower promise, (4) still proves the exact exponential rate. For the cost model charging fractional squared active norm even across coherent queries, (3) also proves that rate. Equation (5) prices ordinary invocations under the full preparation promise.
+
 Both fibers retain the named exterior assignments. The parent native bound \((1+256^{128})^{60j}e^{-0.000030m}\) on failure applies to each fiber at every frame on the typical good YES event. One public first-fiber draw already achieves this passage guarantee. Obtaining ordinary conditionals from an unrestricted signed SAT input and proving a complexity-class implication remain open.
