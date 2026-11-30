@@ -172,6 +172,15 @@ def repeated_pair_numbered_word(printed, repetitions):
     return twin_numbered_word(printed, repetitions, repeated_pair_old_word)
 
 
+def conditional_pair_cell_numbered_word(printed, repetitions):
+    """Use the conditional-mean center with a separate loss bound on every old copy."""
+    def center(rows):
+        source = FiveNeighborSource(Counter(map(tuple, rows)))
+        return source.conditional_word()[0]
+
+    return twin_numbered_word(printed, repetitions, center)
+
+
 def repeated_pair_triangle_words(printed):
     """Return both rescored words from a received occurrence-triangle input."""
     def candidates(record):
