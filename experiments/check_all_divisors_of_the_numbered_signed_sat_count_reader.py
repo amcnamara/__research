@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
+import sys
 from unittest.mock import patch
 
 import charged_quartet_cuts_on_expanding_sat_sources as closest_reader
@@ -238,6 +239,14 @@ def trace_fixture(homogeneous, copies, decorated, repetitions=4):
 
 
 def local_laws():
+    smallest_full_scope = 1 << (7**4 - 1)
+    if sys.implementation.name == "cpython" and sys.maxsize < smallest_full_scope:
+        try:
+            len(range(smallest_full_scope))
+        except OverflowError:
+            pass
+        else:
+            raise AssertionError("an oversized CPython scope supplied a length")
     results = []
     for homogeneous in (False, True):
         raw = numbered_fixture(1, homogeneous=homogeneous)
