@@ -7,8 +7,8 @@ from random import Random
 from check_rational_partition_on_a_new_numbered_sat_packet import shuffled_print, signed_packet
 from check_unconditioned_three_occurrence_native_sources import literal_score
 from closure_pricing_on_capped_signed_sat_quartets import (
-    component_price, cyclic_sites, extremal_closures, piece_value, price_piece, priced_cyclic_pair,
-    reduced_value,
+    component_price, cyclic_sites, extremal_closures, piece_value, price_components, price_piece,
+    priced_cyclic_pair, reduced_value,
 )
 from connected_five_clause_folded_sat_fixture import numbered_rows
 from fractional_pieces_on_contaminated_numbered_sat_quotients import fit_fractional_quartets, piece_menu
@@ -137,7 +137,7 @@ def expanded_replay(subset, expected, expected_proposals):
             assert word.keys() == names and all(v in (0, 1) for v in word.values())
             assert literal_score(printed, word) == loss
         record, _ = record_from_native(printed)
-        _, _, counts = cyclic_sites(record)
+        stars, sites, counts = cyclic_sites(record)
         pivots = len(record.stars)
         cap = 3*(pivots.bit_length()-1)
         original, _ = piece_menu(counts, cap)
@@ -163,7 +163,24 @@ def expanded_replay(subset, expected, expected_proposals):
                            trial.marked_errors, trial.costs[0]))
         assert actual == expected and (pair.flows, pair.proposed) == expected_proposals
         assert 16*max(pair.costs) < 45*pivots <= 16*min(pair.trials[0].costs)
-        receipts.append((len(printed), pivots, cap, pair.flows, pair.proposed, actual))
+        joint = None
+        if pivots == 144:
+            prices = price_components(counts, base_dual, cap, omit_one=False)
+            columns = set().union(*(p.columns for p in prices))
+            fit, packing, mean = fit_fractional_quartets(counts, cap, extra_pieces=columns)
+            menu = dict(original)
+            menu.update((part, piece_value(masses, part)) for part in columns)
+            verify_fit(counts, menu, packing, cap, fit, mean)
+            mapping = {v: v for v in names}
+            losses = []
+            for flip in (0, 1):
+                bits = {v: fit.word.get(v, 0) ^ flip for v in sites}
+                word, cost = complete_literal_word(printed, record.rows, decorated, mapping, stars, bits)
+                assert word.keys() == mapping.keys() and literal_score(printed, word) == cost
+                losses.append(cost)
+            joint = packing.preserved, fit.cut_weight, fit.measured_loss, tuple(losses)
+            assert joint == (109,35,4,(408,408))
+        receipts.append((len(printed), pivots, cap, pair.flows, pair.proposed, actual, joint))
     return receipts
 
 
