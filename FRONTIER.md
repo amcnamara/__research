@@ -1,5 +1,7 @@
 # Research frontier
 
+**Project status · paused November 30, 2026.** The user suspended all research and scheduled work. The [restart priorities and researcher handbacks](archive/2026-11-30-project-pause.md) supersede the dated dispatches below until an explicit resume.
+
 The paused duplicate-request comparison covers cubic bases with 4 through 96 three-choice highs. Their unsimplified matching deficits were 4 through 96 and the simplified deficits were zero. A growing replay at nonzero simplified deficiency and the independent held-out native replay await resumption. [Verified inputs and cutoff comparison](branches/distinct-fork-requests-and-native-sat-words.md)
 
 The two-link replay finished the five-copy comparison before handback. In two independent raw receiving processes the projection scored 0/0, the earlier separator 20/20, matched-last 35/35 and the earlier single overlap return 4,087. The threshold was 4,050. Four copies at the first socket seed failed the rank condition. The independent constructor selection and replay are parked on the user's project-wide pause. [Two-link proof and literal scores](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)

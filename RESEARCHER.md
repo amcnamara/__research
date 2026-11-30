@@ -1,5 +1,7 @@
 # P versus NP researcher assignment
 
+**Project paused by the user on November 30, 2026.** Research, ticket claims, dispatch and scheduled replays are suspended until the user explicitly resumes the project. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the results and restart priorities.
+
 Read [AGENTS.md](AGENTS.md), the research state it names, and the current allocation in [SUPERVISOR.md](SUPERVISOR.md#allocating-researchers-across-proof-routes). Keep one project goal across successive tickets until either unconditional resolution of P versus NP is proved. A proof of either implication from P = BQP immediately completes the conditional objective. Report the milestone and its premise and continue research toward the unconditional result.
 
 ## Choosing a research ticket

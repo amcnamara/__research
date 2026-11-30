@@ -1,5 +1,7 @@
 # Research state
 
+**Project status · paused November 30, 2026.** The conditional P versus NP objective remains open. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and the unfinished work.
+
 On a calibrated 404-pivot SAT print the earlier safe-matching word lost 1,394 clauses per orientation against a cutoff of 1,136.25. Matching distinct signed fork requests gave zero in both orientations on each printer. The existing literal-majority reader already passed with four failures. [Original clause scores](branches/distinct-fork-requests-and-native-sat-words.md)
 
 At the project-wide pause, the two-link signed SAT constructor has a polynomial binary projection on a growing biconnected expanding family. The original matching misses exactly r of 60r old clauses in the specified frame. On complete calibrated tuples its fixed nearest sections fail at u≥1035. On the selected five-copy streams, two complete projected words scored zero on each of 820,800 and 1,080,000 signed clauses. The earlier separator scored 20/20 and also passed the cutoff of 4,050. [Two-link proof and literal scores](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)

@@ -1,5 +1,7 @@
 # P versus NP research supervisor
 
+**Project paused by the user on November 30, 2026.** Research, ticket claims, dispatch and scheduled replays are suspended until the user explicitly resumes the project. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the results and restart priorities.
+
 Use the existing P versus NP research chat. Run the full audit on each UTC hour, the alignment check at :30 and a ticket reserve check at :15 and :45. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below.
 
 ## Final funded window on November 30, 2026

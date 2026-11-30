@@ -1,5 +1,7 @@
 # Research strategy
 
+**Project status · paused November 30, 2026.** On an explicit restart, begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart). The missing step remains a uniform procedure for every reduced YES input.
+
 After projecting the signed fork choices, match the distinct nonempty requests to variables. If the matching misses δ requests and the projection contains z empty occurrences, the completed old word loses at most z+2δ clauses. Both the multiplicities and the literal old loss are checked. [Proof and implementation](branches/distinct-fork-requests-and-native-sat-words.md)
 
 The projected fork formula gives a perfect old word when its surviving requests have arity at most two. The exact-one matching frame rejects the frustrated cells. The parity-transversal followed by frame transport already finds zero on one old numbering and leaves two losses on a second. Comparing that composition on the final native streams remains for resumption. The project-wide pause includes the 07:45 replay and 10:45 work. [Two-link proof and literal scores](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)
