@@ -67,7 +67,7 @@ def original_controls(rng):
     return source
 
 
-def observed_original(source,decorated,rng):
+def observed_original(source,decorated,rng,*,measure_original_scopes=False):
     printed,_ = hidden_print(source,decorated,rng)
     raw,kind,mapping = recover_printed_junctions(printed)
     checks,banks = observed_banks(raw)
@@ -78,6 +78,9 @@ def observed_original(source,decorated,rng):
     special = common[0]
     reference = (set(common)-{special})|{missing}
     outside = [next(iter(first-second)),next(iter(second-first)),special]
+    if measure_original_scopes:
+        reference = set(common)
+        outside[-1] = missing
     targets = [int(bool(banks[scope][1])) for scope in (first,second)]
     assert len(common)==len(reference)==59 and len(scopes)==3 and len(checks.sites)==62
     index = {v:i for i,v in enumerate(checks.sites)}

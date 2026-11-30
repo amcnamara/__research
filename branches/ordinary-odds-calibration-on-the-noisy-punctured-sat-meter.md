@@ -49,3 +49,5 @@ On an unknown frozen physical hot law translate every replica and dummy. Use the
 The acquired old bits go through the actual pivot and microscopic completions. On good NO the original verifier excludes a pass. With an efficient uniform normalized reader these are the earlier SAT-in-RP or SAT-in-BQP transfers according to the computation model. The five-setting calculation establishes which noisy probabilities suffice and their physical cost. It leaves their general efficient acquisition open.
 
 The quantitative test enumerates adversarial endpoint reports at all five physical tilts and checks the signed-noise, replica and generalization exponents independently. [Exact rational report schedules and budget check](../experiments/check_ordinary_odds_accuracy_inside_the_noisy_native_margin.py)
+
+Both sampling rules now have a full native test at the true last temperature, including measured parities, temporary signed tilts and original clause counts. [Actual signed words and normalized controls](reading-noisy-native-words-after-the-physical-bond-solve.md)
