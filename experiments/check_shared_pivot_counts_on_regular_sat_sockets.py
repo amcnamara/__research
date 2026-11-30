@@ -10,10 +10,12 @@ from check_numbering_and_sibling_pairs_on_both_native_sat_printers import fallba
 from check_opposite_pivot_words_on_balanced_pooled_stars import raw_checks
 from check_public_left_labels_on_the_genuine_folded_sat_image import literal_trace
 from check_rational_partition_on_a_new_numbered_sat_packet import shuffled_print
-from exact_exterior_sign_balance_on_the_complete_pivot_reduction import DEGREE, REPAIR, balanced_fallback
+from exact_exterior_sign_balance_on_the_complete_pivot_reduction import (
+    DEGREE, REPAIR, balanced_fallback, log_bounds,
+)
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from minimum_shared_pivots_for_two_received_sat_words import (
-    feasible_choices, minimum_shared_native_pair, options, paired_choices,
+    feasible_choices, lower_count, minimum_shared_native_pair, options, paired_choices,
     pivot_prices, summed_prices,
 )
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
@@ -71,6 +73,25 @@ def compute_bounds():
     return cells, price_error, pointwise, physical, honest_upper, perfect_common
 
 
+def perfect_word_tilt():
+    tilt, penalty, p15 = F(19,10), F(1,100), F(1,2**14)
+    for a,b in product(range(16),repeat=2):
+        k = a+b
+        free = min(1,F(2,2**k))
+        bad = (1-F(1,2**a))*(1-F(1,2**b))
+        ideal = 1+(tilt-1)*free-(1-penalty)*bad
+        assert ideal <= 1+(tilt-1)*(p15+F(15-k,14))
+    e = F(1,2**25)
+    hist = 30*(1+e)*6*e+e
+    bias = F(61,59)*16*e+3*e
+    excess = (tilt-1)*(p15+15*bias/14)+tilt*hist
+    assert excess/(tilt-1) < F(74,10**6)
+    rate = (log_bounds(tilt)[0]/8000 - excess - 60*F(694,1000)/DEGREE
+            - F(501,10**14) - 4*REPAIR*6)
+    assert log_bounds(tilt/penalty,terms=300)[1] < 6 and rate > F(28,10**7)
+    return float(excess), float(rate)
+
+
 def exact_sockets():
     # Four independently shuffled sign pools, each with one true out of two ports.
     # Each of the two signs of a type has the same selected-clone fraction.
@@ -120,6 +141,11 @@ def compare_small_frontiers():
             total = tuple(sum(t[pair[d]][d] for t,pair in zip(mirrored,bits)) for d in range(2))
             assert total[0] == total[1]
             assert sum(total) == sum(opposite)-sum(sorted(gains,reverse=True)[:cap])
+    for menus,k,minimum in (([((0,0),(2,2))]*2,1,2),
+                            ([((7,7),(6,6))]*2+[((4,5),(0,1)),((5,4),(1,0))],17,1)):
+        assert lower_count(*summed_prices(menus),2*k) == 1
+        selected = feasible_choices(menus,(k,k),4)
+        assert sum(p==q for p,q in selected) == minimum
     return trials
 
 
@@ -133,13 +159,15 @@ def trace_frames(seed):
     return frames
 
 
-def literal_runs(rows, exterior=None, *, limits=None):
+def literal_runs(rows, exterior_rule=None, *, limits=None):
     results = []
     for decorated in (False,True):
         printed = shuffled_print(rows,decorated)
+        received, _ = record_from_native(printed)
+        exterior = None if exterior_rule is None else {
+            abs(v): exterior_rule(abs(v)) for row in received.rows for v in row[1:]}
         returned = minimum_shared_native_pair(printed,exterior,limits=limits)
         raw_checks(printed,returned.words,returned.costs)
-        received, _ = record_from_native(printed)
         left, right = returned.words
         shared = sum(left[s.pivot] == right[s.pivot] for s in received.stars)
         used = returned.minimum
@@ -163,10 +191,10 @@ def retained_rows():
     # The same genuine selected rows now get actual fixed-count signed socket assignments.
     lift = SocketLift(trace_frames(33412),2,2,Random(88271),by_sign=True)
     rows = ordinary_rows(tuple(lift.materialize()))
-    sites = {abs(v) for row in rows for v in row[1:]}
-    exterior = {v: int(v%83==0) for v in sites}
-    assert any(len({exterior[v] for v in cloud})>1 for cloud in lift.clouds.values())
-    result["two-clone"] = literal_runs(rows,exterior)
+    def received_bit(v):
+        return int(v%83==0)
+    result["two-clone"] = literal_runs(rows,received_bit)
+    assert any(len({received_bit(v) for v in cloud})>1 for cloud in lift.clouds.values())
     assert result["two-clone"][0][1:] == (2278,67,67,(1079,1079),False)
     return result
 
@@ -200,6 +228,7 @@ def fixed_fallback():
 if __name__ == "__main__":
     print("Cells, socket error, coherent/physical lower bounds, honest upper and perfect fraction:",
           compute_bounds(), flush=True)
+    print("Perfect-word signed-pool tilt error and certified rate:", perfect_word_tilt(), flush=True)
     print("Exact signed pool costs and finite two-budget checks:", exact_sockets(), compare_small_frontiers(), flush=True)
     print("Received asymmetric table and its conjugate:", asymmetric_native(), flush=True)
     print("Fixed fallback and original-degree address checks:", fixed_fallback(), flush=True)
