@@ -54,6 +54,8 @@ For a separately supplied old satisfying assignment, evaluate the folded right f
 
 The new roster argument uses data the numbered path has already read. The divisor count stays at most \(P\), each full comparison pass uses \(225P\) entries, and the cap of \(3\lfloor\log_2 P\rfloor\) allows at most \(P^3\) assignments per fitted piece. A swap from anonymous discovery to designated validation preserves polynomial runtime. These deterministic receipts concern the displayed finite inputs. The full-inventory theorem and the strict native gap for a general connected SAT source require their own hypotheses. [Proof of the bounded fit and its full-inventory conditions](pricing-the-measured-cuts-of-a-connected-numbered-folded-sat-quotient.md)
 
+A clean archive of commit `844fb355` finished the complete new-signing experiment in 26.06 seconds on the shared checkout’s machine. The ordered-selector, numbering/fallback and anonymous-recovery suites also passed. Copy count three exercises the full divisor menu on finite packets. The registered regular reduction uses much larger replication lengths.
+
 To reproduce the changed signings, the equal-size regression and the separate comparator, use Python with NetworkX installed.
 
 ```sh
