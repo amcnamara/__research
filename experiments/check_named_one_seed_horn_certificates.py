@@ -16,26 +16,27 @@ from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word
 from one_positive_seed_in_the_signed_sat_ring import acquire_horn_heads, three_branch_parent
 
 
-def record_signed_word(printed, bits):
+def record_signed_word(printed, bits, expected_loss=0):
     maximum = max(bits)
     packed = bytearray((maximum+7)//8)
     for site, value in bits.items():
         packed[(site-1)//8] |= value << ((site-1) % 8)
     decoded = {abs(v): packed[(abs(v)-1)//8] >> ((abs(v)-1) % 8) & 1 for row in printed for v in row}
-    assert decoded == bits and literal_score(printed, decoded) == 0
+    assert decoded == bits and literal_score(printed, decoded) == expected_loss
     literal_bytes = "".join(" ".join(map(str, row))+" 0\n" for row in printed).encode()
-    return dict(clauses=len(printed), max_site=maximum, sites=len(bits), unsatisfied=0,
+    return dict(clauses=len(printed), max_site=maximum, sites=len(bits), unsatisfied=expected_loss,
                 signed_clause_sha256=sha256(literal_bytes).hexdigest(), word_hex=packed.hex())
 
 
 def record_named_words(clauses, ordinary, seed):
     result = {}
+    expected = literal_score(clauses, ordinary)
     for decorated in (False, True):
         _, _, blocks = print_native(clauses, decorated)
         printed, names = transformed([r for block in blocks for r in block], Random(seed+decorated))
         native = lift_named_word(clauses, ordinary, decorated)
         bits = {abs(w): native[v] ^ (w < 0) for v, w in names.items()}
-        result["decorated" if decorated else "bare"] = record_signed_word(printed, bits)
+        result["decorated" if decorated else "bare"] = record_signed_word(printed, bits, expected)
     return result
 
 

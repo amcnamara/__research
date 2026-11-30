@@ -9,6 +9,7 @@ from css_regular_recognition import linear_solve
 from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks
 from independent_separating_parities_for_two_scope_sat import read_scopes, residual_cycles
 from joint_projection_clause_forest import horn_word
+from pinning_sparse_exceptions_in_signed_ternary_edge_constraints import is_exchange, sparse_edge_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
 from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, recover_original
 from selecting_two_matchings_from_the_signed_sat_ring import product_choices_from_corners
@@ -276,6 +277,13 @@ def recover_direct_edge_word(rows, required):
     work, owner, padding = read_split(rows)
     tables = signed_tables(work)
     pinned = {owner[v] for v in required}
+    if any(mask and not is_exchange(mask) for mask in tables.values()):
+        source, _ = sparse_edge_word(work, tables, pinned)
+        if source is None:
+            return None, "inconsistent pinned direct relaxation"
+        full = {v: source[g] for v, g in owner.items()} | dict.fromkeys(padding, 0)
+        perfect = all(any(source[abs(v)] ^ (v < 0) for v in row) for row in work)
+        return full, "decoded direct pinned source" if perfect else "relaxed direct edge source"
     constrained = {}
     for scope, allowed in tables.items():
         high = sum(1 << j for j, v in enumerate(scope) if v in pinned)

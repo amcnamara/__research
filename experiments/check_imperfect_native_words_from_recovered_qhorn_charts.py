@@ -33,7 +33,7 @@ def read_labels():
     return rules, local, (n, len(rows), sum(map(len, union)), len(original.clauses), charts)
 
 
-def physical(rules, policies, depth, factors, wanted, *, target=None):
+def physical(rules, policies, depth, factors, wanted, *, target=None, score=hidden_scores):
     rng = Random(91651+depth+factors+(wanted or 0))
     legal = defaultdict(list)
     for sites, holes in rules:
@@ -99,7 +99,7 @@ def physical(rules, policies, depth, factors, wanted, *, target=None):
     full = printer.lift_word(old)
     assert ordinary_loss(printer.clauses, full) == counted
     assert verify(printer.clauses, full_literal_parities(printer.clauses), 2*factors, printer.operators)
-    native = hidden_scores(printer.clauses, full, 71521+depth)
+    native = score(printer.clauses, full, 71521+depth)
     if wanted is not None:
         assert counted == 8*wanted and (32*counted < 3*len(printer.clauses)) == (wanted == 2)
     return depth, factors, len(printer.clauses), counted, native
