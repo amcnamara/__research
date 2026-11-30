@@ -95,7 +95,7 @@ def occurrence_counts(original, laws, relations, union, *, max_removed):
     return counts
 
 
-def occurrence_weighted_numbered_word(printed, repetitions, old_word=majority_word):
+def occurrence_weighted_numbered_word(printed, repetitions, old_word=majority_word, *, measure_counts=None):
     """Score the occurrence-weighted old constructor on the same numbered native input."""
     printed = tuple(map(tuple, printed))
     direct = twin_numbered_word(printed, repetitions, old_word)
@@ -106,6 +106,8 @@ def occurrence_weighted_numbered_word(printed, repetitions, old_word=majority_wo
         return oriented_alias_classes(observed, 5, Fraction(1, 8*q)).fresh_laws
     def price(original, laws, relations, union):
         # The relation reader has already verified that a full d-entry mask domain fits.
+        if measure_counts is not None:
+            return measure_counts(original, laws, relations, union, repetitions=repetitions)
         return occurrence_counts(original, laws, relations, union, max_removed=q*q*(1 << (d-d//7)))
     read = partial(retained_primary_word, read_supports=measured,
                    read_relations=partial(punctured_domain_relations, repetitions=repetitions),
