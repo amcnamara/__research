@@ -34,7 +34,7 @@ Before offering a multi-hour proof or implementation, state the input, required 
 
 Search the literature without a date cutoff first. Follow the closest paper’s references for the original theorem and its citing papers for corrections, extensions and recent preprints. Read the numbered theorem and its assumptions in the primary source. Scale the search to the cost of the proposed work. Attach the strongest match and the exact remaining hypothesis or test to the existing proposal. Cancel work already supplied, narrow it to the missing step, redirect it when a counterexample applies, or proceed with the recorded mismatch. Put deliberate independent verification under its parent ticket using `--verifies`.
 
-Trial this on the [next ten substantial proposals](metrics/reuse-trial.md), including canceled proposals. At each hourly audit, reconcile researcher handoffs with the recorded decisions and identify duplicates found after dispatch. At ten, compare total active search minutes with changes to actual work and late duplicates. Keep the check where it pays, and narrow or expand it on that evidence. The trial uses the existing team and funded review times.
+The [ten-proposal review](metrics/reuse-trial.md#ten-proposal-review-november-30) supports keeping the pre-dispatch check. For a linked independent replay, reuse the parent’s theorem search and focus on the public entry, its inputs and its scores. Reopen the theorem search when a hypothesis or mathematical formulation changes. At hourly audits, use handoffs to confirm changes to proposed work and identify duplicates that surfaced after dispatch.
 
 ## Independent review of the pivot threshold and the next construction
 
