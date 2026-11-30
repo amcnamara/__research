@@ -230,12 +230,21 @@ def first_hit_partition(row_weights, packing):
     return tuple(pieces), expected
 
 
-def fit_fractional_quartets(counts, limit, *, tolerance=Fraction(1, 1024)):
+def fit_fractional_quartets(counts, limit, *, tolerance=Fraction(1, 1024), extra_pieces=()):
     """Return a named signed fit, its fractional objective certificate and first-hit bound."""
     if type(limit) is not int or limit < 4 or not counts:
         raise ValueError("expected a nonempty table and room for one quartet")
     row_weights = {s: sum(w.values()) for s,w in counts.items()}
     values, starts = piece_menu(counts, limit)
+    sites = {v for scope in counts for v in scope}
+    for proposed in extra_pieces:
+        part = frozenset(proposed)
+        if not 1 <= len(part) <= limit or not part <= sites:
+            raise ValueError("extra piece must lie on the received sites and fit the cap")
+        inside = [s for s in counts if part.issuperset(s)]
+        if inside:
+            useful = frozenset(v for s in inside for v in s)
+            values[useful] = sum(row_weights[s] for s in inside)
     packing = fractional_packing(row_weights, values, starts, tolerance=tolerance)
     pieces, expected = first_hit_partition(row_weights, packing)
     owner = {v: j for j, part in enumerate(pieces) for v in part}
