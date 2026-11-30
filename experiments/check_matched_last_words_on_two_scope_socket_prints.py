@@ -157,6 +157,26 @@ def certified_doubles():
     return results
 
 
+def old_clause_walk():
+    rules = clauses_on_cover(BASE)
+    occurrences = [set(scope) for scope, holes in rules for _ in holes]
+    counts = Matrix([[len(a & b) for a in occurrences] for b in occurrences])
+    assert all(sum(counts.row(i)) == 15 for i in range(len(occurrences)))
+    base = Matrix([[int(j in row) for j in range(6)] for row in BASE])
+    assert (base.T*base).eigenvals() == {9: 1, 4: 1, 2: 2, 1: 1, 0: 1}
+    # The 18 contrasts within identical unsigned clauses vanish. The other twelve
+    # dimensions are constant on each scope. Their count is weighted by its multiplicity.
+    starts = [sum(len(h) for _, h in rules[:i]) for i in range(len(rules)+1)]
+    reduced = Matrix([[sum(counts[starts[i], k] for k in range(starts[j], starts[j+1]))
+                       for j in range(12)] for i in range(12)])
+    block = (6*eye(6)).row_join(3*base).col_join((2*base.T).row_join(9*eye(6)))
+    assert reduced == block
+    assert counts.charpoly().all_coeffs() == block.charpoly().all_coeffs()+[0]*18
+    assert Fraction(67, 75) < (2*Fraction(973, 1000)-1)**2
+    assert Fraction(973, 1000)**2000 < Fraction(1, 2**75)
+    return counts.shape, reduced.shape
+
+
 def inverse_old_words(rules):
     n, relations, union, meaning, tables = repeated_tables(rules)
     old = recover_original(relations, union)
@@ -316,6 +336,7 @@ if __name__ == "__main__":
     print("Base matchings, perfect words, words respecting prior pins, pinned optima, parity loss", audit_base())
     print("All 729 forbidden-port patterns by matching deficiency", partial_matchings())
     print("Certified double covers (shore, sites, earlier weighted and ordinary loss, signing trials)", certified_doubles())
+    print("Literal old-clause walk and its quotient on repeated scopes", old_clause_walk())
     rules = clauses_on_cover(BASE)
     inverse = inverse_old_words(rules)
     print("Two-copy inverse and two numbered layout comparisons", matched_native_control(rules, inverse))
