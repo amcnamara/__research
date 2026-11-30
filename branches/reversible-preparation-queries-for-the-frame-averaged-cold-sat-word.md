@@ -1,0 +1,66 @@
+# Reversible preparation queries for a cold SAT word after erasing its frame
+
+On the two buffered hot fibers of the received SAT matrix, let \(Q_j(\epsilon)\) be the infimum, over samplers, of their worst-case expected number of reversible program queries at total variation error \(\epsilon\). Here \(j\) counts the retained rows changed by the switch. Request the entire canonical word, average over the private frame, and erase that frame. Write \(B=\log(1/w)\) at the last registered weight \(w=524643/134217728\). Then
+\[
+\lim_{j\to\infty}\frac{\log Q_j(\epsilon)}{\sqrt j}
+   =\frac{B}{2}\Phi^{-1}(1-2\epsilon)
+       \quad(0<\epsilon<1/4),\qquad
+\lim_{j\to\infty}\frac{\log Q_j(0)}{j}=\log\cosh(B/2).
+\tag{1}
+\]
+Thus reversible access halves the fixed-accuracy exponent relative to independent mixed-state copies. At exact accuracy it changes the exponential base from \(\cosh B\) to \(\cosh(B/2)\). These rates grant all ordinary conditional computations. They apply to the unknown hot program family, including programs whose genuine native words pass with exponentially high probability. [Fresh-copy theorem and native passage](copy-cost-of-a-full-cold-sat-word-with-the-private-frame-discarded.md)
+
+## Supplied experiment
+
+Use the received signed width-sixty matrix \(A,h\) on the original high-distance event. Choose \(s=\lceil\log^4(m+2)\rceil\) sites \(C\) in distinct rows in the sense that each row contains at most one chosen site. Write \(J\) for the \(j\) affected rows, \(s\le j\le128s\), and \(V\) for their union. The two possible hot words on \(V\) are zero and \(1_C\). Site bits outside \(V\) are independently fair before tilting. On undoing the uniform private site translation \(g\) the first fiber fixes the canonical coordinates \(Y_V=g_V\), and adding \(1_C\) gives the second fiber. Put
+\[
+ S(y)=2|h_J+A_Jy|-j,\quad t=w^{-S(g)},\quad f_t(x)=\frac{tx}{1-x+tx}.
+\]
+All arithmetic inside the weight is binary. The two ordinary cold masses have ratio \(t\), and their complete conditional output laws translate exactly by \(1_C\). Independence of the \(j\) rows makes \(S(g)\) a sum of independent fair signs. These properties hold for the received noisy signs as well. [Construction on actual sites](copy-cost-of-a-full-cold-sat-word-with-the-private-frame-discarded.md#two-hot-fibers-from-the-actual-sites)
+
+The supplied black box prepares a purification with measured label probabilities \(1-x,x\). Its unitary \(U\), its inverse, and controlled applications each cost one query. The program is fixed before \(g\). Known filters, independent ordinary first-fiber draws and native completion have zero query cost. Nonoracle gates, ancillas and classical computation can be arbitrary. The lower bounds use the legal subfamily \(U_\theta\) which rotates \(|00\rangle,|11\rangle\) by \(\theta=\arcsin\sqrt{x}\) and acts identically on the orthogonal complement. There is no other information about \(x\). The upper bounds also allow arbitrary purifying garbage, since reflection about the complete prepared state uses \(U^\dagger\). An implementation using finite elementary gates must separately implement the given preparation, inverse, and known filters to its chosen precision.
+
+Conditional on \(g\), draw the switched fiber with probability \(f_t(x)\). Let \(P_x\) be the canonical word law after discarding \(g\). For a positive threshold \(b\), pairing \(g\) with \(g+1_C\) gives
+\[
+ P_0(S(Y)\ge b)-P_x(S(Y)\ge b)
+ =\mathbb E\!\left[1_{S\ge b}(f_{w^{-S}}(x)-f_{w^S}(x))\right],
+ \qquad S=S(g).                                                     \tag{2}
+\]
+At \(x=0\), \(S(Y)=S(g)\). The sign of this measured statistic and its threshold use only the final canonical word.
+
+## Overlap for an algorithm that can stop
+
+Let two oracle choices generate output laws \(D_0,D_1\) and let their oracle unitaries differ by operator norm at most \(\delta\), including their inverses. If all other operations are common, their expected query counts \(T_i\) obey
+\[
+ 1-\sum_y\sqrt{D_0(y)D_1(y)}
+             \ \le\ \delta\sqrt{T_0T_1}.                              \tag{3}
+\]
+Indeed, purify randomization, intermediate measurements and stopped outputs, and make each terminated branch inactive. In slot \(t\), let \(a_{i,t}\) be the squared norm of the active query subspace on run \(i\). The overlap changes by at most \(\delta\sqrt{a_{0,t}a_{1,t}}\), since \(O_0^\dagger O_1-I\) vanishes on the inactive space and has norm at most \(\delta\) on the orthogonal sum of forward and inverse controls. The intervening isometries preserve overlap. Summation and Cauchy–Schwarz prove the bound with \(T_i=\sum_t a_{i,t}\). At a finite horizon add a timeout outcome. The measured affinity is at least the real part of the final purified overlap by Cauchy–Schwarz on each outcome. The timeout masses vanish as the horizon increases for an almost surely terminating sampler. This proves (3) after arbitrary output data are erased. It also bounds algorithms charged by their squared active norms under coherent control. For ordinary measured halting this sum is the expected number of calls. The overlap method and the squared active-query convention belong to the quantum adversary and Las Vegas query literature. [Belovs and Yolcu, *One-Way Ticket to Las Vegas and the Quantum Adversary*](https://arxiv.org/abs/2301.02003)
+
+For the displayed rotations \(\delta=2\sin(\theta/2)\le\sqrt{2x}\). A scalar report of an event of probabilities \(p,q\) gives a lower bound \((\sqrt p-\sqrt q)^2/2\) on the left of (3). If \(q\le3p/4\), this charges at least \(p/128\) even for very small \(p\). A constant total variation difference also gives a constant charge since \(\mathrm{TV}^2\le2(1-\sum\sqrt{D_0D_1})\).
+
+## The upper sampler
+
+For a known frame let \(r=\max(t,1/t)\). Prepare the program and attach an acceptance flag with conditional probabilities \(a_0,a_1\), where \(a_1/a_0=t\) and \(\max(a_0,a_1)=1\). The accepted label has exactly the required posterior. The success probability \(p=(1-x)a_0+xa_1\) is at least \(1/r\). Use a Grover rotation for this known flag about the complete prepared state. After \(k\) iterations the success probability is \(\sin^2((2k+1)\phi)\) for \(\sin^2\phi=p\). Conditional on its success the full good vector retains its direction, so measuring the label is exact for every \(k\).
+
+Set \(M=\lceil2\sqrt r\rceil\). With probability one half try the unamplified state, otherwise choose \(k\) uniformly in \(0,\ldots,M-1\). If \(p\ge1/4\) the first choice contributes success at least \(1/8\). If \(p<1/4\), the uniform choice has mean success \(1/2-\sin(4M\phi)/(4M\sin2\phi)\) with \(\sin2\phi\ge\sqrt{3/r}\), giving total success greater than \(1/8\). Retry independently until acceptance. Each trial uses \(2k+1\) preparation or inverse calls, hence the expected query count is \(O(\sqrt r)\). Starting with shorter geometrically growing bounds up to \(M\) also has this worst-case cost, since their sum is \(O(M)\). Finally draw the ordinary first-fiber word and apply the chosen switch. This uses standard amplitude amplification with unknown success probability. [Boyer, Brassard, Høyer and Tapp](https://arxiv.org/abs/quant-ph/9605034) · [Ozols, Roetteler and Roland](https://arxiv.org/abs/1103.2774) · [Earlier single-sector SAT normalization](copies-needed-to-normalize-one-privately-programmed-sat-row.md)
+
+## Fixed total variation accuracy
+
+Choose the least nonnegative integer \(b\) with \(\Pr(S>b)\le2\epsilon\). For \(|S|\le b\) run the exact sampler. Above \(b\) use a fair mixture of the forced second label and an unfiltered measurement of the unknown program. Below \(-b\) use the forced first label in that mixture. The two tail posteriors lie in \([x,1]\) and \([0,x]\), respectively; the two absolute errors are at most \((1-x)/2\) and \(x/2\). Pairing opposite frames gives joint word/frame TV error at most \(\Pr(S>b)/2\) and expected cost \(O(w^{-b/2})\). The fair binomial central limit theorem gives \(b/\sqrt j\to z=\Phi^{-1}(1-2\epsilon)\).
+
+For \(0<a<z\), set \(x/(1-x)=w^{a\sqrt j}\). In (2) the event \(S(Y)>0\) changes in probability by \(1-\Phi(a)+o(1)>2\epsilon\). This follows by splitting \(S/\sqrt j\) at \(a\pm\eta\), taking the binomial limit and then letting \(\eta\) decrease to zero. Even allowing error \(\epsilon\) on each law leaves a constant difference. Equation (3) requires worst-case expected cost \(\Omega_a(1/\sqrt x)\). Letting \(a\) increase to \(z\) proves the first limit in (1). For \(\epsilon\ge1/4\) the known zero-query midpoint already suffices for the erased-frame marginal. [Midpoint and quantile controls](copy-cost-of-a-full-cold-sat-word-with-the-private-frame-discarded.md#the-sharp-accuracy-dependence)
+
+## Exact sampling
+
+Let \(A_Q=\cosh(B/2)\). The exact upper bound is \(O(\mathbb E w^{-|S|/2})=O(A_Q^j)\), since sign symmetry gives \(\mathbb E w^{-|S|/2}\le2\mathbb E w^{-S/2}=2A_Q^j\). For a positive value \(s_0\) on the lattice of \(S\), put \(p_{s_0}=\Pr(S\ge s_0)\) and choose \(x/(1-x)=w^{s_0}\). On \(S\ge s_0\), the first posterior in (2) is at least \(1/2\) and the second is at most \(w^{2s_0}\). Thus \(P_x(S(Y)\ge s_0)\le3p_{s_0}/4\), using \(w<1/2\). The charge in (3) is \(\Omega(p_{s_0})\), so
+\[
+ Q_j(0)\ \ge\ c\,p_{s_0}w^{-s_0/2}.                                  \tag{4}
+\]
+The binomial measure tilted by \(w^{-S/2}/A_Q^j\) has independent signs with plus probability \(1/(1+w)>1/2\). Its mean grows linearly, and its variance is at most \(j\). An interval of length \(4\sqrt j\) around the mean has probability at least \(3/4\); eventually this interval is positive and some lattice atom in it has mass at least \(c/\sqrt j\). Applying (4) at that atom gives \(c_w A_Q^j/\sqrt j\le Q_j(0)\le C A_Q^j\). This proves the second limit in (1).
+
+If the algorithm must respect an independently supplied classical frame and return the exact conditional at **each** frame, the expected cost is \(\Theta(A_Q^j)\). At a fixed frame with \(t\ge1\), compare the baseline \(x=0\) to \(x=1/(1+t)\), under which the switched label has probability \(1/2\). Truncate the algorithm after \(L=\max(1,\lceil8\mathbb E_0T(g)\rceil)\) queries. At zero the time-out probability is at most \(1/8\). The usual bounded-query hybrid, telescoping the purified vectors, bounds total variation of the two truncated experiments by \(L\delta\). The switched label has zero baseline probability, so at the alternative its full probability is at most \(L\delta+(1/8+L\delta)\). Hence \(\mathbb E_0 T(g)\ge c\sqrt t-O(1)\). For the known external frame the alternative can be chosen separately for each \(g\), and the lower bound always charges the common baseline. Averaging over \(S>0\) and using \(\mathbb E[1_{S>0}w^{-S/2}]\ge A_Q^j-1\) proves the claim for ordinary stopped calls. For the frame-erased problem (4) leaves a factor of order \(\sqrt j\) between the finite-size bounds.
+
+No finite deterministic cap on the number of queries can implement the exact marginal for \(j>0\). A bounded-query outcome probability for the rotation oracle is a trigonometric polynomial in \(\theta\), even with adaptive measurements and averaged unobserved frames. This follows by multiplying the degree-one entries of \(U_\theta\) or its inverse along either side of the density matrix. In (2) take \(S(Y)>0\). As a function of \(x\), each term \(f_t(x)\) for \(t=w^{-s_0}>1\) has a simple pole at \(-1/(t-1)\) with nonzero weight, distinct from all other positive-imbalance poles. The opposite term \(f_{1/t}\) has its pole above one. Substitution \(x=\sin^2\theta=(2-z^2-z^{-2})/4\) with \(z=e^{i\theta}\) leaves a pole at finite nonzero \(z\). A trigonometric polynomial is a Laurent polynomial in \(z\), which cannot have that pole. Agreement on the physical interval would force the two rational functions to agree identically. Random stopping is essential to the exact upper bound.
+
+Both fibers retain the named exterior assignments. The parent native bound \((1+256^{128})^{60j}e^{-0.000030m}\) on failure applies to each fiber at every frame on the typical good YES event. One public first-fiber draw already achieves this passage guarantee. Obtaining ordinary conditionals from an unrestricted signed SAT input and proving a complexity-class implication remain open.
