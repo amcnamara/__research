@@ -2811,6 +2811,7 @@ branches/cyclotomic-field-tests.md	001
 branches/cyclotomic-fourier-filters.md	001
 branches/cyclotomic-ips-padding.md	001
 branches/cyclotomic-orbit-selectors.md	001
+branches/cyclotomic-sign-density.md	001
 branches/cyclotomic-tower-transfers.md	001
 branches/deciding-and-solving-every-closed-signed-quaternary-addition-network.md	046
 branches/deciding-minimal-tuple-permissions-and-returning-their-native-witness.md	319
@@ -3370,6 +3371,7 @@ branches/many-nonsignalling-clause-responders-on-the-same-two-device-quantum-gap
 branches/many-retained-horn-heads-at-a-fixed-native-sat-cutoff.md	053
 branches/marked-circle-factors.md	1746
 branches/marked-geodesic-splits.md	606
+branches/marked-knot-certificates.md	2240
 branches/marked-line-graphs.md	1747
 branches/marked-planar-histograms-for-omitted-clause-parities.md	607
 branches/marked-rank-one-pins.md	046
@@ -3801,6 +3803,7 @@ branches/quantum-row-queries-for-switched-source-words.md	2198
 branches/quantum-shared-source-actions.md	2153
 branches/quantum-source-advice.md	2199
 branches/quantum-source-fingerprint.md	2200
+branches/quantum-spin-contraction-scale.md	2243
 branches/quantum-witness-selection.md	2201
 branches/quarter-exact-one-palettes.md	843
 branches/quartet-grassmann-centers.md	003
@@ -4173,6 +4176,7 @@ branches/slot-matchings-for-ground-entropy.md	1840
 branches/slow-terminal-flux-for-the-burnside-walk.md	1046
 branches/small-signal-pairs-on-the-physical-grid.md	1047
 branches/small-support-subspaces-in-regular-matroids.md	1841
+branches/soft-clause-sampling.md	2244
 branches/solving-chord-switches.md	2217
 branches/source-affine-word-search.md	1048
 branches/source-bijunctive-selection.md	054
@@ -5249,6 +5253,7 @@ decision/critical-support-signed-edit-certificate	197
 decision/cross-row-gaussian-words-at-degree-1337313	474
 decision/cubic-graph-pauli-test-and-ternary-cost	2157
 decision/curvature-forest-cost-and-constructive-loss-after-subdivision	312
+decision/cyclotomic-base-change-sign-density-for-sat	001
 decision/decision-and-returning-a-word-on-minimal-permission-tables	319
 decision/decode-a-word-from-one-four-site-mark-per-star	684
 decision/decorated-width-and-integer-energy-transfer	828
@@ -5906,6 +5911,7 @@ decision/logarithmic-vertex-comparison-rank-resolves-two-port-interfaces	1177
 decision/logarithmic-width-for-ternary-truth-counts	600
 decision/loss-rank-reprint-with-free-named-bits	941
 decision/many-different-boundary-parities-give-one-high-width-word	1619
+decision/marked-plat-certificates-for-alternating-group-colorings	2240
 decision/match-complete-energy-queries-on-sat-restriction-edges	1828
 decision/matched-last-service-solves-an-expanding-two-scope-sat-family	996
 decision/matching-pins-at-one-public-edge-count-residue	040
@@ -6119,6 +6125,7 @@ decision/park-tree-matchgates-after-cyclic-control	041
 decision/park-uniform-component-mean-acquisition	051
 decision/park-weak-hash-thresholds-until-a-new-physical-readout	1030
 decision/partial-clique-coverage-and-the-density-selector	512
+decision/partial-rejection-sampling-for-weighted-sat-clause-violations	2244
 decision/partial-sign-reads-before-pivot-choice	744
 decision/passing-a-verifier-can-mask-a-wrong-root-on-sparse-ring-defects	053
 decision/passing-word-boundary-for-each-extra-ternary-relation	064
@@ -6359,6 +6366,7 @@ decision/sparse-opposing-stars-remove-the-passing-affine-phase	079
 decision/sparse-oracle-proxies-for-states-and-one-measurement	344
 decision/sparse-physical-regular-completions-preserve-pointwise-loss	1057
 decision/sparse-unrestricted-matching	1845
+decision/spectral-normalization-of-the-signed-sat-spin-observable	2243
 decision/split-balanced-endpoint-information	392
 decision/split-both-shore-empty-receivers	1949
 decision/split-early-endpoint-block-cost	1979
@@ -8089,6 +8097,7 @@ experiments/cyclotomic_field_tests.py	001
 experiments/cyclotomic_fourier_filters.py	001
 experiments/cyclotomic_one_color_vote_sources.py	1787
 experiments/cyclotomic_orbit_selectors.py	001
+experiments/cyclotomic_sign_density.py	001
 experiments/cyclotomic_tower_transfers.py	001
 experiments/decision_compilation.py	1675
 experiments/decision_trace_and_witness_correctness.py	1101
@@ -9049,6 +9058,7 @@ experiments/quantum_route_defects.py	2197
 experiments/quantum_shared_source_actions.py	2153
 experiments/quantum_source_advice.py	2199
 experiments/quantum_source_fingerprint.py	2200
+experiments/quantum_spin_contraction_scale.py	2243
 experiments/quantum_witness_selection.py	2201
 experiments/quarter_exact_one_palettes.py	843
 experiments/quartet_grassmann_centers.py	003
@@ -9767,6 +9777,10 @@ index/AS-DECISION, AS-MIXED, AS-POWER, AS-FLAT, AS-COORD	2153
 index/AS-GROUP, AS-RANK	129
 index/AS-WEIL, AS-VIOLA, AS-SHOUP	1442
 index/AT-COMPACT, AT-THREE, AT-ESTIMATE, AH-HOLES, CC-ANCHOR, CC-COMMUTE	102
+index/AZ-BASE and AZ-GAP	001
+index/AZ-DIR	001
+index/AZ-EQ	001
+index/AZ-LIMITS	001
 index/Activation patterns on equality triangles	100
 index/Actual accepting-path widths of jointly valid witnesses	423
 index/Adaptive planar boundary counts and complete exterior samples	921
@@ -11125,6 +11139,7 @@ passage/da0696c536a633e5	134
 passage/da483b8a248b81a3	1071
 passage/da8b5452a6a7e3cf	934
 passage/db12a8a6cc2f13a0	864
+passage/db16a38f87899f90	2243
 passage/dba4074b625fcd8c	046
 passage/dc22c4b9b4ea8d4e	1074
 passage/dd22af5d18ed59fc	2225

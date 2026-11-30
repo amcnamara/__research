@@ -1,6 +1,6 @@
 # Mathematics result catalogue
 
-2,242 numbered result families. Each family links its research notes, recorded outcomes and supporting artifacts.
+2,244 numbered result families. Each family links its research notes, recorded outcomes and supporting artifacts.
 
 Numbers identify families within this project. Discipline names and ordering follow the [OpenAI Mathematics catalogue](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex). The [research map](https://amcnamara.github.io/__research/) records chronology, dependencies and changes in proof status.
 
@@ -10,11 +10,11 @@ Numbers identify families within this project. Discipline names and ordering fol
 - [Algebraic and complex geometry](#subject-3) (24)
 - Real and complex analysis (no families)
 - [Convex and metric geometry](#subject-8) (3)
-- [Theoretical computer science](#subject-14) (1539)
+- [Theoretical computer science](#subject-14) (1540)
 - [Dynamical systems and ergodic theory](#subject-12) (18)
 - [Combinatorics](#subject-13) (312)
 - [Algebra](#subject-2) (44)
-- [Probability and statistical mechanics](#subject-15) (207)
+- [Probability and statistical mechanics](#subject-15) (208)
 - [Mathematical logic](#subject-6) (3)
 - [Group theory](#subject-5) (1)
 - [Mathematical physics](#subject-17) (85)
@@ -1611,6 +1611,7 @@ Numbers identify families within this project. Discipline names and ordering fol
 - [1595. Checked actual nine-phase files and a satisfiable file sharing the negative residue](catalogue/results/1591.md#result-1595)
 - [1596. Unobserved blocks force an exact power of five in connected readouts](catalogue/results/1591.md#result-1596)
 - [1597. Compare affine and modular elimination on exact raw circuit files and their shuffled spellings](catalogue/results/1591.md#result-1597)
+- [2243. Contraction scales and classical sampling for the signed SAT spin observable](catalogue/results/2241.md#result-2243)
 
 <a name="subject-12"></a>
 
@@ -2212,6 +2213,7 @@ Numbers identify families within this project. Discipline names and ordering fol
 - [2149. Calibrate the unpinned SAT variance from the finite block distribution](catalogue/results/2141.md#result-2149)
 - [2150. Prove a finite-sample confidence bound for the positive partition estimate](catalogue/results/2141.md#result-2150)
 - [2151. Audit the marked Gibbs preparation and high-width witness recovery](catalogue/results/2151.md#result-2151)
+- [2244. Sampling SAT assignments weighted by their number of violated clauses](catalogue/results/2241.md#result-2244)
 
 <a name="subject-6"></a>
 
