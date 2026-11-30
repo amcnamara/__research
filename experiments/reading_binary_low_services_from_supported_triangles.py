@@ -69,7 +69,7 @@ class TriangleServicePair:
     clauses: Counter
 
 
-def numbered_triangle_services(printed, choose=None, *, lengths=None):
+def numbered_triangle_services(printed, choose=None, *, lengths=None, source_type=BinaryLowSource):
     """Return a tested pair on a recognized quotient, without a block length or upstream names."""
     printed = tuple(tuple(row) for row in printed)
     raw, decorated = record_from_native(printed)
@@ -77,13 +77,16 @@ def numbered_triangle_services(printed, choose=None, *, lengths=None):
     identity = {abs(v): abs(v) for row in printed for v in row}
     names = {abs(v) for _, a, b in raw.rows for v in (a, b)}
     result = None
-    candidates = block_lengths(len(stars)) if lengths is None else lengths
+    if lengths is None:
+        candidates = block_lengths(len(stars))
+    else:
+        candidates = lengths(raw) if callable(lengths) else lengths
     for length, quotient in full_block_quotients(raw, candidates):
         coords = quotient.coordinates
         try:
             factors = pool_stars(((star, 1) for star in stars.values()), coords)
             clauses, components = read_triangle_clauses(factors)
-            source = BinaryLowSource(clauses)
+            source = source_type(clauses)
         except ValueError:
             continue
         selectors = source.fit().word if choose is None else choose(clauses)
