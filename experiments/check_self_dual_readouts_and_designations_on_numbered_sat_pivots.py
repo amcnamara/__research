@@ -13,6 +13,7 @@ from check_matched_last_words_on_two_scope_socket_prints import (
 )
 from check_sat_loss_at_five_row_junctions import print_native
 from check_unconditioned_three_occurrence_native_sources import literal_score
+from css_regular_recognition import linear_solve
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
 from self_dual_readouts_of_three_numbered_sat_evaluations import (
     complete_readouts, numbered_slot_readouts, table_value,
@@ -189,7 +190,68 @@ def menu_checks():
     return cases, codes
 
 
+def communication_prices():
+    u = 2000
+    denominator = 45**u
+    allowed = 103
+    mass = 43**u
+    remaining = denominator
+    collision = F(0)
+    successes = 0
+    for m in range(181):
+        remaining -= mass
+        collision += mass * menu_collision_bound(m, 21)
+        if m <= allowed:
+            successes += mass*((1 << allowed) - (1 << m) + 1)
+        mass = mass * 2*(u-m) // (43*(m+1))
+    collision = (collision + remaining)/denominator
+    assert collision < F(552, 1_000_000)**2
+    tails = [sum(comb(15, j)*3**(15-j) for j in range(i, 16)) for i in range(1, 16)]
+    mu = F(sum(x*x for x in tails), 4**30)
+    eps = F(1, 2**40)
+    h = 3*eps + 5*eps/(1-eps)
+    lower = (1-eps)*(mu - F(15, 2)*(F(552, 1_000_000) + F(6, 2**25)) - 915*h)
+    assert lower > F(28129, 10000)
+    failed = 1 - F(successes, denominator*(1 << allowed))
+    assert 30*failed < F(2705, 1000)
+
+    rules = clauses_on_cover(BASE)
+    center = inverse_old_words(rules)[2]
+    examples = [(scope, bad) for scope, bad in rules for _ in bad]
+    rng = Random(170339)
+    columns = [rng.getrandbits(allowed) for _ in range(u)]
+    solved = compared = 0
+    for _ in range(128):
+        equations = []
+        options = []
+        for col in columns:
+            scope, bad = rng.choice(examples)
+            i = rng.randrange(3)
+            original = sum(center[v] << j for j, v in enumerate(scope))
+            if original in bad:
+                pair = [original ^ (1 << j) for j in range(3) if original ^ (1 << j) not in bad]
+                assert len(pair) == 2
+            else:
+                pair = [original, original]
+            good = [j for j in range(2) if ((pair[j] ^ original) >> i & 1) == 0]
+            assert good
+            if len(good) == 1:
+                equations.append((col, good[0]))
+            options.append((col, pair, original, i, bad))
+        message = linear_solve(equations)
+        if message is None:
+            continue
+        solved += 1
+        for col, pair, original, i, bad in options:
+            answer = pair[(col & message).bit_count() % 2]
+            assert answer not in bad and ((answer ^ original) >> i & 1) == 0
+            compared += 1
+    assert solved > 110 and compared == solved*u
+    return float(collision), float(lower), float(30*failed), solved, compared
+
+
 if __name__ == "__main__":
     print("Semantic complete words and literal clause evaluations", numbered_checks())
     print("Right questions, coincident inputs, cancelled and surviving triples, collision", right_query_tests())
     print("Finite menus and linear codes", menu_checks())
+    print("2000-coordinate rational bounds and solved designated comparisons", communication_prices())
