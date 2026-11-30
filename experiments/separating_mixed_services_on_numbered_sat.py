@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from functools import partial
 from itertools import product
 from math import prod
 
@@ -11,6 +12,14 @@ from articulation_service_words_on_binary_low_sat import (
     binary_modes, block_service_word, matched_modes, service_slots,
 )
 from binary_low_services_on_numbered_sat import BinaryLowSource
+from charged_quartet_cuts_on_expanding_sat_sources import numbered_primary_exteriors
+from css_regular_recognition import linear_solve
+from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from ordered_connected_words_from_weighted_signed_cuts import VerifiedPair
+from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
+from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+from reading_union_labels_on_punctured_folded_sat_scopes import punctured_domain_relations
+from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
 
 
 def mask_capacities(size):
@@ -102,11 +111,63 @@ def separated_service_word(rows, trial_budget=None):
     return block_service_word(Counter(rows), trial_budget, solve_block=separated_modes)
 
 
-def separator_or_matching_word(rows):
+def separator_or_matching_word(rows, *, trial_budget=None):
     """Retain the older matching candidate whenever the separator is unaffordable or infeasible."""
     rows = Counter(rows)
     try:
-        word = separated_service_word(rows)
+        word = separated_service_word(rows, trial_budget)
     except ValueError:
         word = None
     return BinaryLowSource(rows).fit().word if word is None else word
+
+
+def separated_numbered_pair(printed, repetitions, *, trial_budget=None):
+    """Return two scored native words with complementary exterior bits, given only numbered clauses."""
+    if trial_budget is not None and (type(trial_budget) is not int or trial_budget < 1):
+        raise ValueError("expected a positive service enumeration budget")
+    printed = tuple(tuple(row) for row in printed)
+    choose = partial(separator_or_matching_word, trial_budget=trial_budget)
+    triangle = numbered_triangle_services(printed, choose)
+    best = None
+    if triangle is not None:
+        best = VerifiedPair("signed triangles", triangle.length, None, None, triangle.costs, triangle.words)
+        if max(best.costs) == 0:
+            return best
+
+    source, decorated = record_from_native(printed)
+    stars = {s.pivot: source.rows[30*i:30*(i+1)] for i, s in enumerate(source.stars)}
+    names = {abs(v) for _, a, b in source.rows for v in (a, b)}
+    identity = {abs(v): abs(v) for row in printed for v in row}
+
+    def complete(exterior, method, length=None):
+        results = [complete_literal_word(printed, source.rows, decorated, identity, stars,
+                                         {v: bit ^ flip for v, bit in exterior.items()})
+                   for flip in (0, 1)]
+        return VerifiedPair(method, length, None, None, tuple(cost for _, cost in results),
+                            tuple(word for word, _ in results))
+
+    def price(pair):
+        return max(pair.costs), sum(pair.costs)
+
+    constant = complete(dict.fromkeys(names, 0), "constant exterior")
+    if best is None or price(constant) < price(best):
+        best = constant
+    if max(best.costs) == 0:
+        return best
+
+    # An odd literal triple passes after flipping both exteriors with its pivot held fixed.
+    position = {v: i for i, v in enumerate(sorted(names | stars.keys()))}
+    odd = linear_solve((sum(1 << position[abs(v)] for v in row), 1 ^ (sum(v < 0 for v in row) % 2))
+                       for row in source.rows)
+    if odd is not None:
+        return complete({v: (odd >> position[v]) & 1 for v in names}, "odd literal triples")
+
+    read_relations = partial(punctured_domain_relations, repetitions=repetitions)
+    read_primary = partial(retained_primary_word, read_relations=read_relations, anchor_size=5)
+    for length, exterior in numbered_primary_exteriors(source, names, choose, read_primary):
+        candidate = complete(exterior, "punctured signed banks", length)
+        if price(candidate) < price(best):
+            best = candidate
+            if max(best.costs) == 0:
+                break
+    return best

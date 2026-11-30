@@ -105,6 +105,26 @@ def primary_exterior(primary_rows, old_word=majority_word):
     return {v: raw[abs(w)] ^ (w < 0) for v, w in indices.signed_name.items()}
 
 
+def numbered_primary_exteriors(source, names, old_word, read_primary):
+    """Yield each complete primary reconstruction in the physical signed frame."""
+    for length, quotient in full_block_quotients(source, block_lengths(len(source.stars))):
+        options = [(quotient.rows, {})]
+        try:
+            chain = omission_chain(quotient.rows)
+            primary = tuple(row for row in quotient.rows if abs(row[0]) not in chain.connector_pivots)
+            options.insert(0, (primary, chain.autarky))
+        except (KeyError, ValueError, ArithmeticError, StopIteration):
+            pass
+        for rows, fixed in options:
+            try:
+                indexed = read_primary(rows, old_word) | fixed
+                exterior = {v: indexed[quotient.coordinates[v][0]] ^ quotient.coordinates[v][1]
+                            for v in names}
+            except (KeyError, ValueError, ArithmeticError, IndexError, StopIteration):
+                continue
+            yield length, exterior
+
+
 def closest_numbered_word(printed, old_word=majority_word, *, read_primary=primary_exterior):
     """Return the lowest literal cost seen, saving both the named word and its score."""
     printed = tuple(tuple(row) for row in printed)
@@ -123,25 +143,14 @@ def closest_numbered_word(printed, old_word=majority_word, *, read_primary=prima
     opposite = forest_word(pairs)
     if not parity_error(pairs, opposite):
         return check(opposite)
-    for _, quotient in full_block_quotients(source, block_lengths(len(stars))):
-        options = [(quotient.rows, {})]
+    for _, exterior in numbered_primary_exteriors(source, names, old_word, read_primary):
         try:
-            chain = omission_chain(quotient.rows)
-            primary = tuple(row for row in quotient.rows if abs(row[0]) not in chain.connector_pivots)
-            options.insert(0, (primary, chain.autarky))
-        except (KeyError, ValueError, ArithmeticError, StopIteration):
-            pass
-        for rows, fixed in options:
-            try:
-                indexed = read_primary(rows, old_word) | fixed
-                exterior = {v: indexed[quotient.coordinates[v][0]] ^ quotient.coordinates[v][1]
-                            for v in names}
-                for flip in (0, 1):
-                    candidate = check({v: b ^ flip for v, b in exterior.items()})
-                    if candidate[1] < best[1]:
-                        best = candidate
-                        if best[1] == 0:
-                            return best
-            except (KeyError, ValueError, ArithmeticError, IndexError, StopIteration):
-                continue
+            for flip in (0, 1):
+                candidate = check({v: b ^ flip for v, b in exterior.items()})
+                if candidate[1] < best[1]:
+                    best = candidate
+                    if best[1] == 0:
+                        return best
+        except (KeyError, ValueError, ArithmeticError, IndexError, StopIteration):
+            continue
     return best
