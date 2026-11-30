@@ -10,6 +10,7 @@ from eliminating_signed_quartets_on_a_numbered_sat_quotient import opposite_posi
 from exact_exterior_sign_balance_on_the_complete_pivot_reduction import balanced_fallback
 from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word
 from high_girth_tables_for_balanced_pivot_sources import optimal_word, ordinary_rows
+from new_old_signs_on_the_connected_full_block_sat_selector import changed_old_source, chart_inventory
 from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_source
 from regular_socket_lifts_of_balanced_pivot_rows import SocketLift
 from selecting_a_native_sat_word_from_ordered_replication_hypotheses import (
@@ -153,6 +154,22 @@ def frustrated_residual():
     return stats
 
 
+def numbered_pivot_roster():
+    """Consume the checked-roster inverse on the changed old signs and matched-size packet."""
+    stats = Counter()
+    for cores,expected in ((2,135),(3,471)):
+        inventory,_ = chart_inventory(changed_old_source(cores),13217,fixed_size=True)
+        rows = numbered_rows(inventory,3)
+        for decorated in (False,True):
+            printed = print_permuted(rows,decorated,2607)
+            selected = first_passing_word(printed)
+            assert selected is not None
+            assert (selected.length,selected.method,selected.failures) == (1,"measured cut",expected)
+            check_candidate(printed,rows,selected,stats)
+            assert selected.passes
+    return stats
+
+
 if __name__ == "__main__":
-    for check in (small_lists,multicopy,fallback_and_boundary,frustrated_residual):
+    for check in (small_lists,multicopy,fallback_and_boundary,frustrated_residual,numbered_pivot_roster):
         print(check.__name__,dict(check()),flush=True)
