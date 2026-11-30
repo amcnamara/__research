@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+import hashlib
 import re
 import subprocess
 from urllib.parse import quote
@@ -115,14 +116,26 @@ def inventory():
     rev = git("-c", "log.showSignature=false", "log", "-1", "--format=%H", "--", "graph/index.md").decode().strip()
     index = next(blobs([rev + ":graph/index.md"])).splitlines()
     for n, line in enumerate(index, 1):
-        if not line.startswith("| ") or n < len(index) and index[n].startswith("|---"):
+        targets = re.findall(r'\.\./(branches/[^)#\s]+\.md)', line)
+        if line.startswith("| "):
+            if n < len(index) and index[n].startswith("|---"):
+                continue
+            title = line.split("|", 2)[1].strip()
+            key = "index/" + title
+        elif line and line[0] not in "|#":
+            # Earlier iterations use named paragraphs and prose as well as tables.
+            named = re.match(r"\*\*(.+?)\*\*", line)
+            title = named[1].rstrip(".") if named else re.split(r"(?<=[.!?])\s", line, maxsplit=1)[0]
+            if not named and targets and targets[0] in items:
+                title = items[targets[0]].title
+            # The digest distinguishes separate reports citing the same first manuscript.
+            key = "passage/" + hashlib.sha256(line.encode()).hexdigest()[:16]
+        else:
             continue
-        title = line.split("|", 2)[1].strip()
-        key = "index/" + title
         if key in items:
-            raise ValueError(f"duplicate dependency register title {title}")
+            raise ValueError(f"duplicate dependency register entry {key}")
         items[key] = Record(title, SECTIONS[2], f"{REPO}/blob/{rev}/graph/index.md#L{n}")
-        evidence[key] = re.findall(r'\.\./(branches/[^)#\s]+\.md)', line)
+        evidence[key] = targets
     return items, bodies, evidence
 
 
