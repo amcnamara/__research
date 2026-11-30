@@ -101,7 +101,11 @@ def compress(n, edges, old_cover, k):
 
 
 def pins_within(n, edges, k):
-    """Find a signed odd-cycle transversal of size at most k by iterative compression."""
+    """Delete up to k exterior sites so the remaining parity equations are consistent.
+
+    This is signed Odd Cycle Transversal (OCT), or Group Feedback Vertex Set (GFVS) over Z/2.
+    Iterative compression returns a deletion set, or None if the budget is too small.
+    """
     pins = set()
     for i in range(n):
         partial = [(a, b, d) for a, b, d in edges if max(a, b) <= i]

@@ -26,6 +26,8 @@ The helper uses `CODEX_THREAD_ID` by default. When workers share a thread ID or 
 
 ## Work the current ticket
 
+At the first checkpoint of substantial work, check the supervisor's cited theorem and local evidence against the actual input, promises, output and parameter costs. Try the existing implementation on the new input when practical. For a self-proposed substantial ticket, first search the archive and primary literature by the operation and its established synonyms. Follow the closest paper's references and later citations. Search formal libraries by declaration type and name in the project's pinned version. Record the reusable step and first missing hypothesis or test. Report any changed assignment, active search time and late duplication to the supervisor.
+
 Read `show "$id"` for the current claim, including the last handoff. Write an initial checkpoint with your checkout, starting revision and first decisive test using the returned epoch. Announce that scope to the lead through the project's designated channel. If the lead is unreachable, leave the addressed handoff on the ticket and continue.
 
 Pursue the claimed mathematical or experimental branch in depth. Trace assumptions, look for the smallest counterexample, and reproduce a decisive calculation or measurement independently. Record the exact class covered, the reproducer or proof location, and any remaining conjecture. Before editing shared summaries, reread their latest contents and integrate only the finding this ticket establishes. Preserve others' concurrent edits.
@@ -39,6 +41,8 @@ At each research checkpoint, commit each completed proof, reproducible experimen
 Record related ideas in the handoff or propose distinct follow-up tickets for the shared queue. Work on one leased question at a time.
 
 ## Checkpoint, recover, and close
+
+At closure or parking, put the operation, its aliases and a precise proof, code or declaration reference in the existing branch record and handoff. For failed transfers, name the hypothesis, the input that defeats it and the evidence that would reopen it. Link intentional replication to its parent and identify the independent method.
 
 Each claim lasts **60 minutes** from its most recent claim or checkpoint. Checkpoint at each substantive result or failed test, before shared edits or publication, and at least every **20 minutes** while working. Recheck the project-specific checkpoint file. Record just enough for another researcher to resume: what was tried, where the evidence lives, and the exact next test. Choose bounded work intervals so the lease can renew. Use the epoch originally issued to this instance.
 
