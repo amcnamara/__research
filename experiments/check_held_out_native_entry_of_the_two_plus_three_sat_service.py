@@ -1,6 +1,7 @@
 """Build a four-copy supported 2+3 packet and audit the readers in fresh receiver processes."""
 
 from collections import Counter, defaultdict
+from fractions import Fraction
 from hashlib import sha256
 from itertools import permutations, product
 from pathlib import Path
@@ -37,6 +38,47 @@ def old_formula():
     lists = {tuple(i for i, row in enumerate(rows) if v in tuple(map(abs, row))) for v in range(1, 10)}
     assert len(rows) == 15 and len(lists) == 9 and {len(x) for x in lists} == {5}
     return rows
+
+
+def trim_reach_controls(rows):
+    # At site 1 the counts 3 versus 2 give the smallest possible nonzero dictator-arm surplus.
+    holes = [sum((x < 0) << j for j, x in enumerate(row)) for row in rows]
+    unsigned = [tuple(map(abs, row)) for row in rows]
+    incidences = [(i, scope.index(1)) for i, scope in enumerate(unsigned) if 1 in scope]
+    counts = Counter((holes[i] >> axis) & 1 for i, axis in incidences)
+    assert counts == {0: 3, 1: 2}
+    selected = (0, 3, 8, 13)
+    options = [tuple(holes[i] for i, s in enumerate(unsigned) if s == unsigned[t]) for t in selected]
+
+    def domain(corners):
+        return sum(1 << (a+8*b+64*c+512*d) for a, b, c, d in product(range(8), repeat=4)
+                   if a != corners[0] and b != corners[1] and c != corners[2] and d != corners[3])
+
+    chosen = tuple(holes[t] for t in selected)
+    physical = domain(chosen)
+    high = physical.bit_length() - 1
+    optional = [z for z in range(4096) if physical & (1 << z) and z & 1]
+    assert len(optional) == 4 * 343
+    z = next(i for i in optional if i != high)
+    a = physical ^ (1 << high)
+    g2 = a ^ physical ^ (1 << z)
+    b = min(g2, physical ^ g2)
+    assert a < physical ^ a and a ^ b == 1 << z
+    compared = 0
+    for corners in product(*options):
+        if corners != chosen:
+            alternative = domain(corners)
+            assert (physical & ~alternative).bit_count() >= 343
+            assert a & ~alternative and b & ~alternative
+            compared += 1
+    for mask in (a, b):
+        fibers = Counter(i % 8 for i in range(4096) if mask & (1 << i))
+        assert any(0 < size < 343 for size in fibers.values())
+    delta = Fraction(1, 1 << 25)
+    assert 5 * delta**342 < 1 - delta**343
+    assert Fraction(1080, 1 << 2400) < Fraction(1, 4)
+    print("Actual heavy-arm occurrences, alternative domains excluding both masks, optional labels",
+          sorted(counts.items()), compared, len(optional), flush=True)
 
 
 def support_inventory(rows):
@@ -149,6 +191,7 @@ def conditional_controls():
 def emit(folder):
     conditional_controls()
     old = old_formula()
+    trim_reach_controls(old)
     inventory, tested = support_inventory(old)
     lift = SocketLift(inventory, 32, 64, Random(41719), by_sign=True)
     base = ordinary_rows(tuple(lift.materialize()))
