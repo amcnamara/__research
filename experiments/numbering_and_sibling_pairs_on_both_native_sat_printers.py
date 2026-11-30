@@ -4,7 +4,9 @@ from collections import Counter
 from dataclasses import dataclass
 
 from check_sat_loss_at_five_row_junctions import print_native
+from exact_exterior_sign_balance_on_the_complete_pivot_reduction import DEGREE
 from one_marked_row_comparison_at_every_lifted_pivot import exterior_pair
+from repeated_star_parities_in_the_signed_socket_lift import recover
 
 
 @dataclass(frozen=True)
@@ -99,3 +101,60 @@ def record_from_native(printed):
     if anchor != recovered_anchor or actual != expected:
         raise ValueError("native clauses disagree with the full numbered reprint")
     return source, decorated
+
+
+def _sizing_lengths(pivots, degree, minimum, power):
+    if type(pivots) is not int or pivots < 1 or type(power) is not int or power < 4:
+        raise ValueError("expected a positive number of pivots and a fixed power of at least four")
+    target, remainder = divmod(pivots, degree)
+    if remainder:
+        return
+    first_units = (minimum + degree - 1) // degree
+    while target >= first_units:
+        low, high = 1, target // first_units
+        while low <= high:
+            base = (low + high) // 2
+            units = (max(minimum, (base + 1)**power) + degree - 1) // degree
+            product = base * units
+            if product == target:
+                yield pivots // base
+                break
+            if product < target:
+                low = base + 1
+            else:
+                high = base - 1
+        if target % 2:
+            break
+        target //= 2
+
+
+def registered_block_lengths(pivots, *, separated=False, replication_power=4):
+    """All replication lengths consistent with the initial size and an unknown doubling count."""
+    minimum = 2**16 * DEGREE
+    if separated:
+        minimum = max(minimum, (100 * DEGREE)**4096)
+    return tuple(_sizing_lengths(pivots, DEGREE, minimum, replication_power))
+
+
+def full_block_quotients(source, lengths=None, *, separated=False, replication_power=4):
+    """Yield (copy count, signed Quotient) before any search for a passing word.
+
+    source is the NumberedSource returned by record_from_native or record_source.
+    The default uses registered sizing. Supply candidate lengths for another known
+    compiler or for the complete divisor search. On accepted registered outputs the
+    list includes the original signed quotient. Score each proposed word on the
+    original clauses. The fixed all-odd fallback has a direct completion.
+    """
+    pivot_ids = tuple(star.pivot for star in source.stars)
+    if lengths is None:
+        lengths = registered_block_lengths(len(pivot_ids), separated=separated,
+                                           replication_power=replication_power)
+    for length in lengths:
+        if type(length) is not int or length <= 0 or len(pivot_ids) % length:
+            raise ValueError("each candidate must be a positive divisor of the pivot count")
+        blocks = [pivot_ids[i:i+length] for i in range(0, len(pivot_ids), length)]
+        try:
+            quotient = recover(source.rows, blocks)
+        except ValueError:
+            continue
+        yield length, quotient
