@@ -1,11 +1,14 @@
 """Recover signed unindexed banks and use their actual retained parity equations."""
 
 from collections import defaultdict
+from itertools import chain, combinations, product
 
 from charged_quartet_cuts_on_expanding_sat_sources import (
     closest_numbered_word, closest_scope_choices, majority_word, signed_bank_weights,
 )
-from identifying_left_queries_from_opposite_folded_banks import ObservedBanks, selector_relations
+from identifying_left_queries_from_opposite_folded_banks import (
+    ObservedBanks, bank_scopes, consistent, selector_relations,
+)
 from recovering_original_clauses_from_repeated_query_evaluations import recover_original
 from removing_copy_indices_from_complete_signed_stars import remove_indices
 
@@ -76,12 +79,46 @@ def retained_relations(supports):
     return relations, [set(words) for _, words in relations]
 
 
-def retained_primary_word(rows, old_word=majority_word):
+def three_seed_words(scope, local):
+    """Extend three chosen arms by signed consistency and verify each complete choice."""
+    words = {}
+    for indices in combinations(range(len(local)), min(3, len(local))):
+        for choices in product(range(2), repeat=len(indices)):
+            assigned = dict(zip(indices, choices, strict=True))
+            seed = tuple(chain.from_iterable(local[i][side] for i, side in assigned.items()))
+            if consistent(seed, scope) is None:
+                continue
+            for i, arms in enumerate(local):
+                if i in assigned:
+                    continue
+                feasible = [side for side, arm in enumerate(arms)
+                            if consistent(chain(seed, arm), scope) is not None]
+                if len(feasible) != 1:
+                    break
+                assigned[i] = feasible[0]
+            else:
+                key = tuple(assigned[i] for i in range(len(local)))
+                if key not in words:
+                    selected = chain.from_iterable(arms[side] for arms, side in zip(local, key))
+                    word = consistent(selected, scope)
+                    if word is not None:
+                        words[key] = word
+    return words
+
+
+def three_seed_relations(supports):
+    """Read all distinct local labels in the three-transversal precision regime."""
+    _, scopes = bank_scopes(supports)
+    relations = [(indices, three_seed_words(scope, local)) for scope, indices, local in scopes]
+    return relations, [set(words) for _, words in relations]
+
+
+def retained_primary_word(rows, old_word=majority_word, *, read_relations=retained_relations):
     weights = signed_bank_weights(rows)
     unindexed = remove_indices(weights, omit_connectors=False, match_names=match_signed_links)
     observed = ObservedBanks.from_signed_stars(unindexed.weights)
     supports = observed.identify_supports(2)
-    relations, union = retained_relations(supports)
+    relations, union = read_relations(supports)
     original = recover_original(relations, union)
     chosen = closest_scope_choices(original, relations, old_word(original.clauses))
     exterior = {}
@@ -93,3 +130,11 @@ def retained_primary_word(rows, old_word=majority_word):
 def retained_numbered_word(printed, old_word=majority_word):
     """Score each hypothesis on both issued orientations via the existing numbered reader."""
     return closest_numbered_word(printed, old_word, read_primary=retained_primary_word)
+
+
+def three_seed_numbered_word(printed, old_word=majority_word):
+    """Recover an exterior through three-arm seeds and return the best scored native word."""
+    def read_primary(rows, rule):
+        return retained_primary_word(rows, rule, read_relations=three_seed_relations)
+
+    return closest_numbered_word(printed, old_word, read_primary=read_primary)
