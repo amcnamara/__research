@@ -99,8 +99,8 @@ def projected_or_previous_word(rows):
 def projected_numbered_pair(printed, repetitions):
     """Keep the prior return and compare both complete physical words on the received clauses."""
     printed = tuple(tuple(row) for row in printed)
-    prior = separated_numbered_pair(printed, repetitions)
-    if max(prior.costs) == 0:
-        return prior
     projected = numbered_service_pair(printed, repetitions, projected_or_previous_word)
+    if max(projected.costs) == 0:
+        return projected
+    prior = separated_numbered_pair(printed, repetitions)
     return min((prior, projected), key=lambda pair: (max(pair.costs), sum(pair.costs)))
