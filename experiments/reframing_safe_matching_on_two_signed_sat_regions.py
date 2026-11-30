@@ -100,6 +100,15 @@ def signed_rows(counts, names):
                     for row, weight in counts.items()})
 
 
+def ordered_signed_names(lows, first_sites, word):
+    """Give prescribed matched lows the earliest names, their selected endpoint first, and zero as the fill."""
+    names = {}
+    for low in sorted(lows, key=lambda item: (item not in first_sites, item)):
+        for site in sorted(low, key=lambda v: (v != first_sites.get(low), v)):
+            names[site] = (1 - 2*word[site]) * (len(names)+1)
+    return names
+
+
 def matching_frame(counts):
     """Read the two service regions from the signed old clauses; return a checked change of frame."""
     source = BinaryLowSource(counts)
@@ -161,10 +170,7 @@ def matching_frame(counts):
         raise ArithmeticError("the expanded service choices failed an original signed low")
 
     # The low scopes partition all old sites. Process the prescribed matching first at its intended ends.
-    names = {}
-    for low in sorted(source.lows, key=lambda item: (item not in first_sites, item)):
-        for site in sorted(low, key=lambda v: (v != first_sites.get(low), v)):
-            names[site] = (1 - 2*center[site]) * (len(names)+1)
+    names = ordered_signed_names(source.lows, first_sites, center)
     changed_source = BinaryLowSource(signed_rows(counts, names))
     actual = changed_source.fit().word
     returned = {v: actual[abs(w)] ^ (w < 0) for v, w in names.items()}
