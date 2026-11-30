@@ -41,6 +41,8 @@ The four-site cyclic mean is exactly \(5057371675601478042853565387/314482417405
 
 The instrumented reader receives only the shuffled numbered clauses. It re-reads both bank signs and cyclic row addresses, calls the production LP, and verifies both returned certificates. A separate call to the unchanged public reader must return the same two complete Boolean maps. Only divisor 1 passes the quotient tests. Both cap choices select the cyclic candidate, and each map is evaluated on all 10,260 ordinary or 13,500 decorated clauses as well as the 540 recovered ternaries. The full-bank entries in the table are the fit before its last independent piece-orientation step. These finite receipts support the certificate and derandomization interface used by the nonlocal-exchange constructor. Its full-inventory coverage requires a separate argument for the existence of valuable pieces in the offered menu. [Actual nonlocal-exchange controls](../experiments/check_fractional_cuts_after_nonlocal_signed_clause_exchanges.py)
 
+A clean archive of `1ce32ddb` ran this certificate and two-printer replay in 2.63 seconds. The nonlocal-exchange controls and the earlier ordered-selector, hidden-clone and fallback checks also passed from the same archive.
+
 Run the reproduction with Python, NetworkX and the Z3 Python bindings installed.
 
 ```sh
