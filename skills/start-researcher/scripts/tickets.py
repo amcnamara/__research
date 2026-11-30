@@ -1,0 +1,199 @@
+"""One live research lease per ticket and per researcher in a shared local clone."""
+
+import argparse
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+LEASE_SECONDS = 60 * 60
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tickets (
+    id TEXT PRIMARY KEY, question TEXT NOT NULL, family TEXT NOT NULL,
+    test TEXT NOT NULL, verifies TEXT REFERENCES tickets(id),
+    state TEXT NOT NULL DEFAULT 'open', owner TEXT, epoch INTEGER NOT NULL DEFAULT 0,
+    claimed_at INTEGER, expires_at INTEGER, handoff TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS events (
+    seq INTEGER PRIMARY KEY, ticket TEXT NOT NULL REFERENCES tickets(id),
+    at INTEGER NOT NULL, action TEXT NOT NULL, owner TEXT, epoch INTEGER,
+    note TEXT NOT NULL
+);
+"""
+
+
+def nonempty(value):
+    if not value.strip():
+        raise argparse.ArgumentTypeError("expected nonempty text")
+    return value.strip()
+
+
+def arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", default=".", help="project checkout or linked Git worktree (default: current directory)")
+    parser.add_argument("--owner", default=os.getenv("RESEARCHER_ID") or os.getenv("CODEX_THREAD_ID"))
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("list").add_argument("--all", action="store_true", help="include completed tickets")
+    commands.add_parser("show").add_argument("id")
+    add = commands.add_parser("add")
+    add.add_argument("id", help="stable lowercase scope slug")
+    add.add_argument("--seen", type=int, required=True, help="catalog revision last reviewed")
+    add.add_argument("--question", type=nonempty, required=True)
+    add.add_argument("--family", type=nonempty, required=True)
+    add.add_argument("--test", type=nonempty, required=True)
+    add.add_argument("--verifies", help="parent ticket for a deliberately independent check")
+    commands.add_parser("claim").add_argument("id", nargs="?", help="defaults to your live ticket, then oldest available")
+    for action in ("checkpoint", "release", "close"):
+        command = commands.add_parser(action)
+        command.add_argument("id")
+        command.add_argument("epoch", type=int, help="claim generation returned to this worker")
+        command.add_argument("note", type=nonempty, help="result, evidence location, and next step or disposition")
+    return parser.parse_args()
+
+
+def board_path(repo):
+    # Git lists the primary worktree first, including when called from a linked one.
+    data = subprocess.check_output(["git", "-C", repo, "worktree", "list", "--porcelain", "-z"])
+    first = data.split(b"\0", 1)[0]
+    if not first.startswith(b"worktree "):
+        raise ValueError("cannot locate the primary checkout")
+    root = Path(os.fsdecode(first[len(b"worktree "):]))
+    if subprocess.check_output(["git", "-C", root, "rev-parse", "--is-bare-repository"]).strip() == b"true":
+        raise ValueError("the shared ticket board needs a primary working checkout")
+    return root / ".tasks" / "research" / "tickets.sqlite3"
+
+
+def utc(value):
+    return datetime.fromtimestamp(value, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def ticket(db, key):
+    row = db.execute("SELECT * FROM tickets WHERE id=?", (key,)).fetchone()
+    if row is None:
+        raise ValueError(f"unknown ticket {key!r}")
+    return dict(row)
+
+
+def report(row, now):
+    result = dict(row)
+    if result["state"] == "active" and result["expires_at"] <= now:
+        result["state"] = "expired"
+    for field in ("claimed_at", "expires_at"):
+        if result[field] is not None:
+            result[field] = utc(result[field])
+    return result
+
+
+def event(db, row, now, action, owner, note):
+    db.execute("INSERT INTO events(ticket, at, action, owner, epoch, note) VALUES (?, ?, ?, ?, ?, ?)",
+               (row["id"], now, action, owner, row["epoch"], note))
+
+
+def run(db, args, now):
+    action = args.action
+    revision = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
+    if action == "list":
+        rows = db.execute("SELECT * FROM tickets WHERE state != 'done' OR ? ORDER BY rowid", (args.all,))
+        return {"catalog_revision": revision, "utc": utc(now), "tickets": [report(row, now) for row in rows]}
+    if action == "show":
+        result = report(ticket(db, args.id), now)
+        history = db.execute("SELECT at, action, owner, epoch, note FROM events WHERE ticket=? ORDER BY seq", (args.id,))
+        result["history"] = [dict(row, at=utc(row["at"])) for row in history]
+        return result
+    if action == "add":
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.id):
+            raise ValueError("use a lowercase hyphenated scope slug")
+        if revision != args.seen:
+            raise ValueError("another ticket was added; read list --all again and compare scopes")
+        if args.verifies:
+            ticket(db, args.verifies)
+        db.execute("INSERT INTO tickets(id, question, family, test, verifies) VALUES (?, ?, ?, ?, ?)",
+                   (args.id, args.question, args.family, args.test, args.verifies))
+        row = ticket(db, args.id)
+        event(db, row, now, action, args.owner, "")
+        return report(row, now)
+    if not args.owner or not args.owner.strip():
+        raise ValueError("set --owner to a stable researcher/session ID or set RESEARCHER_ID")
+    if action == "claim":
+        active = db.execute("SELECT * FROM tickets WHERE owner=? AND state='active' AND expires_at>?",
+                            (args.owner, now)).fetchone()
+        if active:
+            if args.id and args.id != active["id"]:
+                raise ValueError(f"you already own {active['id']}; close or release it before claiming another")
+            return report(active, now)
+        if args.id:
+            row = ticket(db, args.id)
+        else:
+            row = db.execute("""SELECT * FROM tickets WHERE state='open' OR (state='active' AND expires_at<=?)
+                                ORDER BY rowid LIMIT 1""", (now,)).fetchone()
+            if row is None:
+                raise ValueError("no available tickets; review the catalog before proposing a distinct question")
+        if row["state"] == "done":
+            raise ValueError("ticket already completed; see its handoff")
+        if row["state"] == "active" and row["expires_at"] > now:
+            raise ValueError(f"claimed by {row['owner']} until {utc(row['expires_at'])}")
+        key = row["id"]
+        db.execute("""UPDATE tickets SET state='active', owner=?, epoch=epoch+1,
+                      claimed_at=?, expires_at=? WHERE id=?""", (args.owner, now, now + LEASE_SECONDS, key))
+        claimed = ticket(db, key)
+        event(db, claimed, now, action, args.owner, "resumed from expiry" if row["state"] == "active" else "")
+        return report(claimed, now)
+
+    row = ticket(db, args.id)
+    if (row["state"] != "active" or row["owner"] != args.owner
+            or row["epoch"] != args.epoch or row["expires_at"] <= now):
+        raise ValueError("lease no longer current; stop this ticket and inspect its owner and handoff")
+    if action == "checkpoint":
+        db.execute("UPDATE tickets SET expires_at=?, handoff=? WHERE id=?",
+                   (now + LEASE_SECONDS, args.note, args.id))
+    else:
+        state = "done" if action == "close" else "open"
+        db.execute("UPDATE tickets SET state=?, owner=NULL, expires_at=NULL, handoff=? WHERE id=?",
+                   (state, args.note, args.id))
+    event(db, row, now, action, args.owner, args.note)
+    return report(ticket(db, args.id), now)
+
+
+def main():
+    args = arguments()
+    path = board_path(args.repo)
+    if not path.exists() and args.action in ("list", "show"):
+        if args.action == "show":
+            raise ValueError(f"unknown ticket {args.id!r}")
+        return {"catalog_revision": 0, "utc": utc(time.time()), "tickets": []}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # This ledger is live process coordination, shared independently of the checked-out branch.
+    try:
+        with (path.parent / ".gitignore").open("x") as ignore:
+            ignore.write("/.gitignore\n/tickets.sqlite3\n/tickets.sqlite3-*\n")
+    except FileExistsError:
+        pass
+    db = sqlite3.connect(path, timeout=15)
+    db.row_factory = sqlite3.Row
+    try:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(SCHEMA)
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            result = run(db, args, int(time.time()))
+        if args.action in ("claim", "checkpoint", "close", "release"):
+            result["project_mandate"] = (
+                "Read the current RESEARCHER.md and repository instructions for the goal, "
+                "research allocation and proof priorities. Apply allocation changes at the next ticket pull."
+            )
+        return result
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main(), indent=2))
+    except (ValueError, sqlite3.Error, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

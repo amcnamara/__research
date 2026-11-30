@@ -1,0 +1,4 @@
+interface:
+  display_name: "Start Researcher Supervisor"
+  short_description: "Audit hourly, align research, and check the ticket reserve"
+  default_prompt: "Use $start-researcher-supervisor with this project's SUPERVISOR.md for hourly audits, half-hour alignment and ticket reserve checks at :15 and :45 UTC."
