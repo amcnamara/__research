@@ -255,7 +255,8 @@ def physical_checks():
         assert before is not None and after is not None
         assert len(printed) == (405000 if decorated else 307800)
         assert before.old_loss == 2 and before.costs == general.costs == (10, 10)
-        assert before.length == after.length == general.length == 5 and general.method == "signed triangles"
+        assert before.length == after.length == general.block_length == 5
+        assert general.method == "signed triangles"
         assert len(after.clauses) == len(rows)
         cert = terminal_paths(after.clauses)
         assert len(cert.paths) == len(cert.cut) == 4
