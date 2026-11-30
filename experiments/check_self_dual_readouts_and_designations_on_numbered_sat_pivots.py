@@ -2,9 +2,11 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction as F
+from hashlib import sha256
 from itertools import product
 from math import comb
 from random import Random
+from struct import pack
 
 from check_a_pivot_switch_for_three_genuine_sat_evaluations import supported_packet
 from check_optimized_pivots_after_three_nearest_sat_repairs import recovered_repairs
@@ -18,11 +20,13 @@ from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_
 from self_dual_readouts_of_three_numbered_sat_evaluations import (
     complete_readouts, numbered_slot_readouts, table_value,
 )
+from three_nearest_evaluations_on_numbered_sat_banks import numbered_slot_words
 
 
 BASE_COSTS = (0, 960, 0, 960, 0, 960, 0, 960, 960, 0, 960, 0, 960, 0, 960, 0)
 PIVOTAL_COSTS = (576, 320, 320, 576, 320, 576, 0, 0, 0, 0, 576, 320, 576, 320, 320, 576)
 OTHER_COSTS = (640, 320, 320, 640, 320, 640, 0, 960, 960, 0, 640, 320, 640, 320, 320, 640)
+FOUR_FRAME_COSTS = (448, 320, 320, 448, 320, 448, 448, 0, 0, 448, 448, 320, 448, 320, 320, 448)
 
 
 def numbered_checks():
@@ -64,6 +68,35 @@ def numbered_checks():
                 native_words += 1
                 printed_rows += len(printed)
     return native_words, printed_rows
+
+
+def four_frame_checks():
+    rows = supported_packet(pivotal=True, include_second_frame=True)[0]
+    reports = []
+    for decorated, digest in ((False, "364c2b0e0d741705"), (True, "84d8af31199d2fdc")):
+        printed = [tuple(reversed(c)) for block in print_native(rows, decorated)[2] for c in block]
+        Random(82311).shuffle(printed)
+        assert sha256(b"".join(pack("<iii", *c) for c in printed)).hexdigest().startswith(digest)
+        public = numbered_slot_words(printed)
+        record, mode = record_from_native(printed)
+        assert mode == decorated and public.tested_lengths == (2,)
+        first = [pair[0][0] for pair in public.readouts[:3]]
+        candidates = complete_readouts(printed, record, mode, first)
+        assert candidates.scores == FOUR_FRAME_COSTS
+        for i in range(16):
+            assert literal_score(printed, candidates.word(i)) == candidates.scores[i]
+        exterior = {abs(v) for row in record.rows for v in row[1:]}
+        for flip, (full, cost) in enumerate(candidates.pair(6)):
+            a, b, c = [pair[flip][0] for pair in public.readouts[:3]]
+            assert all(full[v] == (a[v] ^ b[v] ^ c[v]) for v in exterior)
+            assert literal_score(printed, full) == cost == 448
+        assert all(literal_score(printed, full) == price == 0 for full, price in public.readouts[3])
+        reports.append((len(printed), digest, candidates.best_table(), candidates.scores))
+
+    worst = tuple(map(max, zip(BASE_COSTS, PIVOTAL_COSTS, OTHER_COSTS, FOUR_FRAME_COSTS, strict=True)))
+    assert min(worst) == 320
+    assert [i for i, c in enumerate(worst) if c < 360] == [2, 4, 11, 13]
+    return reports
 
 
 def spectral_options(labels, table):
@@ -252,6 +285,7 @@ def communication_prices():
 
 if __name__ == "__main__":
     print("Semantic complete words and literal clause evaluations", numbered_checks())
+    print("Four-frame raw hashes and all scores after named exterior XOR", four_frame_checks())
     print("Right questions, coincident inputs, cancelled and surviving triples, collision", right_query_tests())
     print("Finite menus and linear codes", menu_checks())
     print("2000-coordinate rational bounds and solved designated comparisons", communication_prices())
