@@ -26,7 +26,7 @@ def block_lengths(pivots):
     return sorted(set(small) | {pivots//d for d in small}, key=lambda d: (d != 2, -d))
 
 
-def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3):
+def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3, fit_counts=fit_measured_cuts):
     """Use only the original private numbering. Every returned bit is literally scored."""
     if type(state_power) is not int or state_power < 1:
         raise ValueError("expected a positive enumeration exponent")
@@ -57,7 +57,7 @@ def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3):
             else:
                 coords = candidate_coords
             counts = dict(sorted(bank_counts(stars, coords, all_pairs).items()))
-            fit = fit_measured_cuts(counts, limit)
+            fit = fit_counts(counts, limit)
             if all_pairs:
                 priced = price_orientations(counts, fit.pieces, fit.word)
                 types, errors = priced.word, priced.loss
