@@ -17,7 +17,7 @@ Each pair belongs to one cell, so choosing local minimizing assignments simultan
 \[
         (1-t_1)(1-t_2)(1-t_3)(1-t_4t_5).
 \]
-This costs one if both four-way disjunctions fail. Counting a failure in each disjunction would charge two at the all-false boundary. The checker evaluated all 98,304 literal assignments across 768 corner/sign frames, including 768 instances of this overcharge.
+The price is one exactly when at least one of the two four-way disjunctions fails. Counting a failure in each disjunction would charge two at the all-false boundary. The checker evaluated all 98,304 literal assignments across 768 corner/sign frames, including 768 instances of this overcharge.
 
 For any signs, fair independent singleton bits give mean loss \(3/32\) per active cell because the five neighbors are distinct. Fix each bit at the smaller conditional mean on its incident cells. Then restore the best pair assignment. This takes linear time after recognition and loses at most \(\lfloor3a/32\rfloor\) old clauses when \(a\) cells are active, out of five old clauses per cell. The guarantee applies to the original unamplified source. A fixed positive old loss density is precisely the gap amplified by the folded test.
 
