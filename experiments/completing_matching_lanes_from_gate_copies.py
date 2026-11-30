@@ -42,6 +42,44 @@ def flip_envelope(clause, position, names, bit):
     return FlippedOccurrence(site,external,owners,upper,size,tuple(int(r*size) for r in rates))
 
 
+def weighted_supports(neighbors, costs, degree):
+    """List each connected subset with total occurrence degree within the budget."""
+    for root,cost in enumerate(costs):
+        if not 0 < cost <= degree:
+            continue
+        start = frozenset({root})
+        seen = {start}
+        pending = [(start,cost)]
+        while pending:
+            support,used = pending.pop()
+            yield support
+            boundary = set().union(*(neighbors[v] for v in support))-support
+            for v in boundary:
+                if v <= root or used+costs[v] > degree:
+                    continue
+                extension = support | {v}
+                if extension not in seen:
+                    seen.add(extension)
+                    pending.append((extension,used+costs[v]))
+
+
+def support_log_coefficients(neighbors, costs, induced_series, degree):
+    if type(degree) is not int or degree < 0:
+        raise ValueError("nonnegative truncation order required")
+    @cache
+    def local_log(support):
+        return log_series(induced_series(support,degree))
+    result = [Fraction(0)]*(degree+1)
+    for connected in weighted_supports(neighbors,costs,degree):
+        cost = sum(costs[v] for v in connected)
+        for smaller in subsets(connected):
+            sign = (-1)**(len(connected)-len(smaller))
+            coeff = local_log(smaller)
+            for j in range(cost,degree+1):
+                result[j] += sign*coeff[j]
+    return result
+
+
 class GateCopyLaw(MostlyInactiveGuard):
     """A complete common guard word and one variable-gate bit per old name are supplied."""
 
@@ -135,24 +173,7 @@ class GateCopyLaw(MostlyInactiveGuard):
         return estimate
 
     def weighted_supports(self, degree):
-        """List each connected subset with total occurrence degree within the budget."""
-        for root,cost in enumerate(self.degrees):
-            if not 0 < cost <= degree:
-                continue
-            start = frozenset({root})
-            seen = {start}
-            pending = [(start,cost)]
-            while pending:
-                support,used = pending.pop()
-                yield support
-                boundary = set().union(*(self.neighbors[v] for v in support))-support
-                for v in boundary:
-                    if v <= root or used+self.degrees[v] > degree:
-                        continue
-                    extension = support | {v}
-                    if extension not in seen:
-                        seen.add(extension)
-                        pending.append((extension,used+self.degrees[v]))
+        return weighted_supports(self.neighbors,self.degrees,degree)
 
     def induced_series(self, support, degree):
         """Sum all occurrence configurations in this set against the fixed physical exterior."""
@@ -171,20 +192,7 @@ class GateCopyLaw(MostlyInactiveGuard):
         return tuple(Fraction(v,reference) for v in coeff)
 
     def log_coefficients(self, degree):
-        if type(degree) is not int or degree < 0:
-            raise ValueError("nonnegative truncation order required")
-        @cache
-        def local_log(support):
-            return log_series(self.induced_series(support,degree))
-        result = [Fraction(0)]*(degree+1)
-        for connected in self.weighted_supports(degree):
-            cost = sum(self.degrees[v] for v in connected)
-            for smaller in subsets(connected):
-                sign = (-1)**(len(connected)-len(smaller))
-                coeff = local_log(smaller)
-                for j in range(cost,degree+1):
-                    result[j] += sign*coeff[j]
-        return result
+        return support_log_coefficients(self.neighbors,self.degrees,self.induced_series,degree)
 
     def partition_bounds(self, tolerance):
         """Deterministic outward relative bounds on this single clamped partition."""
