@@ -99,7 +99,7 @@ def primary_exterior(primary_rows, old_word=majority_word):
     return {v: raw[abs(w)] ^ (w < 0) for v, w in indices.signed_name.items()}
 
 
-def closest_numbered_word(printed, old_word=majority_word):
+def closest_numbered_word(printed, old_word=majority_word, *, read_primary=primary_exterior):
     """Return the lowest literal cost seen, saving both the named word and its score."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
@@ -127,7 +127,7 @@ def closest_numbered_word(printed, old_word=majority_word):
             pass
         for rows, fixed in options:
             try:
-                indexed = primary_exterior(rows, old_word) | fixed
+                indexed = read_primary(rows, old_word) | fixed
                 exterior = {v: indexed[quotient.coordinates[v][0]] ^ quotient.coordinates[v][1]
                             for v in names}
                 for flip in (0, 1):

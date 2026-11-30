@@ -36,7 +36,7 @@ class IndexQuotient:
     weights: Counter
 
 
-def remove_indices(weights, *, omit_connectors=True):
+def remove_indices(weights, *, omit_connectors=True, match_names=None):
     """Input is the multiset of pairs of signed banks from the preceding Pauli quotient."""
     edges = defaultdict(Counter)
     for star, weight in weights.items():
@@ -71,6 +71,8 @@ def remove_indices(weights, *, omit_connectors=True):
                 local_index[v] = (scope, j)
         first = blocks[0]
         scopes.append(blocks)
+        if match_names is not None:
+            continue
         for j, block in enumerate(blocks):
             witness = blocks[1 if j != 1 else 2]
             lookup = {frozenset(edges[u].keys() & witness): u for u in first}
@@ -128,7 +130,10 @@ def remove_indices(weights, *, omit_connectors=True):
                     stack.append(j)
                 elif index[j] != image:
                     raise ValueError("inconsistent index permutation around a scope cycle")
+    aligned = {v: index[i][j] for v, (i, j) in local_index.items()}
+    if match_names is not None:
+        signed_name = match_names(core, scopes, aligned)
     result = Counter()
     for star, weight in core.items():
         result[projected_signature(star, signed_name)] += weight
-    return IndexQuotient(signed_name, {v: index[i][j] for v, (i, j) in local_index.items()}, result)
+    return IndexQuotient(signed_name, aligned, result)
