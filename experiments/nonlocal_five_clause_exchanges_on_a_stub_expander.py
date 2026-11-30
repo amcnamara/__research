@@ -31,7 +31,7 @@ class ExchangedSource:
     changed: frozenset
 
 
-def exchanged_source(side, spacing, *, old_gauge=None):
+def exchanged_source(side, spacing, *, old_gauge=None, swap_both=False):
     if type(spacing) is not int or spacing < 2:
         raise ValueError("separate consecutive active cores by at least two path steps")
     permutations = stub_permutations(side)
@@ -39,11 +39,14 @@ def exchanged_source(side, spacing, *, old_gauge=None):
     cores = spacing*len(active)
     before = old_chain(cores)
     rows = list(before)
-    for j, permutation in enumerate(permutations, 3):
+    for j, (permutation, other_permutation) in enumerate(zip(permutations, reversed(permutations)), 3):
         for r,i in enumerate(active):
             index = 5*i+j
             a, b, c = rows[index]
             dest = active[permutation[r]]
+            if swap_both:
+                other = active[other_permutation[r]]
+                b = (1 if b > 0 else -1)*(3*other+2)
             rows[index] = a, b, (1 if c > 0 else -1)*(3*dest+3)
     rng = Random(old_gauge)
     switches = set() if old_gauge is None else {v for v in range(1, 3*cores+1) if rng.getrandbits(1)}
@@ -64,6 +67,7 @@ def exchange_inventory(source, *, subset=None, heavy=192, seed=9053, opposed=Tru
     selected = set(range(len(source.active))) if subset is None else set(subset)
     if not selected or not selected <= set(range(len(source.active))):
         raise ValueError("expected active stub indices")
+    active_homes = {source.active[r] for r in selected}
     first = source.active[min(selected)]
     shift = len(source.witness)
     frozen = tuple((1 if v > 0 else -1)*(shift+abs(v)) for v in source.rows[5*first+2])
@@ -76,9 +80,10 @@ def exchange_inventory(source, *, subset=None, heavy=192, seed=9053, opposed=Tru
     for r in sorted(selected):
         i = source.active[r]
         append_link(5*i+2, 5*i, heavy, opposed and i == first)
-        for j, permutation in enumerate(source.permutations, 3):
-            if permutation[r] in selected:
-                dest = source.active[permutation[r]]
-                append_link(5*i+2, 5*i+j, 1)
-                append_link(5*dest+2, 5*i+j, 1)
+        for j in (3, 4):
+            chart = 5*i+j
+            homes = dict.fromkeys((abs(v)-1)//3 for v in source.rows[chart])
+            if all(home in active_homes for home in homes):
+                for home in homes:
+                    append_link(5*home+2, chart, 1)
     return encode_frames(proto, seed)

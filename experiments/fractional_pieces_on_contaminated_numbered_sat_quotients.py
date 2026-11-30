@@ -57,12 +57,14 @@ class Packing:
     dual: dict
 
 
-def fractional_packing(row_weights, values, starts=(), *, tolerance=Fraction(1, 1024), use_solver=True):
+def fractional_packing(row_weights, values, starts=(), *, tolerance=Fraction(1, 1024), use_solver=True, arity=4):
     """Produce a rational feasible packing within tolerance times total mass of optimum."""
     if not 0 < tolerance < 1:
         raise ValueError("expected a tolerance strictly between zero and one")
-    if not row_weights or any(len(set(s)) != 4 or len(s) != 4 or w <= 0 for s, w in row_weights.items()):
-        raise ValueError("expected positive weights on four distinct sites")
+    if type(arity) is not int or arity < 1:
+        raise ValueError("expected a positive uniform row arity")
+    if not row_weights or any(len(set(s)) != arity or len(s) != arity or w <= 0 for s, w in row_weights.items()):
+        raise ValueError("expected positive weights on distinct sites of the given arity")
     if any(not part or weight <= 0 for part, weight in values.items()):
         raise ValueError("expected nonempty pieces of positive internal weight")
     if not values:
@@ -89,14 +91,14 @@ def fractional_packing(row_weights, values, starts=(), *, tolerance=Fraction(1, 
     initial = max(candidates, key=lambda parts: sum(values[s] for s in parts))
     best = {s: Fraction(1) for s in initial}
     value = sum((values[s] for s in initial), Fraction())
-    # Splitting each quartet equally among its four vertices gives a feasible dual.
+    # Splitting each row equally among its vertices gives a feasible dual.
     dual = Counter()
     for scope, w in row_weights.items():
         for v in scope:
-            dual[v] += Fraction(w, 4)
+            dual[v] += Fraction(w, arity)
     sums = [sum(dual[v] for v in s) for s in menu]
     if any(price < values[s] for s, price in zip(menu, sums)):
-        raise ValueError("piece weight exceeds the available incident quartet mass")
+        raise ValueError("piece weight exceeds the available incident row mass")
     for v in vertices:
         drop = min([dual[v], *(sums[j]-values[menu[j]] for j in incident[v])])
         dual[v] -= drop
