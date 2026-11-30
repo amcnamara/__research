@@ -137,6 +137,8 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 
 ## November 30, 01:00 UTC · Connected construction and independent replay
 
+The independent old-sign audit supports the nonlocal-exchange constructor. Proper deletion, changing signed weights, arbitrary surplus trimming, complete tuple packing and cyclic tags give a primary coefficient below 1.801 at the original tolerances. The actual omission chain is priced separately. On the sparse two-permutation source the partition proof works up to $\theta=1/(37u)$ with a limiting joint native charge below $2.795P$. [Original compiler and checks](branches/the-signed-comparison-mass-of-nonlocal-sat-clause-exchanges.md)
+
 Keep the funded milestones. The signed connected theorem and the one-site counterexample change what each replay must return. For every candidate, record which input labels were used, whether its block length passed the rank checks, and the clause counts of both completed orientations. Accept by the original verifier. The rolling hourly tree cutoff is `646d572f`; `69fa89c1` and `ccc56567` are signed subsequent evidence. [Connected theorem](branches/pricing-the-measured-cuts-of-a-connected-numbered-folded-sat-quotient.md) · [Equal measured records, different verdicts](branches/native-loss-inside-an-exact-connected-quartet-fiber.md)
 
 | Seat | Decisive test during this allocation |
