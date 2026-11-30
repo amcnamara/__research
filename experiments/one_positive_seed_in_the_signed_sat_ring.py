@@ -12,7 +12,7 @@ from joint_projection_clause_forest import horn_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
 from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, recover_original
 from selecting_two_matchings_from_the_signed_sat_ring import product_choices_from_corners
-from ternary_edge_factors_from_signed_sat_clauses import edge_source_word
+from ternary_edge_factors_from_signed_sat_clauses import edge_source_word, signed_tables, table_word
 from two_preselected_sat_ring_matchings_against_hidden_heads import labels_from_short_word, shortened_parent
 
 
@@ -272,16 +272,43 @@ def recover_branch_affine(rows, requested=None):
     return recover_branches(rows, requested, parity_source_word)
 
 
-def choose_component_word(rows, requested):
-    for solver, kind in ((parity_source_word, "affine"), (edge_source_word, "ternary edge")):
-        for decode in (recover_branches, recover_one_seed):
-            try:
-                word = decode(rows, requested, solver)
-            except ValueError:
-                continue
-            status = "inconsistent" if word is None else "decoded"
-            return word, f"{status} {kind} source"
-    return None, "sparse initial failures"
+def recover_direct_edge_word(rows, required):
+    work, owner, padding = read_split(rows)
+    tables = signed_tables(work)
+    pinned = {owner[v] for v in required}
+    constrained = {}
+    for scope, allowed in tables.items():
+        high = sum(1 << j for j, v in enumerate(scope) if v in pinned)
+        consistent = sum(1 << x for x in range(8) if x & high == high)
+        constrained[scope] = allowed & consistent
+    source = table_word(constrained)
+    mode = "decoded direct edge source"
+    if source is None and pinned:
+        source = table_word(tables)
+        mode = "conflicting direct roots"
+    if source is None:
+        return None, "inconsistent direct edge source"
+    full = {v: source[g] for v, g in owner.items()} | dict.fromkeys(padding, 0)
+    if any(not any(full[abs(v)] ^ (v < 0) for v in row) for row in rows):
+        raise ArithmeticError("the restored direct word fails the received parent")
+    return full, mode
+
+
+def choose_component_word(rows, required):
+    if len(required) <= 1:
+        requested = next(iter(required), None)
+        for solver, kind in ((parity_source_word, "affine"), (edge_source_word, "ternary edge")):
+            for decode in (recover_branches, recover_one_seed):
+                try:
+                    word = decode(rows, requested, solver)
+                except ValueError:
+                    continue
+                status = "inconsistent" if word is None else "decoded"
+                return word, f"{status} {kind} source"
+    try:
+        return recover_direct_edge_word(rows, required)
+    except ValueError:
+        return None, "sparse initial failures"
 
 
 def heads_for_word(rows, word, required_heads=()):
@@ -344,7 +371,7 @@ def acquire_horn_heads(counts, *, required_heads=()):
     modes = set()
     for rows in parts.values():
         fixed = {a for row in rows for a in row if a in required}
-        word, mode = choose_component_word(rows, next(iter(fixed), None))
+        word, mode = choose_component_word(rows, fixed)
         modes.add(mode)
         if word is not None:
             decoded.update(word)
