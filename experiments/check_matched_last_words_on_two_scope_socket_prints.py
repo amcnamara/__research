@@ -296,7 +296,7 @@ def matched_native_packet(rules, inverse):
     return packet
 
 
-def matched_native_control(rules, inverse):
+def matched_native_control(rules, inverse, *, inspect_print=None):
     sizes, _, _, labels = inverse
     packet = matched_native_packet(rules, inverse)
     rows, copies = packet.rows, packet.copies
@@ -330,6 +330,8 @@ def matched_native_control(rules, inverse):
         full, cost = matching_last_numbered_word(printed)
         assert cost == literal_score(printed, full) == 0
         reports.append((len(printed), len(stars), tuple(costs), cost))
+        if inspect_print is not None:
+            inspect_print(printed)
     return sizes, len(packet.switches), reports
 
 

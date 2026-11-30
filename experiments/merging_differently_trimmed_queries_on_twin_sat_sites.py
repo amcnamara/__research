@@ -1,7 +1,7 @@
 """Identify oriented query classes from two tiers of observed hypergeometric conditionals."""
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import cache, partial
 from math import comb
@@ -32,6 +32,7 @@ class OrientedClasses:
     child_events: int
     distinct_means: int
     pure_events: int
+    fresh_laws: dict = field(default_factory=dict)
 
 
 def oriented_alias_classes(observed, anchor_size, threshold):
@@ -94,8 +95,8 @@ def oriented_alias_classes(observed, anchor_size, threshold):
         for j in ids:
             for side in (0, 1):
                 union[side].update(means[j][side])
-    supports = {tuple(map(frozenset, arms)) for arms in groups.values()}
-    return OrientedClasses(supports, len(extensions), len(moments), len(means), pure)
+    fresh_laws = {tuple(map(frozenset, arms)): means[root] for root, arms in groups.items()}
+    return OrientedClasses(set(fresh_laws), len(extensions), len(moments), len(means), pure, fresh_laws)
 
 
 def twin_numbered_word(printed, repetitions, old_word=majority_word):

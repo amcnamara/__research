@@ -11,20 +11,19 @@ from reading_folded_sat_domains_after_support_erasing_trims import retained_numb
 from replaying_cut_orientations_on_the_numbered_folded_quotient import lift_literal_word
 
 
-def enough_balanced_vertices(sites, adjacency, removed, required):
-    """A balanced signed component admits both orientations and an unbalanced one admits neither."""
+def balanced_components(sites, adjacency, removed):
+    """Yield the connected components admitting a parity potential, with omissions fixed."""
     values = {}
-    count = 0
     for start in sites:
         if start in removed or start in values:
             continue
         values[start] = 0
         pending = [start]
         balanced = True
-        size = 0
+        component = []
         while pending:
             vertex = pending.pop()
-            size += 1
+            component.append(vertex)
             for other, parity in adjacency[vertex]:
                 if other in removed:
                     continue
@@ -36,9 +35,16 @@ def enough_balanced_vertices(sites, adjacency, removed, required):
                     values[other] = expected
                     pending.append(other)
         if balanced:
-            count += size
-            if count >= required:
-                return True
+            yield component
+
+
+def enough_balanced_vertices(sites, adjacency, removed, required):
+    """A balanced signed component admits both orientations and an unbalanced one admits neither."""
+    count = 0
+    for component in balanced_components(sites, adjacency, removed):
+        count += len(component)
+        if count >= required:
+            return True
     return False
 
 
