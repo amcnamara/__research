@@ -1,0 +1,2243 @@
+family	subject	title
+001	1	Cyclotomic signs and torsion-point tests for Boolean formulas
+002	1	When ternary star elimination leaves a binary Gauss sum
+003	3	Projective charts and algebraic specialization for clause systems
+004	3	All projective-line triples force every native profile coordinate
+005	3	Deciding SAT from one projective support bit per sample
+006	3	Estimating the native mean at the scale of the uncertain projective points
+007	3	Exact mixed projective scores from empty faces
+008	3	Full native filling at a rare prescribed projective line
+009	3	Full native generation on projective blocks with independent shared points
+010	3	Full native sampling through the projective-line decoding radius
+011	3	Full native transport through measured weak projective points
+012	3	Numerical reads for a balanced projective support bit
+013	3	One random parity of a numerical projective score suffices for integer counting
+014	3	Predicting support when an adversary fixes some projective activities
+015	3	Projective cancellation on a connected parity-share path
+016	3	A minimum cut for hereditary projectives and hardness for projective-injectives in global dimension two
+017	3	A projective search at surplus one
+018	3	Ternary product tags with arbitrary correlated fibers
+019	3	Projective truth counts force the literal print under any balanced map
+020	3	Reading the hidden cut graph from unpinned projective signs
+021	3	Recovering a projective quartet print from its scalar loss histogram
+022	3	Grouping specified cubic shifts by projective maps
+023	3	Arbitrary quadratic jets at separated projective centers
+024	3	Sign alignment and the actual projective score on clause trees
+025	3	Support of a projective witness score across shared variables
+026	3	Weak parity predictions of a projective score above the visible zero baseline
+027	8	Convex hulls and marginal geometry of Boolean codes
+028	8	Reading the whole clause-loss polytope in a complete distance table
+029	8	Arbitrary model polytopes at the supplied three-hole packing
+030	14	Transferring arithmetic circuit lower bounds to Boolean evaluation
+031	14	Counting and witness search by algebraic deformation
+032	14	Compiling affine clauses and shared linear forms
+033	14	Signed Group Feedback Vertex Set and completion of the surviving SAT banks
+034	14	Numbering folded SAT queries and recovering signed clause occurrences
+035	14	Recovering folded table labels and testing majority repairs
+036	14	Matching signed fork requests and projecting the remaining SAT clauses
+037	14	Constructing SAT words on numbered cuts and sparse expanding quotients
+038	14	Extracting native SAT words from weighted bank comparisons
+039	14	Value estimation and relaxation gaps for weighted constraint satisfaction
+040	14	Lower bounds for Boolean circuits and restricted computational models
+041	14	Exact cover, matching permissions and the complexity of completions
+042	14	Correcting and decoding sparse parity syndromes
+043	14	Isolation, oracle access and certificates for search
+044	14	Space and information retained by histories of Boolean computations
+045	14	Transfers between uniform SAT witnesses, decision and physical sampling
+046	14	Decision bits on guarded first-edge and four-row SAT reductions
+047	14	Affine restrictions and parity queries for Boolean search
+048	14	Witness tests under circuit wiring and local SAT gadgets
+049	14	Physical access to spins and certificates on compiled SAT grids
+050	14	Recovering tours and ordered witnesses from local measurements
+051	14	Constraint consistency and local rounding on folded SAT encodings
+052	14	Decision and construction on signed NAE constraint systems
+053	14	Behavior of signed Horn heads under nomination and component completion
+054	14	Boolean majority closure and binary projections of signed local constraints
+055	14	A balanced decision of large rank in every affine basis
+056	14	A clause forest after bounded exact variable elimination
+057	14	A degree-four test of shared XOR gates on the ordinary signed gap
+058	14	A deterministic adverse private-edge order at the least legal spacer
+059	14	A deterministic adverse cycle layout at every original strength
+060	14	A dual-word certificate for the NO side of certified full-support search
+061	14	A raw native witness after one affine sweep at logarithmic ordinary girth
+062	14	A finite supporting line for the degree-thirty pivot price
+063	14	A known cut size and one reservoir edge for terminal inference
+064	14	A fixed native SAT gap for each extra ternary table
+065	14	A fixed positive mismatch weight preserves the first-edge SAT readout
+066	14	A fixed-strength readout from the two physical port endpoints
+067	14	A locally feasible NAE prefix that excludes every passing word
+068	14	Reading one occurrence port under a geometric field
+069	14	A hard observation cell for witness-dependent proof names
+070	14	A hidden clone class after four disjoint signed SAT triangles
+071	14	Reading SAT from a reservoir bond at one specified total energy
+072	14	A physical parity read on repeated circular sixty-site scopes
+073	14	A named word across a small two-edge cut of the balanced print
+074	14	A perfect microscopic word in logarithmic native phase depth
+075	14	A numerical robust Max-2SAT bound for a whole-star fiber
+076	14	A parity-loss saddle for strict repair on the original vote layers
+077	14	A perfect word from a supplied masked folded-code printer
+078	14	A physical field in the second spacer coefficient
+079	14	A fixed positive density of opposite signs removes the passing affine phase
+080	14	A positive crossing round over hard path parity tables
+081	14	One shared parity controls an extensive cubic residual on the grid
+082	14	A quantitative reset at the full cold decoding penalty
+083	14	A regular exterior shore in the randomized balanced gap reduction
+084	14	A reserved sign detected by the published extreme-mode rule
+085	14	A robust quantum oracle separation would decide the conditional objective
+086	14	A physical SAT decision beyond any fixed spacer order
+087	14	A short interval of single-port queries on the full SAT image
+088	14	Six and seven occurrences at the original signed-clause cutoff
+089	14	Recovering a SAT word from one shore of each exterior component
+090	14	A single native parity reprint with a known passing word
+091	14	A six-percent signed type advantage passes the genuine folded SAT verifier
+092	14	A spectral gap beyond single-cell contraction on the frustrated grid
+093	14	A ternary root prediction for the only positive SAT clause
+094	14	Three adjacent gate clauses defeat a dense pairwise source law
+095	14	A weak start and a passing next draw from the numbered signed folded SAT print
+096	14	A wrong left dictator defeats every odd right proof on a satisfiable SAT image
+097	14	Acquiring compatible words on two-site exteriors from the signed clauses
+098	14	How many clause orders must a witness producer read?
+099	14	Acquiring a raw-site marginal on signed native bundle subdivisions
+100	14	The number of activation patterns needed on equality triangles
+101	14	Active selector components before a late cold pass
+102	14	Finite active-site minima and an unrestricted NP-oracle sign estimate
+103	14	Adaptive pins along implication chains
+104	14	Decision reductions with adaptive affine queries and local row masks
+105	14	Learning witness equations on pinned mask faces
+106	14	Adaptive addresses in guarded syndrome generation
+107	14	Native loss through the physical selector reversal
+108	14	Reading the signs of a near-square SAT parity restriction
+109	14	Adaptive ordering, resets and the source moment readout
+110	14	Binary readouts from independent nonlinear blocks
+111	14	Local data sketches with an address that can move under the hidden shift
+112	14	Low bits from two flattenings of the clause tensor
+113	14	Adjacent center and bridge predictions raise the XOR edit threshold
+114	14	Deterministic adverse orders for every supplied cycle-role allocation
+115	14	Pricing the physical row mean by average loss on original words
+116	14	Constructing a bad affine perturbation at a specified power without a hardwired table
+117	14	Certified active parities from complementary guard demands
+118	14	Synthesizing a syndrome phase from permitted error sets
+119	14	What global parity observations reveal in the positive-leaf reduction
+120	14	Which joint averages of isolated mask outputs reveal a witness?
+121	14	Recovering original words from many correlated binary settings
+122	14	What an affine source proposal must preserve on the signed NAE image
+123	14	Which affine offsets can make an instance unsatisfiable?
+124	14	An affine orbit test for choosing a native pair relation
+125	14	Marked exact-one search from shared parity observations
+126	14	How many native parities can propagate from a shallow affine slice?
+127	14	Constructing and lower-bounding side coefficients of one affine product
+128	14	Fine sign density is SAT-hard with easy search and exact sampling on every affine section
+129	14	Formula-selected affine groups and a two-direction rank obstruction at the specified shift
+130	14	An effective deterministic sign-density estimator for every binary affine system
+131	14	Sign density under affine shortening and binary matroid minors
+132	14	Choosing assignment lists from the parity information in the clauses
+133	14	Affine span of ordinary clauses inside a parity state
+134	14	Extensive aligned record evidence on the cold triangle laps
+135	14	One rigid native mask instance defeats low-degree calculus over every field
+136	14	A fixed-fraction repair barrier for every admissible zero gauge
+137	14	All parity checks in a switched matching-error decoder
+138	14	Almost-odd honest words and interpolation between the two pivot polarities
+139	14	Exact inference from alternating cycles and binary local constraints
+140	14	Alternating heads in native phase circuits with a common anchor
+141	14	Constructing a route from a cubic two-factor
+142	14	Honest words and strict verifier gaps on covers of the same compact components
+143	14	An optimal exterior cut can pass or fail the signed pivot verifier
+144	14	An ordered old formula from the anonymous physical reference
+145	14	An ordinary uniform shuffle typically defeats physical cycle histograms
+146	14	An unpinned occurrence bit on a connected SAT extension
+147	14	Two-spin expectations certify the native loss of a global variational state
+148	14	A linear flatness gap for pure clause states
+149	14	A single pinned port array can select the hard residual
+150	14	Approximate q-Horn deletion on the recovered raw SAT clauses
+151	14	Effective sign density for a bounded sum of arbitrary quadratic product jets
+152	14	Attaining and rounding words in the received robust names
+153	14	Propagating added signed clauses through matched choices
+154	14	The average and pointwise projective support bit on a fixed affine family
+155	14	Marked cut subtraction with a squared Euclidean metric and large compatible local cut laws
+156	14	Directed cut rank separates witness search, completion parity and completion feasibility
+157	14	Enforcing integer balance after the binary cycle relaxation
+158	14	Two or three occurrences in balanced four-site equations
+159	14	Balanced clique hazards and circuits with located permissions
+160	14	Extensive correlations across balanced cuts of the physical cycle source
+161	14	Forest rounding on the balanced ten-symbol verifier
+162	14	Four selected representatives suffice for the large balanced type sets
+163	14	How many signed rows can remain after a balancing deletion on the complete SAT inventory?
+164	14	What linear reweighting and syndrome conditioning can recover on the coloring residual
+165	14	The sharp loss threshold for Max-3SAT with a bounded pivot shore
+166	14	Shared variable choices in a balanced projection verifier
+167	14	A deterministic algorithm for all balanced supports with three readouts
+168	14	Three readouts on an arbitrary balanced two-type graph
+169	14	Batched polynomial queries for a genuinely failed clause
+170	14	A deterministic advantage on every satisfiable full cyclic clause table
+171	14	Computing low binary digits of physical minimum-word counts
+172	14	Binary free lists under the square-basis certificate
+173	14	Binary state updates with a signed native input
+174	14	A strict gap for three observed copies of a binary terminal law
+175	14	Binding bounded wire errors with one physical trit
+176	14	Reading the named spin pair from bipartite bond configurations
+177	14	Bipartite source, disjoint cycles and cocycles
+178	14	The exact field of bipartite tied-weight cut projections
+179	14	Bit cost of the public signed SAT count reader on every numbered divisor
+180	14	Blind parity bases on sources where every witness is near parity
+181	14	Both cold selector basins at every original benchmark strength
+182	14	Which four-terminal color relations can a pinned cubic disk realize?
+183	14	A source word from a boundary spin matrix
+184	14	A finite coordinate test for all-power robustness at every fixed Boolean degree
+185	14	Bounded independence for deciding the actual physical energy
+186	14	Bounding the unpinned row mean by two intact partitions
+187	14	Product evaluations on hidden series-parallel trees
+188	14	Fixed-rank readouts across arbitrary trees of parity blocks
+189	14	Broadcasting marker orientations on the native alternating cycle
+190	14	The cost of cancellation on repeated native masks
+191	14	Canonical acceptance estimates on every succinct gap input
+192	14	Canonical polynomials of strict two-state decisions
+193	14	Repairing the centers and bridges of a chain of XOR stars
+194	14	When classical transcripts certify a quantum-assisted SAT search
+195	14	A verifiable bound on the difference between parity error and raw loss
+196	14	Certifying one hidden witness after coherent sign reads
+197	14	Certifying the physical mean after edits to the original clauses
+198	14	Changing the old SAT signs before selecting a numbered block
+199	14	When can a three-dimensional clause frame produce a pure state?
+200	14	Characteristic-two activities on every native SAT helper
+201	14	Charge moments and perfect completions on the signed Euler pivot source
+202	14	Integer cutting planes for projected wildcard agreement
+203	14	Packing charged wildcard profiles across raw SAT blocks
+204	14	Signed color potentials on overlapping folded SAT domains
+205	14	Checking the free copy of the fixed-strength endpoint ring
+206	14	Checking the true syndrome and the hot weights of the retained SAT rows
+207	14	Choosing affine boundary laws by their exact mean native loss
+208	14	Selecting a clause state from the forbidden patterns
+209	14	Choosing compatible local words on the complete balanced printer
+210	14	Choosing native regions by their conflicting boundary demands
+211	14	Choosing pivot polarities before completing the exterior word
+212	14	Choosing the Hamming radius of a certified exterior cut
+213	14	Three parity labels on a two-in/two-out circulation
+214	14	A slow initial phase of the raw clause-label chain
+215	14	Optimal local parity choices and the cost of representing nonlinear witnesses
+216	14	A clause-addressed fingerprint of the actual SAT loss
+217	14	Native passage from a fair start requires polarized clone clouds on the genuine folded SAT lift
+218	14	Cluster recoloring from one unavoidable wall
+219	14	What strong parity tags do to clause evolution
+220	14	Reading an isolated word from coded single-site excitations
+221	14	Coherent anchor pulses on matched native verifier covers
+222	14	Coherent projections of the original clauses at a tilted Boolean basis
+223	14	Coherent current sectors for the named terminal sign
+224	14	Coherent solution fibers with identical small reduced density matrices
+225	14	Coherent indexed reads of signed XOR clauses
+226	14	Recovering a live word from global periods of a private determinant
+227	14	Coherent preparation of length-weighted spanning trees
+228	14	Coherent point checks and signed-cell queries on one hidden witness
+229	14	Coherent queries to a uniquely violated cubic charge
+230	14	Coherent queries to every wire of a masked linear sketch
+231	14	Coherent readout of a certified full-support syndrome state
+232	14	How much may an instrument rewrite the syndrome before emitting a marked SAT word?
+233	14	Wildcard conflicts, selector compression and pinned integer consistency
+234	14	A cold partition estimate with shared private junctions
+235	14	A microscopic cold start enters the raw Hamming shell
+236	14	Reading a withheld cold parity and constructing a native word on a hidden circular ladder
+237	14	Leaving the empty signed-star current in one collective update
+238	14	Collective measurements of two masked energy queries
+239	14	A barrier for collective majority moves on a regular cut lift
+240	14	Collective corrections from the original clause failures
+241	14	Testing left signs modulo right vertex switches
+242	14	Coloring omitted names to preserve native truth counts
+243	14	A common repair for a dense affine distribution near SAT
+244	14	Common-ceiling precision in the folded SAT inverse
+245	14	Evaluating prescribed determinant signs at bounded maximum flattening rank
+246	14	Comparing the old word before and after XOR padding
+247	14	Choosing opposed pairs from Boolean correlations
+248	14	Exact SAT on a full prime cyclic addition table
+249	14	Complementary cuts and positive marginals of terminal supports
+250	14	Completing active signs with unoriented groups
+251	14	Completing a fixed raw word at every original compiler strength
+252	14	What remains after fixing only the raw word on the full SAT reduction
+253	14	Completing the free fibers of dirty quartets
+254	14	Completing the padded physical ring from its old SAT word
+255	14	Recovering a native word from complex phases in the opposite-sheet kernel
+256	14	Compressing intermediate terminal tables by creation and deletion
+257	14	Pricing a label merge by the original projection-game agreement
+258	14	Computing native right extensions from projected prefix messages
+259	14	Concentrating a critical-row deficit on whole pivots
+260	14	Conditional consistency of noisy pivot interpolation
+261	14	Selecting conditional implication moments on distinct scopes
+262	14	Conditioning a shallow set of native signs preserves a large spectral tail
+263	14	Conditioned product outcomes of a cubic exact-one tensor
+264	14	Conditioning an always-negative SAT ring on positive raw bits
+265	14	Conditioning only the left moments of the signed parity verifier
+266	14	Conditioning one exterior Gram on pivot monomials
+267	14	Conditioning the physical XOR path on coupled edge parities
+268	14	How many parity observations change a rounded exterior word?
+269	14	Confinement after a late selector phase entrance from microscopic zero
+270	14	Connected residual clauses after parity extraction
+271	14	Connected measurement regions of arbitrary port rank
+272	14	Consistent comparisons for shared clause variables
+273	14	Constructing witnesses on the hidden repeated folded SAT source
+274	14	Constant-pivot witnesses on a signed five-color SAT source
+275	14	Constant threshold depth for the numbered native compiler
+276	14	Constructing translations after observing raw failures
+277	14	Constructing translated flag responses on an equitable color class
+278	14	Constructing a large regular cut from biased planted signs
+279	14	Choosing fair pair switches on the original clauses
+280	14	Correct conditional path laws can predict the YES cut density on NO
+281	14	A gap-SAT reduction whose local convex plane tests always pass
+282	14	Source correlations and classical block distributions on the guarded reduction
+283	14	Continuing a noisy physical edge away from one half
+284	14	Contracting certified corners on the original planar cubic SAT source
+285	14	Contracting charged parity blocks on the physical path
+286	14	Contracting shared planes of symmetric rank-three guards
+287	14	Copies needed to normalize one privately programmed SAT row
+288	14	How many virtual parity states can a native tester use?
+289	14	Copy cost of a full cold SAT word with the private frame discarded
+290	14	Corrected active diamonds in the fixed physical source
+291	14	Correcting Bell outcomes on the planar cubic SAT reduction
+292	14	Exact majority and remainder counts on the three frustrated laps
+293	14	Counting rounds after removing the two physical anchor literals
+294	14	Polynomial interaction odds on a complete fixed-activity reduction
+295	14	Counting SAT witnesses with constant-gap physical bit comparisons
+296	14	Counting signed edge types around a private clause cycle
+297	14	Counting width on reference hubs of arbitrary side
+298	14	Hitting affine tensors across hidden linear constraints
+299	14	A donor dictionary that preserves a supplied late law exactly
+300	14	What a low-surplus compiler would give on ordinary SAT
+301	14	Critical Peres ports for a direct native NAE gap reduction
+302	14	Critical scope count and the degree of the unsigned certificate
+303	14	Constructing the missing two-bit witness
+304	14	Deterministic witnesses for every affine coupling of binary cross products
+305	14	Recognizing a regular bipartite representative under local complementation
+306	14	Constructing source charts from maximal cubes using feasibility alone
+307	14	A quadratic character governs the cube-root value of the actual CE remainder
+308	14	The native SAT gap on fully shared, all-positive four-site blocks
+309	14	A ten-coordinate kernel for coupled powers of cubic two-output maps
+310	14	Cubic SAT witnesses in long planar tubes
+311	14	Switching a cubic clause objective after finding exceptional sites
+312	14	Curvature forests and minimum SAT loss under subdivision
+313	14	Curvature of the unequal pivot-star price
+314	14	Common clock moments satisfying every subtour cut on a complete planar image
+315	14	The local Euler coefficient as a sparse binary circulant
+316	14	Lifting Boolean proofs to the ordinary cyclic quotient
+317	14	Cyclic marks under the exact signed socket measure
+318	14	Boolean descent and primitive-fiber traces for the original CE quotient
+319	14	Deciding minimal tuple permissions and returning their native witness
+320	14	A known fallback lets passive physical comparisons decide SAT
+321	14	Listing hidden chart labels from four-way power sums
+322	14	One posterior edge under homogeneous noise on a cubic polyhedron
+323	14	Decoding noisy phase signs on full abelian addition tables
+324	14	Decoding a word from the rank of Boolean prefix moments
+325	14	Reading native word bits from group actions on sampler coins
+326	14	Recovering a source word from the private leaves around logical triangles
+327	14	Recovering right words through comparisons of pair products
+328	14	Decoding warm XOR records in one variable color
+329	14	Degree bounds for the full cold failure law
+330	14	The degree needed to keep every satisfying word near parity
+331	14	Degree needed to see any equation on the native mask and output
+332	14	The least degree of an identity on guarded SAT data
+333	14	Finding a satisfying affine flat from solution density
+334	14	Extracting a satisfying word from inverse-polynomial tag density
+335	14	Dense random projector probes on the two-port NAE ring
+336	14	Choosing affine constraints jointly on the original 3SAT clauses
+337	14	Recovering a SAT word after local coherent measurements of a syndrome state
+338	14	Descending two-site phases through crossed pivot rows
+339	14	Deciding whether a supplied clause frame admits a local improvement
+340	14	How much of the outer designation can three nearest SAT evaluations use?
+341	14	Determinantal occupation laws on signed ternary clauses
+342	14	Deterministic counts on dense frustrated triangle laps
+343	14	Deterministic counts with separated conflicting triangle records
+344	14	Deterministic proxies for a sparse quantum oracle
+345	14	Deterministic physical counts across a hard round and a positive round
+346	14	Deterministic shrinking-error clone tables for the unpinned mean
+347	14	One fixed evaluation turns binary cut predicates into parity verifiers
+348	14	Which digits of a routed ground count can carry the SAT signal?
+349	14	Diluting a connected ternary fork program at fixed native repetition
+350	14	Direct native passage with balanced half-edge signs and no repeated mark
+351	14	A single carry of a disjoint CRT product computes a witness polynomial
+352	14	Distant pair inference when every data word has a satisfying extension
+353	14	Distant pin values can reverse the same occurrence port on one satisfiable input
+354	14	Matching distinct signed fork requests on the numbered SAT input
+355	14	Dual-channel decoding for an affine bank of two-bit ORs
+356	14	Computing the compiled mean cut with one spin per clause
+357	14	One asymmetric arc captures three symmetric readouts
+358	14	How long strict repair remains near zero planted correlation
+359	14	Editing single-round draws on the positive joint path
+360	14	Editing a cold raw word before physical completion
+361	14	Eight shared states for a single corner per pivot pair
+362	14	Removing private sites in near-parity gap SAT
+363	14	Encoding SAT in two-site component projections
+364	14	Entrance to mixed selector patterns from microscopic zero
+365	14	Minority roles bias the majority projection among equally good words
+366	14	Sparse projection labels can be exponentially rare after affine conditioning
+367	14	Testing orbit Fourier readout by classical entropy difference
+368	14	Enumerating every exterior component in the balanced SAT reduction
+369	14	Equal-cut selector crosses with opposite native readouts
+370	14	Escaping the cold endpoint of the physical port window
+371	14	Editing both occurrence-port arrays on the doubled incidence image
+372	14	Filtering planar cycles by the Euler characteristic of a face coloring
+373	14	Orientation-sensitive gain of a single Euler tour
+374	14	A cubic obstruction on the triangular prism
+375	14	Even pair multiplicities at five occurrences
+376	14	Eventual verified passage from separate strict-repair components
+377	14	Every adversarial ternary predicate on one critical support
+378	14	Every whole-star order has a wide interface on the spaced SAT lift
+379	14	Exact selection among charts with small polymer activities
+380	14	Exact conditional sampling with an unrestricted residual in the cold sector
+381	14	Exact sign balance and the fixed false count on the regular SAT reduction
+382	14	The exact cost of imposing local mask marginals on a supplied draw
+383	14	Exact native draws and counts at unbounded unate degree
+384	14	Exact-one words after triangular refinement
+385	14	What the full Gram margin forces in the raw SAT relaxation
+386	14	Exact signed quartet elimination and complete native words
+387	14	Exact tree messages for attainable whole-star comparisons on the spaced SAT lift
+388	14	An exact uniform affine-hull draw using only independent samples
+389	14	Finding the exceptions to a clause repair rule
+390	14	Exchangeable flips at the signed literal-vote trap
+391	14	Ordering two copies in each physical XOR block
+392	14	Exchanging two native walk endpoints across a balanced cut
+393	14	Decision-preserving gadgets and clause deficiency
+394	14	Explicit linear regular supports for every signed clause table
+395	14	Exponential mean time to a native pass from microscopic zero
+396	14	Finding the minimum face of the omitted clause loads
+397	14	Extracting product amplitudes from symmetric extensions on signed switches
+398	14	Positive sign bias for bounded extension-field charts and a binary obstruction
+399	14	How many exterior names can a parity transcript correlate?
+400	14	Extracting an old SAT witness from small odd lists on repeated questions
+401	14	Extract guard equations from the printed right components
+402	14	Extracting a native word from all triangle tests at rank three
+403	14	Extracting a consistent native word from regional filling moments
+404	14	Extracting a word from exponentially long sign-copy processes
+405	14	Searching the minimum residual face by its Boolean parity rank
+406	14	Fair and zero starts at biased equality junctions
+407	14	Exact shifts of cyclic transducer fingerprints
+408	14	The field size needed to detect SAT witnesses with product weights
+409	14	Fifty row labels at the linear price on flat ternary sources
+410	14	Finding a witness with one or two table reads per verifier
+411	14	Finding the periods of a native boundary law from two copies
+412	14	Finding private lifts of an isolated word without a partition
+413	14	Finding relevant auxiliary-oracle addresses under total quantum collapse
+414	14	Finding low-dimensional spectral subspaces that contain a passing word
+415	14	Additive fingerprints for unions of parallel affine spaces
+416	14	Finite clause penalties in the neutral opposed-pair SAT readout
+417	14	Finite logical replacement at a four-dimensional interface
+418	14	How much private cycle order the cold decision needs
+419	14	Finite nonadaptive NP queries, few accepting certificates, and model-count thresholds
+420	14	The finite optimal reverse moment for complete private-field outputs
+421	14	Finite-temperature challenges to a fixed syndrome orbit on retained SAT scopes
+422	14	First-jet estimation by ternary caps and dual-number flags
+423	14	First-read colors for adaptive verifier witnesses
+424	14	First-sweep native failure on genuine folded SAT inputs with common triple scopes
+425	14	Fisher zeros and cancellation in weak signed-star marginals
+426	14	Fitting the full cut table on raw parity coordinates
+427	14	A fixed tracial moment level and five dominant directions suffice at a fixed native gap
+428	14	Reading the guard and moving between its two values
+429	14	Fixed comparisons that certify a word on every balanced pivot input
+430	14	Fixed counting width on every anonymous robust reprint
+431	14	Passing cold SAT exteriors from fixed-strength sixty-site measurements
+432	14	Exact characteristic-two contraction at fixed surplus
+433	14	A bounded-chart inverse theorem for every fixed-width signed CNF
+434	14	Fixing pivot values before submodular minimization
+435	14	Finding a flat from matched clauses
+436	14	Deterministic extraction from a polynomial library with a weak literal margin
+437	14	Forests of jointly projected ternary tests
+438	14	Four active uses before identifying two signed SAT requests
+439	14	Four adjacent gate clauses defeat three-body source laws
+440	14	Four affine phases in a retained four-uniform cell at logarithmic ordinary girth
+441	14	Four candidate checks after coherent sign interrogation
+442	14	Dense pairwise mixtures on products of physical triples
+443	14	Three or four disjoint pins encode a four-cycle precoloring
+444	14	Four reversible layers erase a lower bound on every balanced grid cut
+445	14	Four signed choices for five distinct neighbors of a repeated SAT pair
+446	14	Four-site exterior relations at thirty pivot occurrences
+447	14	Four uniform cost pulses per cover routing interaction
+448	14	Four-valued signed star sums and the excess over quarter deletion
+449	14	Synchronizing the fourth-site signs of ternary components
+450	14	Certifying native word recovery by fractional covers of small site sets
+451	14	Selecting a pin with a distribution of affine repairs
+452	14	Exact two-port measurement and extension of compatible graph words
+453	14	Composing two-direction pieces around a shared boundary
+454	14	A pendant edge retains the coordinate of a positive terminal under vertex-minors
+455	14	Exact Schur complements for individually prescribed framed vertex-minors
+456	14	From numbered parity rows to the mean of the printed ordinary clauses
+457	14	Frozen ordinary cells against informed literal priorities
+458	14	A bounded-occurrence SAT gap with full affine hull of the perfect words
+459	14	Exact operator parities on the complete signed SAT stars and their regular lift
+460	14	Full failure-law cost in the critical degree window
+461	14	Full importance cost of squared failure polynomials
+462	14	Full physical cost of finitely many spacer coefficients
+463	14	Full raw-degree cost on the sliding-triple cycle
+464	14	Full-support syndrome words over proper field extensions
+465	14	Full-support words on tensor codes with a full Schur cube
+466	14	Functional pivots for binary state programs over every prime
+467	14	Gap hardness at thirty occurrences on the repair shore
+468	14	How many input gates remove the grid decision-rank obstruction?
+469	14	Gaussian fidelity and heralding for coherent cubic SAT witnesses
+470	14	What Gaussian leaf measurements reveal about optimal source words
+471	14	How many Gaussian sign laws do the masked cut tables need?
+472	14	Passing words from local correlations in a signed ordinary source
+473	14	Rounding a Gaussian after averaging conditioned SAT moments
+474	14	Gaussian waves between different rows of the balanced pivot
+475	14	Generating an adverse order of the physical cycle in polynomial time
+476	14	Generic oracle stability without deterministic frequent-address lists
+477	14	Global-error recovery on mutually dependent projective ports
+478	14	Global flips assembled from local edge signs
+479	14	How many modular queries does it take to write a physical gap?
+480	14	Global parity checks on the signed five-row junction tables
+481	14	Gluing an affine code to a symmetric terminal table by its periods
+482	14	Gluing affine codes to interchangeable determinant terminals
+483	14	Graphic row syndromes on the growing-girth pivot source
+484	14	Choosing a guard order by exact affine elimination
+485	14	Which lists and third occurrences survive surface contraction?
+486	14	Exact witnesses from noncentral products on a surface of finite groups
+487	14	Selecting whole Tait band groups by linear symmetry
+488	14	Logarithmic pattern lengths for physical cycle histograms
+489	14	Growing physical rounds on one counting-equivalent XOR matrix
+490	14	Learning guard conflicts on distinct original parities
+491	14	Excluding guard parity buckets by packing conflict-free roots
+492	14	Guard trees for exact native loss
+493	14	Which shared-variable information survives a directed guarded continuation
+494	14	Near-zero starting energy on a complete color reduction with a classical gap
+495	14	Choosing controls and shared phases on the original clauses
+496	14	Guarded syntactic proofs for piecewise polynomial gate names
+497	14	Guarding all four critical corners before pivot selection
+498	14	Both half-word conditionals at every original packet strength
+499	14	Hard restrictions for overlapping native conjunction chains
+500	14	Choosing bins for matched physical orientations
+501	14	Hazards on a balanced Hall orbit with few unresolved permissions
+502	14	A source-favored selector flip can be microscopically unlikely
+503	14	Classical Hellinger Difference at every inverse-polynomial gap
+504	14	Heralding joint SAT witnesses across planar rings
+505	14	Hidden population symmetry and the ordinary literal majority
+506	14	Hiding a physical field through any fixed spacer order
+507	14	Five-sheeted covers of closed hyperbolic L-spaces
+508	14	A ternary codeword of high weight completes to a low-loss native word
+509	14	Neighbor clocks and native passage on the cold triple cycle
+510	14	Horn orientations of feasible pivot boundaries on the compact balanced printer
+511	14	Agreement of mixed private blocks through a Horn closure
+512	14	How many cliques can have inexpensive negative-gate certificates?
+513	14	How many early clauses may be skipped in a succinct SAT witness
+514	14	How many fair pivot outputs must share a coin to attain the native optimum?
+515	14	How many gate names shorten a quadratic semantic gap proof?
+516	14	How many heads must be refreshed with the affine switch?
+517	14	How many lifted star checks determine one exterior pair?
+518	14	How many local shore words reach the compact native cutoff?
+519	14	How many nonlinear directions change the dual-decoder readout?
+520	14	How many private sign blocks can an attaining word skip?
+521	14	How many repetitions detect a nonwitness on the signed SAT test
+522	14	How many verifiable witnesses can a quantum oracle search need?
+523	14	How many whole components can one source reach in the random SAT cover?
+524	14	How much bias in a critical row passes the compact pivot verifier?
+525	14	How much of a positive current reveals its signed parity
+526	14	How wide a noisy native SAT sheet must be to transmit a distant parity
+527	14	Selecting clause pairs through implication components and local word lists
+528	14	Incompatible physical cores across consecutive folded SAT sweeps
+529	14	Independent center updates after installing the SAT anchor
+530	14	Independent cut prices and complete words on the connected folded SAT quotient
+531	14	Independent face biases on the neutral physical grid
+532	14	An independent numbered-clause replay on a two-plus-three SAT service source
+533	14	Independent parities and matched cycles on two-scope SAT inputs
+534	14	Independent-site repair of the mixed clause Gram
+535	14	Independent soundness audit of the balanced-pivot reduction
+536	14	Independent writes after observing the output parity of every edge
+537	14	Physical XOR copies remain dependent given their actual parents
+538	14	Individual anchor ports and the action of programmed native rotations
+539	14	Individual sketch syndromes in the full native word
+540	14	Individualizing the physical reference on prime-power sides
+541	14	Individually fatal signed rows and first passage on the genuine folded SAT family
+542	14	How much information two raw spin blocks must share
+543	14	Initial overlap with the zero-energy switch states
+544	14	Integer coefficients of a joint parity fiber
+545	14	Counting all witnesses from random prime-field scores at the cube-root scale
+546	14	Rounding integer sections of a projection game
+547	14	Integer points in the averaged Gram space and exact decoding of clause errors
+548	14	Optimal native interference within a left syndrome Hamming ball
+549	14	Extracting the isolated witness by interpolating two native computations
+550	14	What interval orbit counting can retain from SAT
+551	14	Isolated conflicting records on the cold triangle laps
+552	14	Recovering isolated private fibers from extreme determinant coefficients
+553	14	Isolated residual YES inputs with hard empty guard buckets
+554	14	Recovering isolated words from private linear fibers
+555	14	A structural bound for an unknown affine witness set
+556	14	Correcting local chart deviations by two changes of basis
+557	14	Joining affine boundary relations in the rank-three verifier
+558	14	Joint parity messages across ordered cold clause windows
+559	14	A joint envelope for separated jet centers and saturation by high-rank coefficients
+560	14	Canonicalizing block orientations by global boundary translations
+561	14	Kernel checking the hidden addresses in three-device clause signatures
+562	14	How many complete queried stars can contain the boundary of a retained component?
+563	14	Checking the rank deficit on the original edges of a signed-star tree
+564	14	Recovering a partial matrix product from SAT clauses and grouping its witnesses
+565	14	Strict squared metrics with large local cut representations
+566	14	Last selector writes on adaptively fitted mixed tiles
+567	14	Recovering a word from clause parities with unknown layer signs
+568	14	A leakage budget for time-dependent switch search
+569	14	Learning a joint law from one signed corner per pair of components
+570	14	Learning a passing marked profile from the exterior components
+571	14	Learn the left guards from raw right implications
+572	14	Learning one connected exterior from overlapping four-site comparisons
+573	14	Reading one spin array and completing the other two
+574	14	How much left syndrome a retained-label circuit must use
+575	14	Linear dependency distance in a balanced clone table
+576	14	Linear-exponent projected rank with uniquely pinned native guards
+577	14	Linear source lifts at the nine-bit threshold
+578	14	Deterministic recovery from excluded buckets on one guard layout
+579	14	Using the contents of pinned guard-conflict certificates
+580	14	Selecting literal parities on the raw ordinary clauses
+581	14	Which retained parities can change the original signed-star loss?
+582	14	Local clock histories determine the native loss on growing windows
+583	14	Local complementation transports affine induced-even readouts
+584	14	Native word recovery on high-sheet covers with slow growth
+585	14	Weighted product identities with independent or overlapping local tests
+586	14	Local quadratic certificates at every precision
+587	14	A fixed reversible local rule with a hard boundary problem
+588	14	Geometric rank records a maximum cut that tensor-power regularization erases
+589	14	Local integer tables can accept both marked outputs on an isolated verifier
+590	14	Predicting left SAT signs from the spectra seen by individual right sites
+591	14	Local verification gaps of the biased binary section
+592	14	Formula-local SWAP factors at degree two, and the cost of composing them
+593	14	Recovering primary words from XORs of local pattern tags
+594	14	Local values on the coherent quotient of the signed SAT reduction
+595	14	Local word acquisition on the full thirty rows of a signed pivot
+596	14	Signed neighborhoods on the exactly balanced SAT reduction
+597	14	Localizing uniform marginals when incomplete packings are allowed
+598	14	Opposite named marginals on locally identical positive spin rings
+599	14	Locally selected shore words when an honest bank has opposite literals
+600	14	Logarithmic overhead for reprinting ordinary clause truth counts
+601	14	Logarithmically growing neighborhoods on opposite four-corner prints
+602	14	Logarithmically many consecutive native failures on genuine folded SAT inputs
+603	14	Sharp local loss budgets for guard elimination
+604	14	Extracting useful original words from fixed-degree random seeds
+605	14	Fixed-time cold terminal readouts at every switch grid size
+606	14	Finding a marked word by subtracting a cut from a metric
+607	14	Exact cold clause counts across a shared parity space
+608	14	Marked twist certificates and a bridge-preserving hardness test
+609	14	A complete distance table shared by every satisfying assignment
+610	14	Two loop observables detect the classical error in a masked clause box
+611	14	SAT from the mean cut of unmarked edges in uniform perfect words
+612	14	How many probes can a pure state answer consistently?
+613	14	A random reread tests whether the measurement device can predict a classical word
+614	14	Finding a good order for explicit measurements is gap-SAT-hard
+615	14	Extracting a native word from absent two-variable outcomes
+616	14	Measuring old clause multiplicities and scoring their majority on one numbered SAT print
+617	14	Medial strands, cyclic covers and the genus carried by a SAT witness
+618	14	How much information must survive until the next SAT parity is named?
+619	14	Memory for the uniform native verifier law
+620	14	Minimal unsatisfiable cores and exact native output menus
+621	14	Exact support cost and modulus dependence on the ten-symbol verifier
+622	14	Minority counts and spectral signs on transitive native clauses
+623	14	A uniform sign-density estimator for unions of unrelated binary affine flats
+624	14	Recovering marked witness parities across binary and ternary equations
+625	14	A mixed-field degree bound for every visible native mask identity
+626	14	What bounded-degree field solvers can communicate about functional pigeonholes
+627	14	Constructing words after binary and parity elimination
+628	14	Prime residues of routed ground-state multiplicities
+629	14	Correcting the multiplicity of private fillings in a regional loss certificate
+630	14	Naming a failed printed row after an original clause fails
+631	14	Counting marked covers after polynomial tests on the native parity space
+632	14	Native loss after extracting ternary XOR packets
+633	14	The native loss conditional on the sockets seen before first polarization
+634	14	Native loss from refreshed raw bits on the cold positive cycle
+635	14	Native loss among exact solutions of the same measured quartets
+636	14	Equal native losses have different physical weights on the Fano chain
+637	14	Native loss through refreshed zero triples
+638	14	Native passage after a single late observation of the selectors
+639	14	Recovering hidden fiber pairs from sets of third sites
+640	14	Native passage from the occupation time of local selector configurations
+641	14	Twelve affine sweeps give a native SAT word on coupled cubic subdivisions
+642	14	Native wall weights after summing the private defects
+643	14	Near-optimal binary projections can fail the original SAT verifier
+644	14	Near-square noisy parity equations on the complete signed SAT lift
+645	14	Exact decision below the uniform join-rank threshold on a star
+646	14	The boundary of a short row set in the repaired signed socket lift
+647	14	Near-uniform SAT witnesses on a common physical template
+648	14	Exact cyclic SAT with a supplied optimal parity factorization
+649	14	Nine batches of strict corrections from the odd vote
+650	14	How pin noise changes the probability of reading the whole word
+651	14	Noise on the ten-symbol forest verifier
+652	14	Feedback after a failed ternary clause
+653	14	Nonlinear couplings of uniform words on compact exterior components
+654	14	Eliminating quadratic gate defects on nonlinear feedback networks
+655	14	A rank-ten squared-Euclidean relaxation on every marked input
+656	14	Witness algorithms for complementary two-bit and three-bit supports
+657	14	Recovering scarce canonical witnesses and pricing robust search gadgets
+658	14	Normalized site updates on the correct SAT error orbit
+659	14	Normalizing native pairs with nonlinear loss symmetries
+660	14	Nucleating a selector core in the cold scan
+661	14	Numbered decoder loss on the side-thirteen lift
+662	14	Observation noise moves the full named SAT witness transition
+663	14	Observing the parity of the physical XOR outputs
+664	14	Obtaining the physical parents on the printed XOR path
+665	14	The exponential price of approaching the unrestricted spin accuracy threshold
+666	14	Odd-characteristic equations on a freely varying native mask
+667	14	Two charge grids at the marked edge of a certified maximum cut
+668	14	Odd-cycle certificates for two correlated queries to the physical energy bit
+669	14	Completing an odd cover with explicit Nullstellensatz side terms
+670	14	Odd products of the recovered signed SAT evaluation words
+671	14	Odd residue sums on the complete physical gap pair
+672	14	Comparing determinants to decide exceptional affine offsets
+673	14	The exceptional offset of binary clauses at deficiency one
+674	14	One affine residual on a genuine ordinary gap
+675	14	One affine solve prepares the full named Gibbs state on 2,667 genuine SAT temperatures
+676	14	One affine sweep finds a passing pattern among distinct four-site SAT marks
+677	14	A single terminal parity can hide a satisfying assignment
+678	14	One cold included row on the genuine signed SAT restriction
+679	14	One common physical coefficient table for each SAT input size
+680	14	Coupling opposite pivot rows in one named exterior word
+681	14	One deterministic occurrence port on the complete SAT image
+682	14	One distant spin pair with opposite correlations on SAT and UNSAT
+683	14	One exterior parity per pivot on the complete regular SAT reduction
+684	14	One four-site comparison per star on the complete regular SAT reduction
+685	14	One free class and two pinned classes in a fixed four-relation SAT image
+686	14	One free component for two terminal color comparisons
+687	14	One hidden witness on identical nonaffine scopes
+688	14	One-key oracle extensions characterize deterministic promise simulation
+689	14	Conditioning on one likely opposed pair
+690	14	Two perfect packings sharing one triple
+691	14	Recovering a satisfying word with one shared parity bit
+692	14	One pivot unlocks a perfect exterior law on signed windows
+693	14	One parity readout in a directed matched system
+694	14	Predicting one relative sign of an isolated native word
+695	14	One nearly filled row can hide the marked sector at every polynomial tilt
+696	14	One ternary check for original passage with harmless wire errors
+697	14	One unpinned count recovers all four-cycle extension counts
+698	14	One weak parity marginal on a sign-balanced path between SAT prints
+699	14	Exact physical completion on dispersed components of a partially pinned source
+700	14	Open-current excursions on the complete signed-star lift
+701	14	Opposite marked signs on four actual folded right names
+702	14	Optimal Bell-link normalization on the planar SAT reduction
+703	14	The exact cost of one pairwise law on a product of triples
+704	14	The exact weakest positive links that realize a soft clause
+705	14	Optimal phases for two overlapping signed-row queries
+706	14	Optimal query lower bounds for bounded witness relations
+707	14	Optimal signed completions inside unsigned parity bases
+708	14	How a pair of private leaves measures the optimum native loss
+709	14	Sampling optimal affine NAE words by planar matchings with parity constraints
+710	14	Optimizing numbered SAT pivots after three nearest evaluations
+711	14	Optimizing parity joins on nonplanar affine NAE comparisons
+712	14	Coupled affine flats and their local changes of basis
+713	14	Orbit states for affine syndrome error windows
+714	14	An order-independent lower bound for native right-extension messages
+715	14	Counting ordered clause packets on planar faces
+716	14	A two-endpoint bound for sequential measurement disturbance
+717	14	Ordered-pair colors read the anonymous cover energy
+718	14	Ordinary clause additions at the signed carry passing threshold
+719	14	Ordinary cold SAT measurements with 128 displayed occurrences per exterior site
+720	14	Ordinary odds calibration on the noisy punctured SAT meter
+721	14	Connected ordinary source covers with identical messages and different cold counts
+722	14	Ordinary words in imperfect whole-star fibers
+723	14	Oriented local turns on a planar route
+724	14	One origin measurement in the spherical projection model
+725	14	Interference controlled by all original clause failures
+726	14	Linear support and a forced uniform seed in one-overlap packing certificates
+727	14	Overlapping parity exclusions on the physical XOR path
+728	14	How much positive mass can one perfect packing carry?
+729	14	Packing column bases on the physical XOR path
+730	14	Rounding binary marginal demands with a bounded palette spacer
+731	14	Packing polarized pivots at the ordinary verifier cutoff
+732	14	Replication semigroups on bounded-pathwidth cubic packing systems
+733	14	Recovering a useful output list from its low-order moments
+734	14	A transverse spectral gap for the bosonic switch scaffold
+735	14	Uniform conditional Tutte flows can miss every forest orientation
+736	14	Testing native witness parities with paired forward calls
+737	14	Pairing guards by changes of the right labels that preserve exterior parities
+738	14	Smaller pairwise mixtures for products of positive triples
+739	14	Recovering native words when a few unknown parities simplify most rows
+740	14	An oracle lower bound for simultaneous parity search
+741	14	The cost of a single raw parity in a three-row network
+742	14	Marked exact-one search using the parity rank of omitted clauses
+743	14	Partial distance certificates for the native split-clause threshold
+744	14	Reading occurrence signs before choosing balanced pivots
+745	14	Decoding Latin parity tables with partially known spins
+746	14	Partitioning the 24 physical XOR writes after reading their parents
+747	14	Exact passive-sector and gap-NO sampling on the augmented port window
+748	14	Exact port data followed by a passive residual misses the free-copy word
+749	14	Perfect three-device moments are classical clause moments at the same level
+750	14	How many satisfying words can be represented by near periods?
+751	14	Short spacers and the joint histogram of walls and ones
+752	14	Persistent relative signs in protected-pair repairs
+753	14	Stable fixed-width inverse under bounded binary chart perturbations
+754	14	Physical odds with two alternating words
+755	14	Physical importance and rejection thresholds on the equality cycle
+756	14	Exact private completion from rounded cubic cores
+757	14	Physical feedback deletions after the accepted signed SAT socket stage
+758	14	Physical stabilizer symmetries and the unique missing three-site state
+759	14	Physical XOR conditioning across long informative parent intervals
+760	14	Physical XOR tables with all parents supplied
+761	14	A sharp obstruction to replacing many positive pins by a fixed attachment
+762	14	How many seven-point packets can pinning create on the original SAT lift?
+763	14	Synthesizing bounded-width sign structure with ordinary literal pins alone
+764	14	A wrong marked cut that passes growing Boolean moment tests
+765	14	Recovering a native word or separating a contextual occupation table
+766	14	Placing row-basis errors in different compact exterior components
+767	14	Sparse equivariant markers with a deterministic gap on the head cycle
+768	14	A pinned planar exact-one SDP that is perfect on every input
+769	14	Planar hardness of pinned even factors on cubic permissions
+770	14	When planar pair marginals can be joined into a source word
+771	14	Planar pair histograms for the cold clause readout
+772	14	The sharp sign-density accuracy on formulas with a published satisfying word
+773	14	Planting a perfect compact word with every signed parity target fixed
+774	14	Polarization and native verdicts inside one retained folded SAT fiber
+775	14	The radius of the switch means under right-site Gram constraints
+776	14	A parsimonious polyhedral completion from planar exact-one SAT
+777	14	Polynomial readout cost on every answer of a paired sketch
+778	14	Freeing every center still leaves a port-array barrier from zero
+779	14	Readout-dependent joins and simultaneous Boolean pivots
+780	14	Positive moments on closures of whole compact components
+781	14	Positive-noise prices for shared right characters on the SAT reduction
+782	14	Exact positive pairwise lift of the controlled ternary interactions
+783	14	Separating the control-independent part of an isolated spacer
+784	14	The original clause optimum calibrates the unpinned physical row mean
+785	14	A fixed block can first lose affine surjectivity on its second power
+786	14	Predicting the active signs from the implication loss after the free pin
+787	14	A weak prediction on one side suffices for the hard parity test
+788	14	Coherent binary-section preparation through random-cluster bonds
+789	14	Preparing and driving the flat scaffold sector
+790	14	Preparing the physical source conditioned on passive selector majority
+791	14	Preparing a warm record by grouping the XOR that crosses three clause pairs
+792	14	Preparing the complete warm XOR loss record from signed clauses
+793	14	Preparing a warm loss record when two exterior rows share a site
+794	14	Prescribed edges and odd faces in plane cubic completions
+795	14	A near-parity SAT source with prescribed exceptional patterns
+796	14	Constructing a route through simultaneous prescribed edges
+797	14	Preserving signed clause loss over regular permission completions
+798	14	What unary prices can select on the occurrence relaxation
+799	14	Pricing missing pieces on the numbered SAT quartets
+800	14	Pricing the original clause loss in the physical gate-pressure ratio
+801	14	Sparse coherent rotations on the alternating-head cycle
+802	14	The original verifier loss determined by a pivot comparison histogram
+803	14	What agreement prices can certify for three-contact split tours
+804	14	Split-prime, high-width obstructions to all terminal characters and low-degree moments
+805	14	Minimizing every rational-valued primitive-root table
+806	14	Private evidence and four-position separation for frustrated triangle records
+807	14	Locating all native losses on blocks without private sites
+808	14	The radius needed to sample a passing word on signed junction covers
+809	14	Private physical frames at the 128-occurrence SAT meter
+810	14	Elimination along private binary shifts
+811	14	Private row coins and shared information in two-input SAT generators
+812	14	Product-state traps in the inactive and active selector phases
+813	14	Extracting a native word from a product free-energy certificate
+814	14	Exact affine readouts with one permutation of product variables
+815	14	Affine sections of binary polar products with extra readouts
+816	14	Deterministic repair at the original rejection threshold
+817	14	Which projected SAT words survive integer consistency and affine continuations
+818	14	The Boolean hierarchy of bounded-degree rules supplied by SAT
+819	14	Measuring and correcting the syndrome of native parity errors
+820	14	What a one-sided word promise buys in a signed SWAP contraction
+821	14	Propagating errors outside antipodal masks on the syndrome space
+822	14	Protecting true literals gives a passing word at seven occurrences
+823	14	Provenance of the numbered SAT selector and its native word scores
+824	14	Provisional verifier states modulo the original clause axioms
+825	14	Pruning and recombining symbol lists on the doubled ten-symbol verifier
+826	14	Public pivot labels on a satisfiable folded SAT source
+827	14	Three published results and the funded signed SAT tests
+828	14	Fewer raw coordinates for the decorated printer at every loss rank
+829	14	A deterministic SAT residual with guard-conflict certificates on almost every probe
+830	14	Quadratic carry rank through the original Boolean verifier
+831	14	Quadratic guard products for the complete native gap
+832	14	The price of q-Horn deletion on the original signed SAT reduction
+833	14	A sharp numerical inverse for a quadratic jet
+834	14	Localizing missing quadratic targets and vanishing exterior products
+835	14	All-power witnesses for the three exceptional quadratic triples
+836	14	Two quadratic outputs under arbitrary affine couplings
+837	14	Quadratic sign questions and an exact reader on the same noisy frustrated plane
+838	14	Quadratic toss complexity for exact product-weighted choices
+839	14	A zero-wedge quadratic triple survives all affine perturbations of two copies
+840	14	Three quadratic outputs with no binary isotropic half
+841	14	Selecting old assignments with clause controls and single-site readouts
+842	14	Quantum witness readout while retaining all sampler coins
+843	14	Four exact-one words from quarter-integral site marginals
+844	14	Quartic Boolean maps with arbitrarily delayed affine obstructions
+845	14	Query caps on the native private faces
+846	14	Readout search and rainbow circuits
+847	14	Random bits for passing witnesses on anonymous XOR companions
+848	14	What a random column basis sees on the sparse affine SAT evidence
+849	14	Random equality bonds and affine solving on noisy physical SAT ports
+850	14	Random equation erasure at the cold SAT endpoint
+851	14	What a randomized single-literal reader can recover
+852	14	Randomized query lower bounds for bounded witness relations
+853	14	Marked search by the rank of the omitted clause sums
+854	14	Outside-column rank and adaptive queries to printed source bits
+855	14	Rare native words after an adaptive winding repair
+856	14	Rare witness reports in exact balanced physical draws
+857	14	Choosing guard bits by the raw loss of a right forest
+858	14	Raw source-bit degree for passing independent OR clauses
+859	14	Reading a hidden assignment through overlapping tuple permissions
+860	14	Reading a normalized parity on the printed replica meter
+861	14	Reading a planar signed cut from native row order
+862	14	Reading a scattered pivot erasure from an even exterior mark
+863	14	Reading an old SAT word from a passing nonlinear compact word
+864	14	Reading named attachments to pass the switched triangles
+865	14	Reading back earlier site measurements in adaptive clause search
+866	14	Reading binary clauses in the full fiber of a compact row basis
+867	14	Reading isolated verifier bits from hidden top-degree blocks
+868	14	Reading missing-corner products from surviving folded SAT cycles
+869	14	Reading noisy native words after the physical bond solve
+870	14	Reading one common paid orientation from rejected signed Horn targets
+871	14	Reading a pivot from five received row parities
+872	14	Reading private fibers across low-rank cuts of a normalized matrix
+873	14	Reading sampled clause rows certifies a witness for a total oracle search
+874	14	Reading the complete reduction through a randomly chosen occurrence port
+875	14	Reading several native parity bits when the witness can change
+876	14	Reading signed SAT domains after entire folded tokens are erased
+877	14	Reading signed SAT quartets on two exterior pair blocks
+878	14	Reading fixed-degree Boolean moments on the original sites
+879	14	Averaging normalized thermometry over translations of one site prior
+880	14	Reading the old signed formula from unsigned robust clauses
+881	14	Reading the original SAT clauses at full folded repetition
+882	14	Native SAT loss after conditioning on the shared bits of an affine fiber
+883	14	Reading three-junction tiles from equal-count signed rows
+884	14	Recover a native witness from a test of random guard parities
+885	14	Three readouts on acyclic systems and on embedded Euler tours
+886	14	Affine projections of induced-even words and the cuts they force
+887	14	Rebuilding high-rank native moments after local pins
+888	14	Reading numbered folded SAT witnesses when the old primal excludes a minor
+889	14	Received quartet partitions on exponentially branching folded SAT sources
+890	14	How recent Boolean values determine a microscopic selector vote
+891	14	Recent selector writes before a cold cycle passes
+892	14	When recoding cannot make the cold loss a small planar calculation
+893	14	Recognizing the true-distance test for physical XOR evidence
+894	14	Finding the parity blocks in an ordinary graph
+895	14	Recombining contiguous particles on the shared-corner cycle
+896	14	Recovering a SAT word from disagreements on repeated clause questions
+897	14	Recovering the signed clone quotient from adjacent folded pivot pairs
+898	14	Recovering a single cubic SAT witness from distant ring probes
+899	14	Recovering an isolated word from equality of reported physical checks
+900	14	Recovering an old SAT word from partial three-copy right tables
+901	14	Recovering cubic SAT words from independent clause tables
+902	14	Recovering hidden signed clauses from common guard words
+903	14	Recovering hidden tensor factors from growing-width signed SAT stars
+904	14	Comparing left signs with products of right-cycle parities
+905	14	Recovering mutually dependent projective ports with local sign errors
+906	14	Recovering one exterior across small whole-star linear interfaces
+907	14	Recovering the hidden parity word at every fixed critical density
+908	14	Recovering the periodic witness on the frustrated exterior
+909	14	Repeated minors force a finite-state recurrence
+910	14	Redrawing a SAT word from random clause parities
+911	14	A uniquely extending clock compiler and faces of one-overlap packing hulls
+912	14	One excluded group of random guard assignments suffices for search
+913	14	Which physical drivers can preserve the flat scaffold?
+914	14	Full-support syndrome words on regular column matroids
+915	14	Fixed readouts on disjoint cycles and cocycles of regular matroids
+916	14	Integral changes from a supplied exact-one word
+917	14	Regular completed local normals at deficiency one
+918	14	Regular marked circuits select the signed Horn word
+919	14	A uniform minority count and an isolated ground eigenspace on the full native gap
+920	14	Reading branching interfaces from the clause normals
+921	14	The relative precision of adaptive planar boundary counts
+922	14	Reading a vector of relative parities on a frustrated physical grid
+923	14	Exact uniform witnesses from relative scores on an unknown affine set
+924	14	Releasing one selector class reverses the cold native readout
+925	14	Noisy interpolation on a long row basis and deterministic native recovery
+926	14	Removing every intercomponent omission packet from an anonymous signed SAT print
+927	14	Removing every point pin on the complete projective port geometry
+928	14	Removing hued quadrilaterals from pinned plane completions
+929	14	Removing the private frustration checks from the terminal circuit
+930	14	Removing signed cube caps from anonymous planar SAT
+931	14	Repairing a signed exterior cut by literal votes
+932	14	Repairing a signed Gaussian clause assignment through degree 110
+933	14	Repairing both directional defects of a nearby signed cut
+934	14	Repairing ordinary clauses by flipping protected components
+935	14	Near-solutions in every bucket of a native YES
+936	14	Exact guard parity when rank-three updates admit repairs in a small common space
+937	14	What repeated clause tests reveal about a randomized pair choice
+938	14	Constructing words with repeated pairs at five occurrences
+939	14	Repeated star parities recover the exterior clouds of the full signed lift
+940	14	What coherent decoding of the original clause phases returns
+941	14	Reprinting ordinary clauses at the rank of their actual loss
+942	14	Pinning shared Boolean variables from the clause relations
+943	14	Computational power of keeping both clause outcomes near the endpoint
+944	14	Retaining the pivot pairs of the signed SAT reduction on both promises
+945	14	Retaining some gate names on multiscale conjunctions
+946	14	A reversible encoder for many words at one prescribed energy
+947	14	Reversible preparation queries for a cold SAT word after erasing its frame
+948	14	Recovering low-loss native words from five approximate tracial coordinates
+949	14	Unsplit cores after puncturing and parity certificates after one probe
+950	14	Round bounds for the anonymous reference inverter test
+951	14	Rounding a ternary cover with small disagreement across blocks
+952	14	Rounding an exterior correlation row at the original verifier
+953	14	Deterministic word extraction from anchored occupation tables
+954	14	A larger parity code from two angular measurements
+955	14	Rounding a four-residue star profile on the complete folded SAT reduction
+956	14	Rounding imperfect finite word moments to a singleton SAT word
+957	14	Rounding linear assignments on both polarities of a native variable
+958	14	Extracting a word from the linear and quadratic energy of proper 3CNF
+959	14	Rounding native Gram matrices with three shared anchors
+960	14	Decoding odd character supports on the projection game
+961	14	Rounding one shore after literal-majority pins
+962	14	Rounding shared vectors on the complete pivot print
+963	14	Completing right-side correlations one Gram matrix at a time
+964	14	Rounding the exterior pairs before optimizing thirty pivot rows
+965	14	Rounding the signed pair spectrum of a wrong-vote source
+966	14	Estimating the routed guard on a binary parity sector
+967	14	Gluing local projections of two ternary kernel words
+968	14	What a random sketch of the native switch syndromes measures
+969	14	SAT from sparse affine observations on the physical XOR path
+970	14	SAT from the multiplicity of neutral path parities
+971	14	Satisfying forest restrictions against sparse affine tests on native bits
+972	14	Induced-even graphs with many type parities per block
+973	14	Deterministic clause search from biased first-violation regions
+974	14	Eliminating scaffold signs in the controlled double cover
+975	14	The optimal measurement when only clause scopes are used
+976	14	Scoring every pivot of a full-degree four-uniform affine draw
+977	14	Exact scoring and leader election on the coherent native cycle
+978	14	Regenerating the clause symbols after Boolean reconciliation
+979	14	Seed sites and a logarithmic diagnostic on the original printers
+980	14	How many initial defect patterns recover the faster cluster burn-in?
+981	14	Finding a marked change in a supplied exact-one solution
+982	14	Learning hidden product jets from rare connected 3-CNF solutions
+983	14	Extracting a native word from measurement contexts
+984	14	Selecting compatible face changes for a cubic planar route
+985	14	Recovering global maximal cubes across incompatible tractable branches
+986	14	Slow relaxation of the named positive spin after collapsing selectors and physical spins
+987	14	Selector occupation before a passing word in the joint heat bath
+988	14	Selector votes during the cold-start reversal
+989	14	Sensitive blocks after adaptive oracle certificates
+990	14	Separate basis packings for affine evidence on the physical XOR path
+991	14	Separating all negative cycles when a guard can recur
+992	14	Separating physical grid pairs at one connector repetition
+993	14	Short traces can agree while the measured word has different loss
+994	14	Which sequential measurement guarantees can be checked classically?
+995	14	Series and parallel extensions at zero surplus
+996	14	Setting matched variables last on the numbered folded SAT input
+997	14	Seven linear filters on a partially answered three-copy SAT test
+998	14	A seven-variable quadratic triple with no robust six-dimensional restriction
+999	14	How much private randomness must choose the terminal laws?
+1000	14	Extracting a word from shareable measurements of the pair choice
+1001	14	Shared randomness before normalized thermometry on the retained SAT rows
+1002	14	Shared information in parent-conditioned physical XOR writes
+1003	14	Shared labels stabilize an arbitrary one-cut price; legal outputs change the cost of synthesis
+1004	14	How many shared bits must a clause sampler use?
+1005	14	Choosing compatible responses to shared ternary clauses
+1006	14	Shared right vectors in the folded pivot test
+1007	14	Exact raw words after eliminating a class of shared SAT variables
+1008	14	Sharing a verifier loss budget across compact exterior components
+1009	14	Sharp additive accuracy for the named zero marginal on the positive ternary ring
+1010	14	Short negative cycles give a verifier on the left variables alone
+1011	14	Sparse physical parity observations with a short feasible word
+1012	14	A three-edge physical block changes the complexity of pure implications
+1013	14	Exact cut decompositions with logarithmic randomness per witness
+1014	14	Short phase products and a long triangle audit on the signed SAT lift
+1015	14	Recovering every native site on linear ternary scopes
+1016	14	Short port words read every old formula on a legal reference routing
+1017	14	How many letters of a full-support witness can a SAT decoder use?
+1018	14	How many ternary rows certify zero-loss parity moments?
+1019	14	Which row syndromes can interfere to produce a passing SAT word?
+1020	14	Three arbitrary graph readouts from a CSS presentation of their homogeneous fiber
+1021	14	Shuffling the clauses of the orbit edge lift
+1022	14	How much side information helps a random guard parity test?
+1023	14	A decision-support obstruction for three-row networks
+1024	14	Exponential signed-current cancellation after summing every private clause gadget
+1025	14	How many path signs must be read before emitting a physical source word?
+1026	14	Signed determinants for chord readouts and the orientation obstruction for full immersions
+1027	14	Signed cut certificates for the active exterior at thirty occurrences
+1028	14	Signed-cut decoding on cographic row syndromes
+1029	14	Predicting projective support from signed degree factors
+1030	14	What signed determinants reveal about a paired projective score
+1031	14	Cyclic quotients for a parity condition with arbitrary DNF exceptions
+1032	14	Signed extensions of the guarded metric
+1033	14	Literal-majority initialization can stop at a failing word on a switched parity source
+1034	14	Signed pair interactions from the order of native rows
+1035	14	What two-position sign counts reveal about a ternary XOR formula
+1036	14	Recovering the signed cubic part of a full cyclic clause table
+1037	14	Signed population classes of the original clause loss
+1038	14	Which counts determine a proper five-occurrence SAT input?
+1039	14	Fitting a tractable pair objective to the signed source
+1040	14	A known minority profile with a separated kernel on a complete gap family
+1041	14	Recovering arithmetic interfaces from ordinary 3-CNF
+1042	14	Exact marginal geometry at one Boolean witness
+1043	14	Sixteen consecutive native updates on the signed symmetric terminal family
+1044	14	Sixteen classical tag checks can beat every affine list
+1045	14	A positive fraction of hidden signs can be skipped on the physical path
+1046	14	A slow named pair in the global Burnside walk
+1047	14	The cost of drawing the ends of a weak grid bond independently
+1048	14	Finding common binary coordinates for affine clause restrictions
+1049	14	Interference between protecting rotations on the original 3SAT sites
+1050	14	How many printed bits must change on a chain of XOR stars?
+1051	14	Computing sets of pair choices from the printed clause equations
+1052	14	Odd-literal parity on a gap source with distinct ternary scopes
+1053	14	A deterministic list of words from the real span of the clause marginals
+1054	14	Finding a nonconstant clock from sparse face charges
+1055	14	Deterministic search at bounded deficiency and bounded ambiguity
+1056	14	Sparse projector seeds need a linear number of sites on a connected native source
+1057	14	Sparse signed clauses for the loss of a regular completion
+1058	14	Compressing a supplied exact convex decomposition is NP-hard
+1059	14	Spatial precursors through the cold selector reversal
+1060	14	Recovering a SAT word from tracial projections on spherical product boxes
+1061	14	Stable signed colors on the anonymous side-thirteen reprint
+1062	14	Rounding cubic clause terms on a forest of stars
+1063	14	Ancilla measurements for flat clause states
+1064	14	Stopped search with a list of possible cubic defects
+1065	14	Streaming a marker address between native heads
+1066	14	Strong connectors on paths and cycles of free physical grid cells
+1067	14	Subcube fibers force bounded product charts below half density
+1068	14	Empty crossed 3-core preserves the full closed-addition witness problem
+1069	14	Succinct circuit acceptance in the full native partition
+1070	14	Summing all signed star representatives at dense syndromes
+1071	14	Summing shared private states before fitting the marked differences
+1072	14	Undisclosed signed row errors on spaced XOR stars
+1073	14	Summing the guarded first edge across an affine syndrome trellis
+1074	14	Summing three native junctions when every adjacent pair fails
+1075	14	Surface computations for the distant spin pair
+1076	14	The surface cost of hidden join equations on native comparisons
+1077	14	Surviving signed sockets at the last noisy SAT cell
+1078	14	The optimal rank-product exponent in the symmetric singlet grouping
+1079	14	Switch crossings under the full physical affine evidence law
+1080	14	A small symbolic circuit at low surplus
+1081	14	A rank-two algorithm and a rank-three SAT encoding for symmetric private equations
+1082	14	Three-readout fibers across small symplectic interfaces
+1083	14	Recovering native site signs from derived pair equations
+1084	14	A syndrome fidelity bound for the native minimum-join readout
+1085	14	Sign densities for nonlinear filters on affine checks
+1086	14	Constructing syndrome phases on permutation quotients
+1087	14	Syntactic proof size with different input addresses in the two states
+1088	14	Tangent words and constant derivatives of a cubic syndrome phase
+1089	14	Three symmetric readouts as one rank-two change of an alternating matrix
+1090	14	Sixteen paired nuisance planes for the three-readout pencil
+1091	14	Summing three-terminal regions on a deduplicated native source
+1092	14	Reading compatible signs from low local rank in the ternary kernel
+1093	14	Testing the specified local charts against one full word
+1094	14	The absolute-error threshold for odds-calibrated cold SAT search
+1095	14	The absolute pivot bias of one exterior Gram matrix
+1096	14	The best repaired raw loss over long cold runs
+1097	14	Coherent use of the common retained spin in literal clause-phase circuits
+1098	14	The cold first parity at every prescribed polynomial time
+1099	14	Reading the common-matrix energy through a low operand
+1100	14	The complete loss of a word fixed by a reference translation
+1101	14	The cost of deriving a rejecting decision's witness-correctness clause
+1102	14	Exact opposition on ordinary-perfect pivot cycles
+1103	14	How many sketch syndromes can share low-degree Boolean gates?
+1104	14	The critical raw degree on the sliding triple cycle
+1105	14	The cube-root field threshold at unrestricted clause occurrence
+1106	14	The erasure projector and a decision test for quantum syndrome search
+1107	14	The exact SAT loss in succinct local clause measurements
+1108	14	The extremal loss of repair stars with shared exterior sites
+1109	14	The first calibrated basis row of a private SAT program
+1110	14	The first informative degree of a physical SAT bit
+1111	14	The first polarizing folded SAT group is a fair linear bit of the retained kernel
+1112	14	The gate degrees of a sketch on one specified syndrome
+1113	14	The honest-error equations that decide the next polarizing SAT sweep
+1114	14	The importance cost of an unverified witness tag
+1115	14	The initially satisfied affine sweep misses the marked cutoff on genuine folded SAT inputs
+1116	14	The largest parity sector of a planar cubic SAT network
+1117	14	The leading full moment in the critical failure-degree window
+1118	14	Exponential cost at the logarithmic histogram threshold under ordinary shuffling
+1119	14	The minimum Gaussian radius for the ordinary clause cutoff
+1120	14	The native cost of preselecting matchings on hidden SAT heads
+1121	14	The native report after a nearly unanimous selector observation
+1122	14	When the exterior reveal order changes both SAT verdicts
+1123	14	The original clause tilts in the numbered minimum-loss bound
+1124	14	The original loss of the least Horn relaxation on the complete compact input
+1125	14	The polynomial degree needed to tilt independent clause loss
+1126	14	Power and copy cost of an address-averaged packet event
+1127	14	A random parity row separates the SAT promises on the unconditioned reprint
+1128	14	The price of adaptive favored pins on satisfiable SAT rings
+1129	14	The rank of a real failed row on a succinct gap ring
+1130	14	The reference hub test on a counting-logic gap pair
+1131	14	The round depth of the common-matrix physical energy gap
+1132	14	The same state-optimized clause operator on opposite SAT promises
+1133	14	The same-trajectory wait for a polarized, passing folded SAT word
+1134	14	The sharp counting depth of one complete native compiler
+1135	14	The sharp marked readout threshold on a connected repeated comparison cycle
+1136	14	The sharp private-corner read rate on cold mixed sheets
+1137	14	The signed bank mass and native cost of three-position SAT edits
+1138	14	The signed comparison mass of nonlocal SAT clause exchanges
+1139	14	The sixteen site types of three saturated ternary charts
+1140	14	The size of a faithful ternary printer for masked folded-code search
+1141	14	The full source law after one literal native cost pulse
+1142	14	The spectral normalization of the numbered wire list
+1143	14	The three-quarters edit threshold for a strict passing word
+1144	14	The transition into first polarization on the genuine folded SAT lift
+1145	14	The time history of a typical native triple on the ordered selector torus
+1146	14	The unconditioned energy of an unordered robust reprint
+1147	14	The unsplit Fourier preparation misses the actual native loss
+1148	14	The verifier price of permitting positive loss at every exterior component
+1149	14	The distribution of all signed exterior bits in a pivot star
+1150	14	Thirty regular parts are necessary in one balanced clone table
+1151	14	Three collinear shared points transfer an old gap to the full native mean
+1152	14	Extensive active three-cores at every cold-cycle strength
+1153	14	Three frustrated defect locations on cold Euler orders
+1154	14	Degree-three source moments survive arbitrary reused XOR gates
+1155	14	Three odd labels can answer two copies of an unsatisfiable degree-five formula
+1156	14	Three-site solution marginals and a four-site color readout
+1157	14	Tied selector updates and the active three-core
+1158	14	Splitting affine cores along tight subsets
+1159	14	Extracting an exact word from weak overlap at a later tilt
+1160	14	A source witness from the first three loss moments
+1161	14	Total time in wrong verifier states near the two selector patterns
+1162	14	A specified cube-root slope encodes parity Hamiltonicity on reciprocal matrices
+1163	14	Which original words can a pinned guard conflict exclude?
+1164	14	Transient calibration errors and the cold readout time
+1165	14	Recovering a word from unreliable predictions of its translated clause failures
+1166	14	Extracting a SAT witness from translated physical reference cubes
+1167	14	Transposing a strict selector majority changes native passage
+1168	14	Two global probes cannot isolate one three-site logical state
+1169	14	Truncated binary convolution at a specified target
+1170	14	Two antipodal port words already carry the full native SAT gap
+1171	14	Two class-size thresholds for the signed ternary loss
+1172	14	Two executable conditional updates on a complete physical SAT reduction
+1173	14	Two covering ternary codewords on every cubic gap output
+1174	14	Two exterior occurrences at each site of a three-row SAT core
+1175	14	Two generations of reads on signed clause stars
+1176	14	Two half translations on the common-matrix third wires
+1177	14	Two independent edge ports carry the complete balanced SAT gap
+1178	14	Generating the joint retained SAT error law with two-input Boolean functions
+1179	14	Choosing two literals per clause on signed ordinary covers
+1180	14	Choosing between two affine planes in the balanced projection verifier
+1181	14	The first physical parity under two strictly positive rounds
+1182	14	Two relativized worlds for canonical estimates and early failed clauses
+1183	14	SAT from two rounds of disjoint path observations
+1184	14	Recovering a native word from two families of nested signed counts
+1185	14	Updating an ordinary CE quotient after two tap flips
+1186	14	When a proper 3-CNF has a typically zero field score
+1187	14	Two unaligned tetrahedral cycle spaces at deficiency one
+1188	14	Uncanceled cubic mass at the original signed clause verifier
+1189	14	Reading an unconditioned occurrence port on the doubled incidence reduction
+1190	14	Unequal pivot stars from the folded three-query test
+1191	14	Exchanging the two outer spins of a physical diamond
+1192	14	Uniform affine seeds on the fixed-edge SAT path
+1193	14	One common cost angle suffices for the microscopic cover witness
+1194	14	Uniformity norms, affine sections and the cost of finding a coupled witness
+1195	14	Uniform feasible joins on the neutral physical grid
+1196	14	How many quadratic equations can uniform helper fibers save?
+1197	14	Uniform packet failures on redundant ternary XOR clauses
+1198	14	Uniform parity interpolation is inconsistent on the positive-noise folded SAT lift
+1199	14	Selecting two-plane supports and realizing their uniform marginals
+1200	14	Uniform repair after splitting every ternary occurrence
+1201	14	A hard posterior edge with syndrome one at every vertex
+1202	14	A single prescribed packing direction, with a sharp denominator boundary
+1203	14	Uniform witnesses from an arbitrary scored affine guide
+1204	14	Recovering union evaluations after signed SAT domains overlap and their marks are erased
+1205	14	A dichotomy for alternating resources under linear maps and contractions
+1206	14	Universal succinct masks for short oracle certificates
+1207	14	Two unmarked Dehn fillings partition the marked icosahedral colorings
+1208	14	Choosing a shared word on two-, three- and four-symbol ports
+1209	14	Variable-consistency rings in two- and three-clause scopes
+1210	14	Bounded shattering forces a literal Hamming cover below half sign density
+1211	14	Verified quantum search on a generic oracle with deterministic quantum decisions
+1212	14	Verifier passage at the first polynomial degree
+1213	14	Deciding SAT from logarithmic marginals on native verifier tests
+1214	14	Verifying Simon's hidden period on every compressing table
+1215	14	Symbolic contractions of visible binary affine flats
+1216	14	Wall locations distinguish the physical equality cycle
+1217	14	Recognizing convex graph degree costs and affine cube sections from primitive taps
+1218	14	Warm private-loss records on redundant signed parities
+1219	14	Choosing an original literal using a list of proposed words
+1220	14	Reading the exact native optimum from two leaves at bounded degree
+1221	14	Weighing two nearest orientations on the physical path
+1222	14	Weighted guard search with a hidden symmetric form
+1223	14	Weighted joins with polynomial side conditions
+1224	14	What negative-gate certificates cost on cliques and colorings
+1225	14	What one extra ternary table can program at a SAT root
+1226	14	What recent clone histories determine on a continuing folded SAT sweep
+1227	14	What the mask alone predicts on a sparse physical checksum
+1228	14	What three integer loss moments certify on the intact parity fiber
+1229	14	When an original row parity basis survives honest errors
+1230	14	When four-site comparison spectra forget all received signs
+1231	14	When remote literals survive native loss summation
+1232	14	When the current flag retains the distant spin pair
+1233	14	When uniform repair of a failed printed clause passes
+1234	14	Which characteristics certify the degree of every named Boolean gate?
+1235	14	Which copied pivot labels a passing word actually needs
+1236	14	Which even exterior marks survive on the complete star printer?
+1237	14	The attainable even outputs of the signed mod-four star map
+1238	14	Which finite state actions have bounded degree on every program?
+1239	14	Which hard clauses can be retained on the untouched regular host?
+1240	14	Signed closure in the first affine sweep on the actual regular SAT lift
+1241	14	Which SAT witness the common physical template returns
+1242	14	Which pair directions identify the original vote types?
+1243	14	Which pivot stars follow from the Håstad–Khot predicate?
+1244	14	Which questions a folded pivot tester may see
+1245	14	Which signed controls realize the site translations on retained SAT rows
+1246	14	Which signed targets preserve regularity in the coupled Horn family
+1247	14	Which source cuts fit the nine-bit junction budget?
+1248	14	Which terminal tables survive symmetric rank-two elimination?
+1249	14	Which three-residue selector patterns can persist on the cold cycle?
+1250	14	Recognizing the same folded SAT question after its copies receive different trims
+1251	14	Joining complete component laws at the compact 15+15 verifier
+1252	14	Whole-row queries on a switched loose clause cycle
+1253	14	The whole-row query threshold for the complete native importance moment
+1254	14	Negative curvature, winding and readout on native clause phases
+1255	14	Windowed marked orientations on the native alternating-head cycle
+1256	14	Witness correctness between two partial SAT decisions
+1257	14	Replication on a one-overlap system can encode a whole NP optimization problem
+1258	14	Existential witnesses in layered binary pencils
+1259	14	Selecting representatives before constructing assignment advice
+1260	14	One cut evaluation for existential witnesses with a sharp probe budget
+1261	14	Deterministic witness search by paired principal minors
+1262	14	Constructing native words from syndrome phases
+1263	14	Deterministic approximation of sign density on a bounded list of words
+1264	14	Zero-loss native moments on an actual signed regular SAT reduction
+1265	14	Zero-noise folded SAT tables admit an odd word on every input
+1266	14	How much energy must a local preparation cross?
+1267	14	When can a small explicit field decide whether the folded field has a robust zero?
+1268	14	How much boundary does a running tape need?
+1269	14	What can a fixed physical background tell a computer?
+1270	14	What can the two sides of a cut tell us about SAT?
+1271	14	What must fit behind a boundary?
+1272	14	How many pins turn a SAT device into a memory?
+1273	14	Can an energy distribution tell us which spins to flip?
+1274	14	Finding a rare witness from overlapping clause failures
+1275	14	Affine substitution before a clause frontier
+1276	14	Coherent interrogation of the visible guard bit
+1277	14	When do two live branches have the same future?
+1278	14	How much information must survive a partial SAT search?
+1279	14	Can a two-state instrument amplify the existence of a witness?
+1280	14	How much information survives an equality test?
+1281	14	What the November 24 complexity results change for crossed wiring
+1282	14	Constructing the filter table from the verifier
+1283	14	Can pairwise clause failures guide a witness search?
+1284	14	Preparing the observer from ordinary input
+1285	14	Can local current readings certify a global flow?
+1286	14	When pair correlations give a false ring its satisfying energy
+1287	14	What can one bit carry through crossed wiring?
+1288	14	A cubic phase for the whole verifier
+1289	14	Can the positions of local errors reveal a witness?
+1290	14	Can one sensor be spared?
+1291	14	How much prepared memory can change the detector bound?
+1292	14	A one-way fingerprint for two opposed SAT units
+1293	14	What could a finite universe tell us from observed answers?
+1294	14	What can a finite surface compute?
+1295	14	How much of SAT can reside in coupling strengths?
+1296	14	One physical rule for different programs
+1297	14	Reading the area or the peak of a SAT trace
+1298	14	Can a local walk prepare a witness?
+1299	14	Counting SAT witnesses with a one-dimensional energy
+1300	14	How much of a partial assignment must survive?
+1301	14	How many spins can one ground-state condition inspect?
+1302	14	What does the number of accepting preparations tell a SAT reader?
+1303	14	A hot chain hides one counting unit
+1304	14	Tape and information on a hypersphere
+1305	14	Solving the signed bond list
+1306	14	A 101-step decision and a $10^{23}$-update measurement
+1307	14	What can a local spin reading reveal about SAT?
+1308	14	From a signal speed to a statement about P
+1309	14	How much search survives when every pair of sensors is disjoint?
+1310	14	Does a third use of a Boolean variable make the physical decision hard?
+1311	14	How cold must a verifier history be?
+1312	14	What can a nine-position phase detect in crossed SAT wiring?
+1313	14	What can an experiment infer about access to an external memory?
+1314	14	What changes when physical gates can only increase?
+1315	14	Finding a witness across overlapping clauses
+1316	14	Exact storage under two-spin observations
+1317	14	Counting accepting certificates with Boolean histories
+1318	14	What the VP–VNP separation contributes to a physical decision experiment
+1319	14	How much can a quadratic description compress?
+1320	14	How much can a physical SAT detector discard?
+1321	14	How much correlation can a parity-tested tree recover?
+1322	14	Reading witness-count bits after removing the multiplier factor
+1323	14	When must exact quadratic slicing branch?
+1324	14	Reading the spin next to a hidden endpoint
+1325	14	Routing a Boolean verifier onto a square grid
+1326	14	An accepting-certificate count at one boundary spin
+1327	14	Can two strictly positive readings decide a verifier?
+1328	14	Recovering SAT from measurements on feasible panels
+1329	14	What can a noisy SAT readout decide?
+1330	14	What does it cost to prepare a useful assignment distribution?
+1331	14	Can a public physical reading determine a private SAT witness?
+1332	14	Which interference sums can a classical algorithm evaluate exactly?
+1333	14	Recovering an exact marginal from a digital reading
+1334	14	Raw SAT on the repository's tape machine
+1335	14	One spin can encode a verifier’s entire witness count
+1336	14	A model count behind one equality bond
+1337	14	How much can a geometric readout remember?
+1338	14	Can a physical zero decide SAT?
+1339	14	What it costs to compare two variable names
+1340	14	Which continuous response preserves the discrete answer?
+1341	14	Can a group of spins improve the public starting state?
+1342	14	A SAT decision in the energy of one ring
+1343	14	A polynomial clock for writing the ring
+1344	14	Detecting a sparse set of witnesses by parity
+1345	14	How many boundary words represent one SAT model?
+1346	14	Which combinations of flip patterns can the switches supply?
+1347	14	What survives a change to three-valued coordinates?
+1348	14	Why a remainder modulo three counts two-colorings
+1349	14	How much must a SAT device send across a cut?
+1350	14	Exactly how many quadratic pieces does a product of CCZ phases need?
+1351	14	Can two terminal readings carry an entire SAT question?
+1352	14	An NP verifier on a two-spin-per-site lattice
+1353	14	An NP verifier inside a finite causal cone
+1354	14	How much frustration does a visible choice require?
+1355	14	Measuring a warm partition sum one bit at a time
+1356	14	Computing the warm positive partition sum
+1357	14	Where does the circuit survive at warm equilibrium?
+1358	14	Weighted tour choices and the cost of remembering them
+1359	14	How many phase channels preserve the SAT decision?
+1360	14	Reading a SAT verdict from an elliptic curve
+1361	14	Finding a witness with physical feasibility experiments
+1362	14	How much can transmission increase the cost of finding a SAT witness?
+1363	14	Earlier physical-computation program
+1364	14	Archive the program at the change of direction
+1365	14	Research routes and their remaining obligations
+1366	14	Retired searches and decisive examples
+1367	14	Open questions at the archived checkpoint
+1368	14	Using the addressed clause banks as a hard positive witness family
+1369	14	Using the cyclic clause banks as evidence of hard witness recovery
+1370	14	Enumerating all potentially influential certificate bits in false-first order as a polynomial SAT solver
+1371	14	Machine and input model for the archived physical SAT program
+1372	14	Can one ordinary tape machine write the compiled ring in polynomial time?
+1373	14	Can a uniform algorithm decide the integer energy threshold on every compiled ring?
+1374	14	Can one decide the planar end-spin residue from the input without a precision oracle?
+1375	14	Can a preparation process exploit the local verification history?
+1376	14	Does a symbolic algorithm decide the warm residue directly?
+1377	14	Can sparse probes eliminate the unbounded multiplicity?
+1378	14	Could a communication lower bound reach superpolynomial *time*?
+1379	14	Which additional physical assumption could constrain all candidate algorithms?
+1380	14	Contract ordered clause packets on individual planar faces
+1381	14	Sum the hidden states between two successive rank-one approximations
+1382	14	Use third moments to extract a passing junction word before parity search
+1383	14	Check the best word inside a fixed parity fiber
+1384	14	Test persistent protected supports on a signed Latin fixture
+1385	14	Test an exact population-count primitive on the printed coherent anchor
+1386	14	Verify production integer addresses and replay the attaining assignments
+1387	14	Test lower-bound methods against the operations of a Boolean decider
+1388	14	Check the literal quartet, 496-row gate and side-thirteen hub charges in Lean
+1389	14	Verify the global decoder and an attaining numbered section
+1390	14	Transport the partition comparison to both numbered microscopic printers
+1391	14	Recover a whole clean wire from one hub difference
+1392	14	Factor the intact sum over the actual wire and gate records
+1393	14	Bound a finite mean from a single dyadic tilt
+1394	14	Rule out the next power of two for this root envelope
+1395	14	Test the dedicated discovery seat for two audits
+1396	14	Check equalities on exposed register pairs before comparing component weights
+1397	14	Test affine projection after closing a union of whole factors
+1398	14	Test a supplied modular star profile as an input to native rounding
+1399	14	Test joint wire agreement with one ternary measurement or counted prefix
+1400	14	Select a received-sign initialization test at the first flexible-seat handback
+1401	14	Select the signed quotient cut test for the second flexible-seat handback
+1402	14	Select the connected signed-word test for the final funded window
+1403	14	Recover a passing word after orienting sixty cut pieces
+1404	14	Set safely matched sites after choosing the other high-scope bits
+1405	14	Keep the numbered input after the 02:45 decision
+1406	14	Use weighted active-cycle prices to select the bank word
+1407	14	Check primary theorems and archive terminology before a multi-hour proof
+1408	14	Obtain a passing pair without discovering a balancing cloud
+1409	14	Archive reuse in ten proposed SAT investigations
+1410	14	Trace the acquisition and the cutoff comparison on the same received print
+1411	14	Decide SAT from finitely many fixed jets of its violation enumerator
+1412	14	Perfect rank-six measurements
+1413	14	Ordinary hidden marginals on repeated XOR
+1414	14	Draw from a greedy clause forest
+1415	14	Choose consistent opposed pairs greedily
+1416	14	Choose pairs using a globally optimal Gram matrix
+1417	14	Retire further degree tuning of the same scalar probes.
+1418	14	Decision and lower-bound criteria for P versus NP
+1419	13	Independent representatives in a linear matroid
+1420	13	Matroid deletion depth from the maximum cocircuit length
+1421	13	Linking minors across a layout of bounded pathwidth
+1422	14	Black-box identity testing for width-two read-once algebraic branching programs
+1423	13	Grid minors in finite-field matroids of large branch-width
+1424	6	Polynomial-calculus degree for random graph coloring
+1425	13	Rainbow-circuit-free colorings of binary matroids
+1426	13	Size bounds for excluded minors of bounded branch-width
+1427	14	Fast subset convolution over rings
+1428	14	Border circuit lower bounds for Hamiltonian cycles and permanents
+1429	13	Fixed-parameter edge-disjoint paths in Eulerian digraphs
+1430	14	SAT at bounded variable deficiency and branch decompositions of subspace arrangements
+1431	13	Proximity of matroid bases under a polynomial nonvanishing constraint
+1432	14	Sidon-set and balanced-rectangle lower bounds for compilation
+1433	13	Degree-DP-colorable graphs and reversible pebbling obstructions
+1434	14	Identity testing for affine determinants with rank-one coefficients
+1435	13	Binary matroid structure and finite-field branch decompositions
+1436	13	Maximum-weight cycles in binary matroids with excluded minors
+1437	13	Counting vertex two-colorings after an edge deletion in a cubic hypergraph
+1438	13	Even delta-matroid parity and detecting matrices
+1439	13	Full immersions of fixed labeled tours
+1440	13	Matroid basis proximity under polynomial and forbidden-label constraints
+1441	13	Full immersions and prescribed-gain linkage
+1442	2	Character-sum bounds, polynomial generators and primitive-element lists
+1443	13	Rank decompositions and weak maps of quaternary matroids
+1444	2	Adjoint algebras, linearized-polynomial reconstruction and multipoint evaluation
+1445	14	Affine extraction under multiple tamperings
+1446	15	Hoeffding bounds for sums of independent bounded variables
+1447	13	Recognizing labeled full immersions of four-regular graphs
+1448	13	Label-constrained disjoint paths and circle graph recognition
+1449	13	Prescribed principal minors and principally unimodular signability
+1450	13	Principally unimodular orientations and circle graph representations
+1451	14	Parameterized hardness of parity clique
+1452	2	Recognition of restriction-closed polynomial representations over finite fields
+1453	6	Cohomological solutions of random null-constraining constraint systems
+1454	14	Stockmeyer approximation of counting functions in the polynomial hierarchy
+1455	13	The Gowers–Cauchy–Schwarz inequality for cube averages
+1456	13	Circuit triples and structural decompositions of binary matroids
+1457	14	Subexponential counting of fixed-width Boolean formulas
+1458	14	Crossing costs and partial-transpose exponents in tensor decompositions
+1459	14	Pin Lean and mathlib for the physical complexity investigations
+1460	14	Bind the repeated clauses to their original bytes and numbered station board
+1461	14	Identify the negative port’s exact public directory address
+1462	14	Count the negative data port in every compiled occurrence and complementary pair
+1463	14	Transport doubled settings and Boolean split endpoints to numeric compiler ports
+1464	14	Write a full framed binary literal on one tape in exactly quadratic time
+1465	14	Implement the finite SAT cursor program and verify comparison of noncanonical binary names
+1466	14	Compile alternating finite transducer sweeps on raw input and certificates
+1467	14	Expose executable single-head SAT observations at every transition count
+1468	14	Prove total correctness and cubic cursor time for every encoded SAT witness
+1469	14	Charge overlapping two-symbol lookahead to the actual single-head simulation
+1470	14	Recover arbitrary programmed data bits through public one-pin failure probes
+1471	14	Transfer one-pin witness recovery to every parsed naming of the guarded data
+1472	14	Meter the complete one-pin Gaussian query sweep and witness fit
+1473	14	Project mixed pivots with tautological resolvents and count their extensions
+1474	14	The guarded benchmark eliminates pivots declined by the one-resolvent rule at every large degree
+1475	14	Public guarded pivots reconstruct witnesses independently of branch multiplicity
+1476	14	A single-head machine reads the support of matched count benchmarks in eight transitions
+1477	14	Count each affine failure intersection with one materialized Gaussian factorization
+1478	14	Encode all pair parities as indispensable proper ternary clauses
+1479	14	Read public parity from the actual merged chain frontier
+1480	14	Compile ternary clauses into Scheder forcers with checked model lifting and projection
+1481	14	Bound full candidate construction, back substitution, and validation in indexed record operations
+1482	14	Force one flag with six distinct ternary scopes and five free auxiliary bits
+1483	14	Transport the full pair projections and exact repair verdict through raw SAT parsing
+1484	14	Minimize integer submodular quadratic records by certified unit flow
+1485	14	Regroup renamed clauses and recover a checked original vector at a bounded cost
+1486	14	Run both original-file repair methods on the matched eight-clause cube
+1487	14	Bound each signed occurrence and account for every eliminated pivot literal
+1488	14	Characterize stalling of sparse pivots on formulas with two occurrences of each sign
+1489	14	Restore materialized SAT witnesses after a public sparse-variable sweep
+1490	14	Bound back substitution and the final original-clause witness check
+1491	14	Prove energy-level completeness for the public spectral SAT search
+1492	14	Certify exact model counts by vanishing on the occupied positive defect levels
+1493	14	Decide every bipartite Hall inequality with a single numbered unit-capacity flow
+1494	14	Recover exact ternary syndrome witnesses with live parity cuts
+1495	14	Verify parity retirement and sparse radix deduplication at a syndrome cut
+1496	14	Stream annotated cell records and recover a checked mask on raw SAT words
+1497	14	Bound sparse ternary cut work by one exponential in live width
+1498	14	Test independence of physical syndrome columns and prove uniqueness of their coordinates
+1499	14	Connect the independent-column fast path to checked raw SAT witnesses
+1500	14	Recover mixed parity targets after arbitrary rail flips, rerouting, and cell permutations
+1501	14	Solve hidden-axis syndromes by matching and retain a complete fallback
+1502	14	Identify the full binary-site quotient with linear cosets and batch physical feasibility
+1503	14	Charge quotient pivot discovery, projection, storage, restoration, and residual search
+1504	14	Evaluate annihilating differences with an explicitly costed triangular table
+1505	14	Thin legal syndrome settings to independent rails with one test per cell
+1506	14	Classify every connected syndrome target and recover it in polynomial work
+1507	14	Recognize actual label connectivity and account for empty rails
+1508	14	Compare connected and disconnected three-cell syndrome readers
+1509	14	Exchange spanning temporary column sums for permitted physical rails
+1510	14	Choose one spanning physical rail per cell on every eligible connected board
+1511	14	Read independent query bits at three data addresses on the guarded parity board
+1512	14	Encode and decode standalone sparse two-terminal switch files
+1513	14	Bound public splice scans and classify the shared physical labels by source clause
+1514	14	Distinguish occupied variable lanes and verify standalone panels with two-bit switch tickets
+1515	14	Identify the full Toffoli row system and its three independent syndrome checks
+1516	14	Materialize one selected detector pulse directly from dense clause records
+1517	14	Decode fair detector addresses with a bounded end-marker probe
+1518	14	Recover a positive polynomial energy filter from a shifted moment matrix
+1519	14	Compile finite-state assignment filters into bounded-width transition clauses
+1520	14	Derive the exact affine change of coordinates for a chosen witness chamber
+1521	14	Transport normalized waves, kinetic energy and exact clause coupling to a chosen SAT interval
+1522	14	Bound the number of fixed binary readings required with arbitrary postprocessing
+1523	14	Define binary spin readout clauses and their executable assignment check
+1524	14	Prove Boolean pair-table projection preserves every satisfiable tail
+1525	14	Partition ternary cubes by exposed coordinates with exact child populations
+1526	14	Mask signed units in a connected width-three formula with a sharp trace threshold
+1527	14	Charge every finite-register inspection and edit in the single-tape simulation
+1528	14	Compile bounded stack computations from the raw input to one ordinary tape head
+1529	14	Verify forward and backward list sweeps on the ordinary two-sided tape
+1530	14	Recover exact global pair frequencies for arbitrarily weighted logical spin files
+1531	14	Determine the exact number of distinguishable messages at an ordered parity cut
+1532	14	Encode arbitrary signed parity objectives with a positive-weight guard
+1533	14	Compile ternary CNF onto a fixed set of distinct positive parity rows
+1534	14	Bound the public offset and characterize all guarded formula minima
+1535	14	Realize guarded parity supports and bound unit weight multiplicities
+1536	14	Preserve native verifier certificates on the fixed weighted parity board
+1537	14	Realize every sparse hash bucket as an improving-spin feasibility question
+1538	14	Exercise the ring compiler with a verified array-backed cursor interpreter
+1539	14	Define ordinal lookup for the next equal routing key with wraparound
+1540	14	Identify wraparound key lookup with the true cyclic wiring permutation
+1541	14	Bind native successor ordinals to the printed row-major triple fields
+1542	14	Defined a three-address station itinerary and recovered canonical sharing-circle bytes
+1543	14	Compile exact ring itineraries to fresh single-head output
+1544	14	The native unary scan recovers every declared dense name of a parsed input
+1545	14	Each complete native scan prints its typed formula section without clipping
+1546	14	Each literal field produces its prescribed gate rows on the native register scan
+1547	14	Match exact-one input lengths and bound every unit derivation from one fixed variable
+1548	14	Charge the serial corner loader and classify the padded edge devices
+1549	14	Read two data-dependent hardware parameters from ordinary machines on the original input tape
+1550	14	Construct all shell strides by bounded Horner loops on a measured source coordinate
+1551	14	Separate the orientation coefficient from peeling and colorability on cubic prisms
+1552	14	Build one always-satisfiable forced-bit CNF from two native verifier histories
+1553	14	Prove closure of native NP under ordinary polynomial tape writers
+1554	14	Verify native SAT pin writers and a spacer-tolerant witness mask
+1555	14	Normalize arbitrary shared modular multipliers while preserving every original flag history
+1556	14	Preserve modular common scales and switch linkage under independent affine lane coordinates
+1557	14	Transfer shared-unit lane search to tours on the actual presented graph
+1558	14	Search affine-unit histories and an arbitrary first switch using two orbit tests per lane
+1559	14	Recover an original first permutation choice and a signed affine suffix tour
+1560	14	Attain both expected and worst-case probe counts with one three-seed reader
+1561	14	Prove the sharp adaptive baseline bounds for public randomized probes
+1562	14	Count the distinct hidden labels covered on an exact reader’s baseline path
+1563	14	Propagate affine mask expressions through Gaussian back substitution
+1564	14	Compile affine readout masks into a finite raw one-head tape writer
+1565	14	Bound supported warm sector ratios and verify the equality-chain control
+1566	14	Identify public selector addresses and bound binary descriptions by routed size
+1567	14	Realize disjointness with two independent switches per six stations
+1568	14	Decide the switching benchmark with one raw pulse per block
+1569	14	Simulate each weighted query across the cyclic rail construction
+1570	14	Construct the balanced scalar circuit and count its shared products and additions
+1571	14	Clause-local projective measurements pass through the prefix-OR compiler
+1572	14	Verify bounded-carry comparison and canonical binary numeral spelling
+1573	14	Decide exact membership in the original six-choice wiring files with a quadratic native clock
+1574	14	Prove the ordinary tape clock implements the address lexer on every raw word
+1575	14	Compile bounded address comparisons to a clocked single-head machine
+1576	14	Check all tagged raw numeral pairs for numerical aliases with an ordinary polynomial clock
+1577	14	Recognize arbitrary sequences of bounded numerical block templates on the ordinary tape
+1578	14	Check every ordering of circle pair eliminations against the residual rows
+1579	14	Keep the growing square in the simplified six-lane incidence graph
+1580	14	Meter parsing, prefix-gate construction, and all positive-triple address lookups
+1581	14	Stream canonical station packets with a proved bit-for-bit identity and emission budget
+1582	14	Certify the Gaussian and peeling outcomes on five explicit junction boards
+1583	14	Solve independent seven-name junction sections on the raw files
+1584	14	Bound junction passes and column searches on the parsed input
+1585	14	Metered name comparisons, occurrence filtering, and cycle table construction
+1586	14	Bounded preparation of both routing permutations in terms of rows and name bits
+1587	14	Audit first passage and the required component reach on the signed SAT lift
+1588	14	Replay reservoir saturation and the scanned hundred-unit preparation
+1589	14	Cross-check folded dyadic certificates, vector equilibria, signed boundary reads and raw files
+1590	14	Exercise the stored scalar circuits through 1,024 Boolean settings and at 100 flags
+1591	14	Meter forbidden-support decoding independently of the Gaussian nullity
+1592	14	Exercise ordered syndrome recovery on edge boards and original SAT files
+1593	14	Count the exponentially many hidden label words and exhaust small physical quotients
+1594	14	Exercised canonical and sparsely renamed crossing files through the binary reader
+1595	14	Checked actual nine-phase files and a satisfiable file sharing the negative residue
+1596	14	Unobserved blocks force an exact power of five in connected readouts
+1597	14	Compare affine and modular elimination on exact raw circuit files and their shuffled spellings
+1598	12	Return maps and winding sectors for cold torus dynamics
+1599	12	Adaptive internal pins for winding-sector sampling
+1600	12	Three adaptive winding sectors at every scope power
+1601	12	Cold clause words on a torus with prescribed winding
+1602	12	Exact winding sector selection with a shared proposal target
+1603	12	Exact target mass around the fast winding paths
+1604	12	Exact winding transport at twice the circumference
+1605	12	Exact winding transport near twice the circumference
+1606	12	Periodic winding words at a hard repair radius
+1607	12	Preparing a word by rewinding a clause measurement
+1608	12	Short causal bridges force long winding repairs
+1609	12	Probing one hidden interval for an exact winding repair
+1610	12	A hard winding repair with almost unit reverse moment
+1611	12	Three occurrence copies of a shared source variable
+1612	12	Winding after summing a shared source bit
+1613	12	Winding sampling for signed five-row source triples
+1614	12	Build and check exact couplings of the two winding sectors
+1615	12	Classify square-fan robust zeros by winding and construct a zero-free balanced perturbation
+1616	13	Parity joins, graphic matroids and signed incidence constraints
+1617	13	Pfaffian orientations and signed matching counts
+1618	13	Graph separators, tree decompositions and boundary messages
+1619	13	Matching, transversal selection and signed graph cuts
+1620	13	Coloring constraints and graph completion
+1621	13	Surface and planar parity constraints
+1622	13	Semidefinite rounding of signed cuts and endpoint correlations
+1623	13	A calibrated SAT gap on the three-class Fano chain
+1624	13	A cold single-parity walk on the positive expander copies
+1625	13	A density barrier for the truth variables under three physical matchings
+1626	13	A SAT bit on bounded neutral matching cycles
+1627	13	A single even block strictly improves flat matching reuse
+1628	13	One sharing component can retain the entire calibrated SAT gap
+1629	13	A verified graph-cut word after finding the Fano parity pins
+1630	13	Active sites and work-clause flips in the re-split paired expander
+1631	13	Adaptive activity reads before a matching prediction of SAT
+1632	13	The query rank needed to find a phase of a signed expander
+1633	13	Adding the hard path matching in printed clause order
+1634	13	Choosing correlated matching edges on cubic plane graphs
+1635	13	Recovering the full affine hull of a marked matching score
+1636	13	Exact inference on four-row matching explanations under affine evidence
+1637	13	Affordable cuts in an expander ordering of cold triangle clauses
+1638	13	Almost equal real matching counts on the entire marked SAT image
+1639	13	Alternating cycles of sampled diamond matchings
+1640	13	An expanding clause walk on the hard gap with public two-copy answers
+1641	13	Arbitrary pair probabilities on a high-girth pivot lift
+1642	13	Decoding signed parity errors on every regular binary row matroid
+1643	13	The best signed frame of the safe matcher attains the original SAT optimum
+1644	13	Balanced cuts of the native thermal matching guard
+1645	13	Estimating a dense graph sign by removing stars and shortening repeated columns
+1646	13	Binary low clauses and service choices on numbered SAT expanders
+1647	13	Three fixed local states reduce to Seymour's circuit-triple problem
+1648	13	Boolean gates in the matching errors of four-row lifts
+1649	13	How many shared bits orient local moves on the signed expander?
+1650	13	Single-exponential readout dependence on a cactus of arbitrary-dimensional parity blocks
+1651	13	Arbitrarily large cactus regions retain a nonmatchgate cut
+1652	13	Certified dual distance on a correlated matching source
+1653	13	Characteristic-two matching signatures of planar SAT witnesses
+1654	13	Charged cuts on expanding five-occurrence SAT inputs
+1655	13	Choosing compatible boundary orders for four-terminal Fano costs
+1656	13	Choosing windable three-scope paths by matching
+1657	13	Cluster recoloring from fixed defects on a chain of triangles
+1658	13	A coherent rounding along the literal split-expander walk
+1659	13	Counting at low temperature on dispersed cubic Fano graphs
+1660	13	Every order of the guarded expander evidence has a linear information cut
+1661	13	A common one-third marginal in every read-two matching hull
+1662	13	Exact-one feasibility with two or three overlapping incidence modes
+1663	13	Conditioning a planar perfect matching on boundary parities
+1664	13	Conditioning the XOR expander near a cut
+1665	13	Constructing unanimous occurrence assignments on a matching face
+1666	13	Constructing independent shores for two excluded induced subgraphs
+1667	13	The information cost of correlated bonds on joined expanders
+1668	13	A high-girth lift that preserves native witness counts
+1669	13	Counting guard fibers by circulations between matching components
+1670	13	A two-bit coloring of sparse binary matroids without a Fano minor
+1671	13	Cubic clause loss in a large block of the signed pair graph
+1672	13	Cut bounds at intermediate piece sizes on expanding SAT quotients
+1673	13	Incidence cycle queries and a polynomial test on independent signs
+1674	13	A binary graph Jacobian carrying the norm-four coefficient
+1675	13	Compiling a guarded matching block out of a 3-CNF
+1676	13	Recovering a matching from its face parities
+1677	13	Decoding switched clause parities with matching errors
+1678	13	Decoding switched matching errors from overlapping row sets
+1679	13	Decoding three-class Fano components by parity and weighted clause matching
+1680	13	Dense physical Gibbs checks on signed matching sources
+1681	13	Deterministic scores for fractional matching orientations
+1682	13	Disjoint terminal paths in expanding signed SAT service blocks
+1683	13	The nearest globally attainable error mask to a proposed matching
+1684	13	Drawing fractional powers of physical matching orientations
+1685	13	Edge-dependent independent bonds on joined equality expanders
+1686	13	Exact sampling after eliminating the shared Fano exteriors
+1687	13	Cubic sampling with identical signed cycles and one variable matching
+1688	13	One fixed equality formula has parity-complete sign queries on graphic matrices
+1689	13	Escape from the exact passive sector on a signed expander
+1690	13	An exact reduction from clause loss to matching repair
+1691	13	Exact signed edge costs for a graph with many triangle interfaces
+1692	13	Exact weighted matching sampling on recovered guard-cover cells
+1693	13	Excluding one minor of the completed local-normal matroid
+1694	13	Uniform failed-clause repair misses the native threshold on a paired bipartite expander
+1695	13	Finding matching tapes on complete physical energy queries
+1696	13	How many edits can a Fano cutoff sampler save?
+1697	13	A finite collision penalty on Boolean matching explanations
+1698	13	The least upper comparison fills every slot on the paired expander
+1699	13	A degree-two probe at fixed activity on a high-girth apex graph
+1700	13	Flattening every Hamming-weight shell still leaves an exponential hitting time
+1701	13	Flat native weights on Boolean matching explanations
+1702	13	Flattening both bipartite layer counts can leave an exponential hitting time
+1703	13	Flattening Hamming weight and actual clause loss on the signed expander
+1704	13	Four-class Fano costs in a planar disk
+1705	13	An extensive frustrated matching at the original expander strengths
+1706	13	How far a posterior instance can be from a perfect matching
+1707	13	A connected SAT image with expensive native matching trees
+1708	13	Full inactive matching sampling from only the original SAT pins
+1709	13	Full matching completion from one gate copy per old name
+1710	13	Full physical cost of local binary score cutoffs on the stitched Fano cycle
+1711	13	Full physical sampling when complementary guard rows meet on an expander
+1712	13	Full physical sampling at a consistent XOR expander cut
+1713	13	Sampling native optimizers on high-girth graphs without their count
+1714	13	Rounding an arbitrary physical Hamilton cycle to the old matching
+1715	13	A regular thermal cut reduction with logarithmic physical girth
+1716	13	Intersecting the cube permutation with two coordinate masks
+1717	13	A compositional moment certificate and two-output maps supported on a flat
+1718	13	Graphic literal normals and directed even cycles
+1719	13	Growing groups of cutoff candidates on the thermal Fano cycle
+1720	13	Growing incidence girth at the hard repair shore
+1721	13	Exact incidence conditionals in every private-edge order
+1722	13	Hard guide-call caps for observed matching types
+1723	13	Short walk traces test distributions on graph switches
+1724	13	A matching minor and a structural test for monotone hypergraph inverses
+1725	13	A high-girth hard source with no ordered binary certificate
+1726	13	Near-optimal gap SAT with high incidence girth and near-parity witnesses
+1727	13	The nine-bit source decision on high-girth inputs
+1728	13	Choosing highly shared Fano ports from the printed NAE rows
+1729	13	How many matching-star rows can belong to a hidden certified support?
+1730	13	How many additional rows make a matching explanation observable?
+1731	13	A constructive density inverse theorem for independent sets of arbitrary graphs
+1732	13	Interior defects after one collective sweep on joined equality expanders
+1733	13	Simultaneous matching and parity constraints after error-row decisions
+1734	13	Choosing many residual orientations by one weighted matching
+1735	13	Keeping both core identities on the native split-expander walk
+1736	13	Last resets in a native permutation program
+1737	13	Learned interaction graphs on the joined equality expanders
+1738	13	Exact signed balance from native guard queries
+1739	13	Linear-degree moments with no collisions on a matching gap
+1740	13	Literal incidence in the emitted binary matching guard
+1741	13	Local Gibbs means on signed covers of the guarded matching source
+1742	13	Full retained SAT sampling with three local Fano parities per diamond
+1743	13	Matching distributions on different parity sectors with identical local laws
+1744	13	Locating a unique failed row on a signed cubic expander
+1745	13	The truth-update barrier at logarithmic incidence girth
+1746	13	Marked chord diagrams, signed incidence and four-regular factors
+1747	13	Marked induced-degree witnesses on line graphs and three pins on subcubic graphs
+1748	13	Which matching errors extend across disconnected four-row fibers?
+1749	13	Matching exchanges when every edge is already supplied
+1750	13	Exact sign reversal and the cost of matching weak spin couplings
+1751	13	One private mediator per pair of intersecting parity errors
+1752	13	Matching the full boundary of a dense signed Horn region
+1753	13	Orienting paired-clause components at the original loss cutoff
+1754	13	Two simultaneous parities of perfect matchings
+1755	13	Zero one-sided disturbance and interval graph completion
+1756	13	A low-loss word from bands of native Fano sharing tables
+1757	13	Completing arbitrary physical port words on signed Fano packets
+1758	13	Matching and delta-matroid interfaces for genuinely mixed private SAT blocks
+1759	13	A smallest unsplit rejecting core with both nonplanar matroid minors
+1760	13	Selecting phases under both even and odd square observations
+1761	13	Moving between the two values of one conditioned pentagon
+1762	13	Odd-order symmetries of marked matching residues
+1763	13	What an odd-clause parity basis returns on a satisfiable source
+1764	13	Odd square observations give a crossing for ordinary perfect matchings
+1765	13	One hidden permutation gauge at the critical loss error
+1766	13	One native print for an affine family of matching lists
+1767	13	A single raw bit on an always-feasible pinned graph lift
+1768	13	One raw matching bit with finite unary evidence
+1769	13	Optimal adaptive distance tails for the Fano score cutoffs
+1770	13	Exact sign reads on the six-edge theta graph and its connected chains
+1771	13	Recovering a word from the combined costs of three-class Fano components
+1772	13	Ordering a matching prefix with shared corner variables
+1773	13	Ordinary full-width Gibbs measurements on a hidden matching face
+1774	13	Ordinary matroid descent and the third binary precision bit
+1775	13	Two planar disks realize any cost on four shared classes
+1776	13	Finding the forest state in a paired triangular matching
+1777	13	What two adjacent Fano blocks can save at a fixed edit budget
+1778	13	Pairwise source laws on the joined equality expanders
+1779	13	Native passage after core activity drops in the split expander
+1780	13	Passive escape on a signed expander at a near-half jump radius
+1781	13	Perfect matching completion with mostly inactive clause guards
+1782	13	The posterior-edge problem with a supplied compatible perfect matching
+1783	13	Exact passive initialization at every original strength on a signed expander
+1784	13	Ordinary cyclic quotients from weighted matching signatures
+1785	13	Polynomial tests on a binary linear delta-matroid
+1786	13	Single-site heat baths from the supplied matching optimum
+1787	13	Pinning one color by its literal votes on switched matching-error sources
+1788	13	Five-count cancellation on split-prime graphs
+1789	13	Three positive pins can require linearly many helpers on a split-prime graph
+1790	13	Finding private CNF modules from the plain incidence graph
+1791	13	From the promised probe to a coherent cut distribution on any graph
+1792	13	Propagating nonlinear labels on native NAE expanders
+1793	13	Recovering a hidden switch on cubic clause graphs
+1794	13	Rainbow matchings on the two pure shores of the compact SAT source
+1795	13	Rank distance of the original SAT comparisons from graphic matroids
+1796	13	Rank-priced quartet backtraces on expanding numbered SAT inputs
+1797	13	Exact word search from a cyclic order on the sheets
+1798	13	Reading native signs from edge counts modulo three
+1799	13	Reading any even spin parity from one matching count
+1800	13	Reading switched literal signs with separated matching errors
+1801	13	Reading the included SAT row on a connected graph of weak block couplings
+1802	13	Reading the parent and a passing matching from anonymous SAT rings
+1803	13	Reading two matching choices from the signed SAT verifier
+1804	13	Recognizing matroid boundaries in explicit signed Horn regions
+1805	13	Recovering a hidden matching from the received four-row fibers
+1806	13	Recovering matching explanations from four-row parity checks without a fiber chart
+1807	13	Literal solution lists from local recovery, including graph factors
+1808	13	Recovering dispersed rows from a hidden mark on a balanced expander
+1809	13	Recovering the clone classes and their sign conventions from native clauses
+1810	13	Recovering the literal signs and variable fibers from the regular graph
+1811	13	Exact sign recovery on a high-girth lift
+1812	13	Repairing Fano classes with common neighbor values
+1813	13	Repairing the noisy pivot basis by graphical exterior differences
+1814	13	Resolving one failed row on the split expander
+1815	13	Retuning one cluster sweep on two joined expanders
+1816	13	Reversible conditional preparation circuits can implement a logical Hadamard
+1817	13	A bounded-degree native pin with growing girth
+1818	13	Rounding imperfect guards and reading one common matching word
+1819	13	Optimizing graph-dependent rounding on the regular cut reduction
+1820	13	Row-addressed permutations, resets and cancelling toggles
+1821	13	Sampling short cycles in two opposed matchings
+1822	13	Exact sampling of the matching-weighted interiors on two joined Margulis regions
+1823	13	Exact physical sampling on the Fano chain in block order
+1824	13	Sampling the printed XOR expander at the original strengths
+1825	13	Cold three-lead Fano sampling with arbitrary junction fields
+1826	13	SAT from equal-weight words in three binary matchings
+1827	13	SAT from physical row order on neutral matching cycles
+1828	13	Deciding SAT from matching energy queries on adjacent restrictions
+1829	13	Perfect matchings with connected deletion on the original marked graph
+1830	13	Choosing opposite literal pairs by clause matching
+1831	13	Separating cold dispersed Fano stars by native bridges
+1832	13	Many long matching cycles in one connected physical path
+1833	13	Choosing shared exterior spins in Fano NAE packets
+1834	13	How separate signed-bank trims affect the actual SAT words on a stub expander
+1835	13	Signed helper incidences on the dense three-lap phase orbit
+1836	13	Full sampling on a connected nonlinear source with a signed equality expander
+1837	13	Signed vote recovery at the original verifier on Cayley expanders
+1838	13	Exact cut laws from orientations of cubic graphs
+1839	13	Site-dependent failed-row rates on the split expander
+1840	13	Counting native ground-state fillings by bipartite matchings
+1841	13	Small-support subspaces in regular matroids
+1842	13	Finding shared clause translations after a permutation of the old sites
+1843	13	Decoding the two-sheet control from signed incidences
+1844	13	What projecting a clause patch onto its endpoints preserves
+1845	13	How many unrestricted pairs does the three-matching readout need?
+1846	13	Switch-stratified particles at a proper matching prefix
+1847	13	A strict improvement over fair rounding on regular signed binary graphs
+1848	13	Strong physical cycle preferences on a signed expander
+1849	13	Subdivision, graphic cycle–cocycle pairs and an optimal face
+1850	13	Summing physical corrections over many neutral matching cycles
+1851	13	Sampling a mixed-sign native source after summing its private leaves
+1852	13	Prescribed parities of surface flows and optimal matchings
+1853	13	Choosing switches that split an expanding graph
+1854	13	Counting permutation orbits of accepting witnesses by an exact GapP function
+1855	13	How the matching readout weakens near infinite temperature
+1856	13	Temporary disagreements on the guarded matching source
+1857	13	The common binary guard marginal on reordered matching covers
+1858	13	The exact edit threshold for local score cutoffs on the physical Fano cycle
+1859	13	Three binary matchings put SAT on the first physical path edge
+1860	13	The first physical parity at a proper matching prefix
+1861	13	How the variable frame changes a safe matching’s native SAT score
+1862	13	The nearest whole-star profile can force native failure at logarithmic girth
+1863	13	The occurrence degree at an entirely inactive matching guard
+1864	13	The rank cost of approximating disjoint balanced tables by one regular matroid
+1865	13	The affine rank of feasible matching alias defects
+1866	13	A strictly positive edit surcharge on the stitched Fano source
+1867	13	Decoding SAT from a single large cut on a regular graph of growing girth
+1868	13	Releasing physical body ports in the native Fano thermal law
+1869	13	Thermal exterior sampling at a fixed Fano body
+1870	13	Exact full sampling on a signed expander at the original compiler strengths
+1871	13	Three-edge cuts and girth five in pinned cubic completions
+1872	13	Three-lead junctions on cold native Fano graphs
+1873	13	Three input bits suffice for an explicit connected family of native SAT row laws
+1874	13	Three-shore spectral rounding on a high-girth vote trap
+1875	13	Ordinary cyclic quotients for every ternary delta-matroid
+1876	13	Refreshing one truth variable under three hard matchings
+1877	13	Selecting a three-root forest from elementary matching components
+1878	13	Two-edge conflicts on the signed Horn matching input
+1879	13	Two exterior contacts in one released Fano packet
+1880	13	Two recovered physical orientations on a frustrated expander
+1881	13	Two-sided affine promises and induced matchings for a SAT crossing
+1882	13	Global moves chosen from the unsigned graph can miss the physical active region
+1883	13	Exact completion of noisy sign predictions by weighted matching
+1884	13	Weighted joins for many shared orientations in a signed Horn word
+1885	13	What two local matching choices retain from a signed SAT clause
+1886	13	Can a matching determinant read the filtered parity?
+1887	13	What a SAT region must remember
+1888	13	When every odd-charge test passes
+1889	13	Can weighted perfect matchings compute the warm sum?
+1890	13	Information and physical states in the SAT color graph
+1891	13	Transfer explicit expander energy to rounding loss on each wire
+1892	13	Recover glued matching residues on a detectable alternating-cycle cube
+1893	13	Stop expanding the number of terminal charts or adding fixed moments without a mechanism that distinguishes the all-chart obstruction.
+1894	13	Graph realization from binary fundamental-cycle incidence
+1895	13	Quantify the exact wildcard expansion for two constrained endpoints
+1896	13	Check a mixed-rail witness, a matching obstruction, and an out-of-span target
+1897	13	Meter Gaussian coordinate recovery, matching, and list setup on independent readings
+1898	13	Read every canonical twin-ring SAT file in exactly one linear ordinary tape pass
+1899	13	Write graph endpoint fields on an ordinary tape and characterize polynomial graph witness preparation
+1900	13	Emit every graph endpoint bit with a polynomial work bound and recover original SAT witnesses
+1901	13	Count comparisons, copies and join pairs in a materialized incidence-table decision
+1902	13	Construct a joint spin experiment for any two Fano lines
+1903	13	Bound primitive spectral weight for an arbitrary coherent controlled preparation
+1904	13	Cross-check growing incidence tables, file validation and odd-cycle demands against separate readers
+1905	2	Polynomial identities and quotients over finite fields
+1906	2	Quadratic and cubic forms over binary vector spaces
+1907	2	Fourier and Walsh coefficients of Boolean polynomials
+1908	2	Raw Fourier degree on a cycle of overlapping positive triples
+1909	2	A rare maximum-cut search samples the full frustrated Walsh source
+1910	2	Exponential accuracy gaps for cubics of bounded occurrence
+1911	2	Constructive Walsh bounds with a whole projective hyperplane pinned
+1912	2	Core sign parity from a balanced leaf Fourier outcome
+1913	2	P versus NP as multiplicative accuracy for the fourth Fourier moment of a cubic
+1914	2	Random restrictions of the native Fourier cycle sum
+1915	2	Decoding Fourier labels for the attainable even star code
+1916	2	Diffuse Walsh quartets on a connected ring of projective cut clusters
+1917	2	Fourier moment tests for all constant-degree XOR extensions
+1918	2	Fourier residuals obstruct phase changes in the native dual decoder
+1919	2	Full native laws from the Walsh modes at a bounded number of uncut edges
+1920	2	The Fourier modes that detect an odd source charge
+1921	2	Simulating affine cubic Fourier moments by uniform three-edge hypergraphs
+1922	2	Decoding the Fourier labels of a signed NAE verifier
+1923	2	Reading all Fourier labels of the guarded verifier
+1924	2	Reading diffuse Fourier passage with two classical phase evaluations
+1925	2	Compiling feasibility by positive reweighting in the Walsh basis
+1926	2	The full Walsh spectrum of an exact relative-sign polynomial has linear support
+1927	2	Quadratic shifts separate typical cubic Fourier accuracy from worst-case SAT
+1928	2	Recovering rectangles and graphs for the specified cubic Fourier moment
+1929	2	Recovering the Fourier labels still misses the marked Gibbs word on the SAT reduction
+1930	2	Recovering the isolated word from one polynomial identity on the public masks
+1931	2	Parity signals with the decoding residual retained
+1932	2	Relative LP approximation near a single grid witness
+1933	2	Classical sampling of Fourier words after a minimum join
+1934	2	Exact full sampling on the rank-one Walsh junctions
+1935	2	Discovering the least possible active Walsh rank of a SAT objective
+1936	2	Recovering a source word when many invalid Fourier shifts survive
+1937	2	Exact sampling with sparse noncommuting Walsh returns
+1938	2	Sampling the Walsh source with two-sheet frame transport
+1939	2	A collective Walsh lower bound and its first missing cut
+1940	2	Exact uniform packing marginals can require superexponential replication
+1941	2	Correlation polytopes inside the zero face of positive planar clause energies
+1942	2	An XOR crossing three ordinary-clause pairs obstructs warm state preparation by local Fourier emission
+1943	2	Test local Fourier grouping on overlapping ordinary clauses
+1944	2	Identify the ordered star check columns with actual Walsh observations and error targets
+1945	2	Derive the four signed target characters of the growing public Toffoli control
+1946	15	Fixing boundary conditions and sampling signed Gibbs laws
+1947	15	Mixing, regeneration and conductance of local update chains
+1948	15	Importance sampling and overlap of physical proposals
+1949	15	Transport and correlations in native split walks
+1950	15	Cold parity prediction under conditioning and sequential exposure
+1951	15	A modular reduction to the actual numbered Gibbs mean
+1952	15	An explicit edit rate for full Gibbs moments on signed comparison trees
+1953	15	The named thermal pair as a uniform orbit statistic
+1954	15	Sampling at any temperature from ordered binary loss
+1955	15	Alternating-cycle distance to a dense Gibbs residue
+1956	15	An integer wrong spectrum for the temperature path on the genuine retained SAT matrix
+1957	15	Ancestral returns before passage in the native split walk
+1958	15	Exact Gibbs sampling on the ten-symbol affine section
+1959	15	Logarithmic binary width for a constant-probability model-sum test
+1960	15	Both incoming sources in the unit-rate split walk
+1961	15	Local Gibbs updates on the smoothed cut table
+1962	15	Exact spin samples for bounded-depth circuits at fixed interaction strengths
+1963	15	Classical translated-fiber tests for a quantum shift proposal
+1964	15	Clearing and reseeding matched sites in the native equal-rate split walk
+1965	15	From a uniform satisfying superposition to a physical Gibbs superposition
+1966	15	Coherent Gibbs preparation on the actual sparse signed SAT equations
+1967	15	Cold native sampling on the mixed sheets with touching exterior rows
+1968	15	Sampling the cold native XOR law with extensively many violated rows
+1969	15	Complex detours for the protected thermal pair
+1970	15	Computing a wrong thermal spectrum on genuine site words and sampling it exactly
+1971	15	A constant-dimensional cut model on regular thermal graphs
+1972	15	Counting and sampling from a certified cycle orientation
+1973	15	Counting and sampling the true joint loss on named pivot cells
+1974	15	How much hidden rank does a repeated XOR proposal need?
+1975	15	A guarded native verifier with an exact source Gibbs law
+1976	15	Detecting a high-entropy cold SAT sampler from local votes and the original scalar
+1977	15	Deterministic star sampling on separated compact components
+1978	15	The probability of a native split-walk pass before its first ancestry veto
+1979	15	Early receiving-pair correlations in the native split walk
+1980	15	Energy measurements at infinite temperature hide the protected thermal pair
+1981	15	A connected minimum-energy space with an entropic bottleneck
+1982	15	Entropy limits for quadratic seed maps into an exact energy shell
+1983	15	Estimating the native Gram matrix from a sampled set of pairs
+1984	15	Prefix probabilities on the fixed-strength repeated XOR path
+1985	15	One fair acceptance probability counts multicolored cliques
+1986	15	Exact local Gibbs views on a succinct counting ring
+1987	15	Exact sampling with the fewest expected sign reads on a cycle
+1988	15	Exact sampling at fixed degree from an uncounted optimum sampler
+1989	15	Exact physical sampling from a bounded-error SAT decision
+1990	15	Exact full draws on the warm signed parity reprint
+1991	15	Exact sampling for two overlapping positive path rounds
+1992	15	Exact selection with products of local Bernoulli probabilities
+1993	15	Overlapping cycles force extra sign reads for exact thermal sampling
+1994	15	Exact XOR padding from one unpadded old-word sampler
+1995	15	Exchanging named words across the noisy SAT temperature transition
+1996	15	The honest split-walk posterior from paired occurrence counts
+1997	15	Deterministic gap search from a forest proposal's lower tail
+1998	15	A hidden forest samples the thermal outputs at a square-root cut-rank deficit
+1999	15	Exact native sampling on dense frustrated triangle laps
+2000	15	Exact spin sampling when some signed equalities must fail
+2001	15	Exact physical sampling on the four-corner frustrated grid
+2002	15	Full native sampling from isolated maximum cuts at growing frustration
+2003	15	Full native sampling on decoded balanced vote layers
+2004	15	Full native sampling on the recovered bipartite cut graphs
+2005	15	Sampling a spin ring from an acyclic Boolean circuit
+2006	15	Gaussian rounding of the exact covariance of perfect words
+2007	15	How many globally chosen controls can seed a shallow thermal cut circuit?
+2008	15	Exact sampling equivalence on the fixed-activity apex graph
+2009	15	A SAT decision from one thermal pair in a random clause prefix
+2010	15	Hiding one complete Gibbs query with a private answer bit
+2011	15	The sharp distance scale for the thermal pair reduction
+2012	15	An entropy-selected physical spin with tractable Boolean feasibility
+2013	15	What independent path parities reveal about the thermal pair
+2014	15	Global cut probabilities on well-conditioned interior instances
+2015	15	Interleaved public and helper sites in the boundary-spin proposal
+2016	15	How many printed rows must a sampler read on the frustrated grid?
+2017	15	An irreversible guard pair separates the repair walk from the physical law
+2018	15	Final-word probabilities for tilted clause measurements
+2019	15	Learning a hidden coset and drawing exactly uniformly from it
+2020	15	Learning parity from passive reports of physical Gibbs means
+2021	15	Recovering the full retained SAT law from one parity sector
+2022	15	A removable logarithmic-squared addition forces superpolynomial sampling cost
+2023	15	A long ferromagnetic tube excludes short complex-temperature charts
+2024	15	Low-degree binary sampling of a random change of basis and its inverse
+2025	15	Sampling a prescribed source phase and testing local dynamics on the regular gap graph
+2026	15	A cubic bound for the two-occurrence split walk
+2027	15	Sampling when a minimum-cost windable path cover has defects
+2028	15	The active cut forces mixed copy fibers on the native split walk
+2029	15	Forest rounding on a native projection verifier
+2030	15	Native passage at the last SAT temperature after a private quantum message
+2031	15	Exact native sampling across pinned gaps in three triangle laps
+2032	15	The registered split-walk loss conditional on its core history
+2033	15	When one coherent classical sample suffices for native SAT search
+2034	15	The logarithmic rank threshold for sampling clean repeated XOR words
+2035	15	A noisy cold SAT parity against adaptive polynomial sign queries
+2036	15	Thermal output errors reduce the repair budget on the XOR star chain
+2037	15	Numerical sign aggregates and distributed protocols for the full SAT temperature curve
+2038	15	Exact active sampling from edge-disjoint cycle spaces
+2039	15	Recovering an isolated SAT word from one batch of correlated Gibbs estimates
+2040	15	Optimizing every pivot after a parity-only exterior proposal
+2041	15	Overlapping binary dependencies can absorb a linear amount of thermal noise
+2042	15	Recovering enough native pins from classical sampler outputs
+2043	15	Passive and gap-NO sampling at every private-edge order
+2044	15	Passive Gibbs reports coherent within one affine slice
+2045	15	Exact passive sampling on the packet-ordered complete incidence image
+2046	15	A barrier for local sampling of the raw physical word
+2047	15	A single path-length weight on planar spanning trees
+2048	15	Physical sampling with neutral square-face coordinates
+2049	15	Sampling the physical XOR path after its outputs have been observed
+2050	15	Physical XOR sampling with an extensive set of free outputs
+2051	15	Physical spin pins in the positive cyclic SAT model
+2052	15	Conditional full sampling on decoded balanced vote layers
+2053	15	Exact posterior sampling when the strand fields lie on few faces
+2054	15	Balancing a planar Ising model against a forest with all the apex fields
+2055	15	Sampling a marked planar route with dimers and rooted forests
+2056	15	A sharp pointwise sign-read threshold on the active path
+2057	15	Power affinities of classical sampler circuits are entropy comparisons
+2058	15	Prescribed fiber counts on the native split walk
+2059	15	Programming clause failure probabilities by local parity responses
+2060	15	Repeated witnesses force exponential variance in products of site weights on terminal supports
+2061	15	Uniform measurement probabilities in a clause subspace
+2062	15	Quiet clone flips in the native split walk
+2063	15	A sharp dimension bound for erroneous torus products
+2064	15	Entropy of the second circuit in a planar two-factor
+2065	15	Reading a measured Gibbs number with a coherent mask
+2066	15	Receiving-pair occupation and core growth in the native split walk
+2067	15	Recovering a SAT witness from weak numerical Gibbs predictions
+2068	15	Rectangular grid bias concentrates away from finitely many sample ratios
+2069	15	How often must a repeated XOR sampler refresh its terminal law?
+2070	15	Reading a word from relative orientations of classical sampler labels
+2071	15	Resampling an unfillable exterior component on the actual pivot word
+2072	15	A hard Ising posterior when every source word attains the same minimum
+2073	15	Connected SAT counterexamples for clause-dependent spin samplers
+2074	15	A uniform satisfying word of a clause forest misses the free-copy threshold
+2075	15	Full physical sampling across paired hard parity blocks
+2076	15	Sampling approximate symmetries of a native program
+2077	15	Uniform clause-forest draws after signed implication contraction
+2078	15	Sampling dense triangle laps with every helper signing
+2079	15	Sampling disjoint tables of physical path parities
+2080	15	Sampling verified words across residual character cuts
+2081	15	Scoring a capped sampler on every physical path word
+2082	15	Sampling and scoring physical cycle histograms at a short fixed spacer
+2083	15	Optimal allocation of sign queries on a path at two thermal rates
+2084	15	Signed NAE proposals at the original rejection threshold
+2085	15	How many literal signs buy a witness or a full sample?
+2086	15	How far a Gaussian word sampler must move
+2087	15	How many adaptive edits can repair an independent XOR proposal?
+2088	15	An exact full sampler from a source Laplacian certificate
+2089	15	Surplus core ones on the passive-start split walk
+2090	15	Reading one included row along a common-temperature path on the full SAT restriction
+2091	15	Coupled nonlinear formulas with indistinguishable positive temperature curves
+2092	15	Which complex temperature zeros carry a distant pair's sign?
+2093	15	Entropy and total variation on tensor powers of the clause subspace
+2094	15	Uniform packing marginals realize rational probability equations
+2095	15	The full cost of sampling the leading signed chain
+2096	15	A full-temperature included-row reader on frustrated nonplanar SAT stars
+2097	15	The native witness changes at two adjacent retained SAT temperatures
+2098	15	The Gibbs decision survives edits to the received microscopic clauses
+2099	15	The temperature response of a received ordinary clause
+2100	15	Thermal clause losses and the microscopic cold-start word
+2101	15	Finite-temperature comparison profiles on signed-star trees
+2102	15	The thermal cost of unresolved component orientations
+2103	15	A Gibbs correlation at the exact interaction order decides SAT
+2104	15	Thermal sign queries when the cycle parity is hidden
+2105	15	How many hidden edge signs can a thermal path sampler leave unread?
+2106	15	Three numerical estimates for the complete promised Gibbs mean
+2107	15	Three pins and exterior samples on a precolored four-cycle
+2108	15	Three output probabilities in a physical XOR block
+2109	15	Three values of one physical Gibbs mean on adjacent SAT restrictions
+2110	15	Reading the SAT gap in total equilibrium energy
+2111	15	Total variation and the full moment at raw Gibbs degree
+2112	15	Full sampling cost on a switched loose clause cycle
+2113	15	Every output tree has a large bond for the sparse SAT Gibbs profile
+2114	15	Uncancelled zeros near the temperature path of the marked pair
+2115	15	A hard unconditioned native sampler on always-satisfiable three-occurrence sources
+2116	15	Warm samples of total clause loss with local pins
+2117	15	What a whole-component resampling prior reveals about the SAT word
+2118	15	Certifying unequal categories on two related physical Gibbs queries
+2119	15	When only endpoint names vary in the complete physical Gibbs reduction
+2120	15	How many sensors must a thermal update be able to change?
+2121	15	Can a single temperature change replace prepared controller memory?
+2122	15	A verifier at one temperature
+2123	15	Can a nearly uniform thermal ensemble still encode the answer?
+2124	15	Growing genus in the routed verifier
+2125	15	When all proper spin measurements agree
+2126	15	A five-vertex minor in every field-free verifier graph
+2127	15	Computing with signed spin pairs
+2128	15	A clause-by-clause Gibbs proposal
+2129	15	When does thermal equilibrium conceal a slow preparation?
+2130	15	Can a single Gibbs spin reveal a distant ground state?
+2131	15	What does a warm lattice remember about a witness?
+2132	15	Recovering a normalization by fixing one spin at a time
+2133	15	How many flags resolve one counting unit?
+2134	15	Can equilibrium prepare the answer?
+2135	15	Counting witnesses at a warm temperature
+2136	15	Sample the two ladder rows independently
+2137	15	Repeat regional Gibbs moves
+2138	15	Use low-entanglement quantum proposals
+2139	15	Read presence and padded witness data from physical verifier coordinates
+2140	15	Route signed-bond auxiliaries on a square lattice
+2141	15	Realize the verifier with adjacent signed pair interactions
+2142	15	Realize the odd-spin marginal gap on a square grid
+2143	15	Lift the inconsistent odd-spin marginals onto patches with unit signed paths
+2144	15	Read partial assignments from gauge-relative majority probes on the fixed verifier
+2145	15	Recover verifier witnesses from one leaf in a fixed-temperature signed Ising network
+2146	15	Compile a finite grid scan into an ordinary polynomial-time decision under a point-read clock
+2147	15	Count grid evaluations and reset private point-reader state on an ordinary tape
+2148	15	Count the explicit witness-mesh samples and prove its sharp normalized slope
+2149	15	Calibrate the unpinned SAT variance from the finite block distribution
+2150	15	Prove a finite-sample confidence bound for the positive partition estimate
+2151	15	Audit the marked Gibbs preparation and high-width witness recovery
+2152	6	Resolution and polynomial proof systems on SAT encodings
+2153	5	Permutation groups and signed actions on Boolean supports
+2154	17	Quantum measurements and commutation on explicit SAT sources
+2155	17	A four-factor Pauli word for mixed commuting rows
+2156	17	All exact named operator tables on the complete Pauli-labelled SAT gap
+2157	17	What all local Pauli pins detect in a projective witness score
+2158	17	Deciding a fully robust quantum oracle computation with classical table reads
+2159	17	Classical witness sectors of explicit quantum clause measurements
+2160	17	Classical words and sharp state costs for two commuting Pauli families
+2161	17	Feedback and entanglement across a physical selector cut
+2162	17	Finite gate actions that survive deep commutators and rotational almost laws
+2163	17	Constant tripartite soundness on connected Pauli clause blocks
+2164	17	Constructing high-rank sketches for the remaining quantum queries
+2165	17	The exact cost of a false source clause in the two-qubit square
+2166	17	Counting Hamiltonian square exchanges from a supplied cycle
+2167	17	Dense Pauli directions with two contextual factors per clause
+2168	17	Bounding decoded clause loss by quantum dimension across product boxes
+2169	17	Entangled row processors writing the numbered physical gap
+2170	17	Entanglement needed to sample the physical selectors
+2171	17	Fair pivots from shared random and quantum sources on the compact SAT image
+2172	17	Finding short sensitive blocks of a robust quantum decision
+2173	17	Five Pauli qubits suffice for the original ternary SAT cutoff
+2174	17	A common turn-clock Gram on a complete Hamiltonian image
+2175	17	Enforcing one Hamiltonian circuit with two unclaimed faces
+2176	17	Quantum queries to a proposed marked word
+2177	17	The optimal Boolean score can approach the fair-bit value on Pauli-perfect balanced SAT stars
+2178	17	Inferring Pauli parities from the signed ordinary clauses
+2179	17	The signed-socket exponent at thirty-five Pauli qubits
+2180	17	Native clause phases and alternating local quantum circuits
+2181	17	When a small quantum context already gives a classical NAE word
+2182	17	Many no-signalling clause responders on the same two-device quantum gap
+2183	17	The sharp pairwise commutator scale for Pauli boxes
+2184	17	Monotone quantum decisions on succinct dense completions
+2185	17	Normalized SAT thermometry after a private quantum message
+2186	17	One entangled row pair passes the folded pivot cutoff on NO inputs
+2187	17	Opposite Boolean outcomes with identical full Pauli parity equations
+2188	17	Pricing a quantum cell name after a cubic defect search
+2189	17	Prior entanglement in the folded right-pair test
+2190	17	Product quantum steering of exact-one witness states
+2191	17	Quantum access to warm clause-loss records
+2192	17	Quantum clause information before a folded pivot query
+2193	17	Quantum conditional updates from zero on the complete incidence reduction
+2194	17	Quantum queries to find any truly failed native clause
+2195	17	Quantum query outcomes between certified residual cubes
+2196	17	Quantum elimination of bounded interactions in the actual SAT residual
+2197	17	Moving between genuine routes with physical defects
+2198	17	Quantum row queries for switched source words
+2199	17	Hamming advice from clause phases on a signed chain
+2200	17	Direct shift sampling from quantum-valued source phases
+2201	17	Selecting a source word by coherent comparisons of raw losses
+2202	17	Reading a passing strict Pauli word on the hidden folded banks
+2203	17	Reading a reusable SAT table from three quantum clause responders
+2204	17	Hamiltonian matching probability after optimal face assignment
+2205	17	Recovering latent Pauli factors from the received row planes
+2206	17	Recovering the old signed stars from an anonymous Pauli refinement
+2207	17	What the quantum elimination layers have to retain
+2208	17	Rounding an almost commuting Pauli clause table without its state
+2209	17	Rounding products of small Pauli line tests
+2210	17	Sampling Hamiltonian cycles when one is supplied
+2211	17	Scoring a Pauli measurement schedule on the original clauses
+2212	17	Exact native moments of ordered measurements on many qubits
+2213	17	Seven quantum word levels detect the split parity-square blocks
+2214	17	When shared source clauses can use commuting phases
+2215	17	Sharp same-question agreement for three quantum clause devices
+2216	17	Sharp tripartite disagreement on two anticommuting Pauli clause directions
+2217	17	Hamiltonian switches on a supplied two-page rim
+2218	17	Extracting an original SAT word from partial quantum stabilizers
+2219	17	Sparse extensions preserve deterministic promise quantum simulation
+2220	17	Synthesizing Pauli measurements for failed-clause updates
+2221	17	Quantum moment levels for singleton answers to the three-copy clause test
+2222	17	The balanced SAT gap with a public fixed-width Pauli realization
+2223	17	The second quantum moment level detects the printed parity square
+2224	17	The XOR of repeated strict two-qubit Pauli lines
+2225	17	Three-device agreement on the public Pauli table of the folded SAT gap
+2226	17	Local parity information on every high-girth Pauli socket print
+2227	17	Transport of a satisfying state by the printed clause Hamiltonian
+2228	17	Which pairwise distinctions can one quantum measurement make?
+2229	17	Can a joint quantum measurement distinguish a rare SAT signal?
+2230	17	Check the registered logarithmic socket tilt and reconstruct equal-pair banks
+2231	17	Derive checked SAT witness probabilities and the response of every two-qubit meter
+2232	17	Bound exact quantum register dimension, pad raw formulas to pentagons, and replay classical message recovery
+2233	17	Attain the quantum causal depth bound on the same signed SAT files
+2234	17	Run the unitary basis sweep and inspect the public offsets on both signed parity controls
+2235	17	Recover and verify a Hamiltonian successor list from raw frontier search
+2236	17	Reduce permutation subset product to an ordinary regular directed Hamiltonian word
+2237	17	Bound collective quantum measurements of the retained flags on a native SAT image
+2238	17	Extend a qubit unitary to two symbols of a larger cell alphabet
+2239	16	Operator models and moment representations of contextual constraints
+2240	4	Knot diagrams, finite covers and topological certificates
+2241	4	Deciding finite even homology from compressed satellite data
+2242	4	Circular coloring by the integral periods left after filling the squares

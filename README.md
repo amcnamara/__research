@@ -2,6 +2,8 @@
 
 [Explore the interactive research graph](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence.
 
+[Browse the mathematics result catalogue](CONTENTS.md) by discipline and numbered family. It includes historical proofs, unsuccessful attempts, experiments and Lean sources.
+
 ## License and attribution
 
 Alex McNamara licenses the original material in this repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This includes research notes, proofs, Lean files, and experimental code. Third-party material retains its own terms. [Full license](LICENSE)

@@ -25,6 +25,8 @@ On a pilot assignment, confirm the target family or obstruction and the first de
 
 Record the actual outcome, proof or experiment, residual assumptions and affected decision in the branch notes. Integrate substantive findings in STATE.md, STRATEGY.md and FRONTIER.md where relevant and give the supervisor a parent or related attempt for the cumulative tree. Close the lease with evidence, send the receipt to the lead, check for a final proof and pull the next eligible ticket. If the board has no suitable work, propose a distinct test for an underrepresented route or alert the supervisor and recheck the queue.
 
+At handback, find the numbered family in the [result catalogue](CONTENTS.md). Record its ID with the result, or propose a new family title and discipline when the result answers a distinct question. Keep the original proof and experiment paths in the handback. [Catalogue maintenance](catalogue/README.md)
+
 ## Lean proofs on a promising path
 
 When the supervisor prioritizes a Lean proof for your route, claim it through the same lease workflow. Use paper derivations or Python to explore unresolved hypotheses and find counterexamples. When a branch has a precise statement and a credible derivation, identify the next argument that relies on it. If a mistake would change that argument or several branches already use it, propose that statement for Lean. You may prove a consequence conditional on a proposed map while its existence, construction or cost remains open. Keep those obligations visible in the handoff.

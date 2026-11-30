@@ -1,0 +1,243 @@
+"""Build the numbered manuscript catalogue from its editorial register and the research archive."""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+from urllib.parse import quote
+
+from update_research_tree import HTML, LEGACY_REV, ROOT, protect_legacy, read_model
+
+CAT = ROOT / "catalogue"
+REPO = "https://github.com/amcnamara/__research"
+ATLAS = "https://amcnamara.github.io/__research/"
+SOURCE = "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex"
+# Upstream subject numbers and the display order in the overview.
+SUBJECTS = {
+    1: "Number theory", 3: "Algebraic and complex geometry", 10: "Real and complex analysis",
+    8: "Convex and metric geometry", 14: "Theoretical computer science",
+    12: "Dynamical systems and ergodic theory", 13: "Combinatorics", 2: "Algebra",
+    15: "Probability and statistical mechanics", 6: "Mathematical logic", 5: "Group theory",
+    17: "Mathematical physics", 16: "Operator algebras", 4: "Topology",
+    11: "Functional analysis", 7: "Differential geometry", 9: "Partial differential equations",
+}
+SECTIONS = ("Research notes", "Research map", "Dependency register", "Lean files",
+            "Experiments and supporting data")
+
+
+def git(*args, data=None):
+    return subprocess.check_output(["git", "-C", ROOT, *args], input=data)
+
+
+def blobs(specs):
+    """Read many indexed or revision-pinned objects in one Git process."""
+    specs = list(specs)
+    raw = git("cat-file", "--batch", data="".join(s + "\n" for s in specs).encode())
+    offset = 0
+    for spec in specs:
+        end = raw.index(b"\n", offset)
+        header = raw[offset:end].split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"missing source {spec}")
+        size = int(header[2])
+        yield raw[end + 1:end + 1 + size].decode("utf-8")
+        offset = end + 2 + size
+
+
+def section(path):
+    p = PurePosixPath(path)
+    area = p.parts[0]
+    if (area in {"branches", "research", "archive"} and p.suffix == ".md") or path == "INVESTIGATION.md":
+        return SECTIONS[0]
+    if p.suffix == ".lean" and (area in {"lean", "PhysicalPnp", "scripts"} or len(p.parts) == 1):
+        return SECTIONS[3]
+    if area in {"experiments", "scripts"} and p.suffix in {".py", ".cpp", ".json"}:
+        return SECTIONS[4]
+    return None
+
+
+@dataclass
+class Record:
+    title: str
+    section: str
+    href: str
+    detail: str = ""
+
+
+def inventory():
+    page = HTML.read_text()
+    model = read_model(page)
+    tracked = set(git("ls-files", "-z").decode().rstrip("\0").split("\0"))
+    versions = {}
+    for commit in model["commits"]:
+        for status, path in commit["files"]:
+            if status != "D" and path not in tracked and section(path):
+                versions[path] = commit["rev"]
+    paths = sorted({p for p in tracked if section(p)} | versions.keys())
+    specs = [versions.get(p, "") + ":" + p for p in paths]
+    # Verify historical artifacts even when we only need their filenames.
+    info = git("cat-file", "--batch-check=%(objecttype)", data=("\n".join(specs) + "\n").encode())
+    for spec, kind in zip(specs, info.splitlines(), strict=True):
+        if kind != b"blob":
+            raise ValueError(f"unresolvable artifact {spec}")
+    notes = [p for p in paths if section(p) == SECTIONS[0]]
+    bodies = dict(zip(notes, blobs(versions.get(p, "") + ":" + p for p in notes), strict=True))
+    items = {}
+    for p in paths:
+        href = "../../" + quote(p)
+        if p in versions:
+            href = f"{REPO}/blob/{versions[p]}/{quote(p)}"
+        title = Path(p).name
+        if p in bodies:
+            heading = re.search(r"^# (.+)", bodies[p], re.M)
+            if heading:
+                title = heading[1].strip()
+        items[p] = Record(title, section(p), href)
+    evidence = {}
+    for e in model["entries"]:
+        key = "decision/" + e["id"]
+        items[key] = Record(e["title"], SECTIONS[1], ATLAS + "#" + key, e["status"])
+        evidence[key] = [ref.split(":", 1)[1] for ref in e["evidence"]]
+    cases = protect_legacy(page)
+    source_paths = sorted({e["src"] for e in cases} | {e["related"]["p"] for e in cases if e.get("related")})
+    frozen = {p: s.splitlines() for p, s in zip(source_paths, blobs(LEGACY_REV + ":" + p for p in source_paths), strict=True)}
+    for e in cases:
+        key = "case/" + e["id"]
+        items[key] = Record(e["title"], SECTIONS[1], ATLAS + "#" + key, e["status"])
+        excerpts = [e["note"], frozen[e["src"]][e["line"] - 1]]
+        if e.get("related"):
+            excerpts.append(frozen[e["related"]["p"]][e["related"]["n"] - 1])
+        paths = re.findall(r'(?:\.\./)?(branches/[^)#\s]+\.md)', " ".join(excerpts))
+        evidence[key] = [*e.get("proofs", []), *paths, e["src"]]
+    # Use a committed revision for line permalinks. Reordering the live file cannot
+    # redirect a published link to a different row. The row key is its original ID/title.
+    rev = git("-c", "log.showSignature=false", "log", "-1", "--format=%H", "--", "graph/index.md").decode().strip()
+    index = next(blobs([rev + ":graph/index.md"])).splitlines()
+    for n, line in enumerate(index, 1):
+        if not line.startswith("| ") or n < len(index) and index[n].startswith("|---"):
+            continue
+        title = line.split("|", 2)[1].strip()
+        key = "index/" + title
+        if key in items:
+            raise ValueError(f"duplicate dependency register title {title}")
+        items[key] = Record(title, SECTIONS[2], f"{REPO}/blob/{rev}/graph/index.md#L{n}")
+        evidence[key] = re.findall(r'\.\./(branches/[^)#\s]+\.md)', line)
+    return items, bodies, evidence
+
+
+def table(path, header):
+    lines = path.read_text().splitlines()
+    if lines[0] != "\t".join(header):
+        raise ValueError(f"expected {header} in {path}")
+    for n, line in enumerate(lines[1:], 2):
+        cells = line.split("\t")
+        if len(cells) != len(header) or not all(cells):
+            raise ValueError(f"malformed row {path}:{n}")
+        yield cells
+
+
+def label(s):
+    return s.replace("\\", "\\\\").replace("[", r"\[").replace("]", r"\]").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def page_id(number):
+    # Fixed pages keep a family URL stable even when new families are inserted.
+    return f"{(int(number) - 1) // 10 * 10 + 1:03d}"
+
+
+def render(items, bodies, evidence):
+    families = {}
+    for num, subject, title in table(CAT / "families.tsv", ["family", "subject", "title"]):
+        if num in families or int(num) < 1 or num != f"{int(num):03d}" or int(subject) not in SUBJECTS:
+            raise ValueError(f"invalid family row {num} {subject} {title}")
+        families[num] = int(subject), title
+    groups = defaultdict(lambda: defaultdict(list))
+    members = {}
+    for key, num in table(CAT / "members.tsv", ["record", "family"]):
+        if key in members or num not in families or key not in items:
+            raise ValueError(f"invalid catalogue membership {key} -> {num}")
+        members[key] = num
+        groups[num][items[key].section].append(items[key])
+    missing = items.keys() - members
+    if missing:
+        raise ValueError("assign these records in catalogue/members.tsv:\n" + "\n".join(sorted(missing)))
+    if groups.keys() != families.keys():
+        raise ValueError(f"empty families: {sorted(families.keys() - groups.keys())}")
+    main = ["# Mathematics result catalogue", "",
+            f"{len(families):,} numbered result families. Each family links its research notes, recorded outcomes and supporting artifacts.",
+            "", "Numbers identify families within this project. Discipline names and ordering follow the "
+            f"[OpenAI Mathematics catalogue]({SOURCE}). The [research map]({ATLAS}) records chronology, "
+            "dependencies and changes in proof status.", "", "## Disciplines", ""]
+    buckets = defaultdict(list)
+    for subject, name in SUBJECTS.items():
+        nums = sorted((n for n in families if families[n][0] == subject), key=int)
+        if not nums:
+            main.append(f"- {name} (no families)")
+            continue
+        main.append(f"- [{name}](#subject-{subject}) ({len(nums)})")
+        buckets[subject] = nums
+    # Link between families only when the underlying note or historical map record
+    # explicitly cites an artifact whose primary home is in the other family.
+    related = defaultdict(set)
+    links = dict(evidence)
+    for key, body in bodies.items():
+        links[key] = re.findall(r'(?:\.\./|\b)((?:branches|research|PhysicalPnp|lean|scripts|experiments)/[\w./+-]+\.(?:md|lean|cpp|py|json))\b', body)
+    for key, targets in links.items():
+        for target in targets:
+            other = members.get(target)
+            if other and other != members[key]:
+                related[members[key]].add(other)
+    pages = defaultdict(list)
+    for subject, nums in buckets.items():
+        main.extend(["", f'<a name="subject-{subject}"></a>', "", "## " + SUBJECTS[subject], ""])
+        for num in nums:
+            title = label(families[num][1])
+            main.append(f"- [{num}. {title}](catalogue/results/{page_id(num)}.md#result-{num})")
+    for num in sorted(families, key=int):
+        subject, title = families[num]
+        page = pages[page_id(num)]
+        if not page:
+            page.extend(["# Result families", "", "[All disciplines and families](../../CONTENTS.md)", ""])
+        page.extend([f'<a name="result-{num}"></a>', "", f"## {num}. {label(title)}", "",
+                     f"[{SUBJECTS[subject]}](../../CONTENTS.md#subject-{subject})", ""])
+        for heading in SECTIONS:
+            rows = groups[num].get(heading, [])
+            if not rows:
+                continue
+            page.extend(["### " + heading, ""])
+            for r in sorted(rows, key=lambda r: (r.title.casefold(), r.href)):
+                suffix = " · " + r.detail if r.detail else ""
+                page.append(f"- [{label(r.title)}]({r.href}){suffix}")
+            page.append("")
+        if related[num]:
+            page.extend(["### Families cited in these sources", ""])
+            for other in sorted(related[num], key=int):
+                page.append(f"- [{other}. {label(families[other][1])}]({page_id(other)}.md#result-{other})")
+            page.append("")
+    result = {ROOT / "CONTENTS.md": main}
+    result.update({CAT / "results" / (p + ".md"): lines for p, lines in pages.items()})
+    return {p: "\n".join(lines).rstrip() + "\n" for p, lines in result.items()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    items, bodies, evidence = inventory()
+    result = render(items, bodies, evidence)
+    extra = set((CAT / "results").glob("*.md")) - result.keys()
+    if extra:
+        raise ValueError(f"unexpected catalogue pages {extra}")
+    for p, body in result.items():
+        if p.exists() and p.read_text() == body:
+            continue
+        if args.check:
+            raise ValueError(f"stale catalogue page {p.relative_to(ROOT)}")
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(body)
+    print(f"{len(items):,} records verified across {len(result)-1} catalogue pages.")
+
+
+if __name__ == "__main__":
+    main()

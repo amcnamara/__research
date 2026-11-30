@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "skills/start-researcher/scripts"))
 from tickets import board_path, report
 
 
-SOURCES = ("tree", "ticket", "note", "code", "lean")
+SOURCES = ("tree", "ticket", "note", "code", "lean", "catalogue")
 STOP_WORDS = set("a an and are as at be by do for from how in into is it of on or "
                  "such that the their them there these to until we what when where which with".split())
 DECLARATION = re.compile(r"^(?:def |class |(?:private |protected )?(?:theorem|lemma|def|structure) )")
@@ -63,6 +63,18 @@ def file_rows(sources):
                 yield title, passage, f"{name}:{line_no}", name, ""
         except FileNotFoundError:
             continue  # A tracked file may be removed in the working tree.
+
+
+def catalogue_rows():
+    from result_catalogue import CAT, SUBJECTS, page_id, table
+
+    families = {num: (SUBJECTS[int(subject)], title)
+                for num, subject, title in table(CAT / "families.tsv", ["family", "subject", "title"])}
+    for key, num in table(CAT / "members.tsv", ["record", "family"]):
+        subject, title = families[num]
+        target = f"catalogue/results/{page_id(num)}.md#result-{num}"
+        terms = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", key).replace("-", " ").replace("_", " ")
+        yield f"{num} {title}", f"{subject} {terms}", target, target, key
 
 
 def tree_rows():
@@ -126,6 +138,8 @@ def main():
         index.execute("CREATE VIRTUAL TABLE docs USING fts5(title, passage, target UNINDEXED, "
                       "group_key UNINDEXED, evidence UNINDEXED, tokenize='porter unicode61')")
         insert = "INSERT INTO docs VALUES (?, ?, ?, ?, ?)"
+        if "catalogue" in sources:
+            index.executemany(insert, catalogue_rows())
         if "tree" in sources:
             index.executemany(insert, tree_rows())
         if "ticket" in sources:

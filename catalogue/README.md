@@ -1,0 +1,19 @@
+# Maintaining the mathematics result catalogue
+
+[Browse the catalogue](../CONTENTS.md). Each family has a permanent project number, a descriptive mathematical title and one primary discipline. OpenAI's overview supplies the 17 discipline names, identifiers and display order. Family numbers in the two repositories are independent. [Upstream taxonomy at the version used](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex)
+
+## Adding a result
+
+1. Look for the mathematical question and the object under study in the catalogue. Group a principal result with companion arguments, consequences, controls, corrections and alternative proofs. Give an independent question its own number. Retain the author's manuscript title, precise hypotheses and verification status in the source.
+2. Use the family's existing number, or append the next unused integer to `families.tsv` with the subject ID and a title that names the mathematical object and result. Use at least three digits. Keep every published number and its page anchor stable.
+3. Add the artifact path, `decision/ID`, `case/ID` or `index/original row title` to `members.tsv` with its primary family. A shared implementation has one catalogue home. Other manuscripts and map records cite the exact implementation and revision they used. A Lean file in a family identifies supporting formal work. Its declarations and the note specify what has been formalized.
+4. Stage new research sources, refresh the map through the reviewed research commit, then run the commands below from the repository root. Commit the registers and rendered pages together. A new source or map record without a family is reported by name. The catalogue reads staged research files and verified historical Git objects, so unpublished working drafts are kept local.
+
+```sh
+python3 -B graph/result_catalogue.py
+python3 -B graph/result_catalogue.py --check
+```
+
+## Historical links
+
+Current manuscript and code links use their existing repository paths. Retired artifacts link to a revision containing the file. Historical case and decision links use the original research-map IDs. Dependency rows link to their source lines at a committed revision. A correction belongs beside its predecessor in the family and keeps its own status and evidence.

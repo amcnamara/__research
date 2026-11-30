@@ -20,7 +20,7 @@ MARK = '<script type="application/json" id="research-history">'
 # Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
 PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl",
                      "graph/update_research_tree.py", ".github/workflows/research-graph-pages.yml"}
-PUBLICATION_GUIDES = {"README.md", "SUPERVISOR.md"}
+PUBLICATION_GUIDES = {"README.md", "SUPERVISOR.md", "RESEARCHER.md"}
 FAMILIES = set("WSJTDBGPAKFM")
 STATUSES = {"direction", "record", "open", "proved", "failure", "park", "barrier", "correction", "reopened"}
 LEGACY_DIGEST = "9196836738983bea17d237228a22ec44c7d260544f4fedcb5e9cab5c0e2b8ad9"
@@ -39,7 +39,9 @@ def read_model(page):
 
 def publication_only(paths):
     paths = set(paths)
-    return bool(paths & PUBLICATION_FILES) and paths <= PUBLICATION_FILES | PUBLICATION_GUIDES
+    publication = {p for p in paths if p in PUBLICATION_FILES or p.startswith("catalogue/")
+                   or p in {"CONTENTS.md", "graph/result_catalogue.py", "graph/search_archive.py"}}
+    return bool(publication) and paths <= publication | PUBLICATION_GUIDES
 
 
 def publication_entry(row):
