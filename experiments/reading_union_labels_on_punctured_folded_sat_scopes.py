@@ -85,6 +85,8 @@ def punctured_domain_relations(supports, repetitions):
     if repetitions < 4:
         raise ValueError("the domain overlap estimate needs at least four copies")
     _, local_scopes = bank_scopes(supports)
+    if not local_scopes:
+        raise ValueError("no right mask domain remains")
     _, relations = selector_relations(supports)
     d = 7**repetitions
     q = 5**repetitions
