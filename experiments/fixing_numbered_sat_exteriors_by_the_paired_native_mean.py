@@ -76,8 +76,7 @@ def count_shapes(stars, coordinates):
     return shapes
 
 
-def protected_remainder(shapes, word):
-    """Delete rows whose later endpoint always has the same signed mate."""
+def signed_mates(shapes):
     mates = defaultdict(set)
     for shape in shapes:
         for bank in shape:
@@ -85,12 +84,23 @@ def protected_remainder(shapes, word):
                 parity = 1 ^ (a < 0) ^ (b < 0)
                 mates[abs(a)].add((abs(b), parity))
                 mates[abs(b)].add((abs(a), parity))
+    return mates
+
+
+def protected_remainder(shapes, word, order, mates):
+    """Delete rows whose later endpoint always has the same signed mate."""
+    position = {v:i for i,v in enumerate(order)}
     bound = 0
     costs = [0, 0]
     for shape, weight in shapes.items():
         residual = []
         for bank in shape:
-            residual.append([(a, b) for a, b in bank if len(mates[max(abs(a), abs(b))]) != 1])
+            retained = []
+            for a, b in bank:
+                later = abs(a) if position[abs(a)] > position[abs(b)] else abs(b)
+                if len(mates[later]) != 1:
+                    retained.append((a,b))
+            residual.append(retained)
         bound += weight * min(map(len, residual))
         for flip in (0, 1):
             def ordinary(banks):
@@ -113,8 +123,8 @@ class PairedRounding:
     costs: tuple
 
 
-def round_exterior(shapes):
-    """Use increasing numerical IDs and choose zero on ties of the paired objective."""
+def round_exterior(shapes, *, nonleaves_first=False):
+    """Use numeric order, or the separate signed non-leaf-first rule, with zero ties."""
     if not shapes or any(type(w) is not int or w < 1 for w in shapes.values()):
         raise ValueError("positive integral star multiplicities are required")
     incident = defaultdict(list)
@@ -129,7 +139,10 @@ def round_exterior(shapes):
     gaps = 0
     ties = 0
     word = {}
-    for site, touched in sorted(incident.items()):
+    mates = signed_mates(shapes)
+    order = sorted(incident, key=lambda v: (nonleaves_first and len(mates[v]) == 1, v))
+    for site in order:
+        touched = incident[site]
         alternatives = []
         for bit in (0, 1):
             word[site] = bit
@@ -142,7 +155,7 @@ def round_exterior(shapes):
         values.update(zip(touched, alternatives[bit]))
         gaps += abs(one - zero)
         ties += one == zero
-    bound, costs = protected_remainder(shapes, word)
+    bound, costs = protected_remainder(shapes, word, order, mates)
     total = sum(costs)
     if sum(values.values()) != SCALE * total or 2 * initial - gaps != 2 * SCALE * total:
         raise ArithmeticError("the accumulated branch gains disagree with the two native costs")
@@ -157,7 +170,7 @@ class NumberedRounding:
     costs: tuple
 
 
-def numbered_exterior_roundings(printed):
+def numbered_exterior_roundings(printed, *, nonleaves_first=False):
     """Yield the raw-site result and every validated numbered full-block result."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
@@ -166,7 +179,7 @@ def numbered_exterior_roundings(printed):
     sites = {abs(lit) for row in source.rows for lit in row[1:]}
 
     def trial(length, coordinates):
-        fit = round_exterior(count_shapes(stars, coordinates))
+        fit = round_exterior(count_shapes(stars, coordinates), nonleaves_first=nonleaves_first)
         outputs = []
         for flip in (0, 1):
             exterior = {v: fit.word[t] ^ phase ^ flip for v, (t, phase) in coordinates.items()}
@@ -181,6 +194,7 @@ def numbered_exterior_roundings(printed):
         yield trial(length, {v: q.coordinates[v] for v in sites})
 
 
-def paired_conditional_numbered(printed):
+def paired_conditional_numbered(printed, *, nonleaves_first=False):
     """Select by maximum actual native loss, then by their sum."""
-    return min(numbered_exterior_roundings(printed), key=lambda pair: (max(pair.costs), sum(pair.costs)))
+    trials = numbered_exterior_roundings(printed, nonleaves_first=nonleaves_first)
+    return min(trials, key=lambda pair: (max(pair.costs), sum(pair.costs)))
