@@ -252,10 +252,10 @@ def earlier_passing_replication():
     return results
 
 
-def omission_control():
-    _, _, tree = branching_frames([0, 0, 0], 3, 14591)
-    m = max(abs(v) for frame, _ in tree for v in frame)
-    left = list(tree[::2])
+def price_complete_connector(frames):
+    """Join two disjoint copies of a genuine frame inventory and score both orientations."""
+    m = max(abs(v) for frame, _ in frames for v in frame)
+    left = list(frames[::2])
     right = [(tuple((1 if v > 0 else -1)*(m+abs(v)) for v in f), w) for f, w in left]
     primary = left + right
     unsigned = tuple(f for f, _ in primary)
@@ -280,6 +280,7 @@ def omission_control():
     # Evaluate every old clause from each signed frame against native truth tables.
     # At two named ordinary rows on each omission frame also read the actual indexed registers.
     literal_checks = 0
+    costs = []
     for swap, decorated in product((0, 1), repeat=2):
         raw = {v: b ^ swap for v, b in fit.orientation.word.items()}
         word = IndexedNativeWord(inv, copies, raw, bool(decorated))
@@ -322,8 +323,17 @@ def omission_control():
                 assert score == patterns[truth]
                 literal_checks += len(numbered[0])
             begin = end
-        assert total == word.cost == 0
-    return pivots, len(full), len(fit.pieces), fit.cut_weight, omitted_charge, fit.orientation.loss, literal_checks
+        assert total == word.cost
+        costs.append(total)
+    return (pivots, len(full), len(fit.pieces), fit.cut_weight, omitted_charge,
+            fit.orientation.loss, literal_checks), tuple(costs)
+
+
+def omission_control():
+    _, _, frames = branching_frames([0, 0, 0], 3, 14591)
+    prices, costs = price_complete_connector(frames)
+    assert costs == (0, 0, 0, 0)
+    return prices
 
 
 if __name__ == "__main__":
