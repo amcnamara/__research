@@ -83,14 +83,14 @@ def signed_bank_weights(rows):
     return Counter(tuple(sorted(tuple(sorted(arm)) for arm in pair)) for pair in banks.values())
 
 
-def primary_exterior(primary_rows):
+def primary_exterior(primary_rows, old_word=majority_word):
     weights = signed_bank_weights(primary_rows)
     indices = remove_indices(weights, omit_connectors=False)
     observations = ObservedBanks.from_signed_stars(indices.weights)
     supports = observations.identify_supports(5)
     relations, union = marked_relations(supports)
     original = recover_original(relations, union)
-    choices = closest_scope_choices(original, relations, majority_word(original.clauses))
+    choices = closest_scope_choices(original, relations, old_word(original.clauses))
     raw = {}
     for label, (_, witnesses) in zip(choices, relations, strict=True):
         for v, bit in witnesses[label].items():
@@ -99,7 +99,7 @@ def primary_exterior(primary_rows):
     return {v: raw[abs(w)] ^ (w < 0) for v, w in indices.signed_name.items()}
 
 
-def closest_numbered_word(printed):
+def closest_numbered_word(printed, old_word=majority_word):
     """Return the lowest literal cost seen, saving both the named word and its score."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
@@ -127,7 +127,7 @@ def closest_numbered_word(printed):
             pass
         for rows, fixed in options:
             try:
-                indexed = primary_exterior(rows) | fixed
+                indexed = primary_exterior(rows, old_word) | fixed
                 exterior = {v: indexed[quotient.coordinates[v][0]] ^ quotient.coordinates[v][1]
                             for v in names}
                 for flip in (0, 1):
