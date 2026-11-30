@@ -173,6 +173,6 @@ def numbered_tree_words(printed):
         score = max(paid for _, paid in out)
         if best is None or score < best[0]:
             best = score, length, fit, out
-        if 32*score < 3*len(rows):
+        if 1000*score < 19*pivots:
             break
     return (None, None, ()) if best is None else best[1:]

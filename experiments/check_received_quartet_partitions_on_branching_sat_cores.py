@@ -3,18 +3,22 @@
 from collections import Counter, defaultdict
 from itertools import combinations, combinations_with_replacement, product
 from random import Random
+from unittest.mock import patch
 
 import networkx as nx
+import connected_piece_fits_on_branching_numbered_sat_quotients as reader
 
 from check_cut_orientations_and_full_numbered_folded_sat_words import (
     literal_frame_totals, literal_loss,
 )
 from check_sat_loss_at_five_row_junctions import print_native
-from connected_five_clause_folded_sat_fixture import check_pair, numbered_rows, projection
+from connected_five_clause_folded_sat_fixture import check_pair, numbered_rows, path_inventory, projection
 from connected_piece_fits_on_branching_numbered_sat_quotients import (
     connected_fit, connected_sets, neighbors_and_rows, numbered_tree_words,
 )
 from exact_exterior_sign_balance_on_the_complete_pivot_reduction import connect_and_complement
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
+from regular_socket_lifts_of_balanced_pivot_rows import SocketLift
 from replaying_cut_orientations_on_the_numbered_folded_quotient import (
     IndexedNativeWord, quartet_loss, repeated_bank_counts,
 )
@@ -220,6 +224,34 @@ def weighted_branch():
     return pivots, len(fit.pieces), fit.cut_weight, fit.orientation.loss, totals, checks
 
 
+def earlier_passing_replication():
+    inventory = path_inventory(2, 3, seed=7411, opposed=True)
+    base = tuple(frame for frame, weight in inventory for _ in range(weight))
+    lift = SocketLift(base, 32, 64, Random(2607), by_sign=True)
+    rows = ordinary_rows(tuple(lift.materialize()))
+    pivots = len(rows)//30
+    assert pivots == 384
+    full_block = reader.full_block_quotients
+
+    def only_length_one(source, lengths):
+        return full_block(source, [v for v in lengths if v == 1])
+
+    results = []
+    for decorated in (False, True):
+        _, _, blocks = print_native(rows, decorated)
+        printed = [clause for block in blocks for clause in block]
+        with patch.object(reader, "full_block_quotients", only_length_one):
+            first, _, weak = numbered_tree_words(printed)
+        chosen, _, strong = numbered_tree_words(printed)
+        for words, expected in ((weak, (344, 344)), (strong, (0, 0))):
+            assert tuple(literal_loss(printed, w) for w, _ in words) == expected
+            assert tuple(paid for _, paid in words) == expected
+        assert first == 1 and chosen in (4, 8, 16, 32)
+        assert 19*pivots < 1000*344 and 32*344 < 3*len(rows)
+        results.append((len(printed), first, chosen, (344, 344), (0, 0)))
+    return results
+
+
 def omission_control():
     _, _, tree = branching_frames([0, 0, 0], 3, 14591)
     m = max(abs(v) for frame, _ in tree for v in frame)
@@ -299,5 +331,6 @@ if __name__ == "__main__":
     print("product-coordinate and connector separation tests", partition_residues(), flush=True)
     print("true recorded chart growth and biconnected layers", true_support_geometry(), flush=True)
     print("independent native reads of the received branching packet", raw_branch(), flush=True)
+    print("earlier verifier-passing candidate and strong native selection", earlier_passing_replication(), flush=True)
     print("full signed weights and native literal checks on the binary tree", weighted_branch(), flush=True)
     print("complete 31-by-31 omission charge and literal native words", omission_control(), flush=True)
