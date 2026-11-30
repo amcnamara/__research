@@ -113,11 +113,12 @@ def three_seed_relations(supports):
     return relations, [set(words) for _, words in relations]
 
 
-def retained_primary_word(rows, old_word=majority_word, *, read_relations=retained_relations, anchor_size=2):
+def retained_primary_word(rows, old_word=majority_word, *, read_relations=retained_relations, anchor_size=2,
+                          read_supports=None):
     weights = signed_bank_weights(rows)
     unindexed = remove_indices(weights, omit_connectors=False, match_names=match_signed_links)
     observed = ObservedBanks.from_signed_stars(unindexed.weights)
-    supports = observed.identify_supports(anchor_size)
+    supports = observed.identify_supports(anchor_size) if read_supports is None else read_supports(observed)
     relations, union = read_relations(supports)
     original = recover_original(relations, union)
     chosen = closest_scope_choices(original, relations, old_word(original.clauses))
