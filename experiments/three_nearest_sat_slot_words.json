@@ -1,0 +1,92 @@
+{
+  "bare": {
+    "clauses": 72960,
+    "clauses_sha256": "9bf4d54b6b1ec1abc76f82fbf499ce5f1548f82194286dd6c7a8ba459b2de314",
+    "majority": {
+      "costs": [
+        0,
+        0
+      ],
+      "words": [
+        "eNrtzLEJgEAQRNErwG5MF7doC1CwgGtEUDA8cdz0livhT/Cj4Wk3+Vxsct2mQ2lfu7Y+3s61Ll3yJZIvESgoKCgoKCgoqDGl96l9BlS+RKCgoKCgoKCgoCLlB1aw6NI=",
+        "eNrtzLEJwDAMRFFtkIVCPHQGiEFtwIsEUri0iaJWwiP8K351PCkq9TbtVTaV3dK+8V4xxWZvMfniyRcPFBQUFBQUFBTUmhrP2Y6QBZUvHigoKCgoKCgoKI/8PdvoAw=="
+      ]
+    },
+    "single_1": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrtzs0JgDAMhuEOIDiM4EnsQm7nAE4gGcAVFIUcK8YIin8rvDl8JCR9qC6V5kVWSa5FpsHOCmdtae7sFTGtbV9b00ocRpXSx+lz4vHYXsdQUFBQUFBQUFA+rirRuz6ad+Ux/p8lubfX8e8HnUFBQUFBQUFBQXmEHT8ulTk=",
+        "eNrtzL0NgCAQhmEHIHEVK0tZyO0YwMIWwgCuoNGEUiOeCcTfEd4rvnC5j0eVvVps6KtF2aBikSam2YLXsTVOn696kOjivs7P8Nc1l98VCSgoKCgoKCgoqN/Q62ZcIz+8HkYBZJ2+vds1l6GgoKCgoKCgoGQtDg+rluw="
+      ]
+    },
+    "single_2": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrtzMsJgDAQRVFLCgiugtOQ3aUA04CkgLQguMgywTiCwV8LdxaPPGZyxIuI8cX21hub6jXdNXve5voKiWsKQy5uGevkwlm/JxqPbTuGgoKCgoKCgoLSWpJWfUk9I2r9f8vh3rbj/OehoKCgoKCgoKA0ugPUVqgs",
+        "eNrtzL0JgDAQhmHB1nksvYXcLgMYSKvcAFlBsEiZYExA8QdHeK/44LjvHivWWpXWzU7Udc05+ZwUVHwyi+QavqxT3uP2Dr2vV/lbKQEFBQUFBQUFBfUb4tegfSwfQx6N1vWn97heZSgoKCgoKCgoqLI2ByHOqjk="
+      ]
+    },
+    "single_3": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrtzMEJgDAMheGAV7cRPNqFup0DuICSAVxB8NBjizGCQtUV/hwefST9bG6ta0SkaDFVu0fuOfI+2SuCxVHDuiXtcxmXwev3xKPaPsdQUFBQUFBQUFBXTf6KHuaL3rz+v+Vq+xznPw8FBQUFBQUFBeUhJ5GqkKo=",
+        "eNrtzMEJgDAMheGACxUEj7qQ23UAF1A6gCsIHnq0GCO0UKUj/Dk8CHn5pI+yJlXtXCfOSR7Nk2KY9tlCk9+Gd130vs5vVNdS/lcsoKCgoKCgoKCgmjHp7O3jiGG4DBhtbfSqaylDQUFBQUFBQUHZKg/KfI67"
+      ]
+    },
+    "sites": 38649
+  },
+  "decorated": {
+    "clauses": 96000,
+    "clauses_sha256": "3a8ebc0c18748f2124938590ab6d6a8fedf88a8cc8db22315eedaf228769d4ee",
+    "majority": {
+      "costs": [
+        0,
+        0
+      ],
+      "words": [
+        "eNrtzzEKwkAQQNEcwDt4CEsDeygLy72BnkByDa0iWNjpBQQLi3RGsYghcUcDC5t1N6VWf7oPwzBPtqmoSZKOlNxS2cnXmMO5nuqibFf5Y96LizllzUxfj6+NqgoXub/mYu2tuSiD0zaC0zaa2DufWMTe6QICBAgQIECAAAECBAj/Juh2KXdl9vIcSy+yIYK/5qIYIgSnbdRDhNg7XUCAAAECBAgQIECAAOFHhOQNWq3WDw==",
+        "eNrtzzEKwjAUgOHcwCN4EIUcysExN9ATSK+hUwsZXEQvIDg4dLNIByutiRYCaU0y6vS/7YfH431CalEcrK4LMdFibr/GHC/PmSqrbpPXy0FcVbe2d2n2tpnaQWTjNR/jNR/haRfBaRfRdz6xir3TBwQIECBAgAABAgQIEP5NMOesXajb6bWTj9JHniJsR2s+qhQhOO2iTRFi7/QBAQIECBAgQIAAAQKEHxHEG9DX1UA="
+      ]
+    },
+    "single_1": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrt0DEOgjAYBWAOQMIJDIdghIQzGYeOvYGegHgNDIMjW7kAhoGBDSUdhFD5LZGIjTCyvW4veWnfV/kIpOPZQeZIz5YWTceaziCKzufVXUVXyX5COahTcuBDeruEVNb5mfaszihOzNocYqPmPyueR70M6/rv6imYNfHqXFaNj/ZLc3Q4mrV5GwgggAACCCCAAAIIIICwEUGdqAnH4FPJddALBLUurQxVO7NW6gWJ1BfQylCemrVWL/g8ujxUFI1Z+27Llv9aMhBAAAEEEEAAAQQQQABhI4L1BhCmgnY=",
+        "eNrtzzEOgjAUBmAO0MQTGK7gzsCZjAMjN5ATEK+BYXBgYCFwAYxDB7YK6SAE5NkaIjbKyPZ3e8nf9/6PbRJWZzLZ1SyTjKzp0fSGgBp3TK9nh7ivhr0ncmptkt6Y3zrHr+5DePkatmaM+2UYS7WAzNg8pGastb1KvI/+rJ6Gxox9uhX/6ugBBBBAAAEEEEAAAQQQQFiJsDTwcQjig68XuMRFedKtC4ripT+REXMelWrdS1eIpTtmLH92qrU+2i90O5qxuRsIIIAAAggggAACCCCAsBLBegER0oQp"
+      ]
+    },
+    "single_2": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrtzzEOgjAYBWAuYrgCiSMkPZNxYOwN5ASEa2gYZGODC2AYGNhqCAMSa38LIWKjHdlet5e89H8fyxhjXiaDfZB5QU/Lc5aninr0eXuX8bUPv0IjqoQOoSjp7A8tr+Jnz0TxGhOztgaz5oatklF65Or36yWYtfx2YTQf/TtHh5NZW7eBAAIIIIAAAggggAACCBsRZESdPqoDNTqk0wJ6uGQZKndmrRFzUDlZhvLcrE13xHyUW3CdWftsK2sLDgQQQAABBBBAAAEEEEDYiOC8AR8il4k=",
+        "eNrtzzEOgjAYBWASV69gOAhDz2QcGHsDOQHhGhoHmzCwGHoBjAMDWwlhUCL2lxIiNtqR7bG95NH/fYIJISRbpZeUyXTtTR9NXx9Rw1ROh4BK3ken1oSHT22o81sX8Kru4/NX2Ni1Uo1BZ2TX5pDZNXNHjUd/np5CY9c+2+S/OSaAAAIIIIAAAggggAACCAsRXKFURULbUMnhgXvFi/hpVr+6xPWPXfPDSg+rd1w779i17HpkNB51bdvbtXkbCCCAAAIIIIAAAggggLAQwXsD5m6Zlg=="
+      ]
+    },
+    "single_3": {
+      "costs": [
+        576,
+        576
+      ],
+      "words": [
+        "eNrt0DEOgjAYBeAmrl7BcAhHBs5kHDr2BnIC4jUwDowshl4AwsDAhjEMQqj9LYaIRRjZXreXvLTvK922tN8wxpRUJCUNhw1HJ3nrivKugqjmP6EQadDVXpW8WoeXWvnXo9Bxdons2hgaq+ZRUaVnOvDq/nf1EOyapNB9lv2j3dwcE052bdwGAggggAACCCCAAAIIIKxEUD49TMhahwrRL+A6psahhaFqZ9fMgsBcYMLCUDGphS4vxefR+aFJPql9t8n5v645CCCAAAIIIIAAAggggLASgb0BM1d0Vw==",
+        "eNrtzzEOgjAUBuAmnMNwBRJHBs5kHDr2BnIC4jU0DowsBi4AcWDoBjEMQqg8iyFi0Y5sf7eX/H3v/9i2YVdFRI7nMM9j06PpqZDuQZUWnUulUOFlz4eEWpcaPqS3zheyVlH8NWzMWFnlkV6gBzM2D4vYyedSvI/+rJ6GRezTLftXZxxAAAEEEEAAAQQQQAABhJUItqEUedQ3esGzc7kcxtZiSIpzbPvTGrFgbH2kHa9q2x0zlunWDzke7S3dDmZs7gYCCCCAAAIIIIAAAgggrERgL61Gcmg="
+      ]
+    },
+    "sites": 50169
+  }
+}

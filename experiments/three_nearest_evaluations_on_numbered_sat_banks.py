@@ -1,9 +1,13 @@
 """Read three nearest feasible labels at a recovered two-plus-three SAT scope."""
 
 from collections import Counter
+from dataclasses import dataclass
 
 from charged_quartet_cuts_on_expanding_sat_sources import closest_numbered_word, primary_evaluations
 from independent_separating_parities_for_two_scope_sat import matching_word
+from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
+from ordered_connected_words_from_weighted_signed_cuts import block_lengths
+from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
 from tolerant_qhorn_charts_for_the_recovered_sat_clauses import grouped
 
 
@@ -77,3 +81,68 @@ def nearest_numbered_word(printed, reader=3, *, center=minimum_charge_center):
         return evaluated_exterior(indices, relations, choices, reader)
 
     return closest_numbered_word(printed, center, read_primary=evaluate)
+
+
+def ordered_slot_exteriors(record):
+    """Transport the declared pivotal pattern from the first numbered star at each valid divisor."""
+    variables = {abs(lit) for row in record.rows for lit in row[1:]}
+    for length, quotient in full_block_quotients(record, block_lengths(len(record.stars))):
+        template = {}
+        cursors = [0, 0]
+        for p, a, b in record.rows[:30]:
+            bank = int(p < 0)
+            slot = cursors[bank]
+            cursors[bank] += 1
+            forced = slot % 3
+            values = [(slot // 3) % 2] * 3
+            values[forced] = 0
+            if bank:
+                values[(forced+1) % 3] = 0
+                values[(forced+2) % 3] = 1
+            for side, literal in enumerate((a, b)):
+                name, gauge = quotient.coordinates[abs(literal)]
+                template[name] = tuple(bit ^ int(side == 1 and j == forced) ^ (literal < 0) ^ gauge
+                                       for j, bit in enumerate(values))
+        if len(template) != 60 or set(template) != {quotient.coordinates[v][0] for v in variables}:
+            continue
+        singles = [{v: template[quotient.coordinates[v][0]][j] ^ quotient.coordinates[v][1]
+                    for v in variables} for j in range(3)]
+        majority = {v: int(sum(word[v] for word in singles) >= 2) for v in variables}
+        yield length, (*singles, majority)
+
+
+@dataclass
+class ScoredSlotWords:
+    length: int
+    tested_lengths: tuple
+    # For each of the three singles then majority, both (full named word, literal cost) pairs.
+    readouts: tuple
+
+
+def numbered_slot_words(printed):
+    """Select one scored comparison from the signed clauses using the public ordered-slot pattern."""
+    printed = tuple(tuple(row) for row in printed)
+    source, decorated = record_from_native(printed)
+    stars = {s.pivot: source.rows[30*j:30*j+30] for j, s in enumerate(source.stars)}
+    names = {abs(v): abs(v) for row in printed for v in row}
+
+    def complete(exterior):
+        return tuple(complete_literal_word(printed, source.rows, decorated, names, stars,
+                                           {v: b ^ flip for v, b in exterior.items()}) for flip in (0, 1))
+
+    best = None
+    tested = []
+    for length, exteriors in ordered_slot_exteriors(source):
+        tested.append(length)
+        majority = complete(exteriors[3])
+        costs = [cost for _, cost in majority]
+        score = (max(costs), sum(costs))
+        if best is None or score < best[0]:
+            best = score, length, exteriors, majority
+        if score == (0, 0):
+            break
+    if best is None:
+        raise ValueError("no certified quotient has the sixty-slot frame")
+    _, length, exteriors, majority = best
+    singles = tuple(complete(exterior) for exterior in exteriors[:3])
+    return ScoredSlotWords(length, tuple(tested), (*singles, majority))

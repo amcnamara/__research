@@ -11,6 +11,7 @@ from check_matched_last_words_on_two_scope_socket_prints import (
 from check_original_sat_bits_in_repeated_bank_signatures import repeated_tables
 from check_sat_loss_at_five_row_junctions import print_native
 from check_unconditioned_three_occurrence_native_sources import literal_score
+from choosing_pivot_polarities_before_exterior_pairs import forest_word, parity_error
 from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
 from recovering_original_clauses_from_repeated_query_evaluations import recover_original
 from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word, lift_literal_word
@@ -80,6 +81,10 @@ def printed_comparison(rules, inverse, repairs):
             results.append(tuple(scores))
         reference = (960, 960, 0, 960, 960, 0)
         assert all(pair == ((cost, cost), (cost, cost)) for pair, cost in zip(results, reference, strict=True))
+        pairs = [(a, b) for _, a, b in source.rows]
+        assert not parity_error(pairs, forest_word(pairs))
+        _, constant = complete_literal_word(printed, source.rows, mode, ids, stars, dict.fromkeys(words[0], 0))
+        assert constant > 0
         blind, blind_cost = nearest_numbered_word(printed)
         assert literal_score(printed, blind) == blind_cost == 0
         reports.append((len(printed), len(stars), results, blind_cost))
@@ -169,7 +174,33 @@ def numerical_bounds():
     def lower(influence):
         return (1-precision)*(mu - F(15, 2)*(F(74, 75)**1000 + F(2*influence, 2**25)) - 915*h)
     assert contrast < F(45,16) < lower(8000) and lower(3) > F(28171, 10000)
-    return tuple(map(float, (mu, contrast, lower(3), lower(8000))))
+    far_mass = (mu - F(75, 2*2**25) - 915*h - F(45,16)/(1-precision))/30
+    assert far_mass > F(1, 6500)
+    return tuple(map(float, (mu, contrast, lower(3), lower(8000), far_mass)))
+
+
+def projected_function_replay():
+    """Round arbitrary self-dual four-bit functions using only the permitted coordinates."""
+    checked = 0
+    for first in range(256):
+        g = [1 - 2*((first >> i) & 1) for i in range(8)]
+        g += [-v for v in reversed(g)]
+        spectrum = [F(sum(v*(-1)**((k & i).bit_count()) for i, v in enumerate(g)), 16)**2
+                    for k in range(16)]
+        for allowed in range(1, 16):
+            mass = sum(weight for k, weight in enumerate(spectrum) if k & ~allowed)
+            sums = Counter()
+            for i, value in enumerate(g):
+                sums[i & allowed] += value
+            near = []
+            for i in range(16):
+                total = sums[i & allowed]
+                near.append((1 if total > 0 else -1) if total else
+                            (1 if (i & allowed) < ((15 ^ i) & allowed) else -1))
+            assert all(v == -near[15 ^ i] for i, v in enumerate(near))
+            assert F(sum(a != b for a, b in zip(near, g, strict=True)), 16) <= mass/2
+            checked += 1
+    return checked
 
 
 if __name__ == "__main__":
@@ -180,4 +211,5 @@ if __name__ == "__main__":
     print("Bare and decorated fixed and optimized losses", printed_comparison(rules, inverse, repairs))
     print("Literal independent noise/Fourier identities", spectral_replay())
     print("Squared projected-spectrum bias", projected_odd_sets(rules, inverse[2]))
-    print("Fair and illustrative biased minima, three-bit and influence-8000 lower bounds", numerical_bounds())
+    print("Fair/biased minima, three-bit and influence-8000 costs, remote spectral mass", numerical_bounds())
+    print("Local conditional-majority projections", projected_function_replay())
