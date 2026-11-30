@@ -18,7 +18,7 @@ from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_
 from weak_starts_from_the_signed_pivot_pair_quotient import minimum_block
 
 
-def pool_stars(weighted_stars, coordinates):
+def pool_stars(weighted_stars, coordinates, *, keep_bank_order=False):
     """Combine identical pairs of signed-parity banks after transporting exterior gauges."""
     signatures = Counter()
     for star, weight in weighted_stars:
@@ -45,7 +45,9 @@ def pool_stars(weighted_stars, coordinates):
             banks[pivot < 0].append((min(a, b), max(a, b), int(bad)))
         if list(map(len, banks)) != [15, 15]:
             raise ValueError("expected two complete fifteen-row banks")
-        signature = tuple(sorted(tuple(sorted(bank)) for bank in banks))
+        signature = tuple(tuple(sorted(bank)) for bank in banks)
+        if not keep_bank_order:
+            signature = tuple(sorted(signature))
         signatures[signature] += weight
     rows = {}
     for i, signature in enumerate(sorted(signatures), 1):
