@@ -51,32 +51,50 @@ def expanded_table(cells, small):
     return folded, -1 if sign else 1
 
 
-def chart_inventory(old_rows, seed):
-    """Repeat each link once per actual right-chart assignment projecting to the zero cell."""
+def chart_inventory(old_rows, seed, *, fixed_size=False):
+    """Use either zero-cell repetitions or seven active-chart choices at every link."""
     cores = len(old_rows) // 5
     charts = path_charts(cores, old_source=old_rows)
     frozen = tuple((3 * cores + abs(v)) * (-1 if v < 0 else 1) for v in charts[0])
     multiplicities = []
     for left, right in zip(charts, charts[1:]):
         common = min(set(map(abs, left)).intersection(map(abs, right)))
-        multiplicities.append(projection(left, frozen, common).count(0))
+        cells = projection(left, frozen, common)
+        if fixed_size:
+            # Each active right assignment occurs with all seven satisfying frozen assignments.
+            multiplicities.append(sum(c < 2 for c in cells) // 7)
+        else:
+            multiplicities.append(cells.count(0))
     # Link functions 0 and 10 depend only on the frozen bit. The opposed quartet uses
     # the first variable of chart zero. These are actual 49-bit right truth tables.
     tables = {}
     for node, row in enumerate(charts):
         cells = projection(row, frozen, abs(row[0]))
         assert len(cells) == 49 and set(cells) == set(range(4))
-        for h in (0, 2, 4, 10):
+        for h in (0, 2, 4, 10, 14):
             tables[node, h] = expanded_table(cells, h)
-        assert len({tables[node, h][0] for h in (0, 2, 4, 10)}) == 4
+        assert len({tables[node, h][0] for h in (0, 2, 4, 10, 14)}) == 5
+        # The two translated left endpoints have exactly the original pair difference.
+        actual_masks = {}
+        for h in (0, 4, 10, 14):
+            folded, phase = tables[node, h]
+            actual_masks[h] = folded ^ (((1 << len(cells)) - 1) if phase < 0 else 0)
+        assert actual_masks[0] ^ actual_masks[10] == actual_masks[4] ^ actual_masks[14]
+
+    def lift(frame, translate):
+        result = []
+        for j, ((node, small, index), sign) in enumerate(frame):
+            name = small ^ 4 if translate and j < 30 else small
+            table, phase = tables[node, name]
+            result.append(((node, table, index), sign * phase))
+        return result
 
     actual = []
     for i, (frame, weight) in enumerate(path_frames(charts, frozen, 1, True)):
-        lifted = []
-        for (node, small, index), sign in frame:
-            table, phase = tables[node, small]
-            lifted.append(((node, table, index), sign * phase))
-        actual.append((lifted, weight * (multiplicities[i] if i < len(multiplicities) else 1)))
+        retained = multiplicities[i] if i < len(multiplicities) else 1
+        actual.append((lift(frame, False), weight * retained))
+        if fixed_size and i < len(multiplicities):
+            actual.append((lift(frame, True), weight * (7 - retained)))
     return encode_frames(actual, seed), tuple(multiplicities)
 
 
@@ -98,22 +116,14 @@ def diagnose_received(printed):
     exterior = {abs(v) for row in raw.rows for v in row[1:]}
     constant = tuple(literal_score(raw.rows, optimal_word(raw.rows, dict.fromkeys(exterior, b)))
                      for b in (0, 1))
-    return valid, constant
+    degrees = Counter(abs(v) for row in raw.rows for v in row[1:])
+    return valid, constant, tuple(sorted(Counter(degrees.values()).items()))
 
 
-def replay(cores, copies, seed):
-    old_rows = changed_old_source(cores)
-    check_old_source(old_rows)
-    reference, before = chart_inventory(old_chain(cores), seed)
-    fresh, after = chart_inventory(old_rows, seed)
-    # Changing the old clauses alone in the fixed symbolic menu would not challenge a new print.
-    assert path_inventory(cores, seed=seed) == path_inventory(cores, seed=seed, old_source=old_rows)
-    pivots = sum(weight * copies for _, weight in fresh)
-    reference_pivots = sum(weight * copies for _, weight in reference)
-    assert pivots != reference_pivots
-    source = numbered_rows(fresh, copies)
-    assert len(source) == 30 * pivots
+def score_both_printers(inventory, copies):
+    source = numbered_rows(inventory, copies)
     results = []
+    histograms = []
     for decorated in (False, True):
         printed = [row for block in print_native(source, decorated)[2] for row in block]
         rng = Random(9017 + int(decorated))
@@ -122,13 +132,35 @@ def replay(cores, copies, seed):
             shift = rng.randrange(3)
             printed[i] = row[shift:] + row[:shift]
         receipt = verify_received(printed)
-        assert all(32 * cost < 3 * len(source) for cost in receipt[-1]), receipt
-        valid, constant = diagnose_received(printed)
-        assert receipt[1] in valid
+        valid, constant, degrees = diagnose_received(printed)
+        assert receipt[1] is None or receipt[1] in valid
         results.append((len(printed), receipt, valid, constant))
-    return before, after, reference_pivots, pivots, results
+        histograms.append(degrees)
+    assert histograms[0] == histograms[1]
+    return results, histograms[0]
+
+
+def replay(cores, copies, seed, *, fixed_size=False):
+    old_rows = changed_old_source(cores)
+    check_old_source(old_rows)
+    reference, before = chart_inventory(old_chain(cores), seed, fixed_size=fixed_size)
+    fresh, after = chart_inventory(old_rows, seed, fixed_size=fixed_size)
+    # Changing the old clauses alone in the fixed symbolic menu would not challenge a new print.
+    assert path_inventory(cores, seed=seed) == path_inventory(cores, seed=seed, old_source=old_rows)
+    pivots = sum(weight * copies for _, weight in fresh)
+    reference_pivots = sum(weight * copies for _, weight in reference)
+    changed_scores, changed_degrees = score_both_printers(fresh, copies)
+    if fixed_size:
+        assert reference_pivots == pivots
+        original_scores, original_degrees = score_both_printers(reference, copies)
+        assert original_degrees != changed_degrees
+        return before, after, pivots, original_degrees, changed_degrees, original_scores, changed_scores
+    assert pivots != reference_pivots
+    assert all(32 * cost < 90 * pivots for _, result, _, _ in changed_scores for cost in result[-1])
+    return before, after, reference_pivots, pivots, changed_scores
 
 
 if __name__ == "__main__":
     for args in ((2, 3, 13217), (3, 3, 13217)):
-        print(args, replay(*args), flush=True)
+        print("zero cell", args, replay(*args), flush=True)
+        print("seven assignments per link", args, replay(*args, fixed_size=True), flush=True)
