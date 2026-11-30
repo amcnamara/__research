@@ -2,6 +2,10 @@
 
 Use the existing P versus NP research chat. Run the full audit on each UTC hour, the alignment check at :30 and a ticket reserve check at :15 and :45. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below.
 
+## Final funded window on November 30, 2026
+
+From 00:45 through 10:45 UTC follow the dated [construction allocation](FRONTIER.md#november-30-0045-utc--final-funded-tests) in every scheduled audit and reserve check. At the 02:45 check record the independent witness-free numbering decision. At 07:45 record new verified coverage or the precise obstruction that retires the tested rule, and dispatch the independent raw-clause replay. At 10:45 deliver the scoped research and replay result against the original verifiers. Preserve the existing project success condition and distinguish a restricted constructor from a general SAT algorithm.
+
 ## Hourly goal prompt
 
 Run the P versus NP research audit scheduled for {scheduled_utc} in /Users/amcnamara/Workspace/pnp. Return the findings in this chat. Follow the repository instructions for committing and pushing completed work.
