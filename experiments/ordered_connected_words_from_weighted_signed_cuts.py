@@ -26,7 +26,8 @@ def block_lengths(pivots):
     return sorted(set(small) | {pivots//d for d in small}, key=lambda d: (d != 2, -d))
 
 
-def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3, fit_counts=fit_measured_cuts):
+def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3, fit_counts=fit_measured_cuts,
+                              larger_loss_first=False, bank_fits=None):
     """Use only the original private numbering. Every returned bit is literally scored."""
     if type(state_power) is not int or state_power < 1:
         raise ValueError("expected a positive enumeration exponent")
@@ -44,6 +45,10 @@ def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3, fit
         return VerifiedPair(method, length, errors, deletion,
                             tuple(value for _,value in results), tuple(word for word,_ in results))
 
+    def loss_key(pair):
+        total, larger = sum(pair.costs), max(pair.costs)
+        return (larger, total) if larger_loss_first else (total, larger)
+
     best = complete(dict.fromkeys(names, 0), "constant exterior")
     if sum(best.costs) == 0:
         return best
@@ -57,17 +62,21 @@ def verified_ordered_cut_pair(printed, *, use_all_banks=True, state_power=3, fit
             else:
                 coords = candidate_coords
             counts = dict(sorted(bank_counts(stars, coords, all_pairs).items()))
-            fit = fit_counts(counts, limit)
-            if all_pairs:
-                priced = price_orientations(counts, fit.pieces, fit.word)
-                types, errors = priced.word, priced.loss
+            if bank_fits is None:
+                method = "full signed banks" if all_pairs else "cyclic marks"
+                candidates = ((method, fit_counts(counts, limit)),)
             else:
-                types, errors = fit.word, fit.measured_loss
-            exterior = {v: types.get(coords[v][0], 0) ^ coords[v][1] for v in names}
-            method = "full signed banks" if all_pairs else "cyclic marks"
-            candidate = complete(exterior, method, length, errors, fit.cut_weight + fit.excluded_weight)
-            if (sum(candidate.costs), max(candidate.costs)) < (sum(best.costs), max(best.costs)):
-                best = candidate
-            if sum(best.costs) == 0:
-                return best
+                candidates = bank_fits(counts, limit, stars, coords, all_pairs)
+            for method, fit in candidates:
+                if all_pairs:
+                    priced = price_orientations(counts, fit.pieces, fit.word)
+                    types, errors = priced.word, priced.loss
+                else:
+                    types, errors = fit.word, fit.measured_loss
+                exterior = {v: types.get(coords[v][0], 0) ^ coords[v][1] for v in names}
+                candidate = complete(exterior, method, length, errors, fit.cut_weight + fit.excluded_weight)
+                if loss_key(candidate) < loss_key(best):
+                    best = candidate
+                if sum(best.costs) == 0:
+                    return best
     return best
