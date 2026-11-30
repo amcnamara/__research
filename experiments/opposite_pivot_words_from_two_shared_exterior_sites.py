@@ -6,8 +6,11 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import ceil
 
+import networkx as nx
+
 from implication_pair_selection import solve_binary
-from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
+from ordered_connected_words_from_weighted_signed_cuts import block_lengths
 from replaying_cut_orientations_on_the_numbered_folded_quotient import lift_literal_word
 
 
@@ -90,6 +93,118 @@ def complete_opposite_pair(printed, source, decorated, raw):
         words.append(word)
         costs.append(cost)
     return tuple(words), tuple(costs)
+
+
+def nondominated(entries):
+    frontier = {}
+    least = None
+    for key in sorted(entries):
+        if least is None or key[1] < least:
+            frontier[key] = entries[key]
+            least = key[1]
+    return frontier
+
+
+@dataclass
+class ComponentPair:
+    words: tuple
+    costs: tuple
+    sizes: tuple
+    widths: tuple
+    block_length: int | None
+    pivot_template: str
+
+
+def component_costs(source, coordinates, pivots, cap):
+    """Compute both original costs in one transported chart for a given first pivot word."""
+    graph = nx.Graph()
+    rows = Counter()
+    for p, u, v in source.rows:
+        a, left_phase = coordinates[abs(u)]
+        b, right_phase = coordinates[abs(v)]
+        bank = int(p < 0) ^ pivots[abs(p)]
+        a = -a if left_phase ^ (u < 0) ^ bank else a
+        b = -b if right_phase ^ (v < 0) ^ bank else b
+        graph.add_edge(abs(a), abs(b))
+        rows[(bank, *sorted((a,b)))] += 1
+    components = [tuple(sorted(c)) for c in nx.connected_components(graph)]
+    owner = {v: j for j, c in enumerate(components) for v in c}
+    tables = [Counter() for c in components]
+    for key, weight in rows.items():
+        tables[owner[abs(key[1])]][key] = weight
+    levels = [{(0,0): None}]
+    for sites, table in zip(components, tables):
+        clauses = [(a,b) for _,a,b in table]
+        zero = binary_word(sites, clauses)
+        if zero is not None:
+            options = {(0,0): sum(zero[v] << i for i,v in enumerate(sites))}
+        elif len(sites) > cap:
+            return None
+        else:
+            by_site = {v: i for i, v in enumerate(sites)}
+            terms = [(bank, 1 << by_site[abs(a)], int(a < 0), 1 << by_site[abs(b)], int(b < 0), w)
+                     for (bank, a, b), w in table.items()]
+            options = {}
+            for mask in range(1 << len(sites)):
+                loss = [0,0]
+                for bank, i, s, j, t, weight in terms:
+                    if bool(mask & i) == s and bool(mask & j) == t:
+                        loss[bank] += weight
+                options.setdefault(tuple(loss), mask)
+            options = nondominated(options)
+        combined = {}
+        for p in levels[-1]:
+            for q, mask in options.items():
+                key = p[0]+q[0], p[1]+q[1]
+                combined.setdefault(key, (p, mask))
+        levels.append(nondominated(combined))
+    best = min(levels[-1], key=lambda p: (max(p), sum(p), p))
+    key = best
+    typed = {}
+    for sites, level in reversed(list(zip(components, levels[1:]))):
+        key, mask = level[key]
+        typed.update((v, (mask >> i) & 1) for i, v in enumerate(sites))
+    raw = dict(pivots)
+    raw.update((v, typed[t] ^ phase) for v, (t, phase) in coordinates.items())
+    return raw, best, tuple(map(len, components)), tuple(map(len, levels))
+
+
+def opposite_component_pair(printed, *, include_quotients=True):
+    """Try physical and recovered component tables, comparing the actual larger loss first."""
+    printed = tuple(printed)
+    source, decorated = record_from_native(printed)
+    cap = max(2, len(source.stars).bit_length()-1)
+    sites = {abs(v) for row in source.rows for v in row[1:]}
+    constant = {star.pivot: 0 for star in source.stars}
+
+    def candidate(coordinates, pivots, length, template):
+        result = component_costs(source, coordinates, pivots, cap)
+        if result is None:
+            return None
+        raw, expected, sizes, widths = result
+        words, costs = complete_opposite_pair(printed, source, decorated, raw)
+        if costs != expected:
+            raise ArithmeticError("Pareto backtrace disagrees with the two native costs")
+        return ComponentPair(words, costs, sizes, widths, length, template)
+
+    best = candidate({v: (v,0) for v in sites}, constant, None, "physical constant")
+    solved_physical = best is not None
+    if not include_quotients or (best is not None and max(best.costs) == 0):
+        return best
+    for length, quotient in full_block_quotients(source, block_lengths(len(source.stars))):
+        coords = {v: quotient.coordinates[v] for v in sites}
+        programs = [] if solved_physical else [(constant, "physical constant")]
+        phases = {p: quotient.coordinates[p][1] for p in constant}
+        if len(set(phases.values())) > 1:
+            programs.append((phases, "quotient constant"))
+        for pivots, template in programs:
+            trial = candidate(coords, pivots, length, template)
+            if trial is not None and (best is None or
+                    (max(trial.costs), sum(trial.costs)) < (max(best.costs), sum(best.costs))):
+                best = trial
+                if max(best.costs) == 0:
+                    return best
+    return best
 
 
 @dataclass
