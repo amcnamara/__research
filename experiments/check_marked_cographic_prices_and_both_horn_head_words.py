@@ -114,25 +114,30 @@ def clique_case(t, *, quartet=False, native=False):
     assert loss(work, word) == missed == delta
     saved = None
     if native:
-        raw, _ = disguise(encode(split_work(work)).rows, 987122 if quartet else 987198)
-        counts = Counter(raw)
-        _, (pair, labels, switches, d), _ = acquire_regional_horn_heads(counts, cographic=True)
-        disagreement, bits = check_choices(raw, pair, switches, labels)
-        assert len(disagreement) == d == missed
-        if d:
-            totals, _, incident = read_scopes(counts)
-            bits = {}
-            for v, near in incident.items():
-                high, = (s for s in near if totals[s] == 3)
-                bits[v] = labels[high] >> high.index(v) & 1
-            choices = {tuple(v-1 for v in s): h for s,h in labels.items()}
-            saved = physical(scopes(raw), [choices]*2, 16, 896, 2, target=min(disagreement)-1,
-                             score=record_named_words)[-1]
-        else:
-            saved = native_from_selected(raw, labels, switches, score=record_named_words,
-                                         draw_seed=48868)[-1]
-        saved["signed_ring"] = record_signed_word(raw, bits, d)
+        saved = marked_native_scores(work, missed, 987122 if quartet else 987198, 48868, cographic=True)
     return (t, len(requests), len(active), price.baseline_total, weight, len(work), diagnostic, delta), saved
+
+
+def marked_native_scores(work, expected, ring_seed, draw_seed, **method):
+    raw, _ = disguise(encode(split_work(work)).rows, ring_seed)
+    counts = Counter(raw)
+    _, (pair, labels, switches, d), _ = acquire_regional_horn_heads(counts, **method)
+    disagreement, bits = check_choices(raw, pair, switches, labels)
+    assert len(disagreement) == d == expected
+    if d:
+        totals, _, incident = read_scopes(counts)
+        bits = {}
+        for v, near in incident.items():
+            high, = (s for s in near if totals[s] == 3)
+            bits[v] = labels[high] >> high.index(v) & 1
+        choices = {tuple(v-1 for v in s): h for s,h in labels.items()}
+        saved = physical(scopes(raw), [choices]*2, 16, 896, 2, target=min(disagreement)-1,
+                         score=record_named_words)[-1]
+    else:
+        saved = native_from_selected(raw, labels, switches, score=record_named_words,
+                                     draw_seed=draw_seed)[-1]
+    saved["signed_ring"] = record_signed_word(raw, bits, d)
+    return saved
 
 
 def contracted_fano_blocks(copies):

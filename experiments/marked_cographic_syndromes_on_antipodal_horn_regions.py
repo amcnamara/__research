@@ -48,6 +48,26 @@ def signed_odd_price(requests, costs):
 
 def marked_cographic_word(price, recognizer=None):
     """Contract all free orientations, then find a cheapest cut containing the new edge."""
+    def cut_support(columns, weights):
+        dual = dual_columns(columns)
+        edges = graphic_edges(dual, max(dual, default=0).bit_length(), recognizer)
+        if edges is None or edges[-1][0] == edges[-1][1]:
+            return None
+        a, b = edges[-1]
+        graph = nx.Graph()
+        graph.add_nodes_from((a, b))
+        for weight, (x, y) in zip(weights, edges[:-1], strict=True):
+            if x != y:
+                amount = graph.get_edge_data(x, y, {}).get("capacity", 0)
+                graph.add_edge(x, y, capacity=amount+weight)
+        _, (shore, _) = nx.minimum_cut(graph, a, b)
+        return [i for i,(x,y) in enumerate(edges[:-1]) if (x in shore) != (y in shore)]
+
+    return paid_orientation_word(price, cut_support)
+
+
+def paid_orientation_word(price, optimum_support):
+    """Keep a back substitution for free columns while the labelled paid problem is solved."""
     free = [v for v,w in price.weights.items() if not w]
     paid = [v for v,w in price.weights.items() if w]
     cols = [price.columns[v] for v in free+paid]
@@ -59,22 +79,12 @@ def marked_cographic_word(price, recognizer=None):
     changed = set()
     if syndrome >> free_rank:
         columns = [v >> free_rank for v in paid_part+[syndrome]]
-        dual = dual_columns(columns)
-        edges = graphic_edges(dual, max(dual, default=0).bit_length(), recognizer)
-        if edges is None or edges[-1][0] == edges[-1][1]:
+        support = optimum_support(columns, [price.weights[v] for v in paid])
+        if support is None:
             return None
-        a, b = edges[-1]
-        graph = nx.Graph()
-        graph.add_nodes_from((a, b))
-        for v, (x, y) in zip(paid, edges[:-1], strict=True):
-            if x != y:
-                amount = graph.get_edge_data(x, y, {}).get("capacity", 0)
-                graph.add_edge(x, y, capacity=amount+price.weights[v])
-        _, (shore, _) = nx.minimum_cut(graph, a, b)
-        for v, (x, y), col in zip(paid, edges[:-1], paid_part, strict=True):
-            if (x in shore) != (y in shore):
-                changed.add(v)
-                syndrome ^= col
+        for i in support:
+            changed.add(paid[i])
+            syndrome ^= paid_part[i]
     if syndrome >> free_rank:
         raise ArithmeticError("the marked cut missed its original syndrome")
     units = {col: v for v, col in zip(free, free_part) if col.bit_count() == 1}
@@ -109,6 +119,10 @@ def mandatory_literals(system, boxes):
 
 
 def cographic_nomination_word(tables, *, rows=None, recognizer=None):
+    return priced_nomination_word(tables, rows, lambda p: marked_cographic_word(p, recognizer))
+
+
+def priced_nomination_word(tables, rows, solver):
     if rows is not None:
         rows = tuple(rows)
     system = NominationRegions(tables, rows=rows)
@@ -123,7 +137,7 @@ def cographic_nomination_word(tables, *, rows=None, recognizer=None):
         costs = [counts[tuple(v if system.center[v] else -v for v in sorted(scope))]
                  for scope in system.colors]
     price = signed_odd_price(requests, costs)
-    solution = marked_cographic_word(price, recognizer)
+    solution = solver(price)
     if solution is None:
         return None
     orientations, lost, weight = solution
