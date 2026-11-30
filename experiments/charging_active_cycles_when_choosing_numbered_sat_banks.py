@@ -9,8 +9,10 @@ import networkx as nx
 
 from bank_conflicts_on_received_numbered_sat_stars import pooled_trials
 from choosing_pivot_polarities_before_exterior_pairs import forest_word, parity_error
+from completing_returned_sat_banks_on_weighted_pair_blocks import physical_bank_word
+from gaussian_witnesses_on_signed_ordinary_triples import loss
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
-from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
+from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word, lift_literal_word
 
 
 @dataclass
@@ -158,7 +160,7 @@ class NumberedCyclePair:
     words: tuple
 
 
-def conditional_numbered_pair(printed):
+def conditional_numbered_pair(printed, *, keep_banks=False):
     """Decode every certified divisor and select by the larger of the two native losses."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
@@ -167,12 +169,20 @@ def conditional_numbered_pair(printed):
     physical = {abs(v): abs(v) for row in printed for v in row}
     cap = max(2, len(stars).bit_length()-1)
 
-    def complete(bits, length, fit):
-        results = [complete_literal_word(printed,source.rows,decorated,physical,stars,
-                                         {v: b ^ flip for v,b in bits.items()}) for flip in (0,1)]
+    def complete(bits, length, fit, coordinates=None):
+        pivots = physical_bank_word(stars,coordinates,fit.orientation) if keep_banks and fit else None
+        results = []
+        for flip in (0,1):
+            raw = {v: b ^ flip for v,b in bits.items()}
+            if pivots is None:
+                output = complete_literal_word(printed,source.rows,decorated,physical,stars,raw)
+            else:
+                raw.update(pivots)
+                output = lift_literal_word(printed,source.rows,decorated,physical,raw,loss(source.rows,raw))
+            results.append(output)
         costs = tuple(c for _, c in results)
-        if fit is not None and sum(costs) > fit.errors:
-            raise ArithmeticError("the two actual losses exceed the common-bank price")
+        if fit is not None and (sum(costs) > fit.errors or keep_banks and sum(costs) != fit.errors):
+            raise ArithmeticError("the two physical returns disagree with the common-bank price")
         return NumberedCyclePair(length,fit,costs,tuple(w for w,_ in results))
 
     best = None
@@ -181,7 +191,7 @@ def conditional_numbered_pair(printed):
         if fit is None:
             continue
         bits = {v: fit.word[coordinates[v][0]] ^ coordinates[v][1] for v in sites}
-        pair = complete(bits,length,fit)
+        pair = complete(bits,length,fit,coordinates)
         if best is None or (max(pair.costs),sum(pair.costs)) < (max(best.costs),sum(best.costs)):
             best = pair
         if max(best.costs) == 0:
