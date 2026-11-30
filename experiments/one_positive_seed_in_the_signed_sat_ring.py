@@ -10,6 +10,7 @@ from css_regular_recognition import linear_solve
 from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks
 from independent_separating_parities_for_two_scope_sat import read_scopes, residual_cycles
 from joint_projection_clause_forest import horn_word
+from marked_cographic_syndromes_on_antipodal_horn_regions import cographic_nomination_word
 from pinning_sparse_exceptions_in_signed_ternary_edge_constraints import is_exchange, sparse_edge_word
 from projecting_signed_horn_regions_to_matching_constraints import regional_edge_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
@@ -393,11 +394,17 @@ def acquire_horn_heads(counts, *, required_heads=()):
     return heads, policy, ", ".join(sorted(modes))
 
 
-def acquire_regional_horn_heads(counts, *, matroid=False, modes=False):
+def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
     tables = signed_tables(work)
-    if modes:
+    if cographic:
+        candidate = cographic_nomination_word(tables, rows=work)
+        if candidate is None:
+            return None
+        source, missing, _ = candidate
+        mode = "decoded signed orientations by a marked cographic cut"
+    elif modes:
         candidate = two_mode_word(tables, rows=work)
         if candidate is None:
             return None
@@ -420,13 +427,13 @@ def acquire_regional_horn_heads(counts, *, matroid=False, modes=False):
     return heads, policy, mode
 
 
-def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False):
+def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False, cographic=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    if regions or matroid or modes:
-        result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes)
+    if regions or matroid or modes or cographic:
+        result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes, cographic=cographic)
     else:
         result = acquire_horn_heads(counts)
     if result is None:

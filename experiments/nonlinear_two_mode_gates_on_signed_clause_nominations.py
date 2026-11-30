@@ -77,6 +77,12 @@ def guarded_complete_pairs(size, *, opposed=False):
 
 def antipodal_nominations(formula):
     """Use only exactly-one at requests and signed all-equal at every interior site group."""
+    requests = selector_requests(formula)
+    tables, occurrences = mandatory_requests(requests)
+    return tables, requests, occurrences
+
+
+def selector_requests(formula):
     if not formula or any(len(row) != 3 or len(set(map(abs, row))) != 3 or 0 in row for row in formula):
         raise ValueError("expected nonempty proper old ternary SAT")
     requests = []
@@ -86,6 +92,11 @@ def antipodal_nominations(formula):
         requests.append(selector)
         requests.extend((z, -lit, top+4+j) for j, (z, lit) in enumerate(zip(selector, row)))
         top += 6
+    return requests
+
+
+def mandatory_requests(requests):
+    """Create one signed occurrence group per logical bit and a private port per literal."""
     circuit = Circuit()
     occurrences = defaultdict(list)
     for clause in requests:
@@ -95,7 +106,7 @@ def antipodal_nominations(formula):
             occurrences[abs(lit)].append(v if lit > 0 else -v)
     for places in occurrences.values():
         equal_ports(circuit, places)
-    return circuit.tables, requests, occurrences
+    return circuit.tables, occurrences
 
 
 def forced_port_clique(hidden, *, opposed=False):
