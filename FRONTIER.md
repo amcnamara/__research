@@ -171,6 +171,8 @@ A useful cut certificate allows a whole disjoint piece to be complemented after 
 
 **07:45–10:45 UTC.** At 07:45 select verified new coverage or record a precise obstruction with the quantifiers and the rule it retires. Reserve the remaining three hours for independent replay starting from raw signed clauses. The archived result must state the covered family, available input, runtime, success probability, native cutoff and remaining assumptions. Include incomplete outcomes in the 10:45 handback. [Opening audit](STATE.md#funding-window-decision--november-30-2026-00451045-utc)
 
+The connected witness guarantee covers every fixed excluded minor on the original SAT primal. A planar grid joined to a binary tree of cubes verifies this coverage with unbounded grid width and exponential ball growth in one family. The 88-pivot retained print scored zero on all 50,160 and 66,000 clauses. The separate 6,660-pivot omission test gave both costs 960 after including 801,472 crossing connector comparisons. [Old geometry, received cuts and full scores](branches/received-folded-sat-words-from-minor-excluded-old-primals.md)
+
 ## November 30, 00:00 UTC · Staffed tests and consequences
 
 - **Constructive 9a1c.** At handback, `refining-unsigned-pivot-multisets-on-an-anonymous-post-socket-sat-print` tests the owner's proposed operation on the complete 60-slot signed print with sibling order erased. Verify like-type relations before pooling equations. A homogeneous control that stalls bounds the scope of the refinement. Declare how cyclic marks are read if the result uses them. The same affine sampler's noisy temperature extrapolation is closed.
