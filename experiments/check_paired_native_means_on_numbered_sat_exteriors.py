@@ -1,7 +1,6 @@
 """Replay the paired exterior rounding from signed native clauses and audit its local prices."""
 
 from collections import Counter
-from fractions import Fraction
 from itertools import product
 from random import Random
 
