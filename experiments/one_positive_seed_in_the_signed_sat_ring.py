@@ -14,6 +14,7 @@ from pinning_sparse_exceptions_in_signed_ternary_edge_constraints import is_exch
 from projecting_signed_horn_regions_to_matching_constraints import regional_edge_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
 from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, recover_original
+from recovering_two_nomination_modes_from_signed_horn_pins import two_mode_word
 from selecting_two_matchings_from_the_signed_sat_ring import product_choices_from_corners
 from ternary_edge_factors_from_signed_sat_clauses import edge_source_word, signed_tables, table_word
 from two_preselected_sat_ring_matchings_against_hidden_heads import labels_from_short_word, shortened_parent
@@ -392,11 +393,17 @@ def acquire_horn_heads(counts, *, required_heads=()):
     return heads, policy, ", ".join(sorted(modes))
 
 
-def acquire_regional_horn_heads(counts, *, matroid=False):
+def acquire_regional_horn_heads(counts, *, matroid=False, modes=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
     tables = signed_tables(work)
-    if matroid:
+    if modes:
+        candidate = two_mode_word(tables, rows=work)
+        if candidate is None:
+            return None
+        source, missing, _ = candidate
+        mode = "decoded two signed nomination modes"
+    elif matroid:
         source, missing, _, _ = NominationRegions(tables, rows=work).fit()
         mode = "decoded direct matroid nominations"
     else:
@@ -413,13 +420,13 @@ def acquire_regional_horn_heads(counts, *, matroid=False):
     return heads, policy, mode
 
 
-def native_horn_head_word(printed, *, regions=False, matroid=False):
+def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    if regions or matroid:
-        result = acquire_regional_horn_heads(counts, matroid=matroid)
+    if regions or matroid or modes:
+        result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes)
     else:
         result = acquire_horn_heads(counts)
     if result is None:
