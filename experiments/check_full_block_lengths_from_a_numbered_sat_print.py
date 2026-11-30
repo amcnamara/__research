@@ -10,7 +10,28 @@ from numbering_and_sibling_pairs_on_both_native_sat_printers import (
     _sizing_lengths, full_block_quotients, record_source, registered_block_lengths,
 )
 from regular_socket_lifts_of_balanced_pivot_rows import SocketLift
-from repeated_star_parities_in_the_signed_socket_lift import sizing
+from repeated_star_parities_in_the_signed_socket_lift import independent_cloud_signatures, sizing
+from shared_quantum_phases import homogeneous_kernel
+
+
+def systematic_columns():
+    accepted = rejected = 0
+    for width in range(5):
+        possible = range(1, 1 << width)
+        for subset in range(1 << len(possible)):
+            equations = [row for i, row in enumerate(possible) if subset >> i & 1]
+            basis = homogeneous_kernel(width, equations)
+            expected = [sum(((word >> i) & 1) << j for j, word in enumerate(basis))
+                        for i in range(width)]
+            try:
+                columns = independent_cloud_signatures(width, equations)
+            except ValueError:
+                assert len(set(expected)) != len(basis)
+                rejected += 1
+            else:
+                assert columns == expected and len(set(expected)) == len(basis)
+                accepted += 1
+    return accepted, rejected
 
 
 def compare_small():
@@ -84,6 +105,7 @@ def received():
 
 
 if __name__ == "__main__":
+    print("Systematic-column agreements and rejected coordinate systems", systematic_columns(), flush=True)
     print("Exact inverse sizing tests and ambiguous lists", compare_small(), flush=True)
     print("Registered sizes and longest pivot count in bits", registered(), flush=True)
     print("Received signed quotients and literal word scores", received(), flush=True)

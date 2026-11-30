@@ -18,6 +18,7 @@ from recovering_signed_five_row_paths import recover_printed_junctions
 from regular_socket_lifts_of_balanced_pivot_rows import SocketLift,ball
 from shared_quantum_phases import homogeneous_kernel
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
+from subcube_fiber_inverse import echelon
 
 
 def disjoint_repairs(lift,girth_cutoff,vertex_budget,*,separated=False):
@@ -72,9 +73,35 @@ def disjoint_repairs(lift,girth_cutoff,vertex_budget,*,separated=False):
     return result
 
 
+def copy_differences(masks, blocks):
+    return (masks[v] ^ masks[block[0]] for block in blocks for v in block[1:])
+
+
 def copy_kernel(masks,blocks,width):
-    differences = (masks[v]^masks[block[0]] for block in blocks for v in block[1:])
-    return homogeneous_kernel(width,differences)
+    return homogeneous_kernel(width, copy_differences(masks, blocks))
+
+
+def independent_cloud_signatures(width, differences):
+    """Read systematic nullspace columns directly, rejecting a coordinate that is not a free bit."""
+    pivots = echelon(differences)
+    signatures = []
+    free_count = 0
+    for i in range(width):
+        if i not in pivots:
+            signature = 1 << free_count
+            free_count += 1
+        else:
+            lower = pivots[i] ^ (1 << i)
+            signature = 0
+            while lower:
+                bit = lower & -lower
+                signature ^= signatures[bit.bit_length() - 1]
+                lower ^= bit
+            # The free columns already supply every unit vector, including those encountered later.
+            if signature.bit_count() != 1:
+                raise ValueError("the repeated-syndrome space does not freely label its clouds")
+        signatures.append(signature)
+    return signatures
 
 
 def sizing(base_count,groups,degree=DEGREE,*,separated=False,replication_power=4):
@@ -150,14 +177,11 @@ def recover(rows,pivot_blocks, *, designated_pivots=None):
             or len(set(members))!=len(members) or set(members)!=set(grouped)):
         raise ValueError("expected an equal-size partition of the received pivots")
     names,masks = star_matrix(grouped)
-    basis = copy_kernel(masks,blocks,len(names))
+    signatures = independent_cloud_signatures(len(names), copy_differences(masks, blocks))
     clouds = {}
     types = {}
-    for i,name in enumerate(names):
-        signature = sum(((word>>i)&1)<<j for j,word in enumerate(basis))
+    for name, signature in zip(names, signatures, strict=True):
         types[name] = clouds.setdefault(signature,len(clouds)+1)
-    if len(clouds)!=len(basis):
-        raise ValueError("the repeated-syndrome space does not freely label its clouds")
     signs = {}
     neighbors = defaultdict(list)
     prototypes = []
