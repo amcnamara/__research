@@ -8,9 +8,11 @@ from check_unconditioned_three_occurrence_native_sources import literal_score
 from connected_five_clause_folded_sat_fixture import (
     encode_frames, numbered_rows, old_chain, path_charts, path_frames, path_inventory, projection,
 )
+from exterior_pair_waves_before_pivot_repair import discover_pivots, role_rows
 from high_girth_tables_for_balanced_pivot_sources import optimal_word
 from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
 from ordered_connected_words_from_weighted_signed_cuts import block_lengths, verified_ordered_cut_pair
+from repeated_star_parities_in_the_signed_socket_lift import recover
 
 
 CORNERS = ((7, 0, 5, 3, 1), (0, 4, 7, 2, 3), (6, 5, 0, 7, 1))
@@ -114,6 +116,17 @@ def diagnose_received(printed):
     candidates = block_lengths(len(raw.stars))
     valid = tuple(length for length, _ in full_block_quotients(raw, candidates))
     exterior = {abs(v) for row in raw.rows for v in row[1:]}
+    if discover_pivots(raw.rows) is None:
+        pivots = tuple(star.pivot for star in raw.stars)
+        assert set(role_rows(raw.rows, pivots)) == set(pivots)
+        blocks = tuple((p,) for p in pivots)
+        wrong_roster = (min(exterior), *pivots[1:])
+        for proposed in (None, wrong_roster):
+            try:
+                recover(raw.rows, blocks, designated_pivots=proposed)
+            except ValueError:
+                continue
+            raise AssertionError("an anonymous or defective roster passed the ambiguity control")
     constant = tuple(literal_score(raw.rows, optimal_word(raw.rows, dict.fromkeys(exterior, b)))
                      for b in (0, 1))
     degrees = Counter(abs(v) for row in raw.rows for v in row[1:])
@@ -154,6 +167,10 @@ def replay(cores, copies, seed, *, fixed_size=False):
         assert reference_pivots == pivots
         original_scores, original_degrees = score_both_printers(reference, copies)
         assert original_degrees != changed_degrees
+        if (cores, copies, seed) in ((2, 3, 13217), (3, 3, 13217)):
+            for _, result, valid, _ in original_scores + changed_scores:
+                assert valid == (3, 1) and result[0:2] == ("full signed banks", 3)
+                assert result[-1] == (0, 0)
         return before, after, pivots, original_degrees, changed_degrees, original_scores, changed_scores
     assert pivots != reference_pivots
     assert all(32 * cost < 90 * pivots for _, result, _, _ in changed_scores for cost in result[-1])

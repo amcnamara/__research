@@ -141,9 +141,9 @@ class Quotient:
         return {v:word[t]^phase for v,(t,phase) in self.coordinates.items()}
 
 
-def recover(rows,pivot_blocks):
-    """Read every exterior cloud and relative literal gauge from only the old pivot partition."""
-    grouped = role_rows(rows)
+def recover(rows,pivot_blocks, *, designated_pivots=None):
+    """Recover signed clouds, validating either numbered pivot roles or the anonymous shore."""
+    grouped = role_rows(rows, designated_pivots)
     blocks = tuple(tuple(block) for block in pivot_blocks)
     members = [v for block in blocks for v in block]
     if (not blocks or not blocks[0] or len({len(b) for b in blocks})!=1

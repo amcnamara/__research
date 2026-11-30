@@ -154,7 +154,7 @@ def full_block_quotients(source, lengths=None, *, separated=False, replication_p
             raise ValueError("each candidate must be a positive divisor of the pivot count")
         blocks = [pivot_ids[i:i+length] for i in range(0, len(pivot_ids), length)]
         try:
-            quotient = recover(source.rows, blocks)
+            quotient = recover(source.rows, blocks, designated_pivots=pivot_ids)
         except ValueError:
             continue
         yield length, quotient
