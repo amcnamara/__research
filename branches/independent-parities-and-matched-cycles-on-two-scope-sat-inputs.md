@@ -1,5 +1,7 @@
 # Independent parities and matched cycles on two-scope SAT inputs
 
+A complementary matching sets the matched variables last. It gives a perfect word from the numbered post-socket print on an expanding family where the minimum-charge pinned cycle word has a positive native loss above cutoff, even after nearest-label repair. The partial independent-parity solver still satisfies the twelve-vertex base. [Matching order on the same tested inputs](setting-matched-variables-last-on-the-numbered-folded-sat-input.md)
+
 The weighted inverse gives deterministic perfect native words on two overlapping classes of original SAT inputs. Each old site occurs in two distinct ternary scopes, twice at one and three times at the other. Thus the scopes are the vertices of a cubic bipartite multigraph and the sites are its edges. Call the two shores low and high. Repetitions of a signed clause count toward these loads. A *hole* is a distinct forbidden corner on a scope.
 
 * On simple incidence graphs, a perfect word exists and is constructed whenever every high scope has a separating parity on at least two sites. Among the 56 possible three-hole sets, 32 have this property. Every smaller nonempty set has it.
