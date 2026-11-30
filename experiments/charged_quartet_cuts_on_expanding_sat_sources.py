@@ -83,13 +83,19 @@ def signed_bank_weights(rows):
     return Counter(tuple(sorted(tuple(sorted(arm)) for arm in pair)) for pair in banks.values())
 
 
-def primary_exterior(primary_rows, old_word=majority_word):
+def primary_evaluations(primary_rows):
+    """Recover signed names, feasible evaluations and old clauses from the primary banks."""
     weights = signed_bank_weights(primary_rows)
     indices = remove_indices(weights, omit_connectors=False)
     observations = ObservedBanks.from_signed_stars(indices.weights)
     supports = observations.identify_supports(5)
     relations, union = marked_relations(supports)
     original = recover_original(relations, union)
+    return indices, relations, original
+
+
+def primary_exterior(primary_rows, old_word=majority_word):
+    indices, relations, original = primary_evaluations(primary_rows)
     choices = closest_scope_choices(original, relations, old_word(original.clauses))
     raw = {}
     for label, (_, witnesses) in zip(choices, relations, strict=True):

@@ -1,6 +1,7 @@
 """Independent old-clause, binary-cover, and literal native score controls."""
 
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import permutations, product
 from math import comb
@@ -208,8 +209,26 @@ def inverse_old_words(rules):
     return (len(old.clauses), len(relations), sum(map(len, union))), mapped, old_mapped, product_labels
 
 
-def matched_native_control(rules, inverse):
-    sizes, _, earlier, labels = inverse
+@dataclass
+class MatchedNativePacket:
+    rows: tuple
+    # Physical clone -> (two old scopes, folded right mask, physical sign).
+    evaluations: dict
+    common_site: int
+    switches: set
+    copies: int
+    shuffle_rng: Random
+
+    def read(self, labels):
+        result = {}
+        for clone, (scopes, mask, sign) in self.evaluations.items():
+            a, b = labels[scopes]
+            result[clone] = ((mask >> (a + 8*b)) & 1) ^ sign
+        return result
+
+
+def matched_native_packet(rules, inverse):
+    _, _, earlier, labels = inverse
     rng = Random(28763)
     holes = dict(rules)
     second = rules[0][0]
@@ -266,23 +285,39 @@ def matched_native_control(rules, inverse):
     # Apply an undisclosed physical sign switch before numbering. Score only the displayed clauses.
     switches = {i for i in clone_bits[0] if rng.randrange(2)}
     rows = [(p, -a if abs(a) in switches else a, -b if abs(b) in switches else b) for p, a, b in rows]
+    evaluations = {i: ((scope, second), mask, gauges[site] ^ (i in switches))
+                   for (scope, second, mask, _index), site in sites.items()
+                   for i in lift.clouds[site]}
+    packet = MatchedNativePacket(tuple(rows), evaluations, common, switches, copies, rng)
+    for j, values in enumerate(clone_bits):
+        assert packet.read({scope: pair[j] for scope, pair in labels.items()}) == {
+            i: bit ^ (i in switches) for i, bit in values.items()
+        }
+    return packet
+
+
+def matched_native_control(rules, inverse):
+    sizes, _, _, labels = inverse
+    packet = matched_native_packet(rules, inverse)
+    rows, copies = packet.rows, packet.copies
+    clone_bits = [packet.read({scope: pair[j] for scope, pair in labels.items()}) for j in (0, 1)]
     reports = []
     for decorated in (False, True):
         _, _, blocks = print_native(rows, decorated)
         printed = [tuple(reversed(c)) for block in blocks for c in block]
-        rng.shuffle(printed)
+        packet.shuffle_rng.shuffle(printed)
         record, mode = record_from_native(printed)
         assert mode == decorated and record.rows == tuple(rows)
         _, quotient = next(full_block_quotients(record, [copies]))
         coordinates = {v: quotient.coordinates[v] for v in clone_bits[0]}
-        assert len({q for q, _ in coordinates.values()}) == len(frame)
+        assert len({q for q, _ in coordinates.values()}) == 60
         stars = {s.pivot: rows[30*i:30*i+30] for i, s in enumerate(record.stars)}
         names = {abs(x): abs(x) for c in printed for x in c}
         costs = []
         for values in clone_bits:
             recovered = {}
             for v, (q, flip) in coordinates.items():
-                b = values[v] ^ (v in switches) ^ flip
+                b = values[v] ^ flip
                 assert recovered.setdefault(q, b) == b
             for orientation in (0, 1):
                 exterior = {v: recovered[q] ^ flip ^ orientation for v, (q, flip) in coordinates.items()}
@@ -295,7 +330,7 @@ def matched_native_control(rules, inverse):
         full, cost = matching_last_numbered_word(printed)
         assert cost == literal_score(printed, full) == 0
         reports.append((len(printed), len(stars), tuple(costs), cost))
-    return sizes, len(switches), reports
+    return sizes, len(packet.switches), reports
 
 
 def measured_collisions(rules, inverse):
