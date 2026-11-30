@@ -68,10 +68,22 @@ def marked_cographic_word(price, recognizer=None):
 
 def paid_orientation_word(price, optimum_support):
     """Keep a back substitution for free columns while the labelled paid problem is solved."""
-    free = [v for v,w in price.weights.items() if not w]
-    paid = [v for v,w in price.weights.items() if w]
-    cols = [price.columns[v] for v in free+paid]
-    standard, _ = standard_columns(cols+[price.syndrome])
+    changes = minimum_paid_changes(price.columns, price.weights, price.syndrome, optimum_support)
+    if changes is None:
+        return None
+    changed, weight = changes
+    word = {v: bit ^ (v in changed) for v, bit in price.baseline.items()}
+    difference = price.baseline_total+weight-price.request_total
+    if difference < 0 or difference % 2:
+        raise ArithmeticError("an odd solution has an impossible weighted true count")
+    return word, difference//2, weight
+
+
+def minimum_paid_changes(column_map, weights, target, optimum_support):
+    free = [v for v,w in weights.items() if not w]
+    paid = [v for v,w in weights.items() if w]
+    cols = [column_map[v] for v in free+paid]
+    standard, _ = standard_columns(cols+[target])
     free_part = standard[:len(free)]
     free_rank = max(free_part, default=0).bit_length()
     paid_part = standard[len(free):-1]
@@ -79,7 +91,7 @@ def paid_orientation_word(price, optimum_support):
     changed = set()
     if syndrome >> free_rank:
         columns = [v >> free_rank for v in paid_part+[syndrome]]
-        support = optimum_support(columns, [price.weights[v] for v in paid])
+        support = optimum_support(columns, [weights[v] for v in paid])
         if support is None:
             return None
         for i in support:
@@ -89,12 +101,7 @@ def paid_orientation_word(price, optimum_support):
         raise ArithmeticError("the marked cut missed its original syndrome")
     units = {col: v for v, col in zip(free, free_part) if col.bit_count() == 1}
     changed.update(units[1 << j] for j in indices(syndrome))
-    word = {v: bit ^ (v in changed) for v, bit in price.baseline.items()}
-    weight = sum(price.weights[v] for v in changed)
-    difference = price.baseline_total+weight-price.request_total
-    if difference < 0 or difference % 2:
-        raise ArithmeticError("an odd solution has an impossible weighted true count")
-    return word, difference//2, weight
+    return changed, sum(weights[v] for v in changed)
 
 
 def mandatory_literals(system, boxes):

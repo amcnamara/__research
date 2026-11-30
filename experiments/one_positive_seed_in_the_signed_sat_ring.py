@@ -21,6 +21,7 @@ from selecting_two_matchings_from_the_signed_sat_ring import product_choices_fro
 from signed_regular_circuits_for_antipodal_horn_words import regular_nomination_word
 from ternary_edge_factors_from_signed_sat_clauses import edge_source_word, signed_tables, table_word
 from two_preselected_sat_ring_matchings_against_hidden_heads import labels_from_short_word, shortened_parent
+from weighted_joins_at_shared_signed_horn_orientations import block_nomination_word
 
 
 def gated_work(source):
@@ -396,16 +397,18 @@ def acquire_horn_heads(counts, *, required_heads=()):
     return heads, policy, ", ".join(sorted(modes))
 
 
-def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic=False, regular=False, common=False):
+def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic=False, regular=False, common=False,
+                                blocks=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
     tables = signed_tables(work)
-    if common:
-        candidate = common_nomination_word(tables, rows=work)
+    if blocks or common:
+        solver = block_nomination_word if blocks else common_nomination_word
+        candidate = solver(tables, rows=work)
         if candidate is None:
             return None
         source, missing, _ = candidate
-        mode = "decoded signed nominations after one received orientation"
+        mode = "decoded weighted orientation blocks" if blocks else "decoded signed nominations after one received orientation"
     elif regular or cographic:
         solver = regular_nomination_word if regular else cographic_nomination_word
         candidate = solver(tables, rows=work)
@@ -436,14 +439,15 @@ def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic
     return heads, policy, mode
 
 
-def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False, cographic=False, regular=False, common=False):
+def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False, cographic=False, regular=False,
+                          common=False, blocks=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    if regions or matroid or modes or cographic or regular or common:
+    if regions or matroid or modes or cographic or regular or common or blocks:
         result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes, cographic=cographic, regular=regular,
-                                             common=common)
+                                             common=common, blocks=blocks)
     else:
         result = acquire_horn_heads(counts)
     if result is None:

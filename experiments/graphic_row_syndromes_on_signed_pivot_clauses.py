@@ -82,14 +82,17 @@ def graphic_edges(columns,dimension,recognizer=None,force_recognition=False):
     return [ends[m] for m in columns]
 
 
-def minimum_join(edges,targets):
+def minimum_join(edges,targets,weights=None):
     graph = nx.Graph()
     odd = set()
+    if weights is not None and (len(weights) != len(edges) or any(w < 0 for w in weights)):
+        raise ValueError("each labelled edge needs a nonnegative weight")
     for e,((u,v),rhs) in enumerate(zip(edges,targets)):
         if u==v:
             continue
-        if not graph.has_edge(u,v):
-            graph.add_edge(u,v,row=e)
+        weight = 1 if weights is None else weights[e]
+        if not graph.has_edge(u,v) or weight < graph[u][v]["weight"]:
+            graph.add_edge(u,v,row=e,weight=weight)
         if rhs:
             odd.symmetric_difference_update((u,v))
     errors = set()
@@ -99,14 +102,15 @@ def minimum_join(edges,targets):
             continue
         distances = nx.Graph()
         for j,u in enumerate(terminals):
-            lengths = nx.single_source_shortest_path_length(graph,u)
+            lengths = (nx.single_source_shortest_path_length(graph,u) if weights is None else
+                       nx.single_source_dijkstra_path_length(graph,u,weight="weight"))
             for v in terminals[j+1:]:
                 distances.add_edge(u,v,weight=lengths[v])
         matching = nx.min_weight_matching(distances)
         if len(matching)*2!=len(terminals):
             raise ArithmeticError("a component has an odd boundary")
         for u,v in matching:
-            path = nx.shortest_path(graph,u,v)
+            path = nx.shortest_path(graph,u,v,weight=None if weights is None else "weight")
             errors.symmetric_difference_update(graph[a][b]["row"] for a,b in zip(path,path[1:]))
     return errors
 
