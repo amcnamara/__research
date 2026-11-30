@@ -153,6 +153,8 @@ def native_cases():
             heavy = next(numbered_block_completions(printed,lengths=(length,)))
             raw_checks(printed,heavy.words,heavy.costs)
             assert heavy.orientation == old_fit.orientation
+            assert heavy.pivots == physical_bank_word(stars,coords,old_fit.orientation)
+            assert all(all(word[p] == b for p,b in heavy.pivots.items()) for word in heavy.words)
             changed = sum(fit.orientation[p] != old_fit.orientation[p] for p in fit.orientation)
             if name == "published":
                 assert new.costs==(0,0) and old.costs==(480,480) and constant==[(480,480),(0,0)]
@@ -160,7 +162,7 @@ def native_cases():
                 assert heavy.costs == (120,120)
             elif name=="mixed":
                 assert new.costs==(0,0) and old.costs==(480,480) and constant==[(480,480)]*2
-                assert (fit.expected,fit.errors)==(F(15,2),0)
+                assert (fit.expected,fit.errors,changed,heavy.costs)==(F(15,2),0,1,(15,15))
             else:
                 assert fit.expected == fit.errors == 4 and sum(new.costs)<=4
             reports.append((len(printed),len(stars),new.length,fit.expected,fit.errors,
@@ -204,19 +206,32 @@ def folded_atom_control():
         for g in range(1<<7):
             h = g^difference
             a,b = min(g,full^g),min(h,full^h)
-            bank.append((a,b,int((g!=a)^(h!=b))))
+            # Move two of the 256 equal weight units onto g=0, one each from g=1,2.
+            mass = 4 if g == 0 else (1 if g in (1,2) else 2)
+            bank.append((a,b,int((g!=a)^(h!=b)),mass))
         masks.append(bank)
     counts = Counter()
+    perturbed = Counter()
     for x,y in product(*masks):
+        a,b,q,first_mass = x
+        c,d,r,second_mass = y
         for i,j,k,l in permutations(range(4)):
-            a,b,q = x
-            c,d,r = y
             first = (*sorted((4*a+i,4*b+j)),q)
             second = (*sorted((4*c+k,4*d+l)),r)
             counts[first,second] += 1
+            perturbed[first,second] += first_mass*second_mass
     largest = F(max(counts.values()), counts.total())
-    assert largest <= F(1,2**12) and counts.total() == 393216
-    return len(counts),largest
+    assert largest == F(1,24576) and counts.total() == 393216
+    assert largest <= F(1,2**12) and perturbed.total() == 4*counts.total()
+    clipped = sum(min(4*mass,perturbed[s]) for s,mass in counts.items())
+    excess = 1-F(clipped,perturbed.total())
+    assert 0 < excess <= 2*F(2,256)
+    descending = sorted(perturbed.values(),reverse=True)
+    maximum = F(descending[0],perturbed.total())
+    assert maximum > largest
+    for r in (1,17,256,len(counts)//2,len(counts)):
+        assert F(sum(descending[:r]),perturbed.total()) <= r*largest+excess
+    return len(counts),largest,maximum,excess
 
 
 if __name__ == "__main__":
