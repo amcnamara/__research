@@ -74,16 +74,20 @@ def seed_native():
 
 
 def joined_limbs(pairs, *, hostile=False, quartet=False):
+    targets = [0]*pairs+[R10[5]]*pairs
+    if hostile:
+        targets[pairs] = 3
+    return limb_requests(targets, quartet=quartet)
+
+
+def limb_requests(targets, *, quartet=False):
     # Label 1 is the same triple column in every limb. All other labels are private.
     top = 1
     blocks = []
     long_rows = []
-    for b in range(2*pairs):
+    for target in targets:
         names = list(range(top+1, top+6))+[1]+list(range(top+6, top+10))
         top += 9
-        target = R10[5] if b >= pairs else 0
-        if hostile and b == pairs:
-            target = 3
         blocks.append((names, target))
         for j in range(5):
             row = tuple(v for v,col in zip(names, R10) if col >> j & 1)
