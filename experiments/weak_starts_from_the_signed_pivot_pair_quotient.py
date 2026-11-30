@@ -42,13 +42,15 @@ def minimum_block(vertices, counts):
     """Return an exact minimizer. A bounded optimization call accelerates larger tables."""
     names = sorted(vertices)
     positions = {v: i for i, v in enumerate(names)}
-    terms = [(sum(1<<positions[v] for v in scope), weights)
+    terms = [(sum(1<<positions[v] for v in scope), (weights.get(0, 0), weights.get(1, 0)))
              for scope, weights in counts.items()]
     def cost(word):
         return sum(weights[1^((mask&word).bit_count()%2)] for mask, weights in terms)
 
-    best = None
-    if len(names)>16:
+    # When all unequal-weight preferences are compatible their rowwise lower bound is attained.
+    best = linear_solve((mask, int(weights[1] > weights[0])) for mask, weights in terms
+                        if weights[0] != weights[1])
+    if best is None and len(names)>16:
         try:
             import z3
         except ImportError:
@@ -117,7 +119,7 @@ def minimum_coherent_word(counts, state_limit):
                 if v not in expanded:
                     expanded.add(v)
                     stack.extend((other, v) for other in membership[v] if other!=j)
-    loss = sum(weights[1^(sum(word[v] for v in scope)%2)] for scope, weights in counts.items())
+    loss = sum(weights.get(1^(sum(word[v] for v in scope)%2), 0) for scope, weights in counts.items())
     if loss!=sum(value for _, value in chosen):
         raise ArithmeticError("the lifted word missed a block optimum")
     return word, loss
@@ -173,11 +175,8 @@ class InitializedDraw:
     native_words: tuple
 
 
-def numbered_native_sweep(printed, rng, *, received_marks=None, ordered_pivots=None, state_power=3):
-    """Use just the numbered native clauses by default; optional physical tags carry a renaming."""
-    if type(state_power) is not int or state_power<1:
-        raise ValueError("expected a positive block enumeration exponent")
-    printed = tuple(printed)
+def received_pivot_quotient(printed, received_marks=None, ordered_pivots=None):
+    """Read the paired stars and signed cyclic records from either numbered native print."""
     rows, decorated, mapping = recover_printed_junctions(printed)
     inverse = {abs(image): v for v, image in mapping.items()}
     groups = role_rows(rows)
@@ -187,14 +186,36 @@ def numbered_native_sweep(printed, rng, *, received_marks=None, ordered_pivots=N
         marked = {}
         for j, p in enumerate(order):
             a,b = divmod(j%225, 15)
-            marked[p] = exterior_pair(groups[p][a]), exterior_pair(groups[p][15+b])
+            star = groups[p]
+            positive = [row for row in star if row[0] > 0]
+            negative = [row for row in star if row[0] < 0]
+            marked[p] = exterior_pair(positive[a]), exterior_pair(negative[b])
     else:
         marked = rename_marks(received_marks, inverse)
     checks = MarkedComparisons(rows, marked, set(groups))
-    names = checks.sampler.names
     records = [(tuple(v for pair in marked[p] for v in pair), checks.probes[p][1], 1) for p in order]
-    coordinates = quotient.coordinates
-    fitted = acquire_reference(coordinates, records, names, max(2,len(order))**state_power)
+    return rows, decorated, mapping, checks, records, quotient.coordinates
+
+
+def score_native_orientations(printed, rows, decorated, mapping, checks, exterior):
+    costs, words = [], []
+    for flip in (0,1):
+        raw = optimal_word(checks.sampler.rows, {v:bit^flip for v,bit in exterior.items()})
+        errors = loss(rows,raw)
+        words.append(_physical_word(printed,rows,decorated,mapping,raw,errors))
+        costs.append(errors)
+    return tuple(costs), tuple(words)
+
+
+def numbered_native_sweep(printed, rng, *, received_marks=None, ordered_pivots=None, state_power=3):
+    """Use just the numbered native clauses by default; optional physical tags carry a renaming."""
+    if type(state_power) is not int or state_power<1:
+        raise ValueError("expected a positive block enumeration exponent")
+    printed = tuple(printed)
+    rows, decorated, mapping, checks, records, coordinates = received_pivot_quotient(
+        printed, received_marks, ordered_pivots)
+    names = checks.sampler.names
+    fitted = acquire_reference(coordinates, records, names, max(2,len(records))**state_power)
     if fitted is None:
         return None
     reference, error_count = fitted
@@ -209,13 +230,8 @@ def numbered_native_sweep(printed, rng, *, received_marks=None, ordered_pivots=N
     bath = AffineMarkBath.from_checks(checks)
     after = bath.step(packed,rng).word
     exterior = {v: (after>>i)&1 for i,v in enumerate(names)}
-    costs, words = [], []
-    for flip in (0,1):
-        raw = optimal_word(checks.sampler.rows, {v:bit^flip for v,bit in exterior.items()})
-        errors = loss(rows,raw)
-        words.append(_physical_word(printed,rows,decorated,mapping,raw,errors))
-        costs.append(errors)
+    costs, words = score_native_orientations(printed, rows, decorated, mapping, checks, exterior)
     def physical(bits):
         return {abs(mapping[v]): bit^(mapping[v]<0) for v,bit in bits.items()}
     return InitializedDraw(physical(initial),physical(exterior),error_count,bath.failures(after),
-                           tuple(costs),tuple(words))
+                           costs,words)
