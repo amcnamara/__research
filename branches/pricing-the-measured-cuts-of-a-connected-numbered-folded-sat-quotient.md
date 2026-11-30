@@ -32,6 +32,8 @@ The actual omission printer lists the connected components of the base star inci
 \]
 This bound survives arbitrary scope or vertex deletions. Neither connector identification nor a bound on connector weights enters the algorithm. The geometry is used only to prove its guarantee. [Component and connector implementation](../experiments/exact_exterior_sign_balance_on_the_complete_pivot_reduction.py) · [Omission records](repeated-star-parities-rigidify-the-full-signed-socket-lift.md#connecting-the-base-without-new-kernel-directions)
 
+A successor replaces ball search by enumeration of bounded connected sets on branching old trees. Random-depth product tiles, joined at the original omission representatives, prove that a cheap set exists at every residual. The reader acquires both named words from the full numbered prints even on a family with exponential observed ball growth. [Received tree partitions and native words](received-quartet-partitions-on-exponentially-branching-folded-sat-sources.md)
+
 ## Fitting the received signed quartets
 
 Recover the two banks by stable sign filtering and obtain one cyclic quartet from every numbered pivot. Transport its target through the four recovered site gauges. Store both weights \(w_{s,0},w_{s,1}\) at every unordered scope \(s\) and write \(w_s=w_{s,0}+w_{s,1}\). In a residual graph put \(d(v)=\sum_{s\ni v}w_s\). Choose a maximum-degree root, breaking ties by site number, and form unweighted primal balls \(B_r\) there. For each affordable ball \(|B_r|\le b=3\lfloor\log_2 P\rfloor\) compute
