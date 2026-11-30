@@ -10,6 +10,7 @@ from identifying_left_queries_from_opposite_folded_banks import NativeQueryBanks
 from independent_separating_parities_for_two_scope_sat import read_scopes, residual_cycles
 from joint_projection_clause_forest import horn_word
 from pinning_sparse_exceptions_in_signed_ternary_edge_constraints import is_exchange, sparse_edge_word
+from projecting_signed_horn_regions_to_matching_constraints import regional_edge_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
 from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, recover_original
 from selecting_two_matchings_from_the_signed_sat_ring import product_choices_from_corners
@@ -390,11 +391,29 @@ def acquire_horn_heads(counts, *, required_heads=()):
     return heads, policy, ", ".join(sorted(modes))
 
 
-def native_horn_head_word(printed):
+def acquire_regional_horn_heads(counts):
+    layer = read_ring(counts)
+    work, owner, padding = read_split(layer.old)
+    source = regional_edge_word(signed_tables(work))
+    if source is None:
+        return None
+    full = {v: source[g] for v, g in owner.items()} | dict.fromkeys(padding, 0)
+    heads = heads_for_word(layer.old, full)
+    policy = policy_for_heads(layer, counts, heads, full)
+    if policy[-1]:
+        raise ArithmeticError("the exact regional heads failed the shortened Horn formula")
+    return heads, policy, "decoded direct Horn regions"
+
+
+def native_horn_head_word(printed, *, regions=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
-    heads, (_, corners, _, _), mode = acquire_horn_heads(Counter(original.clauses))
+    counts = Counter(original.clauses)
+    result = acquire_regional_horn_heads(counts) if regions else acquire_horn_heads(counts)
+    if result is None:
+        raise ValueError("the recognized direct region problem has no satisfying word")
+    heads, (_, corners, _, _), mode = result
     raw = {}
     for chosen, (_, choices) in zip(product_choices_from_corners(corners, original, relations), relations, strict=True):
         raw.update(choices[chosen])
