@@ -114,7 +114,7 @@ def three_seed_relations(supports):
 
 
 def retained_primary_word(rows, old_word=majority_word, *, read_relations=retained_relations, anchor_size=2,
-                          read_supports=None, clause_counts=None):
+                          read_supports=None, clause_counts=None, right_exterior=None):
     weights = signed_bank_weights(rows)
     unindexed = remove_indices(weights, omit_connectors=False, match_names=match_signed_links)
     observed = ObservedBanks.from_signed_stars(unindexed.weights)
@@ -124,10 +124,14 @@ def retained_primary_word(rows, old_word=majority_word, *, read_relations=retain
     clauses = original.clauses
     if clause_counts is not None:
         clauses = tuple(clause_counts(original, supports, relations, union).elements())
-    chosen = closest_scope_choices(original, relations, old_word(clauses))
-    exterior = {}
-    for label, (_, words) in zip(chosen, relations, strict=True):
-        exterior.update(words[label])
+    old = old_word(clauses)
+    if right_exterior is None:
+        chosen = closest_scope_choices(original, relations, old)
+        exterior = {}
+        for label, (_, words) in zip(chosen, relations, strict=True):
+            exterior.update(words[label])
+    else:
+        exterior = right_exterior(original, relations, old)
     return {v: exterior[abs(base)] ^ (base < 0) for v, base in unindexed.signed_name.items()}
 
 

@@ -1,0 +1,81 @@
+"""Construct the shared odd right word from measured old axes and actual local solutions."""
+
+from fractions import Fraction
+from functools import partial
+from math import prod
+
+from charged_quartet_cuts_on_expanding_sat_sources import closest_numbered_word
+from merging_differently_trimmed_queries_on_twin_sat_sites import oriented_alias_classes, twin_numbered_word
+from odd_right_labels_for_conditioned_folded_sat_queries import SharedRightCharacters
+from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+from reading_union_labels_on_punctured_folded_sat_scopes import punctured_domain_relations
+from words_for_five_distinct_neighbors_of_a_repeated_sat_pair import repeated_pair_old_word
+
+
+def odd_word_at_points(words, points):
+    """Use the same named bit chart at every selected label, with its received gauge."""
+    if not points or len(points) % 2 != 1 or len(set(points)) != len(points):
+        raise ValueError("a right character needs an odd set of distinct local labels")
+    result = dict(words[points[0]])
+    for point in points[1:]:
+        values = words[point]
+        if result.keys() != values.keys():
+            raise ValueError("the local evaluations have different right-site rosters")
+        for site, value in values.items():
+            result[site] ^= value
+    return result
+
+
+def recovered_odd_exterior(original, relations, old, *, repetitions):
+    """Look up every member of the shared character in the acquired old-bit frame."""
+    model = SharedRightCharacters(original.clauses, old)
+    exterior = {}
+    for axes, (indices, labels) in zip(original.local_axes, relations, strict=True):
+        columns = {abs(literal): (k, literal < 0) for k, literal in axes}
+        if len(columns) != len(axes) or len(columns) != 3*repetitions:
+            raise ValueError("the local axes have the wrong disjoint repetition size")
+        if any(k < 0 or k >= len(indices) for k, _ in columns.values()):
+            raise ValueError("a local axis lies outside the saved arm vector")
+        scopes = sorted(scope for scope in model.allowed if all(v in columns for v in scope))
+        sites = [v for scope in scopes for v in scope]
+        if len(sites) != len(columns) or set(sites) != columns.keys():
+            raise ValueError("the local signed clauses do not partition the old axes")
+        # This check precedes the product construction even on a wrong block length.
+        if prod(len(model.allowed[scope]) for scope in scopes) != len(labels):
+            raise ValueError("the received table lacks the full common evaluation product")
+        words = {}
+        for label, mask_word in labels.items():
+            if len(label) != len(indices):
+                raise ValueError("the saved word has a malformed arm vector")
+            point = sum((label[k] ^ gauge) << j
+                        for j, v in enumerate(sites) for k, gauge in [columns[v]])
+            if point in words or any(((point >> (3*j)) & 7) not in model.allowed[scope]
+                                     for j, scope in enumerate(scopes)):
+                raise ValueError("the old axes repeat or misidentify a common label")
+            words[point] = mask_word
+        bits = odd_word_at_points(words, model.right_labels(scopes))
+        if exterior.keys() & bits.keys():
+            raise ValueError("different right questions share a recorded site")
+        exterior.update(bits)
+    if not exterior:
+        raise ValueError("the acquired local evaluations give no right word")
+    return exterior
+
+
+def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old_word):
+    """Score the earlier sections and the odd product on the actual numbered native input."""
+    if type(repetitions) is not int or repetitions < 4:
+        raise ValueError("the complete domain inverse requires at least four repetitions")
+    printed = tuple(map(tuple, printed))
+    direct = twin_numbered_word(printed, repetitions, old_word)
+    if direct[1] == 0:
+        return direct
+
+    def grouped(observed):
+        return oriented_alias_classes(observed, 5, Fraction(1, 8*5**repetitions)).supports
+
+    read = partial(retained_primary_word, read_supports=grouped,
+                   read_relations=partial(punctured_domain_relations, repetitions=repetitions),
+                   right_exterior=partial(recovered_odd_exterior, repetitions=repetitions))
+    product_word = closest_numbered_word(printed, old_word, read_primary=read)
+    return min((direct, product_word), key=lambda answer: answer[1])
