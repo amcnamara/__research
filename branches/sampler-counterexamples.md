@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the same 230,280 bare and 303,000 decorated clauses, the recovered safe matcher lost 1,394 per word, the recovered distinct-request matcher lost zero, and the existing mean-by-literal rule lost four. The cutoff was 1,136.25. [Signed record](distinct-fork-requests-and-native-sat-words.md)
+
 On the two-link exact-five family, an input-derived projected assignment gives zero native loss, while the specified old matching center fails the complete fine-precision cutoff from u=1035. On the selected two-copy mask support with five socket copies, the earlier separator pair also passes. At the pause the full conditional complexity implication remains open. [Two-link proof and literal scores](binary-fork-clauses-on-two-link-signed-sat-sources.md)
 
 On the signed joined limbs, interleaving the private columns gives affine width at least \(4j\). Reading the separating paid orientation gives conditional width four. A different torus family defeats every one-column rank-or-nullity certificate, at width at least \(5(|E|-1)-|V|+1\), while the conditional costs at its many contacts yield a perfect matching on the tile signing. Its all-zero preferred signing instead has exact minimum request loss \(|V|/2\). [One shared orientation](./reading-one-common-paid-orientation-from-rejected-signed-horn-targets.md) · [Several shared orientations](./weighted-terminal-joins-on-the-received-signed-horn-blocks.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+After projecting the signed fork choices, match the distinct nonempty requests to variables. If the matching misses δ requests and the projection contains z empty occurrences, the completed old word loses at most z+2δ clauses. Both the multiplicities and the literal old loss are checked. [Proof and implementation](branches/distinct-fork-requests-and-native-sat-words.md)
+
 The projected fork formula gives a perfect old word when its surviving requests have arity at most two. The exact-one matching frame rejects the frustrated cells. The parity-transversal followed by frame transport already finds zero on one old numbering and leaves two losses on a second. Comparing that composition on the final native streams remains for resumption. The project-wide pause includes the 07:45 replay and 10:45 work. [Two-link proof and literal scores](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)
 
 Once a dictator's two oriented bank laws and the old site gauges have been acquired, their conditional neighbor entropies supply the site marginals required by the degree-five count reconstruction. Comparing the two arms alone gives the sign majority. On a no-optional-flip postselection both entropies can be zero while the punctured endpoint method still recovers the counts. [Observed laws and exact scope](branches/reading-signed-sat-site-frequencies-from-folded-transition-entropy.md)
