@@ -3,24 +3,39 @@
 from collections import Counter, defaultdict
 from itertools import combinations, islice, product
 from math import prod
+from pathlib import Path
 from random import Random
+import subprocess
+import sys
+import tempfile
 
 import networkx as nx
 
-from binary_low_services_on_numbered_sat import BinaryLowSource
-from binary_fork_projection_on_numbered_sat import fork_formula, projected_service_word
+from binary_low_services_on_numbered_sat import BinaryLowSource, binary_low_old_word
+from binary_fork_projection_on_numbered_sat import fork_formula, projected_numbered_pair, projected_service_word
 from check_articulation_service_words_on_binary_low_sat import (
     fork_holes, scope_rules, sign_against_safe_matching,
 )
 from check_binary_low_services_on_signed_sat_covers import literal_loss, make_rows
 from check_disjoint_paths_and_words_on_mixed_sat_service_expanders import ramanujan_samples
+from check_held_out_native_entry_of_the_two_plus_three_sat_service import ROW, file_digest, native_score
+from check_sat_loss_at_five_row_junctions import print_native
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from matched_components_at_the_clause_cutoff import maximum_matching
 from matching_certificates_on_bipartite_sat_service_blocks import active_graph, shore_matching_word
+from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from one_supported_opposition_triangle_per_old_clause import triangle_inventory
+from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
+from reading_union_labels_on_punctured_folded_sat_scopes import overlap_numbered_word
 from reframing_safe_matching_on_two_signed_sat_regions import matching_frame
-from separating_mixed_services_on_numbered_sat import minimum_service_separator, separated_service_word
+from regular_socket_lifts_of_balanced_pivot_rows import SocketLift
+from separating_mixed_services_on_numbered_sat import (
+    minimum_service_separator, separated_numbered_pair, separated_service_word,
+)
+from setting_matched_sites_last_on_numbered_folded_sat import matching_last_old_word
 
 
-def two_link_rows(base, *, exact_one=False):
+def two_link_rows(base, *, exact_one=False, numbering_seed=None):
     """Build a source from the supplied cubic base. Only the producer uses this decomposition."""
     graph = nx.convert_node_labels_to_integers(base, ordering="sorted")
     if not nx.is_biconnected(graph) or set(dict(graph.degree()).values()) != {3}:
@@ -54,7 +69,14 @@ def two_link_rows(base, *, exact_one=False):
         else:
             slot = bits.index(sum(bits) == 1) if exact_one else neighbors[high].index(singleton[high])
             holes[high] = fork_holes(slot)
-    return sign_against_safe_matching(make_rows(scope_rules(edges, holes)))
+    rows = make_rows(scope_rules(edges, holes))
+    if numbering_seed is not None:
+        names = sorted({abs(v) for row in rows for v in row})
+        permuted = names.copy()
+        Random(numbering_seed).shuffle(permuted)
+        rename = dict(zip(names, permuted, strict=True))
+        rows = [tuple(rename[abs(v)] if v > 0 else -rename[-v] for v in row) for row in rows]
+    return sign_against_safe_matching(rows)
 
 
 def matching_deficit(source):
@@ -185,7 +207,58 @@ def small_checks():
     raise AssertionError("no individually feasible conflicting pair of signed pins was tested")
 
 
-if __name__ == "__main__":
+def emit(folder):
+    old = two_link_rows(nx.cubical_graph(), numbering_seed=1)
+    frames, checks, indices = triangle_inventory(old, 810723)
+    lift = SocketLift(frames, 5, 10, Random(63924), by_sign=True)
+    raw = ordinary_rows(tuple(lift.materialize()))
+    rng = Random(71720)
+    switches = {v for v in sorted({abs(v) for row in raw for v in row}) if rng.randrange(2)}
+    raw = [tuple(-v if abs(v) in switches else v for v in row) for row in raw]
+    for decorated in (False, True):
+        blocks = print_native(raw, decorated)[2]
+        rng = Random(35117 + int(decorated))
+        printed = [tuple(rng.sample(row, 3)) for block in blocks for row in block]
+        rng.shuffle(printed)
+        path = folder / ("decorated.rows" if decorated else "bare.rows")
+        with path.open("wb") as stream:
+            for row in printed:
+                stream.write(ROW.pack(*row))
+        print("Emitted", len(raw), checks, indices, len(printed), file_digest(path), flush=True)
+
+
+def receive(path):
+    printed = tuple(ROW.iter_unpack(path.read_bytes()))
+    names = {abs(v) for row in printed for v in row}
+    result = projected_numbered_pair(printed, 4)
+    prior = separated_numbered_pair(printed, 4)
+    triangle = numbered_triangle_services(printed)
+    last = numbered_triangle_services(printed, matching_last_old_word)
+    for pair in (result, prior, triangle, last):
+        assert pair is not None
+        assert tuple(native_score(printed, names, w) for w in pair.words) == pair.costs
+    assert result.costs == (0, 0) and result.block_length == 5
+    assert prior.block_length == triangle.length == 5
+    model = BinaryLowSource(triangle.clauses)
+    assert len(model.forks) == len(model.ternary) == 16 and matching_deficit(model) == 4
+    residual = fork_formula(model)
+    assert len(residual.clauses) == 20 and all(len(row) == 2 for row in residual.clauses)
+    assert shore_matching_word(triangle.clauses) is None
+    try:
+        matching_frame(triangle.clauses)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("the received signed clauses admitted the exact-one frame")
+    full_word, cost = overlap_numbered_word(printed, 4, old_word=binary_low_old_word)
+    assert native_score(printed, names, full_word) == cost
+    raw, _ = record_from_native(printed)
+    print("Received", file_digest(path), len(printed), len(names), len(raw.stars), result.block_length,
+          "projection, separator, matched-last, overlap", result.costs, prior.costs, last.costs, cost,
+          "recovered old losses", triangle.old_loss, last.old_loss, flush=True)
+
+
+def small_suite():
     print("Exact fork assignments, binary solves and conflicting pins", small_checks(), flush=True)
     bases = [nx.complete_graph(4), nx.cubical_graph()]
     for neighbors in islice(ramanujan_samples(), 2):
@@ -194,3 +267,17 @@ if __name__ == "__main__":
         bases.append(graph)
     for graph in bases:
         print("Old rows, literal matching loss, budget, post-pin lower bound", graph_check(graph), flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--receive":
+        receive(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--emit":
+        emit(Path(sys.argv[2]))
+    else:
+        small_suite()
+        with tempfile.TemporaryDirectory(prefix="pnp-fork-projection-") as name:
+            folder = Path(name)
+            emit(folder)
+            for path in sorted(folder.glob("*.rows")):
+                subprocess.run([sys.executable, "-B", __file__, "--receive", str(path)], check=True)
