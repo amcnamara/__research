@@ -104,12 +104,16 @@ class BlockMinimum:
     exterior: int | None = None
 
 
-def minimum_bad_blocks(blocks, width_cap=None):
-    """Minimize the number of blocks containing a violated equation in received order."""
+def minimum_bad_blocks(blocks, width_cap=None, *, weights=None):
+    """Minimize the total positive weight of blocks containing a violated equation."""
     blocks = tuple(tuple(block) for block in blocks)
     if any(type(row) is not int or row < 0 or rhs not in (0, 1)
            for block in blocks for row, rhs in block):
         raise ValueError("expected nonnegative binary masks and Boolean right sides")
+    weights = (1,)*len(blocks) if weights is None else tuple(weights)
+    if len(weights) != len(blocks) or any(type(w) is not int or w <= 0 for w in weights):
+        raise ValueError("expected one positive integer weight per block")
+    infinity = sum(weights) + 1
     widths, suffix, birth = ranks_and_suffix(blocks)
     if width_cap is not None and max(widths) > width_cap:
         return BlockMinimum(widths)
@@ -120,14 +124,13 @@ def minimum_bad_blocks(blocks, width_cap=None):
         current = next_interface(previous, block, suffix, birth, i + 1)
         if len(current) != widths[i + 1]:
             raise ArithmeticError("intersection and rank profile disagree")
-        infinity = len(blocks) + 1
         costs = [infinity] * (1 << len(current))
         parents = [None] * len(costs)
         for enforce, equations in ((True, block), (False, ())):
             old, new = signatures(previous, current, equations)
             best = {}
             for state, signature in enumerate(old):
-                choice = (distances[state] + int(not enforce), state)
+                choice = (distances[state] + (0 if enforce else weights[i]), state)
                 if signature not in best or choice < best[signature]:
                     best[signature] = choice
             for state, signature in enumerate(new):
@@ -147,14 +150,17 @@ def minimum_bad_blocks(blocks, width_cap=None):
         clean.append(enforce)
     clean.reverse()
     word = linear_solve(eq for block, keep in zip(blocks, clean) if keep for eq in block)
-    if word is None or count_bad(blocks, word) != distances[0]:
+    if word is None or count_bad(blocks, word, weights=weights) != distances[0]:
         raise ArithmeticError("affine backtrace failed its exact block score")
     return BlockMinimum(widths, distances[0], tuple(clean), word)
 
 
-def count_bad(blocks, word):
-    return sum(any((word & a).bit_count() % 2 != rhs for a, rhs in block)
-               for block in blocks)
+def count_bad(blocks, word, *, weights=None):
+    violations = (any((word & a).bit_count() % 2 != rhs for a, rhs in block)
+                  for block in blocks)
+    if weights is None:
+        return sum(violations)
+    return sum(w for w, failed in zip(weights, violations, strict=True) if failed)
 
 
 def marked_path(group):
