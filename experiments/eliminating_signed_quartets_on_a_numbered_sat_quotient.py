@@ -20,6 +20,10 @@ class OrderedFit:
     stored_choices: int
 
 
+class EliminationWidthExceeded(ValueError):
+    """The supplied order exceeds the declared resource cap."""
+
+
 def _index_map(bag, scope):
     """Map a separator assignment to its packed assignment on the factor's later sites."""
     bits = {v: 1 << j for j, v in enumerate(scope)}
@@ -81,7 +85,7 @@ def eliminate_quartets(counts, order, width_limit):
         bag = tuple(sorted(joint))
         width = max(width, len(bag))
         if len(bag) > width_limit:
-            raise ValueError(f"order needs a separator of {len(bag)} sites at {order[v]!r}")
+            raise EliminationWidthExceeded(f"order needs a separator of {len(bag)} sites at {order[v]!r}")
         size = 1 << len(bag)
         zero, one = [0]*size, [0]*size
         for scope, table in factors:
@@ -229,8 +233,8 @@ def _pair_components(sites, equations):
     return components
 
 
-def opposite_positive_pairs(sites, positive_equations, counts):
-    """A zero-native-loss section; return the attainable signed-quartet floor on it."""
+def opposite_positive_pairs(sites, positive_equations, counts, *, require_floor=True):
+    """Fit the residual floor, or keep a feasible positive-bank word if requested."""
     components = _pair_components(sites,positive_equations)
     if components is None:
         return None
@@ -258,7 +262,11 @@ def opposite_positive_pairs(sites, positive_equations, counts):
     roots = sorted({r for r,_ in components.values()})
     solved = _pair_components(roots,preferred)
     if solved is None:
-        return None
+        if require_floor:
+            return None
+        word = {v:g for v,(_,g) in components.items()}
+        measured = sum(weights[1] for weights in residual.values())
+        return word,measured
     word = {v:g ^ solved[r][1] for v,(r,g) in components.items()}
     return word,cost
 
