@@ -125,8 +125,13 @@ def separated_numbered_pair(printed, repetitions, *, trial_budget=None):
     """Return two scored native words with complementary exterior bits, given only numbered clauses."""
     if trial_budget is not None and (type(trial_budget) is not int or trial_budget < 1):
         raise ValueError("expected a positive service enumeration budget")
-    printed = tuple(tuple(row) for row in printed)
     choose = partial(separator_or_matching_word, trial_budget=trial_budget)
+    return numbered_service_pair(printed, repetitions, choose)
+
+
+def numbered_service_pair(printed, repetitions, choose):
+    """Apply an old-clause reader on every recognized triangle or complete signed-domain hypothesis."""
+    printed = tuple(tuple(row) for row in printed)
     triangle = numbered_triangle_services(printed, choose)
     best = None
     if triangle is not None:
