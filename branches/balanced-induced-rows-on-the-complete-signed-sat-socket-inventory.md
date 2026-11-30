@@ -1,0 +1,70 @@
+# How many signed rows can remain after a balancing deletion on the complete SAT inventory?
+
+November 30, 2026. On either promise of the complete registered signed SAT reduction, condition on returning the repaired socket layout. Except with probability at most \((256/117)e^{-0.197N}\), **every** physical balancing deletion leaves at most \(0.001003\) of the original row pairs untouched. The same bound holds simultaneously for every balancing deletion proposed on any validated numbered quotient, when charged at its physical multiplicities. Here \(N\) is the number of physical exterior sites. The initial smaller-bank binomial bound then exceeds \(6.4036\) per pivot. Its strict-passage test for even one word requires less than \(5.625\). A rational matrix certificate of this exclusion can be checked directly against either numbered printer.
+
+The conclusion concerns the initial loss bound. One can still inspect the full words produced by later bit choices and evaluate their actual losses. The complete YES construction has an honest passing word. Two small numbered examples below have perfect words even though their analogous initial certificate fails.
+
+## Uniform signed bias after the actual socket draw
+
+Let \(B\) be the number of base stars after the registered connections and complementation, \(L\) the common replication, \(P=BL\) the number of received pivots, and \(S=30P=DN/2\) the number of ordinary rows, at \(D=3{,}571{,}320\). On each received row \(e\), with signed endpoints \(a_e,b_e\), put \(s_e=\operatorname{sgn}(a_e b_e)\). For raw site spins \(x_i\in\{-1,1\}\) define
+\[
+       Q(x)=S^{-1}\sum_e s_e x_{|a_e|}x_{|b_e|}.
+\]
+Negative row product means that the signed literals are opposite. Keep all repeated rows in this sum.
+
+Fix any physical word before exposing the signed socket permutations. Each clone has \(D/2\) sockets of each sign, so its raw spin has the same mean in the two signed pools of its type. First sample every port independently with that pool's empirical binary frequencies. Before conditioning on its exact counts, the absolute mean of \(Q\) is less than \(2\cdot10^{-6}\). To see this, the full primary inventory has absolute signed correlation below \(32\cdot2^{-25}<10^{-6}\) for any coherent spin word. Proper endpoint types in every row extend this bound to independent rounding of arbitrary type means. The transfer includes collision trimming, relative integer weights, uniform unequal copy indices and whole-frame complementation. The remaining connector stars have fraction below \(10^{-6}\). This is where having the complete inventory enters. Håstad's disjoint noise intervals give the unconditional \(4\delta\) pair estimate before any outer-game soundness hypothesis. [Håstad, proof of Lemma 6.13](https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf#page=43) · [Quantified primary and connector transfer](a-six-percent-typed-advantage-passes-the-genuine-folded-sat-verifier.md#what-the-complete-pre-matching-base-contributes)
+
+In the independent-port model the \(S\) signed row products are independent variables in \([-1,1]\), including when two rows use the same type. At deviation \(1/1000\), Hoeffding gives two-sided probability at most \(2\exp[-S/(2\cdot10^6)]\). Condition each pool on its actual number of positive spins. A pool of size \(n\) with count \(k\) has a binomial at parameter \(k/n\) and \(k\) is a mode. The probability of that count is at least \(1/(n+1)\), including the deterministic endpoints. The conditional distribution of its ordered spins is exactly that of the uniform labeled socket permutation observed at this word. Different pools are conditioned separately.
+
+There are \(G\le60B\) signed pools. Their total log conditioning price is at most \(G\log(60P+1)<0.001N\) at the registered finite sizing. Indeed \(N=60BL/D\), \(L\ge\max(2^{16}D,(B+1)^4)\) and \(60P+1\le64L^2\). The price divided by \(N\) is at most \(D\log(64L^2)/L\). This decreases above its allowed minimum and is bounded by \(82\log(2)/2^{16}<0.001\), using \(D<2^{22}\). A union bound now covers all \(2^N\) raw words, including words chosen from the completed layout. Its pre-repair exception has probability at most
+\[
+  2\exp\!\left[-\left(D/(4\cdot10^6)-\log2-0.001\right)N\right]
+  < 2e^{-0.197N}.
+\]
+
+On any successful repair, the short-cycle components are vertex-disjoint bipartite cycles on at most \(H\le 2^{-48}P\) vertices altogether. The code makes at most \(H/4\) same-signed transpositions. A transposition changes at most two row products, so every \(Q(x)\) changes by at most \(H/S\). This estimate holds for the actual chosen repairs. The unbounded fair shuffle couples to the capped implementation up to the cap signal. The registered acceptance estimate is at least \(117/128\), including the cycle and repeated-syndrome tests. Division by this probability proves the announced conditional rate and
+\[
+               \sup_x |Q(x)| \le \beta,\qquad \beta=1003/10^6.
+\]
+The assertion applies to the nonempty primary construction on either promise. The fixed fallback is treated separately below. [Signed permutation and acceptance proof](repeated-star-parities-rigidify-the-full-signed-socket-lift.md) · [Number of permitted physical switches](physical-feedback-deletions-after-the-accepted-signed-sat-socket-stage.md#the-allowed-repairs)
+
+## From a balanced induced graph to the hit counts
+
+Suppose deleting raw sites leaves \(rS\) rows with both endpoints retained, and one potential opposes every such pair. Use that potential on the retained sites and independent fair spins on all deleted sites. Each hit row has distinct physical endpoints and has mean product zero. Each untouched row contributes \(-1\). Thus \(\mathbb E Q=-r\) and \(r\le\beta\). In particular at least \((1-\beta)S/D=(1-\beta)N/2\) physical sites must be deleted at the regular degree. This cardinality statement counts individual clones.
+
+A validated full-block quotient comes with a type and a sign phase for every physical name. Delete every clone mapping to a deleted quotient type and lift the remaining potential by the recorded phase. Its untouched raw rows are precisely the represented untouched rows at their original multiplicities. Randomizing the deleted *raw sites* proves the same bound, regardless of how the divisor was chosen or how many other divisors validated. The reader also checks all sixty types are distinct at each represented pivot. Consequently its within-pivot binomial comparison is valid, with the same physical weights. [Numbered quotient checks](../experiments/numbering_and_sibling_pairs_on_both_native_sat_printers.py) · [Literal sign and distinct-type verification](../experiments/repeated_star_parities_in_the_signed_socket_lift.py)
+
+Write \(a_p,b_p\) for the two numbers of hit rows, each between zero and fifteen, and \(M(a,b)=\mathbb E\min(X_a,Y_b)\) for independent fair binomials. The previous constructor starts at \(J=\sum_p M(a_p,b_p)\). A second computable per-word bound using the multiplicities of whole-star sign twins is at least \(J/2\). Even the most favorable initial test for one orientation requires \(J/2<(45/16)P\). [Actual rounding routine and exact strength of its claims](passing-the-native-cutoff-after-an-exact-feedback-completion-fails.md#the-measured-loss-guarantee)
+
+One missing row lowers \(M(15,15)\) by at most \(1/2\) per deletion from a bank, by coupling its fair bit. A sharper lower bound follows from discrete concavity. The increment in the first coordinate is \(\tfrac12\Pr(X_a<Y_b)\), which decreases in \(a\). The other coordinate has the same property and the two coordinate axes have value zero. Interpolating twice gives
+\[
+ M(a,b)\ge \frac{ab}{225}\,M(15,15)
+        \ge \left(1-\frac{30-a-b}{15}\right)M(15,15).
+\]
+All \(P\) terms count the actual pivots. Since \(\sum_p(30-a_p-b_p)=30Pr\),
+\[
+  J/P\ge M(15,15)\max(0,1-2r),\qquad
+  M(15,15)=861210285/134217728 .
+\]
+For attainable \(0\le r\le1/2\), the aggregate hit histograms attain this lower envelope. Give a fraction \(2r\) of pivots a wholly untouched bank with the other wholly hit, and hit both entire banks elsewhere. This histogram example concerns the numerical inequality. To pass the initial test one therefore needs
+\[
+  r>\tfrac12\left(1-\frac{45}{8M(15,15)}\right)
+    =7082371/114828038>0.0616.
+\]
+On the high-probability event even \(J/P>6.4036\). Exact conditional choices, later reoptimization and direct literal verification can produce strictly smaller realized losses.
+
+## An exclusion certificate on the received names
+
+Form a symmetric zero-diagonal rational matrix \(A\) by adding \(s_e/(2S)\) to each of its two entries for every row, so \(Q(x)=x^\top A x\). Any rational diagonal \(y\) with \(\operatorname{diag}(y)+A\succeq0\) proves \(r\le\sum_i y_i\). Indeed each full spin word satisfies \(-Q(x)\le\sum_i y_i\), and one can average the random completion above. Thus a sufficiently small dual sum rules out the initial feedback-set certificate on this particular input, without knowledge of how it was generated. The verifier reads the original clauses, retains their signs and multiplicities, and checks rational positive semidefiniteness. [Executable dual checker](../experiments/certifying_balanced_remainders_on_a_numbered_sat_print.py)
+
+Such a rational witness with sum below \(0.004\) exists and is polynomial-time obtainable throughout the typical event. The signed all-edge SDP maximizes \(-\langle A,X\rangle\) over \(X\succeq0,\ X_{ii}=1\). The real symmetric Grothendieck bound gives \(\max_X|\langle A,X\rangle|\le\sinh(\pi/2)\sup_x|Q(x)|\), so its optimum there is below \(0.00232\). The earlier endpoint-vote argument gives the same inequality from a common random hyperplane and the sine series. The identity matrix is strictly feasible and the dual is attained. For an explicit precision margin, add \(0.001/N\) to each coordinate of an optimal dual. A Euclidean ball of radius \(0.0002/N\) around this point lies inside the feasible set with trace at most \(0.004\). It is contained in the box \([0,1]^N\), since every feasible diagonal is nonnegative. Rational ellipsoid feasibility with separation by a negative rational quadratic direction of \(\operatorname{diag}(y)+A\) gives a rational certificate in polynomial bit complexity. A separating direction follows by rational symmetric elimination. The numerical margin permits verification entirely over the rationals. [Friedland and Lim, Theorem 4.3](https://galton.uchicago.edu/~lekheng/work/sgi.pdf#page=22) · [Archived signed SDP transfer](endpoint-votes-on-the-complete-complement-paired-printer.md) · [Goemans and Williamson, SDP optimization and signed constraints](https://math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf)
+
+On a finite simple control take \(K_{61}\) and omit one near-perfect matching \(M\). Each of the remaining sixty round-robin matchings is one pivot with thirty disjoint rows. Give both exterior literals the same sign, positive on one bank and negative on the other. Then \(S=1800\), and \(y_i=1/S\) has sum \(61/1800\). Multiplication by \(2S\) gives the matrix \(\mathbf1\mathbf1^\top+I-M\), with \(M\) here its adjacency matrix. Each matched pair contributes its difference square to \(I-M\), and the unmatched vertex contributes its own square. The input verifier accepts that diagonal and rejects a \(0.1\%\) uniform decrease. All-zero and all-one exteriors give perfect words with independently selected pivots. This input has \(Q(\mathbf1)=1\), so the concrete dual can decide a case outside the two-sided small-bias hypothesis.
+
+Another numbered control puts the two opposite demands at equal weights on each of thirty disjoint exterior pairs, switching their banks across pivots. Here \(Q\) vanishes identically, every balancing set hits all rows, and the initial price is exactly \(M(15,15)P\). Both exteriors can pass perfectly with shared pivots. On the actual degree-\(D\) fallback code, an exterior edge joins a site on the first shore to site \(n+1+j\) on the second. Its required difference is \(1\oplus(j\bmod2)\), independently of the offset. Taking zero on the first shore and this bit on the second opposes every row. The empty deletion gives \(J=0\) at every registered size.
+
+## Identical-input comparison before proposing another constructor
+
+On the previously retained 30- and 32-frame physical socket controls, the existing forest already produces perfect words after optimizing the pivots. At 960 pivots, physical paired conditional expectation gave 374 and 353 losses against 2,700. At 1,024 pivots it gave 64 and 71 against 2,880. Both forests gave \(0,0\). Each baseline used the identical received clauses and numeric sites, with no quotient or supplied block length. The sixteen baseline words were independently scored on 10,475,520 microscopic clauses. This closes the prospective lost-numbering constructor on these controls. Signed Max-2-LIN rounding also gives a bounded-error passing pair on the 32-frame growing family from its small total frustration. If \(h\) of all \(30P\) rows have equal signed literals, choosing each pivot's less frustrated bank gives combined loss at most \(h/2\). The existing all-edge counterexample prices the role of the bank distribution when that sufficient condition fails. [Signed Max-2-LIN rounding](https://math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf) · [Earlier passing and failing integral optima](an-optimal-exterior-cut-can-pass-or-fail-the-signed-pivot-verifier.md)
+
+The checker enumerates ternary restrictions of 4,096 signed multigraphs, all 256 projected two-clone socket histograms, the 256 bank cells and sharp aggregate mixtures. It verifies partial signed moments and physical hit counts at every validated divisor on both large finite controls, including divisors other than the true length. The complete registered source and its exceptional probability are covered by the analytic estimate. A witness constructor for all YES layouts remains open. [Reproduction](../experiments/check_balanced_remainders_on_the_complete_sat_socket_inventory.py)
