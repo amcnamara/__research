@@ -129,7 +129,11 @@ def complete_literal_word(printed, rows, decorated, mapping, stars, exterior):
                 losses[p < 0] += 1
         raw[pivot] = int(losses[0] > losses[1])
         paid += min(losses)
+    return lift_literal_word(printed, rows, decorated, mapping, raw, paid)
 
+
+def lift_literal_word(printed, rows, decorated, mapping, raw, paid):
+    """Fill the private coordinates of a specified raw word and check its claimed cost."""
     anchor = max(abs(lit) for row in rows for lit in row) + 1
     bits = dict(raw)
     bits[anchor] = 0

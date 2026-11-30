@@ -3,12 +3,15 @@
 from collections import deque
 from dataclasses import dataclass
 
+from choosing_pivot_polarities_before_exterior_pairs import forest_word, parity_error
 from css_regular_recognition import linear_solve
 from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word, loss
 from high_girth_tables_for_balanced_pivot_sources import optimal_word
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
 from optimizing_whole_star_failures_on_linear_interfaces import minimum_bad_blocks, ranks_and_suffix
-from replaying_cut_orientations_on_the_numbered_folded_quotient import bank_counts, quartet_loss
+from replaying_cut_orientations_on_the_numbered_folded_quotient import (
+    bank_counts, lift_literal_word, quartet_loss,
+)
 
 
 def circuit_order(masks):
@@ -120,6 +123,27 @@ class NativeFit:
     original_rows: int
     costs: tuple
     words: tuple
+
+
+def one_bank_native_words(printed, *, negative=False):
+    """Return both perfect orientations if one polarity's signed pairs can all be opposed."""
+    printed = tuple(printed)
+    source, decorated = record_from_native(printed)
+    pairs = [(a, b) for pivot, a, b in source.rows if (pivot < 0) == negative]
+    exterior = forest_word(pairs)
+    if parity_error(pairs, exterior):
+        return ()
+    for _, a, b in source.rows:
+        exterior.setdefault(abs(a), 0)
+        exterior.setdefault(abs(b), 0)
+    pivots = {star.pivot: int(negative) for star in source.stars}
+    identity = {abs(v): abs(v) for clause in printed for v in clause}
+    words = []
+    for flip in (0, 1):
+        bits = {site: bit ^ flip for site, bit in exterior.items()}
+        word, _ = lift_literal_word(printed, source.rows, decorated, identity, bits | pivots, 0)
+        words.append(word)
+    return tuple(words)
 
 
 def fit_numbered_rows(printed, *, all_pairs=False, supplied_order=False, rank_cap=None):
