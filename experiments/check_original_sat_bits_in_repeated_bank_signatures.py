@@ -207,10 +207,10 @@ def ordinary_solution(clauses):
     return repeated_word(relations)[0]
 
 
-def native_samples(rules, original, n, depth, factors, *, score=hidden_scores):
+def native_samples(rules, original, n, depth, factors, *, score=hidden_scores, draw_seed=None):
     # Masks are actual affine functions on one product of seven-label clause domains.
     # Their coefficients specify them exactly even when writing the truth table would be infeasible.
-    rng = Random(333158+depth)
+    rng = Random(333158+depth if draw_seed is None else draw_seed)
     printer = FoldedStarPrint(2*factors)
     sites, old = {}, {}
     options = {q: [a for a in range(1, 16) if q != a and not symplectic(a, q, 2)] for q in range(1, 16)}

@@ -16,6 +16,29 @@ from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word
 from one_positive_seed_in_the_signed_sat_ring import acquire_horn_heads, three_branch_parent
 
 
+def record_signed_word(printed, bits):
+    maximum = max(bits)
+    packed = bytearray((maximum+7)//8)
+    for site, value in bits.items():
+        packed[(site-1)//8] |= value << ((site-1) % 8)
+    decoded = {abs(v): packed[(abs(v)-1)//8] >> ((abs(v)-1) % 8) & 1 for row in printed for v in row}
+    assert decoded == bits and literal_score(printed, decoded) == 0
+    literal_bytes = "".join(" ".join(map(str, row))+" 0\n" for row in printed).encode()
+    return dict(clauses=len(printed), max_site=maximum, sites=len(bits), unsatisfied=0,
+                signed_clause_sha256=sha256(literal_bytes).hexdigest(), word_hex=packed.hex())
+
+
+def record_named_words(clauses, ordinary, seed):
+    result = {}
+    for decorated in (False, True):
+        _, _, blocks = print_native(clauses, decorated)
+        printed, names = transformed([r for block in blocks for r in block], Random(seed+decorated))
+        native = lift_named_word(clauses, ordinary, decorated)
+        bits = {abs(w): native[v] ^ (w < 0) for v, w in names.items()}
+        result["decorated" if decorated else "bare"] = record_signed_word(printed, bits)
+    return result
+
+
 def certificates():
     variables = [(1, 2, 3), (1, 4, 5), (2, 4, 6), (3, 5, 6)]
     good = parity_rows(variables, (0, 1, 0, 1))
@@ -24,26 +47,7 @@ def certificates():
     received, _ = disguise(encode(parent).rows, 15893)
     _, (_, labels, switched, d), _ = acquire_horn_heads(Counter(received))
     assert d == 0
-
-    def record(clauses, ordinary, seed):
-        result = {}
-        for decorated in (False, True):
-            _, _, blocks = print_native(clauses, decorated)
-            printed, names = transformed([r for block in blocks for r in block], Random(seed+decorated))
-            native = lift_named_word(clauses, ordinary, decorated)
-            bits = {abs(w): native[v] ^ (w < 0) for v, w in names.items()}
-            maximum = max(bits)
-            assignment = sum(value << (v-1) for v, value in bits.items())
-            packed = assignment.to_bytes((maximum+7)//8, "little")
-            decoded = {abs(v): packed[(abs(v)-1)//8] >> ((abs(v)-1) % 8) & 1 for row in printed for v in row}
-            assert decoded == bits and literal_score(printed, decoded) == 0
-            literal_bytes = "".join(" ".join(map(str, row))+" 0\n" for row in printed).encode()
-            result["decorated" if decorated else "bare"] = dict(
-                clauses=len(printed), max_site=maximum, sites=len(bits), unsatisfied=0,
-                signed_clause_sha256=sha256(literal_bytes).hexdigest(), word_hex=packed.hex(),
-            )
-        return result
-    return native_from_selected(received, labels, switched, score=record)[-1]
+    return native_from_selected(received, labels, switched, score=record_named_words)[-1]
 
 
 if __name__ == "__main__":

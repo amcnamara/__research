@@ -38,9 +38,11 @@ def check_choices(rows, pair, switches, labels):
     return {v for v in values if len(values[v]) > 1}, {v: min(bits) for v, bits in values.items()}
 
 
-def native_from_selected(rows, labels, switches, *, score=hidden_scores):
+def native_from_selected(rows, labels, switches, *, score=hidden_scores, draw_seed=None):
     rules = scopes(rows)
     rules.sort(key=lambda item: (tuple(v+1 for v in item[0]) not in switches, item[0]))
+    if draw_seed is not None:
+        Random(draw_seed).shuffle(rules)
     word = {}
     for s, h in labels.items():
         for k, v in enumerate(s):
@@ -48,7 +50,7 @@ def native_from_selected(rows, labels, switches, *, score=hidden_scores):
     assert not loss(rows, word)
     n = len(word)
     named = {j*n+v-1: bit for v, bit in word.items() for j in range(2)}
-    return native_samples(rules, named, n, 16, 896, score=score)
+    return native_samples(rules, named, n, 16, 896, score=score, draw_seed=draw_seed)
 
 
 def hard(blocks):

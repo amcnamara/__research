@@ -12,6 +12,7 @@ from joint_projection_clause_forest import horn_word
 from reading_variable_consistency_rings_from_signed_sat_clauses import read_ring
 from recovering_original_clauses_from_repeated_query_evaluations import marked_relations, recover_original
 from selecting_two_matchings_from_the_signed_sat_ring import product_choices_from_corners
+from ternary_edge_factors_from_signed_sat_clauses import edge_source_word
 from two_preselected_sat_ring_matchings_against_hidden_heads import labels_from_short_word, shortened_parent
 
 
@@ -206,10 +207,10 @@ def parity_source_word(rows):
     return {v: solution >> i & 1 for v, i in index.items()}
 
 
-def recover_one_seed_affine(rows, requested=None):
+def recover_one_seed(rows, requested, solve_source):
     work, owner, padding = read_split(rows)
     gate = read_gate(work)
-    old = parity_source_word(gate.source)
+    old = solve_source(gate.source)
     if old is None:
         return None
     old.update(dict.fromkeys(gate.seed_helpers, 0))
@@ -226,7 +227,7 @@ def recover_one_seed_affine(rows, requested=None):
     return full
 
 
-def recover_branch_affine(rows, requested=None):
+def recover_branches(rows, requested, solve_source):
     work, owner, padding = read_split(rows)
     incidence = defaultdict(list)
     for j, row in enumerate(work):
@@ -239,9 +240,14 @@ def recover_branch_affine(rows, requested=None):
     if len(used) != len(work) or any(not old for old, _ in branches.values()):
         raise ValueError("the three seed branches do not cover the recovered program")
     eligible = seeds if requested is None else (owner[requested],)
+    unsupported = False
     for s in eligible:
         source, auxiliaries = branches[s]
-        solution = parity_source_word(source)
+        try:
+            solution = solve_source(source)
+        except ValueError:
+            unsupported = True
+            continue
         if solution is None:
             continue
         old = dict.fromkeys(incidence, 0)
@@ -253,7 +259,29 @@ def recover_branch_affine(rows, requested=None):
         if any(not any(full[abs(v)] ^ (v < 0) for v in row) for row in rows):
             raise ValueError("the selected branch fails the received clauses")
         return full
+    if unsupported:
+        raise ValueError("some eligible branch lies outside this source solver")
     return None
+
+
+def recover_one_seed_affine(rows, requested=None):
+    return recover_one_seed(rows, requested, parity_source_word)
+
+
+def recover_branch_affine(rows, requested=None):
+    return recover_branches(rows, requested, parity_source_word)
+
+
+def choose_component_word(rows, requested):
+    for solver, kind in ((parity_source_word, "affine"), (edge_source_word, "ternary edge")):
+        for decode in (recover_branches, recover_one_seed):
+            try:
+                word = decode(rows, requested, solver)
+            except ValueError:
+                continue
+            status = "inconsistent" if word is None else "decoded"
+            return word, f"{status} {kind} source"
+    return None, "sparse initial failures"
 
 
 def heads_for_word(rows, word, required_heads=()):
@@ -316,22 +344,13 @@ def acquire_horn_heads(counts, *, required_heads=()):
     modes = set()
     for rows in parts.values():
         fixed = {a for row in rows for a in row if a in required}
-        try:
-            word = recover_branch_affine(rows, next(iter(fixed), None))
-        except ValueError:
-            try:
-                word = recover_one_seed_affine(rows, next(iter(fixed), None))
-            except ValueError:
-                modes.add("sparse initial failures")
-                continue
-        if word is None:
-            modes.add("inconsistent affine source")
-        else:
-            modes.add("decoded affine source")
+        word, mode = choose_component_word(rows, next(iter(fixed), None))
+        modes.add(mode)
+        if word is not None:
             decoded.update(word)
     heads = heads_for_word(layer.old, decoded, required)
     policy = policy_for_heads(layer, counts, heads, decoded)
-    if modes == {"decoded affine source"} and policy[-1]:
+    if all(mode.startswith("decoded ") for mode in modes) and policy[-1]:
         raise ArithmeticError("the decoded heads have no Horn model")
     return heads, policy, ", ".join(sorted(modes))
 
