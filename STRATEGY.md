@@ -1,5 +1,7 @@
 # Research strategy
 
+Price the primary-bank comparisons at their surviving mass before averaging over left questions. Separate trims can double the conditional mismatch probability at one question even when its total disagreement charge is exactly conserved. The verified real-mass theorem applies to either native encoder once the source supplies the same envelope for the positive and negative banks. [Independent sign trims and normalization](branches/lean-proof-of-disagreement-after-separate-signed-sat-trims.md)
+
 On a complete numbered print with distinct pair-linear old scopes, fit the actual retained opposition equations. Their ideal Fourier energy bounds the mass of every erroneous evaluation, even after all singleton marks disappear. The method supports an available old-word constructor and charges its nearest local repair on a mixed signing. [Energy estimate and precision](branches/reading-signed-sat-domains-after-entire-folded-tokens-are-erased.md)
 
 Use \(u\theta=159/1000\) as the verified arbitrary-edit comparison for the direct ternary reader on the low-growth residual. Its worst returned native loss is below \(2.81P\) in the sufficiently large tail. At the original density \(u\theta=3/20\), the new bound is \(2.669P\). The 768-pivot replay used one legal same-type socket exchange, independent clone and pivot gauges, and direct evaluation on both private layouts. [Proof and executable](branches/the-signed-bank-mass-and-native-cost-of-three-position-sat-edits.md)

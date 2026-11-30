@@ -1,5 +1,7 @@
 # Research frontier
 
+The trimmed-bank verification reserve is complete. The signed module proves the mass and five-record inequalities used by the quartet partition and the pair-block reader. The independent numbered-clause replay still has to exercise the selected constructor and literal scorer on the funded inputs. [Verified counting lemma and external premises](branches/lean-proof-of-disagreement-after-separate-signed-sat-trims.md)
+
 Fine legal rounding and arbitrary surplus deletion now admit a clause-only inverse on single-clause, pair-linear old scopes. A two-copy test recovered 49 labels after every prior singleton mark had disappeared. Multiple old clauses at the same scope still require distinguishing the overlapping domains or an inverse from the common labels alone. [Proof and native scores](branches/reading-signed-sat-domains-after-entire-folded-tokens-are-erased.md)
 
 The independent audit of the pooled ternary reader passed the three-position and adjacent-omission tests. At the true divisor 32, a distinct-clone input returned losses \(0,0\) on each of two native prints against the cutoff 2,160. The complete accepted YES guarantee now reaches \(159/(1000u)\) arbitrary old-clause changes with the low-growth residual, or \(159/(500u)\) with the close-pair reference geometry. These are available benchmarks for the funded raw-clause replay. [Audit and coefficients](branches/the-signed-bank-mass-and-native-cost-of-three-position-sat-edits.md)

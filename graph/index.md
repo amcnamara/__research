@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Coordinatewise upper bounds and equal surviving masses imply the signed-bank ordered-pair inequality on any finite tile set. The five-record enumeration separately bounds the exposed ordered incidence pairs by eight times the changed-record count. Common-left geometry, complete tuple multiplicities and reconstruction of both returned words enter downstream. [Finite ordered-pair theorem](../branches/lean-proof-of-disagreement-after-separate-signed-sat-trims.md)
+
 The numbered quotient, uniform injection of sixty distinct indices and a spare index identify signed mask copies from their full contexts. Two diagnostic records per bank isolate the true left predicates on distinct pair-linear scopes. Odd Fourier support of a folded parity solution then gives the actual evaluation labels at every legal trim of the stated precision, so the old signed-clause inverse and native lift apply. [Dependence on the actual trim](../branches/reading-signed-sat-domains-after-entire-folded-tokens-are-erased.md)
 
 Supported signed-row rounding moves at most \((1-q)\rho\) mass in one direction. This bounds the trimmed long-row fraction for direct native fitting. Whole-star symmetry then transfers the cut estimate to **each** complete word at a selected divisor. The attached replay tests all three positions of the old edits and both omission links at one representative. [Signed mass and literal scores](../branches/the-signed-bank-mass-and-native-cost-of-three-position-sat-edits.md)
