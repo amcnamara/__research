@@ -18,34 +18,39 @@ from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_
 from weak_starts_from_the_signed_pivot_pair_quotient import minimum_block
 
 
+def ordered_star_signature(star, coordinates):
+    """Transport the actual positive and negative pivot banks in their printed order."""
+    banks = [[], []]
+    touched = set()
+    pivot_name = None
+    for pivot, x, y in star:
+        if any(type(value) is not int or value == 0 for value in (pivot, x, y)):
+            raise ValueError("expected nonzero signed integer literals")
+        if pivot_name is None:
+            pivot_name = abs(pivot)
+        if abs(pivot) != pivot_name:
+            raise ValueError("mixed physical pivots in a star")
+        a, px = coordinates[abs(x)]
+        b, py = coordinates[abs(y)]
+        if px not in (0, 1) or py not in (0, 1):
+            raise ValueError("expected binary exterior gauges")
+        if a <= 0 or b <= 0 or a == b or a in touched or b in touched:
+            raise ValueError("expected distinct exterior types within a star")
+        touched.update((a, b))
+        bad = (x < 0) ^ (y < 0) ^ px ^ py
+        banks[pivot < 0].append((min(a, b), max(a, b), int(bad)))
+    if list(map(len, banks)) != [15, 15]:
+        raise ValueError("expected two complete fifteen-row banks")
+    return tuple(tuple(sorted(bank)) for bank in banks)
+
+
 def pool_stars(weighted_stars, coordinates, *, keep_bank_order=False):
     """Combine identical pairs of signed-parity banks after transporting exterior gauges."""
     signatures = Counter()
     for star, weight in weighted_stars:
         if type(weight) is not int or weight < 1:
             raise ValueError("expected a positive integer star multiplicity")
-        banks = [[], []]
-        touched = set()
-        pivot_name = None
-        for pivot, x, y in star:
-            if any(type(value) is not int or value == 0 for value in (pivot, x, y)):
-                raise ValueError("expected nonzero signed integer literals")
-            if pivot_name is None:
-                pivot_name = abs(pivot)
-            if abs(pivot) != pivot_name:
-                raise ValueError("mixed physical pivots in a star")
-            a, px = coordinates[abs(x)]
-            b, py = coordinates[abs(y)]
-            if px not in (0, 1) or py not in (0, 1):
-                raise ValueError("expected binary exterior gauges")
-            if a <= 0 or b <= 0 or a == b or a in touched or b in touched:
-                raise ValueError("expected distinct exterior types within a star")
-            touched.update((a, b))
-            bad = (x < 0) ^ (y < 0) ^ px ^ py
-            banks[pivot < 0].append((min(a, b), max(a, b), int(bad)))
-        if list(map(len, banks)) != [15, 15]:
-            raise ValueError("expected two complete fifteen-row banks")
-        signature = tuple(tuple(sorted(bank)) for bank in banks)
+        signature = ordered_star_signature(star, coordinates)
         if not keep_bank_order:
             signature = tuple(sorted(signature))
         signatures[signature] += weight
