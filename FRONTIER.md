@@ -1,5 +1,7 @@
 # Research frontier
 
+The binary-low service rule supplies a positive expanding source outside the earlier perfect-matching criterion. From a 1,152-pivot numbered input alone, the reader recovered 30 signed clauses, found two perfect native words, and verified them on 656,640 ordinary and 864,000 decorated clauses. The earlier true-quotient assignment gave 32 failures per word on this finite slice, below 3,240. On a separate growing signing its fixed matching and closest-label completion exceed \(45P/16\). [Two native layouts and all-binary-low gap](branches/binary-low-clauses-and-service-choices-on-numbered-sat-expanders.md)
+
 The trimmed-bank verification reserve is complete. The signed module proves the mass and five-record inequalities used by the quartet partition and the pair-block reader. The independent numbered-clause replay still has to exercise the selected constructor and literal scorer on the funded inputs. [Verified counting lemma and external premises](branches/lean-proof-of-disagreement-after-separate-signed-sat-trims.md)
 
 Fine legal rounding and arbitrary surplus deletion now admit a clause-only inverse on single-clause, pair-linear old scopes. A two-copy test recovered 49 labels after every prior singleton mark had disappeared. Multiple old clauses at the same scope still require distinguishing the overlapping domains or an inverse from the common labels alone. [Proof and native scores](branches/reading-signed-sat-domains-after-entire-folded-tokens-are-erased.md)

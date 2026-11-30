@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The signed binary low and the maximal legal high service sets reduce old coverage to slot matching or a Boolean choice of maximal masks. At the true quotient a frustrated triangle spells each old clause on an explicit support slice. A separate connected all-binary-low printer preserves a constant fraction of old optimum loss up to its \(30m\) output size. [Proof and both numbered outputs](../branches/binary-low-clauses-and-service-choices-on-numbered-sat-expanders.md)
+
 Signed exactly-one tables give disjoint nomination colors and repetition costs. Exact Horn pin tests implement the regional independence system. Under the matroid axiom, Rado's independent transversal and shortest augmentations yield an optimal weighted choice and a full work lift. Two missing adjacent bases per SAT witness suffice to make the axiom coNP-complete to certify. [Constructive transfer](../branches/weighted-clause-nominations-from-the-signed-horn-regions.md) · [Recognition and query bounds](../branches/recognizing-matroid-boundaries-in-explicit-signed-horn-regions.md)
 
 Coordinatewise upper bounds and equal surviving masses imply the signed-bank ordered-pair inequality on any finite tile set. The five-record enumeration separately bounds the exposed ordered incidence pairs by eight times the changed-record count. Common-left geometry, complete tuple multiplicities and reconstruction of both returned words enter downstream. [Finite ordered-pair theorem](../branches/lean-proof-of-disagreement-after-separate-signed-sat-trims.md)

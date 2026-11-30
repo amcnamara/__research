@@ -6,6 +6,8 @@ One growing family consists of cubic bipartite expanders. Its true quotient lose
 
 ## Filling a maximum matching
 
+A successor uses the literal preferences of distance-one low scopes and can serve a high at two distinct ports. It returns a perfect word on cubic expanding covers where any eligible matching leaves \(2k\) of \(6k\) lows uncovered. For a fixed sign-independent maximum matching there is a signing where every permitted completion loses all \(2k\), with a separate strict native lower bound on nearest-label completion. [Binary low scopes and high services](binary-low-clauses-and-service-choices-on-numbered-sat-expanders.md)
+
 Each variable belongs to one low scope and one high scope. Each scope contains three distinct variables. A low scope excludes two distinct corners of its three-bit cube, a high scope three. There are \(n\) scopes on each shore, \(3n\) old variables and \(5n\) old clauses. Parallel incidences between the two shores are allowed whenever the printed scopes remain distinguishable. Read the scopes and their excluded corners by sorting the names of each clause and retaining its literal signs.
 
 A variable of a low scope is **eligible** if the two forbidden corners project to different words on the other two variables. Every fixed assignment of those two variables then has at least one legal extension. Form the low-to-high graph using only eligible variables. When several eligible variables connect one pair, retain one of them. Compute a maximum matching of size \(n-d\).
