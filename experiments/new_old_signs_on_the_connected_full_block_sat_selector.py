@@ -1,6 +1,7 @@
 """Generate a fresh finite chart packet after changing signs on the old connected SAT source."""
 
 from collections import Counter
+from itertools import product
 from random import Random
 
 from check_sat_loss_at_five_row_junctions import print_native
@@ -13,6 +14,7 @@ from high_girth_tables_for_balanced_pivot_sources import optimal_word
 from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, record_from_native
 from ordered_connected_words_from_weighted_signed_cuts import block_lengths, verified_ordered_cut_pair
 from repeated_star_parities_in_the_signed_socket_lift import recover
+from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
 
 
 CORNERS = ((7, 0, 5, 3, 1), (0, 4, 7, 2, 3), (6, 5, 0, 7, 1))
@@ -42,6 +44,10 @@ def check_old_source(rows):
 
     assert sign_minimum(rows, 1) == 1 and sign_minimum(reference, 1) == 2
     assert sorted(sign_minimum(rows, v) for v in held) != sorted(sign_minimum(reference, v) for v in held)
+    counts = [sum(literal_score(source, dict(zip(held, bits))) == 0
+                  for bits in product((0, 1), repeat=len(held))) for source in (reference, rows)]
+    assert counts == ([14, 11] if len(held) == 6 else [56, 37])
+    return held
 
 
 def expanded_table(cells, small):
@@ -53,8 +59,8 @@ def expanded_table(cells, small):
     return folded, -1 if sign else 1
 
 
-def chart_inventory(old_rows, seed, *, fixed_size=False):
-    """Use either zero-cell repetitions or seven active-chart choices at every link."""
+def chart_frames(old_rows, fixed_size):
+    """Build the actual pre-encoding tables and assignment-dependent multiplicities."""
     cores = len(old_rows) // 5
     charts = path_charts(cores, old_source=old_rows)
     frozen = tuple((3 * cores + abs(v)) * (-1 if v < 0 else 1) for v in charts[0])
@@ -97,7 +103,13 @@ def chart_inventory(old_rows, seed, *, fixed_size=False):
         actual.append((lift(frame, False), weight * retained))
         if fixed_size and i < len(multiplicities):
             actual.append((lift(frame, True), weight * (7 - retained)))
-    return encode_frames(actual, seed), tuple(multiplicities)
+    return actual, tuple(multiplicities), charts
+
+
+def chart_inventory(old_rows, seed, *, fixed_size=False):
+    """Use either zero-cell repetitions or seven active-chart choices at every link."""
+    frames, multiplicities, _ = chart_frames(old_rows, fixed_size)
+    return encode_frames(frames, seed), multiplicities
 
 
 def verify_received(printed):
@@ -105,6 +117,7 @@ def verify_received(printed):
     result = verified_ordered_cut_pair(printed)
     domain = {abs(lit) for row in printed for lit in row}
     assert len(result.words) == 2 and all(word.keys() == domain for word in result.words)
+    assert all(bit in (0, 1) for word in result.words for bit in word.values())
     costs = tuple(literal_score(printed, word) for word in result.words)
     assert result.costs == costs
     return result.method, result.block_length, result.measured_errors, result.charged_deletion, costs
@@ -153,6 +166,45 @@ def score_both_printers(inventory, copies):
     return results, histograms[0]
 
 
+def held_word_control(old_rows, held, copies, seed, *, fixed_size):
+    """An external comparator with the old witness and codebook, run after the blind tests."""
+    assert literal_score(old_rows, held) == 0
+    frames, _, charts = chart_frames(old_rows, fixed_size)
+    inventory = encode_frames(frames, seed)
+
+    def index(row):
+        valid = [bits for bits in product((0, 1), repeat=3)
+                 if any(bit != int(lit < 0) for lit, bit in zip(row, bits))]
+        return valid.index(tuple(held[abs(v)] for v in row))
+
+    frozen = index(charts[0])
+    slots = [7 * index(row) + frozen for row in charts]
+    exterior = {}
+    for (raw, _), (printed, _) in zip(frames, inventory[::2], strict=True):
+        for ((node, table, _), sign), lit in zip(raw, printed, strict=True):
+            physical_name = sign * lit
+            bit = ((table >> slots[node]) & 1) ^ (physical_name < 0)
+            assert exterior.setdefault(abs(lit), bit) == bit
+
+    rows = numbered_rows(inventory, copies)
+    stars = role_rows(rows, {abs(p) for p, _, _ in rows})
+    costs = []
+    link_rows = rows[:-4 * copies * 30]
+    for flip in (0, 1):
+        raw = optimal_word(rows, {v: value ^ flip for v, value in exterior.items()})
+        assert literal_score(link_rows, raw) == 0
+        costs.append(literal_score(rows, raw))
+    assert max(costs) <= 15 * 4 * copies
+    for decorated in (False, True):
+        printed = [row for block in print_native(rows, decorated)[2] for row in block]
+        identity = {abs(lit): abs(lit) for row in printed for lit in row}
+        for flip, expected in enumerate(costs):
+            bits = {v: value ^ flip for v, value in exterior.items()}
+            word, cost = complete_literal_word(printed, rows, decorated, identity, stars, bits)
+            assert literal_score(printed, word) == cost == expected
+    return tuple(costs)
+
+
 def replay(cores, copies, seed, *, fixed_size=False):
     old_rows = changed_old_source(cores)
     check_old_source(old_rows)
@@ -181,3 +233,10 @@ if __name__ == "__main__":
     for args in ((2, 3, 13217), (3, 3, 13217)):
         print("zero cell", args, replay(*args), flush=True)
         print("seven assignments per link", args, replay(*args, fixed_size=True), flush=True)
+        cores, copies, seed = args
+        changed = changed_old_source(cores)
+        held = check_old_source(changed)
+        for changed_input, old, witness in ((True, changed, held), (False, old_chain(cores), dict.fromkeys(held, 1))):
+            for fixed_size in (False, True):
+                costs = held_word_control(old, witness, copies, seed, fixed_size=fixed_size)
+                print("held old witness", cores, changed_input, fixed_size, costs, flush=True)
