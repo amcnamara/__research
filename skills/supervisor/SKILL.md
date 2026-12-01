@@ -1,9 +1,9 @@
 ---
-name: start-researcher-supervisor
+name: supervisor
 description: Supervise research in a Git project with hourly audits, half-hour alignment, and ticket reserve checks at 15 and 45 minutes past each UTC hour.
 ---
 
-# Start researcher supervisor
+# Supervisor
 
 Use the requested checkout or the current project. Read its repository instructions and current root `SUPERVISOR.md` at setup and on each invocation, including the records needed for that slot. In a linked worktree, look in the primary checkout if the assignment is missing. The current brief defines success, resources, research routes, reporting destination and publication rules. Keep scheduled prompts pointed at that brief so amendments reach ongoing supervision.
 
@@ -11,12 +11,12 @@ Use the requested checkout or the current project. Read its repository instructi
 
 When asked to **start supervision**, inspect the project's existing scheduler and destination first. Prefer updating one trigger to UTC cron `0,15,30,45 * * * *`. Dispatch hourly audits at :00, alignment at :30 and ticket checks at :15 and :45. Preserve the checkout, destination, success criterion and hourly audit instructions. Verify all four dispatches and that each slot has one trigger. If scheduling is unavailable, provide this invocation for a persistent chat or standalone scheduled task:
 
-> Use $start-researcher-supervisor in [checkout] for this invocation’s scheduled UTC timestamp. Run the hourly audit at :00, alignment at :30 or a ticket reserve check at :15 and :45. Use [destination] for actionable findings.
+> Use $supervisor in [checkout] for this invocation’s scheduled UTC timestamp. Run the hourly audit at :00, alignment at :30 or a ticket reserve check at :15 and :45. Use [destination] for actionable findings.
 
 Use the scheduled timestamp, even when delivery is late. At setup or on a scheduled tick, the [slot helper](scripts/audit_slot.py) shares leases across linked worktrees:
 
 ```sh
-slot="${CODEX_HOME:-$HOME/.codex}/skills/start-researcher-supervisor/scripts/audit_slot.py"
+slot="${CODEX_HOME:-$HOME/.codex}/skills/supervisor/scripts/audit_slot.py"
 python3 "$slot" claim "$scheduled_utc"
 ```
 
@@ -70,7 +70,7 @@ When the project maintains a research tree, reread its publication instructions 
 
 ## Allocate and close the full hourly audit
 
-Consult the current frontier and, for projects using `start-researcher`, its [ticket helper](../start-researcher/scripts/tickets.py). Run `list --all` and `show ID` before proposing work. Add a justified question with `add ID --seen REV --question … --family … --test …`. Each ticket has one deliverable that fits its researcher's project assignment. Returning researchers claim successive tickets in the same session. Give independent replications to a different researcher and link them with `--verifies PARENT`. Respect live claims. For a redirect, record the evidence and hand the decision to the owner at their checkpoint. An obsolete open ticket can be claimed by ID and closed with a reason using the existing lease protocol. Outside the board's supported scope, record the assignment in the project's designated frontier.
+Consult the current frontier and, for projects using `researcher`, its [ticket helper](../researcher/scripts/tickets.py). Run `list --all` and `show ID` before proposing work. Add a justified question with `add ID --seen REV --question … --family … --test …`. Each ticket has one deliverable that fits its researcher's project assignment. Returning researchers claim successive tickets in the same session. Give independent replications to a different researcher and link them with `--verifies PARENT`. Respect live claims. For a redirect, record the evidence and hand the decision to the owner at their checkpoint. An obsolete open ticket can be claimed by ID and closed with a reason using the existing lease protocol. Outside the board's supported scope, record the assignment in the project's designated frontier.
 
 For a larger team, index the live tickets by owner, question, family and decisive test. Scan changed handoffs once; open individual histories where scopes or dependencies intersect. Send each owner only the findings relevant to their ticket. Assign one bounded test per researcher and use a separate linked replication when a disputed or high-leverage claim controls several tickets. Give the replicator a specific rival explanation, counterexample target or independent method. Available capacity is an upper bound: open more tickets only when each resolves a distinct decision. Preserve the same verification standard across model settings.
 

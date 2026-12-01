@@ -13,7 +13,7 @@ from pathlib import Path
 
 from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, protect_legacy, read_model
 
-sys.path.insert(0, str(ROOT / "skills/start-researcher/scripts"))
+sys.path.insert(0, str(ROOT / "skills/researcher/scripts"))
 from tickets import board_path, report
 
 
@@ -122,7 +122,7 @@ def ticket_rows():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         "Search words are ranked with English stemming. File locations refer to this checkout. "
-        "To open a ticket and its events run python3 skills/start-researcher/scripts/tickets.py show ID."
+        "To open a ticket and its events run python3 skills/researcher/scripts/tickets.py show ID."
     ))
     parser.add_argument("query", nargs="+")
     parser.add_argument("--source", choices=SOURCES, action="append",

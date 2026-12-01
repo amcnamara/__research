@@ -1,4 +1,0 @@
-interface:
-  display_name: "Start Researcher"
-  short_description: "Work through leased tickets until the final proof"
-  default_prompt: "Use $start-researcher to pursue this project's final research objective, claiming successive tickets in this session until the objective is met."

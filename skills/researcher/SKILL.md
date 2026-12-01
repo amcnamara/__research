@@ -1,9 +1,9 @@
 ---
-name: start-researcher
+name: researcher
 description: Start or resume a persistent researcher in a Git project. Follow RESEARCHER.md and pull one leased ticket at a time from the shared queue until the project's final research objective is achieved.
 ---
 
-# Start researcher
+# Researcher
 
 Use one researcher session for successive tickets. Its goal is the project's final research objective. Each ticket supplies one bounded question and deliverable. The project's `RESEARCHER.md` supplies the assignment, collaborators and reporting destinations.
 
@@ -11,7 +11,7 @@ Use one researcher session for successive tickets. Its goal is the project's fin
 
 1. Use the requested project or the current checkout. Read its repository instructions and `RESEARCHER.md` at the repository root, then the current-state files it names. If the assignment is absent from a linked worktree, check the primary checkout (the first entry of `git worktree list --porcelain`). If neither has a project assignment, ask for its location before choosing an objective. Read the branch notes and recent results relevant to the proposed question.
 2. Read the final success condition and the latest shared evidence. On startup and resumption, check whether a researcher has already published a proof satisfying that condition. When starting a research goal, create or resume one goal whose completion condition is that final result. Keep it active across ticket changes and queue waits. On a restart with a legacy ticket-scoped goal, finish that goal when its ticket's stated deliverable has been met, then immediately start the project-level goal in the same session. If goal tooling is unavailable, carry the same objective in the session.
-3. From that checkout use the bundled [ticket helper](scripts/tickets.py). In the standard installation, set `queue="${CODEX_HOME:-$HOME/.codex}/skills/start-researcher/scripts/tickets.py"` and run `python3 "$queue" list --all`. Compare the question, instance family and decisive test with existing claims and completed findings. Overlap in subject is fine when the deliverables differ. Reserve a second attempt at the same claim for a deliberate independent check with its own method, a different researcher and a linked parent ticket.
+3. From that checkout use the bundled [ticket helper](scripts/tickets.py). In the standard installation, set `queue="${CODEX_HOME:-$HOME/.codex}/skills/researcher/scripts/tickets.py"` and run `python3 "$queue" list --all`. Compare the question, instance family and decisive test with existing claims and completed findings. Overlap in subject is fine when the deliverables differ. Reserve a second attempt at the same claim for a deliberate independent check with its own method, a different researcher and a linked parent ticket.
 4. Resume your live claim first. Otherwise claim a matching open or expired ticket with `python3 "$queue" claim "$id"`. Use an explicit ID for a route the current project allocation needs or a replication independent of your previous work. With no ID, `claim` returns your existing live claim or the oldest available ticket. If a claim or catalog update loses a race, reread the board and retry. Begin work once the helper returns your owner and epoch.
 
 ```sh
