@@ -1,10 +1,12 @@
-# P versus NP research
+# Agentic Research Project
+
+This project was an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue was used for prioritizing work and codex messages were used for coordination between the supervisor and researcher agents. Intermediate results were classified into a taxonomy that made searching previous lemmas more robust. For more details on how the agents were structured to work together effectively see the `Team` section below.
 
 Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence.
 
-Browse the mathematics [result catalogue](CONTENTS.md) by discipline and numbered family. It includes historical proofs, unsuccessful attempts, experiments and Lean sources.
+Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments and Lean sources.
 
-## Agentic research team
+## Team
 
 The project ran with 8 concurrent Codex sessions, one ran the [$supervisor](./skills/supervisor) skill (with `gpt-6.2-astra-ultra`) and seven ran the [$researcher](./skills/researcher) skill (with `gpt-6.2-astra-max`). Of the researchers:
 - 2x built algorithms for finding SAT witnesses
@@ -19,6 +21,11 @@ The supervisor also riviewed priorities hourly, and would align research objecti
 - 50% for a direction's mathematical potential
 - 35% for recent progress per unit of effort
 - 15% for exploration, with a penalty for stagnation
+
+The supervisor maintained three files to establish a log of [exploration and exploitation](https://en.wikipedia.org/wiki/Multi-armed_bandit) of the research objective:
+- [STATE.md](./STATE.md) contains verified results, what they cover, and what remains open.
+- [STRATEGY.md](./STRATEGY.md) contains reasoning behind current research focus, evidence for continuing or redirecting, etc.
+- [FRONTIER.md](./FRONTIER.md) exploring open questions or alternate areas of research focus, and what outcomes should drive decision making.
 
 For further details read the [supervisor brief](SUPERVISOR.md) and [researcher brief](RESEARCHER.md).
 
