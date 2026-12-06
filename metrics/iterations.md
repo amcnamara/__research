@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Balanced permission refutations.** Signed bfca920c passed a complete clean-archive replay of 3,510 decisions, 81 matcher/guard pairs, 972 advice cells, 175,563 paired clauses and 2,351,376 clique clauses. The shared XOR control was decided by five propagation waves and the opposed parity control needed seven residual resolution lines. [Proof and scope](../branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
+
 **Two-edge Horn matching, December 6, 2026.** Signed d7856171 and dd95721e checked 729 exposed matching words, 1,024 connector assignments, 1,048,576 cycle and socket assignments, and two 41,520-clause work optima. Twelve complete packed words reproduce zero versus 96/24/24 on both signings. The bare and decorated prints had 4,560 and 6,000 clauses. The full raw gap bound is α/415200. [Proof, original numerators and tests](../branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)
 
 December 6, 2026 · Signed 67b46128 compared 810 local choices and checked attained matching ranks 22, 44, 66 and 132 at 120, 240, 360 and 720 original clauses. Both serialized five-copy files gave old costs 4 then 3 under frame conversion and literal costs 15/15. Their strict native cutoff is 4,050. [Proof and checks](../branches/binary-fork-clauses-on-two-link-signed-sat-sources.md#sharp-loss-after-transporting-a-separating-parity-seed)

@@ -1,5 +1,7 @@
 # Research frontier
 
+A fixed narrow-resolution verifier now has an exponentially small success bound on balanced Hall and colouring boxes. The next transfer question is how many instance-specific definitions a short refutation needs, and whether the same definitions suffice across different boxes. Separating P from NP would require this extra proof guarantee for half-clique. [Current width bound](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
+
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Use the [restart priorities and seven researcher handbacks](archive/2026-11-30-project-pause.md) for the first assignments and the [named admission window](SUPERVISOR.md) for new tickets. Test parity-transversal frame transport and literal Horn words on the original printers, and independently check the odd-product proof. Resume from the recorded comparisons and give the two separation seats distinct lower-bound or transfer obligations. The November dispatch times below are historical.
 
 The two-edge Horn comparison now includes complete raw words and both native layouts on opposite signings. Matching passed all four native tests; q-Horn lost 24 clauses on each at the strict cutoff of 22.5. The next distinction is whether a received conflict can force new matching correlations on a bipartite host where every edge belongs to a perfect matching. [Signed clauses, witness bits and unrestricted three-choice barrier](branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)

@@ -1,5 +1,7 @@
 # Research state
 
+For the fixed matching and half-clique permission prints, a common polynomial auxiliary CNF needs resolution width Ω(√N/log N) and Ω(√N/log^(3/2)N), respectively, on almost every balanced negative. Shared gate variables and repeated uses of learned clauses are allowed. The matching exponent uses Rao's September 2026 preprint. A polynomial-time decider alone gives no such refutation-width guarantee, as matching itself demonstrates. [Transfer and literal tests](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
+
 **December 5, 2026 (Pacific) · five-hour restart authorized.** The conditional P versus NP objective remains open. The [supervisor brief](SUPERVISOR.md) defines the named admission window and how issued work drains. The [November 30 checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and unfinished work.
 
 Matching with disjoint forbidden pairs returned a perfect word on both 274,800-clause signed inputs and on both native layouts for each. The earlier q-Horn reader lost 96 raw clauses and 24 on each native layout, above the strict cutoff of 22.5. The selected packets compare attained words. On the full calibrated reduction, a connected planar cubic host of pathwidth at most 41 already carries the SAT gap when three options are exposed per clause. [Original words and gap proof](branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)

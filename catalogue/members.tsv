@@ -3168,6 +3168,10 @@ branches/hard-guide-call-caps-for-observed-matching-types.md	1722
 branches/hard-restrictions-for-overlapping-native-conjunction-chains.md	499
 branches/hashing-and-scoring-bins-of-physical-orientations.md	500
 branches/hazards-on-a-balanced-hall-orbit-with-few-unresolved-permissions.md	501
+branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md	501
+experiments/bounded_resolution_on_partial_permission_inputs.py	501
+experiments/check_width_refutations_on_balanced_permission_boxes.py	501
+decision/price-bounded-width-resolution-on-balanced-permission-inputs	501
 branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md	1947
 branches/heat-baths-preserving-the-incidence-errors.md	038
 branches/heat-traces-of-switched-covers.md	1723

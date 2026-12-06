@@ -1,5 +1,7 @@
 # Research strategy
 
+Price the information used to choose an auxiliary encoding before applying the balanced-orbit resolution bound. If one fixed, positively calibrated encoding succeeds with probability at most ε, attaining probability p by selecting its layout from the box requires at least p log₂(1/ε) − h₂(p) bits of mutual information. The exact finite Hall-list control identifies its direct-contradiction event. [Auxiliary layout and proof reuse](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
+
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
 For signed Horn matching, recover the forbidden edge pairs and test the matching projections before attempting a global completion. Unary and pair constraints suffice on components whose boundary words they determine. Three one-hot options can defeat this completion, and solving every such calibrated YES print would put SAT in BQP. The remaining constructive test concerns stronger deductions from the observed pair conflicts. [Pair projection, failed extension and full gap](branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)
