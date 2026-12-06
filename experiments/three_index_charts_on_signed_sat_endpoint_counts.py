@@ -53,7 +53,7 @@ class IndexChart:
         return ordinary_rows(tuple(enumerate(self.frames)))
 
 
-def indexed_hole_chart(quantities):
+def indexed_hole_chart(quantities, *, all_six=False):
     if tuple(sorted(quantities)) != (2,3):
         raise ValueError("expected two signed multiplicities of total degree five")
     data,source,base_spelling = two_domain_graph(with_matching_probes=True,with_index_chart=True)
@@ -100,13 +100,28 @@ def indexed_hole_chart(quantities):
             for bit in (0,1):
                 start = 3+28*bit
                 arm = [make_pad([q],bit,start+2*t,start+2*t+1) for t in range(14)]
-                arm.append(make_pad([q],bit,59,60))
+                if all_six:
+                    arm.append(tuple(make_pad([q],bit,59,k) for k in range(3)))
+                else:
+                    arm.append(make_pad([q],bit,59,60))
                 arms.append(arm)
             menus[kind,q] = arms
     # This calibration library is valid on either spectator question. Its
     # first 15 and last 14 pairs are present in every calibration frame.
-    anchors = ([make_pad([3,4],0,3+2*i,4+2*i) for i in range(15)],
-               [make_pad([3,4],1,33+2*i,34+2*i) for i in range(14)])
+    if all_six:
+        anchors = ([make_pad([3,4],0,3+2*i,4+2*i) for i in range(14)],
+                   [make_pad([3,4],1,31+2*i,32+2*i) for i in range(14)])
+        center,mate,h = make_pad([3,4],0,59,0)
+        wheel = [(center,mate,h)]
+        for k in (1,2):
+            v = next(names)
+            mask,g = spelling[mate]
+            phase = rng.randrange(2)
+            spelling[v],injection[v] = (mask,g^phase),k
+            wheel.append((center,v,h^phase))
+    else:
+        anchors = ([make_pad([3,4],0,3+2*i,4+2*i) for i in range(15)],
+                   [make_pad([3,4],1,33+2*i,34+2*i) for i in range(14)])
     events = []
 
     def append(kind,q,bit,e,i,j,qty=1):
@@ -116,25 +131,32 @@ def indexed_hole_chart(quantities):
         arm = bit ^ flips[q]
         if kind == 'anchor':
             assert arm == 1
-            banks = [list(anchors[0]),[*anchors[1],token]]
+            left = [*anchors[0],wheel[3-i-j]] if all_six else list(anchors[0])
+            banks = [left,[*anchors[1],token]]
         else:
             banks = [list(group) for group in menus[kind,q]]
             banks[arm][-1] = token
+            if all_six:
+                banks[arm^1][-1] = banks[arm^1][-1][3-i-j]
         events.extend([(q,banks)]*qty)
 
+    placements = tuple(permutations(range(3),2)) if all_six else ((0,1),)
     for q,pair in enumerate(pairs):
         for bit,arm in enumerate(pair):
             for e in sorted(arm):
-                append('support',q,bit,e,0,1)
+                for i,j in placements:
+                    append('support',q,bit,e,i,j)
     for q in range(3):
         for bit in (0,1):
             for hole,qty in zip((0,7),quantities,strict=True):
                 for e,m in sorted(matching[hole][q][bit].items()):
                     assert m == 2
-                    append('fresh',q,bit,e,0,1,qty)
-    for a,b,q,bit,h in separating_edges(pairs):
-        for i,j in permutations(range(3),2):
-            append('lift',q,bit,(a,b,h),i,j)
+                    for i,j in placements:
+                        append('fresh',q,bit,e,i,j,qty)
+    if not all_six:
+        for a,b,q,bit,h in separating_edges(pairs):
+            for i,j in permutations(range(3),2):
+                append('lift',q,bit,(a,b,h),i,j)
     covered = set()
     for q in (4,3):
         bit = 1 ^ flips[q]

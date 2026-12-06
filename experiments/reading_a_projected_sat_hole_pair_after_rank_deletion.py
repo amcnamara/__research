@@ -21,16 +21,16 @@ class HolePairRead:
     selected: tuple
 
 
-def projected_hole_pair(laws):
+def projected_hole_pair(laws, *, layers=1):
     """Discover the moving triple before using the signed multiplicity readout."""
     banks, scopes = bank_scopes(laws)
     if len(scopes) != 1 or len(banks) != 5:
         raise ValueError("the projected chart requires five queries on one right question")
     sites, indices, local = scopes[0]
-    if len(sites) != 257 or len(indices) != len(banks):
-        raise ValueError("expected the complete projected 257-name roster")
-    cut = ranked_bank_cut(sites,local,1)
-    union,_ = fixed_cut_patterns(sites,local,cut.removed,32,32)
+    if layers not in (1,3) or len(sites) != 257*layers or len(indices) != len(banks):
+        raise ValueError("expected a complete one- or three-layer projection of the 257-name roster")
+    cut = ranked_bank_cut(sites,local,layers)
+    union,_ = fixed_cut_patterns(sites,local,cut.removed,32*layers,32)
     common = {}
     for label in product((0,1),repeat=len(local)):
         word = consistent((e for arms,bit in zip(local,label,strict=True) for e in arms[bit]),sites)

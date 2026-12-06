@@ -7,6 +7,8 @@ from charged_quartet_cuts_on_expanding_sat_sources import closest_source_word, m
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from reading_exclusive_domains_on_the_complete_folded_sat_display import fits_one_domain
 from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+from reading_old_sat_counts_directly_on_three_index_layers import indexed_count_primary
+from reading_six_placements_of_signed_sat_endpoint_records import read_six_placements
 from reading_signed_sat_occurrences_from_one_ranked_cut import ranked_count_primary
 from reading_three_index_sat_endpoint_charts_from_numbered_clauses import read_three_index_chart
 from reading_union_labels_on_punctured_folded_sat_scopes import first_constant_pivot
@@ -38,9 +40,10 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
     best = CountDecision(native,"numbered incumbent",prior,prior)
     if not prior[1]:
         return best
-    if repetitions == 4 and alphabet == 61:
+    if repetitions == 4 and alphabet in (60,61):
+        observe = read_six_placements if alphabet == 60 else read_three_index_chart
         try:
-            indexed = read_three_index_chart(native,alphabet=alphabet)
+            indexed = observe(native,alphabet=alphabet)
         except ValueError:
             pass
         else:
@@ -50,9 +53,11 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
             candidate = min((native.word(exterior,flip,fixed_pivots=fixed) for flip in (0,1)),
                             key=lambda pair:pair[1])
             if candidate[1] < prior[1]:
-                best = CountDecision(native,"three-index endpoint counts",prior,candidate,indexed)
+                method = "raw six-placement counts" if alphabet == 60 else "three-index endpoint counts"
+                best = CountDecision(native,method,prior,candidate,indexed)
     if best.chosen[1] and fits_one_domain(3*len(native.rows),repetitions):
-        reader = partial(ranked_count_primary,repetitions=repetitions)
+        primary = indexed_count_primary if alphabet == 60 else ranked_count_primary
+        reader = partial(primary,repetitions=repetitions)
         candidate = closest_source_word(source,names,old_word,score,read_primary=reader)
         if candidate[1] < best.chosen[1]:
             best = CountDecision(native,"complete endpoint counts",prior,candidate)

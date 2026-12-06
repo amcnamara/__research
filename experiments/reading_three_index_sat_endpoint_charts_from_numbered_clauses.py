@@ -171,6 +171,11 @@ def identify_measures(groups,skip,names):
                 raise ValueError("an observed target has coincident underlying names")
             arms[side][(*sorted((x,y)),h^g^k)] += 1
         measures[group] = arms
+    return embedded_fresh_measures(measures)
+
+
+def embedded_fresh_measures(measures):
+    """Identify each fresh observation by strict two-arm containment in its measured bank."""
     supports = {i:tuple(map(frozenset,arms)) for i,arms in measures.items()}
     containers = {}
     for i,p in supports.items():
