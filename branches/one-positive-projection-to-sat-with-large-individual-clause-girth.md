@@ -36,6 +36,8 @@ A fixed-degree, flat-majority rectangle construction has a matching qualitative 
 
 ## A finite joint projection that can be read in either direction
 
+An independent audit builds a 462-name signed host with actual even ties. It gives sharp per-sign cost four, explicit raw six-cycles and a partial physical deletion on which every broadcast fails. [Adversarial tie and deletion certificates](checking-the-high-girth-sat-projection-at-adversarial-majority-ties.md)
+
 Over eleven sheets use the triples \((a,a+d,a+2d)\) modulo 11. They form a Latin square, so any two coordinates determine the third. Color a triple one when \(d\in\{0,3,5,6,7\}\) and zero otherwise. Every product of three six-element subsets hits **at least two triples of each color**. The finite certificate fixes the first set up to translation, loops through the second, and sums the six smallest third-coordinate counts in each color. Its 19,404 pairs cover all 98,611,128 boxes per color.
 
 For the seven Fano lines use the two colors for the positive and negative clauses. The old maximal signed graph has girth four. The new maximal graph has 77 names, 847 individual clauses, uniform degree 33 and measured incidence girth six. The checker tests all \(2^{14}\) permission masks. Requiring every clause is impossible, by majority descent to the non-two-colorable Fano plane. Releasing any single sign already has a constant-fiber word. Three dense 585,200-byte files exercise both sign polarities. The opposite releases change 66 and 55 positions, respectively.

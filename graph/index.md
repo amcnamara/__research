@@ -12,6 +12,8 @@ The least simple five-use SAT example missed by the best exact NAE tie has nine 
 
 Family 040. The paid affine permission projection and the tagged expander lift compose on the maximal set of signed rows. Majority descent applies to each old corner, giving a positive substitution for all subinstances and preserving the internal-inversion lower on actual high-girth clauses. [Proof and finite host](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
 
+Family 040. Replacing each row of the signed Fano projection by an order-six Latin bank exposes true ties in majority descent. A failed old sign has sharp cost four on both polarities. The same host distinguishes source releases from arbitrary physical deletions. [Independent projection audit](../branches/checking-the-high-girth-sat-projection-at-adversarial-majority-ties.md)
+
 Families 034, 204 and 1204. Positive optional-coordinate noise bounds every antisymmetric layer character. This recovers the union, common labels and signed integer multiplicities from one fresh index pair. A genuine zero-noise folded triangle admits a false choice. [Proof and received-clause comparisons](../branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
 
 Keeping the hot label at the end of uniform frame averaging preserves conditional independence of all thirty-site parity fibers. This extends the exponential native-passage comparison to every annular height. [Proof](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
