@@ -382,6 +382,116 @@ def receive(path, method, output=None):
     print("Verified", method, getattr(pair,"method","signed graph"), scores, digests, flush=True)
 
 
+def compare_packed(path):
+    """Replay each fork reader on the same numbered triangle layouts and certify its other branches."""
+    from functools import partial
+    from charged_quartet_cuts_on_expanding_sat_sources import numbered_primary_exteriors
+    from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients
+    from ordered_connected_words_from_weighted_signed_cuts import block_lengths
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+    from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+    from reading_forbidden_flats_between_signed_fork_cycles import flat_fork_word
+    from reading_signed_sat_multiplicities_with_two_calibrated_banks import exterior_at_local_labels, read_packet
+    from reading_union_labels_on_punctured_folded_sat_scopes import punctured_domain_relations
+    from recovering_cubic_flows_from_signed_fork_planes import flow_fork_word
+
+    wire = PackedNative(path)
+    assert file_digest(path) == RAW_FILES[path.name][2] and len(wire.rows) == RAW_FILES[path.name][0]
+    fits = {"unmarked": unmarked_flow_word, "fixed": partial(priced_fork_word, limit=1, fixed_basis=True),
+            "minimum": partial(priced_fork_word, limit=1), "marked": flow_fork_word, "common": flat_fork_word}
+    def optional(fit, counts):
+        try:
+            return fit(counts)
+        except ValueError:
+            return None
+    def choose(fit, counts):
+        word = optional(fit, counts)
+        return distinct_or_safe_word(counts) if word is None else word
+    pairs = wire.compare_triangle_words([partial(choose, f) for f in fits.values()], BinaryLowSource)
+    stars = {s.pivot: wire.raw.rows[30*i:30*(i+1)] for i,s in enumerate(wire.raw.stars)}
+    names = {abs(v) for _,a,b in wire.raw.rows for v in (a,b)}
+    def pair_at(exterior):
+        return tuple(wire.word(exterior, flip) for flip in (0,1))
+    def score(pair):
+        values = [cost for _,cost in pair]
+        return max(values), sum(values)
+    results = {label: tuple(zip(pair.words, pair.costs, strict=True)) for label,pair in zip(fits,pairs,strict=True)}
+    constant = pair_at(dict.fromkeys(names, 0))
+    for label,pair in results.items():
+        results[label] = min((pair,constant), key=score)
+    position = {v: i for i,v in enumerate(sorted(names | stars.keys()))}
+    assert linear_solve((sum(1 << position[abs(v)] for v in row), 1 ^ (sum(v < 0 for v in row) % 2))
+                        for row in wire.raw.rows) is None
+    def no_primary(_):
+        raise AssertionError("this fixture reached the complete signed-domain solver")
+    read_relations = partial(punctured_domain_relations, repetitions=4)
+    read_primary = partial(retained_primary_word, read_relations=read_relations, anchor_size=5)
+    assert not list(numbered_primary_exteriors(wire.raw, names, no_primary, read_primary))
+    def charts():
+        yield {v: (v, 0) for v in names}
+        for _, quotient in full_block_quotients(wire.raw, block_lengths(len(stars))):
+            yield quotient.coordinates
+    matched = 0
+    for coordinates in charts():
+        try:
+            packet = read_packet(stars, coordinates)
+        except ValueError:
+            continue
+        matched += 1
+        for label, fit in fits.items():
+            if score(results[label])[0] == 0:
+                continue
+            old = optional(fit, packet.counts)
+            if old is not None:
+                values = exterior_at_local_labels(packet, old)
+                candidate = pair_at({v: values[coordinates[v][0]] ^ coordinates[v][1] for v in names})
+                results[label] = min((results[label], candidate), key=score)
+    if score(results["marked"])[0]:
+        results["marked"] = min((results["minimum"],results["marked"]), key=score)
+    expected = {"unmarked": 0, "fixed": 1, "minimum": 119, "marked": 119, "common": 119}
+    assert matched == 0
+    for label,pair in results.items():
+        costs = tuple(w.score(wire.rows) for w,_ in pair)
+        assert costs == tuple(c for _,c in pair) == (expected[label],)*2
+        print("Packed complete", path.name, label, costs, "calibrated charts", matched, flush=True)
+
+
+def compare_bank_files(paths):
+    """Use the bank reader's public quotient order and complete each selected word on both printers."""
+    import numpy as np
+    from bank_conflicts_on_received_numbered_sat_stars import fit_bank_conflicts, pooled_trials
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    files = [PackedNative(path) for path in paths]
+    for path, wire in zip(paths, files, strict=True):
+        assert file_digest(path) == RAW_FILES[path.name][2]
+        assert np.array_equal(files[0].ordinary, wire.ordinary)
+    source = files[0].raw
+    stars = {s.pivot: source.rows[30*i:30*(i+1)] for i,s in enumerate(source.stars)}
+    names = {abs(v) for _,a,b in source.rows for v in (a,b)}
+    def candidates():
+        for length,coords,factors in pooled_trials(source, stars):
+            fit = fit_bank_conflicts(factors)
+            if fit is not None:
+                yield length, {v: fit.word[coords[v][0]] ^ coords[v][1] for v in names}
+        yield None, dict.fromkeys(names, 0)
+    best = None
+    for length,exterior in candidates():
+        pairs = [tuple(wire.word(exterior, flip) for flip in (0,1)) for wire in files]
+        costs = [tuple(c for _,c in pair) for pair in pairs]
+        assert len(set(costs)) == 1
+        key = max(costs[0]), sum(costs[0])
+        if best is None or key < best[0]:
+            best = key, length, pairs
+        if not key[0]:
+            break
+    _, length, pairs = best
+    for path,wire,pair in zip(paths,files,pairs,strict=True):
+        costs = tuple(w.score(wire.rows) for w,_ in pair)
+        assert costs == tuple(c for _,c in pair) == (1045, 1045) and length == 1
+        print("Full prior bank", path.name, length, costs, flush=True)
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--emit":
         emit(Path(sys.argv[2]))
@@ -391,6 +501,10 @@ if __name__ == "__main__":
         receive(Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--graphic":
         graphic_control(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == "--compare-packed":
+        compare_packed(Path(sys.argv[2]))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--compare-banks":
+        compare_bank_files(tuple(map(Path, sys.argv[2:])))
     else:
         test_graphs()
         complete_comparison()
