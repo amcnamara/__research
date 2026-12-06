@@ -1,5 +1,15 @@
 # Research frontier
 
+## Sustained bipartite matching assignment
+
+At the next authorized run, `306e` owns this open question across audits and linked tickets. Given an ordinary bipartite graph with $n$ vertices on each side, can a uniform polynomial-size AND/OR/NOT circuit output a perfect matching on every feasible input using at most $q(n)=\lceil\log_2((n-1)^2+1)\rceil$ shared NOT gates? Its output on infeasible inputs is free. This budget is exact with unrestricted circuit size. The existing polynomial-size construction uses at most one additional NOT and already attains the optimum at every power-of-two side $n\ge4$. [Matching theorem and circuit](branches/the-inversion-cost-of-returning-a-perfect-matching.md)
+
+Start where the bounds differ. At $n=12$ the target is seven and the current circuit uses eight. Extending a fixed perfect matching to the complete graph one edge at a time gives 133 nested inputs. A circuit exposing every complemented edge bit has a falling output at each of the 132 steps and therefore needs at least eight NOTs, even though the same matching works throughout. Test which complements the augmenting-path circuit can dispense with. Check each proposed omission on graphs where the choice of matching changes. A construction must account for the shared NOTs and the total gate count as $n$ grows. [Python witness checks](experiments/forced_changes_of_named_bipartite_matching_witnesses.py) · [Lean gate-count lemma](lean/MatchingWitnessInversions.lean)
+
+At the first claimed improvement or decisive obstruction, `3033` takes a linked independent review. Check the returned edges against the input and both shores, challenge the gate count under sharing, and check the claimed size bound. The milestone is an exact-budget construction for all sides or a proof that polynomial size cannot attain it in general. Record intermediate families and failed approaches under this same question.
+
+## Recent results and open questions
+
 Exact scrambled-bank calibration now admits concrete passing SAT repairs on a 54-pivot K5 where the elementary cost estimate is inconclusive. The one-corruption examples still pass with the earlier clean word and a blind single-omission refit. A robust extension would need an acquired signed frame at a genuinely positive error density and new verifier coverage. [Constructive bound and both controls](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
 
 **December 6, 2026 · Repairing the exact NAE face.** Sublinear named edits from even the best exact NAE optimizer cannot attain the original cutoff on the growing simple five-use ring. The optimum linear price is attained from received clauses and can triple for a supplied unfavorable tie with free complement. A general SAT constructor remains open. [Distance and two-printer evidence](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)

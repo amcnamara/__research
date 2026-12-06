@@ -2,6 +2,8 @@ Before beginning any work, read GOAL.md, STATE.md, STRATEGY.md and FRONTIER.md. 
 
 Commit each completed piece of work and push it to `origin/main` as you go. Other agents share this repository, and their work may be included in a push when needed.
 
-Keep the program active until a rigorous unconditional proof establishes P = NP or P ≠ NP, as specified in GOAL.md. A rigorous proof that P = BQP implies either conclusion immediately completes the conditional objective. Publish it, identify P = BQP as the external premise, and reassess the remaining routes to an unconditional proof. Researchers continue across this milestone.
+Keep the program active until a rigorous unconditional proof establishes P = NP or P ≠ NP, as specified in GOAL.md. A rigorous proof that P = BQP implies either conclusion immediately completes the conditional objective. Publish that milestone through the normal repository checkpoint, identify P = BQP as the external premise, and reassess the remaining routes to an unconditional proof. Researchers continue across this milestone.
+
+Defer writing, polishing, circulating and submitting research papers until this project or another group rigorously resolves P versus NP. Devote research time to the arguments and their supporting Python and Lean code. Keep the working proof records and Git checkpoints needed to reproduce and continue that work.
 
 Use SUPERVISOR.md for the current allocation and RESEARCHER.md for ticket selection. Explore conjectural connections by testing their consequences cheaply. Prioritize Lean for precise lemmas that a live argument actually uses. Preserve each result's scope, premises and verification status in the cumulative research record.

@@ -1,5 +1,7 @@
 # Research strategy
 
+Give one of the existing lower-bound researchers sustained ownership of the [bipartite matching witness question](FRONTIER.md#sustained-bipartite-matching-assignment). Closing the one-NOT gap would settle whether an efficient circuit can attain the exact inversion budget at every size. Use matching to test techniques for constructing witnesses and require a separate argument for any transfer to SAT. On the constructive SAT route, keep testing the original verifier on growing families missed by existing methods before investing in a stronger intermediate solver.
+
 Recover the two observed halves at each group and solve the affine site-switch and bank-sign equations on actual pairs before filling a prescribed parity fiber. Two independent bank bits, followed by one uniform parity correction when needed and exact conditional minimization, work even when all four-color opposition sections fail. [Acquired signed-bank repair](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
 
 In comparing NAE and OR on the simple five-use ring, charge Hamming edits from the granted optimizer. The repeated pairs recover the nine-name homes, whose two-boundary tables return a closest passing word. An improving one-bit sweep stalls on both orientations of a worst tie. The same operation from signed majority still yields a perfect assignment. [Exact costs and constructive comparison](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)

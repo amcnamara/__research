@@ -6,6 +6,8 @@ Read [AGENTS.md](AGENTS.md), the research state it names, and the current alloca
 
 ## Choosing a research ticket
 
+The [sustained matching assignment](FRONTIER.md#sustained-bipartite-matching-assignment) names the owner and independent reviewer for the next authorized run. The owner keeps one live lease at a time, renews it while the same proof step is open and takes the next addressed continuation at handback. At checkpoints record the strongest established step, its evidence and the next obstacle. The reviewer takes a separate linked verification ticket when there is a claim to challenge. Other researchers leave those addressed tickets for their assignees.
+
 Check [the supervisor’s current discovery assignment](SUPERVISOR.md#current-discovery-assignment) before selecting a ticket. The named researcher claims the assigned ticket by ID at the next free pull and records the first control in its checkpoint. Other researchers leave that ticket available to its assignee.
 
 Resume your live lease. At a checkpoint reread the current project briefs and the evidence for your ticket. At the next pull, choose an explicit ticket ID that fits the supervisor’s current allocation. Compare its claim, family and decisive test with existing and completed work. Start when the helper returns your owner and epoch. If someone else claims it first, select another eligible ticket. Announce the scope to the lead and identify what decision depends on it.
