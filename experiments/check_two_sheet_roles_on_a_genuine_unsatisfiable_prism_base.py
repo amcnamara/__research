@@ -17,11 +17,14 @@ from projected_clause_labels_on_the_compact_sat_source import tuple_price_enclos
 from two_point_clause_roles_on_the_received_signed_sat_prism import role_equations, signed_clause_types, two_point_roles
 
 
+def minimal_seven_site_source():
+    # Columns of M_{3,2,3}, Zhang--Peitl--Szeider, Appendix A.3.
+    return ((-3,-4,-5),(-2,-4,-7),(-1,-6,-7),(-2,-4,7),(-1,-6,7),(-3,-5,6),
+            (-2,4,5),(-1,3,6),(2,-3,5),(1,4,-5),(1,2,3))
+
+
 def proper_five_base():
-    # Columns of M_{3,2,3}, Zhang--Peitl--Szeider, Appendix A.3, followed by the regularization.
-    minimal = ((-3,-4,-5),(-2,-4,-7),(-1,-6,-7),(-2,-4,7),(-1,-6,7),(-3,-5,6),
-               (-2,4,5),(-1,3,6),(2,-3,5),(1,4,-5),(1,2,3))
-    rows = list(minimal)
+    rows = list(minimal_seven_site_source())
     rows[3] = (-2,-4,9)
     rows[5] = (-3,-5,8)
     rows.extend(((-8,6,9),(-8,6,-9),(-9,7,8),(-9,7,-8)))
@@ -52,15 +55,23 @@ def occurrence_graph(rows):
 
 def connected_cover(base,modes,layers,seed):
     double = two_sheet_rows(base,modes)
+    return connected_lift_of_double(double,layers,seed)
+
+
+def connected_lift_of_double(double,layers,seed, *, join_edge=None):
     graph = occurrence_graph(double)
     assert nx.is_connected(graph)
-    # Any nonbridge incidence can join successive layers without changing a literal's planted phase.
-    cycle = nx.cycle_basis(graph)[0]
-    row_id,site = sorted(cycle[:2])
-    join = -row_id-1
+    if join_edge is None:
+        cycle = nx.cycle_basis(graph)[0]
+        row_id,site = sorted(cycle[:2])
+        join = -row_id-1
+    else:
+        join,site = join_edge
+        graph.remove_edge(-join-1,site)
+        assert nx.is_connected(graph)
     rng = Random(seed)
     names = {}
-    for old in sorted({abs(v) for r in base for v in r}):
+    for old in sorted({(abs(v)+1)//2 for r in double for v in r}):
         perm = list(range(2*layers))
         rng.shuffle(perm)
         for layer in range(layers):

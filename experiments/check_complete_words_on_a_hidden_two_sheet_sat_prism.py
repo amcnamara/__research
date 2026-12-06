@@ -70,30 +70,39 @@ def archive_bits(word):
 def raw_words():
     base = proper_five_base()
     source = connected_cover(base,find_modes(base),1,77317)
+    solvers = (("typed",two_point_prism_center),("previous",prism_center_word),("color",cheapest_matching_color))
+    ring,words,failed,report,observed = measure_raw_prism_words(source,solvers,5251771)
+    assert report["clauses"]==9_930_000 and report["sites"]==5_958_000
+    assert [len(failed[k]) for k,_ in solvers]==[0,2,min(observed["color"]["costs"])]
+    assert len(failed["color"])>0
+    return ring,words,failed,report
+
+
+def measure_raw_prism_words(source,solvers,seed):
+    """Give each solver the same numbered raw clauses, then rescore every returned site."""
     _,work = work_from_rows(source)
-    raw = hide_raw_array(print_ring_array(split_work(work)),5251771)
+    raw = hide_raw_array(print_ring_array(split_work(work)),seed)
     del work
-    assert len(raw)==9_930_000
+    assert len(raw)==331_000*len(source)
     digest = hashlib.sha256(raw.astype("<i4",copy=False).data).hexdigest()
     ring = read_raw_array(raw)
     work,owners,_ = read_split(tuple(map(tuple,ring.old.tolist())))
     tables = signed_tables(work)
-    reports,words,failed = {},{},{}
-    for name,solver in (("typed",two_point_prism_center),("previous",prism_center_word),("color",cheapest_matching_color)):
+    reports,words,failed,inspections = {},{},{},{}
+    for name,solver in solvers:
         observed = {}
         assignment,lost,_ = priced_nomination_word(tables,work,lambda p:solver(p,observed))
         parent = np.zeros(int(np.abs(ring.old).max())+1,dtype=np.uint8)
         for v,g in owners.items():
             parent[v] = assignment[g]
         word,misses = ring.extend(parent)
-        assert len(word)-1==5_958_000 and lost==len(misses)==literal_array_loss(raw,word)
-        assert lost==(0 if name=="typed" else 2 if name=="previous" else min(observed["costs"]))
+        assert len(word)-1==198_600*len(source) and lost==len(misses)==literal_array_loss(raw,word)
         reports[name] = {"unsatisfied":lost,"packed_little_endian_zlib_base64":archive_bits(word)}
         words[name],failed[name] = word,misses
+        inspections[name] = observed
         print("Raw source-only return",name,lost,observed.get("costs"),flush=True)
-    assert reports["color"]["unsatisfied"]>0
     return ring,words,failed,{"clauses":len(raw),"sites":len(words["typed"])-1,
-                              "sha256_signed_little_endian_i32_rows":digest,"words":reports}
+                              "sha256_signed_little_endian_i32_rows":digest,"words":reports},inspections
 
 
 def raw_corner(s,word):
