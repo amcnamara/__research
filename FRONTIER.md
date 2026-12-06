@@ -66,6 +66,8 @@ A single named parity pin turns a homogeneous terminal test into ordinary SAT de
 
 The randomized permission witness now has a polynomial-size outer circuit at its optimal inversion scale when positive parallel SAT decision calls are supplied. Acquiring these Boolean decisions with the same ordinary gate budget remains open. The finite comparison reads whole proper queries and checks the shared witness across every reported bit. [Common scale, costs and literal queries](branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
 
+The positive SAT queries, shared index and success flag have been checked directly. At six names and calibrated mean 1/4, the exact singleton law already distinguishes a plane of four witnesses from four affinely independent witnesses. Uniform library acquisition and ordinary computation of the SAT answers remain open. [Independent conditional and original-query checks](branches/checking-positive-sat-arguments-on-one-common-fair-tape.md)
+
 A fixed-offset projection of explicit binary full rank settles the positive size of the first SAT rank comparison even with zero as a common satisfying assignment. [Projection, published lower bound and literal replay](branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)
 
 The exact deterministic inversion optimum on the full proper-clause permission cube is \(3j-2\) at \(2^j\) variables for \(j\ge15\). An explicit SAT word on the restricted grid passes its complete background and the reported triple fails after one original permission deletion. [Proper signed grid, upper and verified rows](branches/the-exact-dyadic-inversion-cost-of-proper-sat-permissions.md)

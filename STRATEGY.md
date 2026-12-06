@@ -60,6 +60,8 @@ Use the observed SAT decision bit when pricing the parallel oracle. On pure tern
 
 A fixed pilot bank estimates a common hashing scale using only bucket nonemptiness. Positive one-word, two-distinct-word and named-bit decisions then supply the actual singleton. Charge the external SAT gate separately when transferring this circuit back to ordinary computation. [Common scale, costs and literal queries](branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
 
+Condition on the chosen pilot level before pricing fresh readers. The exact factorial moment improves the calibrated one-trial guarantee to 7/64. A single pilot reused for its next prefix can succeed only on a 2^-n fraction even for a singleton. [Independent conditional and original-query checks](branches/checking-positive-sat-arguments-on-one-common-fair-tape.md)
+
 The first balanced SAT rank comparison is exponentially expensive in positive gates. [Projection, published lower bound and literal replay](branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)
 
 For deterministic SAT permission search, count actual assignment projections after paying for every width-three name. Three product-grid selections saturate the integer degree-three upper on all large powers of two and on a density-one set of variable counts. [Proper signed grid, upper and verified rows](branches/the-exact-dyadic-inversion-cost-of-proper-sat-permissions.md)
