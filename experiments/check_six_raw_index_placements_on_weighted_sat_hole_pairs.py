@@ -6,7 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import numpy as np
+
 import charged_quartet_cuts_on_expanding_sat_sources as numbered
+import common_index_registers_on_weighted_sat_endpoint_files as joint_reader
 import reading_a_projected_sat_hole_pair_after_rank_deletion as projected
 import reading_folded_sat_domains_after_support_erasing_trims as retained
 import reading_six_placements_of_signed_sat_endpoint_records as raw_reader
@@ -19,6 +22,35 @@ from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from choosing_pivot_polarities_before_exterior_pairs import forest_word,parity_error
 from reading_old_sat_signs_from_folded_transition_entropies import signed_transition_entropy
 from three_index_charts_on_signed_sat_endpoint_counts import indexed_hole_chart
+
+
+def literal_scores(path,words):
+    """Scan each literal once, keeping one Boolean bit per supplied full assignment."""
+    if not 1 <= len(words) <= 15:
+        raise ValueError("the literal scan accepts one through fifteen words")
+    reference = words[0]
+    end = reference.anchor+1+reference.private_bits.size
+    present = np.zeros(end,dtype=np.bool_)
+    present[reference.source_names] = True
+    present[reference.anchor:] = True
+    bits = np.zeros(end,dtype=np.uint16)
+    for i,word in enumerate(words):
+        assert word.anchor == reference.anchor and word.private_bits.shape == reference.private_bits.shape
+        assert np.array_equal(word.source_names,reference.source_names)
+        bits[word.source_names] |= word.source_bits.astype(np.uint16) << i
+        bits[word.anchor] |= word[word.anchor] << i
+        bits[word.anchor+1:] |= word.private_bits.ravel().astype(np.uint16) << i
+    mask = (1 << len(words))-1
+    frequencies = np.zeros(mask+1,dtype=np.int64)
+    rows = np.memmap(path,dtype='<i4',mode='r').reshape(-1,3)
+    for start in range(0,len(rows),65536):
+        panel = rows[start:start+65536]
+        names = np.abs(panel.astype(np.int64))
+        assert np.all(names > 0) and np.all(names < end) and np.all(present[names])
+        satisfied = bits[names] ^ ((panel < 0).astype(np.uint16)*mask)
+        failures = mask ^ np.bitwise_or.reduce(satisfied,axis=1)
+        frequencies += np.bincount(failures,minlength=mask+1)
+    return len(rows),[sum(int(n) for code,n in enumerate(frequencies) if code & (1<<i)) for i in range(len(words))]
 
 
 def verify_received(read,packet,quantities):
@@ -60,10 +92,10 @@ def verify_received(read,packet,quantities):
     return placements,min(read.projected.common,key=lambda z:(sum(z[j]!=center[j+1] for j in read.projected.moving),z))
 
 
-def compare(quantities,folder):
-    packet = indexed_hole_chart(quantities,all_six=True)
+def compare(quantities,folder, *, joint_registers=False):
+    packet = indexed_hole_chart(quantities,all_six=True,joint_registers=joint_registers)
     raw = packet.ordinary()
-    assert len(packet.frames) == 59238 and set(packet.injection.values()) == set(range(60))
+    assert len(packet.frames) == 59238+460*joint_registers and set(packet.injection.values()) == set(range(60))
     packet.frames.clear()
     aligned = []
     for d in (False,True):
@@ -90,6 +122,7 @@ def compare(quantities,folder):
             binary = stack.enter_context(patch.object(union,'named_two_sat',wraps=union.named_two_sat))
             count = stack.enter_context(patch.object(projected,'fixed_cut_occurrences',wraps=projected.fixed_cut_occurrences))
             panels = stack.enter_context(patch.object(raw_reader,'one_panel',wraps=raw_reader.one_panel))
+            joint = stack.enter_context(patch.object(joint_reader,'one_panel',wraps=joint_reader.one_panel))
             # This branch must not run the older signed name matcher, even incidentally.
             stack.enter_context(patch.object(dispatch,'read_three_index_chart',side_effect=AssertionError("matched a mask")))
             decision = dispatch.measured_count_file(path,4,alphabet=60)
@@ -98,20 +131,41 @@ def compare(quantities,folder):
         native,read = decision.native,decision.indexed
         assert attempted == [tuple(numbered.block_lengths(len(native.raw.stars)))]
         assert signed_match.call_count == 0 and rejections == ["missing cooccurrences do not define at least three index classes"]
-        assert native.decorated == d and read.anchored_carriers == panels.call_count == 8
+        assert native.decorated == d and read.anchored_carriers == 8
+        assert (panels.call_count,joint.call_count) == ((0,1) if joint_registers else (8,0))
+        if joint_registers:
+            assert len(read.register_types) == 224
+            for emitted,clique in read.register_types.items():
+                assert {packet.injection[v] for v in emitted} == {packet.injection[v] for v in clique}
+            shared = {packet.injection[v] for arm in read.register_slots for edge in arm for v in edge}
+            assert len(shared) == 40 and not shared.intersection(range(3))
+            # With one extra index, choose at most one of forty private endpoints in EACH carrier.
+            owners = {v:g for g,arms in read.carrier_slots.items() for arm in arms for edge in arm for v in edge}
+            assert len(owners) == 320 and set(Counter(owners.values()).values()) == {40}
+            masks = Counter(mask for mask,_ in packet.spelling.values())
+            assert all(masks[packet.spelling[v][0]] == 1 for v in owners)
+            moved = {min(v for v in owners if owners[v] == g) for g in read.carrier_slots}
+            alternative = packet.injection | dict.fromkeys(moved,60)
+            assert set(alternative.values()) == set(range(61))
+            for start in range(0,len(raw),30):
+                names = {abs(lit) for _,a,b in raw[start:start+30] for lit in (a,b)}
+                assert len({owners[v] for v in names if v in owners}) <= 1
+                assert len({alternative[v] for v in names}) == 60
+            assert all(60 not in {alternative[q] for q in B} for e,B in read.register_types.items() if moved.intersection(e))
         placements,rival = verify_received(read,packet,quantities)
         selected = read.projected.selected
         assert selected != rival and len(read.projected.union) == 32 and len(read.projected.common) == 24
         cutoff = 45*len(native.raw.stars)/16
         n,old = rescore(path,decision.prior[0])
-        assert old == decision.prior[1] and rescore(path,decision.chosen[0]) == (n,0)
+        assert old == decision.prior[1] and decision.chosen[1] == 0
+        checked = [decision.prior,decision.chosen]
         different = sum(read.exterior(selected)[v] != read.exterior(rival)[v] for v in read.colors)
         compares = []
         for label,fix in ((selected,selected),(rival,selected),(rival,rival)):
             costs = []
             for b in (0,1):
                 word,cost = native.word(read.exterior(label),b,fixed_pivots=read.pivots(fix))
-                assert rescore(path,word) == (n,cost)
+                checked.append((word,cost))
                 costs.append(cost)
             compares.append(tuple(costs))
         assert compares[0] == compares[2] == (0,0) and min(compares[1]) > 0
@@ -119,21 +173,24 @@ def compare(quantities,folder):
         forest = forest_word(pairs)
         assert parity_error(pairs,forest) > 0
         witness,cost = native.word(forest,0)
-        assert cost == 0 and rescore(path,witness) == (n,0)
+        assert cost == 0
+        checked.append((witness,cost))
+        assert literal_scores(path,[word for word,_ in checked]) == (n,[cost for _,cost in checked])
         print('Signed raw file',digest,'old multiplicities',quantities,'clauses',n,'cutoff',cutoff,
               'prior',old,'selected/stale/recoordinated',compares,'forest',cost,'measured signed placements',
               placements,'raw cut',sorted(read.projected.removed),'changed raw sites',different,
-              'selected',selected,'binary/accepted lengths/count/carrier panels',binary.call_count,lengths,count.call_count,panels.call_count,
+              'selected',selected,'binary/accepted lengths/count/local panels/joint panels',binary.call_count,lengths,count.call_count,panels.call_count,joint.call_count,
               'tried divisors',len(attempted[0]),'incumbent rejection',rejections[0],'signed matches',signed_match.call_count,
               'nine full rescored words',flush=True)
         aligned.append((selected,different,old,tuple(compares),placements))
-        del read,native,decision,pairs,word,witness
+        del read,native,decision,pairs,word,witness,checked
     assert aligned[0] == aligned[1]
     return aligned[0]
 
 
 if __name__ == '__main__':
     with TemporaryDirectory(prefix='raw-six-signs-') as root:
-        a = compare((3,2),root)
-        b = compare((2,3),root)
-    assert a[0] != b[0]
+        for joint_registers in (False,True):
+            a = compare((3,2),root,joint_registers=joint_registers)
+            b = compare((2,3),root,joint_registers=joint_registers)
+            assert a[0] != b[0]

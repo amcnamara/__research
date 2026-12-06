@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import networkx as nx
 
 from choosing_pivot_polarities_before_exterior_pairs import forest_word,parity_error
+from common_index_registers_on_weighted_sat_endpoint_files import forced_register_types,joint_carrier_measures,shared_register_order
 from observing_signed_sat_banks_on_disjoint_index_pairs import one_panel
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from reading_a_projected_sat_hole_pair_after_rank_deletion import projected_hole_pair
@@ -21,6 +22,9 @@ class RawTriangleRead:
     observations: dict
     laws: dict
     anchored_carriers: int
+    register_slots: tuple
+    register_types: dict
+    carrier_slots: dict
 
     def exterior(self,label):
         return self.padding | self.projected.common[label]
@@ -72,6 +76,7 @@ def read_six_placements(native, *, alphabet):
     records = []
     padding_pairs = {}
     patterns = {}
+    calibrations = []
     for start in range(0,len(native.raw.rows),30):
         signed = {}
         touches = set()
@@ -88,6 +93,9 @@ def read_six_placements(native, *, alphabet):
                     raise ValueError("an observed padding sign changed")
                 touches.update((a,b))
                 signed[a,b] = int(p<0)
+        if row is None and len(touches) == 60:
+            calibrations.append(tuple(sorted(signed)))
+            continue
         if row is None or len(touches) != 58:
             raise ValueError("expected two target and fifty-eight padding names")
         join.union(*touches)
@@ -100,11 +108,18 @@ def read_six_placements(native, *, alphabet):
     groups = {}
     anchor = []
     reference_records = {}
+    carrier_patterns = {g:{pattern for _,pattern in entries} for g,entries in carriers.items()}
+    register_slots,references,selected_pairs,types = (),{},{},{}
+    if calibrations:
+        types = forced_register_types(calibrations)
+        registered = {g:patterns for g,patterns in carrier_patterns.items()
+                      if any(edge in types for pattern in patterns for edge,_ in pattern)}
+        register_slots,references,selected_pairs = shared_register_order(registered,types)
     for group,entries in carriers.items():
         shared_names = None
         shared_pairs = None
         touched = {v for (_,x,y,_,_),_ in entries for v in (x,y)}
-        for padding in {pattern for _,pattern in entries}:
+        for padding in carrier_patterns[group]:
             pairs = {e for e,_ in padding}
             names = {v for e in pairs for v in e}
             shared_pairs = pairs if shared_pairs is None else shared_pairs & pairs
@@ -113,10 +128,12 @@ def read_six_placements(native, *, alphabet):
             raise ValueError("a carrier has no signed reference pair")
         if len(shared_names) == 57 and touched == target:
             anchor.append(group)
-        reference = min(shared_pairs)
-        orientation = {padding:dict(padding)[reference] for padding in {q for _,q in entries}}
+        reference = references.get(group,min(shared_pairs))
+        orientation = {padding:dict(padding)[reference] for padding in carrier_patterns[group]}
         first = dict(entries[0][1])
-        chosen = tuple(sorted(e for e in shared_pairs if first[e]^first[reference] == bit)[:10] for bit in (0,1))
+        chosen = selected_pairs.get(group)
+        if chosen is None:
+            chosen = tuple(sorted(e for e in shared_pairs if first[e]^first[reference] == bit)[:10] for bit in (0,1))
         if any(len(arm) != 10 for arm in chosen):
             raise ValueError("ten measured permanent records are needed in each arm")
         for pattern,phase in orientation.items():
@@ -129,7 +146,14 @@ def read_six_placements(native, *, alphabet):
     if len(anchor) != 1:
         raise ValueError("the fifty-seven universally cooccurring anchor names are ambiguous")
     colors = forced_three_colors(graph.subgraph(target))
-    laws,supports,parents,fresh = measured_carrier_laws(groups,reference_records,anchor[0],colors)
+    if calibrations:
+        if references.keys() != groups.keys()-{anchor[0]}:
+            raise ValueError("a non-anchor carrier lacks a common set of twenty observed index pairs")
+        anchored = {g:reference_records[g] for g in references}
+        measures = joint_carrier_measures(groups,anchored,register_slots,colors)
+        laws,supports,parents,fresh = embedded_fresh_measures(measures)
+    else:
+        laws,supports,parents,fresh = measured_carrier_laws(groups,reference_records,anchor[0],colors)
     projected = projected_hole_pair(laws,layers=3)
     back = {}
     for j,arms in enumerate(projected.banks):
@@ -149,7 +173,8 @@ def read_six_placements(native, *, alphabet):
     padding = forest_word(signed)
     if parity_error(signed,padding):
         raise ValueError("the padding pairs are inconsistent")
-    return RawTriangleRead(native,projected,colors,padding,fixes,laws,len(reference_records)-1)
+    return RawTriangleRead(native,projected,colors,padding,fixes,laws,len(reference_records)-1,
+                           register_slots,types,selected_pairs)
 
 
 def six_placement_words(path, *, alphabet):

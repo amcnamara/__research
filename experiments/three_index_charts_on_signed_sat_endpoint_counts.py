@@ -53,9 +53,11 @@ class IndexChart:
         return ordinary_rows(tuple(enumerate(self.frames)))
 
 
-def indexed_hole_chart(quantities, *, all_six=False):
+def indexed_hole_chart(quantities, *, all_six=False, joint_registers=False):
     if tuple(sorted(quantities)) != (2,3):
         raise ValueError("expected two signed multiplicities of total degree five")
+    if joint_registers and not all_six:
+        raise ValueError("common registers require the all-six inventory")
     data,source,base_spelling = two_domain_graph(with_matching_probes=True,with_index_chart=True)
     sites,pairs,flips,_,matching = data
     rng = Random(130141)
@@ -73,9 +75,9 @@ def indexed_hole_chart(quantities, *, all_six=False):
             occupied.add(mask)
     domain,forced = source[0]
 
-    def make_pad(queries,side,i,j):
+    def conditional_pad(conditions,i,j):
         optional = domain
-        for q in queries:
+        for q,side in conditions:
             optional &= domain ^ forced[q] if side else forced[q]
         assert optional
         # A nonempty optional change gives a proper positive-noise token on every named arm.
@@ -90,6 +92,9 @@ def indexed_hole_chart(quantities, *, all_six=False):
         injection[a],injection[b] = i,j
         spelling[a],spelling[b] = (masks[0],ga),(masks[1],gb)
         return a,b,(first != masks[0]) ^ (second != masks[1]) ^ ga ^ gb
+
+    def make_pad(queries,side,i,j):
+        return conditional_pad(((q,side) for q in queries),i,j)
 
     # Ordinary carriers use 14 compulsory pairs on each arm. The two replaceable
     # pairs share their index pair and never occur together.
@@ -167,6 +172,9 @@ def indexed_hole_chart(quantities, *, all_six=False):
                     append('anchor',q,bit,e,i,(i+1)%3)
                 covered.update((a,b))
     assert covered == sites
+    if joint_registers:
+        from common_index_registers_on_weighted_sat_endpoint_files import register_events
+        events.extend(register_events(conditional_pad,menus))
 
     def genuine(q,arm,a,b,h):
         x,g = spelling[a]
