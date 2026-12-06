@@ -1,12 +1,15 @@
 """One original width-three address proof with a pivot that actually changes its name."""
 
 from itertools import combinations
+from dataclasses import replace
 
 from check_literal_gate_extraction_on_the_numbered_half_clique_host import check_native_proof
 from coloring_certificates_on_numbered_half_clique_clauses import (
     adjacency_lists, charge_arm, export_native_proof,
 )
-from resolution_addresses_on_signed_half_clique_rows import address_proof, replay, resolution_cubes
+from resolution_addresses_on_signed_half_clique_rows import (
+    address_proof, replay, resolution_cubes, validate_schema,
+)
 from triangle_refutations_on_joined_half_clique_permissions import sorter_upper_rows, triangle_arms
 from width_three_consequences_of_numbered_clique_panels import (
     LiteralGateProof, NumberedCliqueInput, internal, public_host,
@@ -99,6 +102,16 @@ def main():
     data, cert, hidden, varying, masks, word, printed = fixture()
     host, n = data.host, data.n
     source = address_proof(data, cert, (hidden,))
+    for invalid in (replace(source, truth=1),
+                    replace(source, definitions=((source.truth, "and", 1, 2),)),
+                    replace(source, instructions=(("A", (1,)),)),
+                    replace(source, instructions=(("R", 0, 0, 0),)),
+                    replace(source, instructions=(("A", -1),))):
+        try:
+            validate_schema(invalid, host)
+        except ValueError:
+            continue
+        raise AssertionError("an invalid proof description passed validation")
     cubes = list(resolution_cubes(source, host))
     named = list(resolution_cubes(address_proof(data, cert), host))
     assert len(cubes) == 2 and len(named) == 1

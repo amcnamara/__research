@@ -16,6 +16,39 @@ class AddressProof:
     width: int
 
 
+def validate_schema(schema, host):
+    """Check the DAG, axiom addresses and freshness before interpreting source signs."""
+    physical = len(host.fields) + 3*len(host.permissions)
+    row_count = len(host.clauses) + 8*len(host.permissions)
+    if schema.truth <= physical or schema.width < 0 or not schema.instructions:
+        raise ValueError("invalid fresh truth constant, width or empty program")
+    fresh = {schema.truth}
+    extension = {frozenset((schema.truth,))}
+    for g, op, a, b in schema.definitions:
+        if (g <= physical or g in fresh or op not in ("and", "or") or
+                any(not (0 < abs(v) <= physical or abs(v) in fresh) for v in (a, b))):
+            raise ValueError("gate is not a fresh definition on earlier names")
+        fresh.add(g)
+        extension.update(map(frozenset, gate_axioms(op, a, b, g)))
+    for i, instruction in enumerate(schema.instructions):
+        if instruction[0] == "A" and len(instruction) == 2:
+            row = instruction[1]
+            if isinstance(row, int):
+                if not 0 <= row < row_count or schema.width < 3:
+                    raise ValueError("invalid original address or axiom width")
+            else:
+                clause = frozenset(row)
+                if (clause not in extension or len(clause) > schema.width or
+                        any(-x in clause for x in clause)):
+                    raise ValueError("invalid fixed extension axiom")
+        elif instruction[0] == "R" and len(instruction) == 4:
+            _, a, b, pivot = instruction
+            if not (0 <= a < i and 0 <= b < i and pivot >= 0):
+                raise ValueError("invalid parent index or pivot")
+        else:
+            raise ValueError("unrecognized address instruction")
+
+
 def address_proof(data, certificate, unnamed=(), width=3):
     """Replace the complete output clauses by leaf addresses and fixed parent indices."""
     steps = certificate.proof.steps
@@ -56,6 +89,7 @@ def address_proof(data, certificate, unnamed=(), width=3):
 
 def replay(schema, host, graph):
     """Reconstruct a complete signed proof from its fixed addresses on this permission word."""
+    validate_schema(schema, host)
     suffix = tuple(host.printed_permissions(graph))
     start = len(host.clauses)
     proof = Proof((), ())
@@ -85,6 +119,7 @@ def resolution_cubes(schema, host):
     A two-bit mask gives the possible on/off signs of a literal under its own source
     coordinate. The same private name can also occur with a fixed sign on other leaves.
     """
+    validate_schema(schema, host)
     start = len(host.clauses)
     count = len(host.permissions)
     suffix = tuple(host.printed_permissions([0]*count))
