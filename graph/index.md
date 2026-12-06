@@ -4,6 +4,8 @@
 
 Signed service projection followed by matching distinct requests gives a polynomial-time old assignment with at most twice the simplified matching deficiency plus the number of empty occurrences. The measured two-bank comparison verified both complete native words. [Multiplicity and native transfer](../branches/distinct-fork-requests-and-native-sat-words.md)
 
+Splitting each three-choice high at its two-port parity identifies the exact number of omitted independent representatives as $r+j$. Here $r$ counts central fork lows and $j$ counts paths between two attachments. Orienting the four noncentral edges of each fork cell constructs a gauge in the selected affine fiber with sharp transported loss $r$. [Proof and checks](../branches/binary-fork-clauses-on-two-link-signed-sat-sources.md#sharp-loss-after-transporting-a-separating-parity-seed)
+
 Eliminating each signed nonfork tree leaves one boundary disjunction. Cyclic components absorb their requests. On the expanding two-link construction this yields five binary clauses per four forks with three satisfying choices. The original one-slot deficit is r and the parent-pinned separator costs at least 2^(2r−1). Signed recovery, 2-SAT, and the established private completion give two perfect complete-inventory words. [Two-link proof and literal scores](../branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)
 
 Fresh folded neighbor frequencies now supply the satisfying-bit statistic used by the signed degree-five reconstruction. The domain-conditioned channel entropy and a local bound on ambiguity control the measurement under the accepted trims. [Measured signed site entropies](../branches/reading-signed-sat-site-frequencies-from-folded-transition-entropy.md)
