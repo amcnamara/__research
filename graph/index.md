@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The exact fifteen-copy signed five-use SAT print reveals every matching incidence and cyclic shore. A recovered maximal matching gives loss at most 1/475 on every output. At six connected cells the two prior phase searches fall back to a single failed choice and the new word scores zero. [Received matching inverse](../branches/recovering-the-matching-and-a-boolean-word-from-the-fixed-phase-sat-print.md) · [Full-rank phase comparison](../branches/where-both-ternary-phase-enumerations-miss-the-recovered-sat-word.md)
+
 Disjoint observed index slots preserve the original conditional distances. The resulting three-layer signed graph passes its balanced components and endpoint masses to the ranked union and multiplicity inverse. A triangle plus spokes lifts the selected old labels to every physical index. [Signed descent, tight panel count and native files](../branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
 
 The original greedy buffered SAT interface realizes Barahona's magnetic-field independent-set energy at its fixed cold weight. A second integer penalty separates all independent cardinalities in one exact count. Subdivided cubic edges with paired ornaments distinguish the uniform and erased-frame measures on the same hard family. [Proof and verified native lift](../branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
