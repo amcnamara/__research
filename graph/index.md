@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Kőnig's matching–cover equality makes the decision on two cliques the increasing dual of perfect matching on the missing cross edges. Swapping the two binary gates and the constants preserves every internal NOT. [Graph projection](../branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md) · [Lean gate semantics](../lean/MatchingHalfCliqueDual.lean)
+
 The projected seven-point fibers, concentration of the number of missed clauses and the signed full-tuple coupling give the optimized complete dyadic cost of the acquired SAT character. The physical reader preserves the specified exterior while filling all pivots and private bits. Two finite streams with identical unsigned addresses and pair XORs had optimized costs 84 and 336. [Proof and literal maps](../branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
 
 The variable-gap monotone theorem, amplification over two permutation orbits, and the rank-preserving insertion give a circuit-independent matching distribution. Its entire support is read by a polynomial circuit at the next inversion budget. [Construction and quantitative separation](../branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md)

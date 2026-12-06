@@ -1,5 +1,7 @@
 # Research frontier
 
+At \(q=\lfloor\log_2 w-3\log_2\log_2 w\rfloor\), the two-clique restriction of HALF-CLIQUE already requires size \(2^{\Omega((\log w)^{3/2})}\). This polynomial-time subclass leaves the unrestricted circuit threshold for the NP-complete language unresolved. [Size bound and exact input convention](branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md)
+
 Both native orientations of the fixed diagonal odd word fail above the independently verified large-\(uv\) threshold, even on explicit satisfiable sources. A constructor seeking coverage there must change the center, the right support, or the word family. The narrower interval concerns this particular diagonal construction. [Strict thresholds, legal realizations and measured orientations](branches/the-common-left-question-at-the-optimized-odd-sat-crossing.md)
 
 The simple-clause dyadic calculation prices both exterior orientations at their true optimized pivots. Multiple forbidden corners on one unsigned old scope can give a three-point repair constant on a designated coordinate. Test its joint conditional price on the original signed inputs, including whether the same aggregate incompatible mass permits opposite passing verdicts. The tight simple-clause transition has a separate independent audit. [Simple-clause bound and two-printer countercontrols](branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
