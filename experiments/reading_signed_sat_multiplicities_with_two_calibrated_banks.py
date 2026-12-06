@@ -154,6 +154,11 @@ def exterior_at_local_labels(packet, center):
     def bit(row, v):
         return center[v] ^ (repairs[row] == v)
 
+    return exterior_at_received_bits(packet, bit)
+
+
+def exterior_at_received_bits(packet, bit):
+    """Solve the observed parity demands for one allowed point on each old scope."""
     equations = list(packet.padding)
     for row, edges in packet.triangles:
         for edge, r in edges:
@@ -180,7 +185,7 @@ class NativeComparison:
     readouts: dict
 
 
-def numbered_occurrence_comparisons(printed, *, additional_centers=None):
+def numbered_occurrence_comparisons(printed, *, additional_centers=None, additional_sections=None):
     """Yield all recognized physical and quotient charts, with both complete words per rule."""
     printed = tuple(map(tuple, printed))
     record, decorated = record_from_native(printed)
@@ -210,9 +215,20 @@ def numbered_occurrence_comparisons(printed, *, additional_centers=None):
             word = choose(packet.counts)
             if word is not None:
                 centers[name] = word
+        sections = {name: (name, exterior_at_local_labels) for name in centers}
+        for name, (base, read) in (additional_sections or {}).items():
+            if name in sections or base not in centers:
+                raise ValueError("each added section needs a new name and a computed center")
+            sections[name] = base, read
         readouts = {}
-        for rule, center in centers.items():
-            values = exterior_at_local_labels(packet, center)
+        for rule, (base, read) in sections.items():
+            try:
+                values = read(packet, centers[base])
+            except ValueError:
+                if rule in centers:
+                    raise
+                # An optional section can require a smaller family of measured packets.
+                continue
             bits = {v: values[coords[v][0]] ^ coords[v][1] for v in sites}
             readouts[rule] = tuple(complete_literal_word(printed, record.rows, decorated, physical, stars,
                                                          {v: b ^ flip for v, b in bits.items()})

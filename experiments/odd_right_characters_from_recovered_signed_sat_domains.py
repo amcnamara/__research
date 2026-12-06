@@ -8,6 +8,9 @@ from charged_quartet_cuts_on_expanding_sat_sources import closest_numbered_word
 from merging_differently_trimmed_queries_on_twin_sat_sites import oriented_alias_classes, twin_numbered_word
 from odd_right_labels_for_conditioned_folded_sat_queries import SharedRightCharacters
 from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+from reading_signed_sat_multiplicities_with_two_calibrated_banks import (
+    exterior_at_received_bits, numbered_occurrence_comparisons,
+)
 from reading_union_labels_on_punctured_folded_sat_scopes import punctured_domain_relations
 from words_for_five_distinct_neighbors_of_a_repeated_sat_pair import repeated_pair_old_word
 
@@ -24,6 +27,35 @@ def odd_word_at_points(words, points):
         for site, value in values.items():
             result[site] ^= value
     return result
+
+
+def calibrated_odd_exterior(packet, center):
+    """Compose saved local solutions at the same received center on a one-moving-triple chart."""
+    model = SharedRightCharacters(packet.counts.elements(), center)
+    if model.patched or any(len(allowed) != 7 for allowed in model.allowed.values()):
+        raise ValueError("the comparison requires one forbidden corner on each measured scope")
+    sections = {}
+    axes = {}
+    for row in packet.counts:
+        scope = tuple(sorted(map(abs, row)))
+        axes[row] = {v: i for i, v in enumerate(scope)}
+        sections[row] = model.right_labels([scope])
+    # Each local list has one or three elements. A singleton repeated three
+    # times still contributes once, as does the received gauge on every site.
+    size = max(map(len, sections.values()))
+    evaluations = {}
+    for j in range(size):
+        def bit(row, v):
+            points = sections[row]
+            return (points[j % len(points)] >> axes[row][v]) & 1
+        evaluations[j] = exterior_at_received_bits(packet, bit)
+    return odd_word_at_points(evaluations, tuple(range(size)))
+
+
+def numbered_calibrated_character_pairs(printed):
+    """Compare the ordinary and odd right words at the unchanged measured majority center."""
+    return numbered_occurrence_comparisons(
+        printed, additional_sections={"odd": ("weighted", calibrated_odd_exterior)})
 
 
 def recovered_odd_exterior(original, relations, old, *, repetitions):
