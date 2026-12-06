@@ -6,6 +6,7 @@ from itertools import permutations
 
 from networkx.utils import UnionFind
 
+from fixed_gauge_rainbow_sat_from_bounded_three_dimensional_matching import block_word
 from inverting_the_fifteen_copy_fixed_phase_matching_print import recovered_print
 
 
@@ -51,6 +52,7 @@ class MatchingWordReader:
                 i = begin + 12*j
                 banks[root][variable].update((mapping[i:i+6], mapping[i+6:i+12]))
 
+        self.copy_of_root = {root: copies[root] for root in banks}
         self.banks = defaultdict(lambda: defaultdict(set))
         component_elements = defaultdict(set)
         for root, element in set(private_owner.values()):
@@ -75,6 +77,23 @@ class MatchingWordReader:
                 self.row_owner.append((copies[root], element))
             else:
                 self.row_owner.append(None)  # A padding transversal has zero or three private owners.
+
+    def realize_copy_selections(self, selections):
+        """Extend one complete source selection per recovered copy, with unrestricted padding cost."""
+        if selections.keys() != self.banks.keys():
+            raise ValueError("expected one selection on every recovered compact copy")
+        for group, choices in selections.items():
+            if choices.keys() != self.banks[group].keys() or any(b not in (0, 1) for b in choices.values()):
+                raise ValueError("expected one selection bit per recovered triple of the component")
+        normalized = {}
+        for element, level, mapping in self.chart.pieces:
+            chosen = selections[self.copy_of_root[mapping[0]]]
+            roles = tuple(chosen[v] for v in self.chart.scopes[element])
+            bits, _ = block_word(roles, level)
+            for name, bit in zip(mapping, bits, strict=True):
+                if normalized.setdefault(name, bit) != bit:
+                    raise ValueError("two owners disagree on their shared bank")
+        return {name: bit ^ self.chart.gauge[name] for name, bit in normalized.items()}
 
     def decode(self, word):
         if self.chart.gauge.keys() != word.keys() or any(bit not in (0, 1) for bit in word.values()):
