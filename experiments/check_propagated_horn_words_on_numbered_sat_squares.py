@@ -1,5 +1,6 @@
 """Measure forced third colors, irreducible Horn clauses, and complete numbered SAT words."""
 
+from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
 from itertools import product
@@ -21,6 +22,13 @@ from propagating_color_lines_on_numbered_sat_squares import (
 )
 from signed_cocircuits_on_numbered_sat_fork_planes import measured_color_solution
 from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
+from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
+
+
+RAW_FILES = {
+    'forced-horn-bare.rows': (32665560,'9a7eaba5d35d1276e0a3a9d661a126c75b9e21a45ab35f1ccf310734c65e6858'),
+    'forced-horn-decorated.rows': (42981000,'1e717c8dc6a5028bebc27f9a4d5c38f4f203bf011fe19b1480bad4cdea297cd0'),
+}
 
 
 def family(k, *, extras=None):
@@ -124,6 +132,64 @@ def obstruction_controls():
         print('Rejected satisfiable geometry',reason,len(enc.rows),price,flush=True)
 
 
+def signed_gap():
+    n = 9
+    pos = family(1,extras=False)
+    _,m = marks_from_slopes(n,pos)
+    a,b = forced_functionals(m)
+    colors = [(a>>v & 1) | (2*(b>>v & 1)) for v in range(n)]
+    rings = scopes = None
+    for negative in (False,True):
+        rows = family(1,extras=negative)
+        edges,marks,program,enc = old_source(n,rows)
+        if rings is None:
+            rings = enc.rings
+        else:
+            enc = binary_ring_reprint(enc.original,allow_repeated_sites=True,ring_orders=rings)
+        current = Counter(tuple(sorted(map(abs,row))) for row in enc.rows)
+        if scopes is None:
+            scopes = current
+        assert scopes == current and len(enc.rows) == 83220
+        _,price = coherent_word(enc,program,n,edges,marks,colors)
+        assert price == 6*negative
+        if not negative:
+            counts,_,_,_ = ordered_ring_ports(enc)
+            fixed = BinaryLowSource(counts).cost(priced_fork_word(counts,1,fixed_basis=True))
+            assert fixed >= 1
+        print('Matched old scopes, negative, coherent cost and positive greedy loss',
+              len(enc.rows),negative,price,fixed,flush=True)
+    eps = Fraction(1,2**40)
+    mu,c = (Fraction(i,2**57) for i in (405989817103029675,672210690907149225))
+    bound = (mu-Fraction(15,2**26)-915*(3*eps+5*eps/(1-eps))-Fraction(45,16)/(1-eps))/c
+    assert Fraction(3,8)**8 < bound and 8*75*2774 == 1664400
+
+
+def signed_gauges():
+    _,marks = marks_from_slopes(9,family(1))
+    width = 30
+    rng = Random(82741)
+    for _ in range(8):
+        operations = [rng.sample(range(2*width),2) for _ in range(6*width)]
+        def mix(x):
+            for a,b in operations:
+                x ^= (x>>a & 1)<<b
+            return x
+        origin = rng.getrandbits(2*width)
+        holes = []
+        for h,color in marks.items():
+            a,b = mix(h),mix(h<<width)
+            vals = {a: color & 1,b: color>>1,a^b: (color & 1)^(color>>1)}
+            rays = list(vals)
+            rng.shuffle(rays)
+            holes.append({v: vals[v]^((origin&v).bit_count()%2) for v in rays})
+        rng.shuffle(holes)
+        record = {}
+        point = measured_color_solution((),holes,forced_functionals,record)
+        assert all(any((point&v).bit_count()%2 != c for v,c in row.items()) for row in holes)
+        assert record['forced_outside'] == 1 and record['ternaries'] == 2
+    print('Eight scrambled, translated and independently reframed signed 84-plane systems.',flush=True)
+
+
 def emit(folder,seed,repeats):
     *_,enc = old_source(9,family(1))
     def fits(counts):
@@ -148,11 +214,24 @@ def receive(path):
     print('Public file entry',path.name,result.costs,hashes,flush=True)
 
 
+def compare(path,bank_only):
+    report = audit_native_file(path,RAW_FILES,'propagated',
+                               {'slopes':slope_fork_word,'propagated':forced_fork_word},bank_only)
+    assert report['stars'] == 57308
+    if not bank_only:
+        assert report['prices']['propagated'] == (0,0)
+    print('Final raw comparison',path.name,report,flush=True)
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 5 and sys.argv[1] == '--emit':
         emit(Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] == '--receive':
         receive(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] in ('--bank','--compare'):
+        compare(Path(sys.argv[2]), sys.argv[1] == '--bank')
     else:
         logical_checks()
         obstruction_controls()
+        signed_gap()
+        signed_gauges()
