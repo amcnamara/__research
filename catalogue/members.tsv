@@ -4106,6 +4106,10 @@ branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md	947
 branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md	947
 branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md	947
 branches/native-passage-and-repair-on-a-buffered-sat-annulus.md	947
+branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md	947
+experiments/repairing_scrambled_signed_sat_banks_at_fixed_bundle_parities.py	947
+experiments/check_scrambled_five_bundle_sat_repairs_on_both_numbered_printers.py	947
+decision/repair-scrambled-five-bundle-sat-banks-at-the-original-parities	947
 experiments/repairing_named_parity_fibers_at_the_original_sat_verifier.py	947
 experiments/check_uniform_frame_buffered_sat_parity_fibers.py	947
 decision/retain-all-spin-fibers-under-uniform-buffered-sat-frame-averaging	947

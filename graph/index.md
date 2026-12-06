@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+On a repeated five-bundle complete graph the 150 named sites form a single pair component and every uncorrected four-color opposition section fails. Acquired group bank halves and solved pair-sign equations still yield a strict physical witness at the same observed parities. [Theorem and original printer tests](../branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
+
 Family 1878. Every optimal cell fails a home-only OR clause. The exact four boundary distance tables and the recovered cycle give sharp best and worst edit costs, including a free global complement. [Proof and reconstruction](../branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
 
 Family 1878. The anonymous fifteen-copy matching inverse and the binary partial-bank prices yield a minimum-loss named word on every unary-anchored path and cycle. At ten triples both completed native words cost 75, and the best old section costs 90. [Exact weak loss on paths and cycles](../branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)

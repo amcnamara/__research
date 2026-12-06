@@ -1,5 +1,7 @@
 # Research state
 
+When each thirty-site group in the received SAT stars has a consistent unordered bank split and compatible signed site switches, a polynomial repair preserves every observed spin and pinned name under arbitrary within-bank pairings. Two-free and one-free stars cost at most 2267/1200 and 109/15 each in the constructive expectation. On a scrambled five-bundle input, a genuine word with 163 failures repaired to 77 at cutoff 151.875 on both printers. [Proof and original inputs](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
+
 **December 6, 2026 · Edits after an exact NAE solution.** On the simple five-use ring of k cells, put d=floor(k/16)+1. The most favorable exact tie requires exactly d named edits to pass SAT. The least favorable tie requires 3d even with free complementation, or 4d in its prescribed orientation. Repeated site pairs identify the homes from received clauses. A minimum-distance repair scores 59 at the 64-cell cutoff of 60 on both complete prints. [Proof and word construction](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
 
 Every unary-anchored matching path or cycle has an exact optimum over all private bits on the signed SAT print. On a ten-triple path the best of all 1,024 old nominations loses 90 regular rows, and a single change of phase level attains 75. Both already pass. The same absolute costs were scored on both full native words. [Component formulas and received algorithm](branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)

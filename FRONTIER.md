@@ -1,5 +1,7 @@
 # Research frontier
 
+Exact scrambled-bank calibration now admits concrete passing SAT repairs on a 54-pivot K5 where the elementary cost estimate is inconclusive. The one-corruption examples still pass with the earlier clean word and a blind single-omission refit. A robust extension would need an acquired signed frame at a genuinely positive error density and new verifier coverage. [Constructive bound and both controls](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
+
 **December 6, 2026 · Repairing the exact NAE face.** Sublinear named edits from even the best exact NAE optimizer cannot attain the original cutoff on the growing simple five-use ring. The optimum linear price is attained from received clauses and can triple for a supplied unfavorable tie with free complement. A general SAT constructor remains open. [Distance and two-printer evidence](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
 
 Matching paths on \(2k\) vertices have optimum \(15k\) on the regular print versus \(15(k+1)\) for the best common-level nomination. Odd paths and all cycles admit a best nominal word attaining the unrestricted optimum. This resolves exact optimization on unary-anchored binary sources. The earlier public word already passes on the entire class. [Received construction and literal comparisons](branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
