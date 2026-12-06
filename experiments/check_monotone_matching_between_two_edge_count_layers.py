@@ -152,6 +152,25 @@ def check_upper(side):
     return tests
 
 
+def shared_not_controls(maximum):
+    tests = 0
+    for side in range(1, maximum + 1):
+        total = side * side
+        modulus = (3 * total + 3) // 4
+        for weight in range(total + 1):
+            low = weight % modulus
+            high = low + modulus
+            inverted_threshold = weight < high
+            for bit in (0, 1):
+                if not bit <= weight <= total - (1 - bit):
+                    continue
+                other_weight = weight - bit
+                opposite = (inverted_threshold and other_weight >= low) or other_weight >= high
+                assert opposite != bit
+                tests += 1
+    return tests
+
+
 if __name__ == "__main__":
     for side in range(1, 5):
         print("Side, visible weight sets, dense checks", side, check_layer_families(side), check_upper(side))
@@ -159,3 +178,4 @@ if __name__ == "__main__":
         print("Two exact weights", side, high, "core", core, two_layers(side, core, high))
     assert residue_forces_core(5, 3, 12)
     assert not residue_forces_core(5, 3, 13)
+    print("Complement rails from one shared inversion", shared_not_controls(80))

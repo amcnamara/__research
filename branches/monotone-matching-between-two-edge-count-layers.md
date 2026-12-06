@@ -36,6 +36,13 @@ For \(M>n^2/2\) and \(k\ge3\), every \(L_u>n\). The only possible greater visibl
 \]
 Here the maximum lower endpoint is \(L_1=n+k(k-2)\) and the minimum upper endpoint is \(U_h\). On the five-by-five example these inequalities hold at \(k=3,M=12\) and fail at \(M=13\).
 
+**A single shared NOT gate.** Take even \(n\) and \(M=3n^2/4\). Every residue has at most two possible weights and the zero-NOT lower bound above is \(2^{n^{1/3-o(1)}}\). On a residue with weights \(a<b\), take the single inverted wire \(z=\neg[|X|\ge b]\). For every input position \(i\),
+\[
+      \neg x_i=\big(z\wedge[|X_{\setminus i}|\ge a]\big)
+                  \ \vee\ [|X_{\setminus i}|\ge b]
+\]
+on both promised layers. All \(n^2\) uses share \(z\). With both polarities of every input available, the ordinary polynomial-size bipartite matching circuit can propagate both polarities of every gate using AND and OR. A single-layer residue needs zero inversions. Thus the minimum worst-residue NOT allowance for polynomial-size circuits on this particular decision is exactly one for this sequence, in the asymptotic sense that allowance zero requires superpolynomial size. The prior promise inverter gives the upper, and the new partial-domain lower applies to the scalar output itself. [Shared inversion on unions of Hamming layers](the-price-of-a-public-count-for-shared-negations-on-clique-permissions.md)
+
 ## A polynomial upper near the exact count
 
 Assume \(M>n^2/2\), so a residue has at most two possible weights. At a single known weight \(a\), the threshold “at least \(a\)” on all inputs other than \(x_i\) equals \(1-x_i\). Thresholds use polynomial-size AND/OR circuits. A deterministic polynomial-time bipartite matching algorithm supplies a polynomial-size Boolean circuit. Propagating each gate together with its complement computes the low-layer answer \(S_a\) using only monotone gates on the original inputs. All subsequent uses may share these gates.

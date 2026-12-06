@@ -2,6 +2,8 @@
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
+In testing a separating circuit invariant, grant one threshold inversion shared by every input rail. It reduces the exponential monotone cost on the two-layer matching problem to polynomial size. A proposed transfer through certificates of negative gates must account for that wire. [One shared gate on the same decision](branches/monotone-matching-between-two-edge-count-layers.md)
+
 After projecting the signed fork choices, match the distinct nonempty requests to variables. If the matching misses δ requests and the projection contains z empty occurrences, the completed old word loses at most z+2δ clauses. Both the multiplicities and the literal old loss are checked. [Proof and implementation](branches/distinct-fork-requests-and-native-sat-words.md)
 
 The projected fork formula gives a perfect old word when its surviving requests have arity at most two. The exact-one matching frame rejects the frustrated cells. The parity-transversal followed by frame transport already finds zero on one old numbering and leaves two losses on a second. Comparing that composition on the final native streams remains for resumption. The project-wide pause includes the 07:45 replay and 10:45 work. [Two-link proof and literal scores](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md)
