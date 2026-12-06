@@ -108,18 +108,27 @@ def punctured_domain_relations(supports, repetitions):
     return relations, union
 
 
-def binary_or_retained_numbered_word(printed, old_word=majority_word):
-    """Try both constant pivots and the existing common-label section on the named input."""
-    printed = tuple(tuple(row) for row in printed)
-    source, decorated = record_from_native(printed)
+def first_constant_pivot(source):
+    """Return the first constant pivot and its satisfying exterior on decoded numbered rows."""
     exterior = {abs(v) for _, a, b in source.rows for v in (a, b)}
     for value in (0, 1):
         active = [(a, b) for p, a, b in source.rows if (p < 0) == value]
         bits = named_two_sat(exterior, active)
         if bits is not None:
-            bits.update((s.pivot, value) for s in source.stars)
-            identity = {abs(v): abs(v) for row in printed for v in row}
-            return lift_literal_word(printed, source.rows, decorated, identity, bits, 0)
+            return value,bits
+    return None
+
+
+def binary_or_retained_numbered_word(printed, old_word=majority_word):
+    """Try both constant pivots and the existing common-label section on the named input."""
+    printed = tuple(tuple(row) for row in printed)
+    source, decorated = record_from_native(printed)
+    handled = first_constant_pivot(source)
+    if handled is not None:
+        value,bits = handled
+        bits.update((s.pivot, value) for s in source.stars)
+        identity = {abs(v): abs(v) for row in printed for v in row}
+        return lift_literal_word(printed, source.rows, decorated, identity, bits, 0)
     return retained_numbered_word(printed, old_word)
 
 

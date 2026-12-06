@@ -151,6 +151,12 @@ def private_support_divisor(source):
     return gcd(*(sum(1 for _ in run) for _, run in groupby(sequence)))
 
 
+def opposite_first_exterior(source):
+    """Detect one physical site with opposite signs in the first two numbered stars."""
+    first = {v for _,a,b in source.rows[:30] for v in (a,b)}
+    return any(-v in first for _,a,b in source.rows[30:60] for v in (a,b))
+
+
 def full_block_quotients(source, lengths=None, *, separated=False, replication_power=4):
     """Yield (copy count, signed Quotient) before any search for a passing word.
 
@@ -164,7 +170,10 @@ def full_block_quotients(source, lengths=None, *, separated=False, replication_p
     if lengths is None:
         lengths = registered_block_lengths(len(pivot_ids), separated=separated,
                                            replication_power=replication_power)
-    divisor = private_support_divisor(source)
+    # Every length >1 puts these two pivots in one prototype. A fixed site gauge
+    # cannot give a single exterior type both prototype polarities in that block.
+    singles_only = opposite_first_exterior(source)
+    divisor = 1 if singles_only else private_support_divisor(source)
     for length in lengths:
         if type(length) is not int or length <= 0 or len(pivot_ids) % length:
             raise ValueError("each candidate must be a positive divisor of the pivot count")

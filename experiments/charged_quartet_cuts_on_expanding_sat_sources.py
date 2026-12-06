@@ -136,6 +136,11 @@ def closest_numbered_word(printed, old_word=majority_word, *, read_primary=prima
     def check(exterior):
         return complete_literal_word(printed, source.rows, decorated, identity, stars, exterior)
 
+    return closest_source_word(source,names,old_word,check,read_primary=read_primary)
+
+
+def closest_source_word(source, names, old_word, check, *, read_primary=primary_exterior):
+    """Run the same numbered candidate order with either literal scoring representation."""
     best = check(dict.fromkeys(names, 0))
     if best[1] == 0:
         return best
