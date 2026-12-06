@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Three-connected Horn prism, December 6, 2026.** Signed a8b3366a, 331df7ea and 26ac1cc8. The 49 perfect matchings of the 16-vertex prism gave marked-edge counts 14, 1, 13 and 0 with neither, either and both constraints. Three archive suites checked 104 two-pair choices, 1,620 global words, 1,024 occurrence groupings, 1,655,000 raw clauses and both 132,400-clause work optima. Twelve packed finite words reproduce 0 versus 52/24/24 for both signings. [Proof and complete scores](../branches/two-forbidden-edge-pairs-on-the-signed-horn-prism.md)
+
 **December 6, 2026 · Deficient-row proof selection.** Signed 56a04d17 checked all 512 side-three inputs, all 100 side-five balanced masks, six side-seven masks, nine asymmetric negatives, and thirteen actual native repaired words across 301,320 clauses. One fixed row layout's final propagation detected ten of the 100 side-five masks. [Literal trace and tested scope](../branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)
 
 **December 6, 2026 · Four physical uses and five aligned uses.** Signed b2cc1ca6, 22071111 and cf908998 certify 920 joined profiles and exact old optima at coherent deficiencies 1, 23, 36 and 75. The 257- and 235-clause sources gave two zero-loss native words per printer. The 404-cell degree-six control gave two loss-one words per printer. The prior conditional-mean reader also reached all five reported old optima. [Source, counts and both printer sizes](../branches/physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction.md)

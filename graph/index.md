@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Separate five-column guard budgets and pairing opposite-signed occurrences preserve the exact old SAT optimum on a three-connected circular ladder determined entirely by clause count. Two conflicts can force a rail there. The full raw NO fraction is at least α/1324000, and the same calibrated native verifier accepts the returned witnesses in the binary case. [Prism reduction and actual word scores](../branches/two-forbidden-edge-pairs-on-the-signed-horn-prism.md)
+
 An alternating search selects the rows for an acyclic count circuit. Width-three derivations prove that each column contributes at most one, yielding a checked refutation on every negative matching input. A two-literal fragment model gives the sharp width lower bound with arbitrary definitional extensions. [Graph-dependent matching proof](../branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)
 
 Rao's variable-gap matching Theorem 1 prices the first monotone wire at threshold k−m+1. Installing a full m-by-m graph on unmatched names after freezing that wire leaves an ordinary matching instance with the same output. Iterating the two-block restriction yields the shared-negation bound for total matching. [Rao, September 3 manuscript](https://homes.cs.washington.edu/~anuprao/pubs/matchinglowerbound.pdf) · [Circuit recurrence and formalized maximum-matching installation](../branches/shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching.md)
