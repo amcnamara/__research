@@ -2,6 +2,7 @@
 
 from fractions import Fraction as F
 from itertools import product
+from math import comb
 from random import Random
 
 from identifying_left_queries_from_opposite_folded_banks import consistent
@@ -79,6 +80,32 @@ def noiseless_folded_triangle():
     return tuple(t.bit_count() for t in optional)
 
 
+def partial_section_price(known):
+    """Exact conditional upper price with 60 distinct slots and independent row reversals."""
+    samples = 0
+    total = F(0)
+    for a in range(16):
+        for b in range(16):
+            singles = known-2*(a+b)
+            if not 0 <= singles <= 30-a-b:
+                continue
+            mass = comb(15,a)*comb(15,b)*comb(30-a-b,singles)*2**singles
+            active = [F(comb(15-a,t)*3**(15-a-t),4**(15-a)) for t in range(16-a)]
+            other = [F(0) for _ in range(16)]
+            for i in range(b+1):
+                for j in range(16-b):
+                    other[i+j] += F(comb(b,i)*comb(15-b,j)*3**(15-b-j),2**b*4**(15-b))
+            assert sum(active) == sum(other) == 1
+            total += mass*sum(sum(active[t:])*sum(other[t:]) for t in range(1,16))
+            samples += mass
+    assert samples == comb(60,known)
+    return total/samples
+
+
 if __name__ == '__main__':
     print('Exact crossed-coordinate/Fourier energies',exact_energies(),
           'genuine three-arm optional sizes',noiseless_folded_triangle(),flush=True)
+    prices = tuple(partial_section_price(k) for k in (11,12))
+    assert prices[1] == F(190951137062950295813529,67896487532719432007680)
+    assert prices[1] < F(45,16) < prices[0]
+    print('Coherent partial-section upper prices at eleven and twelve of sixty colors',prices,flush=True)
