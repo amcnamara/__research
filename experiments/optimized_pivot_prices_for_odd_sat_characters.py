@@ -50,31 +50,32 @@ def reference_price(quiet):
     return optimal_bank_price((1-quiet)/4, (1+quiet)/4)
 
 
+def quiet_fraction_at(log_size):
+    first_quiet = ceil(Fraction(log_size-FIRST_EXPONENT, EXPONENT_STEP))
+    return Fraction(LEVELS-min(LEVELS, max(0, first_quiet)), LEVELS)
+
+
 def quiet_interval(mean_failed):
-    def remaining(threshold):
-        first_quiet = ceil((threshold-FIRST_EXPONENT)/EXPONENT_STEP)
-        return Fraction(LEVELS-min(LEVELS, max(0, first_quiet)), LEVELS)
-    return remaining(ALPHA_HI*mean_failed), remaining(ALPHA_LO*mean_failed)
+    return quiet_fraction_at(ALPHA_HI*mean_failed), quiet_fraction_at(ALPHA_LO*mean_failed)
 
 
-def phase_and_print_error():
+def phase_and_print_error(epsilon=Fraction(1, 2**40), *, acquired=True):
     # Under the fixed complete-inverse precision, the endpoint error decreases for u >= 12.
     delta = Fraction(1, LEVELS)
     slot_error = 36*(15*delta)**12 + Fraction(36, 16)*Fraction(3, 35)**12
     assert slot_error < Fraction(1, 10**10)
-    epsilon = Fraction(1, 2**40)
     signed_tv = 3*epsilon + 5*epsilon/(1-epsilon)
-    return 30*slot_error + 915*signed_tv + 15*epsilon
+    return 30*slot_error*acquired + 915*signed_tv + 15*epsilon
 
 
-def price_error(mean_low, mean_high):
+def price_error(mean_low, mean_high, *, log_upper=ALPHA_HI, epsilon=Fraction(1, 2**40), acquired=True):
     """Uniform per-pivot bound over the specified interval of mean failed clauses."""
     if not 0 < mean_low <= mean_high:
         raise ValueError("a positive ordered interval of mean clause counts is required")
     root_upper = isqrt(ceil(mean_high))+1
     attenuation_error = (Fraction(1200, 1)/mean_low**2
-                         + (6+(ALPHA_HI*root_upper+1)/EXPONENT_STEP)/LEVELS)
-    return Fraction(15, 2)*attenuation_error + phase_and_print_error()
+                         + (6+(log_upper*root_upper+1)/EXPONENT_STEP)/LEVELS)
+    return Fraction(15, 2)*attenuation_error + phase_and_print_error(epsilon, acquired=acquired)
 
 
 def all_hot_error(mean_low):
