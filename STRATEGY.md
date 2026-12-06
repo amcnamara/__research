@@ -1,5 +1,7 @@
 # Research strategy
 
+When the specified hot kernel reads only the retained imbalance, conditioning on its label and the measured spins permits averaging the internal pinned names as well. This prices short annuli under the actual sampled law while preserving the separate fixed-frame optimum. [Original uniform-frame comparison](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
+
 After an exact buffered reference draw, price the uniform choice of a named preimage at the original verifier. Two thirty-site endpoint parities leave the optimized mean above 45/16 on a free star. Repairing a single slack site per group can instead preserve the observed spin law and the full hot register while changing passage exponentially. [Conditional calculation and received repair](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
 
 Intersect the measured color tables on parallel endpoint pairs before selecting a Boolean list. Retain the exact choices left at each site, eliminate independent free sites, and test the resulting prime clauses for a common Horn renaming. Free-site degree three alone preserves the original gap-SAT difficulty. [Signed constructor and unrestricted reduction](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)

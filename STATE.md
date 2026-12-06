@@ -1,5 +1,7 @@
 # Research state
 
+Under the specified uniform initial frame and fixed hot preparation, every attained final spin vector on the buffered SAT annulus leaves all named groups independently uniform in their parity fibers. At every height the chance of even strict passage is exponentially small, with an exponentially small lower bound for perfect passage on the original signing. [Uniform-frame proof](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
+
 At every permitted bundle-parity and hot-buffer outcome on long two-face SAT annuli, the efficient original named sampler passes with probability exp(−Θ(P)). A polynomial repair preserves every retained error and pinned bit, attains the exact minimum microscopic loss on each original fiber, and passes on every frame at height at least 13. [Proof and literal cutoff test](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
 
 Signed square constraints can force a color outside every earlier two-value list. On the recovered independent-endpoint family, eliminating the remaining four-valued sites gives ternary Horn implications and two perfect native words. Allowing arbitrary projected Boolean clauses already encodes bounded-occurrence gap SAT with independent sites of degree three. [Construction, hardness and physical words](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)

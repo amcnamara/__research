@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · All-height annular passage under uniform initial framing.** Signed e4880517. Summed 6,144 joint named-word and hot-label atoms at two temperatures, including a truncated label chooser and deterministic as well as mixed preparations. [Exact control](../experiments/check_uniform_frame_buffered_sat_parity_fibers.py)
+
 **December 6, 2026 · Independent fair tapes for positive parallel SAT queries.** Signed 8c1a0175 verifies a5412bbf and b297a613 with 6,994,432 raw permission comparisons, 3,052 independent SAT decisions, all 4,096 joint outputs and 10,416 affine planes. The conditional fresh probability and fixed library success are priced separately. The unconditional and conditional project objectives remain open. [Independent conditional and original-query checks](branches/checking-positive-sat-arguments-on-one-common-fair-tape.md)
 
 **December 6, 2026 · Original native passage after two-face sampling.** Signed 80cb98ff. Checked 128 exact local conditional means, 64 original native draws and 64 repaired full words across two signings and both printers. On the two 438-pivot prints the exact worst fiber misses the strict threshold by 1/8. Both 466-pivot prints pass at the same loss. [Independent literal replay](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
