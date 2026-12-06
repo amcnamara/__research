@@ -143,22 +143,35 @@ def catalogue_isolator(input_count, requirements, named_words, output_count, tap
                for need in requirements]
     counts = sorted_thresholds(circuit, present)
     scale = [counts[0], counts[1], *(counts[1+(1 << (j-2))] for j in range(2, b+1))]
+
+    def responses(seed, j):
+        allowed = [[i for i,label in enumerate(labels) if label < 1 << (b-j)]
+                   for labels in tapes[seed]]
+        flags = [f for group in allowed for f in clip_two(circuit, [present[i] for i in group])]
+        unions = [[circuit.fold(14, (present[i] for i in group if named_words[i] >> e & 1), 0)
+                   for e in range(output_count)] for group in allowed]
+        return flags,unions
+
+    coins = range(input_count, input_count+h)
+    outputs = paid_bucket_readout(circuit, scale, coins, trials, output_count, responses)
+    return circuit, outputs
+
+
+def paid_bucket_readout(circuit, scale, coins, trials, output_count, responses):
+    """Select one common singleton from positive count and bit responses on fair tape inputs."""
+    coins = tuple(coins)
     stride = 2*trials+1
-    max_rank = stride*(b+h) + 2*trials
+    max_rank = stride*(len(scale)-1+len(coins)) + 2*trials
     reached = [[] for _ in range(max_rank+1)]
     emits = [[[] for _ in range(output_count)] for _ in range(max_rank+1)]
-    for seed, tape in enumerate(tapes):
-        tape_test = circuit.fold(8, (input_count+i for i in range(h) if seed >> i & 1), 1)
+    for seed in range(1 << len(coins)):
+        tape_test = circuit.fold(8, (wire for i,wire in enumerate(coins) if seed >> i & 1), 1)
         for j, scale_test in enumerate(scale):
-            allowed = [[i for i, label in enumerate(labels) if label < 1 << (b-j)]
-                       for labels in tape]
-            flags = [f for group in allowed for f in clip_two(circuit, [present[i] for i in group])]
+            flags,output_unions = responses(seed,j)
             cumulative = thresholds(circuit, flags)
             without = [thresholds(circuit, flags[:i]+flags[i+1:]) for i in range(len(flags))]
             arm = circuit.gate(8, (tape_test, scale_test))
             start = stride*(j+seed.bit_count())
-            output_unions = [[circuit.fold(14, (present[i] for i in group if named_words[i] >> e & 1), 0)
-                              for e in range(output_count)] for group in allowed]
             for s in range(2*trials+1):
                 enabled = circuit.gate(8, (arm, cumulative[s]))
                 reached[start+s].append(enabled)
@@ -181,7 +194,7 @@ def catalogue_isolator(input_count, requirements, named_words, output_count, tap
     exact = rank_indicators(circuit, cumulative_ranks[::-1])
     outputs = [circuit.fold(14, (circuit.gate(8, (flag, circuit.fold(14, layer[e], 0)))
                                  for flag, layer in zip(exact, emits)), 0) for e in range(output_count)]
-    return circuit, outputs
+    return outputs
 
 
 def positive_native_word(circuit, host, selected):
