@@ -125,6 +125,7 @@ def receive(path, kind, copies):
             costs = {name: tuple(native_score(printed, names, word) for word, _ in pair)
                      for name, pair in chart.readouts.items()}
             assert all(costs[name] == tuple(price for _, price in pair) for name, pair in chart.readouts.items())
+            assert costs["weighted"] == costs["distinct"] == (35, 35)
             print("Calibrated raw alternatives", chart.length, cutoff, costs, flush=True)
             comparisons.append(chart.length)
             del chart
@@ -167,6 +168,11 @@ def receive(path, kind, copies):
         assert actual == (1, 1)
     if kind == "greedy" and digest in CALIBRATED:
         assert actual == (13921, 13921)
+    if digest in THIN_TWO and kind == "greedy":
+        assert actual == (0, 0)
+    if digest in CALIBRATED and kind in ("bank", "independent"):
+        expected = 238 if kind == "bank" else 22_088
+        assert actual == (expected, expected)
     print("Words",kind,getattr(result,"method","signed triangles"),actual,flush=True)
 
 
