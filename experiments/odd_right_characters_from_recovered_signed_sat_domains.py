@@ -8,6 +8,7 @@ from charged_quartet_cuts_on_expanding_sat_sources import closest_numbered_word
 from merging_differently_trimmed_queries_on_twin_sat_sites import oriented_alias_classes, twin_numbered_word
 from odd_right_labels_for_conditioned_folded_sat_queries import SharedRightCharacters
 from reading_folded_sat_domains_after_support_erasing_trims import retained_primary_word
+from reading_signed_counts_from_punctured_sat_banks import occurrence_weighted_numbered_word
 from reading_signed_sat_multiplicities_with_two_calibrated_banks import (
     exterior_at_received_bits, numbered_occurrence_comparisons,
 )
@@ -31,37 +32,36 @@ def odd_word_at_points(words, points):
 
 
 def calibrated_right_tables(packet):
-    """Get all seven local named evaluations on each received one-moving-triple scope."""
+    """Recover every common allowed point and its named evaluations on a moving triple."""
+    clauses = tuple(packet.counts.elements())
+    model = SharedRightCharacters(clauses)
     scopes = {row: tuple(sorted(map(abs, row))) for row in packet.counts}
-    if not scopes or len(set(scopes.values())) != len(scopes):
-        raise ValueError("the comparison requires one forbidden corner on each measured scope")
-    axes = {row: {v: i for i, v in enumerate(scope)} for row, scope in scopes.items()}
-    allowed = {}
-    names = {row: set() for row in scopes}
-    for row in scopes:
-        hole = sum(int(v < 0) << axes[row][abs(v)] for v in row)
-        allowed[row] = [v for v in range(8) if v != hole]
+    allowed = {scope: sorted(points) for scope, points in model.allowed.items()}
+    names = {scope: set() for scope in allowed}
+    axes = {scope: {v: i for i, v in enumerate(scope)} for scope in allowed}
     for row, edges in packet.triangles:
         for edge, _ in edges:
-            names[row].update(edge)
+            names[scopes[row]].update(edge)
     for edge, row, _, _, _ in packet.probes:
-        names[row].update(edge)
+        names[scopes[row]].update(edge)
 
-    tables = {row: {} for row in scopes}
+    tables = {scope: {} for scope in allowed}
     padding = {}
-    for j in range(7):
+    for j in range(max(map(len, allowed.values()))):
+        chosen = {scope: points[j % len(points)] for scope, points in allowed.items()}
         def bit(row, v):
-            return (allowed[row][j] >> axes[row][v]) & 1
+            scope = scopes[row]
+            return (chosen[scope] >> axes[scope][v]) & 1
         word = exterior_at_received_bits(packet, bit)
-        for row, scope in scopes.items():
-            label = tuple(bit(row, v) for v in scope)
-            tables[row][label] = {v: word[v] for v in names[row]}
+        for scope, points in allowed.items():
+            if j < len(points):
+                label = tuple((chosen[scope] >> i) & 1 for i in range(3))
+                tables[scope][label] = {v: word[v] for v in names[scope]}
         if j == 0:
             padding = {v: word[v] for edge, _ in packet.padding for v in edge}
 
-    original = OriginalClauses(tuple(packet.counts.elements()), {},
-                               [tuple(enumerate(scope)) for scope in scopes.values()])
-    relations = [(scope, tables[row]) for row, scope in scopes.items()]
+    original = OriginalClauses(clauses, {}, [tuple(enumerate(scope)) for scope in allowed])
+    relations = [(scope, tables[scope]) for scope in allowed]
     return original, relations, padding
 
 
@@ -145,10 +145,16 @@ def numbered_domain_character_word(printed, repetitions, old_word=repeated_pair_
     return min((direct, product_word), key=lambda answer: answer[1])
 
 
-def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old_word):
+def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old_word, *, occurrence_weighted=False):
     """Return the best literally scored word from the complete and calibrated sections."""
     printed = tuple(map(tuple, printed))
-    best = numbered_domain_character_word(printed, repetitions, old_word)
+    if occurrence_weighted:
+        if type(repetitions) is not int or repetitions < 4:
+            raise ValueError("the complete domain inverse requires at least four repetitions")
+        best = occurrence_weighted_numbered_word(
+            printed, repetitions, old_word, right_exterior=partial(recovered_odd_exterior, repetitions=repetitions))
+    else:
+        best = numbered_domain_character_word(printed, repetitions, old_word)
     if best[1] == 0:
         return best
     for chart in numbered_calibrated_character_pairs(printed, old_word=old_word):
