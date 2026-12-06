@@ -1,5 +1,7 @@
 # Research frontier
 
+Two separated buffered regions now admit exact planar draws even when identifying their spins produces a nonplanar graph. Determine the cost of extensively many absolute pin regions on the same received interface, including the distinction between a supplied frame and a uniform fresh frame. [Grid width, rare evidence and full-word checks](branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
+
 The first comparable unique SAT lists and the complete seven-variable inversion prices are determined for freely indexed clauses. For larger address alphabets, test whether strata indexed by the number of strict upper addresses in a clause yield a polynomial circuit close to the new lower bound through every unique puncture. [Sharp threshold and sole-upper case](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
 
 The ordinary buffered reference is now available at small measured row width. A planar graph of two-block rows can have large width in every order. Determine whether separated absolute frame pins can be handled on such a chart from the received bundle spins and priced even moments. The unknown hot program stays supplied. [Current width-based callback and named benchmark](branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)

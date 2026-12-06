@@ -4102,6 +4102,10 @@ branches/reversible-encoders-on-a-public-energy-shell.md	946
 branches/reversible-prefix-rotations-on-the-incidence-reduction.md	1816
 branches/reversible-preparation-queries-for-the-frame-averaged-cold-sat-word.md	947
 branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md	947
+branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md	947
+experiments/planar_ordinary_sat_reference_with_separated_pinned_components.py	947
+experiments/check_planar_pins_and_full_buffered_sat_words.py	947
+decision/draw-planar-buffered-sat-reference-words-with-separated-absolute-pins	947
 experiments/ordinary_buffered_sat_fiber_from_received_row_errors.py	947
 experiments/check_ordinary_buffered_fiber_on_received_sat_printers.py	947
 decision/supply-the-ordinary-buffered-sat-fiber-by-conditioned-error-sampling	947

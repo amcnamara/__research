@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Even spin moments project the separated absolute pins of an actual buffered SAT input. The retained free grid forces large trellis width in every order, and a repeated remote path can make the requested spin evidence exponentially rare with only four changed rows. [Proof and constructions](../branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
+
 The saturated SAT sign count feeds two positive tests per literal. A balanced orientation supplies the matching upper obstruction and an increasing chain of inputs forces an additional output decrease. The sole-upper phase gives the exact seven-name circuit. [Positive clause cuts and full witnesses](../branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
 
 Exactly five signed occurrences fix an observable majority orientation. Acquiring any perfect Boolean word under the resulting cyclic rainbow promise is NP-hard. A sharper signed-pair Gram and the two normalized constants return a word below four percent loss. [Fixed-gauge SAT reduction](../branches/fixed-majority-gauge-rainbow-sat-at-exactly-five-occurrences.md) · [Pair-correlation algorithm](../branches/a-four-percent-sat-word-under-the-fixed-majority-rainbow-promise.md)
