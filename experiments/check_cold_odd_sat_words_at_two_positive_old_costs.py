@@ -2,8 +2,13 @@
 
 from collections import Counter
 from fractions import Fraction
+from itertools import permutations
+from random import Random
+
+import networkx as nx
 
 from forcing_four_literal_clauses_on_five_neighbor_sat_cells import regularize_pair_requests
+from ordinary_sat_from_five_neighbor_conflict_components import component_literals
 from optimized_pivot_prices_for_odd_sat_characters import FAIL_START, PASS_END
 from physical_words_from_logarithmic_sat_matching_deficiency import ConflictTreeSource
 from positive_prices_at_six_use_sat_conflict_roots import optimized_old_word
@@ -74,6 +79,37 @@ def actual_law():
               prior, k, neutral, len(old), len(failures), rate, flush=True)
 
 
+def renamings():
+    required = (0, 1, 3, 4)
+    for images in permutations(range(6)):
+        graph = nx.Graph()
+        graph.add_nodes_from(range(6))
+        graph.add_edges_from((images[i], images[j]) for i in range(3) for j in range(3, 6) if (i, j) != (2, 5))
+        labels, side, last = component_literals(graph, 0, allow_residual=True)
+        possible = []
+        for word in range(1 << last):
+            def truth(lit):
+                return (word >> (abs(lit)-1) & 1) ^ (lit < 0)
+            missing = sum(not truth(labels[images[i]]) for i in required)
+            broken = sum(not any(map(truth, row)) for row in side)
+            possible.append((missing+broken, missing))
+        assert min(p for p, _ in possible) == 1 and all(k == 0 for p, k in possible if p == 1)
+    old = repeated_old(1, 0)
+    rng = Random(19423)
+    names = sorted({abs(lit) for row in old for lit in row})
+    targets = rng.sample(names, len(names))
+    signed = {v: target if rng.randrange(2) else -target for v, target in zip(names, targets, strict=True)}
+    rows = [tuple(signed[abs(lit)] if lit > 0 else -signed[abs(lit)] for lit in row) for row in old]
+    rng.shuffle(rows)
+    costs = []
+    for prior in (False, True):
+        word = optimized_old_word(Counter(rows), prior=prior)
+        costs.append(sum(all(word[abs(lit)] == (lit < 0) for lit in row) for row in rows))
+    assert costs == [3, 4]
+    print("local permutations and full gauged old clause losses:", 720, len(rows), costs, flush=True)
+
+
 if __name__ == "__main__":
     print("integer rounding and parent price checks:", bounds(), flush=True)
     actual_law()
+    renamings()
