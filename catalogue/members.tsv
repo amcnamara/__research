@@ -3168,6 +3168,10 @@ branches/hard-guide-call-caps-for-observed-matching-types.md	1722
 branches/hard-restrictions-for-overlapping-native-conjunction-chains.md	499
 branches/hashing-and-scoring-bins-of-physical-orientations.md	500
 branches/hazards-on-a-balanced-hall-orbit-with-few-unresolved-permissions.md	501
+branches/width-three-matching-refutations-from-the-visible-deficient-rows.md	501
+experiments/definitional_width_three_proofs_for_hall_row_sets.py	501
+experiments/check_row_indexed_width_three_matching_refutations.py	501
+decision/select-one-deficient-row-set-for-a-width-three-matching-proof	501
 branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md	501
 experiments/bounded_resolution_on_partial_permission_inputs.py	501
 experiments/check_width_refutations_on_balanced_permission_boxes.py	501
