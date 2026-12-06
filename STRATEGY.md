@@ -1,5 +1,7 @@
 # Research strategy
 
+On the untouched edge locations, restrict the private pad sites so each surviving RAT pivot has only constant-availability opponents. Disjoint variable edges or high-degree sites can route a smaller ordinary matching problem inside those locations. [Stock RAT and monotone transfer](branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
+
 Every physical solution survives appending the enabled sign at each permission address. On the resulting monotone deck, iterated AT testing captures every order of additions from a shared pool. The original signed test can itself lose validity after an additional edge denial. [Original counterexample and normalized circuit](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
 
 At each separating variable, subtract the smaller of its two subtree costs. Pass the difference as indexed unary clauses to the parent block and test the actual matching deficiency after each parent pin. This admits a connected satisfiable family with linear global deficiency. A matchable cycle with unary demands shows that the local deficit can still be linear after these costs arrive. [Algorithm and cycle control](branches/indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md)

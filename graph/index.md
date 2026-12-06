@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A fixed RAT checker restricted to untouched physical packets can simulate all surviving AT tests and blocked or vacuous RAT tests with shared positive gates. Routing yields an O_D(n log² n) upper on untouched cells for complete polynomial portfolios. [Signed restrictions and matching routes](../branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
+
 Bessière et al.'s positive unit-propagation circuit, applied under each offered clause's negation, permits unbounded-width RUP closure in polynomial pool complexity. The original signed inputs require a solution-preserving enlargement before applying matching hardness. [Monotone closure](../branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
 
 The physical six-use price feeds the indexed MaxSAT service after each articulation pin. On the signed twelve-tile source all 22 additional unary copies keep the maximum local deficiency at two, against global thirteen. Four corner-position matchings also certify a growing biconnected torus inside the connected family. [Price transfer](../branches/indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md) · [Source and exact words](../branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)

@@ -1,5 +1,7 @@
 # Research state
 
+A polynomial collection of fixed RAT proof files covering every negative on the numbered two-clique matching family must touch all but O_D(n log² n) of the n² cross-edge packets with specified signed pivots. Fixed-pivot RAT, arbitrary sharing and textual clause deletions are included. [Exact exposure condition and proof](branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
+
 On original two-clique half-clique prints with a uniform minimal missing matching, an arbitrary-width polynomial pool of RUP clauses covers at most exp(−Ω(√n)) of the negatives, even with input-dependent ordering, deletion and unrestricted reuse. One fixed exponential RUP file attains full-language coverage. [Proof pool, normalization and repairs](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
 
 On a connected satisfiable six-use source, exact conditional prices at shared variables give two zero-loss words on both original prints. The previous SAT fallback costs two per orientation. A growing extension has linear global matching deficiency and a biconnected torus of unbounded treewidth. Its literal-majority center fails the calibrated complete-law odd-word test at each sufficiently large fixed repetition. [Exact family and limits](branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
