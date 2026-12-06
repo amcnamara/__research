@@ -12,7 +12,7 @@ The project ran with 8 concurrent Codex sessions, one ran the [$supervisor](./sk
 - 2x built algorithms for finding SAT witnesses
 - 2x investigated lower bounds and how far they extend
 - 1x explored connections with prior mathematics
-- 1x independently checkd results
+- 1x independently checked results
 - 1x investigated competing hypotheses
 
 The supervisor managed a shared ticket board where researchers would pull work and update progress, and researchers would communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and would record proofs and other artifacts in the repository.
