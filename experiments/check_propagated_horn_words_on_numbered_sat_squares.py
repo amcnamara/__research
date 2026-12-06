@@ -59,6 +59,13 @@ DIAMOND_BANK_WORDS = {
                                     '4ca8db0dbecf9701aff842ec45696de65b2a5b688860c1c3a7bfb0ef72cd4085'),
 }
 
+DIAMOND_CONSTANT_WORDS = {
+    'permutations-bare.rows': ('569873079df0a420afb4127c22d9b3c343904665d81f3a0e8403c16b3fdc73b9',
+                               'b37cad540b9ca362ffff7a421ccae8bdaed7add30b20834d3e4f0da171d2af94'),
+    'permutations-decorated.rows': ('ad7ae789dee1790d2e59bffa16c2a9c93ad970718aecc8e67699ba7c209294d1',
+                                    '6f80e78b0b6e760588e8371d66e4df47505991cc9b015b3e96670d27893e3f39'),
+}
+
 BOUNDARY_CONTROL = {
     'coupled-bare.rows': (34184040,'f1ddbcb464c9c11967f887b310b6a8fe2e2b788ef164769ccdac148bb3c04ea4',
                           ('016ae533ae00e6ffde3fce24e5020a73622f0bf4309cf98f572ea9d9b577e1dd',
@@ -506,7 +513,12 @@ def previous_permutation_reader(path,bank_only):
     if bank_only:
         assert report['bank'] == (1,(6684,6684))
     else:
+        expected = {'signed quadruples':132164,'fixed':10,'minimum':132164,'common':132164,
+                    'marked':132164,'unmarked':132164,'request':14488,'majority':914,
+                    'slopes':132164,'propagated':132164}
+        assert report['prices'] == {label:(cost,cost) for label,cost in expected.items()}
         best = min((report['prices'][m] for m in ('propagated','slopes')),key=lambda c: (max(c),sum(c)))
+        assert best == (132164,132164) and 16*6684 < 45*report['stars'] < 16*min(best)
         print('Best prior forced-color reader',path.name,best,'cutoff',Fraction(45*report['stars'],16),flush=True)
     print('Coupled prior report',path.name,report,flush=True)
 
@@ -532,7 +544,9 @@ def coupled_printer_agreement(folder):
         for flip in (0,1):
             word,cost = wire.word(exterior,flip)
             assert cost == 132164
-            print('Coupled constant',name,flip,cost,packed_word_digest(word),flush=True)
+            fingerprint = packed_word_digest(word)
+            assert fingerprint == DIAMOND_CONSTANT_WORDS[name][flip]
+            print('Coupled constant',name,flip,cost,fingerprint,flush=True)
         del wire,word
     print('Both printers recovered the same',len(reference),'signed rows, in the same order.',flush=True)
 
