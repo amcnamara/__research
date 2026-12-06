@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The incidence-weighted affine basis and the fork-plane detector yield a minimum normal dictionary via a bounded vertex cover. Projecting the observed triangular equations proves a basis-independent residual rank. The existing implication-closure solver then lifts an exact binary word, and the earlier two-bank bound prices its named partial-basis comparator. [Normal dictionaries and native words](../branches/minimum-dependent-coordinates-for-signed-fork-rings.md) · [Parent affine basis](../branches/source-affine-word-search.md)
+
 The complementary-arm spectral gap bounds the per-domain error of a global capped deletion. Signed dictator tests on the large components label their actual missing corners and determine a physical odd word. The resulting price depends on individually failed clause occurrences. [Unmarked signed sections](../branches/identifying-exclusive-folded-sat-names-after-signed-markers-are-erased.md) · [Independent exact-five seed](../branches/majority-signed-colors-for-actual-five-occurrence-sat-loss.md)
 
 The one-matrix deletion test and fair-bit singleton isolation give matching bounds for bounded-error witness inversions. An adaptive face chain counts distinct pairs of tapes and gate signatures, giving the exact criterion \(q+h\ge\lceil\log_2((n-1)^2+1)\rceil\) for positive success on every feasible graph when erroneous reports are permitted. [Seed bound, short library and formal rank compiler](../branches/randomized-inversion-complexity-of-named-matching-search.md)
