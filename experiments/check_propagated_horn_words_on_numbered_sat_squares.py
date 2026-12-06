@@ -502,7 +502,11 @@ def compare(path,bank_only):
     if bank_only:
         assert report['bank'] == (1,(9432,9432))
     else:
-        assert report['prices']['propagated'] == (0,0)
+        expected = {'signed quadruples':162105,'fixed':15,'minimum':162105,'common':162105,
+                    'marked':162105,'unmarked':162105,'request':1097,'majority':1240,
+                    'slopes':162105,'propagated':0}
+        assert report['prices'] == {label:(cost,cost) for label,cost in expected.items()}
+        assert 16*9432 < 45*report['stars'] < 16*expected['slopes']
         assert report['digests'] == WORD_HASHES[path.name]
     print('Final raw comparison',path.name,report,flush=True)
 
