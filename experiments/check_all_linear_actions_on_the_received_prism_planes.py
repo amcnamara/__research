@@ -171,6 +171,7 @@ def prism():
     expected_stars = {tuple(sorted(star)) for star in stars.values()}
     spokes = tuple(i for i, (a,b) in enumerate(edges) if a < 3 <= b)
     assert good == expected_stars and set(bad) == {spokes}
+    assert wrong_deletion == {t: int(t in expected_stars) for t in good | set(bad)}
     cuts, = bad[spokes]
     assert sorted(x.bit_count() for x in cuts) == [3, 3]
     assert {tuple(sorted(t)) for t in printed_checks if len(t) == 3} == {spokes}
