@@ -91,19 +91,29 @@ def regular_pair_print(four):
             any(len(row) != 4 or 0 in row or len(set(map(abs, row))) != 4 for row in four)):
         raise ValueError("proper four-clauses of variable degree at most five are required")
     new = max(degrees)
-    footprints = []
-    signs = Counter()
+    requests = []
     copies = {}
     for row in four:
         new += 1
         copies[new] = abs(row[-1])
         last = new if row[-1] > 0 else -new
-        active = (*row, last)
-        footprints.append(list(map(abs, active)))
-        signs.update(active)
-        degrees[new] = 1
+        requests.append((*row, last))
+    return regularize_pair_requests(requests, copies=copies)
 
-    count_active = len(four)
+
+def regularize_pair_requests(requests, *, copies=None):
+    """Pad five signed sites per active cell to a connected exact-degree-five source."""
+    requests = tuple(map(tuple, requests))
+    if not requests or any(len(row) != 5 or 0 in row or len(set(map(abs, row))) != 5
+                           for row in requests):
+        raise ValueError("each active cell needs five distinct physical third sites")
+    footprints = [list(map(abs, row)) for row in requests]
+    degrees = Counter(v for sites in footprints for v in sites)
+    if max(degrees.values()) > 5:
+        raise ValueError("a third site already exceeds five occurrences")
+    signs = Counter(v for row in requests for v in row)
+    new = max(degrees)
+    count_active = len(requests)
     free = len(degrees) - count_active
     if free < max(5-value for value in degrees.values()):
         # Five untouched singleton names fit five extra free cells without parallel incidence.
@@ -122,11 +132,13 @@ def regular_pair_print(four):
     footprints.extend(pads)
     graph = nx.Graph((~i, v) for i, group in enumerate(footprints) for v in group)
     pieces = list(nx.connected_components(graph))
-    # Each component has a free cell, since each active cell has a private degree-one copy.
     # Every edge of the regular bipartite graph lies on an alternating cycle.
     chosen_cell = None
-    for component in pieces:
-        cell = min(~node for node in component if node < 0 and ~node >= count_active)
+    for component in pieces if len(pieces) > 1 else ():
+        available = [~node for node in component if node < 0 and ~node >= count_active]
+        if not available:
+            raise ValueError("a disconnected active component has no free cell for a swap")
+        cell = min(available)
         if chosen_cell is not None:
             footprints[chosen_cell][0], footprints[cell][0] = footprints[cell][0], footprints[chosen_cell][0]
         chosen_cell = cell
@@ -135,8 +147,7 @@ def regular_pair_print(four):
     for i, sites in enumerate(footprints):
         pair = new+2*i+1, new+2*i+2
         if i < count_active:
-            core = four[i]
-            literals = (*core, sites[-1] if core[-1] > 0 else -sites[-1])
+            literals = requests[i]
             corners = (0, 1, 2, 3, 3)
         else:
             literals = []
@@ -147,4 +158,4 @@ def regular_pair_print(four):
             corners = (0, 1, 2, 1, 2)
         for h, lit in zip(corners, literals, strict=True):
             rows.append((pair[0] if h&1 == 0 else -pair[0], pair[1] if h&2 == 0 else -pair[1], lit))
-    return RepeatedPairPrint(tuple(rows), copies, tuple(sorted(degrees)), count_active, free)
+    return RepeatedPairPrint(tuple(rows), dict(copies or {}), tuple(sorted(degrees)), count_active, free)
