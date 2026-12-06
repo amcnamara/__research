@@ -16,6 +16,8 @@ Pairing common column and syndrome differences recovers the four-element support
 
 A four-element-field selector, decoded on the ordinary binary permissions, changes exactly four signed coordinates. Nested positive restrictions preserve that selector on both branches. Exact occurrence counts transfer the explicit binary rank lower to the final ternary decision input. [Signed audit and quantitative refinement](../branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
 
+The exact two-bank prices give a cut rounding on every all-binary matching source. The signed anonymous inverse locates all compact copies, and the old source extension restores the fifteen-copy word at exactly thirty times the returned cut loss. [Arbitrary-word transfer and connected rings](../branches/cut-rounding-on-the-received-binary-matching-sat-print.md)
+
 Two off-diagonal root orbits price the two anchored endpoint banks of the arity-two rainbow SAT block. On the four even triples this forces four compact failures. The fifteen-copy construction attains 60, including all padding and both native completions. [Exact private-cost audit](../branches/the-unrestricted-loss-of-the-four-even-rainbow-triples.md)
 
 Bounded three-dimensional matching with perfect completeness gives fixed positive Boolean gap γ/4620 under the five-use observed rainbow orientation. The regular optimum lies between 15h and 60h for source optimum h missed or overcovered elements. [Petrank transfer and all-arity compiler](../branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)
