@@ -2547,6 +2547,10 @@ branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.
 branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md	159
 branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md	159
 branches/how-many-original-proof-addresses-cover-partially-erased-shores.md	159
+branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md	159
+experiments/fixed_rup_proofs_on_numbered_triangle_free_residuals.py	159
+experiments/check_fixed_rup_on_original_numbered_half_clique_prints.py	159
+decision/refute-triangle-free-residuals-with-one-physical-rup-stream	159
 experiments/partial_shore_proof_address_prices.py	159
 experiments/check_unbounded_resolution_choices_on_partial_shores.py	159
 decision/bound-unrestricted-native-proof-address-menus-on-partially-erased-shores	159

@@ -1,5 +1,7 @@
 # Research strategy
 
+Adding every residual triple exclusion lets the verifier find one denied edge among three fixed input addresses. Pair and singleton exclusions then propagate the contradiction through the physical sorter. The largest added clause has width three. [Propagation and fixed hints](branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)
+
 When signed edge planes reveal paired rays through marked vertex triples, the two sheets can be aligned and colored block by block. A two-edge cut identifies the returning edge values. It can hide the original graph while preserving a directly computable witness. The next acquisition test removes every marked vertex triple and allows each edge to choose its own basis. On that input a local three-cut equation can come from a genuine separating cut. [What the marked planes determine](branches/recovering-two-cubic-flows-from-signed-fork-planes.md)
 
 Price ordinary SAT address inversions using the exact Hamming weights of distinct clauses. In the fixed-density interior, central ranks of symmetric address chains attain the census upper up to an additive constant. Near maximal length, each monotone test counts an entire signed clause and loses at most one unit per omission. The residual tests concern the transition between these regimes and any convention that requires a globally sorted list. [Dense signed lists, finite controls and circuit sizes](branches/the-witness-inversion-budget-on-dense-distinct-sat-lists.md)
