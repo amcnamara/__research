@@ -4103,6 +4103,10 @@ branches/reversible-prefix-rotations-on-the-incidence-reduction.md	1816
 branches/reversible-preparation-queries-for-the-frame-averaged-cold-sat-word.md	947
 branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md	947
 branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md	947
+branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md	947
+experiments/planar_independent_sets_in_named_buffered_sat_reference_words.py	947
+experiments/check_many_absolute_buffers_on_cubic_planar_sat_words.py	947
+decision/recover-planar-maximum-independent-sets-from-specified-buffered-sat-frames	947
 experiments/planar_ordinary_sat_reference_with_separated_pinned_components.py	947
 experiments/check_planar_pins_and_full_buffered_sat_words.py	947
 decision/draw-planar-buffered-sat-reference-words-with-separated-absolute-pins	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The original greedy buffered SAT interface realizes Barahona's magnetic-field independent-set energy at its fixed cold weight. A second integer penalty separates all independent cardinalities in one exact count. Subdivided cubic edges with paired ornaments distinguish the uniform and erased-frame measures on the same hard family. [Proof and verified native lift](../branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
+
 The sharp single-row cut identifies the vulnerable SAT addresses. Positive thresholds on the missing upper-address counts then select a valid stratum and supply all positive unary inputs to one shared inverter. The stitched comparison prices an extra NOT on a growing band. [Full witness construction](../branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
 
 Pairing common column and syndrome differences recovers the four-element supports. Intersections of distinct difference planes identify repeated vertex directions; observed mark differences give binary constraints even on parallel private groups. A satisfying section determines the private colors and both named words. [Signed endpoint reconstruction](../branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)

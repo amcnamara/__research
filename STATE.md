@@ -1,5 +1,7 @@
 # Research state
 
+An efficient ordinary reference sampler for every specified planar buffered SAT frame would recover maximum independent sets of cubic planar graphs. At the registered last-cell weight, one exact named partition can also recover every independence coefficient. On a connected hard subfamily the direct logical readout is exponentially unlikely to be independent under uniform frames or with the pins erased. [Prescribed-frame reduction, physical controls and scope](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
+
 A polynomial-size circuit returns the full positive SAT word from every freely indexed list in the unique dense regime. Three clause counts per vulnerable variable give at most ⌈log₂(3n+1)⌉ shared NOTs. The exact cost rises from four to five at fifteen names and from p to p+1 on a growing interval of Θ(n³ᐟ²) radii at n=2ᵖ−1 for even p. [Three-stratum circuit and exact intervals](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
 
 On a signed SAT family where all four-point sums vanish, the reader now reconstructs the square supports and their shared directions before solving the observed endpoint choices by 2-SAT. Both words scored zero on the two numbered files. A separate 13,680-row feasible source needs a value outside the observed pair. [Recovery, exact restricted relation and boundary](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)

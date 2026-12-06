@@ -1,5 +1,7 @@
 # Research strategy
 
+When transferring field hardness to a physical sampler, exhibit the greedy centers and every repeated row, check the named multiplicity, then compare the normalized prescribed-frame law with the uniform-frame mixture and the erased law. The latter comparison can change acquisition exponentially. [Planar cubic independent sets at the registered weight](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
+
 When a single positive readout of a complemented SAT bit fails, count strict upper addresses within each clause. The first valid stratum gives a positive unary representation that can share an inverter across all named bits. A raw chain lower still prices the actual positive outputs. [Compiler and sharp growing comparison](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
 
 A balanced signed square imposes collinearity of its two shifted endpoint values. Recovering two observed slopes per vertex gives a Boolean section. Repeated groups can also restrict the true four-valued domains. The next test derives those restrictions before eliminating an independent set of remaining larger domains. [Measured square theorem](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
