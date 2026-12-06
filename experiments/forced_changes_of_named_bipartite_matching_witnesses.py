@@ -226,6 +226,46 @@ def check_compiled():
     return counts
 
 
+def four_weight_block_obstruction():
+    """Force two matching changes while the side-12 eligibility thresholds stay fixed."""
+    side = 12
+    graph = mask_of(tuple(range(side)))
+    for i, j in ((0, 1), (2, 3)):
+        graph |= (1 << (side * i + j)) | (1 << (side * j + i))
+
+    fixed_columns = tuple(range(4, side))
+    orders = [order + fixed_columns for order in permutations(range(4))]
+
+    def permitted_orders(edges):
+        return [order for order in orders if mask_of(order) & ~edges == 0]
+
+    cutoffs = range(5, side * side + 1, 4)
+    weights = (16, 15, 14)
+    flags = [sum(1 << i for i, cutoff in enumerate(cutoffs) if weight >= cutoff)
+             for weight in weights]
+    assert len(set(flags)) == 1
+    inverter, _ = layer_inverter(len(cutoffs), list(range(len(cutoffs) + 1)))
+    inverted_wires = negations(inverter)
+    assert len(inverted_wires) == 6
+    values = inverter.evaluate(pack(flags, len(cutoffs)), 0b111)
+    assert all(values[wire] in (0, 0b111) for wire in inverted_wires)
+
+    starts = permitted_orders(graph)
+    assert len(starts) == 4
+    traces = 0
+    for first in starts:
+        after_first = graph & ~(1 << first[0])
+        middle = permitted_orders(after_first)
+        assert len(middle) == 2 and first not in middle
+        for second in middle:
+            after_second = after_first & ~(1 << (2 * side + second[2]))
+            last = permitted_orders(after_second)
+            assert len(last) == 1 and second not in last
+            assert (graph.bit_count(), after_first.bit_count(), after_second.bit_count()) == weights
+            traces += 1
+    return traces
+
+
 def original_physical_words():
     controls = []
     for n in (2, 3, 4):
@@ -263,4 +303,5 @@ if __name__ == "__main__":
     print("fixed-priority/graph exact maximum-change prices", all_three_row_priorities())
     print("adaptive facet flags with three verified output encodings", changes_on_actual_chains())
     print("side, gates, inversions, verified complete witnesses, strict signature decreases", check_compiled())
+    print("side-12 matching traces with two changes in one four-weight block", four_weight_block_obstruction())
     print("side, complete matching words, original clauses and physical sites", original_physical_words())
