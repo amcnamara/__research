@@ -1,4 +1,4 @@
-# Agentic Research Project
+# Agentic Research Investigation of P vs NP
 
 This project was an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue was used for prioritizing work and codex messages were used for coordination between the supervisor and researcher agents. Intermediate results were classified into a taxonomy that made searching previous lemmas more robust. For more details on how the agents were structured to work together effectively see the `Team` section below.
 
@@ -17,7 +17,7 @@ The project ran with 8 concurrent Codex sessions, one ran the [$supervisor](./sk
 
 The supervisor managed a shared ticket board where researchers would pull work and update progress, and researchers would communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and would record proofs and other artifacts in the repository.
 
-The supervisor also riviewed priorities hourly, and would align research objectives based on the following heuristics:
+The supervisor also reviewed priorities hourly, and would align research objectives based on the following heuristics:
 - 50% for a direction's mathematical potential
 - 35% for recent progress per unit of effort
 - 15% for exploration, with a penalty for stagnation
