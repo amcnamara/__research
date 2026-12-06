@@ -74,8 +74,7 @@ def check_printed_edges(witness, masks, homes, colors, edges, new_spokes):
     first_new = witness['first_new']
     installed = defaultdict(set)
     for a,b,q,side,h,reverse,pair in edges:
-        if (a,b) in new_spokes:
-            h = 0
+        h = new_spokes.get((a,b),h)
         d = ds[h]
         active = 0
         for i in range(64):
@@ -117,7 +116,7 @@ def exclusive_rival():
     optional = sum(1 << i for i in range(64) if not (i & (2|16)))
     o0,o1 = d0 & optional, d1 & optional
     assert (o0.bit_count(),o1.bit_count(),(o0&o1).bit_count()) == (9,9,6)
-    baseline = check_printed_edges(witness,masks,homes,colors,edges,set())
+    baseline = check_printed_edges(witness,masks,homes,colors,edges,{})
     altered = set(ball) | {hub}
     shifted = set().union(*(vs for root,vs in triangles if root == roots[1]))
     assert len(shifted) == 5
@@ -163,7 +162,7 @@ def exclusive_rival():
     spokes = {(a,b) for a,b,q,side,_,_,_ in edges
               if q == 'and' and side == 1 and a in {*roots,hub} and b in ball}
     assert len(spokes) == 1024 and all((hub,v) in spokes for v in ball)
-    assert check_printed_edges(witness,new_masks,new_homes,new_colors,edges,spokes) == baseline
+    assert check_printed_edges(witness,new_masks,new_homes,new_colors,edges,dict.fromkeys(spokes,0)) == baseline
     rename = witness['names']
     def signed(v):
         return rename[v-1] if v>0 else -rename[-v-1]
