@@ -99,9 +99,13 @@ def verify_received(read,packet,quantities):
         hole = sum((int(v<0)^order[abs(v)-1][1]) << order[abs(v)-1][0] for v in row)
         measured[hole] = qty
     assert measured == dict(zip((0,7),quantities,strict=True))
-    complement_counts = Counter({s:5-k for s,k in read.projected.counts.items()})
+    return placements,opposite_count_label(read.projected)
+
+
+def opposite_count_label(projected):
+    complement_counts = Counter({s:5-k for s,k in projected.counts.items()})
     center = majority_word(complement_counts.elements())
-    return placements,min(read.projected.common,key=lambda z:(sum(z[j]!=center[j+1] for j in read.projected.moving),z))
+    return min(projected.common,key=lambda z:(sum(z[j]!=center[j+1] for j in projected.moving),z))
 
 
 def compare(quantities,folder, *, joint_registers=False):

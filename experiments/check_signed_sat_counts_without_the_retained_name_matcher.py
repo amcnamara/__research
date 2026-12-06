@@ -14,7 +14,8 @@ import scoring_ranked_sat_endpoint_counts_after_the_numbered_incumbent as packed
 from check_all_divisors_of_the_numbered_signed_sat_count_reader import numbered_fixture,received_rows
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from check_sat_loss_at_five_row_junctions import print_native
-from check_six_raw_index_placements_on_weighted_sat_hole_pairs import FILE_DIGESTS,literal_scores
+from check_six_raw_index_placements_on_weighted_sat_hole_pairs import FILE_DIGESTS,literal_scores,opposite_count_label
+from choosing_pivot_polarities_before_exterior_pairs import forest_word
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from reading_old_sat_counts_directly_on_three_index_layers import indexed_count_numbered_word
 from three_index_charts_on_signed_sat_endpoint_counts import indexed_hole_chart
@@ -77,13 +78,23 @@ def direct_file(path):
     assert decision.method == 'raw six-placement counts' and decision.prior[1] > 0 and decision.chosen[1] == 0
     read = decision.indexed
     label = read.projected.selected
-    words = [decision.chosen[0]]
-    for flip in (0,1):
-        word,cost = decision.native.word(read.exterior(label),flip,fixed_pivots=read.pivots(label))
-        assert cost == 0
-        words.append(word)
+    rival = opposite_count_label(read.projected)
+    assert label != rival
+    words = [decision.prior[0],decision.chosen[0]]
+    expected = [decision.prior[1],0]
+    for exterior,pivot,price in ((label,label,0),(rival,label,768),(rival,rival,0)):
+        for flip in (0,1):
+            word,cost = decision.native.word(read.exterior(exterior),flip,fixed_pivots=read.pivots(pivot))
+            assert cost == price
+            words.append(word)
+            expected.append(price)
+    exterior = forest_word([(a,b) for _,a,b in decision.native.raw.rows])
+    forest,cost = decision.native.word(exterior,0)
+    assert cost == 0
+    words.append(forest)
+    expected.append(0)
     n,costs = literal_scores(path,words)
-    assert costs == [0,0,0] and len(read.register_types) == 224
+    assert costs == expected and len(read.register_types) == 224
     digest = sha256()
     with Path(path).open('rb') as stream:
         for data in iter(lambda:stream.read(1 << 20),b''):
@@ -91,7 +102,7 @@ def direct_file(path):
     assert digest.hexdigest() in {FILE_DIGESTS[True,k][decision.native.decorated] for k in (2,3)}
     print('Direct registered file',digest.hexdigest(),n,'clauses; binary/divisors/matched/chart',
           binary.call_count,divisors.call_count,0,grouped.call_count,'prior',decision.prior[1],
-          'checked return and both orientations',costs,'label',label,flush=True)
+          'literal prior/return/selected/stale/recoordinated/forest',costs,'label',label,flush=True)
     return label
 
 
