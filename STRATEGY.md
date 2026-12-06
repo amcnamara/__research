@@ -2,6 +2,8 @@
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
+Use the two-link five-copy streams to test reconstruction and perfection. Their signed triangle and padding components give strict passage for every selector assignment. A strict-coverage comparison now needs a received input whose endpoint components or signed weights defeat that certificate, or a guarantee on the complete conditional inventory. [Independent literal replay](branches/blind-frame-replay-on-the-five-copy-signed-sat-inputs.md)
+
 In testing a separating circuit invariant, grant one threshold inversion shared by every input rail. It reduces the exponential monotone cost on the two-layer matching problem to polynomial size. A proposed transfer through certificates of negative gates must account for that wire. [One shared gate on the same decision](branches/monotone-matching-between-two-edge-count-layers.md)
 
 After projecting the signed fork choices, match the distinct nonempty requests to variables. If the matching misses δ requests and the projection contains z empty occurrences, the completed old word loses at most z+2δ clauses. Both the multiplicities and the literal old loss are checked. [Proof and implementation](branches/distinct-fork-requests-and-native-sat-words.md)

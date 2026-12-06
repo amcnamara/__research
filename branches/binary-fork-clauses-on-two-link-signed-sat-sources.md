@@ -61,3 +61,5 @@ The final five-copy control used the same socket seed, degree ten and old number
 | Decorated | 1,080,000 | 571,681 | 0, 0 | 20, 20 | 35, 35 | \(\mathtt{6798d7fc22872cd0a51f4a7e12285b37e80a8faeb3b8979604f47dbf64f17a78}\) |
 
 At the project-wide pause, the parity-transversal followed by general frame transport had been tested on the old presentations. Its complete pair on these final serialized inputs and its growing performance remain open. The scheduled independent constructor selection, raw replay and 10:45 handback are parked until the user resumes the project.
+
+On December 6 the independent receivers reproduced both file digests and returned 15/15 from the transported parity seed. The distinct-request seed already gave zero in both orientations. Every recovered selector assignment on these particular streams admits both complete words at cost at most 480, against the cutoff of 4,050. The growing comparison still depends on the repeated distribution and the choice of seed. [Independent proof and literal replay](blind-frame-replay-on-the-five-copy-signed-sat-inputs.md)
