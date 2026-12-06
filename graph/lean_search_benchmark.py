@@ -103,13 +103,36 @@ def load_suite(directory):
     return {**suite, "cases": by_id, "reviews": reviews}
 
 
-def passage_ranks(targets, labels, spans):
+def attached_doc_start(lines, declaration):
+    """Return the first line of the declaration's /-- doc comment, or its header."""
+    end = declaration - 2
+    while end >= 0 and (not lines[end].strip() or re.fullmatch(r"\s*@\[.*\]\s*", lines[end])):
+        end -= 1
+    if end < 0 or not lines[end].rstrip().endswith("-/"):
+        return declaration
+    depth = 0
+    for index in range(end, -1, -1):
+        line = lines[index]
+        for token in reversed(list(re.finditer(r"/-|-/", line))):
+            depth += 1 if token.group() == "-/" else -1
+            if depth == 0:
+                offset = token.start()
+                if not line[:offset].strip() and line.startswith("/--", offset):
+                    return index + 1
+                return declaration
+    return declaration
+
+
+def passage_ranks(targets, labels, spans, sources):
     positions = []
     for item in labels:
         path, line = source_ref(item)
+        if path not in sources:
+            sources[path] = Path(path).read_text().splitlines()
+        first = attached_doc_start(sources[path], line)
         for rank, target in enumerate(targets, 1):
             hit_path, start, end = spans[target]
-            if hit_path == path and start <= line <= end:
+            if hit_path == path and start <= line and end >= first:
                 positions.append(rank)
     return min(positions, default=None)
 
@@ -147,6 +170,7 @@ def rankings(archive, rows, cases, lookups):
 
 def score(archive, rows, suite):
     spans = {}
+    sources = {}
     for _, passage, target, path, _ in rows:
         line = int(target.rsplit(":", 1)[1])
         spans[target] = (path, line, line + passage.count("\n"))
@@ -180,7 +204,7 @@ def score(archive, rows, suite):
         if control:
             path, _ = source_ref(control)
             result["control"] = {"relation": control["relation"], "available": blobs.get(path) == control["blob"],
-                                 "rank": passage_ranks(top, [control], spans) if blobs.get(path) == control["blob"] else None}
+                                 "rank": passage_ranks(top, [control], spans, sources) if blobs.get(path) == control["blob"] else None}
         review = suite["reviews"].get(key)
         if review:
             labels = review["direct"] + review["near_misses"]
@@ -189,8 +213,8 @@ def score(archive, rows, suite):
                 result["status"] = "source_changed"
                 continue
             result.update(status="answerable" if review["answerable"] else "no_known_answer",
-                          first_usable=passage_ranks(top, review["direct"], spans),
-                          first_known_near_miss=passage_ranks(top, review["near_misses"], spans))
+                          first_usable=passage_ranks(top, review["direct"], spans, sources),
+                          first_known_near_miss=passage_ranks(top, review["near_misses"], spans, sources))
     def summary(values):
         values = list(values)
         statuses = Counter(v["status"] for v in values)
