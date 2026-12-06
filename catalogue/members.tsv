@@ -2544,6 +2544,12 @@ branches/balanced-cable-gates.md	2240
 branches/balanced-clique-hazards-and-circuits-with-located-permissions.md	159
 branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md	159
 branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md	159
+branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md	159
+experiments/triangle_refutations_on_joined_half_clique_permissions.py	159
+experiments/resolution_addresses_on_signed_half_clique_rows.py	159
+experiments/check_shared_pivot_on_two_maximal_half_clique_graphs.py	159
+experiments/check_numbered_triangle_proofs_on_maximal_graphs.py	159
+decision/bound-resolution-address-menus-on-maximal-half-clique-negatives	159
 branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md	159
 experiments/native_proof_success_on_row_freezing_permission_samples.py	159
 experiments/check_intermittent_native_proof_reports_on_negative_half_clique_inputs.py	159

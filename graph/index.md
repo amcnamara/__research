@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A fixed original leaf can change one sign. Exact symbolic replay prices the resulting proof-address domains and their distinct maximal graphs. On a padded triangle-free source, conditional neighborhood coloring constructs the full physical proofs in polynomial time. [Address-only native proofs](../branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md)
+
 The incidence-weighted affine basis and the fork-plane detector yield a minimum normal dictionary via a bounded vertex cover. Projecting the observed triangular equations proves a basis-independent residual rank. The existing implication-closure solver then lifts an exact binary word, and the earlier two-bank bound prices its named partial-basis comparator. [Normal dictionaries and native words](../branches/minimum-dependent-coordinates-for-signed-fork-rings.md) · [Parent affine basis](../branches/source-affine-word-search.md)
 
 The complementary-arm spectral gap bounds the per-domain error of a global capped deletion. Signed dictator tests on the large components label their actual missing corners and determine a physical odd word. The resulting price depends on individually failed clause occurrences. [Unmarked signed sections](../branches/identifying-exclusive-folded-sat-names-after-signed-markers-are-erased.md) · [Independent exact-five seed](../branches/majority-signed-colors-for-actual-five-occurrence-sat-loss.md)
