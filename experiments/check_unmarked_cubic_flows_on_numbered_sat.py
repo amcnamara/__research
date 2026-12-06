@@ -1,7 +1,8 @@
 """Score signed flow-plane readers on true ternary records and complete numbered clause files."""
 
-from collections import defaultdict
-from itertools import combinations, permutations
+from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import combinations, permutations, product
 from pathlib import Path
 from random import Random
 import hashlib
@@ -10,7 +11,7 @@ import sys
 import networkx as nx
 
 from bank_conflicts_on_received_numbered_sat_stars import numbered_bank_pair
-from binary_fork_projection_on_numbered_sat import ForkFormula
+from binary_fork_projection_on_numbered_sat import ForkFormula, fork_formula
 from binary_low_services_on_numbered_sat import BinaryLowSource
 from binary_coordinates_of_unmarked_quaternary_lines import binary_sheet_coordinates
 from check_duplicate_fork_requests_on_numbered_sat import signed_print
@@ -19,14 +20,18 @@ from css_regular_recognition import linear_solve
 from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import literal_row
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from graphic_row_syndromes_on_signed_pivot_clauses import graphic_edges
-from minimum_normal_coordinates_on_signed_fork_rings import dependent_fork_numbered_pair, read_domains
+from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
+from minimum_normal_coordinates_on_signed_fork_rings import (
+    dependent_fork_numbered_pair, normal_dictionary, priced_fork_word, read_domains,
+)
 from one_supported_opposition_triangle_per_old_clause import triangle_inventory
 from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
 from reading_cubic_flows_without_marked_vertex_planes import (
     four_colors, unmarked_flow_assignment, unmarked_flow_numbered_pair, unmarked_flow_word, unmarked_flow_solution,
 )
 from recovering_cubic_flows_from_signed_fork_planes import flow_fork_assignment, flow_fork_numbered_pair
-from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings
+from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
+from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
 
 
 RAW_FILES = {
@@ -185,6 +190,125 @@ def graphic_control(executable):
               rank, len(edges), len(dual), flush=True)
 
 
+def complete_comparison():
+    for side in (3, 5, 7, 9, 11):
+        graph = nx.circular_ladder_graph(side)
+        n, body, _, _, _ = scrambled_edges(graph, 7, sign="ones")
+        enc = guarded_request_rings(n, body)
+        counts, _, _, _ = ordered_ring_ports(enc)
+        source = BinaryLowSource(counts)
+        _, _, _, holes = read_domains(fork_formula(source))
+        recovered = binary_sheet_coordinates(holes)
+        assert 2*max(recovered.columns).bit_length() == 2*(side+1)
+        excess = 2*len(graph)-2
+        assert len(normal_dictionary(holes, excess)) == 2*len(graph.edges)
+        assert not any(bit for hole in holes for bit in hole.values())
+        actual = source.cost(unmarked_flow_word(counts))
+        fixed = source.cost(priced_fork_word(counts, 1, fixed_basis=True))
+        earlier = source.cost(distinct_or_safe_word(counts))
+        assert actual == 0 and fixed == side and earlier >= n
+        assert len(enc.rows) == 30*(2*n+len(body)) <= 30*(98*len(graph)+2)
+        print("Odd prism, proper old clauses, dictionary excess, unmarked, partial and old request losses:",
+              side, len(enc.rows), excess, actual, fixed, earlier, flush=True)
+    eps = Fraction(1, 2**40)
+    mu = Fraction(405989817103029675, 2**57)
+    penalty = Fraction(672210690907149225, 2**57)
+    distortion = 3*eps + 5*eps/(1-eps)
+    target = (mu - Fraction(15, 2**26) - 915*distortion - Fraction(45,16)/(1-eps)) / penalty
+    def strict(u):
+        return target.denominator * 14774**u < target.numerator * 14775**u
+    assert not strict(102199) and strict(102200)
+    print("Full fine-weight partial-basis lower bound crosses 45/16 at u=102200.", flush=True)
+
+
+def quartet_program(groups, frustrated):
+    graph = nx.Graph()
+    links = []
+    colors = {}
+    for i in range(4*groups):
+        u,v,a,b = range(4*i,4*i+4)
+        next_u = (4*i+4) % (16*groups)
+        links.append(tuple(sorted((v,next_u))))
+        for edge, color in (((a,b),1), ((u,a),2), ((v,b),2), ((u,b),3), ((v,a),3), ((v,next_u),1)):
+            key = tuple(sorted(edge))
+            colors[key] = color
+            graph.add_edge(*key)
+    assert not nx.is_bipartite(graph) and nx.check_planarity(graph)[0] and not list(nx.bridges(graph))
+    edges = sorted(colors)
+    m = len(edges)
+    shared_pad = 3*m+1
+    private = {edge: (j, shared_pad+j+1) for j, edge in enumerate(links)}
+    n = shared_pad + len(links)
+    body = []
+    stars = defaultdict(list)
+    assignment = dict.fromkeys(range(1, n+1), 0)
+    rng = Random(31)
+    for index, edge in enumerate(edges):
+        a, b, helper = 2*index+1, 2*index+2, 2*m+index+1
+        body.extend(literal_row((a,b,helper), h) for h in (1,2,4,7))
+        # All three true edge colors are determined at generation only for the attainment check.
+        true_color = colors[edge]
+        assignment[a], assignment[b] = true_color & 1, true_color >> 1
+        assignment[helper] = assignment[a] ^ assignment[b]
+        j, pad = private.get(edge, (0, shared_pad))
+        mark = j % 4 if frustrated else 0
+        mark_bits = (mark & 1, mark >> 1, (mark & 1) ^ (mark >> 1))
+        basis = rng.sample(range(3), 2)
+        first, second = ((a,b,helper)[i] for i in basis)
+        corner = mark_bits[basis[0]] | (mark_bits[basis[1]] << 1)
+        body.extend(literal_row((first,second,pad), corner | (z << 2)) for z in (0,1))
+        for vertex in edge:
+            stars[vertex].append((a,b))
+    for star in stars.values():
+        for scope in zip(*star, strict=True):
+            body.extend(literal_row(scope, h) for h in (1,2,4,7))
+    return n, tuple(body), assignment
+
+
+def check_matched_gap():
+    transition = {}
+    for first, second in product(range(4), repeat=2):
+        # Edges ua, ub, va, vb, ab in the K4 with the port edge uv removed.
+        transition[first, second] = min((first^p^q).bit_count() + (second^r^s).bit_count()
+                                        + (p^r^t).bit_count() + (q^s^t).bit_count()
+                                        + (p,q,r,s,t).count(0) for p,q,r,s,t in product(range(4), repeat=5))
+    assert all(cost > 0 for (first,second), cost in transition.items() if first != second)
+    assert all(transition[c,c] == 0 for c in (1,2,3))
+    assert min(sum(x == i for i,x in enumerate(vals)) +
+               sum(transition[a,b] for a,b in zip(vals, vals[1:]))
+               for vals in product(range(4), repeat=4)) == 1
+    for t in (1, 2, 5):
+        first_rings = None
+        scopes = []
+        for frustrated in (False, True):
+            n, body, source_word = quartet_program(t, frustrated)
+            proper = guarded_request_rings(n, body)
+            if first_rings is None:
+                first_rings = proper.rings
+            else:
+                proper = binary_ring_reprint(proper.original, allow_repeated_sites=True, ring_orders=first_rings)
+            word = proper.extend({**dict.fromkeys(range(1, n+1), 1),
+                                  **{n+i: b for i,b in source_word.items()}})
+            score = sum(not any(word[abs(v)] == (v > 0) for v in row) for row in proper.rows)
+            assert len(proper.rows) == 30*(424*t+2) and score == (t if frustrated else 0)
+            scopes.append(Counter(tuple(sorted(map(abs, row))) for row in proper.rows))
+            if frustrated:
+                _, _, eq, holes = read_domains(ForkFormula(tuple(range(1,n+1)), body))
+                try:
+                    unmarked_flow_solution(eq, holes)
+                except ValueError as exc:
+                    assert "incompatible marked corners" in str(exc)
+                else:
+                    raise AssertionError("four different corners on one link plane shared an origin")
+            else:
+                counts = Counter(proper.rows)
+                acquired = unmarked_flow_word(counts)
+                assert BinaryLowSource(counts).cost(acquired) == 0
+        assert scopes[0] == scopes[1]
+        print("Unmarked remote link quartet, proper row count and exact ordinary minima:",
+              t, 30*(424*t+2), 0, t, flush=True)
+
+
 def old_print():
     n, rows, _, _, _ = scrambled_edges(nx.circular_ladder_graph(3), 7)
     return guarded_request_rings(n, rows)
@@ -206,7 +330,7 @@ def emit(folder):
         del printed
 
 
-def receive(path, method):
+def receive(path, method, output=None):
     rows = tuple(ROW.iter_unpack(path.read_bytes()))
     names = {abs(v) for row in rows for v in row}
     description = (len(rows), len(names), file_digest(path))
@@ -233,7 +357,12 @@ def receive(path, method):
     if method in ("unmarked", "geometry"):
         assert scores == (0,0)
     ordered = sorted(names)
-    digests = tuple(hashlib.sha256(bytes(w[v] for v in ordered)).hexdigest() for w in pair.words)
+    digests = []
+    for i, word in enumerate(pair.words):
+        data = bytes(word[v] for v in ordered)
+        digests.append(hashlib.sha256(data).hexdigest())
+        if output is not None:
+            (output / f"{path.stem}-{method}-{i}.bits").write_bytes(data)
     print("Verified", method, getattr(pair,"method","signed graph"), scores, digests, flush=True)
 
 
@@ -242,7 +371,11 @@ if __name__ == "__main__":
         emit(Path(sys.argv[2]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--receive":
         receive(Path(sys.argv[2]),sys.argv[3])
+    elif len(sys.argv) == 5 and sys.argv[1] == "--save-words":
+        receive(Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--graphic":
         graphic_control(sys.argv[2])
     else:
         test_graphs()
+        complete_comparison()
+        check_matched_gap()
