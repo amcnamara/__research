@@ -60,7 +60,7 @@ def joined_bipartite(twist=False):
     return graph
 
 
-def compact_program(graph, *, flip=True, marked=(), frustrated=False):
+def compact_program(graph, *, flip=True, marked=(), frustrated=False, link_corners=None):
     """Keep two sites per edge. The third diagonal direction appears only after projection."""
     edges = (sorted((min(v, w), max(v, w), k) for v, w, k in graph.edges(keys=True))
              if graph.is_multigraph() else sorted(tuple(sorted(e)) for e in graph.edges()))
@@ -70,11 +70,17 @@ def compact_program(graph, *, flip=True, marked=(), frustrated=False):
         for v in e[:2]:
             at[v].append(sites[e])
     shared_pad = 2*len(edges)+1
-    private = {edge: shared_pad+i for i, edge in enumerate(sorted(marked), 1)}
+    link_corners = link_corners or {}
+    if set(marked) & set(link_corners):
+        raise ValueError("each edge must carry a single local specification")
+    private_pads = sorted(set(marked) | set(link_corners))
+    private = {edge: shared_pad+i for i, edge in enumerate(private_pads, 1)}
     body = []
     for e, (a, b) in sites.items():
         pad = private.get(e, shared_pad)
-        corners = range(4) if e in private and frustrated else [0]*(4 if e in private else 1)
+        corners = [link_corners.get(e, 0)]
+        if e in marked:
+            corners = range(4) if frustrated else [0]*4
         for h in corners:
             body.extend(literal_row((a, b, pad), h | z << 2) for z in (0, 1))
 
@@ -256,6 +262,65 @@ def signed_controls():
 
 
 
+def one_hole_per_edge_gap():
+    """Cut equalities create a fixed old gap with one forbidden corner on each edge."""
+    def vertex_cost(x, a, b):
+        return sum(sum((value >> j) & 1 for value in (x, a, b)) != 2 for j in (0, 1))
+
+    transition = {}
+    for x, y in product(range(4), repeat=2):
+        transition[x, y] = min(vertex_cost(x, a, b) + vertex_cost(y, a, b)
+                               + int(a == 0) + int(b == 0) for a, b in product(range(4), repeat=2))
+        assert (transition[x, y] == 0) == (x == y)
+    prices = [sum(x == j for j, x in enumerate(values))
+              + sum(transition[x, y] for x, y in zip(values, values[1:]))
+              for values in product(range(4), repeat=4)]
+    assert min(prices) == 1
+    for groups in (1, 2, 5):
+        graph = nx.MultiGraph()
+        links = []
+        for i in range(4*groups):
+            a, b = 2*i, 2*i+1
+            graph.add_edges_from(((a, b), (a, b)))
+            nxt = (2*i+2) % (8*groups)
+            graph.add_edge(b, nxt)
+            links.append((*sorted((b, nxt)), 0))
+        scopes = []
+        rings = None
+        for frustrated in (False, True):
+            marks = {edge: (i % 4 if frustrated else 0) for i, edge in enumerate(links)}
+            n, body, names = compact_program(graph, flip=False, link_corners=marks)
+            coloring = supplied_flow(graph, names, n, flip=False)
+            encoding = guarded_request_rings(n, body)
+            if rings is None:
+                rings = encoding.rings
+            else:
+                encoding = binary_ring_reprint(encoding.original, allow_repeated_sites=True, ring_orders=rings)
+            direct = encoding.extend({**dict.fromkeys(range(1, n+1), 1),
+                                      **{n+v: bit for v, bit in coloring.items()}})
+            loss = sum(not any(direct[abs(v)] == (v > 0) for v in row) for row in encoding.rows)
+            assert loss == (groups if frustrated else 0) and len(encoding.rows) == 30*(160*groups+2)
+            scopes.append(Counter(tuple(sorted(map(abs, row))) for row in encoding.rows))
+            if not frustrated:
+                record = {}
+                word = flow_fork_word(Counter(encoding.rows), record)
+                assert all(any(word[abs(v)] == (v > 0) for v in row) for row in encoding.rows)
+                assert record["classes"] == 8*groups+1 and record["blocks"] == (1,)*(4*groups)
+            else:
+                raw = read_domains(ForkFormula(tuple(range(1, n+1)), body))
+                assert raw is not None
+                _, _, eq, holes = raw
+                try:
+                    received_flow_solution(eq, holes)
+                except ValueError as exc:
+                    assert "marked corners disagree" in str(exc)
+                else:
+                    raise AssertionError("the four incompatible link planes shared a signed origin")
+        assert scopes[0] == scopes[1]
+        print("One corner at every edge, actual old rows, attained YES and NO minima",
+              30*(160*groups+2), 0, groups, flush=True)
+
+
 def gap_and_calibration():
     # Any zero-descent cyclic bit word is constant. On three constant rings exactly
     # one of the eight frustrated literal patterns fails, independent of the padding bit.
@@ -401,3 +466,4 @@ if __name__ == "__main__":
         signed_controls()
         indistinguishable_graphs()
         gap_and_calibration()
+        one_hole_per_edge_gap()
