@@ -103,8 +103,8 @@ class AbsolutePlaneSpins:
         return values
 
 
-class PlanarBufferedReference:
-    """Recognize the signed bundle interactions, draw absolute spins, and fill all named bits."""
+class BufferedBundleWords:
+    """The incidence groups and uniform named lift shared by buffered spin references."""
 
     def __init__(self, fibers, frame, weight):
         if frame<0 or frame.bit_length()>fibers.sites:
@@ -113,6 +113,9 @@ class PlanarBufferedReference:
         self.pinned = fibers.pinned
         self.fixed_word = frame & self.pinned
         self.weight = Fraction(weight)
+        if not 0 < self.weight <= 1:
+            raise ValueError("the ordinary row weight must be positive and at most one")
+        self.scalar = 1
         masks = defaultdict(int)
         for site,column in enumerate(columns_of(fibers.records,self.sites)):
             if column:
@@ -122,27 +125,17 @@ class PlanarBufferedReference:
         for vertex,column in enumerate(sorted(masks)):
             for i in indices(column):
                 scopes[i].append(vertex)
-        absolute = {i:parity(block & self.fixed_word) for i,block in enumerate(self.bundles)
-                    if not (block & ~self.pinned)}
+        self.absolute = {i:parity(block & self.fixed_word) for i,block in enumerate(self.bundles)
+                         if not (block & ~self.pinned)}
         self.pivots = {i:(block & ~self.pinned) & -(block & ~self.pinned)
                        for i,block in enumerate(self.bundles) if block & ~self.pinned}
-        edges = []
-        for scope in scopes:
-            if len(scope)==1:
-                absolute[-1] = 0
-                edges.append((-1,scope[0]))
-            elif len(scope)==2:
-                edges.append(tuple(scope))
-            else:
-                raise ValueError("a planar pair chart needs one or two incidence classes per row")
-        factors = list(zip(edges,(h for _,h in fibers.records),strict=True))
-        self.spins = AbsolutePlaneSpins(PlanePairLaw(edges,factors,self.weight),absolute)
-        self.rows = len(factors)
+        self.signed_scopes = tuple((tuple(scope),h) for scope,(_,h) in zip(scopes,fibers.records,strict=True))
+        self.rows = len(self.signed_scopes)
 
     @property
     def partition(self):
         lifts = self.sites-self.pinned.bit_count()-len(self.pivots)
-        return Fraction((1<<lifts)*self.spins.mass(),self.weight.denominator**self.rows)
+        return Fraction((1<<lifts)*self.scalar*self.spins.mass(),self.weight.denominator**self.rows)
 
     def draw(self, rng):
         spins = self.spins.draw(rng)
@@ -151,6 +144,25 @@ class PlanarBufferedReference:
             if parity(self.bundles[i] & word) != spins[i]:
                 word ^= bit
         return word
+
+
+class PlanarBufferedReference(BufferedBundleWords):
+    """Use separated absolute spin moments on the original received planar graph."""
+
+    def __init__(self, fibers, frame, weight):
+        super().__init__(fibers,frame,weight)
+        fixed = self.absolute.copy()
+        factors = []
+        for scope,h in self.signed_scopes:
+            if len(scope)==1:
+                fixed[-1] = 0
+                edge = (-1,scope[0])
+            elif len(scope)==2:
+                edge = scope
+            else:
+                raise ValueError("a planar pair chart needs one or two incidence classes per row")
+            factors.append((edge,h))
+        self.spins = AbsolutePlaneSpins(PlanePairLaw([e for e,_ in factors],factors,self.weight),fixed)
 
 
 def planar_reference(fibers, frame, weight, rng):

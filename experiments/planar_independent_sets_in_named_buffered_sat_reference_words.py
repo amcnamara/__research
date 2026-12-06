@@ -48,6 +48,28 @@ class IndependentSetPrint:
                    for i,v in enumerate(self.native.sites))
 
 
+def numbered_pair_stars(factors, vertices, centers, decorated, seed):
+    """Print signed pair bundles with selected low external names and recover the original physical numbering."""
+    blocks = [tuple(range(30*v+1,30*v+31)) for v in range(vertices)]
+    stars = []
+    for a,b,target,count in factors:
+        word = [site for ab in zip(blocks[a],blocks[b],strict=True) for site in ab]
+        if target==0:
+            word[0] *= -1
+        stars.extend((j,tuple(word)) for j in range(len(stars),len(stars)+count))
+    rows = ordinary_rows(stars)
+    clauses = [clause for group in print_native(rows,decorated)[2] for clause in group]
+    signed,mapping = transformed(clauses,Random(seed))
+    low = [abs(mapping[blocks[v][0]]) for v in centers]
+    names = sorted({abs(v) for v in mapping.values()}-set(low))
+    renumber = {a:i+1 for i,a in enumerate(low+names)}
+    printed = [tuple(renumber[abs(a)] if a>0 else -renumber[-a] for a in c) for c in signed]
+    native = LastCellNativeWords(printed)
+    pos = {v:i for i,v in enumerate(native.sites)}
+    masks = tuple(sum(1<<pos[renumber[abs(mapping[s])]] for s in nameset) for nameset in blocks)
+    return native,masks
+
+
 def independent_set_print(graph, decorated, *, coupling=1, repeats=None, seed=713980):
     if graph.is_directed() or nx.number_of_selfloops(graph):
         raise ValueError("supply a loopless undirected graph")
@@ -68,23 +90,7 @@ def independent_set_print(graph, decorated, *, coupling=1, repeats=None, seed=71
         p,c,d = n+3*v,n+3*v+1,n+3*v+2
         factors.extend(((v,p,0,(coupling*graph.degree(v)-1)*repeats),
                         (c,p,0,1),(c,d,1,1),(d,p,0,1)))
-    blocks = [tuple(range(30*v+1,30*v+31)) for v in range(4*n)]
-    stars = []
-    for a,b,target,count in factors:
-        word = [site for ab in zip(blocks[a],blocks[b],strict=True) for site in ab]
-        if target==0:
-            word[0] *= -1
-        stars.extend((j,tuple(word)) for j in range(len(stars),len(stars)+count))
-    rows = ordinary_rows(stars)
-    clauses = [clause for group in print_native(rows,decorated)[2] for clause in group]
-    signed,mapping = transformed(clauses,Random(seed))
-    low = [abs(mapping[blocks[n+3*v+1][0]]) for v in graph]
-    names = sorted({abs(v) for v in mapping.values()}-set(low))
-    renumber = {a:i+1 for i,a in enumerate(low+names)}
-    printed = [tuple(renumber[abs(a)] if a>0 else -renumber[-a] for a in c) for c in signed]
-    native = LastCellNativeWords(printed)
-    pos = {v:i for i,v in enumerate(native.sites)}
-    masks = tuple(sum(1<<pos[renumber[abs(mapping[s])]] for s in nameset) for nameset in blocks)
+    native,masks = numbered_pair_stars(factors,4*n,[n+3*v+1 for v in graph],decorated,seed)
     fiber = BufferedSitePrograms(native.restriction(range(len(native.rows))),len(native.sites),n)
     if fiber.centers!=(1<<n)-1 or fiber.pinned != sum(masks[n:]) or len(fiber.changed)!=2*n:
         raise ArithmeticError("the actual receiver selected a different buffer")
