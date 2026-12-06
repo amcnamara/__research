@@ -2,6 +2,8 @@
 
 The hidden binary columns can now be recovered before choosing a flow or a graph. The next constructive test removes the common-origin hypothesis at four-element circuits that are also cocircuits. It must acquire the removable columns and their signed conditions from the measured planes. [Current planar constructor and matched gap family](branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
 
+On a true doubled representation with a corrected passing word, try the six global permutations of the nonzero colors. For k observed planes disagreeing with the chosen origin, some permutation fails at most floor(k/3) plane events. On the compact signed prism this covers all single and double corner changes. The three-change obstruction to that six-word test still has another passing word. [Linear actions on received signed planes](branches/local-linear-actions-on-the-unmarked-planes-of-a-signed-sat-flow.md)
+
 On the untouched edge locations, restrict the private pad sites so each surviving RAT pivot has only constant-availability opponents. Disjoint variable edges or high-degree sites can route a smaller ordinary matching problem inside those locations. [Stock RAT and monotone transfer](branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
 
 Every physical solution survives appending the enabled sign at each permission address. On the resulting monotone deck, iterated AT testing captures every order of additions from a shared pool. The original signed test can itself lose validity after an additional edge denial. [Original counterexample and normalized circuit](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
