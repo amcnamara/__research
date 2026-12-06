@@ -24,10 +24,10 @@ class CountDecision:
 
 
 def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majority_word, compare_retained=True,
-                        count_layers=3):
+                        count_layers=3, matched_populations=False):
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("expected a registered repetition of at least four")
-    if count_layers not in (2,3) or count_layers == 2 and alphabet != 60:
+    if count_layers not in (2,3) or count_layers == 2 and alphabet != 60 or matched_populations and count_layers != 2:
         raise ValueError("the single-pair file reader requires the registered 60-index chart")
     native = PackedNative(filename)
     source = native.raw
@@ -45,18 +45,20 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
         return best
     if repetitions == 4 and (alphabet == 60 or (compare_retained and alphabet == 61)):
         if alphabet == 60:
-            observe = partial(read_six_placements,count_layers=count_layers)
+            observe = partial(read_six_placements,count_layers=count_layers,matched_populations=matched_populations)
             method = "raw two-placement counts" if count_layers == 2 else "raw six-placement counts"
+            if matched_populations:
+                method = "matched endpoint populations"
         else:
             observe = read_three_index_chart
             method = "three-index endpoint counts"
         try:
             indexed = observe(native,alphabet=alphabet)
+            label = indexed.projected.selected
+            exterior = indexed.exterior(label)
         except ValueError:
             pass
         else:
-            label = indexed.projected.selected
-            exterior = indexed.exterior(label)
             fixed = indexed.pivots(label)
             candidate = min((native.word(exterior,flip,fixed_pivots=fixed) for flip in (0,1)),
                             key=lambda pair:pair[1])

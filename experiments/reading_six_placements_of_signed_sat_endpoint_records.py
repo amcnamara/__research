@@ -10,7 +10,7 @@ from common_index_registers_on_weighted_sat_endpoint_files import forced_registe
 from identifying_left_queries_from_opposite_folded_banks import consistent
 from observing_signed_sat_banks_on_disjoint_index_pairs import one_panel
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
-from reading_a_projected_sat_hole_pair_after_rank_deletion import projected_hole_pair
+from reading_a_projected_sat_hole_pair_after_rank_deletion import projected_hole_pair,projected_mass_hole_pair
 from reading_three_index_sat_endpoint_charts_from_numbered_clauses import embedded_fresh_measures,forced_three_colors
 
 
@@ -30,6 +30,8 @@ class RawTriangleRead:
 
     def exterior(self,label):
         if self.extension_arms:
+            if label not in self.projected.common:
+                raise KeyError(label)
             edges = (e for arms,side in zip(self.extension_arms,label,strict=True) for e in arms[side])
             word = consistent(edges,sorted(self.colors))
             if word is None:
@@ -71,10 +73,10 @@ def measured_carrier_laws(groups, reference_records, anchor, colors):
     return embedded_fresh_measures(measures)
 
 
-def read_six_placements(native, *, alphabet, count_layers=3):
+def read_six_placements(native, *, alphabet, count_layers=3, matched_populations=False):
     if alphabet != 60:
         raise ValueError("the retained chart needs its registered 60-index alphabet")
-    if count_layers not in (2,3):
+    if count_layers not in (2,3) or matched_populations and count_layers != 2:
         raise ValueError("the retained count needs two or three index layers")
     graph = nx.Graph()
     graph.add_edges_from({tuple(sorted((abs(a),abs(b)))) for _,a,b in native.raw.rows})
@@ -167,7 +169,10 @@ def read_six_placements(native, *, alphabet, count_layers=3):
         if count_layers == 2:
             raise ValueError("a single-pair read needs the common forty-position register")
         laws,supports,parents,fresh = measured_carrier_laws(groups,reference_records,anchor[0],colors)
-    projected = projected_hole_pair(laws,layers=count_layers)
+    if matched_populations:
+        projected = projected_mass_hole_pair(laws,fresh)
+    else:
+        projected = projected_hole_pair(laws,layers=count_layers)
     back = {}
     for j,arms in enumerate(projected.banks):
         pair = tuple(map(frozenset,arms))

@@ -8,6 +8,7 @@ from collections import Counter
 from itertools import combinations,product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import charged_quartet_cuts_on_expanding_sat_sources as numbered
@@ -19,6 +20,7 @@ import scoring_ranked_sat_endpoint_counts_after_the_numbered_incumbent as dispat
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from check_punctured_endpoint_counts_on_signed_sat_prints import two_domain_graph
 from check_signed_sat_counts_without_the_retained_name_matcher import forbid_matched_entries
+from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from check_six_raw_index_placements_on_weighted_sat_hole_pairs import FILE_DIGESTS,literal_scores,verify_received
 from choosing_pivot_polarities_before_exterior_pairs import forest_word
 from identifying_left_queries_from_opposite_folded_banks import bank_scopes,consistent
@@ -210,12 +212,107 @@ def run(folder=None,*,cycles):
             assert result[0] == result[1]
 
 
+def off_pair_fault(source):
+    """Change one signed ternary beyond the count pair and retry the full numbered dispatch."""
+    native = PackedNative(source)
+    read = charts.read_six_placements(native,alphabet=60,count_layers=2)
+    selected = read.projected.selected
+    candidates = {e for pair,b in zip(read.extension_arms,selected,strict=True) for e in pair[b]
+                  if {read.colors[e[0]],read.colors[e[1]]} != {0,1}}
+    locations = {}
+    for i,(_,x,y) in enumerate(native.raw.rows):
+        a,b = sorted((abs(x),abs(y)))
+        e = a,b,int((x<0)^(y<0))
+        if e in candidates:
+            locations.setdefault(e,[]).append(i)
+    edge = min(e for e,m in locations.items() if len(m)==2)
+    change = locations[edge][0]
+    rows = list(native.raw.rows)
+    p,x,y = rows[change]
+    rows[change] = p,x,-y
+    one = charts.read_six_placements(SimpleNamespace(raw=SimpleNamespace(rows=rows)),alphabet=60,count_layers=2)
+    assert one.projected.counts == read.projected.counts and one.projected.selected == selected
+    assert one.laws == read.laws
+    try:
+        one.exterior(selected)
+    except ValueError as err:
+        assert 'no complete physical extension' in str(err)
+    else:
+        raise AssertionError("the two opposite signs on the same physical pair were accepted")
+    del one,read,native
+    with TemporaryDirectory(prefix='unseen-pair-fault-') as temp:
+        path = Path(temp)/'native.i32'
+        digest = write_native(path,rows,False)
+        del rows
+        with patch.object(projected,'fixed_cut_occurrences',wraps=projected.fixed_cut_occurrences) as count:
+            choice = dispatch.measured_count_file(path,4,alphabet=60,compare_retained=False,count_layers=2)
+        assert count.call_count == 1 and choice.method == 'exterior shortcut' and choice.chosen == choice.prior
+        n,costs = literal_scores(path,[choice.chosen[0]])
+        assert costs == [choice.chosen[1]]
+        print('Changed off-pair ternary',change,edge,'count retained, extension rejected; physical fallback',
+              digest,n,costs[0],flush=True)
+
+
+def sparse_mass_files(folder):
+    """Price the same four original streams using the separate finite matched-population promise."""
+    for k in (2,3):
+        packet = indexed_hole_chart((k,5-k),all_six=True,joint_registers=True)
+        packet.frames.clear()
+        results = []
+        for decorated in (False,True):
+            path = Path(folder)/f'{k}-{int(decorated)}.i32'
+            with path.open('rb') as stream:
+                assert file_digest(stream,'sha256').hexdigest() == FILE_DIGESTS[True,k][decorated]
+            with ExitStack() as stack:
+                forbid_matched_entries(stack)
+                stack.enter_context(patch.object(charts,'projected_hole_pair',side_effect=AssertionError("used the old table")))
+                observed = stack.enter_context(patch.object(charts,'projected_mass_hole_pair',wraps=projected.projected_mass_hole_pair))
+                samples = stack.enter_context(patch.object(panel,'one_panel',wraps=panel.one_panel))
+                binary = stack.enter_context(patch.object(union,'named_two_sat',wraps=union.named_two_sat))
+                divs = stack.enter_context(patch.object(numbered,'full_block_quotients',wraps=numbered.full_block_quotients))
+                case = dispatch.measured_count_file(path,4,alphabet=60,compare_retained=False,count_layers=2,matched_populations=True)
+            assert (binary.call_count,divs.call_count,samples.call_count,observed.call_count) == (2,0,1,1)
+            assert samples.call_args.args[-1] == ((0,1),) and case.method == 'matched endpoint populations'
+            read = case.indexed
+            _,fresh = observed.call_args.args
+            uniform = {p:tuple({e:Fraction(1,len(arm)) for e in arm} for arm in law) if p in fresh else law
+                       for p,law in read.laws.items()}
+            try:
+                projected.projected_mass_hole_pair(uniform,fresh)
+            except ValueError as err:
+                assert 'two endpoint masses' in str(err)
+            else:
+                raise AssertionError("uniform fresh multiplicities erased the two populations")
+            placements,rival = verify_received(read,packet,(k,5-k),orders=2)
+            selected = read.projected.selected
+            assert placements == 5904 and selected != rival
+            checked = [case.prior,case.chosen]
+            for outer,pivots in ((selected,selected),(rival,selected),(rival,rival)):
+                checked.extend(case.native.word(read.exterior(outer),flip,fixed_pivots=read.pivots(pivots)) for flip in (0,1))
+            n,paid = literal_scores(path,[w for w,_ in checked])
+            assert paid == [c for _,c in checked] and paid[1:4] == [0,0,0] and paid[6:] == [0,0]
+            assert min(paid[4:6]) > 0
+            print('One-pair matched populations',k,'decorated',decorated,n,'withheld counts correct; label',selected,
+                  'literal prior/return/selected/stale/recoordinated',paid,flush=True)
+            results.append((selected,paid))
+            del case,read,checked
+            gc.collect()
+        assert results[0] == results[1]
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--sparse-files',type=Path)
     parser.add_argument('--cycle-files',type=Path)
+    parser.add_argument('--traceback-fault',type=Path,help='run the off-pair sign control on a cycle-completed source')
+    parser.add_argument('--matched-populations',type=Path,help='read the four sparse files by their weighted populations')
     opts = parser.parse_args()
     gc.disable()
-    run(opts.sparse_files,cycles=False)
-    run(opts.cycle_files,cycles=True)
+    if opts.traceback_fault:
+        off_pair_fault(opts.traceback_fault)
+    elif opts.matched_populations:
+        sparse_mass_files(opts.matched_populations)
+    else:
+        run(opts.sparse_files,cycles=False)
+        run(opts.cycle_files,cycles=True)
