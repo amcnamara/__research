@@ -15,7 +15,7 @@ The project ran with 8 concurrent Codex sessions, one ran the [$supervisor](./sk
 - 1x independently checkd results
 - 1x investigated competing hypotheses
 
-The supervisor managed a shared ticket board where researchers would pull work and update progress, and researchers would communicate their findings directly with the supervisor using Codex messages and would record proofs and other artifacts in the repository.
+The supervisor managed a shared ticket board where researchers would pull work and update progress, and researchers would communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and would record proofs and other artifacts in the repository.
 
 The supervisor also riviewed priorities hourly, and would align research objectives based on the following heuristics:
 - 50% for a direction's mathematical potential
