@@ -12,11 +12,11 @@ from signed_sat_words_from_clause_variable_splits import SplitProjectionSource
 
 
 class ConflictTreeSource(SplitProjectionSource):
-    def conflict_model(self, *, log_multiplier=1, counts=None):
+    def conflict_model(self, *, log_multiplier=1, counts=None, allow_residual=False):
         """Return a perfect old word, or None if a tested ordinary component is unsatisfiable."""
         if type(log_multiplier) is not int or log_multiplier < 0:
             raise ValueError("the logarithmic budget multiplier must be a nonnegative integer")
-        chart = compile_conflict_components(self)
+        chart = compile_conflict_components(self, allow_residual=allow_residual)
         groups = UnionFind()
         for row in chart.primary + chart.side:
             groups.union(*map(abs, row))
@@ -35,9 +35,9 @@ class ConflictTreeSource(SplitProjectionSource):
             raise ArithmeticError("the physical word failed an old clause")
         return completed
 
-    def conflict_word(self):
+    def conflict_word(self, *, allow_residual=False):
         try:
-            word = self.conflict_model()
+            word = self.conflict_model(allow_residual=allow_residual)
         except ValueError:
             word = None
         return self.split_word() if word is None else word
@@ -53,4 +53,17 @@ def conflict_numbered_word(printed, repetitions):
 
 def conflict_triangle_words(printed):
     return numbered_triangle_services(printed, lambda counts: ConflictTreeSource(counts).conflict_word(),
+                                      source_type=ConflictTreeSource)
+
+
+def cyclic_old_word(rows):
+    return ConflictTreeSource(Counter(map(tuple, rows))).conflict_word(allow_residual=True)
+
+
+def cyclic_numbered_word(printed, repetitions):
+    return twin_numbered_word(printed, repetitions, cyclic_old_word)
+
+
+def cyclic_triangle_words(printed):
+    return numbered_triangle_services(printed, lambda counts: ConflictTreeSource(counts).conflict_word(allow_residual=True),
                                       source_type=ConflictTreeSource)
