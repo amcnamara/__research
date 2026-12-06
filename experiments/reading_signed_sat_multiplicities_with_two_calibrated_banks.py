@@ -217,6 +217,8 @@ def numbered_occurrence_comparisons(printed, *, additional_centers=None, additio
                 centers[name] = word
         sections = {name: (name, exterior_at_local_labels) for name in centers}
         for name, (base, read) in (additional_sections or {}).items():
+            if base not in centers and base in (additional_centers or {}):
+                continue
             if name in sections or base not in centers:
                 raise ValueError("each added section needs a new name and a computed center")
             sections[name] = base, read

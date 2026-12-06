@@ -52,10 +52,20 @@ def calibrated_odd_exterior(packet, center):
     return odd_word_at_points(evaluations, tuple(range(size)))
 
 
-def numbered_calibrated_character_pairs(printed):
-    """Compare the ordinary and odd right words at the unchanged measured majority center."""
-    return numbered_occurrence_comparisons(
-        printed, additional_sections={"odd": ("weighted", calibrated_odd_exterior)})
+def numbered_calibrated_character_pairs(printed, *, old_word=None):
+    """Compare two right sections at the measured majority and any applicable old-word rule."""
+    centers = {}
+    sections = {"odd": ("weighted", calibrated_odd_exterior)}
+    if old_word is not None:
+        def choose(counts):
+            try:
+                return old_word(counts.elements())
+            except ValueError:
+                return None
+        centers["chosen"] = choose
+        sections["chosen-odd"] = "chosen", calibrated_odd_exterior
+    return numbered_occurrence_comparisons(printed, additional_centers=centers,
+                                           additional_sections=sections)
 
 
 def recovered_odd_exterior(original, relations, old, *, repetitions):
@@ -94,8 +104,8 @@ def recovered_odd_exterior(original, relations, old, *, repetitions):
     return exterior
 
 
-def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old_word):
-    """Score the earlier sections and the odd product on the actual numbered native input."""
+def numbered_domain_character_word(printed, repetitions, old_word=repeated_pair_old_word):
+    """Score the earlier complete-law sections and the recovered common-table product."""
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("the complete domain inverse requires at least four repetitions")
     printed = tuple(map(tuple, printed))
@@ -111,3 +121,19 @@ def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old
                    right_exterior=partial(recovered_odd_exterior, repetitions=repetitions))
     product_word = closest_numbered_word(printed, old_word, read_primary=read)
     return min((direct, product_word), key=lambda answer: answer[1])
+
+
+def numbered_odd_character_word(printed, repetitions, old_word=repeated_pair_old_word):
+    """Return the best literally scored word from the complete and calibrated sections."""
+    printed = tuple(map(tuple, printed))
+    best = numbered_domain_character_word(printed, repetitions, old_word)
+    if best[1] == 0:
+        return best
+    for chart in numbered_calibrated_character_pairs(printed, old_word=old_word):
+        for rule in ("chosen-odd", "chosen", "odd", "weighted", "distinct", "matched"):
+            for candidate in chart.readouts.get(rule, ()):
+                if candidate[1] < best[1]:
+                    best = candidate
+                    if best[1] == 0:
+                        return best
+    return best
