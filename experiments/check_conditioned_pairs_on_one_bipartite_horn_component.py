@@ -13,7 +13,7 @@ from check_cographic_unmarked_horn_gap_and_fano_target import request_losses
 from check_named_horn_regions_at_growing_boundary_arity import switched
 from check_nonlinear_edge_tables_and_named_horn_roots import table_rows
 from check_packed_two_edge_horn_words import direct_checks
-from check_pair_conflict_matchings_and_the_original_horn_words import actual_pair, binary_source
+from check_pair_conflict_matchings_and_the_original_horn_words import actual_pair, binary_source, opposite_optima
 from check_pair_conflict_matchings_and_the_original_horn_words import check_host_path_decomposition, consistent_work_word
 from check_antipodal_region_gap_on_signed_ternary_requests import read_old as read_ports
 from check_signed_ring_loss_on_two_scope_sat_reductions import loss
@@ -24,7 +24,7 @@ from many_retained_horn_heads_on_a_direct_signed_split import lift_split_work, r
 from marked_cographic_syndromes_on_antipodal_horn_regions import signed_odd_price
 from nonlinear_two_mode_gates_on_signed_clause_nominations import mandatory_requests
 from one_positive_seed_in_the_signed_sat_ring import split_work
-from pair_projections_of_matchings_on_signed_horn_requests import matching_queries, projected_matching_word
+from pair_projections_of_matchings_on_signed_horn_requests import matching_queries, projected_matching_word, remove_implied_conflicts
 from ternary_edge_factors_from_signed_sat_clauses import signed_tables
 
 
@@ -101,6 +101,25 @@ def received_work(sign):
     return stats,table_rows(switched(tables,52713)[0])
 
 
+def chain_of_deductions(k):
+    # Keep the host and all cube-cut conflicts. Replace the old literal pairs
+    # by a seed within the first cycle and an implication between successive cycles.
+    formula = [(v,1+v%k) for v in range(1,k+1) for _ in range(2)]
+    enc = guarded_host(formula,paired_cuts=True)
+    pairs = list(enc.conflicts.values())[:len(enc.guards)]
+    phases = [[enc.names[e] for e in p.options] for p in enc.variables.values()]
+    pairs.append((phases[0][0],phases[0][2]))
+    pairs.extend((before[1],after[0]) for before,after in zip(phases,phases[1:]))
+    assert len({e for p in pairs for e in p}) == 2*len(pairs)
+    remaining,rounds = remove_implied_conflicts(enc.graph,dict(enumerate(pairs)))
+    assert list(map(len,rounds)) == [2*len(enc.guards),2]+[1]*(k-1)
+    assert set(rounds[1]) == {phases[0][0],phases[0][2]}
+    assert [r[0] for r in rounds[2:]] == [p[0] for p in phases[1:]]
+    match = matching_queries(remaining)({})
+    assert not any(a in match and b in match for a,b in pairs)
+    return len(enc.graph),[len(r) for r in rounds]
+
+
 def arbitrary_word_gap():
     rng = Random(2026120601)
     formula = [literal_row((1,2,3),h) for h in (0,2,3,5,7)]
@@ -108,6 +127,10 @@ def arbitrary_word_gap():
     assert nx.is_bipartite(enc.graph) and nx.is_biconnected(enc.graph) and nx.check_planarity(enc.graph)[0]
     assert (len(enc.graph),len(enc.graph.edges),len(enc.requests)) == tuple(j*len(formula) for j in (46,69,53))
     assert check_host_path_decomposition(enc) <= 51
+    diagnostic = {}
+    assert projected_matching_word(signed_odd_price(enc.requests,[1]*len(enc.requests)),condition_pairs=True,
+                                   record=diagnostic) is None
+    assert len(diagnostic["infeasible_projection"]) == 3 and not any(diagnostic["infeasible_projection"].values())
     tables,places = mandatory_requests(enc.requests)
     work = table_rows(tables)
     assert len(work) == 679*len(formula)
@@ -152,6 +175,8 @@ if __name__ == "__main__":
     for size in (2,3,4,8):
         print("Matching words on opposite signed sources",size,
               [word_comparison(size,sign,check_predecessor=size <= 4)[1] for sign in (1,-1)])
+    print("Parallel deletion rounds on connected examples",[chain_of_deductions(k) for k in (2,3,6,12)])
+    print("Pointwise optimum controls through both bipartite work words",opposite_optima(paired_cuts=True))
     print("Complete and damaged work and raw assignments",arbitrary_word_gap())
     if args.write_words:
         data = {str(s):actual_pair(s,received_work,condition_pairs=True)[1] for s in (1,-1)}

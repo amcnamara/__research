@@ -209,7 +209,7 @@ def consistent_work_word(places, system, logical):
     return word
 
 
-def opposite_optima():
+def opposite_optima(*, paired_cuts=False):
     cube = tuple(literal_row((1,2,3),k) for k in range(8))
     results = []
     for source in (cube,cube[:-1]+(cube[0],)):
@@ -218,9 +218,9 @@ def opposite_optima():
         formula = split_work(source)
         assert set(Counter(abs(v) for row in formula for v in row).values()) == {5}
         bits = lift_split_work(source,{1:1,2:1,3:1})
-        enc = guarded_host(formula)
+        enc = guarded_host(formula,paired_cuts=paired_cuts)
         width = check_host_path_decomposition(enc)
-        assert width <= 41
+        assert width <= (51 if paired_cuts else 41)
         logical = extend_old(enc,bits)
         tables,places = mandatory_requests(enc.requests)
         work = table_rows(tables)
