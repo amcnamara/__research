@@ -1,5 +1,7 @@
 # Research frontier
 
+The measured two-label constructor handles a coupled Boolean clause at every edge of a cubic bipartite expander, even when every constant endpoint coloring fails linearly often. On the omitted-label control the restricted formula has no solution, though three of its 64 full endpoint assignments extend. Recognizing when such outside colors are forced remains a separate acquisition test. [Expanding example and boundary](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
+
 The affine SAT decision audit confirms the leading log N even with a free terminal inversion. Improving the coefficient three on log log N would require a stronger binary leaf lower or a smaller named realization at comparable hardness. The current explicit accounting includes all final proper permissions. [Verified restriction and size budget](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
 
 Two separated buffered regions now admit exact planar draws even when identifying their spins produces a nonplanar graph. Determine the cost of extensively many absolute pin regions on the same received interface, including the distinction between a supplied frame and a uniform fresh frame. [Grid width, rare evidence and full-word checks](branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)

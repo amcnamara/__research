@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Pairing common column and syndrome differences recovers the four-element supports. Intersections of distinct difference planes identify repeated vertex directions; observed mark differences give binary constraints even on parallel private groups. A satisfying section determines the private colors and both named words. [Signed endpoint reconstruction](../branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
+
 A four-element-field selector, decoded on the ordinary binary permissions, changes exactly four signed coordinates. Nested positive restrictions preserve that selector on both branches. Exact occurrence counts transfer the explicit binary rank lower to the final ternary decision input. [Signed audit and quantitative refinement](../branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
 
 Bounded three-dimensional matching with perfect completeness gives fixed positive Boolean gap γ/4620 under the five-use observed rainbow orientation. The regular optimum lies between 15h and 60h for source optimum h missed or overcovered elements. [Petrank transfer and all-arity compiler](../branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)

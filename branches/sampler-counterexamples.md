@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+With every signed square balanced, the earlier short-support decoder has no first removal, and the fixed-axis word loses a proper clause on every matching square in the specified port order. At calibrated repetition at least 119,321 both complete nearest words cross 45P/16. The recovered endpoint section gives zero, while calibrated majority already passes on the two finite donor packets. [Literal and full-weight comparisons](recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
+
 The earlier fixed-basis center loses at least one proper clause per private four-column group on a signed cubic family in the original port order. At calibrated repetition at least 39,772 both optimized complete nearest words exceed 45P/16. Restoring the signed groups gives zero on the same YES images. The different bank and two calibrated old centers already pass both finite packets. [Complete-weight inequality and literal scores](signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
 
 On growing odd prisms the specified weighted-basis partial word still takes identical flow coordinates after every vertex mark is removed. It loses at least half the vertex count on the proper source, and both complete nearest words exceed the cutoff at calibrated repetition at least 102,200. The unmarked signed constructor attains zero. The older bank also passed the finite bare prism. [Complete comparison and two native streams](aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
