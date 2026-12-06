@@ -1,6 +1,6 @@
 """Check the parity equations left after eliminating missing rays of binary normal planes."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations, product
 from random import Random
 
@@ -90,14 +90,22 @@ def pinned_controls():
 
 
 def coloring_program(graph):
-    """Two binary flows on a supplied simple bridgeless cubic graph, with one extra pad."""
-    edges = sorted(tuple(sorted(e)) for e in graph.edges())
+    """Two binary flows on a supplied loopless bridgeless cubic graph, with one extra pad."""
+    edges = (sorted((min(v, w), max(v, w), key) for v, w, key in graph.edges(keys=True))
+             if graph.is_multigraph() else sorted(tuple(sorted(e)) for e in graph.edges()))
     assert all(d == 3 for _, d in graph.degree()) and not list(nx.bridges(graph))
     coords = {e: (3*i+1, 3*i+2, 3*i+3) for i, e in enumerate(edges)}
+    at = defaultdict(list)
+    for e, ports in coords.items():
+        v, w = e[:2]
+        if v == w:
+            raise ValueError("a loop has no proper three-edge vertex scope")
+        at[v].append((w, e, ports))
+        at[w].append((v, e, ports))
     pad = 3*len(edges)+1
     planes = list(coords.values())
     for v in sorted(graph):
-        incident = [coords[tuple(sorted((v, w)))] for w in sorted(graph[v])]
+        incident = [ports for _, _, ports in sorted(at[v])]
         planes.extend(tuple(ports[j] for ports in incident) for j in (0, 1))
     body = []
     for a, b, c in planes:

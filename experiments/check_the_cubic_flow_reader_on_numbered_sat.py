@@ -1,0 +1,314 @@
+"""Acquire flow planes from signed clauses, including their series-pair collisions and native words."""
+
+from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import product
+from pathlib import Path
+from random import Random
+import sys
+
+import networkx as nx
+
+from binary_fork_projection_on_numbered_sat import ForkFormula, fork_formula
+from binary_low_services_on_numbered_sat import BinaryLowSource
+from check_held_out_native_entry_of_the_two_plus_three_sat_service import ROW, file_digest, native_score
+from check_signed_fork_cycles_on_numbered_sat import emit_comparison
+from check_the_remaining_parity_rank_on_signed_fork_rings import residual_rank
+from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import literal_row
+from forest_phase_characters import basis
+from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
+from minimum_normal_coordinates_on_signed_fork_rings import (
+    dependent_fork_numbered_pair, normal_dictionary, priced_fork_word, read_domains,
+)
+from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from pair_projections_of_matchings_on_signed_horn_requests import matching_queries
+from reading_forbidden_flats_between_signed_fork_cycles import flat_fork_numbered_pair
+from reading_signed_sat_multiplicities_with_two_calibrated_banks import numbered_occurrence_comparisons
+from recovering_cubic_flows_from_signed_fork_planes import (
+    flow_fork_assignment, flow_fork_numbered_pair, flow_fork_word, received_flow_solution,
+)
+from reframing_safe_matching_on_two_signed_sat_regions import signed_rows
+from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
+from source_affine_word_search import greedy_basis
+from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
+
+
+SIGNED_FILES = {"5cc61c112c52f084d174ea181cfea073515b83296a38a428703cd505daa08a82": (1785240, 972561),
+                "829104501a9adadbbfe50c2993c013b825784abdbb66d95f3b5c03bc7e2d5429": (2349000, 1254441)}
+
+
+def theta_graph():
+    graph = nx.MultiGraph()
+    graph.add_edges_from([(0, 1)]*3)
+    return graph
+
+
+def joined_bipartite(twist=False):
+    graph = nx.disjoint_union(nx.complete_bipartite_graph(3, 3), nx.complete_bipartite_graph(3, 3))
+    graph.remove_edges_from(((0, 3), (6, 9)))
+    graph.add_edges_from(((0, 6), (3, 9)) if twist else ((0, 9), (3, 6)))
+    return graph
+
+
+def compact_program(graph, *, flip=True, marked=(), frustrated=False):
+    """Keep two sites per edge. The third diagonal direction appears only after projection."""
+    edges = (sorted((min(v, w), max(v, w), k) for v, w, k in graph.edges(keys=True))
+             if graph.is_multigraph() else sorted(tuple(sorted(e)) for e in graph.edges()))
+    sites = {e: (2*i+1, 2*i+2) for i, e in enumerate(edges)}
+    at = defaultdict(list)
+    for e in edges:
+        for v in e[:2]:
+            at[v].append(sites[e])
+    shared_pad = 2*len(edges)+1
+    private = {edge: shared_pad+i for i, edge in enumerate(sorted(marked), 1)}
+    body = []
+    for e, (a, b) in sites.items():
+        pad = private.get(e, shared_pad)
+        corners = range(4) if e in private and frustrated else [0]*(4 if e in private else 1)
+        for h in corners:
+            body.extend(literal_row((a, b, pad), h | z << 2) for z in (0, 1))
+
+    vertex_scopes = {tuple(sorted(ports[j] for ports in star)) for star in at.values() for j in (0, 1)}
+    for scope in sorted(vertex_scopes):
+        if len(set(scope)) != 3:
+            raise ValueError("the vertex constraints need three distinct edge names")
+        body.extend(literal_row(scope, h) for h in (0, 1, 2, 4, 7))
+    if flip:
+        body = [tuple(-v if abs(v) < shared_pad else v for v in row) for row in body]
+    return shared_pad+len(private), tuple(body), sites
+
+
+def supplied_flow(graph, sites, n, *, flip):
+    """Known-graph color benchmark. Score against the same unreduced source coordinates."""
+    labeled = graph.copy()
+    for index, e in enumerate(sites):
+        labeled.edges[e]["name"] = index
+    word = dict.fromkeys(range(1, n+1), 0)
+    actual = list(sites)
+    for color in (1, 2, 3):
+        chosen = matching_queries(labeled)({})
+        assert chosen is not None
+        for index in chosen:
+            e = actual[index]
+            a, b = sites[e]
+            word[a] = (color & 1) ^ flip
+            word[b] = (color >> 1) ^ flip
+            labeled.remove_edge(*e)
+    return word
+
+
+def source_controls():
+    totals = []
+    for graph, classes, blocks in ((theta_graph(), 3, (1,)),
+                                   (nx.complete_bipartite_graph(3, 3), 9, (6,)),
+                                   (nx.cubical_graph(), 12, (8,)),
+                                   (joined_bipartite(False), 17, (6, 6)),
+                                   (joined_bipartite(True), 17, (6, 6))):
+        n, body, sites = compact_program(graph)
+        base = supplied_flow(graph, sites, n, flip=True)
+        assert all(any(base[abs(v)] == (v > 0) for v in row) for row in body)
+        enc = guarded_request_rings(n, body)
+        counts, _, _, _ = ordered_ring_ports(enc)
+        source = BinaryLowSource(counts)
+        _, _, _, holes = read_domains(fork_formula(source))
+        axes = greedy_basis(holes)
+        d = 2*classes - len(basis(axes))
+        assert d == 2*(classes-len(sites)+len(graph)-1) and d > 1
+        assert len(normal_dictionary(holes, d)) == 2*classes and residual_rank(holes) == 0
+        try:
+            normal_dictionary(holes, 1)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("the excess-one constructor covered this graph")
+        record = {}
+        answer = flow_fork_word(counts, record)
+        assert source.cost(answer) == 0 and record == {
+            "classes": classes, "sheets": 2, "blocks": blocks, "marked_ones": 0}
+        fixed = priced_fork_word(counts, 1, fixed_basis=True)
+        fixed_loss = source.cost(fixed)
+        assert fixed_loss >= len(graph)//2
+        earlier = source.cost(distinct_or_safe_word(counts))
+        assert earlier >= n
+        totals.append((len(counts), classes, blocks, d, fixed_loss, earlier))
+    print("Proper old clauses, edge classes, blocks, minimum excess, partial-basis and request losses",
+          totals, flush=True)
+
+
+def signed_controls():
+    rng = Random(133745)
+    graph = joined_bipartite()
+    n, body, _ = compact_program(graph)
+    source = guarded_request_rings(n, body)
+    raw = Counter(source.rows)
+    labels = sorted({abs(v) for row in raw for v in row})
+    gauges = []
+    for _ in range(4):
+        shuffled = labels.copy()
+        rng.shuffle(shuffled)
+        signed = {v: w*rng.choice((-1, 1)) for v, w in zip(labels, shuffled, strict=True)}
+        counts = signed_rows(raw, signed)
+        record = {}
+        word = flow_fork_word(counts, record)
+        assert all(any(word[abs(v)] == (v > 0) for v in row) for row in counts)
+        assert record["classes"] == 17 and record["blocks"] == (6,6)
+        gauges.append(record["marked_ones"])
+    assert max(gauges) > 0
+
+    formula = ForkFormula(tuple(range(1,n+1)), body)
+    _, _, equations, holes = read_domains(formula)
+    # Transport every direction by reversible elementary binary column operations and shift
+    # every local false corner by the same random affine word. The receiver gets just the result.
+    r = max(v.bit_length() for hole in holes for v in hole)
+    for _ in range(48):
+        moves = [rng.sample(range(r), 2) for _ in range(3*r)]
+        shift = rng.getrandbits(r)
+        def change(v):
+            for a, b in moves:
+                v ^= ((v >> a) & 1) << b
+            return v
+        transported = [{change(v): bit ^ ((shift & change(v)).bit_count() & 1)
+                        for v, bit in hole.items()} for hole in holes]
+        rng.shuffle(transported)
+        record = {}
+        x = received_flow_solution((), transported, record)
+        assert all(any(((v & x).bit_count() & 1) != bit for v, bit in hole.items())
+                   for hole in transported)
+        assert record["classes"] == 17 and record["blocks"] == (6,6)
+    broken = [dict(h) for h in holes]
+    first = broken[0]
+    a, b = list(first)[:2]
+    first[a] ^= 1
+    first[a ^ b] ^= 1
+    try:
+        received_flow_solution(equations, broken)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("the incompatible marked corners shared an origin")
+
+    for g in (nx.complete_graph(4), nx.petersen_graph()):
+        count, records, _ = compact_program(g)
+        try:
+            flow_fork_assignment(ForkFormula(tuple(range(1, count+1)), records))
+        except ValueError as exc:
+            assert "not bipartite" in str(exc)
+        else:
+            raise AssertionError("a nonbipartite block passed the bipartite recognition test")
+    print("Native site gauges, nonzero marked directions and arbitrary sheet presentations",
+          gauges, 48, flush=True)
+
+
+
+def gap_and_calibration():
+    # Any zero-descent cyclic bit word is constant. On three constant rings exactly
+    # one of the eight frustrated literal patterns fails, independent of the padding bit.
+    for start in range(8):
+        for mask in range(256):
+            bits = [(mask >> ((start+j) % 8)) & 1 for j in range(8)]
+            descents = sum(a > b for a, b in zip(bits, bits[1:]+bits[:1]))
+            assert (descents == 0) == (len(set(bits)) == 1)
+    packets = [literal_row((1, 2, 3), h) for h in range(8)]
+    assert all(sum(not any(bits[abs(v)-1] == (v > 0) for v in row) for row in packets) == 1
+               for bits in product((0, 1), repeat=3))
+    for graph in (nx.complete_bipartite_graph(3, 3), nx.cubical_graph()):
+        n, _, sites = compact_program(graph)
+        coloring = supplied_flow(graph, sites, n, flip=True)
+        marked = tuple(e for e, (a,b) in sites.items() if not coloring[a] and coloring[b])
+        t = len(marked)
+        assert 2*t == len(graph)
+        common = []
+        ring_order = None
+        for frustrated in (False, True):
+            mixed, body, sites = compact_program(graph, marked=marked, frustrated=frustrated)
+            actual = supplied_flow(graph, sites, mixed, flip=True)
+            encoding = guarded_request_rings(mixed, body)
+            if ring_order is None:
+                ring_order = encoding.rings
+            else:
+                encoding = binary_ring_reprint(encoding.original, allow_repeated_sites=True,
+                                               ring_orders=ring_order)
+            assert len(encoding.rows) == 30*(23*len(graph)+2)
+            raw = encoding.extend({**dict.fromkeys(range(1,mixed+1),1),
+                                   **{mixed+v: bit for v,bit in actual.items()}})
+            computed = sum(not any(raw[abs(v)] == (v > 0) for v in row) for row in encoding.rows)
+            assert computed == (t if frustrated else 0)
+            common.append(Counter(tuple(sorted(abs(v) for v in row)) for row in encoding.rows))
+            data = read_domains(fork_formula(BinaryLowSource(Counter(encoding.rows))))
+            if frustrated:
+                assert data is None
+            else:
+                word = flow_fork_word(Counter(encoding.rows))
+                assert all(any(word[abs(v)] == (v > 0) for v in row) for row in encoding.rows)
+        assert common[0] == common[1]
+        print("Matched proper sources, rows, YES and NO optimum", len(graph), 30*(23*len(graph)+2),
+              0, t, flush=True)
+    eps = Fraction(1, 2**40)
+    mu = Fraction(405989817103029675, 2**57)
+    penalty = Fraction(672210690907149225, 2**57)
+    distortion = 3*eps + 5*eps/(1-eps)
+    def lower(u):
+        return (1-eps)*(mu-penalty*Fraction(2899,2900)**u-Fraction(15,2**26)-915*distortion)
+    assert lower(20056) < Fraction(45, 16) < lower(20057)
+    print("Full-weight fixed-basis repetition crossing", 20057, flush=True)
+
+
+def calibrated(folder, seed, repeats):
+    n, body, _ = compact_program(theta_graph())
+    encoded = guarded_request_rings(n, body)
+    def centers(counts):
+        return {"partial basis": priced_fork_word(counts, 1, fixed_basis=True), "flow": flow_fork_word(counts)}
+    emit_comparison(folder, encoded, centers, "flow", "two-flow", seed, repeats, donor_label="partial basis")
+
+
+def receive(path, method):
+    rows = tuple(ROW.iter_unpack(path.read_bytes()))
+    names = {abs(v) for row in rows for v in row}
+    digest = file_digest(path)
+    if digest in SIGNED_FILES:
+        assert (len(rows), len(names)) == SIGNED_FILES[digest]
+    print("Received", path.name, len(rows), len(names), digest, flush=True)
+    if method == "controls":
+        record, _ = record_from_native(rows)
+        cutoff = Fraction(45*len(record.stars), 16)
+        if digest in SIGNED_FILES:
+            assert cutoff == Fraction(35235, 4)
+        del record
+        def examine(counts):
+            source = BinaryLowSource(counts)
+            trace = {}
+            assert source.cost(flow_fork_word(counts, trace)) == 0
+            _, _, _, holes = read_domains(fork_formula(source))
+            d = len(normal_dictionary(holes, 2)) - len(greedy_basis(holes))
+            print("Actual marked planes and excess", trace, d, "cutoff", cutoff, flush=True)
+            assert d == 2 and trace["classes"] == 3
+            return None
+        for chart in numbered_occurrence_comparisons(rows, additional_centers={"examine": examine}):
+            for label, pair in chart.readouts.items():
+                actual = tuple(native_score(rows, names, x) for x, _ in pair)
+                assert actual == tuple(p for _, p in pair)
+                print("Earlier measured words", chart.length, label, actual, flush=True)
+            del chart
+        return
+    readers = {"flow": lambda: flow_fork_numbered_pair(rows, 4),
+               "minimum": lambda: dependent_fork_numbered_pair(rows, 4),
+               "fixed": lambda: dependent_fork_numbered_pair(rows, 4, fixed_basis=True),
+               "common": lambda: flat_fork_numbered_pair(rows, 4),
+               "two extras": lambda: dependent_fork_numbered_pair(rows, 4, 2)}
+    pair = readers[method]()
+    actual = tuple(native_score(rows, names, x) for x in pair.words)
+    assert actual == pair.costs
+    if method in ("flow", "two extras"):
+        assert actual == (0,0)
+    print("Native words", method, pair.method, actual, flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[1] == "--emit":
+        calibrated(Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--receive":
+        receive(Path(sys.argv[2]), sys.argv[3])
+    else:
+        source_controls()
+        signed_controls()
+        gap_and_calibration()
