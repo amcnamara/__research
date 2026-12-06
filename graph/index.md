@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Bounded three-dimensional matching with perfect completeness gives fixed positive Boolean gap γ/4620 under the five-use observed rainbow orientation. The regular optimum lies between 15h and 60h for source optimum h missed or overcovered elements. [Petrank transfer and all-arity compiler](../branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)
+
 Even spin moments project the separated absolute pins of an actual buffered SAT input. The retained free grid forces large trellis width in every order, and a repeated remote path can make the requested spin evidence exponentially rare with only four changed rows. [Proof and constructions](../branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
 
 The saturated SAT sign count feeds two positive tests per literal. A balanced orientation supplies the matching upper obstruction and an increasing chain of inputs forces an additional output decrease. The sole-upper phase gives the exact seven-name circuit. [Positive clause cuts and full witnesses](../branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Positive ordinary SAT loss under fixed rainbow phases, December 6, 2026.** Signed 6220aad6. The three arities forced 24, 120 and 720 outputs. Two connected matching tables with the same incidence profile gave source optima 0 and 2. Each 245,250-row regular print was checked on both native printers, with extended losses 0 and 45 and received majority loss 1,935. [Proof, numbered words and isolated control](../branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)
+
 **December 6, 2026 · Absolute pins on the planar buffered SAT reference.** Signed d9c00390 and bf6c2677. Matched 324 conditional mass queries and 1,458 individual named atoms. At 270 pivots the selected frame evidence was below 2⁻¹³⁶ on both printers. Actual amplifier losses 813 and 482 were checked on 153,900 and 202,500 clauses. [Signed proof and literal controls](../branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
 
 **Dense distinct SAT lists, December 6, 2026.** Family 040. Signed 2a79b6a2 determines the first positive comparison for each site and the seven-variable inversion cost at every unique radius. Seventy-five exact matchings, 68,029 scope checks, 2,432 complete compiled-circuit evaluations and 160 exhaustive chain checkpoints passed. The archived predecessor reproduced 62,048 census extrema and 359,424 ordinary clause scores. About 20 minutes of leased research and validation. [Construction and scope](../branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
