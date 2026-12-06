@@ -30,6 +30,16 @@ def ordered_rup(goal, candidates, clause):
 
 
 class OriginalRup(NarrowProof):
+    def record(self, literals, rule, parents=(), pivot=0):
+        row = frozenset(literals)
+        if len(row) <= 3:
+            return super().record(row, rule, parents, pivot)
+        if rule not in ("RUP", "exclusion") or any(-x in row for x in row):
+            raise ValueError("wide clauses are allowed only for explicit AT deductions")
+        if row not in self.facts:
+            self.facts[row] = self.proof.add(row, rule, parents, pivot)
+        return self.facts[row]
+
     def local(self, literals, context):
         target = frozenset(literals) - {-1}
         if 1 in target or any(-lit in target for lit in target):
@@ -47,7 +57,11 @@ class FixedRup:
     original_count: int
     # Each entry holds a clause and the actual ordered input/lemma numbers for its AT check.
     additions: tuple
-    triangles: tuple
+    obstructions: tuple
+
+    @property
+    def triangles(self):
+        return tuple(item for item in self.obstructions if len(self.additions[item[0]][0]) == 3)
 
     def drat(self):
         return b"".join((" ".join(map(str, (*row, 0)))+"\n").encode("ascii") for row,_ in self.additions)
@@ -57,10 +71,12 @@ class FixedRup:
                         for i,(row,hints) in enumerate(self.additions, self.original_count+1))
 
 
-def make_fixed_rup(n):
-    """The only input to the proof producer is the even order; the first h-3 sites form the core."""
+def make_fixed_rup(n, *, forbidden_size=3):
+    """Reserve the first h-t sites and test all t-subsets of the remaining sites."""
     if n < 6 or n % 2:
         raise ValueError("expected even order at least six")
+    if not 3 <= forbidden_size <= n//2:
+        raise ValueError("the forbidden clique size must lie between three and the threshold")
     host = public_host(n)
     edges = tuple(combinations(range(n), 2))
     reference = (1,)*len(edges)
@@ -68,7 +84,7 @@ def make_fixed_rup(n):
     data = NumberedCliqueInput(raw)
     native = LiteralGateProof(data, solver_factory=OriginalRup)
     solver = native.solver
-    residual = tuple(range(n//2-3, n))
+    residual = tuple(range(n//2-forbidden_size, n))
     index = {pair: j for j,pair in enumerate(edges)}
     requirements = {}
     addresses = {}
@@ -80,29 +96,27 @@ def make_fixed_rup(n):
         requirements[a,b] = (solver.facts[frozenset((low,-left,-right))], native.zero(p), native.zero(p+1))
         addresses[a,b] = len(host.clauses)+8*j+8  # signed packet row, one-based physical address
 
-    triangles = {}
+    exclusions = {}
     switched_hints = {}
-    for tri in combinations(residual, 3):
-        pairs = tuple(combinations(tri, 2))
-        target = tuple(-native.vertex[v+1] for v in tri)
+    for sites in combinations(residual, forbidden_size):
+        pairs = tuple(combinations(sites, 2))
+        target = tuple(-native.vertex[v+1] for v in sites)
         parents = tuple(i for pair in pairs for i in requirements[pair])
-        line = solver.record(target, "triangle", parents)
-        assert solver.proof.steps[line].rule == "triangle"
-        triangles[tri] = line
+        line = solver.record(target, "exclusion", parents)
+        assert solver.proof.steps[line].rule == "exclusion"
+        exclusions[sites] = line
         switched_hints[line] = tuple(addresses[pair] for pair in pairs)
 
     common = {solver.facts[frozenset((native.success,))]}
     for _, _, _, _, conjunction, disjunction in native.comparators:
         common.update(conjunction | disjunction)
-    pair_units = {}
-    for pair in combinations(residual, 2):
-        reasons = common | {triangles[tuple(sorted((*pair,v)))] for v in residual if v not in pair}
-        pair_units[pair] = solver.local(tuple(-native.vertex[i+1] for i in pair), reasons)
-    singles = []
-    for v in residual:
-        reasons = common | {line for pair,line in pair_units.items() if v in pair}
-        singles.append(solver.local((-native.vertex[v+1],), reasons))
-    root = solver.local((), common | set(singles))
+    for size in reversed(range(forbidden_size)):
+        shorter = {}
+        for sites in combinations(residual, size):
+            parents = {exclusions[tuple(sorted((*sites, v)))] for v in residual if v not in sites}
+            shorter[sites] = solver.local(tuple(-native.vertex[v+1] for v in sites), common | parents)
+        exclusions = shorter
+    root = exclusions[()]
     assert not solver.definitions and not solver.clause(root)
 
     def physical(literal):
@@ -123,21 +137,21 @@ def make_fixed_rup(n):
     lines = {i: numbered[frozenset(row)] for i,row in original.items()}
     # Every physical axiom used by this fixed prefix is independent of the permission bits.
     assert all(j <= len(host.clauses) or (j-len(host.clauses))%8 != 0 for j in lines.values())
-    additions, triangle_rows = [], []
+    additions, tested_rows = [], []
     for i in used:
         step = solver.proof.steps[i]
         if step.rule == "A":
             continue
-        assert step.rule in ("resolution", "RUP", "triangle")
+        assert step.rule in ("resolution", "RUP", "exclusion")
         row = tuple(sorted(map(physical, step.clause), key=abs))
         hints = tuple(lines[j] for j in step.parents)
         if i in switched_hints:
-            triangle_rows.append((len(additions), switched_hints[i]))
+            tested_rows.append((len(additions), switched_hints[i]))
             hints += switched_hints[i]
         lines[i] = len(raw)+len(additions)+1
         additions.append((row,hints))
-    assert additions[-1][0] == () and len(triangle_rows) == len(triangles)
-    return FixedRup(n, data.variables, len(raw), tuple(additions), tuple(triangle_rows))
+    assert additions[-1][0] == () and len(tested_rows) == len(switched_hints)
+    return FixedRup(n, data.variables, len(raw), tuple(additions), tuple(tested_rows))
 
 
 def write_dimacs(path, host, graph):

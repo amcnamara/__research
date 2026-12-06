@@ -27,7 +27,7 @@ def parse_dimacs(path):
     return int(variables), rows
 
 
-def read_additions(drat, lrat, original, variables):
+def read_additions(drat, lrat, original, variables, width=3):
     answer = []
     for number, (rup, hinted) in enumerate(zip(drat.splitlines(), lrat.splitlines(), strict=True), original+1):
         data = tuple(map(int, hinted.split()))
@@ -35,7 +35,7 @@ def read_additions(drat, lrat, original, variables):
         row, hints = data[1:i], data[i+1:-1]
         assert data[0] == number and data[-1] == 0
         assert tuple(map(int, rup.split())) == (*row, 0)
-        assert len(row) <= 3 and all(0 < abs(x) <= variables for x in row)
+        assert len(row) <= width and all(0 < abs(x) <= variables for x in row)
         assert len(set(map(abs, row))) == len(row)
         assert hints and all(0 < h < number for h in hints)
         answer.append((row, hints))
@@ -59,16 +59,17 @@ def at_trail(row, hints, database):
     return None, repeated
 
 
-def replay(database, additions, triangle_lines):
+def replay(database, additions, obstruction_lines):
     checked = 0
     signed_inspections = []
     for j, (row, hints) in enumerate(additions):
         stop, repeated = at_trail(row, hints, database)
         if stop is None:
             return False, j, signed_inspections
-        if j in triangle_lines:
-            pos = stop-(len(hints)-3)+1
-            assert 1 <= pos <= 3 and repeated == pos-1
+        if j in obstruction_lines:
+            width = len(obstruction_lines[j])
+            pos = stop-(len(hints)-width)+1
+            assert 1 <= pos <= width and repeated == pos-1
             signed_inspections.append(pos)
         database.append(row)
         checked += 1
