@@ -2550,6 +2550,10 @@ branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.m
 branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md	159
 branches/how-many-original-proof-addresses-cover-partially-erased-shores.md	159
 branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md	159
+branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md	159
+experiments/monotone_circuits_for_adaptive_rup_clause_pools.py	159
+experiments/check_adaptive_rup_pools_on_numbered_matching_permissions.py	159
+decision/bound-shared-unbounded-width-rup-pools-on-typical-matching-negatives	159
 experiments/fixed_rup_proofs_on_numbered_triangle_free_residuals.py	159
 experiments/check_fixed_rup_on_original_numbered_half_clique_prints.py	159
 decision/refute-triangle-free-residuals-with-one-physical-rup-stream	159

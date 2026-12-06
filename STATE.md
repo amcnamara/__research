@@ -1,5 +1,7 @@
 # Research state
 
+On original two-clique half-clique prints with a uniform minimal missing matching, an arbitrary-width polynomial pool of RUP clauses covers at most exp(−Ω(√n)) of the negatives, even with input-dependent ordering, deletion and unrestricted reuse. One fixed exponential RUP file attains full-language coverage. [Proof pool, normalization and repairs](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
+
 On a connected satisfiable six-use source, exact conditional prices at shared variables give two zero-loss words on both original prints. The previous SAT fallback costs two per orientation. A growing extension has linear global matching deficiency and a biconnected torus of unbounded treewidth. Its literal-majority center fails the calibrated complete-law odd-word test at each sufficiently large fixed repetition. [Exact family and limits](branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
 
 One fixed original-variable RUP file per even order covers every half-clique print whose last h+3 vertices induce a triangle-free graph. Standard RUP and ordered LRAT verification read the differing signed permission clauses themselves. On partial shores this raises coverage from the fixed-parent bound (2/3)^k to one. [Original prints and checks](branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)

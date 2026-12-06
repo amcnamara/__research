@@ -1,5 +1,7 @@
 # Research frontier
 
+Polynomial RUP pools now have a quantitative bound on typical co-bipartite negative prints. Fixed genuine RAT steps can inspect missing opposite occurrences after deletion. Price their pivot variables on the same native switches, preserving positive calibrations. [Adaptive RUP lower and scope](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
+
 The connected six-use shared-variable test now passes on a family with linear global deficit. Both native orientations were perfect on 8,827,020 and 11,614,500 clauses, where the earlier SAT fallback had two failures. A two-variable boundary would require four measured conditional prices and a fresh comparison on a biconnected instance that defeats this entry. [Received-word results and complete-law comparison](branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
 
 The partially erased shores now have a common polynomial RUP proof. Determine the cost of an arbitrary-width common list of candidate lemmas on the separate two-clique matching projection, where a negative may contain many residual triangles. [Proof of the triangle case](branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)

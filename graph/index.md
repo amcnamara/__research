@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Bessière et al.'s positive unit-propagation circuit, applied under each offered clause's negation, permits unbounded-width RUP closure in polynomial pool complexity. The original signed inputs require a solution-preserving enlargement before applying matching hardness. [Monotone closure](../branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)
+
 The physical six-use price feeds the indexed MaxSAT service after each articulation pin. On the signed twelve-tile source all 22 additional unary copies keep the maximum local deficiency at two, against global thirteen. Four corner-position matchings also certify a growing biconnected torus inside the connected family. [Price transfer](../branches/indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md) · [Source and exact words](../branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
 
 Cyclic three-covers of arbitrary unsatisfiable proper-five formulas admit signed rainbow phases. A fixed rank-26 minor and the cyclic kernel bound give order-independent witness recovery on connected families over fixed and growing bases. A protected 43-row subset rules out all 729 observed binary choices on the same print. [Unordered three-state SAT witnesses](../branches/three-state-witnesses-from-unordered-signed-clauses-on-odd-sat-covers.md)
