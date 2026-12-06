@@ -127,6 +127,7 @@ def extend_old(source, bits):
 
 
 def read_old(source, word):
+    """Choose one active option per clause and vote on every damaged variable cycle."""
     def valid(piece):
         return (not any(word[source.names[source.sockets[v]]] for v in piece.sockets)
                 and all(sum(word[source.names[edge(v,w)]] for w in source.graph[v]) == 1
@@ -137,8 +138,8 @@ def read_old(source, word):
         if valid(piece):
             bits[v] = 0 if word[source.names[piece.options[0]]] else 1
     for piece,row in zip(source.clauses,source.formula,strict=True):
-        if valid(piece):
-            lit, = [l for l,e in zip(row,piece.options,strict=True) if word[source.names[e]]]
+        lit = next((l for l,e in zip(row,piece.options,strict=True) if word[source.names[e]]), None)
+        if lit is not None:
             votes[abs(lit)].append(int(lit > 0))
     for v in source.variables.keys()-bits.keys():
         bits[v] = int(2*sum(votes[v]) > len(votes[v]))

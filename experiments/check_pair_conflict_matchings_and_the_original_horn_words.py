@@ -81,6 +81,26 @@ def local_guards():
     return result
 
 
+def all_five_occurrence_cycle_budgets():
+    """Check the repair on every choice of ten cycle edges and ten guard sockets."""
+    full = (1 << 10)-1
+    even = sum(1 << i for i in range(0,10,2))
+    odd = full ^ even
+    guards = [(s & 3).bit_count()+sum(bool(s & (3 << i)) for i in (2,4,6,8)) for s in range(full+1)]
+    small = Counter()
+    for cycle in range(full+1):
+        previous = ((cycle << 1) & full) | (cycle >> 9)
+        bad_zero = full ^ (cycle ^ previous)
+        bad_one = cycle | previous
+        missing = min((even & ~cycle).bit_count(), (odd & ~cycle).bit_count())
+        for sockets,price in enumerate(guards):
+            loss_here = price+((sockets & bad_one) | (~sockets & bad_zero)).bit_count()
+            if loss_here < 2:
+                assert missing <= loss_here
+                small[loss_here,missing] += 1
+    return (full+1)**2, dict(small)
+
+
 def binary_source(size, sign):
     if size == 2:
         return [(-1,2),(1,-2),(sign,2*sign)]
@@ -152,10 +172,68 @@ def actual_pair(sign):
     return info, {"qhorn":baseline,"matching":acquired}
 
 
+def check_host_path_decomposition(enc):
+    pieces = []
+    variables = list(enc.variables.values())
+    for i,clause in enumerate(enc.clauses):
+        if i < len(variables):
+            pieces.append(variables[i])
+        pieces.append(clause)
+    assert len(pieces) == len(variables)+len(enc.clauses)
+    guards = {g[0]:g for g in enc.guards}
+    bags = []
+    for i,piece in enumerate(pieces):
+        bag = set(piece.vertices) | {pieces[i-1].sockets[1],pieces[-1].sockets[1]}
+        for v in piece.sockets[::2]:
+            a,b = enc.sockets[v]
+            bag.update(guards[b if a == v else a])
+        bags.append(bag)
+    positions = {}
+    covered_edges = set()
+    for i,bag in enumerate(bags):
+        for v in bag:
+            positions.setdefault(v,[]).append(i)
+            covered_edges.update((min(v,w),max(v,w)) for w in enc.graph[v] if w in bag)
+    assert set(positions) == set(enc.graph)
+    assert all(len(ix) == ix[-1]-ix[0]+1 for ix in positions.values())
+    assert covered_edges == set(enc.names)
+    return max(map(len,bags))-1
+
+
+def consistent_work_word(places, system, logical):
+    word = {abs(p):logical[v] ^ (p < 0) for v,group in places.items() for p in group}
+    for ports,region in system.regions:
+        word.update(region.solve({p:word[p] for p in ports}))
+    return word
+
+
+def opposite_optima():
+    cube = tuple(literal_row((1,2,3),k) for k in range(8))
+    results = []
+    for source in (cube,cube[:-1]+(cube[0],)):
+        expected = int(source == cube)
+        assert min(loss(source,dict(enumerate(bits,1))) for bits in product((0,1),repeat=3)) == expected
+        formula = split_work(source)
+        assert set(Counter(abs(v) for row in formula for v in row).values()) == {5}
+        bits = lift_split_work(source,{1:1,2:1,3:1})
+        enc = guarded_host(formula)
+        width = check_host_path_decomposition(enc)
+        assert width <= 41
+        logical = extend_old(enc,bits)
+        tables,places = mandatory_requests(enc.requests)
+        work = table_rows(tables)
+        full = consistent_work_word(places,NominationRegions(signed_tables(work)),logical)
+        assert loss(formula,bits) == request_losses(enc.requests,logical) == loss(work,full) == expected
+        assert read_old(enc,logical) == bits
+        results.append((len(formula),len(enc.requests),len(work),width,expected))
+    return results
+
+
 def gap_check():
     formula = [literal_row((1,2,3),j) for j in (0,2,3,5,7)]
     enc = guarded_host(formula)
     assert nx.check_planarity(enc.graph)[0] and len(enc.graph) == 36*len(formula)
+    assert check_host_path_decomposition(enc) <= 41
     assert len(enc.graph.edges) == 54*len(formula) and len(enc.requests) == 39*len(formula)
     assert len({v for pair in enc.conflicts.values() for v in pair}) == 2*len(enc.conflicts)
     price = signed_odd_price(enc.requests,[1]*len(enc.requests))
@@ -172,9 +250,7 @@ def gap_check():
         bits = dict(enumerate(values,1))
         logical = extend_old(enc,bits)
         assert request_losses(enc.requests,logical) == loss(formula,bits)
-        full = {abs(p): logical[v] ^ (p < 0) for v,group in occurrences.items() for p in group}
-        for ports,region in system.regions:
-            full.update(region.solve({p:full[p] for p in ports}))
+        full = consistent_work_word(occurrences,system,logical)
         assert loss(work,full) == loss(formula,bits)
         for changes in (0,1,2,4,12,40,256,500):
             edited = dict(full)
@@ -182,7 +258,7 @@ def gap_check():
                 edited[v] ^= 1
             rounded = read_ports(occurrences,edited)
             failed = request_losses(enc.requests,rounded)
-            assert loss(formula,read_old(enc,rounded)) <= 3*failed and failed <= loss(work,edited)
+            assert loss(formula,read_old(enc,rounded)) <= failed <= loss(work,edited)
             edits += 1
     split = split_work(work)
     ring = encode(split)
@@ -197,7 +273,7 @@ def gap_check():
         rounded = read_ports(occurrences,work_word)
         req = request_losses(enc.requests,rounded)
         f,w,s,r = loss(formula,read_old(enc,rounded)),loss(work,work_word),loss(split,split_word),loss(ring.rows,edited)
-        assert f <= 3*req and req <= w and w <= 6*s and s <= 2*r
+        assert f <= req <= w <= 2*s and s <= 2*r
     return len(enc.requests),len(work),len(ring.rows),edits,diagnostic["infeasible_projection"]
 
 
@@ -219,4 +295,6 @@ if __name__ == "__main__":
                   {k:[(v["clauses"],v["unsatisfied"]) for v in rec.values()] for k,rec in got.items()})
         args.native_words.write_text(json.dumps(archive,indent=2)+"\n")
     if args.gap:
+        print("All socket and cycle words at five occurrences",all_five_occurrence_cycle_budgets())
+        print("One and zero loss on the complete five-occurrence request and work words",opposite_optima())
         print("Five-occurrence cubic reduction on complete returned and perturbed words",gap_check())
