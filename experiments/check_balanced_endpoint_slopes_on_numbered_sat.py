@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 from random import Random
 import sys
@@ -15,6 +15,7 @@ from binary_low_services_on_numbered_sat import BinaryLowSource
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from check_signed_cocircuit_extensions_on_numbered_sat import audit_native_file, edge_blocks, signed_program
 from check_signed_fork_cycles_on_numbered_sat import comparison_frames
+from choosing_pivot_polarities_before_exterior_pairs import _pivots_sharing_two_sites
 from endpoint_slopes_from_balanced_numbered_sat_planes import (
     slope_fork_word, slope_functionals, slope_numbered_file, slope_solution, square_presentation,
 )
@@ -62,6 +63,19 @@ def marks_from_slopes(n, rows):
 
 def finite_rows():
     return [(0,1,0,0),(1,2,0,0),(0,2,0,0),(0,1,1,2),(0,2,1,3)]
+
+
+def bank_candidates():
+    rng = Random(1783)
+    count = 0
+    for n in range(2,19):
+        for _ in range(16):
+            sides = {(p,b): set(rng.sample(range(19),rng.randrange(9))) for p,b in product(range(n),(0,1))}
+            unions = [sides[p,0] | sides[p,1] for p in range(n)]
+            full = [(p,q) for p,q in combinations(range(n),2) if len(unions[p] & unions[q]) >= 2]
+            assert list(_pivots_sharing_two_sites(sides)) == full
+            count += n*(n-1)//2
+    print("Indexed bank pairs checked against the Cartesian scan",count,flush=True)
 
 
 def emitter(folder,seed,repeats):
@@ -263,6 +277,7 @@ if __name__ == "__main__":
     elif len(sys.argv) == 3 and sys.argv[1] in ("--compare","--bank"):
         compare(Path(sys.argv[2]),sys.argv[1] == "--bank")
     else:
+        bank_candidates()
         fork_controls(3,finite_rows())
         boundary()
         gauge_controls()

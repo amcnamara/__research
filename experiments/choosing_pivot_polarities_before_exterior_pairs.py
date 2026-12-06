@@ -2,7 +2,7 @@
 
 from collections import defaultdict, deque
 from dataclasses import dataclass
-from itertools import combinations, product
+from itertools import product
 
 from conditional_implication_moments import solve_gf2
 from exterior_pair_waves_before_pivot_repair import role_rows
@@ -48,11 +48,31 @@ def forest_word(edges):
     return word
 
 
+def _pivots_sharing_two_sites(supports):
+    sites = defaultdict(set)
+    for (pivot,_),support in supports.items():
+        sites[pivot].update(support)
+    incident = defaultdict(list)
+    for pivot,support in sites.items():
+        for v in support:
+            incident[v].append(pivot)
+    for pivot in sorted(sites):
+        seen, shared_twice = set(), set()
+        for v in sites[pivot]:
+            for other in incident[v]:
+                if other > pivot:
+                    if other in seen:
+                        shared_twice.add(other)
+                    seen.add(other)
+        for other in sorted(shared_twice):
+            yield pivot,other
+
+
 def pair_clauses(sides):
     """Each inconsistent union forbids exactly the specified pair of orientations."""
     supports = {key: {abs(v) for edge in edges for v in edge} for key,edges in sides.items()}
     clauses = []
-    for p,q in combinations(sorted({p for p,_ in sides}),2):
+    for p,q in _pivots_sharing_two_sites(supports):
         for a,b in product((0,1),repeat=2):
             first,second = (p,a),(q,b)
             shared = supports[first] & supports[second]
