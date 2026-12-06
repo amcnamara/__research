@@ -45,6 +45,13 @@ COUPLED_FILES = {
     'permutations-decorated.rows': (32325000,'f882a346abcb3298223fa813e58f3e08ba569cc4b023880fe8434fbb64803157'),
 }
 
+DIAMOND_WORDS = {
+    'permutations-bare.rows': ('c39c29be03fb8b84f146a1769f437e75cc45cab18ff93abade10eda29bc2cdf0',
+                               'bc47a5c02410a3538af9070a34edaf5e597dfe4ee8b1f1cc3d490943d6404412'),
+    'permutations-decorated.rows': ('36dbf5e3cd140cd15ef99ec6b6f0b3bd78204163c5fcfc8c640b8645b2302fd4',
+                                    '3c160402cc22434aeeaeb8c3da5df86c5dabd7c27a580a100cf071f6cdb6a531'),
+}
+
 INDEPENDENCE_CONTROL = {
     'coupled-bare.rows': (34184040,'f1ddbcb464c9c11967f887b310b6a8fe2e2b788ef164769ccdac148bb3c04ea4',
                           ('016ae533ae00e6ffde3fce24e5020a73622f0bf4309cf98f572ea9d9b577e1dd',
@@ -463,6 +470,8 @@ def boundary_files(folder,kind):
             hashes.append(digest.hexdigest())
         if path.name in INDEPENDENCE_CONTROL:
             assert tuple(hashes) == INDEPENDENCE_CONTROL[path.name][2]
+        if path.name in DIAMOND_WORDS:
+            assert tuple(hashes) == DIAMOND_WORDS[path.name]
         print('Boundary physical words',path.name,len(wire.raw.stars),pair.costs,hashes,flush=True)
         del wire,pair,w
 
