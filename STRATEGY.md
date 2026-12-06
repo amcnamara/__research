@@ -1,5 +1,7 @@
 # Research strategy
 
+In the complete odd-word pivot price, condition both fifteen-slot banks on the received left question. At large expected old loss their attenuations agree with the same conditional scalar to high accuracy. Its signed mean error and variance enter a concave cost with explicit second derivative. Pooling rows before conditioning can reverse the strict decision even on two legal left questions. [Conditional bank proof and control](branches/the-common-left-question-at-the-optimized-odd-sat-crossing.md)
+
 For an acquired odd exterior on the repeated SAT input, price the two fifteen-row banks conditional on their common left function. Counting dyadic levels at the logarithm of its character support gives an actual fixed-center pass beyond the earlier \(uv\le10^{10}\) range and an upper limit to that construction. The signed per-slot coupling survives the independent physical pivot choices. [Old-center comparison](branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
 
 In the ordinary-matching sampler, calibrate the first inverted wire on the outer graph before filling any free adjacency entries. Every qualifying anchor then leaves the whole inner distribution unchanged. The recursive proof gives one test distribution shared by all circuits at the specified budget. [Orbit amplification and conditional law](branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md)
