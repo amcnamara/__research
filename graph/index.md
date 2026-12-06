@@ -30,6 +30,8 @@ A physical private row opposite a zeroed pivot forces its projected candidate to
 
 A core avoiding the charged positions of a successful chosen file gives the hypergeometric factor binom(n−d,t)/binom(n,t). Multiplying by the small matching circuit bound prices both present positions and the whole deletion board. [Independent proof and stock mode control](../branches/avoiding-the-deleted-private-rows-of-a-selected-matching-proof.md)
 
+A common alternate-pivot file rejects deficient boards and accepts every permutation while preserving the seven original private rows. On its conflict clauses, the required number of preassigned pivot schedules is exactly n!. [Proof, full signed inputs and positive repairs](../branches/a-single-alternate-pivot-proof-for-all-minimal-missing-matchings.md)
+
 A connected three-cover of a growing 1/30-unsatisfiable degree-five base has 6k pinned ternary parameters but independently recoverable rank-one signed conditions. Full raw loss on 29,790,000 clauses was zero against three and 474 for the old portfolios. [Connected phase-factor witness](../branches/factoring-the-three-state-witness-conditions-on-connected-sat-covers.md)
 
 Complete signed arm isolation and a strict excess of proper neighbors at shared masks give a ranked deletion before the old axes. Signed balanced components on that fixed cut yield the union and measure a fresh endpoint event within .001 of the old signed frequency. The finite numbered comparison uses a registered 61-index alphabet and independently checks its cross-index gauges. [Proof and dependencies](../branches/recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
