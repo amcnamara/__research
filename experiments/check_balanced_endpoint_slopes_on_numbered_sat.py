@@ -22,6 +22,7 @@ from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
 from minimum_normal_coordinates_on_signed_fork_rings import priced_fork_word, read_domains
 from signed_cocircuits_on_numbered_sat_fork_planes import cocircuit_fork_word, extension_support
 from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
+from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
 
 
 RAW_FILES = {
@@ -101,7 +102,137 @@ def boundary():
         assert "no compatible selection" in str(exc)
     else:
         raise AssertionError("the observed labels should have no feasible section")
-    print("Omitted-label control",len(edges),"groups, 0/8 and 3/64.",flush=True)
+    program = signed_program(3,edges,marks,19)
+    encoding = guarded_request_rings(program.n,program.body)
+    counts,_,_,_ = ordered_ring_ports(encoding)
+    try:
+        slope_fork_word(counts)
+    except ValueError as exc:
+        assert "no compatible selection" in str(exc)
+    else:
+        raise AssertionError("the proper occurrence word lost the observed-list obstruction")
+    word,cost = coherent_word(encoding,program,3,edges,marks,(0,0,2))
+    assert cost == 0 and len(word) == len({abs(v) for row in encoding.rows for v in row})
+    print("Omitted-label control",len(edges),"groups, 0/8 and 3/64, verified proper rows",len(encoding.rows),flush=True)
+
+
+def coherent_word(encoding,program,n,edges,marks,values):
+    roots = {}
+    for i,value in enumerate(values):
+        roots[2*i+1],roots[2*i+2] = value & 1,value >> 1
+    for i,((u,v),group) in enumerate(zip(edges,edge_blocks(n,edges),strict=True)):
+        shifted = [marks[h]^b for h,b in zip(group,(0,values[u],values[v],values[u]^values[v]),strict=True)]
+        color = min(range(4),key=shifted.count)
+        roots[2*(n+i)+1],roots[2*(n+i)+2] = color & 1,color >> 1
+    base = program.assignment(roots)
+    word = encoding.extend({**dict.fromkeys(range(1,program.n+1),1),
+                            **{program.n+i: b for i,b in base.items()}})
+    return word,sum(not any(word[abs(v)] == (v>0) for v in row) for row in encoding.rows)
+
+
+def expander_program(graph):
+    shore = nx.bipartite.color(graph)
+    left = {v for v in graph if shore[v] == 1}
+    pairs = nx.bipartite.maximum_matching(graph, top_nodes=left)
+    match = sorted((v,pairs[v]) for v in left)
+    pure = [(u,v) for u in sorted(left) for v in sorted(graph[u]) if v != pairs[u]]
+    free = set(graph)
+    separate = []
+    for u,v in match:
+        if u in free and v in free:
+            separate.append((u,v))
+            free.difference_update((u,v,*graph[u],*graph[v]))
+    directions = {v: 1 if v in left else 2 for v in graph}
+    # Retain one matched edge of the original color type in this finite comparison.
+    for j,(u,v) in enumerate(separate[:len(match)-1]):
+        directions[u if j%2==0 else v] = 3
+    assert all(directions[u] != directions[v] for u,v in graph.edges)
+    rows = [(u,v,0,0) for u,v in pure]+[(u,v,directions[u],directions[v]) for u,v in match]
+    planted = [directions[v] if v in left else 0 for v in range(len(graph))]
+    return rows,match,planted
+
+
+def graph_controls():
+    # Exact incidence graph of the seven nonzero points and seven lines of the Fano plane.
+    graph = nx.Graph()
+    graph.add_edges_from((i-1,6+j) for i,j in product(range(1,8),repeat=2) if (i&j).bit_count()%2==0)
+    assert all(len(graph[v]) == 3 for v in graph)
+    assert all(len(graph[u].keys() & graph[v].keys()) == 1 for u in range(7) for v in range(u))
+    rows,match,planted = expander_program(graph)
+    assert evaluate(planted,rows)
+    uniform = [sum(not evaluate([c]*len(graph),[row]) for row in rows) for c in range(4)]
+    assert min(uniform) > 0
+    fork_controls(len(graph),rows)
+    print("Four constant endpoint colors, blocked groups",uniform,flush=True)
+    eps = Fraction(1,2**40)
+    mu,penalty = (Fraction(num,2**57) for num in (405989817103029675,672210690907149225))
+    target = (mu-Fraction(15,2**26)-915*(3*eps+5*eps/(1-eps))-Fraction(45,16)/(1-eps))/penalty
+    def strict(u):
+        return target.denominator * 17249**u < target.numerator * 17250**u
+    assert not strict(119320) and strict(119321)
+    print("First certified full threshold",119321,flush=True)
+
+
+def signed_profiles():
+    graph = nx.complete_bipartite_graph(3,3)
+    n = len(graph)
+    rows,match,planted = expander_program(graph)
+    extras = [r for r in rows if r[2]]
+    pos = rows + [r for r in extras for _ in range(16)]
+    neg = rows + [(u,v,p,q) for u,v in match for p,q in product(range(4),repeat=2)]
+    reference = None
+    first_scopes = None
+    for is_bad,terms in enumerate((pos,neg)):
+        edges,marks = marks_from_slopes(n,terms)
+        program = signed_program(n,edges,marks,14)
+        enc = guarded_request_rings(program.n,program.body)
+        if reference is None:
+            reference = enc.rings
+            a,b = slope_functionals(marks)
+            assert all((c ^ ((a&h).bit_count()%2) ^ (2*((b&h).bit_count()%2))) != 0 for h,c in marks.items())
+        else:
+            enc = binary_ring_reprint(enc.original,allow_repeated_sites=True,ring_orders=reference)
+        _,loss = coherent_word(enc,program,n,edges,marks,planted)
+        scopes = Counter(tuple(sorted(map(abs,row))) for row in enc.rows)
+        if first_scopes is None:
+            first_scopes = scopes
+        assert scopes == first_scopes and len(enc.rows) == 21210*n and loss == 3*n*is_bad
+    print("Same signed-program scopes, proper rows, universal NO lower and scored YES/NO:",
+          len(enc.rows),n//2,0,3*n,flush=True)
+
+
+def gauge_controls():
+    edges,marks = marks_from_slopes(3,finite_rows())
+    w = 3+len(edges)
+    rng = Random(7931)
+    for _ in range(32):
+        operations = [rng.sample(range(2*w),2) for _ in range(6*w)]
+        shift = rng.getrandbits(2*w)
+        def mix(x):
+            for a,b in operations:
+                x ^= ((x>>a)&1)<<b
+            return x
+        holes = []
+        for h,b in marks.items():
+            a,c = mix(h),mix(h<<w)
+            rays = [a,c,a^c]
+            values = dict(zip(rays,(b&1,b>>1,(b&1)^(b>>1)),strict=True))
+            rng.shuffle(rays)
+            holes.append({v: values[v]^((v&shift).bit_count()%2) for v in rays})
+        rng.shuffle(holes)
+        record = {}
+        solution = slope_solution((),holes,record)
+        assert record["endpoints"] == 3 and record["binary_clauses"] == 5
+        assert all(any(((v&solution).bit_count()%2) != b for v,b in h.items()) for h in holes)
+    for marks,reason in (({8+i:0 for i in range(8)},"overlap"),
+                         (marks_from_slopes(2,[(0,1,0,0)]*3)[1],"two identifiable")):
+        try:
+            square_presentation(marks)
+        except ValueError as exc:
+            assert reason in str(exc)
+        else:
+            raise AssertionError("a hostile square presentation passed recognition")
+    print("32 independent signed gauges, ambiguous cube and repeated single difference plane.",flush=True)
 
 
 if __name__ == "__main__":
@@ -116,3 +247,6 @@ if __name__ == "__main__":
     else:
         fork_controls(3,finite_rows())
         boundary()
+        gauge_controls()
+        graph_controls()
+        signed_profiles()
