@@ -46,10 +46,14 @@ def cheapest_matching_color(price, record=None):
 
 
 def received_color_labels(rows, *, record=None):
+    return received_matching_labels(rows,cheapest_matching_color,record=record)
+
+
+def received_matching_labels(rows,solver, *, record=None):
     counts = Counter(rows)
     ring = read_ring(counts)
     work,owner,padding = read_split(ring.old)
-    result = priced_nomination_word(signed_tables(work),work,lambda p:cheapest_matching_color(p,record))
+    result = priced_nomination_word(signed_tables(work),work,lambda p:solver(p,record))
     if result is None:
         raise ValueError("received nomination system has no recognized bipartite cubic host")
     source,cost,_ = result
@@ -80,12 +84,16 @@ def received_color_labels(rows, *, record=None):
 
 
 def complete_color_word(printed):
+    return complete_matching_word(printed,cheapest_matching_color)
+
+
+def complete_matching_word(printed,solver):
     source = NativeQueryBanks.read(printed,support_only=True)
     relations,union = marked_relations(source.supports)
     original = recover_original(relations,union)
     corners = {}
     for rows in connected_raw_copies(original.clauses):
-        _,local = received_color_labels(rows)
+        _,local = received_matching_labels(rows,solver)
         corners.update(local)
     exterior = {}
     for chosen,(_,choices) in zip(product_choices_from_corners(corners,original,relations),relations,strict=True):
