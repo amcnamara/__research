@@ -1,0 +1,38 @@
+# A blind replay of signed matching frames on the five-copy SAT inputs
+
+On both original numbered inputs, the parity-transversal seed followed by frame conversion returns two assignments with 15 failed clauses apiece. The seed alone gives 20. The earlier distinct-request matching already gives zero and keeps zero after conversion. The binary projection also gives zero. The strict cutoff is 4,050. A separate certificate on the received signs shows that **every assignment of the 144 recovered selectors** has a completion with at most 480 failed clauses in each orientation. This includes an explicitly completed pair whose selector assignment fails 73 of the 240 old clauses. [Two-link construction](binary-fork-clauses-on-two-link-signed-sat-sources.md) · [Frame conversion](attaining-the-original-sat-optimum-by-reframing-safe-matchings.md) · [Distinct-request matching](distinct-fork-requests-and-native-sat-words.md)
+
+## What the receivers used
+
+The emitter from signed revision `53d5e361` ran in a separate process. Each receiver started with a file of little-endian signed integer triples and the previously public repetition parameter four. The emitter's old rows, assignments, variable names, quotient map and block length were withheld. The SHA-256 checks following the search identify the original files. The bare file has 820,800 clauses and 442,081 named bits per word. Its digest is `969db644d2e991897d8ba7146123b4782516ffca719231f5b6b2f5ddb247b5d6`. The decorated file has 1,080,000 clauses and 571,681 named bits per word. Its digest is `6798d7fc22872cd0a51f4a7e12285b37e80a8faeb3b8979604f47dbf64f17a78`. [Pinned emitter and previous scores](../experiments/check_binary_fork_projection_on_numbered_sat.py)
+
+The public reader tries divisors of the observed pivot count. The nonzero returns tested all 36 divisors. Only five and one produced quotient coordinates, and only five decoded signed triangles. The zero returns stopped at five. All selected words came from the signed-triangle branch. Each receiver checked that every displayed variable had a Boolean value, then evaluated the three literal signs directly from the serialized file. For each pair from a public reader, it also found a row with a single true literal and verified that flipping that bit made this row false. [Receiver and independent scorer](../experiments/check_blind_frame_transport_on_the_two_link_sat_prints.py)
+
+| Reader on the same clauses | Bare losses | Decorated losses |
+| --- | ---: | ---: |
+| Parity transversal | 20, 20 | 20, 20 |
+| Parity transversal followed by frame conversion | 15, 15 | 15, 15 |
+| Distinct-request matching | 0, 0 | 0, 0 |
+| Distinct-request matching followed by frame conversion | 0, 0 | 0, 0 |
+| Earlier separator | 20, 20 | 20, 20 |
+| Binary fork projection | 0, 0 | 0, 0 |
+
+The received parity seed misses four old clauses. Conversion repairs four high triples and retunes two during augmentation. Its compatible matching grows from 42 slots to the maximum of 44, and the returned assignment misses three clauses. The distinct-request and binary-projection seeds each start with zero old loss and already support all 44 slots. On the same recovered clauses the old losses before and after conversion for the safe, matched-last, constant-zero and constant-one seeds are respectively \((4,4),(7,4),(39,3),(31,3)\). The parent's permuted producer presentation gave \((5,2)\) for the parity seed. The receiving algorithm computes from its own variable names and signs. [Original parity routine](../experiments/independent_separating_parities_for_two_scope_sat.py) · [Unchanged matching and word transport](../experiments/transporting_old_sat_words_to_safe_matching_frames.py)
+
+With single-threaded OpenBLAS and CPython 3.14, the parity-frame return and its independent scoring took 26.2 seconds on the bare file and 34.9 seconds on the decorated file in one concurrent two-file run. The six pairs above and the prescribed-pivot pair below account for 28 complete assignments and 26,611,200 independent numbered-clause evaluations. The checker runs both fresh receivers with `OPENBLAS_NUM_THREADS=1 python3 -Bu experiments/check_blind_frame_transport_on_the_two_link_sat_prints.py`.
+
+## A certificate for every selector assignment
+
+At a validated divisor, align each physical star's two banks with their quotient signature. Write \(z\) for one bit per signature, fixing the corresponding physical pivots. A quotient edge in its chosen bank has exterior sites \(a,b\) and endpoint signs \((s,t)\), expressed after undoing the received site gauges. Suppose its raw occurrences have signs \((s,t)\) and \((1-s,1-t)\), each with multiplicity \(w_e\). If the edge's two literals have opposite truth values, it costs zero. If they agree, exactly one sign pair makes both literals false, costing \(w_e\). Complementing the exterior preserves this price in the same selected bank.
+
+Suppose the quotient endpoint graph consists of isolated edges and disjoint triangles. An isolated selected edge can always be satisfied. In a triangle, suppose the three demands for opposite literals have inconsistent parity and its three edges carry the false-bank conditions of distinct selector literals. When any selector literal passes, the selected edges form a forest. When the selector clause fails, every edge is selected and at least one demand must fail. Discard a minimum-weight edge and satisfy the other two to attain the lower bound. Different components have disjoint exterior sites, so for either orientation the **minimum with those pivots fixed and coherent exterior bits** is
+
+\[
+   \sum_{\text{triangle }T}\min_{e\in T}w_e\;\mathbf 1\{C_T(z)\text{ fails}\}.
+\]
+
+The two complementary minimizers can use the same physical pivots. The private assignment on each original printer attains this ordinary loss. Optimizing each physical pivot again can only lower the two returned costs. The component test and construction take polynomial time in the explicit numbered input, including the search over divisors. [Private-bit completion](../experiments/replaying_cut_orientations_on_the_numbered_folded_quotient.py) · [Pointwise minimum of the native blocks](local-degree-transfer-for-five-row-source-loss.md)
+
+The independent receiver reconstructed the signed histogram at every one of 4,320 quotient endpoint pairs from all 43,200 ordinary rows. Both sign counts were five on every edge. It checked all 44,160 local selector and exterior corners on each file. The 240 frustrated triangles reproduce precisely the recovered signed clauses. Their 96 unsigned scopes each exclude distinct corners, so at most one of those clauses can fail per scope. The fixed-selector price is therefore exactly five times the old loss, and both native orientations cost at most \(5\cdot96=480\). As a direct control, setting each low triple to its least forbidden corner gave 73 old failures. Both full assignments with the prescribed pivots gave exactly 365 failures on each printer.
+
+The previous 4,087-loss overlap return exceeds the cutoff on these inputs. Recognizing the signed triangles alone suffices for strict passage here, even with the deliberately poor selector above. Perfect output is a stronger test. The growing binary-residual construction and the complete-inventory bound for a specified earlier center retain their stated hypotheses. The all-selector certificate requires the observed component structure and balanced signs. General reduced YES inputs still require a uniform witness constructor. [Earlier overlap return and complete-inventory hypotheses](binary-fork-clauses-on-two-link-signed-sat-sources.md)
