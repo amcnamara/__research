@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 1878. The anonymous fifteen-copy matching inverse and the binary partial-bank prices yield a minimum-loss named word on every unary-anchored path and cycle. At ten triples both completed native words cost 75, and the best old section costs 90. [Exact weak loss on paths and cycles](../branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
+
 The least simple five-use SAT example missed by the best exact NAE tie has nine names. A connected ring also defeats signed majority and has a one-round received local repair. [All simple six-site supports and nine-site scores](../branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
 
 Family 040. The paid affine permission projection and the tagged expander lift compose on the maximal set of signed rows. Majority descent applies to each old corner, giving a positive substitution for all subinstances and preserving the internal-inversion lower on actual high-girth clauses. [Proof and finite host](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)

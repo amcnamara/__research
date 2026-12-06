@@ -1,5 +1,7 @@
 # Research frontier
 
+Matching paths on \(2k\) vertices have optimum \(15k\) on the regular print versus \(15(k+1)\) for the best common-level nomination. Odd paths and all cycles admit a best nominal word attaining the unrestricted optimum. This resolves exact optimization on unary-anchored binary sources. The earlier public word already passes on the entire class. [Received construction and literal comparisons](branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
+
 **December 6, 2026 · Individual signed clause permissions at large girth.** The affine decision lower now survives every subpermission of one bounded-occurrence high-girth host. A grouped odd cover leaves raw four-cycles. Flat majority rectangle hitting itself requires exponentially many clones in the girth for bounded degree. The unrestricted P versus NP questions remain open. [Projection and fiber-size lower](branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
 
 One fresh pair now suffices to read old signed occurrence counts under the complete calibrated law. The full named word still uses additional observed indices. On the sparse original packet the independent native forest passes even when the two-layer common table is too large. [Complete theorem and finite failure](branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
