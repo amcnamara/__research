@@ -118,6 +118,8 @@ def rankings(archive, rows, cases, lookups):
     if not hasattr(archive, "ranked_hits"):
         # Historical corpora had a single-query CLI and a separate file-level scorer.
         def cli(query, limit):
+            if not any(word not in archive.STOP_WORDS for word in re.findall(r"[^\W_]+", query.casefold())):
+                return []
             raw = subprocess.check_output([sys.executable, "-B", "graph/search_archive.py",
                                            "--source", "lean", "--limit", str(limit), "--", query], text=True)
             return [line for line in raw.splitlines() if line.startswith("lean/")]
@@ -170,6 +172,10 @@ def score(archive, rows, suite):
             continue
         top = targets[key]
         result.update(status="awaiting_review", top5=top)
+        if case.get("provenance", {}).get("type") == "ticket_issued":
+            leads = {lead.split(":")[0] for lead in case["leads"] if lead.startswith("lean/")}
+            rank = next((n for n, target in enumerate(top, 1) if spans[target][0] in leads), None)
+            result["handoff_file"] = {"available": bool(leads.intersection(blobs)), "rank": rank}
         control = case.get("control")
         if control:
             path, _ = source_ref(control)
@@ -193,8 +199,11 @@ def score(archive, rows, suite):
                 "answerable": statuses["answerable"], "usable_top5_rate": hits/statuses["answerable"] if statuses["answerable"] else None,
                 "known_near_misses_top5": sum(v.get("first_known_near_miss") is not None for v in values)}
     controls = [v["control"] for v in outcomes.values() if "control" in v]
+    handoffs = [v["handoff_file"] for v in outcomes.values() if "handoff_file" in v]
     return {"file_ranks": lookup, "obligations": outcomes, "summary": {
         "file_lookups": len(lookup), "cited_file_top5": sum(r is not None and r <= 5 for r in lookup.values()),
+        "archived_ticket_files": {"queries": len(handoffs), "available": sum(h["available"] for h in handoffs),
+                                 "found_top5": sum(h["rank"] is not None for h in handoffs)},
         "reference_controls": {relation: {"available":sum(c["available"] for c in controls if c["relation"] == relation),
                                          "surfaced_top5":sum(c["rank"] is not None for c in controls if c["relation"] == relation)}
                                for relation in ("direct", "near_miss")},
@@ -223,7 +232,13 @@ def changes(old, new):
         a, b = available(before), available(after)
         controls[relation] = {**paired(a, b), "newly_available": sorted(b.keys() - a.keys()),
                               "no_longer_available": sorted(a.keys() - b.keys())}
+    def handoff_ranks(items):
+        return {k: v["handoff_file"]["rank"] for k, v in items.items() if v.get("handoff_file", {}).get("available")}
+    prior_files, current_files = handoff_ranks(before), handoff_ranks(after)
     return {"file_lookups": paired(old["file_ranks"], new["file_ranks"]), "reference_controls": controls,
+            "archived_ticket_files": {**paired(prior_files, current_files),
+                                     "newly_available": sorted(current_files.keys() - prior_files.keys()),
+                                     "no_longer_available": sorted(prior_files.keys() - current_files.keys())},
             "human_answerable": paired(reviewed(old), reviewed(new)),
             "human_known_near_misses": paired({k:v["first_known_near_miss"] for k,v in before.items() if "first_known_near_miss" in v},
                                              {k:v["first_known_near_miss"] for k,v in after.items() if "first_known_near_miss" in v}),

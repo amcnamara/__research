@@ -54,7 +54,8 @@ class BenchmarkTests(unittest.TestCase):
             tree = git("rev-parse", "HEAD:lean")
             rows = [("Fixture",p,f"{path}:{n}",path,"") for n,p in search_archive.passages(Path(path))]
             label = {"target": path+":3", "blob":blob}
-            question = dict(id="positive", family="f", scope="local_lean", kind="lean_state", query="second")
+            question = dict(id="positive", family="f", scope="local_lean", kind="lean_state", query="second",
+                            provenance={"type":"ticket_issued"}, leads=[path])
             queries = dict(positive=question, wrong=dict(question,id="wrong",query="first"),
                            pending=dict(question,id="pending"), outside=dict(question,id="outside",scope="published"),
                            near=dict(question,id="near"), stale=dict(question,id="stale"))
@@ -68,6 +69,7 @@ class BenchmarkTests(unittest.TestCase):
             answers = result["obligations"]
             self.assertEqual(answers["positive"]["first_usable"], 1)
             self.assertIsNone(answers["wrong"]["first_usable"])
+            self.assertEqual(answers["wrong"]["handoff_file"], {"available":True, "rank":1})
             self.assertEqual(answers["near"]["first_known_near_miss"], 1)
             self.assertEqual([answers[k]["status"] for k in ("pending","stale","outside")],
                              ["awaiting_review","source_changed","outside_index"])
