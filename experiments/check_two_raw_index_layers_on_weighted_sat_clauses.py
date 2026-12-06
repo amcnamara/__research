@@ -23,6 +23,7 @@ from check_signed_sat_counts_without_the_retained_name_matcher import forbid_mat
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from check_six_raw_index_placements_on_weighted_sat_hole_pairs import FILE_DIGESTS,literal_scores,verify_received
 from choosing_pivot_polarities_before_exterior_pairs import forest_word
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from identifying_left_queries_from_opposite_folded_banks import bank_scopes,consistent
 from reading_folded_sat_unions_by_ranked_bank_degrees import fixed_cut_patterns,ranked_bank_cut
 from reading_signed_counts_from_punctured_sat_banks import endpoint_weights
@@ -300,6 +301,48 @@ def sparse_mass_files(folder):
         assert results[0] == results[1]
 
 
+def one_order_forest():
+    """Keep one true endpoint order, all calibration stars and 64 received target pairs of stars."""
+    packet = indexed_hole_chart((2,3),all_six=True,joint_registers=True)
+    selected = []
+    kept = lost = calibrations = eligible = 0
+    for j in range(0,len(packet.frames),2):
+        first,complement = packet.frames[j:j+2]
+        target = [(abs(x),abs(y)) for x,y in zip(first[::2],first[1::2],strict=True) if abs(x) in packet.core]
+        assert complement == tuple(-x for x in first) and len(target) <= 1
+        if target:
+            (x,y), = target
+            a,i,_ = packet.core[x]
+            b,k,_ = packet.core[y]
+            if (a<b) != (i<k):
+                lost += 1
+                continue
+            eligible += 1
+            if kept == 64:
+                continue
+            kept += 1
+        else:
+            calibrations += 1
+        selected.extend((first,complement))
+    assert kept == 64 and calibrations == 230 and lost > 0 and eligible > 64
+    rows = ordinary_rows(tuple(enumerate(selected)))
+    with TemporaryDirectory(prefix='one-endpoint-order-') as temp:
+        for decorated in (False,True):
+            path = Path(temp)/'native.i32'
+            digest = write_native(path,rows,decorated)
+            result = dispatch.measured_count_file(path,4,alphabet=60,compare_retained=False,count_layers=2)
+            native = result.native
+            forest = forest_word((x,y) for _,x,y in native.raw.rows)
+            for _,x,y in native.raw.rows:
+                if abs(x) not in packet.core:
+                    assert (forest[abs(x)]^forest[abs(y)]) == (1^(x<0)^(y<0))
+            whole = [native.word(forest,flip) for flip in (0,1)]
+            n,paid = literal_scores(path,[result.chosen[0],*(w for w,_ in whole)])
+            assert paid == [result.chosen[1],0,0]
+            print('One orientation, calibration retained',digest,'pivots',len(selected),'clauses',n,
+                  'eligible/discarded target star pairs',eligible,lost,'incumbent',result.method,'losses',paid,flush=True)
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
@@ -307,9 +350,12 @@ if __name__ == '__main__':
     parser.add_argument('--cycle-files',type=Path)
     parser.add_argument('--traceback-fault',type=Path,help='run the off-pair sign control on a cycle-completed source')
     parser.add_argument('--matched-populations',type=Path,help='read the four sparse files by their weighted populations')
+    parser.add_argument('--one-order-forest',action='store_true')
     opts = parser.parse_args()
     gc.disable()
-    if opts.traceback_fault:
+    if opts.one_order_forest:
+        one_order_forest()
+    elif opts.traceback_fault:
         off_pair_fault(opts.traceback_fault)
     elif opts.matched_populations:
         sparse_mass_files(opts.matched_populations)
