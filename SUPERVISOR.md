@@ -6,6 +6,8 @@ While the window accepts new items, use the ordinary audit and reserve cadence. 
 
 The [host runner](skills/supervisor/scripts/audit.py) is installed as `audit.py` beside the existing host schedule. It binds the schedule to the board’s run ID and stops polling once the final slot records the signed report and the verified remote revision. The live cursor and leases stay on the host.
 
+At every quarter-hour, compare the seven returning sessions with their board leases and recent handoffs. If a session has gone idle with issued work available, resume that same session on its outstanding lease or an open ticket. Keep this check running while the queue drains. The finite supervisor run owns these wakeups even when a researcher’s earlier project goal still shows paused.
+
 Use the existing P versus NP research chat. Run the full audit on each UTC hour, the alignment check at :30 and a ticket reserve check at :15 and :45. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below.
 
 ## Final funded window on November 30, 2026
