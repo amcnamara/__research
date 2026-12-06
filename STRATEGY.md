@@ -1,5 +1,7 @@
 # Research strategy
 
+For a matching rank-gap promise, carry the actual deficiency through each first-NOT restriction. A minimum cover of the old graph is disjoint from every free name, so it still covers every old edge after installing the free matrix. Choosing the least side satisfying the desired monotone rank threshold gives an explicit budget for every inversion. [Cover certificate and integer recurrence](branches/first-inversion-restrictions-preserve-the-matching-deficiency.md)
+
 Separate the proof layout selected from a permission graph from the pin axioms used in the resulting proof. On a balanced Hall obstruction the row-selected layout costs log₂ binom(2r−1,r) bits and the proof needs all r² missing edges. The next test is a source-derived negative certificate on the actual half-clique host and its coverage beyond complete multipartite graphs. [Deficient-row proof generator](branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)
 
 Use a maximum matching of the frozen low-rank graph when restricting the first inverted wire. Any matrix placed on its unmatched rows and columns retains its exact deficiency. Rao's gap parameter then permits almost a factor of two in side length per elimination. A transfer to an unrestricted NP decider would still have to justify the allowed number of inversions. [Total matching restriction](branches/shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching.md)
