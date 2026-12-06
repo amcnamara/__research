@@ -6,7 +6,9 @@ from random import Random
 
 import networkx as nx
 
-from exact_folded_sat_domains_by_signed_bank_degrees import degree_witnesses, xor_bank_probes
+from exact_folded_sat_domains_by_signed_bank_degrees import (
+    adjacent_domains, degree_witnesses, transverse_probe_axes, xor_bank_probes,
+)
 
 
 def xor(bits):
@@ -104,10 +106,47 @@ def received_cut_lookup():
     for a in product(range(7), repeat=3):
         bits = {v: a[(v-1)//3] >> ((v-1)%3) & 1 for v in axes}
         rows.append(tuple(xor(bits[i] for i in f)^b for f,b in zip(functions,rephase,strict=True)))
+    full = set(xor_bank_probes([None]*len(functions), columns, scopes, rows, all_probes=True))
     probes = set(xor_bank_probes([None]*len(functions), columns, scopes, rows))
-    assert len(probes) == 54
+    assert len(full) == 54 and len(probes) == 9 and probes <= full
     assert all(len(functions[k]) in (2,3) and m == (343+7**(3-len(functions[k])))//2 for k,m in probes)
-    return len(probes)
+    for u in range(3,8):
+        triples = [tuple(range(3*i,3*i+3)) for i in range(u)]
+        panel = list(transverse_probe_axes(triples))
+        tree = nx.Graph(panel[:-1])
+        assert len(panel) == 3*u and nx.is_tree(tree) and len(tree) == 3*u
+        assert all(len({v//3 for v in row}) == len(row) for row in panel)
+        if u == 3:
+            assert len({tuple(xor((m>>i)&1 for i in row) for row in panel) for m in range(1<<9)}) == 512
+    return len(probes), len(full)
+
+
+def multi_domain_incidence():
+    # Six genuine AND fibers, with respectively three and two possible holes.
+    # Give the reader the union graph, then align one exclusive seed per component.
+    fibers = {}
+    for h,s in product((0,1,4),(0,1)):
+        optional = [8*y+x for x,y in product(range(8),repeat=2)
+                    if x != h and y != s and (x & 2) == (y & 2) == 0]
+        fibers[h,s] = {sum(1<<i for i in subset) for k in range(10) for subset in combinations(optional,k)}
+        assert len(fibers[h,s]) == 512
+    names = set.union(*fibers.values())
+    hidden = dict(zip(sorted(names),Random(2309).sample(range(1,len(names)+1),len(names)),strict=True))
+    expected = {hidden[m]:frozenset(key for key,c in fibers.items() if m in c) for m in names}
+    graph = nx.Graph()
+    for cube in fibers.values():
+        graph.add_edges_from(combinations((hidden[m] for m in cube),2))
+    shared = {v for v,degree in graph.degree if degree > 511}
+    assert shared == {v for v,origins in expected.items() if len(origins) > 1}
+    exclusive = {}
+    for component in nx.connected_components(graph.subgraph(graph.nodes - shared)):
+        origins = expected[min(component)]
+        assert len(origins) == 1
+        exclusive.update(dict.fromkeys(component,next(iter(origins))))
+    assert adjacent_domains(graph,exclusive) == expected
+    histogram = Counter(map(len,expected.values()))
+    assert set(histogram) == {1,2,3,4,6}
+    return len(graph.edges), dict(sorted(histogram.items()))
 
 
 def upward_connections():
@@ -136,3 +175,5 @@ if __name__ == '__main__':
     print('Real 49-label AND cosets: shared, exclusive, repeated signed records', true_coset_union())
     print('Unequal-size antipodal controls, acquired XOR columns, deletion-free connections',
           projected_truth_tables(), received_cut_lookup(), upward_connections())
+    print('Genuine six-domain AND union: edges and counts at each exact incidence multiplicity',
+          multi_domain_incidence())

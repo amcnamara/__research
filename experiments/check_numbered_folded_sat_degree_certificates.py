@@ -3,9 +3,11 @@
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 
+import reading_exact_mask_origins_from_the_numbered_sat_display as complete_reader
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from choosing_pivot_polarities_before_exterior_pairs import named_two_sat
 from folded_sat_degree_probe_on_512_distinct_partners import degree_inventory
@@ -102,8 +104,13 @@ def verify(alphabet, exchange, full_prior=False):
             earlier,loss = native.word(ext,0)
             assert loss == literal_score(native,earlier) == 0
             if full_prior:
-                # The full legacy wrapper materializes its displayed clauses as Python integers.
-                old,old_loss = numbered_exclusive_word((tuple(map(int,row)) for row in native.rows),4)
+                # The numbered entry materializes its displayed clauses as Python integers.
+                with patch.object(complete_reader,'numbered_exclusive_word',wraps=numbered_exclusive_word) as prior, \
+                     patch.object(complete_reader,'occurrence_weighted_numbered_word',side_effect=AssertionError), \
+                     patch.object(complete_reader,'numbered_and_degree_word',side_effect=AssertionError):
+                    old,old_loss = complete_reader.numbered_degree_word((tuple(map(int,row)) for row in native.rows),
+                                                                       4,alphabet=alphabet)
+                assert prior.call_count == 1
                 assert old_loss == 0 and all(old[int(v)] == earlier[int(v)] for v in earlier.source_names)
                 for j,bit in enumerate(earlier.private_bits.flat,native.anchor+1):
                     assert old[j] == bit

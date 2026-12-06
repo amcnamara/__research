@@ -74,17 +74,13 @@ def identify_section(component, local, columns, scopes, clauses, center, require
     return DomainSection(holes, component, labels, support, odd_word_at_points(labels, support))
 
 
-def complete_exclusive_exterior(original, relations, center, supports, *, repetitions):
-    """Use the actual received bank graph and the old axes, with no domain-to-name dictionary."""
+def signed_scope_inputs(original, relations, supports, repetitions):
+    """Match each observed bank roster to the signed old axes on exactly that right question."""
     _, measured = bank_scopes(supports)
     clauses = {tuple(sorted(row, key=abs)) for row in original.clauses}
-    result = {}
     for axes, (indices, _), (sites, incident, local) in zip(original.local_axes, relations, measured, strict=True):
         if indices != incident:
             raise ValueError("the signed axes and bank graph have different query rosters")
-        d, q, size, budget, required = scope_parameters(len(sites), repetitions)
-        if 21*repetitions*2**50 >= 35**repetitions:
-            raise ValueError("the stated coarse partial-parity error is too large")
         columns = {abs(v): (k, int(v < 0)) for k, v in axes}
         if len(axes) != 3*repetitions or len(columns) != len(axes) or any(
                 not 0 <= k < len(local) for k, _ in axes):
@@ -92,6 +88,16 @@ def complete_exclusive_exterior(original, relations, center, supports, *, repeti
         scopes = sorted({tuple(map(abs, row)) for row in clauses if all(abs(v) in columns for v in row)})
         if len(scopes) != repetitions or len({v for scope in scopes for v in scope}) != len(columns):
             raise ValueError("expected disjoint old triples on the right question")
+        yield sites, local, columns, scopes, clauses
+
+
+def complete_exclusive_exterior(original, relations, center, supports, *, repetitions):
+    """Use the actual received bank graph and the old axes, with no domain-to-name dictionary."""
+    result = {}
+    for sites, local, columns, scopes, clauses in signed_scope_inputs(original, relations, supports, repetitions):
+        d, q, size, budget, required = scope_parameters(len(sites), repetitions)
+        if 21*repetitions*2**50 >= 35**repetitions:
+            raise ValueError("the stated coarse partial-parity error is too large")
         graph = nx.Graph()
         graph.add_nodes_from(sites)
         for arms in local:

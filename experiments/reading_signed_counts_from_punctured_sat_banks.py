@@ -96,7 +96,8 @@ def occurrence_counts(original, laws, relations, union, *, max_removed):
 
 
 def occurrence_weighted_numbered_word(printed, repetitions, old_word=majority_word, *,
-                                      measure_counts=None, right_exterior=None, right_from_banks=None):
+                                      measure_counts=None, right_exterior=None, right_from_banks=None,
+                                      right_from_union=None):
     """Score the occurrence-weighted old constructor on the same numbered native input."""
     printed = tuple(map(tuple, printed))
     direct = twin_numbered_word(printed, repetitions, old_word)
@@ -112,6 +113,7 @@ def occurrence_weighted_numbered_word(printed, repetitions, old_word=majority_wo
         return occurrence_counts(original, laws, relations, union, max_removed=q*q*(1 << (d-d//7)))
     read = partial(retained_primary_word, read_supports=measured,
                    read_relations=partial(punctured_domain_relations, repetitions=repetitions),
-                   clause_counts=price, right_exterior=right_exterior, right_from_banks=right_from_banks)
+                   clause_counts=price, right_exterior=right_exterior, right_from_banks=right_from_banks,
+                   right_from_union=right_from_union)
     weighted = closest_numbered_word(printed, old_word, read_primary=read)
     return min((direct, weighted), key=lambda pair: pair[1])
