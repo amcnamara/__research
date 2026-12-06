@@ -48,6 +48,8 @@ On resumption, run the external Lean search as part of that same check. Search t
 
 At the full hour, revisit a saved search when the obligation changes or a source revision changes a relied-on result. At the half hour, relay a consequential match or correction to the affected owner. The quarter-hour reserve check can reuse the existing evidence. At the fifth-iteration review, compare missed and successful matches with the lexical baseline. At the twentieth, decide which collections or retrieval methods have earned more compute. The [external Lean search note](metrics/external-lean-search.md) gives the source order, incremental index design and worked controls.
 
+The hourly rebuild also evaluates the frozen 86 file lookups and the [proof-obligation benchmark](metrics/lean-search-benchmark/README.md). Publish the referenced score files under `metrics/search-checkpoints/evaluations/` with the slot receipt. Review top-five gains and losses, changed or missing source coverage, and the human-reviewed denominator.
+
 For an indexed search that informs an audit decision, cite its manifest by Git revision and path in the receipt, along with the query, filters and ordered hits. Reuse that manifest while the same index and retrieval configuration are served. Complete hourly slots using the repository’s `skills/supervisor/scripts/audit_slot.py finish` after the publication push. It verifies the committed rebuild record and includes its manifest in the slot receipt. For a live source, record the query time and returned references. The [checkpoint guidance and replay](metrics/external-lean-search.md#checkpointing-a-search) specify what to retain.
 
 ## Independent review of the pivot threshold and the next construction

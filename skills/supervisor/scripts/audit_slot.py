@@ -171,6 +171,23 @@ def act(db, args, now):
         if record["scheduled_utc"] != slot or digest != record["manifest_sha256"]:
             raise ValueError(f"search manifest disagrees with the committed rebuild receipt {rebuild}")
         receipt += f" | Lean search {publication}:{rebuild} -> {manifest} sha256 {digest}"
+        reviewed = record["reviewed_commit"]
+        if git(args.repo, "ls-tree", "--full-tree", reviewed, "--", "metrics/lean-search-benchmark/suite.json").strip():
+            accuracy = record.get("accuracy")
+            if not accuracy:
+                raise ValueError("missing search benchmark results for the reviewed revision")
+            suite = git(args.repo, "rev-parse", f"{reviewed}:metrics/lean-search-benchmark").decode().strip()
+            scorer = git(args.repo, "rev-parse", f"{reviewed}:graph/lean_search_benchmark.py").decode().strip()
+            for entry in [accuracy] + ([accuracy["comparison"]] if "comparison" in accuracy else []):
+                raw = git(args.repo, "show", f"{publication}:{entry['results']}")
+                scores = json.loads(raw)
+                if (hashlib.sha256(raw).hexdigest() != entry["sha256"]
+                        or (scores["suite_tree"], scores["scorer_blob"]) != (suite, scorer)):
+                    raise ValueError("committed search benchmark results disagree with the rebuild receipt")
+                if entry is accuracy and (accuracy["summary"] != scores["summary"]
+                                          or (accuracy["suite_tree"], accuracy["scorer_blob"]) != (suite, scorer)):
+                    raise ValueError("search benchmark summary or version disagrees with its score file")
+            receipt += f" | Search benchmark {suite} {accuracy['results']} sha256 {accuracy['sha256']}"
     db.execute("UPDATE audits SET token=NULL, expires=NULL, receipt=? WHERE slot=?", (receipt, slot))
     return describe("completed", slot, receipt=receipt)
 

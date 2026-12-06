@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 from contextlib import closing
+from itertools import islice
 from pathlib import Path
 
 from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, protect_legacy, read_model
@@ -119,6 +120,30 @@ def ticket_rows():
             yield ticket, note, f"{key} (event {seq}, {action})", key, status[key]
 
 
+def query_expression(text):
+    terms = [t for t in re.findall(r"[^\W_]+", text.casefold()) if t not in STOP_WORDS]
+    return " OR ".join(f'"{word}"' for word in dict.fromkeys(terms))
+
+
+def create_index():
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE VIRTUAL TABLE docs USING fts5(title, passage, target UNINDEXED, "
+               "group_key UNINDEXED, evidence UNINDEXED, tokenize='porter unicode61')")
+    return db
+
+
+def ranked_hits(index, query):
+    hits = index.execute(
+        "SELECT target, group_key, evidence, snippet(docs, 1, '', '', ' … ', 32) "
+        "FROM docs WHERE docs MATCH ? ORDER BY bm25(docs, 1.0, 1.0), rowid", (query,)
+    )
+    seen = set()
+    for hit in hits:
+        if hit[1] not in seen:
+            seen.add(hit[1])
+            yield hit
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         "Search words are ranked with English stemming. File locations refer to this checkout. "
@@ -129,14 +154,11 @@ def main():
                         help="restrict sources (repeatable); tree includes historical cases and commit summaries")
     parser.add_argument("--limit", type=int, default=6)
     args = parser.parse_args()
-    terms = [t for t in re.findall(r"[^\W_]+", " ".join(args.query).casefold()) if t not in STOP_WORDS]
-    if not terms or args.limit < 1:
+    query = query_expression(" ".join(args.query))
+    if not query or args.limit < 1:
         parser.error("supply a searchable term and a positive limit")
-    query = " OR ".join(f'"{term}"' for term in dict.fromkeys(terms))
     sources = set(args.source or SOURCES)
-    with closing(sqlite3.connect(":memory:")) as index:
-        index.execute("CREATE VIRTUAL TABLE docs USING fts5(title, passage, target UNINDEXED, "
-                      "group_key UNINDEXED, evidence UNINDEXED, tokenize='porter unicode61')")
+    with closing(create_index()) as index:
         insert = "INSERT INTO docs VALUES (?, ?, ?, ?, ?)"
         if "catalogue" in sources:
             index.executemany(insert, catalogue_rows())
@@ -146,21 +168,13 @@ def main():
             index.executemany(insert, ticket_rows())
         if sources.intersection(("note", "code", "lean")):
             index.executemany(insert, file_rows(sources))
-        hits = index.execute(
-            "SELECT target, group_key, evidence, snippet(docs, 1, '', '', ' … ', 32) "
-            "FROM docs WHERE docs MATCH ? ORDER BY bm25(docs, 1.0, 1.0), rowid", (query,)
-        )
-        seen = set()
-        for target, group_key, evidence, excerpt in hits:
-            if group_key in seen:
-                continue
-            seen.add(group_key)
+        found = False
+        for target, _, evidence, excerpt in islice(ranked_hits(index, query), args.limit):
+            found = True
             print(target, "  " + " ".join(excerpt.split()), sep="\n")
             if evidence:
                 print("  " + evidence)
-            if len(seen) == args.limit:
-                break
-        if not seen:
+        if not found:
             print("No matching records.")
 
 

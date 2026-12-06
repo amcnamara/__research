@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "lookup_source": "364e07bd5e606788991b9ff022449553308f1007",
+  "families": {
+    "007": "development",
+    "013": "development",
+    "026": "development",
+    "037": "development",
+    "038": "holdout",
+    "040": "holdout",
+    "041": "development",
+    "046": "holdout",
+    "062": "development",
+    "1014": "development",
+    "1018": "holdout",
+    "1123": "development",
+    "1142": "development",
+    "142": "development",
+    "1707": "development",
+    "1708": "development",
+    "1709": "development",
+    "1781": "development",
+    "186": "holdout",
+    "1977": "development",
+    "2035": "development",
+    "204": "development",
+    "2040": "development",
+    "2179": "holdout",
+    "317": "development",
+    "423": "holdout",
+    "425": "development",
+    "456": "holdout",
+    "525": "development",
+    "561": "development",
+    "562": "development",
+    "563": "development",
+    "661": "holdout",
+    "686": "development",
+    "766": "holdout",
+    "784": "development",
+    "802": "development",
+    "925": "development",
+    "955": "holdout",
+    "989": "holdout",
+    "bounded-occurrence-sat": "development",
+    "intersecting-families": "holdout",
+    "signed-sdp": "development",
+    "valued-csp": "development",
+    "1622": "development"
+  },
+  "file_lookups": {
+    "A connected SAT image with expensive native matching trees": [
+      "lean/PaddedMatchingGuardDecision.lean"
+    ],
+    "A finite supporting line for the degree-thirty pivot price": [
+      "lean/BalancedStarBanks.lean",
+      "lean/BalancedStarPrice.lean"
+    ],
+    "A full-temperature included-row reader on frustrated nonplanar SAT stars": [
+      "lean/IncludedRowBoundaryWeights.lean"
+    ],
+    "A noisy cold SAT parity against adaptive polynomial sign queries": [
+      "lean/NoisyGaugedParityQueries.lean"
+    ],
+    "Acquiring a raw-site marginal on signed native bundle subdivisions": [
+      "lean/OpaqueBernoulliTilts.lean"
+    ],
+    "An integer wrong spectrum for the temperature path on the genuine retained SAT matrix": [
+      "lean/RetainedRowSyndromeOrbit.lean"
+    ],
+    "Balanced cuts of the native thermal matching guard": [
+      "lean/NativeMatchingGuardCuts.lean"
+    ],
+    "Bounding the unpinned row mean by two intact partitions": [
+      "lean/DyadicThermalMean.lean",
+      "lean/FiniteRootOverhead.lean",
+      "lean/RobustThermalSecant.lean"
+    ],
+    "Checking the rank deficit on the original edges of a signed-star tree": [
+      "lean/StarTreeBinaryRank.lean",
+      "lean/StarTreeRankDeficit.lean",
+      "lean/StarTreeRectangleCoverage.lean"
+    ],
+    "Coherent Gibbs preparation on the actual sparse signed SAT equations": [
+      "lean/DispersedStarFlipGrowth.lean"
+    ],
+    "Cyclic marks under the exact signed socket measure": [
+      "lean/ConditionedCyclicMarkPrice.lean",
+      "lean/OppositeBankHistogram.lean"
+    ],
+    "Detecting a high-entropy cold SAT sampler from local votes and the original scalar": [
+      "lean/ColdIncidentVotes.lean"
+    ],
+    "Deterministic star sampling on separated compact components": [
+      "lean/SeparatedBankPrice.lean"
+    ],
+    "Direct small-set sparsity in the deterministic compact SAT sampler": [
+      "lean/GlobalCompactDeletionBudget.lean"
+    ],
+    "Disagreement after separate trims of the two signed SAT banks": [
+      "lean/SeparatelyTrimmedSignedBanks.lean"
+    ],
+    "Distinct residual cubes in named-bit sum-of-squares refutations": [
+      "lean/FiveRowLoss.lean"
+    ],
+    "Exact mixed projective scores from empty faces": [
+      "lean/ExactCoverFaceLoads.lean"
+    ],
+    "Finding exceptional columns in signed exact-cover equations": [
+      "lean/SignedCycleColumnDeletion.lean"
+    ],
+    "First-read colors for adaptive verifier witnesses": [
+      "lean/ColoredVerifierTranscripts.lean"
+    ],
+    "Fisher zeros and cancellation in weak signed-star marginals": [
+      "lean/StarCurrentCrossoverVariance.lean"
+    ],
+    "Five-occurrence exact cover on closed orientable surfaces": [
+      "lean/OddCooccurrenceCorners.lean"
+    ],
+    "Four-valued signed star sums and the excess over quarter deletion": [
+      "lean/FourValuedSignedStar.lean"
+    ],
+    "From numbered parity rows to the mean of the printed ordinary clauses": [
+      "lean/FiniteColdBlock.lean",
+      "lean/FiveRowOrdinaryMean.lean",
+      "lean/FiveRowPartition.lean",
+      "lean/FiveRowSignedReindexing.lean",
+      "lean/IndependentBlockMoment.lean",
+      "lean/RobustOrdinaryMean.lean"
+    ],
+    "Full inactive matching sampling from only the original SAT pins": [
+      "lean/FreeGatesInTheMatchingCompiler.lean"
+    ],
+    "Full matching completion from one gate copy per old name": [
+      "lean/FixedMatchingGateCopies.lean"
+    ],
+    "Honest words and strict verifier gaps on covers of the same compact components": [
+      "lean/SignedCompactCoverCounts.lean"
+    ],
+    "How many complete queried stars can contain the boundary of a retained component?": [
+      "lean/DistantStarAffineMarginal.lean",
+      "lean/DistantStarCertifiedProjection.lean",
+      "lean/DistantStarDeletion.lean",
+      "lean/DistantStarForestCount.lean",
+      "lean/DistantStarProductLaw.lean",
+      "lean/FiniteAffineProjectionFourier.lean"
+    ],
+    "How many ternary rows certify zero-loss parity moments?": [
+      "lean/ShortParityBoundary.lean",
+      "lean/ShortParityCorners.lean",
+      "lean/ShortParityCriterion.lean",
+      "lean/ShortParityGram.lean",
+      "lean/ShortParityMoments.lean",
+      "lean/ShortParityTernaryRadius.lean"
+    ],
+    "How much of a positive current reveals its signed parity": [
+      "lean/PartialSignedCurrentReports.lean"
+    ],
+    "How wide a noisy native SAT sheet must be to transmit a distant parity": [
+      "lean/TransverseParityReadout.lean"
+    ],
+    "Integer permanents from random numerical scores on fixed satisfiable paired graphs": [
+      "lean/HomogeneousProjectiveScores.lean"
+    ],
+    "Joining complete component laws at the compact 15+15 verifier": [
+      "lean/WholeComponentForestLaws.lean"
+    ],
+    "Kernel checking the hidden addresses in three-device clause signatures": [
+      "lean/ThreeDeviceSignatureSampling.lean",
+      "lean/ThreeDeviceSignatureSeparation.lean"
+    ],
+    "Kernel proof of the two-bank native loss on the public Pauli SAT gap": [
+      "lean/PackedTriangleComparison.lean",
+      "lean/PauliBankBiasControls.lean",
+      "lean/PauliBankCutoffTransfer.lean",
+      "lean/PauliBankLiteralRows.lean",
+      "lean/PauliBankPackedNumbers.lean",
+      "lean/PauliBankPositiveMass.lean",
+      "lean/PauliBankTriangleCertificate.lean",
+      "lean/PauliBankTriangleGeometry.lean",
+      "lean/TwoBankNativeCost.lean"
+    ],
+    "Literal incidence in the emitted binary matching guard": [
+      "lean/EmittedGuardIncidence.lean"
+    ],
+    "Matching the choices of overlapping signed exact-cover rows": [
+      "lean/SignedOverlapChoices.lean"
+    ],
+    "Near-square noisy parity equations on the complete signed SAT lift": [
+      "lean/PrunedStarSample.lean"
+    ],
+    "Noisy interpolation on a long row basis and deterministic native recovery": [
+      "lean/SignedStarBasisDistance.lean"
+    ],
+    "Numbered decoder loss on the side-thirteen lift": [
+      "lean/RobustDecoder.lean",
+      "lean/RobustEncoder.lean",
+      "lean/RobustGate.lean",
+      "lean/RobustHub.lean",
+      "lean/RobustIncidence.lean",
+      "lean/RobustModules.lean",
+      "lean/RobustNumbering.lean",
+      "lean/RobustProgram.lean",
+      "lean/RobustQuartet.lean",
+      "lean/RobustReplay.lean",
+      "lean/RobustRouting.lean",
+      "lean/RobustWire.lean",
+      "lean/RobustWiring.lean"
+    ],
+    "One affine residual on a genuine ordinary gap": [
+      "lean/FiveRowLoss.lean"
+    ],
+    "One free component for two terminal color comparisons": [
+      "lean/MovableComponentCapacity.lean"
+    ],
+    "One random parity of a numerical projective score suffices for integer counting": [
+      "lean/EliminatingFalseProjectiveTrials.lean"
+    ],
+    "One weak parity marginal on a sign-balanced path between SAT prints": [
+      "lean/DenseStarThermalParity.lean"
+    ],
+    "One withheld cold parity bit on a stream of actual SAT equations": [
+      "lean/WithheldColdStarPrediction.lean"
+    ],
+    "Optimizing every pivot after a parity-only exterior proposal": [
+      "lean/IndependentPivotFlipPrice.lean"
+    ],
+    "Passing SAT words from noisy conditional reads on one cold signed carrier": [
+      "lean/NoisyColdConditionals.lean"
+    ],
+    "Perfect matching completion with mostly inactive clause guards": [
+      "lean/InactiveGuardCompletion.lean"
+    ],
+    "Placing row-basis errors in different compact exterior components": [
+      "lean/DispersedOddRowLoss.lean"
+    ],
+    "Planting a perfect compact word with every signed parity target fixed": [
+      "lean/MovableComponentCapacity.lean"
+    ],
+    "Positive moments on closures of whole compact components": [
+      "lean/WholeComponentClosure.lean"
+    ],
+    "Positive partition comparison on the numbered robust lift": [
+      "lean/FiveRowPartition.lean",
+      "lean/PositiveSyndromeSum.lean",
+      "lean/RobustNativeNumbering.lean",
+      "lean/RobustNativePositivePartition.lean",
+      "lean/RobustPositiveGate.lean",
+      "lean/RobustPositivePartition.lean",
+      "lean/RobustSyndromeCharge.lean",
+      "lean/RobustSyndromeFiber.lean",
+      "lean/RobustSyndromePairing.lean",
+      "lean/RobustSyndromeSection.lean",
+      "lean/RobustWire.lean"
+    ],
+    "Pricing the original clause loss in the physical gate-pressure ratio": [
+      "lean/FiniteIntegerPowerMean.lean",
+      "lean/FiniteRootOverhead.lean",
+      "lean/OldLossMomentTransfer.lean",
+      "lean/RobustOldSubcube.lean",
+      "lean/RobustOldThermalTables.lean",
+      "lean/RobustProgram.lean"
+    ],
+    "Pricing the physical row mean by average loss on original words": [
+      "lean/DyadicThermalMean.lean"
+    ],
+    "Quadratic sign questions and an exact reader on the same noisy frustrated plane": [
+      "lean/NoisyGaugedParityQueries.lean"
+    ],
+    "Quantum moment levels for singleton answers to the three-copy clause test": [
+      "lean/ShortParityGram.lean"
+    ],
+    "Quantum query outcomes between certified residual cubes": [
+      "lean/FiveRowLoss.lean"
+    ],
+    "Reading binary clauses in the full fiber of a compact row basis": [
+      "lean/EvenCornerFiberPrice.lean"
+    ],
+    "Reading diffuse Fourier passage with two classical phase evaluations": [
+      "lean/PairedSignedStarPhase.lean"
+    ],
+    "Reading missing-corner products from surviving folded SAT cycles": [
+      "lean/FoldedMaskCyclePotentials.lean",
+      "lean/SevenCornerDomainTransform.lean"
+    ],
+    "Recovering hidden signed clauses from common guard words": [
+      "lean/RecoveringGuardIncidences.lean"
+    ],
+    "Rounding a four-residue star profile on the complete folded SAT reduction": [
+      "lean/FoldedFourResidueRounding.lean"
+    ],
+    "Sensitive blocks after adaptive oracle certificates": [
+      "lean/AdaptiveOracleCertificates.lean"
+    ],
+    "Sharp same-question agreement for three quantum clause devices": [
+      "lean/ThreeDeviceVarianceCoefficients.lean"
+    ],
+    "Short phase products and a long triangle audit on the signed SAT lift": [
+      "lean/SignedStarPairAudit.lean"
+    ],
+    "Signed color potentials on overlapping folded SAT domains": [
+      "lean/FoldedMaskCyclePotentials.lean"
+    ],
+    "Summing all signed star representatives at dense syndromes": [
+      "lean/DenseStarThermalParity.lean"
+    ],
+    "The absolute-error threshold for odds-calibrated cold SAT search": [
+      "lean/OpaqueBernoulliTilts.lean"
+    ],
+    "The attainable even outputs of the signed mod-four star map": [
+      "lean/EvenOutputStarCarry.lean"
+    ],
+    "The boundary of a short row set in the repaired signed socket lift": [
+      "lean/ShortParityNineTenths.lean"
+    ],
+    "The common binary guard marginal on reordered matching covers": [
+      "lean/CommonGuardMarginal.lean"
+    ],
+    "The exact intact partition of the numbered robust lift": [
+      "lean/RobustIntactFibers.lean",
+      "lean/RobustIntactPartition.lean",
+      "lean/RobustIntactReference.lean",
+      "lean/RobustIntactWeights.lean",
+      "lean/RobustIntactWire.lean"
+    ],
+    "The full five-row partition and its quartic parity bound": [
+      "lean/FiveRowPartition.lean",
+      "lean/FiveRowThermal.lean",
+      "lean/IndependentBlockSum.lean"
+    ],
+    "The occurrence degree at an entirely inactive matching guard": [
+      "lean/InactiveGuardDegreeScale.lean"
+    ],
+    "The original clause optimum calibrates the unpinned physical row mean": [
+      "lean/RobustGate.lean",
+      "lean/RobustHub.lean",
+      "lean/RobustWire.lean"
+    ],
+    "The original clause tilts in the numbered minimum-loss bound": [
+      "lean/FiniteNamedBitSums.lean",
+      "lean/RobustCenteredOldSum.lean",
+      "lean/RobustClauseRoster.lean",
+      "lean/RobustLiteralClauseTilt.lean",
+      "lean/RobustMinimizingOldMoment.lean",
+      "lean/RobustNumberedMinimumInterval.lean",
+      "lean/RobustOldWordTilt.lean"
+    ],
+    "The original verifier loss determined by a pivot comparison histogram": [
+      "lean/OppositeBankHistogram.lean",
+      "lean/OppositeBankVerifier.lean"
+    ],
+    "The pointwise minimum of the two five-row printers in Lean": [
+      "lean/FiveRowLoss.lean",
+      "lean/FiveRowReplay.lean"
+    ],
+    "The price of q-Horn deletion on the original signed SAT reduction": [
+      "lean/QuadraticHornStarLoss.lean"
+    ],
+    "The signed-socket exponent at thirty-five Pauli qubits": [
+      "lean/PauliSocketBinomialMode.lean",
+      "lean/PauliSocketCenterResidual.lean",
+      "lean/PauliSocketEqualPairs.lean",
+      "lean/PauliSocketLiteralCounts.lean",
+      "lean/PauliSocketThirtyFive.lean",
+      "lean/PauliSocketTiltDigits.lean",
+      "lean/PauliSocketTiltEnvelope.lean",
+      "lean/PauliSocketTiltGeometry.lean",
+      "lean/PauliSocketTiltParameters.lean"
+    ],
+    "The spectral normalization of the numbered wire list": [
+      "lean/MGGWireArcs.lean",
+      "lean/MGGWireRayleigh.lean",
+      "lean/RobustMGGMean.lean",
+      "lean/RobustReplay.lean"
+    ],
+    "The temperature response of a received ordinary clause": [
+      "lean/FiveRowThermal.lean"
+    ],
+    "Weak parity predictions of a projective score above the visible zero baseline": [
+      "lean/HasseCurveSubstitution.lean",
+      "lean/HomogeneousProjectiveScores.lean"
+    ],
+    "What a regular matroid can predict about one withheld cold SAT parity": [
+      "lean/RegularColdQueryCost.lean"
+    ],
+    "What signed determinants reveal about a paired projective score": [
+      "lean/SignedDeterminantBlockCover.lean"
+    ],
+    "Which row syndromes can interfere to produce a passing SAT word?": [
+      "lean/SignedStarBasisDistance.lean"
+    ],
+    "Which signed controls realize the site translations on retained SAT rows": [
+      "lean/TranslatedThermalMass.lean"
+    ]
+  }
+}
