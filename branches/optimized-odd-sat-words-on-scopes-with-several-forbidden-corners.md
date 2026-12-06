@@ -93,6 +93,8 @@ Let \(d_s\) denote the minimum cardinality of an exact odd label set on \(s\) fa
 \]
 This includes arbitrarily correlated selections across all factors. The earlier minima \(d_1=3,d_2=7,d_3=19\) are sufficient for the small cases here. [Fano-line formulation](zero-noise-folded-sat-tables-admit-an-odd-word-on-every-input.md) · [Exact correlated-support checker](../experiments/check_correlated_common_characters_on_two_hole_sat_scopes.py)
 
+Lean 4.19.0 checks the three affine indicators on the nonzero quotient coordinates and the counting implication from the lower bound on every joint slice to \(3^k d_s\) for an arbitrary list of correlated points. Run \(\texttt{lean TwoForbiddenSatCosets.lean}\) from \(\texttt{lean/}\). The two indicator declarations use no axioms. \(\texttt{mixed_support_lower}\) uses \(\texttt{propext}\) and \(\texttt{Quot.sound}\). The projection argument establishing its slice premise and the noisy physical transfer are the paper derivations above and below. [Lean declarations](../lean/TwoForbiddenSatCosets.lean)
+
 ## Optimized obstruction for nonlinear functions of the common evaluations
 
 Use the second connected two-hole family above at \(uv=39{,}000{,}000{,}000\) with the recovered literal minority fixed. At each right scope take any odd Boolean function \(F\) of the mask bits on its common allowed labels. Require its full noise-zero parity identities with the specified left evaluation for every designated tuple and mask. Arbitrary correlations among these bits, distinct choices of \(F\) on different scopes and phases on individual evaluation coordinates are allowed. After forming the exterior, allow independent optimization of every physical pivot and all private bits.
