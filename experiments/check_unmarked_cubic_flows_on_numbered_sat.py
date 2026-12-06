@@ -18,6 +18,7 @@ from check_duplicate_fork_requests_on_numbered_sat import signed_print
 from check_held_out_native_entry_of_the_two_plus_three_sat_service import ROW, file_digest, native_score
 from css_regular_recognition import linear_solve
 from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import literal_row
+from forest_phase_characters import basis
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from graphic_row_syndromes_on_signed_pivot_clauses import graphic_edges
 from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
@@ -27,7 +28,8 @@ from minimum_normal_coordinates_on_signed_fork_rings import (
 from one_supported_opposition_triangle_per_old_clause import triangle_inventory
 from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
 from reading_cubic_flows_without_marked_vertex_planes import (
-    four_colors, unmarked_flow_assignment, unmarked_flow_numbered_pair, unmarked_flow_word, unmarked_flow_solution,
+    four_colors, nonseparating_triple, unmarked_flow_assignment, unmarked_flow_numbered_pair,
+    unmarked_flow_word, unmarked_flow_solution,
 )
 from recovering_cubic_flows_from_signed_fork_planes import flow_fork_assignment, flow_fork_numbered_pair
 from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
@@ -110,6 +112,20 @@ def test_graphs():
             assert len(set(frames)) == 6
             three = {tuple(sorted(r)) for r in checks if len(r) == 3}
             assert len(three) == 1 and three.isdisjoint(tuple(sorted(s)) for s in stars.values())
+            columns = set(binary_sheet_coordinates(holes).columns)
+            detected = []
+            for a,b,c in combinations(sorted(columns), 3):
+                if a^b != c:
+                    continue
+                rest = columns-{a,b,c}
+                rank = len(basis(rest))
+                # Ordinary deletion in the cographic matroid. Check every nontrivial bipartition.
+                plain_deletion = all(len(basis(part)) + len(basis(rest-set(part))) > rank
+                                     for count in range(1, len(rest)) for part in combinations(rest, count))
+                contraction = nonseparating_triple(columns, (a,b,c))
+                assert contraction != plain_deletion
+                detected.append(contraction)
+            assert len(detected) == 7 and sum(detected) == 6
         try:
             flow_fork_assignment(formula)
         except ValueError as exc:

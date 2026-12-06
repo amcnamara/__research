@@ -17,7 +17,7 @@ from recovering_cubic_flows_from_signed_fork_planes import (
 
 
 def nonseparating_triple(columns, triple):
-    """Test connectivity of the dual after deleting a candidate vertex star."""
+    """Contract the triple in the cographic matrix, dual to deleting its edges in the graph."""
     removed = set(triple)
     contracted = {}
     for h in triple:
