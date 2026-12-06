@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A binary implication between forks transports their signs around a variable ring. Strong components reproduce the named ternary relations, Gaussian elimination solves the parity backbone, and pinned matching extends the old word through both native encodings. On the same signed ring, a covered pure cycle freezes the distinct-request frame while a maximum parity transversal loses one central low per mixed cycle. [Proof](../branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)
+
 Separate five-column guard budgets and pairing opposite-signed occurrences preserve the exact old SAT optimum on a three-connected circular ladder determined entirely by clause count. Two conflicts can force a rail there. The full raw NO fraction is at least α/1324000, and the same calibrated native verifier accepts the returned witnesses in the binary case. [Prism reduction and actual word scores](../branches/two-forbidden-edge-pairs-on-the-signed-horn-prism.md)
 
 An alternating search selects the rows for an acyclic count circuit. Width-three derivations prove that each column contributes at most one, yielding a checked refutation on every negative matching input. A two-literal fragment model gives the sharp width lower bound with arbitrary definitional extensions. [Graph-dependent matching proof](../branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)

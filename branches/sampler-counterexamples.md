@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the common signed presentation of a $180n$-clause ring source, the prior distinct-request and transported-parity words miss at least $n$ lows apiece. Both nearest sections fail at calibrated repetition $u\ge3110$. The signed fork quotient exactly solves the parity tables. The two finite selected-support prints separately give 0/0, with the earlier bank also passing at 58/58. [Complete and finite comparisons](affine-ternary-tables-after-contracting-signed-fork-cycles.md)
+
 On the same 230,280 bare and 303,000 decorated clauses, the recovered safe matcher lost 1,394 per word, the recovered distinct-request matcher lost zero, and the existing mean-by-literal rule lost four. The cutoff was 1,136.25. [Signed record](distinct-fork-requests-and-native-sat-words.md)
 
 On expanding two-link sources, changing the received signed presentation can make the parity-transversal followed by frame conversion retain exactly one failed low among 60 old clauses per cell. At complete calibrated repetition $u\ge1035$ both coherent nearest sections of that center fail. The public binary projection gives two zero-loss words on that class. [Proof and checks](./binary-fork-clauses-on-two-link-signed-sat-sources.md#sharp-loss-after-transporting-a-separating-parity-seed)

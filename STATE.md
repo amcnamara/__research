@@ -1,5 +1,7 @@
 # Research state
 
+Contracting the signed binary fork implications and solving the remaining affine tables gives two perfect words on connected complete SAT images whose distinct-request matching has linear deficit. On the specified common signed presentation the prior distinct-request and transported-parity centers each lose at least one old low per 180 clauses, enough to fail both nearest sections at calibrated repetition 3,110. [Constructor and scope](branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)
+
 For a side-\(n\) bipartite adjacency matrix, suppose the circuit need only separate perfect matching from deficiency at least \(d\). With \(j\) shared NOT gates and \(b=\lfloor n/2^j\rfloor\), its size is at least \(2^{\Omega((b-d)/\sqrt b)}\) when that exponent is sufficiently large. An independent Hall-cover proof verifies the total-function restriction on both branches and retains every old cross edge. The quantitative bound uses Rao's September 2026 preprint. [Rank-gap theorem and finite tests](branches/first-inversion-restrictions-preserve-the-matching-deficiency.md)
 
 A matching algorithm now emits a perfect matching or a pure width-three refutation on every negative of a fixed witness CNF. It reads a deficient row set from the permission mask and generates the same numbered gate definitions for every column hole at those rows. Width two fails even with arbitrary input-specific definitions. [Proof and named native repairs](branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)

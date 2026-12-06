@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Signed fork cycles.** Signed 5bea93f5 checked 2,048 quotient tables, old sources of 300, 720 and 900 clauses, and both complete named returns on 645,240 and 849,000 selected-support clauses. Both orientations scored 0 for the new reader, 58 for the earlier bank, 4,177 for the transported distinct-request center and 4,178 for transported parity, at cutoff 3,183.75. [Evidence](../branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)
+
 **Three-connected Horn prism, December 6, 2026.** Signed a8b3366a, 331df7ea and 26ac1cc8. The 49 perfect matchings of the 16-vertex prism gave marked-edge counts 14, 1, 13 and 0 with neither, either and both constraints. Three archive suites checked 104 two-pair choices, 1,620 global words, 1,024 occurrence groupings, 1,655,000 raw clauses and both 132,400-clause work optima. Twelve packed finite words reproduce 0 versus 52/24/24 for both signings. [Proof and complete scores](../branches/two-forbidden-edge-pairs-on-the-signed-horn-prism.md)
 
 **December 6, 2026 · Deficient-row proof selection.** Signed 56a04d17 checked all 512 side-three inputs, all 100 side-five balanced masks, six side-seven masks, nine asymmetric negatives, and thirteen actual native repaired words across 301,320 clauses. One fixed row layout's final propagation detected ten of the 100 side-five masks. [Literal trace and tested scope](../branches/width-three-matching-refutations-from-the-visible-deficient-rows.md)
