@@ -17,3 +17,5 @@ python3 -B graph/result_catalogue.py --check
 ## Historical links
 
 Current manuscript and code links use their existing repository paths. Retired artifacts link to a revision containing the file. Historical case and decision links use the original research-map IDs. Dependency rows link to their source lines at a committed revision. A correction belongs beside its predecessor in the family and keeps its own status and evidence.
+
+When a published prose passage in `graph/index.md` is revised or removed, retain its family membership and record its original commit and line in `archived-passages.tsv`. The build verifies that the pinned text has the digest in the published passage ID.

@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import hashlib
+from itertools import chain
 import json
 import re
 import subprocess
@@ -68,6 +69,25 @@ class Record:
     detail: str = ""
 
 
+def archived_passages():
+    seen = set()
+    for key, rev, number in table(CAT / "archived-passages.tsv", ["record", "revision", "line"]):
+        if key in seen or not re.fullmatch(r"[a-f0-9]{40}", rev) or not re.fullmatch(r"[1-9][0-9]*", number):
+            raise ValueError(f"invalid archived passage {key} at {rev}:{number}")
+        seen.add(key)
+        if git("cat-file", "-t", rev).strip() != b"commit":
+            raise ValueError(f"archived passage revision is not a commit: {rev}")
+        git("merge-base", "--is-ancestor", rev, "HEAD")
+        index = next(blobs([rev + ":graph/index.md"])).splitlines()
+        n = int(number)
+        if n > len(index) or not index[n - 1] or index[n - 1][0] in "|#":
+            raise ValueError(f"missing prose for {key} at {rev}:graph/index.md:{n}")
+        line = index[n - 1]
+        if key != "passage/" + hashlib.sha256(line.encode()).hexdigest()[:16]:
+            raise ValueError(f"archived passage digest mismatch for {key}")
+        yield rev, n, line, True
+
+
 def inventory():
     page = HTML.read_text()
     model = read_model(page)
@@ -115,9 +135,10 @@ def inventory():
         evidence[key] = [*e.get("proofs", []), *paths, e["src"]]
     # Use a committed revision for line permalinks. Reordering the live file cannot
     # redirect a published link to a different row. The row key is its original ID/title.
-    rev = git("-c", "log.showSignature=false", "log", "-1", "--format=%H", "--", "graph/index.md").decode().strip()
-    index = next(blobs([rev + ":graph/index.md"])).splitlines()
-    for n, line in enumerate(index, 1):
+    latest = git("-c", "log.showSignature=false", "log", "-1", "--format=%H", "--", "graph/index.md").decode().strip()
+    index = next(blobs([latest + ":graph/index.md"])).splitlines()
+    current = ((latest, n, line, False) for n, line in enumerate(index, 1))
+    for rev, n, line, archived in chain(current, archived_passages()):
         targets = re.findall(r'\.\./(branches/[^)#\s]+\.md)', line)
         if line.startswith("| "):
             if n < len(index) and index[n].startswith("|---"):
@@ -135,6 +156,8 @@ def inventory():
         else:
             continue
         if key in items:
+            if archived:
+                continue  # The identical prose has returned to the current register.
             raise ValueError(f"duplicate dependency register entry {key}")
         items[key] = Record(title, SECTIONS[2], f"{REPO}/blob/{rev}/graph/index.md#L{n}")
         evidence[key] = targets
