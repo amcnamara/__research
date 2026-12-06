@@ -80,12 +80,17 @@ def compare():
           new.pure_parents,'pure parent-extension sets;',len(new.laws),'recovered oriented laws.',flush=True)
     print('Coupling the index layout to the bank orientation leaves',len(biased),
           'measured stars and only two of the four oriented laws.',flush=True)
-    for i in (60,61,62,82,121):
+    for i in (*range(60,84),121,512):
         panels = list(index_panels(range(i),5))
-        assert len(panels) <= 4
+        width = i-42
+        assert len(panels) == (i-2+width-1)//width <= 4
+        assert 2+(len(panels)-1)*width < i <= 2+len(panels)*width
         assert all(len({j for arm in slots for pair in arm for j in pair}) == 40 for slots,_ in panels)
+        assert all((0,1) in pairs and
+                   not {j for arm in slots for pair in arm for j in pair}.intersection(j for pair in pairs for j in pair)
+                   for slots,pairs in panels)
         assert set().union(*(set(pairs) for _,pairs in panels)) == {(0,t) for t in range(1,i)} | {(1,2)}
-    print('Full 40-slot anchor and triangle/spoke coverage at 60, 61, 62, 82 and 121 indices.',flush=True)
+    print('Sharp common-pair panel count at 60 through 83, 121 and 512 indices.',flush=True)
 
 
 if __name__ == '__main__':
