@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Unmarked planar flow planes, December 6, 2026.** Signed 6bb17ab4, e9d8c98e, d10c60a2 and 75f8a98d. Verified 558 feasible rotations, 2,314 subset ranks, three edge-labelled graphic reconstructions, a Kempe interchange and a 42-site core beyond the executable cap. On 3,611,520 and 4,752,000 native rows both complete orientations scored zero. The matched proper planar negatives attain exactly one loss per quartet. Family 036 with 1643. [Proof and reproducible inputs](../branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
+
 **Threshold on the exact-five rainbow reduction, December 6, 2026.** Signed adf1676a. Checked all 1,458 source nomination patterns in two six-row inputs, each of three rotations, matching bit disagreements at 4, 5, 3 which carry no guard, and eight complete native returns. Scrambled majority lost 3,240 in both formats on both controls. [Exact counts](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)
 
 **Signed rainbow SAT at exactly five occurrences, December 6, 2026.** Published bac72eaf, ae18e763 and b24b1d8b. Degree caps 1,464 and six preceded the exact-five construction. Passed 262,144 full orientations, 19,683 transversal choices, 110,592 private assignments, opposite literal CNF solves and two 40,230-site complete outputs. Bare/decorated 0 vs 120 on 1,273,950/1,676,250 rows. [Exact incidence counts and reproducible words](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)

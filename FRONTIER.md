@@ -1,5 +1,7 @@
 # Research frontier
 
+When signed holes have a common point, every legal order-three operator suffices for recovering their binary coordinates on a true double. On the unmarked prism, contracting each of seven candidates in the cographic matrix identified all six actual vertex stars. Test whether conflicting signed corners can be eliminated when their four columns form both a circuit and a cocircuit. [Current hypothesis and raw-word verification](branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
+
 The original RAT lower counts product and private pivot names. Determine whether keeping each positive private pivot's opposite zero-pad witness row at that step forces actual native clause deletion even with unrestricted product pivots and a bounded number of fixed files. [Current pivot lower](branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
 
 Polynomial RUP pools now have a quantitative bound on typical co-bipartite negative prints. Fixed genuine RAT steps can inspect missing opposite occurrences after deletion. Price their pivot variables on the same native switches, preserving positive calibrations. [Adaptive RUP lower and scope](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)

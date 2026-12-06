@@ -1,5 +1,7 @@
 # Research state
 
+Unmarked signed edge planes now determine their two binary copies in polynomial time whenever such a doubling exists. On the bridgeless planar cubic subclass with one common origin, the recovered columns give a four-color witness and both native words. The executable handles bounded dual 5-cores, while the general coloring step uses the published quadratic algorithm. Both numbered prism files scored zero in both orientations. [Scope, acquisition and native scores](branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
+
 A polynomial collection of fixed RAT proof files covering every negative on the numbered two-clique matching family must touch all but O_D(n log² n) of the n² cross-edge packets with specified signed pivots. Fixed-pivot RAT, arbitrary sharing and textual clause deletions are included. [Exact exposure condition and proof](branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
 
 On original two-clique half-clique prints with a uniform minimal missing matching, an arbitrary-width polynomial pool of RUP clauses covers at most exp(−Ω(√n)) of the negatives, even with input-dependent ordering, deletion and unrestricted reuse. One fixed exponential RUP file attains full-language coverage. [Proof pool, normalization and repairs](branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md)

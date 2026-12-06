@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A linear system for the order-three action and a mod-three row and column scaling produce a labelled binary matrix from unmarked planes. Cographic contraction distinguishes stars from separating bonds. Graphic realization or recovered cubic incidences then transport planar colors to the signed SAT rows. These steps supply the inputs that the earlier critical-number and face-color constructions required. [Reconstruction, dependencies and controls](../branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
+
 The per-site frequent literal gives exact loss 36/745 on every encoded exact-five signed rainbow SAT image, after arbitrary name switches and permutations. With the original block presentation the priced nomination word loses exactly 60 times its mixed-variable count. [Both full word constructions](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md#a-received-only-word-below-one-sixteenth-on-every-output)
 
 Signed rainbow YES versus Boolean UNSAT is NP-hard even at exactly five occurrences. Activating paired private comparisons sends a winning root to all conflict and interface bits while keeping every literal's honest color. Matched complete native words attain zero and 120; the direct negative is well inside the verifier threshold. [Exact-five theorem](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)
