@@ -1,5 +1,7 @@
 # Research state
 
+An independent audit recovered both recursive affine SAT restrictions from ordinary clause permissions, including 24 certified decisions on 3,257 final names. The original log N leading lower for polynomial-size decision survives positive absences and a free output inversion. Tracking the binary Reed–Solomon bound gives an explicit loss of 3 log log N plus lower iterated logarithms. [Endpoint certificates and final size](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
+
 The ordinary reference for received buffered SAT words is now exact on planar pair graphs with log-many separated pinned pieces per connected component. A two-center numbered family has exponential row-trellis size in every order and can charge exponential time to unrestricted-spin rejection. Both full printers and 1,458 named atom probabilities passed independent checks. [Planar reference and native scores](branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
 
 The positive readout of each complemented unique SAT bit now has an exact puncture radius on freely indexed distinct clause lists. The complete seven-variable witness costs three shared NOT gates after up to ten deletions and exactly four for eleven through fourteen, even with literals sorted within each clause. Both upper bounds have polynomial gate count. [Sharp count and increasing input arrays](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)

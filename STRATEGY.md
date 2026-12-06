@@ -1,5 +1,7 @@
 # Research strategy
 
+For affine decision, price the binary expansion, copied selectors and split-occurrence names before calibrating recursion. Using the explicit width parameter in the binary matroid lower sharpens the loss at fixed polynomial size. Gaussian elimination remains the unrestricted polynomial decider. [Calculation and ordinary SAT audit](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
+
 Contract prescribed parities only along received edges and compare the remaining absolute roots by even spin moments on the original planar graph. Sample new tree parities with these conditional masses, then fill every compatible named exterior uniformly. [Exact clamped-spin sampler](branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
 
 Use the six literal flags to attain the per-site positive threshold before spending a negation. Beyond it, an actual matched pair can be joined to two sign chains to price the full output. A shared count of clauses with the maximal address restores the positive readout on each side of the seven-variable transition. [Proof and circuit](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)

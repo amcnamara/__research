@@ -1,5 +1,7 @@
 # Research frontier
 
+The affine SAT decision audit confirms the leading log N even with a free terminal inversion. Improving the coefficient three on log log N would require a stronger binary leaf lower or a smaller named realization at comparable hardness. The current explicit accounting includes all final proper permissions. [Verified restriction and size budget](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
+
 Two separated buffered regions now admit exact planar draws even when identifying their spins produces a nonplanar graph. Determine the cost of extensively many absolute pin regions on the same received interface, including the distinction between a supplied frame and a uniform fresh frame. [Grid width, rare evidence and full-word checks](branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
 
 The first comparable unique SAT lists and the complete seven-variable inversion prices are determined for freely indexed clauses. For larger address alphabets, test whether strata indexed by the number of strict upper addresses in a clause yield a polynomial circuit close to the new lower bound through every unique puncture. [Sharp threshold and sole-upper case](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
