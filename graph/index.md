@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Signed fork implication classes expose bounded tables of forbidden corners. Combining their affine parts and padded corners supplies two-dimensional normal spaces to the existing greedy basis reader. It recovers hidden right-shore variables, after which binary satisfiability, Gaussian lifting and pinned matching construct both native words. [Dependency and full-scope comparison](../branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)
+
 A maximal balanced Hall obstruction contains the low-rank orbit used for amplification and has deficiency one. The exact-deficiency installation then leaves a covering matching in the whole graph complement on both labels. With a supplied pairing, a dual of 2-SAT reachability reads positive edge bits using AND/OR alone. [Proof and literal gate checks](../branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
 
 Match a graph's visible nonedges to acquire colour classes and extract all sorter and permission facts from the original ternaries. Width three suffices on the two-shore restriction and on a one-split class with a positive colouring gap. [Half-clique proof and satisfying-word construction](../branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)

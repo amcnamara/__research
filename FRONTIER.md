@@ -1,5 +1,7 @@
 # Research frontier
 
+The complete fine-precision fork reader handles a growing nonlinear torus interface and returns both words with zero loss. At sufficiently large calibrated repetition the specified earlier nearest centers fail. The finite 2,076-pivot packets also admit earlier majority words at loss 16. The next acquisition test concerns linearly dependent coordinates on an input excluded by the common-basis test. [Gaps, controls and hypotheses](branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)
+
 On the perfect-or-one-short input, a named pairing covers at most \(2^{n-1}\) balanced unique threshold cliques of the two-shore graph, attained on both host parities. A polynomial-time complement matcher can select a different pairing on each input. The circuit cost of returning a full matching witness is a separate question. [Sharp fixed-menu capacity](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
 
 A graph-dependent colour count gives literal width-three proofs on all balanced colouring instances and the complete two-shore matching restriction. Each edge whose repair reaches the target forces seven specified original clauses into every definitional refutation. The two joined odd cycles remain outside one colouring split. Price the circuit that activates or describes a selected proof on all matching inputs. [Tested coverage and native lower bound](branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)

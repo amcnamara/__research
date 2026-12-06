@@ -1,5 +1,7 @@
 # Research state
 
+A signed fork reader now recovers all unprinted right variables on a growing square-torus SAT family by combining complementary forbidden corners and applying the earlier common-basis reader. It returns both complete named words with zero loss on satisfiable fine-precision images. Opposed-cycle controls on the same scopes have exact old optima zero and one loss per 2,760 clauses. [Proof and native measurements](branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)
+
 The matching error sampler now uses only perfect and one-short inputs. On the corresponding HALF-CLIQUE graphs, a supplied pairing gives a polynomial AND/OR decision circuit on the positive permissions. A fixed menu covering the unique balanced cliques requires exponentially many pairings even when it may use present edges. [Adjacent ranks, transversal capacity and exhaustive tests](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
 
 The original numbered half-clique host now has a width-three refutation on every negative of the two-clique matching restriction and a complete physical satisfying word on every positive. Independently, one conditional colouring covers a joined five-cycle even when its chromatic number equals the requested clique size. Two joined five-cycles defeat every such single split. [Source-derived proofs and verified repairs](branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
