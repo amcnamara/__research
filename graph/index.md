@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A four-clause odd-parity scope in each sheet rules out every variable priority and complementary local pattern. On the full satisfiable lift, seven observed sign types choose a verified two-literal projection. There are 112 of 128 local truth-pattern sets whose majority closure stays in the ternary disjunction. An odd covering degree prohibits any base-row-level choice when the base is unsatisfiable. [Typed binary SAT readout](../branches/two-literal-subclauses-from-the-signed-types-of-a-hidden-sat-prism.md)
+
 The source roles of a public matching and independent shore support a common parent DAG with exactly one inferred physical variable per incidence. Even unlimited width cannot improve the full-family pivot count. [Fixed proof on all complementary edges](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
 
 An unsatisfiable fifteen-row SAT base has connected two-sheet lifts with unique nonzero signed clause roles. The actual signed prism recovers the three ordered literals, then seven clause types and thirteen independent affine cycle equations recover the witness. Old fiber-constant assignments and all fixed two-slot projections fail on the odd lifts of this double cover. [Two-sheet SAT constructor](../branches/reading-two-point-clause-roles-on-a-satisfiable-cover-of-an-unsatisfiable-sat-prism-base.md)

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Typed binary subclauses, December 6, 2026.** Signed 052da43b. All 4,096 old base words, 128 pattern sets, 81 independent deletion choices, 48 priority scores and growing covers through 1,240 rows. The 13,240,000-row replay gave raw 0/2/3. Both formats at cutoff 45 yielded 0 versus 56/64, with the independent fixed-pivot shortcut also 0. [Signed constructor and complete words](../branches/two-literal-subclauses-from-the-signed-types-of-a-hidden-sat-prism.md)
+
 **December 6, 2026 · Fixed shore proof.** Signed 04948e3d and 55a4b2d3. All sixteen six-vertex orientations used the same 82,460 lines. The common fourteen-vertex program replayed 433,593 lines on each of two maximal graphs. One genuine positive repair at each size passed every clause. [Complete source and signed controls](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
 
 **Two-point clause roles, December 6, 2026.** Signed cbeb7d64 and 6dda5551. Five covers through 62 sheets, 512 base words and 1,536 independent complete array comparisons. Three complete raw returns scored 0, 2 and 162 on 9,930,000 signed rows. Thirty microscopic returns shared one 16-pivot packet. The new reader scored 0 and the earlier centers scored 56 or 64 at cutoff 45 on both printers. The independent public binary shortcut also scored 0. [Proof and packed outputs](../branches/reading-two-point-clause-roles-on-a-satisfiable-cover-of-an-unsatisfiable-sat-prism-base.md)
