@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Degree-three evaluation spans and singleton isolation price raw SAT assignments on the positive clause cube. Actual binary addresses can force every old triple successively through two false/equal alias banks. On sparse lists a positive copy of each address into a pinned residue table gives an all-YES instance whose witness search already attains the generic inversion budget in polynomial time. [Proof, Lean boundary and raw gate checks](../branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
+
 A four-clause odd-parity scope in each sheet rules out every variable priority and complementary local pattern. On the full satisfiable lift, seven observed sign types choose a verified two-literal projection. There are 112 of 128 local truth-pattern sets whose majority closure stays in the ternary disjunction. An odd covering degree prohibits any base-row-level choice when the base is unsatisfiable. [Typed binary SAT readout](../branches/two-literal-subclauses-from-the-signed-types-of-a-hidden-sat-prism.md)
 
 The source roles of a public matching and independent shore support a common parent DAG with exactly one inferred physical variable per incidence. Even unlimited width cannot improve the full-family pivot count. [Fixed proof on all complementary edges](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
