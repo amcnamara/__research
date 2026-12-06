@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Signed SAT prisms with five clauses per old triple defeat the actual three-color matching reader on one generated physical numbering. The empty folded mask fixes each copy's order. Five forbidden corners charge the three forecasts or at least 31/50 of the groups for every matching on a polynomial list. The old-clause inverse attains zero. [Physical cost of the three actual matching colors](../branches/the-three-actual-matching-colors-on-hidden-signed-prism-sources.md)
+
 Rowwise conditional hit probability \(1/k\) and the antichain of legal outputs give a one-matrix test even for intermittently invalid circuits. Random priorities bound whole-word changes on every fixed stream, while the independent planted shuffle has a size-biased matching posterior. [Proof and exact small game](../branches/oblivious-edge-deletions-and-named-matching-witnesses.md)
 
 Antipodal choices on three-hole old SAT scopes give the quarter incidence bound. Pooled signed occurrence weights and the actual random coordinate designations determine the optimized dyadic cost. The quotient by a second forbidden corner charges a factor three to every exact common character, even across correlated selections. The projected-fiber collision bound transfers this price to nonlinear exact common readers. [Proof, Lean slice lemma and original prints](../branches/optimized-odd-sat-words-on-scopes-with-several-forbidden-corners.md)

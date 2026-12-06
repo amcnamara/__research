@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Three actual matching colors, December 6, 2026.** Signed 399284a7. Four growing inputs through 4,000 vertices, 6,000 geometric controls and two independent 4,032-bank ordering tests. The 1,655,000-row replay captured all three residual graphs. Fourteen complete words give 13/0 raw and 32/32/0 in both orientations on both native printers. [Proof, returned words and calibrated limits](../branches/the-three-actual-matching-colors-on-hidden-signed-prism-sources.md)
+
 **December 6, 2026 · Batched signed proof instructions.** Signed 88b38f8e and 698a8618 verify 18,432 edge complements under four schedules, 35,788 sign-unit proof lines, 1,071,477 combined proof and feedback lines, and six complete native words across 4,370,016 clauses. Five original proof templates replayed on the literal matching face chain. [Controls and allocation of shared negations](../branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md)
 
 **Recovering the old SAT prism, December 6, 2026.** Signed 0e8d6c5a and bdc8fa5f. All 1,000 circular presentations of a 500-vertex host were checked, together with a rejected variable identification, hosts through 8,000 vertices and two complete raw words on 993,000 sites. Twelve signed bare/decorated words reproduce 0/32/32 in both orientations. A ten-row six-variable YES family supplies the explicit conditional-mean failure. [Inverse, schedule bounds and word archive](../branches/recovering-the-old-signed-sat-formula-from-the-fixed-prism.md)
