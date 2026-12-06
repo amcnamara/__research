@@ -12,6 +12,8 @@ Full local endomorphism images yield a joint binary projector and swap. A defici
 
 The per-site frequent literal gives exact loss 36/745 on every encoded exact-five signed rainbow SAT image, after arbitrary name switches and permutations. With the original block presentation the priced nomination word loses exactly 60 times its mixed-variable count. [Both full word constructions](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md#a-received-only-word-below-one-sixteenth-on-every-output)
 
+The fixed-port loss is nine minus an induced independence number on 27 vertices. A uniform bank per sheet and one suppressed implication at each conflicted winner give the sharp 4/2235 price in this restricted class. [Proof and fourteen complete words](../branches/exact-boundary-loss-of-the-five-use-signed-rainbow-sat-block.md)
+
 Signed rainbow YES versus Boolean UNSAT is NP-hard even at exactly five occurrences. Activating paired private comparisons sends a winning root to all conflict and interface bits while keeping every literal's honest color. Matched complete native words attain zero and 120; the direct negative is well inside the verifier threshold. [Exact-five theorem](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)
 
 A fixed RAT checker restricted to untouched physical packets can simulate all surviving AT tests and blocked or vacuous RAT tests with shared positive gates. Routing yields an O_D(n log² n) upper on untouched cells for complete polynomial portfolios. [Signed restrictions and matching routes](../branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
