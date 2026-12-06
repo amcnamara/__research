@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Intermittent proof reports.** Signed b063676c and 43b4348a checked 640,828 original proof lines, 1,871,436 physical leaf lookups, 23,625 partial reports and 13,286 fixed-menu prices. On masks 511→510→508 the one-mark report and the positive leaf union alternated valid, invalid, valid. Each had mass 1/2 while external candidate selection had 3/4. [Literal checks and exact rates](../branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md)
+
 **Three actual matching colors, December 6, 2026.** Signed 399284a7. Four growing inputs through 4,000 vertices, 6,000 geometric controls and two independent 4,032-bank ordering tests. The 1,655,000-row replay captured all three residual graphs. Fourteen complete words give 13/0 raw and 32/32/0 in both orientations on both native printers. [Proof, returned words and calibrated limits](../branches/the-three-actual-matching-colors-on-hidden-signed-prism-sources.md)
 
 **December 6, 2026 · Batched signed proof instructions.** Signed 88b38f8e and 698a8618 verify 18,432 edge complements under four schedules, 35,788 sign-unit proof lines, 1,071,477 combined proof and feedback lines, and six complete native words across 4,370,016 clauses. Five original proof templates replayed on the literal matching face chain. [Controls and allocation of shared negations](../branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md)

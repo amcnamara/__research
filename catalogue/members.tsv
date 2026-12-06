@@ -2544,6 +2544,10 @@ branches/balanced-cable-gates.md	2240
 branches/balanced-clique-hazards-and-circuits-with-located-permissions.md	159
 branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md	159
 branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md	159
+branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md	159
+experiments/native_proof_success_on_row_freezing_permission_samples.py	159
+experiments/check_intermittent_native_proof_reports_on_negative_half_clique_inputs.py	159
+decision/price-intermittent-native-refutations-on-a-fixed-negative-observation-law	159
 experiments/signed_instructions_for_numbered_half_clique_proofs.py	159
 experiments/check_batched_constant_signs_and_original_half_clique_traces.py	159
 experiments/check_shared_native_axiom_templates_on_a_matching_face_chain.py	159
