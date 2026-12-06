@@ -1,5 +1,7 @@
 # Research state
 
+Buffered SAT reference words now have exact named draws when the fields surviving the actual pins occupy few faces of a computed embedding. The reader acquires the minimum cover and retains all signed multiplicities. A cylinder with 2t separated buffers needs two faces. At t=Θ(log² P) this supplies a polynomial-time full native sampler at fixed positive TV tolerance, charging the supplied hot preparation and its inverse. [Annular construction, all-order comparison and raw outputs](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
+
 At every unique radius on an indexed SAT list with 2ᵖ−1 names, the exact unrestricted whole-word cost is p shared NOTs before the first vulnerable site and p+1 thereafter. At 31 names the change occurs after 353 omitted clauses. A pair of rises at one site also prices a growing interval for 2ᵖ−2 names. [Omission transport and the two-rise lower](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
 
 The complete signed folded SAT count can be recovered after unsigned index alignment, while each physical mask keeps its own name and sign. Three raw layers suffice for the signed consistency test. At sixty indices the older signed context is unavailable. On a retained 59,698-pivot file, one observed set of forty index positions measures the two signed occurrence counts and selects a zero-loss word. [Direct numbered construction and weighted evidence](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)

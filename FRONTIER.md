@@ -1,5 +1,7 @@
 # Research frontier
 
+Few induced-field faces suffice for the full original buffered-SAT reference, including long annuli where the older ordinary computations are superpolynomial. The every-frame hardness and the uniform-frame acquisition question for extensively many field faces remain. [Exact acquired-face result](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md) · [Hardness and typical-frame scope](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
+
 For the last unique freely indexed Mersenne lists the unrestricted inversion integer is settled. A polynomial-size circuit with six NOTs at 31 names and 434 missing clauses would close the first measured gap to the existing seven-NOT circuit. A two-rise construction also raises the lower bound at 2ᵖ−2 names. [Exact price and actual chains](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
 
 Test whether one observed pair of indices suffices for the signed occurrence counts at the genuine positive noise. The arbitrary two-index lift of an all-opposition triangle gives false balance. A transfer must bound the antisymmetric layer contribution, include discarded folded coincidences and recover the right scopes. Keep the complete physical-word extension and the cheaper count operation explicit. [Three-layer baseline and registered native files](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)

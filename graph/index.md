@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Acquiring the faces supporting actual fields in a numbered buffered SAT instance extends the older supplied-face square-noise sampler. Two disjoint rim faces handle an annular input with an unbounded number of separate absolute pins, a nonplanar single grounding and large affine width in every order. [Proof and measured full words](../branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
+
 Sevenfold unsigned scope multiplicities give a descending Hall matching of omitted addresses. The three-stratum reader limits each named site to two rises. Together these give an upper bound on the decrease rank of the whole word, closing every Mersenne radius when combined with the signed address comparator. [Census, transport and finite-promise circuit](../branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
 
 The exact fifteen-copy signed five-use SAT print reveals every matching incidence and cyclic shore. A recovered maximal matching gives loss at most 1/475 on every output. At six connected cells the two prior phase searches fall back to a single failed choice and the new word scores zero. [Received matching inverse](../branches/recovering-the-matching-and-a-boolean-word-from-the-fixed-phase-sat-print.md) · [Full-rank phase comparison](../branches/where-both-ternary-phase-enumerations-miss-the-recovered-sat-word.md)

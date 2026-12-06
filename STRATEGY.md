@@ -1,5 +1,7 @@
 # Research strategy
 
+After substituting the specified buffered names, aggregate signed copies at each remaining scope before extracting field and pair weights. Find a minimum cover on the red–blue incidence graph of the computed embedding, then evaluate the exact ghost-spin moments and sample the uniform named lift. [Original buffered SAT solver](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
+
 For a chain of punctured lists, match omitted unsigned occurrences down the address inclusion order before charging changes of the positive SAT word. Summing the visited sites on those paths bounds the shared inversion count. Attaining the last Mersenne price with polynomial gate count requires an efficient replacement for the positive upper closures. [Exact unrestricted cost and circuit-size boundary](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
 
 For uniformly indexed SAT stars, compare the two fresh signed distributions on one observed pair of indices, then join the needed pair measurements through that reference. Use the raw triangle for the ranked union and occurrence counts, and the triangle with its spokes for the physical word. The direct numbered mode bypasses the historical signed name matcher even when that matcher would run. [Measurement, operation counts and backtrace](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
