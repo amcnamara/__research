@@ -161,13 +161,16 @@ def act(db, args, now):
     rebuild = Path("metrics/search-checkpoints/rebuilds") / (slot.replace(":", "") + ".json")
     if kind(slot) == "audit" and git(args.repo, "ls-tree", "--full-tree", "-d", "HEAD", "--",
                                      "metrics/search-checkpoints").strip():
-        head = git(args.repo, "rev-parse", "HEAD").decode().strip()
-        record = json.loads(git(args.repo, "show", f"{head}:{rebuild}"))
+        publication = git(args.repo, "log", "-1", "--no-show-signature", "--format=%H", "HEAD", "--",
+                          f":(top){rebuild}").decode().strip()
+        if not publication:
+            raise ValueError(f"commit the search rebuild receipt {rebuild} before finishing the audit")
+        record = json.loads(git(args.repo, "show", f"{publication}:{rebuild}"))
         manifest = record["manifest"]
-        digest = hashlib.sha256(git(args.repo, "show", f"{head}:{manifest}")).hexdigest()
+        digest = hashlib.sha256(git(args.repo, "show", f"{publication}:{manifest}")).hexdigest()
         if record["scheduled_utc"] != slot or digest != record["manifest_sha256"]:
             raise ValueError(f"search manifest disagrees with the committed rebuild receipt {rebuild}")
-        receipt += f" | Lean search {head}:{rebuild} -> {manifest} sha256 {digest}"
+        receipt += f" | Lean search {publication}:{rebuild} -> {manifest} sha256 {digest}"
     db.execute("UPDATE audits SET token=NULL, expires=NULL, receipt=? WHERE slot=?", (receipt, slot))
     return describe("completed", slot, receipt=receipt)
 
