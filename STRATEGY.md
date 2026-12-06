@@ -16,6 +16,8 @@ After an exact buffered reference draw, price the uniform choice of a named prei
 
 Intersect the measured color tables on parallel endpoint pairs before selecting a Boolean list. Eliminate each independent free site using at most three neighbors per obstruction, regardless of its degree, and test the projected clauses for a common Horn renaming. Free-site degree three alone preserves the original gap-SAT difficulty. [Signed constructor and unrestricted reduction](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
 
+For each damaged old variable choose the majority of its original literal signs. Distinct damage charges then cost at most two old failures each. Fixed-order and reordered positive-gap transfers must use their own regular denominators, and the complete numbered reduction uses a separate soundness hypothesis. [Sharp backward loss and the proper threshold](branches/sharp-loss-decoding-on-three-neighbor-sat-color-eliminations.md)
+
 Count the total negative slots along with address Hamming weight. One shared inversion identifies intervals for both. The second inverter can then use a short, calibrated weight interval because only five names can have large occurrence deficits. [Positive slot scores and weight padding](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
 
 After substituting the specified buffered names, aggregate signed copies at each remaining scope before extracting field and pair weights. Find a minimum cover on the red–blue incidence graph of the computed embedding, then evaluate the exact ghost-spin moments and sample the uniform named lift. [Original buffered SAT solver](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)

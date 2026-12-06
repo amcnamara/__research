@@ -22,6 +22,8 @@ All exact Boolean NAE optimizers on a connected satisfiable five-use OR family l
 
 The four-column private extension gives a true four-color table on each pair. Intersections force affine lines. Exact elimination of an independent site of degree 3t can require t³ ternary clauses on its neighbors. Common Horn renaming returns a physical word. The same construction for arbitrary signs preserves a bounded-occurrence SAT gap. [Line propagation and measured Horn lift](../branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
 
+The three-neighbor compilation has an optimal factor-two reverse with supplied provenance, and a uniform anonymous proper weak word from its safe matching. [Tight instance, signed rows and both denominators](../branches/sharp-loss-decoding-on-three-neighbor-sat-color-eliminations.md)
+
 The sevenfold address census and total received negative count bound the surviving address and sign intervals. Positive corrections at heavily punctured names reuse the three-stratum circuit. A shared inverter on the padded weight band attains the unrestricted lower at every Mersenne radius for p≥14. [Two-stage construction](../branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
 
 A tight total matching size fixes the smaller sides of unequal binary components, including isolated triples. Bounded residual slack permits exact search on mixed-arity instances and a full received SAT witness. [Tight count and growing connected separation](../branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)
