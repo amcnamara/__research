@@ -126,6 +126,8 @@ Price the information used to choose an auxiliary encoding before applying the b
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
+For arity two, one anchored bank at each endpoint gives the exact weak price. Opposite roles at equal levels cost zero, equal roles at different levels cost one, and the two other cases cost two. This table certifies the finite four-triple optimum from the actual private rows. [Local proof and complete word](branches/the-unrestricted-loss-of-the-four-even-rainbow-triples.md)
+
 A degree-three matching triple becomes a single selected bit. Its elements need exact-one blocks of arities one, two and three, costing 120, 710 and 4,620 regular rows per copy. Decoding arbitrary private choices charges every missed or overcovered element. Conversely the constructor disables selected diagonal orbits for incompatible bank bits and satisfies all padding. [Two directions of the loss transfer](branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)
 
 On the majority-normalized ternary rainbow promise, equal-sign pairs have signed Gram correlation −1/2 and the two opposite-sign correlations in a mixed clause sum to −1/2. These observable halfspaces and both normalized constants reduce the ideal worst-case price to 0.039694892 per input clause. [Finite receiver and sharp local comparison](branches/a-four-percent-sat-word-under-the-fixed-majority-rainbow-promise.md)

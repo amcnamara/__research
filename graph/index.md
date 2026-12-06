@@ -10,6 +10,8 @@ Pairing common column and syndrome differences recovers the four-element support
 
 A four-element-field selector, decoded on the ordinary binary permissions, changes exactly four signed coordinates. Nested positive restrictions preserve that selector on both branches. Exact occurrence counts transfer the explicit binary rank lower to the final ternary decision input. [Signed audit and quantitative refinement](../branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
 
+Two off-diagonal root orbits price the two anchored endpoint banks of the arity-two rainbow SAT block. On the four even triples this forces four compact failures. The fifteen-copy construction attains 60, including all padding and both native completions. [Exact private-cost audit](../branches/the-unrestricted-loss-of-the-four-even-rainbow-triples.md)
+
 Bounded three-dimensional matching with perfect completeness gives fixed positive Boolean gap γ/4620 under the five-use observed rainbow orientation. The regular optimum lies between 15h and 60h for source optimum h missed or overcovered elements. [Petrank transfer and all-arity compiler](../branches/a-positive-loss-gap-on-exact-five-sat-with-fixed-rainbow-phases.md)
 
 Even spin moments project the separated absolute pins of an actual buffered SAT input. The retained free grid forces large trellis width in every order, and a repeated remote path can make the requested spin evidence exponentially rare with only four changed rows. [Proof and constructions](../branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md)
