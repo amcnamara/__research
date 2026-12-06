@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The projected seven-point fibers, concentration of the number of missed clauses and the signed full-tuple coupling give the optimized complete dyadic cost of the acquired SAT character. The physical reader preserves the specified exterior while filling all pivots and private bits. Two finite streams with identical unsigned addresses and pair XORs had optimized costs 84 and 336. [Proof and literal maps](../branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
+
 The variable-gap monotone theorem, amplification over two permutation orbits, and the rank-preserving insertion give a circuit-independent matching distribution. Its entire support is read by a polynomial circuit at the next inversion budget. [Construction and quantitative separation](../branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md)
 
 A binary implication between forks transports their signs around a variable ring. Strong components reproduce the named ternary relations, Gaussian elimination solves the parity backbone, and pinned matching extends the old word through both native encodings. On the same signed ring, a covered pure cycle freezes the distinct-request frame while a maximum parity transversal loses one central low per mixed cycle. [Proof](../branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)

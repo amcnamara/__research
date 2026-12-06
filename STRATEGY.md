@@ -1,5 +1,7 @@
 # Research strategy
 
+For an acquired odd exterior on the repeated SAT input, price the two fifteen-row banks conditional on their common left function. Counting dyadic levels at the logarithm of its character support gives an actual fixed-center pass beyond the earlier \(uv\le10^{10}\) range and an upper limit to that construction. The signed per-slot coupling survives the independent physical pivot choices. [Old-center comparison](branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
+
 In the ordinary-matching sampler, calibrate the first inverted wire on the outer graph before filling any free adjacency entries. Every qualifying anchor then leaves the whole inner distribution unchanged. The recursive proof gives one test distribution shared by all circuits at the specified budget. [Orbit amplification and conditional law](branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md)
 
 After reading the signed old scopes, first identify mutually implying fork choices. Pure literals can then be set and the small signed tables tested for affine structure. This extends the constructor past binary projected requests. The old presentation matters when pricing the earlier matching and frame choices. [Signed fork-cycle test](branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)

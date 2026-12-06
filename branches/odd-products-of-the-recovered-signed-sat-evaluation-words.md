@@ -1,5 +1,7 @@
 # Odd products of the recovered signed SAT evaluation words
 
+The complete signed dyadic price now accounts for independently optimized pivots at a shared left question. At a single input-derived center this passes for \(uv\le41{,}882{,}900{,}000\) and fails for \(uv\ge41{,}917{,}500{,}000\) on the stated simple-clause, \(b=25\) fine-precision law. The lower bound is for that exterior. [Optimized price and connected satisfiable examples](the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
+
 At a fixed old center, the odd product of measured local evaluation words changed 966 failed clauses to zero on both formats of a 322-pivot numbered input. A separate complete-inventory argument prices the parity solutions saved by the signed inverse. It requires the full folded law and the precision and repetition conditions below. [Numbered constructor](../experiments/odd_right_characters_from_recovered_signed_sat_domains.py) · [Full signed inverse](which-trimmed-folded-sat-banks-come-from-the-same-occurrence-list.md) · [Existing noise price](positive-noise-prices-for-shared-right-characters-on-the-sat-reduction.md)
 
 ## The phase left by one saved word
