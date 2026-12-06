@@ -43,7 +43,8 @@ def emit(folder, seed=10, repeats=12):
     emit_comparison(folder, encoding, centers, "affine forks", "fork-cycle", seed, repeats)
 
 
-def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed, repeats):
+def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed, repeats,
+                    *, donor_label="transported parity"):
     """Select a shared false donation and serialize the two complete calibrated inputs."""
     rows = list(encoding.rows)
     Random(seed).shuffle(rows)
@@ -61,7 +62,7 @@ def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed,
                           for row, reps in occurrences.items()})
         for label, word in read_centers(counts).items():
             old[label] = {v: bit ^ reversal[v] for v, bit in word.items()}
-        return old["transported parity"]
+        return old[donor_label]
 
     def select(occurrences, center):
         failed = {label: {row for row in occurrences if all(word[abs(v)] == (v < 0) for v in row)}
