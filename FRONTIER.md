@@ -1,5 +1,7 @@
 # Research frontier
 
+A physical matching beats both archived old centers on one connected five-neighbor SAT family. On 1,774,980 and 2,335,500 received clauses it scores zero in both orientations, compared with one for the earlier split reader. Both pass those finite cutoffs. On the complete signed law at sufficiently large legal fixed repetition the specified losing exteriors exceed the strict threshold, including the optimized odd product at literal majority. The degree-five theorem leaves satisfiable inputs with large physical deficit and the unrestricted search unresolved. [Signed family and the archived odd-product comparison](branches/a-physical-matching-beats-the-coherent-and-conditional-sat-centers.md)
+
 At \(q=\lfloor\log_2 w-3\log_2\log_2 w\rfloor\), the two-clique restriction of HALF-CLIQUE already requires size \(2^{\Omega((\log w)^{3/2})}\). This polynomial-time subclass leaves the unrestricted circuit threshold for the NP-complete language unresolved. [Size bound and exact input convention](branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md)
 
 Both native orientations of the fixed diagonal odd word fail above the independently verified large-\(uv\) threshold, even on explicit satisfiable sources. A constructor seeking coverage there must change the center, the right support, or the word family. The narrower interval concerns this particular diagonal construction. [Strict thresholds, legal realizations and measured orientations](branches/the-common-left-question-at-the-optimized-odd-sat-crossing.md)

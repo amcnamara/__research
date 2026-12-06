@@ -1,5 +1,7 @@
 # Research strategy
 
+Price the matching deficit after splitting each signed root into components of conflicting physical terms. This produces zero on the 235-clause construction where coherent matching leaves 23 cells exposed. A six-cycle of actual conjunctions rules out a tree of binary clauses with one literal per term. The current degree-five constructor handles arbitrary incidence width at logarithmic physical deficit. [Representation and six-cycle boundary](branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md)
+
 For a HALF-CLIQUE transfer, two public cliques allow each cross permission to be one positive input bit. Circuit duality then transports all shared inversions from the ordinary matching decision. The variable-threshold version preserves the exact missing matching deficiency in the clique number. [Fixed layout and dual circuit](branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md)
 
 In the complete odd-word pivot price, condition both fifteen-slot banks on the received left question. At large expected old loss their attenuations agree with the same conditional scalar to high accuracy. Its signed mean error and variance enter a concave cost with explicit second derivative. Pooling rows before conditioning can reverse the strict decision even on two legal left questions. [Conditional bank proof and control](branches/the-common-left-question-at-the-optimized-odd-sat-crossing.md)

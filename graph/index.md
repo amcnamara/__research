@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The local literal representation of a bipartite conflict component exists on a tree exactly under pendant and false-twin reduction. Every such component contributes one free matching variable. Contracting the local trees preserves the indexed maximum deficiency and permits an ordinary model backtrace using Szeider's parameter. [All-subset proof](../branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md) · [Ordinary and physical assignments](../branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md)
+
 A three-color decomposition of received cubic bipartite requests gives at most one failed work row per three forbidden pairs. Each failure changes exactly two of five raw incidences. This determines certified full native prices across repetitions, with a three-connected family paying at least once in every punctured cube. [Three matchings and the complete folded law](../branches/full-native-repetition-for-three-bipartite-horn-matchings.md)
 
 Kőnig's matching–cover equality makes the decision on two cliques the increasing dual of perfect matching on the missing cross edges. Swapping the two binary gates and the constants preserves every internal NOT. [Graph projection](../branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md) · [Lean gate semantics](../lean/MatchingHalfCliqueDual.lean)
