@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Bipartite Horn matching, December 6, 2026.** Signed 8f5a2899 and d8d810dd check 1,062 directed dependence tests, 16,384 local guard words, twelve complete signed original words and opposite optima on 54,320 work clauses. A 960-vertex graph took 13 parallel deletion rounds. A satisfiable three-choice control still returned an impossible all-zero boundary after 40 pins. [Matching and literal checks](../branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md)
+
 **December 6, 2026 · Balanced permission refutations.** Signed bfca920c passed a complete clean-archive replay of 3,510 decisions, 81 matcher/guard pairs, 972 advice cells, 175,563 paired clauses and 2,351,376 clique clauses. The shared XOR control was decided by five propagation waves and the opposed parity control needed seven residual resolution lines. [Proof and scope](../branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
 **Two-edge Horn matching, December 6, 2026.** Signed d7856171 and dd95721e checked 729 exposed matching words, 1,024 connector assignments, 1,048,576 cycle and socket assignments, and two 41,520-clause work optima. Twelve complete packed words reproduce zero versus 96/24/24 on both signings. The bare and decorated prints had 4,560 and 6,000 clauses. The full raw gap bound is α/415200. [Proof, original numerators and tests](../branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)

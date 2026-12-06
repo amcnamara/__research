@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A forbidden pair of mutually dependent edges gives sound deletions before matching projection. For a cubic bipartite host such a pair initially forms a two-edge cut. Opened-cube guards then give both a recovered native word and a calibrated SAT gap with every host edge individually feasible. [Received forbidden pairs and the bipartite host](../branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md)
+
 A monotone circuit on signed permission pins decides exactly whether an asserted auxiliary CNF has a width-w resolution refutation after substitution, including when a wide original axiom shrinks. The balanced Hall and colouring reductions then give orbit bounds with unrestricted proof-line reuse. [Resolution saturation and common positive calibrations](../branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
 A five-occurrence SAT gap transfers to disjoint forbidden pairs on a connected planar cubic host of pathwidth at most 41. Majority decoding and a one-edge cycle repair preserve the exact optimum through the signed work formula. The two occurrence maps give a raw NO fraction of at least α/415200, which the calibrated native reduction takes through the original strict verifier. The two-pattern positive control has complete word comparisons on the same signed rows. [Cubic decoder and physical words](../branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)
