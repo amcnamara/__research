@@ -2676,6 +2676,7 @@ branches/charged-small-piece-cuts-on-expanding-five-occurrence-sat-inputs.md	165
 branches/checking-positive-sat-arguments-on-one-common-fair-tape.md	040
 branches/checking-signed-color-potentials-on-overlapping-folded-domains.md	204
 branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md	205
+branches/checking-the-high-girth-sat-projection-at-adversarial-majority-ties.md	040
 branches/checking-the-true-syndrome-and-the-hot-weights-of-the-retained-sat-rows.md	206
 branches/choosing-a-passing-numbered-sat-word-with-hidden-replication.md	037
 branches/choosing-a-retained-horn-head-on-a-signed-one-seed-sat-ring.md	053
@@ -5242,6 +5243,7 @@ decision/aligning-unmarked-edge-planes-on-planar-sat-flow-sources	036
 decision/all-affine-bases-balanced-decision	055
 decision/all-cycle-relaxation-fails-on-every-hard-no-orientation	1027
 decision/all-divisor-bit-cost-of-the-old-signed-multiplicity-reader	179
+decision/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes	1878
 decision/all-exact-named-pauli-row-representations-on-complete-print	2156
 decision/all-exact-one-words-after-triangular-refinement	384
 decision/all-inactive-matching-guards-at-the-degree-scale-of-sat	1863
@@ -5307,6 +5309,7 @@ decision/characteristic-two-single-matching-representation-of-cubic-witnesses	16
 decision/charged-cuts-on-the-expander-at-intermediate-piece-scales	1672
 decision/check-existing-primary-theorems-before-funding-a-long-lemma	1407
 decision/checking-positive-sat-arguments-on-one-common-fair-tape	040
+decision/checking-the-high-girth-sat-projection-at-adversarial-majority-ties	040
 decision/choose-a-planar-reference-fiber-test-after-the-width-bound	947
 decision/classical-auxiliary-reads-for-robust-distinguished-outputs	2158
 decision/classical-named-guard-covers-decision-versus-verified-search	046
@@ -5420,6 +5423,8 @@ decision/common-pauli-disagreement-rounds-at-all-widths	2208
 decision/common-sampled-rows-recover-a-verified-oracle-name	873
 decision/common-upward-ceiling-suffices-for-pair-linear-signed-label-recovery	244
 decision/compact-perfect-twins-preserve-signed-parity-targets	773
+decision/compare-declaration-retrieval-with-lexical-and-taxonomy-ablation	1407
+decision/compare-the-horn-decoder-and-all-earlier-readers-on-coupled-squares	036
 decision/compare-the-normalized-sat-reference-with-a-parity-preserving-repair	947
 decision/compare-two-majority-words-on-one-calibrated-native-clause-list	034
 decision/comparing-two-ordinary-sat-encodings-on-essential-six-cycle-sources	445
@@ -5433,6 +5438,7 @@ decision/complete-two-sat-extensions-of-a-returned-signed-feedback-set	033
 decision/component-interpolation-needs-an-error-tolerant-global-rule	572
 decision/computational-cost-of-matching-energy-writer-tapes	1695
 decision/concentrated-projections-in-three-label-sat-repairs	781
+decision/conclude-the-scrambled-bank-repair-pilot	947
 decision/conditional-fair-donor-bit-in-the-retained-folded-rowspace	1111
 decision/conditional-native-loss-from-exposed-affine-socket-history	633
 decision/conditional-noise-law-of-balanced-pivot-interpolation	260
@@ -6171,6 +6177,7 @@ decision/mean-and-entropy-price-an-affine-reference	115
 decision/measure-first-polarization-transition-on-the-genuine-lift	1144
 decision/measure-the-complete-signed-sat-count-on-a-sparse-index-register	1204
 decision/measure-the-satisfying-bit-of-a-signed-sat-site-from-folded-transition-entropy	034
+decision/measure-two-layer-sat-counts-without-a-complete-native-extension	1204
 decision/measured-ball-cuts-return-passing-words-on-connected-growing-numbered-sat-prints	034
 decision/measured-exterior-correlation-row-at-native-zero-loss	952
 decision/measured-gibbs-number-with-remaining-coherent-mask	2065
@@ -6326,6 +6333,7 @@ decision/one-minority-star-is-a-perfect-completeness-prior-corollary	1243
 decision/one-native-pulse-leaves-independent-fair-source-bits	1141
 decision/one-physical-trit-or-counted-prefix-binds-sparse-wire-errors	1399
 decision/one-pivot-opens-signed-pair-windows	692
+decision/one-positive-projection-to-sat-with-large-individual-clause-girth	040
 decision/one-random-public-hash-of-the-paired-score	013
 decision/one-received-exterior-site-balances-nonconstant-selected-banks	038
 decision/one-shared-paid-orientation-resolves-every-coupled-r-ten-target	870
@@ -6344,6 +6352,7 @@ decision/opposite-polarity-conflicts-across-horn-regions-can-encode-full-sat	053
 decision/optimal-all-bell-link-probability-of-planar-cubic-source	702
 decision/optimal-old-cuts-generate-full-odd-degree-projective-laws	2002
 decision/optimal-product-quantum-steering-of-cubic-witness-states	2190
+decision/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles	1878
 decision/optimal-width-two-total-witness-search	410
 decision/optimized-odd-sat-words-on-scopes-with-several-forbidden-corners	670
 decision/optimum-over-signed-safe-matching-frames-equals-old-max-sat	1643
@@ -6385,6 +6394,7 @@ decision/partial-clique-coverage-and-the-density-selector	512
 decision/partial-rejection-sampling-for-weighted-sat-clause-violations	2244
 decision/partial-sign-reads-before-pivot-choice	744
 decision/passing-a-verifier-can-mask-a-wrong-root-on-sparse-ring-defects	053
+decision/passing-five-use-sat-from-imperfect-literal-colors	1878
 decision/passing-word-boundary-for-each-extra-ternary-relation	064
 decision/passive-fallback-comparator-decides-sat	320
 decision/passive-measured-gibbs-reports-realize-noisy-parity	2020
@@ -6435,6 +6445,7 @@ decision/price-hidden-copied-pivot-labels	1235
 decision/price-local-shore-lists-at-strict-native-threshold	518
 decision/price-native-cold-word-failure-after-a-private-quantum-message	2030
 decision/price-outer-designation-information-on-the-three-nearest-right-labels	340
+decision/price-partial-signed-sections-and-one-direction-forest-words	1204
 decision/price-quantum-memory-before-the-fresh-folded-pivot-query	2192
 decision/price-the-constructor-first-basis-row-before-any-cold-pins	1109
 decision/price-the-total-critical-row-deficit	259
@@ -6451,6 +6462,7 @@ decision/private-frames-at-every-variable-of-the-128-occurrence-meter	809
 decision/private-message-bound-for-translated-normalized-sat-thermometry	1001
 decision/private-row-coins-do-not-close-the-two-input-thermal-gap	811
 decision/project-bounded-composed-degree-gates	2152
+decision/project-unbounded-independent-square-neighborhoods-to-three-literal-clauses	036
 decision/projected-old-clause-labels-suffice-at-compact-native-verifier	051
 decision/projective-profile-enforces-the-literal-print	021
 decision/projective-quartets-width-and-unique-radius-generation	004
@@ -6555,6 +6567,7 @@ decision/repeated-star-parities-recover-the-exterior-clouds	939
 decision/repetition-versus-actual-old-clause-loss	521
 decision/rephased-exteriors-defeat-a-fixed-signed-matrix-menu	908
 decision/replay-signed-multiplicities-on-the-same-numbered-layout	1204
+decision/replay-the-complete-native-sat-files-at-two-independent-index-depths	1204
 decision/replay-the-two-sheet-prism-words-on-the-original-signed-clauses	1878
 decision/require-a-count-dependent-native-readout-and-literal-cutoff-on-the-same-input	1410
 decision/resample-complete-component-failures	2071
@@ -6598,6 +6611,7 @@ decision/separate-basis-packings-within-one-physical-xor-observation	990
 decision/separate-fitting-precision-from-the-expanding-chart-density-reserve	038
 decision/separate-folded-sat-domains-with-one-fixed-parity-basis	1204
 decision/separate-forks-and-three-choice-services-inside-one-signed-block	036
+decision/separate-the-matching-cutoff-from-the-calibrated-native-gap	036
 decision/separate-the-rainbow-source-bound-from-microscopic-triangle-rounding	1878
 decision/separate-the-selected-matching-price-from-all-available-orderings	1682
 decision/seven-anchor-filters-for-three-copy-list-erasures	997
@@ -6615,6 +6629,7 @@ decision/sharp-adaptive-certificate-batch-count	989
 decision/sharp-alternating-cycle-radius-of-glued-matching-residues	1955
 decision/sharp-counting-depth-on-one-complete-compiler	1016
 decision/sharp-finite-field-cost-on-the-opposite-answer	1103
+decision/sharp-loss-decoding-on-three-neighbor-sat-color-eliminations	036
 decision/sharp-loss-of-the-transported-parity-seed-on-two-link-sat-sources	036
 decision/sharp-positive-address-comparisons-on-punctured-sat-lists	040
 decision/sharp-raw-row-budget-for-bounded-wire-agreement	175
@@ -6709,6 +6724,7 @@ decision/testing-binary-bank-completeness-is-conp-complete-on-width-two-structur
 decision/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff	1878
 decision/the-common-left-question-at-the-optimized-odd-sat-crossing	670
 decision/the-exact-dyadic-inversion-cost-of-proper-sat-permissions	040
+decision/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring	1878
 decision/the-first-degree-three-rank-test-on-proper-sat-permissions	040
 decision/the-inversion-cost-of-growing-punctures-on-canonical-sat-lists	040
 decision/the-inversion-cost-of-naming-an-ordinary-half-clique	040
@@ -6929,6 +6945,7 @@ experiments/artin_schreier_interfaces.py	2153
 experiments/assigning_compulsory_parity_defects_to_compact_components.py	686
 experiments/attachment_reads_on_switched_triangles.py	864
 experiments/audit_fixed_activity_probe.py	428
+experiments/audit_signed_girth_permissions_with_even_majority_ties.py	040
 experiments/auditing_high_entropy_cold_samples_on_signed_sat_scopes.py	1976
 experiments/auditing_normalized_site_updates_on_signed_sat_rows.py	658
 experiments/augmented_window_cold_escape.py	370
@@ -11364,6 +11381,7 @@ passage/2b1259cb28eb4384	1637
 passage/2b86f7d870eed59e	046
 passage/2b8fbd6c0a26c006	1018
 passage/2b9c07f6c8aa1079	792
+passage/2bdc7ab4f3db53f2	036
 passage/2bdcf84de4778e6c	1851
 passage/2c1e9c88de0150e8	159
 passage/2c6fbee7c6ce06a6	1204
@@ -11916,6 +11934,7 @@ passage/fa854dafab9e6724	046
 passage/faa620dca85416e0	1619
 passage/fae81709df6d0892	924
 passage/fb55ea37822dcc09	1878
+passage/fbc6545a8e3a51d1	040
 passage/fc6b23cffc07c99b	038
 passage/fcb2ea0837fb5e91	1203
 passage/fd11d511876d4cb3	411
