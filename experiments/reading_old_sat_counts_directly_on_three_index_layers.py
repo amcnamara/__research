@@ -88,13 +88,19 @@ def indexed_count_primary(rows,old_word,*,repetitions):
     return extend_indexed_word(views,banks,scopes,chosen)
 
 
-def indexed_count_numbered_word(printed,repetitions,old_word=majority_word):
+def indexed_count_numbered_word(printed,repetitions,old_word=majority_word,*,compare_retained=True):
+    """The direct mode keeps binary and exterior shortcuts and uses only the raw indexed primary."""
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("expected at least four disjoint SAT copies")
     printed = tuple(map(tuple,printed))
+    operation = partial(indexed_count_primary,repetitions=repetitions)
+    if not compare_retained:
+        def direct(received,choose_old_word):
+            fits = fits_one_domain(3*len(received),repetitions)
+            return closest_numbered_word(received,choose_old_word,read_primary=operation if fits else None)
+        return binary_or_retained_numbered_word(printed,old_word,fallback=direct)
     best = binary_or_retained_numbered_word(printed,old_word)
     if best[1] == 0 or not fits_one_domain(3*len(printed),repetitions):
         return best
-    operation = partial(indexed_count_primary,repetitions=repetitions)
     trial = closest_numbered_word(printed,old_word,read_primary=operation)
     return min((best,trial),key=lambda pair:pair[1])

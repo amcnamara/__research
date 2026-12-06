@@ -119,8 +119,8 @@ def first_constant_pivot(source):
     return None
 
 
-def binary_or_retained_numbered_word(printed, old_word=majority_word):
-    """Try both constant pivots and the existing common-label section on the named input."""
+def binary_or_retained_numbered_word(printed, old_word=majority_word, *, fallback=None):
+    """Try both constant pivots before the specified fallback or the retained common-label section."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
     handled = first_constant_pivot(source)
@@ -129,7 +129,7 @@ def binary_or_retained_numbered_word(printed, old_word=majority_word):
         bits.update((s.pivot, value) for s in source.stars)
         identity = {abs(v): abs(v) for row in printed for v in row}
         return lift_literal_word(printed, source.rows, decorated, identity, bits, 0)
-    return retained_numbered_word(printed, old_word)
+    return (retained_numbered_word if fallback is None else fallback)(printed, old_word)
 
 
 def overlap_numbered_word(printed, repetitions, old_word=majority_word):

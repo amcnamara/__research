@@ -23,7 +23,7 @@ class CountDecision:
     indexed: object = None
 
 
-def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majority_word):
+def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majority_word, compare_retained=True):
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("expected a registered repetition of at least four")
     native = PackedNative(filename)
@@ -36,11 +36,11 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
     names = {abs(v) for _,a,b in source.rows for v in (a,b)}
     def score(exterior):
         return native.word(exterior,0)
-    prior = closest_source_word(source,names,old_word,score,read_primary=retained_primary_word)
-    best = CountDecision(native,"numbered incumbent",prior,prior)
+    prior = closest_source_word(source,names,old_word,score,read_primary=retained_primary_word if compare_retained else None)
+    best = CountDecision(native,"numbered incumbent" if compare_retained else "exterior shortcut",prior,prior)
     if not prior[1]:
         return best
-    if repetitions == 4 and alphabet in (60,61):
+    if repetitions == 4 and (alphabet == 60 or (compare_retained and alphabet == 61)):
         observe = read_six_placements if alphabet == 60 else read_three_index_chart
         try:
             indexed = observe(native,alphabet=alphabet)
@@ -56,7 +56,7 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
                 method = "raw six-placement counts" if alphabet == 60 else "three-index endpoint counts"
                 best = CountDecision(native,method,prior,candidate,indexed)
     if best.chosen[1] and fits_one_domain(3*len(native.rows),repetitions):
-        primary = indexed_count_primary if alphabet == 60 else ranked_count_primary
+        primary = indexed_count_primary if alphabet == 60 or not compare_retained else ranked_count_primary
         reader = partial(primary,repetitions=repetitions)
         candidate = closest_source_word(source,names,old_word,score,read_primary=reader)
         if candidate[1] < best.chosen[1]:

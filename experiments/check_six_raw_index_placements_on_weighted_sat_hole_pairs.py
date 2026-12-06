@@ -24,6 +24,18 @@ from reading_old_sat_signs_from_folded_transition_entropies import signed_transi
 from three_index_charts_on_signed_sat_endpoint_counts import indexed_hole_chart
 
 
+FILE_DIGESTS = {
+    (False,3): ('389bcddd81d4dee330b49336c9c3ae857c03bddc70e5d872550a5eb10f578f4a',
+                '28a70df6f0120a217a964f46d4c1b7ff04a48427601786b234ed8a73e33ce4a7'),
+    (False,2): ('4c285510f0c8813e0d7f72586621c2ddb6af3989311e6f21f6e4281956897291',
+                'f8184cceb5d9b1a9ce1101430079ad1baa72821533d7af629c0de9dcc078a1a9'),
+    (True,3): ('3637d33649f401de7e637d6716b43dec837ef78630f111482842d2e716ed1eb1',
+               'db25af67de5af88a511765c1d3707a044bd744db9bedf226d1938e51759ec426'),
+    (True,2): ('9dbbe3a38c3b4346fc9b1203aa17293847e1d08d8afbcf2cfd5aadceb24fd288',
+               'de8faceb5ab69d0123f431fd65c08f323b31412028d2568cdc7b96ea9f6f2cfe'),
+}
+
+
 def literal_scores(path,words):
     """Scan each literal once, keeping one Boolean bit per supplied full assignment."""
     if not 1 <= len(words) <= 15:
@@ -101,6 +113,7 @@ def compare(quantities,folder, *, joint_registers=False):
     for d in (False,True):
         path = Path(folder)/'native.i32'
         digest = write_native(path,raw,d)
+        assert digest == FILE_DIGESTS[joint_registers,quantities[0]][d]
         lengths,attempted,rejections = [],[],[]
         original = numbered.full_block_quotients
         def record(source,candidates):

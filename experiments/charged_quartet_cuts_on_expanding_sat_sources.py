@@ -148,6 +148,8 @@ def closest_source_word(source, names, old_word, check, *, read_primary=primary_
     opposite = forest_word(pairs)
     if not parity_error(pairs, opposite):
         return check(opposite)
+    if read_primary is None:
+        return best
     for _, exterior in numbered_primary_exteriors(source, names, old_word, read_primary):
         try:
             for flip in (0, 1):
