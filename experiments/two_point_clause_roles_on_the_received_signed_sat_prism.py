@@ -7,13 +7,17 @@ from complete_folded_prices_from_three_bipartite_horn_matchings import complete_
 from recovering_the_old_formula_from_signed_prism_conflicts import independent_majority_word, prism_center_word
 
 
-def signed_clause_types(rows):
-    """Normalize by each old site's strict occurrence majority, retaining the recovered slots."""
+def majority_gauge(rows):
     signs = Counter(lit for row in rows for lit in row)
     variables = {abs(v) for v in signs}
     if any(signs[v]+signs[-v]!=5 for v in variables):
         raise ValueError("each old site must have five occurrences")
-    flip = {v:int(signs[v]<signs[-v]) for v in variables}
+    return {v:int(signs[v]<signs[-v]) for v in variables}
+
+
+def signed_clause_types(rows):
+    """Normalize by each old site's strict occurrence majority, retaining the recovered slots."""
+    flip = majority_gauge(rows)
     return [sum(((lit<0)^flip[abs(lit)])<<j for j,lit in enumerate(row)) for row in rows]
 
 

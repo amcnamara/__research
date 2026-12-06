@@ -59,7 +59,11 @@ def connected_cover(base,modes,layers,seed):
 
 
 def connected_lift_of_double(double,layers,seed, *, join_edge=None):
-    graph = occurrence_graph(double)
+    return connected_lift_of_sheets(double,2,layers,seed,join_edge=join_edge)
+
+
+def connected_lift_of_sheets(template,sheets,layers,seed, *, join_edge=None):
+    graph = occurrence_graph(template)
     assert nx.is_connected(graph)
     if join_edge is None:
         cycle = nx.cycle_basis(graph)[0]
@@ -71,15 +75,15 @@ def connected_lift_of_double(double,layers,seed, *, join_edge=None):
         assert nx.is_connected(graph)
     rng = Random(seed)
     names = {}
-    for old in sorted({(abs(v)+1)//2 for r in double for v in r}):
-        perm = list(range(2*layers))
+    for old in sorted({1+(abs(v)-1)//sheets for r in template for v in r}):
+        perm = list(range(sheets*layers))
         rng.shuffle(perm)
         for layer in range(layers):
-            for sheet in (0,1):
-                names[layer,2*old-1+sheet] = 2*layers*(old-1)+1+perm[2*layer+sheet]
+            for sheet in range(sheets):
+                names[layer,sheets*(old-1)+1+sheet] = sheets*layers*(old-1)+1+perm[sheets*layer+sheet]
     rows = []
     for layer in range(layers):
-        for j,row in enumerate(double):
+        for j,row in enumerate(template):
             renamed = []
             for lit in row:
                 tag = (layer+int(j==join and abs(lit)==site))%layers
