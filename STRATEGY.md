@@ -1,5 +1,7 @@
 # Research strategy
 
+In the ordinary-matching sampler, calibrate the first inverted wire on the outer graph before filling any free adjacency entries. Every qualifying anchor then leaves the whole inner distribution unchanged. The recursive proof gives one test distribution shared by all circuits at the specified budget. [Orbit amplification and conditional law](branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md)
+
 After reading the signed old scopes, first identify mutually implying fork choices. Pure literals can then be set and the small signed tables tested for affine structure. This extends the constructor past binary projected requests. The old presentation matters when pricing the earlier matching and frame choices. [Signed fork-cycle test](branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)
 
 For a matching rank-gap promise, carry the actual deficiency through each first-NOT restriction. A minimum cover of the old graph is disjoint from every free name, so it still covers every old edge after installing the free matrix. Choosing the least side satisfying the desired monotone rank threshold gives an explicit budget for every inversion. [Cover certificate and integer recurrence](branches/first-inversion-restrictions-preserve-the-matching-deficiency.md)
