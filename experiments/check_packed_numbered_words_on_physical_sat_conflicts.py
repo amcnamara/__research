@@ -1,6 +1,7 @@
 """Reprint, invert and audit signed native clause files, including corrupt and sparse-name controls."""
 
 from hashlib import file_digest
+from functools import partial
 from math import gcd
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -112,6 +113,33 @@ def small_controls(folder):
     print("named bits, literal scores and rejected corrupted files:", *counts, flush=True)
 
 
+def compare_services(folder):
+    from check_physical_sat_matches_against_two_old_center_rules import preserve_selector_names
+    from forcing_four_literal_clauses_on_five_neighbor_sat_cells import regularize_pair_requests
+    from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
+    from physical_words_from_logarithmic_sat_matching_deficiency import ConflictTreeSource
+    from positive_prices_at_six_use_sat_conflict_roots import optimized_old_word
+    from punctured_sat_gates_at_two_underpriced_conflict_roots import lost_matching_ports
+
+    old = regularize_pair_requests(lost_matching_ports(1)).rows
+    raw = ordinary_rows(tuple(enumerate(preserve_selector_names(old, 19409))))
+    for decorated in (False, True):
+        path = folder/"services"
+        write_native(path, raw, decorated)
+        parsed = PackedNative(path)
+        choices = (optimized_old_word, partial(optimized_old_word, prior=True), None)
+        fits = parsed.compare_triangle_words(choices, ConflictTreeSource)
+        for choose, fit in zip(choices, fits, strict=True):
+            single = parsed.triangle_words(choose, ConflictTreeSource)
+            assert single.length == fit.length and single.clauses == fit.clauses
+            assert single.old_loss == fit.old_loss == 0 and single.costs == fit.costs == (0, 0)
+            for first, second in zip(single.words, fit.words, strict=True):
+                assert np.array_equal(first.source_bits, second.source_bits)
+                assert np.array_equal(first.private_bits, second.private_bits)
+        print("separate and batched public services on literal rows:", len(fits), len(parsed.rows), flush=True)
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as folder:
         small_controls(Path(folder))
+        compare_services(Path(folder))

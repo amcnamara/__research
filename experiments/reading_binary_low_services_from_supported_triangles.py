@@ -69,8 +69,24 @@ class TriangleServicePair:
     clauses: Counter
 
 
-def triangle_service_exteriors(raw, stars, choose, lengths, source_type):
-    """Yield the two-orientation exterior data from each actually recognized signed quotient."""
+@dataclass
+class TriangleServiceLayout:
+    names: set
+    coordinates: dict
+    components: list
+    clauses: Counter
+    source: object
+
+    def fit(self, choose, *, copy_counts=False):
+        selectors = self.source.fit().word if choose is None else choose(
+            self.clauses.copy() if copy_counts else self.clauses)
+        exterior, price = exterior_at_selectors(self.components, selectors)
+        restored = {v: exterior[self.coordinates[v][0]] ^ self.coordinates[v][1] for v in self.names}
+        return self.source.cost(selectors), price, restored
+
+
+def triangle_service_layouts(raw, stars, lengths, source_type):
+    """Identify the measured old clauses before selecting an old word."""
     names = {abs(v) for _, a, b in raw.rows for v in (a, b)}
     if lengths is None:
         candidates = block_lengths(len(stars))
@@ -84,10 +100,15 @@ def triangle_service_exteriors(raw, stars, choose, lengths, source_type):
             source = source_type(clauses)
         except ValueError:
             continue
-        selectors = source.fit().word if choose is None else choose(clauses)
-        exterior, price = exterior_at_selectors(components, selectors)
-        restored = {v: exterior[coords[v][0]] ^ coords[v][1] for v in names}
-        yield length, source.cost(selectors), price, restored, clauses
+        del factors
+        yield length, TriangleServiceLayout(names, coords, components, clauses, source)
+
+
+def triangle_service_exteriors(raw, stars, choose, lengths, source_type):
+    """Yield the two-orientation exterior data from each actually recognized signed quotient."""
+    for length, layout in triangle_service_layouts(raw, stars, lengths, source_type):
+        old_loss, price, restored = layout.fit(choose)
+        yield length, old_loss, price, restored, layout.clauses
 
 
 def numbered_triangle_services(printed, choose=None, *, lengths=None, source_type=BinaryLowSource):

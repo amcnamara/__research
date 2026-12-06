@@ -7,7 +7,7 @@ import numpy as np
 
 from check_sat_loss_at_five_row_junctions import print_native
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_source
-from reading_binary_low_services_from_supported_triangles import TriangleServicePair, triangle_service_exteriors
+from reading_binary_low_services_from_supported_triangles import TriangleServicePair, triangle_service_layouts
 
 
 def chunks(rows, size=65536):
@@ -159,17 +159,26 @@ class PackedNative:
         return word, loss
 
     def triangle_words(self, choose, source_type):
+        return self.compare_triangle_words((choose,), source_type)[0]
+
+    def compare_triangle_words(self, choices, source_type):
+        """Score separate old-word procedures with the same received signed quotient and triangle tests."""
+        choices = tuple(choices)
+        if not choices:
+            return ()
         stars = {s.pivot: self.raw.rows[30*i:30*(i+1)] for i, s in enumerate(self.raw.stars)}
-        best = None
-        for length, old, price, exterior, clauses in triangle_service_exteriors(
-            self.raw, stars, choose, None, source_type
-        ):
-            words, costs = zip(*(self.word(exterior, flip) for flip in (0, 1)), strict=True)
-            if sum(costs) > price:
-                raise ArithmeticError("literal losses exceeded the fixed-selector price")
-            candidate = TriangleServicePair(length, old, price, costs, words, clauses)
-            if best is None or (max(costs), sum(costs)) < (max(best.costs), sum(best.costs)):
-                best = candidate
-            if max(costs) == 0:
+        best = [None]*len(choices)
+        for length, layout in triangle_service_layouts(self.raw, stars, None, source_type):
+            for j, choose in enumerate(choices):
+                previous = best[j]
+                if previous is not None and max(previous.costs) == 0:
+                    continue
+                old, price, exterior = layout.fit(choose, copy_counts=len(choices)>1)
+                words, costs = zip(*(self.word(exterior, flip) for flip in (0, 1)), strict=True)
+                if sum(costs) > price:
+                    raise ArithmeticError("literal losses exceeded the fixed-selector price")
+                if previous is None or (max(costs), sum(costs)) < (max(previous.costs), sum(previous.costs)):
+                    best[j] = TriangleServicePair(length, old, price, costs, words, layout.clauses)
+            if all(pair is not None and max(pair.costs) == 0 for pair in best):
                 break
-        return best
+        return tuple(best)
