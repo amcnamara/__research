@@ -2545,6 +2545,10 @@ branches/balanced-clique-hazards-and-circuits-with-located-permissions.md	159
 branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md	159
 branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md	159
 branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md	159
+branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md	159
+experiments/one_resolution_dag_for_matching_shore_clique_permissions.py	159
+experiments/check_one_proof_on_all_matching_shore_choices.py	159
+decision/compile-one-fixed-native-proof-for-all-complementary-matching-shore-edges	159
 experiments/triangle_refutations_on_joined_half_clique_permissions.py	159
 experiments/resolution_addresses_on_signed_half_clique_rows.py	159
 experiments/check_shared_pivot_on_two_maximal_half_clique_graphs.py	159

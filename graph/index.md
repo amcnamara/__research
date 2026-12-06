@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The source roles of a public matching and independent shore support a common parent DAG with exactly one inferred physical variable per incidence. Even unlimited width cannot improve the full-family pivot count. [Fixed proof on all complementary edges](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
+
 An unsatisfiable fifteen-row SAT base has connected two-sheet lifts with unique nonzero signed clause roles. The actual signed prism recovers the three ordered literals, then seven clause types and thirteen independent affine cycle equations recover the witness. Old fiber-constant assignments and all fixed two-slot projections fail on the odd lifts of this double cover. [Two-sheet SAT constructor](../branches/reading-two-point-clause-roles-on-a-satisfiable-cover-of-an-unsatisfiable-sat-prism-base.md)
 
 With \(t=w-k\), the symmetric polynomial \(p_C(u)p_C(v)\) detects whether an unavailable edge misses the \(t\)-set \(C\). Its evaluation span and the skew set-pair bound give the same sharp deterministic clique-search cost. At the half threshold a separate oblivious deletion distribution and the catalogue isolation circuit give matching bounded-error budgets. The physical output reads and writes the selected vertices through positive gates. [Proof and finite witness checks](../branches/the-inversion-cost-of-naming-an-ordinary-half-clique.md)

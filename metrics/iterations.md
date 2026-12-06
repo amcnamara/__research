@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Fixed shore proof.** Signed 04948e3d and 55a4b2d3. All sixteen six-vertex orientations used the same 82,460 lines. The common fourteen-vertex program replayed 433,593 lines on each of two maximal graphs. One genuine positive repair at each size passed every clause. [Complete source and signed controls](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
+
 **Two-point clause roles, December 6, 2026.** Signed cbeb7d64 and 6dda5551. Five covers through 62 sheets, 512 base words and 1,536 independent complete array comparisons. Three complete raw returns scored 0, 2 and 162 on 9,930,000 signed rows. Thirty microscopic returns shared one 16-pivot packet. The new reader scored 0 and the earlier centers scored 56 or 64 at cutoff 45 on both printers. The independent public binary shortcut also scored 0. [Proof and packed outputs](../branches/reading-two-point-clause-roles-on-a-satisfiable-cover-of-an-unsatisfiable-sat-prism-base.md)
 
 **December 6, 2026 · Original proof addresses.** Signed 4771cb49 and c51a9bee. Two maximal graphs share 71,701 actual lines with a single pivot taking names 152650 and 152677. At fourteen vertices the prior one-split route declined. Ten arms returned 412,800 lines on 2,358,776 clauses, and a complete word passed all clauses after one edge repair. [Checked domains and graphs](../branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md)

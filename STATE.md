@@ -1,5 +1,7 @@
 # Research state
 
+One fixed width-three native proof handles every canonical matching–shore orientation using exactly one unnamed pivot per independent incidence. This number is optimal for one complete proof menu entry at any width. A K-entry menu with c omissions per entry covers at most K·2^(−2(rs−c)/3) of uniform orientations. [Exact native proof cost](branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
+
 On an ordinary \(w\)-vertex host, returning exactly \(k\) clique vertices takes precisely \(\lceil\log_2\binom{w-k+2}{2}\rceil\) shared NOTs at unrestricted size. When \(k=\lceil w/2\rceil\), a fixed worst-host success probability takes \(\log_2 w+O(1)\) paid NOTs. The entire numbered word lifts using positive gates. At six vertices, three NOTs and two fair wires passed on at least three of four tapes for each of the 26,979 positive graphs. [Witness bounds and original numbered words](branches/the-inversion-cost-of-naming-an-ordinary-half-clique.md)
 
 On the numbered half-clique host, fixed resolution parents and row addresses with c unnamed pivots at width w cover at most w^c maximal negatives. A polynomial-time source reader gives width-three proofs on a family of at least 2^floor((N/2+3)²/8) such negatives. One shared six-vertex proof actually uses two different physical pivot names. [Address domains and joined triangle proofs](branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md)

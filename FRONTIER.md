@@ -1,5 +1,7 @@
 # Research frontier
 
+Complementary shore choices admit one fixed polynomial parent DAG with the minimum rs unnamed pivots. On independent raw edge changes every connected set of accepted masks uses one fixed pivot path. Price a menu at uniform partially erased orientations (00,01,10), including arbitrary width and arbitrarily many inferred pivots. [Complementary versus downward-closed permissions](branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
+
 For the NP-complete HALF-CLIQUE host, a named exact witness and its full physical word require \(\log_2 w+O(1)\) shared NOTs at constant success, including every inversion involving the random tape. The upper circuit has \(2^w\operatorname{poly}(w)\) gates and a fixed tape library. The inversion count is settled at unrestricted size. Obtaining a polynomial gate bound or a full circuit lower bound remains open. [Natural graph lower, paid upper, and physical lift](branches/the-inversion-cost-of-naming-an-ordinary-half-clique.md)
 
 A fixed address menu for the joined triangle-free source needs quadratically many bits from schema selection or omitted pivots. A single unnamed pivot genuinely covers two maximal negatives. Determine whether one polynomial parent DAG can use a number of inferred pivots proportional to the independent matching–shore incidences on the original print. [Verified one-pivot construction](branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md)
