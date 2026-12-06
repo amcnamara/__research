@@ -18,6 +18,8 @@ Adding every residual triple exclusion lets the verifier find one denied edge am
 
 When signed edge planes reveal paired rays through marked vertex triples, the two sheets can be aligned and colored block by block. A two-edge cut identifies the returning edge values. It can hide the original graph while preserving a directly computable witness. The next acquisition test removes every marked vertex triple and allows each edge to choose its own basis. On that input a local three-cut equation can come from a genuine separating cut. [What the marked planes determine](branches/recovering-two-cubic-flows-from-signed-fork-planes.md)
 
+Use the observed SAT decision bit when pricing the parallel oracle. On pure ternary parity packets an enforced terminal realizes both first-NOT restrictions, and a binary full-rank leaf gives the leading coefficient one in the logarithm of the SAT name count. Gaussian elimination remains the unrestricted control. [Affine decision bound and literal checks](branches/near-logarithmic-negations-for-proper-affine-sat-decision.md)
+
 A fixed pilot bank estimates a common hashing scale using only bucket nonemptiness. Positive one-word, two-distinct-word and named-bit decisions then supply the actual singleton. Charge the external SAT gate separately when transferring this circuit back to ordinary computation. [Common scale, costs and literal queries](branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
 
 The first balanced SAT rank comparison is exponentially expensive in positive gates. [Projection, published lower bound and literal replay](branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)

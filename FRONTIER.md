@@ -24,6 +24,8 @@ The positive-loss six-use comparison now changes a literal word and a complete-l
 
 Exponential libraries remain necessary on three-state shores even after all pivot names are erased. A genuine verifier that can select which conflicting raw permission clause to read may escape. Price that selection and test a fixed reverse-unit-propagation instruction stream on the same physical prints. [Rigid parent interface and achieved rate](branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
 
+A single named parity pin turns a homogeneous terminal test into ordinary SAT decision. Even on pair-linear ternary parity packets of occurrence at most three, polynomial-size circuits require $\log_2 N-(3+\varepsilon)\log_2\log_2 N$ internal NOTs. General Boolean circuits solve this restriction in polynomial time. [Affine decision bound and literal checks](branches/near-logarithmic-negations-for-proper-affine-sat-decision.md)
+
 The randomized permission witness now has a polynomial-size outer circuit at its optimal inversion scale when positive parallel SAT decision calls are supplied. Acquiring these Boolean decisions with the same ordinary gate budget remains open. The finite comparison reads whole proper queries and checks the shared witness across every reported bit. [Common scale, costs and literal queries](branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
 
 A fixed-offset projection of explicit binary full rank settles the positive size of the first SAT rank comparison even with zero as a common satisfying assignment. [Projection, published lower bound and literal replay](branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)

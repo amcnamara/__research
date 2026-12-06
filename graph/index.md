@@ -34,6 +34,8 @@ Exact positive-cost transfer requires one indexed cycle for a six-cycle, a domin
 
 A fixed backwards set of raw leaf addresses forces each used switch bit to cancel in every accepting cell. A product count gives exact (2/3)^k success for arbitrary-width schemas on the three-state family. A source-dependent k-bit instruction chooses a width-three named proof. [Partially erased input law](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
 
+One ternary parity join realizes the asymmetric first-NOT composition on independent signed SAT blocks. A fixed terminal pin and bounded-occurrence reprint preserve both decisions. The full ordinary input has $8\binom N3$ permissions. [Affine decision bound and literal checks](../branches/near-logarithmic-negations-for-proper-affine-sat-decision.md)
+
 A pilot quantile of nested affine cells replaces the explicit exponential solution count in the paid SAT witness circuit. One batch of positive proper-SAT decisions tests the first singleton and all its named coordinates. [Common scale, costs and literal queries](../branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
 
 Four parity corner clauses and three fixed output corners realize arbitrary binary column configurations modulo the required proper-clause span. Private cubic coordinates place the numerical comparison at the first balanced split. An explicit binary Reed–Solomon generator gives the exponential monotone lower bound. [Projection, published lower bound and literal replay](../branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)
