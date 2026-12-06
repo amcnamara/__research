@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A six-cycle and a domino are the only irreducible physical conflicts on six consistently aligned terms. Each uses one ordinary cycle. The extra clauses beyond one cycle per component and the matching deficiency restricted to acyclic resources together price every indexed subfamily. Independent punctures force physically compatible or conflicting choices on a shared six-cycle. [Local classification](../branches/pricing-cycles-and-dominoes-in-small-physical-sat-conflict-components.md) · [Genuine forced terms](../branches/forcing-two-physical-sat-terms-on-one-six-cycle.md)
+
 Complete signed proof outputs are incomparable. Pricing their first valid hit in an oblivious matching-deletion stream gives the exact optimum even with abstention and independent random coins. A balanced menu of frozen permutation prefixes attains the exact static-list optimum. [Native observation law](../branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md)
 
 Signed SAT prisms with five clauses per old triple defeat the actual three-color matching reader on one generated physical numbering. The empty folded mask fixes each copy's order. Five forbidden corners charge the three forecasts or at least 31/50 of the groups for every matching on a polynomial list. The old-clause inverse attains zero. [Physical cost of the three actual matching colors](../branches/the-three-actual-matching-colors-on-hidden-signed-prism-sources.md)

@@ -1,5 +1,7 @@
 # Research frontier
 
+The six-use cyclic reader now reaches opposite terms forced by two punctured 404-cell sources. On the same compatible raw inputs it returned zero in each orientation where the earlier tree reader returned one. An adjacent forcing pair has old optimum one, also attained on both prints. Exact positive loss for general residual encodings requires a separate cost-preservation argument. [Boundary and growing controls](branches/forcing-two-physical-sat-terms-on-one-six-cycle.md) · [Full-input checks](branches/verifying-complete-numbered-sat-words-on-the-punctured-six-cycle.md)
+
 Under one fixed negative-input law the best side-three positive reader succeeds on 5/8 mass even with malformed bids. The optimal two-proof static menu gets 7/8 and three cover. At the next transfer, test whether giving a proof only original row addresses and parent pointers lets it survive a change of physical signs. [Observed native ambiguity and menu controls](branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md)
 
 A single matrix chosen before the next random row deletion forces \(\log_2 n+\log_2\log n-O(1)\) shared inversions for constant witness success. The adaptive exact selector costs approximately \(2\log_2 n\). The worst-input bounded-error construction must account for the circuit’s random wires and any choice of a random priority. [Average test and implementation limits](branches/oblivious-edge-deletions-and-named-matching-witnesses.md)
