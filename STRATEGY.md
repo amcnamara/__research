@@ -1,5 +1,7 @@
 # Research strategy
 
+For exact clique search, represent a vertex cover by a polynomial vanishing at its vertices and test it on the endpoints of each missing edge. The dimension of the missing-edge span gives the precise inversion budget for a priority witness. At bounded error the two-choice pairs around a compulsory anchor supply a different lower bound, tight against isolating a named clique on the original graph. [All-host constructions and checks](branches/the-inversion-cost-of-naming-an-ordinary-half-clique.md)
+
 For original proof selectors, distinguish a fixed integer leaf address from the signed content at that address. When each physical name changes with at most one permission bit, a named-pivot address DAG has one exact validity subcube. Price inferred pivots separately, then test the same family by direct acquisition. [Symbolic interpretation and direct reader](branches/resolution-addresses-and-unnamed-pivots-on-maximal-half-clique-graphs.md)
 
 After affine elimination on signed fork requests, price the minimum coordinate count against the actual weighted greedy basis. Eliminating the missing directions along their observed planes exposes short parity constraints and computes the rank $\lambda$ of the remaining equations. Logarithmic excess and fixed $\lambda$ permit exact reconstruction. Zero residual rank alone already contains cubic edge-coloring, so a larger-excess tractable case needs structure in the signed planes. [Costs and constructive boundary](branches/minimum-dependent-coordinates-for-signed-fork-rings.md)
