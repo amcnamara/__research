@@ -27,8 +27,8 @@ def projected_hole_pair(laws, *, layers=1):
     if len(scopes) != 1 or len(banks) != 5:
         raise ValueError("the projected chart requires five queries on one right question")
     sites, indices, local = scopes[0]
-    if layers not in (1,3) or len(sites) != 257*layers or len(indices) != len(banks):
-        raise ValueError("expected a complete one- or three-layer projection of the 257-name roster")
+    if layers not in (1,2,3) or len(sites) != 257*layers or len(indices) != len(banks):
+        raise ValueError("expected complete projected layers of the 257-name roster")
     cut = ranked_bank_cut(sites,local,layers)
     union,_ = fixed_cut_patterns(sites,local,cut.removed,32*layers,32)
     common = {}
@@ -37,6 +37,8 @@ def projected_hole_pair(laws, *, layers=1):
         if word is not None:
             common[label] = word
     if len(common) != 24 or len(union) != 32 or not common.keys() <= union:
+        if layers == 2:
+            raise ValueError(f"single-pair chart has {len(common)} common labels and {len(union)} in the union")
         raise ValueError("the measured signed chart does not have the two-hole projection")
     triples = []
     for triple in combinations(range(len(local)),3):

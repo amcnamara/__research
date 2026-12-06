@@ -105,9 +105,8 @@ def shared_register_order(groups,types):
     return chosen,{group:exposed[reference][0] for group,exposed in by_carrier.items()},order
 
 
-def joint_carrier_measures(groups,reference_records,slots,colors):
+def joint_carrier_measures(groups,reference_records,slots,colors,*,fresh=((0,1),(0,2),(1,2))):
     """Condition all eight weighted carriers in one call on the same forty physical index colors."""
-    fresh = ((0,1),(0,2),(1,2))
     register_slots = tuple(tuple(('registered',a,b) for a,b in arm) for arm in slots)
     static,parents = {},{}
     for group,arms in reference_records.items():
@@ -135,6 +134,6 @@ def joint_carrier_measures(groups,reference_records,slots,colors):
         for pair in fresh:
             for side,law in enumerate(by_pair[pair]):
                 for token,mass in law:
-                    measure[side][token] += mass/3
+                    measure[side][token] += mass/len(fresh)
         measures[group] = measure
     return measures

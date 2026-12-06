@@ -53,12 +53,13 @@ class IndexChart:
         return ordinary_rows(tuple(enumerate(self.frames)))
 
 
-def indexed_hole_chart(quantities, *, all_six=False, joint_registers=False):
+def indexed_hole_chart(quantities, *, all_six=False, joint_registers=False, both_index_arms=False):
     if tuple(sorted(quantities)) != (2,3):
         raise ValueError("expected two signed multiplicities of total degree five")
     if joint_registers and not all_six:
         raise ValueError("common registers require the all-six inventory")
-    data,source,base_spelling = two_domain_graph(with_matching_probes=True,with_index_chart=True)
+    data,source,base_spelling = two_domain_graph(with_matching_probes=True,with_index_chart=True,
+                                                  both_index_arms=both_index_arms)
     sites,pairs,flips,_,matching = data
     rng = Random(130141)
     names = iter(rng.sample(range(1,40000),4000))

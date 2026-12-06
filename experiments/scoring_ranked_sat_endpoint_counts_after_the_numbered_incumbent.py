@@ -23,9 +23,12 @@ class CountDecision:
     indexed: object = None
 
 
-def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majority_word, compare_retained=True):
+def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majority_word, compare_retained=True,
+                        count_layers=3):
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("expected a registered repetition of at least four")
+    if count_layers not in (2,3) or count_layers == 2 and alphabet != 60:
+        raise ValueError("the single-pair file reader requires the registered 60-index chart")
     native = PackedNative(filename)
     source = native.raw
     constant = first_constant_pivot(source)
@@ -41,7 +44,12 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
     if not prior[1]:
         return best
     if repetitions == 4 and (alphabet == 60 or (compare_retained and alphabet == 61)):
-        observe = read_six_placements if alphabet == 60 else read_three_index_chart
+        if alphabet == 60:
+            observe = partial(read_six_placements,count_layers=count_layers)
+            method = "raw two-placement counts" if count_layers == 2 else "raw six-placement counts"
+        else:
+            observe = read_three_index_chart
+            method = "three-index endpoint counts"
         try:
             indexed = observe(native,alphabet=alphabet)
         except ValueError:
@@ -53,11 +61,12 @@ def measured_count_file(filename, repetitions, *, alphabet=None, old_word=majori
             candidate = min((native.word(exterior,flip,fixed_pivots=fixed) for flip in (0,1)),
                             key=lambda pair:pair[1])
             if candidate[1] < prior[1]:
-                method = "raw six-placement counts" if alphabet == 60 else "three-index endpoint counts"
                 best = CountDecision(native,method,prior,candidate,indexed)
     if best.chosen[1] and fits_one_domain(3*len(native.rows),repetitions):
         primary = indexed_count_primary if alphabet == 60 or not compare_retained else ranked_count_primary
         reader = partial(primary,repetitions=repetitions)
+        if count_layers == 2:
+            reader = partial(reader,layers=2)
         candidate = closest_source_word(source,names,old_word,score,read_primary=reader)
         if candidate[1] < best.chosen[1]:
             best = CountDecision(native,"complete endpoint counts",prior,candidate)

@@ -65,7 +65,7 @@ def literal_scores(path,words):
     return len(rows),[sum(int(n) for code,n in enumerate(frequencies) if code & (1<<i)) for i in range(len(words))]
 
 
-def verify_received(read,packet,quantities):
+def verify_received(read,packet,quantities,*,orders=6):
     observed_colors = {}
     for v,(base,i,g) in packet.core.items():
         assert observed_colors.setdefault(i,read.colors[v]) == read.colors[v]
@@ -86,14 +86,18 @@ def verify_received(read,packet,quantities):
                 if a > b:
                     a,b,i,k = b,a,k,i
                 orbits[a,b,h^g^t].add((i,k))
-            assert all(len(positions) == 6 and all(i != k for i,k in positions) for positions in orbits.values())
+            assert all(len(positions) == orders and all(i != k for i,k in positions) for positions in orbits.values())
+            if orders == 2:
+                assert all({observed_colors[i],observed_colors[k]} == {0,1}
+                           for positions in orbits.values() for i,k in positions)
             underlying.append(frozenset(orbits))
             placements += sum(map(len,orbits.values()))
         order[j] = old[tuple(underlying)]
         if j in read.projected.moving:
             p = tuple(map(frozenset,arms))
             law = read.laws.get(p) or read.laws[p[::-1]][::-1]
-            assert all(abs(signed_transition_entropy(d,keep_relative_sign=False)-1) < 1e-10 for d in law)
+            target_entropy = {2:0,6:1}[orders]
+            assert all(abs(signed_transition_entropy(d,keep_relative_sign=False)-target_entropy) < 1e-10 for d in law)
     measured = {}
     for row,qty in read.projected.counts.items():
         hole = sum((int(v<0)^order[abs(v)-1][1]) << order[abs(v)-1][0] for v in row)

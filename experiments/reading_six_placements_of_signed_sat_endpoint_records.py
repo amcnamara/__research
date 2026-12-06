@@ -7,6 +7,7 @@ import networkx as nx
 
 from choosing_pivot_polarities_before_exterior_pairs import forest_word,parity_error
 from common_index_registers_on_weighted_sat_endpoint_files import forced_register_types,joint_carrier_measures,shared_register_order
+from identifying_left_queries_from_opposite_folded_banks import consistent
 from observing_signed_sat_banks_on_disjoint_index_pairs import one_panel
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from reading_a_projected_sat_hole_pair_after_rank_deletion import projected_hole_pair
@@ -25,8 +26,15 @@ class RawTriangleRead:
     register_slots: tuple
     register_types: dict
     carrier_slots: dict
+    extension_arms: tuple = ()
 
     def exterior(self,label):
+        if self.extension_arms:
+            edges = (e for arms,side in zip(self.extension_arms,label,strict=True) for e in arms[side])
+            word = consistent(edges,sorted(self.colors))
+            if word is None:
+                raise ValueError("the selected two-layer label has no complete physical extension")
+            return self.padding | word
         return self.padding | self.projected.common[label]
 
     def pivots(self,label):
@@ -63,9 +71,11 @@ def measured_carrier_laws(groups, reference_records, anchor, colors):
     return embedded_fresh_measures(measures)
 
 
-def read_six_placements(native, *, alphabet):
+def read_six_placements(native, *, alphabet, count_layers=3):
     if alphabet != 60:
         raise ValueError("the retained chart needs its registered 60-index alphabet")
+    if count_layers not in (2,3):
+        raise ValueError("the retained count needs two or three index layers")
     graph = nx.Graph()
     graph.add_edges_from({tuple(sorted((abs(a),abs(b)))) for _,a,b in native.raw.rows})
     large = [vertices for vertices in nx.connected_components(graph) if len(vertices)>4]
@@ -146,35 +156,41 @@ def read_six_placements(native, *, alphabet):
     if len(anchor) != 1:
         raise ValueError("the fifty-seven universally cooccurring anchor names are ambiguous")
     colors = forced_three_colors(graph.subgraph(target))
+    pairs_to_read = ((0,1),) if count_layers == 2 else ((0,1),(0,2),(1,2))
     if calibrations:
         if references.keys() != groups.keys()-{anchor[0]}:
             raise ValueError("a non-anchor carrier lacks a common set of twenty observed index pairs")
         anchored = {g:reference_records[g] for g in references}
-        measures = joint_carrier_measures(groups,anchored,register_slots,colors)
+        measures = joint_carrier_measures(groups,anchored,register_slots,colors,fresh=pairs_to_read)
         laws,supports,parents,fresh = embedded_fresh_measures(measures)
     else:
+        if count_layers == 2:
+            raise ValueError("a single-pair read needs the common forty-position register")
         laws,supports,parents,fresh = measured_carrier_laws(groups,reference_records,anchor[0],colors)
-    projected = projected_hole_pair(laws,layers=3)
+    projected = projected_hole_pair(laws,layers=count_layers)
     back = {}
     for j,arms in enumerate(projected.banks):
         pair = tuple(map(frozenset,arms))
         back[pair],back[pair[::-1]] = (j,0),(j,1)
         for arm in pair:
-            if {tuple(sorted((colors[x],colors[y]))) for x,y,_ in arm} != {(0,1),(1,2),(0,2)}:
+            if {tuple(sorted((colors[x],colors[y]))) for x,y,_ in arm} != set(pairs_to_read):
                 raise ValueError("an observed bank omits an entire index pair")
     if sorted(back[p][0] for p in fresh) != list(projected.moving):
         raise ValueError("the measured fresh carriers miss a moving bank")
     fixes = {}
+    extension = tuple((set(),set()) for _ in projected.banks) if count_layers == 2 else ()
     for i,(j,rev) in parents.items():
         pos,g = back[supports[j]]
-        for p,_,_,_,_,ref in groups[i]:
+        for p,a,b,h,side,ref in groups[i]:
             fixes[p] = pos,g^rev^ref
+            if extension and i == j:
+                extension[pos][g^side].add((a,b,h))
     signed = [(a,-b if h else b) for (a,b),h in padding_pairs.items()]
     padding = forest_word(signed)
     if parity_error(signed,padding):
         raise ValueError("the padding pairs are inconsistent")
     return RawTriangleRead(native,projected,colors,padding,fixes,laws,len(reference_records)-1,
-                           register_slots,types,selected_pairs)
+                           register_slots,types,selected_pairs,extension)
 
 
 def six_placement_words(path, *, alphabet):

@@ -46,7 +46,7 @@ def precision_bounds():
     return errors
 
 
-def two_domain_graph(*, with_matching_probes=False, with_index_chart=False):
+def two_domain_graph(*, with_matching_probes=False, with_index_chart=False, both_index_arms=False):
     # Different hidden first holes, the same three frozen seven-corner cubes.
     # An offset in the second and a generator in the third copy separate all noncentral names.
     rng = Random(88211)
@@ -54,6 +54,8 @@ def two_domain_graph(*, with_matching_probes=False, with_index_chart=False):
     probes = {}
     matching = {}
     source = {}
+    if both_index_arms and not with_index_chart:
+        raise ValueError("the second positive-noise arm needs an indexed chart")
     if with_index_chart and not with_matching_probes:
         raise ValueError("the indexed chart includes its fresh matching observations")
     for hole in (0, 7):
@@ -103,10 +105,11 @@ def two_domain_graph(*, with_matching_probes=False, with_index_chart=False):
         for side in range(2):
             add(3, side, 0, domain ^ base if side else base)
         if with_index_chart:
-            x,y = [v for v in groups if not v & 1][:2]
             # Two optional directions and their sum give a genuine four-clique.
-            for first in (base,base ^ groups[x]):
-                add(0,1,first,groups[x] ^ groups[y])
+            for side in ((1,0) if both_index_arms else (1,)):
+                x,y = [v for v in groups if (v & 1) != side][:2]
+                for first in (base,base ^ groups[x]):
+                    add(0,side,first,groups[x] ^ groups[y])
     names = sorted({v for pair in arms for arm in pair for e in arm for v in e[:2]})
     ids = rng.sample(range(1, 10000), len(names))
     phi = {x:v if rng.randrange(2) else -v for x,v in zip(names, ids, strict=True)}
