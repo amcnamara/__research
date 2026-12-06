@@ -1,5 +1,7 @@
 # Research strategy
 
+Keep the output request fixed in limited-negation transfers. A public index allows one monotone multiplexer to select its matrix before the only NOT gate. Simultaneous outputs force an entire hard matrix to vary between two identical tuples of NOT-gate values whenever the budget is too small. [Product and addressed decisions](branches/sharing-negations-across-promised-matching-decisions.md)
+
 Price the information used to choose an auxiliary encoding before applying the balanced-orbit resolution bound. If one fixed, positively calibrated encoding succeeds with probability at most ε, attaining probability p by selecting its layout from the box requires at least p log₂(1/ε) − h₂(p) bits of mutual information. The exact finite Hall-list control identifies its direct-contradiction event. [Auxiliary layout and proof reuse](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.

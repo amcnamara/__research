@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**EXT-KARDES-MAJ · EXTERNAL-PREPRINT.** Kardeş, arXiv:2612.00464v1, Lemma 2.1 removes the first shared NOT under a restriction of a recursive majority. On four legal matching layers, the mismatch can be selected on a promised matrix and the extreme layers supply both endpoints. The ordinary shared threshold inverter attains the next budget. [Primary lemma](https://arxiv.org/html/2612.00464v1#S2) · [Matching product and exact cost](../branches/sharing-negations-across-promised-matching-decisions.md)
+
 A forbidden pair of mutually dependent edges gives sound deletions before matching projection. For a cubic bipartite host such a pair initially forms a two-edge cut. Opened-cube guards then give both a recovered native word and a calibrated SAT gap with every host edge individually feasible. [Received forbidden pairs and the bipartite host](../branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md)
 
 A monotone circuit on signed permission pins decides exactly whether an asserted auxiliary CNF has a width-w resolution refutation after substitution, including when a wide original axiom shrinks. The balanced Hall and colouring reductions then give orbit bounds with unrestricted proof-line reuse. [Resolution saturation and common positive calibrations](../branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)

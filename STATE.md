@@ -1,5 +1,7 @@
 # Research state
 
+For polynomially many independent bipartite matching inputs on four specified edge-count layers, polynomial-size circuits need exactly ⌈log₂(t+1)⌉ shared NOT gates to return all t answers. A recursive majority attains the same bound at t=2ʲ⁺¹−1. Selecting one matrix by a public one-hot address costs exactly one. [Proof and compiled matching circuits](branches/sharing-negations-across-promised-matching-decisions.md)
+
 For the fixed matching and half-clique permission prints, a common polynomial auxiliary CNF needs resolution width Ω(√N/log N) and Ω(√N/log^(3/2)N), respectively, on almost every balanced negative. Shared gate variables and repeated uses of learned clauses are allowed. The matching exponent uses Rao's September 2026 preprint. A polynomial-time decider alone gives no such refutation-width guarantee, as matching itself demonstrates. [Transfer and literal tests](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** The conditional P versus NP objective remains open. The [supervisor brief](SUPERVISOR.md) defines the named admission window and how issued work drains. The [November 30 checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and unfinished work.

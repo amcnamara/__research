@@ -1,5 +1,7 @@
 # Research frontier
 
+The four-layer matching result prices a scalar recursive majority with separate matching leaves. Transferring its first-gate restriction to a single ordinary matching graph requires a graph construction that leaves a full free matching instance for either direction of disagreement. [Promised scalar and its legal restrictions](branches/sharing-negations-across-promised-matching-decisions.md)
+
 A fixed narrow-resolution verifier now has an exponentially small success bound on balanced Hall and colouring boxes. The next transfer question is how many instance-specific definitions a short refutation needs, and whether the same definitions suffice across different boxes. Separating P from NP would require this extra proof guarantee for half-clique. [Current width bound](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Use the [restart priorities and seven researcher handbacks](archive/2026-11-30-project-pause.md) for the first assignments and the [named admission window](SUPERVISOR.md) for new tickets. Test parity-transversal frame transport and literal Horn words on the original printers, and independently check the odd-product proof. Resume from the recorded comparisons and give the two separation seats distinct lower-bound or transfer obligations. The November dispatch times below are historical.
