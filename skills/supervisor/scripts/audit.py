@@ -69,8 +69,8 @@ def validate_window(expected_id, window):
     if not expected_id or window.get("id") != expected_id:
         raise ValueError("board does not have the explicitly bound window")
     opens, closes = seconds(window["opens_at"]), seconds(window["closes_at"])
-    if closes - opens != 5 * 3600 or type(window["outstanding"]) is not int or window["outstanding"] < 0:
-        raise ValueError("invalid five-hour window or outstanding count")
+    if closes <= opens or type(window["outstanding"]) is not int or window["outstanding"] < 0:
+        raise ValueError("invalid admission window or outstanding count")
     status = window["status"]
     if status not in ("accepting", "draining", "finished"):
         raise ValueError("unknown board window status")
@@ -191,8 +191,14 @@ def tick(schedule, window, state, now, queue, receipt_for):
         state.update(run_id=run_id, opens_at=window["opens_at"], closes_at=window["closes_at"],
                      next_run_at=utc_stamp(max(first, latest)))
         save_state(state)
-    if any(k in state and seconds(state[k]) != seconds(window[k]) for k in ("opens_at", "closes_at")):
-        raise ValueError("board boundaries changed for the bound run")
+    previous_close = seconds(state["closes_at"])
+    if seconds(state["opens_at"]) != opens or closes < previous_close:
+        raise ValueError("the bound run's start moved or its cutoff was shortened")
+    if closes > previous_close:
+        if state.get("final_slot") or state.get("completed"):
+            raise ValueError("the bound run already entered final publication")
+        state["closes_at"] = window["closes_at"]
+        save_state(state)
     if state.get("completed"):
         return True
     final_slot = state.get("final_slot")

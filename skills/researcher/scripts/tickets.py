@@ -51,8 +51,11 @@ def arguments():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("window", help="report the latest admission window and outstanding work")
     start = commands.add_parser("start-window", help="start one named ticket-admission window")
-    start.add_argument("id", type=nonempty, help="reusing the run ID preserves its original cutoff")
+    start.add_argument("id", type=nonempty, help="reusing the run ID preserves its current cutoff")
     start.add_argument("--hours", type=int, required=True)
+    extend = commands.add_parser("extend-window", help="move the current open window's cutoff later")
+    extend.add_argument("id", type=nonempty)
+    extend.add_argument("--until", required=True, help="absolute ISO 8601 cutoff with a UTC offset")
     commands.add_parser("list").add_argument("--all", action="store_true", help="include completed tickets")
     commands.add_parser("show").add_argument("id")
     add = commands.add_parser("add")
@@ -125,6 +128,20 @@ def window(db, now):
 def run(db, args, now):
     action = args.action
     if action == "window":
+        return window(db, now)
+    if action == "extend-window":
+        current = db.execute("SELECT id, closes_at FROM research_windows ORDER BY rowid DESC LIMIT 1").fetchone()
+        if current is None or current["id"] != args.id:
+            raise ValueError("the specified run is not the current window")
+        until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
+        if until.utcoffset() is None or until.microsecond:
+            raise ValueError("supply a whole-second ISO 8601 cutoff with a UTC offset")
+        deadline = int(until.timestamp())
+        if deadline == current["closes_at"]:
+            return window(db, now)
+        if now >= current["closes_at"] or deadline < current["closes_at"]:
+            raise ValueError("only an open admission window can be extended to a later cutoff")
+        db.execute("UPDATE research_windows SET closes_at=? WHERE id=?", (deadline, args.id))
         return window(db, now)
     if action == "start-window":
         if args.hours <= 0:
