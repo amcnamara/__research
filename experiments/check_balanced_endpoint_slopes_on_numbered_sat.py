@@ -44,7 +44,9 @@ def compare(path, bank_only):
     report = audit_native_file(path,RAW_FILES,"slopes",{"slopes": slope_fork_word},bank_only)
     print("Final replay",report,flush=True)
     assert report["stars"] == 32956
-    if not bank_only:
+    if bank_only:
+        assert report["bank"] == (1,(2267,2267))
+    else:
         expected = {"signed quadruples": 173758, "fixed": 104403, "minimum": 173758,
                     "common": 173758, "marked": 173758, "unmarked": 173758,
                     "request": 104587, "majority": 296, "slopes": 0}
