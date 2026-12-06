@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A three-color decomposition of received cubic bipartite requests gives at most one failed work row per three forbidden pairs. Each failure changes exactly two of five raw incidences. This determines certified full native prices across repetitions, with a three-connected family paying at least once in every punctured cube. [Three matchings and the complete folded law](../branches/full-native-repetition-for-three-bipartite-horn-matchings.md)
+
 Kőnig's matching–cover equality makes the decision on two cliques the increasing dual of perfect matching on the missing cross edges. Swapping the two binary gates and the constants preserves every internal NOT. [Graph projection](../branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md) · [Lean gate semantics](../lean/MatchingHalfCliqueDual.lean)
 
 The projected seven-point fibers, concentration of the number of missed clauses and the signed full-tuple coupling give the optimized complete dyadic cost of the acquired SAT character. The physical reader preserves the specified exterior while filling all pivots and private bits. Two finite streams with identical unsigned addresses and pair XORs had optimized costs 84 and 336. [Proof and literal maps](../branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md)
