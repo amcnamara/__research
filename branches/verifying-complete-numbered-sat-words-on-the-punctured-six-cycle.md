@@ -1,0 +1,22 @@
+# Verifying complete numbered SAT words on the punctured six-cycle
+
+The two-puncture experiment uses the 10,050 old clauses from one forced unit and fifteen neutral units. The alternative signings require the terms at positions zero and three, or at positions zero and one. One supported pair of signed bank frames per old site gives 12,060 stars. The producer checked 8,864,100 support incidences per signing using 160 and 159 index colors respectively. The bare and decorated printers write 6,874,200 and 9,045,000 proper ternaries. The complete-law theorem uses the old model and its published transfer hypotheses. The measurements below use the two-coordinate supported packet. [Source and proof of the two physical optima](forcing-two-physical-sat-terms-on-one-six-cycle.md)
+
+## Checking a received file
+
+The file contains only signed little-endian 32-bit triples. The receiver tries the two genuine printer sizes. For each proposed layout it infers its ordinary row count \(n\) from the file length and the common anchor from the maximum name minus \(n\) times the private stride. The largest name in each physical triple determines its ordinary row. The receiver checks that all private names in that triple are valid offsets in the same block. Represent an earlier source name by one placeholder, retain the sign on the anchor and on each private offset, and sort the three symbols. The resulting template index is unique among the 19 or 25 rows of the individual clause gadget. In a row containing the placeholder, that index also determines the position of its signed ordinary literal.
+
+For each block the receiver records one bit per observed template and the minimum and maximum signed values in each source position. It requires all template bits and equality of the two extrema. Full coverage and the total file length imply each template occurs exactly once per block. This proves equality with a complete reprint up to row order and the order of literals inside each row. The device also checks the anchor against the recovered source maximum and passes the recovered ternaries through the original numbered star recognizer.
+
+The same signed quotient, triangle classifier, old word service and exterior optimization are used in the tuple and file readers. For each chosen exterior, the file entry minimizes each real pivot, fills each of the private path bits, and scores every original signed triple directly. Sparse source names use a sorted lookup and the contiguous private suffix uses one byte per actual bit. On a sparse-name control, 28,940 named bits agreed with the previous dictionary backtrace. Direct scores agreed on 52,800 physical rows and eight damaged files were rejected. [File reader and complete-word backtrace](../experiments/packed_numbered_words_on_physical_sat_conflicts.py) · [Exact permutation, control words and corrupted inputs](../experiments/check_packed_numbered_words_on_physical_sat_conflicts.py)
+
+The producer numbers one private padding name per old site first, makes independent signed exterior switches and applies an invertible permutation to the physical row positions. Neither the old clauses nor the block length are supplied to the receiver. The test compares the recovered old signed counter with the producer only after the public calculation. The independent replay can read each resulting named bit from a byte file indexed by its actual name. [Full inputs, test entry and bit-vector export](../experiments/check_native_words_through_essential_six_cycle_sat_conflicts.py) · [Filter on impossible block lengths](private-exterior-names-in-numbered-six-cycle-sat-replays.md)
+
+| Forced positions | Native layout | Received clauses | Cyclic entry, both orientations | Earlier tree entry, both orientations |
+| --- | --- | ---: | ---: | ---: |
+| 0 and 3 | Bare | 6,874,200 | 0 / 0 | 1 / 1 |
+| 0 and 3 | Decorated | 9,045,000 | 0 / 0 | 1 / 1 |
+| 0 and 1 | Bare | 6,874,200 | 1 / 1 | — |
+| 0 and 1 | Decorated | 9,045,000 | 1 / 1 | — |
+
+The opposite-position signing has a physically perfect word. The adjacent-position signing has old optimum one, and the cyclic entry's fallback actually attained it on both literal files. The finite cutoff is \(45P/16\) with \(P=12{,}060\), so the displayed losses all pass. A growing separation from the named prior exteriors at the strict cutoff uses the separately priced complete law. [Connected comparison at the complete cutoff](comparing-two-ordinary-sat-encodings-on-essential-six-cycle-sources.md)

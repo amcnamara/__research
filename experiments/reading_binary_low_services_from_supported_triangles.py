@@ -69,14 +69,9 @@ class TriangleServicePair:
     clauses: Counter
 
 
-def numbered_triangle_services(printed, choose=None, *, lengths=None, source_type=BinaryLowSource):
-    """Return a tested pair on a recognized quotient, without a block length or upstream names."""
-    printed = tuple(tuple(row) for row in printed)
-    raw, decorated = record_from_native(printed)
-    stars = {s.pivot: raw.rows[30*i:30*(i+1)] for i, s in enumerate(raw.stars)}
-    identity = {abs(v): abs(v) for row in printed for v in row}
+def triangle_service_exteriors(raw, stars, choose, lengths, source_type):
+    """Yield the two-orientation exterior data from each actually recognized signed quotient."""
     names = {abs(v) for _, a, b in raw.rows for v in (a, b)}
-    result = None
     if lengths is None:
         candidates = block_lengths(len(stars))
     else:
@@ -92,6 +87,19 @@ def numbered_triangle_services(printed, choose=None, *, lengths=None, source_typ
         selectors = source.fit().word if choose is None else choose(clauses)
         exterior, price = exterior_at_selectors(components, selectors)
         restored = {v: exterior[coords[v][0]] ^ coords[v][1] for v in names}
+        yield length, source.cost(selectors), price, restored, clauses
+
+
+def numbered_triangle_services(printed, choose=None, *, lengths=None, source_type=BinaryLowSource):
+    """Return a tested pair on a recognized quotient, without a block length or upstream names."""
+    printed = tuple(tuple(row) for row in printed)
+    raw, decorated = record_from_native(printed)
+    stars = {s.pivot: raw.rows[30*i:30*(i+1)] for i, s in enumerate(raw.stars)}
+    identity = {abs(v): abs(v) for row in printed for v in row}
+    result = None
+    for length, old_loss, price, restored, clauses in triangle_service_exteriors(
+        raw, stars, choose, lengths, source_type
+    ):
         words = []
         costs = []
         for flip in (0, 1):
@@ -101,7 +109,7 @@ def numbered_triangle_services(printed, choose=None, *, lengths=None, source_typ
             costs.append(cost)
         if sum(costs) > price:
             raise ArithmeticError("physical costs exceeded the fixed-selector charge")
-        pair = TriangleServicePair(length, source.cost(selectors), price, tuple(costs),
+        pair = TriangleServicePair(length, old_loss, price, tuple(costs),
                                    tuple(words), clauses)
         if result is None or (max(costs), sum(costs)) < (max(result.costs), sum(result.costs)):
             result = pair

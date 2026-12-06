@@ -221,6 +221,10 @@ def recover(rows,pivot_blocks, *, designated_pivots=None):
                     first = signs.setdefault(key,lit)
                     v,w = abs(first),abs(lit)
                     flip = (first<0)^(lit<0)
+                    if v == w:
+                        if flip:
+                            raise ValueError("observed literal signs have no coherent quotient")
+                        continue
                     neighbors[v].append((w,flip))
                     neighbors[w].append((v,flip))
             if expected is not None and pairs!=expected:
@@ -235,7 +239,7 @@ def recover(rows,pivot_blocks, *, designated_pivots=None):
         queue = deque([root])
         while queue:
             v = queue.popleft()
-            for w,flip in neighbors[v]:
+            for w,flip in neighbors.get(v, ()):
                 value = phases[v]^flip
                 if w in phases and phases[w]!=value:
                     raise ValueError("observed literal signs have no coherent quotient")
