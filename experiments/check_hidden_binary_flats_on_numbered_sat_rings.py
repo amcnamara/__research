@@ -26,6 +26,8 @@ from reading_forbidden_flats_between_signed_fork_cycles import (common_plane_coo
                                                                forbidden_planes, solve_common_planes)
 from reading_signed_sat_multiplicities_with_two_calibrated_banks import numbered_occurrence_comparisons
 from separating_mixed_services_on_numbered_sat import numbered_service_pair
+from signed_parity_rings_with_ternary_fork_requests import attaining_ring_counts
+from source_affine_word_search import affine_closure, deficit, dual_holes, greedy_basis, lift_good_clauses, local_cost
 
 
 def coordinate_tests():
@@ -43,6 +45,7 @@ def coordinate_tests():
                 mask = sum(1 << i for i in choice)
                 expected = any(s & mask == mask for s in covers)
                 selected = [planes[i] for i in choice]
+                assert (deficit(selected, greedy_basis(selected)) == 0) == expected
                 try:
                     fitted = common_plane_coordinates(selected)
                 except ValueError:
@@ -99,6 +102,27 @@ def source_tests():
             neighbors = tuple(tuple((v+i) % size for i in range(degree)) for v in range(size))
             blocked = {(v,r): [((v+r)%2, r%2)] for r, part in enumerate(neighbors) for v in part}
         count, body = hidden_shore_records(neighbors, blocked)
+        literals = [(sum(1 << abs(v) for v in row), sum(1 << abs(v) for v in row if v < 0))
+                    for row in body]
+        chart = affine_closure(literals, count+1)
+        individual_holes = dual_holes(literals, chart)
+        assert len(individual_holes) == 2*sum(map(len, neighbors))
+        assert all(len(hole) == 7 for hole in individual_holes)
+        # Combine the complementary padding pair before passing the actual normals to the prior reader.
+        paired = {}
+        for support, bad in literals:
+            paired.setdefault(support, []).append(bad)
+        combined = []
+        for support, words in paired.items():
+            if len(words) == 2 and (varying := words[0] ^ words[1]).bit_count() == 1:
+                combined.append((support ^ varying, words[0] & ~varying))
+            else:
+                combined.extend((support, bad) for bad in words)
+        prior_holes = dual_holes(combined, chart)
+        prior_basis = greedy_basis(prior_holes)
+        assert deficit(prior_holes, prior_basis) == 0
+        prior_word = lift_good_clauses(chart, prior_holes, prior_basis)
+        assert prior_word is not None and local_cost(literals, prior_word) == 0
         raw = ForkFormula(tuple(range(1, count+1)), body)
         names, _, tables = contracted_fork_tables(raw)
         eq, events = forbidden_planes(tables)
@@ -124,6 +148,62 @@ def source_tests():
         assert source.cost(flat_fork_word(counts)) == 0
         print("Hidden vertices, degree, original clauses, normal planes, recovered absent axes",
               size, degree, len(counts), len(pairs), len(axes - measured), flush=True)
+
+
+def opposed_cycles(copies, contradictory):
+    """Two four-edge implication cycles at each shared root, joined across successive copies."""
+    neighbors = []
+    holes = {}
+    for i in range(copies):
+        p, c, d = range(3*i, 3*i+3)
+        same, other, first, last = range(4*i, 4*i+4)
+        neighbors.extend(((p,c), (p,c), (p,d), (p,d)))
+        # First cycle p => same => c => other => not p.
+        holes.update({(p,same): [(1,0)], (c,same): [(0,1)],
+                      (c,other): [(1,0)], (p,other): [(1,1)]})
+        # Second cycle not p => first => d => last => p (or not p on YES).
+        holes.update({(p,first): [(0,0)], (d,first): [(0,1)],
+                      (d,last): [(1,0)], (p,last): [(int(not contradictory),1)]})
+        if copies > 1:
+            root = 3*((i+1) % copies)
+            neighbors[same] += (root,)
+            holes[root,same] = [(1,0)]
+    return tuple(neighbors), holes
+
+
+def signed_source_tests():
+    for neighbors, excluded in (small_source(),
+                                (((0,1),(0,1)), {(v,r): [((v+r)%2, r%2)]
+                                                 for v,r in product(range(2), repeat=2)})):
+        k, _ = hidden_shore_records(neighbors, excluded)
+        encoding = hidden_shore_rings(neighbors, excluded)
+        counts = attaining_ring_counts(encoding)
+        source = BinaryLowSource(counts)
+        costs = {s: source.cost(word) for s, word in read_centers(counts).items()}
+        assert costs["binary flats"] == 0 and costs["transported parity"] == k
+        assert all(cost >= k for s, cost in costs.items() if s != "binary flats")
+        print("Common signed presentation, old size, mixed rings and attained prices",
+              len(counts), k, costs, flush=True)
+    for copies in (1, 2, 4):
+        underlying = []
+        for contradictory in (False, True):
+            neighbors, holes = opposed_cycles(copies, contradictory)
+            encoding = hidden_shore_rings(neighbors, holes)
+            underlying.append(tuple(tuple(map(abs, row)) for row in encoding.original))
+            counts = Counter(encoding.rows)
+            word = flat_fork_word(counts)
+            assert (word is None) == contradictory
+            if not contradictory:
+                assert BinaryLowSource(counts).cost(word) == 0
+            if copies > 1:
+                assert len(counts) == 2760*copies and max(map(len, encoding.rings.values())) == 36
+            if copies == 1:
+                opt = min(sum((bits[v], bits[3+r]) in blocked for (v,r), blocked in holes.items())
+                          for bits in product(range(2), repeat=7))
+                assert opt == int(contradictory)
+        assert underlying[0] == underlying[1]
+        print("Matched signed implication cycles, proper old clauses, opposite decisions",
+              copies, len(counts), flush=True)
 
 
 def read_centers(counts):
@@ -198,3 +278,4 @@ if __name__ == "__main__":
         coordinate_tests()
         binary_table_tests()
         source_tests()
+        signed_source_tests()

@@ -10,6 +10,7 @@ from css_regular_recognition import linear_solve
 from forest_phase_characters import basis
 from implication_pair_selection import solve_binary
 from parity_directions_for_weighted_native_loss import insert, residual
+from source_affine_word_search import deficit, greedy_basis
 
 
 def common_plane_coordinates(planes):
@@ -94,10 +95,12 @@ def solve_common_planes(equations, events):
     holes = []
     for (a, left), (b, right) in events:
         holes.append({a: left, b: right, a ^ b: left ^ right})
-    pairs = common_plane_coordinates(tuple(hole) for hole in holes)
-    axes = sorted({v for pair in pairs.values() for v in pair})
+    # The incidence-weighted basis already maximizes the total number of covered normals.
+    axes = sorted(greedy_basis(holes))
+    if deficit(holes, axes):
+        raise ValueError("the forbidden planes have no shared independent coordinate basis")
     indices = {v: i for i, v in enumerate(axes, 1)}
-    clauses = [tuple(-indices[v] if hole[v] else indices[v] for v in pairs[tuple(sorted(hole))])
+    clauses = [tuple(-indices[v] if hole[v] else indices[v] for v in sorted(hole) if v in indices)
                for hole in holes]
     true = solve_binary(len(axes), clauses)
     if true is None:
