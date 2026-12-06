@@ -47,3 +47,29 @@ The obstruction can use just one forbidden pair on every actual edge. Around a c
 A homogeneous edge coloring on YES uses the same nonzero color on every link. It still violates exactly one upstream literal row per four links on NO, giving a reprinted word of loss \(t\). For the converse partition the links into consecutive quartets. Charge to each quartet its four link pairs of variables, the four private pads, and both flow coordinates of all internal edges in its three intervening modules. These sets of variable rings are disjoint. A descent in any charged ring costs one. With no descent, the charged sites are constant. If every vertex table of the three intervening modules passes, summing parity over its two vertices in each sheet forces equality of the incoming and outgoing link colors. All four link colors consequently coincide. One matches its forbidden pair, and one of its two opposite pad rows fails. This provides one distinct descent or false row per quartet for every assignment of the occurrence bits, proving the exact optimum \(t\) in the 30-row reprint. The same negative instance presents incompatible marks only after projecting distant edges. Every individual edge still has a feasible table.
 
 The checker minimizes each two-terminal transition over all 16 internal color pairs and compares all 256 link-color profiles for a quartet. It separately scores a named word of loss \(0\) or \(t\) on each of the two complete old prints at \(t=1,2,5\) and checks their unsigned rows. The corresponding clause counts are 4,860, 9,660 and 24,060. The constructor reads the unmarked YES representatives with \(8t+1\) edge classes. The four distinct NO corners on the common link plane fail its simultaneous-origin test. This fixes the loss fraction on the original proper NO input at \(t/[30(160t+2)]\ge1/4860\) with the same one-corner format on both promises. Choosing a fixed disjoint repetition large enough for this uniform old gap gives the registered folded soundness on the negative outputs and the zero-loss section on YES. This statement begins with the proper exact-five source and the fine rounding assumptions above. [Calibration from a fixed proper old gap](local-values-on-the-coherent-folded-sat-quotient.md)
+
+## Reading complete numbered words
+
+The first finite comparison uses the three-parallel-edge graph. The producer selected the first of seven tried orderings on which the archived partial basis had a failed donor, seed 6. Its chosen failed old row was \((-192,-407,-485)\), paired with \((192,481,519)\). With 32 scoring repetitions the resulting input has 3,132 pivots. The receiver takes the serialized signed clauses and public repetition setting four. It gets no donor, old word, generating graph, or sheet basis. The two formats have 1,785,240 clauses on 972,561 named variables and 2,349,000 clauses on 1,254,441 named variables. Each native score in this comparison counts individual received clauses with their original multiplicities.
+
+| Public reader | Failed clauses per returned orientation |
+|---|---:|
+| Recovered two-flow assignment | 0 |
+| Fixed weighted basis with one excess direction and partial fallback | 11,136 |
+| Minimum dictionary with one excess direction | 17,429 |
+| Common independent coordinates | 17,429 |
+| Earlier signed bank reader | 178 |
+
+The strict threshold on these two files is \(35,235/4=8,808.75\). The signed bank already passes this finite case. The physical and length-one charts of the bare input both expose three paired classes, four nonzero marks, and minimum coordinate excess two. With two excess directions the earlier dictionary also attains zero on the bare input. The full-weight result above concerns a growing family on which the requisite excess diverges.
+
+The second comparison carries an actual two-edge cut in the printed input. Two pairs of parallel edges are joined cyclically by two links. The two signed files contain 1,600,560 and 2,106,000 clauses on 922,429 and 1,175,149 names respectively. Their public triangle route recovers 2,340 old clauses and five color classes for the six original edges. It sees two one-triangle blocks and four nonzero marks. The ordinary flow entry and its instrumented signed-triangle call each supply two words of loss zero on each complete file. The triangles here are measured old-source markers, distinct from the graph triangles formed by three linear directions.
+
+The two finite data sets are supported reconstruction controls. The fine complete reduction at its calibrated repetition is covered by the analytic weight and inverse bounds. An archive of the signed code regenerated the four SHA-256 values stored with the checker. To reproduce a comparison, create a directory for the four files and run the following commands with the project Python environment.
+
+    python experiments/check_the_cubic_flow_reader_on_numbered_sat.py
+    python experiments/check_the_cubic_flow_reader_on_numbered_sat.py --emit "$destination" 6 32
+    python experiments/check_the_cubic_flow_reader_on_numbered_sat.py --emit-cut "$destination"
+    python experiments/check_the_cubic_flow_reader_on_numbered_sat.py --receive "$destination/two-flow-bare.rows" flow
+    python experiments/check_the_cubic_flow_reader_on_numbered_sat.py --receive "$destination/two-flow-cut-decorated.rows" collision
+
+The calibrated comparison also accepts the reader choices fixed, minimum, common, "two extras", bank and controls on either input format.

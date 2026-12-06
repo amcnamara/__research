@@ -9,6 +9,7 @@ import sys
 
 import networkx as nx
 
+from bank_conflicts_on_received_numbered_sat_stars import numbered_bank_pair
 from binary_fork_projection_on_numbered_sat import ForkFormula, fork_formula
 from binary_low_services_on_numbered_sat import BinaryLowSource
 from check_duplicate_fork_requests_on_numbered_sat import signed_print
@@ -37,8 +38,12 @@ from source_affine_word_search import greedy_basis
 from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
 
 
-SIGNED_FILES = {"5cc61c112c52f084d174ea181cfea073515b83296a38a428703cd505daa08a82": (1785240, 972561),
-                "829104501a9adadbbfe50c2993c013b825784abdbb66d95f3b5c03bc7e2d5429": (2349000, 1254441)}
+RAW_FILES = {
+    "two-flow-bare.rows": (1785240, 972561, "5cc61c112c52f084d174ea181cfea073515b83296a38a428703cd505daa08a82"),
+    "two-flow-decorated.rows": (2349000, 1254441, "829104501a9adadbbfe50c2993c013b825784abdbb66d95f3b5c03bc7e2d5429"),
+    "two-flow-cut-bare.rows": (1600560, 922429, "64e7a1677ab4bbb75345cc2cdaef70484d20f14197894706c310db8fd4c67bc9"),
+    "two-flow-cut-decorated.rows": (2106000, 1175149, "59d56d80baaa8e4319c946d62c32f31c183c249dc02f7d677df02fa6130ab0bb"),
+}
 
 
 def theta_graph():
@@ -401,8 +406,9 @@ def receive(path, method):
     rows = tuple(ROW.iter_unpack(path.read_bytes()))
     names = {abs(v) for row in rows for v in row}
     digest = file_digest(path)
-    if digest in SIGNED_FILES:
-        assert (len(rows), len(names)) == SIGNED_FILES[digest]
+    if path.name in RAW_FILES:
+        assert (len(rows), len(names), digest) == RAW_FILES[path.name]
+    calibrated_file = path.name in ("two-flow-bare.rows", "two-flow-decorated.rows")
     print("Received", path.name, len(rows), len(names), digest, flush=True)
     if method == "collision":
         received = []
@@ -422,7 +428,7 @@ def receive(path, method):
     if method == "controls":
         record, _ = record_from_native(rows)
         cutoff = Fraction(45*len(record.stars), 16)
-        if digest in SIGNED_FILES:
+        if calibrated_file:
             assert cutoff == Fraction(35235, 4)
         del record
         def examine(counts):
@@ -441,7 +447,8 @@ def receive(path, method):
                 print("Earlier measured words", chart.length, label, actual, flush=True)
             del chart
         return
-    readers = {"flow": lambda: flow_fork_numbered_pair(rows, 4),
+    readers = {"bank": lambda: numbered_bank_pair(rows),
+               "flow": lambda: flow_fork_numbered_pair(rows, 4),
                "minimum": lambda: dependent_fork_numbered_pair(rows, 4),
                "fixed": lambda: dependent_fork_numbered_pair(rows, 4, fixed_basis=True),
                "common": lambda: flat_fork_numbered_pair(rows, 4),
@@ -449,9 +456,13 @@ def receive(path, method):
     pair = readers[method]()
     actual = tuple(native_score(rows, names, x) for x in pair.words)
     assert actual == pair.costs
-    if method in ("flow", "two extras"):
-        assert actual == (0,0)
-    print("Native words", method, pair.method, actual, flush=True)
+    if calibrated_file:
+        expected = {"flow": 0, "fixed": 11136, "minimum": 17429, "common": 17429,
+                    "two extras": 0, "bank": 178}
+        assert actual == (expected[method],)*2
+    elif method == "flow":
+        assert actual == (0, 0)
+    print("Native words", method, getattr(pair, "method", "signed banks"), actual, flush=True)
 
 
 if __name__ == "__main__":
