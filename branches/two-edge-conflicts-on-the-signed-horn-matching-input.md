@@ -1,6 +1,6 @@
 # Two-edge conflicts on the signed Horn matching input
 
-On two signed inputs with 1,374 work clauses, matching and binary SAT produced a word of loss zero. The earlier q-Horn word lost 96 on each input. The two signings forced opposite values for both decoded Boolean variables. The single-column, weighted-block and marked-regular tests all declined the underlying 96-vertex request system. This checkpoint establishes the signed work-word comparison. The same-print raw and microscopic comparisons are pending at the project pause. [Source and replay](../experiments/check_pair_conflict_matchings_and_the_original_horn_words.py) · [Completed single-contact native comparison](weighted-terminal-joins-on-the-received-signed-horn-blocks.md)
+On two signed inputs with 1,374 work clauses, matching and binary SAT produced a word of loss zero. The earlier q-Horn word lost 96 on each input. The two signings forced opposite values for both decoded Boolean variables. The single-column, weighted-block and marked-regular tests all declined the underlying 96-vertex request system. The reader also returned a perfect 164,880-bit raw word and two perfect microscopic words on each signing. The competing q-Horn word exceeded the original strict cutoff on each of the four microscopic prints. [Source and replay](../experiments/check_pair_conflict_matchings_and_the_original_horn_words.py) · [Completed single-contact native comparison](weighted-terminal-joins-on-the-received-signed-horn-blocks.md)
 
 ## A sufficient condition read from the requests
 
@@ -12,14 +12,24 @@ This deterministic polynomial algorithm succeeds on every satisfiable input on w
 
 The recovered graph carries independent two-edge exclusions. The earlier compact rainbow matching print had three edges in each color and used a different signed inverse. Le and Pfender's Theorem 5 concerns maximum rainbow matching with color multiplicity two and compares cardinalities below a perfect cover. The perfect-YES verifier transfer on the present Horn source has an additional gap obligation. [Compact three-edge colors](rainbow-matchings-on-the-two-pure-shores-of-the-compact-sat-source.md) · [Le and Pfender, Theorem 5](https://arxiv.org/pdf/1312.7253#page=5)
 
-## Tests completed at the pause
+## Signed matching and its pair projections
 
 For the binary old formulas use the implications \(x_1\Rightarrow x_2\) and \(x_2\Rightarrow x_1\), followed by either \(x_1\lor x_2\) or \(\neg x_1\lor\neg x_2\). Represent a variable by the two perfect matchings of an even cycle. Use a four-cycle for each binary clause, marking the two edges at one vertex. Pair each clause choice with a distinct variable edge active on the literal's false phase. Private cubic pieces tie up unused sockets. A connector vertex has two socket edges and a bridge into \(K_4\) with one edge subdivided. That five-vertex side requires the bridge in any perfect matching, so the two socket bits must be zero. Checking all 1,024 assignments of its ten edge bits gave conditional minimum losses \(0,1,1,1\) at socket values \(00,01,10,11\).
 
 The 96-vertex planar cubic graph had twelve forced bridges, six two-edge exclusions and 102 requests. On both signings the reader reconstructed seventeen residual components and 24 binary clauses. It satisfied all 102 requests. After the nomination tables were switched and renamed, it returned the two perfect 1,374-clause work words above. A separate 128-vertex graph with eight exclusions returned all 136 requests satisfied. On a satisfiable ternary control with 180 vertices, the pair projection chose zero at all three options of a clause, and the matching extension rejected it. [Cubic printer and decoder](../experiments/guarded_cubic_matching_hosts_for_positive_horn_conflicts.py)
 
-## Suspended validation
+## Complete words scored on the original verifier
 
-The pending native comparison uses the two returned policies on identical numbered clauses for each signing. The prepared replay accepts \(\texttt{--native-words PATH}\) to evaluate and save the raw, bare and decorated word pairs. The native numerators in that comparison are unverified.
+The reader receives the shuffled signed raw clauses, with the site names and complement choices hidden. It recovers the two- and three-row scopes, ring and nomination tables, runs the matching algorithm and returns a bit at every received name. The q-Horn reader receives the same bag. The finite test takes the first numbered q-Horn disagreement as its distinguished position and uses a supported packet with three false pairs per bank at each of eight pivots. This deliberately selects a packet on which the policies disagree. The same numbered packet and the same microscopic renaming were used for both policies. The two raw formula signings force opposite old assignments.
+
+| Signed print on either signing | Named sites | Original clauses | Matching loss | q-Horn loss |
+|---|---:|---:|---:|---:|
+| Raw consistency ring | 164,880 | 274,800 | 0 | 96 |
+| Bare microscopic | 2,889 | 4,560 | 0 | 24 |
+| Decorated microscopic | 3,609 | 6,000 | 0 | 24 |
+
+Here \(s=240\), and both microscopic verifiers require fewer than \(3s/32=22.5\) failed clauses. Those are four attained strict passes and four failures. Each word includes the private names and its archive entry specifies the SHA-256 of the entire signed clause stream. A second program rebuilds the bags, reads the saved bits at the literal names and recounts every disjunction. This finite test uses the raw signed reader followed by the native witness maps. The support-preserving folded inverse is a separate input model. [Twelve packed words](../experiments/conflict_pair_horn_native_words.json) · [Direct literal replay](../experiments/check_packed_two_edge_horn_words.py) · [Packet and word constructor](../experiments/check_pair_conflict_matchings_and_the_original_horn_words.py)
+
+## Five-occurrence gap construction
 
 For the proposed full gap, replace each ternary clause by \(K_4\) with one non-designated edge subdivided twice. Its three choices are the edges at one vertex. Pair each choice with the false phase of its old variable, using a distinct edge for each occurrence. At five occurrences per variable, the layout has a ten-cycle per variable, six core vertices per clause and four six-vertex connectors per old clause. This gives \(36m_0\) cubic vertices, \(54m_0\) central edges, \(39m_0\) total requests and \(519m_0\) work clauses on \(m_0\) old clauses. Every original assignment has a canonical extension of the same clause loss. The candidate converse charges a defective variable piece at most two unsatisfied nominated literals after majority voting, and a defective clause piece at most one. A connector between different pieces meets at most one variable piece when variables and clauses are interleaved. The proposed factor is therefore three before port and consistency rounding. The prepared \(\texttt{--gap}\) replay covers damaged full assignments. Auditing that pointwise charge, the raw bound and the complete native transfer remains pending. The conditional P versus NP objective remains open.
