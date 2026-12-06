@@ -1,5 +1,7 @@
 # Research frontier
 
+The signed odd-product constructor and the direct comparison at one center are verified in family 670. The complete four-copy mask inverse exceeds the replay host, while its signed-axis assembler was exercised on seven actually measured corner words per scope and separately on 2,401 symbolic four-copy labels. The next comparison prices the two conditional banks of the odd word on the genuine dyadic noise mixture after optimizing every pivot, including outside \(uv\le10^{10}\). [Proof and public entry](branches/odd-products-of-the-recovered-signed-sat-evaluation-words.md)
+
 The four-layer matching result prices a scalar recursive majority with separate matching leaves. Transferring its first-gate restriction to a single ordinary matching graph requires a graph construction that leaves a full free matching instance for either direction of disagreement. [Promised scalar and its legal restrictions](branches/sharing-negations-across-promised-matching-decisions.md)
 
 A fixed narrow-resolution verifier now has an exponentially small success bound on balanced Hall and colouring boxes. The next transfer question is how many instance-specific definitions a short refutation needs, and whether the same definitions suffice across different boxes. Separating P from NP would require this extra proof guarantee for half-clique. [Current width bound](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)

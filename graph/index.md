@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+On the complete signed five-occurrence SAT inverse, an odd product of the saved right words transports their site gauges. The complement partner removes the single unknown sign per true domain from the pair charge. At \(100\le uv\le10^{10}\), this returns a passing native word at a majority whose nearest sections all fail under the fine-law hypotheses. [Recovered odd words](../branches/odd-products-of-the-recovered-signed-sat-evaluation-words.md) · [Independent phase and literal replay](../branches/three-projections-certify-the-saved-folded-sat-phase.md)
+
 **EXT-KARDES-MAJ · EXTERNAL-PREPRINT.** Kardeş, arXiv:2612.00464v1, Lemma 2.1 removes the first shared NOT under a restriction of a recursive majority. On four legal matching layers, the mismatch can be selected on a promised matrix and the extreme layers supply both endpoints. The ordinary shared threshold inverter attains the next budget. [Primary lemma](https://arxiv.org/html/2612.00464v1#S2) · [Matching product and exact cost](../branches/sharing-negations-across-promised-matching-decisions.md)
 
 A forbidden pair of mutually dependent edges gives sound deletions before matching projection. For a cubic bipartite host such a pair initially forms a two-edge cut. Opened-cube guards then give both a recovered native word and a calibrated SAT gap with every host edge individually feasible. [Received forbidden pairs and the bipartite host](../branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md)
