@@ -90,7 +90,7 @@ def numbered_calibrated_character_pairs(printed, *, old_word=None):
                                            additional_sections=sections)
 
 
-def recovered_odd_exterior(original, relations, old, *, repetitions):
+def recovered_odd_exterior(original, relations, old, *, repetitions, choose_support=None):
     """Look up every member of the shared character in the acquired old-bit frame."""
     model = SharedRightCharacters(original.clauses, old)
     exterior = {}
@@ -117,7 +117,8 @@ def recovered_odd_exterior(original, relations, old, *, repetitions):
                                      for j, scope in enumerate(scopes)):
                 raise ValueError("the old axes repeat or misidentify a common label")
             words[point] = mask_word
-        bits = odd_word_at_points(words, model.right_labels(scopes))
+        selected = model.right_labels(scopes) if choose_support is None else choose_support(model, scopes)
+        bits = odd_word_at_points(words, selected)
         if exterior.keys() & bits.keys():
             raise ValueError("different right questions share a recorded site")
         exterior.update(bits)
