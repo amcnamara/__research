@@ -46,13 +46,16 @@ def precision_bounds():
     return errors
 
 
-def two_domain_graph(*, with_matching_probes=False):
+def two_domain_graph(*, with_matching_probes=False, with_index_chart=False):
     # Different hidden first holes, the same three frozen seven-corner cubes.
     # An offset in the second and a generator in the third copy separate all noncentral names.
     rng = Random(88211)
     arms = [[set(),set()] for _ in range(5)]
     probes = {}
     matching = {}
+    source = {}
+    if with_index_chart and not with_matching_probes:
+        raise ValueError("the indexed chart includes its fresh matching observations")
     for hole in (0, 7):
         groups = {x:sum(1 << (x+8*a+64*b+512*c) for a,b,c in product(range(1,8), repeat=3))
                   for x in range(8) if x != hole}
@@ -61,6 +64,8 @@ def two_domain_graph(*, with_matching_probes=False):
         step = sum(1 << (x+8*a+64*b+512*c) for x in groups for a,b,c in product(range(1,8), repeat=3) if b&1)
         assert domain.bit_count() == 7**4
         forced_ones = [sum(v for x,v in groups.items() if x >> j & 1) for j in range(3)]+[base,step]
+        if with_index_chart:
+            source[hole] = domain, tuple(forced_ones)
         def add(i, side, first, unchanged):
             forced = forced_ones[i] if side else domain ^ forced_ones[i]
             assert not unchanged & forced and unchanged.bit_count() >= 7**3
@@ -97,6 +102,11 @@ def two_domain_graph(*, with_matching_probes=False):
         assert len(probe) == 64 and set(probe.values()) == {2}
         for side in range(2):
             add(3, side, 0, domain ^ base if side else base)
+        if with_index_chart:
+            x,y = [v for v in groups if not v & 1][:2]
+            # Two optional directions and their sum give a genuine four-clique.
+            for first in (base,base ^ groups[x]):
+                add(0,1,first,groups[x] ^ groups[y])
     names = sorted({v for pair in arms for arm in pair for e in arm for v in e[:2]})
     ids = rng.sample(range(1, 10000), len(names))
     phi = {x:v if rng.randrange(2) else -v for x,v in zip(names, ids, strict=True)}
@@ -112,7 +122,10 @@ def two_domain_graph(*, with_matching_probes=False):
     if with_matching_probes:
         matched = {h:tuple(tuple(Counter({rename(e):w for e,w in arms[side^f].items()}) for side in (0,1))
                            for arms,f in zip(rows,flips[:3],strict=True)) for h,rows in matching.items()}
-        return {abs(v) for v in phi.values()}, pairs, flips, probes, matched
+        result = {abs(v) for v in phi.values()}, pairs, flips, probes, matched
+        if with_index_chart:
+            return result, source, {abs(v):(mask,int(v<0)) for mask,v in phi.items()}
+        return result
     return {abs(v) for v in phi.values()}, pairs, flips, probes
 
 

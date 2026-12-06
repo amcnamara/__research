@@ -131,7 +131,7 @@ class PackedNative:
         self.names, flat = np.unique(np.abs(self.ordinary), return_inverse=True)
         self.address = flat.reshape(self.ordinary.shape)
 
-    def word(self, exterior, flip):
+    def word(self, exterior, flip, *, fixed_pivots=None):
         bits = np.zeros(len(self.names), dtype=np.uint8)
         sites = np.fromiter(exterior, dtype=np.int32, count=len(exterior))
         bits[np.searchsorted(self.names, sites)] = np.fromiter(exterior.values(), dtype=np.uint8) ^ flip
@@ -140,8 +140,16 @@ class PackedNative:
         negative = bad[:, 0].reshape(-1, 30)
         pos = (critical & ~negative).sum(axis=1)
         neg = (critical & negative).sum(axis=1)
-        bits[self.address[::30, 0]] = pos > neg
-        paid = int(np.minimum(pos, neg).sum())
+        pivots = pos > neg
+        if fixed_pivots:
+            first = abs(int(self.ordinary[0, 0]))
+            for pivot,value in fixed_pivots.items():
+                index = pivot-first
+                if not 0 <= index < len(pivots) or value not in (0,1):
+                    raise ValueError("invalid prescribed numbered pivot")
+                pivots[index] = value
+        bits[self.address[::30, 0]] = pivots
+        paid = int(np.where(pivots,neg,pos).sum())
         truth = bits[self.address] ^ bad
         step = 3 + int(self.decorated)
         private = np.zeros((len(self.ordinary), 3*step+1), dtype=np.uint8)
