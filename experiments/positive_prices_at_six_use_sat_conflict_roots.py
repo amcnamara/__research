@@ -1,9 +1,11 @@
 """Represent the optimized physical loss at every connected six-use root."""
 
+from collections import Counter, defaultdict
 from functools import partial
 from itertools import combinations
 
 import networkx as nx
+from networkx.utils import UnionFind
 
 from ordinary_sat_from_five_neighbor_conflict_components import (
     compatible, compile_conflict_components, residual_literals,
@@ -66,10 +68,10 @@ def price_chart(source, *, doubled=True, masks=False):
 def repair_old(source, chart, model):
     """Keep each one-site mixed root's chosen orientation and a maximal-size compatible service elsewhere."""
     physical = {}
-    for root, cells, _ in chart.components:
+    for root, cells, auxiliary in chart.components:
         terms = {i: chart.terms[i][root] for i in cells}
         signed = {lit for term in terms.values() for lit in term}
-        if len(signed) == 2 and all(-lit in signed for lit in signed):
+        if not auxiliary and len(signed) == 2 and all(-lit in signed for lit in signed):
             # The unmasked complete bipartite block has one axis and no auxiliary rows.
             i = min(cells)
             lit, = terms[i]
@@ -87,3 +89,48 @@ def repair_old(source, chart, model):
                             raise ArithmeticError("selected components disagree on a physical site")
                 break
     return source.complete({v: physical.get(v, 0) for v in source.singletons})
+
+
+def optimized_old_word(counts, *, prior=False, log_multiplier=1):
+    """Optimize the received ordinary multiset and emit a complete old word at the checked budget."""
+    from maxsat_words_at_bounded_indexed_matching_deficiency import optimum_word
+    from physical_words_from_logarithmic_sat_matching_deficiency import ConflictTreeSource
+
+    if type(log_multiplier) is not int or log_multiplier < 0:
+        raise ValueError("expected a nonnegative integer logarithmic multiplier")
+    source = ConflictTreeSource(counts)
+    chart = compile_conflict_components(source, allow_residual=True) if prior else price_chart(source)
+    limit = log_multiplier*((len(chart.primary)+1).bit_length()-1)
+    rows = chart.primary+chart.side
+    regions = UnionFind()
+    for row in rows:
+        regions.union(*map(abs, row))
+    pieces = defaultdict(list)
+    for row in rows:
+        pieces[regions[abs(row[0])]].append(row)
+    ordinary = {}
+    optimum = 0
+    for piece in pieces.values():
+        local, loss = optimum_word(piece, limit=limit)
+        ordinary.update(local)
+        optimum += loss
+    word, actual = repair_old(source, chart, ordinary)
+    if not prior and actual != optimum:
+        raise ArithmeticError("repaired physical score disagrees with the indexed optimum")
+    return word
+
+
+def priced_center(rows):
+    from charged_quartet_cuts_on_expanding_sat_sources import majority_word
+
+    rows = tuple(map(tuple, rows))
+    try:
+        return optimized_old_word(Counter(rows))
+    except ValueError:
+        return majority_word(rows)
+
+
+def numbered_priced_character_word(printed, repetitions):
+    from odd_right_characters_from_recovered_signed_sat_domains import numbered_domain_character_word
+
+    return numbered_domain_character_word(printed, repetitions, old_word=priced_center)
