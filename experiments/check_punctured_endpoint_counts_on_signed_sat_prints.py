@@ -46,12 +46,13 @@ def precision_bounds():
     return errors
 
 
-def two_domain_graph():
+def two_domain_graph(*, with_matching_probes=False):
     # Different hidden first holes, the same three frozen seven-corner cubes.
     # An offset in the second and a generator in the third copy separate all noncentral names.
     rng = Random(88211)
     arms = [[set(),set()] for _ in range(5)]
     probes = {}
+    matching = {}
     for hole in (0, 7):
         groups = {x:sum(1 << (x+8*a+64*b+512*c) for a,b,c in product(range(1,8), repeat=3))
                   for x in range(8) if x != hole}
@@ -73,16 +74,26 @@ def two_domain_graph():
         for generator in [*list(groups.values())[:-1],step]:
             cube += [a ^ generator for a in cube]
         probe = Counter()
+        match = [[Counter(),Counter()] for _ in range(3)]
+        choices = []
+        for j in range(3):
+            low = next(x for x in range(1,7) if not x>>j & 1 and x^(1<<j) != 7)
+            choices.append({1:low,0:low^(1<<j)})
         for first in cube:
             for x, group in groups.items():
                 for j in range(3):
-                    add(j, 1 ^ (x >> j & 1), first, group)
+                    side = 1 ^ (x >> j & 1)
+                    token = add(j, side, first, group)
+                    if with_matching_probes and x == choices[j][side]:
+                        match[j][side][token] += 1
             for side in range(2):
                 optional = domain ^ step if side else step
                 token = add(4, side, first, optional)
                 if side == 1:
                     probe[token] += 1
         probes[hole] = probe
+        if with_matching_probes:
+            matching[hole] = match
         assert len(probe) == 64 and set(probe.values()) == {2}
         for side in range(2):
             add(3, side, 0, domain ^ base if side else base)
@@ -98,6 +109,10 @@ def two_domain_graph():
     _, local = bank_scopes(pairs)
     assert len(local) == 1 and not next(colored_scope_edges(local))[2]
     probes = {h:Counter({rename(e):w for e,w in counts.items()}) for h,counts in probes.items()}
+    if with_matching_probes:
+        matched = {h:tuple(tuple(Counter({rename(e):w for e,w in arms[side^f].items()}) for side in (0,1))
+                           for arms,f in zip(rows,flips[:3],strict=True)) for h,rows in matching.items()}
+        return {abs(v) for v in phi.values()}, pairs, flips, probes, matched
     return {abs(v) for v in phi.values()}, pairs, flips, probes
 
 

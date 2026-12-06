@@ -43,7 +43,7 @@ def endpoint_weights(law):
     return result
 
 
-def occurrence_counts(original, laws, relations, union, *, max_removed):
+def occurrence_counts(original, laws, relations, union, *, max_removed, component_mass=None):
     """A fresh signed dictator law prices each of its five old occurrence records."""
     banks, local = bank_scopes(laws)
     if len(local) != len(relations) or len(local) != len(original.local_axes):
@@ -60,7 +60,8 @@ def occurrence_counts(original, laws, relations, union, *, max_removed):
             continue
         selected[v] = bank
         key = tuple(map(frozenset, banks[bank]))
-        weights = endpoint_weights(laws[key][0])
+        arm = laws[key][0] if key in laws else laws[key[::-1]][1]
+        weights = endpoint_weights(arm)
         estimates = Counter()
         for (sites, indices, arms), (order, words), labels, axes in zip(
                 local, relations, union, original.local_axes, strict=True):
@@ -82,7 +83,10 @@ def occurrence_counts(original, laws, relations, union, *, max_removed):
                 compatible = 0
                 if matches:
                     edges = (e for pair, side in zip(arms, matches[0], strict=True) for e in pair[side])
-                    compatible = maximum_endpoint_mass(sites, edges, weights, max_removed)
+                    if component_mass is None:
+                        compatible = maximum_endpoint_mass(sites, edges, weights, max_removed)
+                    else:
+                        compatible = component_mass(sites, edges, weights)
                 estimates[clause] += scope_mass-compatible
         integers = {clause:round(5*estimates[clause]) for clause in incident[v]}
         if min(integers.values()) < 1 or sum(integers.values()) != 5:
