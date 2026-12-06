@@ -1,5 +1,7 @@
 # Research strategy
 
+For the price of a single nearest evaluation, count satisfied incident clauses at every possible repaired site and use the two-binomial quadratic bound on projected collisions. Conditioning on the entire first right question allows its tie choices to depend on all of its clauses. For the odd section, three point-indicator left queries suffice to control the saved phase at each true label. [Independent bounds and their hypotheses](branches/three-projections-certify-the-saved-folded-sat-phase.md)
+
 When a recovered old assignment misses a clause, use the signed parity solutions at an odd set of its permitted local labels. The per-label phase may vary with the right domain, and each product keeps one copy of every site gauge. On the complete simple degree-five source, the observable majority error fraction now separates the prices of the nearest and odd sections on a common range. Independently optimized physical pivots could extend the positive-noise upper bound. [Common-center comparison](branches/odd-products-of-the-recovered-signed-sat-evaluation-words.md#a-common-center-on-the-complete-positive-noise-law)
 
 Keep the output request fixed in limited-negation transfers. A public index allows one monotone multiplexer to select its matrix before the only NOT gate. Simultaneous outputs force an entire hard matrix to vary between two identical tuples of NOT-gate values whenever the budget is too small. [Product and addressed decisions](branches/sharing-negations-across-promised-matching-decisions.md)

@@ -61,6 +61,8 @@ A separate test recovers old axes from two-copy truth-pattern and union tables, 
 
 ## A common center on the complete positive-noise law
 
+An independent audit uses the quadratic price of two binomial banks and the number of satisfied clauses at each possible repaired site. It gives the same-center separation already for \(35\le uv\le10^{10}\) at a majority. The sharper incidence count on the module family with disjoint missed clauses gives separation at \(uv=105/4\). The audit also followed the acquired three-point product into every physical exterior bit of the actual returned crossed-stream word on both printers. [Independent proof and word replay](three-projections-certify-the-saved-folded-sat-phase.md)
+
 Let every old site have degree five and every unsigned ternary scope have one clause. Take the literal majority as the center and let \(v\) be its fraction of failed clauses. The complete signed inverse recovers this center without occurrence counts beyond its distinct clauses. The odd degree makes each majority strict, so it commutes with all recovered variable gauges and permutations. Use the complete accepted quotient, the fine inverse precision above, and the primary fraction, rounding and tuple hypotheses of the nearest-word lower bound at \(\epsilon=2^{-40}\). In the range
 \[
                          100\le uv\le 10^{10},
