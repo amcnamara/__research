@@ -1,5 +1,7 @@
 # Research state
 
+The original numbered half-clique host now has a width-three refutation on every negative of the two-clique matching restriction and a complete physical satisfying word on every positive. Independently, one conditional colouring covers a joined five-cycle even when its chromatic number equals the requested clique size. Two joined five-cycles defeat every such single split. [Source-derived proofs and verified repairs](branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
+
 Five-neighbor SAT at up to five aligned uses now admits an exact physical witness on every satisfiable source whose cell–conflict-component matching deficit is logarithmic per connected component. The ordinary-clause encoding preserves maximum deficiency over all clause subsets. A connected growing positive has deficit $t$ on $5t+4\,2^t$ cells. [Compilation and exact parameter](branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md) · [Executable model backtrace](branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md)
 
 The ordinary HALF-CLIQUE decision on \(w\) vertices now requires \(\log_2 w-2\log_2\log_2 w-O_D(1)\) internal NOT gates at polynomial size \(w^D\). Two public cliques and at most two isolated vertices already realize this bound. Their positive cross permissions give the Boolean dual of bipartite perfect matching, a polynomial-time subclass. [Both threshold parities, finite witnesses and source theorem](branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md)

@@ -2537,6 +2537,13 @@ branches/balance-quotients.md	157
 branches/balanced-block-occurrences.md	158
 branches/balanced-cable-gates.md	2240
 branches/balanced-clique-hazards-and-circuits-with-located-permissions.md	159
+branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md	159
+experiments/width_three_consequences_of_numbered_clique_panels.py	159
+experiments/check_literal_gate_extraction_on_the_numbered_half_clique_host.py	159
+experiments/coloring_certificates_on_numbered_half_clique_clauses.py	159
+experiments/check_coloring_refutations_on_original_half_clique_clauses.py	159
+experiments/check_two_clique_shores_on_numbered_half_clique_proofs.py	159
+decision/derive-width-three-coloring-refutations-on-numbered-half-clique-hosts	159
 branches/balanced-cuts-of-the-native-thermal-matching-guard.md	1644
 branches/balanced-cuts-of-the-physical-cycle-source.md	160
 branches/balanced-forest-rounding.md	161

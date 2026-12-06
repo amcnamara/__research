@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Match a graph's visible nonedges to acquire colour classes and extract all sorter and permission facts from the original ternaries. Width three suffices on the two-shore restriction and on a one-split class with a positive colouring gap. [Half-clique proof and satisfying-word construction](../branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
+
 The local literal representation of a bipartite conflict component exists on a tree exactly under pendant and false-twin reduction. Every such component contributes one free matching variable. Contracting the local trees preserves the indexed maximum deficiency and permits an ordinary model backtrace using Szeider's parameter. [All-subset proof](../branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md) · [Ordinary and physical assignments](../branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md)
 
 A three-color decomposition of received cubic bipartite requests gives at most one failed work row per three forbidden pairs. Each failure changes exactly two of five raw incidences. This determines certified full native prices across repetitions, with a three-connected family paying at least once in every punctured cube. [Three matchings and the complete folded law](../branches/full-native-repetition-for-three-bipartite-horn-matchings.md)
