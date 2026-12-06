@@ -56,9 +56,10 @@ class BinaryRingEncoding:
                 for v,indices in self.rings.items()}
 
 
-def binary_ring_reprint(old):
+def binary_ring_reprint(old, *, allow_repeated_sites=False, ring_orders=None):
     original = tuple(tuple(row) for row in old)
-    if not original or any(len(row) != 3 or 0 in row or len(set(map(abs, row))) != 3 for row in original):
+    if not original or any(len(row) != 3 or 0 in row or
+                           (not allow_repeated_sites and len(set(map(abs, row))) != 3) for row in original):
         raise ValueError("expected nonempty proper ternary clauses")
     rings = defaultdict(list)
     for c, clause in enumerate(original):
@@ -66,6 +67,11 @@ def binary_ring_reprint(old):
             rings[abs(lit)].append(3*c+j)
     if any(len(r) < 2 for r in rings.values()):
         raise ValueError("simple scope incidence requires at least two uses per old variable")
+    for v, order in (ring_orders or {}).items():
+        order = list(order)
+        if v not in rings or sorted(order) != rings[v]:
+            raise ValueError("a ring order must permute all occurrences of its variable")
+        rings[v] = order
     rows = []
     def put(scope, holes):
         rows.extend(literal_row(scope, h) for h in holes)
