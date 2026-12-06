@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Complete signed arm isolation and a strict excess of proper neighbors at shared masks give a ranked deletion before the old axes. Signed balanced components on that fixed cut yield the union and measure a fresh endpoint event within .001 of the old signed frequency. The finite numbered comparison uses a registered 61-index alphabet and independently checks its cross-index gauges. [Proof and dependencies](../branches/recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
+
 A linear system for the order-three action and a mod-three row and column scaling produce a labelled binary matrix from unmarked planes. Cographic contraction distinguishes stars from separating bonds. Graphic realization or recovered cubic incidences then transport planar colors to the signed SAT rows. These steps supply the inputs that the earlier critical-number and face-color constructions required. [Reconstruction, dependencies and controls](../branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
 
 Full local endomorphism images yield a joint binary projector and swap. A deficient image yields a checkable single-plane linear obstruction, including on the four-point quaternary line. An origin compensates each genuine order-three map precisely on the planes where its signed corner agrees. [Proof and original-file replay](../branches/local-linear-actions-on-the-unmarked-planes-of-a-signed-sat-flow.md)

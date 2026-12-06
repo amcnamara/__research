@@ -1,5 +1,7 @@
 # Research strategy
 
+For the signed occurrence inverse, use one pre-axis ranked deletion and the same surviving components for each fresh endpoint probability. The indexed experiment currently aligns 771 physical target spellings before that measurement. Test whether three raw index layers and disjoint conditioning slots suffice to recover the counts and a named word without matching those spellings. [Current information requirements and replay](branches/recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
+
 The hidden binary columns can now be recovered before choosing a flow or a graph. The next constructive test removes the common-origin hypothesis at four-element circuits that are also cocircuits. It must acquire the removable columns and their signed conditions from the measured planes. [Current planar constructor and matched gap family](branches/aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md)
 
 On a true doubled representation with a corrected passing word, try the six global permutations of the nonzero colors. For k observed planes disagreeing with the chosen origin, some permutation fails at most floor(k/3) plane events. On the compact signed prism this covers all single and double corner changes. The three-change obstruction to that six-word test still has another passing word. [Linear actions on received signed planes](branches/local-linear-actions-on-the-unmarked-planes-of-a-signed-sat-flow.md)

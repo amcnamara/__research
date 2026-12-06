@@ -1,5 +1,7 @@
 # Recovering the signed SAT union before the old axes by bank-degree ranks
 
+This operation extends result families [034, signed occurrence reconstruction](../catalogue/results/031.md#result-034), and [1204, punctured union evaluations](../catalogue/results/1201.md#result-1204).
+
 The unindexed, signed bank supports at one complete right question determine a single set of vertices to omit before **any** original site, predicate, forbidden corner, domain, or union evaluation has been identified. Removing that set once and counting balanced signed components at each prefix recovers the full union of allowed evaluations. The algorithm uses polynomially many graph operations in the displayed local input, with a uniform exponent. The earlier integer implementation searched over subsets at each prefix. Its separate semidefinite proof already gave a polynomial-time local feasibility test. [Earlier puncture and semidefinite tests](union-evaluations-through-punctured-signed-sat-domains.md#reading-a-local-evaluation-that-occurs-in-just-one-domain) · [Ranked-union implementation](../experiments/reading_folded_sat_unions_by_ranked_bank_degrees.py)
 
 ## The information available before the cut
