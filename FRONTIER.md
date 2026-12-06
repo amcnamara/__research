@@ -1,5 +1,7 @@
 # Research frontier
 
+The ordinary buffered reference is now available at small measured row width. A planar graph of two-block rows can have large width in every order. Determine whether separated absolute frame pins can be handled on such a chart from the received bundle spins and priced even moments. The unknown hot program stays supplied. [Current width-based callback and named benchmark](branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
+
 The cubic signed-square family can contain a Fano minor and the graphic matrix of an arbitrary cubic expander. Its exact density is D₂ = n, beyond the critical-code construction. All nonzero signed sums admit local restoration. Six of sixteen boundary pairs can block a zero-sum square, leaving a separate global compatibility question. [Measured supports, density and boundary](branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
 
 The RAT transfer now forces genuine original private-clause deletion before positive private pivots, even when product pivots and learned extension clauses are unrestricted. Whether a polynomial list with such deletions refutes all of the two-clique negatives remains open. [Successful-file bound and two genuine adverse sign tests](<branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md>)

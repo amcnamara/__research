@@ -1,5 +1,7 @@
 # Research state
 
+The ordinary first-fiber draw for the reversible buffered SAT sampler now has an exact signed-input implementation at measured row width b in 2ᵇ poly(L) expected bit time. At 192 pivots and eight centers it sampled 2,970 or 3,060 free names at discovered width three on both printers. The unknown hot preparation and its inverse remain separate inputs. [Construction, controls and oracle cost](branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
+
 Signed SAT fork planes with incompatible forbidden colors now yield a polynomial zero-loss constructor when their measured binary matrix admits the proved sequence of short removals. On a growing cubic family a quarter of its marked planes disagree with every linear origin. Both numbered files gave zero on each orientation. [Signed extension theorem and exact comparison](branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
 
 Fixed RAT proof files on the numbered two-clique matching host incur actual private-clause deletions even with every product pivot available. A polynomial list covering every negative must exhaust original private rows at all but O_D(n log² n) packets. Outside n⁻ᴬ of minimal matching negatives each successful file requires Ω_{A,D}(n²/[log n (log log n)²]) such packets. [Deletion theorem and original checker](<branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md>)

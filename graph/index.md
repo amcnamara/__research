@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Conditioning the received row errors on all dual equations pays for each buffered constraint, with a uniform lift to the other named sites. Connected chains of sixty-site stars admit a bounded discovered order while ordinary enumeration and independent-error rejection each grow exponentially. [First-fiber proof](../branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
+
 Binary sheet recovery supplies signed columns. Fundamental dependencies and a hash on pairs of columns find each certified support. Reversing the measured eliminations gives a true fork word, then the complete signed-bank inverse and native completion give both orientations. The opposite proper signs on the same unsigned scopes lose at least 1/42,420 on NO. [Signed SAT blocks](../branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
 
 A physical private row opposite a zeroed pivot forces its projected candidate to pass RUP. Surviving variable opponents give single-input prerequisites, whose upward closure has a monotone circuit. This prices nearly quadratically many destructive sites within a typical successful fixed file. [Theorem and checked support equivalence](<../branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md>)
