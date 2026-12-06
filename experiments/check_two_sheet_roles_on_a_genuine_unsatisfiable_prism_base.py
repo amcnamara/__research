@@ -1,15 +1,20 @@
 """Control the earlier mask-invariant center and the acquired typed words on a signed cover."""
 
 from collections import Counter
+from fractions import Fraction as F
 from itertools import combinations, product
+from math import ceil
 from random import Random
 
 import networkx as nx
 
 from check_signed_ring_loss_on_two_scope_sat_reductions import loss
+from choosing_pivot_polarities_before_exterior_pairs import named_two_sat
 from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import literal_row
 from recovering_the_old_formula_from_signed_prism_conflicts import independent_majority_word
-from two_point_clause_roles_on_the_received_signed_sat_prism import signed_clause_types, two_point_roles
+from optimized_pivot_prices_for_odd_sat_characters import reference_price
+from projected_clause_labels_on_the_compact_sat_source import tuple_price_enclosure
+from two_point_clause_roles_on_the_received_signed_sat_prism import role_equations, signed_clause_types, two_point_roles
 
 
 def proper_five_base():
@@ -110,6 +115,39 @@ def all_word_losses(rows):
     return Counter(loss(rows,dict(zip(variables,bits,strict=True))) for bits in product((0,1),repeat=len(variables)))
 
 
+def previous_center_prices():
+    w = F(1,2_482_500)
+    first = 10**17
+    a = first*w
+    floor = 38_500_000_000
+    last_exponent = 25+1810*(2**25-1)
+    assert floor*F(15849,10000)>last_exponent+3500
+    fair = F(27065987806868645,2**58)
+    def lower(mean,k):
+        assert mean>k
+        rho = mean/(mean-k)**2+F(1,2**99)
+        return fair-(15*rho+F(200,2**25))/2-F(1,10**9)
+    exact = lower(a,floor)
+    nearest = tuple_price_enclosure((2_978_999,0,1),first)[0]-F(32,2**25)
+    assert min(nearest,exact)>F(3,32)
+    # True signed transfer for the registered rare-error character at this same center.
+    epsilon = F(1,2**40)
+    transfer = 915*(3*epsilon+5*epsilon/(1-epsilon))+15*epsilon
+    upper_log = F(1253,1000)*(a+4_000_000)+2
+    quiet = 1-F(ceil((upper_log-25)/1810),2**25)
+    truncated = reference_price(quiet)+F(15,2)*(F(2,2**100)+F(5,2**25))+transfer+F(30,10**10)
+    assert 10**10<a<F(14,57)*191_100_000_000 and truncated<F(45,16)
+    later = 5*first
+    floor = 184_000_000_000
+    assert F(floor,3)>last_exponent+3500
+    cost = lower(later*w,floor)
+    assert cost>F(3,32)
+    sound_floor = 39_840_942_307_692_308
+    color = lower(F(324,9_930_000)*sound_floor,floor)
+    assert color>F(3,32)
+    return float(a),float(exact),float(nearest),float(truncated),float(cost),float(color)
+
+
 def fiber_tests():
     base = proper_five_base()
     distribution = all_word_losses(base)
@@ -117,6 +155,14 @@ def fiber_tests():
     center = independent_majority_word(base)
     assert loss(base,center)==1
     modes = find_modes(base)
+    double = two_sheet_rows(base,modes)
+    keys,_,checks = role_equations(double,signed_clause_types(double))
+    solutions = []
+    for c in product(range(4),repeat=len(keys)):
+        z = 1|sum(value<<(1+2*j) for j,value in enumerate(c))
+        if all(not ((z&eq).bit_count()%2) for eq in checks):
+            solutions.append(c)
+    assert solutions==[(0,1,2,2,1,3,0),(3,1,3,3,2,2,1)]
     results = []
     for k in (1,3,5,17,31):
         rows = connected_cover(base,modes,k,77316+k)
@@ -127,6 +173,7 @@ def fiber_tests():
         assert good is not None and loss(rows,good)==0
         assert two_point_roles(rows,types=[0]*len(rows)) is None
         assert all(fixed_opposition(rows,*slots) is None for slots in combinations(range(3),2))
+        assert all(named_two_sat(previous,[(r[i],r[j]) for r in rows]) is None for i,j in combinations(range(3),2))
         assert loss(rows,previous)==2*k
         # Change every old gauge independently. The canonical signatures and their solution survive.
         rng = Random(525171+k)
@@ -142,3 +189,4 @@ def fiber_tests():
 
 if __name__=="__main__":
     print("Unsatisfiable proper-five base, recovered phase constraints, row scores",fiber_tests(),flush=True)
+    print("Exact, nearest and rare-error native prices at the previous center",previous_center_prices(),flush=True)
