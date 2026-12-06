@@ -2405,6 +2405,7 @@ branches/a-numerical-robust-max-2sat-bound-for-a-whole-star-fiber.md	075
 branches/a-parity-loss-saddle-for-strict-repair-on-the-original-vote-layers.md	076
 branches/a-perfect-word-from-a-supplied-masked-folded-code-printer.md	077
 branches/a-physical-field-in-the-second-spacer-coefficient.md	078
+branches/a-physical-matching-beats-the-coherent-and-conditional-sat-centers.md	438
 branches/a-positive-density-of-opposite-signs-removes-the-passing-affine-phase.md	079
 branches/a-positive-round-across-hard-path-parity-tables.md	080
 branches/a-private-xor-cycle-over-the-planar-loss-histogram.md	081
@@ -2424,6 +2425,7 @@ branches/a-single-even-block-strictly-improves-flat-matching-reuse.md	1627
 branches/a-single-native-reprint-of-robust-matching-loss.md	090
 branches/a-single-port-order-for-quaternary-witness-search.md	046
 branches/a-single-relayed-fano-sharing-component.md	1628
+branches/a-single-test-distribution-for-bounded-negation-matching-circuits.md	040
 branches/a-six-percent-typed-advantage-passes-the-genuine-folded-sat-verifier.md	091
 branches/a-spectral-gap-beyond-single-cell-contraction-on-the-frustrated-grid.md	092
 branches/a-strict-gram-obstruction-on-a-linear-nae-core.md	052
@@ -2458,6 +2460,7 @@ branches/adding-the-fixed-matching-in-printed-clause-order.md	1633
 branches/additive-blocks.md	110
 branches/address-shift-reduction.md	111
 branches/adic-clause-flattenings.md	112
+branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md	040
 branches/adjacent-xor-transport-gap.md	113
 branches/adverse-cycle-orders-with-prescribed-selector-roles.md	114
 branches/affine-average-loss-certificates-for-the-unpinned-physical-mean.md	115
@@ -2489,6 +2492,7 @@ branches/affine-sign-minors.md	131
 branches/affine-signature-advice.md	132
 branches/affine-span-of-ordinary-clauses-inside-a-parity-state.md	133
 branches/affine-tables.md	032
+branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md	036
 branches/affinity-from-conditional-entropy.md	1948
 branches/affordable-cuts-on-an-expander-order-of-cold-triangles.md	1637
 branches/alexander-component-projector.md	2240
@@ -2532,6 +2536,7 @@ branches/attaining-the-original-sat-optimum-by-reframing-safe-matchings.md	1643
 branches/augmenting-original-pivots.md	153
 branches/average-and-pointwise-projective-support-on-affine-witnesses.md	154
 branches/averaged-guard-metrics.md	155
+branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md	445
 branches/backward-normal-parity.md	156
 branches/balance-quotients.md	157
 branches/balanced-block-occurrences.md	158
@@ -2728,6 +2733,7 @@ branches/conditioned-product-outcomes-of-a-cubic-exact-one-tensor.md	263
 branches/conditioning-an-always-negative-sat-ring.md	264
 branches/conditioning-dimer-face-parities.md	1663
 branches/conditioning-left-moments-for-gap-sat.md	265
+branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md	1878
 branches/conditioning-one-exterior-gram-on-pivot-monomials.md	266
 branches/conditioning-the-physical-xor-path-on-coupled-parities.md	267
 branches/conditioning-the-xor-expander-near-a-cut.md	1664
@@ -3020,6 +3026,7 @@ branches/finite-query-optima-for-complete-private-field-outputs.md	420
 branches/finite-ring-quotient-jets.md	031
 branches/finite-temperature-syndrome-challenges-on-the-genuine-retained-sat-matrix.md	421
 branches/first-color-defects-on-a-single-expander.md	1947
+branches/first-inversion-restrictions-preserve-the-matching-deficiency.md	040
 branches/first-jet-density.md	422
 branches/first-read-colors-for-adaptive-verifier-witnesses.md	423
 branches/first-sweep-native-failure-on-genuine-folded-sat-inputs-with-common-triple-scopes.md	424
@@ -3094,6 +3101,7 @@ branches/full-matching-completion-from-one-gate-copy-per-old-name.md	1709
 branches/full-native-filling-at-a-rare-prescribed-projective-line.md	008
 branches/full-native-generation-on-projective-blocks-with-independent-shared-points.md	009
 branches/full-native-laws-from-the-walsh-modes-at-a-bounded-number-of-uncut-edges.md	1919
+branches/full-native-repetition-for-three-bipartite-horn-matchings.md	1878
 branches/full-native-sampling-from-isolated-maximum-cuts-at-growing-frustration.md	2002
 branches/full-native-sampling-on-decoded-balanced-vote-layers.md	2003
 branches/full-native-sampling-on-the-recovered-bipartite-cut-graphs.md	2004
@@ -3167,6 +3175,7 @@ branches/guarded-sat-splits-and-a-single-unmatched-four-request-cell.md	438
 branches/guarded-syntactic-proofs-for-piecewise-polynomial-gate-names.md	496
 branches/guarding-all-four-critical-corners-before-pivot-selection.md	497
 branches/half-clique-on-one-almost-regular-degree-sequence.md	041
+branches/half-clique-on-the-complement-of-a-bipartite-matching-input.md	040
 branches/half-conditionals-at-original-packet-strengths.md	498
 branches/half-conditionals-in-every-private-edge-order.md	1721
 branches/hamiltonian-face-assignments.md	2175
@@ -3428,6 +3437,7 @@ branches/minimum-exterior-loss-at-mixed-fano-ports.md	1757
 branches/minimum-marked-cuts-select-antipodal-signed-horn-heads.md	053
 branches/minimum-support-sections-of-the-ten-symbol-verifier.md	621
 branches/minority-counts-on-transitive-native-clauses.md	622
+branches/missing-matchings-in-the-original-half-clique-proof-leaves.md	159
 branches/mixed-block-densities.md	623
 branches/mixed-characteristic-masks-of-live-trits.md	624
 branches/mixed-copy-fibers-on-the-active-split-expander-cut.md	2028
@@ -3572,6 +3582,7 @@ branches/optimal-query-lower-bounds-for-bounded-witness-relations.md	706
 branches/optimal-sign-reads-on-six-edge-theta-chains.md	1770
 branches/optimal-signed-completions-inside-unsigned-parity-bases.md	707
 branches/optimal-source-words-from-regular-leaf-pairs.md	708
+branches/optimized-odd-sat-words-on-scopes-with-several-forbidden-corners.md	670
 branches/optimizing-affine-nae-with-parity-constrained-joins.md	709
 branches/optimizing-every-pivot-after-a-parity-only-exterior-proposal.md	2040
 branches/optimizing-numbered-sat-pivots-after-three-nearest-evaluations.md	710
@@ -3666,6 +3677,7 @@ branches/physical-feedback-deletions-after-the-accepted-signed-sat-socket-stage.
 branches/physical-heat-bath-exit-from-a-supplied-matching-optimum.md	1786
 branches/physical-port-symmetries.md	758
 branches/physical-sampling-with-neutral-square-face-coordinates.md	2048
+branches/physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction.md	438
 branches/physical-xor-conditioning-across-long-parent-intervals.md	759
 branches/physical-xor-output-pins-between-parent-resets.md	2049
 branches/physical-xor-sampling-with-an-extensive-set-of-free-outputs.md	2050
@@ -3729,6 +3741,7 @@ branches/prescribed-fiber-counts-on-the-native-split-walk.md	2058
 branches/prescribed-parent-arity-in-three-partite-exact-covers.md	041
 branches/prescribing-clause-losses-by-majority.md	2059
 branches/prescribing-planar-hamilton-edges.md	796
+branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md	445
 branches/preserving-signed-clause-loss-over-regular-permission-completions.md	797
 branches/pricing-a-quantum-cell-name-after-a-cubic-defect-search.md	2188
 branches/pricing-copy-agreement.md	798
@@ -3919,6 +3932,7 @@ branches/recognizing-quaternary-addition-on-signed-source-registers.md	046
 branches/recognizing-the-true-distance-test-for-physical-xor-evidence.md	893
 branches/recognizing-type-ports.md	894
 branches/recombining-contiguous-particles-on-the-shared-corner-cycle.md	895
+branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md	036
 branches/recovering-a-hidden-matching-from-four-row-fibers.md	1805
 branches/recovering-a-parity-error-matching-without-the-hidden-fiber-chart.md	1806
 branches/recovering-a-projective-quartet-print-from-its-scalar-loss-histogram.md	021
@@ -4124,6 +4138,7 @@ branches/shared-exteriors-of-fano-nae-packets.md	1833
 branches/shared-gate-names-in-native-polynomial-resolution.md	2152
 branches/shared-information-for-partitioned-xor-writes.md	1002
 branches/shared-label-prices.md	1003
+branches/shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching.md	040
 branches/shared-normal-trees.md	032
 branches/shared-port-rounding.md	1004
 branches/shared-quantum-phases.md	2214
@@ -4131,6 +4146,7 @@ branches/shared-response-polynomials.md	1005
 branches/shared-right-vectors-in-the-folded-pivot-test.md	1006
 branches/shared-source-elimination.md	1007
 branches/sharing-a-verifier-loss-budget-across-compact-exterior-components.md	1008
+branches/sharing-negations-across-promised-matching-decisions.md	040
 branches/sharp-positive-marginal-accuracy.md	1009
 branches/sharp-same-question-agreement-for-three-quantum-clause-devices.md	2215
 branches/sharp-tripartite-disagreement-on-anticommuting-pauli-clause-directions.md	2216
@@ -4304,6 +4320,7 @@ branches/the-best-repaired-raw-loss-over-long-cold-runs.md	1096
 branches/the-coherent-retained-spin-in-native-junction-phase-circuits.md	1097
 branches/the-cold-first-parity-at-every-prescribed-time.md	1098
 branches/the-common-binary-guard-marginal-on-reordered-matching-covers.md	1857
+branches/the-common-left-question-at-the-optimized-odd-sat-crossing.md	670
 branches/the-common-matrix-energy-gap-at-every-port-routing.md	1099
 branches/the-complete-loss-of-a-word-fixed-by-a-reference-translation.md	1100
 branches/the-cost-of-complementing-pivots-on-the-regular-signed-sat-reduction.md	037
@@ -4347,6 +4364,7 @@ branches/the-native-witness-changes-at-two-adjacent-retained-sat-temperatures.md
 branches/the-nearest-whole-star-profile-can-force-native-failure-at-logarithmic-girth.md	1862
 branches/the-numerical-exterior-reveal-order-on-the-signed-sat-printer.md	1122
 branches/the-occurrence-degree-scale-of-an-entirely-inactive-matching-guard.md	1863
+branches/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule.md	670
 branches/the-original-clause-tilts-in-the-numbered-minimum-loss-bound.md	1123
 branches/the-original-loss-of-the-least-horn-relaxation-on-the-complete-compact-input.md	1124
 branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md	1125
@@ -4413,6 +4431,7 @@ branches/three-local-hot-rows-on-a-connected-native-fano-family.md	1873
 branches/three-moment-extensions-through-arbitrary-reused-xor-gates.md	1154
 branches/three-odd-labels-can-answer-two-copies-of-an-unsatisfiable-degree-five-formula.md	1155
 branches/three-pins-and-exterior-samples-on-an-opaque-four-cycle.md	2107
+branches/three-projections-certify-the-saved-folded-sat-phase.md	670
 branches/three-projective-assignments-cover-the-native-nae-gap.md	052
 branches/three-rates-in-a-physical-xor-block.md	2108
 branches/three-shore-spectral-rounding-on-a-high-girth-vote-trap.md	1874
@@ -4454,6 +4473,7 @@ branches/two-cycle-returns-in-mixed-quaternary-additions.md	046
 branches/two-edge-conflicts-on-the-signed-horn-matching-input.md	1878
 branches/two-exterior-contacts-in-one-released-fano-packet.md	1879
 branches/two-exterior-occurrences-at-each-site-of-a-three-row-sat-core.md	1174
+branches/two-forbidden-edge-pairs-on-the-signed-horn-prism.md	1878
 branches/two-generations-of-reads-on-signed-clause-stars.md	1175
 branches/two-half-translations-on-the-common-matrix-third-wires.md	1176
 branches/two-independent-edge-ports-already-carry-the-original-balanced-sat-gap.md	1177
@@ -5043,6 +5063,8 @@ case/w-triangle	1416
 case/w-xor	270
 decision/a-binary-fork-projection-solves-the-growing-two-link-expander	036
 decision/a-marked-cographic-syndrome-selects-an-antipodal-horn-word	053
+decision/a-physical-matching-beats-the-coherent-and-conditional-sat-centers	438
+decision/a-single-test-distribution-for-bounded-negation-matching-circuits	040
 decision/accept-and-correct-bell-link-syndromes-on-cubic-exact-one	291
 decision/accepted-ordered-two-sheet-inputs-with-misleading-sibling-kernels	034
 decision/acquire-a-weak-start-and-passing-next-sweep-from-numbered-native-clauses	095
@@ -5056,6 +5078,7 @@ decision/adaptive-single-matching-read-budgets-on-the-full-native-activity-array
 decision/adversarial-projective-erasure-on-coded-affine-cores	014
 decision/affine-cover-size-on-genuine-five-row-gap	046
 decision/affine-span-of-genuine-single-corner-packets	133
+decision/affine-ternary-tables-after-contracting-signed-fork-cycles	036
 decision/aggregate-noisy-edges-between-certified-cubes	2152
 decision/aggregate-xor-contraction-on-repeated-strict-pauli-lines	2224
 decision/all-affine-bases-balanced-decision	055
@@ -5086,6 +5109,7 @@ decision/attainable-star-profile-read-cost-for-one-pair	517
 decision/audit-held-signings-literal-helpers-and-registered-block-provenance	823
 decision/average-bit-from-affine-closure-on-received-rows	154
 decision/average-conditioned-matrices-before-one-gaussian-draw	473
+decision/backtracing-sat-words-at-growing-physical-matching-deficiency	445
 decision/balanced-incidence-discovery-after-mixed-tree-obstruction	1029
 decision/balanced-native-register-cuts-cost-exponential-thermal-mass	1644
 decision/balanced-pivot-paper-noncoherent-clone-check	165
@@ -5103,6 +5127,7 @@ decision/binary-lists-and-exceptional-syndrome-witnesses	172
 decision/binary-low-services-solve-expanders-missed-by-matched-last	1646
 decision/binary-state-dependent-address-proof-size	1087
 decision/bipartite-pauli-direction-graph-yields-perfect-word	2160
+decision/blind-frame-replay-on-the-five-copy-signed-sat-inputs	1643
 decision/both-low-operands-decode-the-common-matrix-mean	1099
 decision/bound-exceptional-clause-disagreement-after-a-residual-minor-deletion	037
 decision/bounded-contextual-factors-give-native-word-at-unbounded-width	2209
@@ -5243,12 +5268,14 @@ decision/complete-tuples-exclude-affordable-consistent-even-mark-erasures	1236
 decision/complete-two-sat-extensions-of-a-returned-signed-feedback-set	033
 decision/component-interpolation-needs-an-error-tolerant-global-rule	572
 decision/computational-cost-of-matching-energy-writer-tapes	1695
+decision/concentrated-projections-in-three-label-sat-repairs	781
 decision/conditional-fair-donor-bit-in-the-retained-folded-rowspace	1111
 decision/conditional-native-loss-from-exposed-affine-socket-history	633
 decision/conditional-noise-law-of-balanced-pivot-interpolation	260
 decision/conditional-pivot-gram-fails-at-logarithmic-depth	266
 decision/conditional-t-join-on-many-shared-signed-horn-orientations	1884
 decision/conditioning-low-rank-observations-in-the-regular-sat-lift	268
+decision/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host	1878
 decision/confirmed-uptake-of-numbered-initialization-on-the-connected-pilot	095
 decision/connected-inverse-repetition-density-retains-the-native-fork-gap	349
 decision/constant-gap-three-device-soundness-on-split-pauli-squares	2163
@@ -5587,6 +5614,7 @@ decision/finite-state-action-exact-degree	1238
 decision/finite-time-affine-passage-on-coupled-cubic-subdivisions	641
 decision/first-flexible-seat-signed-initialization-outcome	095
 decision/first-genuine-failure-query-cost-on-succinct-prints	1129
+decision/first-inversion-restrictions-preserve-the-matching-deficiency	040
 decision/first-normalized-meter-read-on-connected-high-excess-circular-scopes	072
 decision/fisher-zeros-after-canceling-signed-current-factors	425
 decision/fit-connected-pieces-on-exponentially-branching-numbered-sat-quotients	889
@@ -5803,6 +5831,7 @@ decision/five-row-walsh-two-sided-bent	1907
 decision/five-row-windable-path-cover-flow	1656
 decision/five-row-zero-collision-native-moments	1739
 decision/fixed-affine-yes-hosts-encode-permanents-pointwise	154
+decision/fixed-center-odd-products-can-pass-after-the-single-nearest-word-fails	670
 decision/fixed-coordinate-grid-decision-rank	444
 decision/fixed-pivot-price-can-attain-the-strict-cutoff-at-three-eighths-distance	038
 decision/fixed-spacer-full-cost	462
@@ -5830,6 +5859,7 @@ decision/full-inactive-matching-completion-with-only-original-sat-bits	1708
 decision/full-inactive-matching-law-from-one-old-gate-bit-per-name	1709
 decision/full-law-at-one-prescribed-projective-line	008
 decision/full-microscopic-majorities-and-optimally-repaired-majorities-can-differ	038
+decision/full-native-repetition-for-three-bipartite-horn-matchings	1878
 decision/full-native-transport-across-measured-weak-projective-points	011
 decision/full-projective-sampling-for-hidden-bipartite-cut-graphs	2004
 decision/full-signed-sat-value-structures-fail-treewidth-pliability	039
@@ -5848,8 +5878,10 @@ decision/graphical-differences-repair-an-odd-transport-orbit	1813
 decision/growing-girth-polarity-menu-obstruction	211
 decision/guard-every-corner-with-unrestricted-singleton-bias	497
 decision/guarded-projection-of-syntactic-gate-proofs	496
+decision/guarded-sat-splits-and-a-single-unmatched-four-request-cell	438
 decision/half-clique-hazards-and-located-permission-controls	159
 decision/half-clique-on-one-almost-regular-degree-list	041
+decision/half-clique-on-the-complement-of-a-bipartite-matching-input	040
 decision/hard-mixed-two-and-three-clause-scopes-on-simple-cubic-graphs	1209
 decision/hard-observation-leaf-for-witness-gate-names	069
 decision/hard-pivot-stars-at-growing-girth	1720
@@ -6171,6 +6203,7 @@ decision/physical-notebooks	1266
 decision/physical-open	1367
 decision/physical-retired	1366
 decision/physical-routes	1365
+decision/physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction	438
 decision/pin-cost-of-small-comparison-plane-elimination	762
 decision/pin-sparse-nonlinear-exceptions-to-return-a-passing-horn-head-word	053
 decision/pinned-even-factors-are-np-complete-in-plane-cubic-graphs	769
@@ -6194,6 +6227,7 @@ decision/prefix-fraction-decision	1860
 decision/prepare-the-full-gibbs-word-on-the-first-2667-genuine-grid-weights	675
 decision/prescribed-critical-density-sat-obstruction	302
 decision/preselected-matchings-fail-on-sign-aware-hidden-sat-heads	1120
+decision/preserving-matching-deficiency-in-physical-sat-conflict-trees	445
 decision/price-contaminated-primary-ancestry-in-the-genuine-signed-banks	1138
 decision/price-dispersed-erasures-on-balanced-expanders	1808
 decision/price-hidden-copied-pivot-labels	1235
@@ -6290,6 +6324,7 @@ decision/recover-signed-old-clauses-with-identical-variable-occurrence-lists	125
 decision/recover-the-entire-witness-polynomial-from-native-helper-activities	200
 decision/recover-the-hidden-graph-from-zero-pin-projective-signs	020
 decision/recover-the-original-signed-clauses-at-full-folded-repetition	881
+decision/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings	036
 decision/recovering-fourier-labels-leaves-the-wrong-marked-word-law	1929
 decision/reduce-hued-four-terminal-interiors-with-exact-word-lifts	928
 decision/reduce-two-matching-ring-choices-to-shortened-parent-clauses	1885
@@ -6332,6 +6367,7 @@ decision/sample-only-normalized-site-drift-under-a-certified-cut-order	658
 decision/sample-uniform-strict-repair-conditioned-on-eventual-passage	376
 decision/sat-hard-optimization-in-a-selected-parity-fiber	866
 decision/score-public-majority-and-parity-on-the-same-four-folded-frames	340
+decision/score-two-edge-horn-conflicts-and-retain-the-planar-cubic-gap	1878
 decision/second-flexible-seat-test-of-cuts-on-a-connected-numbered-sat-quotient	1401
 decision/second-level-detects-contradictory-split-square	2223
 decision/seek-cross-pivot-correlations-after-endpoint-cancellation	1622
@@ -6349,14 +6385,17 @@ decision/seven-level-rejection-for-contradictory-split-square-clauses	2213
 decision/shared-constant-pivots-can-pass-far-from-optimal-quartet-fits	274
 decision/shared-corner-donor-dictionary	299
 decision/shared-corner-particle-intervals	895
+decision/shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching	040
 decision/shared-ordinary-row-temperature-contrast	2099
 decision/shared-right-vectors-and-the-ordinary-passing-word	962
 decision/shared-ternary-query-on-two-sat-siblings	034
 decision/shared-triples-recover-one-dispersed-exterior	572
+decision/sharing-negations-across-promised-matching-decisions	040
 decision/sharp-adaptive-certificate-batch-count	989
 decision/sharp-alternating-cycle-radius-of-glued-matching-residues	1955
 decision/sharp-counting-depth-on-one-complete-compiler	1016
 decision/sharp-finite-field-cost-on-the-opposite-answer	1103
+decision/sharp-loss-of-the-transported-parity-seed-on-two-link-sat-sources	036
 decision/sharp-raw-row-budget-for-bounded-wire-agreement	175
 decision/sharp-reversible-query-prices-for-unknown-private-cold-programs	947
 decision/sharp-tripartite-pauli-disagreement-price	2216
@@ -6424,6 +6463,7 @@ decision/split-serial-repair	1814
 decision/split-shielded-receiving-pairs	2066
 decision/split-site-weight	1839
 decision/split-two-donors	1960
+decision/spread-matching-restriction-and-one-negation-at-two-edge-count-layers	040
 decision/stop-full-block-selection-only-at-the-advertised-strong-score	889
 decision/stopped-lists-for-a-cubic-defect	1064
 decision/strict-passage-from-two-supplied-graph-defects	933
@@ -6440,6 +6480,8 @@ decision/supplied-dpll-tree-to-quartic-xor	2152
 decision/temporary-wire-disagreements-on-equivalent-guarded-matchings	1856
 decision/test-group-feedback-deletion-majority-and-weighted-pliability-on-the-actual-print	827
 decision/testing-binary-bank-completeness-is-conp-complete-on-width-two-structures	038
+decision/the-common-left-question-at-the-optimized-odd-sat-crossing	670
+decision/the-optimized-native-price-of-an-odd-sat-word-on-the-dyadic-noise-schedule	670
 decision/thermal-mean-gap-survives-received-clause-substitution	2098
 decision/thermal-tree-profile-bound-with-inconsistent-messages	2101
 decision/third-funded-pilot-choose-banks-on-inconsistent-signed-cycles	038
@@ -6454,6 +6496,7 @@ decision/three-four-pins-for-plane-four-cycle-precoloring	443
 decision/three-input-row-laws-on-a-connected-fano-control	1873
 decision/three-local-candidate-words-select-a-strict-native-exterior	051
 decision/three-prescribed-edges-on-plane-cubic-completions	794
+decision/three-projections-certify-the-saved-folded-sat-phase	670
 decision/three-public-estimates-for-the-native-mean	2106
 decision/three-quarters-edits-for-strict-passage	1143
 decision/three-quarters-edits-hard-endpoints	1143
@@ -6478,6 +6521,7 @@ decision/two-characters-and-rounding-a-four-residue-profile	1398
 decision/two-copies-do-not-force-a-width-three-witness	1155
 decision/two-edge-conflicts-recover-an-old-horn-word-before-microscopic-replay	1878
 decision/two-empty-faces-give-exact-physical-scores	007
+decision/two-forbidden-edge-pairs-on-the-signed-horn-prism	1878
 decision/two-gram-recovery-on-euler-reoriented-exterior	908
 decision/two-input-charts-miss-the-full-retained-thermal-law	1178
 decision/two-mask-calibration-at-the-actual-withheld-cold-weight	1950
@@ -6566,6 +6610,7 @@ experiments/adaptive_source_moments.py	109
 experiments/additive_blocks.py	110
 experiments/address_shift_reduction.py	111
 experiments/adic_clause_flattenings.py	112
+experiments/adjacent_matching_and_transversal_half_clique_tests.py	040
 experiments/adjacent_xor_transport_gap.py	113
 experiments/affine_average_loss_for_the_robust_row_mean.py	115
 experiments/affine_avoider_cores.py	116
@@ -6600,6 +6645,7 @@ experiments/affine_selector_fourier_groups.py	129
 experiments/affine_sign_estimator.py	130
 experiments/affine_signature_advice.py	132
 experiments/affine_spans_of_sparse_single_corner_packets.py	133
+experiments/affine_tables_after_signed_fork_cycles.py	036
 experiments/affinity_from_conditional_entropy.py	1948
 experiments/affordable_source_cuts_on_walsh_expanders.py	1247
 experiments/agreement_on_public_pauli_labelled_stars.py	2225
@@ -6675,6 +6721,7 @@ experiments/binding_alias_errors_with_one_physical_trit.py	175
 experiments/bipartite_bonds_for_the_named_spin_pair.py	176
 experiments/bipartite_circuit_readouts.py	177
 experiments/bipartite_cut_fields.py	178
+experiments/bipartite_pair_horn_native_words.json	1878
 experiments/block_negative_directions_for_nae.py	052
 experiments/bond_port_support_on_closed_additions.py	046
 experiments/boolean_correlation_pair_choices.py	247
@@ -6883,6 +6930,7 @@ experiments/check_colored_verifier_transcripts.py	423
 experiments/check_coloring_omitted_names_in_ordinary_reprints.py	242
 experiments/check_common_axes_for_even_rows_in_a_compact_parity_fiber.py	866
 experiments/check_common_ceiling_precision_in_the_folded_sat_inverse.py	244
+experiments/check_common_left_questions_at_the_odd_sat_price_crossing.py	670
 experiments/check_common_local_matching_moments.py	1743
 experiments/check_common_physical_table_on_a_universal_clause_graph.py	679
 experiments/check_common_target_sector_coupling.py	1602
@@ -6902,6 +6950,7 @@ experiments/check_conditional_lane_laws_on_the_split_walk.py	1996
 experiments/check_conditional_noise_odds_for_pivot_interpolation.py	260
 experiments/check_conditional_sat_words_from_local_bell_measurements.py	337
 experiments/check_conditioned_hyperplane_for_corrupted_ordinary_clauses.py	1143
+experiments/check_conditioned_pairs_on_one_bipartite_horn_component.py	1878
 experiments/check_conditioned_product_outcomes_of_a_cubic_exact_one_tensor.py	263
 experiments/check_conditioning_decoded_vote_layers.py	2052
 experiments/check_conditioning_native_moments_on_regular_pivots.py	692
@@ -7014,6 +7063,7 @@ experiments/check_exact_common_coin_reach_and_quantum_pivot_depth.py	514
 experiments/check_exact_exterior_sign_balance_on_the_complete_pivot_reduction.py	381
 experiments/check_exact_finite_excitation_bound.py	456
 experiments/check_exact_first_menu_loss_on_the_octahedral_source.py	409
+experiments/check_exact_five_occurrence_loss_on_the_signed_prism.py	1878
 experiments/check_exact_one_on_triangular_refinements.py	384
 experiments/check_exact_padded_old_transfer.py	1994
 experiments/check_exact_rotated_face_chain.py	715
@@ -7044,6 +7094,7 @@ experiments/check_finite_windows_for_cold_clauses.py	418
 experiments/check_first_basis_row_after_a_private_sat_program.py	1109
 experiments/check_first_degree_verifier_passage.py	1212
 experiments/check_first_native_pass_with_balanced_split_donors.py	1949
+experiments/check_first_negation_on_total_bipartite_matching.py	040
 experiments/check_first_parity_at_an_interior_matching_prefix.py	1860
 experiments/check_first_physical_meters_on_high_excess_circular_sat_programs.py	072
 experiments/check_first_polarization_on_common_triple_sat_scopes.py	424
@@ -7051,6 +7102,7 @@ experiments/check_fisher_zeros_after_physical_star_cancellation.py	425
 experiments/check_fitting_compact_sat_exteriors_to_noisy_pivot_labels.py	051
 experiments/check_five_disjoint_false_cylinders_on_paired_ternary_rows.py	409
 experiments/check_fixation_of_the_upper_core_counts.py	1698
+experiments/check_fixed_and_optimized_odd_words_on_two_native_sat_prints.py	670
 experiments/check_fixed_bank_prices_and_three_native_majorities.py	038
 experiments/check_fixed_comparisons_for_a_universal_pivot_pass.py	429
 experiments/check_fixed_gap_through_the_signed_ternary_forks.py	064
@@ -7128,6 +7180,7 @@ experiments/check_guard_packet_marginals.py	046
 experiments/check_guarded_gate_projection_on_affine_cells.py	496
 experiments/check_guarded_quartet_physical_path.py	046
 experiments/check_half_clique_on_an_almost_regular_degree_sequence.py	041
+experiments/check_hall_covers_after_the_first_matching_inversion.py	040
 experiments/check_hard_caps_on_observed_matching_types.py	1722
 experiments/check_hash_buckets_for_matching_explanations.py	1697
 experiments/check_hazards_on_balanced_hall_permission_boxes.py	501
@@ -7137,6 +7190,7 @@ experiments/check_heralding_joint_words_on_planar_cubic_sat_rings.py	504
 experiments/check_hidden_addresses_of_three_device_clause_signatures.py	561
 experiments/check_hidden_affine_guide_queries.py	923
 experiments/check_hidden_bank_weights_and_scalar_readout.py	2202
+experiments/check_hidden_binary_flats_on_numbered_sat_rings.py	036
 experiments/check_hidden_coordinate_faces_of_planar_matching_sources.py	1773
 experiments/check_hidden_copy_indices_on_folded_star_supports.py	034
 experiments/check_hidden_even_exterior_marks_on_expanding_pivots.py	862
@@ -7253,6 +7307,8 @@ experiments/check_matched_components_at_the_clause_cutoff.py	1753
 experiments/check_matched_last_words_on_two_scope_socket_prints.py	996
 experiments/check_matched_ring_probes_for_planar_sat_witnesses.py	898
 experiments/check_matching_alias_rank_for_dense_gibbs_measurements.py	1865
+experiments/check_matching_deficiency_of_physical_conflict_trees.py	445
+experiments/check_matching_duality_on_two_cliques_and_isolates.py	040
 experiments/check_matching_energy_queries_on_sibling_restrictions.py	034
 experiments/check_matching_errors_in_four_lift_quartets.py	1805
 experiments/check_matching_offsets_on_four_lift_components.py	1748
@@ -7266,7 +7322,9 @@ experiments/check_microscopic_output_from_signed_row_queries.py	046
 experiments/check_minimal_independent_lists_for_signed_sat_mask_calibration.py	1950
 experiments/check_minor_bank_prices_after_a_returned_sat_feedback_set.py	038
 experiments/check_missing_corners_and_erased_signed_sat_cycles.py	868
+experiments/check_missing_matchings_in_numbered_half_clique_proof_leaves.py	159
 experiments/check_mixed_commuting_two_qubit_factors_on_signed_sat.py	2155
+experiments/check_mixed_corner_sat_prices_and_the_quarter_scope_center.py	670
 experiments/check_mixed_fibers_at_the_split_walk_boundary.py	2028
 experiments/check_mixed_grouped_thresholds_and_joint_corner_budgets.py	1973
 experiments/check_mixed_modulus_reference_hubs.py	297
@@ -7359,6 +7417,7 @@ experiments/check_one_received_site_on_independently_switched_sat.py	038
 experiments/check_one_shared_comparison_on_joined_fano_graph_parts.py	1619
 experiments/check_one_sided_pivot_costs.py	434
 experiments/check_one_signed_socket_switch_on_connected_sat.py	1654
+experiments/check_one_unmatched_aligned_cell_on_the_guarded_sat_template.py	438
 experiments/check_one_unpinned_count_for_a_four_cycle_precoloring.py	697
 experiments/check_one_withheld_cold_parity_on_signed_ladder_prints.py	1950
 experiments/check_open_star_currents_and_partial_occupation_reports.py	700
@@ -7371,6 +7430,7 @@ experiments/check_opposition_cost_on_exterior_triangles.py	1102
 experiments/check_optimal_bell_link_normalization_for_cubic_sat.py	702
 experiments/check_optimal_packet_event_readout.py	1126
 experiments/check_optimal_phases_of_two_overlapping_queries.py	705
+experiments/check_optimized_pivot_prices_on_the_dyadic_sat_schedule.py	670
 experiments/check_optimized_pivots_after_three_nearest_sat_repairs.py	710
 experiments/check_ordered_binary_temperature_profiles.py	1954
 experiments/check_ordered_clause_packets_on_planar_faces.py	715
@@ -7442,6 +7502,8 @@ experiments/check_physical_gate_graph.py	1824
 experiments/check_physical_gibbs_categories_in_the_endpoint_names.py	2119
 experiments/check_physical_gibbs_comparisons_on_signed_matching_sources.py	1680
 experiments/check_physical_parity_block_connectors.py	285
+experiments/check_physical_sat_matches_against_two_old_center_rules.py	438
+experiments/check_physical_sat_words_on_the_235_and_404_clause_sources.py	438
 experiments/check_physical_translations_and_sparse_replica_clusters.py	809
 experiments/check_physical_wildcard_expander_path.py	1711
 experiments/check_physical_word_fixed_by_a_reference_translation.py	1100
@@ -7649,8 +7711,10 @@ experiments/check_sat_bit_from_ordered_neutral_cycles.py	1827
 experiments/check_sat_from_projective_support_bits.py	005
 experiments/check_sat_loss_at_five_row_junctions.py	046
 experiments/check_satisfying_forest_pins_for_native_parities.py	971
+experiments/check_saved_odd_bits_in_complete_numbered_sat_words.py	670
 experiments/check_scalar_readout_from_the_signed_pauli_copies.py	038
 experiments/check_scale_free_affine_guides.py	923
+experiments/check_scope_dependent_nearest_ties_and_pivot_orientations.py	670
 experiments/check_scope_tile_disagreement_after_signed_sat_trims.py	1834
 experiments/check_scope_totals_and_signed_site_counts.py	1038
 experiments/check_scored_marker_broadcast.py	977
@@ -7672,6 +7736,7 @@ experiments/check_shared_corner_block_dictionary.py	299
 experiments/check_shared_corner_prefixes.py	1772
 experiments/check_shared_corner_recombination.py	895
 experiments/check_shared_matching_address_bit.py	1636
+experiments/check_shared_negations_on_matching_products.py	040
 experiments/check_shared_pivot_counts_on_regular_sat_sockets.py	037
 experiments/check_shared_resources_in_the_random_compact_cover.py	523
 experiments/check_sharp_critical_failure_window.py	1117
@@ -7691,6 +7756,7 @@ experiments/check_short_winding_repair_moment.py	1610
 experiments/check_sign_alignment_of_projective_field_scores.py	024
 experiments/check_sign_complete_guarded_pivot_stars.py	497
 experiments/check_sign_queries_for_odd_source_cells.py	2085
+experiments/check_signed_axes_in_the_fitted_sat_character_product.py	670
 experiments/check_signed_charge_moments_on_euler_pivot_rows.py	201
 experiments/check_signed_checks_on_minimal_tuple_permissions.py	319
 experiments/check_signed_closure_on_the_actual_regular_socket_lift.py	1240
@@ -7700,6 +7766,7 @@ experiments/check_signed_cut_or_clique_forest_on_ordinary_triples.py	088
 experiments/check_signed_degree_factor_prediction.py	1029
 experiments/check_signed_determinants_of_paired_scores.py	1030
 experiments/check_signed_dual_samples_for_the_robust_parity_reprint.py	046
+experiments/check_signed_fork_cycles_on_numbered_sat.py	036
 experiments/check_signed_four_phase_native_laps.py	2078
 experiments/check_signed_group_feedback_sets_on_numbered_sat_banks.py	033
 experiments/check_signed_literal_votes_on_matching_error_sources.py	1033
@@ -7790,6 +7857,7 @@ experiments/check_the_degree_fourteen_refutation_of_the_split_parity_square.py	2
 experiments/check_the_error_cost_of_short_clause_refutations.py	2152
 experiments/check_the_level_two_signed_triangle_on_printed_parity_squares.py	2223
 experiments/check_the_native_density_threshold_of_qhorn_repair.py	150
+experiments/check_the_selected_orientation_of_a_numbered_odd_sat_exterior.py	670
 experiments/check_the_three_atom_price_of_an_incorrect_sat_word.py	035
 experiments/check_the_two_sides_of_a_printed_sixteen_bit_parity.py	1103
 experiments/check_the_width_cap_for_inferred_pauli_parities.py	2178
@@ -7811,8 +7879,10 @@ experiments/check_three_gibbs_levels_on_adjacent_sat_restrictions.py	2109
 experiments/check_three_junction_winding_on_five_external_bits.py	1074
 experiments/check_three_lead_native_fano_junctions.py	1872
 experiments/check_three_loss_moments_on_affine_covers.py	1160
+experiments/check_three_matching_colors_at_full_native_repetition.py	1878
 experiments/check_three_patch_cycle.py	059
 experiments/check_three_pins_and_boundary_samples_on_four_cycle_precolors.py	2107
+experiments/check_three_projections_of_a_saved_folded_sat_word.py	670
 experiments/check_three_right_labels_on_two_copies_of_an_unsatisfiable_formula.py	1155
 experiments/check_three_shared_exterior_sites_in_signed_pivot_comparisons.py	572
 experiments/check_three_terminal_matching_exchanges.py	1749
@@ -7840,6 +7910,7 @@ experiments/check_twice_the_circumference_for_exact_winding_transport.py	1604
 experiments/check_twin_sat_banks_after_independent_trimming.py	1250
 experiments/check_two_anchor_allocations_for_flat_signed_ternary_clauses.py	409
 experiments/check_two_commuting_pauli_families.py	2160
+experiments/check_two_conflicts_on_the_signed_horn_prism.py	1878
 experiments/check_two_contact_fano_sampling.py	1879
 experiments/check_two_edge_ports_on_the_original_signed_pivot_rows.py	1177
 experiments/check_two_folded_masks_in_the_native_exterior_reveal_order.py	1122
@@ -7900,6 +7971,7 @@ experiments/check_weight_residues_on_paired_matching_pins.py	040
 experiments/check_weighted_cactus_and_theta_exact_cover.py	041
 experiments/check_weighted_horn_joins_with_many_hostile_local_targets.py	1884
 experiments/check_weighted_majority_on_one_joined_signed_sat_print.py	616
+experiments/check_when_one_old_sat_majority_needs_several_right_evaluations.py	670
 experiments/check_where_observation_noise_moves_the_named_sat_transition.py	662
 experiments/check_which_signed_targets_are_regular_on_joined_r10_limbs.py	1246
 experiments/check_whole_component_pivot_laws.py	1251
@@ -7918,6 +7990,7 @@ experiments/check_windowed_native_gates.py	1255
 experiments/check_witness_implications_between_residual_sat_computations.py	1256
 experiments/check_witness_sectors_of_explicit_clause_measurements.py	2159
 experiments/check_word_maps_for_anonymous_robust_reprints.py	152
+experiments/check_words_at_growing_physical_sat_matching_deficiency.py	445
 experiments/check_wrong_mark_forcing_on_the_truthful_folded_sweep.py	1115
 experiments/check_xor_character_bags_for_dpll_refutations.py	2152
 experiments/check_xor_output_parity_path.py	663
@@ -8010,6 +8083,7 @@ experiments/compiling_clauses_into_two_site_projections.py	363
 experiments/compiling_private_share_flows.py	052
 experiments/compiling_sat_to_cyclic_clause_tables.py	248
 experiments/complementary_minors_after_summing_private_sites.py	249
+experiments/complete_folded_prices_from_three_bipartite_horn_matchings.py	1878
 experiments/complete_graphs_on_two_folded_negative_sat_clauses.py	038
 experiments/completing_active_signs_with_unoriented_groups.py	250
 experiments/completing_balanced_physical_witnesses.py	045
@@ -8089,6 +8163,7 @@ experiments/counting_the_warm_signed_parity_reprint.py	1990
 experiments/counting_witnesses_from_coarse_physical_bits.py	295
 experiments/counting_witnesses_from_prime_field_scores.py	545
 experiments/coupled.py	298
+experiments/coupled_hidden_coordinates_on_three_choice_fork_rings.py	036
 experiments/coupled_ladder_selector_completion.py	2073
 experiments/coupled_two_qubit_tables_for_strict_pauli_lines.py	2224
 experiments/coupling_uniform_words_on_exterior_components.py	653
@@ -8787,6 +8862,7 @@ experiments/odd_permutation_cover_cutoffs.py	2240
 experiments/odd_residue_sums_on_physical_xor_prints.py	671
 experiments/odd_right_characters_from_recovered_signed_sat_domains.py	670
 experiments/odd_right_labels_for_conditioned_folded_sat_queries.py	1265
+experiments/odd_sat_prices_on_multiply_signed_scopes.py	670
 experiments/odd_square_crossings.py	1764
 experiments/odd_walk_certificates_for_two_masked_gibbs_queries.py	668
 experiments/offset_determinants.py	672
@@ -8835,6 +8911,7 @@ experiments/optimal_pairwise_moment_on_triple_products.py	703
 experiments/optimal_pivot_cost_on_parity_preserving_planted_companions.py	2040
 experiments/optimal_projected_labels_under_prescribed_sat_ring_matchings.py	1120
 experiments/optimal_source_words_from_regular_leaf_pairs.py	708
+experiments/optimized_pivot_prices_for_odd_sat_characters.py	670
 experiments/optimizing_affine_nae_with_parity_constrained_joins.py	709
 experiments/optimizing_parity_joins_on_nonplanar_comparisons.py	711
 experiments/optimizing_signed_star_loads_for_nae.py	052
@@ -8855,6 +8932,7 @@ experiments/ordinary_clause_covers_at_five_row_junctions.py	721
 experiments/ordinary_matroid_descent.py	1774
 experiments/ordinary_odds_reads_on_noisy_replica_sat_measurements.py	720
 experiments/ordinary_pairs_in_warm_syndrome_preparation.py	1942
+experiments/ordinary_sat_from_five_neighbor_conflict_components.py	445
 experiments/oriented_route_tensors.py	723
 experiments/oriented_source_cores_in_a_native_output_menu.py	620
 experiments/orienting_copied_pivots_without_the_partition.py	1235
@@ -8877,6 +8955,7 @@ experiments/pair_list_moments.py	733
 experiments/pair_projections_of_matchings_on_signed_horn_requests.py	1878
 experiments/pair_syndrome_pfaffians.py	047
 experiments/pair_transfer_gap_of_the_switch_scaffold.py	734
+experiments/paired_conflicts_on_the_prism_native_words.json	1878
 experiments/paired_core_counts_in_the_split_walk.py	1735
 experiments/paired_cutoff_transports_on_the_fano_cycle.py	1777
 experiments/paired_exterior_reveals_on_two_genuine_folded_masks.py	1122
@@ -8944,11 +9023,13 @@ experiments/physical_gibbs_comparisons_on_signed_matching_sources.py	1680
 experiments/physical_path_sign_erasure.py	1045
 experiments/physical_port_symmetries.py	758
 experiments/physical_replica_ports_on_the_bounded_occurrence_sat_meter.py	809
+experiments/physical_sat_words_from_one_unmatched_aligned_cell.py	438
 experiments/physical_selector_born_cuts.py	2170
 experiments/physical_signed_path_queries.py	1025
 experiments/physical_truth_density_barrier.py	1625
 experiments/physical_truth_star.py	1625
 experiments/physical_wildcard_expander_path.py	1711
+experiments/physical_words_from_logarithmic_sat_matching_deficiency.py	445
 experiments/physical_xor_parent_law.py	664
 experiments/physical_xor_tables_with_known_parents.py	760
 experiments/pin_broadcast.py	761
@@ -9149,6 +9230,7 @@ experiments/reading_corners_on_near_parity_systems.py	035
 experiments/reading_cyclic_order_from_native_sheet_permutations.py	1797
 experiments/reading_folded_correlations_without_parent_maps.py	2202
 experiments/reading_folded_sat_domains_after_support_erasing_trims.py	876
+experiments/reading_forbidden_flats_between_signed_fork_cycles.py	036
 experiments/reading_interior_minority_modes_of_native_clauses.py	038
 experiments/reading_isolated_verifier_bits_from_top_degree_blocks.py	867
 experiments/reading_missing_corners_from_folded_sat_cycles.py	868
@@ -9341,6 +9423,7 @@ experiments/sampling_quaternary_additions_with_repeated_registers.py	046
 experiments/sampling_separable_native_loss.py	270
 experiments/sampling_signed_projective_line_quartets.py	010
 experiments/sampling_sparse_klein_walsh_returns.py	1907
+experiments/sampling_test_graphs_for_bounded_negation_matching_circuits.py	040
 experiments/sampling_the_bipartite_hadamard_source.py	1907
 experiments/sampling_the_full_weighted_guard_cover.py	1692
 experiments/sampling_the_rank_one_walsh_source.py	1934
@@ -9352,6 +9435,7 @@ experiments/sampling_zero_valid_physical_parity_tables.py	727
 experiments/sat_bit_beyond_a_fixed_spacer_order.py	086
 experiments/sat_bit_from_ordered_neutral_cycles.py	1827
 experiments/sat_from_projective_support_bits.py	005
+experiments/sat_words_by_maximum_matching_deficiency.py	445
 experiments/satisfying_forest_pins_for_sparse_native_parities.py	971
 experiments/saturated_port_cuts.py	972
 experiments/saturation_clause_search.py	973
@@ -9463,12 +9547,15 @@ experiments/signed_guard_extensions.py	1032
 experiments/signed_helper_lap_orbits.py	1835
 experiments/signed_literal_votes_on_matching_error_sources.py	1033
 experiments/signed_nae_clause_orbits.py	052
+experiments/signed_nomination_conflicts_on_a_circular_ladder.py	1878
 experiments/signed_pair_summaries_on_affine_sat.py	1035
+experiments/signed_parity_rings_with_ternary_fork_requests.py	036
 experiments/signed_path_thermal_query_threshold.py	2105
 experiments/signed_population_classes_on_robust_row_inputs.py	1037
 experiments/signed_quotient_nae_lookahead.py	052
 experiments/signed_regular_circuits_for_antipodal_horn_words.py	918
 experiments/signed_row_covers_on_a_loose_clause_cycle.py	1252
+experiments/signed_sat_words_from_clause_variable_splits.py	445
 experiments/signed_source_core_sampling.py	1836
 experiments/signed_source_fit.py	1039
 experiments/signed_source_proposal.py	2084
@@ -9648,6 +9735,7 @@ experiments/three_hole_augmentations.py	041
 experiments/three_junction_winding_on_five_external_bits.py	1074
 experiments/three_lead_native_fano_junctions.py	1872
 experiments/three_loss_moments_on_affine_covers.py	1160
+experiments/three_matching_colors_on_a_bipartite_raw_no.json	1878
 experiments/three_nearest_evaluations_on_numbered_sat_banks.py	710
 experiments/three_nearest_sat_slot_words.json	710
 experiments/three_patch_cycle_layout.py	059
@@ -10574,6 +10662,7 @@ lean/IndependentPivotFlipPrice.lean	2040
 lean/IntactFrameSums.lean	037
 lean/MGGWireArcs.lean	1142
 lean/MGGWireRayleigh.lean	1142
+lean/MatchingHalfCliqueDual.lean	040
 lean/MovableComponentCapacity.lean	686
 lean/NativeMatchingGuardCuts.lean	1644
 lean/NoisyColdConditionals.lean	038
@@ -10674,6 +10763,7 @@ lean/ThreeDeviceVarianceCoefficients.lean	2215
 lean/TranslatedThermalMass.lean	1245
 lean/TransverseParityReadout.lean	526
 lean/TwoBankNativeCost.lean	038
+lean/UnmatchedRowsAndColumns.lean	040
 lean/WholeComponentClosure.lean	780
 lean/WholeComponentForestLaws.lean	1251
 lean/WithheldColdStarPrediction.lean	1950
@@ -10696,6 +10786,7 @@ passage/0738932675deefbd	1167
 passage/0747bb5146988ae5	636
 passage/079b845864b71b08	038
 passage/07c72f5eb31c8e47	1252
+passage/0827674aea30a116	445
 passage/083de301f829cb28	051
 passage/089554361bc2837c	296
 passage/096faee688b1ad9a	204
@@ -10776,6 +10867,7 @@ passage/26c1e9060f279c13	2097
 passage/27923a8bddd36bfc	1689
 passage/27faa3ca19acb24d	046
 passage/286386d588a76b02	148
+passage/2984ecf5be24058e	1878
 passage/29a65753e1bb5bfa	051
 passage/29b997dfb57c0c24	566
 passage/2a6df788b67aff9d	038
@@ -10847,8 +10939,10 @@ passage/43c358cabc11eaa7	1183
 passage/43dd52869dd1a712	784
 passage/44f9d1662f8b5337	097
 passage/45342784016c6269	1602
+passage/462c7be42c2e79be	1878
 passage/46db40efc9328c1b	039
 passage/47bde15b96cc926b	441
+passage/4982a66a78fe515a	040
 passage/499be3e53d9db2ce	2179
 passage/499c5e54471651b7	1192
 passage/49c165e3de42025a	046
@@ -10931,6 +11025,7 @@ passage/66f8b39d832e3a15	900
 passage/6716234a3e52bdcf	1947
 passage/6761f010d53b0cb0	2116
 passage/687dd44da1b02a68	1787
+passage/68cf28592ac50c52	1878
 passage/68d6c5c1aa477d46	192
 passage/69839ef7393f2743	467
 passage/69881ae32814a7b5	964
@@ -10951,6 +11046,7 @@ passage/6f216f42ba57fd5d	2216
 passage/6fc259ee1c8fbff7	2155
 passage/707dad512acbfb01	055
 passage/70b1232e8c7212a7	1679
+passage/70c24ead2c65ce37	040
 passage/710921152fdcc86a	066
 passage/7147422d247851f9	992
 passage/715f46ffb2fb4129	1105
@@ -10975,6 +11071,7 @@ passage/79b0af9c428afdde	1950
 passage/79f82dc9219663d1	1831
 passage/7a768faba0c422f3	051
 passage/7c2678e3062c3066	360
+passage/7c55ebae8f535806	036
 passage/7cb2b3cb4c54ece0	1261
 passage/7d2815e1a76e6c85	046
 passage/7da7509745a2c5c9	052
@@ -11011,6 +11108,7 @@ passage/8d02764d2c340c96	053
 passage/8d90f693fdcd752c	2206
 passage/8ddb9259d04002ce	996
 passage/8e50222fa2f9f090	430
+passage/8e66a1f8e38080e2	501
 passage/8eb8827542d23420	1036
 passage/8f19c9ca03f716d3	025
 passage/8f6815d80d868153	1247
@@ -11061,6 +11159,7 @@ passage/a039c2603c55b4f8	762
 passage/a16f533ca7421fc5	021
 passage/a17f603f56db4a79	1618
 passage/a1980ba9204a1d56	1004
+passage/a2f19bc63605e77c	040
 passage/a2f7c56d650c0527	152
 passage/a302c97c526e943f	1929
 passage/a347f34f1d2bf76b	166
@@ -11097,6 +11196,7 @@ passage/af150301917c9242	020
 passage/af1ed6684ae26066	793
 passage/af49a1e14b64c19a	634
 passage/affc9fb059dee8be	1742
+passage/b0be4838fc95b9e5	159
 passage/b109d3967d6b612d	269
 passage/b1cf90053344579a	1946
 passage/b1ea30234cb37ecc	1967
@@ -11117,6 +11217,7 @@ passage/b71ba4e149b45f6a	1949
 passage/b77ec01a8165fb26	140
 passage/b7e892a7f84e9b8d	605
 passage/b8e6f5ac35f12c84	497
+passage/b98b994c3159769d	438
 passage/b9f8adbe01b54f29	189
 passage/bc15c208268cb98f	1916
 passage/bc3608c816022564	1659
@@ -11170,14 +11271,17 @@ passage/d3b999cae7f6cd44	1968
 passage/d3ba63792bd5e919	1648
 passage/d4991fbd8a33516a	1866
 passage/d4dd444044e8545b	101
+passage/d508d2fdb44d4a5b	040
 passage/d567fcaedd7fd2ff	1250
 passage/d5cd8614974c0da8	1826
+passage/d5d0d1a2d19702b8	670
 passage/d6803aace42fcecf	038
 passage/d688b118a2b6abf0	053
 passage/d733ddc80d90f856	1869
 passage/d7a0ed57c795e0fb	420
 passage/d9082ac53822bd84	053
 passage/d92c8fce5d959e32	1752
+passage/d933cbc29774891f	1878
 passage/d93c77c057c411c2	1131
 passage/da0696c536a633e5	134
 passage/da483b8a248b81a3	1071
@@ -11199,6 +11303,7 @@ passage/e2ed929c79c5e27c	2003
 passage/e3702b16f5b1e5aa	1008
 passage/e4134a4423259e98	1690
 passage/e45b64418d69e598	1265
+passage/e52394f411f8753f	670
 passage/e52fb69a2bfec88f	1249
 passage/e5d0d3bf2c00a615	1654
 passage/e6297ff0fa1678d7	080
@@ -11223,6 +11328,7 @@ passage/ed0ea983a2a90b32	038
 passage/ee4eb084db1be997	059
 passage/ee58ed829f6d38d3	1061
 passage/eebbd691d4cef120	1978
+passage/ef619a5fd05b61bd	501
 passage/efdd8d13bafbe3a6	2185
 passage/f038d1fc31d888dd	2115
 passage/f09d6489a09c1902	228
@@ -11259,6 +11365,7 @@ passage/fd4d16dfa490d1ad	052
 passage/fdfd718487d3a7bc	076
 passage/fec800fe5dcdcb85	524
 passage/ff7d552d982bb77a	1964
+passage/ffa256bcf0513759	040
 research/INDEX.md	045
 research/activation-barrier.md	1266
 research/anchored-zero-reader.md	1267

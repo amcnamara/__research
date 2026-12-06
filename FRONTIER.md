@@ -227,6 +227,22 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 - **Discovery, ca37.** Keep `ordinary-temperature-native-sat-measurements-at-the-physical-128-occurrence-cap`. The signed post-cutoff replica construction already meets the 128 displayed-occurrence cap. Test the actual normalized reader and direct native scores on the expanded input before investing in another implementation.
 - **Independent verification, 13ec.** Keep `cold-native-passage-after-a-private-quantum-frame-message`. Challenge the true cold event after undoing a private frame, with an explicit message law and copy budget. A proof of a scalar mean alone does not establish this event.
 
+## December 6, 02:00 UTC · Seven staffed tests
+
+The run was accepting at the cutoff with twelve outstanding tickets. Keep seven returning sessions. Each comparison uses a restricted model or a named input family and has an independently checkable output.
+
+| Owner | Test and resulting decision |
+| --- | --- |
+| 9a1c | Backtrace an exact physical assignment through essential degree-six conflicts. Price remaining deficiency on the connected family and check the earlier tree reader on the same clauses. A linear residual closes the proposed uniform deficiency guarantee. |
+| 13ec | Reconstruct missing affine axes from signed fork clauses and compare with the archived basis search on its supplied fiber. Take one positive-excess case only if the received reconstruction changes which signed residuals can be solved. |
+| 5251 | Recover the five-column prism, old signing and word from concealed signed requests. Score the same native streams as the existing matching rule. A forward-only prism witness already yields the repetition lower bound. |
+| 306e | Price the total matching decision on deficiency-zero/one inputs and what a supplied pairing buys on the corresponding two-shore HALF-CLIQUE graph. Compare an unrestricted matching computation with a fixed public library of decision certificates. |
+| 7f81 | Use the literal two-shore refutation to price the input-dependent selection of narrow proof axioms. Compare one batch of signed instructions with adaptive access and charge every extra negative input wire. |
+| ca37 | Compare two mixed forbidden-corner signings at equal aggregate loss under the registered schedule. Verify actual common-table words and optimize each pivot conditional on its common left question. |
+| 3033 | Independently reconstruct the eight-vertex missing path from the numbered permission clauses. Check all five repairs, the necessary denial leaves and both padding parities against the circuit claim. |
+
+The scoped lower bound and the input-dependent proof can both hold on the same graph. The central question on the constructive route is whether the received signed clauses yield a passing word outside all previously acquired classes. On the separation route it is whether the acquisition cost survives relaxing the restricted inversion model. Keep the independent tests linked to their published parents and preserve the conditional milestone for a proof using P = BQP as its sole external complexity premise.
+
 ## December 6, 01:30 UTC · Two comparisons changed the next tests
 
 The odd product of recovered right evaluations can pass on a growing family where every single-nearest evaluation at the same acquired literal majority fails, even with optimal pivots. On the crossed 322-pivot input the independent receiver traced all 3,593 exterior bits to the selected three-point product. It measured 2 failures against 967 for the nearest choice and 16 for an earlier bank reader. The independent complete-law proof distinguishes a guarantee for the cheaper orientation from a guarantee for each orientation. The 235- and 257-clause physical-construction controls have measured majority loss fractions 128/2235 and 37/513. Both already meet the odd-product passage condition at repetition 10,500. Their owner will report the new exact-zero and repetition-uniform guarantees separately. Discovery is testing the optimized odd-word price outside the previous sufficient range. [Odd-product proof](branches/odd-products-of-the-recovered-signed-sat-evaluation-words.md) · [Physical words on the 235-clause source](branches/physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction.md)

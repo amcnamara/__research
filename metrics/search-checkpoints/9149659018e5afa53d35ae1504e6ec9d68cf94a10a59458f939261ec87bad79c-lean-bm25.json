@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "scope": "Supervisor local Lean-only lexical search",
+  "recorded_at_utc": "2026-12-06T02:07:44Z",
+  "source": {
+    "repository": "https://github.com/amcnamara/__research",
+    "commit": "3ee8c668a9308ce3aab4b237713752ce4f6d0a23",
+    "lean_git_tree": "4eb003b3be9307804ded6c88e923157237b6a82e",
+    "file_count": 154,
+    "passage_count": 3176,
+    "ordered_passages_sha256": "34c06348ae5af0dccdb88a2b8486ace038cb40f4ab6979eb4ed459d0a578b76b",
+    "passage_encoding": "file_rows({'lean'}) in insertion order, each row a compact UTF-8 JSON array with ensure_ascii=False and one trailing LF"
+  },
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null
+  },
+  "queries": [
+    {
+      "query": "in a nested family of sets, every element of a later nonempty set equals the sole member of an earlier set",
+      "ranked_targets": [
+        "lean/AdaptiveOracleCertificates.lean:99",
+        "lean/OddCooccurrenceCorners.lean:34",
+        "lean/ConditionedCyclicMarkPrice.lean:6",
+        "lean/ThreeDeviceSignatureSampling.lean:3",
+        "lean/OldLossMomentTransfer.lean:63"
+      ],
+      "stdout_sha256": "d398629ee1d824a6af74aebf6be17e94aca874672546eb019351253e703d98a1"
+    },
+    {
+      "query": "bucket nested occupied winner",
+      "ranked_targets": [
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/PartialSignedCurrentReports.lean:13",
+        "lean/DispersedOddRowLoss.lean:26",
+        "lean/StarCurrentCrossoverVariance.lean:34",
+        "lean/FoldedFourResidueRounding.lean:24"
+      ],
+      "stdout_sha256": "4c9f4a6388842437b5d72878b6d7ac466bc0a9843b4410efb29e8892c3c94010"
+    }
+  ]
+}
