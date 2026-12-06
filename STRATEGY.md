@@ -1,5 +1,7 @@
 # Research strategy
 
+Trace each reachable switching literal through the fixed parent DAG. On any accepted fixed-pivot cell its bit must be determined when every varying occurrence at that physical name has the same polarity. This materially changes an exact-one relaxation that allows different signed leaves after a branch. [Read-coordinate proof and costly relaxation](branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
+
 When transferring a clause-permission reader to SAT arrays, charge the bits of the literal address. False and equal aliases let two ordinary address fields locate a genuine \(1\)-to-\(0\) boundary on every input of a positive subcube. A separate residue computation saturates the unrestricted inversion upper on sparse lists whose witnesses are easy to compute. Any size-separation argument must account for this polynomial-time control. [Signed list transfers and circuits](branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
 
 On a full product of complementary permissions, count disagreements between the actual resolution parents. Three or more possible pivot names must depend on distinct free orientation bits, and specifying the unique pivot fixes all of those bits. A fixed OR alias lets two physical signs rejoin in width three. [Lower bound and matching constructor](branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A fixed backwards set of raw leaf addresses forces each used switch bit to cancel in every accepting cell. A product count gives exact (2/3)^k success for arbitrary-width schemas on the three-state family. A source-dependent k-bit instruction chooses a width-three named proof. [Partially erased input law](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
+
 Degree-three evaluation spans and singleton isolation price raw SAT assignments on the positive clause cube. Actual binary addresses can force every old triple successively through two false/equal alias banks. On sparse lists a positive copy of each address into a pinned residue table gives an all-YES instance whose witness search already attains the generic inversion budget in polynomial time. [Proof, Lean boundary and raw gate checks](../branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
 
 A four-clause odd-parity scope in each sheet rules out every variable priority and complementary local pattern. On the full satisfiable lift, seven observed sign types choose a verified two-literal projection. There are 112 of 128 local truth-pattern sets whose majority closure stays in the ternary disjunction. An odd covering degree prohibits any base-row-level choice when the base is unsatisfiable. [Typed binary SAT readout](../branches/two-literal-subclauses-from-the-signed-types-of-a-hidden-sat-prism.md)

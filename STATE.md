@@ -1,5 +1,7 @@
 # Research state
 
+With k independently empty, left-only or right-only incidences, the exact best success probability of a single original half-clique proof-address schema is (2/3)^k, even with unlimited width, length, sharing and inferred pivots. Width-three libraries achieve the optimal (3/2)^k exponential rate. The existing source-derived polynomial reader still returns complete proofs. [Exact partial-shore coverage](branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
+
 Returning a bounded-error SAT assignment takes \(\log_2 n+O(1)\) shared NOTs on positive proper-clause permissions, at unrestricted size. On ordinary \(m\)-row binary signed lists the cost is \(\log_2(m\log n)+O(1)\) at the stated length range with repeats. A growing sparse subfamily of distinct ordinary clauses attains the full bit-length bound on an all-YES cube with a uniform polynomial-time witness algorithm. [Representations, raw assignments and checks](branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
 
 One fixed width-three native proof handles every canonical matching–shore orientation using exactly one unnamed pivot per independent incidence. This number is optimal for one complete proof menu entry at any width. A K-entry menu with c omissions per entry covers at most K·2^(−2(rs−c)/3) of uniform orientations. [Exact native proof cost](branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)

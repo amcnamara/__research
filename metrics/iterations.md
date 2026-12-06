@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Unbounded pivot inference.** Signed 34a60b93 and f3e8a4e3. The physical proof bound passed 5,416 product tests. Two erased prints used a 74,901-line fixed proof and independently chosen 78,816/77,650-line proofs. Every nonempty cell fixed the 10, 14 or 9 raw switch addresses of its actual program. The four-pair parity control includes 41 words, above the exact physical cap 16. [Checker, full words and relaxation](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
+
 **Typed binary subclauses, December 6, 2026.** Signed 052da43b. All 4,096 old base words, 128 pattern sets, 81 independent deletion choices, 48 priority scores and growing covers through 1,240 rows. The 13,240,000-row replay gave raw 0/2/3. Both formats at cutoff 45 yielded 0 versus 56/64, with the independent fixed-pivot shortcut also 0. [Signed constructor and complete words](../branches/two-literal-subclauses-from-the-signed-types-of-a-hidden-sat-prism.md)
 
 **December 6, 2026 · Fixed shore proof.** Signed 04948e3d and 55a4b2d3. All sixteen six-vertex orientations used the same 82,460 lines. The common fourteen-vertex program replayed 433,593 lines on each of two maximal graphs. One genuine positive repair at each size passed every clause. [Complete source and signed controls](../branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)

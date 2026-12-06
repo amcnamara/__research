@@ -1,5 +1,7 @@
 # Research frontier
 
+Exponential libraries remain necessary on three-state shores even after all pivot names are erased. A genuine verifier that can select which conflicting raw permission clause to read may escape. Price that selection and test a fixed reverse-unit-propagation instruction stream on the same physical prints. [Rigid parent interface and achieved rate](branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
+
 The ordinary SAT address test attains the logarithm of the whole input length even with fixed-confidence errors. All 512 inputs on the 116-clause modular control gave the unique full 55-variable word from four NOTs. Distinct mobile rows are certified through quadratic row counts, while the proof at arbitrary longer lengths permits repetition. The dense all-distinct case requires its own count of feasible input weights. [Modular test and literal one-bit chains](branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
 
 Complementary shore choices admit one fixed polynomial parent DAG with the minimum rs unnamed pivots. On independent raw edge changes every connected set of accepted masks uses one fixed pivot path. Price a menu at uniform partially erased orientations (00,01,10), including arbitrary width and arbitrarily many inferred pivots. [Complementary versus downward-closed permissions](branches/one-numbered-resolution-proof-for-all-complementary-shore-edges.md)
