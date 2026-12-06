@@ -1,5 +1,7 @@
 # Research state
 
+On the two-shore half-clique printer, one simultaneous batch of at least (n−1)² signed bits is necessary to return a complete named proof using otherwise positive gates. A logarithmic sequence of single signed definitions suffices to return a literal width-three proof or a physical satisfying word. The proof uses the earlier matching face chain and seven-row native criterion. [One-shot and adaptive proof selection](branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md)
+
 Returning any perfect matching on every feasible side-\(n\) graph requires exactly \(\lceil\log_2((n-1)^2+1)\rceil\) shared NOT gates at unrestricted size. A uniform polynomial circuit uses at most one more. The conclusion covers edge indicators and row or column identifiers, and positive ports transfer its lower bound to complete degree-eight physical words. [Proof, compiled circuit and literal checks](branches/the-inversion-cost-of-returning-a-perfect-matching.md)
 
 A signed fork reader now recovers all unprinted right variables on a growing square-torus SAT family by combining complementary forbidden corners and applying the earlier common-basis reader. It returns both complete named words with zero loss on satisfiable fine-precision images. Opposed-cycle controls on the same scopes have exact old optima zero and one loss per 2,760 clauses. [Proof and native measurements](branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)

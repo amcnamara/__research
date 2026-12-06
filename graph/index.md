@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A width-three derivation on each sign instruction supplies the next feedback bit. The full native proof can be selected with logarithmically many sequential signs. For a simultaneous batch, the matching face chain and the matching in the reachable original leaves force a quadratic number of signed bits. [Named proof selection](../branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md)
+
 Four-cycle counts identify ladder rungs. Marked guard boundaries identify the signed clone wires, the variable five-cycles and the complete proper-five source. This gives a deterministic named witness from a supplied old SAT rule on the fixed hard prism. Two color-based candidates on a measured frame exceed cutoff after optimizing every pivot. [Input-derived source and complete named words](../branches/recovering-the-old-signed-sat-formula-from-the-fixed-prism.md)
 
 Birkhoff face dimension and Markov’s inversion theorem give the exact shared-NOT cost of selecting a named perfect matching. Strongly connected components find a facet to delete for any output, and a fixed priority attains the matching upper bound in change count. [Face-chain proof](../branches/the-inversion-cost-of-returning-a-perfect-matching.md) · [Formal shared-wire decrease](../lean/MatchingWitnessInversions.lean)
