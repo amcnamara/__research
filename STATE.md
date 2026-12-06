@@ -1,5 +1,7 @@
 # Research state
 
+The matching error sampler now uses only perfect and one-short inputs. On the corresponding HALF-CLIQUE graphs, a supplied pairing gives a polynomial AND/OR decision circuit on the positive permissions. A fixed menu covering the unique balanced cliques requires exponentially many pairings even when it may use present edges. [Adjacent ranks, transversal capacity and exhaustive tests](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
+
 The original numbered half-clique host now has a width-three refutation on every negative of the two-clique matching restriction and a complete physical satisfying word on every positive. Independently, one conditional colouring covers a joined five-cycle even when its chromatic number equals the requested clique size. Two joined five-cycles defeat every such single split. [Source-derived proofs and verified repairs](branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
 
 Five-neighbor SAT at up to five aligned uses now admits an exact physical witness on every satisfiable source whose cell–conflict-component matching deficit is logarithmic per connected component. The ordinary-clause encoding preserves maximum deficiency over all clause subsets. A connected growing positive has deficit $t$ on $5t+4\,2^t$ cells. [Compilation and exact parameter](branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md) · [Executable model backtrace](branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md)

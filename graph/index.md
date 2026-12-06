@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A maximal balanced Hall obstruction contains the low-rank orbit used for amplification and has deficiency one. The exact-deficiency installation then leaves a covering matching in the whole graph complement on both labels. With a supplied pairing, a dual of 2-SAT reachability reads positive edge bits using AND/OR alone. [Proof and literal gate checks](../branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
+
 Match a graph's visible nonedges to acquire colour classes and extract all sorter and permission facts from the original ternaries. Width three suffices on the two-shore restriction and on a one-split class with a positive colouring gap. [Half-clique proof and satisfying-word construction](../branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
 
 The local literal representation of a bipartite conflict component exists on a tree exactly under pendant and false-twin reduction. Every such component contributes one free matching variable. Contracting the local trees preserves the indexed maximum deficiency and permits an ordinary model backtrace using Szeider's parameter. [All-subset proof](../branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md) · [Ordinary and physical assignments](../branches/backtracing-sat-words-at-growing-physical-matching-deficiency.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+Price a supplied pairing by the actual threshold cliques it can select. One vertex per pair and the compulsory unpaired vertex give a sound decision for arbitrary pairings. A public maximum matching in the complement supplies an exact choice on the adjacent-rank family. [Monotone implication test and acquisition](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
+
 Compare the monotone complexity of selecting a proof layout with the width of a proof after that selection. Maximum matching in the visible missing edges supplies either an optimal colouring or a maximum clique on bipartite complements. This gives an actual complete restricted proof generator to test against shared negation bounds. [Numbered two-shore construction](branches/width-three-coloring-refutations-of-the-original-numbered-half-clique-clauses.md)
 
 Price the matching deficit after splitting each signed root into components of conflicting physical terms. This produces zero on the 235-clause construction where coherent matching leaves 23 cells exposed. A six-cycle of actual conjunctions rules out a tree of binary clauses with one literal per term. The current degree-five constructor handles arbitrary incidence width at logarithmic physical deficit. [Representation and six-cycle boundary](branches/preserving-matching-deficiency-in-physical-sat-conflict-trees.md)
