@@ -113,6 +113,11 @@ def gram_inequalities(tests):
 def feasible_vectors(tests, margin, *, step_cap=None):
     """Rational projections have a polynomial cutoff, also on an infeasible input."""
     names, inequalities = gram_inequalities(tests)
+    return feasible_gram_vectors(names, inequalities, margin, step_cap=step_cap)
+
+
+def feasible_gram_vectors(names, inequalities, margin, *, step_cap=None):
+    """Unit diagonal and rational off-diagonal halfspaces with squared normal norm at most four."""
     n = len(names)
     coords = tuple(combinations(range(n), 2))
     eps = (margin/16)**2
