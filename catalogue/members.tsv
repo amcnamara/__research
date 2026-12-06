@@ -2568,6 +2568,7 @@ branches/bipartite-bonds-for-the-named-spin-pair.md	176
 branches/bipartite-circuit-readouts.md	177
 branches/bipartite-cut-fields.md	178
 branches/bit-cost-and-wrong-divisors-of-the-public-signed-sat-count-reader.md	179
+branches/blind-frame-replay-on-the-five-copy-signed-sat-inputs.md	1643
 branches/blind-parity-bases-on-sources-where-every-witness-is-near-parity.md	180
 branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md	1648
 branches/boolean-search-inside-recognizable-quaternary-addition-networks.md	046
@@ -3155,6 +3156,7 @@ branches/guarded-color-energy.md	494
 branches/guarded-fiber-contraction.md	052
 branches/guarded-parity-recourse.md	495
 branches/guarded-residual-width.md	1618
+branches/guarded-sat-splits-and-a-single-unmatched-four-request-cell.md	438
 branches/guarded-syntactic-proofs-for-piecewise-polynomial-gate-names.md	496
 branches/guarding-all-four-critical-corners-before-pivot-selection.md	497
 branches/half-clique-on-one-almost-regular-degree-sequence.md	041
@@ -3423,6 +3425,7 @@ branches/mixed-square-matching-phases.md	1760
 branches/mod-seven-pair-bases.md	1617
 branches/modular-ground-counts.md	628
 branches/modular-principal-isolation.md	046
+branches/monotone-matching-between-two-edge-count-layers.md	040
 branches/monotone-pin-feasibility-with-a-public-edge-count.md	040
 branches/monotone-quantum-decisions-on-succinct-dense-completions.md	2184
 branches/moving-between-conditioned-matchings.md	1761
@@ -5023,6 +5026,7 @@ case/w-phase	1918
 case/w-trees	492
 case/w-triangle	1416
 case/w-xor	270
+decision/a-binary-fork-projection-solves-the-growing-two-link-expander	036
 decision/a-marked-cographic-syndrome-selects-an-antipodal-horn-word	053
 decision/accept-and-correct-bell-link-syndromes-on-cubic-exact-one	291
 decision/accepted-ordered-two-sheet-inputs-with-misleading-sibling-kernels	034
@@ -5041,6 +5045,7 @@ decision/aggregate-noisy-edges-between-certified-cubes	2152
 decision/aggregate-xor-contraction-on-repeated-strict-pauli-lines	2224
 decision/all-affine-bases-balanced-decision	055
 decision/all-cycle-relaxation-fails-on-every-hard-no-orientation	1027
+decision/all-divisor-bit-cost-of-the-old-signed-multiplicity-reader	179
 decision/all-exact-named-pauli-row-representations-on-complete-print	2156
 decision/all-exact-one-words-after-triangular-refinement	384
 decision/all-inactive-matching-guards-at-the-degree-scale-of-sat	1863
@@ -5227,6 +5232,7 @@ decision/conditional-fair-donor-bit-in-the-retained-folded-rowspace	1111
 decision/conditional-native-loss-from-exposed-affine-socket-history	633
 decision/conditional-noise-law-of-balanced-pivot-interpolation	260
 decision/conditional-pivot-gram-fails-at-logarithmic-depth	266
+decision/conditional-t-join-on-many-shared-signed-horn-orientations	1884
 decision/conditioning-low-rank-observations-in-the-regular-sat-lift	268
 decision/confirmed-uptake-of-numbered-initialization-on-the-connected-pilot	095
 decision/connected-inverse-repetition-density-retains-the-native-fork-gap	349
@@ -5517,6 +5523,7 @@ decision/enumerate-compact-exterior-components-of-hard-stars	368
 decision/equivariant-four-corner-passer-entropy	847
 decision/euler-reorientation-defeats-the-literal-vote	931
 decision/every-balanced-induced-row-set-is-small-on-the-complete-socket-inventory	163
+decision/every-five-neighbor-cell-family-passes-at-moderate-repetition	445
 decision/every-global-favored-pin-matching-can-fail-on-satisfiable-rings	1128
 decision/every-radius-of-the-optimal-exterior-cut-can-fail	212
 decision/exact-affine-heat-bath-on-all-signed-marks	1947
@@ -5792,7 +5799,9 @@ decision/flexible-seat-first-handback-test-of-signed-folded-initialization	1400
 decision/formal-centered-wire-sum-from-true-old-minimum	1123
 decision/formal-heterogeneous-bank-budget-at-96390	062
 decision/formal-supporting-line-for-the-fifteen-trial-bank	062
+decision/four-active-uses-before-identification-can-already-be-unsatisfiable	438
 decision/four-affine-phases-on-high-girth-four-site-cells	440
+decision/four-choice-matching-on-five-distinct-neighbor-cells	445
 decision/four-clause-cores-with-one-exterior-contact-give-word	051
 decision/four-factor-native-word-with-mixed-strict-pauli-directions	2155
 decision/fourier-radius-fails-on-attainable-even-star-code	1915
@@ -5913,6 +5922,7 @@ decision/loss-rank-reprint-with-free-named-bits	941
 decision/many-different-boundary-parities-give-one-high-width-word	1619
 decision/marked-plat-certificates-for-alternating-group-colorings	2240
 decision/match-complete-energy-queries-on-sat-restriction-edges	1828
+decision/match-distinct-fork-requests-after-recovering-the-old-signed-input	354
 decision/matched-last-service-solves-an-expanding-two-scope-sat-family	996
 decision/matching-pins-at-one-public-edge-count-residue	040
 decision/matching-prefix-ancestor	1846
@@ -6051,6 +6061,7 @@ decision/obtain-passing-pairs-after-a-particular-feedback-extension-is-infeasibl
 decision/obtain-repairable-affine-charts-from-measured-clifford-circuits	2154
 decision/occurrence-sensitive-native-prices-for-the-same-q-horn-repair	150
 decision/odd-folded-right-words-agree-at-zero-noise	1265
+decision/odd-products-of-saved-signed-evaluations-under-the-full-inventory-premise	670
 decision/odd-residue-transcripts-on-the-physical-mean-gap	671
 decision/odd-walk-certificates-for-correlated-thermal-queries	668
 decision/odds-calibration-for-noisy-conditional-cold-search	1094
@@ -6076,6 +6087,7 @@ decision/one-physical-trit-or-counted-prefix-binds-sparse-wire-errors	1399
 decision/one-pivot-opens-signed-pair-windows	692
 decision/one-random-public-hash-of-the-paired-score	013
 decision/one-received-exterior-site-balances-nonconstant-selected-banks	038
+decision/one-shared-paid-orientation-resolves-every-coupled-r-ten-target	870
 decision/one-sided-pivot-pins-remove-private-submodularity-obstructions	434
 decision/one-signed-determinant-aggregate-misses-the-score-hash	1030
 decision/one-truthful-affine-fiber-misses-genuine-marked-certificate	1115
@@ -6091,6 +6103,7 @@ decision/optimal-all-bell-link-probability-of-planar-cubic-source	702
 decision/optimal-old-cuts-generate-full-odd-degree-projective-laws	2002
 decision/optimal-product-quantum-steering-of-cubic-witness-states	2190
 decision/optimal-width-two-total-witness-search	410
+decision/optimum-over-signed-safe-matching-frames-equals-old-max-sat	1643
 decision/optional-resets-after-permutation-stretches	1736
 decision/ordered-packets-on-faces	1380
 decision/ordinary-128-occurrence-sat-meter-at-fixed-physical-weight	719
@@ -6132,6 +6145,7 @@ decision/passing-word-boundary-for-each-extra-ternary-relation	064
 decision/passive-fallback-comparator-decides-sat	320
 decision/passive-measured-gibbs-reports-realize-noisy-parity	2020
 decision/passive-numerical-labels-need-quantitative-separation	320
+decision/pause-the-funded-november-word-and-replay-window	1402
 decision/perfect-euler-sector-and-two-exterior-factors	201
 decision/perfect-words-on-the-supplied-folded-code-list	077
 decision/phase-contraction-on-signed-planar-cubic-exact-one	284
@@ -6176,6 +6190,7 @@ decision/price-the-constructor-first-basis-row-before-any-cold-pins	1109
 decision/price-the-total-critical-row-deficit	259
 decision/price-the-true-least-horn-relaxation	1124
 decision/price-three-nearest-folded-repairs-before-freeing-the-pivots	035
+decision/price-tree-fork-requests-before-comparing-original-matching-deficiency	036
 decision/prime-characteristic-certificates-for-gate-degree	1234
 decision/printed-prefix	1633
 decision/prior-entanglement-for-a-folded-right-pair	2189
@@ -6279,6 +6294,7 @@ decision/rephased-exteriors-defeat-a-fixed-signed-matrix-menu	908
 decision/require-a-count-dependent-native-readout-and-literal-cutoff-on-the-same-input	1410
 decision/resample-complete-component-failures	2071
 decision/residual-decision-to-residual-decision-correctness	1256
+decision/resume-signed-frame-and-native-word-tests-within-the-five-hour-admission-window	1402
 decision/retain-the-archive-check-after-reviewing-ten-research-proposals	1409
 decision/retain-the-numbered-constructor-after-the-funded-witness-free-check	1405
 decision/retained-honest-error-equations-price-next-donor-on-one-layout	1113
@@ -6293,6 +6309,7 @@ decision/round-two-exterior-pair-blocks-to-score-both-native-words	877
 decision/rounding-imperfect-singleton-word-moments-at-finite-level	956
 decision/row-count-for-a-faithful-folded-code-printer	1140
 decision/row-dependent-opposition-and-compact-native-readout	051
+decision/safe-matching-native-verdict-depends-on-the-old-variable-frame	1861
 decision/same-layout-wait-to-a-polarized-native-pass	1133
 decision/same-level-equivalence-of-quantum-and-classical-clause-moments	749
 decision/same-wide-pauli-parities-opposite-native-outcomes	2187
@@ -6358,6 +6375,7 @@ decision/small-trellis	1073
 decision/soft-chain	046
 decision/sound-comparison-certificates-on-all-solution-counts	2118
 decision/source-reach-of-uniform-component-words-on-the-compact-cover	523
+decision/sparse-and-dense-edge-layers-force-the-ordinary-monotone-matching-test	040
 decision/sparse-bank-counting-preserves-a-logarithmic-power-of-components	051
 decision/sparse-fourier-characterization-of-reusable-xor	1917
 decision/sparse-matching-layout	754
@@ -6443,6 +6461,7 @@ decision/two-antipodal-nomination-patterns-per-region-retain-the-native-sat-gap	
 decision/two-bank-conflicts-construct-a-word-but-miss-incompatible-global-majorities	038
 decision/two-characters-and-rounding-a-four-residue-profile	1398
 decision/two-copies-do-not-force-a-width-three-witness	1155
+decision/two-edge-conflicts-recover-an-old-horn-word-before-microscopic-replay	1878
 decision/two-empty-faces-give-exact-physical-scores	007
 decision/two-gram-recovery-on-euler-reoriented-exterior	908
 decision/two-input-charts-miss-the-full-retained-thermal-law	1178
@@ -6774,6 +6793,7 @@ experiments/check_binary_matching_signatures_of_cubic_sat_witnesses.py	1653
 experiments/check_binary_parity_queries_before_physical_ac0.py	047
 experiments/check_binary_state_updates_on_the_native_gap.py	173
 experiments/check_binding_alias_errors_with_one_physical_trit.py	175
+experiments/check_blind_frame_transport_on_the_two_link_sat_prints.py	1643
 experiments/check_blind_weak_starts_and_actual_native_draws_on_signed_folded_sat.py	095
 experiments/check_bond_port_support_on_closed_additions.py	046
 experiments/check_boolean_formulas_in_one_quaternary_tree.py	046
@@ -7240,6 +7260,7 @@ experiments/check_modes_of_whole_component_failure_priors.py	2117
 experiments/check_modular_queries_writing_robust_clause_lists.py	479
 experiments/check_monogamy_on_expanding_pauli_clause_blocks.py	2163
 experiments/check_monotone_decisions_from_succinct_interval_masks.py	2184
+experiments/check_monotone_matching_between_two_edge_count_layers.py	040
 experiments/check_movable_charges_and_unchanged_compact_parity_data.py	773
 experiments/check_multilinear_lifts_of_two_state_decisions.py	192
 experiments/check_named_affine_couplings_at_balanced_pivots.py	680
@@ -7301,6 +7322,7 @@ experiments/check_numerical_sign_queries_on_the_full_temperature_curve.py	2037
 experiments/check_occupation_from_a_local_dirichlet_bound.py	1161
 experiments/check_odd_bases_on_signed_source_clauses.py	1763
 experiments/check_odd_residue_sums_on_physical_xor_prints.py	671
+experiments/check_odd_right_characters_on_two_numbered_sat_prints.py	670
 experiments/check_odd_right_labels_on_the_zero_noise_folded_sat_test.py	1265
 experiments/check_odd_walk_certificates_for_two_masked_gibbs_queries.py	668
 experiments/check_offspring_weights_for_the_native_split_walk.py	2066
@@ -7355,6 +7377,7 @@ experiments/check_overlapping_conjunctions_on_the_full_native_gap.py	499
 experiments/check_overlapping_matching_error_patches.py	1678
 experiments/check_overlapping_quaternary_residue_periods.py	046
 experiments/check_packed_bases_on_the_physical_xor_path.py	729
+experiments/check_packed_two_edge_horn_words.py	1878
 experiments/check_packing_extreme_pivot_profiles.py	731
 experiments/check_padded_old_marginals.py	246
 experiments/check_padded_xor_physical_completion.py	254
@@ -7370,6 +7393,7 @@ experiments/check_paired_hard_blocks_on_the_physical_path.py	2075
 experiments/check_paired_native_means_on_numbered_sat_exteriors.py	1122
 experiments/check_paired_winding_at_native_junctions.py	1612
 experiments/check_parity_choices_and_matching_slices_on_two_scope_sat.py	533
+experiments/check_parity_frames_on_two_link_sat_sources.py	036
 experiments/check_parity_scores_at_five_row_junctions.py	480
 experiments/check_parity_weight_of_the_planar_cubic_sat_tensor_bank.py	1116
 experiments/check_parsimonious_tubes_for_planar_cubic_sat.py	310
@@ -7910,6 +7934,7 @@ experiments/clique_counts_with_early_exit_layers.py	1985
 experiments/clique_permissions_on_a_three_occurrence_cover.py	041
 experiments/clique_pricing_controls_on_balanced_numbered_sat_stars.py	799
 experiments/closed_signed_laws_of_compact_components.py	780
+experiments/closing_five_occurrence_guarded_sat_split_profiles.py	438
 experiments/closure_pricing_on_capped_signed_sat_quartets.py	799
 experiments/coarse_xor_parent_bridges.py	759
 experiments/coded_clause_transport.py	219
@@ -8000,6 +8025,7 @@ experiments/conditioning_dimer_face_parities.py	1663
 experiments/conditioning_left_moments_for_gap_sat.py	265
 experiments/conditioning_one_pivot_in_signed_pair_windows.py	692
 experiments/conditioning_the_three_points_of_a_projective_line.py	008
+experiments/conflict_pair_horn_native_words.json	1878
 experiments/congruence_cable_cutoffs.py	2240
 experiments/congruence_classes_on_the_cold_selector_torus.py	369
 experiments/connected_dilution_of_a_signed_ternary_fork_source.py	349
@@ -8852,6 +8878,7 @@ experiments/parallel_residual_boundaries.py	2207
 experiments/parent_conditioned_xor_pairs.py	537
 experiments/parity_check_relaxation_for_matching_errors.py	137
 experiments/parity_directions_for_weighted_native_loss.py	739
+experiments/parity_frames_on_two_link_sat_sources.py	036
 experiments/parity_oracle_separation.py	740
 experiments/parity_ports.py	741
 experiments/parity_scores_at_five_row_junctions.py	480
@@ -10781,6 +10808,7 @@ passage/3ce8093bc57928b5	114
 passage/3d1194454d88700f	2050
 passage/3dda497f50f01d21	383
 passage/3e1f5cf7653a590c	1722
+passage/3e3cd57b7a2b7cad	036
 passage/3e989b5c1aef06ec	883
 passage/3f0ce9e779de6d1a	558
 passage/3fc5455d3a91a112	1677
@@ -10821,6 +10849,7 @@ passage/4ed2d4f0415c3bf1	1234
 passage/4edbbc787bcd304c	870
 passage/4ff0207c92c51500	1812
 passage/50278862721e2d4e	2203
+passage/502fb23b354f5736	040
 passage/505fe45603be4ad3	1678
 passage/51cf0100f170e93f	715
 passage/51e138463ea7b91d	034

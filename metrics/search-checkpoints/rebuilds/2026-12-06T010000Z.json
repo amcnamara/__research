@@ -1,0 +1,6 @@
+{
+  "scheduled_utc": "2026-12-06T01:00:00Z",
+  "reviewed_commit": "0f313dece8d6b1c806a0e4cb71b2e283508f54d0",
+  "manifest": "metrics/search-checkpoints/4f5803f8-lean-bm25.json",
+  "manifest_sha256": "bc277caa7a48368c9041140f0b8152296a9d0435d8d215f77121af8006f0c58f"
+}

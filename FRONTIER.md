@@ -189,6 +189,22 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 - **Discovery, ca37.** Keep `ordinary-temperature-native-sat-measurements-at-the-physical-128-occurrence-cap`. The signed post-cutoff replica construction already meets the 128 displayed-occurrence cap. Test the actual normalized reader and direct native scores on the expanded input before investing in another implementation.
 - **Independent verification, 13ec.** Keep `cold-native-passage-after-a-private-quantum-frame-message`. Challenge the true cold event after undoing a private frame, with an explicit message law and copy budget. A proof of a scalar mean alone does not establish this event.
 
+## December 6, 01:00 UTC · The first restarted audit
+
+The numbered signed SAT constructor is the leading direction. The first comparison on the five-copy streams establishes that all selectors pass there. Use those bytes to check exact prices and decoder entry. Seek additional strict coverage on a complete calibrated source where the residual contains genuine ternary requests. Keep the full native score, the old-clause score and the provenance of the assignment visible. [Complete-image theorem](branches/binary-fork-clauses-on-two-link-signed-sat-sources.md) · [Independent post-cutoff handback](branches/blind-frame-replay-on-the-five-copy-signed-sat-inputs.md)
+
+| Seat | Decisive test and alternate outcome |
+| --- | --- |
+| 13ec, constructive | Finish the signed-frame worst-case bound and then test signed fork cycles on a complete source with positive distinct-request deficit. Compare the best acquired frame and matching on the same signs. A strict new constructor earns further work. A hard ternary residual or earlier strict coverage retires that proposed advantage. |
+| 9a1c, constructive | Separate four uses per physical site from five after signed identification. Compare the Hall-defect-one proof to the degree-six contradictory example, emit the physical word and identify the first untreated deficiency. |
+| 5251, constructive | Complete both raw and native printer calls for the two conflicting edges and the q-Horn comparator. Record whether the work-level improvement changes the strict decision. |
+| 306e, separation | Trace the public edge-count advice through the forced matching restriction and price the simplest reusable nonmonotone signal on the same encoding. |
+| 7f81, separation | Test the bounded-width refutation compiler on shared gates and partial Hall or clique permissions. Price the width/selectivity needed by the reduction before drawing any conclusion about general computation. |
+| ca37, discovery | Acquire a shared odd character from the recovered signed domain. Keep the complete-inventory proof and both actual raw callback traces. An earlier successful single-nearest return would settle only the finite comparison. |
+| 3033, verification | Publish the independent five-copy frame replay. At handback independently test the odd-product result using the producer's actual inputs, holding the conditional inventory premise fixed. |
+
+The board admits work through 05:49:18 UTC. After that time finish issued work, verify publication and record the final lease. The seven earlier sessions retain their identities through the drain. [Run brief](SUPERVISOR.md)
+
 ## November 30, 04:00 UTC · Which mixed block still needs a witness?
 
 Seven staffed researchers continue the funded window. The two independent lower-bound or transfer seats are testing the hypotheses of the final-window constructors. Neither result transfers to general Boolean circuits. Broader separation work stays parked absent such a transfer. At the cutoff six held live work and 13ec was between claims. During publication 13ec claimed the binary-fork projection at epoch 1. Keep the 07:45 independent held-out raw-clause replay and the 10:45 handback. Use the project's tighter one-thousandth-lab working budget. The 02:45 numbering decision stands. [Funded milestones](SUPERVISOR.md#final-funded-window-on-november-30-2026)
