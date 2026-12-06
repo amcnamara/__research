@@ -2,6 +2,8 @@
 
 from collections import Counter
 from dataclasses import dataclass
+from itertools import groupby
+from math import gcd
 
 from check_sat_loss_at_five_row_junctions import print_native
 from exact_exterior_sign_balance_on_the_complete_pivot_reduction import DEGREE
@@ -136,6 +138,19 @@ def registered_block_lengths(pivots, *, separated=False, replication_power=4):
     return tuple(_sizing_lengths(pivots, DEGREE, minimum, replication_power))
 
 
+def private_support_divisor(source):
+    """If each support has two private names, every accepted block has constant support."""
+    supports = {}
+    sequence = []
+    for i in range(0, len(source.rows), 30):
+        support = frozenset(abs(v) for _, a, b in source.rows[i:i+30] for v in (a, b))
+        sequence.append(supports.setdefault(support, len(supports)))
+    multiplicity = Counter(v for support in supports for v in support)
+    if any(sum(multiplicity[v] == 1 for v in support) < 2 for support in supports):
+        return None
+    return gcd(*(sum(1 for _ in run) for _, run in groupby(sequence)))
+
+
 def full_block_quotients(source, lengths=None, *, separated=False, replication_power=4):
     """Yield (copy count, signed Quotient) before any search for a passing word.
 
@@ -149,9 +164,12 @@ def full_block_quotients(source, lengths=None, *, separated=False, replication_p
     if lengths is None:
         lengths = registered_block_lengths(len(pivot_ids), separated=separated,
                                            replication_power=replication_power)
+    divisor = private_support_divisor(source)
     for length in lengths:
         if type(length) is not int or length <= 0 or len(pivot_ids) % length:
             raise ValueError("each candidate must be a positive divisor of the pivot count")
+        if divisor is not None and divisor % length:
+            continue
         blocks = [pivot_ids[i:i+length] for i in range(0, len(pivot_ids), length)]
         try:
             quotient = recover(source.rows, blocks, designated_pivots=pivot_ids)

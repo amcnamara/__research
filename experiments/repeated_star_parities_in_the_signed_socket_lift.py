@@ -176,17 +176,34 @@ def recover(rows,pivot_blocks, *, designated_pivots=None):
     if (not blocks or not blocks[0] or len({len(b) for b in blocks})!=1
             or len(set(members))!=len(members) or set(members)!=set(grouped)):
         raise ValueError("expected an equal-size partition of the received pivots")
-    names,masks = star_matrix(grouped)
-    signatures = independent_cloud_signatures(len(names), copy_differences(masks, blocks))
-    clouds = {}
-    types = {}
-    for name, signature in zip(names, signatures, strict=True):
-        types[name] = clouds.setdefault(signature,len(clouds)+1)
+    def support(pivot):
+        return frozenset(abs(v) for _, a, b in grouped[pivot] for v in (a, b))
+
+    same_support = True
+    for block in blocks:
+        if len(block) > 1:
+            first = support(block[0])
+            if any(support(v) != first for v in block[1:]):
+                same_support = False
+                break
+    if same_support:
+        # The difference space is zero. Its unit columns give singleton clouds in name order.
+        names = sorted({abs(v) for group in grouped.values() for _, a, b in group for v in (a, b)})
+        types = {name: i for i, name in enumerate(names, 1)}
+        cloud_count = len(names)
+    else:
+        names, masks = star_matrix(grouped)
+        signatures = independent_cloud_signatures(len(names), copy_differences(masks, blocks))
+        clouds = {}
+        types = {}
+        for name, signature in zip(names, signatures, strict=True):
+            types[name] = clouds.setdefault(signature, len(clouds)+1)
+        cloud_count = len(clouds)
     signs = {}
     neighbors = defaultdict(list)
     prototypes = []
     for i,block in enumerate(blocks):
-        base_pivot = len(clouds)+1+i
+        base_pivot = cloud_count+1+i
         expected = None
         for pivot in block:
             types[pivot] = base_pivot
