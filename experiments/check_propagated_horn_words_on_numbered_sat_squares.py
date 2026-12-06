@@ -30,6 +30,13 @@ RAW_FILES = {
     'forced-horn-decorated.rows': (42981000,'1e717c8dc6a5028bebc27f9a4d5c38f4f203bf011fe19b1480bad4cdea297cd0'),
 }
 
+WORD_HASHES = {
+    'forced-horn-bare.rows': ('b84d7e49c79e46bc05219facdf4b2d7f343342cf519fdeb1d21655186e5dc53c',
+                              '55b88ef5ddd4dec0c28df896d5c1d5cb5d1c9f24f6c24801e48a5d27ae0e6b2d'),
+    'forced-horn-decorated.rows': ('48f5b8a5264dde740f6b2e628af405e6c842966481f936067570f899e6938bef',
+                                   '58f315a57263a82a1ed13a002e6e4782138d1ef45122805f4a9e95f155795874'),
+}
+
 
 def family(k, *, extras=None):
     rows = []
@@ -211,6 +218,7 @@ def receive(path):
         digest.update(bytes(1))
         digest.update(w.private_bits.ravel())
         hashes.append(digest.hexdigest())
+    assert tuple(hashes) == WORD_HASHES[path.name]
     print('Public file entry',path.name,result.costs,hashes,flush=True)
 
 
@@ -220,6 +228,7 @@ def compare(path,bank_only):
     assert report['stars'] == 57308
     if not bank_only:
         assert report['prices']['propagated'] == (0,0)
+        assert report['digests'] == WORD_HASHES[path.name]
     print('Final raw comparison',path.name,report,flush=True)
 
 
