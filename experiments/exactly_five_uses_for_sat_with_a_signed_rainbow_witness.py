@@ -87,7 +87,7 @@ class FiveUsePrint:
                 for v, banks in self.interfaces.items()}
 
 
-def compile_five(source):
+def interface_cycle(source, width):
     source = tuple(tuple(row) for row in source)
     if not source or any(len(row) != 3 or len(set(row)) != 3 for row in source):
         raise ValueError("expected nonempty proper positive exact-one triples")
@@ -103,11 +103,16 @@ def compile_five(source):
     selected = {}
     interfaces = {}
     for v, occ in sorted(occurrences.items()):
-        banks = [tuple(range(next_site + 5*i, next_site + 5*i + 5)) for i in COLORS]
+        banks = [tuple(range(next_site + width*i, next_site + width*(i+1))) for i in COLORS]
         interfaces[v] = tuple(banks)
         for i, incidence in enumerate(occ):
             selected[incidence] = (*banks[i-1], *banks[i])
-        next_site += 15
+        next_site += 3*width
+    return source, selected, interfaces, next_site
+
+
+def compile_five(source):
+    source, selected, interfaces, next_site = interface_cycle(source, 5)
     edges, _ = five_block()
     private_tail = len(edges) - 138
     names = []
