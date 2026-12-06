@@ -4,11 +4,13 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import hashlib
+import json
 import re
 import subprocess
 from urllib.parse import quote
 
-from update_research_tree import HTML, LEGACY_REV, ROOT, protect_legacy, read_model
+from update_research_tree import (HTML, LEDGER, LEGACY_REV, ROOT, prefix, protect_legacy,
+                                  publication_entry, read_model, reviewed_entries)
 
 CAT = ROOT / "catalogue"
 REPO = "https://github.com/amcnamara/__research"
@@ -159,6 +161,19 @@ def page_id(number):
     return f"{(int(number) - 1) // 10 * 10 + 1:03d}"
 
 
+def pending_decisions():
+    page = HTML.read_text()
+    model = read_model(page)
+    rows = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    ledger = [row for row in rows if not publication_entry(row)]
+    published = model["entries"]
+    prefix(published, ledger, "Published decisions")
+    suffix = ledger[len(published):]
+    known = {case["id"] for case in protect_legacy(page)} | {row["id"] for row in published}
+    reviewed = reviewed_entries(suffix, model["through"], known)
+    return {"decision/" + row["id"] for row in suffix[len(reviewed):]}
+
+
 def render(items, bodies, evidence):
     families = {}
     for num, subject, title in table(CAT / "families.tsv", ["family", "subject", "title"]):
@@ -167,11 +182,14 @@ def render(items, bodies, evidence):
         families[num] = int(subject), title
     groups = defaultdict(lambda: defaultdict(list))
     members = {}
-    for key, num in table(CAT / "members.tsv", ["record", "family"]):
-        if key in members or num not in families or key not in items:
+    memberships = list(table(CAT / "members.tsv", ["record", "family"]))
+    pending = pending_decisions() if any(key not in items for key, _ in memberships) else set()
+    for key, num in memberships:
+        if key in members or num not in families or (key not in items and key not in pending):
             raise ValueError(f"invalid catalogue membership {key} -> {num}")
         members[key] = num
-        groups[num][items[key].section].append(items[key])
+        if key in items:
+            groups[num][items[key].section].append(items[key])
     missing = items.keys() - members
     if missing:
         raise ValueError("assign these records in catalogue/members.tsv:\n" + "\n".join(sorted(missing)))
