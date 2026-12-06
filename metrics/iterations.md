@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · SAT words from indexed prices at separating variables.** Family 438 with 445 and 670. Signed 1319f48c and d37cce8a. The generic check compared 4,870 rooted backtraces with 111,012 complete word scores. The 12-tile source gave local deficiency two and 0/0 on both native files, versus 2/2 for the SAT fallback and 674/674 for the global price fallback. The 256-tile torus had global deficiency 257 among 28,900 old clauses. [Proof and signed inputs](../branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
+
 **Three-state SAT covers, December 6, 2026.** Signed 3bc48191. The 26-by-26 determinant is 1 mod 3, all 1,296 local phase and position controls passed, and 729 binary choices failed on 43 actual rows. Raw 0/1/235 on 14,895,000 rows. Bare and decorated gave 0 versus 56/64 at cutoff 45 for nearest and exact odd. Both previous truncated words and the public binary shortcut also gave zero in the finite packet. [Rank certificates and saved words](../branches/three-state-witnesses-from-unordered-signed-clauses-on-odd-sat-covers.md)
 
 **December 6, 2026 · Shared RUP proof.** Signed f3b0ad4d and 3f4c0495. Both external verifiers accepted the same 65,231-addition proof on four N6 negatives and rejected two repairs. At N8 they verified a 107,795-addition proof on a partially erased input and rejected its repair. Three complete positive assignments were scored. [File hashes, inspected addresses and checker revision](../branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)

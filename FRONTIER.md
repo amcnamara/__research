@@ -1,5 +1,7 @@
 # Research frontier
 
+The connected six-use shared-variable test now passes on a family with linear global deficit. Both native orientations were perfect on 8,827,020 and 11,614,500 clauses, where the earlier SAT fallback had two failures. A two-variable boundary would require four measured conditional prices and a fresh comparison on a biconnected instance that defeats this entry. [Received-word results and complete-law comparison](branches/connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
+
 The partially erased shores now have a common polynomial RUP proof. Determine the cost of an arbitrary-width common list of candidate lemmas on the separate two-clique matching projection, where a negative may contain many residual triangles. [Proof of the triangle case](branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)
 
 The bipartite cubic constructor now returns both named words on all fine complete prints in its marked-flow family. In a cycle of modules with one forbidden pair per edge, matching unsigned proper formulas have exact minima zero and \(t\) on \(30(160t+2)\) clauses. The signed planes of the negative fail to share one origin across four distant links. The next test asks for the labels and a planar color witness when the vertex marks are absent. [Complete-image family and matched negative](branches/recovering-two-cubic-flows-from-signed-fork-planes.md)

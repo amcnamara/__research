@@ -1,5 +1,7 @@
 # Research strategy
 
+At each separating variable, subtract the smaller of its two subtree costs. Pass the difference as indexed unary clauses to the parent block and test the actual matching deficiency after each parent pin. This admits a connected satisfiable family with linear global deficiency. A matchable cycle with unary demands shows that the local deficit can still be linear after these costs arrive. [Algorithm and cycle control](branches/indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md)
+
 Adding every residual triple exclusion lets the verifier find one denied edge among three fixed input addresses. Pair and singleton exclusions then propagate the contradiction through the physical sorter. The largest added clause has width three. [Propagation and fixed hints](branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)
 
 When signed edge planes reveal paired rays through marked vertex triples, the two sheets can be aligned and colored block by block. A two-edge cut identifies the returning edge values. It can hide the original graph while preserving a directly computable witness. The next acquisition test removes every marked vertex triple and allows each edge to choose its own basis. On that input a local three-cut equation can come from a genuine separating cut. [What the marked planes determine](branches/recovering-two-cubic-flows-from-signed-fork-planes.md)
