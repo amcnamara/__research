@@ -8,6 +8,7 @@ from pathlib import Path
 from random import Random
 import sys
 
+from arbitrary_ternary_clauses_on_independent_square_endpoints import independent_squares
 from binary_low_services_on_numbered_sat import BinaryLowSource
 from check_balanced_endpoint_slopes_on_numbered_sat import coherent_word, evaluate, marks_from_slopes
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
@@ -77,7 +78,7 @@ def logical_checks():
         if bits == (1,0,0):
             assert colors == [2]
     rows = family(1)
-    edges,marks,program,enc = old_source(9,rows)
+    _,_,_,enc = old_source(9,rows)
     counts,_,_,_ = ordered_ring_ports(enc)
     source = BinaryLowSource(counts)
     stats = {}
@@ -197,6 +198,60 @@ def signed_gauges():
     print('Eight scrambled, translated and independently reframed signed 84-plane systems.',flush=True)
 
 
+def hard_boundary():
+    rng = Random(37119)
+    exact = perturbed = 0
+    for _ in range(32):
+        old = [tuple(v*rng.choice((-1,1)) for v in rng.sample(range(1,4),3)) for j in range(5)]
+        program = independent_squares(old)
+        assert program.size <= 13*len(old) and len(program.rows) <= 39*len(old)
+        assert max(Counter(v for a,b,_,_ in program.rows for v in (a,b)).values()) <= 8
+        def old_loss(word):
+            return sum(not any(word[abs(v)] == (v>0) for v in row) for row in old)
+        def group_loss(colors):
+            return sum(not compatible(colors[a],colors[b],p,q) for a,b,p,q in program.rows)
+        first = {v:program.owners.index(v) for v in set(program.owners)}
+        for bits in product((0,1),repeat=3):
+            word = dict(zip(range(1,4),bits,strict=True))
+            colors = program.extend(word)
+            assert group_loss(colors) == old_loss(word)
+            exact += 1
+            for j in range(program.size):
+                changed = colors.copy()
+                changed[j] ^= rng.randrange(1,4)
+                decoded = {v:int(changed[i] == program.directions[i]) for v,i in first.items()}
+                assert old_loss(decoded) <= 5*group_loss(changed)
+                perturbed += 1
+    # Eight conflicting corners. Each of the 24 occurrences gets a separately padded
+    # binary implication to its successor. Every original clone has degree five.
+    orig = [tuple((3*i+j+1)*(-1 if i>>j & 1 else 1) for j in range(3)) for i in range(8)]
+    lower = [(-3*i-j-1,3*((i+1)%8)+j+1,s*(25+3*i+j))
+             for i,j,s in product(range(8),range(3),(-1,1))]
+    for negative in (False,True):
+        rows = list(orig)
+        if not negative:
+            rows[0] = tuple(-v for v in rows[0])
+        old = rows+lower
+        program = independent_squares(old)
+        word = dict.fromkeys(range(1,49),0)
+        colors = program.extend(word)
+        price = sum(not compatible(colors[a],colors[b],p,q) for a,b,p,q in program.rows)
+        assert price == int(negative)
+        print('Padded eight-corner source, original rows, endpoints, square groups and price',
+              len(old),program.size,len(program.rows),price,flush=True)
+    # Backtrace genuine proper rows on a small input. A failed clause incurs exactly
+    # one group with four forbidden private values and exactly one printed loss.
+    old = ((1,-2,3),(-1,3,-2))
+    encoded = independent_squares(old)
+    edges,marks,program,enc = old_source(encoded.size,encoded.rows)
+    for bits in product((0,1),repeat=3):
+        word = dict(zip((1,2,3),bits,strict=True))
+        _,price = coherent_word(enc,program,encoded.size,edges,marks,encoded.extend(word))
+        assert price == sum(not any(word[abs(v)] == (v>0) for v in row) for row in old)
+    print('Independent endpoint compiler',exact,'exact lifts,',perturbed,
+          'individual color edits and eight full costs on',len(enc.rows),'proper clauses.',flush=True)
+
+
 def emit(folder,seed,repeats):
     *_,enc = old_source(9,family(1))
     def fits(counts):
@@ -244,3 +299,4 @@ if __name__ == '__main__':
         obstruction_controls()
         signed_gap()
         signed_gauges()
+        hard_boundary()
