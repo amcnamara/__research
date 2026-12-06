@@ -129,3 +129,45 @@ def cocircuit_numbered_pair(printed, repetitions):
         return pair
     prior = unmarked_flow_numbered_pair(printed, repetitions)
     return min((prior, pair), key=lambda p: (max(p.costs), sum(p.costs)))
+
+
+def packed_calibrated_words(wire, fits):
+    """Yield named words fitted on physical or recovered signed quotient coordinates."""
+    from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients
+    from ordered_connected_words_from_weighted_signed_cuts import VerifiedPair, block_lengths
+    from reading_signed_sat_multiplicities_with_two_calibrated_banks import exterior_at_local_labels, read_packet
+
+    stars = {s.pivot: wire.raw.rows[30*i:30*(i+1)] for i,s in enumerate(wire.raw.stars)}
+    sites = {abs(v) for _,a,b in wire.raw.rows for v in (a,b)}
+    def charts():
+        yield None, {v: (v, 0) for v in sites}
+        for length, quotient in full_block_quotients(wire.raw, block_lengths(len(stars))):
+            yield length, quotient.coordinates
+    for length, coords in charts():
+        try:
+            packet = read_packet(stars, coords)
+        except ValueError:
+            continue
+        for label, fit in fits.items():
+            try:
+                old = fit(packet.counts)
+                if old is None:
+                    continue
+                values = exterior_at_local_labels(packet, old)
+            except ValueError:
+                continue
+            exterior = {v: values[coords[v][0]] ^ coords[v][1] for v in sites}
+            words, costs = zip(*(wire.word(exterior, flip) for flip in (0,1)), strict=True)
+            yield VerifiedPair(label, length, None, None, costs, words)
+
+
+def cocircuit_numbered_file(path, repetitions):
+    """Accept a verified zero from the packed calibrated path, then use the ordinary full reader."""
+    from struct import iter_unpack
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    wire = PackedNative(path)
+    for pair in packed_calibrated_words(wire, {"signed quadruples": cocircuit_fork_word}):
+        if not max(pair.costs):
+            return pair
+    return cocircuit_numbered_pair(iter_unpack("<iii", wire.rows), repetitions)

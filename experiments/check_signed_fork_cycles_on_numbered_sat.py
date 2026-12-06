@@ -43,9 +43,8 @@ def emit(folder, seed=10, repeats=12):
     emit_comparison(folder, encoding, centers, "affine forks", "fork-cycle", seed, repeats)
 
 
-def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed, repeats,
-                    *, donor_label="transported parity"):
-    """Select a shared false donation and serialize the two complete calibrated inputs."""
+def comparison_frames(encoding, read_centers, perfect_label, seed, repeats, donor_label):
+    """Select a shared false donation in the received marker frame and build the calibrated stars."""
     rows = list(encoding.rows)
     Random(seed).shuffle(rows)
     old = {}
@@ -79,8 +78,14 @@ def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed,
                     return first, second
         raise ValueError("the marker presentation lacks a shared failed donor")
 
-    frames, measures = diagnostic_frames(False, marker_rows=rows, choose_center=choose,
-                                         select_rows=select, scoring_repeats=repeats)
+    return diagnostic_frames(False, marker_rows=rows, choose_center=choose,
+                             select_rows=select, scoring_repeats=repeats)
+
+
+def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed, repeats,
+                    *, donor_label="transported parity"):
+    """Select a shared false donation and serialize the two complete calibrated inputs."""
+    frames, measures = comparison_frames(encoding, read_centers, perfect_label, seed, repeats, donor_label)
     ordinary = ordinary_rows(tuple(enumerate(frames)))
     for decorated in (False, True):
         printed = signed_print(ordinary, decorated)
