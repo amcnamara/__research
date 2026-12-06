@@ -1,0 +1,13 @@
+{
+  "id": "two-layer-crossed-sat-energy",
+  "family": "204",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "a b c d : Int\n⊢ 2 * ((a-d)^2+(b-c)^2) = ((a+b)-(c+d))^2+((a-b)+(c-d))^2\nFor two raw index layers, does the signed cross-edge energy split into ordinary symmetric agreement and antisymmetric opposition, and does the latter require at least one fresh noise probability at every optional character parity?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/two-raw-index-layers-for-signed-sat-occurrence-counts",
+    "captured_at": "2026-12-06T05:45:11+00:00",
+    "head": "b6a772b2a415444552c9e8d2d6b67aae6bfd452e"
+  }
+}
