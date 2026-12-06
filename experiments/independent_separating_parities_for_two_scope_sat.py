@@ -1,7 +1,7 @@
 """Find independent affine constraints sufficient for old ternary clause scopes."""
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import product
 
 import networkx as nx
@@ -29,6 +29,7 @@ class ParityWord:
     repair_incidence: int
     unary_high: int
     repeated_low: int
+    equations: dict = field(default_factory=dict)
 
 
 def read_scopes(counts):
@@ -77,7 +78,12 @@ def two_scope_word(counts):
               if sum(word[v] << k for k, v in enumerate(scope)) in excluded[scope]]
     if not set(missed).issubset(omitted) or len(omitted) > (unary_high+repeated_low)//2:
         raise ArithmeticError("the selected parities violate the two-scope rank bound")
-    return ParityWord(word, omitted, sum(totals[scope] for scope in missed), unary_high, repeated_low)
+    equations = {
+        scopes[j]: (tuple(v for v in scopes[j] if row >> digits[v] & 1), rhs)
+        for j, (row, rhs) in chosen.items()
+    }
+    return ParityWord(word, omitted, sum(totals[scope] for scope in missed), unary_high, repeated_low,
+                      equations)
 
 
 def allowed_slice(scope, holes, site, bit):
