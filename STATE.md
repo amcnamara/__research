@@ -1,5 +1,7 @@
 # Research state
 
+**December 6 finite run.** The last issued ticket closed at 06:53:43 UTC. All 113 tickets have a recorded disposition, including four inherited questions parked unresolved. The unconditional and P = BQP conditional objectives remain open. [Final report, seven hourly audits and signed handbacks](archive/2026-12-06-five-hour-run.md)
+
 When each thirty-site group in the received SAT stars has a consistent unordered bank split and compatible signed site switches, a polynomial repair preserves every observed spin and pinned name under arbitrary within-bank pairings. Two-free and one-free stars cost at most 2267/1200 and 109/15 each in the constructive expectation. On a scrambled five-bundle input, a genuine word with 163 failures repaired to 77 at cutoff 151.875 on both printers. [Proof and original inputs](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
 
 **December 6, 2026 · Edits after an exact NAE solution.** On the simple five-use ring of k cells, put d=floor(k/16)+1. The most favorable exact tie requires exactly d named edits to pass SAT. The least favorable tie requires 3d even with free complementation, or 4d in its prescribed orientation. Repeated site pairs identify the homes from received clauses. A minimum-distance repair scores 59 at the 64-cell cutoff of 60 on both complete prints. [Proof and word construction](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)

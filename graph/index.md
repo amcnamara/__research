@@ -8,11 +8,11 @@ Family 1878. Every optimal cell fails a home-only OR clause. The exact four boun
 
 Family 1878. The anonymous fifteen-copy matching inverse and the binary partial-bank prices yield a minimum-loss named word on every unary-anchored path and cycle. At ten triples both completed native words cost 75, and the best old section costs 90. [Exact weak loss on paths and cycles](../branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
 
-The least simple five-use SAT example missed by the best exact NAE tie has nine names. A connected ring also defeats signed majority and has a one-round received local repair. [All simple six-site supports and nine-site scores](../branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
-
 Family 040. The paid affine permission projection and the tagged expander lift compose on the maximal set of signed rows. Majority descent applies to each old corner, giving a positive substitution for all subinstances and preserving the internal-inversion lower on actual high-girth clauses. [Proof and finite host](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
 
 Family 040. Replacing each row of the signed Fano projection by an order-six Latin bank exposes true ties in majority descent. A failed old sign has sharp cost four on both polarities. The same host distinguishes source releases from arbitrary physical deletions. [Independent projection audit](../branches/checking-the-high-girth-sat-projection-at-adversarial-majority-ties.md)
+
+The least simple five-use SAT example missed by the best exact NAE tie has nine names. A connected ring also defeats signed majority and has a one-round received local repair. [All simple six-site supports and nine-site scores](../branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
 
 Families 034, 204 and 1204. Positive optional-coordinate noise bounds every antisymmetric layer character. This recovers the union, common labels and signed integer multiplicities from one fresh index pair. A genuine zero-noise folded triangle admits a false choice. [Proof and received-clause comparisons](../branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
 
