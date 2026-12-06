@@ -1,7 +1,7 @@
 """Emit one genuine folded opposition triangle for each signed old clause."""
 
 from collections import Counter, defaultdict
-from itertools import combinations, product
+from itertools import product
 from random import Random
 
 
@@ -66,28 +66,36 @@ def triangle_inventory(clauses, seed, *, include_owners=False):
 
     # A global index is reused away from both its star and its unsigned right scope.
     # Within a right scope this stronger separation avoids all cross-chart name collisions.
-    conflicts = defaultdict(set)
-    right = defaultdict(list)
-    for tag, (c, _) in contents.items():
-        right[tuple(sorted(map(abs, rows[c])))].append(tag)
+    # Keep a color bitset per roster and right scope. A triangle tag can belong to
+    # two different rosters, so every such membership contributes a forbidden color.
+    memberships = defaultdict(list)
     rosters = [[tag for bank in sides for a, b, _, _ in bank for tag in (a, b)]
                for sides in banks.values()]
-    for roster in rosters + list(right.values()):
+    for number, roster in enumerate(rosters):
         if len(set(roster)) != len(roster):
             raise ArithmeticError("one copied site occurs twice in a star")
-        for a, b in combinations(roster, 2):
-            conflicts[a].add(b)
-            conflicts[b].add(a)
+        for tag in roster:
+            memberships[tag].append(number)
+    roster_colors = [0]*len(rosters)
+    scopes = [tuple(map(abs, row)) for row in rows]
+    scope_colors = defaultdict(int)
     indices = {}
     for tag in sorted(contents):
-        used = {indices[t] for t in conflicts[tag] if t in indices}
-        indices[tag] = next(i for i in range(len(used)+1) if i not in used)
-    if max(indices.values()) >= 512:
+        scope = scopes[contents[tag][0]]
+        used = scope_colors[scope]
+        for number in memberships[tag]:
+            used |= roster_colors[number]
+        first_free = (used+1) & ~used
+        indices[tag] = first_free.bit_length()-1
+        scope_colors[scope] |= first_free
+        for number in memberships[tag]:
+            roster_colors[number] |= first_free
+    palette_size = max(indices.values()) + 1
+    if palette_size > 512:
         raise ArithmeticError("bounded-degree coloring exceeded its fixed index alphabet")
-    indexed_names = {(tuple(map(abs, rows[c])), min(mask, domains[c] ^ mask), indices[tag])
-                     for tag, (c, mask) in contents.items()}
-    assert len(indexed_names) == len(contents)
+    assert sum(mask.bit_count() for mask in scope_colors.values()) == len(contents)
     assert all(len({indices[tag] for tag in frame}) == 60 for frame in rosters)
+    del memberships, scope_colors, roster_colors, scopes, rosters, indices
 
     tags = sorted(contents)
     physical = rng.sample(range(1, len(tags)+1), len(tags))
@@ -117,7 +125,7 @@ def triangle_inventory(clauses, seed, *, include_owners=False):
         source.append((v, (tuple(frame), tuple(-s for s in frame))))
     rng.shuffle(source)
     frames = [frame for _, pair in source for frame in pair]
-    result = frames, measurements, max(indices.values()) + 1
+    result = frames, measurements, palette_size
     if include_owners:
         return (*result, tuple(v for v, _ in source))
     return result
