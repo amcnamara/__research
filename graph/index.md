@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The one-matrix deletion test and fair-bit singleton isolation give matching bounds for bounded-error witness inversions. An adaptive face chain counts distinct pairs of tapes and gate signatures, giving the exact criterion \(q+h\ge\lceil\log_2((n-1)^2+1)\rceil\) for positive success on every feasible graph when erroneous reports are permitted. [Seed bound, short library and formal rank compiler](../branches/randomized-inversion-complexity-of-named-matching-search.md)
+
 A six-cycle and a domino are the only irreducible physical conflicts on six consistently aligned terms. Each uses one ordinary cycle. The extra clauses beyond one cycle per component and the matching deficiency restricted to acyclic resources together price every indexed subfamily. Independent punctures force physically compatible or conflicting choices on a shared six-cycle. [Local classification](../branches/pricing-cycles-and-dominoes-in-small-physical-sat-conflict-components.md) · [Genuine forced terms](../branches/forcing-two-physical-sat-terms-on-one-six-cycle.md)
 
 Complete signed proof outputs are incomparable. Pricing their first valid hit in an oblivious matching-deletion stream gives the exact optimum even with abstention and independent random coins. A balanced menu of frozen permutation prefixes attains the exact static-list optimum. [Native observation law](../branches/erroneous-and-withheld-original-proofs-on-one-negative-permission-law.md)
