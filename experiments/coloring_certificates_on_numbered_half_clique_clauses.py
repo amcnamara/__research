@@ -6,6 +6,7 @@ from itertools import combinations
 
 from definitional_width_three_proofs_for_hall_row_sets import restricted_trace, shared_row_counts
 from interpolating_two_native_parity_computations import Proof
+from matched_components_at_the_clause_cutoff import maximum_matching
 from width_three_consequences_of_numbered_clique_panels import LiteralGateProof, NumberedCliqueInput
 
 
@@ -33,6 +34,56 @@ def components(adjacency, vertices):
         yield sorted(found)
 
 
+def bipartition(adjacency, group):
+    current = set(group)
+    colors = {}
+    for first in sorted(current):
+        if first in colors:
+            continue
+        colors[first] = 0
+        pending = deque([first])
+        while pending:
+            a = pending.popleft()
+            for b in adjacency[a] & current:
+                if b not in colors:
+                    colors[b] = 1 - colors[a]
+                    pending.append(b)
+                elif colors[a] == colors[b]:
+                    return None
+    return colors
+
+
+def complementary_pairs(complement, group):
+    """A minimum coloring and a maximum original clique when the complement is bipartite."""
+    sides = bipartition(complement, group)
+    if sides is None:
+        return None
+    left = sorted(v for v in group if sides[v] == 0)
+    right = set(group) - set(left)
+    neighbors = {v: sorted(complement[v] & right) for v in left}
+    matching, owner = maximum_matching(left, neighbors)
+    pairs = [(a, b) for a, b in sorted(matching.items())]
+    used = set(matching) | set(owner)
+    classes = sorted([*pairs, *((v,) for v in sorted(set(group)-used))], key=min)
+    colors = {v: c for c, part in enumerate(classes) for v in part}
+    reached = set(left) - set(matching)
+    visited = set()
+    pending = deque(sorted(reached))
+    while pending:
+        a = pending.popleft()
+        for b in neighbors[a]:
+            if b in visited:
+                continue
+            visited.add(b)
+            other = owner[b]
+            if other not in reached:
+                reached.add(other)
+                pending.append(other)
+    clique = tuple(sorted(reached | (right - visited)))
+    assert len(clique) == len(classes)
+    return colors, clique
+
+
 def color_set(adjacency, vertices, limit):
     """Reuse colors on connected components and add palettes on complete joins."""
     def paint(group):
@@ -52,21 +103,12 @@ def color_set(adjacency, vertices, limit):
                 colors.update((v, c+offset) for v, c in inside.items())
                 offset += max(inside.values())+1
             return colors
-        first = min(group)
-        bipartite = {first: 0}
-        pending = deque([first])
-        possible = True
-        while pending and possible:
-            a = pending.popleft()
-            for b in adjacency[a] & current:
-                if b not in bipartite:
-                    bipartite[b] = 1 - bipartite[a]
-                    pending.append(b)
-                elif bipartite[a] == bipartite[b]:
-                    possible = False
-                    break
-        if possible:
+        bipartite = bipartition(adjacency, group)
+        if bipartite is not None:
             return bipartite
+        exact = complementary_pairs(complement, group)
+        if exact is not None:
+            return exact[0]
         colors = {}
         for v in sorted(group):
             used = {colors[w] for w in adjacency[v] if w in colors}
@@ -77,12 +119,17 @@ def color_set(adjacency, vertices, limit):
     return colors if max(colors.values(), default=-1) < limit else None
 
 
-def visible_plan(graph, n):
+def adjacency_lists(graph, n):
     adjacency = [set() for _ in range(n)]
     for (a, b), on in zip(combinations(range(n), 2), graph, strict=True):
         if on:
             adjacency[a].add(b)
             adjacency[b].add(a)
+    return adjacency
+
+
+def visible_plan(graph, n):
+    adjacency = adjacency_lists(graph, n)
     vertices = set(range(n))
     limit = n//2 - 1
     colors = color_set(adjacency, vertices, limit)
@@ -101,6 +148,25 @@ def visible_plan(graph, n):
         return (ColorArm(-v-1, tuple(outside[x] for x in range(n)), frozenset((v,))),
                 ColorArm(v+1, tuple(inside.get(x, 0) for x in range(n)), frozenset(suppressed)))
     return ()
+
+
+def numbered_two_clique_word(printed):
+    """Return a complete native word from a co-bipartite component meeting the target."""
+    data = NumberedCliqueInput(printed)
+    adjacency = adjacency_lists(data.graph, data.n)
+    for group in components(adjacency, range(data.n)):
+        if len(group) < data.n//2:
+            continue
+        vertices = set(group)
+        complement = {a: vertices - adjacency[a] - {a} for a in group}
+        result = complementary_pairs(complement, group)
+        if result is None or len(result[1]) < data.n//2:
+            continue
+        chosen = result[1][:data.n//2]
+        lifted = data.host.lift({v+1 for v in chosen})
+        lifted.extend(bytes(3*len(data.graph)))
+        return chosen, lifted
+    return None
 
 
 def charge_arm(native, arm):
