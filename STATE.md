@@ -1,5 +1,7 @@
 # Research state
 
+Returning any perfect matching on every feasible side-\(n\) graph requires exactly \(\lceil\log_2((n-1)^2+1)\rceil\) shared NOT gates at unrestricted size. A uniform polynomial circuit uses at most one more. The conclusion covers edge indicators and row or column identifiers, and positive ports transfer its lower bound to complete degree-eight physical words. [Proof, compiled circuit and literal checks](branches/the-inversion-cost-of-returning-a-perfect-matching.md)
+
 A signed fork reader now recovers all unprinted right variables on a growing square-torus SAT family by combining complementary forbidden corners and applying the earlier common-basis reader. It returns both complete named words with zero loss on satisfiable fine-precision images. Opposed-cycle controls on the same scopes have exact old optima zero and one loss per 2,760 clauses. [Proof and native measurements](branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)
 
 The matching error sampler now uses only perfect and one-short inputs. On the corresponding HALF-CLIQUE graphs, a supplied pairing gives a polynomial AND/OR decision circuit on the positive permissions. A fixed menu covering the unique balanced cliques requires exponentially many pairings even when it may use present edges. [Adjacent ranks, transversal capacity and exhaustive tests](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)

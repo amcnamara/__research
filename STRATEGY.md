@@ -1,5 +1,7 @@
 # Research strategy
 
+For witness selection, delete an edge of the returned matching defining a facet of the surviving Birkhoff face. Every such step changes the named answer. A fixed-priority matching achieves exactly the face dimension as its maximum number of changes. This separates the cost of producing a witness from deciding existence on the same inputs. [Host-dependent argument and polynomial adversary](branches/the-inversion-cost-of-returning-a-perfect-matching.md)
+
 On the nonaffine fork family, coalescing the two padded corners exposes a binary clause in common linear coordinates. The archived weighted Gaussian basis recovers those coordinates, including a whole unprinted shore. Any extension with dependent coordinates must compare its extra directions and its two native word costs against that archived basis on the same received signs. [Basis comparison and exact lift](branches/recovering-a-common-coordinate-system-for-binary-flats-on-sat-rings.md)
 
 Price a supplied pairing by the actual threshold cliques it can select. One vertex per pair and the compulsory unpaired vertex give a sound decision for arbitrary pairings. A public maximum matching in the complement supplies an exact choice on the adjacent-rank family. [Monotone implication test and acquisition](branches/adjacent-matching-ranks-and-the-cost-of-a-half-clique-pairing.md)
