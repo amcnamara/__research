@@ -297,7 +297,8 @@ RETURNED_BITS = {
 }
 
 
-def compare_native(path, bank_only=False):
+def audit_native_file(path, files, selected, extra_fits, bank_only=False):
+    """Replay the common calibrated, public-fork and bank candidates on a signed file."""
     from hashlib import sha256
     from bank_conflicts_on_received_numbered_sat_stars import fit_bank_conflicts, pooled_trials
     from charged_quartet_cuts_on_expanding_sat_sources import numbered_primary_exteriors
@@ -313,7 +314,7 @@ def compare_native(path, bank_only=False):
     import numpy as np
 
     wire = PackedNative(path)
-    assert (len(wire.rows), file_digest(path)) == RAW_FILES[path.name]
+    assert (len(wire.rows), file_digest(path)) == files[path.name]
     stars = {s.pivot: wire.raw.rows[30*i:30*(i+1)] for i,s in enumerate(wire.raw.stars)}
     sites = {abs(v) for _,a,b in wire.raw.rows for v in (a,b)}
     def costs(bits):
@@ -335,9 +336,8 @@ def compare_native(path, bank_only=False):
                     break
         if best is None or key(constant) < key(best[1]):
             best = None, constant
-        assert best == (1,(1357,1357))
         print(path.name, "public bank", best, flush=True)
-        return
+        return {"stars": len(stars), "bank": best}
     layout_count = sum(1 for _ in triangle_service_layouts(wire.raw, stars, None, BinaryLowSource))
     assert layout_count == 0, "this calibrated control acquired a separate signed-triangle fit"
     # A homogeneous left side can receive opposite signs. Any such pair is an odd-system refutation.
@@ -359,13 +359,15 @@ def compare_native(path, bank_only=False):
             "minimum": partial(priced_fork_word,limit=1), "common": flat_fork_word,
             "marked": flow_fork_word, "unmarked": unmarked_flow_word, "request": distinct_or_safe_word,
             "majority": lambda counts: majority_word(counts.elements())}
+    fits.update(extra_fits)
     best = dict.fromkeys(fits, constant)
+    digests = []
     for pair in packed_calibrated_words(wire, fits):
         label = pair.method
         best[label] = min((best[label], pair.costs), key=key)
         print(path.name, label, "calibrated length", pair.block_length, pair.costs, flush=True)
-        if label == "signed quadruples" and pair.block_length is None:
-            for w, expected in zip(pair.words,RETURNED_BITS[path.name],strict=True):
+        if label == selected and pair.block_length is None:
+            for w,cost in zip(pair.words,pair.costs,strict=True):
                 bits = np.concatenate((w.source_bits, np.zeros(1, dtype=np.uint8), w.private_bits.ravel()))
                 # Names may omit unused positive integers. Check totals on the actual sorted name list.
                 total = 0
@@ -375,15 +377,28 @@ def compare_native(path, bank_only=False):
                     index = np.where(names < w.anchor, np.searchsorted(w.source_names,names),
                                      names - w.anchor + len(w.source_names))
                     total += int(np.count_nonzero(~np.any(bits[index] ^ (rows < 0),axis=1)))
-                assert total == 0 and sha256(bits).hexdigest() == expected
-                print("All named bits", len(bits), sha256(bits).hexdigest(), flush=True)
+                assert total == cost
+                digests.append(sha256(bits).hexdigest())
+                print("All named bits", len(bits), digests[-1], flush=True)
     best["marked"] = min((best["minimum"],best["marked"]),key=key)
     best["unmarked"] = min((best["marked"],best["unmarked"]),key=key)
+    best["signed quadruples"] = min((best["unmarked"],best["signed quadruples"]),key=key)
+    best[selected] = min((best["signed quadruples"],best[selected]),key=key)
     print(path.name, "verified public and calibrated scores", best, flush=True)
+    return {"stars": len(stars), "prices": best, "digests": tuple(digests)}
+
+
+def compare_native(path, bank_only=False):
+    report = audit_native_file(path, RAW_FILES, "signed quadruples", {}, bank_only)
+    assert report["stars"] == 18524
+    if bank_only:
+        assert report["bank"] == (1,(1357,1357))
+        return
     expected = {"signed quadruples": 0, "fixed": 55682, "minimum": 95256, "common": 95256,
                 "marked": 95256, "unmarked": 95256, "request": 113, "majority": 184}
-    assert best == {label: (cost,cost) for label,cost in expected.items()}
-    assert 16*1357 < 45*len(stars) < 16*55682 and len(stars) == 18524
+    assert report["prices"] == {label: (cost,cost) for label,cost in expected.items()}
+    assert report["digests"] == RETURNED_BITS[path.name]
+    assert 16*1357 < 45*report["stars"] < 16*55682
 
 
 if __name__ == "__main__":

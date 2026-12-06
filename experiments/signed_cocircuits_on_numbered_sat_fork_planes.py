@@ -85,7 +85,8 @@ def signed_color_functionals(marks, record=None):
     return first, second
 
 
-def cocircuit_solution(equations, holes, record=None):
+def measured_color_solution(equations, holes, solve_colors, record=None):
+    """Recover the two common binary coordinates and transport a verified colored solution back."""
     sheets = binary_sheet_coordinates(holes)
     colors = {}
     rays_by_plane = {p: (h, rays) for p,h,rays in zip(sheets.planes,sheets.columns,sheets.rays,strict=True)}
@@ -96,7 +97,7 @@ def cocircuit_solution(equations, holes, record=None):
         mark = hole[a] | (hole[b] << 1)
         if colors.setdefault(h, mark) != mark:
             raise ValueError("the same measured plane has several distinct forbidden colors")
-    first, second = signed_color_functionals(colors, record)
+    first, second = solve_colors(colors, record)
     constraints = list(equations)
     for h,(a,b) in zip(sheets.columns,sheets.rays,strict=True):
         constraints.extend(((a, (h & first).bit_count() & 1), (b, (h & second).bit_count() & 1)))
@@ -108,6 +109,10 @@ def cocircuit_solution(equations, holes, record=None):
         record.update(classes=len(colors), rank=max(colors,default=0).bit_length(),
                       rotation_nullity=sheets.rotation_nullity)
     return solution
+
+
+def cocircuit_solution(equations, holes, record=None):
+    return measured_color_solution(equations, holes, signed_color_functionals, record)
 
 
 def cocircuit_fork_assignment(formula, record=None):
