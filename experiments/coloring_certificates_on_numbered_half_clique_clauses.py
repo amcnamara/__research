@@ -281,6 +281,11 @@ def numbered_coloring_refutation(printed):
     plan = visible_plan(data.graph, data.n)
     if not plan:
         return None
+    return proof_for_color_plan(data, plan)
+
+
+def proof_for_color_plan(data, plan):
+    """Compile an acquired colour plan into the original-numbered proof DAG."""
     native = LiteralGateProof(data)
     conclusions = [charge_arm(native, arm) for arm in plan]
     solver = native.solver
