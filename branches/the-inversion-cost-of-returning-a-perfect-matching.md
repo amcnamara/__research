@@ -1,0 +1,53 @@
+# The inversion cost of returning a perfect matching
+
+On an explicitly given bipartite graph with \(n\ge1\) named vertices on each side, a deterministic circuit must return one perfect matching whenever one exists. It may choose any matching on each feasible input. Its behavior on infeasible inputs is free. The least possible number of shared NOT gates, with unrestricted size, is
+
+\[
+ \left\lceil\log_2\big((n-1)^2+1\big)\right\rceil .
+\]
+
+A uniform polynomial-size construction uses at most one additional NOT. Both statements hold for the \(n^2\) incidence bits, the binary column identifier at each row, the binary row identifier at each column, or all three outputs together. Each gate can feed arbitrarily many later gates. The ordinary decision predicate has an exponential-size monotone DNF and a polynomial-size general circuit. A named witness thus imposes an inversion cost even when circuit size is unrestricted. [Total matching decision bounds](shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching.md) · [Multi-output inversion complexity, Markov](https://www.mathnet.ru/eng/dan22436)
+
+## A chain for every possible choice of witness
+
+Fix a feasible host \(H\) and allow all subgraphs \(G\subseteq H\). Write \(B(G)\) for the doubly stochastic matrices zero outside \(G\). These form a face of the Birkhoff polytope whose vertices are exactly the permitted permutation matrices. To see the convex hull description, the positive entries of any doubly stochastic matrix satisfy Hall's condition by summing over a set of rows and its neighbors. Subtract the minimum entry on a positive permutation, renormalize the remaining row and column totals and repeat. At least one positive entry disappears in each nonterminal step. [The Birkhoff polytope and its faces, Paffenholz, §2–3](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i1p67)
+
+Let \(S\) be the union of the perfect matchings of \(G\), and let \(c(S)\) count its connected components, retaining all \(2n\) vertices. Averaging all its permutation matrices gives a point positive on \(S\). The signed bipartite incidence matrix on those entries has rank \(2n-c(S)\), as a spanning tree in each component shows. Thus
+
+\[
+ d(G)=\dim B(G)=|S|-2n+c(S).
+\]
+
+In particular the complete host has \(d=(n-1)^2\). In any positive-dimensional \(B(G)\), each vertex \(M\) is excluded by some facet. Extend the segment from \(M\) through a relative-interior point to the opposite boundary. Any facet containing its endpoint excludes \(M\). In the affine hull the only inequalities are \(x_e\ge0\). At a relative-interior point of that facet at least one nonconstant coordinate vanishes, and its zero set within \(B(G)\) is the whole facet. Since the facet excludes \(M\), this coordinate is a selected edge. Deleting that one actual edge takes \(B(G)\) to a nonempty face of dimension \(d(G)-1\). Further coordinates can become forced zero without deleting them from the input.
+
+Start at \(G=H\), read the circuit's selected matching, and choose such an edge. After exactly \(d(H)\) single deletions the permissible matching is unique. Every step changes the reported matching regardless of the circuit's tie rule. For the complete host the remaining ordinary graph even has \(2n-1\) edges and is a spanning tree. Each new zero constraint was nonconstant after all preceding constraints and hence linearly independent of them on the original affine space. The surviving linear system has dimension zero. An undirected cycle would give a nonzero signed alternating circulation on the surviving bipartite edges. This rules out cycles and the edge count gives connectedness.
+
+The adversary is polynomial given evaluation access to the selector. Obtain any perfect matching \(\pi\) of the current graph by augmentation. Contract its matched pairs, and draw an arc \(i\to j\) when \(i\) may use \(\pi(j)\). An edge is supported precisely when its two ends are in the same strongly connected component, by alternating cycles relative to \(\pi\). These components give \(c(S)\). Try each edge in the reported matching and recompute feasibility and dimension until the dimension drops by one. The chosen sequence depends on the answers. For any single fixed nested feasible sequence, a matching in the smallest graph remains legal throughout.
+
+An earlier argument independently found by the separation and proof-construction researchers gives \(\binom n2\) changes. Repeatedly delete the reported entry of one row among the unused columns, until only one is possible, and reserve its column. The remaining rows still have a complete submatrix on the remaining columns. The dimension argument above gives the exact value for each host.
+
+## Translating changes into shared gates
+
+Read the chain in increasing order. Every incidence output is a binary word of weight \(n\). Two different matchings therefore create a \(1\to0\) change on at least one output. For an injective common code \(c(j)\) identifying columns, the concatenated outputs across all rows have weight \(\sum_j |c(j)|\). The matching determines a permutation of those same codewords. This also proves the claim for the inverse code across columns or for simultaneous outputs. A fixed global output complement preserves the constant-weight property. Arbitrary, separately chosen polarities for individual output coordinates are a different model. At side two, complementing the two off-diagonal incidence outputs makes the two possible codewords comparable.
+
+List the \(q\) NOT outputs in topological order, with the first bit most significant. As the input increases, if any reported wire drops then this binary integer strictly decreases. Indeed, before the first change of a NOT output all earlier inverted values agree, so its input can only increase, and its changed output goes from one to zero. If every NOT output agrees then every wire is nondecreasing. The integer takes at most \(2^q\) values. Our increasing chain forces \(2^q\ge d(H)+1\). The argument counts gates once even when their outputs are reused. The prefix and gate semantics are formalized for arbitrary named wires. [Lean proof](../lean/MatchingWitnessInversions.lean)
+
+For the matching upper bound with unrestricted size, take a fixed priority order on the host's perfect matchings. On a feasible graph return its first permitted one. Output the zero vector on infeasible graphs. Along an increasing chain the initial transition from zero has no decreasing coordinate. Later the reported permutation can change only on a strict inclusion of nonempty faces \(B(G)\subsetneq B(G')\). There are at most \(d(H)\) such inclusions. Markov's theorem for systems of Boolean functions gives a circuit with at most \(\lceil\log_2(d(H)+1)\rceil\) internal NOT gates for this total extension. This proves equality also for each feasible fixed host. [Markov's original theorem](https://www.mathnet.ru/eng/dan22436)
+
+## A polynomial-size witness circuit
+
+Let \(N=n^2\). Every feasible matrix has weight in \(\{n,n+1,\ldots,N\}\). Apply the shared layer inverter on those \(N-n+1\) possibilities. Its threshold circuits give each complemented permission on this promise, at a total cost of \(Q=\lceil\log_2(N-n+1)\rceil\) NOT gates and polynomially many binary AND and OR gates. Run the deterministic augmenting-path circuit with both signs available at every gate. A source inversion exchanges those two existing wires. Expose the \(n^2\) final matching registers, and OR the appropriate registers to compute each binary identifier. Every step has a polynomial construction time, including on graphs where the promise fails and the output is arbitrary. [Promised-layer inverter](../experiments/check_residue_and_shared_inverters_on_clique_permissions.py) · [Augmenting circuit with exposed output wires](../experiments/kleene_matching_on_partial_permissions.py)
+
+Since \(N-n+1\le 2((n-1)^2+1)\), \(Q\) exceeds the unrestricted optimum by at most one. They agree on every power-of-two side \(n\ge4\). For example the two bounds at side 12 are seven and eight. Obtaining the optimal budget with polynomial size at every side remains open here.
+
+## Physical outputs and proof leaves
+
+In the fixed degree-eight pin construction there is a named positive physical port for each old matrix edge on the programmable copy. Restrict its mirror to identity and turn the joining edges off. In every legal complete word, precisely the selected edges of the first copy have these port bits set. Reading those ports is a positive projection. The same lower bound therefore applies to any circuit taking the matrix permissions as inputs and producing a complete legal word for every feasible matrix. The other physical sites may be used as arbitrary auxiliary outputs. [Literal host and signed panels](monotone-pin-feasibility-with-a-public-edge-count.md)
+
+For the separate two-clique proof system, the fully cited seven-row denial packets of a sound original refutation collectively contain a perfect matching of the missing edges. An arbitrary trace may cite many additional packets. Recovering a particular matching from an unrestricted superset is an additional computation. The lower bound above applies directly when the circuit must actually name the matching in one of the stated codes. [Original denial-packet theorem](missing-matchings-in-the-original-half-clique-proof-leaves.md)
+
+## Verification
+
+The checker minimized over every reported permutation and maximized over every feasible one-edge deletion of that permutation. At sides two, three and four it checked all 38,077 feasible graphs and 278,596 eligible moves, with complete-host values \(1,4,9\). Independently, all 720 priority orders on the six side-three permutations gave exactly the host dimension on each of the 247 feasible graphs. Two deterministic augmentation orders yielded 361 changes each at side 20, ending on spanning trees. Every change was checked in incidence, row and inverse-column codes.
+
+The constructed circuits returned 38,304 checked witnesses across sides one through five. At sides two, three and four their own NOT-output integers decreased strictly on each of the \(1,4,9\) forced changes. Seventeen complete physical assignments were scored on 237,816 original clauses in total, and all permission pins and selected positive ports were checked. The Lean 4.19 gate proof uses the existing named-wire semantics. Its bound and strict-output-drop theorem report only the standard axioms propext and Quot.sound. These results concern search in a polynomial-time family. The unrestricted P versus NP question remains open. [Executable controls](../experiments/forced_changes_of_named_bipartite_matching_witnesses.py)

@@ -5,8 +5,8 @@ from itertools import combinations
 from circuit_degrees_on_a_linear_sketch_syndrome import Circuit
 
 
-def augmenting_matcher(n):
-    """Unroll breadth-first augmentation, choosing the first predecessor and free column."""
+def augmenting_matcher(n, *, return_witness=False):
+    """Unroll breadth-first augmentation; optionally expose its row-major matching wires."""
     if n < 1:
         raise ValueError("expected positive side")
     c = Circuit(n*n)
@@ -79,6 +79,8 @@ def augmenting_matcher(n):
                     for a in range(2*n)]
         take = [both(parent[e], path[b]) for e,(_,b,_) in enumerate(arcs)]
         match = [either(take[e], both(match[e], neg(take[n*n+e]))) for e in range(n*n)]
+    if return_witness:
+        return c, tuple(match)
     output = one
     for i in range(n):
         output = both(output, any_gate(match[n*i:n*(i+1)]))

@@ -9,9 +9,8 @@ from kleene_matching_on_partial_permissions import augmenting_matcher
 from located_permissions_in_matching_and_clique_circuits import substitute
 
 
-def dual_output(circuit, program, positives, negatives):
-    """Copy a De Morgan program using only AND and OR on the supplied input rails."""
-    source, output = program
+def dual_rails(circuit, source, positives, negatives):
+    """Copy a De Morgan program once, retaining both signs at every shared wire."""
     wires = list(zip(positives, negatives, strict=True))
     assert len(wires) == source.inputs
     for table, parents in source.gates:
@@ -28,7 +27,12 @@ def dual_output(circuit, program, positives, negatives):
             pair = (circuit.gate(table, [wires[w][0] for w in parents]),
                     circuit.gate(dual_table, [wires[w][1] for w in parents]))
         wires.append(pair)
-    return wires[output][0]
+    return wires
+
+
+def dual_output(circuit, program, positives, negatives):
+    source, output = program
+    return dual_rails(circuit, source, positives, negatives)[output][0]
 
 
 def shared_matching_outputs(circuit, blocks, side, low, high):
