@@ -31,8 +31,8 @@ def signed_classes(n, clauses):
     return names
 
 
-def affine_fork_assignment(formula):
-    """Solve the exact affine quotient. Return None on infeasibility; reject nonaffine tables."""
+def contracted_fork_tables(formula):
+    """Return signed aliases, assigned pure literals and forbidden corners by scope."""
     names = signed_classes(len(formula.variables), formula.clauses)
     if names is None:
         return None
@@ -56,6 +56,23 @@ def affine_fork_assignment(formula):
         if len(scope) > 3:
             raise ValueError("a remaining fork request has more than three different sites")
         excluded[scope].add(tuple(int(-v in reduced) for v in scope))
+    return names, fixed, excluded
+
+
+def lift_fork_bits(formula, names, fixed, solution):
+    bits = {v: fixed.get(abs(label), solution >> abs(label) & 1) ^ (label < 0)
+            for v, label in names.items()}
+    if any(not any(bits[abs(v)] == (v > 0) for v in row) for row in formula.clauses):
+        raise ArithmeticError("the solution failed a signed request after lifting")
+    return bits
+
+
+def affine_fork_assignment(formula):
+    """Solve the exact affine quotient. Return None on infeasibility; reject nonaffine tables."""
+    reduced = contracted_fork_tables(formula)
+    if reduced is None:
+        return None
+    names, fixed, excluded = reduced
     equations = []
     for scope, holes in excluded.items():
         allowed = set(product((0, 1), repeat=len(scope))) - holes
@@ -69,17 +86,13 @@ def affine_fork_assignment(formula):
     solution = linear_solve(equations)
     if solution is None:
         return None
-    bits = {v: fixed.get(abs(label), solution >> abs(label) & 1) ^ (label < 0)
-            for v, label in names.items()}
-    if any(not any(bits[abs(v)] == (v > 0) for v in row) for row in formula.clauses):
-        raise ArithmeticError("the affine solution failed a signed request after lifting")
-    return bits
+    return lift_fork_bits(formula, names, fixed, solution)
 
 
-def affine_fork_word(counts):
+def extend_fork_assignment(counts, solve):
     source = BinaryLowSource(Counter(counts))
     formula = fork_formula(source)
-    bits = affine_fork_assignment(formula)
+    bits = solve(formula)
     if bits is None:
         return None
     modes = {h: source.highs[h].maximal[bits[i]] for i, h in enumerate(formula.variables, 1)}
@@ -87,6 +100,10 @@ def affine_fork_word(counts):
     if source.cost(word):
         raise ArithmeticError("the solved fork choices failed an original clause")
     return word
+
+
+def affine_fork_word(counts):
+    return extend_fork_assignment(counts, affine_fork_assignment)
 
 
 def affine_or_request_word(counts):
@@ -99,24 +116,33 @@ def affine_or_request_word(counts):
 
 def affine_fork_numbered_pair(printed, repetitions):
     """Acquire the old clauses, solve on their signed names, and score both native words."""
-    printed = tuple(printed)
-    best = numbered_service_pair(printed, repetitions, affine_or_request_word)
-    if max(best.costs) == 0:
-        return best
+    return received_fork_pair(printed, repetitions, affine_fork_word, "calibrated fork tables")
 
-    def optional_affine(counts):
+
+def received_fork_pair(printed, repetitions, fit, calibrated_method):
+    printed = tuple(printed)
+
+    def optional(counts):
         try:
-            return affine_fork_word(counts)
+            return fit(counts)
         except ValueError:
             return None
 
-    for chart in numbered_occurrence_comparisons(printed, additional_centers={"affine forks": optional_affine}):
-        if "affine forks" in chart.readouts:
-            pair = chart.readouts["affine forks"]
-            costs = tuple(cost for _, cost in pair)
-            if (max(costs), sum(costs)) < (max(best.costs), sum(best.costs)):
-                best = VerifiedPair("calibrated fork tables", chart.length, None, None, costs,
-                                    tuple(word for word, _ in pair))
-                if max(costs) == 0:
-                    break
+    def choose(counts):
+        word = optional(counts)
+        return distinct_or_safe_word(counts) if word is None else word
+
+    best = numbered_service_pair(printed, repetitions, choose)
+    if max(best.costs) == 0:
+        return best
+    for chart in numbered_occurrence_comparisons(printed, additional_centers={calibrated_method: optional}):
+        if calibrated_method not in chart.readouts:
+            continue
+        pair = chart.readouts[calibrated_method]
+        costs = tuple(cost for _, cost in pair)
+        if (max(costs), sum(costs)) < (max(best.costs), sum(best.costs)):
+            best = VerifiedPair(calibrated_method, chart.length, None, None, costs,
+                                tuple(word for word, _ in pair))
+            if max(costs) == 0:
+                break
     return best

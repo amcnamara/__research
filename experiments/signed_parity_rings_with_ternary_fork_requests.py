@@ -14,13 +14,22 @@ def guarded_parity_rings(n, scopes, charges):
         raise ValueError("expected parity scopes covering all named backbone sites")
     if any(len(t) != 3 or len(set(t)) != 3 for t in scopes) or any(b not in (0, 1) for b in charges):
         raise ValueError("expected proper ternary parities with Boolean right-hand sides")
+    body = []
+    for scope, rhs in zip(scopes, charges, strict=True):
+        sites = tuple(j+1 for j in scope)
+        body.extend(literal_row(sites, hole) for hole in range(8) if hole.bit_count()%2 != rhs)
+    return guarded_request_rings(n, body)
+
+
+def guarded_request_rings(n, body):
+    """Connect signed ternaries on 1..n with private opposite-occurrence guards."""
+    if n < 3 or any(len(row) != 3 or not all(1 <= abs(v) <= n for v in row) for row in body):
+        raise ValueError("expected signed ternary records on the designated sites")
     pure = tuple(range(1, n+1))
     mixed = tuple(range(n+1, 2*n+1))
     rows = [(p, -z, z) for p, z in zip(pure, mixed, strict=True)]
     rows.extend(tuple(pure[(i+j) % n] for j in range(3)) for i in range(n))
-    for scope, rhs in zip(scopes, charges, strict=True):
-        sites = tuple(mixed[j] for j in scope)
-        rows.extend(literal_row(sites, hole) for hole in range(8) if hole.bit_count()%2 != rhs)
+    rows.extend(tuple(v+n if v > 0 else v-n for v in row) for row in body)
 
     positive, negative = defaultdict(list), defaultdict(list)
     for c in range(2*n, len(rows)):

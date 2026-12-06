@@ -27,7 +27,7 @@ from signed_parity_rings_with_ternary_fork_requests import attaining_ring_counts
 from transporting_old_sat_words_to_safe_matching_frames import FrameTransport
 
 
-def centers(counts):
+def centers(counts, fit=affine_fork_word, label="affine forks"):
     system = FrameTransport(counts)
     safe = system.source.fit()
     requests = fitted_requests(counts)
@@ -35,11 +35,16 @@ def centers(counts):
     return {"safe slots": safe.word, "request matching": selected,
             "transported requests": system.from_word(selected).default_word,
             "transported parity": system.from_word(two_scope_word(counts).word).default_word,
-            "affine forks": affine_fork_word(counts)}
+            label: fit(counts)}
 
 
 def emit(folder, seed=10, repeats=12):
     encoding = guarded_parity_rings(3, [(0, 1, 2)], [1])
+    emit_comparison(folder, encoding, centers, "affine forks", "fork-cycle", seed, repeats)
+
+
+def emit_comparison(folder, encoding, read_centers, perfect_label, prefix, seed, repeats):
+    """Select a shared false donation and serialize the two complete calibrated inputs."""
     rows = list(encoding.rows)
     Random(seed).shuffle(rows)
     old = {}
@@ -54,13 +59,13 @@ def emit(folder, seed=10, repeats=12):
             reversal[i] = banks[::-1] < banks
         counts = Counter({tuple(-v if reversal[abs(v)] else v for v in row): len(reps)
                           for row, reps in occurrences.items()})
-        for label, word in centers(counts).items():
+        for label, word in read_centers(counts).items():
             old[label] = {v: bit ^ reversal[v] for v, bit in word.items()}
         return old["transported parity"]
 
     def select(occurrences, center):
         failed = {label: {row for row in occurrences if all(word[abs(v)] == (v < 0) for v in row)}
-                  for label, word in old.items() if label != "affine forks"}
+                  for label, word in old.items() if label != perfect_label}
         common = set.intersection(*failed.values())
         clean = set(occurrences) - set.union(*failed.values())
         for first in sorted(common):
@@ -78,7 +83,7 @@ def emit(folder, seed=10, repeats=12):
     ordinary = ordinary_rows(tuple(enumerate(frames)))
     for decorated in (False, True):
         printed = signed_print(ordinary, decorated)
-        path = folder / ("fork-cycle-decorated.rows" if decorated else "fork-cycle-bare.rows")
+        path = folder / (prefix + ("-decorated.rows" if decorated else "-bare.rows"))
         with path.open("wb") as stream:
             for row in printed:
                 stream.write(ROW.pack(*row))
