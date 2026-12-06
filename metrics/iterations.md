@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Four physical uses and five aligned uses.** Signed b2cc1ca6, 22071111 and cf908998 certify 920 joined profiles and exact old optima at coherent deficiencies 1, 23, 36 and 75. The 257- and 235-clause sources gave two zero-loss native words per printer. The 404-cell degree-six control gave two loss-one words per printer. The prior conditional-mean reader also reached all five reported old optima. [Source, counts and both printer sizes](../branches/physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction.md)
+
 **Bipartite Horn matching, December 6, 2026.** Signed 8f5a2899 and d8d810dd check 1,062 directed dependence tests, 16,384 local guard words, twelve complete signed original words and opposite optima on 54,320 work clauses. A 960-vertex graph took 13 parallel deletion rounds. A satisfiable three-choice control still returned an impossible all-zero boundary after 40 pins. [Matching and literal checks](../branches/conditioning-on-forbidden-edge-pairs-in-a-bipartite-horn-host.md)
 
 **December 6, 2026 · Balanced permission refutations.** Signed bfca920c passed a complete clean-archive replay of 3,510 decisions, 81 matcher/guard pairs, 972 advice cells, 175,563 paired clauses and 2,351,376 clique clauses. The shared XOR control was decided by five propagation waves and the opposed parity control needed seven residual resolution lines. [Proof and scope](../branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)

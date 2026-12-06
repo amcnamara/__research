@@ -1,5 +1,7 @@
 # Four active uses before identifying two signed SAT requests
 
+**December 6 follow-up.** At merged degree five the complete 27-profile invariant now excludes guarded binary splits at every width, and the single-deficiency reader always obtains a perfect word. A separate cut-variable reader gives exact zero on the 235-clause construction and on a growing connected family with deficiency 23 + 13q. Direct literal clause scoring on the older 404-cell degree-six source gave loss one on both orientations of both printers. Arbitrary irreducible degree-five inputs remain open. [All-width proof](guarded-sat-splits-and-a-single-unmatched-four-request-cell.md) · [235- and 404-cell readouts](physical-witnesses-on-the-235-clause-bounded-occurrence-sat-construction.md)
+
 This checkpoint concerns a proper five-occurrence source in which a repeated pair occupies five clauses with distinct third sites. Its active cells have truth condition
 \[
         s_1\lor s_2\lor s_3\lor(d_1\land d_2).
