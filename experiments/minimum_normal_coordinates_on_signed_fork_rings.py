@@ -2,6 +2,7 @@
 
 from collections import Counter
 from itertools import combinations
+from math import comb
 
 from affine_tables_after_signed_fork_cycles import (contracted_fork_tables, lift_fork_bits,
                                                     received_fork_pair)
@@ -67,14 +68,12 @@ def normal_dictionary(holes, limit, *, fixed_basis=False):
     return tuple(sorted(selected))
 
 
-def binary_word_on_image(axes, clauses):
-    """Return axis bits satisfying the clauses and every dependence among the given forms."""
-    n = len(axes)
-    positive = solve_binary(n, clauses)
+def word_with_fixed_coordinates(n, clauses, dependencies, pins, degree):
+    """Search implication closures on an axis fiber with the stated residual codimension."""
+    positive = solve_binary(n, clauses, pins)
     if positive is None:
         return None
     base = sum(1 << (v-1) for v in positive)
-    dependencies = kernel(axes)
 
     def on_image(word):
         return not any((row & word).bit_count() % 2 for row in dependencies)
@@ -82,7 +81,7 @@ def binary_word_on_image(axes, clauses):
     if on_image(base):
         return base
     closures = [1 << i for i in range(n)]
-    conflicts = []
+    conflicts = [1 << (abs(v)-1) for v in pins]
     for row in clauses:
         a, b = sorted(-v if abs(v) in positive else v for v in row)
         if b < 0:
@@ -94,7 +93,7 @@ def binary_word_on_image(axes, clauses):
         for i in range(n):
             if closures[i] >> j & 1:
                 closures[i] |= closures[j]
-    for size in range(1, len(dependencies)+1):
+    for size in range(1, degree+1):
         for roots in combinations(closures, size):
             changed = union(roots)
             if fits(changed, conflicts) and on_image(base ^ changed):
@@ -102,7 +101,56 @@ def binary_word_on_image(axes, clauses):
     return None
 
 
-def coordinate_solution(equations, holes, axes):
+def short_plane_relations(holes, axes):
+    """Eliminate each absent ray by one incident plane. Other plane equations have weight <= 4."""
+    indices = {v: 1 << i for i, v in enumerate(axes)}
+    representatives = dict(indices)
+    for hole in holes:
+        missing = hole.keys() - indices.keys()
+        if missing:
+            v, = missing
+            a, b = hole.keys() & indices.keys()
+            representatives.setdefault(v, indices[a] ^ indices[b])
+    rows = []
+    for a, b, c in holes:
+        relation = representatives[a] ^ representatives[b] ^ representatives[c]
+        if relation:
+            rows.append(relation)
+    return basis(rows)
+
+
+def binary_word_on_image(axes, clauses, short=(), *, residual_limit=None):
+    """Solve an acquired axis image, optionally capping its remaining long constraints."""
+    dependencies = kernel(axes)
+    degree = len(dependencies)-len(short)
+    if residual_limit is not None and degree > residual_limit:
+        raise ValueError("too many remaining independent parity equations")
+    n = len(axes)
+    support = union(short)
+    full_search = sum(comb(n, j) for j in range(len(dependencies)+1))
+    pinned_search = (1 << support.bit_count()) * sum(comb(n, j) for j in range(degree+1))
+    if full_search <= pinned_search:
+        return word_with_fixed_coordinates(n, clauses, dependencies, (), len(dependencies))
+    # A model of the binary relaxation can already be in the image.
+    plain = solve_binary(len(axes), clauses)
+    if plain is None:
+        return None
+    candidate = sum(1 << (i-1) for i in plain)
+    if all((row & candidate).bit_count() % 2 == 0 for row in dependencies):
+        return candidate
+    sites = [i for i in range(n) if support >> i & 1]
+    for local in range(1 << len(sites)):
+        word = sum(1 << i for j, i in enumerate(sites) if local >> j & 1)
+        if any((row & word).bit_count() % 2 for row in short):
+            continue
+        pins = [i+1 if word >> i & 1 else -(i+1) for i in sites]
+        found = word_with_fixed_coordinates(len(axes), clauses, dependencies, pins, degree)
+        if found is not None:
+            return found
+    return None
+
+
+def coordinate_solution(equations, holes, axes, *, residual_limit=None):
     indices = {v: i for i,v in enumerate(axes, 1)}
     clauses = []
     for hole in holes:
@@ -110,7 +158,8 @@ def coordinate_solution(equations, holes, axes):
         if len(pair) != 2:
             raise ValueError("the supplied coordinates miss a normal plane")
         clauses.append(tuple(-indices[v] if hole[v] else indices[v] for v in pair))
-    word = binary_word_on_image(axes, clauses)
+    word = binary_word_on_image(axes, clauses, short_plane_relations(holes, axes),
+                                residual_limit=residual_limit)
     if word is None:
         return None
     solution = linear_solve([*equations, *((v, word >> i & 1) for i,v in enumerate(axes))])
@@ -132,7 +181,7 @@ def read_domains(formula):
     return names, fixed, equations, holes
 
 
-def priced_fork_word(counts, limit, *, fixed_basis=False):
+def priced_fork_word(counts, limit, *, fixed_basis=False, residual_limit=None):
     """With a fixed basis, also price the archived heuristic on the holes its basis covers."""
     if type(limit) is not int or limit < 0:
         raise ValueError("give a nonnegative limit on excess coordinates")
@@ -163,7 +212,7 @@ def priced_fork_word(counts, limit, *, fixed_basis=False):
         if source.cost(relaxed) == 0:
             return relaxed
         return min((relaxed, distinct_or_safe_word(counts)), key=source.cost)
-    solution = coordinate_solution(equations, holes, axes)
+    solution = coordinate_solution(equations, holes, axes, residual_limit=residual_limit)
     if solution is None:
         return None
     bits = lift_fork_bits(form, names, pure, solution)
@@ -173,9 +222,19 @@ def priced_fork_word(counts, limit, *, fixed_basis=False):
     return old
 
 
-def dependent_fork_numbered_pair(printed, repetitions, limit=1, *, fixed_basis=False):
+def dependent_fork_numbered_pair(printed, repetitions, limit=1, *, fixed_basis=False, residual_limit=None):
+    """A None excess limit uses a logarithmic budget and requires a fixed residual limit."""
+    if residual_limit is not None and (type(residual_limit) is not int or residual_limit < 0):
+        raise ValueError("give a nonnegative residual rank limit")
+    if limit is None:
+        if residual_limit is None:
+            raise ValueError("give a residual rank limit for logarithmic excess")
+        printed = tuple(printed)
+        limit = len(printed).bit_length()
+    if type(limit) is not int or limit < 0:
+        raise ValueError("give a nonnegative excess limit")
     def choose(counts):
-        return priced_fork_word(counts, limit, fixed_basis=fixed_basis)
+        return priced_fork_word(counts, limit, fixed_basis=fixed_basis, residual_limit=residual_limit)
 
     label = "fixed basis extension" if fixed_basis else "minimum coordinate dictionary"
     return received_fork_pair(printed, repetitions, choose, label)
