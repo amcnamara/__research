@@ -59,12 +59,14 @@ The first finite comparison uses the three-parallel-edge graph. The producer sel
 | Minimum dictionary with one excess direction | 17,429 |
 | Common independent coordinates | 17,429 |
 | Earlier signed bank reader | 178 |
+| Minimum dictionary with two excess directions | 0 |
+| Weighted and distinct literal majorities | 11,162 |
 
-The strict threshold on these two files is \(35,235/4=8,808.75\). The signed bank already passes this finite case. The physical and length-one charts of the bare input both expose three paired classes, four nonzero marks, and minimum coordinate excess two. With two excess directions the earlier dictionary also attains zero on the bare input. The full-weight result above concerns a growing family on which the requisite excess diverges.
+The strict threshold on these two files is \(35,235/4=8,808.75\). The signed bank already passes this finite case. The physical and length-one charts of each input both expose three paired classes, four nonzero marks, and minimum coordinate excess two. With two excess directions the earlier dictionary also attains zero in both formats. The full-weight result above concerns a growing family on which the requisite excess diverges.
 
 The second comparison carries an actual two-edge cut in the printed input. Two pairs of parallel edges are joined cyclically by two links. The two signed files contain 1,600,560 and 2,106,000 clauses on 922,429 and 1,175,149 names respectively. Their public triangle route recovers 2,340 old clauses and five color classes for the six original edges. It sees two one-triangle blocks and four nonzero marks. The ordinary flow entry and its instrumented signed-triangle call each supply two words of loss zero on each complete file. The triangles here are measured old-source markers, distinct from the graph triangles formed by three linear directions.
 
-The two finite data sets are supported reconstruction controls. The fine complete reduction at its calibrated repetition is covered by the analytic weight and inverse bounds. An archive of the signed code regenerated the four SHA-256 values stored with the checker. To reproduce a comparison, create a directory for the four files and run the following commands with the project Python environment.
+The two finite data sets are supported reconstruction controls. The fine complete reduction at its calibrated repetition is covered by the analytic weight and inverse bounds. A clean archive of the signed code regenerated all four SHA-256 values stored with the checker and independently returned two zero-loss words on each regenerated file. To reproduce a comparison, create a directory for the four files and run the following commands with the project Python environment.
 
     python experiments/check_the_cubic_flow_reader_on_numbered_sat.py
     python experiments/check_the_cubic_flow_reader_on_numbered_sat.py --emit "$destination" 6 32

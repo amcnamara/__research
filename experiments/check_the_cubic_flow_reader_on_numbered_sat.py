@@ -444,6 +444,8 @@ def receive(path, method):
             for label, pair in chart.readouts.items():
                 actual = tuple(native_score(rows, names, x) for x, _ in pair)
                 assert actual == tuple(p for _, p in pair)
+                if calibrated_file and label in ("weighted", "distinct"):
+                    assert actual == (11162, 11162)
                 print("Earlier measured words", chart.length, label, actual, flush=True)
             del chart
         return
