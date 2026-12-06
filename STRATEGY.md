@@ -1,5 +1,7 @@
 # Research strategy
 
+Separate the source information available about a true signed mask domain from the common intersection of all its old labels. The exact-common lower bound at a fixed SAT center leaves approximate zero-noise rules and domain-specific readers available. The oracle-domain price already passes there. A received constructor must infer its usable domain and lift its chosen labels to physical mask names before scoring. [Price and input boundary](branches/optimized-odd-sat-words-on-scopes-with-several-forbidden-corners.md)
+
 Charge both the gates enabling a proof and the decoder for signed instruction values. The literal switch permits exact pure-width closure on a single denied-edge rail. Repeated signed definitions expose complementary controller bits. An arbitrary activated pool, a reported set of original leaves, and a completely named derivation have different lower bounds. [Proof-interface comparison](branches/signed-instruction-batches-for-proofs-on-the-original-half-clique-host.md)
 
 For witness selection, delete an edge of the returned matching defining a facet of the surviving Birkhoff face. Every such step changes the named answer. A fixed-priority matching achieves exactly the face dimension as its maximum number of changes. This separates the cost of producing a witness from deciding existence on the same inputs. [Host-dependent argument and polynomial adversary](branches/the-inversion-cost-of-returning-a-perfect-matching.md)
