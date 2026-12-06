@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 from random import Random
 import sys
@@ -11,17 +11,21 @@ import networkx as nx
 
 from binary_fork_projection_on_numbered_sat import ForkFormula, fork_formula
 from binary_low_services_on_numbered_sat import BinaryLowSource
+from check_duplicate_fork_requests_on_numbered_sat import signed_print
 from check_held_out_native_entry_of_the_two_plus_three_sat_service import ROW, file_digest, native_score
 from check_signed_fork_cycles_on_numbered_sat import emit_comparison
 from check_the_remaining_parity_rank_on_signed_fork_rings import residual_rank
 from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import literal_row
 from forest_phase_characters import basis
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
 from minimum_normal_coordinates_on_signed_fork_rings import (
     dependent_fork_numbered_pair, normal_dictionary, priced_fork_word, read_domains,
 )
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from one_supported_opposition_triangle_per_old_clause import triangle_inventory
 from pair_projections_of_matchings_on_signed_horn_requests import matching_queries
+from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
 from reading_forbidden_flats_between_signed_fork_cycles import flat_fork_numbered_pair
 from reading_signed_sat_multiplicities_with_two_calibrated_banks import numbered_occurrence_comparisons
 from recovering_cubic_flows_from_signed_fork_planes import (
@@ -40,6 +44,12 @@ SIGNED_FILES = {"5cc61c112c52f084d174ea181cfea073515b83296a38a428703cd505daa08a8
 def theta_graph():
     graph = nx.MultiGraph()
     graph.add_edges_from([(0, 1)]*3)
+    return graph
+
+
+def joined_theta():
+    graph = nx.MultiGraph()
+    graph.add_edges_from([(0, 1), (0, 1), (2, 3), (2, 3), (0, 3), (1, 2)])
     return graph
 
 
@@ -99,7 +109,7 @@ def supplied_flow(graph, sites, n, *, flip):
 
 def source_controls():
     totals = []
-    for graph, classes, blocks in ((theta_graph(), 3, (1,)),
+    for graph, classes, blocks in ((theta_graph(), 3, (1,)), (joined_theta(), 5, (1, 1)),
                                    (nx.complete_bipartite_graph(3, 3), 9, (6,)),
                                    (nx.cubical_graph(), 12, (8,)),
                                    (joined_bipartite(False), 17, (6, 6)),
@@ -133,6 +143,52 @@ def source_controls():
         totals.append((len(counts), classes, blocks, d, fixed_loss, earlier))
     print("Proper old clauses, edge classes, blocks, minimum excess, partial-basis and request losses",
           totals, flush=True)
+
+
+def indistinguishable_graphs():
+    """Two nonisomorphic cubic graphs have exactly the same projected signed planes."""
+    permutation = (2, 0, 4, 1, 3)
+    block = nx.Graph((i, 5+j) for i in range(5)
+                     for j in (i, (i+1) % 5, permutation[i]))
+    assert nx.edge_connectivity(block) == 3
+
+    def squares(v):
+        return sum(len(set(block[a]) & set(block[b])) - 1 for a, b in combinations(block[v], 2))
+
+    assert (squares(0), squares(5)) == (3, 2)
+    block.remove_edge(0, 5)
+    body = nx.compose(block, nx.relabel_nodes(block, {v: v+10 for v in block}))
+    labels = sorted(tuple(sorted(e)) for e in body.edges)
+    sign = Random(1731).getrandbits(61)
+    graphs, comparisons, equation_spaces, words = [], [], [], []
+    for cut in (((0, 10), (5, 15)), ((0, 15), (5, 10))):
+        graph = body.copy()
+        graph.add_edges_from(cut)
+        assert nx.is_bipartite(graph)
+        n, clauses, sites = compact_program(graph, flip=False)
+        name_map = {n: n}
+        for j, e in enumerate([*labels, *cut]):
+            for k, old in enumerate(sites[e]):
+                new = 2*j + k + 1
+                name_map[old] = -new if (sign >> (new-1)) & 1 else new
+        signed = tuple(tuple(name_map[abs(v)] * (1 if v > 0 else -1) for v in row) for row in clauses)
+        formula = ForkFormula(tuple(range(1, n+1)), signed)
+        _, _, eq, holes = read_domains(formula)
+        record = {}
+        solution = flow_fork_assignment(formula, record)
+        assert record["classes"] == 29 and record["blocks"] == (10, 10) and record["marked_ones"] > 0
+        assert all(any(solution[abs(v)] == (v > 0) for v in row) for row in signed)
+        graphs.append(graph)
+        comparisons.append(Counter(tuple(sorted(h.items())) for h in holes))
+        equation_spaces.append([(v << 1) | rhs for v, rhs in eq])
+        words.append(solution)
+    assert not nx.is_isomorphic(*graphs)
+    left, right = equation_spaces
+    assert len(basis(left)) == len(basis(right)) == len(basis(left+right)) == 38
+    assert comparisons[0] == comparisons[1] and len(comparisons[0]) == 69
+    assert words[0] == words[1]
+    print("Nonisomorphic cubic presentations, common equation rank, signed planes and sites",
+          len(graphs), len(basis(left)), len(comparisons[0]), len(words[0]), flush=True)
 
 
 def signed_controls():
@@ -261,6 +317,21 @@ def calibrated(folder, seed, repeats):
     emit_comparison(folder, encoded, centers, "flow", "two-flow", seed, repeats, donor_label="partial basis")
 
 
+def collision_prints(folder):
+    n, body, _ = compact_program(joined_theta())
+    source = guarded_request_rings(n, body)
+    frames, measurements, indices = triangle_inventory(source.rows, 741)
+    ordinary = ordinary_rows(tuple(enumerate(frames)))
+    for decorated in (False, True):
+        name = "two-flow-cut-" + ("decorated" if decorated else "bare") + ".rows"
+        path = folder / name
+        printed = signed_print(ordinary, decorated)
+        with path.open("wb") as stream:
+            for row in printed:
+                stream.write(ROW.pack(*row))
+        print("Glued theta scopes", name, measurements, indices, len(printed), file_digest(path), flush=True)
+
+
 def receive(path, method):
     rows = tuple(ROW.iter_unpack(path.read_bytes()))
     names = {abs(v) for row in rows for v in row}
@@ -268,6 +339,21 @@ def receive(path, method):
     if digest in SIGNED_FILES:
         assert (len(rows), len(names)) == SIGNED_FILES[digest]
     print("Received", path.name, len(rows), len(names), digest, flush=True)
+    if method == "collision":
+        received = []
+
+        def acquire(counts):
+            record = {}
+            word = flow_fork_word(counts, record)
+            received.append((len(counts), record))
+            return word
+
+        result = numbered_triangle_services(rows, acquire)
+        assert tuple(native_score(rows, names, x) for x in result.words) == result.costs == (0, 0)
+        assert received and all(n == 2340 and r["classes"] == 5 and r["blocks"] == (1, 1)
+                                for n, r in received)
+        print("Raw articulation backtrace", received, result.costs, flush=True)
+        return
     if method == "controls":
         record, _ = record_from_native(rows)
         cutoff = Fraction(45*len(record.stars), 16)
@@ -306,9 +392,12 @@ def receive(path, method):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--emit":
         calibrated(Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--emit-cut":
+        collision_prints(Path(sys.argv[2]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--receive":
         receive(Path(sys.argv[2]), sys.argv[3])
     else:
         source_controls()
         signed_controls()
+        indistinguishable_graphs()
         gap_and_calibration()
