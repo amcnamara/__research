@@ -36,14 +36,14 @@ class ReadRing:
     clauses: list
     fillers: list
 
-    def extend(self, word, *, matched=False, schedule=None):
+    def extend(self, word, *, matched=False, schedule=None, allow_failed=False):
         if matched and schedule is not None:
             raise ValueError("choose supplied or constructed matching sites")
         native = {}
         selected = set() if schedule is None else set(schedule)
         for row, (scope, holes) in zip(self.clauses, self.fillers, strict=True):
             true = [i for i, a in enumerate(row) if word[abs(a.literal)] ^ (a.literal < 0)]
-            if not true:
+            if not true and not allow_failed:
                 raise ValueError("the recovered parent word fails a clause")
             gap = None
             if matched:
@@ -52,7 +52,7 @@ class ReadRing:
                     raise ValueError("this clause has no available value-one break")
             elif schedule is not None:
                 gap, = (i for i, a in enumerate(row) if a.z in selected)
-            nominee = next((k for k in true if k != gap), true[0])
+            nominee = next((k for k in true if k != gap), true[0] if true else None)
             for i, a in enumerate(row):
                 value = word[abs(a.literal)]
                 native[a.x] = value ^ a.flips[0]
