@@ -91,6 +91,15 @@ def fractional_packing(row_weights, values, starts=(), *, tolerance=Fraction(1, 
     initial = max(candidates, key=lambda parts: sum(values[s] for s in parts))
     best = {s: Fraction(1) for s in initial}
     value = sum((values[s] for s in initial), Fraction())
+    # Charging each piece to one site gives a feasible dual. Equality certifies
+    # the incumbent itself, which every later update replaces only on strict gain.
+    for representative in (min, max):
+        prices = Counter()
+        for part in menu:
+            v = representative(part)
+            prices[v] = max(prices[v], values[part])
+        if sum(prices.values()) == value:
+            return Packing(best, value, value, {v: Fraction(prices[v]) for v in vertices})
     # Splitting each row equally among its vertices gives a feasible dual.
     dual = Counter()
     for scope, w in row_weights.items():

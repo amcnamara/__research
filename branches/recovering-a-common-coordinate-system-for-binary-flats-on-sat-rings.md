@@ -61,6 +61,7 @@ The finite control uses two left sites, one hidden right site and 660 proper old
 | --- | ---: |
 | Recovered common coordinates | 0 |
 | Weighted majority or distinct-clause majority | 16 |
+| Direct native factor packing | 99 |
 | Direct signed bank comparison | 132 |
 | Ordered cut | 141 |
 | Parity-transversal with frame transport, on the measured packet | 6,962 |
@@ -70,3 +71,5 @@ The finite control uses two left sites, one hidden right site and 660 proper old
 | General public affine, request, transported-parity or binary-projection entry | 11,237 |
 
 The odd-character public entry returns one word with 16 failed clauses. The four general entries in the last row select their constant-exterior candidate on this packet. Majority, bank and ordered-cut candidates already pass here. The complete-image conclusion above concerns the specified nearest centers at the full rounded weights. These finite tests use supported marker and calibration packets, and exercise the native completion and verification in both encodings.
+
+The factor packing has 11,970 candidate pairs on 11,023 names. Its starting packing has value 2,076. Charge each pair to its smaller name and give each charged site the maximum weight of a pair charged there. This is a feasible dual because every candidate contains its own charged site. The dual also has value 2,076. The original packing code replaces the starting primal only at strict improvement, so this certificate preserves its rounded partition and its returned words. Without the certificate the generic multiplicative fallback began with dual bound 30,832 and a cap of 1,879,048,192. The equality test also works with the largest name as representative. [Packing implementation](../experiments/fractional_pieces_on_contaminated_numbered_sat_quotients.py)

@@ -301,9 +301,8 @@ def receive(path, kind):
     actual = tuple(native_score(printed, names, w) for w in pair.words)
     assert actual == pair.costs
     expected = {"flats": 0, "affine": 11237, "request": 11237, "parity": 11237,
-                "projected": 11237, "bank": 132, "ordered cut": 141}
-    if kind in expected:
-        assert actual == (expected[kind], expected[kind])
+                "projected": 11237, "bank": 132, "ordered cut": 141, "native factor": 99}
+    assert actual == (expected[kind], expected[kind])
     print("Public entry", kind, getattr(pair, "method", None), actual, flush=True)
 
 
