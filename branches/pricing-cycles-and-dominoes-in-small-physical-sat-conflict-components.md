@@ -1,5 +1,7 @@
 # Pricing cycles and dominoes in physical SAT conflict components
 
+An autarky of the maximum-service physical word can remove a three-connected body of unbounded treewidth before the separator budget is tested. The signed four-port bodies have exact residual deficiency zero even when every initial maximum-service word misses a positive fraction of the original ternaries. [Three-connected sources and paid words](a-physical-sat-autarky-on-a-three-connected-grid-of-conflict-roots.md)
+
 The measured two-variable boundary service handles a biconnected source with a linear one-site matching obstruction. On the fully shared sixteen-tile print its four-corner tables require 91 indexed copies, with largest post-pin deficiency three. [Original signs, exact prices and both native words](two-terminal-sat-words-on-biconnected-five-neighbor-sources.md)
 
 The positive-loss encoding now also admits a connected component with linear global deficiency when the measured pinned blocks remain affordable. The twelve-tile source gave zero in both orientations of both printers and the terminal-frustration control had exact old minimum one. [Indexed conditional solver](indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md) · [Connected sources](connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
