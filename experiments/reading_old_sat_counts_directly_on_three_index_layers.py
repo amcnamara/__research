@@ -14,28 +14,29 @@ from recovering_original_clauses_from_repeated_query_evaluations import recover_
 from removing_copy_indices_from_complete_signed_stars import remove_indices
 
 
-def indexed_rank_data(laws,repetitions):
+def indexed_rank_data(laws,repetitions,*,layers=3):
     banks,scopes = bank_scopes(laws)
     relations = []
     union,cuts = [],{}
-    # Three distinct index colors are retained on each complete right scope.
+    if layers not in (2,3):
+        raise ValueError("two or three distinct reference indices are required")
     for sites,_,_ in scopes:
-        if len(sites)%3:
-            raise ValueError("the triangle roster does not contain three complete layers")
-        complete_rank_parameters(len(sites)//3,repetitions)
+        if len(sites)%layers:
+            raise ValueError("the raw roster does not contain complete index layers")
+        complete_rank_parameters(len(sites)//layers,repetitions)
     if not scopes:
         raise ValueError("no indexed right scope")
     _,common = selector_relations(laws)
     for (sites,indices,arms),(old_indices,words) in zip(scopes,common,strict=True):
-        u,d,q,size,rate = complete_rank_parameters(len(sites)//3,repetitions)
+        u,d,q,size,rate = complete_rank_parameters(len(sites)//layers,repetitions)
         if old_indices != indices or not words or len(arms) > 3**u*(1 << (1 << u)):
             raise ValueError("the signed index-triangle bank roster is inconsistent")
         removed = frozenset()
-        if len(sites) == 3*size:
+        if len(sites) == layers*size:
             labels = set(words)
         else:
-            removed = ranked_bank_cut(sites,arms,3*rate).removed
-            labels,_ = fixed_cut_patterns(sites,arms,removed,3*size//2,q*d)
+            removed = ranked_bank_cut(sites,arms,layers*rate).removed
+            labels,_ = fixed_cut_patterns(sites,arms,removed,layers*size//2,q*d)
         if not words.keys() <= labels:
             raise ValueError("a measured common evaluation is missing from the indexed union")
         relations.append((indices,words))
@@ -44,9 +45,12 @@ def indexed_rank_data(laws,repetitions):
     return banks,scopes,relations,union,cuts
 
 
-def extend_indexed_word(views,triangle_banks,scopes,chosen):
+def extend_indexed_word(views,triangle_banks,scopes,chosen,*,reference_sites=None):
     full_arms = {}
     for small,large in views.extended.items():
+        if reference_sites is not None:
+            small = tuple(frozenset(e for e in side if e[0] in reference_sites and e[1] in reference_sites)
+                          for side in small)
         for key,body in ((small,large),(small[::-1],large[::-1])):
             if full_arms.setdefault(key,body) != body:
                 raise ValueError("the indexed bank orientations have incompatible extensions")
@@ -74,26 +78,44 @@ def extend_indexed_word(views,triangle_banks,scopes,chosen):
     return word
 
 
-def indexed_count_primary(rows,old_word,*,repetitions):
+def indexed_count_data(rows,*,repetitions,layers):
+    if type(repetitions) is not int or repetitions < 4 or layers not in (2,3):
+        raise ValueError("expected a complete repetition of at least four on two or three layers")
     # Reuse only unsigned index alignment. Identity names leave every physical sign and site intact.
     indexed = remove_indices(signed_bank_weights(rows),omit_connectors=False,
                              match_names=lambda _weights,_scopes,index:{v:v for v in index})
     if len(set(indexed.index.values())) < 60:
         raise ValueError("the complete physical injection uses at least sixty indices")
-    views = indexed_bank_views(indexed.weights,indexed.index,5,Fraction(1,8*5**repetitions))
-    banks,scopes,relations,union,cuts = indexed_rank_data(views.laws,repetitions)
+    views = indexed_bank_views(indexed.weights,indexed.index,5,Fraction(1,8*5**repetitions),reference_only=layers==2)
+    banks,scopes,relations,union,cuts = indexed_rank_data(views.laws,repetitions,layers=layers)
     original = recover_original(relations,union)
     counts = fixed_cut_occurrences(original,views.laws,relations,union,cuts)
+    return counts,original,relations,banks,scopes,indexed,views
+
+
+def two_layer_occurrence_counts(rows,repetitions):
+    """Stop at the integer table before reading any additional fresh index pairs."""
+    return indexed_count_data(rows,repetitions=repetitions,layers=2)[0]
+
+
+def indexed_count_primary(rows,old_word,*,repetitions,layers=3):
+    counts,original,relations,banks,scopes,indexed,views = indexed_count_data(rows,repetitions=repetitions,layers=layers)
     chosen = closest_scope_choices(original,relations,old_word(counts.elements()))
-    return extend_indexed_word(views,banks,scopes,chosen)
+    reference_sites = None
+    if layers == 2:
+        reference_sites = {v for sites,_,_ in scopes for v in sites}
+        views = indexed_bank_views(indexed.weights,indexed.index,5,Fraction(1,8*5**repetitions))
+    return extend_indexed_word(views,banks,scopes,chosen,reference_sites=reference_sites)
 
 
-def indexed_count_numbered_word(printed,repetitions,old_word=majority_word,*,compare_retained=True):
+def indexed_count_numbered_word(printed,repetitions,old_word=majority_word,*,compare_retained=True,layers=3):
     """The direct mode keeps binary and exterior shortcuts and uses only the raw indexed primary."""
     if type(repetitions) is not int or repetitions < 4:
         raise ValueError("expected at least four disjoint SAT copies")
     printed = tuple(map(tuple,printed))
-    operation = partial(indexed_count_primary,repetitions=repetitions)
+    if layers not in (2,3):
+        raise ValueError("the indexed count accepts two or three layers")
+    operation = partial(indexed_count_primary,repetitions=repetitions,layers=layers)
     if not compare_retained:
         def direct(received,choose_old_word):
             fits = fits_one_domain(3*len(received),repetitions)

@@ -55,10 +55,22 @@ def compare():
     threshold = F(1,100)
     old = oriented_alias_classes(ObservedBanks(abstract),1,threshold)
     new = indexed_bank_views(raw,raw_index,1,threshold)
+    single = indexed_bank_views(raw,raw_index,1,threshold,reference_only=True)
     assert len(old.fresh_laws) == len(new.laws) == 4 and new.panels == 5
     def decode(e):
         a,b,h = e
         return *sorted((base[a],base[b])),h ^ gauges[a] ^ gauges[b]
+    assert single.panels == 1 and single.child_means == new.child_means and len(single.laws) == 4
+    for support,law in single.laws.items():
+        expected = old.fresh_laws[tuple(frozenset(map(decode,side)) for side in support)]
+        assert support == single.extended[support]
+        for arm,truth in zip(law,expected,strict=True):
+            measured = Counter()
+            for edge,mass in arm.items():
+                a,b,_ = edge
+                assert {raw_index[a],raw_index[b]} == {0,1}
+                measured[decode(edge)] += mass
+            assert measured == truth
     true_pairs = {(0,t) for t in colors if t} | {(1,2)}
     for support,law in new.laws.items():
         core = tuple(frozenset(map(decode,s)) for s in support)

@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import islice
 
 from identifying_left_queries_from_opposite_folded_banks import atom
 from merging_differently_trimmed_queries_on_twin_sat_sites import group_child_means
@@ -95,14 +96,22 @@ def one_panel(stars, slots, fresh):
     return extensions,means
 
 
-def indexed_bank_views(weights,index,anchor_size,threshold):
+def indexed_bank_views(weights,index,anchor_size,threshold,*,reference_only=False):
     stars = observe_stars(weights,index)
     colors = sorted(set(index.values()))
-    reference_triangle = {(colors[0],colors[1]),(colors[0],colors[2]),(colors[1],colors[2])} if len(colors)>=3 else set()
+    panels_to_read = index_panels(colors,anchor_size)
+    reference_pairs = set()
+    if len(colors) >= 3:
+        a,b,c = colors[:3]
+        reference_pairs = {(a,b)} if reference_only else {(a,b),(a,c),(b,c)}
+    if reference_only:
+        panels_to_read = islice(panels_to_read,1)
     all_means = {}
     expected_extensions = None
     panels = 0
-    for slots,fresh in index_panels(colors,anchor_size):
+    for slots,fresh in panels_to_read:
+        if reference_only:
+            fresh = fresh[:1]
         extensions,means = one_panel(stars,slots,fresh)
         # The parent keys use unrelated raw slots in different panels. Their sets
         # of possible reference distributions are literally comparable.
@@ -131,13 +140,13 @@ def indexed_bank_views(weights,index,anchor_size,threshold):
                 for side,law in enumerate(arms):
                     tokens = [token for token,_ in law]
                     full[side].update(tokens)
-                    if pair in reference_triangle:
+                    if pair in reference_pairs:
                         triangle[side].update(tokens)
         fresh = [Counter(),Counter()]
-        for pair in reference_triangle:
+        for pair in reference_pairs:
             for side,law in enumerate(all_means[keys[root]][pair]):
                 for token,mass in law:
-                    fresh[side][token] += mass/3
+                    fresh[side][token] += mass/len(reference_pairs)
         key = tuple(map(frozenset,triangle))
         larger = tuple(map(frozenset,full))
         if key in laws and (laws[key] != tuple(fresh) or extended[key] != larger):
