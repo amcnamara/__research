@@ -32,15 +32,19 @@ class FixedBlock:
     rows: tuple
     root_names: dict
     tasks: dict
+    guard_sites: dict
 
 
 @cache
-def fixed_block():
-    graph=comparison_template(3)
+def fixed_block(arity=3):
+    if arity not in (1, 2, 3):
+        raise ValueError("the exact-one arity must be one, two, or three")
+    graph=comparison_template(arity)
     phases=list(graph.vertices)
     root_names={u:i for i,u in enumerate(graph.vertices,1)}
     rows=[]
     tasks=defaultdict(list)
+    guard_sites={}
     def new_at(u):
         phases.append(u)
         return len(phases)
@@ -53,10 +57,10 @@ def fixed_block():
             row=tuple(root_names[x] for x in (u,v,w))
             rows.extend((row,tuple(-lit for lit in row)))
 
-    # These 36 local names stand for six-site banks shared in pairs.
-    for j,side in product(COLORS,(0,1)):
+    # Each position has two six-site banks shared with its other occurrences.
+    for j,side in product(range(arity),(0,1)):
         for a in PORT:
-            u=tuple(a[int(k==j)] for k in COLORS)
+            u=tuple(a[int(k==j)] for k in range(arity))
             site=new_at(u)
             tasks[u].append(site)
             tasks[shifted(u,-1)].append(-site)
@@ -76,6 +80,7 @@ def fixed_block():
             rows.append(tuple(test))
 
     for u in graph.vertices:
+        first_guard=len(phases)+1
         x=root_names[u]
         y=-root_names[shifted(u,1)]
         a,b=typed_signal(u,True),typed_signal(u,False)
@@ -100,7 +105,8 @@ def fixed_block():
         assert len(positive)==total and len(negative)==total+1
         for output in tasks[u]:
             guard(output)
-    return FixedBlock(tuple(phases),tuple(rows),root_names,dict(tasks))
+        guard_sites[u]=range(first_guard,len(phases)+1)
+    return FixedBlock(tuple(phases),tuple(rows),root_names,dict(tasks),guard_sites)
 
 
 @dataclass
@@ -110,15 +116,14 @@ class FixedPrint:
     interfaces: dict
 
     def rows(self):
-        blocks=fixed_block().rows
-        for mapping in self.names:
-            for row in blocks:
+        for source_row, mapping in zip(self.source, self.names, strict=True):
+            for row in fixed_block(len(source_row)).rows:
                 yield tuple(mapping[abs(x)-1]*(1 if x>0 else -1) for x in row)
 
     def phases(self, source_bits):
         result={}
-        block=fixed_block()
         for row,mapping in zip(self.source,self.names,strict=True):
+            block=fixed_block(len(row))
             k,=[i for i,v in enumerate(row) if source_bits[v]]
             for name,colors in zip(mapping,block.phases,strict=True):
                 assert result.setdefault(name,colors[k])==colors[k]
@@ -130,11 +135,14 @@ class FixedPrint:
 
 
 def compile_fixed(source):
-    source,selected,interfaces,start=interface_cycle(source,6)
-    count=len(fixed_block().phases)
-    mappings=[]
-    for i,_ in enumerate(source):
-        mappings.append((*range(start,start+27),*(p for j in COLORS for p in selected[i,j]),
-                         *range(start+27,start+count-36)))
-        start+=count-36
-    return FixedPrint(source,tuple(mappings),interfaces)
+    source, selected, interfaces, start = interface_cycle(source, 6, arities=(1, 2, 3))
+    mappings = []
+    for i, row in enumerate(source):
+        arity = len(row)
+        root_count = 3**arity
+        private_count = len(fixed_block(arity).phases) - 12*arity
+        ports = tuple(p for j in range(arity) for p in selected[i,j])
+        mappings.append((*range(start, start+root_count), *ports,
+                         *range(start+root_count, start+private_count)))
+        start += private_count
+    return FixedPrint(source, tuple(mappings), interfaces)

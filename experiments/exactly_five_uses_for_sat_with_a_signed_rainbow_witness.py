@@ -87,10 +87,10 @@ class FiveUsePrint:
                 for v, banks in self.interfaces.items()}
 
 
-def interface_cycle(source, width):
+def interface_cycle(source, width, *, arities=(3,)):
     source = tuple(tuple(row) for row in source)
-    if not source or any(len(row) != 3 or len(set(row)) != 3 for row in source):
-        raise ValueError("expected nonempty proper positive exact-one triples")
+    if not source or any(len(row) not in arities or len(set(row)) != len(row) for row in source):
+        raise ValueError("expected nonempty proper exact-one scopes of a supported arity")
     occurrences = defaultdict(list)
     for i, row in enumerate(source):
         for j, v in enumerate(row):
