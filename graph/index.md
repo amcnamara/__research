@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Cyclic three-covers of arbitrary unsatisfiable proper-five formulas admit signed rainbow phases. A fixed rank-26 minor and the cyclic kernel bound give order-independent witness recovery on connected families over fixed and growing bases. A protected 43-row subset rules out all 729 observed binary choices on the same print. [Unordered three-state SAT witnesses](../branches/three-state-witnesses-from-unordered-signed-clauses-on-odd-sat-covers.md)
+
 The authentic signed permission rows share a zero-pad unit. For each absent triangle the same hinted proof reads up to three such rows and stops at the first conflict. An enabled row has one already true survivor. [Fixed RUP and LRAT files](../branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md)
 
 Each edge plane pairs two shared directions through its unique private sum. The block decomposition of the resulting sheet gives cubic factors or single triangles. Matching colors agree across a separating class after one permutation. Rank-38 equations and 69 identical signed planes admit the same recovered word on two nonisomorphic 20-vertex graphs. [Cubic reconstruction through cut pairs](../branches/recovering-two-cubic-flows-from-signed-fork-planes.md)
