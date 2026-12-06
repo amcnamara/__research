@@ -480,6 +480,8 @@ The connected witness guarantee covers every fixed excluded minor on the origina
 - **Discovery ca37.** `random-cluster-replica-ports-on-the-noisy-decision-preserving-sat-restriction` has eliminated the independent equality-bond proposal at 99.8% retention. Finish the normalized positive control on actual printers and identify the premise permitting those reads.
 - **Verification 13ec.** `reversible-preparation-queries-for-the-frame-averaged-cold-sat-word` grants a preparation oracle and inverse. Price the reversible calls against the copy-only result for the same output observable, keeping construction of that oracle explicit.
 
+- **Completed reversible-preparation replay, family 947.** The implemented sampler returns complete canonical words on both printers from a supplied program and inverse. It works at exact accuracy with random stopping and uses a checked tail cutoff for positive TV error. Preparing that program or a polynomial-cost ordinary reference on an arbitrary received restriction remains open. [Reversible sampler and original words](branches/reversible-preparation-queries-for-the-frame-averaged-cold-sat-word.md#a-dyadic-gate-circuit-and-complete-words-from-both-numbered-printers)
+
 The two constructive tests on the recovered quotient have different inputs and outcomes. No other owner has been redirected. [Signed numbered initializer](branches/a-weak-start-and-a-passing-next-draw-from-the-numbered-signed-folded-sat-print.md)
 
 ## November 30, 02:57 UTC · Flexible-seat pilot choice 4
