@@ -4,6 +4,8 @@
 
 While the window accepts new items, use the ordinary audit and reserve cadence. At its cutoff, stop creating tickets on every route. Let every issued item finish, including lease renewals, checks, commits and pushes. Review stale open items by the ordinary disposition procedure. Once the queue drains, publish the final receipt with the last verified remote revision and end dispatch for this run. Each researcher pushes each completed piece to verified `origin/main`. Check local and remote commit IDs at every hourly audit, retry any missing fast-forward push and record the confirmed revision.
 
+The [host runner](skills/supervisor/scripts/audit.py) is installed as `audit.py` beside the existing host schedule. It binds the schedule to the board’s run ID and stops polling once the final slot records the signed report and the verified remote revision. The live cursor and leases stay on the host.
+
 Use the existing P versus NP research chat. Run the full audit on each UTC hour, the alignment check at :30 and a ticket reserve check at :15 and :45. The trigger supplies the scheduled time in ISO 8601 format. Substitute it for `{scheduled_utc}` below.
 
 ## Final funded window on November 30, 2026
