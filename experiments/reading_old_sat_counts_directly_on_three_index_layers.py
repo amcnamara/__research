@@ -56,9 +56,14 @@ def extend_indexed_word(views,triangle_banks,scopes,chosen,*,reference_sites=Non
                 raise ValueError("the indexed bank orientations have incompatible extensions")
     _,whole = bank_scopes(full_arms.values())
     home = {v:i for i,(sites,_,_) in enumerate(whole) for v in sites}
+    keys = [tuple(map(frozenset,pair)) for pair in triangle_banks]
+    if any(key not in full_arms for key in keys):
+        raise ValueError("a measured reference bank has no full physical extension")
     used = set()
     word = {}
     for (sites,indices,_),label in zip(scopes,chosen,strict=True):
+        if not set(sites) <= home.keys():
+            raise ValueError("a reference site is absent from the physical extension")
         homes = {home[v] for v in sites}
         if len(homes) != 1:
             raise ValueError("one triangle scope crosses extended scope components")
@@ -68,7 +73,7 @@ def extend_indexed_word(views,triangle_banks,scopes,chosen,*,reference_sites=Non
         used.add(i)
         full = whole[i][0]
         edges = (e for b,side in zip(indices,label,strict=True)
-                 for e in full_arms[tuple(map(frozenset,triangle_banks[b]))][side] if e[0] in full)
+                 for e in full_arms[keys[b]][side] if e[0] in full)
         design = consistent(edges,full)
         if design is None:
             raise ValueError("the selected old evaluation has no common indexed completion")

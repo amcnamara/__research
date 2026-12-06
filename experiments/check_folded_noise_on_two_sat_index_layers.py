@@ -4,8 +4,10 @@ from fractions import Fraction as F
 from itertools import product
 from math import comb
 from random import Random
+from types import SimpleNamespace
 
-from identifying_left_queries_from_opposite_folded_banks import consistent
+from identifying_left_queries_from_opposite_folded_banks import bank_scopes,consistent
+from reading_old_sat_counts_directly_on_three_index_layers import extend_indexed_word
 
 
 def spin(s,x):
@@ -102,6 +104,37 @@ def partial_section_price(known):
     return total/samples
 
 
+def reference_extension():
+    """One observed pair selects the arm, a three-pair key extends it onto four gauged colors."""
+    def placed(pairs):
+        arms = [set(),set()]
+        for x,y in ((1,2),(2,3),(3,1)):
+            for i,j in pairs:
+                for s,t in ((i,j),(j,i)):
+                    a,b = 10*s+x,10*t+y
+                    gauge = ((3*x+s)//2) ^ ((3*y+t)//2)
+                    for bit in (0,1):
+                        arms[bit].add((*sorted((a,b)),(1^gauge^bit)&1))
+        return tuple(map(frozenset,arms))
+    one = placed(((0,1),))
+    triangle = placed(((0,1),(0,2),(1,2)))
+    full = placed(((0,1),(0,2),(1,2),(0,3)))
+    banks,scopes = bank_scopes([one])
+    sites,_,_ = scopes[0]
+    side = tuple(map(frozenset,banks[0])).index(one[0])
+    word = extend_indexed_word(SimpleNamespace(extended={triangle:full}),banks,scopes,[(side,)],reference_sites=sites)
+    all_pairs = placed(tuple((i,j) for i in range(4) for j in range(i+1,4)))
+    assert len(word)==12 and all((word[a]^word[b]) == 1^h for a,b,h in all_pairs[0])
+    bad = tuple(frozenset(e for e in arm if e[0] != 1) for arm in triangle)
+    try:
+        extend_indexed_word(SimpleNamespace(extended={bad:full}),banks,scopes,[(side,)],reference_sites=sites)
+    except ValueError as err:
+        assert 'no full physical extension' in str(err)
+    else:
+        raise AssertionError("a mismatched measured reference bank was accepted")
+    return len(all_pairs[0])
+
+
 if __name__ == '__main__':
     print('Exact crossed-coordinate/Fourier energies',exact_energies(),
           'genuine three-arm optional sizes',noiseless_folded_triangle(),flush=True)
@@ -109,3 +142,4 @@ if __name__ == '__main__':
     assert prices[1] == F(190951137062950295813529,67896487532719432007680)
     assert prices[1] < F(45,16) < prices[0]
     print('Coherent partial-section upper prices at eleven and twelve of sixty colors',prices,flush=True)
+    print('Signed reference word checks on all four colors',reference_extension(),flush=True)
