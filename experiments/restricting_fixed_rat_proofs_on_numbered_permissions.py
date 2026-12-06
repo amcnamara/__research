@@ -1,11 +1,11 @@
 """Restrict a labelled DRAT stream and route smaller matching inputs into untouched cells."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from cographic_local_normals import maximum_matching
 from monotone_circuits_for_adaptive_rup_clause_pools import RupPool
-from monotone_predicates_in_two_use_signed_horn_regions import TRUE
+from monotone_predicates_in_two_use_signed_horn_regions import FALSE, TRUE, Monotone
 
 
 def restricted(row, pins):
@@ -25,6 +25,12 @@ def safe_pins(sites, pivots):
 
 def restricted_stream_circuit(fixed, switches, steps, pins):
     """Positive circuit on the surviving raw rows. Textual deletion removes one copy if present."""
+    logic, base, _ = stream_conditions(fixed, switches, steps, pins)
+    return logic, base
+
+
+def stream_conditions(fixed, switches, steps, pins, *, witnesses=None, guard_opponents=False):
+    """Return M and P_i for the projected checks M(x) AND (x_i implies P_i(x)) for all i."""
     if not steps or steps[-1][0] == "del" or steps[-1][1]:
         raise ValueError("a refutation must finish with an empty addition")
     if any(-x in pins for x in pins):
@@ -43,6 +49,7 @@ def restricted_stream_circuit(fixed, switches, steps, pins):
             control[key] = wire
             counts.setdefault(key,[0,0])[bit] += 1
     checks = []
+    conditions = defaultdict(list)
     for op, row in steps:
         key = frozenset(row)
         copies = counts.setdefault(key,[0,0])
@@ -65,22 +72,48 @@ def restricted_stream_circuit(fixed, switches, steps, pins):
             if op == "rat" and row:
                 pivot = row[0]
                 if pivot not in goal:
-                    raise ValueError("an unsatisfied RAT step lost its designated pivot")
-                obligations = []
-                for other, signal in deck:
-                    if -pivot not in other:
-                        continue
-                    resolvent = set(goal) | (set(other)-{-pivot})
-                    if any(-v in resolvent for v in resolvent):
-                        continue
-                    if signal != TRUE:
-                        raise ValueError("a changing clause is a nonblocked RAT opponent")
-                    obligations.append(engine.at(resolvent,deck))
-                at = logic.gate("or",at,logic.fold("and",obligations))
+                    witness = frozenset((witnesses or {}).get(pivot, ()))
+                    if (-pivot not in witness or min(counts.get(witness, [0,0])) == 0
+                            or restricted(witness - {-pivot}, pins) != ()):
+                        raise ValueError("a lost RAT pivot needs a live opponent projecting to the goal")
+                    # Its mandatory asymmetric resolvent projects to the candidate itself.
+                else:
+                    obligations = []
+                    for other, signal in deck:
+                        if -pivot not in other:
+                            continue
+                        resolvent = set(goal) | (set(other)-{-pivot})
+                        if any(-v in resolvent for v in resolvent):
+                            continue
+                        if signal == TRUE:
+                            obligations.append(engine.at(resolvent,deck))
+                        elif guard_opponents:
+                            tested = engine.at(resolvent,deck)
+                            conditions[signal].append(logic.gate("or",at,tested))
+                        else:
+                            raise ValueError("a changing clause is a nonblocked RAT opponent")
+                    at = logic.gate("or",at,logic.fold("and",obligations))
             checks.append(at)
         copies[0] += 1
         copies[1] += 1
-    return logic,logic.fold("and",checks)
+    return logic, logic.fold("and",checks), {i:logic.fold("and",parts) for i,parts in conditions.items()}
+
+
+def supported_acceptance(logic, required, prerequisites):
+    """Monotone circuit deciding whether some subinput satisfies all guarded checks."""
+    target = Monotone(logic.inputs)
+    current = {i:i for i in range(1,logic.inputs+1)}
+
+    def substitute(inputs):
+        wires = {**inputs, FALSE:FALSE, TRUE:TRUE}
+        for gate,(kind,a,b) in logic.gates.items():
+            wires[gate] = target.gate(kind,wires[a],wires[b])
+        return wires
+
+    for _ in range(len(prerequisites)):
+        values = substitute(current)
+        current = {i:target.gate("and",v,values[prerequisites.get(i,TRUE)]) for i,v in current.items()}
+    return target, substitute(current)[required]
 
 
 @dataclass(frozen=True)
