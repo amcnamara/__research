@@ -91,7 +91,37 @@ def allowed_components(graph, *, cubic=True):
     return forced, [allowed.subgraph(s).copy() for s in nx.connected_components(allowed)]
 
 
-def remove_implied_conflicts(graph, conflicts):
+def joint_conflict_exclusions(graph, pairs, match):
+    """Exclude each edge with no completion avoiding some set of at most two conflicts."""
+    def complete(edge, constraints):
+        for omissions in product(*constraints):
+            if edge not in omissions:
+                pins = dict.fromkeys(omissions,0)
+                pins[edge] = 1
+                witness = match(pins)
+                if witness is not None:
+                    return witness
+        return None
+
+    rejected = set()
+    for edge in (name for _,_,name in graph.edges.data("name")):
+        first = match({edge:1})
+        if first is None:
+            rejected.add(edge)
+            continue
+        # A blocking family hits the first witness. If it contains pair p,
+        # its other pair must hit any one witness that avoids p.
+        for p in pairs:
+            if not all(v in first for v in p):
+                continue
+            second = complete(edge,[p])
+            if second is None or any(all(v in second for v in q) and complete(edge,[p,q]) is None for q in pairs):
+                rejected.add(edge)
+                break
+    return rejected
+
+
+def remove_implied_conflicts(graph, conflicts, *, joint=False):
     """Forbid a conflicted edge when selecting it would require its partner."""
     remaining = graph.copy()
     rounds = []
@@ -100,9 +130,12 @@ def remove_implied_conflicts(graph, conflicts):
         if match({}) is None:
             return None
         ends = {v:(a,b) for a,b,v in remaining.edges.data("name")}
-        rejected = set()
-        for a,b in conflicts.values():
-            if a in ends and b in ends:
+        pairs = [(a,b) for a,b in conflicts.values() if a in ends and b in ends]
+        if joint:
+            rejected = joint_conflict_exclusions(remaining,pairs,match)
+        else:
+            rejected = set()
+            for a,b in pairs:
                 if match({a:1,b:0}) is None:
                     rejected.add(a)
                 if match({a:0,b:1}) is None:
@@ -113,14 +146,14 @@ def remove_implied_conflicts(graph, conflicts):
         remaining.remove_edges_from(ends[v] for v in rejected)
 
 
-def projected_matching_word(price, *, record=None, condition_pairs=False):
+def projected_matching_word(price, *, record=None, condition_pairs=False, joint=False):
     received = received_matching_graph(price)
     if received is None:
         return None
     graph, conflicts = received
     rounds = []
-    if condition_pairs:
-        conditioned = remove_implied_conflicts(graph, conflicts)
+    if condition_pairs or joint:
+        conditioned = remove_implied_conflicts(graph, conflicts, joint=joint)
         if conditioned is None:
             return None
         graph, rounds = conditioned
@@ -150,7 +183,7 @@ def projected_matching_word(price, *, record=None, condition_pairs=False):
     if record is not None:
         record.update(vertices=len(graph), pairs=len(conflicts), bridges=len(forced),
                       components=len(parts), exposed=[len(s) for s,_ in queries], clauses=len(forbidden))
-        if condition_pairs:
+        if condition_pairs or joint:
             record["excluded_by_round"] = rounds
     if boundary is None:
         return None
@@ -174,6 +207,6 @@ def projected_matching_word(price, *, record=None, condition_pairs=False):
     return {v:b ^ (v in selected) for v,b in price.baseline.items()}, 0, total
 
 
-def projected_nomination_word(tables, *, rows=None, record=None, condition_pairs=False):
+def projected_nomination_word(tables, *, rows=None, record=None, condition_pairs=False, joint=False):
     return priced_nomination_word(tables, rows, lambda p:
-                                  projected_matching_word(p, record=record, condition_pairs=condition_pairs))
+                                  projected_matching_word(p, record=record, condition_pairs=condition_pairs, joint=joint))

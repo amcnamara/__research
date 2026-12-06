@@ -143,7 +143,7 @@ def work_pair(sign):
     return info,len(work),scores
 
 
-def actual_pair(sign, received=received_work, *, condition_pairs=False):
+def actual_pair(sign, received=received_work, *, condition_pairs=False, joint=False):
     info,work = received(sign)
     raw, _ = disguise(encode(split_work(work)).rows,69921+sign)
     counts = Counter(raw)
@@ -151,9 +151,12 @@ def actual_pair(sign, received=received_work, *, condition_pairs=False):
     maps = []
     raw_words = []
     totals, _, incident = read_scopes(counts)
-    if condition_pairs:
+    if condition_pairs or joint:
         assert acquire_regional_horn_heads(counts,conflicts=True) is None
-    for flag in ("modes","condition_pairs" if condition_pairs else "conflicts"):
+    if joint:
+        assert acquire_regional_horn_heads(counts,condition_pairs=True) is None
+    method = "joint_conflicts" if joint else "condition_pairs" if condition_pairs else "conflicts"
+    for flag in ("modes",method):
         _, (schedule,labels,switches,d), _ = acquire_regional_horn_heads(counts,**{flag:True})
         missing, _ = check_choices(raw,schedule,switches,labels)
         assert len(missing) == d
