@@ -9,7 +9,8 @@ from check_the_occurrences_and_words_of_the_signed_rainbow_reduction import comp
 from check_unrestricted_faults_on_the_four_even_rainbow_triples import anchored_cost, cost
 from compiling_cubic_exact_one_to_signed_rainbow_sat import regularize_five
 from fixed_gauge_rainbow_sat_from_bounded_three_dimensional_matching import matching_image, regular_word
-from five_use_sat_with_the_received_majority_rainbow_gauge import PORT, fixed_block, shifted
+from five_use_sat_with_the_received_majority_rainbow_gauge import fixed_block
+from optimal_words_on_unary_anchored_binary_matching_sat import mixed_binary_word
 from inverting_the_fifteen_copy_fixed_phase_matching_print import low_loss_word
 from rounding_unrestricted_binary_matching_words_on_the_received_sat_print import (
     repair_chart, repair_numbered_word, round_compact, round_labels,
@@ -31,25 +32,9 @@ def source(shores):
 
 
 def mixed_block(a, b, sheet):
-    block = fixed_block(2)
-    def compatible(u):
-        return all((u[j] if t else u[1-j]) == c for j, (t,c) in enumerate((a,b)))
-    k, level = min(product(range(2), range(3)), key=lambda p: sum(
-        u[0] != u[1] and u[p[0]] == p[1] and not compatible(u) for u in block.root_names))
-    level = (level+sheet) % 3
-    bits = [0] + [int(u[k] == level) for u in block.phases]
-    for j, (t,c) in enumerate((a,b)):
-        bank = [int(pair[t] == (c+sheet) % 3) for pair in PORT]
-        bits[10+12*j:22+12*j] = bank*2
-    for u in block.root_names:
-        if u[k] == level and any(bits[abs(x)] != (x > 0) for x in block.tasks[u]):
-            for offset in range(3):
-                v = shifted(u, offset)
-                bits[block.root_names[v]] = 1
-                for site in block.guard_sites[v]:
-                    bits[site] = 1
-    assert cost(block.rows, bits) == anchored_cost(a,b)
-    return bits[1:]
+    bits = mixed_binary_word(a, b, sheet)
+    assert cost(fixed_block(2).rows, (0, *bits)) == anchored_cost(a, b)
+    return list(bits)
 
 
 def mixed_regular(image, copies):
