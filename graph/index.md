@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Signed transverse parity cuts expose shared mask addresses. When their removal leaves the exclusive components, a single surviving two-block arm reaches an exclusive neighbor in every containing domain. Its incidence list lifts through the original signed index map. The Lean layer proof covers a missing singleton direction. [Exact domains and the index-alphabet boundary](../branches/every-shared-folded-sat-mask-from-received-bank-degrees.md) · [Lean path argument](../lean/ExclusiveFoldedMaskLayers.lean)
+
 Exact positive-cost transfer requires one indexed cycle for a six-cycle, a domino or a complete three-by-three conflict graph missing one edge. The third graph has an ordinary tree representation for feasibility. A single failed side implication can select four incompatible demands requiring two physical deletions. Two copies attain the exact price. [Classification and necessity](../branches/exact-positive-loss-at-a-six-use-physical-sat-root.md) · [Actual gate comparison](../branches/two-underpriced-roots-change-the-best-physical-sat-word.md)
 
 A fixed backwards set of raw leaf addresses forces each used switch bit to cancel in every accepting cell. A product count gives exact (2/3)^k success for arbitrary-width schemas on the three-state family. A source-dependent k-bit instruction chooses a width-three named proof. [Partially erased input law](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
