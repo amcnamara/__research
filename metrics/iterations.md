@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Threshold on the exact-five rainbow reduction, December 6, 2026.** Signed adf1676a. Checked all 1,458 source nomination patterns in two six-row inputs, each of three rotations, matching bit disagreements at 4, 5, 3 which carry no guard, and eight complete native returns. Scrambled majority lost 3,240 in both formats on both controls. [Exact counts](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)
+
 **Signed rainbow SAT at exactly five occurrences, December 6, 2026.** Published bac72eaf, ae18e763 and b24b1d8b. Degree caps 1,464 and six preceded the exact-five construction. Passed 262,144 full orientations, 19,683 transversal choices, 110,592 private assignments, opposite literal CNF solves and two 40,230-site complete outputs. Bare/decorated 0 vs 120 on 1,273,950/1,676,250 rows. [Exact incidence counts and reproducible words](../branches/exactly-five-occurrences-for-sat-with-a-signed-rainbow-witness.md)
 
 **December 6, 2026 · RAT pivot coverage.** Signed 80c1e275 and 6d3b1ddd. Two original N8 files deleted seven private rows and each verified on its own negative sign using one genuine RAT lemma. RUP-only failed. All 800 projected checks and 2,048 routed matching ranks passed. [Original positive repairs and replays](../branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md)
