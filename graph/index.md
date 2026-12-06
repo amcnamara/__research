@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Exact positive-cost transfer requires one indexed cycle for a six-cycle, a domino or a complete three-by-three conflict graph missing one edge. The third graph has an ordinary tree representation for feasibility. A single failed side implication can select four incompatible demands requiring two physical deletions. Two copies attain the exact price. [Classification and necessity](../branches/exact-positive-loss-at-a-six-use-physical-sat-root.md) · [Actual gate comparison](../branches/two-underpriced-roots-change-the-best-physical-sat-word.md)
+
 A fixed backwards set of raw leaf addresses forces each used switch bit to cancel in every accepting cell. A product count gives exact (2/3)^k success for arbitrary-width schemas on the three-state family. A source-dependent k-bit instruction chooses a width-three named proof. [Partially erased input law](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
 
 Degree-three evaluation spans and singleton isolation price raw SAT assignments on the positive clause cube. Actual binary addresses can force every old triple successively through two false/equal alias banks. On sparse lists a positive copy of each address into a pinned residue table gives an all-YES instance whose witness search already attains the generic inversion budget in polynomial time. [Proof, Lean boundary and raw gate checks](../branches/named-sat-witnesses-on-clause-permissions-and-binary-lists.md)
