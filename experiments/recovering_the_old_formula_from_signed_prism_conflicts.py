@@ -171,11 +171,11 @@ def independent_majority_word(rows):
     return word
 
 
-def prism_center_word(price,record=None):
+def prism_center_word(price,record=None, *, choose=independent_majority_word):
     decoded = read_prism_source(price)
     if decoded is None:
         return None
-    word = independent_majority_word(decoded.original)
+    word = choose(decoded.original)
     logical = decoded.extend(word)
     lost = sum(not any(word[abs(v)] ^ (v<0) for v in row) for row in decoded.original)
     selected = {v for v,b in logical.items() if b}
