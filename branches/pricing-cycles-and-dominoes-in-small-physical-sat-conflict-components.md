@@ -1,5 +1,7 @@
 # Pricing cycles and dominoes in physical SAT conflict components
 
+The measured two-variable boundary service handles a biconnected source with a linear one-site matching obstruction. On the fully shared sixteen-tile print its four-corner tables require 91 indexed copies, with largest post-pin deficiency three. [Original signs, exact prices and both native words](two-terminal-sat-words-on-biconnected-five-neighbor-sources.md)
+
 The positive-loss encoding now also admits a connected component with linear global deficiency when the measured pinned blocks remain affordable. The twelve-tile source gave zero in both orientations of both printers and the terminal-frustration control had exact old minimum one. [Indexed conditional solver](indexed-maxsat-prices-at-separating-variables-of-a-physical-sat-word.md) · [Connected sources](connected-six-use-sat-words-with-linear-global-matching-deficiency.md)
 
 For positive-loss backtracing a third six-vertex graph requires an indexed cycle. Duplicating the prohibition at a complete three-by-three graph missing one edge pays the exact two-demand physical repair. The difference changes all three gate bits and improves both native words on a thirteen-puncture source. [Local proof](exact-positive-loss-at-a-six-use-physical-sat-root.md) · [Gate test](two-underpriced-roots-change-the-best-physical-sat-word.md)
