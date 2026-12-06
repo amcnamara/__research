@@ -1,6 +1,6 @@
 # Research strategy
 
-**Project status · paused November 30, 2026.** On an explicit restart, begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart). The missing step remains a uniform procedure for every reduced YES input.
+**December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
 After projecting the signed fork choices, match the distinct nonempty requests to variables. If the matching misses δ requests and the projection contains z empty occurrences, the completed old word loses at most z+2δ clauses. Both the multiplicities and the literal old loss are checked. [Proof and implementation](branches/distinct-fork-requests-and-native-sat-words.md)
 

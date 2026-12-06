@@ -18,7 +18,7 @@ LEDGER = HERE / "research-tree.jsonl"
 MARK = '<script type="application/json" id="research-history">'
 # Include every era and directory, including files subsequently renamed or deleted.
 # Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
-PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl",
+PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl", "graph/search_checkpoint.py",
                      "graph/update_research_tree.py", ".github/workflows/research-graph-pages.yml"}
 PUBLICATION_GUIDES = {"README.md", "SUPERVISOR.md", "RESEARCHER.md"}
 FAMILIES = set("WSJTDBGPAKFM")
@@ -39,7 +39,7 @@ def read_model(page):
 
 def publication_only(paths):
     paths = set(paths)
-    publication = {p for p in paths if p in PUBLICATION_FILES or p.startswith("catalogue/")
+    publication = {p for p in paths if p in PUBLICATION_FILES or p.startswith(("catalogue/", "metrics/search-checkpoints/"))
                    or p in {"CONTENTS.md", "graph/result_catalogue.py", "graph/search_archive.py"}}
     return bool(publication) and paths <= publication | PUBLICATION_GUIDES
 
@@ -256,11 +256,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", required=True, help="reviewed Git revision")
     parser.add_argument("--check", action="store_true", help="validate publication without editing it")
+    parser.add_argument("--audit-slot", help="rebuild the Lean search at the same revision and log its manifest for this UTC slot")
     args = parser.parse_args()
     common = Path(os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).strip())
     with (common / "research-tree.lock").open("a") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         try:
-            update(args.through, args.check)
+            reviewed = git("rev-parse", "--verify", args.through + "^{commit}").decode().strip()
+            update(reviewed, args.check)
+            if args.audit_slot:
+                from search_checkpoint import rebuild
+                print("Lean search manifest receipt", rebuild(reviewed, args.audit_slot, args.check))
         except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
             parser.exit(1, f"Research tree: {error}\n")

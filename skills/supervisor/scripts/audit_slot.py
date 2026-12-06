@@ -3,6 +3,7 @@
 import argparse
 from contextlib import closing
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -83,7 +84,8 @@ def inputs(repo, db, slot):
             result["research_tree"] = (
                 "Reread the cumulative research tree instructions in SUPERVISOR.md. "
                 "Refresh the clickable HTML through the reviewed revision, retain historical "
-                "attempts and reasons, and publish it with this audit."
+                "attempts and reasons, and publish it with this audit. Pass the scheduled "
+                "UTC slot to the rebuild so the Lean search manifest is recorded."
             )
         elif mode == "alignment" and previous and previous[0] and git(
             repo, "diff", "--name-only", previous[0], head, "--", "SUPERVISOR.md"
@@ -155,8 +157,19 @@ def act(db, args, now):
         return describe("released", slot)
     if not args.receipt.strip():
         raise ValueError("give the audit location or the alignment outcome")
-    db.execute("UPDATE audits SET token=NULL, expires=NULL, receipt=? WHERE slot=?", (args.receipt, slot))
-    return describe("completed", slot, receipt=args.receipt)
+    receipt = args.receipt
+    rebuild = Path("metrics/search-checkpoints/rebuilds") / (slot.replace(":", "") + ".json")
+    if kind(slot) == "audit" and git(args.repo, "ls-tree", "--full-tree", "-d", "HEAD", "--",
+                                     "metrics/search-checkpoints").strip():
+        head = git(args.repo, "rev-parse", "HEAD").decode().strip()
+        record = json.loads(git(args.repo, "show", f"{head}:{rebuild}"))
+        manifest = record["manifest"]
+        digest = hashlib.sha256(git(args.repo, "show", f"{head}:{manifest}")).hexdigest()
+        if record["scheduled_utc"] != slot or digest != record["manifest_sha256"]:
+            raise ValueError(f"search manifest disagrees with the committed rebuild receipt {rebuild}")
+        receipt += f" | Lean search {head}:{rebuild} -> {manifest} sha256 {digest}"
+    db.execute("UPDATE audits SET token=NULL, expires=NULL, receipt=? WHERE slot=?", (receipt, slot))
+    return describe("completed", slot, receipt=receipt)
 
 
 def main():

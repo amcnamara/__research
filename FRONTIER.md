@@ -1,6 +1,6 @@
 # Research frontier
 
-**Project status · paused November 30, 2026.** The user suspended all research and scheduled work. The [restart priorities and researcher handbacks](archive/2026-11-30-project-pause.md) supersede the dated dispatches below until an explicit resume.
+**December 5, 2026 (Pacific) · five-hour restart authorized.** Use the [restart priorities and seven researcher handbacks](archive/2026-11-30-project-pause.md) for the first assignments and the [named admission window](SUPERVISOR.md) for new tickets. Test parity-transversal frame transport and literal Horn words on the original printers, and independently check the odd-product proof. Resume from the recorded comparisons and give the two separation seats distinct lower-bound or transfer obligations. The November dispatch times below are historical.
 
 The paused duplicate-request comparison covers cubic bases with 4 through 96 three-choice highs. Their unsimplified matching deficits were 4 through 96 and the simplified deficits were zero. A growing replay at nonzero simplified deficiency and the independent held-out native replay await resumption. [Verified inputs and cutoff comparison](branches/distinct-fork-requests-and-native-sat-words.md)
 

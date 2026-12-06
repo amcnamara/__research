@@ -25,6 +25,16 @@ CREATE TABLE IF NOT EXISTS events (
     at INTEGER NOT NULL, action TEXT NOT NULL, owner TEXT, epoch INTEGER,
     note TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS research_windows (
+    id TEXT NOT NULL UNIQUE, opened_at INTEGER NOT NULL, closes_at INTEGER NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS research_window_ticket_cutoff
+BEFORE INSERT ON tickets
+WHEN (SELECT closes_at FROM research_windows ORDER BY rowid DESC LIMIT 1)
+     <= CAST(strftime('%s', 'now') AS INTEGER)
+BEGIN
+    SELECT RAISE(ABORT, 'ticket creation closed for this run; finish previously issued work');
+END;
 """
 
 
@@ -39,6 +49,10 @@ def arguments():
     parser.add_argument("--repo", default=".", help="project checkout or linked Git worktree (default: current directory)")
     parser.add_argument("--owner", default=os.getenv("RESEARCHER_ID") or os.getenv("CODEX_THREAD_ID"))
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("window", help="report the latest admission window and outstanding work")
+    start = commands.add_parser("start-window", help="start one named ticket-admission window")
+    start.add_argument("id", type=nonempty, help="reusing the run ID preserves its original cutoff")
+    start.add_argument("--hours", type=int, required=True)
     commands.add_parser("list").add_argument("--all", action="store_true", help="include completed tickets")
     commands.add_parser("show").add_argument("id")
     add = commands.add_parser("add")
@@ -95,8 +109,34 @@ def event(db, row, now, action, owner, note):
                (row["id"], now, action, owner, row["epoch"], note))
 
 
+def window(db, now):
+    row = db.execute("SELECT * FROM research_windows ORDER BY rowid DESC LIMIT 1").fetchone()
+    counts = dict(db.execute("SELECT state, count(*) FROM tickets GROUP BY state"))
+    pending = counts.get("open", 0) + counts.get("active", 0)
+    if row is None:
+        return {"status": "unconfigured", "outstanding": pending}
+    status = "accepting"
+    if now >= row["closes_at"]:
+        status = "draining" if pending else "finished"
+    return {"id": row["id"], "status": status, "opens_at": utc(row["opened_at"]),
+            "closes_at": utc(row["closes_at"]), "outstanding": pending}
+
+
 def run(db, args, now):
     action = args.action
+    if action == "window":
+        return window(db, now)
+    if action == "start-window":
+        if args.hours <= 0:
+            raise ValueError("supply a positive number of hours")
+        current = window(db, now)
+        if current.get("id") == args.id:
+            return current
+        if current["status"] == "accepting":
+            raise ValueError(f"window {current['id']} already admits tickets until {current['closes_at']}")
+        db.execute("INSERT INTO research_windows(id, opened_at, closes_at) VALUES (?, ?, ?)",
+                   (args.id, now, now + args.hours * 3600))
+        return window(db, now)
     revision = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     if action == "list":
         rows = db.execute("SELECT * FROM tickets WHERE state != 'done' OR ? ORDER BY rowid", (args.all,))
@@ -163,7 +203,9 @@ def run(db, args, now):
 def main():
     args = arguments()
     path = board_path(args.repo)
-    if not path.exists() and args.action in ("list", "show"):
+    if not path.exists() and args.action in ("list", "show", "window"):
+        if args.action == "window":
+            return {"status": "unconfigured", "outstanding": 0}
         if args.action == "show":
             raise ValueError(f"unknown ticket {args.id!r}")
         return {"catalog_revision": 0, "utc": utc(time.time()), "tickets": []}

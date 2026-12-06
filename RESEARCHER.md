@@ -1,6 +1,6 @@
 # P versus NP researcher assignment
 
-**Project paused by the user on November 30, 2026.** Research, ticket claims, dispatch and scheduled replays are suspended until the user explicitly resumes the project. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the results and restart priorities.
+**Five-hour restart authorized December 5, 2026 (Pacific).** Use the shared `dec06-five-hour-run` window after the launch handoff. Run `python3 skills/researcher/scripts/tickets.py window` for the live UTC cutoff. After it closes, continue claiming and finishing previously issued work, including verification and publication. Stop proposing new items at the cutoff, and return a final handoff when the issued queue drains. Commit each completed piece and push it immediately to the verified `origin/main`, confirming its revision there. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the seven handbacks and outstanding checks.
 
 Read [AGENTS.md](AGENTS.md), the research state it names, and the current allocation in [SUPERVISOR.md](SUPERVISOR.md#allocating-researchers-across-proof-routes). Keep one project goal across successive tickets until either unconditional resolution of P versus NP is proved. A proof of either implication from P = BQP immediately completes the conditional objective. Report the milestone and its premise and continue research toward the unconditional result.
 

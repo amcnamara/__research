@@ -1,6 +1,6 @@
 # Research state
 
-**Project status · paused November 30, 2026.** The conditional P versus NP objective remains open. The [pause checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and the unfinished work.
+**December 5, 2026 (Pacific) · five-hour restart authorized.** The conditional P versus NP objective remains open. The [supervisor brief](SUPERVISOR.md) defines the named admission window and how issued work drains. The [November 30 checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and unfinished work.
 
 On a calibrated 404-pivot SAT print the earlier safe-matching word lost 1,394 clauses per orientation against a cutoff of 1,136.25. Matching distinct signed fork requests gave zero in both orientations on each printer. The existing literal-majority reader already passed with four failures. [Original clause scores](branches/distinct-fork-requests-and-native-sat-words.md)
 
