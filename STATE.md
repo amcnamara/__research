@@ -1,6 +1,6 @@
 # Research state
 
-Signed square constraints can force a color outside every earlier two-value list. On the recovered independent-endpoint family, eliminating the remaining four-valued sites gives ternary Horn implications and two perfect native words. Removing the Boolean restriction already encodes bounded-occurrence gap SAT with independent sites of degree three. [Construction, hardness and physical words](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
+Signed square constraints can force a color outside every earlier two-value list. On the recovered independent-endpoint family, eliminating the remaining four-valued sites gives ternary Horn implications and two perfect native words. Allowing arbitrary projected Boolean clauses already encodes bounded-occurrence gap SAT with independent sites of degree three. [Construction, hardness and physical words](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
 
 Explicit polynomial-size circuits attain the exact whole-word inversion price on every unique indexed SAT list with 2ᵖ−1 names for p≥14. At the last radius the two stages save one NOT over the earlier polynomial circuit. A second exact region covers sizes separated from the next power of two by at least 42√(p2ᵖ)+3. [Calibrated weights and original circuit gates](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
 

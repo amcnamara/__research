@@ -3,25 +3,27 @@
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
+from math import prod
 from pathlib import Path
 from random import Random
 import sys
 
 from arbitrary_ternary_clauses_on_independent_square_endpoints import independent_squares
+from affine_tables_after_signed_fork_cycles import extend_fork_assignment, lift_fork_bits
 from binary_low_services_on_numbered_sat import BinaryLowSource
 from check_balanced_endpoint_slopes_on_numbered_sat import coherent_word, evaluate, marks_from_slopes
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from check_signed_cocircuit_extensions_on_numbered_sat import audit_native_file, signed_program
 from check_signed_fork_cycles_on_numbered_sat import comparison_frames
-from endpoint_slopes_from_balanced_numbered_sat_planes import slope_fork_word, slope_functionals
+from endpoint_slopes_from_balanced_numbered_sat_planes import complete_square_colors, slope_fork_word, square_presentation
 from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from identical_fork_requests_in_signed_sat_scopes import distinct_or_safe_word
-from minimum_normal_coordinates_on_signed_fork_rings import priced_fork_word
+from minimum_normal_coordinates_on_signed_fork_rings import priced_fork_word, read_domains
 from propagating_color_lines_on_numbered_sat_squares import (
-    compatible, forced_fork_word, forced_functionals, forced_numbered_file,
+    compatible, endpoint_tables, forced_fork_word, forced_functionals, forced_numbered_file, independent_endpoint_word,
 )
-from signed_cocircuits_on_numbered_sat_fork_planes import measured_color_solution
+from signed_cocircuits_on_numbered_sat_fork_planes import measured_color_solution, packed_calibrated_words
 from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
 from variable_rings_with_only_binary_low_scopes import binary_ring_reprint
 
@@ -108,13 +110,40 @@ def logical_checks():
     print('Unrestricted endpoint solutions on the finite input',feasible,flush=True)
 
 
-def obstruction_controls():
+def boundary_sources():
     base = family(1)
-    for n,rows,reason in (
-        (9,base+[(7,8,0,0)],'two free colors'),
-        (11,base+[(h,w,p,q) for h,values in ((9,(0,2,0)),(10,(0,0,3))) for w,p,q
-                   in zip((1,3,5),(0,0,1),values,strict=True)],'no common Horn'),
-    ):
+    return {
+        'coupled': (9,base+[(7,8,0,0)],'two free colors'),
+        'parity': (11,base+[(h,w,p,q) for h,values in ((9,(0,2,0)),(10,(0,0,3))) for w,p,q
+                             in zip((1,3,5),(0,0,1),values,strict=True)],'no common Horn'),
+    }
+
+
+def permutation_control():
+    shifts = (1,0,3,2)
+    edges = ((0,1,None),(1,2,None),(1,3,None),(2,0,(1,2)),(3,0,(2,3)))
+    rows = []
+    for u,v,swap in edges:
+        transform = list(range(4))
+        if swap:
+            a,b = swap
+            transform[a],transform[b] = transform[b],transform[a]
+        gains = tuple(transform[x^shifts[u]]^shifts[v] for x in range(4))
+        target = set(enumerate(gains))
+        masks = [(p,q) for p,q in product(range(4),repeat=2)
+                 if all(compatible(x,y,p,q) for x,y in target)]
+        def relation(group):
+            return {(x,y) for x,y in product(range(4),repeat=2)
+                    if all(compatible(x,y,p,q) for p,q in group)}
+        chosen = next(group for k in range(1,len(masks)+1) for group in combinations(masks,k)
+                      if relation(group) == target)
+        rows.extend((u,v,p,q) for p,q in chosen)
+    assert [x for x in product(range(4),repeat=4) if evaluate(x,rows)] == [shifts]
+    return 4,rows,'two free colors'
+
+
+def obstruction_controls():
+    for n,rows,reason in boundary_sources().values():
         _,marks = marks_from_slopes(n,rows)
         try:
             forced_functionals(marks)
@@ -277,14 +306,88 @@ def receive(path):
     print('Public file entry',path.name,result.costs,hashes,flush=True)
 
 
+def boundary_files(folder,kind):
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    n,rows,reason = permutation_control() if kind == 'permutations' else boundary_sources()[kind]
+    *_,source = old_source(n,rows)
+    def donor(counts):
+        return {'request':distinct_or_safe_word(counts)}
+    frames,_ = comparison_frames(source,donor,None,1,40 if kind == 'permutations' else 1,'request')
+    raw = ordinary_rows(tuple(enumerate(frames)))
+    del frames,source
+    paths = []
+    for decorated in (False,True):
+        path = folder/(kind+('-decorated.rows' if decorated else '-bare.rows'))
+        fingerprint = write_native(path,raw,decorated)
+        print('Boundary input',path.name,len(raw)*(25 if decorated else 19),fingerprint,flush=True)
+        paths.append(path)
+    del raw
+
+    def finite_word(counts):
+        def solve(formula):
+            data = read_domains(formula)
+            if data is None:
+                return None
+            names,fixed,equations,holes = data
+            def exact(marks,record):
+                vertices,squares = square_presentation(marks)
+                domains,tables = endpoint_tables(vertices,squares)
+                try:
+                    independent_endpoint_word(domains,tables)
+                except ValueError as exc:
+                    assert reason in str(exc),(reason,str(exc))
+                else:
+                    raise AssertionError('the measured hostile input satisfied the structured tests')
+                size = prod(map(len,domains.values()))
+                if size > 4096:
+                    raise ValueError('finite enumeration witness exceeds its declared cap')
+                for values in product(*(domains[v] for v in vertices)):
+                    word = dict(zip(vertices,values,strict=True))
+                    if all((word[a],word[b]) in table for (a,b),table in tables.items()):
+                        print('Received finite alternative',kind,size,'color tuples;',reason,flush=True)
+                        return complete_square_colors(marks,squares,word)
+                raise ValueError('no compatible finite alternative')
+            point = measured_color_solution(equations,holes,exact)
+            return lift_fork_bits(formula,names,fixed,point)
+        return extend_fork_assignment(counts,solve)
+
+    for path in paths:
+        wire = PackedNative(path)
+        pair = next(packed_calibrated_words(wire,{'finite complete enumeration':finite_word}))
+        assert pair.block_length is None and pair.costs == (0,0)
+        hashes = []
+        for w in pair.words:
+            digest = sha256(w.source_bits)
+            digest.update(bytes(1))
+            digest.update(w.private_bits.ravel())
+            hashes.append(digest.hexdigest())
+        print('Boundary physical words',path.name,len(wire.raw.stars),pair.costs,hashes,flush=True)
+        del wire,pair,w
+
+
 def compare(path,bank_only):
     report = audit_native_file(path,RAW_FILES,'propagated',
                                {'slopes':slope_fork_word,'propagated':forced_fork_word},bank_only)
     assert report['stars'] == 57308
-    if not bank_only:
+    if bank_only:
+        assert report['bank'] == (1,(9432,9432))
+    else:
         assert report['prices']['propagated'] == (0,0)
         assert report['digests'] == WORD_HASHES[path.name]
     print('Final raw comparison',path.name,report,flush=True)
+
+
+def previous_permutation_reader(path,bank_only):
+    from hashlib import file_digest
+    with path.open('rb') as f:
+        digest = file_digest(f,'sha256').hexdigest()
+    report = audit_native_file(path,{path.name:(path.stat().st_size//12,digest)},'propagated',
+                               {'slopes':slope_fork_word,'propagated':forced_fork_word},bank_only)
+    if not bank_only:
+        best = min((report['prices'][m] for m in ('propagated','slopes')),key=lambda c: (max(c),sum(c)))
+        print('Best prior forced-color reader',path.name,best,'cutoff',Fraction(45*report['stars'],16),flush=True)
+    print('Coupled prior report',path.name,report,flush=True)
 
 
 if __name__ == '__main__':
@@ -294,6 +397,10 @@ if __name__ == '__main__':
         receive(Path(sys.argv[2]))
     elif len(sys.argv) == 3 and sys.argv[1] in ('--bank','--compare'):
         compare(Path(sys.argv[2]), sys.argv[1] == '--bank')
+    elif len(sys.argv) == 4 and sys.argv[1] == '--boundary-files':
+        boundary_files(Path(sys.argv[2]),sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] in ('--prior-coupled','--bank-coupled'):
+        previous_permutation_reader(Path(sys.argv[2]),sys.argv[1]=='--bank-coupled')
     else:
         logical_checks()
         obstruction_controls()
