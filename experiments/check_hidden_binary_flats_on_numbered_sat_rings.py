@@ -171,6 +171,37 @@ def opposed_cycles(copies, contradictory):
     return tuple(neighbors), holes
 
 
+def check_disjoint_ring_charges(encoding, neighbors, copies, contradictory):
+    """Charge each contradictory component to a distinct ring descent or an internal false row."""
+    count = 3*copies
+    owner = {v+1: v//3 for v in range(count)}
+    bits = {v+1: int(v % 3 == 2) for v in range(count)}
+    for r, part in enumerate(neighbors):
+        hidden = int(r % 4 >= 2)
+        local = [bits[v+1] for v in part]
+        values = [bit ^ hidden for bit in local] + [local[0] ^ bit for bit in local[1:]]
+        for bit in values:
+            count += 1
+            bits[count] = bit
+            owner[count] = r//4
+    old = {v: 1 for v in bits}
+    old.update({v+count: value for v, value in bits.items()})
+    written = encoding.extend(old)
+    assert sum(not any(written[abs(v)] ^ (v < 0) for v in row)
+               for row in encoding.rows) == copies*int(contradictory)
+    # Select only the measured constraints inside each single component. Whole variable rings
+    # are disjoint even where their other occurrences enter a linking row.
+    groups = [[] for _ in range(copies)]
+    for row in encoding.original[2*count:]:
+        sites = [abs(v)-count for v in row]
+        local = {owner[v] for v in sites}
+        if len(local) == 1:
+            groups[local.pop()].append(tuple(s if v > 0 else -s for v,s in zip(row, sites)))
+    for rows in groups:
+        form = ForkFormula(tuple(range(1, count+1)), rows)
+        assert (flat_fork_assignment(form) is None) == contradictory
+
+
 def signed_source_tests():
     for neighbors, excluded in (small_source(),
                                 (((0,1),(0,1)), {(v,r): [((v+r)%2, r%2)]
@@ -195,6 +226,7 @@ def signed_source_tests():
             assert (word is None) == contradictory
             if not contradictory:
                 assert BinaryLowSource(counts).cost(word) == 0
+            check_disjoint_ring_charges(encoding, neighbors, copies, contradictory)
             if copies > 1:
                 assert len(counts) == 2760*copies and max(map(len, encoding.rings.values())) == 36
             if copies == 1:
@@ -244,13 +276,17 @@ def receive(path, kind):
                 assert scores == tuple(c for _, c in pair)
                 if name not in best or max(scores) < max(best[name]):
                     best[name] = scores
-        assert set(lengths) == {None, 1} and best["binary flats"] == (0, 0)
+        assert set(lengths) == {None, 1}
+        expected = {"weighted": 16, "distinct": 16, "safe slots": 6972,
+                    "request matching": 6968, "transported requests": 6966,
+                    "transported parity": 6962, "binary flats": 0}
+        assert best == {name: (score, score) for name, score in expected.items()}
         assert all(min(best[s]) > cutoff for s in labels[:-1])
         print("Measured centers", best, flush=True)
         return
     if kind == "odd":
         word, cost = numbered_odd_character_word(printed, 4)
-        assert native_score(printed, names, word) == cost
+        assert native_score(printed, names, word) == cost == 16
         print("Public odd-character word", cost, flush=True)
         return
     readers = {"flats": lambda: flat_fork_numbered_pair(printed, 4),
@@ -264,8 +300,10 @@ def receive(path, kind):
     pair = readers[kind]()
     actual = tuple(native_score(printed, names, w) for w in pair.words)
     assert actual == pair.costs
-    if kind == "flats":
-        assert actual == (0, 0)
+    expected = {"flats": 0, "affine": 11237, "request": 11237, "parity": 11237,
+                "projected": 11237, "bank": 132, "ordered cut": 141}
+    if kind in expected:
+        assert actual == (expected[kind], expected[kind])
     print("Public entry", kind, getattr(pair, "method", None), actual, flush=True)
 
 
