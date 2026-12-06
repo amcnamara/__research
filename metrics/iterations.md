@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · High-girth SAT permission projection, family 040.** Signed 50fbc607. The explicit Fano host tested all 16,384 signed subpermissions and 98,611,128 majority boxes per color. The eight-corner test streamed 1,771,561 distinct physical clauses and sampled 20,682 signed or off-support coordinate lookups. Both rank endpoints and the predecessor high-girth controls passed in the signed archive. [Construction, counts and scope](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
+
 **December 6, 2026 · All-height annular passage under uniform initial framing.** Signed e4880517. Summed 6,144 joint named-word and hot-label atoms at two temperatures, including a truncated label chooser and deterministic as well as mixed preparations. [Exact control](../experiments/check_uniform_frame_buffered_sat_parity_fibers.py)
 
 **December 6, 2026 · Independent fair tapes for positive parallel SAT queries.** Signed 8c1a0175 verifies a5412bbf and b297a613 with 6,994,432 raw permission comparisons, 3,052 independent SAT decisions, all 4,096 joint outputs and 10,416 affine planes. The conditional fresh probability and fixed library success are priced separately. The unconditional and conditional project objectives remain open. [Independent conditional and original-query checks](branches/checking-positive-sat-arguments-on-one-common-fair-tape.md)

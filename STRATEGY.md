@@ -1,5 +1,7 @@
 # Research strategy
 
+For lower bounds on ordinary SAT decision under a raw-clause girth promise, prepare the lifted relation on every possible signed corner before substituting the input permissions. Three majority fibers and an unrestricted temporary tag certify an enabled clause individually. Late deletions and the terminal sign choice then share the same positive circuit substitution. [Bound and size tradeoff](branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
+
 For a two-layer count, bound the two potentials' sum and difference under the genuine optional-bit noise. Charge erased proper records, folded collisions and both deleted endpoints. Fix the inferred old labels before extending across further physical indices. [Two-layer reduction](branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
 
 When the specified hot kernel reads only the retained imbalance, conditioning on its label and the measured spins permits averaging the internal pinned names as well. This prices short annuli under the actual sampled law while preserving the separate fixed-frame optimum. [Original uniform-frame comparison](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. The paid affine permission projection and the tagged expander lift compose on the maximal set of signed rows. Majority descent applies to each old corner, giving a positive substitution for all subinstances and preserving the internal-inversion lower on actual high-girth clauses. [Proof and finite host](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
+
 Families 034, 204 and 1204. Positive optional-coordinate noise bounds every antisymmetric layer character. This recovers the union, common labels and signed integer multiplicities from one fresh index pair. A genuine zero-noise folded triangle admits a false choice. [Proof and received-clause comparisons](../branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
 
 Keeping the hot label at the end of uniform frame averaging preserves conditional independence of all thirty-site parity fibers. This extends the exponential native-passage comparison to every annular height. [Proof](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
