@@ -1,5 +1,7 @@
 # Research frontier
 
+On the original two-face annulus the sampled word typically needs a linear number of free-site edits to pass, and a clause-derived repair at fixed pins and spins always achieves the best available score. The sharp worst-frame optimum is 88t for circumference t. Pair-reversed signings also admit passing repairs on long annuli. More general permutations of the named pair positions require their own acquisition test. [Annular verifier comparison](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
+
 The observed-slope failure is resolved on the measured independent free sites with a binary or renamable-Horn projection. Two distinct feasible controls expose coupled four-color sites and a non-Horn parity residual. An unrestricted extension to independent degree-three sites would already handle a constant-gap SAT image. [Verified proper and numbered words](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
 
 For the unique freely indexed SAT witness, explicit polynomial-size circuits attain the lower inversion integer p off a window of order √(p2ᵖ) at the next power of two. Can a single positive level combine the sign estimate with clipped site ranks and shrink this window to order p? At growing Mersenne sizes the exact polynomial price is already known for every radius. [Two-stage price and remaining interval](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Original native passage after two-face sampling.** Signed 80cb98ff. Checked 128 exact local conditional means, 64 original native draws and 64 repaired full words across two signings and both printers. On the two 438-pivot prints the exact worst fiber misses the strict threshold by 1/8. Both 466-pivot prints pass at the same loss. [Independent literal replay](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
+
 **Best original OR tie among exact NAE optima, December 6, 2026.** Signed 5c06f516. Exhaustive nine-site census gives 108 optimizers at each ordered OR pair (1,2) and (2,1). Two-cell census and scrambled labels agree. On 960 source rows, loss 64 at the best tie, 59 at first passing NAE excess and zero under signed majority, on both 18,240 and 24,000 printed clauses. [Proof, checker and limits](../branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md)
 
 **December 6, 2026 · Forced endpoint colors and Horn words, family 036 with 1643.** Signed 18d0f9ff, 18475542, 83d7c56d and 5f5dd549. The 47,700 proper clauses gave 0 versus 8 and 480. Both orientations gave zero on the 32,665,560- and 42,981,000-clause native files. The general independent-endpoint reduction preserves at least one fifth of the input loss and uses at most 88,140 proper rows per source clause. [Signed proof and raw controls](../branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)

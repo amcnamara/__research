@@ -4105,6 +4105,10 @@ branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md	947
 branches/planar-buffered-sat-reference-words-with-separated-absolute-pins.md	947
 branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md	947
 branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md	947
+branches/native-passage-and-repair-on-a-buffered-sat-annulus.md	947
+experiments/repairing_named_parity_fibers_at_the_original_sat_verifier.py	947
+experiments/check_native_passage_and_repair_on_original_buffered_annuli.py	947
+decision/price-and-repair-native-passage-with-every-annular-parity-preserved	947
 experiments/recovering_field_faces_for_the_named_planar_sat_reference.py	947
 experiments/check_recovered_field_faces_and_numbered_annular_sat_words.py	947
 decision/acquire-the-induced-field-faces-of-a-numbered-buffered-sat-word	947

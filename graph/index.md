@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two-face sampling leaves exponentially rare passing preimages on long annuli. A deterministic received-clause repair keeps all group parities, signed row errors and pinned sites and restores every private bit. At circumference 14 the worst 1,232-cost fiber fails at height 12 and passes at 13. [Scope and verification](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
+
 All exact Boolean NAE optimizers on a connected satisfiable five-use OR family lose at least k of 15k original clauses. Both orientations, all ties and the first passing relaxation have exact counts. [Complete words on the two native printers](../branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md)
 
 The four-column private extension gives a true four-color table on each pair. Intersections force affine lines, and exact elimination can expose an essential three-literal clause on the remaining bits. Common renaming returns a physical word; the same construction for arbitrary signs preserves a bounded-occurrence SAT gap. [Line propagation and measured Horn lift](../branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
