@@ -1,6 +1,9 @@
 """Check the hidden prism coordinates, source identities and literal raw words."""
 
 from pathlib import Path
+from collections import Counter
+from fractions import Fraction
+from itertools import product
 import json
 
 from check_anonymous_parent_and_matched_words_on_consistency_rings import disguise
@@ -86,6 +89,40 @@ def source_checks():
     return reports,(len(no),d)
 
 
+def high_repetition_checks():
+    # One planted old cell whose conditional-mean choices strand its positive triple.
+    cell = ((-5,-1,6),(3,4,-2),(-4,-6,5),(1,2,3),(-4,-2,-1),
+            (5,-3,-6),(1,-3,-4),(6,-2,5),(4,2,-1),(-5,-3,6))
+    plant = {v:int(v!=4) for v in range(1,7)}
+    assert not loss(cell,plant)
+    degree = Counter(abs(v) for row in cell for v in row)
+    assert set(degree.values())=={5}
+    frequencies = Counter(v for row in cell for v in row)
+    majority = {v:int(frequencies[v]>frequencies[-v]) for v in degree}
+    assert [loss(cell,w) for w in (dict.fromkeys(degree,0),dict.fromkeys(degree,1),
+                                   majority,{v:1-b for v,b in majority.items()})] == [1,1,1,2]
+    for copies in (1,2,5,30):
+        rows = tuple(tuple(v+6*j if v>0 else v-6*j for v in row) for j in range(copies) for row in cell)
+        word = independent_majority_word(rows)
+        assert not any(word.values()) and loss(rows,word)==copies
+        if copies<=2:
+            p = hidden_requests(rows,43171+copies)
+            assert read_prism_source(p).original == rows and prism_center_word(p)[1]==copies
+    assert min(loss(cell,dict(zip(range(1,7),bits))) for bits in product((0,1),repeat=6)) == 0
+    exponent = 25+(71*25+35)*(2**25-1)
+    # Each bound controls every independent tagged-copy tie with the corresponding mean mass.
+    limits = ((14003846153846154,33100),(210000000000000000,1655000))
+    for repetition,denominator in limits:
+        mean = Fraction(repetition,denominator)
+        assert mean/2 > exponent+3500
+        chi = 4/mean + Fraction(2,2**100)
+        assert chi < Fraction(1,10**9)
+        variation = 15*chi+Fraction(200,2**25)
+        fair = Fraction(27065987806868645,2**58)
+        assert fair - variation/2 - Fraction(1,10**9) > Fraction(3,32)
+    return len(cell),exponent,limits
+
+
 def hidden_full_words():
     source = mixed_triples(1)
     cloned,_ = occurrence_formula(source)
@@ -117,6 +154,7 @@ if __name__=="__main__":
     args = parser.parse_args()
     print("Shift, reversal, rail-swap and wrong identification",phase_checks(),flush=True)
     print("Hidden source words, color prices and opposite promise",source_checks(),flush=True)
+    print("A satisfiable missed source and two full-registration costs",high_repetition_checks(),flush=True)
     if args.words or args.write_words:
         raw,outputs,reports = hidden_full_words()
         site,native = physical_comparison(raw,outputs)
