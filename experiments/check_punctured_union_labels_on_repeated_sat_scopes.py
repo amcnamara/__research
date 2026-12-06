@@ -131,7 +131,7 @@ def repeated_one_round():
     return total_removed, len(word), supported_native(supports, word, frames_per_query=4)
 
 
-def translated_mask_components(selected):
+def translated_mask_chart():
     """One four-hole triple, one one-hole triple, two copies, and four actual seven-corner domains."""
     forbidden = (0, 3, 5, 6)
     predicates = (0, 1, 2, 3, 0)
@@ -184,6 +184,11 @@ def translated_mask_components(selected):
     sites = set(ids)
     truth = {(tuple((x >> i & 1 if i != 3 else y) ^ g for i, g in zip(predicates, flips)), x)
              for x, y in product(range(8), range(2))}
+    return sites, local, truth, predicates, flips, forbidden, raw_rows, sum(len(a) for arms in records for a in arms)
+
+
+def translated_mask_components(selected):
+    sites, local, truth, predicates, flips, forbidden, raw_rows, edge_count = translated_mask_chart()
     union = union_patterns(sites, local, 1, 32, 32)
     common = {bits for bits in product((0, 1), repeat=len(local))
               if consistent((e for arms, b in zip(local, bits) for e in arms[b]), sites) is not None}
@@ -194,7 +199,7 @@ def translated_mask_components(selected):
     key = tuple((x >> i & 1 if i != 3 else y) ^ g for i, g in zip(predicates, flips))
     assert key in common
     fitted = consistent((e for arms, b in zip(local, key) for e in arms[b]), sites)
-    return (len(sites), raw_rows, sum(len(a) for arms in records for a in arms), len(common), len(union),
+    return (len(sites), raw_rows, edge_count, len(common), len(union),
             supported_native(local, fitted, frames_per_query=12, expect_blind_zero=False,
                              extra_reader=partial(overlap_numbered_word, repetitions=2)))
 
