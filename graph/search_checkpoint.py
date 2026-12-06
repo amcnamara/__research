@@ -30,17 +30,21 @@ def load_scorer(path):
     return module
 
 
+def row_digest(rows):
+    digest = hashlib.sha256()
+    for row in rows:
+        digest.update(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode() + b"\n")
+    return digest.hexdigest()
+
+
 def capture(request):
     # Load and run the extractor and CLI from the clean, reviewed source checkout.
     sys.path.insert(0, str(Path.cwd() / "graph"))
     import search_archive
 
-    digest = hashlib.sha256()
     rows = list(search_archive.file_rows({"lean"}))
-    for row in rows:
-        digest.update(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode() + b"\n")
     counts = {"file_count": len({row[3] for row in rows}), "passage_count": len(rows),
-              "ordered_passages_sha256": digest.hexdigest()}
+              "ordered_passages_sha256": row_digest(rows)}
     arguments = ["--source", "lean", "--limit", "5"]
     entry = "graph/search_archive.py"
     results = []
@@ -52,6 +56,12 @@ def capture(request):
     retrieval = {"entrypoint": entry, "arguments": arguments, "engine": "SQLite FTS5/BM25",
                  "python_version": platform.python_version(), "sqlite_version": sqlite3.sqlite_version,
                  "embedding_model": None}
+    if hasattr(search_archive, "lean_declaration_rows"):
+        declarations = list(search_archive.file_rows({"lean"}, declarations=True))
+        counts.update(declaration_count=len(declarations), ordered_declarations_sha256=row_digest(declarations))
+        extractor = "graph/lean_declarations.py"
+        retrieval.update(result_unit="named Lean declaration", declaration_extractor=extractor,
+                         extractor_blob=subprocess.check_output(["git", "rev-parse", "HEAD:" + extractor], text=True).strip())
     score = None
     if "suite" in request:
         score = load_scorer(request["scorer"]).score(search_archive, rows, request["suite"])
@@ -127,8 +137,16 @@ def snapshots(revision, suite_revision, prior, queries):
             counts, retrieval, controls, scores = json.loads(subprocess.check_output(
                 [sys.executable, "-B", __file__, "--capture"], input=json.dumps(request).encode(), cwd=src))
             if scores is not None:
+                score_retrieval = retrieval
+                if "ordered_declarations_sha256" in counts:
+                    if scores.get("obligation_result_unit") == retrieval["result_unit"]:
+                        scores["ordered_declarations_sha256"] = counts["ordered_declarations_sha256"]
+                    else:
+                        # An explicitly pinned pre-declaration scorer still evaluates the file view.
+                        score_retrieval = {**retrieval, "result_unit": "best passage per Lean file",
+                                           "arguments": [*retrieval["arguments"], "--group-by-file"]}
                 scores = {**meta, "lean_tree": git_ref(rev + ":lean"), "corpus_digest": counts["ordered_passages_sha256"],
-                          "search_blob": git_ref(f"{rev}:{retrieval['entrypoint']}"), "retrieval": retrieval, **scores}
+                          "search_blob": git_ref(f"{rev}:{retrieval['entrypoint']}"), "retrieval": score_retrieval, **scores}
             return counts, retrieval, controls, scores
         current = run(revision)
         old = None

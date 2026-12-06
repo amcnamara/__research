@@ -1,13 +1,17 @@
 """Regression checks for exact passage judgments, coverage, family splits and drift."""
 
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stdout
 import copy
+import io
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import lean_search_benchmark as bench
 import search_archive
@@ -40,6 +44,57 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(bench.attached_doc_start(["/-- Outer /- nested -/.", "End. -/", "", "@[simp]", "theorem t"], 5), 1)
         for preceding in ["/- standalone -/", "/-! Module note. -/", "def prior := 2"]:
             self.assertEqual(bench.attached_doc_start([preceding, "theorem t"], 2), 2)
+
+    def test_named_source_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Names.lean"
+            path.write_text("""namespace A
+/-
+theorem commented : True := by trivial
+/- nested -/
+-/
+/-- Attached to the first lemma. -/
+@[simp] private theorem first (n : Nat := 0) : n = n := by
+  -- proofOnly
+  rfl
+section Local
+def text := "a /- string -/"
+end Local
+namespace B
+/-- Same-line doc. -/ theorem first : True := True.intro
+end B
+example : False → False := id
+axiom assumption : True
+end A
+""")
+            rows = list(search_archive.lean_declaration_rows(path, "lean/Names.lean"))
+            self.assertEqual([r[4] for r in rows], ["private theorem A.first", "def A.text", "theorem A.B.first"])
+            self.assertEqual([r[2] for r in rows], ["lean/Names.lean:7", "lean/Names.lean:11", "lean/Names.lean:14"])
+            self.assertTrue(all(r[2] == r[3] for r in rows))
+            self.assertIn("(n : Nat := 0) : n = n", rows[0][1])
+            self.assertIn("Attached to the first lemma.", rows[0][1])
+            self.assertNotIn("proofOnly", rows[0][1])
+            self.assertIn('"a /- string -/"', rows[1][1])
+            self.assertIn("Same-line doc.", rows[2][1])
+
+    def test_lean_cli_limits_distinct_declarations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "lean").mkdir()
+            path = root / "lean/SameFile.lean"
+            path.write_text("".join(f"/-- Specificword -/\ntheorem t{i} : True := True.intro\n" for i in range(7)))
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            subprocess.run(["git", "-C", tmp, "config", "core.fsmonitor", "false"], check=True)
+            subprocess.run(["git", "-C", tmp, "add", "lean"], check=True)
+            def run(*options):
+                output = io.StringIO()
+                with patch.object(search_archive, "ROOT", root), redirect_stdout(output), patch.object(
+                        sys, "argv", ["search_archive", "--source", "lean", *options, "Specificword"]):
+                    search_archive.main()
+                return [s for s in output.getvalue().splitlines() if s.startswith("lean/")]
+            self.assertEqual(run(), [f"lean/SameFile.lean:{i}" for i in (2, 4, 6, 8, 10)])
+            self.assertEqual(len(run("--limit", "7")), 7)
+            self.assertEqual(len(run("--group-by-file")), 1)
 
     def test_ranked_passage_and_prior_corpus(self):
         path = "lean/Fixture.lean"
@@ -75,8 +130,12 @@ class BenchmarkTests(unittest.TestCase):
             answers = result["obligations"]
             self.assertEqual(answers["positive"]["first_usable"], 1)
             self.assertIsNone(answers["wrong"]["first_usable"])
-            self.assertEqual(answers["doc"]["top5"], [path+":3"])
+            self.assertEqual(answers["doc"]["top5"], [path+":4"])
             self.assertEqual(answers["doc"]["first_usable"], 1)
+            historical = SimpleNamespace(create_index=search_archive.create_index, ranked_hits=search_archive.ranked_hits,
+                                         query_expression=search_archive.query_expression)
+            old_doc = bench.score(historical, rows, suite)["obligations"]["doc"]
+            self.assertEqual((old_doc["top5"], old_doc["first_usable"]), ([path+":3"], 1))
             self.assertEqual(answers["wrong"]["handoff_file"], {"available":True, "rank":1})
             self.assertEqual(answers["near"]["first_known_near_miss"], 1)
             self.assertEqual([answers[k]["status"] for k in ("pending","stale","outside")],

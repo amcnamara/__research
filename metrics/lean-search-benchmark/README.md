@@ -8,6 +8,8 @@ The [six Lean controls](reference_checks.lean) check four applications and two c
 
 ## Capture before searching
 
+`python3 -B graph/search_archive.py --source lean "gate_dual cost_dual"` returns the five highest-ranked named declarations. Each hit links to the declaration header and includes its source name. Several results can come from the same file. The index combines each theorem statement or definition with its attached docstring. Use `--limit` for a different result count or `--group-by-file` for the best passage per file. The 86 frozen title lookups use this file view. Proof obligations use the default search at the reviewed revision.
+
 From the repository root, pass the researcher's original question or proof state on standard input. Use a new ID, the relevant family from `suite.json`, and the issuing ticket or iteration. Add a new family to the split register if necessary. The command preserves line breaks, writes the capture exactly once, then optionally runs the query.
 
 ```sh
@@ -28,7 +30,7 @@ python3 -B graph/lean_search_benchmark.py review-form --split holdout
 
 To contribute a human judgment, generate the individual form into a draft outside `judgments/`. Fill in `reviewer`, `evidence` (the application, counterexample, or review record), and `answerable`. Keep the generated query digest and reviewed Lean tree. List **all known usable alternatives** in `direct` and specific confusable declarations in `near_misses`. Each local label contains `target` (file and declaration header line), `blob` (from `git rev-parse <reviewed-revision>:<file>`), `family` (the declaration’s theorem family), and `reason`. For an archive or published-source judgment, record its target, pinned `revision`, and reason. Save the completed form as `judgments/<id>.json`, then re-run `review-form` to validate it before committing. Human review is an attribution to the person who performed it.
 
-A positive scores when a top-five passage reaches the header or attached Lean docstring of a human-accepted declaration. A different definition in the same file earns file-level credit only. The scorer retains the best rank across alternatives. Unreviewed cases, out-of-scope sources, and judgments whose source blob changed have separate counts. A no-known-answer judgment returns for review after the corpus tree changes. The local BM25 index serves candidates only. The report distinguishes a surfaced near miss from an explicit false recommendation, a metric for which this retriever produces no observations.
+A positive scores when a top-five result identifies a human-accepted declaration. Archives using the older passage search also receive credit when a displayed passage reaches the header or its attached Lean docstring. A different definition in the same file earns file-level credit only. The scorer retains the best rank across alternatives. Unreviewed cases, out-of-scope sources, and judgments whose source blob changed have separate counts. A no-known-answer judgment returns for review after the corpus tree changes. The local BM25 index serves candidates only. The report distinguishes a surfaced near miss from an explicit false recommendation, a metric for which this retriever produces no observations.
 
 ## Audits and replay
 

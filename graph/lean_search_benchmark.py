@@ -19,8 +19,11 @@ DIR = Path("metrics/lean-search-benchmark")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 KINDS = ("ticket", "paraphrase", "lean_state", "cross_family", "missing_premise")
 SCOPES = ("local_lean", "project_archive", "published")
-DECLARATION = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*"
-                         r"(?:theorem|lemma|def|abbrev|inductive|structure|class|instance|axiom|opaque)\b")
+DECLARATION = re.compile(
+    r"^\s*(?:/--.*?-/\s*)?(?:@\[.*?\]\s*)*"
+    r"(?:(?:private|protected|public|noncomputable|unsafe|partial|nonrec|local|scoped)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|inductive|structure|class|instance|axiom|opaque)\b"
+)
 
 
 def query_digest(case):
@@ -137,7 +140,7 @@ def passage_ranks(targets, labels, spans, sources):
     return min(positions, default=None)
 
 
-def rankings(archive, rows, cases, lookups):
+def rankings(archive, rows, cases, lookups, declarations):
     if not hasattr(archive, "ranked_hits"):
         # Historical corpora had a single-query CLI and a separate file-level scorer.
         def cli(query, limit):
@@ -164,6 +167,9 @@ def rankings(archive, rows, cases, lookups):
         file_ranks = {}
         for query, cited in lookups.items():
             file_ranks[query] = next((n for n, hit in enumerate(hits(query), 1) if hit[1] in cited), None)
+        if declarations is not None:
+            db.execute("DELETE FROM docs")
+            db.executemany("INSERT INTO docs VALUES (?, ?, ?, ?, ?)", declarations)
         targets = {key: [h[0] for h in islice(hits(case["query"]), 5)] for key, case in cases}
         return file_ranks, targets
 
@@ -171,9 +177,19 @@ def rankings(archive, rows, cases, lookups):
 def score(archive, rows, suite):
     spans = {}
     sources = {}
-    for _, passage, target, path, _ in rows:
-        line = int(target.rsplit(":", 1)[1])
-        spans[target] = (path, line, line + passage.count("\n"))
+    declarations = None
+    if hasattr(archive, "lean_declaration_rows"):
+        declarations = [record for path in dict.fromkeys(row[3] for row in rows)
+                        for record in archive.lean_declaration_rows(Path(path), path)]
+    else:
+        for _, passage, target, path, _ in rows:
+            line = int(target.rsplit(":", 1)[1])
+            spans[target] = (path, line, line + passage.count("\n"))
+    def label_rank(top, labels):
+        if declarations is None:
+            return passage_ranks(top, labels, spans, sources)
+        accepted = {label["target"] for label in labels}
+        return next((rank for rank, target in enumerate(top, 1) if target in accepted), None)
     tree = subprocess.check_output(["git", "ls-tree", "-rz", "HEAD", "--", "lean"])
     blobs = {}
     lean_tree = subprocess.check_output(["git", "rev-parse", "HEAD:lean"], text=True).strip()
@@ -183,7 +199,7 @@ def score(archive, rows, suite):
             blobs[path] = header.split()[2]
     cases = suite["cases"]
     eligible = [(key, case) for key, case in cases.items() if case["scope"] == "local_lean"]
-    lookup, targets = rankings(archive, rows, eligible, suite["file_lookups"])
+    lookup, targets = rankings(archive, rows, eligible, suite["file_lookups"], declarations)
     outcomes = {}
     for key, case in cases.items():
         result = {"split": suite["families"][case["family"]], "scope": case["scope"], "query_sha256": query_digest(case)}
@@ -198,13 +214,13 @@ def score(archive, rows, suite):
         result.update(status="awaiting_review", top5=top)
         if case.get("provenance", {}).get("type") == "ticket_issued":
             leads = {lead.split(":")[0] for lead in case["leads"] if lead.startswith("lean/")}
-            rank = next((n for n, target in enumerate(top, 1) if spans[target][0] in leads), None)
+            rank = next((n for n, target in enumerate(top, 1) if target.rsplit(":", 1)[0] in leads), None)
             result["handoff_file"] = {"available": bool(leads.intersection(blobs)), "rank": rank}
         control = case.get("control")
         if control:
             path, _ = source_ref(control)
             result["control"] = {"relation": control["relation"], "available": blobs.get(path) == control["blob"],
-                                 "rank": passage_ranks(top, [control], spans, sources) if blobs.get(path) == control["blob"] else None}
+                                 "rank": label_rank(top, [control]) if blobs.get(path) == control["blob"] else None}
         review = suite["reviews"].get(key)
         if review:
             labels = review["direct"] + review["near_misses"]
@@ -213,8 +229,8 @@ def score(archive, rows, suite):
                 result["status"] = "source_changed"
                 continue
             result.update(status="answerable" if review["answerable"] else "no_known_answer",
-                          first_usable=passage_ranks(top, review["direct"], spans, sources),
-                          first_known_near_miss=passage_ranks(top, review["near_misses"], spans, sources))
+                          first_usable=label_rank(top, review["direct"]),
+                          first_known_near_miss=label_rank(top, review["near_misses"]))
     def summary(values):
         values = list(values)
         statuses = Counter(v["status"] for v in values)
@@ -224,7 +240,8 @@ def score(archive, rows, suite):
                 "known_near_misses_top5": sum(v.get("first_known_near_miss") is not None for v in values)}
     controls = [v["control"] for v in outcomes.values() if "control" in v]
     handoffs = [v["handoff_file"] for v in outcomes.values() if "handoff_file" in v]
-    return {"file_ranks": lookup, "obligations": outcomes, "summary": {
+    unit = {"obligation_result_unit": "named Lean declaration"} if declarations is not None else {}
+    return {**unit, "file_ranks": lookup, "obligations": outcomes, "summary": {
         "file_lookups": len(lookup), "cited_file_top5": sum(r is not None and r <= 5 for r in lookup.values()),
         "archived_ticket_files": {"queries": len(handoffs), "available": sum(h["available"] for h in handoffs),
                                  "found_top5": sum(h["rank"] is not None for h in handoffs)},

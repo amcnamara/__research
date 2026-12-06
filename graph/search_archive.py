@@ -12,6 +12,7 @@ from contextlib import closing
 from itertools import islice
 from pathlib import Path
 
+from lean_declarations import lean_declaration_rows
 from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, protect_legacy, read_model
 
 sys.path.insert(0, str(ROOT / "skills/researcher/scripts"))
@@ -41,7 +42,7 @@ def passages(path):
         yield start, "\n".join(block)
 
 
-def file_rows(sources):
+def file_rows(sources, *, declarations=False):
     tracked = subprocess.check_output(["git", "-C", ROOT, "ls-files", "-z"])
     for name in os.fsdecode(tracked).split("\0"):
         path = Path(name)
@@ -60,8 +61,11 @@ def file_rows(sources):
             continue
         title = path.stem.replace("-", " ").replace("_", " ")
         try:
-            for line_no, passage in passages(ROOT / path):
-                yield title, passage, f"{name}:{line_no}", name, ""
+            if kind == "lean" and declarations:
+                yield from lean_declaration_rows(ROOT / path, name)
+            else:
+                for line_no, passage in passages(ROOT / path):
+                    yield title, passage, f"{name}:{line_no}", name, ""
         except FileNotFoundError:
             continue  # A tracked file may be removed in the working tree.
 
@@ -152,12 +156,15 @@ def main():
     parser.add_argument("query", nargs="+")
     parser.add_argument("--source", choices=SOURCES, action="append",
                         help="restrict sources (repeatable); tree includes historical cases and commit summaries")
-    parser.add_argument("--limit", type=int, default=6)
+    parser.add_argument("--group-by-file", action="store_true",
+                        help="show the best passage in each Lean file for module lookup")
+    parser.add_argument("--limit", type=int, help="maximum results (5 for Lean-only search, otherwise 6)")
     args = parser.parse_args()
-    query = query_expression(" ".join(args.query))
-    if not query or args.limit < 1:
-        parser.error("supply a searchable term and a positive limit")
     sources = set(args.source or SOURCES)
+    limit = args.limit if args.limit is not None else (5 if sources == {"lean"} else 6)
+    query = query_expression(" ".join(args.query))
+    if not query or limit < 1:
+        parser.error("supply a searchable term and a positive limit")
     with closing(create_index()) as index:
         insert = "INSERT INTO docs VALUES (?, ?, ?, ?, ?)"
         if "catalogue" in sources:
@@ -167,9 +174,9 @@ def main():
         if "ticket" in sources:
             index.executemany(insert, ticket_rows())
         if sources.intersection(("note", "code", "lean")):
-            index.executemany(insert, file_rows(sources))
+            index.executemany(insert, file_rows(sources, declarations=not args.group_by_file))
         found = False
-        for target, _, evidence, excerpt in islice(ranked_hits(index, query), args.limit):
+        for target, _, evidence, excerpt in islice(ranked_hits(index, query), limit):
             found = True
             print(target, "  " + " ".join(excerpt.split()), sep="\n")
             if evidence:
