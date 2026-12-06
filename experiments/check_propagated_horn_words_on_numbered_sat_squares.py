@@ -45,6 +45,15 @@ COUPLED_FILES = {
     'permutations-decorated.rows': (32325000,'f882a346abcb3298223fa813e58f3e08ba569cc4b023880fe8434fbb64803157'),
 }
 
+INDEPENDENCE_CONTROL = {
+    'coupled-bare.rows': (34184040,'f1ddbcb464c9c11967f887b310b6a8fe2e2b788ef164769ccdac148bb3c04ea4',
+                          ('016ae533ae00e6ffde3fce24e5020a73622f0bf4309cf98f572ea9d9b577e1dd',
+                           '6a7e38731edd1b41b8e695b4948af01261ab84634e8d27ac39cb86605d96a3a9')),
+    'coupled-decorated.rows': (44979000,'1dd26821a586879630486594732b1329cb339ead44044cb7d801dbde22da14a0',
+                               ('83bcb8275187b1bac6f54cca4a7d5fcf0ac1a936a72b07e8ee0ec6b10e04c2e9',
+                                'b4991a71947c8f65d1b33ef5509790d83c18221ec7c31de4c17589c0536d7db4')),
+}
+
 
 def family(k, *, extras=None):
     rows = []
@@ -147,6 +156,32 @@ def permutation_control():
     return 4,rows,'two free colors'
 
 
+def permutation_root_words(domains,tables):
+    """Apply the archived bijective-edge contraction to the connected four-color control."""
+    adjacent = {v: [] for v in domains}
+    for (a,b),table in tables.items():
+        forward = dict(table)
+        reverse = {y:x for x,y in table}
+        assert len(forward) == len(reverse) == len(table) == 4
+        adjacent[a].append((b,forward))
+        adjacent[b].append((a,reverse))
+    root = min(domains)
+    solutions = []
+    for start in domains[root]:
+        seen = {root:start}
+        frontier = [root]
+        while frontier:
+            site = frontier.pop()
+            for other,gain in adjacent[site]:
+                if other not in seen:
+                    seen[other] = gain[seen[site]]
+                    frontier.append(other)
+        assert len(seen) == len(domains)
+        if all((seen[a],seen[b]) in table for (a,b),table in tables.items()):
+            solutions.append(seen)
+    return solutions
+
+
 def obstruction_controls():
     for n,rows,reason in boundary_sources().values():
         _,marks = marks_from_slopes(n,rows)
@@ -190,6 +225,14 @@ def large_free_neighborhoods():
         colors = [(a>>i & 1) | (2*(b>>i & 1)) for i in range(center+1)]
         assert evaluate(colors,rows)
         assert record['free'] == 1 and record['arity'] == 3 and record['ternaries'] == t**3
+        if t == 2:
+            *_,proper = old_source(center+1,rows)
+            counts,_,_,_ = ordered_ring_ports(proper)
+            decoded = {}
+            old_word = forced_fork_word(counts,decoded)
+            assert decoded['free'] == 1 and decoded['ternaries'] == t**3
+            assert BinaryLowSource(counts).cost(old_word) == 0
+            print('High-degree signed proper input',len(proper.rows),'clauses, zero loss',flush=True)
         if t <= 3:
             for bits in product((0,1),repeat=degree):
                 actual = any(all(compatible(c,(1+i%3)*bit,(0,0,1)[i%3],1+i%3)
@@ -202,6 +245,19 @@ def large_free_neighborhoods():
     record = {}
     answer = independent_endpoint_word(domains,tables,record)
     assert record['arity'] == 4 and any(answer[i] for i in range(4))
+
+
+def permutation_baseline():
+    n,rows,_ = permutation_control()
+    _,marks = marks_from_slopes(n,rows)
+    vertices,squares = square_presentation(marks)
+    domains,tables = endpoint_tables(vertices,squares)
+    root_words = permutation_root_words(domains,tables)
+    assert len(root_words) == 1
+    a,b = complete_square_colors(marks,squares,root_words[0])
+    colors = [(a>>i & 1) | (2*(b>>i & 1)) for i in range(n)]
+    assert evaluate(colors,rows)
+    print('Bijection transport on the measured diamond',len(tables),'edges, four starts, one full word',colors,flush=True)
 
 
 def signed_gap():
@@ -355,7 +411,12 @@ def boundary_files(folder,kind):
     for decorated in (False,True):
         path = folder/(kind+('-decorated.rows' if decorated else '-bare.rows'))
         fingerprint = write_native(path,raw,decorated)
-        print('Boundary input',path.name,len(raw)*(25 if decorated else 19),fingerprint,flush=True)
+        count = len(raw)*(25 if decorated else 19)
+        if path.name in INDEPENDENCE_CONTROL:
+            assert (count,fingerprint) == INDEPENDENCE_CONTROL[path.name][:2]
+        if path.name in COUPLED_FILES:
+            assert (count,fingerprint) == COUPLED_FILES[path.name]
+        print('Boundary input',path.name,count,fingerprint,flush=True)
         paths.append(path)
     del raw
 
@@ -377,9 +438,12 @@ def boundary_files(folder,kind):
                 size = prod(map(len,domains.values()))
                 if size > 4096:
                     raise ValueError('finite enumeration witness exceeds its declared cap')
+                granted = permutation_root_words(domains,tables) if kind == 'permutations' else None
                 for values in product(*(domains[v] for v in vertices)):
                     word = dict(zip(vertices,values,strict=True))
                     if all((word[a],word[b]) in table for (a,b),table in tables.items()):
+                        if granted is not None:
+                            assert granted == [word]
                         print('Received finite alternative',kind,size,'color tuples;',reason,flush=True)
                         return complete_square_colors(marks,squares,word)
                 raise ValueError('no compatible finite alternative')
@@ -397,6 +461,8 @@ def boundary_files(folder,kind):
             digest.update(bytes(1))
             digest.update(w.private_bits.ravel())
             hashes.append(digest.hexdigest())
+        if path.name in INDEPENDENCE_CONTROL:
+            assert tuple(hashes) == INDEPENDENCE_CONTROL[path.name][2]
         print('Boundary physical words',path.name,len(wire.raw.stars),pair.costs,hashes,flush=True)
         del wire,pair,w
 
@@ -425,13 +491,14 @@ def previous_permutation_reader(path,bank_only):
 def coupled_printer_agreement(folder):
     """Verify the identical signed public input to every old-word callback on the two files."""
     import numpy as np
-    from check_held_out_native_entry_of_the_two_plus_three_sat_service import file_digest
+    from hashlib import file_digest
     from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 
     reference = None
     for name,(clauses,digest) in COUPLED_FILES.items():
         path = folder/name
-        assert file_digest(path) == digest
+        with path.open('rb') as stream:
+            assert file_digest(stream,'sha256').hexdigest() == digest
         wire = PackedNative(path)
         assert len(wire.rows) == clauses and len(wire.raw.stars) == 43100
         if reference is None:
@@ -465,6 +532,8 @@ if __name__ == '__main__':
         coupled_printer_agreement(Path(sys.argv[2]))
     elif sys.argv[1:] == ['--free-degree']:
         large_free_neighborhoods()
+    elif sys.argv[1:] == ['--coupled-baseline']:
+        permutation_baseline()
     else:
         logical_checks()
         obstruction_controls()
@@ -472,3 +541,4 @@ if __name__ == '__main__':
         signed_gauges()
         hard_boundary()
         large_free_neighborhoods()
+        permutation_baseline()
