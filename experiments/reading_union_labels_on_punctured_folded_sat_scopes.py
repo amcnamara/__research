@@ -108,8 +108,8 @@ def punctured_domain_relations(supports, repetitions):
     return relations, union
 
 
-def overlap_numbered_word(printed, repetitions, old_word=majority_word):
-    """Try the fixed-pivot binary section, the common labels, and the full union on the named input."""
+def binary_or_retained_numbered_word(printed, old_word=majority_word):
+    """Try both constant pivots and the existing common-label section on the named input."""
     printed = tuple(tuple(row) for row in printed)
     source, decorated = record_from_native(printed)
     exterior = {abs(v) for _, a, b in source.rows for v in (a, b)}
@@ -120,7 +120,13 @@ def overlap_numbered_word(printed, repetitions, old_word=majority_word):
             bits.update((s.pivot, value) for s in source.stars)
             identity = {abs(v): abs(v) for row in printed for v in row}
             return lift_literal_word(printed, source.rows, decorated, identity, bits, 0)
-    direct = retained_numbered_word(printed, old_word)
+    return retained_numbered_word(printed, old_word)
+
+
+def overlap_numbered_word(printed, repetitions, old_word=majority_word):
+    """Try the fixed-pivot binary section, the common labels, and the full union on the named input."""
+    printed = tuple(map(tuple, printed))
+    direct = binary_or_retained_numbered_word(printed, old_word)
     if direct[1] == 0:
         return direct
     relations = partial(punctured_domain_relations, repetitions=repetitions)

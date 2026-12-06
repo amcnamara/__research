@@ -114,7 +114,7 @@ def three_seed_relations(supports):
 
 
 def retained_primary_word(rows, old_word=majority_word, *, read_relations=retained_relations, anchor_size=2,
-                          read_supports=None, clause_counts=None, right_exterior=None):
+                          read_supports=None, clause_counts=None, right_exterior=None, right_from_banks=None):
     weights = signed_bank_weights(rows)
     unindexed = remove_indices(weights, omit_connectors=False, match_names=match_signed_links)
     observed = ObservedBanks.from_signed_stars(unindexed.weights)
@@ -125,7 +125,11 @@ def retained_primary_word(rows, old_word=majority_word, *, read_relations=retain
     if clause_counts is not None:
         clauses = tuple(clause_counts(original, supports, relations, union).elements())
     old = old_word(clauses)
-    if right_exterior is None:
+    if right_from_banks is not None:
+        if right_exterior is not None:
+            raise ValueError("choose one right-word assembly rule")
+        exterior = right_from_banks(original, relations, old, supports)
+    elif right_exterior is None:
         chosen = closest_scope_choices(original, relations, old)
         exterior = {}
         for label, (_, words) in zip(chosen, relations, strict=True):

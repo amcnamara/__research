@@ -5,11 +5,11 @@ from itertools import combinations
 
 import networkx as nx
 
-from charged_quartet_cuts_on_expanding_sat_sources import majority_word
 from identifying_left_queries_from_opposite_folded_banks import consistent
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
 from odd_right_characters_from_recovered_signed_sat_domains import odd_word_at_points
 from odd_right_labels_for_conditioned_folded_sat_queries import SharedRightCharacters, local_word, odd_representation
+from optimized_pivot_prices_for_odd_sat_characters import minority_word
 from reading_signed_sat_multiplicities_with_two_calibrated_banks import (
     MeasuredPacket, exterior_at_local_labels, occurrence_edges,
 )
@@ -57,7 +57,7 @@ class NamedDomainRead:
     readouts: dict
 
 
-def numbered_two_domain_word(printed):
+def numbered_two_domain_word(printed, old_word=minority_word):
     """Read an overlapping pair of three-site parity charts from numbered signed clauses."""
     printed = tuple(map(tuple, printed))
     record, decorated = record_from_native(printed)
@@ -95,7 +95,7 @@ def numbered_two_domain_word(printed):
                 for y in range(8)}
     # Apply the existing existential punctured-union primitive on the same chart.
     union = {y for y, edges in by_point.items() if large_partial_solution(scope, edges, 1, 3)}
-    center = {v: 1 ^ bit for v, bit in majority_word(counts.elements()).items()}
+    center = old_word(tuple(counts.elements()))
     model = SharedRightCharacters(tuple(counts.elements()), center)
     center_point = local_word(axes, center)
     if center_point != local_word(axes, model.word):
