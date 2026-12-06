@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -43,7 +44,11 @@ def compare(path, bank_only):
     print("Final replay",report,flush=True)
     assert report["stars"] == 32956
     if not bank_only:
-        assert report["prices"]["slopes"] == (0,0) and report["digests"] == WORD_HASHES[path.name]
+        expected = {"signed quadruples": 173758, "fixed": 104403, "minimum": 173758,
+                    "common": 173758, "marked": 173758, "unmarked": 173758,
+                    "request": 104587, "majority": 296, "slopes": 0}
+        assert report["prices"] == {method: (loss,loss) for method,loss in expected.items()}
+        assert report["digests"] == WORD_HASHES[path.name]
 
 
 def marks_from_slopes(n, rows):
@@ -246,8 +251,14 @@ if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--emit":
         emitter(Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--receive":
-        pair = slope_numbered_file(Path(sys.argv[2]),4)
+        path = Path(sys.argv[2])
+        pair = slope_numbered_file(path,4)
         assert pair.costs == (0,0)
+        for word,expected in zip(pair.words,WORD_HASHES[path.name],strict=True):
+            digest = sha256(word.source_bits)
+            digest.update(bytes(1))
+            digest.update(word.private_bits.ravel())
+            assert digest.hexdigest() == expected
         print("Received",pair.method,pair.block_length,pair.costs,flush=True)
     elif len(sys.argv) == 3 and sys.argv[1] in ("--compare","--bank"):
         compare(Path(sys.argv[2]),sys.argv[1] == "--bank")
