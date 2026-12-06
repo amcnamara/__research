@@ -45,11 +45,25 @@ def cycle_piece(graph, length):
     return Piece(vertices, vertices, loop)
 
 
-def clause_piece(graph, arity):
+def opened_cube(graph):
+    vertices = new_vertices(graph,8)
+    for i,v in enumerate(vertices):
+        for direction in (1,2,4):
+            j = i ^ direction
+            if i < j and (i,j) != (0,1):
+                graph.add_edge(v,vertices[j])
+    return vertices
+
+
+def clause_piece(graph, arity, paired_cuts):
     if arity == 2:
         cycle = cycle_piece(graph,4)
         return Piece(cycle.vertices, cycle.sockets, (cycle.options[0],cycle.options[-1]))
     assert arity == 3
+    if paired_cuts:
+        vertices = opened_cube(graph)
+        options = tuple(edge(vertices[7],vertices[7 ^ d]) for d in (1,2,4))
+        return Piece(vertices, vertices[:2], options)
     v,a,b,c,u,w = new_vertices(graph,6)
     graph.add_edges_from(((v,a),(v,b),(v,c),(a,c),(b,c),(a,u),(u,w),(w,b)))
     return Piece((v,a,b,c,u,w), (u,w), (edge(v,a),edge(v,b),edge(v,c)))
@@ -61,7 +75,7 @@ def connect(graph, left, right):
     return (g,t,a,b,c,d)
 
 
-def guarded_host(formula):
+def guarded_host(formula, *, paired_cuts=False):
     formula = tuple(map(tuple,formula))
     occurs = defaultdict(list)
     for j,row in enumerate(formula):
@@ -73,7 +87,7 @@ def guarded_host(formula):
         raise ValueError("the source must contain a clause")
     graph = nx.Graph()
     variables = {v:cycle_piece(graph,2*max(2,len(occurs[v]))) for v in sorted(occurs)}
-    clauses = [clause_piece(graph,len(row)) for row in formula]
+    clauses = [clause_piece(graph,len(row),paired_cuts) for row in formula]
     # On an exact-five ternary source there is a clause between consecutive
     # variable pieces, so one defective connecting guard can touch at most one variable.
     pieces = []
@@ -84,12 +98,20 @@ def guarded_host(formula):
         if i < len(clauses):
             pieces.append(clauses[i])
     guards = []
+    cut_pairs = []
     sockets = {}
     def add_guard(left,right):
-        gadget = connect(graph,left,right)
+        if paired_cuts:
+            gadget = opened_cube(graph)
+            graph.add_edges_from(((left,gadget[0]),(right,gadget[1])))
+            cut_pairs.append((edge(left,gadget[0]),edge(right,gadget[1])))
+            right_terminal = gadget[1]
+        else:
+            gadget = connect(graph,left,right)
+            right_terminal = gadget[0]
         guards.append(gadget)
         sockets[left] = edge(left,gadget[0])
-        sockets[right] = edge(right,gadget[0])
+        sockets[right] = edge(right,right_terminal)
     for i,piece in enumerate(pieces):
         add_guard(piece.sockets[0], pieces[i-1].sockets[1])
         for left,right in zip(piece.sockets[2::2], piece.sockets[3::2], strict=True):
@@ -98,7 +120,8 @@ def guarded_host(formula):
     names = {e:i for i,e in enumerate(sorted(edge(a,b) for a,b in graph.edges),1)}
     nx.set_edge_attributes(graph,names,"name")
     requests = [tuple(sorted(names[edge(v,w)] for w in graph[v])) for v in graph]
-    conflicts = {}
+    conflicts = {len(names)+i:(names[first],names[second]) for i,(first,second) in enumerate(cut_pairs,1)}
+    requests.extend((a,b,y) for y,(a,b) in conflicts.items())
     for v,occs in occurs.items():
         for i,(j,k,negative) in enumerate(occs):
             a = names[variables[v].options[2*i+negative]]
@@ -118,8 +141,13 @@ def extend_old(source, bits):
         match = matching_queries(source.graph.subgraph(piece.vertices))
         matching = match({source.names[piece.options[k]]:1})
         selected.update(matching)
-    for g,t,a,b,c,d in source.guards:
-        selected.update(source.names[edge(u,v)] for u,v in ((g,t),(a,c),(b,d)))
+    for guard in source.guards:
+        if len(guard) == 8:
+            internal = [(guard[i],guard[i ^ 2]) for i in (0,1,4,5)]
+        else:
+            g,t,a,b,c,d = guard
+            internal = ((g,t),(a,c),(b,d))
+        selected.update(source.names[edge(u,v)] for u,v in internal)
     word = {v:int(v in selected) for v in source.names.values()}
     for slack,(a,b) in source.conflicts.items():
         word[slack] = 1 ^ word[a] ^ word[b]

@@ -399,12 +399,12 @@ def acquire_horn_heads(counts, *, required_heads=()):
 
 
 def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic=False, regular=False, common=False,
-                                blocks=False, conflicts=False):
+                                blocks=False, conflicts=False, condition_pairs=False):
     layer = read_ring(counts)
     work, owner, padding = read_split(layer.old)
     tables = signed_tables(work)
-    if conflicts:
-        candidate = projected_nomination_word(tables, rows=work)
+    if conflicts or condition_pairs:
+        candidate = projected_nomination_word(tables, rows=work, condition_pairs=condition_pairs)
         if candidate is None:
             return None
         source, missing, _ = candidate

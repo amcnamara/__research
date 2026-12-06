@@ -69,9 +69,9 @@ def matching_queries(graph):
     return solve
 
 
-def allowed_components(graph):
+def allowed_components(graph, *, cubic=True):
     # In a cubic graph every bridge cuts off an odd number of vertices.
-    bridges = list(nx.bridges(graph))
+    bridges = list(nx.bridges(graph)) if cubic else []
     covered = {v for e in bridges for v in e}
     if len(covered) != 2*len(bridges):
         return None
@@ -91,12 +91,40 @@ def allowed_components(graph):
     return forced, [allowed.subgraph(s).copy() for s in nx.connected_components(allowed)]
 
 
-def projected_matching_word(price, *, record=None):
+def remove_implied_conflicts(graph, conflicts):
+    """Forbid a conflicted edge when selecting it would require its partner."""
+    remaining = graph.copy()
+    rounds = []
+    while True:
+        match = matching_queries(remaining)
+        if match({}) is None:
+            return None
+        ends = {v:(a,b) for a,b,v in remaining.edges.data("name")}
+        rejected = set()
+        for a,b in conflicts.values():
+            if a in ends and b in ends:
+                if match({a:1,b:0}) is None:
+                    rejected.add(a)
+                if match({a:0,b:1}) is None:
+                    rejected.add(b)
+        if not rejected:
+            return remaining, rounds
+        rounds.append(sorted(rejected))
+        remaining.remove_edges_from(ends[v] for v in rejected)
+
+
+def projected_matching_word(price, *, record=None, condition_pairs=False):
     received = received_matching_graph(price)
     if received is None:
         return None
     graph, conflicts = received
-    decomposition = allowed_components(graph)
+    rounds = []
+    if condition_pairs:
+        conditioned = remove_implied_conflicts(graph, conflicts)
+        if conditioned is None:
+            return None
+        graph, rounds = conditioned
+    decomposition = allowed_components(graph, cubic=not rounds)
     if decomposition is None:
         return None
     forced, parts = decomposition
@@ -122,6 +150,8 @@ def projected_matching_word(price, *, record=None):
     if record is not None:
         record.update(vertices=len(graph), pairs=len(conflicts), bridges=len(forced),
                       components=len(parts), exposed=[len(s) for s,_ in queries], clauses=len(forbidden))
+        if condition_pairs:
+            record["excluded_by_round"] = rounds
     if boundary is None:
         return None
     selected = set(forced)
@@ -144,5 +174,6 @@ def projected_matching_word(price, *, record=None):
     return {v:b ^ (v in selected) for v,b in price.baseline.items()}, 0, total
 
 
-def projected_nomination_word(tables, *, rows=None, record=None):
-    return priced_nomination_word(tables, rows, lambda p: projected_matching_word(p, record=record))
+def projected_nomination_word(tables, *, rows=None, record=None, condition_pairs=False):
+    return priced_nomination_word(tables, rows, lambda p:
+                                  projected_matching_word(p, record=record, condition_pairs=condition_pairs))

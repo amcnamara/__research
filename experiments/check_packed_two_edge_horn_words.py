@@ -44,8 +44,8 @@ def check_bits(rows, saved, fmt):
     return tuple(counts)
 
 
-def direct_checks(sign, saved):
-    tables,_ = mandatory_requests(guarded_host(binary_source(2,sign)).requests)
+def direct_checks(sign, saved, *, paired_cuts=False):
+    tables,_ = mandatory_requests(guarded_host(binary_source(2,sign),paired_cuts=paired_cuts).requests)
     work = table_rows(switched(tables,52713)[0])
     raw,_ = disguise(encode(split_work(work)).rows,69921+sign)
     result = {"raw":check_bits(raw,saved,"signed_ring")}
@@ -60,7 +60,7 @@ def direct_checks(sign, saved):
             rows,_ = transformed([r for b in blocks for r in b],Random(seed+decorated))
             result[fmt] = check_bits(rows,saved,fmt)
     physical(scopes(raw),[corners]*2,16,896,3,target=min(missing)-1,score=check_prints)
-    assert result == {"raw":(96,0),"bare":(24,0),"decorated":(24,0)}
+    assert result == {"raw":(120 if paired_cuts else 96,0),"bare":(24,0),"decorated":(24,0)}
     return result
 
 
