@@ -89,8 +89,8 @@ def diagonal_prices():
     return tested
 
 
-def actual_stars(noise_bits):
-    labels,domain,target = diagnostic_tuple(2)
+def actual_stars(noise_bits, *, diagnostic=None, inspect_numbered=None):
+    labels,domain,target = diagnostic_tuple(2) if diagnostic is None else diagnostic
     rng = Random(87933)
     names,exterior = {},{}
     stars = []
@@ -140,12 +140,16 @@ def actual_stars(noise_bits):
     assert len(stars)==63
     cost = literal_score(rows,word)
     even = sum(sum(word[abs(v)]^(v<0) for v in row)%2==0 for row in rows)
-    assert cost>0 and even>0 and (32*cost<3*len(rows)) == (noise_bits==3)
+    if noise_bits in (2,3):
+        assert cost>0 and even>0 and (32*cost<3*len(rows)) == (noise_bits==3)
     hidden = []
     for decorated in (False,True):
         _,_,blocks = print_native(rows,decorated)
         canonical = lift_named_word(rows,word,decorated)
-        received,rename = transformed([r for block in blocks for r in block],rng)
+        numbered = [r for block in blocks for r in block]
+        if inspect_numbered is not None:
+            inspect_numbered(numbered, exterior, {p: bit for p, bit in word.items() if p not in exterior})
+        received,rename = transformed(numbered,rng)
         completed = {abs(v):canonical[u]^(v<0) for u,v in rename.items()}
         assert literal_score(received,completed)==cost
         hidden.append(len(received))

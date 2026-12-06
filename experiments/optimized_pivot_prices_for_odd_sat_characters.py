@@ -4,6 +4,8 @@ from fractions import Fraction
 from math import ceil, comb, isqrt
 
 from charged_quartet_cuts_on_expanding_sat_sources import majority_word
+from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
 
 
 LEVELS = 1 << 25
@@ -20,6 +22,20 @@ ALL_HOT = 100_000_000_000
 def minority_word(rows):
     """Return the complement of the old signed literal majority."""
     return {site: 1-bit for site, bit in majority_word(rows).items()}
+
+
+def numbered_fixed_exterior_pair(printed, exterior):
+    """Optimize both orientations of the supplied physical exterior on the received clauses."""
+    printed = tuple(map(tuple, printed))
+    source, decorated = record_from_native(printed)
+    names = {abs(v) for row in source.rows for v in row[1:]}
+    if exterior.keys() != names or any(bit not in (0, 1) for bit in exterior.values()):
+        raise ValueError("supply one Boolean value for every received exterior site")
+    stars = {s.pivot: source.rows[30*i:30*i+30] for i, s in enumerate(source.stars)}
+    physical = {abs(v): abs(v) for row in printed for v in row}
+    return tuple(complete_literal_word(printed, source.rows, decorated, physical, stars,
+                                       {v: bit ^ flip for v, bit in exterior.items()})
+                 for flip in (0, 1))
 
 
 def optimal_bank_price(first, second):
