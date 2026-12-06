@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Families 034, 204 and 1204. Positive optional-coordinate noise bounds every antisymmetric layer character. This recovers the union, common labels and signed integer multiplicities from one fresh index pair. A genuine zero-noise folded triangle admits a false choice. [Proof and received-clause comparisons](../branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 Keeping the hot label at the end of uniform frame averaging preserves conditional independence of all thirty-site parity fibers. This extends the exponential native-passage comparison to every annular height. [Proof](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
 
 Two-face sampling leaves exponentially rare passing preimages on long annuli. A deterministic received-clause repair keeps all group parities, signed row errors and pinned sites and restores every private bit. At circumference 14 the worst 1,232-cost fiber fails at height 12 and passes at 13. [Scope and verification](../branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)

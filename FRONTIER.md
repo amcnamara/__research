@@ -1,5 +1,7 @@
 # Research frontier
 
+One fresh pair now suffices to read old signed occurrence counts under the complete calibrated law. The full named word still uses additional observed indices. On the sparse original packet the independent native forest passes even when the two-layer common table is too large. [Complete theorem and finite failure](branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 At each height, supplying all measured annular spins and the hot label still leaves an exponentially rare passing named preimage under uniform initial framing. Keeping specific pinned names during a repair instead gives the exact 88t worst-frame boundary. [Two conditioning statements](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)
 
 On the original two-face annulus the sampled word typically needs a linear number of free-site edits to pass, and a clause-derived repair at fixed pins and spins always achieves the best available score. The sharp worst-frame optimum is 88t for circumference t. Pair-reversed signings also admit passing repairs on long annuli. More general permutations of the named pair positions require their own acquisition test. [Annular verifier comparison](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)

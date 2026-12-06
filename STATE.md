@@ -1,5 +1,7 @@
 # Research state
 
+One fresh unordered index pair determines the exact old signed clause counts on the complete folded SAT display with positive optional noise, uniform index injection and fine rounding. The calculation uses both endpoint orders and forty disjoint conditioning positions. On the retained 59,698-pivot example one pair admits four spurious labels. Four additional genuine support atoms restore the count on 514 sites. [Signed energy, count reader and native scores](branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 Under the specified uniform initial frame and fixed hot preparation, every attained final spin vector on the buffered SAT annulus leaves all named groups independently uniform in their parity fibers. At every height the chance of even strict passage is exponentially small, with an exponentially small lower bound for perfect passage on the original signing. [Uniform-frame proof](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
 
 At every permitted bundle-parity and hot-buffer outcome on long two-face SAT annuli, the efficient original named sampler passes with probability exp(−Θ(P)). A polynomial repair preserves every retained error and pinned bit, attains the exact minimum microscopic loss on each original fiber, and passes on every frame at height at least 13. [Proof and literal cutoff test](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)

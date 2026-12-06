@@ -1,5 +1,7 @@
 # Recovering union evaluations after signed SAT domains overlap and their marks are erased
 
+The two-layer raw count pays separately for folded coincidences between different physical gauges. The antisymmetric energy is bounded from below on every Fourier character, so the old omission and count estimates survive on a single observed index pair. [Two-layer proof](two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 On the complete supported input, ranking proper degrees before the axis inverse gives a fixed deletion for every signed prefix. On the earlier 257-name four-hole chart the new rule recovers 16 patterns in 62 component scans, with two total deletions. The earlier finite budget of one allowed deletion takes 4,190 scans. [Exact assumptions and same-file traces](recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
 
 Once this inverse has produced its union columns and original axes, transverse signed degrees and adjacency to exclusive components recover all mask-to-domain incidences in polynomial additional time in the displayed scope. Complete support on one arm per nonconstant query is sufficient under the stated erasure law. [Exact incidence theorem](every-shared-folded-sat-mask-from-received-bank-degrees.md)

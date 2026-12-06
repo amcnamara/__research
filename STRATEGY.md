@@ -1,5 +1,7 @@
 # Research strategy
 
+For a two-layer count, bound the two potentials' sum and difference under the genuine optional-bit noise. Charge erased proper records, folded collisions and both deleted endpoints. Fix the inferred old labels before extending across further physical indices. [Two-layer reduction](branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 When the specified hot kernel reads only the retained imbalance, conditioning on its label and the measured spins permits averaging the internal pinned names as well. This prices short annuli under the actual sampled law while preserving the separate fixed-frame optimum. [Original uniform-frame comparison](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md#the-actual-uniform-frame-law-at-every-height)
 
 After an exact buffered reference draw, price the uniform choice of a named preimage at the original verifier. Two thirty-site endpoint parities leave the optimized mean above 45/16 on a free star. Repairing a single slack site per group can instead preserve the observed spin law and the full hot register while changing passage exponentially. [Conditional calculation and received repair](branches/native-passage-and-repair-on-a-buffered-sat-annulus.md)

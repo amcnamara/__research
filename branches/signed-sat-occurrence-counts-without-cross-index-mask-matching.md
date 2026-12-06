@@ -1,5 +1,7 @@
 # Signed SAT occurrence counts without matching mask names across indices
 
+The positive-noise count now uses one fresh pair and both of its directed placements. The third index still certifies general signed descent and the full-word extension here. On the old retained packet the one-pair count rejects. Four additional proper atoms in the opposite arm restore it. [Two-layer energy and comparison](two-raw-index-layers-for-signed-sat-occurrence-counts.md)
+
 Keep three observed index classes of each complete right scope and the actual signed records between them. A consistent Boolean assignment on this graph already certifies consistency on the underlying mask equations. The test can run before any matching of mask names or of their independent sign gauges. It uses the full six ordered placements of each supported record on the three indices. The earlier 61-index reader explicitly matched the physical names and their gauges. [Earlier fixed-cut count and matched chart](recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
 
 ## When signed consistency descends
