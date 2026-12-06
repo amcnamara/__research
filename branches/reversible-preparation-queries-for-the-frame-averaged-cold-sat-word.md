@@ -107,3 +107,28 @@ Both physical inputs use the earlier signed, relabeled socket fixtures with 240 
 | Decorated | 192,000 | 1, −1, 1 | 741, 724, 809 | 718, 714, 678 |
 
 For the three controlled frames the bare forward/inverse counts were 289/238, 1/0 and 280/231. The decorated counts were 32/11, 1/0 and 56/23. Within each triple the same hot unitary was supplied before the frame. The twelve full words used every received integer name and were scored directly on 2,027,520 literal clauses in total. Five passed the finite cutoff. The target law includes the other seven outcomes. The growing high-probability native passage bound uses the additional typical YES event stated above; these finite draws test the implemented distribution and complete native outputs. The existing asymptotic lower bounds price oracle access. They continue to grant the ordinary conditional computation and the preparation's implementation.
+
+## Original submitted gates and finite expected calls
+
+A second backend consumed the complete emitted gate stream for the first controlled frame on each printer. It propagated Boolean decision diagrams through the two-control gates of the actual comparator, including its cleanup. It recovered the number of accepted tag assignments for each label, independently identified the exact initial segment of binary tags, and verified that the all-zero phase flips just the all-zero data input and restores every scratch wire. It then used the two certified tag classes to execute every supplied $U$ and $U^\dagger$ exactly. The bare print used a 54-bit tag with $2^{54}$ possible strings and submitted 129,897 gates. The decorated print used a 27-bit tag and submitted 4,788 gates. This backend reproduced the first bare and decorated full words' losses 624 and 741 on the original 145,920 and 192,000 clauses. It rejected a comparator with missing cleanup and a phase that selected the wrong input. The reported counts treat a Toffoli with specified control polarities and each supplied program invocation as one operation. [Gate verifier and finite call prices](../experiments/check_registered_gates_and_calls_of_buffered_sat_amplification.py)
+
+At a known unamplified success probability $p$, let $G_0=1$, $G_{-1}=-1$ and $G_{k+1}=2(1-2p)G_k-G_{k-1}$. At window $m$ the mixed trial uses $(m+1)/2$ invocations on average and succeeds with probability
+\[
+             B_m=\frac p2+\frac1{2m}\sum_{k=0}^{m-1}pG_k^2 .
+\]
+The continued cost at the last window is $(m+1)/(2B_m)$. At any earlier window with later cost $L$, the current expected cost is
+\[
+       \frac{m+1}{2}\sum_{h=0}^7(1-B_m)^h+(1-B_m)^8L .
+\]
+This identity allows a trial's length and its success to be dependent. Each continuation starts independently following a failed measurement. The program under test does not know $p$. The analysis uses it to price the defined random circuit.
+
+The resulting expected numbers of *forward plus inverse* invocations are enclosed below. For the unamplified comparator, each independent call costs one and the mean is $1/p$. The comparison is for these two sampling procedures at a given known frame and evaluation input.
+
+| Imbalance | Actual hot label-one mass | Amplified expected calls | Unamplified expected calls, floor |
+| ---: | ---: | ---: | ---: |
+| 1 | 1/257 | 38.853834–38.853835 | 128 |
+| 1 | 0 | 54.618293–54.618294 | 255 |
+| 2 | 1/65,537 | 554.997610–554.997611 | 32,746 |
+| 2 | 0 | 776.002359–776.002360 | 65,447 |
+
+For certification the checker rounds the recurrence on an integer grid. A unit of roundoff at an earlier step propagates through $U_i(1-2p)$, the second-kind Chebyshev polynomial, of absolute value at most $i+1$ on the unit interval and its negative. This follows from the unit-circle sum of $i+1$ unit complex numbers. Summing the errors gives at most $k(k+1)/2$ grid units at step $k$. Outward rounding of all success sums and the finite continuation formula gives the displayed intervals. Exact circuit weights checked 384 of those window enclosures on independent inputs. The finite improvement here concerns the actual stopped sampler on the two buffered fibers. The numbers in the table do not assert an optimum for samplers given the value of the hot mass.
