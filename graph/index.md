@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Exactly five signed occurrences fix an observable majority orientation. Acquiring any perfect Boolean word under the resulting cyclic rainbow promise is NP-hard. A sharper signed-pair Gram and the two normalized constants return a word below four percent loss. [Fixed-gauge SAT reduction](../branches/fixed-majority-gauge-rainbow-sat-at-exactly-five-occurrences.md) · [Pair-correlation algorithm](../branches/a-four-percent-sat-word-under-the-fixed-majority-rainbow-promise.md)
+
 Conditioning the received row errors on all dual equations pays for each buffered constraint, with a uniform lift to the other named sites. Connected chains of sixty-site stars admit a bounded discovered order while ordinary enumeration and independent-error rejection each grow exponentially. [First-fiber proof](../branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
 
 Binary sheet recovery supplies signed columns. Fundamental dependencies and a hash on pairs of columns find each certified support. Reversing the measured eliminations gives a true fork word, then the complete signed-bank inverse and native completion give both orientations. The opposite proper signs on the same unsigned scopes lose at least 1/42,420 on NO. [Signed SAT blocks](../branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
