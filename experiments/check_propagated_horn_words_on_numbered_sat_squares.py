@@ -52,13 +52,26 @@ DIAMOND_WORDS = {
                                     '3c160402cc22434aeeaeb8c3da5df86c5dabd7c27a580a100cf071f6cdb6a531'),
 }
 
-INDEPENDENCE_CONTROL = {
+DIAMOND_BANK_WORDS = {
+    'permutations-bare.rows': ('03bd4929b6345129dcca5271b46172efd1965910f4591a9e7fdd695939e90aea',
+                               '92c74c1ce2fe5cbca153fb3c600c3c938a3e1892b3655935b1ff243b613f35a8'),
+    'permutations-decorated.rows': ('a05e644eb9847d9a683426bbefefc5ce477205474c76e99eabfc528b478adaae',
+                                    '4ca8db0dbecf9701aff842ec45696de65b2a5b688860c1c3a7bfb0ef72cd4085'),
+}
+
+BOUNDARY_CONTROL = {
     'coupled-bare.rows': (34184040,'f1ddbcb464c9c11967f887b310b6a8fe2e2b788ef164769ccdac148bb3c04ea4',
                           ('016ae533ae00e6ffde3fce24e5020a73622f0bf4309cf98f572ea9d9b577e1dd',
                            '6a7e38731edd1b41b8e695b4948af01261ab84634e8d27ac39cb86605d96a3a9')),
     'coupled-decorated.rows': (44979000,'1dd26821a586879630486594732b1329cb339ead44044cb7d801dbde22da14a0',
                                ('83bcb8275187b1bac6f54cca4a7d5fcf0ac1a936a72b07e8ee0ec6b10e04c2e9',
                                 'b4991a71947c8f65d1b33ef5509790d83c18221ec7c31de4c17589c0536d7db4')),
+    'parity-bare.rows': (41940600,'174ff73eb99817c19b16f5b1239f815460d43475f865c53ccc2c8496ee55b4a3',
+                         ('f60dd8854ae0e47c03c193bd31c1d57b7ed0a7bce52a32723715090cc72e7c1d',
+                          '062a3a8449885fabe3996ae64e95d82169e3199056dc016dafa53c1fcc645c5c')),
+    'parity-decorated.rows': (55185000,'596a0d9fad17b68e5c307e087e7d543102bf410f4f74e9138d58bb22c2f178bc',
+                              ('f096a4365a6894fee201e40923d48d8a5cd21b8567e5cf6d342b01c1179bb8e1',
+                               'c161c611c5c3d2f19cc638721b29a003dc197f630053e2ae51d8f62bebf49f74')),
 }
 
 
@@ -200,16 +213,18 @@ def obstruction_controls():
             raise AssertionError('hostile extension admitted the structured reader')
         # Enumerate the three binary variables; each free endpoint can then be tested locally.
         satisfying = []
+        admitted = set()
         for bits in product((0,1),repeat=3):
             center = [1,bits[0],0,2*bits[1],0,3*bits[2],2]
             for extra in product(range(4),repeat=n-7):
                 word = center + list(extra)
                 if evaluate(word,rows):
+                    admitted.add(bits)
                     satisfying = word
                     break
-            if satisfying:
-                break
         assert satisfying
+        if reason == 'no common Horn':
+            assert admitted == {bits for bits in product((0,1),repeat=3) if sum(bits)%2 == 1}
         edges,marks,program,enc = old_source(n,rows)
         _,price = coherent_word(enc,program,n,edges,marks,satisfying)
         assert price == 0
@@ -421,8 +436,8 @@ def boundary_files(folder,kind):
         path = folder/(kind+('-decorated.rows' if decorated else '-bare.rows'))
         fingerprint = write_native(path,raw,decorated)
         count = len(raw)*(25 if decorated else 19)
-        if path.name in INDEPENDENCE_CONTROL:
-            assert (count,fingerprint) == INDEPENDENCE_CONTROL[path.name][:2]
+        if path.name in BOUNDARY_CONTROL:
+            assert (count,fingerprint) == BOUNDARY_CONTROL[path.name][:2]
         if path.name in COUPLED_FILES:
             assert (count,fingerprint) == COUPLED_FILES[path.name]
         print('Boundary input',path.name,count,fingerprint,flush=True)
@@ -465,8 +480,8 @@ def boundary_files(folder,kind):
         pair = next(packed_calibrated_words(wire,{'finite complete enumeration':finite_word}))
         assert pair.block_length is None and pair.costs == (0,0)
         hashes = [packed_word_digest(word) for word in pair.words]
-        if path.name in INDEPENDENCE_CONTROL:
-            assert tuple(hashes) == INDEPENDENCE_CONTROL[path.name][2]
+        if path.name in BOUNDARY_CONTROL:
+            assert tuple(hashes) == BOUNDARY_CONTROL[path.name][2]
         if path.name in DIAMOND_WORDS:
             assert tuple(hashes) == DIAMOND_WORDS[path.name]
         print('Boundary physical words',path.name,len(wire.raw.stars),pair.costs,hashes,flush=True)
@@ -554,7 +569,9 @@ def selected_diamond_bank(folder):
         for flip in (0,1):
             word,cost = wire.word(exterior,flip)
             assert cost == 6684 and 16*cost < 45*len(wire.raw.stars)
-            print('Complete winning bank',name,flip,cost,packed_word_digest(word),flush=True)
+            fingerprint = packed_word_digest(word)
+            assert fingerprint == DIAMOND_BANK_WORDS[name][flip]
+            print('Complete winning bank',name,flip,cost,fingerprint,flush=True)
         del word,wire
 
 
