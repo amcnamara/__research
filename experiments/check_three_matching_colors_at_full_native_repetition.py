@@ -2,6 +2,8 @@
 
 from collections import Counter
 from fractions import Fraction
+from itertools import product
+from math import prod
 import json
 from pathlib import Path
 
@@ -18,7 +20,8 @@ from encoding_five_occurrence_sat_in_two_and_three_clause_scopes import encode
 from marked_cographic_syndromes_on_antipodal_horn_regions import signed_odd_price
 from nonlinear_two_mode_gates_on_signed_clause_nominations import mandatory_requests
 from one_positive_seed_in_the_signed_sat_ring import split_work
-from projected_clause_labels_on_the_compact_sat_source import ClauseLabelSource, tuple_price_enclosure
+from odd_right_labels_for_conditioned_folded_sat_queries import SharedRightCharacters
+from projected_clause_labels_on_the_compact_sat_source import ClauseLabelSource, power_enclosure, tuple_price_enclosure
 
 
 def cyclic_cube():
@@ -100,16 +103,37 @@ def connected_controls():
 def price_bounds():
     cutoff = Fraction(3,32)
     error = Fraction(32,2**25)
-    cases = ((8520,121894,122119),(17040,243792,244241))
+    h = Fraction(27065987806868645,2**58)
+    threshold = (h-cutoff+error)/h
+    base = Fraction(17749,17750)
+    assert power_enclosure(base,113718,70)[0] > threshold > power_enclosure(base,113719,70)[1]
+    assert (10**10*18205000)//13 == 14003846153846153
+    cases = ((8520,1,121894,122119),(17040,1,243792,244241),
+             (198600,17,167139,167447),(21846000,13,24042817,24087039))
     result = []
-    for n,last_pass,first_fail in cases:
-        counts = n-1,0,1
+    for n,k,last_pass,first_fail in cases:
+        counts = n-k,0,k
         last,following,before,first = [tuple_price_enclosure(counts,u) for u in
                                        (last_pass,last_pass+1,first_fail-1,first_fail)]
         assert last[1]+error < cutoff < following[0]+error
         assert before[1]-error < cutoff < first[0]-error
-        result.append((n,last_pass,first_fail,float(last[1]),float(first[0])))
+        result.append((Fraction(k,n),last_pass,first_fail,float(last[1]),float(first[0])))
     return result
+
+
+def repeat_tie_controls():
+    checks = 0
+    for profiles in product(((0,0,0),(0,0,2),(0,2,2)),repeat=3):
+        mass = Fraction()
+        for choices in product(*profiles):
+            atoms = Counter()
+            for draws in product(range(5),repeat=3):
+                atoms[tuple(int(x<k) for x,k in zip(draws,choices))] += 1
+            mass += Fraction(sum(n*n for n in atoms.values()),27*5**6)
+        expected = prod(1-Fraction(12*p.count(2),25*len(p)) for p in profiles)
+        assert mass == expected
+        checks += 1
+    return checks
 
 
 def received_word(seed, *, packets=False):
@@ -123,6 +147,10 @@ def received_word(seed, *, packets=False):
     assert len(work) == 142 and info["clauses"] == 28400
     assert majority == raw and profile == info["profile"] == (17040-old_loss,0,old_loss)
     assert loss(rows,raw) == old_loss == min(info["costs"]) and 1 <= old_loss <= 2
+    shared = SharedRightCharacters(rows,preferred=raw)
+    assert shared.word == raw and not shared.patched
+    exceptional = [s for s,points in shared.representations.items() if len(points)>1]
+    assert len(exceptional) == old_loss and all(len(shared.allowed[s])==6 for s in exceptional)
     if not packets:
         return info
     target = min(v for s,x in labels.items() for j,v in enumerate(s) if x >> j & 1 != raw[v])
@@ -145,7 +173,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print("All 4,096 local words and positive-cost perfect matchings",cube_certificate())
     print("Cubic three-connected hosts",connected_controls())
-    print("Two certified full-law transition windows",price_bounds())
+    print("Certified full-law transition windows and mixed tie profiles",price_bounds(),repeat_tie_controls())
     archive = {}
     for seed in (8,74):
         stats,archive[str(seed)] = received_word(seed,packets=True)
