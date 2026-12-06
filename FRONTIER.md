@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 6, 2026 · Repairing the exact NAE face.** Sublinear named edits from even the best exact NAE optimizer cannot attain the original cutoff on the growing simple five-use ring. The optimum linear price is attained from received clauses and can triple for a supplied unfavorable tie with free complement. A general SAT constructor remains open. [Distance and two-printer evidence](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
+
 Matching paths on \(2k\) vertices have optimum \(15k\) on the regular print versus \(15(k+1)\) for the best common-level nomination. Odd paths and all cycles admit a best nominal word attaining the unrestricted optimum. This resolves exact optimization on unary-anchored binary sources. The earlier public word already passes on the entire class. [Received construction and literal comparisons](branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
 
 Sparse independent frame errors of rate \(\eta\) change the law of the planar sampling test. With \(N\) logical field bits, the all-aligned event alone has probability \((1-\eta)^N\). A threshold in this modified rate would price robustness of extraction by deletions. The open decision is recovery from the original uniform-frame law with a decoder allowed to add missing original vertices. [Normalized uniform-frame comparison](branches/the-original-independent-set-after-uniform-buffered-sat-frames.md)

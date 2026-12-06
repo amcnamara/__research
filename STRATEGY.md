@@ -1,5 +1,7 @@
 # Research strategy
 
+In comparing NAE and OR on the simple five-use ring, charge Hamming edits from the granted optimizer. The repeated pairs recover the nine-name homes, whose two-boundary tables return a closest passing word. An improving one-bit sweep stalls on both orientations of a worst tie. The same operation from signed majority still yields a perfect assignment. [Exact costs and constructive comparison](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
+
 On the matching print, charge a missing phase label against its failed unary element. An independent selected level costs at most one third extra per incident binary edge. This eliminates the private minimization when every triple has a unary element and gives a closed formula even on the doubled edge. A vertex with three binary incidences has no unary credit. [Exact scope and signed lower bound](branches/optimal-weak-words-on-unary-anchored-matching-paths-and-cycles.md)
 
 For lower bounds on ordinary SAT decision under a raw-clause girth promise, prepare the lifted relation on every possible signed corner before substituting the input permissions. Three majority fibers and an unrestricted temporary tag certify an enabled clause individually. Late deletions and the terminal sign choice then share the same positive circuit substitution. [Bound and size tradeoff](branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
