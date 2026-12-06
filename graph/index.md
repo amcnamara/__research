@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A five-occurrence SAT gap transfers to disjoint forbidden pairs on a connected planar cubic host of pathwidth at most 41. Majority decoding and a one-edge cycle repair preserve the exact optimum through the signed work formula. The two occurrence maps give a raw NO fraction of at least α/415200, which the calibrated native reduction takes through the original strict verifier. The two-pattern positive control has complete word comparisons on the same signed rows. [Cubic decoder and physical words](../branches/two-edge-conflicts-on-the-signed-horn-matching-input.md)
+
 **EXT-SPREAD-MATCH · EXTERNAL-PREPRINT.** Rao, ECCC TR26-129 revision 5, September 3, 2026, Corollary 2 gives an exponential-in-square-root lower bound for monotone matching circuits on two shores of comparable size. The exact Hall-rectangle interval places that lower bound on one public edge-count residue. One shared threshold inversion permits a polynomial circuit on the two-layer decision. [Source theorem](https://eccc.weizmann.ac.il/report/2026/129/revision/5/download/) · [Transfer and verification](../branches/monotone-matching-between-two-edge-count-layers.md)
 
 Signed service projection followed by matching distinct requests gives a polynomial-time old assignment with at most twice the simplified matching deficiency plus the number of empty occurrences. The measured two-bank comparison verified both complete native words. [Multiplicity and native transfer](../branches/distinct-fork-requests-and-native-sat-words.md)
