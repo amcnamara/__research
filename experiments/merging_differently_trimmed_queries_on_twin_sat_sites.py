@@ -76,6 +76,16 @@ def oriented_alias_classes(observed, anchor_size, threshold):
             for q, _, _ in parents_f:
                 extensions[p, q].add(j)
 
+    clusters,pure = group_child_means(means,extensions,threshold)
+    fresh_laws = {}
+    for root,ids in clusters.items():
+        support = tuple(frozenset(token for j in ids for token in means[j][side]) for side in (0,1))
+        fresh_laws[support] = means[root]
+    return OrientedClasses(set(fresh_laws), len(extensions), len(moments), len(means), pure, fresh_laws)
+
+
+def group_child_means(means, extensions, threshold):
+    """Group the measured child laws of parents passing the two-arm separation test."""
     @cache
     def near(i, j):
         for left, right in zip(means[i], means[j], strict=True):
@@ -91,12 +101,8 @@ def oriented_alias_classes(observed, anchor_size, threshold):
             continue
         pure += 1
         group = next((root for root in groups if near(root, first)), first)
-        union = groups.setdefault(group, (set(), set()))
-        for j in ids:
-            for side in (0, 1):
-                union[side].update(means[j][side])
-    fresh_laws = {tuple(map(frozenset, arms)): means[root] for root, arms in groups.items()}
-    return OrientedClasses(set(fresh_laws), len(extensions), len(moments), len(means), pure, fresh_laws)
+        groups.setdefault(group,set()).update(ids)
+    return groups,pure
 
 
 def twin_numbered_word(printed, repetitions, old_word=majority_word):
