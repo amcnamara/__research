@@ -293,6 +293,12 @@ def proof_for_color_plan(data, plan):
     if len(conclusions) == 2:
         hypothesis = native.vertex[abs(plan[0].guard)]
         root = solver.resolve(conclusions[0], conclusions[1], hypothesis)
+    return export_native_proof(native, plan, root)
+
+
+def export_native_proof(native, plan, root):
+    """Remove weakenings and restore the numbered physical names of a checked root."""
+    data, solver = native.input, native.solver
     pure, last = restricted_trace(solver.proof, root, ())
 
     def name(lit):
