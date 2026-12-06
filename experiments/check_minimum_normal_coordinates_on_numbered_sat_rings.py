@@ -1,11 +1,13 @@
 """Check optimal and fixed-basis coordinate costs and the resulting complete signed SAT words."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
 from random import Random
 import sys
 
+from bank_conflicts_on_received_numbered_sat_stars import numbered_bank_pair
 from binary_fork_projection_on_numbered_sat import ForkFormula, fork_formula
 from binary_low_services_on_numbered_sat import BinaryLowSource
 from check_duplicate_fork_requests_on_numbered_sat import signed_print
@@ -19,13 +21,24 @@ from minimum_normal_coordinates_on_signed_fork_rings import (
     binary_word_on_image, coordinate_solution, dependent_fork_numbered_pair,
     normal_dictionary, priced_fork_word, read_domains,
 )
+from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
+from reading_signed_sat_multiplicities_with_two_calibrated_banks import numbered_occurrence_comparisons
 from one_supported_opposition_triangle_per_old_clause import triangle_inventory
 from parity_frames_on_two_link_sat_sources import transported_parity_word
 from reading_binary_low_services_from_supported_triangles import numbered_triangle_services
 from reading_forbidden_flats_between_signed_fork_cycles import flat_fork_numbered_pair
 from separating_mixed_services_on_numbered_sat import numbered_service_pair
-from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings
+from signed_parity_rings_with_ternary_fork_requests import guarded_request_rings, ordered_ring_ports
 from source_affine_word_search import greedy_basis
+
+
+THIN_ONE = {"bf3ca35a1000bf3e0f2230dc1b76c6789c7600ae59faab70c8badb2bbd8db2bc": 820_800,
+            "56e3239d030e66c6229a05eaaa1e4978749004a60922e611eace545fc2035700": 1_080_000}
+THIN_TWO = {"0acac0c87abba5c07391d0ab114c6fad7ed6f6b71d1f36b8615759c0a61aa452": 1_641_600,
+            "dde18699e38096b0b91731033185a8205b29c9d28f4afdd93abf97cb81601f6b": 2_160_000}
+CALIBRATED = {"d422a757e7f63406efd211acb9b1d94ac3de22d3bde667a2c885d2f108e6e197": 2_282_280,
+              "8e489715bce65e8b9c092fb38fbbed11aee5d1e0e703a543aa10967e48e1ca93": 3_003_000}
+
 
 
 def tetra_records(copies, side=0, repeat=1, last=1):
@@ -86,7 +99,37 @@ def calibrated(folder, seed, last, repeats):
 def receive(path, kind, copies):
     printed = tuple(ROW.iter_unpack(path.read_bytes()))
     names = {abs(v) for row in printed for v in row}
-    print("Received",path.name,file_digest(path),len(printed),len(names),flush=True)
+    digest = file_digest(path)
+    sizes = THIN_ONE | THIN_TWO | CALIBRATED
+    if digest in sizes:
+        assert len(printed) == sizes[digest]
+    print("Received",path.name,digest,len(printed),len(names),flush=True)
+    if kind == "calibration":
+        assert digest in CALIBRATED
+        record, _ = record_from_native(printed)
+        cutoff = Fraction(45*len(record.stars), 16)
+        assert cutoff == Fraction(45045, 4)
+        del record
+        def observe(counts):
+            source = BinaryLowSource(counts)
+            _, _, _, holes = read_domains(fork_formula(source))
+            rank = len(greedy_basis(holes))
+            d = len(normal_dictionary(holes, 1)) - rank
+            h = len(normal_dictionary(holes, 2, fixed_basis=True)) - rank
+            scores = tuple(source.cost(priced_fork_word(counts, 1, fixed_basis=fixed))
+                           for fixed in (False, True))
+            assert (len(counts), len(holes), rank, d, h, scores) == (1200, 7, 3, 1, 2, (0, 1))
+            return None
+        comparisons = []
+        for chart in numbered_occurrence_comparisons(printed, additional_centers={"observe": observe}):
+            costs = {name: tuple(native_score(printed, names, word) for word, _ in pair)
+                     for name, pair in chart.readouts.items()}
+            assert all(costs[name] == tuple(price for _, price in pair) for name, pair in chart.readouts.items())
+            print("Calibrated raw alternatives", chart.length, cutoff, costs, flush=True)
+            comparisons.append(chart.length)
+            del chart
+        assert comparisons == [None, 1]
+        return
     if kind == "geometry":
         def check(counts):
             source = BinaryLowSource(counts)
@@ -108,6 +151,8 @@ def receive(path, kind, copies):
         result = numbered_triangle_services(printed,check)
     else:
         readers = {"minimum": lambda:dependent_fork_numbered_pair(printed,4,copies),
+                   "logarithmic":lambda:dependent_fork_numbered_pair(printed,4,None,residual_limit=0),
+                   "bank":lambda:numbered_bank_pair(printed),
                    "greedy":lambda:dependent_fork_numbered_pair(printed,4,copies,fixed_basis=True),
                    "greedy full":lambda:dependent_fork_numbered_pair(printed,4,2*copies,fixed_basis=True),
                    "independent":lambda:flat_fork_numbered_pair(printed,4),
@@ -116,8 +161,12 @@ def receive(path, kind, copies):
         result = readers[kind]()
     actual = tuple(native_score(printed,names,word) for word in result.words)
     assert actual == result.costs
-    if kind in ("minimum","greedy full"):
+    if kind in ("minimum","greedy full","logarithmic"):
         assert actual == (0,0)
+    if kind == "greedy" and digest in THIN_ONE:
+        assert actual == (1, 1)
+    if kind == "greedy" and digest in CALIBRATED:
+        assert actual == (13921, 13921)
     print("Words",kind,getattr(result,"method","signed triangles"),actual,flush=True)
 
 
@@ -184,6 +233,36 @@ def source_tests():
         print("Glues, torus side, actual old clauses and excesses",copies,side,len(counts),copies,2*copies,flush=True)
 
 
+def complete_incumbent_test():
+    for repeats in (3, 8, 26):
+        mixed, body = tetra_records(1, repeat=repeats, last=0)
+        leaves = [tuple(mixed+1+(i+j) % repeats for j in range(3)) for i in range(repeats)]
+        original = guarded_request_rings(mixed+repeats, (*body, *leaves))
+        counts, _, _, central = ordered_ring_ports(original)
+        source = BinaryLowSource(counts)
+        assert len(original.original) == 17*repeats+26 and len(counts) == 30*len(original.original)
+        assert central == repeats+7
+        _, _, _, holes = read_domains(fork_formula(source))
+        axes = greedy_basis(holes)
+        covered = [tuple(i+1 for i, v in enumerate(axes) if v in hole)
+                   for hole in holes if len(set(axes).intersection(hole)) == 2]
+        assert Counter(covered) == Counter({(1, 2): 2, (1, 3): 2, (2, 3): 2})
+        assert all(not hole[v] for hole in holes for v in axes if v in hole)
+        optimal = priced_fork_word(counts, 1)
+        relaxed = priced_fork_word(counts, 1, fixed_basis=True)
+        assert source.cost(optimal) == 0 and source.cost(relaxed) == repeats
+        print("Complete-family control: old clauses, uncompensated old lows and exact old cost",
+              len(counts), repeats, source.cost(optimal), flush=True)
+    epsilon = Fraction(1, 2**40)
+    mu = Fraction(405989817103029675, 2**57)
+    cost = Fraction(672210690907149225, 2**57)
+    distortion = 3*epsilon+5*epsilon/(1-epsilon)
+    def lower(u):
+        return (1-epsilon)*(mu-cost*Fraction(1349, 1350)**u - Fraction(15, 2**26)-915*distortion)
+    assert lower(9334) < Fraction(45, 16) < lower(9335)
+    print("Full-weight strict crossing at comparison denominator 1,350", 9335, flush=True)
+
+
 if __name__=="__main__":
     if len(sys.argv)>=3 and sys.argv[1]=="--emit":
         emit(Path(sys.argv[2]),*(int(x) for x in sys.argv[3:]))
@@ -195,3 +274,4 @@ if __name__=="__main__":
         dictionary_tests()
         subspace_tests()
         source_tests()
+        complete_incumbent_test()

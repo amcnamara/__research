@@ -39,8 +39,8 @@ def guarded_request_rings(n, body):
     return binary_ring_reprint(rows, allow_repeated_sites=True, ring_orders=orders)
 
 
-def attaining_ring_counts(encoding):
-    """Choose one signed old presentation for the request matcher and both frame conversions."""
+def ordered_ring_ports(encoding):
+    """Give the central spares last place and each singleton the first port of its fork."""
     occurrences = [v for clause in encoding.original for v in clause]
     links = [encoding.links(i) for i in range(len(occurrences))]
     transitions = [(a, b) for ring in encoding.rings.values() for a, b in zip(ring, ring[1:]+ring[:1])]
@@ -55,8 +55,15 @@ def attaining_ring_counts(encoding):
     names = {v: i for i, v in enumerate(order, 1)}
     counts = signed_rows(Counter(encoding.rows), names)
     ports = [tuple(names[v] for v in row) for row in links]
+    return counts, ports, transitions, len(dead)
+
+
+def attaining_ring_counts(encoding):
+    """Choose one signed old presentation for the request matcher and both frame conversions."""
+    counts, ports, transitions, dead_count = ordered_ring_ports(encoding)
+    occurrences = [v for clause in encoding.original for v in clause]
     parity = two_scope_word(counts)
-    if len(parity.omitted) != len(dead):
+    if len(parity.omitted) != dead_count:
         raise ArithmeticError("the signed ring rank differs from the central-low count")
     word = dict(parity.word)
     owners = set()
