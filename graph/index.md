@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The least simple five-use SAT example missed by the best exact NAE tie has nine names. A connected ring also defeats signed majority and has a one-round received local repair. [All simple six-site supports and nine-site scores](../branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
+
 Family 040. The paid affine permission projection and the tagged expander lift compose on the maximal set of signed rows. Majority descent applies to each old corner, giving a positive substitution for all subinstances and preserving the internal-inversion lower on actual high-girth clauses. [Proof and finite host](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
 
 Families 034, 204 and 1204. Positive optional-coordinate noise bounds every antisymmetric layer character. This recovers the union, common labels and signed integer multiplicities from one fresh index pair. A genuine zero-noise folded triangle admits a false choice. [Proof and received-clause comparisons](../branches/two-raw-index-layers-for-signed-sat-occurrence-counts.md)

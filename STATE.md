@@ -150,6 +150,8 @@ For the fixed matching and half-clique permission prints, a common polynomial au
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** The conditional P versus NP objective remains open. The [supervisor brief](SUPERVISOR.md) defines the named admission window and how issued work drains. The [November 30 checkpoint](archive/2026-11-30-project-pause.md) records the strongest verified results, the limits of the literal replays and unfinished work.
 
+Distinct unsigned scopes still admit a connected exact-five SAT counterexample to every exact NAE tie and signed majority. The least size is nine names. On k cells their original loss is k of 15k, and one parallel round of strictly improving majority flips gives zero. [Finite converse, ring and both prints](branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
+
 On connected satisfiable proper exact-five SAT, even an exact signed NAE optimizer with the best OR tie and complement can miss the strict source cutoff. All optimizers lose at least one of every fifteen OR clauses. Four signed rows share each packet scope, and signed majority satisfies the same input. [All ties and actual words](branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md)
 
 The total number of triples required on each recovered matching shore forces all unequal binary components at zero slack. More generally perfect coverage is decidable at any fixed nonnegative slack. On the protected two-cell ternary instance, the new complete word lost zero and the existing greedy word lost 390. [Cardinality proof and physical scores](branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)

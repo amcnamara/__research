@@ -148,6 +148,8 @@ Price the information used to choose an auxiliary encoding before applying the b
 
 **December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/2026-11-30-project-pause.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
+An exact NAE oracle and both signed-majority orientations can all miss the SAT cutoff even on simple unsigned scopes and with both polarities at every site. Computing the individual majority flip gains using the actual OR rows repairs the exhibited connected family in linear time. [Score and local rule](branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
+
 The source verifier must enter the objective when using NAE on arbitrary satisfiable OR. On the connected fifteen-row cells a strict OR pass costs exactly floor(k/16)+1 additional monochromatic triples above the optimum of 3k. The simultaneous-NAE promise retains its polynomial receiver. [Exact tradeoff](branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md)
 
 After ordinary exact-one propagation, count the smaller and larger bipartitions of every component of the remaining two-option rows. Subtract the minimum possible selection from the remaining shore size. At bounded slack only boundedly many components can use their large side. Assigned balanced components spend exactly half their sites. [Exact search conditions](branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)

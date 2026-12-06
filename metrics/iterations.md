@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Simple exact-five SAT and best NAE ties, December 6, 2026.** Signed fcf08eec and 93ef8b95. Tested 1,044 six-site supports, 229,376 relative sign representatives and 148,480 oriented min-two cases. Ring boundary multiplicities were 17,22,22,17. On 960 source rows both native prints gave 64 for every optimal orientation, 64/192 for the majority pair and zero after received parallel repair. [Proof and literal checks](../branches/all-exact-nae-ties-miss-on-simple-five-use-sat-scopes.md)
+
 **December 6, 2026 · High-girth SAT permission projection, family 040.** Signed 50fbc607. The explicit Fano host tested all 16,384 signed subpermissions and 98,611,128 majority boxes per color. The eight-corner test streamed 1,771,561 distinct physical clauses and sampled 20,682 signed or off-support coordinate lookups. Both rank endpoints and the predecessor high-girth controls passed in the signed archive. [Construction, counts and scope](../branches/one-positive-projection-to-sat-with-large-individual-clause-girth.md)
 
 **December 6, 2026 · All-height annular passage under uniform initial framing.** Signed e4880517. Summed 6,144 joint named-word and hot-label atoms at two temperatures, including a truncated label chooser and deterministic as well as mixed preparations. [Exact control](../experiments/check_uniform_frame_buffered_sat_parity_fibers.py)
