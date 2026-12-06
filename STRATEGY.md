@@ -1,5 +1,7 @@
 # Research strategy
 
+Intersect the measured color tables on parallel endpoint pairs before selecting a Boolean list. Retain the exact choices left at each site, eliminate independent free sites, and test the resulting prime clauses for a common Horn renaming. Free-site degree three alone preserves the original gap-SAT difficulty. [Signed constructor and unrestricted reduction](branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
+
 Count the total negative slots along with address Hamming weight. One shared inversion identifies intervals for both. The second inverter can then use a short, calibrated weight interval because only five names can have large occurrence deficits. [Positive slot scores and weight padding](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
 
 After substituting the specified buffered names, aggregate signed copies at each remaining scope before extracting field and pair weights. Find a minimum cover on the red–blue incidence graph of the computed embedding, then evaluate the exact ghost-spin moments and sample the uniform named lift. [Original buffered SAT solver](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)

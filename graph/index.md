@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The four-column private extension gives a true four-color table on each pair. Intersections force affine lines, and exact elimination can expose an essential three-literal clause on the remaining bits. Common renaming returns a physical word; the same construction for arbitrary signs preserves a bounded-occurrence SAT gap. [Line propagation and measured Horn lift](../branches/forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
+
 The sevenfold address census and total received negative count bound the surviving address and sign intervals. Positive corrections at heavily punctured names reuse the three-stratum circuit. A shared inverter on the padded weight band attains the unrestricted lower at every Mersenne radius for p≥14. [Two-stage construction](../branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
 
 A tight total matching size fixes the smaller sides of unequal binary components, including isolated triples. Bounded residual slack permits exact search on mixed-arity instances and a full received SAT witness. [Tight count and growing connected separation](../branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)
