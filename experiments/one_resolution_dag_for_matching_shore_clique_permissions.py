@@ -84,24 +84,37 @@ def complementary_triangle(native, e, f, endpoints):
     return result, joint_marker
 
 
-def compile_shore_schema(n, pairs=None):
-    """Compile from the order and the promised matching size, without any incidence bits."""
+def compile_shore_schema(n, pairs=None, *, excluded_states=None):
+    """Compile a fixed layout, excluding one of 00, left-only, right-only per incidence."""
     layout = MatchingShore(n, pairs)
     host = public_host(n)
+    k = len(layout.incidences)
+    excluded = (0,)*k if excluded_states is None else tuple(excluded_states)
+    if len(excluded) != k or any(value not in (0, 1, 2) for value in excluded):
+        raise ValueError("expected one excluded ternary state per incidence")
 
     def numbered(graph):
         return NumberedCliqueInput([*host.clauses, *host.printed_permissions(graph)])
 
-    # The union contains every variable cross edge. Only the common denials
-    # are available while building the base physical deduction.
-    native = LiteralGateProof(numbered(layout.graph(0, union=True)))
-    data = numbered(layout.graph(0))
+    # Only common denials are available when building the base physical deduction.
+    union = list(layout.graph(0, union=True))
+    base = list(layout.graph(0))
+    for (e, f, _), state in zip(layout.incidences, excluded, strict=True):
+        if state:
+            fixed = e if state == 1 else f
+            union[fixed] = base[fixed] = 0
+    native = LiteralGateProof(numbered(union))
+    data = numbered(base)
     native.input = data
     triple_reason = {}
     markers = {}
-    for i, (e, f, triple) in enumerate(layout.incidences):
-        triple_reason[triple], marker = complementary_triangle(native, e, f, triple)
-        markers[marker] = i
+    for (e, f, triple), state in zip(layout.incidences, excluded, strict=True):
+        if state:
+            fixed = e if state == 1 else f
+            triple_reason[triple] = native.forbidden[layout.edges[fixed]]
+        else:
+            triple_reason[triple], marker = complementary_triangle(native, e, f, triple)
+            markers[marker] = len(markers)
     residual = range(layout.first, n)
     for tri in combinations(residual, 3):
         if tri not in triple_reason:
