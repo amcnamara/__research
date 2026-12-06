@@ -2552,6 +2552,10 @@ branches/how-many-original-proof-addresses-cover-partially-erased-shores.md	159
 branches/one-fixed-rup-proof-for-the-numbered-half-clique-triangle-test.md	159
 branches/adaptive-rup-clause-pools-on-the-original-half-clique-permissions.md	159
 branches/how-many-physical-edge-packets-a-fixed-rat-portfolio-must-touch.md	159
+branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md	159
+experiments/check_protected_private_rows_and_guarded_rat_support.py	159
+lean/GuardedRATSupport.lean	159
+decision/require-actual-private-clause-deletions-in-fixed-rat-refutation-files	159
 experiments/restricting_fixed_rat_proofs_on_numbered_permissions.py	159
 experiments/check_rat_pivot_coverage_and_disjoint_matching_routes.py	159
 decision/price-physical-pivot-locations-in-complete-fixed-rat-portfolios	159
