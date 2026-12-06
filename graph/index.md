@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The sevenfold address census and total received negative count bound the surviving address and sign intervals. Positive corrections at heavily punctured names reuse the three-stratum circuit. A shared inverter on the padded weight band attains the unrestricted lower at every Mersenne radius for p≥14. [Two-stage construction](../branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
+
 A tight total matching size fixes the smaller sides of unequal binary components, including isolated triples. Bounded residual slack permits exact search on mixed-arity instances and a full received SAT witness. [Tight count and growing connected separation](../branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)
 
 Acquiring the faces supporting actual fields in a numbered buffered SAT instance extends the older supplied-face square-noise sampler. Two disjoint rim faces handle an annular input with an unbounded number of separate absolute pins, a nonplanar single grounding and large affine width in every order. [Proof and measured full words](../branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)

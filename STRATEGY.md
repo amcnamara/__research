@@ -1,5 +1,7 @@
 # Research strategy
 
+Count the total negative slots along with address Hamming weight. One shared inversion identifies intervals for both. The second inverter can then use a short, calibrated weight interval because only five names can have large occurrence deficits. [Positive slot scores and weight padding](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
+
 After substituting the specified buffered names, aggregate signed copies at each remaining scope before extracting field and pair weights. Find a minimum cover on the red–blue incidence graph of the computed embedding, then evaluate the exact ghost-spin moments and sample the uniform named lift. [Original buffered SAT solver](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
 
 For a chain of punctured lists, match omitted unsigned occurrences down the address inclusion order before charging changes of the positive SAT word. Summing the visited sites on those paths bounds the shared inversion count. Attaining the last Mersenne price with polynomial gate count requires an efficient replacement for the positive upper closures. [Exact unrestricted cost and circuit-size boundary](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)

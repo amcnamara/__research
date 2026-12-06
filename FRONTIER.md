@@ -1,5 +1,7 @@
 # Research frontier
 
+For the unique freely indexed SAT witness, explicit polynomial-size circuits attain the lower inversion integer p off a window of order √(p2ᵖ) at the next power of two. Can a single positive level combine the sign estimate with clipped site ranks and shrink this window to order p? At growing Mersenne sizes the exact polynomial price is already known for every radius. [Two-stage price and remaining interval](branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
+
 Few induced-field faces suffice for the full original buffered-SAT reference, including long annuli where the older ordinary computations are superpolynomial. The every-frame hardness and the uniform-frame acquisition question for extensively many field faces remain. [Exact acquired-face result](branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md) · [Hardness and typical-frame scope](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
 
 For the last unique freely indexed Mersenne lists the unrestricted inversion integer is settled. A polynomial-size circuit with six NOTs at 31 names and 434 missing clauses would close the first measured gap to the existing seven-NOT circuit. A two-rise construction also raises the lower bound at 2ᵖ−2 names. [Exact price and actual chains](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 6, 2026 · Polynomial-size Mersenne SAT witnesses, family 031.** Signed 63b41328. The compiler recovered all 184 checked words on 153,784 literal clauses. The light-only rule failed 117 and 403 clauses on two of the same suites. Checked 165,684 one-bit increases, the 79,408-gate flattened original four-name circuit, and 17 complete growing endpoint prices with a one-NOT saving. Three signed-archive suites passed. [Gates, prices and native controls](../branches/polynomial-size-inversion-optima-for-dense-mersenne-sat-lists.md)
+
 **Tight cardinality on recovered mixed matching SAT, December 6, 2026.** Signed 08943fb0. All 192 bounded small matching tables passed. Plain/protected two-path comparisons gave 0 versus 90/390 on both native printers, including 22,035,000 decorated clauses. A tight contradictory ternary switch was checked against 16,384 source words. [Received algorithms and controls](../branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)
 
 **December 6, 2026 · Acquired face covers for buffered SAT words.** Signed 1ef4361e. Matched 240 minimum face covers to exhaustive enumeration, 724 complete named-atom probabilities and six cold partitions to independent ring transfers. Both 436-pivot prints required two faces and had feasible ghost agreement below 2⁻¹⁸⁹ on the selected frame. The native returns scored 1,291 and 1,095 on 248,520 and 327,000 clauses. [Original printer replay and oracle cost](../branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
