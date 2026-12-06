@@ -1,0 +1,14 @@
+# Signed SAT occurrence counts without matching mask names across indices
+
+Keep three observed index classes of each complete right scope and the actual signed records between them. A consistent Boolean assignment on this graph already certifies consistency on the underlying mask equations. The test can run before any matching of mask names or of their independent sign gauges. It uses the full six ordered placements of each supported record on the three indices. The earlier 61-index reader explicitly matched the physical names and their gauges. [Earlier fixed-cut count and matched chart](recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)
+
+## When signed consistency descends
+
+Use an undirected base graph with a parity requirement on each edge. Parallel edges can carry different requirements. Let each base vertex have a copy at each index, with a separate fixed sign gauge per copy. On an observed index edge \(ij\), include both placements of every base edge with its two gauges applied. Remove those gauges for the proof only. For a base edge \(xy\) of parity \(s\), the equations through a common index neighbor \(k\) give
+\[
+                 w(x,i)\mathbin\oplus w(y,k)=s
+                 =w(x,j)\mathbin\oplus w(y,k).
+\]
+Thus copies of \(x\) with a two-step index walk agree. In a connected nonbipartite index graph every two indices have an even walk between them, by inserting a detour through an odd cycle if needed. Consequently on every nonisolated base vertex every copy has the same corrected bit. Every assignment fitting those observed equations obeys the equations on the full off-diagonal lift. Isolates carry no equation. A base solution gives a solution upstairs by applying the independent gauges. This also characterizes balanced connected components on the three-index graph, counting isolated vertices individually. [Weichsel, *The Kronecker product of graphs*](https://doi.org/10.1090/S0002-9939-1962-0133816-6)
+
+At least three indices are needed for this universal balance test. A triangle demanding opposition on each edge has no base solution. Its two-index lift is a six-cycle, satisfied by the index color alone. For automatic compatibility of **every** observed word with every unobserved index pair, the tested index graph on \(I\ge3\) colors must be connected and nonbipartite. On a disconnected graph, prescribe equality on a single base edge and reverse all bits in one index component. On a connected bipartite graph, the two parts of the color graph give the index-only opposition solution on the base triangle. A connected nonbipartite graph needs at least \(I\) edges. The triangle on 0, 1, 2 together with the edges from 0 to every other index attains the bound. It suffices for lifting a selected common evaluation back to every physical name. [Lean 4.19 three-index descent and two-index counterexample](../lean/ThreeIndexSignedSATDescent.lean)

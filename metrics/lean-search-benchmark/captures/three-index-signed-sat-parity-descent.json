@@ -1,0 +1,13 @@
+{
+  "id": "three-index-signed-sat-parity-descent",
+  "family": "204",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "E : V → V → Bool → Prop\nw : V → Fin 3 → Bool\nlift : ∀ x y h, E x y h → ∀ i j, i ≠ j → (w x i ^^ w y j) = h\n⊢ ∀ x y h, E x y h → (w x 0 ^^ w y 0) = h\nDoes every off-diagonal three-index word descend at each signed edge, and can a two-index word satisfy an inconsistent opposition triangle?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-signed-sat-counts-on-indexed-banks-without-matching-mask-names",
+    "captured_at": "2026-12-06T04:42:05+00:00",
+    "head": "6f467e95a48b77bc45a482fccf4212017148a673"
+  }
+}
