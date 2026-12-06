@@ -1,0 +1,413 @@
+{
+  "suite_revision": "dd9f48548d5fddf1677239ee6c4e39202accae7b",
+  "method": "Retrospective replay at the published corpus, runtime and exact-output controls for every supervisor rebuild before benchmark adoption.",
+  "checkpoints": [
+    {
+      "scheduled_utc": "2026-12-06T01:00:00Z",
+      "original_receipt": "metrics/search-checkpoints/rebuilds/2026-12-06T010000Z.json",
+      "reviewed_commit": "0f313dece8d6b1c806a0e4cb71b2e283508f54d0",
+      "suite_tree": "889fce26852ae71191e4cf6c742154fc6ab4032b",
+      "scorer_blob": "e11d390f84361106717d3b506bd711dc12cd2bc8",
+      "results": "metrics/search-checkpoints/evaluations/5568c368e94377f30564d53fe282e803f25dc0cd0ccae45e0b2cb84b9df4e636.json",
+      "sha256": "5568c368e94377f30564d53fe282e803f25dc0cd0ccae45e0b2cb84b9df4e636",
+      "summary": {
+        "file_lookups": 86,
+        "cited_file_top5": 42,
+        "archived_ticket_files": {
+          "queries": 40,
+          "available": 39,
+          "found_top5": 13
+        },
+        "reference_controls": {
+          "direct": {
+            "available": 1,
+            "surfaced_top5": 1
+          },
+          "near_miss": {
+            "available": 1,
+            "surfaced_top5": 0
+          }
+        },
+        "human": {
+          "queries": 50,
+          "statuses": {
+            "awaiting_review": 46,
+            "outside_index": 4
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "by_split": {
+          "development": {
+            "queries": 33,
+            "statuses": {
+              "awaiting_review": 30,
+              "outside_index": 3
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          },
+          "holdout": {
+            "queries": 17,
+            "statuses": {
+              "awaiting_review": 16,
+              "outside_index": 1
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          }
+        },
+        "false_direct_use_recommendations": null,
+        "retriever_output": "ranked_candidates_only"
+      }
+    },
+    {
+      "scheduled_utc": "2026-12-06T02:00:00Z",
+      "original_receipt": "metrics/search-checkpoints/rebuilds/2026-12-06T020000Z.json",
+      "reviewed_commit": "3ee8c668a9308ce3aab4b237713752ce4f6d0a23",
+      "suite_tree": "889fce26852ae71191e4cf6c742154fc6ab4032b",
+      "scorer_blob": "e11d390f84361106717d3b506bd711dc12cd2bc8",
+      "results": "metrics/search-checkpoints/evaluations/839d01e40163d4d0b5fb0757783c56b5512366fc7ff8bf05a4a2cd259262e187.json",
+      "sha256": "839d01e40163d4d0b5fb0757783c56b5512366fc7ff8bf05a4a2cd259262e187",
+      "summary": {
+        "file_lookups": 86,
+        "cited_file_top5": 42,
+        "archived_ticket_files": {
+          "queries": 40,
+          "available": 40,
+          "found_top5": 13
+        },
+        "reference_controls": {
+          "direct": {
+            "available": 4,
+            "surfaced_top5": 3
+          },
+          "near_miss": {
+            "available": 2,
+            "surfaced_top5": 0
+          }
+        },
+        "human": {
+          "queries": 50,
+          "statuses": {
+            "awaiting_review": 46,
+            "outside_index": 4
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "by_split": {
+          "development": {
+            "queries": 33,
+            "statuses": {
+              "awaiting_review": 30,
+              "outside_index": 3
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          },
+          "holdout": {
+            "queries": 17,
+            "statuses": {
+              "awaiting_review": 16,
+              "outside_index": 1
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          }
+        },
+        "false_direct_use_recommendations": null,
+        "retriever_output": "ranked_candidates_only"
+      },
+      "comparison": {
+        "reviewed_commit": "0f313dece8d6b1c806a0e4cb71b2e283508f54d0",
+        "basis": "rescored_with_same_suite",
+        "results": "metrics/search-checkpoints/evaluations/5568c368e94377f30564d53fe282e803f25dc0cd0ccae45e0b2cb84b9df4e636.json",
+        "sha256": "5568c368e94377f30564d53fe282e803f25dc0cd0ccae45e0b2cb84b9df4e636",
+        "changes": {
+          "file_lookups": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {
+              "Joining complete component laws at the compact 15+15 verifier": [
+                34,
+                35
+              ],
+              "Matching the choices of overlapping signed exact-cover rows": [
+                24,
+                25
+              ],
+              "One affine residual on a genuine ordinary gap": [
+                118,
+                119
+              ],
+              "One random parity of a numerical projective score suffices for integer counting": [
+                111,
+                112
+              ],
+              "One weak parity marginal on a sign-balanced path between SAT prints": [
+                45,
+                46
+              ],
+              "One withheld cold parity bit on a stream of actual SAT equations": [
+                113,
+                114
+              ],
+              "Reading diffuse Fourier passage with two classical phase evaluations": [
+                30,
+                29
+              ],
+              "What a regular matroid can predict about one withheld cold SAT parity": [
+                94,
+                95
+              ]
+            }
+          },
+          "reference_controls": {
+            "direct": {
+              "gained": [],
+              "lost": [],
+              "rank_changes": {},
+              "newly_available": [
+                "disjoint-shores-union",
+                "dual-inversion-accounting",
+                "gate-duality-proof-state"
+              ],
+              "no_longer_available": []
+            },
+            "near_miss": {
+              "gained": [],
+              "lost": [],
+              "rank_changes": {},
+              "newly_available": [
+                "fresh-rows-shared-column"
+              ],
+              "no_longer_available": []
+            }
+          },
+          "archived_ticket_files": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [
+              "removing-shared-negations-on-the-total-bipartite-matching-function"
+            ],
+            "no_longer_available": []
+          },
+          "human_answerable": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {}
+          },
+          "human_known_near_misses": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {}
+          },
+          "status_changes": {}
+        }
+      }
+    },
+    {
+      "scheduled_utc": "2026-12-06T03:00:00Z",
+      "original_receipt": "metrics/search-checkpoints/rebuilds/2026-12-06T030000Z.json",
+      "reviewed_commit": "b23c2b1aec0cc455ee84a8d14ce47ebf82b4626b",
+      "suite_tree": "889fce26852ae71191e4cf6c742154fc6ab4032b",
+      "scorer_blob": "e11d390f84361106717d3b506bd711dc12cd2bc8",
+      "results": "metrics/search-checkpoints/evaluations/df8068efc2fa2a968d844c32c3d0b7502355c2e2db6bbc87fff44e1512d6d773.json",
+      "sha256": "df8068efc2fa2a968d844c32c3d0b7502355c2e2db6bbc87fff44e1512d6d773",
+      "summary": {
+        "file_lookups": 86,
+        "cited_file_top5": 42,
+        "archived_ticket_files": {
+          "queries": 40,
+          "available": 40,
+          "found_top5": 13
+        },
+        "reference_controls": {
+          "direct": {
+            "available": 4,
+            "surfaced_top5": 3
+          },
+          "near_miss": {
+            "available": 2,
+            "surfaced_top5": 0
+          }
+        },
+        "human": {
+          "queries": 50,
+          "statuses": {
+            "awaiting_review": 46,
+            "outside_index": 4
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "by_split": {
+          "development": {
+            "queries": 33,
+            "statuses": {
+              "awaiting_review": 30,
+              "outside_index": 3
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          },
+          "holdout": {
+            "queries": 17,
+            "statuses": {
+              "awaiting_review": 16,
+              "outside_index": 1
+            },
+            "usable_top5": 0,
+            "answerable": 0,
+            "usable_top5_rate": null,
+            "known_near_misses_top5": 0
+          }
+        },
+        "false_direct_use_recommendations": null,
+        "retriever_output": "ranked_candidates_only"
+      },
+      "comparison": {
+        "reviewed_commit": "3ee8c668a9308ce3aab4b237713752ce4f6d0a23",
+        "basis": "rescored_with_same_suite",
+        "results": "metrics/search-checkpoints/evaluations/839d01e40163d4d0b5fb0757783c56b5512366fc7ff8bf05a4a2cd259262e187.json",
+        "sha256": "839d01e40163d4d0b5fb0757783c56b5512366fc7ff8bf05a4a2cd259262e187",
+        "changes": {
+          "file_lookups": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {
+              "A full-temperature included-row reader on frustrated nonplanar SAT stars": [
+                95,
+                96
+              ],
+              "A noisy cold SAT parity against adaptive polynomial sign queries": [
+                44,
+                45
+              ],
+              "Fisher zeros and cancellation in weak signed-star marginals": [
+                105,
+                106
+              ],
+              "Four-valued signed star sums and the excess over quarter deletion": [
+                89,
+                90
+              ],
+              "How much of a positive current reveals its signed parity": [
+                121,
+                123
+              ],
+              "How wide a noisy native SAT sheet must be to transmit a distant parity": [
+                20,
+                21
+              ],
+              "Literal incidence in the emitted binary matching guard": [
+                3,
+                2
+              ],
+              "One affine residual on a genuine ordinary gap": [
+                119,
+                121
+              ],
+              "One random parity of a numerical projective score suffices for integer counting": [
+                112,
+                114
+              ],
+              "One weak parity marginal on a sign-balanced path between SAT prints": [
+                46,
+                47
+              ],
+              "One withheld cold parity bit on a stream of actual SAT equations": [
+                114,
+                116
+              ],
+              "Quantum moment levels for singleton answers to the three-copy clause test": [
+                38,
+                39
+              ],
+              "Reading diffuse Fourier passage with two classical phase evaluations": [
+                29,
+                31
+              ],
+              "Rounding a four-residue star profile on the complete folded SAT reduction": [
+                18,
+                19
+              ],
+              "Short phase products and a long triangle audit on the signed SAT lift": [
+                74,
+                76
+              ],
+              "The absolute-error threshold for odds-calibrated cold SAT search": [
+                38,
+                39
+              ],
+              "The attainable even outputs of the signed mod-four star map": [
+                7,
+                6
+              ],
+              "The temperature response of a received ordinary clause": [
+                38,
+                39
+              ],
+              "What a regular matroid can predict about one withheld cold SAT parity": [
+                95,
+                97
+              ]
+            }
+          },
+          "reference_controls": {
+            "direct": {
+              "gained": [],
+              "lost": [],
+              "rank_changes": {},
+              "newly_available": [],
+              "no_longer_available": []
+            },
+            "near_miss": {
+              "gained": [],
+              "lost": [],
+              "rank_changes": {},
+              "newly_available": [],
+              "no_longer_available": []
+            }
+          },
+          "archived_ticket_files": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [],
+            "no_longer_available": []
+          },
+          "human_answerable": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {}
+          },
+          "human_known_near_misses": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {}
+          },
+          "status_changes": {}
+        }
+      }
+    }
+  ]
+}

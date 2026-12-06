@@ -70,6 +70,18 @@ The [first manifest](search-checkpoints/4f5803f8-lean-bm25.json) records a retro
 
 Every new hourly receipt includes the [frozen lookup and obligation benchmark](lean-search-benchmark/README.md), its Git tree, evaluator revision, per-query scores, and paired changes from the preceding checkpoint. A changed suite is replayed against both corpora.
 
+The first retrospective replay reproduced both saved query outputs at all three December 6 checkpoints. Eight of the 86 cited-file ranks moved between 01:00 and 02:00 UTC, and 19 moved in the following hour. None entered or left the top five. [Checkpoint comparison and per-query results](search-checkpoints/comparisons/2026-12-06-initial-accuracy.json)
+
+| December 6 checkpoint (UTC) | Cited file in top five | Later handback file in top five, when indexed | Lean-checked direct application in top five, when indexed |
+|---|---:|---:|---:|
+| 01:00 | 42/86 | 13/39 | 1/1 |
+| 02:00 | 42/86 | 13/40 | 3/4 |
+| 03:00 | 42/86 | 13/40 | 3/4 |
+
+At 02:00 and 03:00, both typed proof states returned their usable lemma first. The matching-union query also ranked its theorem's docstring first. The inversion-count query returned a different definition in the correct file and missed the required theorem. Individual human judgments are pending for all 50 obligations. Forty-six can be evaluated against the local Lean index. One requires the project archive and three require published sources. [Obligations and review workflow](lean-search-benchmark/README.md)
+
+Seventeen obligations spanning thirteen whole theorem families are reserved for evaluation. The capture and tuning commands keep related families and variants together. LeanDojo's novel-premises evaluation tests proofs that use premises unseen during training. [LeanDojo benchmark design](https://leandojo.org/leandojo.html#benchmarks)
+
 Use the ten archived proposals for development. For evaluation, freeze queries in the researcher’s original words before revealing the outcome. Hold out later tickets and whole paper or repository families together, including forks and generated paraphrases. Include known misses, queries with several valid answers, proof states, cross-domain transfers and queries with no adequate result. Label direct applications, useful intermediate lemmas and near misses with the first failed premise. A value estimate offered for a witness, a restricted circuit bound offered for a general one, and a disputed or superseded result are particularly informative cases. Public premise traces supply additional training examples. Unused premises can still be valid answers. [LeanDojo](https://leandojo.org/leandojo.html) · [LeanExplore Bench](https://arxiv.org/abs/2612.00494)
 
 At the same review budget, compare lexical search, type search, semantic search, their union and the reranked union. Report the fraction of queries with a usable result in the first five, recall of needed premise groups in the first ten, wrong direct-use recommendations and minutes to the first verified match. Track which handoffs actually changed work. Add a collection or tune a model when it improves held-out retrieval or saves researcher time without increasing false direct-use claims. For other initiatives, reuse the public declaration records, pin-aware checks and evaluation format. Supply a project-specific set of obligations and acceptance judgments, and report each project’s results separately. The index can be shared by reference for sources with limited redistribution rights.
