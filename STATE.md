@@ -1,5 +1,7 @@
 # Research state
 
+At every unique radius on an indexed SAT list with 2ᵖ−1 names, the exact unrestricted whole-word cost is p shared NOTs before the first vulnerable site and p+1 thereafter. At 31 names the change occurs after 353 omitted clauses. A pair of rises at one site also prices a growing interval for 2ᵖ−2 names. [Omission transport and the two-rise lower](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
+
 The complete signed folded SAT count can be recovered after unsigned index alignment, while each physical mask keeps its own name and sign. Three raw layers suffice for the signed consistency test. At sixty indices the older signed context is unavailable. On a retained 59,698-pivot file, one observed set of forty index positions measures the two signed occurrence counts and selects a zero-loss word. [Direct numbered construction and weighted evidence](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
 
 An efficient ordinary reference sampler for every specified planar buffered SAT frame would recover maximum independent sets of cubic planar graphs. At the registered last-cell weight, one exact named partition can also recover every independence coefficient. On a connected hard subfamily the direct logical readout is exponentially unlikely to be independent under uniform frames or with the pins erased. [Prescribed-frame reduction, physical controls and scope](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Sevenfold unsigned scope multiplicities give a descending Hall matching of omitted addresses. The three-stratum reader limits each named site to two rises. Together these give an upper bound on the decrease rank of the whole word, closing every Mersenne radius when combined with the signed address comparator. [Census, transport and finite-promise circuit](../branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
+
 The exact fifteen-copy signed five-use SAT print reveals every matching incidence and cyclic shore. A recovered maximal matching gives loss at most 1/475 on every output. At six connected cells the two prior phase searches fall back to a single failed choice and the new word scores zero. [Received matching inverse](../branches/recovering-the-matching-and-a-boolean-word-from-the-fixed-phase-sat-print.md) · [Full-rank phase comparison](../branches/where-both-ternary-phase-enumerations-miss-the-recovered-sat-word.md)
 
 Disjoint observed index slots preserve the original conditional distances. The resulting three-layer signed graph passes its balanced components and endpoint masses to the ranked union and multiplicity inverse. A triangle plus spokes lifts the selected old labels to every physical index. [Signed descent, tight panel count and native files](../branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)

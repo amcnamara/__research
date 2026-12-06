@@ -1,5 +1,7 @@
 # Research frontier
 
+For the last unique freely indexed Mersenne lists the unrestricted inversion integer is settled. A polynomial-size circuit with six NOTs at 31 names and 434 missing clauses would close the first measured gap to the existing seven-NOT circuit. A two-rise construction also raises the lower bound at 2ᵖ−2 names. [Exact price and actual chains](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
+
 Test whether one observed pair of indices suffices for the signed occurrence counts at the genuine positive noise. The arbitrary two-index lift of an all-opposition triangle gives false balance. A transfer must bound the antisymmetric layer contribution, include discarded folded coincidences and recover the right scopes. Keep the complete physical-word extension and the cheaper count operation explicit. [Three-layer baseline and registered native files](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
 
 The specified-frame planar reference admits a maximum-independent-set reduction when the number of pinned components grows. A uniform-frame complexity lower bound remains open. A separate constructive direction is to collect the induced fields on faces of the free planar interaction graph and recover a cover from the actual numbered print. [Worst-frame and uniform-frame bounds](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md) · [Earlier supplied-face moments](branches/planar-fields-square-noise.md)

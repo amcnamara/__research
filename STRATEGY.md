@@ -1,5 +1,7 @@
 # Research strategy
 
+For a chain of punctured lists, match omitted unsigned occurrences down the address inclusion order before charging changes of the positive SAT word. Summing the visited sites on those paths bounds the shared inversion count. Attaining the last Mersenne price with polynomial gate count requires an efficient replacement for the positive upper closures. [Exact unrestricted cost and circuit-size boundary](branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
+
 For uniformly indexed SAT stars, compare the two fresh signed distributions on one observed pair of indices, then join the needed pair measurements through that reference. Use the raw triangle for the ranked union and occurrence counts, and the triangle with its spokes for the physical word. The direct numbered mode bypasses the historical signed name matcher even when that matcher would run. [Measurement, operation counts and backtrace](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
 
 When transferring field hardness to a physical sampler, exhibit the greedy centers and every repeated row, check the named multiplicity, then compare the normalized prescribed-frame law with the uniform-frame mixture and the erased law. The latter comparison can change acquisition exponentially. [Planar cubic independent sets at the registered weight](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
