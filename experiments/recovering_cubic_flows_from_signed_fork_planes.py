@@ -11,10 +11,8 @@ from minimum_normal_coordinates_on_signed_fork_rings import dependent_fork_numbe
 from pair_projections_of_matchings_on_signed_horn_requests import matching_queries
 
 
-def colors_of_block(triangles):
-    """Color the observed edge classes of a cubic bipartite block or a single triangle."""
-    if len(triangles) == 1:
-        return dict(zip(triangles[0], (1, 2, 3), strict=True))
+def cubic_block_graph(triangles):
+    """Recover a cubic graph from its distinct labelled vertex stars."""
     endpoints = defaultdict(list)
     for vertex, triangle in enumerate(triangles):
         for ray in triangle:
@@ -24,6 +22,15 @@ def colors_of_block(triangles):
         if len(ends) != 2 or graph.has_edge(*ends):
             raise ValueError("a block does not expose two distinct endpoints per edge class")
         graph.add_edge(*ends, name=ray)
+    return graph
+
+
+def colors_of_block(triangles):
+    """Color the observed edge classes of a cubic bipartite block or a single triangle."""
+    if len(triangles) == 1:
+        return dict(zip(triangles[0], (1, 2, 3), strict=True))
+    graph = cubic_block_graph(triangles)
+    endpoints = {name: (a, b) for a, b, name in graph.edges.data("name")}
     if not nx.is_bipartite(graph):
         raise ValueError("the recovered cubic block is not bipartite")
     colors = {}
@@ -37,7 +44,7 @@ def colors_of_block(triangles):
     return colors
 
 
-def color_observed_sheet(shadow, triangles):
+def color_observed_sheet(shadow, triangles, color_block=colors_of_block):
     """Glue independently colored blocks at the observable separating edge classes."""
     edge_owner = {}
     blocks = []
@@ -47,7 +54,7 @@ def color_observed_sheet(shadow, triangles):
         blocks.append([])
     for triangle in triangles:
         blocks[edge_owner[triangle[:2]]].append(triangle)
-    local = [colors_of_block(part) for part in blocks]
+    local = [color_block(part) for part in blocks]
     touching = defaultdict(list)
     for index, colors in enumerate(local):
         for ray in colors:
