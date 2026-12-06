@@ -8,6 +8,22 @@ from coloring_certificates_on_numbered_half_clique_clauses import (
 from width_three_consequences_of_numbered_clique_panels import LiteralGateProof, NumberedCliqueInput
 
 
+def wide_negative_unit(solver, negative_unit, names):
+    """Derive (-b OR names) by pure width-three resolutions from (-b) with fixed gates."""
+    b, = (-x for x in solver.clause(negative_unit))
+    prefix = b
+    expand = []
+    for literal in names:
+        gate = solver.gate("and", prefix, -literal, fresh=True)
+        reason = solver.facts[frozenset((-gate, prefix))]
+        negative_unit = solver.resolve(reason, negative_unit, prefix)
+        expand.append((gate, solver.facts[frozenset((gate, -prefix, literal))]))
+        prefix = gate
+    for gate, reason in reversed(expand):
+        negative_unit = solver.resolve(reason, negative_unit, gate)
+    return negative_unit
+
+
 def triangle_arms(adjacency, core, centers):
     """At each center all its residual neighbors must form an independent set."""
     core = tuple(core)

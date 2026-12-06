@@ -10,26 +10,12 @@ from coloring_certificates_on_numbered_half_clique_clauses import (
 from resolution_addresses_on_signed_half_clique_rows import (
     address_proof, replay, resolution_cubes, validate_schema,
 )
-from triangle_refutations_on_joined_half_clique_permissions import sorter_upper_rows, triangle_arms
+from triangle_refutations_on_joined_half_clique_permissions import (
+    sorter_upper_rows, triangle_arms, wide_negative_unit,
+)
 from width_three_consequences_of_numbered_clique_panels import (
     LiteralGateProof, NumberedCliqueInput, internal, public_host,
 )
-
-
-def wide_negative_unit(solver, negative_unit, names):
-    """Derive (-b OR names) by pure width-three resolutions from (-b) with fixed gates."""
-    b, = (-x for x in solver.clause(negative_unit))
-    prefix = b
-    expand = []
-    for literal in names:
-        gate = solver.gate("and", prefix, -literal, fresh=True)
-        reason = solver.facts[frozenset((-gate, prefix))]
-        negative_unit = solver.resolve(reason, negative_unit, prefix)
-        expand.append((gate, solver.facts[frozenset((gate, -prefix, literal))]))
-        prefix = gate
-    for gate, reason in reversed(expand):
-        negative_unit = solver.resolve(reason, negative_unit, gate)
-    return negative_unit
 
 
 def fixture():

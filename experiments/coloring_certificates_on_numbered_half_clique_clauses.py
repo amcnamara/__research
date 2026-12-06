@@ -169,7 +169,7 @@ def numbered_two_clique_word(printed):
     return None
 
 
-def charge_arm(native, arm):
+def charge_arm(native, arm, *, guarded_exclusions=None):
     solver = native.solver
     n, h = native.input.n, native.input.n//2
     q = max(arm.colors)+1
@@ -194,7 +194,9 @@ def charge_arm(native, arm):
         if arm.colors[a] != arm.colors[b]:
             continue
         reasons = under_guard(native.vertex[a+1])[1] | under_guard(native.vertex[b+1])[1]
-        if (a, b) in native.forbidden:
+        if guarded_exclusions is not None and (a, b) in guarded_exclusions:
+            reasons.add(guarded_exclusions[a, b])
+        elif (a, b) in native.forbidden:
             reasons.add(native.forbidden[a, b])
         else:
             assert a in zero or b in zero
