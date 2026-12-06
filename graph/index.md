@@ -22,6 +22,8 @@ Exact positive-cost transfer requires one indexed cycle for a six-cycle, a domin
 
 A fixed backwards set of raw leaf addresses forces each used switch bit to cancel in every accepting cell. A product count gives exact (2/3)^k success for arbitrary-width schemas on the three-state family. A source-dependent k-bit instruction chooses a width-three named proof. [Partially erased input law](../branches/how-many-original-proof-addresses-cover-partially-erased-shores.md)
 
+A pilot quantile of nested affine cells replaces the explicit exponential solution count in the paid SAT witness circuit. One batch of positive proper-SAT decisions tests the first singleton and all its named coordinates. [Common scale, costs and literal queries](../branches/positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md)
+
 Four parity corner clauses and three fixed output corners realize arbitrary binary column configurations modulo the required proper-clause span. Private cubic coordinates place the numerical comparison at the first balanced split. An explicit binary Reed–Solomon generator gives the exponential monotone lower bound. [Projection, published lower bound and literal replay](../branches/the-first-degree-three-rank-test-on-proper-sat-permissions.md)
 
 Three named product-grid intersections in distinct rows give \(a^3\binom a3\) different old witness supports with \(a^2+13a-15\) total names. Adaptive single-clause deletion and the degree-three span upper determine the exact integer at all sufficiently large powers of two. [Proper signed grid, upper and verified rows](../branches/the-exact-dyadic-inversion-cost-of-proper-sat-permissions.md)
