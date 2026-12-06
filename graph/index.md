@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Disjoint observed index slots preserve the original conditional distances. The resulting three-layer signed graph passes its balanced components and endpoint masses to the ranked union and multiplicity inverse. A triangle plus spokes lifts the selected old labels to every physical index. [Signed descent, tight panel count and native files](../branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
+
 The original greedy buffered SAT interface realizes Barahona's magnetic-field independent-set energy at its fixed cold weight. A second integer penalty separates all independent cardinalities in one exact count. Subdivided cubic edges with paired ornaments distinguish the uniform and erased-frame measures on the same hard family. [Proof and verified native lift](../branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
 
 The sharp single-row cut identifies the vulnerable SAT addresses. Positive thresholds on the missing upper-address counts then select a valid stratum and supply all positive unary inputs to one shared inverter. The stitched comparison prices an extra NOT on a growing band. [Full witness construction](../branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+For uniformly indexed SAT stars, compare the two fresh signed distributions on one observed pair of indices, then join the needed pair measurements through that reference. Use the raw triangle for the ranked union and occurrence counts, and the triangle with its spokes for the physical word. The direct numbered mode bypasses the historical signed name matcher even when that matcher would run. [Measurement, operation counts and backtrace](branches/signed-sat-occurrence-counts-without-cross-index-mask-matching.md)
+
 When transferring field hardness to a physical sampler, exhibit the greedy centers and every repeated row, check the named multiplicity, then compare the normalized prescribed-frame law with the uniform-frame mixture and the erased law. The latter comparison can change acquisition exponentially. [Planar cubic independent sets at the registered weight](branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
 
 When a single positive readout of a complemented SAT bit fails, count strict upper addresses within each clause. The first valid stratum gives a positive unary representation that can share an inverter across all named bits. A raw chain lower still prices the actual positive outputs. [Compiler and sharp growing comparison](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
