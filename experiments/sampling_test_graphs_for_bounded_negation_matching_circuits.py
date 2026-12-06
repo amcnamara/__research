@@ -74,10 +74,10 @@ def extend(m, k, anchor, positive, word):
     return direct_sum([(m, (1 << (m * m)) - 1), (k, installed)])[1]
 
 
-def draw_graph(side, depth, rng):
+def draw_graph(side, depth, rng, *, base_draw=draw_base):
     """Return a row-major adjacency mask and its actual matching label. No circuit input."""
     sequence = fitted_sizes(side, depth)
-    word, label = draw_base(sequence[0], rng)
+    word, label = base_draw(sequence[0], rng)
     for m, total in zip(sequence, sequence[1:]):
         k = total - m
         positive = bool(rng.randrange(2))
