@@ -1,28 +1,28 @@
-# Agentic Research Investigation of P vs NP
+# Agentic Investigation of P vs NP
 
-This project was an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue was used for prioritizing work and codex messages were used for coordination between the supervisor and researcher agents. Intermediate results were classified into a taxonomy that made searching previous lemmas more robust. For more details on how the agents were structured to work together effectively see the `Team` section below.
+This project is an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue is used for prioritizing work and codex messages are used for coordination between the supervisor and researcher agents. Intermediate results are classified into a taxonomy and embedding space that make searching previous lemmas more robust during goal refinement. For more details on how the agents are structured to work together effectively see the `Team` section below.
 
 Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence.
 
-Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments and Lean sources.
+Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments, and Lean sources.
 
 ## Team
 
-The project ran with 8 concurrent Codex sessions, one ran the [$supervisor](./skills/supervisor) skill (with `gpt-6.2-astra-ultra`) and seven ran the [$researcher](./skills/researcher) skill (with `gpt-6.2-astra-max`). Of the researchers:
-- 2x built algorithms for finding SAT witnesses
-- 2x investigated lower bounds and how far they extend
-- 1x explored connections with prior mathematics
-- 1x independently checked results
-- 1x investigated competing hypotheses
+The project runs with 8 concurrent Codex sessions, one runs the [$supervisor](./skills/supervisor) skill (with `gpt-6.2-astra-ultra`) and seven run the [$researcher](./skills/researcher) skill (with `gpt-6.2-astra-max`). Of the researchers:
+- 2x builds algorithms for finding SAT witnesses
+- 2x investigates lower bounds and how far they extend
+- 1x explores connections with prior mathematics
+- 1x independently checks results
+- 1x investigates competing hypotheses
 
-The supervisor managed a shared ticket board where researchers would pull work and update progress, and researchers would communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and would record proofs and other artifacts in the repository.
+The supervisor manages a shared ticket board where researchers pull work and update progress, and researchers communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and record proofs and other artifacts in the repository.
 
-The supervisor also reviewed priorities hourly, and would align research objectives based on the following heuristics:
+The supervisor also reviews priorities hourly, and aligns research objectives based on the following heuristics:
 - 50% for a direction's mathematical potential
 - 35% for recent progress per unit of effort
 - 15% for exploration, with a penalty for stagnation
 
-The supervisor maintained three files to establish a log of [exploration and exploitation](https://en.wikipedia.org/wiki/Multi-armed_bandit) of the research objective:
+The supervisor maintains three files to establish a log of [exploration and exploitation](https://en.wikipedia.org/wiki/Multi-armed_bandit) of the research objective:
 - [STATE.md](./STATE.md) contains verified results, what they cover, and what remains open.
 - [STRATEGY.md](./STRATEGY.md) contains reasoning behind current research focus, evidence for continuing or redirecting, etc.
 - [FRONTIER.md](./FRONTIER.md) exploring open questions or alternate areas of research focus, and what outcomes should drive decision making.
