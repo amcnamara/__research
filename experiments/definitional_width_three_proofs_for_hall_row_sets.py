@@ -219,6 +219,68 @@ def restricted_trace(proof, root, pins):
     return result, derived[root]
 
 
+def shared_row_counts(solver, sites, prefixes, final_context):
+    """Count occupied rows by column prefix from pairwise exclusions on each column.
+
+    Cells may be signed wires or the constants ±1. The caller supplies the
+    row-prefix OR wires and the short binary column-exclusion proofs in solver.
+    Return every threshold on the last column for each prefix of rows.
+    """
+    r, n = len(sites), len(sites[0])
+    thresholds = {}
+    column_or = {}
+    lemmas = {}
+
+    def count(i, j, t):
+        if t <= 0:
+            return 1
+        if t > i or j == 0:
+            return -1
+        return thresholds[i, j, t]
+
+    def recurrence(i, j, t, context):
+        if t <= 0 or t > i or j == 0:
+            return count(i, j, t)
+        row = i-1
+        extra = solver.scope("and", prefixes[row][j], count(i-1, j, t-1), context)
+        return solver.scope("or", count(i-1, j, t), extra, context)
+
+    for i, row in enumerate(range(r), 1):
+        for j in range(1, n+1):
+            site = sites[row][j-1]
+            prefix, previous = prefixes[row][j], prefixes[row][j-1]
+            old_column = column_or.get((i-1, j), -1)
+            common = {solver.truth}
+            solver.scope("or", previous, site, common)
+            column = solver.scope("or", old_column, site, common)
+            column_or[i, j] = column
+            # Pairwise column exclusions imply that this site excludes their entire prefix.
+            exclude = None
+            for h, other in enumerate(range(i-1), 1):
+                earlier = sites[other][j-1]
+                old = column_or.get((h-1, j), -1)
+                pair = frozenset((-site, -earlier)) - {-1}
+                exclusion = None if 1 in pair or any(-lit in pair for lit in pair) else solver.facts[pair]
+                context = {exclusion, exclude}
+                joined = solver.scope("or", old, earlier, context)
+                exclude = solver.local((-site, -joined), context)
+            common.add(exclude)
+            for t in range(1, r+1):
+                scopes = set(common)
+                live = recurrence(i, j, t, scopes)
+                thresholds[i, j, t] = live
+                previous_count = recurrence(i, j-1, t, scopes)
+                previous_lower = recurrence(i, j-1, t-1, scopes)
+                final_context.update(line for line in scopes if line is not None)
+                for old_t in (t-1, t):
+                    scopes.update(lemmas.get((i-1, j, old_t), ()))
+                equal = solver.local((-live, previous_count, column), scopes)
+                shift = solver.local((-live, previous_lower), scopes)
+                lemmas[i, j, t] = (equal, shift)
+                final_context.update(line for line in (equal, shift) if line is not None)
+    return {(i, t): count(i, n, t) for i in range(r+1) for t in range(r+2)}
+
+
 class RowSetLayout:
     """The fixed matching witness CNF plus a definitional circuit indexed by one row set."""
 
@@ -247,59 +309,10 @@ class RowSetLayout:
         self.root = self.make_counts()
 
     def make_counts(self):
-        solver = self.prover
-        r, n = len(self.selected), self.n
-        thresholds = {}
-        column_or = {}
-        lemmas = {}
-        self.final_context = set(solver.facts.values())
-
-        def count(i, j, t):
-            if t <= 0:
-                return 1
-            if t > i or j == 0:
-                return -1
-            return thresholds[i, j, t]
-
-        def recurrence(i, j, t, context):
-            if t <= 0 or t > i or j == 0:
-                return count(i, j, t)
-            row = self.selected[i-1]
-            extra = solver.scope("and", self.prefixes[row][j], count(i-1, j, t-1), context)
-            return solver.scope("or", count(i-1, j, t), extra, context)
-
-        for i, row in enumerate(self.selected, 1):
-            for j in range(1, n+1):
-                site = self.sites[row][j-1]
-                prefix, previous = self.prefixes[row][j], self.prefixes[row][j-1]
-                old_column = column_or.get((i-1, j), -1)
-                common = {solver.truth}
-                solver.scope("or", previous, site, common)
-                column = solver.scope("or", old_column, site, common)
-                column_or[i, j] = column
-                # Pairwise column exclusions imply that this site excludes their entire prefix.
-                exclude = None
-                for h, other in enumerate(self.selected[:i-1], 1):
-                    earlier = self.sites[other][j-1]
-                    old = column_or.get((h-1, j), -1)
-                    context = {solver.facts[frozenset((-site, -earlier))], exclude}
-                    joined = solver.scope("or", old, earlier, context)
-                    exclude = solver.local((-site, -joined), context)
-                common.add(exclude)
-                for t in range(1, r+1):
-                    scopes = set(common)
-                    live = recurrence(i, j, t, scopes)
-                    thresholds[i, j, t] = live
-                    previous_count = recurrence(i, j-1, t, scopes)
-                    previous_lower = recurrence(i, j-1, t-1, scopes)
-                    self.final_context.update(line for line in scopes if line is not None)
-                    for old_t in (t-1, t):
-                        scopes.update(lemmas.get((i-1, j, old_t), ()))
-                    equal = solver.local((-live, previous_count, column), scopes)
-                    shift = solver.local((-live, previous_lower), scopes)
-                    lemmas[i, j, t] = (equal, shift)
-                    self.final_context.update(line for line in (equal, shift) if line is not None)
-        return count(r, n, r)
+        self.final_context = set(self.prover.facts.values())
+        totals = shared_row_counts(self.prover, [self.sites[i] for i in self.selected],
+                                  [self.prefixes[i] for i in self.selected], self.final_context)
+        return totals[len(self.selected), len(self.selected)]
 
     def refute(self, matrix):
         """Return an independently checkable ordinary proof using only the actual zero pins."""
