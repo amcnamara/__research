@@ -1,5 +1,7 @@
 # Research state
 
+The positive readout of each complemented unique SAT bit now has an exact puncture radius on freely indexed distinct clause lists. The complete seven-variable witness costs three shared NOT gates after up to ten deletions and exactly four for eleven through fourteen, even with literals sorted within each clause. Both upper bounds have polynomial gate count. [Sharp count and increasing input arrays](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
+
 The ordinary first-fiber draw for the reversible buffered SAT sampler now has an exact signed-input implementation at measured row width b in 2ᵇ poly(L) expected bit time. At 192 pivots and eight centers it sampled 2,970 or 3,060 free names at discovered width three on both printers. The unknown hot preparation and its inverse remain separate inputs. [Construction, controls and oracle cost](branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
 
 Signed SAT fork planes with incompatible forbidden colors now yield a polynomial zero-loss constructor when their measured binary matrix admits the proved sequence of short removals. On a growing cubic family a quarter of its marked planes disagree with every linear origin. Both numbered files gave zero on each orientation. [Signed extension theorem and exact comparison](branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)

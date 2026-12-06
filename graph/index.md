@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The saturated SAT sign count feeds two positive tests per literal. A balanced orientation supplies the matching upper obstruction and an increasing chain of inputs forces an additional output decrease. The sole-upper phase gives the exact seven-name circuit. [Positive clause cuts and full witnesses](../branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
+
 Exactly five signed occurrences fix an observable majority orientation. Acquiring any perfect Boolean word under the resulting cyclic rainbow promise is NP-hard. A sharper signed-pair Gram and the two normalized constants return a word below four percent loss. [Fixed-gauge SAT reduction](../branches/fixed-majority-gauge-rainbow-sat-at-exactly-five-occurrences.md) · [Pair-correlation algorithm](../branches/a-four-percent-sat-word-under-the-fixed-majority-rainbow-promise.md)
 
 Conditioning the received row errors on all dual equations pays for each buffered constraint, with a uniform lift to the other named sites. Connected chains of sixty-site stars admit a bounded discovered order while ordinary enumeration and independent-error rejection each grow exponentially. [First-fiber proof](../branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)

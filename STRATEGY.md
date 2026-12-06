@@ -1,5 +1,7 @@
 # Research strategy
 
+Use the six literal flags to attain the per-site positive threshold before spending a negation. Beyond it, an actual matched pair can be joined to two sign chains to price the full output. A shared count of clauses with the maximal address restores the positive readout on each side of the seven-variable transition. [Proof and circuit](branches/sharp-positive-address-comparisons-on-punctured-sat-lists.md)
+
 Project the received row masks off the actual buffered sites, draw independent row errors conditioned by their Gaussian dependencies, then uniformly fill their affine preimage. Measure the cut ranks of both error-based orders and the order found from original site incidences. [Exact first-fiber reference](branches/the-ordinary-first-fiber-of-the-received-buffered-sat-amplifier.md)
 
 A size-four circuit that is also a cocircuit can always be restored across every fixed exterior exactly when its four marked values have nonzero XOR. For zero XOR the independent boundary colors can block restoration. The next acquisition test reads the two shared endpoint directions and their observed boundary values before attempting a Boolean solve. [Conditional extension calculation](branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
