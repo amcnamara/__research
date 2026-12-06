@@ -40,6 +40,11 @@ WORD_HASHES = {
                                    '58f315a57263a82a1ed13a002e6e4782138d1ef45122805f4a9e95f155795874'),
 }
 
+COUPLED_FILES = {
+    'permutations-bare.rows': (24567000,'2ec227ec874e8afd92217be92e84066058a549b0d4e21ab957a899d8098c2261'),
+    'permutations-decorated.rows': (32325000,'f882a346abcb3298223fa813e58f3e08ba569cc4b023880fe8434fbb64803157'),
+}
+
 
 def family(k, *, extras=None):
     rows = []
@@ -167,6 +172,36 @@ def obstruction_controls():
         _,price = coherent_word(enc,program,n,edges,marks,satisfying)
         assert price == 0
         print('Rejected satisfiable geometry',reason,len(enc.rows),price,flush=True)
+
+
+def large_free_neighborhoods():
+    for t in (1,2,3,8):
+        degree = 3*t
+        center = 2*degree
+        rows = []
+        for i in range(degree):
+            d = 1+i%3
+            rows.extend((i,degree+i,p,q) for p,q in ((0,0),(d,0),(0,d)))
+            rows.append((degree+i,degree+(i+1)%degree,0,0))
+            rows.append((center,i,(0,0,1)[i%3],d))
+        _,marks = marks_from_slopes(center+1,rows)
+        record = {}
+        a,b = forced_functionals(marks,record)
+        colors = [(a>>i & 1) | (2*(b>>i & 1)) for i in range(center+1)]
+        assert evaluate(colors,rows)
+        assert record['free'] == 1 and record['arity'] == 3 and record['ternaries'] == t**3
+        if t <= 3:
+            for bits in product((0,1),repeat=degree):
+                actual = any(all(compatible(c,(1+i%3)*bit,(0,0,1)[i%3],1+i%3)
+                                 for i,bit in enumerate(bits)) for c in range(4))
+                assert actual == any(all(bits[i::3]) for i in range(3))
+        print('Free degree, measured ternaries and zero-price color word',degree,t**3,flush=True)
+    # Arbitrary relations can allow three of four colors after a false bit and need all four neighbors.
+    domains = {**dict.fromkeys(range(4),(0,1)),4:(0,1,2,3)}
+    tables = {(i,4): {(b,c) for b,c in product(range(2),range(4)) if b or c!=i} for i in range(4)}
+    record = {}
+    answer = independent_endpoint_word(domains,tables,record)
+    assert record['arity'] == 4 and any(answer[i] for i in range(4))
 
 
 def signed_gap():
@@ -379,15 +414,40 @@ def compare(path,bank_only):
 
 
 def previous_permutation_reader(path,bank_only):
-    from hashlib import file_digest
-    with path.open('rb') as f:
-        digest = file_digest(f,'sha256').hexdigest()
-    report = audit_native_file(path,{path.name:(path.stat().st_size//12,digest)},'propagated',
+    report = audit_native_file(path,COUPLED_FILES,'propagated',
                                {'slopes':slope_fork_word,'propagated':forced_fork_word},bank_only)
     if not bank_only:
         best = min((report['prices'][m] for m in ('propagated','slopes')),key=lambda c: (max(c),sum(c)))
         print('Best prior forced-color reader',path.name,best,'cutoff',Fraction(45*report['stars'],16),flush=True)
     print('Coupled prior report',path.name,report,flush=True)
+
+
+def coupled_printer_agreement(folder):
+    """Verify the identical signed public input to every old-word callback on the two files."""
+    import numpy as np
+    from check_held_out_native_entry_of_the_two_plus_three_sat_service import file_digest
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    reference = None
+    for name,(clauses,digest) in COUPLED_FILES.items():
+        path = folder/name
+        assert file_digest(path) == digest
+        wire = PackedNative(path)
+        assert len(wire.rows) == clauses and len(wire.raw.stars) == 43100
+        if reference is None:
+            reference = wire.ordinary.copy()
+        else:
+            assert np.array_equal(reference,wire.ordinary)
+        exterior = dict.fromkeys(map(int,np.unique(np.abs(wire.ordinary[:,1:]))),0)
+        for flip in (0,1):
+            word,cost = wire.word(exterior,flip)
+            assert cost == 132164
+            fingerprint = sha256(word.source_bits)
+            fingerprint.update(bytes(1))
+            fingerprint.update(word.private_bits.ravel())
+            print('Coupled constant',name,flip,cost,fingerprint.hexdigest(),flush=True)
+        del wire,word
+    print('Both printers recovered the same',len(reference),'signed rows, in the same order.',flush=True)
 
 
 if __name__ == '__main__':
@@ -401,9 +461,14 @@ if __name__ == '__main__':
         boundary_files(Path(sys.argv[2]),sys.argv[3])
     elif len(sys.argv) == 3 and sys.argv[1] in ('--prior-coupled','--bank-coupled'):
         previous_permutation_reader(Path(sys.argv[2]),sys.argv[1]=='--bank-coupled')
+    elif len(sys.argv) == 3 and sys.argv[1] == '--same-coupled-input':
+        coupled_printer_agreement(Path(sys.argv[2]))
+    elif sys.argv[1:] == ['--free-degree']:
+        large_free_neighborhoods()
     else:
         logical_checks()
         obstruction_controls()
         signed_gap()
         signed_gauges()
         hard_boundary()
+        large_free_neighborhoods()
