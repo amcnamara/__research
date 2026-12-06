@@ -126,7 +126,7 @@ class PhysicalCNF:
         return tuple(ranks)
 
 
-def compile_conflict_components(source, *, allow_residual=False):
+def compile_conflict_components(source, *, allow_residual=False, local_encoder=component_literals):
     system = source.aligned_system()
     if system is None:
         raise ValueError("the signed root identifications are inconsistent")
@@ -152,7 +152,7 @@ def compile_conflict_components(source, *, allow_residual=False):
         graph.add_nodes_from(terms)
         graph.add_edges_from((i, j) for i, j in combinations(terms, 2) if not compatible(terms[i], terms[j]))
         for part in nx.connected_components(graph):
-            local, constraints, last = component_literals(graph.subgraph(part), last, allow_residual=allow_residual)
+            local, constraints, last = local_encoder(graph.subgraph(part), last, allow_residual=allow_residual)
             number = len(components)
             for i, lit in local.items():
                 labels[i][root] = lit
