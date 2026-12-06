@@ -32,6 +32,8 @@ If \(e(S)>0\), removing a vertex incident with an internal edge decreases the ex
 
 For exact counting take \(2A>n\). Every nonindependent term has exponent strictly larger than \(AE\) in the variable \(t=w^R\). Dividing the named partition by \(2^{29n}w^n\) leaves a polynomial in \(t\) with nonnegative integer coefficients of sum \(2^n\). When \(2^nt<1\), take the integer part, subtract it and divide by \(t\). This reads successive coefficients exactly because the contribution of positive powers at each step is less than one. The coefficient at \(AE-j\) is exactly the number of independent \(j\)-sets. This extraction works at the actual rational last-cell weight. With \(A=n+1\), degrees, repetition counts, rational bit lengths and running time of the extraction are polynomial in \(n\). Exact counting is consequently \(\#P\)-hard even with a cubic bipartite planar logical graph, by complementation with vertex covers and Theorem 9 of Xia, Zhang and Zhao. Disconnected counting inputs factor over their components. [Xia, Zhang and Zhao, *Computational complexity of counting problems on 3-regular planar graphs*](https://doi.org/10.1016/j.tcs.2007.05.023)
 
+The signed-count construction also accepts parallel old edges. It aggregates their multiplicity in the received copy count, uses multiplicity in the degree and in \(e(S)\), and preserves the same independent subsets. A two-vertex cubic control with three parallel edges recovered \(1+2x\) on a 54-pivot decorated input. An independent complete draw was scored on all 40,500 clauses.
+
 ## Uniform frames and deletion of the frame
 
 On cubic \(G\) and \(A=1\), the logical loss at arbitrary effective field \(z\), up to the triangle constant, is

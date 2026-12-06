@@ -23,7 +23,7 @@ from synthesizing_pauli_clause_updates import parity
 
 
 def internal_edges(graph, word):
-    return sum(((word>>u)&(word>>v))&1 for u,v in graph.edges)
+    return sum(((word>>u)&(word>>v))&1 for u,v in graph.edges())
 
 
 def force_logical(case, field, logical, rng):
@@ -92,7 +92,7 @@ def erased_distribution(case, rng):
                      for p,c,d in product(range(2),repeat=3)) for x in range(2)]
         assert local[0]==local[1]
         constant *= local[0]
-    equal = [sum(((x>>u)&1)==((x>>v)&1) for u,v in graph.edges) for x in range(1<<n)]
+    equal = [sum(((x>>u)&1)==((x>>v)&1) for u,v in graph.edges()) for x in range(1<<n)]
     masses = [w**(r*a*j) for j in equal]
     free = SimpleNamespace(sites=case.fiber.sites,pinned=0,records=case.fiber.records)
     reference = PlanarBufferedReference(free,0,w)
@@ -212,6 +212,13 @@ def bipartite_count():
     named = obj.draw(rng)
     print("cubic bipartite count, pivots, coefficients, fully scored native loss and rows",
           len(case.native.rows),data,checked_word(case,named),len(case.native.printed),flush=True)
+    parallel = nx.MultiGraph()
+    parallel.add_edges_from([(0,1)]*3)
+    case = independent_set_print(parallel,True,coupling=2,repeats=3,seed=88200)
+    obj = PlanarBufferedReference(case.fiber,case.frame(0,rng),w)
+    assert independent_coefficients(obj.partition,w,2,3,2,3)==(1,2,0)
+    print("three parallel old edges, pivots, true native score and clauses",len(case.native.rows),
+          checked_word(case,obj.draw(rng)),len(case.native.printed),flush=True)
 
 
 if __name__=="__main__":

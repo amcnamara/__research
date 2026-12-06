@@ -49,8 +49,8 @@ class IndependentSetPrint:
 
 
 def independent_set_print(graph, decorated, *, coupling=1, repeats=None, seed=713980):
-    if graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph):
-        raise ValueError("supply a simple undirected graph")
+    if graph.is_directed() or nx.number_of_selfloops(graph):
+        raise ValueError("supply a loopless undirected graph")
     graph = nx.convert_node_labels_to_integers(graph,ordering="sorted")
     n = len(graph)
     if not n or not nx.is_connected(graph) or not nx.check_planarity(graph)[0]:
@@ -62,7 +62,8 @@ def independent_set_print(graph, decorated, *, coupling=1, repeats=None, seed=71
     if not isinstance(repeats,int) or repeats<1:
         raise ValueError("repetition must be a positive integer")
     # Nodes 0,...,n-1 are logical. Every vertex receives a private triangle, attached by one field edge.
-    factors = [(a,b,1,coupling*repeats) for a,b in graph.edges]
+    multiplicities = Counter(tuple(sorted((a,b))) for a,b in graph.edges())
+    factors = [(a,b,1,coupling*repeats*number) for (a,b),number in multiplicities.items()]
     for v in graph:
         p,c,d = n+3*v,n+3*v+1,n+3*v+2
         factors.extend(((v,p,0,(coupling*graph.degree(v)-1)*repeats),
