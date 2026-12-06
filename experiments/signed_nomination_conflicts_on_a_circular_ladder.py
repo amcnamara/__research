@@ -33,23 +33,28 @@ class Ladder:
 
 
 def occurrence_formula(formula):
-    """At most two appearances of each signed literal, using one binary implication per copy."""
-    copies = defaultdict(list)
-    rows = []
+    """Pair opposite occurrences on the same copy before adding the five-cycle."""
+    uses = defaultdict(lambda:[[],[]])
     for j,row in enumerate(formula):
-        sites = []
         for k,lit in enumerate(row):
-            c = 3*j+k+1
-            sites.append(c if lit > 0 else -c)
-            copies[abs(lit)].append(c)
-        rows.append(tuple(sites))
+            uses[abs(lit)][int(lit<0)].append((j,k))
+    rows = [[0]*len(r) for r in formula]
+    copies = {}
+    for j,(v,groups) in enumerate(sorted(uses.items())):
+        if sum(map(len,groups)) != 5:
+            raise ValueError("the unit-charge grouping requires exactly five old occurrences")
+        group = tuple(range(5*j+1,5*j+6))
+        copies[v] = group
+        for sign,positions in enumerate(groups):
+            for name,(a,b) in zip(group,positions):
+                rows[a][b] = -name if sign else name
+    rows = list(map(tuple,rows))
     for group in copies.values():
-        if len(group) > 1:
-            rows.extend((-c,group[(j+1)%len(group)]) for j,c in enumerate(group))
-    return rows,dict(copies)
+        rows.extend((-c,group[(j+1)%len(group)]) for j,c in enumerate(group))
+    return rows,copies
 
 
-def prism_requests(formula):
+def prism_requests(formula, *, separate_boundaries=False):
     rows = tuple(map(tuple,formula))
     occurrences = defaultdict(lambda:[[],[]])
     for j,row in enumerate(rows):
@@ -60,7 +65,8 @@ def prism_requests(formula):
     if not occurrences or any(len(group)>2 for v in occurrences.values() for group in v):
         raise ValueError("each signed literal may occur at most twice")
     lengths = [2]*len(occurrences)+[len(row) for row in rows]
-    columns = sum(lengths)+3*len(lengths)
+    guard_width = 5 if separate_boundaries else 3
+    columns = sum(lengths)+guard_width*len(lengths)
     extend_last = columns % 2
     columns += extend_last
     graph = nx.circular_ladder_graph(columns)
@@ -74,12 +80,14 @@ def prism_requests(formula):
     for j,length in enumerate(lengths):
         starts.append(i)
         i += length
-        h = 3+int(j == len(lengths)-1 and extend_last)
+        h = guard_width+int(j == len(lengths)-1 and extend_last)
         enc.guards.append((i,h))
         left,right = i-1,i+h-1
         for seam in (left,right):
             pairs.append((enc.rail(seam),enc.rail(seam,1)))
         pairs.extend(((enc.rail(i),enc.rail(i+1,1)),(enc.rail(i,1),enc.rail(i+1))))
+        if separate_boundaries:
+            pairs.extend(((enc.rail(right-2),enc.rail(right-1,1)),(enc.rail(right-2,1),enc.rail(right-1))))
         i += h
     assert i == columns
     variables = sorted(occurrences)
@@ -133,3 +141,14 @@ def read_prism(enc, word):
             votes[abs(lit)].append(int(lit > 0))
     return {v:word[enc.rail(i)] if valid(i,2) else int(2*sum(votes[v])>len(votes[v]))
             for v,i in enc.variables.items()}
+
+
+def read_occurrences(formula, cloned, copies, word):
+    """Retain each common phase, otherwise minimize lost true occurrences."""
+    votes = defaultdict(lambda:[0,0])
+    for old,row in zip(formula,cloned):
+        for lit,c in zip(old,row):
+            if word[abs(c)] ^ (c < 0):
+                votes[abs(lit)][int(lit>0)] += 1
+    return {v:word[group[0]] if len({word[c] for c in group}) == 1 else int(votes[v][1]>votes[v][0])
+            for v,group in copies.items()}
