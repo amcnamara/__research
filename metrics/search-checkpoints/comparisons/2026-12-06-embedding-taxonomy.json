@@ -1,0 +1,1485 @@
+{
+  "question": "What does lexical search add to a local English sentence embedding on declaration search?",
+  "reviewed_corpus": "b23c2b1aec0cc455ee84a8d14ce47ebf82b4626b",
+  "suite_revision": "62634b69ab305f6b5f0eab3d2d8266068e3fc1d3",
+  "search_revision": "8921558755df197e45642d7db9fcfe00c4271f61",
+  "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2",
+  "population": "All original local ticket questions assigned to development in the pinned suite. No holdout queries or judgments were used.",
+  "metric": "Count of questions where one of the first five distinct source declarations belongs to a file cited by the later handback. Individual declaration relevance awaits human review.",
+  "queries": 28,
+  "declarations": 2224,
+  "lexical": "SQLite FTS5 porter unicode61, BM25 title and passage weights 1:1, rowid tie break. The enriched variant appends the indexed file’s catalogue family number, discipline name and family title to the title. Both use the unchanged question.",
+  "embedding": {
+    "model": "Apple NaturalLanguage NLEmbedding.sentenceEmbedding(for: .english)",
+    "revision": 1,
+    "os": "macOS 27.2.1",
+    "dimensions": 512,
+    "documents": "Join the declaration title and text, split on whitespace, retain the first 256 words and join with spaces. Embed queries verbatim. Use a single vector per declaration and query.",
+    "ordering": "Sorted relative file path, then declaration order within the file, then benchmark input order for queries.",
+    "inputs_sha256": "9abcf7540a3d457b1643671857940bacabf9eeb3659926da34b740952f14cbb5",
+    "float32_le_vectors_sha256": "83cca80c3cf75329940466485cf936e58b6f78038c7aa4c7cf1ae81ea9416a7f",
+    "similarity": "Cosine over float32 unit vectors. Stable descending sort in input order."
+  },
+  "fusion": "Equal-weight reciprocal-rank fusion over full ranked lists with one-based ranks and k=60. A missing lexical candidate contributes zero for that list. Ties retain declaration input order.",
+  "top5_file_hits": {
+    "bm25": 6,
+    "taxonomy_bm25": 18,
+    "embedding": 1,
+    "embedding_plus_bm25": 6,
+    "embedding_plus_taxonomy_bm25": 15
+  },
+  "paired_changes": {
+    "embedding -> embedding_plus_taxonomy_bm25": {
+      "gained": [
+        "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs",
+        "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image",
+        "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift",
+        "enumerating-mixed-planar-exact-covers-from-two-empty-faces",
+        "fisher-zeros-after-cancellation-in-signed-physical-star-marginals",
+        "lean-cap-three-signature-separation-for-the-three-device-sat-reader",
+        "lean-clause-tilts-for-the-original-minimum-subcube",
+        "lean-colored-cycle-potentials-on-actual-folded-sat-domains",
+        "lean-local-affine-projection-of-distant-pivot-stars",
+        "lean-preorder-rank-deficit-for-signed-star-tree-messages",
+        "lean-verifier-loss-from-opposite-bank-comparison-histograms",
+        "locally-consistent-pair-products-from-short-signed-star-syndromes",
+        "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path",
+        "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology"
+      ],
+      "lost": []
+    },
+    "embedding_plus_bm25 -> embedding_plus_taxonomy_bm25": {
+      "gained": [
+        "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs",
+        "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image",
+        "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift",
+        "fisher-zeros-after-cancellation-in-signed-physical-star-marginals",
+        "freely-reoptimizing-pivots-after-a-parity-only-exterior-proposal",
+        "lean-cap-three-signature-separation-for-the-three-device-sat-reader",
+        "locally-consistent-pair-products-from-short-signed-star-syndromes",
+        "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path",
+        "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology"
+      ],
+      "lost": []
+    },
+    "taxonomy_bm25 -> embedding_plus_taxonomy_bm25": {
+      "gained": [
+        "enumerating-mixed-planar-exact-covers-from-two-empty-faces",
+        "lean-clause-tilts-for-the-original-minimum-subcube"
+      ],
+      "lost": [
+        "completing-all-occurrence-lanes-from-their-matching-gate-copies",
+        "lean-supporting-price-for-heterogeneous-fifteen-by-fifteen-star-banks",
+        "one-random-binary-hash-of-a-paired-projective-score",
+        "realizing-matched-compact-component-covers-with-a-global-verifier-word",
+        "summing-the-free-and-and-filler-gates-of-the-inactive-sat-compiler"
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs",
+      "handback_files": [
+        "lean/NoisyGaugedParityQueries.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 3,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 3
+      },
+      "top5": {
+        "bm25": [
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/AdaptiveOracleCertificates.lean:209",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/ColoredVerifierTranscripts.lean:450"
+        ],
+        "taxonomy_bm25": [
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/AdaptiveOracleCertificates.lean:209",
+          "lean/NoisyGaugedParityQueries.lean:29",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/ColoredVerifierTranscripts.lean:450"
+        ],
+        "embedding": [
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/FoldedMaskCyclePotentials.lean:389",
+          "lean/FiniteAffineProjectionFourier.lean:42",
+          "lean/RobustLiteralClauseTilt.lean:171"
+        ],
+        "embedding_plus_bm25": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/InactiveGuardCompletion.lean:17",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/FoldedMaskCyclePotentials.lean:389"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/NoisyGaugedParityQueries.lean:36",
+          "lean/WithheldColdStarPrediction.lean:35",
+          "lean/FixedMatchingGateCopies.lean:12"
+        ]
+      }
+    },
+    {
+      "id": "auditing-the-uniform-mark-transfer-after-signed-socket-conditioning",
+      "handback_files": [
+        "lean/ConditionedCyclicMarkPrice.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/PauliSocketThirtyFive.lean:59",
+          "lean/CommonGuardMarginal.lean:29",
+          "lean/PrunedStarSample.lean:6",
+          "lean/AdaptiveOracleCertificates.lean:132"
+        ],
+        "taxonomy_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RobustEncoder.lean:118",
+          "lean/PrunedStarSample.lean:6",
+          "lean/AdaptiveOracleCertificates.lean:101",
+          "lean/AdaptiveOracleCertificates.lean:132"
+        ],
+        "embedding": [
+          "lean/FiniteNamedBitSums.lean:71",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/FoldedFourResidueRounding.lean:26"
+        ],
+        "embedding_plus_bm25": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/AdaptiveOracleCertificates.lean:52",
+          "lean/PrunedStarSample.lean:6",
+          "lean/AdaptiveOracleCertificates.lean:132",
+          "lean/PrunedStarSample.lean:28"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/PrunedStarSample.lean:28",
+          "lean/AdaptiveOracleCertificates.lean:52",
+          "lean/PrunedStarSample.lean:6",
+          "lean/AdaptiveOracleCertificates.lean:132"
+        ]
+      }
+    },
+    {
+      "id": "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image",
+      "handback_files": [
+        "lean/PaddedMatchingGuardDecision.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 2
+      },
+      "top5": {
+        "bm25": [
+          "lean/UnmatchedRowsAndColumns.lean:27",
+          "lean/RobustPositivePartition.lean:38",
+          "lean/RobustOldSubcube.lean:73",
+          "lean/ThreeDeviceSignatureSampling.lean:162",
+          "lean/StarTreeRankDeficit.lean:42"
+        ],
+        "taxonomy_bm25": [
+          "lean/PaddedMatchingGuardDecision.lean:10",
+          "lean/PaddedMatchingGuardDecision.lean:26",
+          "lean/PaddedMatchingGuardDecision.lean:16",
+          "lean/PaddedMatchingGuardDecision.lean:6",
+          "lean/PaddedMatchingGuardDecision.lean:20"
+        ],
+        "embedding": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/FiniteAffineProjectionFourier.lean:42",
+          "lean/RobustOldThermalTables.lean:12",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_bm25": [
+          "lean/UnmatchedRowsAndColumns.lean:27",
+          "lean/WholeComponentForestLaws.lean:43",
+          "lean/PrunedStarSample.lean:28",
+          "lean/RobustOldSubcube.lean:73",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/UnmatchedRowsAndColumns.lean:27",
+          "lean/PaddedMatchingGuardDecision.lean:16",
+          "lean/WholeComponentForestLaws.lean:43",
+          "lean/PrunedStarSample.lean:28",
+          "lean/IndependentPivotFlipPrice.lean:23"
+        ]
+      }
+    },
+    {
+      "id": "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift",
+      "handback_files": [
+        "lean/SignedStarBasisDistance.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 2
+      },
+      "top5": {
+        "bm25": [
+          "lean/EmittedGuardIncidence.lean:43",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/BalancedStarBanks.lean:207",
+          "lean/ExactCoverFaceLoads.lean:13",
+          "lean/AdaptiveOracleCertificates.lean:32"
+        ],
+        "taxonomy_bm25": [
+          "lean/SignedStarBasisDistance.lean:8",
+          "lean/SignedStarBasisDistance.lean:5",
+          "lean/SignedStarBasisDistance.lean:18",
+          "lean/SignedStarBasisDistance.lean:34",
+          "lean/DispersedStarFlipGrowth.lean:9"
+        ],
+        "embedding": [
+          "lean/InactiveGuardCompletion.lean:17",
+          "lean/OddCooccurrenceCorners.lean:64",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/RegularColdQueryCost.lean:99",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146"
+        ],
+        "embedding_plus_bm25": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/EmittedGuardIncidence.lean:43",
+          "lean/RegularColdQueryCost.lean:20",
+          "lean/FiniteAffineProjectionFourier.lean:42",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/SignedStarBasisDistance.lean:34",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/EmittedGuardIncidence.lean:43",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ]
+      }
+    },
+    {
+      "id": "completing-all-occurrence-lanes-from-their-matching-gate-copies",
+      "handback_files": [
+        "lean/FixedMatchingGateCopies.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 2,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/FiveRowPartition.lean:47",
+          "lean/FiveRowLoss.lean:121",
+          "lean/InactiveGuardCompletion.lean:25"
+        ],
+        "taxonomy_bm25": [
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/FreeGatesInTheMatchingCompiler.lean:43",
+          "lean/FixedMatchingGateCopies.lean:15",
+          "lean/InactiveGuardDegreeScale.lean:40"
+        ],
+        "embedding": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/OddCooccurrenceCorners.lean:37",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_bm25": [
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/InactiveGuardCompletion.lean:25",
+          "lean/UnmatchedRowsAndColumns.lean:27"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/InactiveGuardCompletion.lean:25",
+          "lean/InactiveGuardCompletion.lean:13"
+        ]
+      }
+    },
+    {
+      "id": "deterministic-star-sampling-on-separated-whole-component-banks",
+      "handback_files": [
+        "lean/SeparatedBankPrice.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/WholeComponentClosure.lean:9",
+          "lean/SignedCompactCoverCounts.lean:55",
+          "lean/TwoForbiddenSatCosets.lean:27",
+          "lean/PaddedMatchingGuardDecision.lean:10",
+          "lean/WholeComponentClosure.lean:42"
+        ],
+        "taxonomy_bm25": [
+          "lean/SignedCompactCoverCounts.lean:38",
+          "lean/SignedCompactCoverCounts.lean:55",
+          "lean/SignedCompactCoverCounts.lean:40",
+          "lean/WholeComponentClosure.lean:9",
+          "lean/SignedCompactCoverCounts.lean:7"
+        ],
+        "embedding": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/QuadraticHornStarLoss.lean:27",
+          "lean/RobustRouting.lean:72"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/WholeComponentClosure.lean:9",
+          "lean/InactiveGuardCompletion.lean:13",
+          "lean/SignedStarPairAudit.lean:51",
+          "lean/EvenOutputStarCarry.lean:39"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/WholeComponentClosure.lean:9",
+          "lean/SignedCompactCoverCounts.lean:55",
+          "lean/SignedStarPairAudit.lean:51",
+          "lean/WholeComponentForestLaws.lean:43",
+          "lean/InactiveGuardCompletion.lean:13"
+        ]
+      }
+    },
+    {
+      "id": "enumerating-mixed-planar-exact-covers-from-two-empty-faces",
+      "handback_files": [
+        "lean/ExactCoverFaceLoads.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": 4,
+        "embedding_plus_taxonomy_bm25": 2
+      },
+      "top5": {
+        "bm25": [
+          "lean/DenseStarThermalParity.lean:9",
+          "lean/NativeMatchingGuardCuts.lean:9",
+          "lean/ShortParityCriterion.lean:16",
+          "lean/FiveRowSignedReindexing.lean:31",
+          "lean/RobustHub.lean:123"
+        ],
+        "taxonomy_bm25": [
+          "lean/NativeMatchingGuardCuts.lean:9",
+          "lean/DenseStarThermalParity.lean:9",
+          "lean/RecoveringGuardIncidences.lean:32",
+          "lean/ShortParityCriterion.lean:16",
+          "lean/GlobalCompactDeletionBudget.lean:61"
+        ],
+        "embedding": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/UnmatchedRowsAndColumns.lean:27"
+        ],
+        "embedding_plus_bm25": [
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/RobustHub.lean:123",
+          "lean/OddCooccurrenceCorners.lean:37",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/IndependentPivotFlipPrice.lean:23"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/OddCooccurrenceCorners.lean:37",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/RobustHub.lean:123"
+        ]
+      }
+    },
+    {
+      "id": "finding-small-signed-incidence-deletion-sets-from-exact-cover-rows",
+      "handback_files": [
+        "lean/SignedCycleColumnDeletion.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/EvenOutputStarCarry.lean:17",
+          "lean/RecoveringGuardIncidences.lean:19",
+          "lean/RecoveringGuardIncidences.lean:39"
+        ],
+        "taxonomy_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/EvenOutputStarCarry.lean:17",
+          "lean/RecoveringGuardIncidences.lean:19",
+          "lean/RecoveringGuardIncidences.lean:39"
+        ],
+        "embedding": [
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/FoldedMaskCyclePotentials.lean:389",
+          "lean/FiniteAffineProjectionFourier.lean:42",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146"
+        ],
+        "embedding_plus_bm25": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/FoldedFourResidueRounding.lean:26"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/PauliSocketLiteralCounts.lean:43"
+        ]
+      }
+    },
+    {
+      "id": "fisher-zeros-after-cancellation-in-signed-physical-star-marginals",
+      "handback_files": [
+        "lean/StarCurrentCrossoverVariance.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 2,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 2
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustMinimizingOldMoment.lean:87",
+          "lean/ThreeDeviceSignatureSeparation.lean:104",
+          "lean/PairedSignedStarPhase.lean:28",
+          "lean/RobustGate.lean:105",
+          "lean/ThreeDeviceSignatureSeparation.lean:93"
+        ],
+        "taxonomy_bm25": [
+          "lean/RobustMinimizingOldMoment.lean:87",
+          "lean/StarCurrentCrossoverVariance.lean:7",
+          "lean/StarCurrentCrossoverVariance.lean:9",
+          "lean/AdaptiveOracleCertificates.lean:132",
+          "lean/StarCurrentCrossoverVariance.lean:6"
+        ],
+        "embedding": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/SeparatelyTrimmedSignedBanks.lean:58",
+          "lean/RegularColdQueryCost.lean:99",
+          "lean/RecoveringGuardIncidences.lean:11"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/SeparatelyTrimmedSignedBanks.lean:58",
+          "lean/IncludedRowBoundaryWeights.lean:38",
+          "lean/ThreeDeviceSignatureSeparation.lean:93",
+          "lean/FiveRowThermal.lean:169"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/StarCurrentCrossoverVariance.lean:22",
+          "lean/IncludedRowBoundaryWeights.lean:38",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/SeparatelyTrimmedSignedBanks.lean:58"
+        ]
+      }
+    },
+    {
+      "id": "freely-reoptimizing-pivots-after-a-parity-only-exterior-proposal",
+      "handback_files": [
+        "lean/IndependentPivotFlipPrice.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": 3,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/TwoBankNativeCost.lean:22",
+          "lean/DenseStarThermalParity.lean:9",
+          "lean/PauliBankLiteralRows.lean:41",
+          "lean/TransverseParityReadout.lean:9",
+          "lean/SignedOverlapChoices.lean:40"
+        ],
+        "taxonomy_bm25": [
+          "lean/IndependentPivotFlipPrice.lean:6",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/IndependentPivotFlipPrice.lean:14",
+          "lean/IndependentPivotFlipPrice.lean:11",
+          "lean/IndependentPivotFlipPrice.lean:34"
+        ],
+        "embedding": [
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/RobustOldSubcube.lean:8"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/MovableComponentCapacity.lean:31",
+          "lean/ExactCoverFaceLoads.lean:29"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/PrunedStarSample.lean:28"
+        ]
+      }
+    },
+    {
+      "id": "gaussian-witness-rounding-on-high-girth-ordinary-triples",
+      "handback_files": [
+        "lean/RobustWire.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/FiveRowSignedReindexing.lean:31",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/AdaptiveOracleCertificates.lean:221",
+          "lean/MatchingWitnessInversions.lean:39",
+          "lean/SeparatelyTrimmedSignedBanks.lean:161"
+        ],
+        "taxonomy_bm25": [
+          "lean/FiveRowSignedReindexing.lean:31",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/AdaptiveOracleCertificates.lean:221",
+          "lean/UnmatchedRowsAndColumns.lean:7",
+          "lean/RobustRouting.lean:72"
+        ],
+        "embedding": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/NoisyGaugedParityQueries.lean:36",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/WithheldColdStarPrediction.lean:35",
+          "lean/GlobalCompactDeletionBudget.lean:61"
+        ],
+        "embedding_plus_bm25": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/RobustMinimizingOldMoment.lean:87",
+          "lean/AdaptiveOracleCertificates.lean:221",
+          "lean/RobustOrdinaryMean.lean:140"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/AdaptiveOracleCertificates.lean:221",
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/RobustNumberedMinimumInterval.lean:58"
+        ]
+      }
+    },
+    {
+      "id": "lean-cap-three-signature-separation-for-the-three-device-sat-reader",
+      "handback_files": [
+        "lean/ThreeDeviceSignatureSampling.lean",
+        "lean/ThreeDeviceSignatureSeparation.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 1,
+        "taxonomy_bm25": 2,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 4
+      },
+      "top5": {
+        "bm25": [
+          "lean/ThreeDeviceSignatureSeparation.lean:211",
+          "lean/ThreeDeviceSignatureSampling.lean:162",
+          "lean/RobustNumbering.lean:99",
+          "lean/ThreeDeviceSignatureSampling.lean:147",
+          "lean/RobustLiteralClauseTilt.lean:171"
+        ],
+        "taxonomy_bm25": [
+          "lean/ThreeDeviceVarianceCoefficients.lean:13",
+          "lean/ThreeDeviceSignatureSampling.lean:162",
+          "lean/ThreeDeviceVarianceCoefficients.lean:7",
+          "lean/ThreeDeviceVarianceCoefficients.lean:10",
+          "lean/ThreeDeviceSignatureSampling.lean:81"
+        ],
+        "embedding": [
+          "lean/WholeComponentForestLaws.lean:19",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_bm25": [
+          "lean/TwoForbiddenSatCosets.lean:20",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/SignedOverlapChoices.lean:73"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/TwoForbiddenSatCosets.lean:20",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/ThreeDeviceSignatureSampling.lean:162",
+          "lean/RobustCenteredOldSum.lean:155"
+        ]
+      }
+    },
+    {
+      "id": "lean-clause-tilts-for-the-original-minimum-subcube",
+      "handback_files": [
+        "lean/RobustLiteralClauseTilt.lean",
+        "lean/RobustOldWordTilt.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": 1,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustCenteredOldSum.lean:176",
+          "lean/RobustOldSubcube.lean:73",
+          "lean/RobustOldThermalTables.lean:62",
+          "lean/FiveRowThermal.lean:149",
+          "lean/PauliSocketLiteralCounts.lean:48"
+        ],
+        "taxonomy_bm25": [
+          "lean/RobustCenteredOldSum.lean:176",
+          "lean/RobustOldSubcube.lean:73",
+          "lean/OldLossMomentTransfer.lean:82",
+          "lean/RobustCenteredOldSum.lean:25",
+          "lean/FiniteNamedBitSums.lean:102"
+        ],
+        "embedding": [
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/WholeComponentForestLaws.lean:19",
+          "lean/TransverseParityReadout.lean:29",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/EmittedGuardIncidence.lean:14",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/EmittedGuardIncidence.lean:10"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/FiniteNamedBitSums.lean:24"
+        ]
+      }
+    },
+    {
+      "id": "lean-colored-cycle-potentials-on-actual-folded-sat-domains",
+      "handback_files": [
+        "lean/FoldedMaskCyclePotentials.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 1,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": 3,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/FoldedMaskCyclePotentials.lean:264",
+          "lean/FoldedMaskCyclePotentials.lean:225",
+          "lean/FoldedMaskCyclePotentials.lean:314",
+          "lean/FoldedMaskCyclePotentials.lean:214",
+          "lean/DenseStarThermalParity.lean:9"
+        ],
+        "taxonomy_bm25": [
+          "lean/FoldedMaskCyclePotentials.lean:264",
+          "lean/FoldedMaskCyclePotentials.lean:225",
+          "lean/FoldedMaskCyclePotentials.lean:314",
+          "lean/FoldedMaskCyclePotentials.lean:76",
+          "lean/FoldedMaskCyclePotentials.lean:249"
+        ],
+        "embedding": [
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/QuadraticHornStarLoss.lean:27",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/BalancedStarBanks.lean:239"
+        ],
+        "embedding_plus_bm25": [
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/FoldedMaskCyclePotentials.lean:264",
+          "lean/RobustWire.lean:59",
+          "lean/WholeComponentClosure.lean:9"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/FoldedMaskCyclePotentials.lean:264",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/FoldedMaskCyclePotentials.lean:389",
+          "lean/FoldedMaskCyclePotentials.lean:79",
+          "lean/SignedDeterminantBlockCover.lean:115"
+        ]
+      }
+    },
+    {
+      "id": "lean-intact-gate-partition-on-the-numbered-robust-lift",
+      "handback_files": [
+        "lean/RobustIntactWire.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustIntactReference.lean:89",
+          "lean/RobustSyndromeFiber.lean:115",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/AdaptiveOracleCertificates.lean:169"
+        ],
+        "taxonomy_bm25": [
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/AdaptiveOracleCertificates.lean:169",
+          "lean/RobustMinimizingOldMoment.lean:58",
+          "lean/RobustThermalSecant.lean:13"
+        ],
+        "embedding": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/FreeGatesInTheMatchingCompiler.lean:32"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustMinimizingOldMoment.lean:58",
+          "lean/RobustOldSubcube.lean:73"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RobustMinimizingOldMoment.lean:58",
+          "lean/RobustOldSubcube.lean:73"
+        ]
+      }
+    },
+    {
+      "id": "lean-local-affine-projection-of-distant-pivot-stars",
+      "handback_files": [
+        "lean/DistantStarDeletion.lean",
+        "lean/DistantStarForestCount.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 3,
+        "taxonomy_bm25": 4,
+        "embedding": null,
+        "embedding_plus_bm25": 1,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/IndependentBlockSum.lean:39",
+          "lean/DistantStarCertifiedProjection.lean:107",
+          "lean/DistantStarDeletion.lean:70",
+          "lean/ShortParityTernaryRadius.lean:53",
+          "lean/ShortParityTernaryRadius.lean:70"
+        ],
+        "taxonomy_bm25": [
+          "lean/FiniteAffineProjectionFourier.lean:10",
+          "lean/DistantStarCertifiedProjection.lean:95",
+          "lean/IndependentBlockSum.lean:39",
+          "lean/DistantStarDeletion.lean:70",
+          "lean/DistantStarAffineMarginal.lean:53"
+        ],
+        "embedding": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/RobustRouting.lean:72",
+          "lean/FoldedMaskCyclePotentials.lean:264",
+          "lean/FiniteNamedBitSums.lean:71",
+          "lean/MovableComponentCapacity.lean:31"
+        ],
+        "embedding_plus_bm25": [
+          "lean/DistantStarDeletion.lean:70",
+          "lean/MovableComponentCapacity.lean:31",
+          "lean/WholeComponentClosure.lean:9",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/DispersedStarFlipGrowth.lean:30"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/DistantStarDeletion.lean:50",
+          "lean/DistantStarProductLaw.lean:39",
+          "lean/DistantStarDeletion.lean:70",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/MovableComponentCapacity.lean:31"
+        ]
+      }
+    },
+    {
+      "id": "lean-mgg-rayleigh-normalization-on-the-actual-wire-list",
+      "handback_files": [
+        "lean/MGGWireArcs.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/RobustCenteredOldSum.lean:176",
+          "lean/RobustThermalSecant.lean:87",
+          "lean/FiveRowOrdinaryMean.lean:115",
+          "lean/RobustOrdinaryMean.lean:213"
+        ],
+        "taxonomy_bm25": [
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/MGGWireRayleigh.lean:77",
+          "lean/MGGWireRayleigh.lean:82",
+          "lean/MGGWireRayleigh.lean:153",
+          "lean/RobustWire.lean:69"
+        ],
+        "embedding": [
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/RobustLiteralClauseTilt.lean:171"
+        ],
+        "embedding_plus_bm25": [
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/BalancedStarBanks.lean:239",
+          "lean/QuadraticHornStarLoss.lean:27",
+          "lean/RobustRouting.lean:72",
+          "lean/RobustOrdinaryMean.lean:140"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/RobustRouting.lean:72",
+          "lean/QuadraticHornStarLoss.lean:27",
+          "lean/BalancedStarBanks.lean:239",
+          "lean/RobustThermalSecant.lean:87"
+        ]
+      }
+    },
+    {
+      "id": "lean-preorder-rank-deficit-for-signed-star-tree-messages",
+      "handback_files": [
+        "lean/StarTreeRankDeficit.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 1,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": 1,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/StarTreeRankDeficit.lean:185",
+          "lean/StarTreeRankDeficit.lean:281",
+          "lean/StarTreeBinaryRank.lean:191",
+          "lean/StarTreeRankDeficit.lean:174",
+          "lean/StarTreeRankDeficit.lean:201"
+        ],
+        "taxonomy_bm25": [
+          "lean/StarTreeRankDeficit.lean:185",
+          "lean/StarTreeRankDeficit.lean:240",
+          "lean/StarTreeBinaryRank.lean:191",
+          "lean/StarTreeRankDeficit.lean:281",
+          "lean/StarTreeRankDeficit.lean:114"
+        ],
+        "embedding": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/ThreeDeviceSignatureSeparation.lean:93",
+          "lean/EmittedGuardIncidence.lean:10"
+        ],
+        "embedding_plus_bm25": [
+          "lean/StarTreeRankDeficit.lean:114",
+          "lean/StarTreeRankDeficit.lean:174",
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/AdaptiveOracleCertificates.lean:101"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/StarTreeRankDeficit.lean:114",
+          "lean/MGGWireRayleigh.lean:182",
+          "lean/StarTreeRankDeficit.lean:174",
+          "lean/AdaptiveOracleCertificates.lean:101",
+          "lean/ColoredVerifierTranscripts.lean:442"
+        ]
+      }
+    },
+    {
+      "id": "lean-supporting-price-for-heterogeneous-fifteen-by-fifteen-star-banks",
+      "handback_files": [
+        "lean/BalancedStarPrice.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 3,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/BalancedStarBanks.lean:92",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/TwoForbiddenSatCosets.lean:43",
+          "lean/BalancedStarBanks.lean:239"
+        ],
+        "taxonomy_bm25": [
+          "lean/BalancedStarBanks.lean:239",
+          "lean/BalancedStarBanks.lean:177",
+          "lean/BalancedStarPrice.lean:119",
+          "lean/BalancedStarBanks.lean:74",
+          "lean/PrunedStarSample.lean:28"
+        ],
+        "embedding": [
+          "lean/BalancedStarBanks.lean:239",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/OddCooccurrenceCorners.lean:37"
+        ],
+        "embedding_plus_bm25": [
+          "lean/BalancedStarBanks.lean:239",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/RobustMinimizingOldMoment.lean:87"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/BalancedStarBanks.lean:239",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustCenteredOldSum.lean:155",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/RobustLiteralClauseTilt.lean:171"
+        ]
+      }
+    },
+    {
+      "id": "lean-verifier-loss-from-opposite-bank-comparison-histograms",
+      "handback_files": [
+        "lean/OppositeBankHistogram.lean",
+        "lean/OppositeBankVerifier.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 5,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": 4,
+        "embedding_plus_taxonomy_bm25": 2
+      },
+      "top5": {
+        "bm25": [
+          "lean/EvenOutputStarCarry.lean:39",
+          "lean/SeparatedBankPrice.lean:21",
+          "lean/RobustPositivePartition.lean:20",
+          "lean/RobustThermalSecant.lean:13",
+          "lean/OppositeBankHistogram.lean:62"
+        ],
+        "taxonomy_bm25": [
+          "lean/OppositeBankHistogram.lean:62",
+          "lean/RobustThermalSecant.lean:13",
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/EvenOutputStarCarry.lean:39",
+          "lean/PauliBankCutoffTransfer.lean:57"
+        ],
+        "embedding": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/NoisyGaugedParityQueries.lean:36",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/IncludedRowBoundaryWeights.lean:38",
+          "lean/RegularColdQueryCost.lean:99"
+        ],
+        "embedding_plus_bm25": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/BalancedStarBanks.lean:239",
+          "lean/OppositeBankHistogram.lean:100",
+          "lean/EvenOutputStarCarry.lean:39"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/SeparatelyTrimmedSignedBanks.lean:146",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/OppositeBankHistogram.lean:100"
+        ]
+      }
+    },
+    {
+      "id": "locally-consistent-pair-products-from-short-signed-star-syndromes",
+      "handback_files": [
+        "lean/SignedStarPairAudit.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 3
+      },
+      "top5": {
+        "bm25": [
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/OppositeBankHistogram.lean:156",
+          "lean/OppositeBankHistogram.lean:117",
+          "lean/SignedCycleColumnDeletion.lean:16"
+        ],
+        "taxonomy_bm25": [
+          "lean/SignedStarPairAudit.lean:45",
+          "lean/SignedStarPairAudit.lean:37",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/SignedStarPairAudit.lean:47",
+          "lean/SignedStarPairAudit.lean:51"
+        ],
+        "embedding": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/IndependentPivotFlipPrice.lean:34",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/OddCooccurrenceCorners.lean:64"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/SignedCycleColumnDeletion.lean:33"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/SignedStarPairAudit.lean:51",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ]
+      }
+    },
+    {
+      "id": "one-random-binary-hash-of-a-paired-projective-score",
+      "handback_files": [
+        "lean/EliminatingFalseProjectiveTrials.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/IndependentBlockSum.lean:61",
+          "lean/ThreeDeviceSignatureSampling.lean:162",
+          "lean/DistantStarForestCount.lean:205",
+          "lean/FixedMatchingGateCopies.lean:35",
+          "lean/SignedOverlapChoices.lean:58"
+        ],
+        "taxonomy_bm25": [
+          "lean/EliminatingFalseProjectiveTrials.lean:9",
+          "lean/EliminatingFalseProjectiveTrials.lean:11",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/IndependentBlockSum.lean:61",
+          "lean/SevenCornerDomainTransform.lean:108"
+        ],
+        "embedding": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/BalancedStarBanks.lean:239",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/IndependentPivotFlipPrice.lean:34"
+        ],
+        "embedding_plus_bm25": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/OddCooccurrenceCorners.lean:37",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/FiniteRootOverhead.lean:59"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/SignedStarPairAudit.lean:51",
+          "lean/OddCooccurrenceCorners.lean:37",
+          "lean/FiniteRootOverhead.lean:59",
+          "lean/EmittedGuardIncidence.lean:10"
+        ]
+      }
+    },
+    {
+      "id": "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path",
+      "handback_files": [
+        "lean/PartialSignedCurrentReports.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 2,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 1
+      },
+      "top5": {
+        "bm25": [
+          "lean/ThreeDeviceSignatureSeparation.lean:70",
+          "lean/DistantStarDeletion.lean:50",
+          "lean/DistantStarForestCount.lean:118",
+          "lean/DistantStarDeletion.lean:70",
+          "lean/WithheldColdStarPrediction.lean:22"
+        ],
+        "taxonomy_bm25": [
+          "lean/FreeGatesInTheMatchingCompiler.lean:21",
+          "lean/PartialSignedCurrentReports.lean:20",
+          "lean/GlobalCompactDeletionBudget.lean:45",
+          "lean/ThreeDeviceSignatureSeparation.lean:70",
+          "lean/DistantStarForestCount.lean:35"
+        ],
+        "embedding": [
+          "lean/ExactCoverFaceLoads.lean:29",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/FoldedMaskCyclePotentials.lean:389"
+        ],
+        "embedding_plus_bm25": [
+          "lean/ColoredVerifierTranscripts.lean:380",
+          "lean/SignedStarBasisDistance.lean:18",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/FoldedMaskCyclePotentials.lean:389",
+          "lean/GlobalCompactDeletionBudget.lean:45"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/PartialSignedCurrentReports.lean:20",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/FoldedMaskCyclePotentials.lean:389",
+          "lean/GlobalCompactDeletionBudget.lean:45",
+          "lean/ColoredVerifierTranscripts.lean:380"
+        ]
+      }
+    },
+    {
+      "id": "realizing-matched-compact-component-covers-with-a-global-verifier-word",
+      "handback_files": [
+        "lean/SignedCompactCoverCounts.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 1,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/AdaptiveOracleCertificates.lean:221",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/NoisyColdConditionals.lean:20",
+          "lean/PauliSocketThirtyFive.lean:59",
+          "lean/ShortParityTernaryRadius.lean:165"
+        ],
+        "taxonomy_bm25": [
+          "lean/SignedCompactCoverCounts.lean:7",
+          "lean/SignedCompactCoverCounts.lean:38",
+          "lean/WholeComponentForestLaws.lean:43",
+          "lean/InactiveGuardCompletion.lean:13",
+          "lean/DistantStarForestCount.lean:179"
+        ],
+        "embedding": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/BalancedStarBanks.lean:239",
+          "lean/RobustRouting.lean:72"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/NoisyColdConditionals.lean:20",
+          "lean/InactiveGuardCompletion.lean:13",
+          "lean/RobustRouting.lean:72"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/InactiveGuardCompletion.lean:13",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RobustRouting.lean:72",
+          "lean/WholeComponentForestLaws.lean:43",
+          "lean/RobustCenteredOldSum.lean:120"
+        ]
+      }
+    },
+    {
+      "id": "recovering-permanents-from-random-scores-on-paired-exact-cover-prints",
+      "handback_files": [
+        "lean/HomogeneousProjectiveScores.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/OldLossMomentTransfer.lean:115",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/RobustOrdinaryMean.lean:58",
+          "lean/FiveRowSignedReindexing.lean:31",
+          "lean/ThreeDeviceSignatureSampling.lean:81"
+        ],
+        "taxonomy_bm25": [
+          "lean/EliminatingFalseProjectiveTrials.lean:9",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/EliminatingFalseProjectiveTrials.lean:11",
+          "lean/FiveRowSignedReindexing.lean:31"
+        ],
+        "embedding": [
+          "lean/BalancedStarBanks.lean:239",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/OppositeBankVerifier.lean:45",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/RobustLiteralClauseTilt.lean:60"
+        ],
+        "embedding_plus_bm25": [
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/SignedStarPairAudit.lean:51",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/FoldedFourResidueRounding.lean:26"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/SignedCycleColumnDeletion.lean:13",
+          "lean/EliminatingFalseProjectiveTrials.lean:27",
+          "lean/SignedStarPairAudit.lean:51"
+        ]
+      }
+    },
+    {
+      "id": "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology",
+      "handback_files": [
+        "lean/InactiveGuardCompletion.lean"
+      ],
+      "first_handback_file": {
+        "bm25": 5,
+        "taxonomy_bm25": 3,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": 3
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/PauliSocketThirtyFive.lean:59",
+          "lean/FiveRowLoss.lean:121",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/InactiveGuardCompletion.lean:25"
+        ],
+        "taxonomy_bm25": [
+          "lean/FreeGatesInTheMatchingCompiler.lean:6",
+          "lean/InactiveGuardDegreeScale.lean:12",
+          "lean/InactiveGuardCompletion.lean:25",
+          "lean/FreeGatesInTheMatchingCompiler.lean:43",
+          "lean/FreeGatesInTheMatchingCompiler.lean:18"
+        ],
+        "embedding": [
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/FoldedFourResidueRounding.lean:26"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/RobustLiteralClauseTilt.lean:171",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/EmittedGuardIncidence.lean:10"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RobustLiteralClauseTilt.lean:60",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/InactiveGuardCompletion.lean:13",
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ]
+      }
+    },
+    {
+      "id": "selecting-at-most-one-even-row-per-compact-exterior-component",
+      "handback_files": [
+        "lean/MovableComponentCapacity.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": null,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/RobustOrdinaryMean.lean:267",
+          "lean/AdaptiveOracleCertificates.lean:132",
+          "lean/AdaptiveOracleCertificates.lean:209",
+          "lean/DispersedStarFlipGrowth.lean:30",
+          "lean/InactiveGuardCompletion.lean:17"
+        ],
+        "taxonomy_bm25": [
+          "lean/InactiveGuardCompletion.lean:17",
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/RobustOrdinaryMean.lean:267",
+          "lean/FiveRowOrdinaryMean.lean:115",
+          "lean/AdaptiveOracleCertificates.lean:209"
+        ],
+        "embedding": [
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/FoldedMaskCyclePotentials.lean:68",
+          "lean/SeparatelyTrimmedSignedBanks.lean:58",
+          "lean/FixedMatchingGateCopies.lean:12",
+          "lean/RecoveringGuardIncidences.lean:11"
+        ],
+        "embedding_plus_bm25": [
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/RobustMinimizingOldMoment.lean:87",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/StarCurrentCrossoverVariance.lean:36"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/FixedMatchingGateCopies.lean:7",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/DispersedStarFlipGrowth.lean:30",
+          "lean/RobustOrdinaryMean.lean:140",
+          "lean/RobustCenteredOldSum.lean:120"
+        ]
+      }
+    },
+    {
+      "id": "summing-the-free-and-and-filler-gates-of-the-inactive-sat-compiler",
+      "handback_files": [
+        "lean/FreeGatesInTheMatchingCompiler.lean"
+      ],
+      "first_handback_file": {
+        "bm25": null,
+        "taxonomy_bm25": 2,
+        "embedding": null,
+        "embedding_plus_bm25": null,
+        "embedding_plus_taxonomy_bm25": null
+      },
+      "top5": {
+        "bm25": [
+          "lean/FoldedFourResidueRounding.lean:6",
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/RobustCenteredOldSum.lean:120",
+          "lean/InactiveGuardDegreeScale.lean:35"
+        ],
+        "taxonomy_bm25": [
+          "lean/FoldedFourResidueRounding.lean:6",
+          "lean/FreeGatesInTheMatchingCompiler.lean:32",
+          "lean/TranslatedThermalMass.lean:63",
+          "lean/InactiveGuardDegreeScale.lean:35",
+          "lean/FreeGatesInTheMatchingCompiler.lean:8"
+        ],
+        "embedding": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/RegularColdQueryCost.lean:99",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/RobustRouting.lean:72",
+          "lean/IncludedRowBoundaryWeights.lean:22"
+        ],
+        "embedding_plus_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/EmittedGuardIncidence.lean:10",
+          "lean/SignedDeterminantBlockCover.lean:115",
+          "lean/GlobalCompactDeletionBudget.lean:61",
+          "lean/RobustCenteredOldSum.lean:120"
+        ],
+        "embedding_plus_taxonomy_bm25": [
+          "lean/RecoveringGuardIncidences.lean:11",
+          "lean/FoldedFourResidueRounding.lean:26",
+          "lean/IndependentPivotFlipPrice.lean:23",
+          "lean/IncludedRowBoundaryWeights.lean:22",
+          "lean/SignedDeterminantBlockCover.lean:115"
+        ]
+      }
+    }
+  ]
+}

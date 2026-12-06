@@ -37,6 +37,20 @@ The December 5 snapshot at `364e07bd` has 152 tracked files under `lean/`, all m
 
 In the lower-overlap group three queries gained a hit and one lost one. In the separate nested-set control below, the paraphrase moved from file rank 35 to 32 and the query using source terminology stayed first. These results support adding family context for archive lookup. The proposed declaration descriptions and public-source mappings still need a comparison on held-out proof obligations, including cross-discipline queries. Compare at fixed candidate count and track usable declarations in the first five as well as incorrect recommendations.
 
+### What taxonomy adds to sentence embeddings
+
+The audited Lean search uses SQLite BM25. A local experiment compared it with Apple's pretrained English sentence embedding on the 28 original development ticket questions. All five variants ranked the same 2,224 declarations from the 03:00 UTC corpus on December 6. A hit means that one of the first five declarations came from a file cited in the ticket's later handback. The queries used their original wording. [Method, scores and ranked declarations](search-checkpoints/comparisons/2026-12-06-embedding-taxonomy.json)
+
+| Ranking | Questions with a handback file in the first five |
+|---|---:|
+| BM25 | 6/28 |
+| BM25 with family and discipline labels | 18/28 |
+| English sentence embedding | 1/28 |
+| Embedding combined with BM25 | 6/28 |
+| Embedding combined with taxonomy-enriched BM25 | 15/28 |
+
+Adding taxonomy to the combined search gained nine questions and lost zero. Adding the embedding to taxonomy-enriched BM25 gained two and lost five. Both combinations used equal-weight reciprocal-rank fusion with the same settings. A comparison with a Lean-trained encoder and individual judgments of lemma usefulness remains open.
+
 ## Updating the index and the model
 
 Store the repository, revision, package subdirectory, module, qualified name, source span, elaborated type, toolchain and dependency pins for each declaration. Link it to its paper version and theorem number, mathematical and formalization authors, license, proof status, axiom report and dependency edges when available. Preserve unknown fields. Group vendored copies and equivalent-looking statements for display while retaining their distinct proofs and assumptions. A normalized type hash helps identify candidates for grouping. Identical printed types can depend on different definitions. Reuse upstream metadata formats where available. [Formalization metadata schema](https://github.com/mathlib-initiative/formalization.yaml) · [Literature links](https://github.com/mathlib-initiative/literature-links)
