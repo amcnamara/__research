@@ -59,10 +59,10 @@ class NumberedCliqueInput:
 
 
 class LiteralGateProof:
-    def __init__(self, received):
+    def __init__(self, received, *, solver_factory=NarrowProof):
         self.input = received
         self.host = host = received.host
-        self.solver = NarrowProof(received.variables + 1)
+        self.solver = solver_factory(received.variables + 1)
         self.raw_lines = set()
         self.network_rows = {}
         self.copied_clause = {}
