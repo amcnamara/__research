@@ -1,5 +1,7 @@
 # Research frontier
 
+The three-stratum circuit covers every unique radius. For large Mersenne name counts, determine the exact unrestricted inversion price beyond the central-weight interval by bounding how many witness bits can rise along a raw chain. The omitted literal addresses have fixed total mass and their incidences on every upper set can only decrease. Polynomial gate count for a matching smaller bound is a separate requirement. [Current circuit and integer prices](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
+
 The measured two-label constructor handles a coupled Boolean clause at every edge of a cubic bipartite expander, even when every constant endpoint coloring fails linearly often. On the omitted-label control the restricted formula has no solution, though three of its 64 full endpoint assignments extend. Recognizing when such outside colors are forced remains a separate acquisition test. [Expanding example and boundary](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
 
 The affine SAT decision audit confirms the leading log N even with a free terminal inversion. Improving the coefficient three on log log N would require a stronger binary leaf lower or a smaller named realization at comparable hardness. The current explicit accounting includes all final proper permissions. [Verified restriction and size budget](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)

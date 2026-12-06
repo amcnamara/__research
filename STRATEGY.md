@@ -1,5 +1,7 @@
 # Research strategy
 
+When a single positive readout of a complemented SAT bit fails, count strict upper addresses within each clause. The first valid stratum gives a positive unary representation that can share an inverter across all named bits. A raw chain lower still prices the actual positive outputs. [Compiler and sharp growing comparison](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
+
 A balanced signed square imposes collinearity of its two shifted endpoint values. Recovering two observed slopes per vertex gives a Boolean section. Repeated groups can also restrict the true four-valued domains. The next test derives those restrictions before eliminating an independent set of remaining larger domains. [Measured square theorem](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
 
 For affine decision, price the binary expansion, copied selectors and split-occurrence names before calibrating recursion. Using the explicit width parameter in the binary matroid lower sharpens the loss at fixed polynomial size. Gaussian elimination remains the unrestricted polynomial decider. [Calculation and ordinary SAT audit](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)

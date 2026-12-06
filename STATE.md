@@ -1,5 +1,7 @@
 # Research state
 
+A polynomial-size circuit returns the full positive SAT word from every freely indexed list in the unique dense regime. Three clause counts per vulnerable variable give at most ⌈log₂(3n+1)⌉ shared NOTs. The exact cost rises from four to five at fifteen names and from p to p+1 on a growing interval of Θ(n³ᐟ²) radii at n=2ᵖ−1 for even p. [Three-stratum circuit and exact intervals](branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
+
 On a signed SAT family where all four-point sums vanish, the reader now reconstructs the square supports and their shared directions before solving the observed endpoint choices by 2-SAT. Both words scored zero on the two numbered files. A separate 13,680-row feasible source needs a value outside the observed pair. [Recovery, exact restricted relation and boundary](branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
 
 An independent audit recovered both recursive affine SAT restrictions from ordinary clause permissions, including 24 certified decisions on 3,257 final names. The original log N leading lower for polynomial-size decision survives positive absences and a free output inversion. Tracking the binary Reed–Solomon bound gives an explicit loss of 3 log log N plus lower iterated logarithms. [Endpoint certificates and final size](branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)

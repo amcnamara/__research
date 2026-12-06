@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The sharp single-row cut identifies the vulnerable SAT addresses. Positive thresholds on the missing upper-address counts then select a valid stratum and supply all positive unary inputs to one shared inverter. The stitched comparison prices an extra NOT on a growing band. [Full witness construction](../branches/three-positive-strata-for-the-last-unique-indexed-sat-witness.md)
+
 Pairing common column and syndrome differences recovers the four-element supports. Intersections of distinct difference planes identify repeated vertex directions; observed mark differences give binary constraints even on parallel private groups. A satisfying section determines the private colors and both named words. [Signed endpoint reconstruction](../branches/recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
 
 A four-element-field selector, decoded on the ordinary binary permissions, changes exactly four signed coordinates. Nested positive restrictions preserve that selector on both branches. Exact occurrence counts transfer the explicit binary rank lower to the final ternary decision input. [Signed audit and quantitative refinement](../branches/a-literal-and-size-audit-of-the-affine-sat-decision-lower.md)
