@@ -94,6 +94,11 @@ def slope_functionals(marks, record=None):
     if assignment is None:
         raise ValueError("no compatible selection from the observed endpoint slopes")
     colors = {v: domains[v][indices[v] in assignment] for v in vertices}
+    return complete_square_colors(marks,squares,colors)
+
+
+def complete_square_colors(marks,squares,colors):
+    colors = dict(colors)
     for q in squares:
         x,y = colors[q.left],colors[q.right]
         forbidden = {marks[q.origin ^ offset] ^ value for offset,value in
