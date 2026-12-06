@@ -447,14 +447,15 @@ def acquire_regional_horn_heads(counts, *, matroid=False, modes=False, cographic
 
 
 def native_horn_head_word(printed, *, regions=False, matroid=False, modes=False, cographic=False, regular=False,
-                          common=False, blocks=False, conflicts=False):
+                          common=False, blocks=False, conflicts=False, condition_pairs=False, joint_conflicts=False):
     source = NativeQueryBanks.read(printed, support_only=True)
     relations, union = marked_relations(source.supports)
     original = recover_original(relations, union)
     counts = Counter(original.clauses)
-    if regions or matroid or modes or cographic or regular or common or blocks or conflicts:
+    if regions or matroid or modes or cographic or regular or common or blocks or conflicts or condition_pairs or joint_conflicts:
         result = acquire_regional_horn_heads(counts, matroid=matroid, modes=modes, cographic=cographic, regular=regular,
-                                             common=common, blocks=blocks, conflicts=conflicts)
+                                             common=common, blocks=blocks, conflicts=conflicts,
+                                             condition_pairs=condition_pairs, joint_conflicts=joint_conflicts)
     else:
         result = acquire_horn_heads(counts)
     if result is None:
