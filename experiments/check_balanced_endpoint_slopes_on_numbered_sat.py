@@ -30,13 +30,20 @@ RAW_FILES = {
     "balanced-slopes-decorated.rows": (24717000,"45a83b2d1dff03d4a5f0f4d6a940b1e8dd76ca19f135df5aa07c8162ec9e4fed"),
 }
 
+WORD_HASHES = {
+    "balanced-slopes-bare.rows": ("69b4c8ebfda66baa14708abe10a67247d1dae4e5611ee739650b82bc2bcf94dd",
+                                 "fd14f4bb29d9706cf49db4b6a9b0e297b428d605da4b4f3f155a5edb2b26882c"),
+    "balanced-slopes-decorated.rows": ("7469a12a062bed76f1c133a7012d1c5431ecc953d21889687c3f4deefd7bf02a",
+                                      "eefbce8ac1aea3b3ab2bcb532169e566668b223fe05a9310c4eda5c68b4f15be"),
+}
+
 
 def compare(path, bank_only):
     report = audit_native_file(path,RAW_FILES,"slopes",{"slopes": slope_fork_word},bank_only)
     print("Final replay",report,flush=True)
     assert report["stars"] == 32956
     if not bank_only:
-        assert report["prices"]["slopes"] == (0,0) and len(report["digests"]) == 2
+        assert report["prices"]["slopes"] == (0,0) and report["digests"] == WORD_HASHES[path.name]
 
 
 def marks_from_slopes(n, rows):
