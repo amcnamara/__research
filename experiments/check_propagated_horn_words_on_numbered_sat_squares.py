@@ -391,15 +391,17 @@ def emit(folder,seed,repeats):
         print('Emitted',path.name,len(raw)*(25 if decorated else 19),write_native(path,raw,decorated),flush=True)
 
 
+def packed_word_digest(word):
+    digest = sha256(word.source_bits)
+    digest.update(bytes(1))  # The named anchor is fixed to zero.
+    digest.update(word.private_bits.ravel())
+    return digest.hexdigest()
+
+
 def receive(path):
     result = forced_numbered_file(path,4)
     assert result.costs == (0,0)
-    hashes = []
-    for w in result.words:
-        digest = sha256(w.source_bits)
-        digest.update(bytes(1))
-        digest.update(w.private_bits.ravel())
-        hashes.append(digest.hexdigest())
+    hashes = [packed_word_digest(word) for word in result.words]
     assert tuple(hashes) == WORD_HASHES[path.name]
     print('Public file entry',path.name,result.costs,hashes,flush=True)
 
@@ -462,18 +464,13 @@ def boundary_files(folder,kind):
         wire = PackedNative(path)
         pair = next(packed_calibrated_words(wire,{'finite complete enumeration':finite_word}))
         assert pair.block_length is None and pair.costs == (0,0)
-        hashes = []
-        for w in pair.words:
-            digest = sha256(w.source_bits)
-            digest.update(bytes(1))
-            digest.update(w.private_bits.ravel())
-            hashes.append(digest.hexdigest())
+        hashes = [packed_word_digest(word) for word in pair.words]
         if path.name in INDEPENDENCE_CONTROL:
             assert tuple(hashes) == INDEPENDENCE_CONTROL[path.name][2]
         if path.name in DIAMOND_WORDS:
             assert tuple(hashes) == DIAMOND_WORDS[path.name]
         print('Boundary physical words',path.name,len(wire.raw.stars),pair.costs,hashes,flush=True)
-        del wire,pair,w
+        del wire,pair
 
 
 def compare(path,bank_only):
@@ -491,7 +488,9 @@ def compare(path,bank_only):
 def previous_permutation_reader(path,bank_only):
     report = audit_native_file(path,COUPLED_FILES,'propagated',
                                {'slopes':slope_fork_word,'propagated':forced_fork_word},bank_only)
-    if not bank_only:
+    if bank_only:
+        assert report['bank'] == (1,(6684,6684))
+    else:
         best = min((report['prices'][m] for m in ('propagated','slopes')),key=lambda c: (max(c),sum(c)))
         print('Best prior forced-color reader',path.name,best,'cutoff',Fraction(45*report['stars'],16),flush=True)
     print('Coupled prior report',path.name,report,flush=True)
@@ -518,12 +517,45 @@ def coupled_printer_agreement(folder):
         for flip in (0,1):
             word,cost = wire.word(exterior,flip)
             assert cost == 132164
-            fingerprint = sha256(word.source_bits)
-            fingerprint.update(bytes(1))
-            fingerprint.update(word.private_bits.ravel())
-            print('Coupled constant',name,flip,cost,fingerprint.hexdigest(),flush=True)
+            print('Coupled constant',name,flip,cost,packed_word_digest(word),flush=True)
         del wire,word
     print('Both printers recovered the same',len(reference),'signed rows, in the same order.',flush=True)
+
+
+def selected_diamond_bank(folder):
+    """Replay the winning divisor of the complete bank search on both named clause files."""
+    from hashlib import file_digest
+    import numpy as np
+    from bank_conflicts_on_received_numbered_sat_stars import fit_bank_conflicts
+    from direct_native_costs_on_pooled_numbered_sat_stars import pool_stars
+    from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    reference = None
+    for name,(clauses,digest) in COUPLED_FILES.items():
+        path = folder/name
+        with path.open('rb') as stream:
+            assert file_digest(stream,'sha256').hexdigest() == digest
+        wire = PackedNative(path)
+        assert len(wire.rows) == clauses
+        if reference is None:
+            reference = wire.ordinary.copy()
+            (_,quotient), = full_block_quotients(wire.raw,(1,))
+            coords = quotient.coordinates
+            stars = (wire.raw.rows[30*i:30*(i+1)] for i in range(len(wire.raw.stars)))
+            factors = pool_stars(((star,1) for star in stars),coords,keep_bank_order=True)
+            fit = fit_bank_conflicts(factors)
+            assert fit is not None
+            names = np.unique(np.abs(wire.ordinary[:,1:]))
+            exterior = {int(v): fit.word[coords[v][0]] ^ coords[v][1] for v in names}
+            del quotient,coords,factors,fit
+        else:
+            assert np.array_equal(reference,wire.ordinary)
+        for flip in (0,1):
+            word,cost = wire.word(exterior,flip)
+            assert cost == 6684 and 16*cost < 45*len(wire.raw.stars)
+            print('Complete winning bank',name,flip,cost,packed_word_digest(word),flush=True)
+        del word,wire
 
 
 if __name__ == '__main__':
@@ -539,6 +571,8 @@ if __name__ == '__main__':
         previous_permutation_reader(Path(sys.argv[2]),sys.argv[1]=='--bank-coupled')
     elif len(sys.argv) == 3 and sys.argv[1] == '--same-coupled-input':
         coupled_printer_agreement(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == '--selected-diamond-bank':
+        selected_diamond_bank(Path(sys.argv[2]))
     elif sys.argv[1:] == ['--free-degree']:
         large_free_neighborhoods()
     elif sys.argv[1:] == ['--coupled-baseline']:
