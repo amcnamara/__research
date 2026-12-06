@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**Tight cardinality on recovered mixed matching SAT, December 6, 2026.** Signed 08943fb0. All 192 bounded small matching tables passed. Plain/protected two-path comparisons gave 0 versus 90/390 on both native printers, including 22,035,000 decorated clauses. A tight contradictory ternary switch was checked against 16,384 source words. [Received algorithms and controls](../branches/a-tight-matching-cardinality-returns-the-named-sat-word.md)
+
 **December 6, 2026 · Acquired face covers for buffered SAT words.** Signed 1ef4361e. Matched 240 minimum face covers to exhaustive enumeration, 724 complete named-atom probabilities and six cold partitions to independent ring transfers. Both 436-pivot prints required two faces and had feasible ghost agreement below 2⁻¹⁸⁹ on the selected frame. The native returns scored 1,291 and 1,095 on 248,520 and 327,000 clauses. [Original printer replay and oracle cost](../branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md)
 
 **December 6, 2026 · Missing addresses in unique SAT lists, family 031.** Signed ea5cf953. The archive checked 4,495 literal omission censuses, 1,302 transported occurrences on a lexical counterexample, 255 partial vector circuits and 2,159,541 clause scores on three two-rise chains. The 31-name endpoint gives six unrestricted NOTs against seven in the prior polynomial compiler. Both archive suites passed. [Proof and checks](../branches/the-unrestricted-inversion-price-at-every-unique-mersenne-sat-radius.md)
