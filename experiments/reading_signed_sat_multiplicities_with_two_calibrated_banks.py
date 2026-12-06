@@ -31,8 +31,8 @@ class MeasuredPacket:
     padding: tuple
 
 
-def read_packet(stars, coordinates):
-    """Identify old selectors by their five triangle incidences, before inspecting masses."""
+def occurrence_edges(stars, coordinates):
+    """Calibrate signed triangle owners and donated rows from their printed bank incidences."""
     signatures = {}
     multiplicities = Counter()
     for pivot, star in sorted(stars.items()):
@@ -49,12 +49,14 @@ def read_packet(stars, coordinates):
     graph.add_edges_from(by_edge)
     marker_edges = set()
     cycles = []
+    larger = []
     for sites in nx.connected_components(graph):
         if len(sites) == 2:
             continue
         edges = tuple(sorted(tuple(sorted(e)) for e in graph.subgraph(sites).edges))
         if len(sites) != 3 or len(edges) != 3:
-            raise ValueError("expected isolated pairs and occurrence triangles")
+            larger.append(frozenset(sites))
+            continue
         cycles.append(edges)
         marker_edges.update(edges)
     roles = Counter(r.owner for edge in marker_edges for r in by_edge[edge])
@@ -80,6 +82,15 @@ def read_packet(stars, coordinates):
         triangles.append((clause, primary))
         for r, owner in donated:
             anchors[r.owner] = clause, owner.owner, r.bank ^ owner.bank
+    return by_edge, marker_edges, counts, triangles, anchors, roles, multiplicities, larger
+
+
+def read_packet(stars, coordinates):
+    """Identify old selectors by their five triangle incidences, before inspecting masses."""
+    by_edge, marker_edges, counts, triangles, anchors, roles, multiplicities, larger = occurrence_edges(
+        stars, coordinates)
+    if larger:
+        raise ValueError("expected isolated pairs and occurrence triangles")
     # A calibrated row is on the same old query, up to a bank switch read at its donation.
     probes = []
     padding = []
