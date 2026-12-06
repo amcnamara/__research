@@ -1,5 +1,7 @@
 # Research strategy
 
+A size-four circuit that is also a cocircuit can always be restored across every fixed exterior exactly when its four marked values have nonzero XOR. For zero XOR the independent boundary colors can block restoration. The next acquisition test reads the two shared endpoint directions and their observed boundary values before attempting a Boolean solve. [Conditional extension calculation](branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
+
 For a fixed RAT file with intact private opponent rows, compile the acceptance guards and compute the greatest supported subgraph by bounded positive descent. A random smaller matching matrix then prices the number of destructive cells in one file, allowing separate activated subsets in separate files. [Projection, random restriction and Lean proof](<branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md>)
 
 For the signed occurrence inverse, use one pre-axis ranked deletion and the same surviving components for each fresh endpoint probability. The indexed experiment currently aligns 771 physical target spellings before that measurement. Test whether three raw index layers and disjoint conditioning slots suffice to recover the counts and a named word without matching those spellings. [Current information requirements and replay](branches/recovering-the-signed-sat-union-before-the-old-axes-by-bank-degree-ranks.md)

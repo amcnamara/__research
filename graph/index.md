@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Binary sheet recovery supplies signed columns. Fundamental dependencies and a hash on pairs of columns find each certified support. Reversing the measured eliminations gives a true fork word, then the complete signed-bank inverse and native completion give both orientations. The opposite proper signs on the same unsigned scopes lose at least 1/42,420 on NO. [Signed SAT blocks](../branches/signed-circuit-and-cocircuit-blocks-on-numbered-sat-forks.md)
+
 A physical private row opposite a zeroed pivot forces its projected candidate to pass RUP. Surviving variable opponents give single-input prerequisites, whose upward closure has a monotone circuit. This prices nearly quadratically many destructive sites within a typical successful fixed file. [Theorem and checked support equivalence](<../branches/private-clause-deletions-in-fixed-rat-proofs-on-original-matching-permissions.md>)
 
 A connected three-cover of a growing 1/30-unsatisfiable degree-five base has 6k pinned ternary parameters but independently recoverable rank-one signed conditions. Full raw loss on 29,790,000 clauses was zero against three and 474 for the old portfolios. [Connected phase-factor witness](../branches/factoring-the-three-state-witness-conditions-on-connected-sat-covers.md)
