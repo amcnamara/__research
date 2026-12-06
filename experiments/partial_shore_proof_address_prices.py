@@ -1,6 +1,8 @@
 """Combinatorial prices for exact-one resolution choices on independent partial edges."""
 
 from itertools import product
+from fractions import Fraction
+from math import prod
 
 
 # Bit 0 denotes the empty incidence; bits 1 and 2 denote its two singleton permissions.
@@ -36,6 +38,31 @@ def exact_one_children(faces, signs):
                 child[i] = entry[j]
                 if all(child):
                     yield 2*i+j-1, tuple(child)
+
+
+def reachable_switches(schema, host):
+    """Return the actual sign-row coordinates in the backwards dependency set of the empty clause."""
+    start = len(host.clauses)
+    switch_rows = set()
+    reached = {len(schema.instructions)-1}
+    for i in reversed(range(len(schema.instructions))):
+        if i not in reached:
+            continue
+        ins = schema.instructions[i]
+        if ins[0] == "R":
+            reached.update(ins[1:3])
+        elif isinstance(ins[1], int) and ins[1] >= start and (ins[1]-start)%8 == 7:
+            switch_rows.add((ins[1]-start)//8)
+    return switch_rows
+
+
+def read_weight(face):
+    """Potential for a fully read ternary pair once its raw addresses are fixed."""
+    return (0, 1, Fraction(3, 2), 2)[face.bit_count()]
+
+
+def read_product(faces):
+    return prod(map(read_weight, faces))
 
 
 def block_gain(touched):

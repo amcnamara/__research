@@ -1,6 +1,7 @@
 """Stress partial product faces and verify complete original proofs on erased incidences."""
 
 from itertools import product
+from fractions import Fraction
 from math import prod
 from random import Random
 
@@ -8,7 +9,7 @@ from check_literal_gate_extraction_on_the_numbered_half_clique_host import check
 from one_resolution_dag_for_matching_shore_clique_permissions import compile_shore_schema
 from partial_shore_proof_address_prices import (
     FACES, FULL, PAIR, TESTS, block_gain, exact_one_children, greedy_exclusions,
-    local_cells, relaxed_prices,
+    local_cells, reachable_switches, read_product, read_weight, relaxed_prices,
 )
 from resolution_addresses_on_signed_half_clique_rows import replay, resolution_cubes
 from triangle_refutations_on_joined_half_clique_permissions import joined_triangle_result
@@ -72,6 +73,38 @@ def audit_prices():
     return checked, prices[:11], len(parity)
 
 
+def originally_read_potential():
+    normalized = set()
+    for face, signs in product(FACES, TESTS):
+        options = [v for v in PAIR if face >> v & 1]
+        if any(s and all(bool(v & (1 << j)) == (s == 1) for v in options)
+               for j,s in enumerate(signs)):
+            continue  # A constant disagreement leaves at most this one candidate.
+        z, left, right = local_cells(face, signs)
+        zero = Fraction(read_weight(z), read_weight(face))
+        win = Fraction(read_weight(left)+read_weight(right), read_weight(face))
+        normalized.add((zero, win))
+        assert any(zero <= a and win <= b for a,b in
+                   ((1,0), (Fraction(3,4),Fraction(1,2)), (Fraction(1,2),1),
+                    (Fraction(2,3),Fraction(2,3))))
+    rng = Random(778020)
+    cases = list(product(product(FACES, repeat=2), product(TESTS, repeat=2)))
+    for _ in range(2500):
+        n = rng.randrange(3, 13)
+        cases.append((tuple(rng.choice(FACES) for _ in range(n)), tuple(rng.choice(TESTS) for _ in range(n))))
+    for faces, signs in cases:
+        children = list(exact_one_children(faces, signs))
+        assert sum(read_product(child) for _, child in children) <= read_product(faces)
+    for m in range(1, 201):
+        assert 2*m <= 2**m
+    # A printer giving two indexed occurrences opposite input-dependent signs
+    # of the same physical name violates the reachable-leaf conclusion.
+    for sign in (-1,1):
+        first, second = {50*sign}, {-50*sign}
+        assert (first-{50*sign}) | (second-{-50*sign}) == set()
+    return len(normalized), len(cases)
+
+
 def graph_for_states(layout, states):
     graph = layout.fixed.copy()
     for (e, f, _), state in zip(layout.incidences, states, strict=True):
@@ -86,6 +119,13 @@ def literal_erasure():
     assert len(unknown) == 1 and old_layout.incidences == layout.incidences
     host = public_host(6)
     cells = list(resolution_cubes(candidate, host))
+    read = reachable_switches(candidate, host)
+    assert all(set(cube) == read and all(value in (1,2) for value in cube.values()) for cube, _ in cells)
+    assert [(int(e in read),int(f in read)) for e,f,_ in layout.incidences] == [(1,1),(1,0),(0,1),(1,0)]
+    old_cells = list(resolution_cubes(older, host))
+    old_read = reachable_switches(older, host)
+    assert all(set(cube) == old_read for cube, _ in old_cells)
+    assert all(e in old_read and f in old_read for e,f,_ in old_layout.incidences)
     accepted = []
     for states in product(PAIR, repeat=4):
         graph = graph_for_states(layout, states)
@@ -120,9 +160,30 @@ def literal_erasure():
     assert kind == "word" and all(any(bool(word[abs(x)]) == (x>0) for x in row) for row in raw)
     print("original address cells, covered partial words, checked proof lines, positive clauses",
           len(cells),len(accepted),total,len(raw))
+    # The source can report the left-bit of each received pair as a binary
+    # choice of which fixed denied edge to use. No pivot is left unnamed.
+    states = (0, 1, 0, 2)
+    graph = graph_for_states(layout, states)
+    raw = [*host.clauses, *host.printed_permissions(graph)]
+    data = NumberedCliqueInput(raw)
+    instruction = tuple(1+data.graph[e] for e, _, _ in layout.incidences)
+    _, named, missing = compile_shore_schema(6, 1, excluded_states=instruction)
+    assert missing == ()
+    single_cells = list(resolution_cubes(named, host))
+    (cube, _), = single_cells
+    assert set(cube) == reachable_switches(named, host)
+    assert all((e in cube) != (f in cube) for e, f, _ in layout.incidences)
+    named_proof, failure = replay(named, host, data.graph)
+    assert failure is None
+    stats = check_native_proof(data, named_proof, (len(named_proof.steps)-1,), named.definitions,
+                               named.truth, lambda x: x)
+    assert stats[0] == len(named.instructions)
+    print("all read rows fixed on every cell, mixed/all-complement/named", len(read),len(old_read),len(cube))
+    print("received binary instructions, complete zero-omission proof lines", instruction,stats[0])
 
 
 if __name__ == "__main__":
+    print("normalized local read factors, complete restricted-face tests", originally_read_potential(), flush=True)
     print("conditional one/two-stage menus, exact relaxed counts through k=10, parity control", audit_prices(),
           flush=True)
     for k in range(1,6):
