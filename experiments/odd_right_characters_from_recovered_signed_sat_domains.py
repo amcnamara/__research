@@ -12,6 +12,7 @@ from reading_signed_sat_multiplicities_with_two_calibrated_banks import (
     exterior_at_received_bits, numbered_occurrence_comparisons,
 )
 from reading_union_labels_on_punctured_folded_sat_scopes import punctured_domain_relations
+from recovering_original_clauses_from_repeated_query_evaluations import OriginalClauses
 from words_for_five_distinct_neighbors_of_a_repeated_sat_pair import repeated_pair_old_word
 
 
@@ -29,27 +30,48 @@ def odd_word_at_points(words, points):
     return result
 
 
-def calibrated_odd_exterior(packet, center):
-    """Compose saved local solutions at the same received center on a one-moving-triple chart."""
-    model = SharedRightCharacters(packet.counts.elements(), center)
-    if model.patched or any(len(allowed) != 7 for allowed in model.allowed.values()):
+def calibrated_right_tables(packet):
+    """Get all seven local named evaluations on each received one-moving-triple scope."""
+    scopes = {row: tuple(sorted(map(abs, row))) for row in packet.counts}
+    if not scopes or len(set(scopes.values())) != len(scopes):
         raise ValueError("the comparison requires one forbidden corner on each measured scope")
-    sections = {}
-    axes = {}
-    for row in packet.counts:
-        scope = tuple(sorted(map(abs, row)))
-        axes[row] = {v: i for i, v in enumerate(scope)}
-        sections[row] = model.right_labels([scope])
-    # Each local list has one or three elements. A singleton repeated three
-    # times still contributes once, as does the received gauge on every site.
-    size = max(map(len, sections.values()))
-    evaluations = {}
-    for j in range(size):
+    axes = {row: {v: i for i, v in enumerate(scope)} for row, scope in scopes.items()}
+    allowed = {}
+    names = {row: set() for row in scopes}
+    for row in scopes:
+        hole = sum(int(v < 0) << axes[row][abs(v)] for v in row)
+        allowed[row] = [v for v in range(8) if v != hole]
+    for row, edges in packet.triangles:
+        for edge, _ in edges:
+            names[row].update(edge)
+    for edge, row, _, _, _ in packet.probes:
+        names[row].update(edge)
+
+    tables = {row: {} for row in scopes}
+    padding = {}
+    for j in range(7):
         def bit(row, v):
-            points = sections[row]
-            return (points[j % len(points)] >> axes[row][v]) & 1
-        evaluations[j] = exterior_at_received_bits(packet, bit)
-    return odd_word_at_points(evaluations, tuple(range(size)))
+            return (allowed[row][j] >> axes[row][v]) & 1
+        word = exterior_at_received_bits(packet, bit)
+        for row, scope in scopes.items():
+            label = tuple(bit(row, v) for v in scope)
+            tables[row][label] = {v: word[v] for v in names[row]}
+        if j == 0:
+            padding = {v: word[v] for edge, _ in packet.padding for v in edge}
+
+    original = OriginalClauses(tuple(packet.counts.elements()), {},
+                               [tuple(enumerate(scope)) for scope in scopes.values()])
+    relations = [(scope, tables[row]) for row, scope in scopes.items()]
+    return original, relations, padding
+
+
+def calibrated_odd_exterior(packet, center):
+    """Use the production signed-axis lookup on the measured moving triples."""
+    original, relations, padding = calibrated_right_tables(packet)
+    bits = recovered_odd_exterior(original, relations, center, repetitions=1)
+    if padding.keys() & bits.keys():
+        raise ValueError("a calibration pad shares an evaluation address")
+    return padding | bits
 
 
 def numbered_calibrated_character_pairs(printed, *, old_word=None):

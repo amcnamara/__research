@@ -157,13 +157,20 @@ def insufficient_four_copy_rank():
 
 def traced_selection(printed, charts, direct):
     accepted = []
+    lookups = Counter()
     read = odd.numbered_calibrated_character_pairs
+    assemble = odd.recovered_odd_exterior
     def observe(*args, **kwargs):
         for chart in read(*args, **kwargs):
             accepted.append(chart.length)
             yield chart
 
-    with patch.object(odd, "numbered_calibrated_character_pairs", observe):
+    def trace_lookup(*args, repetitions):
+        lookups[repetitions] += 1
+        return assemble(*args, repetitions=repetitions)
+
+    with patch.object(odd, "numbered_calibrated_character_pairs", observe), \
+         patch.object(odd, "recovered_odd_exterior", trace_lookup):
         word, cost = odd.numbered_odd_character_word(printed, 4)
     best, digest, method = direct[0], direct[2], ("complete",)
     for length, _, _, scores, digests in charts:
@@ -174,7 +181,8 @@ def traced_selection(printed, charts, direct):
                 if value < best:
                     best, digest, method = value, digests[name][orientation], (name, length, orientation)
     assert literal_loss(printed, word) == cost == best and word_digest(word) == digest
-    return cost, method, tuple(accepted)
+    assert set(lookups) == ({1} if accepted else set())
+    return cost, method, tuple(accepted), dict(lookups)
 
 
 def compare(family, copies):
@@ -206,7 +214,7 @@ def compare(family, copies):
                 assert old["chosen"][0] == old["weighted"][0] == 1
                 assert scores["chosen"] == (967, 967) and scores["chosen-odd"] == (2, 2)
             assert direct[:2] == (977, (2, 4, 1, 0, 0))
-            assert selection == (2, ("chosen-odd", None, 0), (None, 1))
+            assert selection == (2, ("chosen-odd", None, 0), (None, 1), {1: 4})
             earlier = numbered_bank_pair(printed)
             assert tuple(literal_loss(printed, w) for w in earlier.words) == (16, 16)
             assert repeated_pair_triangle_words(printed) is None
