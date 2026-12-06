@@ -142,7 +142,7 @@ def triangle_rich_cubic(graph):
     result.add_nodes_from(graph)
     next_id = len(graph)
     triangles = []
-    for u,v in graph.edges:
+    for u,v in graph.edges():
         a,b = next_id,next_id+1
         next_id += 2
         result.add_edges_from(((u,a),(a,b),(b,v)))
