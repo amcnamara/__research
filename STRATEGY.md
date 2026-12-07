@@ -1,5 +1,7 @@
 # Research strategy
 
+The December 7 [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) gives the [robust auxiliary-oracle separation trial](FRONTIER.md#robust-auxiliary-oracle-separation-trial) first priority for up to two full research audits. Test the all-table gap and the cost of computing the decision bit with an adaptive classical reader.
+
 Give one of the existing lower-bound researchers sustained ownership of the [bipartite matching witness question](FRONTIER.md#sustained-bipartite-matching-assignment). Use the published construction for flagging eligible edges as a baseline. Test a gate allocation that can change the chosen matching twice within the same four-weight block and serves sparse and dense inputs in one circuit. Closing the one-NOT gap would settle whether an efficient circuit can attain the exact inversion budget at every size. A transfer from matching to SAT needs a separate argument. On the constructive SAT route, keep testing the original verifier on growing families missed by existing methods before investing in a stronger intermediate solver.
 
 Recover the two observed halves at each group and solve the affine site-switch and bank-sign equations on actual pairs before filling a prescribed parity fiber. Two independent bank bits, followed by one uniform parity correction when needed and exact conditional minimization, work even when all four-color opposition sections fail. [Acquired signed-bank repair](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
