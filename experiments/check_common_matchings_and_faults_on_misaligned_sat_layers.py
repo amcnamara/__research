@@ -132,6 +132,18 @@ def growing():
         assert 27*weak_price <= 32*n
         print("connected cells, named triples, granted best-18, exact return and conditional mean",
               k,len(rows),granted[0],0,weak_price,flush=True)
+        if k == 24:
+            rng = Random(73862)
+            names = [rng.sample(range(q),q) for _ in range(3)]
+            order = rng.sample(range(3),3)
+            switched = [tuple(names[s][row[s]] for s in order) for row in rows]
+            rng.shuffle(switched)
+            exact = common_layer_matching(q,switched)
+            mean = common_layer_matching(q,switched,weak_only=True)
+            granted = cheapest_layer_choices(repeated_layers(switched,*exact.shores))
+            assert (granted[0], measure(switched,q,mean.selection)[1],
+                    measure(switched,q,exact.selection)[1]) == (16,42,0)
+            print("renamed 24-cell input, granted 18 / conditional / exact deviations 16 / 42 / 0",flush=True)
 
 
 def physical(no):
