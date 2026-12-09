@@ -53,6 +53,24 @@ class ForwardProjectedRows:
         self.exact_clipped[key] = result
         return result
 
+    def offsets(self, rho, cutoff, margin, rng, failure, *, ignore=()):
+        trials = ceil(log(4/(rho*failure))/margin**2)
+        offsets = set()
+        anchors = range(self.size) if self.size<=trials else (
+            rng.getrandbits(self.width) for _ in range(trials))
+        list_failure = failure/(4*trials)
+        for y in anchors:
+            u,_ = self.forward(y)
+            if u in ignore:
+                continue
+            # On sampled rows, keep the wider half-cut list so a near-boundary hit survives.
+            if self.clipped_row is None and self.size>ceil(32*log(16*(self.width+1)/list_failure)/(cutoff/2)**4):
+                estimates = self.tables.row(False,u,cutoff/2,cutoff/8,list_failure,rng)
+                offsets.update(y^t for t,val in estimates.items() if abs(val)>=cutoff/2)
+            else:
+                offsets.update(y^t for t in self.second(u,cutoff,cutoff/8,list_failure,rng))
+        return offsets
+
     def labels(self, projection, rho, cutoff, margin, rng, *, failure=Fraction(1,32),
                bound=None, force_prefix=False):
         """margin lower-bounds the post-cut slice norm of each desired label; bound controls a cell."""
@@ -61,19 +79,7 @@ class ForwardProjectedRows:
         bound = 1/cutoff if bound is None else bound
         if not margin<=bound<=1/cutoff:
             raise ValueError("incompatible magnitude and slice bounds")
-        trials = ceil(log(4/(rho*failure))/margin**2)
-        offsets = set()
-        anchors = range(self.size) if self.size<=trials else (
-            rng.getrandbits(self.width) for _ in range(trials))
-        list_failure = failure/(4*trials)
-        for y in anchors:
-            u,_ = self.forward(y)
-            # On sampled rows, keep the wider half-cut list so a near-boundary hit survives.
-            if self.clipped_row is None and self.size>ceil(32*log(16*(self.width+1)/list_failure)/(cutoff/2)**4):
-                estimates = self.tables.row(False,u,cutoff/2,cutoff/8,list_failure,rng)
-                offsets.update(y^t for t,val in estimates.items() if abs(val)>=cutoff/2)
-            else:
-                offsets.update(y^t for t in self.second(u,cutoff,cutoff/8,list_failure,rng))
+        offsets = self.offsets(rho,cutoff,margin,rng,failure)
         answers = set()
         budget_per_eval = margin/(64*max(1,bound))
         cap = ceil(8/cutoff**2)
