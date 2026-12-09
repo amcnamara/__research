@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import replace
 from fractions import Fraction
 from functools import partial
+from itertools import repeat
 from math import comb, lcm
 
 from native_words_at_the_last_sat_temperature_after_a_private_message import LastCellNativeWords
@@ -165,13 +166,14 @@ class SharedSiteWords:
             raise ValueError("the shared counts violate the actual parity")
         return complete_shell_law(counts,len(self.cells),self.packing(counts))
 
-    def fill(self, shared, triple, rng):
+    def fill(self, shared, triple, rng, *, private_rngs=None):
         counts = [(shared & mask(s)).bit_count() for s in self.common]
         support = set(self.common[0]) | set(self.common[1])
         if shared & ~mask(support):
             raise ValueError("shared bits must refer to received common sites")
         out = self.incoming & self.pins
-        for cell, z in zip(self.cells, triple, strict=True):
+        sources = repeat(rng,len(self.cells)) if private_rngs is None else private_rngs
+        for cell, z, local_rng in zip(self.cells, triple, sources, strict=True):
             banks = [[i for i,_,_ in bank if i not in support]
                      for bank in (cell.bijection[:15],cell.bijection[15:])]
             choices = {(i,j): comb(len(banks[0]),i)*comb(len(banks[1]),j)
@@ -179,8 +181,8 @@ class SharedSiteWords:
                        if min(counts[0]+i,counts[1]+j) == z and (sum(counts)+i+j) % 2 == self.p}
             if not choices:
                 raise ValueError("a requested shell has no private word over the shared sites")
-            n0,n1 = weighted_choice(choices, rng)
-            vulnerable = shared | mask(rng.sample(banks[0],n0)) | mask(rng.sample(banks[1],n1))
+            n0,n1 = weighted_choice(choices, local_rng)
+            vulnerable = shared | mask(local_rng.sample(banks[0],n0)) | mask(local_rng.sample(banks[1],n1))
             left = cell.section ^ vulnerable
             right = sum(((left >> i & 1) ^ flip) << j for i,j,flip in cell.bijection)
             out |= left | right
