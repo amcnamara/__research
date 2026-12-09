@@ -1,5 +1,7 @@
 # Research strategy
 
+For exact numerical feedback on the measured planar SAT family, expose one pure site's preferred bit by changing its exterior value. Across four common endpoint settings the two banks have 14 and 15 remaining pairs. Trying the two values of its partner forces a strict derivative. Sites in disjoint neighborhoods can be measured together and recovered by bounded-integer subset sums, even when the oracle internally optimizes every private bit. [Polynomial decoder and information bound](branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
+
 To price an adaptive permission mask on all matchable boards, intersect it with the largest compatible missing graph at each leaf. The result must be a matching shared by every feasible completion. Verifying its at most n unknown entries reduces total matching decision to that transcript. On a sparse promise the largest compatible graph may be absent; compare the actual common mask to a named matching there. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
 
 The named Hall cost now separates one and two publicly unmatched pairs by an exact shared NOT at every dyadic side at least four. Both ranks use one decoder and the lower bound tolerates arbitrary words off the positive promise. The conditional P/NP route still requires a statement for unrestricted ordinary computation. [Two-deficit proof](branches/naming-a-hall-word-with-two-public-unmatched-pairs.md)

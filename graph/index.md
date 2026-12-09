@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. A pure exterior bit has a nonzero optimized derivative in at least one of eight fixed settings of an incident ordinary bank. Numerical measurements on simultaneously toggled independent bundles then give bounded integer subset sums. Their polynomial decoding transports the full native word and matches the transcript lower bound. [Signed reader, finite lower and both encodings](../branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
+
 Family 159. A permission mask on every matchable completion selects the same perfect matching throughout its transcript. Full real degree forces nearly all original matrix reads. Sparse graph promises can avoid a named output. The received selected file and the published hidden-histogram and shore files were compared on the same four signs. [Proof and raw replay](../branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
 
 The two-public-deficit Hall construction shares the threshold gates for exposed rows at both deficient ranks. Two surviving choices of old omission give a lower bound of ceil(3n/2)−1 positive runs. The linked ordered-host audit independently replayed three full side-twenty words of 22,286,376 clauses each. [Two public deficits](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md) · [Independent ordered-host audit](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)

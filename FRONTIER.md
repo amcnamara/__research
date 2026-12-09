@@ -227,6 +227,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+Optimized exterior feedback and full-word numeric feedback have the same sharp asymptotic query order on the registered planar sign family. The eight finite private-marker probes collapse to one optimized score. At 251 pivots eight optimized calls identify at most 5.6% of all even gauges, while the old eight complete-word queries identify all of them. The new construction uses freely chosen free parities during measurement and keeps all observed pins. [Inputs, distinct finite goals and original verifier](branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
+
 The original-entry selector now has sharp leading query constants of one on unrestricted matchable boards and one-half with a positive sublinear allowance of extra edges. At side four one extra allows an arbitrary mask in seven queries, while a named matching needs nine. These deterministic counts and the original one-file replay give a baseline for the issued bounded-error selection test. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
 
 Family 947 has a constructive price for changing the within-spin naming law. At registered repetition the signed-input intervention costs less than N/350+O(1) bits of relative entropy, while constant passage needs linear cost on typical pins. The optimal exponent for that known signed source remains open. [Exact envelopes and controls](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)

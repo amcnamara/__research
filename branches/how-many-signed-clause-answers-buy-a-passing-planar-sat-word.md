@@ -36,6 +36,8 @@ For literal signs, one selected occurrence for 29 sites per bundle and the even 
 
 ## Packing several hidden signs into one original loss
 
+When the oracle optimizes every pivot and private bit before reporting its integer, one can still recover all hidden flips in optimal query order. Eight exterior settings expose each pure site's preferred bit, and bounded integer subset sums identify many changes together. [Exterior-only reader and actual fixed-pin returns](recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
+
 Recover the template's numbered junctions and signed rail map. Each signed source literal \(x\) has a private marker \((x,r,z)\). Put every path vertex and the common anchor at zero in the reconstructed rail coordinates. Both implication clauses containing \(x\) are then true regardless of \(x\), as are those containing \(r\). Set each decoration to satisfy its two clauses. Each ternary path's closing pair of pads incurs exactly one failure. The default true \(r,z\) disable the marker. Setting both to false exposes the single literal \(x\). The default loss is \(30P\), independent of any exterior values. These operations lift through the certified signed map to fully specified physical words with the observed pins.
 
 In each free bundle at most one name has two signs. Omit it, or one arbitrary name if all are pure. Each of the other 29 sites has \(5R\) distinct markers with one common source sign. Set its trial value to satisfy that sign on the unperturbed file. To query a batch \(v_0,\ldots,v_{k-1}\) with \(k\le1+\lfloor\log_2(5R)\rfloor\), enable \(2^j\) of the private markers of \(v_j\). Every hidden input, in both print formats, returns the original full literal loss

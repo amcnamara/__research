@@ -1,5 +1,7 @@
 # Research state
 
+On a known cubic planar SAT template with hidden even sign changes, an oracle returning only the optimized loss of a proposed fixed-pin exterior determines a complete passing word in Θ(N/log(N+1)) calls. The algorithm decodes the whole hidden gauge in polynomial time. The two 251-pivot signed prints returned costs 85 and 84 at cutoff 705.9375. [Eight-context proof and numbered controls](branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
+
 An adaptive selector that must output one permission mask for every matchable missing graph needs at least n²−n original switch reads; n²−1 suffice. With a positive sublinear allowance of extra edges its optimal leading query cost is n²/2. At side four the exact unrestricted depth is twelve. On a diagonal with two extra missing cells a selected file passed where the shore and hidden-histogram files both failed. A one-switch repair admitted a fully scored Hall word. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
 
 With two publicly unmatched pairs, all remaining positive cross permissions can vary independently. A polynomial circuit names a Hall clique on either deficient rank and returns zero when the missing graph has a perfect matching. Its shared NOT count is optimal on every dyadic side at least four and on sides seven, twelve and twenty-three. Side three has an exact two-NOT selector. [Theorem and native replay](branches/naming-a-hall-word-with-two-public-unmatched-pairs.md)
