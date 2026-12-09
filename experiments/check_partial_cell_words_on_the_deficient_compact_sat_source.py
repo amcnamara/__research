@@ -41,6 +41,22 @@ def price(hist, u):
     return lo-55*eta-eta**2/(4*(1-eta)),hi+55*eta
 
 
+def check_raw_one_loss_cap(raw):
+    """Give every original numbered clause a separate relaxation, with total budget one."""
+    import z3
+    solver = z3.SolverFor("QF_FD")
+    sites = {v:z3.Bool(f"x{v}") for v in sorted({abs(lit) for row in raw for lit in row})}
+    exceptions = []
+    for i,row in enumerate(raw):
+        exception = z3.Bool(f"u{i}")
+        exceptions.append(exception)
+        solver.add(z3.Or(exception,*(sites[v] if v>0 else z3.Not(sites[-v]) for v in row)))
+    solver.add(z3.AtMost(*exceptions,1))
+    assert solver.check()==z3.unsat
+    print("unrestricted original loss at most one: unsatisfiable",len(sites),len(raw),
+          z3.get_version_string(),flush=True)
+
+
 def best_immovable_packing(model, initial):
     """Maximize the number of further disjoint triples on each remaining component."""
     chosen = set(initial)
@@ -184,6 +200,7 @@ def folded_traces(result, words):
 def source_only_42():
     q,triples,_ = cyclic_rows(forced_odd_triangles())
     raw,_ = transformed(printed_rows(q,triples),Random(26))
+    check_raw_one_loss_cap(raw)
     result = partial_matching_word(raw)
     model = result.cells.model
     assert result.deficiency==2 and result.histogram==(3400,2,0)
