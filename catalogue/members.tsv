@@ -12429,3 +12429,4 @@ experiments/check_joint_matching_and_hall_witnesses.py	040
 experiments/check_three_inversions_for_optional_joint_certificates.py	040
 lean/HallCliqueDiagonalCertificate.lean	040
 decision/one-circuit-for-both-named-matching-and-hall-certificates	040
+decision/named-hall-and-matching-certificates-on-a-fixed-public-host	040
