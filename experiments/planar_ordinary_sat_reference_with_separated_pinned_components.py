@@ -138,7 +138,10 @@ class BufferedBundleWords:
         return Fraction((1<<lifts)*self.scalar*self.spins.mass(),self.weight.denominator**self.rows)
 
     def draw(self, rng):
-        spins = self.spins.draw(rng)
+        return self.lift(self.spins.draw(rng),rng)
+
+    def lift(self, spins, rng):
+        """Fill every free named bit uniformly at the supplied bundle parities."""
         word = (rng.getrandbits(self.sites) & ~self.pinned) | self.fixed_word
         for i,bit in self.pivots.items():
             if parity(self.bundles[i] & word) != spins[i]:
