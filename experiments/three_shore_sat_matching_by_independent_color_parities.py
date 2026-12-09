@@ -107,7 +107,7 @@ def compact_matching_word(received, *, solver=ranked_matching):
     return decision, word
 
 
-def select_on_chart(chart, *, solver=ranked_matching):
+def select_on_chart(chart, *, solver=ranked_matching, require_perfect=True):
     """Use actual recovered names. Forced sites can be restored after matching."""
     reduced = propagated(chart.scopes, {})
     if reduced is None:
@@ -128,7 +128,7 @@ def select_on_chart(chart, *, solver=ranked_matching):
     if decision.selection is None:
         return decision, None
     fixed.update({v: int(e in decision.selection) for e, v in enumerate(names)})
-    if any(sum(fixed[v] for v in row) != 1 for row in chart.scopes.values()):
+    if require_perfect and any(sum(fixed[v] for v in row) != 1 for row in chart.scopes.values()):
         raise AssertionError("selected triples disagree with the incoming signed chart")
     return decision, fixed
 
