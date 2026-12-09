@@ -59,6 +59,14 @@ theorem common_rows (rows : List R) (cols : List C) (e : R → C → Prop)
   have hi := bound (fun i => p i ∧ q i)
   omega
 
+/-- A retained triple of the four old terminals omits an endpoint of one
+of the two candidate diagonal edges. Inserting that edge preserves the word. -/
+theorem some_diagonal_avoids (r₀ r₁ c₀ c₁ : Bool)
+    (one_omitted : !(r₀ && r₁ && c₀ && c₁) = true) :
+    (r₀ && c₀) = false ∨ (r₁ && c₁) = false := by
+  cases r₀ <;> cases r₁ <;> cases c₀ <;> cases c₁ <;> simp_all
+
+#print axioms some_diagonal_avoids
 #print axioms supermodular
 #print axioms common_rows
 end BlindHallIntersection
