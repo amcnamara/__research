@@ -40,6 +40,8 @@ The second iteration gives a uniform deterministic simulation under P = BQP at D
 
 ## Sustained bipartite matching assignment
 
+**Actual Hall-clique names at `759081d2`.** At side 17 the positive-permission circuit uses eight NOTs and 254 rank levels. At side three the exact three-NOT budget includes all named SAT bits on either padding. A common supplied maximum matching on two hosts can require different unique vertex words. The full fixed-host optimum at side four lies between three and four NOTs. [Heavy-vertex reconstruction and original words](branches/naming-a-hall-clique-on-positive-cross-permissions.md)
+
 **Maximum-cardinality output at `80ad6795`.** Both sides of the inversion bound coincide at eight for side twelve and on an infinite family where perfect matching or zero uses one fewer. On every three-by-three matrix a three-NOT selector returns an actual maximum. A uniform construction at the smaller budget remains open on the other sides where the general integer bounds differ. [Deficient inputs and signed circuit](branches/the-inversion-price-of-a-maximum-cardinality-bipartite-matching.md)
 
 **Total named output at `fa1cce96`.** The same budget also gives the decision bit and an all-zero named word on every NO input. The independent all-input partial-matching lemma justifies positive row coverage, including on a square with two isolated vertices and no surviving forest values. The decision-only lower does not follow from the witness bound. [Positive row coverage](branches/total-named-matching-search-by-positive-row-coverage.md)

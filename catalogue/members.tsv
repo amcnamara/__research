@@ -4543,6 +4543,11 @@ experiments/check_total_matching_witness_from_positive_row_coverage.py	040
 lean/TotalMatchingRailSoundness.lean	040
 decision/total-named-matching-search-with-zero-on-infeasible-graphs	040
 decision/maximum-cardinality-named-matchings-on-deficient-positive-inputs	040
+branches/naming-a-hall-clique-on-positive-cross-permissions.md	040
+experiments/naming_hall_cliques_on_positive_cross_permissions.py	040
+experiments/check_named_hall_cliques_on_positive_cross_permissions.py	040
+lean/HallCliqueSparseExcess.lean	040
+decision/naming-a-hall-clique-on-the-positive-cross-permission-host	040
 branches/the-largest-parity-sector-of-a-planar-cubic-sat-network.md	1116
 branches/the-leading-full-moment-in-the-critical-failure-degree-window.md	1117
 branches/the-logarithmic-histogram-threshold-under-uniform-shuffling.md	1118
