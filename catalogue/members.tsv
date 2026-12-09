@@ -12561,3 +12561,8 @@ experiments/check_named_quadratic_collision_rows_and_projected_sat_words.py	2200
 experiments/reading_projected_phase_words_with_quadratic_collision_rows.py	2200
 lean/ProjectedTwoPhaseFourierMass.lean	2200
 passage/1c765ee882cd1101	947
+branches/hall-witness-switches-on-ordered-triangular-block-hosts.md	040
+experiments/hall_runs_on_ordered_triangular_blocks.py	040
+experiments/check_hall_runs_on_ordered_triangular_blocks.py	040
+lean/HallCliqueConnectedFamilies.lean	040
+decision/hall-witness-switches-on-ordered-triangular-block-hosts	040

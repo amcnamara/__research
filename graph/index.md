@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. For the side-four Hall clique, an aligned double puncture keeps one certified block positive while arbitrary companions lose all their local reports. This extends the extra positive run to every ordered product of full four-blocks. The inherited side-five lower matches the ordinary clique upper. [Product descent and paid rank decoder](../branches/hall-witness-switches-on-ordered-triangular-block-hosts.md)
+
 The [independent quantum marginal audit](../branches/which-quantum-pivot-marginals-have-one-classical-implementation.md) extends the `be55a502` full-star POVM argument and the signed `5035358f`/`38d866ee` classical derivatives. Local weighted projections and the operator Hessian yield a collision bound without a shared spectral-label simulation. The two-source star counterexample and original signed file replays separately test joint realization and native costs.
 
 Family 1794. Tests with one true triple recover the three local choices across cyclic SAT ports and a perfect global word. A positive fraction of disjoint triangles produce spurious currents in both affine spaces. Signed LP witnesses, original prices and a connected exact negative give the control cases. [Original folded verifier and named matching](../branches/positive-triple-probes-on-cyclic-three-shore-sat-matchings.md)
