@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The original signed-fork verifier and named parity-path reader feed the [pivot–pair rectangle correction](../branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md). Its local bounded-corruption estimate restores the signed row targets; binary elimination and true pivot recompletion then produce both full assignments. An exterior parity cycle supplies an independent consistency condition.
+
 The [side-four Hall lower and selector](../branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md) use the positive permission relation of `02080cd3`. Full predecessor constraints refute all eight-run selectors. The rank recurrence, an explicit nine-run table and shared level flags compile the attaining circuit. Both its vertex rails and its printed permission witnesses were independently scored.
 
 **December 7 arithmetic statements.** Use the archive digest, file and conjunct in the [external dependency record](../FRONTIER.md#december-7-number-theory-announcement). In particular `SkolemProblem.lean`, `SkolemDecidable` asserts a computable zero test and its proof is unpublished. The [SAT clock reduction with supplied least period](../branches/sat-zero-detection-with-the-least-period-given.md) is unconditional. The distinct conditional target is a uniform polynomial-time quantum zero test on its image. The abelian sign test uses the earlier November Dirichlet result. [Cyclotomic sign density and dependencies](../branches/cyclotomic-sign-density.md)

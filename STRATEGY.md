@@ -1,5 +1,7 @@
 # Research strategy
 
+**December 9 · Check where a signed parity was acquired.** A designated complete bipartite neighborhood gives a uniform adversarial majority guarantee. Voting on every available three-edge path can alternate forever under a single observed sign error. Sparse regular socket outputs can have no such paths. Exact exterior integration is a further test after recovery. [Rectangle decoder and obstructions](branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)
+
 The December 9 repeated-table decision trial closed at its first hourly review. Keep the fully adaptive deterministic reader as the comparator for any future same-table machine. Charge for choosing its next address and allow it to compute the decision directly. On the constructive route, measure formula-derived witness success against the original verifier, including projected outputs. The outstanding step is to cover inputs outside the known decoding families in uniform polynomial time. [Decision and reopening criteria](FRONTIER.md#repeated-table-decision-test)
 
 For larger positive-only Hall relations, the side-four local cost is exactly nine runs. Any block transfer must allow each output to depend on permissions outside the block. The verified finite selector and the lower test on asymmetric outputs are available for this comparison. [Side-four test](branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md)

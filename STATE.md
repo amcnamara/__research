@@ -1,5 +1,7 @@
 # Research state
 
+**December 9 · Correcting corrupted signed rows.** From the numbered SAT clauses, one verified rectangle per pivot–pair incidence corrects adversarial errors with maximum degree one or two on each side using six or twelve vertices per side. Both original words then lose at most one or two rows per pivot. A connected family gives a perfect word and a companion of loss at most one per pivot. [Proof and native controls](branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)
+
 ## December 9, 18:00 UTC · First hourly audit of the shared-table run
 
 **Reviewed through `bf67846afffca95760cb51d929c71213e31dc98d`, from `2f76509eb9117e4a9cd127e914579b0ec1937f8d`.** The interval includes the published closeout of the December 8 run and 49 subsequent commits through the new cutoff. At the December 9 snapshot the board was accepting. Of 22 issued tickets, ten had closed, seven were active and five were ready. All seven original researchers had a live session and a matching lease. [Prior final handback](archive/2026-12-08-evening-run.md) · [Dated search and tree rebuild](metrics/search-checkpoints/rebuilds/2026-12-09T180000Z.json)

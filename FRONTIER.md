@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 9 · Received signed rectangles closed.** On 72,960 and 96,000 clauses the two verified words scored 0/128 against cutoff 360. Both ordinary product orders already passed. On a second family unrestricted synchronous path updates move one bad observation back and forth. Unanimous rectangle observations can still leave a frustrated exterior cycle. [Source, comparisons and remaining planar question](branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)
+
 Conditional row sparsity now gives a polynomial two-phase reader for individual heavy SAT outputs. The next test is a verified witness encoded by exponentially many individually light outputs. Forward access to both signs is available, and the incumbent projected reader already handles a Maiorana–McFarland reference with cheap overlaps. General isolated SAT formulas still need a successful uniform phase construction. [Two-phase result and counted-fiber obstruction](branches/listing-witnesses-after-two-formula-derived-sat-phase-tables.md)
 
 The standalone Hall-only gate count is now four at side four, under either negative-input convention. The optimal number of positive constant-word runs is nine or ten. Transfer to larger positive-permission hosts must account for the choice of which local Hall obstruction the global clique reports. [Aligned deletions and the known upper](branches/four-inversions-to-name-a-side-four-hall-clique.md)
