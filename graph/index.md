@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Families 085, 413 and 2158. A subnormalized amplitude calculation identifies the one or three decisive terminals from polynomial backward supports at each cut. Independent reset rows admit a different reconstruction under P = BQP. A later half split fixes the product of all earlier on-path probabilities and permits one revisit to the row containing the missing sibling. [Coherent algorithm](../branches/sparse-coherent-simulation-of-robust-terminal-oracle-bits.md) · [Three-exit proof and Lean step](../branches/recovering-the-third-exit-of-a-robust-fresh-oracle-walk.md)
+
 Families 085 and 413. Exact-degree bounds on one programmable time bank and operator-norm packing of suffix effects combine with a two-completion sampling argument. A capped backward search of succinct row masks makes distinguishing-address lookup uniform under P = BQP. This handles persistent quantum memory of dimension squared O(log n) and broad temporary scratch. [Proof and executable controls](../branches/finding-distinguishing-oracle-addresses-through-a-small-quantum-memory.md)
 
 Families 1794 and 1878. Odd occupancies on q colors sum to q in a two-shore perfect matching. A basis of r color parities gives an exact 3^r-branch receiver. One binary row decides connected prints where the smallest real dimension grows as k and the earlier cardinality slack is 5k. [Signed matching construction](../branches/independent-color-parities-in-a-received-three-shore-sat-matching.md)
