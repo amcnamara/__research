@@ -8,6 +8,8 @@ The first disjoint-star coupling now certifies every simple free graph of maximu
 
 ## Robust auxiliary-oracle separation trial
 
+Centering the true suffix effects at half the identity reduces the class and greedy packing bases to 4 and 9 at the same dimension exponent. Winter’s mixed-state identification codes attain exponentially many gapped columns in the square of the dimension at the geometric level. A uniform, low-query generator for all time-bank inputs is an additional requirement. [Audit and prior identification theorem](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)
+
 The three-equal-exit case is resolved for independent reset rows with logarithmic-degree local decision tests under P = BQP. The same constructor handles routing tables that switch to a heavy exit. A shared bit can change the branching position on otherwise legal tables, and the independent completions then admit a middle probability. The persistent-memory and repeated-bank cases have different hypotheses. [Proof and received controls](branches/recovering-the-third-exit-of-a-robust-fresh-oracle-walk.md)
 
 The target is one uniform polynomial-time quantum machine whose acceptance probability is at most $1/3$ or at least $2/3$ for every ordinary input $x$ and every Boolean table $A$. Seek a single table $A_*$ on which every deterministic polynomial-time machine with access to that same table gives a wrong answer on some $x$. The project’s joint-collapse simulation would turn such a witness into a proof of $\mathrm P=\mathrm{BQP}\Rightarrow\mathrm P\ne\mathrm{NP}$. The witness remains open. [Simulation criterion](branches/a-robust-quantum-oracle-separation-would-decide-the-conditional-objective.md)

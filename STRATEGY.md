@@ -1,5 +1,7 @@
 # Research strategy
 
+Use a common future for both current rows in the relevance test. A scalar rounding error can accumulate across 48 nominal identities if propagated in place of a legal suffix. Reestimating the full representative maintained the decision with 36 unequal matrix merges in the independent check. [Noncommuting memory and numerical controls](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)
+
 Testing further permission masks cannot yield a polynomial static portfolio for arbitrary matching supergraphs. Even a connected uniquely matched triangular family needs n! of them. A stronger transfer must change what a fixed proof can compute from the protected rows. Quadratic raw access already permits an adaptive selector to compute a matching. [Exact mask price and recipient model](branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)
 
 An affine component relation in a projected three-shore matching can now be acquired with all its lifts in expected \(2^r\operatorname{poly}(|E|)\) work at local rank \(r\). Deterministic fallback gives a correct table on every run. Three attainable points can omit exactly the required parity even at rank two. The next received-input test asks which such relations encode a cubic edge-coloring that a bipartite graph algorithm can recover. [Affine matching result and three-point obstruction](branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
