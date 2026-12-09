@@ -17,6 +17,7 @@ from check_three_shore_kernel_words_on_the_original_sat_print import (
 from check_the_occurrences_and_words_of_the_signed_rainbow_reduction import complete_native
 from check_unconditioned_three_occurrence_native_sources import literal_score, transformed
 from inverting_the_fifteen_copy_fixed_phase_matching_print import small_or_binary_selection
+from matching_projected_tables_on_numbered_sat_squares import matching_bits
 from minimizing_planar_fano_bands import Factor, eliminate
 from pair_multiplicities_and_nearest_profiles_on_compact_sat_matchings import (
     compact_multiplicity_word, tables_for_projection,
@@ -281,6 +282,60 @@ def split_torus(side):
     return base
 
 
+def balanced_connector_control(count):
+    graph,external = triangle_host(nx.complete_graph(4))
+    for u,v in sorted(external)[:count]:
+        start = len(graph)
+        graph.remove_edge(u,v)
+        graph.add_edges_from((start+i,start+3+j) for i,j in product(range(3),repeat=2) if (i,j)!=(0,0))
+        graph.add_edges_from(((u,start),(v,start+3)))
+    q,triples,_ = joined_cells(graph)
+    raw,_ = transformed(printed_rows(q,triples),Random(1037))
+    model = RainbowSource(raw)
+    rows,signatures,_ = kernel_signatures(model.triples,q)
+    labels = {s:i for i,s in enumerate(sorted(set(signatures)),1)}
+    names = [labels[s] for s in signatures]
+    n = len(labels)
+    tests = exact_one_tests(rows,names,{})
+    freq = Counter(v for scope in tests for v in scope)
+    high = {v for v,f in freq.items() if f>2}
+    assert len(high)==count and all(freq[v]==4 for v in high)
+    assert kernel_matching(q,model.triples).status==rational_matching(q,model.triples).status=="above two uses"
+    if count==1:
+        # On the actual quotient, test whether either pair of names can still be identified by two box pins.
+        equations = [tuple(v-1 for v in scope) for scope in tests]
+        assert all(certified_lp_pair(equations,n,i,j) or certified_lp_pair(equations,n,j,i)
+                   for i,j in combinations(range(n),2))
+
+    parts = nx.Graph()
+    parts.add_nodes_from(tests)
+    for v in freq.keys()-high:
+        incident = [scope for scope in tests if v in scope]
+        parts.add_edges_from(combinations(incident,2))
+    outer = dict(tests)
+    saved = []
+    for scopes in nx.connected_components(parts):
+        boundary = set().union(*scopes) & high
+        if len(scopes)!=6 or len(boundary)!=1:
+            continue
+        g, = boundary
+        local = {scope:tests[scope] for scope in scopes}
+        lifts = [matching_bits(n,local|{(g,):{(value,)}}) for value in (0,1)]
+        saved.append((g,set().union(*scopes)-{g},lifts))
+        for scope in scopes:
+            del outer[scope]
+    bits = matching_bits(n,outer)
+    for g,local,lifts in saved:
+        bits.update({v:lifts[bits[g]][v] for v in local})
+    assert len(saved)==count and all(tuple(bits[v] for v in s) in opts for s,opts in tests.items())
+    selected = {e for e,v in enumerate(names) if bits[v]}
+    word = model.old_word(selected)
+    assert literal_score(raw,word)==0
+    results = [complete_native(raw,word,decorated) for decorated in (False,True)]
+    assert [r[2] for r in results]==[0,0]
+    print("unchanged boundary matching on tubes",len(raw),n,count,results,flush=True)
+
+
 if __name__=="__main__":
     local_certificates()
     assert positive_case(None,set(),2990,small=True)
@@ -290,3 +345,5 @@ if __name__=="__main__":
     base = split_torus(3)
     positive_case(base,set(range(0,len(base),2)),2991)
     inconsistent_cycle()
+    for count in (1,3):
+        balanced_connector_control(count)
