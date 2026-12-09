@@ -158,6 +158,86 @@ def scope_and_loss_checks():
     assert Fraction(3,8)**8 < threshold and 8*75*1578 == 946800
 
 
+def bank_checks():
+    from bank_conflicts_on_received_numbered_sat_stars import fit_bank_conflicts, signed_banks
+    from check_weighted_majority_on_one_joined_signed_sat_print import diagnostic_frames
+    from choosing_pivot_polarities_before_exterior_pairs import pair_clauses
+    from direct_native_costs_on_pooled_numbered_sat_stars import ordered_star_signature, pool_stars
+    from reading_signed_sat_multiplicities_with_two_calibrated_banks import occurrence_edges, read_packet
+
+    tested = 0
+    for swapped,votes,asymmetric in product((False,True),repeat=3):
+        frames,_ = diagnostic_frames(swapped,frequency_votes=votes)
+        ordinary = ordinary_rows(tuple(enumerate(frames)))
+        stars = {}
+        for i in range(len(frames)):
+            rows = ordinary[30*i:30*(i+1)]
+            p = abs(rows[0][0])
+            stars[p] = [(-j if (i//2+i%2)%3==0 else j,a,b) for j,a,b in rows]
+        coords = {abs(x):(abs(x),0) for star in stars.values() for row in star for x in row[1:]}
+        packet = read_packet(stars,coords)
+        edges,markers,_,_,anchors,roles,_,larger = occurrence_edges(stars,coords)
+        assert not larger
+        ordered = {p:ordered_star_signature(star,coords) for p,star in stars.items()}
+        owners = {}
+        for p,sig in sorted(ordered.items()):
+            owners.setdefault(min(sig,sig[::-1]),p)
+        ids = {sig:i+1 for i,sig in enumerate(sorted(set(ordered.values())))}
+        weights = {p:1+((7*(i if asymmetric else i//2)+1)%5) for i,p in enumerate(stars)}
+        factors = pool_stars(((star,weights[p]) for p,star in stars.items()),coords,keep_bank_order=True)
+        charge = sum(weights[p]*roles[owners[min(sig,sig[::-1])]] for p,sig in ordered.items())
+        fit = fit_bank_conflicts(factors)
+        assert fit is not None and fit.errors <= charge
+        formula = pair_clauses(signed_banks(factors))
+        names = sorted({abs(v) for row in packet.counts for v in row})
+        frames_by_owner = {p:(p,0) for p in names}
+        frames_by_owner.update({p:(v,shift) for p,(_,v,shift) in anchors.items()})
+        for edge,entries in edges.items():
+            if edge in markers or len(entries)==1:
+                continue
+            c,h = sorted(entries,key=lambda r:r.owner not in anchors)
+            v,shift = frames_by_owner[c.owner]
+            observed = (v,1^c.bank^shift^h.bank)
+            assert frames_by_owner.setdefault(h.owner,observed) == observed
+
+        # Enumerate the physical weighted price on each isolated pair or triangle
+        # for all 512 different shared old assignments on this received example.
+        blocks = [tuple(e for e,_ in primary) for _,primary in packet.triangles]
+        blocks.extend((edge,) for edge in edges if edge not in markers)
+        owner_weight = Counter()
+        for p,sig in ordered.items():
+            owner_weight[owners[min(sig,sig[::-1])]] += weights[p]
+        loss_sum = 0
+        for values in product(range(2),repeat=len(names)):
+            bits = dict(zip(names,values,strict=True))
+            z = {p:bits[v]^flip for p,(v,flip) in frames_by_owner.items()}
+            actual = {}
+            for signature,selector in ids.items():
+                canonical = min(signature,signature[::-1])
+                actual[selector] = z[owners[canonical]] ^ (signature != canonical)
+            assert all(any(actual[abs(v)]==(v>0) for v in row) for row in formula)
+            loss = 0
+            for block in blocks:
+                demands = []
+                for e in block:
+                    activated = [r for r in edges[e] if z[r.owner]==r.bank]
+                    signs = {r.parity for r in activated}
+                    assert len(signs)<=1
+                    demands.append((e, next(iter(signs),0),sum(owner_weight[r.owner] for r in activated)))
+                if len(block)==1:
+                    continue
+                sites = sorted({v for e in block for v in e})
+                options = []
+                for b,c in product(range(2),repeat=2):
+                    word = dict(zip(sites,(0,b,c),strict=True))
+                    options.append(sum(w for (u,v),s,w in demands if word[u]^word[v]!=s))
+                loss += min(options)
+            loss_sum += loss
+            tested += 1
+        assert 24*loss_sum <= 2**len(names)*charge
+    print(tested,'received calibrated bank orientations and weighted optimum comparisons',flush=True)
+
+
 def proper_checks():
     for n,rows in (small_tables(),cubic_tables(3)):
         *_,encoding = old_source(n,rows)
@@ -174,6 +254,14 @@ def proper_checks():
             assert candidate is None or source.cost(candidate) > 0
         previous = {'fixed':priced_fork_word(counts,1,fixed_basis=True),
                     'request':distinct_or_safe_word(counts),'majority':majority_word(counts.elements())}
+        # In the generating gauge the two low occurrences vote positive at
+        # every clause port; at most two of its three high occurrences vote negative.
+        majority = majority_word(encoding.rows)
+        for c in range(len(encoding.original)):
+            for j in range(3):
+                _,_,signal,port,_,_ = encoding.links(3*c+j)
+                assert majority[signal] == majority[port] == 1
+        assert source.cost(previous['majority']) >= len(encoding.original)
         print('Recovered proper factors',len(encoding.rows),record,
               {name:source.cost(word) for name,word in previous.items()},flush=True)
 
@@ -203,11 +291,49 @@ def receive(path):
     print('Received',path.name,pair.method,pair.costs,hashes,flush=True)
 
 
+def both_bank_files(folder):
+    from hashlib import file_digest
+    import numpy as np
+    from bank_conflicts_on_received_numbered_sat_stars import fit_bank_conflicts
+    from direct_native_costs_on_pooled_numbered_sat_stars import pool_stars
+    from numbering_and_sibling_pairs_on_both_native_sat_printers import full_block_quotients, opposite_first_exterior
+    from packed_numbered_words_on_physical_sat_conflicts import PackedNative
+
+    previous = None
+    for name,(clauses,digest) in FILES.items():
+        path = folder/name
+        with path.open('rb') as stream:
+            assert file_digest(stream,'sha256').hexdigest() == digest
+        wire = PackedNative(path)
+        assert len(wire.rows) == clauses and len(wire.raw.stars) == 73148
+        assert opposite_first_exterior(wire.raw)
+        if previous is None:
+            previous = wire.ordinary.copy()
+            (_,quotient), = full_block_quotients(wire.raw,(1,))
+            coords = quotient.coordinates
+            stars = (wire.raw.rows[30*i:30*(i+1)] for i in range(len(wire.raw.stars)))
+            factors = pool_stars(((star,1) for star in stars),coords,keep_bank_order=True)
+            fit = fit_bank_conflicts(factors)
+            assert fit is not None
+            names = np.unique(np.abs(wire.ordinary[:,1:]))
+            exterior = {int(v):fit.word[coords[v][0]]^coords[v][1] for v in names}
+            del fit,factors,coords,quotient
+        else:
+            assert np.array_equal(previous,wire.ordinary)
+        for flip in (0,1):
+            word,cost = wire.word(exterior,flip)
+            assert cost == 12040
+            print('Complete bank',name,flip,cost,packed_word_digest(word),flush=True)
+        del word,wire
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 5 and sys.argv[1] == '--emit':
         emit(Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] == '--receive':
         receive(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == '--both-banks':
+        both_bank_files(Path(sys.argv[2]))
     elif len(sys.argv) == 3 and sys.argv[1] in ('--bank','--compare'):
         from check_signed_cocircuit_extensions_on_numbered_sat import audit_native_file
         audit_native_file(Path(sys.argv[2]),FILES,'matching',
@@ -216,6 +342,8 @@ if __name__ == '__main__':
     elif sys.argv[1:] == ['--proper']:
         proper_checks()
         scope_and_loss_checks()
+    elif sys.argv[1:] == ['--calibrated-banks']:
+        bank_checks()
     else:
         truth_checks()
         geometry_checks()
