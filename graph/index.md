@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Independent Bernoulli effective fields have sharp worst-case recovery scales on the normalized original-vertex readout, with quadratic rare failure on bipartite inputs and linear rare failure on a mandatory-root family. The high-field limit can separate these graphs by a quadratic exponent. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
+
 Measured marker-bank transport can extend a signed old word through connected exterior pairs. Restricting ordinary odd equations to the large component already gives at most one residual failure per extra selector in the paired-copy example. [Native return and 43-index certificate](../branches/donated-sat-selectors-on-a-connected-signed-payload.md)
 
 Family 085. The independent mixed-state audit confirms the persistent-bank reader’s uniform common-suffix predicate. Full tomography on reachable and synthetic probes, followed by fresh estimation of retained suffixes, reproduced all current-bank relevant addresses. Winter’s geometric lower bound concerns unrestricted ensembles. [Proof and exhaustive tetrahedral channel](../branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)

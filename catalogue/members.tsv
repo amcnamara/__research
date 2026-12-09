@@ -4138,6 +4138,10 @@ decision/repair-scrambled-five-bundle-sat-banks-at-the-original-parities	947
 branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md	1878
 branches/the-inversion-cost-of-growing-punctures-on-canonical-sat-lists.md	040
 branches/the-original-independent-set-after-uniform-buffered-sat-frames.md	947
+branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md	947
+experiments/check_independent_field_errors_on_original_planar_sat_vertices.py	947
+lean/OneFieldInTheBufferedPlanarEdge.lean	947
+decision/price-independent-field-errors-in-the-original-planar-sat-readout	947
 experiments/repairing_named_parity_fibers_at_the_original_sat_verifier.py	947
 experiments/check_uniform_frame_buffered_sat_parity_fibers.py	947
 decision/retain-all-spin-fibers-under-uniform-buffered-sat-frame-averaging	947

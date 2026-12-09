@@ -1,5 +1,7 @@
 # Research strategy
 
+Use the clean-frame event for polynomial repetitions at independent field rate η=O(log n/n) when an exact per-frame source is supplied. Distinguish availability of that source from the success of deleting original vertices. The finite rates can have nonmonotone success even with every separate frame exactly normalized. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
+
 Park marker-donation transport on payloads that satisfy the ordinary odd equations after deleting their small exterior components. Even a strict obstruction to both optimal uniform bank completions can coexist with a passing signed word from this cheaper fit. [Stress matrix and native replay](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
 
 Use a common future for both current rows in the relevance test. A scalar rounding error can accumulate across 48 nominal identities if propagated in place of a legal suffix. Reestimating the full representative maintained the decision with 36 unequal matrix merges in the independent check. [Noncommuting memory and numerical controls](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)

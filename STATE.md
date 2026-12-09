@@ -1,5 +1,7 @@
 # Research state
 
+Independent field errors in the normalized buffered planar SAT source permit deletion-only recovery of an old maximum independent set with bounded probability through ηn=O(1), and inverse-polynomial probability through ηn=O(log n). Both scales are necessary for a guarantee on all original graphs. A cubic bipartite graph tolerates every single field error at ground energy. A simple nonbipartite family has mandatory original vertices and linear rare-error loss. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
+
 A connected signed SAT payload with all 29 extra pairs per selector can be completed from a measured marker donation. On the two original files an affine fit that erased the small exterior components already returned 15/15, against the strict cutoff of 196.875. [Both received words and the fixed-bank comparison](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
 
 The independent common-suffix audit reproduced every named decision on 4,096 noncommuting qubit inputs and all 585 sparse prefixes. Thirty-six numerically unequal effect merges preserved the decision, including when unreachable probes had intermediate probabilities. The parent’s persistent-memory guarantee stands under P = BQP. [Exact audit and scope](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)

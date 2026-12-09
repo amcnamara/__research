@@ -1,5 +1,7 @@
 # Research frontier
 
+The independent-field pilot chosen in edaa9ab6 established the bounded and inverse-polynomial recovery scales for the delete-only original readout. Rare failure on connected cubic bipartite graphs is quadratic in n·min(η,1−η), up to thermal error. Mandatory roots give linear rare failure on other planar graphs. The number of additions needed on a particular contaminated sample remains a separate question. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
+
 One donated marker per selector supports a global parity solve on a connected payload. On the proposed stress family the data rows already have a passing affine completion without any donation; larger prints of this design have been retired. [Exact signed input test](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
 
 The complete signed cubic matched-table family has a perfect answer where the specified fixed-basis nearest words exceed the original cutoff. Isolated pairs and frustrated marker triangles already guarantee passage to the public bank; a payload beyond those components is needed for a new finite bank failure. [Proof, scope and original files](branches/matching-the-projected-tables-of-signed-sat-squares.md)
