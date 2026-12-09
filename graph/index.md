@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The 18-mask certificate for aligned double punctures, the companion deletion game and Hall’s theorem give a perfect matching of expensive single punctures. A separate tag-return argument prices unrestricted within-block dependence. Lean checks the synchronized descent at trust zero. [Proof and physical circuit trace](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
+
 Family 947. The conditional bank-price formula and the two-bundle exact counter bound each fixed exterior on the even gauge orbit. Transcript counting gives the lower bounds. The additive five-row marker identity and binary positional weights attain the numeric query rate. [Native oracle proof and formal statements](../branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
 
 Family 159. A cross-row positive clause becomes unit when it uses the real pair in each double row and one additional pair in a singleton. A wrong collision in a one-double-per-color file yields an all-denied four-product clause with no eligible pivot. This transports perfect hashing in both directions on the original host. [Proof and original comparisons](../branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)

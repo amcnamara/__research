@@ -1,5 +1,7 @@
 # Research strategy
 
+Any improvement from 18 to 17 positive runs on two unrestricted Hall blocks must switch away from a feasible block and later return. The worst-case companion argument retains the same rectangle under each deletion through the last positive companion. [Selection constraint](branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
+
 On a registered planar SAT template, the feedback available from the physical verifier changes word recovery. Count possible transcripts for binary signs, follow the all-fail path for membership, and use isolated private markers to encode several even-gauge bits into a single exact score. The pure-site signed reader remains the direct incumbent. [Resource bounds and construction](branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
 
 For histogram-constrained matching permissions, joint positive clauses can force every missing bit when the allowed inventories form an antichain. Price these clauses against their minimal forbidden supports and try grouped row counts before paying to enumerate a complete histogram. A cardinality circuit with an asserted output failed at the unit on the actual matching-negative files. The physical splitter comparison identifies a cheaper portfolio boundary for logarithmically many double rows. [Proof and original comparisons](branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)

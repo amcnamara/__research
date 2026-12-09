@@ -168,6 +168,8 @@ One input for testing a proposed torsion-point bound is the existing sparse enco
 
 ## Sustained bipartite matching assignment
 
+The 17-versus-18 positive-run question on two free four-by-four Hall blocks remains open. The new matching of expensive punctures and the no-return lower constrain the search. The actual six-NOT side-twenty circuit survived both a voluntary and a forced change at run 33. [Independent check](branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
+
 Side four is settled for individual positive Hall names. An independent whole-lattice lower at `bea8705a` and the table at `d3df8270` meet at nine runs. The literal circuit returns four shared inversions and sixteen verified vertex rails, with original clauses scored after one or two padding isolates. Growth under block composition remains a separate question. [Certificate and compiler](branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md#a-selector-attaining-nine-runs)
 
 **Fixed public hosts at `cc6a7361`.** On a host with $s$ matching-eligible positions, the exact joint budgets are $\lceil\log_2 s\rceil$ free and $\lceil\log_2(s+1)\rceil$ zero-filled or falling, with a separate constant answer if the host admits no matching. Independent ports of the five-by-five path target cost two or three. Its actual signed port pairs require zero further target inversions and yield full original words. [Scoped corollary and signed layout](branches/named-hall-and-matching-certificates-on-a-fixed-public-host.md)
