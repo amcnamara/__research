@@ -58,10 +58,9 @@ def clique_omissions(graph):
     return omitted
 
 
-def split_numbered_file(path, side=6, *, incumbent=None):
+def split_numbered_file(path, side=6):
     """Retain the better two native scores from the original and clique-separator entries."""
-    if incumbent is None:
-        incumbent = ordered_numbered_file(path,side)
+    incumbent = ordered_numbered_file(path,side)
     try:
         candidate = ordered_numbered_file(path,side,planarizer=clique_omissions)
     except ValueError as error:

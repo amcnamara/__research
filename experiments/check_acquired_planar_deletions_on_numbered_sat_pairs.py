@@ -137,7 +137,7 @@ def literal_files(folder, tiles):
                     assert k==14*4*tiles
                 records.append((bank,label,k,A,trial.cutwidth,trial.field_bound,trial.fixed_costs))
         prior = ordered_numbered_file(file)
-        result = split_numbered_file(file,incumbent=prior)
+        result = split_numbered_file(file)
         def scored(record):
             return tuple(word.score(wire.rows) for word,_ in record[2])
         printed = tuple(iter_unpack('<iii',wire.rows))
