@@ -14,6 +14,9 @@ from check_ordinary_buffered_fiber_on_received_sat_printers import errors_at
 from check_original_vertices_after_uniform_planar_sat_buffer_sampling import (
     ENDS, ORNAMENT, edge_minima, local_prices, pairs_selected, sample_parallel,
 )
+from check_sat_loss_at_five_row_junctions import print_native
+from gaussian_witnesses_on_signed_ordinary_triples import lift_named_word
+from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from included_rows_at_one_common_sat_temperature import grid_weight
 from planar_independent_sets_in_named_buffered_sat_reference_words import (
@@ -155,6 +158,8 @@ def mandatory_check():
     assert len(graph) == 96 and set(dict(graph.degree).values()) == {3}
     assert nx.is_connected(graph) and nx.check_planarity(graph)[0]
     pendant = graph.subgraph(range(4, 27))
+    assert pendant.number_of_edges() == 34
+    assert len(pendant)+12*(pendant.number_of_edges()+1) == 443
     best = defaultdict(lambda: -1)
     for pattern in range(8):
         fixed = {4+i for i in range(3) if pattern & (1 << i)}
@@ -164,8 +169,86 @@ def mandatory_check():
         rest = nx.complement(pendant.subgraph(set(pendant)-forbidden))
         best[pattern] = len(fixed)+max(map(len,nx.find_cliques(rest)), default=0)
     assert dict(best) == {0:8,1:9,2:9,4:9,6:10}
+    for boundary in (0,1):
+        all_choices = max(size-boundary*(state&1) for state,size in best.items())
+        no_roots = max(size-boundary*(state&1) for state,size in best.items() if state < 2)
+        assert all_choices == 10 and no_roots == 9-boundary
     print("mandatory ring original vertices, required sites, pendant sizes", len(graph), 8,
           dict(best), flush=True)
+
+
+def registered_literal_replay(graph, field, logical):
+    """Materialize every original name at R=107 and read the clauses in column batches."""
+    n = len(graph)
+    repeats = 2*n+31
+    centers = [(n+3*v+1)*30 for v in graph]
+    first = set(centers)
+    order = centers+[i for i in range(120*n) if i not in first]
+    display = {i:t for t,i in enumerate(order,1)}
+    blocks = [tuple(display[30*v+j] for j in range(30)) for v in range(4*n)]
+    assert [blocks[n+3*v+1][0] for v in graph] == list(range(1,n+1))
+    rng = Random(193073)
+    raw = np.zeros(120*n+1,dtype=np.uint8)
+    for v, block in enumerate(blocks):
+        parity_bit = (logical >> v if v < n else field >> ((v-n)//3)) & 1
+        word = rng.getrandbits(30)
+        word ^= parity(word)^parity_bit
+        raw[list(block)] = [(word >> j)&1 for j in range(30)]
+        assert int(np.bitwise_xor.reduce(raw[list(block)])) == parity_bit
+    factors = [(u,v,1,repeats) for u,v in graph.edges()]
+    for v in graph:
+        p,c,d = n+3*v,n+3*v+1,n+3*v+2
+        factors.extend(((v,p,0,2*repeats),(c,p,0,1),(c,d,1,1),(d,p,0,1)))
+    stars = []
+    wrong = 0
+    for u,v,target,count in factors:
+        slots = [name for pair in zip(blocks[u],blocks[v],strict=True) for name in pair]
+        wrong += count*int(int(np.bitwise_xor.reduce(raw[slots])) != target)
+        if target == 0:
+            slots[0] *= -1
+        stars.extend([(0,tuple(slots))]*count)
+    formula = n+repeats*(graph.number_of_edges()+2*field.bit_count()-logical.bit_count()
+                         -4*(logical&field).bit_count()+2*pairs_selected(logical,graph.edges))
+    assert wrong == formula and len(stars) == 14345
+    rows = np.array(ordinary_rows(stars),dtype=np.int32)
+    exterior = raw[np.abs(rows[:,1:])] ^ (rows[:,1:] < 0)
+    false_pairs = ~np.any(exterior,axis=1).reshape(-1,30)
+    pivots = false_pairs[:,:15].sum(axis=1) > false_pairs[:,15:].sum(axis=1)
+    source = np.concatenate((raw,pivots.astype(np.uint8)))
+    truth = source[np.abs(rows)] ^ (rows < 0)
+    ternary_type = truth @ np.array([1,2,4],dtype=np.uint8)
+    plain_cost = int(np.count_nonzero(ternary_type == 0))
+    for decorated in (False,True):
+        anchor, last, printed = print_native([(1,2,3)],decorated)
+        stride = last-anchor
+        assignments = []
+        for case in range(8):
+            word = lift_named_word([(1,2,3)],{i: (case >> (i-1))&1 for i in (1,2,3)},decorated)
+            assert word[anchor] == 0
+            assignments.append([word[i] for i in range(anchor+1,last+1)])
+        physical = np.concatenate((source,[np.uint8(0)],
+                                   np.array(assignments,dtype=np.uint8)[ternary_type].ravel()))
+        local_base = len(source)+np.arange(len(rows),dtype=np.int64)*stride
+        cost = 0
+        # Apply the original single-ternary print to every distinct row at
+        # its own addresses. Only the anchor and the signed sources are shared.
+        for clause in printed[0]:
+            empty = np.ones(len(rows),dtype=np.bool_)
+            for literal in clause:
+                site = abs(literal)
+                if site < anchor:
+                    named = rows[:,site-1] * (1 if literal > 0 else -1)
+                    value = physical[np.abs(named)] ^ (named < 0)
+                elif site == anchor:
+                    value = physical[len(source)] ^ (literal < 0)
+                else:
+                    value = physical[local_base+site-anchor] ^ (literal < 0)
+                empty &= value == 0
+            cost += int(empty.sum())
+        assert cost == plain_cost
+        assert len(physical)-1 == len(source)+len(rows)*stride
+        print("registered R107 native addresses", decorated, len(stars), logical&3, wrong,
+              len(physical)-1, cost, len(rows)*len(printed[0]), flush=True)
 
 
 def noisy_named_replay():
@@ -180,6 +263,7 @@ def noisy_named_replay():
     assert sum(registered) == 1
     print("registered R107 exact conditional draw", field.bit_count(), logical & 3,
           [float(x) for x in registered], flush=True)
+    registered_literal_replay(rich,field,logical)
     repeats = 8
     logical, masses = sample_parallel(field,w**repeats,Random(18261))
     assert sum(masses) == 1
