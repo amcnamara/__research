@@ -7,7 +7,7 @@ import networkx as nx
 
 from affine_component_profiles_for_three_shore_sat_matchings import component_matching
 from implication_pair_selection import solve_binary
-from recovering_three_colored_cubic_graphs_from_sat_matching_profiles import public_components
+from recovering_three_colored_cubic_graphs_from_sat_matching_profiles import public_components, round_private_choices
 from three_shore_sat_matching_by_independent_color_parities import MatchingDecision, covered_shores, ranked_matching
 
 
@@ -149,47 +149,171 @@ def small_matching(first, last):
     return best[1], "minimum deviation", trials
 
 
-def common_layer_matching(q, triples, *, allow_weak=False, record=None):
+def weak_blue(first, last, shared):
+    """Choose one label per fixed-shore vertex by conditional expected empty stars."""
+    if shared is not None:
+        names, rows = shared
+        source = {e:row[0] for e,row in zip(names,rows,strict=True)}
+        endpoints = {e:((1,y),(2,z)) for e,(_,y,z) in zip(names,rows,strict=True)}
+    else:
+        sides = nx.bipartite.color(graph_of(first))
+        source, endpoints = {}, {}
+        for e, choice in first.items():
+            u, v = choice.ends
+            if sides[u]:
+                u, v = v, u
+            source[e] = u
+            endpoints[e] = ((0,v), *((1,w) for w in last[e].ends))
+    options, targets = defaultdict(list), defaultdict(set)
+    for label, group in source.items():
+        options[group].append(label)
+        for vertex in endpoints[label]:
+            targets[vertex].add(label)
+    occurrences = {v:Counter(source[e] for e in edges) for v,edges in targets.items()}
+    fixed = {}
+    def miss(v):
+        numerator = 27
+        for group, count in occurrences[v].items():
+            if group not in fixed:
+                numerator = numerator*(3-count)//3
+            elif fixed[group] in targets[v]:
+                return 0
+        return numerator
+    for group, labels in sorted(options.items()):
+        touched = {v for e in labels for v in endpoints[e]}
+        results = []
+        for label in labels:
+            fixed[group] = label
+            results.append((sum(miss(v) for v in touched),label))
+        fixed[group] = min(results)[1]
+    return set(fixed.values())
+
+
+def solve_label_group(first, last, shared, cap, allow_weak, weak_only):
+    trials = rank = 0
+    if not weak_only:
+        if len(first) <= cap:
+            blue, status, trials = small_matching(first,last)
+            if status != "perfect" and not allow_weak:
+                return None, "infeasible", "subsets", trials, rank
+            return blue, status, "subsets", trials, rank
+        status = "component cap"
+        if shared is not None:
+            names, rows = shared
+            n = len(names)//3
+            for solver in (component_matching,ranked_matching):
+                decision = solver(n,rows)
+                trials += decision.trials
+                rank, status = decision.rank, decision.status
+                if decision.selection is not None:
+                    return {names[i] for i in decision.selection}, "perfect", "shared shore", trials, rank
+                if status == "infeasible":
+                    break
+        if not allow_weak:
+            return None, status, "unresolved" if status != "infeasible" else "shared shore", trials, rank
+    blue = weak_blue(first,last,shared)
+    status = "conditional mean" if prices(first,last,blue)[1] else "perfect"
+    return blue, status, "conditional mean", trials, rank
+
+
+def common_layer_matching(q, triples, *, allow_weak=False, record=None, weak_only=False):
     if not covered_shores(q, triples):
         return MatchingDecision("infeasible", None, 0, 0, ())
     for pair in combinations(range(3),2):
         layers = repeated_layers(triples, *pair)
         if layers is None:
             continue
-        selected, trials, weak = set(), 0, False
+        selected, trials, rank = set(), 0, 0
+        statuses = set()
         for labels in independent_labels(layers[0], layers[2]):
             first, last = ({e:layer[e] for e in labels} for layer in (layers[0], layers[2]))
             shared = common_shore(first,last)
-            if len(labels) <= 8 + len(layers[0]).bit_length():
-                blue, status, checked = small_matching(first,last)
-                trials += checked
-                method = "subsets"
-                if status != "perfect":
-                    if not allow_weak:
-                        return MatchingDecision("infeasible", None, 0, trials, pair)
-                    weak = True
-            elif shared is not None:
-                names, rows = shared
-                n = len(names)//3
-                decision = component_matching(n, rows)
-                if decision.selection is None and decision.status != "infeasible":
-                    decision = ranked_matching(n, rows)
-                trials += decision.trials
-                if decision.selection is None:
-                    return MatchingDecision(decision.status, None, decision.rank, trials, pair)
-                blue = {names[i] for i in decision.selection}
-                method = "shared shore"
-            else:
-                return MatchingDecision("component cap", None, 0, trials, pair)
+            blue, status, method, checked, local_rank = solve_label_group(
+                first,last,shared,8+len(layers[0]).bit_length(),allow_weak,weak_only)
+            statuses.add(status)
+            rank = max(rank,local_rank)
+            trials += checked
+            if blue is None:
+                return MatchingDecision(status, None, rank, trials, pair)
             if record is not None:
                 record.append((len(labels), shared is not None, method, prices(first,last,blue)))
             red, green = balanced_residual(first, blue)
             for layer, edges in zip(layers,(red,green,blue),strict=True):
                 for e in edges:
                     selected.update(layer[e].lift)
-        if not weak and (len(selected) != q or
+        status = "conditional mean" if "conditional mean" in statuses else (
+            "minimum deviation" if "minimum deviation" in statuses else "perfect")
+        if status == "perfect" and (len(selected) != q or
                 any(len({triples[e][s] for e in selected}) != q for s in range(3))):
             raise AssertionError("the common matching failed its original numbered elements")
-        status = "minimum deviation" if weak else "perfect"
-        return MatchingDecision(status, selected, 0, trials, pair)
+        return MatchingDecision(status, selected, rank, trials, pair)
     return MatchingDecision("unrecognized", None, 0, 0, ())
+
+
+def pack_shared_rows(labels, rows, blue):
+    """Fix one choice per common-shore star and delete repetitions on the other two shores."""
+    by_x = defaultdict(list)
+    for label, (x,_,_) in zip(labels, rows, strict=True):
+        by_x[x].append(label)
+    chosen = {min((e for e in options if e in blue), default=options[0])
+              for options in by_x.values()}
+    packed, used_y, used_z = set(), set(), set()
+    for label, (_,y,z) in zip(labels, rows, strict=True):
+        if label in chosen and y not in used_y and z not in used_z:
+            packed.add(label)
+            used_y.add(y)
+            used_z.add(z)
+    return packed
+
+
+def packing_from_selection(q, triples, selected):
+    """Return the recovered triples of the shared-shore source and its actual packed cells."""
+    if not covered_shores(q,triples):
+        return None
+    for pair in combinations(range(3),2):
+        layers = repeated_layers(triples,*pair)
+        if layers is None:
+            continue
+        rounded = round_private_choices(triples,[layers],3-sum(pair),selected)
+        blue = {e for e,choice in layers[2].items() if choice.lift <= rounded}
+        rows, cells, packed = {}, {}, set()
+        for labels in independent_labels(layers[0],layers[2]):
+            first, last = ({e:layer[e] for e in labels} for layer in (layers[0],layers[2]))
+            chart = common_shore(first,last)
+            if chart is None:
+                break
+            ordered, old_rows = chart
+            kept = pack_shared_rows(ordered,old_rows,blue)
+            offset = len(rows)//3
+            for e, row in zip(ordered, old_rows, strict=True):
+                rows[e] = tuple(offset+v for v in row)
+                cells[e] = frozenset().union(*(layer[e].lift for layer in layers))
+            packed.update(kept)
+        else:
+            if any(len({rows[e][s] for e in packed}) != len(packed) for s in range(3)):
+                raise AssertionError("packed labels collide at a recovered original element")
+            return rows, cells, packed
+    return None
+
+
+def packing_from_chart(chart, selected):
+    """Identify each returned label by its twelve actual matching triples in the signed inverse."""
+    names = sorted(selected)
+    if set(names) != {v for incident in chart.scopes.values() for v in incident}:
+        raise ValueError("expected a bit at every recovered matching triple")
+    by_name = {v:[None]*3 for v in names}
+    sizes = []
+    for s in range(3):
+        elements = sorted(e for e in chart.scopes if chart.shores[e] == s)
+        sizes.append(len(elements))
+        for i,e in enumerate(elements):
+            for v in chart.scopes[e]:
+                by_name[v][s] = i
+    if len(set(sizes)) != 1:
+        return None
+    out = packing_from_selection(sizes[0], [by_name[v] for v in names],
+                                 {i for i,v in enumerate(names) if selected[v]})
+    if out is None:
+        return None
+    rows, cells, packed = out
+    return rows, {e:frozenset(names[i] for i in cell) for e,cell in cells.items()}, packed

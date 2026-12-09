@@ -14,7 +14,7 @@ from check_the_occurrences_and_words_of_the_signed_rainbow_reduction import bool
 from check_three_local_profiles_on_signed_cubic_coloring_instances import from_layers
 from check_unconditioned_three_occurrence_native_sources import transformed
 from common_matchings_in_misaligned_cubic_sat_layers import (
-    balanced_residual, common_layer_matching, common_shore, prices, repeated_layers, vertex_stars,
+    balanced_residual, common_layer_matching, common_shore, prices, repeated_layers, vertex_stars, weak_blue,
 )
 from compiling_cubic_exact_one_to_signed_rainbow_sat import regularize_five
 from fixed_gauge_rainbow_sat_from_bounded_three_dimensional_matching import matching_image
@@ -92,6 +92,8 @@ def shore_checks():
         stars = set(vertex_stars(a).values()) & set(vertex_stars(other).values())
         genuine = [r for r in combinations(stars,3) if len(set.union(set(),*r)) == 9]
         result = common_shore(a,other)
+        weak = weak_blue(a,other,result)
+        assert 27*prices(a,other,weak)[1] <= (32 if result is not None else 48)*3
         assert bool(genuine) == (result is not None)
         if result is None:
             no += 1
@@ -120,12 +122,16 @@ def growing():
         assert graph_copies(rows,0,1,require_alignment=False) is None
         copies = repeated_layers(rows,0,1)
         granted = cheapest_layer_choices(copies)
+        assert layer_matching_candidate(q,rows).status == "unrecognized"
         record = []
         current = common_layer_matching(q,rows,record=record)
         assert current.status == "perfect" and measure(rows,q,current.selection) == (0,0)
         assert record == [(27*k, True, "shared shore", (0,0))]
-        print("connected cells, named triples, granted best-18 deviation and new deviation",
-              k,len(rows),granted[0],0,flush=True)
+        mean = common_layer_matching(q,rows,weak_only=True)
+        weak_price = measure(rows,q,mean.selection)[1]
+        assert 27*weak_price <= 32*n
+        print("connected cells, named triples, granted best-18, exact return and conditional mean",
+              k,len(rows),granted[0],0,weak_price,flush=True)
 
 
 def physical(no):
@@ -168,17 +174,125 @@ def physical(no):
             print("native",no,name,decorated,receipt,flush=True)
 
 
+def packing_checks():
+    from itertools import permutations
+    from common_matchings_in_misaligned_cubic_sat_layers import packing_from_selection, pack_shared_rows
+
+    all_ids = set(range(9))
+    permutations3 = [tuple(3*j+p[j] for j in range(3)) for p in permutations(range(3))]
+    masks = [tuple(i for i in range(9) if mask >> i & 1) for mask in range(512)]
+    x = [i//3 for i in range(9)]
+    y = [i%3 for i in range(9)]
+    def counts(axis, ids):
+        bins = [0,0,0]
+        for i in ids:
+            bins[axis[i]] += 1
+        return sum(k != 1 for k in bins), sum(abs(k-1) for k in bins)
+    xy = [(counts(x, ids), counts(y,ids)) for ids in masks]
+    census = Counter()
+    for zero in combinations(range(9),3):
+        for one in combinations(all_ids-set(zero),3):
+            z = [0 if i in zero else 1 if i in one else 2 for i in range(9)]
+            rows = list(zip(x,y,z,strict=True))
+            optimum = 3 if any(len({z[i] for i in p}) == 3 for p in permutations3) else 2
+            if optimum == 2:
+                assert any(all(rows[i][s]!=rows[j][s] for s in range(3)) for i,j in combinations(range(9),2))
+            best_h = best_l = 100
+            for ids, ((hx,lx),(_,ly)) in zip(masks,xy,strict=True):
+                hz, lz = counts(z,ids)
+                h, distance = hx+hz+lx+ly, 2*lx+ly+lz
+                best_h, best_l = min(best_h,h),min(best_l,distance)
+                packed = pack_shared_rows(range(9),rows,set(ids))
+                assert all(len({rows[i][s] for i in packed}) == len(packed) for s in range(3))
+                assert 3*(3-len(packed)) <= 2*h and 2*(3-len(packed)) <= distance
+            census[3-optimum,best_h,best_l] += 1
+    rng = Random(34219)
+    z = (0,0,1,2,2,0,1,1,2)
+    a = [(i//3,3+i%3) for i in range(9)]
+    b = [(i//3,3+v) for i,v in enumerate(z)]
+    q, rows = from_layers([a,a,b])
+    for _ in range(128):
+        original = {i for i in range(len(rows)) if rng.getrandbits(1)}
+        old, cells, packed = packing_from_selection(q,rows,original)
+        assert set().union(*cells.values()) == set(range(len(rows))) and all(len(c) == 12 for c in cells.values())
+        assert len(old) == 9 and len(packed) <= 2
+        h, distance = measure(rows,q,original)
+        assert 3*(3-len(packed)) <= 2*h and 2*(3-len(packed)) <= distance
+    print("860,160 fixed blue sets on all balanced tables; deficit, minimum faults, minimum deviation",dict(census),flush=True)
+
+
+def physical_conditional(no):
+    from inverting_the_fifteen_copy_fixed_phase_matching_print import recovered_print
+    q, triples = from_layers(small_layers(no))
+    rows, copies = regularize_five(matching_image((tuple(range(q)),)*3,triples).rows())
+    del copies
+    rows,naming = transformed(rows,Random(965004 if no else 965003))
+    del naming
+    chart = recovered_print(rows)
+    result, choice = select_on_chart(chart, solver=lambda n,t: common_layer_matching(n,t,weak_only=True),
+                                     require_perfect=False)
+    bits, price = chart.extend(choice)
+    assert 27*price <= 30*48*3 and boolean_score(rows,bits) == price
+    print("conditional-mean received word",no,result.status,price,flush=True)
+    for d in (False,True):
+        full = complete_native(rows,bits,d)
+        assert full[2] == price
+        print("conditional-mean native",no,d,full,flush=True)
+
+
+def physical_backward():
+    from common_matchings_in_misaligned_cubic_sat_layers import packing_from_chart
+    from reading_a_matching_selection_from_an_arbitrary_signed_sat_word import MatchingWordReader
+
+    z = (0,0,1,2,2,0,1,1,2)
+    a = [(i//3,3+i%3) for i in range(9)]
+    b = [(i//3,3+v) for i,v in enumerate(z)]
+    q, triples = from_layers([a,a,b])
+    rows, copies = regularize_five(matching_image((tuple(range(q)),)*3,triples).rows())
+    del copies
+    rows, naming = transformed(rows,Random(536408))
+    del naming
+    reader = MatchingWordReader(rows)
+    result, choice = select_on_chart(reader.chart,solver=lambda n,t: common_layer_matching(n,t,allow_weak=True),
+                                     require_perfect=False)
+    assert result.status == "minimum deviation"
+    word, price = reader.chart.extend(choice)
+    print("shared-shore backward signed rows and registered loss",len(rows),price,flush=True)
+    altered = dict(word)
+    rng = Random(429614)
+    for name in rng.sample(sorted(altered),55):
+        altered[name] ^= 1
+    for candidate in (word,altered):
+        decoded = reader.decode(candidate)
+        old, cells, packed = packing_from_chart(reader.chart,decoded.selected)
+        faults = len(decoded.charges)
+        loss = decoded.incoming_loss
+        assert len(old) == 9 and len(packed) <= 2
+        assert set().union(*cells.values()) == decoded.selected.keys()
+        assert all(len(c) == 12 for c in cells.values())
+        assert loss == boolean_score(rows,candidate) and 15*faults <= loss
+        assert 3*(3-len(packed)) <= 2*faults
+        assert len({i for charges in decoded.charges.values() for i in charges}) == 15*faults
+        print("incoming loss, charged matching faults, named original packing",loss,faults,len(packed),flush=True)
+
+
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["finite","yes","no"]
+    parts = sys.argv[1:] or ["finite","yes","no","backward","weak_yes","weak_no"]
     if "finite" in parts:
         fixed_subset_checks()
         shore_checks()
         growing()
-    for name in ("yes","no"):
+        packing_checks()
+    for name in ("yes","no","backward","weak_yes","weak_no"):
         if name in parts:
             gc.collect()
             gc.disable()
             try:
-                physical(name == "no")
+                if name == "backward":
+                    physical_backward()
+                elif name.startswith("weak_"):
+                    physical_conditional(name == "weak_no")
+                else:
+                    physical(name == "no")
             finally:
                 gc.enable()
