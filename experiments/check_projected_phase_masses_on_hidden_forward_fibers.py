@@ -42,8 +42,14 @@ def check_rows(p, gamma, second, rows, limit, cutoff):
         full = [Fraction(v, size) for v in fwht(original)]
         after = [Fraction(v, size) for v in fwht(truncated)]
         assert full == [gate[a, b] for a in range(size)]
+        bad_errors = [original[u]-truncated[u] if counts[u]>limit else 0 for u in range(size)]
+        bad_spectrum = [Fraction(x,size) for x in fwht(bad_errors)]
         for j in range(len(rows)+1):
             labels = grouped(after, rows[:j])
+            group = {combine(rows[:j], k) for k in range(1<<j)}
+            maximum = max(sum(counts[u^h]>limit for h in group) for u in range(size))
+            cap = Fraction(maximum,len(group))*sum(e*e for e in bad_errors)/size
+            assert all(v<=cap for v in grouped(bad_spectrum,rows[:j]).values())
             for z in range(1 << j):
                 signed = sum(character(z, k)*truncated[u]*truncated[u ^ combine(rows[:j], k)]
                              for k in range(1 << j) for u in range(size))
