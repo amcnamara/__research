@@ -1,5 +1,7 @@
 # Research frontier
 
+The two-word planar SAT guarantee now allows sublinear maximum net site load, including concentrated repetitions, when the full field is sublinear and the minority and omission charges have strict margin. Thirty repeated pairs with every signed star pattern give a degree-one support on which every word misses the native cutoff. Extending coverage requires controlling actual signed weights and independently selected pivots on the candidate family. [Positive family and literal counterexample](branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
+
 **How much feedback distinguishes physical words at one fixed planar frame?** Family 947 now has sharp orders under literal-sign, full numeric-score and membership access. The complete signed parity reference and all address weights agree across an exponential orbit. Broader source coverage requires a way to acquire suitable physical words outside the registered template. [Checked boundary](branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
 
 The public one-unmatched-pair question has exact polynomial-size cost ceil(log₂ n). The all-independent permission face already separates the monotone decision wire from the named Hall word. Two installed unmatched pairs would leave both ranks n−1 and n−2 on positive inputs. Any extension has to emit a word across that rank change. [Full circuit, hidden-pair comparison and physical witnesses](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)

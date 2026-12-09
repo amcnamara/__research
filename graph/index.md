@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 036. The planar signed-cut minimum and two full literal fields give a bound on the worse complementary native word along any vertex order. A planar cost separator with original incident net loads and squared balance weights supplies the required single order. Omitted net weight is charged once and every signed field survives. [Proof, executable and exact normalizations](../branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
+
 Family 947. The received boundary-spin tree result extends to two-edge-cut cacti. The local gauge and multiplicity tables feed width-two elimination and one global thermal correction. The alternating signed ring gives an exponential price for discarding any seam and trying to restore its ports by rejection. [Cyclic interface proof](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
 
 Family 1794. On the cyclic compact SAT source, a maximum matching leaves d unassigned vertices. An input-derived overlapping triple at each gives an old word with d failures. Conversely every rare-bit selection yields a matching omitting at most three times its raw loss. This brackets the full folded passage scale for coordinatewise point labels. [Recovered names, original cutoff and conditional elimination](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
