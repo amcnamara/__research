@@ -81,6 +81,14 @@ def block_checks():
             assert sum(units) == outside
             words += 1
     print("Two-block inputs, count profiles, line counts at total two:", words, len(menus), [20, 88, 20])
+    for side in range(3, 13):
+        pairs = [(i, i+1) for i in range(0, side-1, 2)]
+        if side % 2:
+            pairs.append((side-1, 0))
+        assert len(pairs) == (side+1)//2
+        for single in range(side):
+            # A pair is the only nonsingleton color class at h=n-1.
+            assert any(single in pair for pair in pairs)
 
 
 def original_block(upstream, directory, digit):
