@@ -23,11 +23,14 @@ At \(q=61\) there are 3,294 pivots and the strict cutoff is **9,264.375**. The 1
 | Exterior choice | First loss | Complement loss |
 | --- | ---: | ---: |
 | One-bank individual matching | 7,374 | 7,330 |
+| Full signed-fork reader | 9,272 | 9,272 |
 | Independent rounding in numerical order | 9,272 | 9,272 |
 | Independent rounding in reverse order | 6,710 | 6,710 |
 | Previous pair-conflict bank | 8,703 | 8,746 |
 | Previous active-cycle reader | 9,272 | 9,272 |
 | Previous affordable blocks with their chosen pivots fixed | 12,524 | 12,524 |
 | Same block exterior with optimal physical pivots | 9,249 | 9,249 |
+
+The two full signed-fork runs completed with exit status zero. On each file the unchanged public entry `matched_numbered_pair` received the packed literal clauses and the published repetition setting four. It selected the constant exterior. Scoring its two complete named words directly against all 1,877,580 bare clauses and then all 2,470,500 decorated clauses gave 9,272 failures in all four cases, 7.625 above the strict cutoff. The byte digests on both files matched those in the signed checker. Its `--prior` option reproduces the two calls and checks each score against the reader's own return. [Literal replay](../experiments/check_conditional_site_rounding_on_linear_sat_slope_schedules.py) · [Public signed-fork entry](../experiments/matching_projected_tables_on_numbered_sat_squares.py)
 
 The reverse order already passes at **every** prime in this family. Starting with its last column, the exact two conditional sums select the same bit throughout each successive column, because each incident roster uses just one site from it. The resulting column mask is 0xa42207b9b071ae with exact loss \(110q\) in either orientation. The previous bank and the reoptimized block exterior also pass the two files. The schedule separates the named-order independent method on a growing input and gives a reproducible comparison to three stronger alternatives on the same native clauses. The uniform arbitrary-sign matching guarantee is independent of this naming order. [Literal packed backtrace](../experiments/packed_numbered_words_on_physical_sat_conflicts.py)
