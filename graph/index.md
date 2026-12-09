@@ -22,6 +22,8 @@ Families 1794 and 1878. Signed coefficient enumeration verifies targeted recover
 
 Projected signed square constraints feed one blossom through fixed-parity ternary tables of read degree two. A zero matching extends through the old signed rings and both native printers; disjoint damaged regions give a constant proper gap under reversed right incidences. Measured donor alignment independently bounds the earlier calibrated bank. [Proof and dependencies](../branches/matching-the-projected-tables-of-signed-sat-squares.md)
 
+Family 040. Removing reported edges on all deficient inputs gives an inversion lower bound for maximum matching. Reverse sorting the nonempty weights supplies a uniform circuit. A twenty-input certificate prices the best side-three selector at seven decreasing steps, and a full 512-input array attains that bound. [Maximum matching on every graph](../branches/the-inversion-price-of-a-maximum-cardinality-bipartite-matching.md)
+
 Family 040. A common graph completion contains all positive outputs of the partial-rail matcher even on NO inputs. Positive row coverage consequently returns either a complete named witness or all zero at the same exact inversion cost. [Total output and incidence checks](../branches/total-named-matching-search-by-positive-row-coverage.md)
 
 Family 040. Reversing the sort of the greedy cycle flags and propagating parity supports on the remaining forest gives both rails of a graph preserving every perfect matching. The uniform gate count attains the earlier face-chain lower bound at every side. [Bounded-component starting point](../branches/graphic-nullity-gates-for-bipartite-matching-witnesses.md) · [All-side proof](../branches/optimal-shared-inversions-for-matching-by-forest-parity.md)

@@ -32,6 +32,8 @@ The second iteration gives a uniform deterministic simulation under P = BQP at D
 
 ## Sustained bipartite matching assignment
 
+**Maximum-cardinality output at `80ad6795`.** Both sides of the inversion bound coincide at eight for side twelve and on an infinite family where perfect matching or zero uses one fewer. On every three-by-three matrix a three-NOT selector returns an actual maximum. A uniform construction at the smaller budget remains open on the other sides where the general integer bounds differ. [Deficient inputs and signed circuit](branches/the-inversion-price-of-a-maximum-cardinality-bipartite-matching.md)
+
 **Total named output at `fa1cce96`.** The same budget also gives the decision bit and an all-zero named word on every NO input. The independent all-input partial-matching lemma justifies positive row coverage, including on a square with two isolated vertices and no surviving forest values. The decision-only lower does not follow from the witness bound. [Positive row coverage](branches/total-named-matching-search-by-positive-row-coverage.md)
 
 **Resolved December 9 at `1f708c98`.** A uniform $O(n^5)$ circuit attains the displayed optimum on every side. The sole inverted quantity is the graphic nullity, decoded by shared interval gates. Positive messages compute both rails of the unique odd subgraph in the greedy forest. The output is checked against the original graph. The independently replayed side-12 emitter charges seven NOTs on all 144 coordinates. The earlier scope and controls below document the starting question. [All-side theorem](branches/optimal-shared-inversions-for-matching-by-forest-parity.md) · [First side-12 circuit](branches/graphic-nullity-gates-for-bipartite-matching-witnesses.md)
