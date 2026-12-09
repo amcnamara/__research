@@ -23,7 +23,8 @@ def opposite_marks(c, marks, levels):
     return invert_sort(c, tape, before(c, flags)[1:1+len(marks)])
 
 
-def installed_cut(n, pairs):
+def installed_nonreach(c, n, pairs, wires):
+    """Positive sink and internal nonreachability rails after installing the given pairs."""
     pairs = tuple(pairs)
     rows = {i for i,_ in pairs}
     cols = {j for _,j in pairs}
@@ -34,10 +35,6 @@ def installed_cut(n, pairs):
     free_col, = set(range(n))-cols
     row_ids = [free_row, *(i for i,_ in pairs)]
     col_ids = [*(j for _,j in pairs), free_col]
-    fixed = {i*n+j for i,j in pairs}
-    cells = tuple(e for e in range(n*n) if e not in fixed)
-    wires = {e:i for i,e in enumerate(cells)}
-    c = GateList(len(cells))
     # The contracted nodes are source 0, then the matched pairs, then sink n.
     unseen = [c.zero] + [c.one]*n
     for _ in range(n):
@@ -49,6 +46,16 @@ def installed_cut(n, pairs):
         unseen = following
     decision = unseen[-1]
     marked = unseen[1:-1]
+    return decision, marked
+
+
+def installed_cut(n, pairs):
+    pairs = tuple(pairs)
+    fixed = {i*n+j for i,j in pairs}
+    cells = tuple(e for e in range(n*n) if e not in fixed)
+    wires = {e:i for i,e in enumerate(cells)}
+    c = GateList(len(cells))
+    decision, marked = installed_nonreach(c, n, pairs, wires)
     reached = opposite_marks(c, marked, n)
     vertices = [(decision,c.zero)]*(2*n)
     for (i,j), no, yes in zip(pairs, marked, reached, strict=True):
