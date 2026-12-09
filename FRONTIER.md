@@ -46,6 +46,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The protected degree file covers every triangular relabelling with no input or proof deletions. The literal checker also accepted all 36 one-extra-edge exceptions at side three, but rejected the side-four identity with edge (1,2) added. The issued exact-row-degree test concerns alternate pivots and a fixed matching circuit. [Degree theorem and actual files](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
+
 The fixed-mask extension of the published permutation file has exact general cost n!. A single polynomial stock file recognizing a proper nonminimal class without a fixed mask would test a different operation. On the triangular adversary all row degrees meet the staircase thresholds after sorting; a positive transfer would need to prove the resulting count contradiction within the original files. [Mask bounds and unmodified numbered inputs](branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)
 
 All three global matching ranks grow on a connected received cubic source with affine local tables of rank two. The new reader also handles the mixed ternary/binary family, whose opposite signing has exactly two faulty source elements per frustrated triangle under arbitrary selections. On the 2,254,500-row regular YES input the two complete native words cost zero versus the earlier greedy 360. The small global rank solver also returns zero there. [Proof, signed comparison and cutoff scopes](branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)

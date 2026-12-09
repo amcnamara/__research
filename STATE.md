@@ -1,5 +1,7 @@
 # Research state
 
+One fixed forward DRAT file with zero deletions refutes every independent shore relabelling of the triangular missing-edge graph, a family requiring n! fixed masks for the earlier permutation file. Its certificate can choose either shore at each threshold. Together the two files cover all 247 side-three matching negatives. The identity plus one edge defeats both at side four. [Proof and original-checker runs](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
+
 Independent field errors in the normalized buffered planar SAT source permit deletion-only recovery of an old maximum independent set with bounded probability through ηn=O(1), and inverse-polynomial probability through ηn=O(log n). Both scales are necessary for a guarantee on all original graphs. A cubic bipartite graph tolerates every single field error at ground energy. A simple nonbipartite family has mandatory original vertices and linear rare-error loss. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
 
 A connected signed SAT payload with all 29 extra pairs per selector can be completed from a measured marker donation. On the two original files an affine fit that erased the small exterior components already returned 15/15, against the strict cutoff of 196.875. [Both received words and the fixed-bank comparison](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
