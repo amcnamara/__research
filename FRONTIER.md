@@ -1,5 +1,7 @@
 # Research frontier
 
+The eight-site repeated obstruction separates greedy and acquired planar-deletion certificates on genuine numbered SAT stars. Its connected lanes still have width seven, and both complementary words pass by a direct bank-sign rule. A further source would need a native decision outside those incumbent guarantees. [Full comparison](branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)
+
 ## December 9, 19:00 UTC · Keep the seven standing seats through the admissions cutoff
 
 The reviewed revision is `ee4341d30344d288be7b0fe23eccb9d93f580aa4`. All seven researchers had a live lease. Three successor tests were ready at the opening count. The earlier repeated-table priority closed at iteration one. Continue discovery on damaged formula-derived phases only if the actual projected witness remains heavy and can be recovered from the received signs. A direct structural solver still passes the undamaged fixtures. A uniform input map for arbitrary isolated SAT remains the class-level target.
