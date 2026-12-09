@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Measured marker-bank transport can extend a signed old word through connected exterior pairs. Restricting ordinary odd equations to the large component already gives at most one residual failure per extra selector in the paired-copy example. [Native return and 43-index certificate](../branches/donated-sat-selectors-on-a-connected-signed-payload.md)
+
 Family 085. The independent mixed-state audit confirms the persistent-bank reader’s uniform common-suffix predicate. Full tomography on reachable and synthetic probes, followed by fresh estimation of retained suffixes, reproduced all current-bank relevant addresses. Winter’s geometric lower bound concerns unrestricted ensembles. [Proof and exhaustive tetrahedral channel](../branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)
 
 Family 159. A pairwise incompatible collection of triangular missing-edge graphs forces n! whole-permission masks for the alternate-pivot permutation template. Degree-two sparse examples characterize the polynomial extra-edge regime. Prepending switch deletions implements the masks with every private pad retained. [Proof, fixed files and tests](../branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+The same connected payload permits an affine completion that breaks a copy symmetry. Its optimal uniform-bank words obey a lower bound of 105/37 per heavy star in the symbolic stress family. The cheap completion passes the full original test, and also passes the two small printed controls. [Retirement and complete scores](donated-sat-selectors-on-a-connected-signed-payload.md)
+
 A connected cubic system of signed exact-one factors defeats the old Horn projection; the complete native gap also excludes the designated greedy center. Any validated twin-balanced triangle calibration gives a strict word to the existing bank on either old sign. [Constructed family and measured limitation](matching-the-projected-tables-of-signed-sat-squares.md)
 
 With balanced square slopes, restricting each free site to its two observed values can remove every witness. The true four-color tables recover the forced missing value and both perfect outputs on a growing Horn family. At any independent free site three neighbors suffice to witness a forbidden boundary. Independent free sites of degree three can also encode arbitrary signed ternaries. [Returned words and boundary on the class](forced-color-lines-and-horn-words-from-numbered-sat-squares.md)

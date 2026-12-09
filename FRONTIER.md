@@ -1,5 +1,7 @@
 # Research frontier
 
+One donated marker per selector supports a global parity solve on a connected payload. On the proposed stress family the data rows already have a passing affine completion without any donation; larger prints of this design have been retired. [Exact signed input test](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
+
 The complete signed cubic matched-table family has a perfect answer where the specified fixed-basis nearest words exceed the original cutoff. Isolated pairs and frustrated marker triangles already guarantee passage to the public bank; a payload beyond those components is needed for a new finite bank failure. [Proof, scope and original files](branches/matching-the-projected-tables-of-signed-sat-squares.md)
 
 The December 9 two-parallel-star pilot established joint mean 15/4 and a verified two-candidate selector. On the 196-pivot cubic print the coupled guarantee passed with bound 532.046 but its actual loss 155 exceeded the incumbent’s 85. On the growing unary control the coupled and direct unary solutions both passed where the prior fixed reader failed. More than two parallel copies require a separate acquisition and score comparison. [Theorem, selector and native controls](branches/two-parallel-signed-sat-stars-at-fixed-bundle-parities.md)

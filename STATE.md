@@ -1,5 +1,7 @@
 # Research state
 
+A connected signed SAT payload with all 29 extra pairs per selector can be completed from a measured marker donation. On the two original files an affine fit that erased the small exterior components already returned 15/15, against the strict cutoff of 196.875. [Both received words and the fixed-bank comparison](branches/donated-sat-selectors-on-a-connected-signed-payload.md)
+
 The independent common-suffix audit reproduced every named decision on 4,096 noncommuting qubit inputs and all 585 sparse prefixes. Thirty-six numerically unequal effect merges preserved the decision, including when unreachable probes had intermediate probabilities. The parent’s persistent-memory guarantee stands under P = BQP. [Exact audit and scope](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)
 
 The fixed-mask extension of the protected-pad permutation proof requires exactly n! masks on general matching negatives. The lower is attained on connected bipartite graphs with a unique matching. With a fixed allowance of k extra edges, a uniform menu of n^(k+o(1)) masks suffices, and no polynomial menu works for an unbounded allowance. Stock accepted the expected 18 of 105 original numbered checks. [Theorems and physical replay](branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)
