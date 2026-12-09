@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+On the union of positive faces decided by a public matching library, deficiency-one maximizers can be intersected using one shared row decoder. Two specific guesses require an additional shared NOT when deficit two is included. [Named Hall words from blind matching completions](../branches/naming-a-hall-word-from-a-library-of-blind-matching-completions.md)
+
 Family 947. A pure exterior bit has a nonzero optimized derivative in at least one of eight fixed settings of an incident ordinary bank. Numerical measurements on simultaneously toggled independent bundles then give bounded integer subset sums. Their polynomial decoding transports the full native word and matches the transcript lower bound. [Signed reader, finite lower and both encodings](../branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
 
 Family 159. A permission mask on every matchable completion selects the same perfect matching throughout its transcript. Full real degree forces nearly all original matrix reads. Sparse graph promises can avoid a named output. The received selected file and the published hidden-histogram and shore files were compared on the same four signs. [Proof and raw replay](../branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)

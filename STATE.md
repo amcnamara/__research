@@ -1,5 +1,7 @@
 # Research state
 
+A public list of blind matching guesses now yields an original Hall word at exactly ceil(log₂ n) shared NOTs on its covered defect-one inputs. The polynomial-size circuit works even when every guess is wrong as an installed matching. For two fixed guesses, including covered defect two costs one extra NOT at every dyadic side at least four. [Proof and paid native outputs](branches/naming-a-hall-word-from-a-library-of-blind-matching-completions.md)
+
 On a known cubic planar SAT template with hidden even sign changes, an oracle returning only the optimized loss of a proposed fixed-pin exterior determines a complete passing word in Θ(N/log(N+1)) calls. The algorithm decodes the whole hidden gauge in polynomial time. The two 251-pivot signed prints returned costs 85 and 84 at cutoff 705.9375. [Eight-context proof and numbered controls](branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
 
 An adaptive selector that must output one permission mask for every matchable missing graph needs at least n²−n original switch reads; n²−1 suffice. With a positive sublinear allowance of extra edges its optimal leading query cost is n²/2. At side four the exact unrestricted depth is twelve. On a diagonal with two extra missing cells a selected file passed where the shore and hidden-histogram files both failed. A one-switch repair admitted a fully scored Hall word. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)

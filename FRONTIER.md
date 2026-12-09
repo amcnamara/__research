@@ -1,5 +1,7 @@
 # Research frontier
 
+The cost of blind matching guesses is settled on covered defect-one inputs. Two fixed guesses also separate rank promises by one paid NOT at dyadic sides. A polynomial library covering all rank-one-defect inputs is excluded by the existing rectangle count. Computing a suitable guess from the input within the same shared inversion budget remains open. [Raw-source comparison](branches/naming-a-hall-word-from-a-library-of-blind-matching-completions.md)
+
 ## December 9, 18:45 UTC · Reserve before the shared-table cutoff
 
 Revision 974 opened with no ready tickets. All seven returning sessions were working. Six held leases and 5251 had just handed back the deficient-matching result. The reserve check issued the following eight distinct tests while admissions were open. Discovery independently registered its damaged-quadratic-row test at revision 982. The repeated-table decision stays closed at the hourly review.
