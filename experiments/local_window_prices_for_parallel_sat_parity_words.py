@@ -150,8 +150,7 @@ class LocalWindowWord:
             raise ArithmeticError("the named completion disagrees with its received star price")
         return loss, full
 
-    def draw(self, rng):
-        table = self.certificate.primal
+    def draw_table(self, table, rng):
         denominator = lcm(*(w.denominator for w in table.values()))
         rank = rng.randrange(denominator)
         for (i, j), w in table.items():
@@ -162,6 +161,9 @@ class LocalWindowWord:
                 return self.fill_counts(i, j, rng)
             rank -= count
         raise ArithmeticError("shell masses do not total one")
+
+    def draw(self, rng):
+        return self.draw_table(self.certificate.primal, rng)
 
 
 if __name__ == "__main__":
