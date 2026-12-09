@@ -77,12 +77,8 @@ def thresholds(circuit, wires):
     return [circuit.gate(1, ()), *sorted_wires, circuit.gate(0, ())]
 
 
-def layer_inverter(size, weights):
-    if not weights or list(weights) != sorted(set(weights)) or not 0 <= weights[0] <= weights[-1] <= size:
-        raise ValueError("expected a nonempty strictly increasing list of weights")
-    circuit = Circuit(size)
-    coords = list(range(size))
-    events = thresholds(circuit, coords)
+def layer_flags(circuit, events, weights):
+    """Decode a promised ordered list of levels from its monotone thresholds."""
     intervals = [(0, len(weights), events[0])]
     while any(b-a > 1 for a,b,_ in intervals):
         tests = [circuit.gate(8, (flag, events[weights[(a+b)//2]]))
@@ -98,11 +94,21 @@ def layer_inverter(size, weights):
                 children.extend(((a,mid,circuit.gate(8, (flag,lower))),
                                  (mid,b,circuit.gate(8, (flag,upper)))))
         intervals = children
+    return [flag for _, _, flag in intervals]
+
+
+def layer_inverter(size, weights):
+    if not weights or list(weights) != sorted(set(weights)) or not 0 <= weights[0] <= weights[-1] <= size:
+        raise ValueError("expected a nonempty strictly increasing list of weights")
+    circuit = Circuit(size)
+    coords = list(range(size))
+    events = thresholds(circuit, coords)
+    flags = layer_flags(circuit, events, weights)
     outputs = []
     for i in coords:
         remainder = thresholds(circuit, coords[:i] + coords[i+1:])
-        outputs.append(circuit.fold(14, (circuit.gate(8, (flag,remainder[weights[a]]))
-                                         for a,_,flag in intervals), 0))
+        outputs.append(circuit.fold(14, (circuit.gate(8, (flag, remainder[w]))
+                                         for w, flag in zip(weights, flags, strict=True)), 0))
     return circuit, outputs
 
 

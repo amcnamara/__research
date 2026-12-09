@@ -266,35 +266,41 @@ def four_weight_block_obstruction():
     return traces
 
 
+def physical_port_words(n, cases):
+    """Complete the supplied named matching, preserving its original port permissions."""
+    vertices, edges, base_edges = doubled_host(n)
+    clauses, fields, representatives = paired_panel_layout(vertices, edges)
+    ports = (representatives[:n*n], representatives[base_edges:base_edges+n*n],
+             representatives[2*base_edges:])
+    for graph, order in cases:
+        adjacency = [[] for _ in range(vertices)]
+        for e, (a, b) in enumerate(edges):
+            block, k = divmod(e, base_edges)
+            if block >= 2:
+                continue
+            i, j = divmod(k, n)
+            if k < n*n and j != (order[i] if block == 0 else i):
+                continue
+            adjacency[a].append(b)
+            adjacency[b].append(a)
+        match = maximum_matching(adjacency)
+        assert min(match) >= 0
+        selected = [int(match[a] == b) for a, b in edges]
+        word = [0] + [0 if e is None else selected[e] for e in fields]
+        assert all(any(word[abs(v)] == (v > 0) for v in row) for row in clauses)
+        permissions = [[(graph >> (n*i+j)) & 1 for j in range(n)] for i in range(n)]
+        target = matrix_target(permissions, len(fields), ports)
+        assert all(allowed[value] for allowed, value in zip(target, word[1:], strict=True))
+        assert sum(word[p] << e for e, p in enumerate(ports[0])) == mask_of(order)
+    return len(clauses), len(fields)
+
+
 def original_physical_words():
     controls = []
     for n in (2, 3, 4):
-        vertices, edges, base_edges = doubled_host(n)
-        clauses, fields, representatives = paired_panel_layout(vertices, edges)
-        ports = (representatives[:n*n], representatives[base_edges:base_edges+n*n],
-                 representatives[2*base_edges:])
         chain = facet_chain(n, ordinary_selector)
-        for graph, order in chain:
-            adjacency = [[] for _ in range(vertices)]
-            for e, (a, b) in enumerate(edges):
-                block, k = divmod(e, base_edges)
-                if block >= 2:
-                    continue
-                i, j = divmod(k, n)
-                if k < n*n and j != (order[i] if block == 0 else i):
-                    continue
-                adjacency[a].append(b)
-                adjacency[b].append(a)
-            match = maximum_matching(adjacency)
-            assert min(match) >= 0
-            selected = [int(match[a] == b) for a, b in edges]
-            word = [0] + [0 if e is None else selected[e] for e in fields]
-            assert all(any(word[abs(v)] == (v > 0) for v in row) for row in clauses)
-            permissions = [[(graph >> (n*i+j)) & 1 for j in range(n)] for i in range(n)]
-            target = matrix_target(permissions, len(fields), ports)
-            assert all(allowed[value] for allowed, value in zip(target, word[1:], strict=True))
-            assert sum(word[p] << e for e, p in enumerate(ports[0])) == mask_of(order)
-        controls.append((n, len(chain), len(clauses), len(fields)))
+        clauses, sites = physical_port_words(n, chain)
+        controls.append((n, len(chain), clauses, sites))
     return controls
 
 
