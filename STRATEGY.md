@@ -1,5 +1,7 @@
 # Research strategy
 
+The second robust-walk trial resolves the small persistent-memory case by searching suffix effects and sampling succinct future banks in pairs of decision experiments. A genuinely new separation candidate would need to evade this resource bound and the unconditional bounded-configuration simulator while preserving the gap on every table. The independent suffix audit and the scheduled 04:00 priority decision remain with the supervisor. [Uniform acquisition and resource limits](branches/finding-distinguishing-oracle-addresses-through-a-small-quantum-memory.md)
+
 Compute the binary rank of third-shore occupancies after restricting to allowed two-shore edges. The real rank and the older cardinality slack can grow linearly while one binary row suffices. The general high-rank case still needs a source of compatible choices. [Proof and comparison on all three projections](branches/independent-color-parities-in-a-received-three-shore-sat-matching.md)
 
 For a fresh time-indexed routing bank with persistent memory, test which current addresses can change the decision for some later sequence of rows. The existing reset-router reader preserves the heavy visible prefix and fails to preserve a hidden relative phase. The dense Walsh family loses its all-table gap at two input bits per local phase register. [Exit classification](branches/the-all-table-gap-for-terminal-bit-quantum-walks.md) · [Uniform reader and premise checks](branches/a-uniform-reader-for-quantum-walks-with-fresh-local-routers.md)
