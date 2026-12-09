@@ -1,0 +1,55 @@
+import Std
+
+namespace CyclicPlanarPortMultiplicities
+
+abbrev Entry := Int × Nat
+
+def join (a b : Entry) : Entry := (a.1 + b.1, a.2 * b.2)
+
+def best (a b : Entry) : Entry :=
+  if a.1 < b.1 then a else if b.1 < a.1 then b else (a.1, a.2 + b.2)
+
+/-- An exterior contribution can be moved across a minimizing message, including a tie. -/
+theorem join_best (z a b : Entry) : join z (best a b) = best (join z a) (join z b) := by
+  rcases z with ⟨ez, nz⟩
+  rcases a with ⟨ea, na⟩
+  rcases b with ⟨eb, nb⟩
+  by_cases ab : ea < eb
+  · have h : ez + ea < ez + eb := by omega
+    simp [join, best, ab, h]
+  · have h : ¬ez + ea < ez + eb := by omega
+    by_cases ba : eb < ea
+    · have h' : ez + eb < ez + ea := by omega
+      simp [join, best, ab, ba, h, h']
+    · have h' : ¬ez + eb < ez + ea := by omega
+      simp [join, best, ab, ba, h, h', Nat.mul_add]
+
+private def hot : List Entry := [(-153,486), (-154,4860), (-154,4860), (-156,2673)]
+private def cold : List Entry := [(-26,2673), (-26,4860), (-26,4860), (-27,486)]
+private def marked : List Entry := [(-15,3), (-15,3), (-13,4), (-13,3)]
+private def bare : List Entry := [(-5,6), (-5,3), (-5,3), (-4,9)]
+
+private def value (close : Bool) (i : Nat) : Entry :=
+  let a := i % 4
+  let b := i / 4 % 4
+  let c := i / 16 % 4
+  let left := join hot[a]! (join cold[b]! cold[c]!)
+  let path := join marked[2*(a/2)+b%2]! bare[2*(b/2)+c%2]!
+  join (join left path) (if close then marked[2*(a%2)+c/2]! else (0,1))
+
+private def report (close : Bool) : Entry :=
+  ((List.range 64).map (value close)).foldl best (100,0)
+
+set_option maxRecDepth 12000 in
+/-- Direct original port tables of the three-diamond ring with 70 marked spins. -/
+theorem actual_ring : report true = (-241,105378373008) ∧
+    report false = (-227,554872233690) := by decide
+
+/-- No open-chain minimizing port word extends to a minimum after closing the seam. -/
+theorem disjoint_ports : (List.range 64).all (fun i =>
+    !((value true i).1 == -241 && (value false i).1 == -227)) = true := by decide
+
+#print axioms join_best
+#print axioms actual_ring
+#print axioms disjoint_ports
+end CyclicPlanarPortMultiplicities

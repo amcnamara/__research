@@ -127,7 +127,7 @@ class BoundaryPiece:
         return sum(((old >> i) & 1) << v for i, v in enumerate(self.nodes))
 
 
-class PieceTree:
+class PieceContacts:
     def __init__(self, law, name, partition):
         self.name = name
         self.tree = nx.Graph()
@@ -146,16 +146,8 @@ class PieceTree:
                 self.tree.add_edge(a, b)
                 self.seams[min(a, b), max(a, b)].append((u, v, a, law.local[i]))
         self.pieces = []
-        if not nx.is_tree(self.tree):
-            return
-        for i, nodes in enumerate(partition):
-            check = nx.Graph()
-            check.add_nodes_from(nodes)
-            check.add_edges_from(law.ends[j] for j in inner[i])
-            if not nx.is_connected(check):
-                self.pieces = []
-                return
-            self.pieces.append(BoundaryPiece(law, nodes, inner[i], ports[i]))
+        self.internal = inner
+        self.ports = ports
 
     def seam_price(self, a, b, x, y):
         states = {a: x, b: y}
@@ -168,6 +160,21 @@ class PieceTree:
             energy += cost
             count *= ways
         return energy, count
+
+
+class PieceTree(PieceContacts):
+    def __init__(self, law, name, partition):
+        super().__init__(law, name, partition)
+        if not nx.is_tree(self.tree):
+            return
+        for i, nodes in enumerate(partition):
+            check = nx.Graph()
+            check.add_nodes_from(nodes)
+            check.add_edges_from(law.ends[j] for j in self.internal[i])
+            if not nx.is_connected(check):
+                self.pieces = []
+                return
+            self.pieces.append(BoundaryPiece(law, nodes, self.internal[i], self.ports[i]))
 
     def prepare(self):
         for piece in self.pieces:
@@ -199,6 +206,9 @@ class PieceTree:
 
 
 class JoinedSpinLaw(NearCutSpinLaw):
+    def _join_partition(self, name, partition):
+        return PieceTree(self, name, partition)
+
     def _prepare_ground(self, graph, shore, upper):
         self.shore = shore
         candidates = []
@@ -207,7 +217,7 @@ class JoinedSpinLaw(NearCutSpinLaw):
             if partition in seen:
                 continue
             seen.add(partition)
-            tree = PieceTree(self, name, partition)
+            tree = self._join_partition(name, partition)
             if tree.pieces:
                 price = max(p.price for p in tree.pieces)
                 candidates.append((price, tree))
