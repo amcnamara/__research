@@ -13,6 +13,8 @@ from check_few_field_draws_from_original_numbered_sat_stars import forced_tail, 
 from check_independent_field_errors_on_original_planar_sat_vertices import registered_inventory, registered_literal_replay
 from check_joined_planar_sat_boundary_multiplicities import first_law, joined_triangles, ring_chain
 from check_ordinary_buffered_fiber_on_received_sat_printers import errors_at
+from check_sat_loss_at_five_row_junctions import print_native
+from high_girth_tables_for_balanced_pivot_sources import optimal_word, ordinary_rows
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from few_field_draws_from_numbered_ornamented_sat_stars import NumberedFewFieldSAT
 from included_rows_at_one_common_sat_temperature import grid_weight
@@ -22,6 +24,7 @@ from pricing_observed_planar_sat_frames_at_the_native_verifier import (
     CUTOFF, FLOOR, MU, ONE_CHARACTER, PAIR_CHARACTER, ObservedFramePrices, pinned_price,
 )
 from repairing_named_parity_fibers_at_the_original_sat_verifier import NativeParityRepair
+from signed_cut_or_clique_forest_on_ordinary_triples import lift_named_word
 from two_fixed_quantum_programs_on_named_sat_site_neighborhoods import BufferedSitePrograms
 
 
@@ -58,15 +61,47 @@ def triangle_maxima():
         bad = full ^ ((u ^ neg) | v)
         return min((bad & half).bit_count(), (bad >> 15).bit_count())
     maxima = []
+    witnesses = []
     for triple in range(8):
         menus = []
         for k in range(3):
             bit = (triple >> k) & 1
             menus.append([bit]+[(bit ^ 1) | (1 << j) for j in range(1, 30)])
-        maxima.append(max(price(c,p,1)+price(c,d,0)+price(d,p,1)
-                          for p,c,d in product(*menus)))
+        best, word = max((price(c,p,1)+price(c,d,0)+price(d,p,1), (p,c,d))
+                         for p,c,d in product(*menus))
+        maxima.append(best)
+        witnesses.append(word)
     assert maxima == [43, 43, 43, 42, 43, 42, 44, 42]
     print("216000 three-pin extremal assignments; maxima in p,c,d bit order", maxima, flush=True)
+    return witnesses
+
+
+def strict_frozen_control(witnesses):
+    graph = nx.MultiGraph()
+    graph.add_edges_from([(0, 1)]*3)
+    blocks, registered = registered_inventory(graph)
+    for repeats in (3, 4):
+        stars = []
+        for u, v, target, mult in registered:
+            slots = [site for pair in zip(blocks[u], blocks[v], strict=True) for site in pair]
+            if target == 0:
+                slots[0] *= -1
+            m = mult if mult == 1 else repeats*(mult//35)
+            stars.extend([(0, slots)]*m)
+        rows = ordinary_rows(stars)
+        for field in (0, 1):
+            raw = {}
+            pin_words = witnesses[7*field]*2
+            for block, bits in zip(blocks, ((1 << 30)-1, (1 << 30)-1)+pin_words, strict=True):
+                raw.update((v, (bits >> j) & 1) for j,v in enumerate(block))
+            optimized = optimal_word(rows, raw)
+            for decorated in (False, True):
+                native = [c for clauses in print_native(rows, decorated)[2] for c in clauses]
+                full = lift_named_word(rows, optimized, decorated)
+                got = literal_loss(native, full, set(full))
+                assert got == 2*(43-field)
+                assert (got < CUTOFF*len(stars)) == (repeats == 4)
+                print("sharp fixed-pin cutoff", repeats, field, decorated, len(stars), len(native), got, flush=True)
 
 
 def all_parity_extrema():
@@ -215,7 +250,7 @@ def registered():
 
 if __name__ == "__main__":
     exact_pinned_means()
-    triangle_maxima()
+    strict_frozen_control(triangle_maxima())
     all_parity_extrema()
     shuffled()
     registered()
