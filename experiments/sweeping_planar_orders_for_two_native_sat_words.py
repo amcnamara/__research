@@ -103,7 +103,7 @@ class Sweep:
     omitted_weight: int = 0
 
 
-def active_instance(rows, pivots, *, omitted=(), greedy_planar=False):
+def active_instance(rows, pivots, *, omitted=(), greedy_planar=False, planarizer=None):
     active = active_rows(rows, pivots)
     counts = {}
     fields = Counter()
@@ -116,6 +116,8 @@ def active_instance(rows, pivots, *, omitted=(), greedy_planar=False):
     graph.add_nodes_from(fields)
     graph.add_weighted_edges_from((u,v,abs(zeros-ones)) for (u,v),(zeros,ones) in counts.items()
                                   if zeros!=ones)
+    if planarizer is not None:
+        omitted = tuple(omitted) + tuple(planarizer(graph))
     for u,v in omitted:
         if not graph.has_edge(u,v):
             raise ValueError("a proposed omission is not a positive-weight active pair")
@@ -252,7 +254,7 @@ def best_native_prefix(rows, seed, order):
     return bits,best,chosen
 
 
-def ordered_numbered_file(path, side=6, *, greedy_planar=True):
+def ordered_numbered_file(path, side=6, *, greedy_planar=True, planarizer=None):
     """Compare the two physical words obtained at each finite certified prefix."""
     wire = PackedNative(path)
     rows = wire.raw.rows
@@ -260,7 +262,8 @@ def ordered_numbered_file(path, side=6, *, greedy_planar=True):
     best = None
     for label,gauge,pivots in pivot_options(rows,side):
         try:
-            graph,counts,fields,seed,price,conflict = active_instance(rows,pivots,greedy_planar=greedy_planar)
+            graph,counts,fields,seed,price,conflict = active_instance(
+                rows,pivots,greedy_planar=greedy_planar,planarizer=planarizer)
         except ValueError as exc:
             if 'nonplanar' in str(exc):
                 continue
