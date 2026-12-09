@@ -48,6 +48,8 @@ The second iteration gives a uniform deterministic simulation under P = BQP at D
 
 ## Sustained bipartite matching assignment
 
+**Fixed public hosts at `cc6a7361`.** On a host with $s$ matching-eligible positions, the exact joint budgets are $\lceil\log_2 s\rceil$ free and $\lceil\log_2(s+1)\rceil$ zero-filled or falling, with a separate constant answer if the host admits no matching. Independent ports of the five-by-five path target cost two or three. Its actual signed port pairs require zero further target inversions and yield full original words. [Scoped corollary and signed layout](branches/named-hall-and-matching-certificates-on-a-fixed-public-host.md)
+
 **Two-sign named certificates at `c366235e` and `f8149107`.** All sides have exact polynomial-size selectors under all three tag and padding conventions. With four vertices on each shore the rising-tag free-field selector needs four inversions and the zero-field selector needs five. Side twelve needs eight in both conventions. The pure three-versus-four Hall-only question on four vertices per shore remains a different finite problem. [Full-input joint theorem](branches/one-circuit-for-both-named-matching-and-hall-certificates.md)
 
 **Actual Hall-clique names at `759081d2`.** At side 17 the positive-permission circuit uses eight NOTs and 254 rank levels. At side three the exact three-NOT budget includes all named SAT bits on either padding. A common supplied maximum matching on two hosts can require different unique vertex words. The full fixed-host optimum at side four lies between three and four NOTs. [Heavy-vertex reconstruction and original words](branches/naming-a-hall-clique-on-positive-cross-permissions.md)

@@ -42,6 +42,8 @@ Families 1794 and 1878. Signed coefficient enumeration verifies targeted recover
 
 Projected signed square constraints feed one blossom through fixed-parity ternary tables of read degree two. A zero matching extends through the old signed rings and both native printers; disjoint damaged regions give a constant proper gap under reversed right incidences. Measured donor alignment independently bounds the earlier calibrated bank. [Proof and dependencies](../branches/matching-the-projected-tables-of-signed-sat-squares.md)
 
+Family 040. Saturating the matching-ineligible missing edges of a public host transfers both named witnesses. One actual denied clause distinguishes this operation from deleting an unused edge. The eligible matching monomial gives the exact two padding prices. [Restricted-host entry](../branches/named-hall-and-matching-certificates-on-a-fixed-public-host.md)
+
 Family 040. Joint missing-match and Hall-clique outputs require a full-depth decision tree through their conflicting endpoint certificates. The tag direction and the specification of unused fields determine the exact polynomial-size inversion count. [Both native signs](../branches/one-circuit-for-both-named-matching-and-hall-certificates.md)
 
 Family 040. Low total cross-edge weight forces a small shore in every Hall rectangle. Signed degree tails recover all retained cross edges at once. Exact original words at side three and a strict polynomial-size gain at side 17 survive on positive permissions. [Hall witness circuit](../branches/naming-a-hall-clique-on-positive-cross-permissions.md)
