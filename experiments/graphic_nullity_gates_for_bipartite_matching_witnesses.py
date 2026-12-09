@@ -17,11 +17,15 @@ class GateList:
         self.ops = bytearray((0, 1))
         self.left = array("I", [0, 0])
         self.right = array("I", [0, 0])
+        self.max_packed_wire = (1 << (8*self.left.itemsize))-1
         self.zero, self.one = inputs, inputs+1
         self.inversions = []
 
     def emit(self, op, a, b=0):
         wire = self.inputs + len(self.ops)
+        if self.max_packed_wire is not None and wire > self.max_packed_wire:
+            self.left, self.right = list(self.left), list(self.right)
+            self.max_packed_wire = None
         self.ops.append(op)
         self.left.append(a)
         self.right.append(b)
