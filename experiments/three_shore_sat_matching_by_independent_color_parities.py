@@ -40,8 +40,7 @@ def parity_basis(triples, allowed, first, second):
     return colors, consistent
 
 
-def ranked_matching(q, triples, *, maximum_rank=None):
-    """Decide on the admitted rank. A cap exit is reported separately from infeasibility."""
+def covered_shores(q, triples):
     if q < 1 or any(len(t) != 3 for t in triples):
         raise ValueError("expected three nonempty shores")
     all_edges = set(range(len(triples)))
@@ -51,7 +50,15 @@ def ranked_matching(q, triples, *, maximum_rank=None):
         if groups.keys() - names or any(len(g) > 3 for g in groups.values()):
             raise ValueError("expected numbered shores and at most three incidences per element")
         if groups.keys() != names:
-            return MatchingDecision("infeasible", None, 0, 0, ())
+            return False
+    return True
+
+
+def ranked_matching(q, triples, *, maximum_rank=None):
+    """Decide on the admitted rank. A cap exit is reported separately from infeasibility."""
+    if not covered_shores(q, triples):
+        return MatchingDecision("infeasible", None, 0, 0, ())
+    names, all_edges = set(range(q)), set(range(len(triples)))
     if maximum_rank is None:
         maximum_rank = 2*q.bit_length()
     choices = []
@@ -89,9 +96,9 @@ def ranked_matching(q, triples, *, maximum_rank=None):
     return MatchingDecision("infeasible", None, rank, trials, pair)
 
 
-def compact_matching_word(received):
+def compact_matching_word(received, *, solver=ranked_matching):
     model = RainbowSource(received)
-    decision = ranked_matching(model.q, model.triples)
+    decision = solver(model.q, model.triples)
     if decision.selection is None:
         return decision, None
     word = model.old_word(decision.selection)
@@ -100,7 +107,7 @@ def compact_matching_word(received):
     return decision, word
 
 
-def select_on_chart(chart):
+def select_on_chart(chart, *, solver=ranked_matching):
     """Use actual recovered names. Forced sites can be restored after matching."""
     reduced = propagated(chart.scopes, {})
     if reduced is None:
@@ -117,7 +124,7 @@ def select_on_chart(chart):
         for n, e in enumerate(shore):
             for v in scopes[e]:
                 by_name[v][s] = n
-    decision = ranked_matching(len(shores[0]), [by_name[v] for v in names])
+    decision = solver(len(shores[0]), [by_name[v] for v in names])
     if decision.selection is None:
         return decision, None
     fixed.update({v: int(e in decision.selection) for e, v in enumerate(names)})
@@ -126,9 +133,9 @@ def select_on_chart(chart):
     return decision, fixed
 
 
-def fixed_phase_matching_word(received):
+def fixed_phase_matching_word(received, *, solver=ranked_matching):
     chart = recovered_print(received)
-    decision, selected = select_on_chart(chart)
+    decision, selected = select_on_chart(chart, solver=solver)
     if selected is None:
         return decision, None
     word, price = chart.extend(selected)
