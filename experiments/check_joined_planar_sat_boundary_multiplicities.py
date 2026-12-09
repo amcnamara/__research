@@ -1,9 +1,8 @@
 """Compare measured interfaces, exact sector counts and native words with literal local sums."""
 
-from collections import Counter
 from fractions import Fraction
 from itertools import product
-from math import prod
+from math import lcm, prod
 from random import Random
 
 import networkx as nx
@@ -18,7 +17,7 @@ from contracting_clean_phases_in_buffered_planar_sat import fill_order
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from included_rows_at_one_common_sat_temperature import grid_weight
 from joining_planar_sat_ground_counts_at_received_cuts import (
-    JoinedReference, JoinedSpinLaw, NumberedJoinedSAT, PieceTree, cut_partitions,
+    JoinedReference, JoinedSpinLaw, NumberedJoinedSAT, PieceTree, cut_partitions, draw_index,
 )
 from ordinary_sat_words_near_a_maximum_planar_cut import NearCutSpinLaw, NumberedNearCutSAT
 from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
@@ -158,6 +157,30 @@ def exact_thermal():
     assert law.relative_mass(Fraction(1, 10**100)) == scaled_mass
     thermal_sectors = [sum(w for word, w in enumerate(masses) if word & 1 == a and (word >> 3) & 1 == b)
                        for a, b in product((0, 1), repeat=2)]
+    # A full-temperature local partition is a valid message only after multiplying
+    # the true bridge table, including the private interior on that bridge.
+    bond = []
+    for i, _ in enumerate(law.ends):
+        field = (law.field >> (law.n + 12*i)) & 4095
+        bond.append([sum(q**e for e in local_prices(field, a, b))
+                     for a, b in product((0, 1), repeat=2)])
+    local_mass = []
+    for nodes in ((0, 1, 2), (3, 4, 5)):
+        out = [0, 0]
+        for bits in product((0, 1), repeat=3):
+            old = sum(bit << v for v, bit in zip(nodes, bits, strict=True))
+            weight = q**(-old.bit_count() - 4*(old & law.field).bit_count())
+            for i, (u, v) in enumerate(law.ends):
+                if u in nodes and v in nodes:
+                    weight *= bond[i][2*((old >> u) & 1) + ((old >> v) & 1)]
+            out[bits[0]] += weight
+        local_mass.append(out)
+    independent_thermal = [local_mass[0][a]*local_mass[1][b] for a, b in product((0, 1), repeat=2)]
+    bridge = bond[law.ends.index((0, 3))]
+    assert [w*edge*q**(-law.floor) for w, edge in zip(independent_thermal, bridge, strict=True)] == thermal_sectors
+    wrong_thermal = sum(abs(w/sum(independent_thermal) - v/scaled_mass)
+                        for w, v in zip(independent_thermal, thermal_sectors, strict=True)) / 2
+    assert wrong_thermal > Fraction(4, 5)
     independent = [0, 0, Fraction(1, 11), Fraction(10, 11)]
     tv = sum(abs(x - y / scaled_mass) for x, y in zip(independent, thermal_sectors, strict=True)) / 2
     assert tv > Fraction(4, 5)
@@ -170,7 +193,7 @@ def exact_thermal():
         assert accepted == weight / envelope
     tail = forced_tail(law)
     print("global sectors", sections, "levels", len(levels), "independent-minima TV", float(tv),
-          "global retry mean at R=1", float(envelope/scaled_mass), "accepted gap", law.energy(tail)-law.floor, flush=True)
+          "independent thermal TV", float(wrong_thermal), "global retry mean at R=1", float(envelope/scaled_mass), "accepted gap", law.energy(tail)-law.floor, flush=True)
 
 
 def ring_chain(height, length):
@@ -214,7 +237,152 @@ def growing():
               len(graph), law.uncut, field.bit_count(), law.price, max(widths), flush=True)
 
 
+def draw_by_old_enumeration(law, rng):
+    weights = old_temperature_weights(law)
+    denominator = lcm(*(w.denominator for w in weights))
+    old = draw_index([int(w * denominator) for w in weights], rng)
+    word = old
+    a, b = law.q.numerator, law.q.denominator
+    for j, (u, v) in enumerate(law.ends):
+        start = law.n + 12*j
+        costs = local_prices((law.field >> start) & 4095, (old >> u) & 1, (old >> v) & 1)
+        low, high = min(costs), max(costs)
+        tickets = {e: a**(e-low) * b**(high-e) for e in set(costs)}
+        word |= draw_index([tickets[e] for e in costs], rng) << start
+    return word
+
+
+def original_words():
+    old = joined_triangles()
+    rich, _ = triangle_rich_cubic(old)
+    field = first_law().field
+    for decorated in (False, True):
+        case = independent_set_print(rich, decorated, repeats=1, seed=93243 + decorated)
+        pins = physical_pins(case, case.frame(field, Random(2843)))
+        receiver = NumberedJoinedSAT(case.native.printed)
+        fixed = receiver.read_pins(pins)
+        ref = receiver.condition(fixed)
+        base = NumberedNearCutSAT(case.native.printed).condition(fixed)
+        law = ref.spins
+        assert (law.floor, law.g) == (base.spins.floor, base.spins.g) == (-55, 131220)
+        assert law.join.name == "two-edge cuts"
+        assert ref.relative_partition(Fraction(1, 100)) == base.relative_partition(Fraction(1, 100))
+        costs = []
+        for j, logical in enumerate((law.ground_word(Random(411)), forced_tail(law),
+                                     draw_by_old_enumeration(law, Random(6271)))):
+            named = ref.lift(law.parities(logical), Random(12470 + j))
+            source_loss = errors_at(receiver.fibers.records, named).bit_count()
+            assert source_loss == ref.loss_shift + ref.repeats * law.energy(logical)
+            cost, physical = receiver.native.complete(named)
+            assert case.from_physical(physical) == named and all(physical[v] == bit for v, bit in pins.items())
+            assert cost == literal_loss(receiver.native.printed, physical, set(physical))
+            costs.append((law.energy(logical)-law.floor, source_loss, cost))
+        print("shuffled raw print", decorated, len(receiver.fibers.records), len(receiver.native.printed),
+              "ground / accepted tail / fresh direct-temperature baseline", costs, flush=True)
+
+
+def registered_words():
+    old = joined_triangles()
+    rich, _ = triangle_rich_cubic(old)
+    n = len(rich)
+    field = first_law().field
+    blocks, factors = registered_inventory(rich)
+    masks = [sum(1 << (i-1) for i in block) for block in blocks]
+    rows = [(masks[u] | masks[v], t) for u, v, t, m in factors for _ in range(m)]
+    fibers = BufferedSitePrograms(rows, 120*n, n)
+    frame = Random(18297).getrandbits(120*n)
+    for j in range(3*n):
+        mask = masks[n+j]
+        if (frame & mask).bit_count() % 2 != (field >> (j//3)) & 1:
+            frame ^= mask & -mask
+    ref = JoinedReference(fibers, frame, grid_weight(COLD_CELL))
+    law = ref.spins
+    assert law.floor == -55 and law.g == 131220 and law.join.name == "two-edge cuts"
+    named_ground = ref.draw(Random(722510))
+    positive = forced_tail(law)
+    named_tail = ref.lift(law.parities(positive), Random(722511))
+    for label, named in (("fresh", named_ground), ("accepted-tail", named_tail)):
+        assert (named & fibers.pinned) == (frame & fibers.pinned)
+        logical = sum(((named & mask).bit_count() % 2) << i for i, mask in enumerate(masks[:n]))
+        print("registered joined", label, "old bits", logical & ((1 << len(old))-1), flush=True)
+        registered_literal_replay(rich, field, logical, original_vertices=len(old), named_exterior=named)
+
+
+def opposed_piece_gauges():
+    graph, low = ring_chain(2, 4)
+    blocks = dict(cut_partitions(graph))["bridges"]
+    high = set().union(*blocks[1::2])
+    field = partial_field(graph, high, seam=3999) ^ low
+    law = make_law(JoinedSpinLaw, graph, field, Fraction(1, 2**(40*len(graph))))
+    assert law.price <= 7 and 0 < sum(p.flipped for p in law.join.pieces) < len(law.join.pieces)
+    assert min(field.bit_count(), law.N-field.bit_count()) > law.N // 3
+    assert 3*law.deficit+1 > graph.number_of_edges()
+    base = make_law(NearCutSpinLaw, graph, field, law.q)
+    assert base.groups == ((),) and (base.floor, base.g) == (law.floor, law.g)
+    assert law.energy(law.ground_word(Random(65703))) == law.floor
+    print("opposed local gauges size, errors under best global sign, local price, actual flipped pieces",
+          law.N, min(field.bit_count(), law.N-field.bit_count()), law.price,
+          sum(p.flipped for p in law.join.pieces), "old budget and one actual width", 3*base.deficit+1, base.best[0].width, flush=True)
+
+
+def overlap_retries():
+    model, _ = ring_chain(3, 2)
+    block = dict(cut_partitions(model))["bridges"][0]
+    leaf = model.subgraph(block).copy()
+    port, = (v for v, d in leaf.degree() if d == 2)
+    leaves = 4
+    graph = nx.Graph()
+    graph.add_edge(0, 1)
+    field = 0
+    for i in range(leaves):
+        offset = len(graph)
+        graph.add_edges_from((offset+u, offset+v) for u, v in leaf.edges())
+        graph.add_edge(i // 2, offset+port)
+        field |= (1 << offset) | (1 << (offset+port))
+    law = make_law(JoinedSpinLaw, graph, field, Fraction(1, 64))
+    tree = PieceTree(law, "bridges", dict(cut_partitions(graph))["bridges"])
+    tree.prepare()
+    leaves_seen = 0
+    for p in tree.pieces:
+        if len(p.nodes) > 1:
+            leaves_seen += 1
+            assert [e for e, _ in p.values] == [-648, -653]
+            assert p.sections[1].envelope == 3 * p.values[1][1]
+    assert leaves_seen == leaves and tree.floor == law.floor and tree.count == law.g
+    x = tree.draw_old(Random(52379))
+    assert all((x >> (2+i*len(leaf)+port)) & 1 for i in range(leaves))
+    print("overlapping-chart leaves, old sites, independent whole-tree retry mean", leaves_seen,
+          len(graph), 3**leaves_seen, flush=True)
+
+
+def growing_numbered_files():
+    graph, field = ring_chain(1, 2)
+    rich, _ = triangle_rich_cubic(graph)
+    for decorated in (False, True):
+        case = independent_set_print(rich, decorated, repeats=1, seed=18947 + decorated)
+        pins = physical_pins(case, case.frame(field, Random(2531)))
+        supplied = case.native.printed
+        del case
+        receiver = NumberedJoinedSAT(supplied)
+        ref = receiver.condition(receiver.read_pins(pins))
+        law = ref.spins
+        assert len(law.join.pieces) >= 2
+        logical = forced_tail(law)
+        named = ref.lift(law.parities(logical), Random(38237))
+        cost, word = receiver.native.complete(named)
+        assert all(word[v] == bit for v, bit in pins.items())
+        assert literal_loss(supplied, word, set(word)) == cost
+        print("growing chain raw return", len(graph), decorated, len(receiver.fibers.records), len(supplied),
+              "actual gap and cost", law.energy(logical)-law.floor, cost, flush=True)
+        del word, receiver, ref, law, supplied
+
+
 if __name__ == "__main__":
     check_all_small_cuts()
     exact_thermal()
     growing()
+    opposed_piece_gauges()
+    overlap_retries()
+    original_words()
+    registered_words()
+    growing_numbered_files()
