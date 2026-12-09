@@ -41,11 +41,12 @@ def before(c, levels):
     return result
 
 
-def cover_clique(c, n, permissions, omissions):
+def cover_clique(c, n, permissions, omissions, *, matched=None):
     """König cover in the graph of missing edges, then first n+1 independent vertices."""
-    ordinary, edges = augmenting_matcher(n, return_witness=True)
-    compiled = dual_rails(c, ordinary, omissions, permissions)
-    matched = [compiled[w] for w in edges]
+    if matched is None:
+        ordinary, edges = augmenting_matcher(n, return_witness=True)
+        compiled = dual_rails(c, ordinary, omissions, permissions)
+        matched = [compiled[w] for w in edges]
     left = [any_pair(c, matched[i*n:(i+1)*n])[::-1] for i in range(n)]
     for _ in range(n):
         right = [any_pair(c, (meet(c, left[i], (omissions[i*n+j], permissions[i*n+j]))
