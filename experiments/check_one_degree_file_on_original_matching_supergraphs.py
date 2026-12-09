@@ -132,6 +132,8 @@ def physical_audit(upstream, directory, jobs):
     assert results[275] and not results[273]
     accepted_extra = sorted(z for z in exceptional-mats if results[z])
     rejected_extra = sorted(z for z in exceptional-mats if not results[z])
+    assert not any(results[z] for z in mats)
+    assert len(accepted_extra) == 36 and not rejected_extra
     print("original sizes, prefix, gates, operations and proof SHA-256",
           sizes, common, dict(file.gates), len(file.ops), degree_digest)
     print("hidden Ferrers, six-cycles, exceptional permutations accepted, nonminimal exception success/failure",
@@ -141,12 +143,43 @@ def physical_audit(upstream, directory, jobs):
     print("ordered received input digest", input_digest.hexdigest())
 
 
+def side_four_boundary(upstream, directory):
+    """The diagonal plus one extra edge is a nonminimal negative on ten vertices."""
+    assert sha256((upstream/"drat-trim.c").read_bytes()).hexdigest() == STOCK_SOURCE
+    host, proof, prefix = build(4)
+    output = directory/"degree-four.drat"
+    proof.dump(output)
+    assert sha256(output.read_bytes()).hexdigest() == "afc6b3e0004b7ae4c9901ec3d285758682d0294a07f8d9b05909762f75cf53b5"
+    diagonal = permutation_edges(range(4))
+    missing = diagonal | 2
+    assert missing.bit_count() == 5 and not all(any(step) for step in degree_tests(4, missing))
+    variables = len(host.fields)+3*len(host.permissions)
+    clauses = len(host.clauses)+8*len(host.permissions)
+    path = directory/"one-extra.cnf"
+    with path.open("wb") as out:
+        out.write(f"p cnf {variables} {clauses}\n".encode("ascii"))
+        out.write(dimacs_rows(host.clauses))
+        out.write(dimacs_rows(host.printed_permissions(co_graph(4, missing))))
+    assert sha256(path.read_bytes()).hexdigest() == "c52454150bbf34b734eb67c2291c880501049d5a73ff713c313404524658383c"
+    ok, report = stock(upstream/"drat-trim", path, output, ("-f", "-I"))
+    assert not ok, report[-12:]
+    print("nonminimal side-four failure, variables, clauses, prefix and proof operations",
+          missing, variables, clauses, prefix, len(proof.ops))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--side-four-boundary", action="store_true")
     options = parser.parse_args()
-    print("all logical controls, sorted-degree dominance comparisons", logical_audit(), flush=True)
-    if options.upstream:
+    if options.side_four_boundary:
+        if options.upstream is None:
+            parser.error("--side-four-boundary requires --upstream")
+        with TemporaryDirectory(prefix="side-four-stock-") as directory:
+            side_four_boundary(options.upstream.resolve(), Path(directory))
+    else:
+        print("all logical controls, sorted-degree dominance comparisons", logical_audit(), flush=True)
+    if options.upstream and not options.side_four_boundary:
         with TemporaryDirectory(prefix="fixed-degree-stock-") as directory:
             physical_audit(options.upstream.resolve(), Path(directory), options.jobs)
