@@ -98,8 +98,26 @@ def explicit_sectors(tree, law):
     return sum(map(len, parts))
 
 
+def verify_backtrace_probabilities(tree, prices):
+    by_ports = {}
+    for old, (energy, count) in enumerate(prices):
+        if energy == tree.floor:
+            states = tuple(sum(((old >> v) & 1) << j for v, j in piece.port_index.items())
+                           for piece in tree.pieces)
+            by_ports[states] = by_ports.get(states, 0) + count
+    checked = 0
+    for states in product(*(range(len(piece.values)) for piece in tree.pieces)):
+        probability = Fraction(tree.root[states[0]], tree.count)
+        for parent, child in tree.children:
+            weights = tree.backtrace[parent, child][states[parent]]
+            probability *= Fraction(weights[states[child]], sum(weights))
+        assert probability == Fraction(by_ports.get(states, 0), tree.count)
+        checked += 1
+    return checked
+
+
 def check_all_small_cuts():
-    checked = sectors = 0
+    checked = sectors = boundaries = 0
     for graph in (joined_triangles(), joined_triangles(3), joined_diamonds(), joined_diamonds(3),
                   nx.MultiGraph([(0, 1)]*3)):
         n = len(graph)
@@ -120,13 +138,14 @@ def check_all_small_cuts():
                     continue
                 tree.prepare()
                 sectors += explicit_sectors(tree, law)
+                boundaries += verify_backtrace_probabilities(tree, prices)
                 assert (tree.floor, tree.count) == (floor, count)
                 for _ in range(6):
                     old = tree.draw_old(rng)
                     assert prices[old][0] == floor
                 checked += 1
             assert law.energy(law.ground_word(rng)) == floor
-    print("complete old-word enumerations, valid tree/field cases, local sectors", 25, checked, sectors, flush=True)
+    print("old-word enumerations, valid trees, local sectors, exact port laws", 25, checked, sectors, boundaries, flush=True)
 
 
 def first_law():
@@ -138,6 +157,7 @@ def first_law():
 def exact_thermal():
     law = first_law()
     h = joined_triangles()
+    assert fill_order(nx.Graph(h))[1] == 2
     tree = PieceTree(law, "bridges", dict(cut_partitions(h))["bridges"])
     tree.prepare()
     assert [p.values for p in tree.pieces] == [[(-21, 324), (-25, 810)], [(-25, 54), (-25, 540)]]
