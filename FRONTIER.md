@@ -1,5 +1,7 @@
 # Research frontier
 
+The independent entangled-pivot test has the same registered mean floors as the classical test, including with exterior-neighbor classical inputs. Commuting local margins admit a simultaneous classical representation of all star marginals. A Bell-network control keeps a global parity constraint. The complete prior parity reader scored zero on all four finite inputs. [Bounds, countercontrols and original files](branches/independent-entangled-pivot-sources-at-the-registered-sat-degree.md)
+
 ## December 9, 17:45 UTC · Flexible-seat selection after the planar join
 
 **Previous pilot.** The received boundary-spin solver matched all 5,680 exact port probabilities in the finite replay. Two words on the same registered 103,683-pivot input lost 294,690 and 292,359 clauses against a strict cutoff of 291,608.4375. On the 4,199-pivot input, losses of 11,981 and 11,803 fell on opposite sides of 11,809.6875. Source acquisition is established on these inputs. Its passage probability on observed frames remains open. The owner reports a first discriminator in under a minute and an archive handback after 24 minutes. [Signed planar join and physical controls](branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md)
