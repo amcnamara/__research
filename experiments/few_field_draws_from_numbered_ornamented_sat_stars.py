@@ -15,7 +15,7 @@ from planar_ordinary_sat_reference_with_separated_pinned_components import Buffe
 from two_fixed_quantum_programs_on_named_sat_site_neighborhoods import BufferedSitePrograms
 
 
-def acquire_ornaments(graph):
+def acquire_ornaments(graph, *, require_bipartite=True):
     """Recover original vertices, distinct subdivided edges and each actual interior coordinate."""
     if not nx.is_connected(graph) or set(dict(graph.degree).values()) != {3}:
         raise ValueError("the free bundles must form a connected simple cubic graph")
@@ -69,8 +69,10 @@ def acquire_ornaments(graph):
         rebuilt.extend((interior[a],interior[b]) for a,b in INTERNAL)
     if Counter(host_edges)!=Counter(tuple(sorted(e)) for e in rebuilt):
         raise ValueError("the full received edge set differs from the recovered substitution")
-    if not nx.is_bipartite(original) or not nx.check_planarity(original)[0]:
-        raise ValueError("the original graph must be bipartite and planar")
+    if not nx.check_planarity(original)[0]:
+        raise ValueError("the original graph must be planar")
+    if require_bipartite and not nx.is_bipartite(original):
+        raise ValueError("the original graph must be bipartite")
     return original,tuple(ordered),tuple((u,v) for u,v,_ in pairs)
 
 
@@ -95,8 +97,7 @@ class OrdinarySpinLaw:
             self.edges.extend(((u,start),(v,start+1)))
             self.edges.extend((start+a,start+b) for a,b in INTERNAL)
             self.local.append(edge_minima((field>>start)&4095))
-        colors = nx.bipartite.color(graph)
-        shore = sum(1 << v for v,c in colors.items() if c)
+        shore,uncut = self._reference_cut(graph)
         all_old = (1 << self.n)-1
         old_field = field&all_old
         # A lower bound on the perturbation relative to the clean objective.
@@ -107,9 +108,13 @@ class OrdinarySpinLaw:
         trial = {shore,all_old^shore,shore|old_field,(all_old^shore)|old_field}
         upper = min(self.old_price(x)[0] for x in trial)
         self.deficit = upper+5*len(ends)+self.n//2-shift
-        if self.deficit < 0 or self.deficit > 4*field.bit_count():
+        if self.deficit < 0 or self.deficit > 4*field.bit_count()+uncut//2:
             raise ArithmeticError("inconsistent clean-deficit bounds")
         self._prepare_ground(graph,shore,upper)
+
+    def _reference_cut(self,graph):
+        colors = nx.bipartite.color(graph)
+        return sum(1 << v for v,c in colors.items() if c),0
 
     def _prepare_ground(self,graph,shore,upper):
         all_old = (1 << self.n)-1
@@ -223,6 +228,7 @@ class OrdinarySpinLaw:
 class FewFieldReference(BufferedBundleWords):
     """Condition directly on the retained named signed rows and the supplied pinned word."""
     spin_law = OrdinarySpinLaw
+    require_bipartite = True
 
     def __init__(self,fibers,frame,weight):
         super().__init__(fibers,frame,weight)
@@ -238,7 +244,7 @@ class FewFieldReference(BufferedBundleWords):
         if self.pinned != sum(self.bundles[v] for v in self.absolute):
             raise ValueError("a logical or pinned triangle bundle is only partially free")
         logical = graph.subgraph(free)
-        old,nodes,ends = acquire_ornaments(logical)
+        old,nodes,ends = acquire_ornaments(logical,require_bipartite=self.require_bipartite)
         repetitions = {d['count'] for _,_,d in logical.edges(data=True)}
         if len(repetitions)!=1:
             raise ValueError("the free cubic edges must have one common repetition")

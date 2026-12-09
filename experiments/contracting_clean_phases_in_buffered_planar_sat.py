@@ -134,9 +134,10 @@ def packed_bits(value, positions):
 
 class GroundChart:
     """Variable elimination over minimum energies and exact attaining counts."""
-    def __init__(self, law, labels, width):
+    def __init__(self, law, labels, width, *, phase_pins=None):
         self.labels = labels
         self.shore = law.shore
+        self.fixed = sum(bit<<v for v,bit in (phase_pins or {}).items())
         graph = nx.Graph()
         graph.add_nodes_from(labels)
         factors = []
@@ -156,6 +157,22 @@ class GroundChart:
                 t = ((law.shore >> v)^(assignment >> iv))&1
                 table.append(local[2*s+t])
             factors.append((scope,table))
+        if phase_pins:
+            graph.remove_nodes_from(phase_pins)
+            conditioned = []
+            for scope,table in factors:
+                remaining = tuple(u for u in scope if u not in phase_pins)
+                if len(remaining)==len(scope):
+                    conditioned.append((scope,table))
+                    continue
+                fixed = sum(phase_pins.get(u,0)<<i for i,u in enumerate(scope))
+                positions = [i for i,u in enumerate(scope) if u not in phase_pins]
+                values = []
+                for word in range(1<<len(remaining)):
+                    index = fixed + sum(((word>>j)&1)<<i for j,i in enumerate(positions))
+                    values.append(table[index])
+                conditioned.append((remaining,values))
+            factors = conditioned
         order,self.width = fill_order(graph)
         if self.width > width:
             order,self.width = fill_order(graph,separator_order(graph,width))
@@ -193,7 +210,7 @@ class GroundChart:
             self.count *= table[0][1]
 
     def draw_old(self,rng):
-        phase = 0
+        phase = self.fixed
         for v,neighbors,choices in reversed(self.steps):
             zero,one = choices[packed_bits(phase,neighbors)]
             phase |= int(rng.randrange(zero+one)>=zero)<<v
@@ -202,10 +219,13 @@ class GroundChart:
 
 class ContractedSpinLaw(OrdinarySpinLaw):
     def _prepare_ground(self,graph,shore,upper):
+        self._prepare_charts(graph,shore,upper,extra_width=0)
+
+    def _prepare_charts(self,graph,shore,upper,*,extra_width):
         self.shore = shore
         self.budget = 3*self.deficit+1
         self.groups = plane_edge_classes(graph,self.budget)
-        self.width_bound = 18*self.budget
+        self.width_bound = 18*self.budget+extra_width
         self.charts = [GroundChart(self,quotient_labels(self.n,group),self.width_bound)
                        for group in self.groups]
         self.floor = min(chart.floor for chart in self.charts)
