@@ -84,6 +84,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The sparse nonaffine matching test closed on its proposed family. An ordinary weighted assignment followed by bipartite matching recovers a perfect word from the signed clauses, including for arbitrarily many swaps. At 24 cells the rank-13 exact residual computation also returns zero. At 48 cells the affordable local tables leave ranks 28 and 382 and the third table has acquisition rank 53, above the cap of 18. General compact SAT acquisition remains open. [Original-verifier comparison](branches/pair-multiplicities-and-sparse-nonaffine-profiles-on-compact-sat-matchings.md)
+
 The common-label test closed the old eighteen-choice miss. Its best word lost 120 on the same 4,604,850 positive rows where the new one lost zero. A shared shore is recognized by binary constraints, including independent component gauges. The one-sixteenth test already passes throughout the recognized family. In the compact repeated verifier, a near-perfect partial matching would instead need its actual deficit priced against the registered repetition. [New acquisition and limits](branches/common-edge-labels-and-shared-shores-in-received-cubic-sat-layers.md)
 
 The connected degree-two cycle now has one protected stock file, with the 50 chosen pivot identities archived. The constructive result includes exact nonuniform row counts and the side-four one-extra-edge control. The upper-bound input family and arbitrary unpaired graphs remain open for a universal file. [Known row counts in the original sign packets](branches/a-protected-alternate-pivot-file-for-known-matching-row-degrees.md)

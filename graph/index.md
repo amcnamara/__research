@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Pair multiplicities in the compact SAT matching.** On [the linked cubic family](../branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md), a maximum-weight assignment on one pair of shores preserves an actual three-shore perfect matching after every allowed spaced swap, for every maximizing tie. The nearest-profile word has one faulty rare row per mixed swap. Its repeated point-label price can cross the cutoff while the weighted word stays perfect. [Acquisition, residual ranks and both native layouts](../branches/pair-multiplicities-and-sparse-nonaffine-profiles-on-compact-sat-matchings.md)
+
 Heterogeneous radius-one output functions on a triangle-free regular exterior have average absolute edge covariance at most one over the square root of the degree. Successful signed socket repairs also separate different rows at each pivot. Independent thinning transfers the 15-row bank bound to the native loss for both orientations. [Registered specialization and proof](../branches/fair-radius-one-exterior-rules-on-the-registered-sat-rows.md)
 
 Family 947. Use the acquired planar maximum cut and sparse fields for exact original-word draws on odd cubic hosts. The signed endpoint-conditioned construction pays unequal normalizers. The distinction from computing one maximum independent set is witnessed by a nonminimum atom on both full native printers. [Proof, code and controls](../branches/ordinary-buffered-sat-words-at-few-uncut-planar-edges.md)
