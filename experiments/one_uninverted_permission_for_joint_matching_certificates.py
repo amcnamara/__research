@@ -17,6 +17,34 @@ class JointWords:
     vertices: tuple
 
 
+def signed_endpoint(c, n, matcher, reported, positive, negative):
+    """Compute matching status, matching rails and Hall vertex rails on a signed endpoint."""
+    run = dual_rails(c, matcher, negative, positive)
+    matched = [run[w] for w in reported]
+    perfect = c.one, c.zero
+    for i in range(n):
+        perfect = meet(c, perfect, any_pair(c, matched[i*n:(i+1)*n]))
+    vertices = cover_clique(c, n, positive, negative, matched=matched)
+    return perfect, matched, vertices
+
+
+def join_one_permission(c, unresolved, lower, upper):
+    """Complete free inactive fields so each output is increasing in the unresolved bit."""
+    (pm0, hall0), match0, vertices0 = lower
+    (pm1, hall1), match1, vertices1 = upper
+    changes_sign = c.both(pm0, hall1)
+    hall_crossing = c.both(unresolved, changes_sign)
+    tag = c.either(hall0, hall_crossing)
+    # Both matching inputs use the smaller missing graph; both Hall inputs use
+    # the smaller permission graph. On a crossing the two inactive fields are extremal.
+    matching = tuple(c.either(tag, c.either(c.both(pm1, hi[0]), c.both(changes_sign, lo[0])))
+                     for lo, hi in zip(match0, match1, strict=True))
+    vertices = tuple(tuple(c.either(c.both(hall0, low), c.both(hall_crossing, high))
+                           for low, high in zip(lo, hi, strict=True))
+                     for lo, hi in zip(vertices0, vertices1, strict=True))
+    return JointWords(c, tag, matching, vertices)
+
+
 def optional_joint_words(n, unresolved=None):
     """Return positive public outputs. On a Hall input each vertex also has its true negative rail."""
     if n < 1:
@@ -38,24 +66,6 @@ def optional_joint_words(n, unresolved=None):
         positive, negative = list(fixed), list(negatives)
         positive.insert(unresolved, value)
         negative.insert(unresolved, opposite)
-        run = dual_rails(c, matcher, negative, positive)
-        matched = [run[w] for w in reported]
-        perfect = c.one, c.zero
-        for i in range(n):
-            perfect = meet(c, perfect, any_pair(c, matched[i*n:(i+1)*n]))
-        vertices = cover_clique(c, n, positive, negative, matched=matched)
-        return perfect, matched, vertices
+        return signed_endpoint(c, n, matcher, reported, positive, negative)
 
-    (pm0, hall0), match0, vertices0 = endpoint(c.zero, c.one)
-    (pm1, hall1), match1, vertices1 = endpoint(c.one, c.zero)
-    changes_sign = c.both(pm0, hall1)
-    hall_crossing = c.both(unresolved, changes_sign)
-    tag = c.either(hall0, hall_crossing)
-    # Both matching inputs use the smaller missing graph; both Hall inputs use
-    # the smaller permission graph. On a crossing the two inactive fields are extremal.
-    matching = tuple(c.either(tag, c.either(c.both(pm1, hi[0]), c.both(changes_sign, lo[0])))
-                     for lo, hi in zip(match0, match1, strict=True))
-    vertices = tuple(tuple(c.either(c.both(hall0, low), c.both(hall_crossing, high))
-                           for low, high in zip(lo, hi, strict=True))
-                     for lo, hi in zip(vertices0, vertices1, strict=True))
-    return JointWords(c, tag, matching, vertices)
+    return join_one_permission(c, unresolved, endpoint(c.zero, c.one), endpoint(c.one, c.zero))
