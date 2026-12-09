@@ -155,10 +155,9 @@ def every_opening():
           flush=True)
 
 
-def thermal_ports():
+def thermal_ports(q=Fraction(1, 2)):
     graph = joined_diamonds(3)
     field = partial_field(graph, set(range(4)), seam=37)
-    q = Fraction(1, 2)
     law = make_law(CyclicSpinLaw, graph, field, q)
     join = law.join
     expected = defaultdict(Fraction)
@@ -182,6 +181,7 @@ def thermal_ports():
             table[state] += mass
         local.append(table)
     internal = {e for edges in join.internal for e in edges}
+    openings = {i: Fraction() for i in range(len(law.ends)) if i not in internal}
     without = {}
     for states, target in expected.items():
         old = sum(((s >> j) & 1) << v for p, s in zip(join.pieces, states, strict=True)
@@ -191,6 +191,7 @@ def thermal_ports():
         for i, (u, v) in enumerate(law.ends):
             if i not in internal:
                 weight = bonds[i][2*((old >> u) & 1) + ((old >> v) & 1)]
+                openings[i] += target / weight
                 mass *= weight
                 if {u, v} != {0, 9}:
                     opened *= weight
@@ -199,8 +200,20 @@ def thermal_ports():
     all_mass, open_mass = sum(expected.values()), sum(without.values())
     tv = sum(abs(v/all_mass - without[s]/open_mass) for s, v in expected.items()) / 2
     assert tv > 0 and law.relative_mass(Fraction(1, 10**100)) == all_mass
-    print("thermal port sums at q=1/2, opening TV, expected global trial count",
-          len(expected), float(tv), float((law.g+(1 << law.N)*q)/all_mass), flush=True)
+    races = {tuple(sorted(law.ends[i])): max(bonds[i])*value/all_mass for i, value in openings.items()}
+    assert races[0, 9] == races[1, 4] and 1 < races[5, 8] < races[0, 9]
+    for a, b in join.tree.edges():
+        open_states = total_by_ports(join, omit={tuple(sorted((a, b)))})
+        minimum = min(e for e, _ in open_states.values())
+        ways = sum(g for e, g in open_states.values() if e == minimum)
+        table = join.seams[min(a, b), max(a, b)][0][3]
+        seam_floor = min(e for e, _ in table)
+        leading = max(c for e, c in table if e == seam_floor)
+        assert minimum + seam_floor == law.floor-1
+        assert Fraction(leading*ways, law.g) == (Fraction(6445, 408) if 0 in (a, b) else Fraction(1, 17))
+    print("thermal port sums, q, opening TV, expected global trials, optimal one-seam trials (marked/clean)",
+          len(expected), q, float(tv), float((law.g+(1 << law.N)*q)/all_mass),
+          float(races[0, 9]), float(races[5, 8]), flush=True)
 
 
 def grid_cycle(height, length):
@@ -285,5 +298,6 @@ if __name__ == "__main__":
     check_ports()
     every_opening()
     thermal_ports()
+    thermal_ports(grid_weight(COLD_CELL))
     growing()
     numbered_ring()
