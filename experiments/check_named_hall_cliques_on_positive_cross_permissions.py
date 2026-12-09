@@ -25,7 +25,7 @@ def read(wires, values, position):
     return sum(((values[w] >> position) & 1) << i for i,w in enumerate(wires))
 
 
-def deletion_game(n):
+def deletion_game(n, *, all_prices=False):
     """Every named word can be killed by any one of its required positive cross bits."""
     rectangles = catalogue(n)
     limit = 1 << (n*n)
@@ -45,7 +45,7 @@ def deletion_game(n):
                     worst = max(worst, length[g^bit])
                 prices.append(1+worst)
             length[g] = min(prices)
-    return length[-1], menus
+    return (length if all_prices else length[-1]), menus
 
 
 def small():
@@ -163,30 +163,33 @@ def large():
     return len(p.circuit.ops),p.levels,len(p.circuit.inversions),dict(classes)
 
 
-def literal(isolates):
-    n = 3
-    input_masks = [27,54,56,58,511]
+def literal_cases(n, isolates, input_masks):
     p = hall_clique(n)
     base = len(p.circuit.ops)
+    original_inversions = len(p.circuit.inversions)
     vertices = 2*n+isolates
-    host = PermissionHost(vertices,4)
+    host = PermissionHost(vertices,n+1)
     physical = native_wires(p,host)
-    assert len(p.circuit.inversions) == 3
-    values = p.circuit.evaluate(pack(input_masks,9),(1<<len(input_masks))-1)
+    assert len(p.circuit.inversions) == original_inversions
+    values = p.circuit.evaluate(pack(input_masks,n*n),(1<<len(input_masks))-1)
     answer = []
     for pos,g in enumerate(input_masks):
         named = read([w[0] for w in p.vertices],values,pos)
-        selected = {i+1 for i in range(6) if named>>i&1}
+        selected = {i+1 for i in range(2*n) if named>>i&1}
         raw = bytearray((values[w]>>pos)&1 for w in physical)
         reference = host.lift(selected) + bytearray(3*len(host.permissions))
         assert raw == reference
-        graph = [int(i<6 and j<6 and (i//3 == j//3 or g>>(3*i+j-3)&1))
+        graph = [int(i<2*n and j<2*n and (i//n == j//n or g>>(n*i+j-n)&1))
                  for i,j in combinations(range(vertices),2)]
         private = list(host.printed_permissions(graph))
         for block in (host.clauses,private):
             assert all(any(raw[abs(lit)] == (lit>0) for lit in clause) for clause in block)
         answer.append((g,named,len(host.clauses)+len(private)))
     return base,len(p.circuit.ops),len(physical)-1,answer
+
+
+def literal(isolates):
+    return literal_cases(3, isolates, [27, 54, 56, 58, 511])
 
 
 if __name__ == '__main__':
