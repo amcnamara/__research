@@ -65,9 +65,10 @@ class Sweep:
     conflict: int
     prefix: int
     native_prefix: int | None = None
+    omitted_weight: int = 0
 
 
-def active_instance(rows, pivots):
+def active_instance(rows, pivots, *, omitted=(), greedy_planar=False):
     active = active_rows(rows, pivots)
     counts = {}
     fields = Counter()
@@ -80,13 +81,26 @@ def active_instance(rows, pivots):
     graph.add_nodes_from(fields)
     graph.add_weighted_edges_from((u,v,abs(zeros-ones)) for (u,v),(zeros,ones) in counts.items()
                                   if zeros!=ones)
-    surface = PairSurface(e for e,(zeros,ones) in counts.items() if zeros!=ones)
+    for u,v in omitted:
+        if not graph.has_edge(u,v):
+            raise ValueError("a proposed omission is not a positive-weight active pair")
+        graph.remove_edge(u,v)
+    if greedy_planar and not nx.check_planarity(graph)[0]:
+        kept = nx.Graph()
+        kept.add_nodes_from(fields)
+        by_weight = sorted(graph.edges(data=True),key=lambda edge:(-edge[2]['weight'], min(edge[:2]), max(edge[:2])))
+        for u,v,data in by_weight:
+            kept.add_edge(u,v,**data)
+            if not nx.check_planarity(kept)[0]:
+                kept.remove_edge(u,v)
+        graph = kept
+    surface = PairSurface(e for e in counts if graph.has_edge(*e))
     bits, price = surface.minimum(counts)
     for v in fields:
         bits.setdefault(v,0)
     conflict = sum(min(values) for values in counts.values())
-    # surface.minimum already charged the minority count on every nontied edge.
-    price += sum(zeros for zeros,ones in counts.values() if zeros==ones)
+    # Even on a removed support the constant minority price still belongs to the original rows.
+    price += sum(min(values) for e,values in counts.items() if not graph.has_edge(*e))
     return graph, counts, fields, bits, price, conflict
 
 
@@ -95,7 +109,19 @@ def sweep(graph, counts, fields, seed, minimum, conflict, order):
     if len(order)!=len(graph) or set(order)!=set(graph):
         raise ValueError("the sweep must contain exactly the active named sites")
     bits = seed.copy()
-    total = minimum
+    all_neighbors = defaultdict(list)
+    omitted_weight = 0
+    total = 0
+    for (u,v),values in counts.items():
+        weight = abs(values[0]-values[1])
+        kept = graph.has_edge(u,v)
+        if weight:
+            all_neighbors[u].append((v,weight,kept))
+            all_neighbors[v].append((u,weight,kept))
+            if not kept:
+                omitted_weight += weight
+        total += values[1^bits[u]^bits[v]]
+    initial_total = total
     twice_difference = sum(field*(1-2*bits[v]) for v,field in fields.items())
     boundary = width = 0
     visited = set()
@@ -105,11 +131,12 @@ def sweep(graph, counts, fields, seed, minimum, conflict, order):
     initial_difference = twice_difference
     best_total, best_difference = total, twice_difference
     for i,v in enumerate(order,1):
-        for u,data in graph[v].items():
+        for u,weight,kept in all_neighbors[v]:
             e = tuple(sorted((u,v)))
             parity = bits[u]^bits[v]
             total += counts[e][parity]-counts[e][1^parity]
-            boundary += data['weight']*(-1 if u in visited else 1)
+            if kept:
+                boundary += weight*(-1 if u in visited else 1)
         twice_difference -= 2*fields[v]*(1-2*bits[v])
         bits[v] ^= 1
         visited.add(v)
@@ -119,7 +146,7 @@ def sweep(graph, counts, fields, seed, minimum, conflict, order):
             best = key
             best_total, best_difference = total, twice_difference
             chosen = i
-    if (boundary,total,twice_difference)!=(0,minimum,-initial_difference):
+    if (boundary,total,twice_difference)!=(0,initial_total,-initial_difference):
         raise ArithmeticError("the complement sweep did not close")
     bits = seed.copy()
     for v in order[:chosen]:
@@ -129,9 +156,9 @@ def sweep(graph, counts, fields, seed, minimum, conflict, order):
         raise ArithmeticError("nonintegral signed literal cost")
     costs = tuple(value//4 for value in values)
     field_bound = max(map(abs,fields.values()),default=0)
-    if 4*max(costs)>2*(minimum+width)+field_bound:
+    if 4*max(costs)>2*(minimum+omitted_weight+width)+field_bound:
         raise ArithmeticError("the measured width and site field certificate failed")
-    return Sweep(bits,minimum,costs,width,field_bound,conflict,chosen)
+    return Sweep(bits,minimum,costs,width,field_bound,conflict,chosen,omitted_weight=omitted_weight)
 
 
 def pivot_options(rows, side):
@@ -190,7 +217,7 @@ def best_native_prefix(rows, seed, order):
     return bits,best,chosen
 
 
-def ordered_numbered_file(path, side=6):
+def ordered_numbered_file(path, side=6, *, greedy_planar=True):
     """Compare the two physical words obtained at each finite certified prefix."""
     wire = PackedNative(path)
     rows = wire.raw.rows
@@ -198,7 +225,7 @@ def ordered_numbered_file(path, side=6):
     best = None
     for label,gauge,pivots in pivot_options(rows,side):
         try:
-            graph,counts,fields,seed,price,conflict = active_instance(rows,pivots)
+            graph,counts,fields,seed,price,conflict = active_instance(rows,pivots,greedy_planar=greedy_planar)
         except ValueError as exc:
             if 'nonplanar' in str(exc):
                 continue
