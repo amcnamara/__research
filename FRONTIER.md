@@ -1,5 +1,7 @@
 # Research frontier
 
+The two specified planar fields can require extensive original additions with probability tending to one on simple capped inputs. Each of Ω(n²) fixed interior-field pairs on a ladder also requires extensive additions, preserving the quadratic rare-error loss under sublinear repairs. The costs of constructing a normalized source and repairing a draw remain distinct. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
+
 The independent-field pilot chosen in edaa9ab6 established the bounded and inverse-polynomial recovery scales for the delete-only original readout. Rare failure on connected cubic bipartite graphs is quadratic in n·min(η,1−η), up to thermal error. Mandatory roots give linear rare failure on other planar graphs. The number of additions needed on a particular contaminated sample remains a separate question. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
 
 One donated marker per selector supports a global parity solve on a connected payload. On the proposed stress family the data rows already have a passing affine completion without any donation; larger prints of this design have been retired. [Exact signed input test](branches/donated-sat-selectors-on-a-connected-signed-payload.md)

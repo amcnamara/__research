@@ -1,5 +1,7 @@
 # Research strategy
 
+Price the distance to both shores before interpreting a contaminated planar sample as a nearly optimal original word. A clean energy discrepancy of one can separate two macroscopic phases. With two adjacent high sites, bridges after deleting their common edge identify all gap-one ground projections. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
+
 Use both sorted shore-degree lists for a single protected proof on matching supergraphs. Failure at a threshold has a dominating Hall-deficient rectangle, so every stronger certificate increasing in these two lists is unsound somewhere. Further coverage needs named adjacency or a different use of the signs. Known row degrees offer a test of whether the actual products reach an augmenting-path circuit. [Degree certificate and first nonminimal miss](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
 
 Use the clean-frame event for polynomial repetitions at independent field rate η=O(log n/n) when an exact per-frame source is supplied. Distinguish availability of that source from the success of deleting original vertices. The finite rates can have nonmonotone success even with every separate frame exactly normalized. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)

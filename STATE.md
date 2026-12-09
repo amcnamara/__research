@@ -1,5 +1,7 @@
 # Research state
 
+Two specified original fields can force n/4 additions after a normalized planar SAT draw, even with unrestricted deletion. The growing original graph is simple, cubic and bipartite. On a ladder with fixed caps the normalized edit distance divided by n tends to the uniform law on [0,1/4]. The same sample is compared to both maximum shores. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
+
 One fixed forward DRAT file with zero deletions refutes every independent shore relabelling of the triangular missing-edge graph, a family requiring n! fixed masks for the earlier permutation file. Its certificate can choose either shore at each threshold. Together the two files cover all 247 side-three matching negatives. The identity plus one edge defeats both at side four. [Proof and original-checker runs](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
 
 Independent field errors in the normalized buffered planar SAT source permit deletion-only recovery of an old maximum independent set with bounded probability through ηn=O(1), and inverse-polynomial probability through ηn=O(log n). Both scales are necessary for a guarantee on all original graphs. A cubic bipartite graph tolerates every single field error at ground energy. A simple nonbipartite family has mandatory original vertices and linear rare-error loss. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)

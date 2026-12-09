@@ -4139,6 +4139,10 @@ branches/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff.md	1878
 branches/the-inversion-cost-of-growing-punctures-on-canonical-sat-lists.md	040
 branches/the-original-independent-set-after-uniform-buffered-sat-frames.md	947
 branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md	947
+branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md	947
+experiments/check_original_vertex_additions_on_two_error_planar_sat_frames.py	947
+lean/OriginalShoreBoundaryMultiplicity.lean	947
+decision/count-original-vertex-additions-at-two-fixed-planar-fields	947
 experiments/check_independent_field_errors_on_original_planar_sat_vertices.py	947
 lean/OneFieldInTheBufferedPlanarEdge.lean	947
 decision/price-independent-field-errors-in-the-original-planar-sat-readout	947
