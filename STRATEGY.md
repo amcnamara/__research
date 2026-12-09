@@ -1,5 +1,7 @@
 # Research strategy
 
+For a growing word assembled from individually uniform SAT cells, condition on the actual shared sites before coordinating the finite blocks. A common random phase for their certified passing events keeps every marginal correct and gives a fixed finite set of block distributions for arbitrarily large inputs. The independent-block comparator misses the native threshold on the same printed layouts. [Constructor and strict cutoff](branches/when-repeated-sat-cells-recover-passage-with-one-shared-bank.md)
+
 Use the marked fields recovered from the signed SAT clauses to bound the number of equal old edges before applying planar contraction. Count each parallel interior at its two transported endpoints and select charts by their full numbers of minimizing words. Reciprocal coverage then restores the true physical ground weights. For a prior on fields, average the conditional cost with its exponential moment. [Exact acquired source](branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md)
 
 When different sampled SAT cells use the same named sites, first condition on their physical assignments and then couple the remaining private costs. The capacities of a three-way packing give both an upper bound for any emitted law and a conditional sampler that realizes it. Recover shared rosters from their pinned contacts when identical-incidence groups have split. [Signed construction](branches/sharing-original-sites-between-three-uniform-parity-sat-cells.md)
