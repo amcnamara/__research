@@ -136,7 +136,7 @@ def audit(upstream, directory, fixture, compare):
         path.write_bytes(body+dimacs_rows(host.printed_permissions(co_graph(n, z))))
         source = sha256(path.read_bytes()).hexdigest()
         if not negative:
-            assert score_repair(path, full_word(host, n, z)) == (source, clauses)
+            assert score_repair(path, full_word(host, n, z), expected_rows=clauses) == (source, clauses)
         if fixture == "small" and z in (73, 219):
             common = host.lift({1, 2, 3, 6})
             common.extend(bytes(3*len(host.permissions)))

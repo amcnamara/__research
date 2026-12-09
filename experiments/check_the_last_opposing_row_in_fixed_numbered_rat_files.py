@@ -40,7 +40,7 @@ def small_rat(deck, literal):
                for r in deck if -literal in r and literal not in r)
 
 
-def score_repair(cnf, word):
+def score_repair(cnf, word, *, expected_rows=728336):
     digest = sha256()
     total = 0
     with cnf.open('rb') as src:
@@ -53,7 +53,7 @@ def score_repair(cnf, word):
             a,b,c,zero=map(int,line.split())
             assert zero==0 and any(word[abs(l)]==(l>0) for l in (a,b,c))
             total+=1
-    assert rows==total==728336
+    assert rows==total==expected_rows
     return digest.hexdigest(),total
 
 
