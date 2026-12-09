@@ -183,6 +183,20 @@ def layer_matching_candidate(q, triples):
     return best[1] if best is not None else MatchingDecision("unrecognized", None, 0, 0, ())
 
 
+def round_private_choices(triples, groups, third, selected):
+    """Return one genuine choice per graph edge from an arbitrary selected subfamily."""
+    result = set()
+    for copies in groups:
+        for label in copies[0]:
+            modes = [copy[label] for copy in copies]
+            public = {v for mode in modes for v in mode.ends}
+            tokens = {e for mode in modes for e in mode.lift if triples[e][third] in public}
+            boundary = tokens & selected
+            choice = min(modes, key=lambda mode: len(boundary ^ (tokens & mode.lift)))
+            result.update(choice.lift)
+    return result
+
+
 def edge_coloring_matching(q, triples):
     """Construct from numbered triples. General nonbipartite graphs may require new input."""
     if not covered_shores(q, triples):

@@ -3,6 +3,7 @@
 from collections import Counter
 from itertools import combinations, product
 from random import Random
+import gc
 import sys
 
 import networkx as nx
@@ -16,7 +17,7 @@ from inverting_the_fifteen_copy_fixed_phase_matching_print import low_loss_word
 from rainbow_matchings_in_the_compact_sat_source import buckets, projection, rainbow_word
 from reading_mixed_matching_sat_by_the_total_shore_size import counted_selection
 from recovering_three_colored_cubic_graphs_from_sat_matching_profiles import (
-    edge_coloring_matching, graph_copies, layer_matching_candidate,
+    edge_coloring_matching, graph_copies, layer_matching_candidate, round_private_choices,
 )
 from selecting_nonseparating_matchings import matchings, neighbors
 from three_shore_sat_matching_by_independent_color_parities import parity_basis, ranked_matching, select_on_chart
@@ -205,6 +206,47 @@ def petersen_defect():
     print("Petersen source has exact unrestricted defect four; a received graph gives deviation four")
 
 
+def arbitrary_private_rounding():
+    tight = Counter()
+    prices = {}
+    for mask in range(1 << 12):
+        first, middle, last = ([mask >> (3*j+h) & 1 for j in range(3)] for h in range(3))
+        satellite = [mask >> (9+j) & 1 for j in range(3)]
+        counts = [sum(first),sum(last),sum(satellite),sum(satellite)]
+        counts.extend(middle[j]+values[j] for j in range(3) for values in (first,last,satellite))
+        faults = sum(n != 1 for n in counts)
+        absolute = sum(abs(n-1) for n in counts)
+        edits = min(sum((first[j] != (j == c)) + (last[j] != (j == c)) for j in range(3))
+                    for c in range(3))
+        assert edits <= faults <= absolute
+        key = tuple(first),tuple(last)
+        best = prices.get(key,(len(counts)+1,3*len(counts)))
+        prices[key] = min(faults,best[0]),min(absolute,best[1])
+        if edits == faults:
+            tight[edits] += 1
+    assert tight == {0:3,2:12,4:4}
+    for (first,last),price in prices.items():
+        a, b = sum(first), sum(last)
+        common = sum(x & y for x,y in zip(first,last,strict=True))
+        term = a+b-2*common + max(0,common-1) + int(a+b==0)
+        assert price == (int(a!=1)+int(b!=1)+term, abs(a-1)+abs(b-1)+term)
+    rng = Random(54291)
+    pairs = list(nx.complete_bipartite_graph(3,3).edges())
+    for third in (pairs,[pairs[i] for i in [8,4,7,2,5,6,3,1,0]]):
+        q, ts = from_layers([pairs,pairs,third])
+        copies = graph_copies(ts,0,1,require_alignment=False)
+        for _ in range(128):
+            selected = {e for e in range(len(ts)) if rng.getrandbits(1)}
+            rounded = round_private_choices(ts,copies,2,selected)
+            costs = []
+            for candidate in (selected,rounded):
+                counts = [Counter(ts[e][s] for e in candidate) for s in range(3)]
+                costs.append((sum(row[v] != 1 for v in range(q) for row in counts),
+                              sum(abs(row[v]-1) for v in range(q) for row in counts)))
+            assert all(b <= a for a,b in zip(*costs,strict=True))
+    print("4,096 arbitrary private masks and 256 full rounded selections checked for both objectives")
+
+
 def physical(unaligned=False):
     graph = nx.complete_bipartite_graph(3,3)
     if unaligned:
@@ -263,9 +305,14 @@ if __name__ == "__main__":
         received_cases()
         compare_layers()
         petersen_defect()
-    if "physical" in chosen:
-        physical()
-    if "misaligned" in chosen:
-        physical(True)
-    if "petersen" in chosen:
-        physical_petersen()
+        arbitrary_private_rounding()
+    # Millions of immutable printed triples stay live through the check. Repeated
+    # cyclic-GC scans visit that whole array while small temporary tuples churn.
+    for name, check in (("physical",physical),("misaligned",lambda: physical(True)),("petersen",physical_petersen)):
+        if name in chosen:
+            gc.collect()
+            gc.disable()
+            try:
+                check()
+            finally:
+                gc.enable()
