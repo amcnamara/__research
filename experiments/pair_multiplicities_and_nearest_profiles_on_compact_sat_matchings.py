@@ -51,6 +51,8 @@ def compact_multiplicity_word(received):
         chosen = pair_multiplicity_matching(model.q,model.triples,*pair)
         if chosen is not None:
             word = model.old_word(chosen)
+            if any(not any(word[abs(lit)] == (lit > 0) for lit in row) for row in model.source.rows):
+                raise AssertionError("the lifted matching failed a received signed clause")
             return pair, chosen, word
     return (), None, None
 
