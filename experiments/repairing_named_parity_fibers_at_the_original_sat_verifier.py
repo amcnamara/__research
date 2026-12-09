@@ -21,6 +21,22 @@ class RepairedWord:
     omitted_free_stars: int
 
 
+def align_pure_bundles(sample, masks, signs):
+    """Keep each parity and leave all names outside the supplied bundles fixed."""
+    out = sample
+    for block in masks:
+        sites = tuple(indices(block))
+        mixed = [j for j in sites if len(signs[j]) > 1]
+        if len(mixed) > 1:
+            return None
+        pure = sum(1 << j for j in sites if signs[j] == {1})
+        if parity((sample ^ pure) & block):
+            slack = (1 << mixed[0]) if mixed else ((sample ^ pure) & block)
+            pure ^= slack & -slack
+        out = (out & ~block) | pure
+    return out
+
+
 class NativeParityRepair:
     def __init__(self, native, addresses, center_count, *, flipped=0):
         self.native = native
@@ -57,18 +73,10 @@ class NativeParityRepair:
                    for j, v in enumerate(self.native.sites))
 
     def _pure(self, sample):
-        out = sample & self.fiber.pinned
-        for block in self.free.values():
-            sites = tuple(indices(block))
-            mixed = [j for j in sites if len(self.signs[j]) > 1]
-            if len(mixed) > 1:
-                return None
-            pure = sum(1 << j for j in sites if self.signs[j] == {1})
-            if parity((sample ^ pure) & block):
-                slack = (1 << mixed[0]) if mixed else ((sample ^ pure) & block)
-                pure ^= slack & -slack
-            out |= pure
-        return out
+        aligned = align_pure_bundles(sample, self.free.values(), self.signs)
+        if aligned is None:
+            return None
+        return aligned & (self.fiber.pinned | sum(self.free.values()))
 
     def _opposed(self, sample):
         # A distance cut keeps a spanning tree, including on an odd circumference.
