@@ -174,6 +174,25 @@ def physical(no):
             print("native",no,name,decorated,receipt,flush=True)
 
 
+def larger_four_shore_inputs():
+    cases = []
+    for k in (3,4,8,12):
+        pairs = list(nx.circular_ladder_graph(2*k).edges())
+        for seed in (5,211):
+            other = list(pairs)
+            Random(seed+k).shuffle(other)
+            q, triples = from_layers([pairs,pairs,other])
+            old = layer_matching_candidate(q,triples)
+            trace = []
+            found = common_layer_matching(q,triples,allow_weak=True,record=trace)
+            faulty, deviation = measure(triples,q,found.selection)
+            assert trace == [(6*k,False,"conditional mean",(faulty,deviation))]
+            assert 27*deviation <= 48*(2*k)
+            cases.append((k,seed,measure(triples,q,old.selection)[1],deviation))
+    assert cases[-1][2:] == (20,14)
+    print("large unshared graphs, old eighteen-choice and conditional deviations",cases,flush=True)
+
+
 def disconnected_gauges():
     rng = Random(832005)
     a = [(i//3,3+i%3) for i in range(9)]
@@ -309,6 +328,7 @@ if __name__ == "__main__":
         growing()
         packing_checks()
         disconnected_gauges()
+        larger_four_shore_inputs()
     for name in ("yes","no","backward","weak_yes","weak_no"):
         if name in parts:
             gc.collect()

@@ -209,11 +209,14 @@ def solve_label_group(first, last, shared, cap, allow_weak, weak_only):
                     return {names[i] for i in decision.selection}, "perfect", "shared shore", trials, rank
                 if status == "infeasible":
                     break
-        if not allow_weak:
-            return None, status, "unresolved" if status != "infeasible" else "shared shore", trials, rank
+        if not allow_weak and status == "infeasible":
+            return None, status, "shared shore", trials, rank
     blue = weak_blue(first,last,shared)
-    status = "conditional mean" if prices(first,last,blue)[1] else "perfect"
-    return blue, status, "conditional mean", trials, rank
+    if prices(first,last,blue)[1] == 0:
+        return blue, "perfect", "conditional mean", trials, rank
+    if not weak_only and not allow_weak:
+        return None, status, "unresolved", trials, rank
+    return blue, "conditional mean", "conditional mean", trials, rank
 
 
 def numbered_components(triples):
