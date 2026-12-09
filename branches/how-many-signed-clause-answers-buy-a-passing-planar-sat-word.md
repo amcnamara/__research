@@ -1,6 +1,6 @@
 # How many signed-clause answers buy a passing planar SAT word?
 
-Family 947. Signed `8ab47a84` and `a5d46e97`. The six-file gauge checker, its original exact-count comparator and the Lean 4.19 full-printer declarations passed from the clean second archive. [Catalogue family](../catalogue/results/0941.md#result-947)
+Family 947. Signed `8ab47a84` and `a5d46e97`. The six-file gauge checker, its original exact-count comparator and the Lean 4.19 full-printer declarations passed from the clean second archive. [Catalogue family](../catalogue/results/941.md#result-947)
 
 **Theorem, December 9, 2026.** Fix a registered ordinary cubic planar SAT print with \(N\) logical vertices, \(R=2N+31\) and \(P=(7R/2+3)N\) pivots. Either microscopic encoding works. There is an input-computable observed pin word and a family of \(2^{29N}\) signings with identical retained signed parity data at every physical address. Give the reader the entire unperturbed file, the chosen pin values, arbitrary computation and its choice of free parities. Its task is to return a complete physical word with those pins whose literal loss is strictly below \(45P/16\). Against a uniform hidden signing, constant success has the following sharp costs. [Parent signed price and free-site repair](native-passage-on-observed-planar-sat-frames.md) · [Original two-vertex counter](../experiments/check_exact_native_passage_on_two_planar_vertex_bundles.py)
 
@@ -44,7 +44,7 @@ In each free bundle at most one name has two signs. Omit it, or one arbitrary na
 \]
 The compressed queries can all be specified in advance. Subtract the known baseline, read the bits, complete each even parity, then transport the template's passing full word. The number of calls is \(\lceil29N/(1+\lfloor\log_2(5R)\rfloor)\rceil\). The reader builds each complete trial word in time linear in the displayed file after acquiring the template. Every numerical probe itself fails the native cutoff. An oracle that first optimizes all private helpers would price a different query. [Executable sign and numeric readers](../experiments/physical_sign_gauges_on_fixed_planar_sat_frames.py)
 
-The Lean 4.19 theorem `probe_printed` evaluates both original five-row printers on arbitrary signed and repeated source literals, arbitrary selected occurrences and the stated private assignment. It gives exactly one unit per ternary plus the exposed false literals. `read_score` recovers an arbitrary-length binary batch from its offset score, including leading zero digits. Both declarations use `propext` and `Quot.sound`. [Formal probe and decoder](../lean/PlanarGaugeScoreQueries.lean)
+The Lean 4.19 theorem `probe_printed` evaluates both original five-row printers on arbitrary signed and repeated source literals, arbitrary selected occurrences and the stated private assignment. It gives exactly one unit per ternary plus the exposed false literals. `read_score` recovers an arbitrary-length binary batch from its offset score, including leading zero digits. Both declarations use `propext` and `Quot.sound`. In a clean archive, from `lean/`, compile `lean -o FiveRowLoss.olean FiveRowLoss.lean` and run `LEAN_PATH=. lean PlanarGaugeScoreQueries.lean` with Lean 4.19.0. [Formal probe and decoder](../lean/PlanarGaugeScoreQueries.lean)
 
 ## Two fully numbered receivers
 
