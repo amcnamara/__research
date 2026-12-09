@@ -1,5 +1,7 @@
 # Research frontier
 
+**Deferred SAT acquisition test.** Split the full exterior pair graph at sites of degree at least three. Let H count all occurrences of those sites and P the number of pivots. Conditional expectation over pivot bits and endpoint bits suggests that paths joining two such sites, together with independently flippable cycles, could bound each loss by H/8 + 15P/8 + 1/2. The corresponding planar pivot–site incidence condition is distinct from planarity of the exterior pairs. Reopen on a growing admissible family where the best existing signed fork, bank and product readers miss the original threshold on identical clauses. The current deletion family has a direct passing bank word. [Last native comparison](branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)
+
 The eight-site repeated obstruction separates greedy and acquired planar-deletion certificates on genuine numbered SAT stars. Its connected lanes still have width seven, and both complementary words pass by a direct bank-sign rule. A further source would need a native decision outside those incumbent guarantees. [Full comparison](branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)
 
 ## December 9, 19:00 UTC · Keep the seven standing seats through the admissions cutoff
