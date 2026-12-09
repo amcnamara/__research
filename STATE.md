@@ -1,5 +1,7 @@
 # Research state
 
+Three attainable full-weight matching profiles per projected component suffice for NP-complete exact search. When three public layers have the same edge-labelled stars and are bipartite, the signed input yields a perfect word. On 4,604,850 scrambled clauses the reader scored zero versus the earlier greedy 540. A different signed input with a unique common matching left loss 120 after all 18 choices of layer decomposition and color permutation. [Received cubic layers, repairs and native scores](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)
+
 On a satisfiable 11-pivot matched-group print, every sampler with a uniform first parity group has single-draw passage at most 0.50666 or 0.52346, according to its parity. The direct signed section and both earlier derandomized readers returned zero loss. Coupling three copies through their costs restores two-thirds passage with both complete group marginals uniform. [Sharp probabilities and physical checks](branches/passage-probabilities-for-correlated-uniform-parity-sat-words.md)
 
 Two specified original fields can force n/4 additions after a normalized planar SAT draw, even with unrestricted deletion. The growing original graph is simple, cubic and bipartite. On a ladder with fixed caps the normalized edit distance divided by n tends to the uniform law on [0,1/4]. The same sample is compared to both maximum shores. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)

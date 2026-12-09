@@ -1,5 +1,7 @@
 # Research strategy
 
+All arbitrary selections in the signed three-profile reduction can be repaired to one genuine state per graph edge without increasing either source loss. On aligned cubic graphs the best registered private extension costs exactly sixty times the fewest edges removed for a proper three-edge-coloring. The weak one-sixteenth threshold already admits the majority word at \(3/379\). Next test whether a labelled common matching on incompatible bipartite layers changes a genuine source-gap decision. [Exact transfer and verifier comparison](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)
+
 For repeated signed stars, price the optimized loss and the passing event separately. On identical 11-pivot cells, independent first groups give exponentially small passage, while a shared sampling phase can approach 0.91645 or 0.93961 at the same marginals. The full-bank read supplies every bit used in that construction. [Received sampler and proof](branches/passage-probabilities-for-correlated-uniform-parity-sat-words.md)
 
 Price the distance to both shores before interpreting a contaminated planar sample as a nearly optimal original word. A clean energy discrepancy of one can separate two macroscopic phases. With two adjacent high sites, bridges after deleting their common edge identify all gap-one ground projections. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)

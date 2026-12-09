@@ -52,6 +52,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+Three real, injective matching choices survive the full-weight filter. Their three labelled public layers can be recognized and compared using only the incoming partitions. The aligned bipartite SAT reader is exact. The actual 18-choice reader cost 120 on a scrambled misaligned positive with a unique common matching, and the prior greedy word cost 990. These are exact or smaller-gap comparisons; both already clear one-sixteenth. [Signed layer result and both comparators](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)
+
 The protected degree file covers every triangular relabelling with no input or proof deletions. The literal checker also accepted all 36 one-extra-edge exceptions at side three, but rejected the side-four identity with edge (1,2) added. The issued exact-row-degree test concerns alternate pivots and a fixed matching circuit. [Degree theorem and actual files](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
 
 A permissive proof that covers every spanning bipartite cycle and retains the original opposing private rows needs Ω(√N/log N) alternate pivot choices on almost every labeling at polynomial file size. The proof may delete public body clauses. This gives a quantitative test for the exact-row-degree construction. [Bound and twelve forward-checker controls](branches/protected-fixed-pivot-proofs-on-connected-sparse-matching-negatives.md)
