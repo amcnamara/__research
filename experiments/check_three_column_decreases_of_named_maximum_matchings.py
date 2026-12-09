@@ -1,6 +1,7 @@
 """Verify the seven-edge obstruction and extract actual chains from a named selector."""
 
-from itertools import combinations, permutations
+from collections import Counter
+from itertools import combinations, permutations, product
 
 from check_cross_edges_in_two_side_six_matching_obstructions import (
     maximum_size, positions, two_column_price, valid,
@@ -60,6 +61,28 @@ def four_change_obstruction(menus):
         if count == sum(map(len, domains.values())):
             raise AssertionError("the nine-mask contradiction did not close")
     return len(checks), initial
+
+
+def both_top_words(menus):
+    """Use the supervisor's fifteen-mask union, without choosing a top matching."""
+    graphs = (18, 19, 22, 23, 26, 27, 50, 51, 63, 82, 83, 95, 119, 123, 127)
+    totals = Counter()
+    for words in product(*(menus[g] for g in graphs)):
+        seeded = []
+        inside = []
+        for j, g in enumerate(graphs):
+            lower = g.bit_count() - words[j].bit_count()
+            local = 0
+            for i, h in enumerate(graphs[:j]):
+                if not h & ~g:
+                    charge = bool(words[i] & ~words[j])
+                    lower = max(lower, seeded[i] + charge)
+                    local = max(local, inside[i] + charge)
+            seeded.append(lower)
+            inside.append(local)
+        totals[words[-1], seeded[-1], inside[-1]] += 1
+    assert totals == {(41, 5, 3): 16, (69, 5, 3): 16, (41, 5, 4): 80, (69, 5, 4): 80}
+    return sorted(totals.items())
 
 
 def protected_rows_audit():
@@ -175,6 +198,7 @@ def side_six_chain():
 if __name__ == '__main__':
     menus = seed_menus()
     print('nine-mask comparable pairs and initial labels', four_change_obstruction(menus))
+    print('both top words (top, seeded, internal), reports', both_top_words(menus))
     chosen = [menu[int(index)] for menu, index in zip(menus, FIVE_CHANGE_CHOICE, strict=True)]
     assert change_levels(chosen)[-1] == 5
     print('seed input masks and exact decreases', len(chosen), 5)
