@@ -195,7 +195,7 @@ def projections(dims):
     return fibers
 
 
-def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None):
+def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None, compare_old_words=()):
     # Two distinct support choices at each of five tagged outer sites. Use
     # thirty different tuples. Every selected sequence has positive probability.
     roles = defaultdict(dict)
@@ -273,6 +273,10 @@ def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None):
         scores = []
         for word, score in (model.compact_word(printed, received, old=supplied_old, fresh_true_literals=leaves),
                             complete_from_local_labels(printed, default, received, fresh_true_literals=leaves)):
+            assert literal_score(printed, word) == score.failed_rows
+            scores.append(score.failed_rows)
+        for other in compare_old_words:
+            word, score = model.compact_word(printed, received, old=other, fresh_true_literals=leaves)
             assert literal_score(printed, word) == score.failed_rows
             scores.append(score.failed_rows)
         assert scores[0] == 0
