@@ -50,6 +50,17 @@ For prime \(n\), the \(n\) cyclic shifts are pairwise disjoint. Any two form one
 
 There is also a same-histogram control for a reader given only the product values acquired from the local row triples and denial units. Let \(P\) be the identity permutation and \(Q\) the cyclic shift by one. For any \(n\ge2\) and \(h<n\), take all of \(P\) and just the first \(h\) rows of \(Q\). Interchange \(P,Q\) for the other input. Both have exactly the same \(h\) named double rows. Their unique perfect matchings are respectively \(P,Q\), because the union is one alternating cycle and each input omits an edge of the other matching. The product assignment with zeros on the whole cycle and ones elsewhere agrees with the local information from both. A single matching-output function cannot retain even one forced edge of each hidden matching across all completions of the respective partial products. The two physical signings differ, and the joint positive clauses use that difference. The checker exhausts these opposite matchings at every \(h<n\) through side seven.
 
+## Counting the alternate pivots
+
+For the single global file the fallback count also has a closed form when \(h\le n-2\) or \(h=n\). Every conflict \(C\) then avoids at least one left row. Select \(n+1\) nonisolates avoiding all left rows of \(C\), and use the same stable assignment as in the colliding-pair argument. None of the distinct minimal cores contains another. Thus \(C\) is non-RUP and every denied pivot in it fails. Its enabled pivots qualify by the guard argument. With the generator's increasing row and column order, stock changes the first pivot exactly
+\[
+ \sum_{(i,j)\in Z}\left[
+ \mathbf1_{h>0}\binom{n-1-j}{2}
+ +\binom{n-1-i}{h}(n-1-j)\binom n2^{h}
+ \right]
+\]
+times on the conflicts, using zero-based indices and zero binomials for impossible choices. The two summands count triples and joint lines starting at that cell. Uniform independent relabelling of the two shores gives mean \((n+h)B(n,h)/n^2\). At \(h=n-1\) a joint clause can meet all the left rows, outside this particular proof of exact fallback counts.
+
 ## Testing an ordinary threshold circuit
 
 Replace the joint clauses with a threshold circuit after the local triples and pad units. At \(n=4,h=2\), count the true \(-z_e\) by the recurrence \(T_{i,j}=T_{i-1,j}\lor((-z_i)\land T_{i-1,j-1})\) up to \(j=7\). Use the original file's fresh AND and OR definitions and assert \(\neg T_{16,7}\). Both genuine matching-negatives 50225 and 17180 reject the proof at this unit, literal \(-455400\). The new joint-clause file accepts both. The counter file has 229,979 operations and the same 64 public-only deletions.
@@ -65,5 +76,14 @@ At \(h=1\), the side-four file has 232 conflicts, 229,521 operations, 64 public-
 The positive input with rows \(\{0\},\{1,2\},\{0\},\{2,3\}\) and the first negative below have identical named row and column degrees. Reading the signs of the original numbered switches and running the published Hall circuit returns vertices \(\{1,3,6,7,8\}\) in the one-based physical layout. Its complete 455,175-bit word satisfies all 1,168,296 received clauses. The byte-per-bit SHA-256 in increasing physical name order is 35be48d3eac4dddfc7c1193775e2118a821960abd5b8d11f15fb608d3021062c. [Positive-permission Hall circuit](../experiments/naming_hall_cliques_on_positive_cross_permissions.py) · [Readback and literal scoring](../experiments/check_a_single_threshold_unit_on_the_protected_matching_histogram.py)
 
 On mask 37516 the missing row sets are \(\{2,3\},\{3\},\{1\},\{0,3\}\). Its unique permutation is \((2,3,1,0)\). The very same 880-conflict file passed with 112 alternate pivots. The unmodified verifier rejected each of the shore-degree, permutation, cap-two and fixed labelled \((1,2,1,2)\) files. Moving four switches gives mask 14476 with row sets \(\{2,3\},\{3\},\{3\},\{0,1\}\). It preserves all eight named degrees, while left rows 1 and 2 have only column 3 between them. A labelled file supplied with the *true* degree list still covers the negative. The unlabelled file's strict improvement is over the four tested files.
+
+The satisfiable 14476 also used 112 nonwritten pivots before rejecting the attempted refutation. Its complete witness passed all original clauses. The four row and column relabellings of the initially supplied negative and positive gave the following actual traces. Each negative verified with the one histogram file, and each positive supplied a fully scored witness. The written-only verifier rejected all eight files.
+
+| Matching-negative mask | Alternate pivots | Satisfiable mask | Alternate pivots | Older files accepting the negative |
+| ---: | ---: | ---: | ---: | --- |
+| 50225 | 511 | 49505 | 439 | Shore, cap two, fixed labelled |
+| 17180 | 223 | 5660 | 223 | Shore |
+| 43092 | 256 | 42132 | 220 | Shore, fixed labelled |
+| 4698 | 368 | 8793 | 476 | Shore |
 
 Exhausting all 10,225 promised matrices through side four tests 96,984 forced products and witnesses every one of the 2,539 minimal cores across the different parameters. On the side-four input with rows \(\{0\},\{0,1\},\{2\},\{2,3\}\), the new file has 16 triples, 864 joint conflicts and 230,169 total operations. It removes 64 public-body clauses and zero prefix, switch or pad clauses. Its SHA-256 is `61e6071d119107b6f596d38d1dbe8f7fe894024ca64ba3287f208fc5ec2a1101`. The unmodified forward checker accepted it, using 511 pivots other than the written first literal on these 880 conflicts. The written-only checker stopped at products `978 1302 1626`. The earlier unmasked permutation file rejected this same input, while both the shore-degree file and the cap-two file accepted it. [Exact core counts, physical pivot traces and original-word checks](../experiments/check_one_stock_file_on_an_unlabelled_row_histogram.py)

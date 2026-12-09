@@ -41,6 +41,10 @@ def data_checks():
             if h < n:
                 expected += comb(n, h + 1) * comb(n, 2) ** (h + 1)
             assert len(set(lines)) == len(lines) == expected
+            starts = [sum(line & -line == 1 << e for line in lines) for e in range(n * n)]
+            weights = [int(h > 0) * comb(n-1-j, 2) + comb(n-1-i, h) * (n-1-j) * comb(n, 2)**h
+                       for i in range(n) for j in range(n)]
+            assert starts == weights
             # Subsets of X plus one physical cell expose the unique minimal
             # forbidden core which can force that cell in a positive conflict.
             essential = set()
