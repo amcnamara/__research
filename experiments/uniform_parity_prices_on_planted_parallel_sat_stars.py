@@ -1,7 +1,7 @@
 """Price four sign patterns from received stars and complete words at the same parities."""
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from math import comb
 
@@ -52,6 +52,8 @@ class FourSignPrice:
     partner_group: int
     # Tuples contain constrained index, partner index, corresponding sign flip.
     bijection: tuple
+    # First-group word at which all its literals are true.
+    section: int
 
 
 def _canon_banks(rows):
@@ -59,26 +61,39 @@ def _canon_banks(rows):
     return tuple(sorted(banks, key=lambda bank: tuple(row[0] for row in bank)))
 
 
-def received_four_sign_price(solver, physical):
-    """Check the four sign packets, all unary contacts and fixed costs before pricing."""
+def received_four_sign_prices(solver, physical):
+    """Recover disjoint free pairs, including their contacts with a shared pinned region."""
     incoming = solver.named.canonical(physical)
     free = solver.named.free
-    one_free = {g for pair in solver.named.rosters if sum(v in free for v in pair) == 1
-                for g in pair if g in free}
-    if len(free) != 2 or len(one_free) != 1:
-        raise ValueError("expected two free groups and contacts on exactly one of them")
-    u, = one_free
-    v, = free.keys() - one_free
-    parallel, unary = [], []
+    pairs = defaultdict(list)
+    contacts = defaultdict(list)
     baseline = 0
     for groups, rows in zip(solver.named.rosters, solver.rows, strict=True):
-        if u not in groups:
-            if v in groups:
-                raise ValueError("unexpected contact on the second free group")
+        endpoints = tuple(v for v in groups if v in free)
+        if len(endpoints) == 2:
+            pairs[endpoints].append((groups, rows))
+        elif endpoints:
+            contacts[endpoints[0]].append((groups, rows))
+        else:
             costs = [sum((incoming >> i & 1) == a and (incoming >> j & 1) == b
                          for i, a, j, b in bank) for bank in (rows[:15], rows[15:])]
             baseline += min(costs)
-            continue
+    if Counter(v for pair in pairs for v in pair) != Counter({v: 1 for v in free}):
+        raise ValueError("the received free pairs must partition all free groups")
+    results = []
+    for groups, rows in sorted(pairs.items()):
+        contacted = set(groups) & contacts.keys()
+        if len(contacted) != 1:
+            raise ValueError("each free pair needs pinned contacts on exactly one member")
+        u, = contacted
+        v, = set(groups) - contacted
+        results.append(_price_pair(rows + contacts[u], u, v, free, incoming))
+    return baseline, tuple(results)
+
+
+def _price_pair(entries, u, v, free, incoming):
+    parallel, unary = [], []
+    for groups, rows in entries:
         if groups[0] != u:
             rows = tuple((j, b, i, a) for i, a, j, b in rows)
         banks = _canon_banks(rows)
@@ -109,12 +124,19 @@ def received_four_sign_price(solver, physical):
     if counts != Counter({(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 1}):
         raise ValueError("the four right sign patterns must occur once each")
     target = sum((1 ^ a) << i for bank in reference for i, a, _, _ in bank)
-    price = baseline + (1 + len(unary)) * bank_minimum(15, parity((incoming ^ target) & free[u]))
+    price = (1 + len(unary)) * bank_minimum(15, parity((incoming ^ target) & free[u]))
     bank_map = [[(i, j, a ^ b) for i, a, j, b in bank] for bank in reference]
     desired_flip = parity(incoming & free[u]) ^ parity(incoming & free[v])
     if sum(flip for bank in bank_map for _, _, flip in bank) % 2 != desired_flip:
         bank_map[0] = [(i, j, 1 ^ flip) for i, j, flip in bank_map[0]]
-    return FourSignPrice(price, baseline, len(unary), u, v, tuple(bank_map[0] + bank_map[1]))
+    return FourSignPrice(price, 0, len(unary), u, v, tuple(bank_map[0] + bank_map[1]), target)
+
+
+def received_four_sign_price(solver, physical):
+    baseline, cells = received_four_sign_prices(solver, physical)
+    if len(cells) != 1:
+        raise ValueError("a single four-sign price needs one received free pair")
+    return replace(cells[0], mean=baseline + cells[0].mean, baseline=baseline)
 
 
 def priced_numbered_word(printed, addresses, centers, physical):

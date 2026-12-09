@@ -43,18 +43,20 @@ def numerical():
           len(partitions)**2, *means, flush=True)
 
 
-def stars_with_contacts(unaries, wrong=False):
+def stars_with_contacts(unaries, wrong=False, *, cells=1):
     stars = []
     left_signs = [i % 5 in (0, 2) for i in range(30)]
     base = [i % 7 in (0, 3, 6) for i in range(30)]
-    for flips in product((0, 1), repeat=2):
-        signs = [bit ^ flips[i//15] for i, bit in enumerate(base)]
-        if wrong and flips == (1, 1):
-            signs[0] ^= 1
-        add_star(stars, 3, 4, range(30), left_signs, signs)
-    for _ in range(unaries):
-        add_star(stars, 1, 3, range(30), [0]*30, left_signs)
-    fixed_stars(stars, (0, 0, 0))
+    for cell in range(cells):
+        u, v = 3 + 2*cell, 4 + 2*cell
+        for flips in product((0, 1), repeat=2):
+            signs = [bit ^ flips[i//15] for i, bit in enumerate(base)]
+            if wrong and flips == (1, 1):
+                signs[0] ^= 1
+            add_star(stars, u, v, range(30), left_signs, signs)
+        for _ in range(unaries):
+            add_star(stars, 1, u, range(30), [0]*30, left_signs)
+    fixed_stars(stars, (0, 0, 0)*cells)
     return stars
 
 
