@@ -1,5 +1,7 @@
 # Research state
 
+Family 947. The ordinary buffered SAT source now admits exact conditional draws on its measured two-edge-cut cactus, including disconnected induced classes and repeated contacts at one original spin. On 492 old sites it returned the exact whole-graph count at local price 5 versus 4,674. All four registered words on the three-diamond ring passed the original threshold. [Cyclic source and verifier](branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
+
 The signed 42-cell compact SAT input returns a minimum-loss word directly from its clauses. It loses two old rows and passes both complete folded layouts at 30,000 repetitions. The best disjoint extension of the original partial packing loses four and misses that cutoff. Ordinary factor elimination ties two after the matched colors are fixed. [Complete words and unrestricted finite optimum](branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
 
 On the ordered Hall host, every fixed companion input admits a perfect matching of expensive single punctures in a full side-four block. A selector forbidden to return to an earlier block needs exactly nine positive runs per full block. Three complete words across the side-twenty circuit’s 32nd and 33rd runs satisfy 22,286,376 numbered clauses apiece. [Proof and receipts](branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)

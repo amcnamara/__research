@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The received boundary-spin tree result extends to two-edge-cut cacti. The local gauge and multiplicity tables feed width-two elimination and one global thermal correction. The alternating signed ring gives an exponential price for discarding any seam and trying to restore its ports by rejection. [Cyclic interface proof](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
+
 Family 1794. On the cyclic compact SAT source, a maximum matching leaves d unassigned vertices. An input-derived overlapping triple at each gives an old word with d failures. Conversely every rare-bit selection yields a matching omitting at most three times its raw loss. This brackets the full folded passage scale for coordinatewise point labels. [Recovered names, original cutoff and conditional elimination](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
 
 The 18-mask certificate for aligned double punctures, the companion deletion game and Hall’s theorem give a perfect matching of expensive single punctures. A separate tag-return argument prices unrestricted within-block dependence. Lean checks the synchronized descent at trust zero. [Proof and physical circuit trace](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)

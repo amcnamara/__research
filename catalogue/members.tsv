@@ -12576,3 +12576,9 @@ experiments/check_a_single_threshold_unit_on_the_protected_matching_histogram.py
 experiments/check_histogram_proof_on_one_unlocated_extra_edge.py	159
 decision/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram	159
 passage/add72727c76e98e5	159
+branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md	947
+experiments/joining_cyclic_planar_sat_piece_interfaces.py	947
+experiments/check_cyclic_interfaces_on_the_original_planar_sat_source.py	947
+experiments/check_registered_cyclic_planar_sat_words.py	947
+lean/CyclicPlanarPortMultiplicities.lean	947
+decision/close-the-cyclic-interfaces-of-the-observed-planar-sat-source	947

@@ -1,5 +1,7 @@
 # Research strategy
 
+For the ordinary planar reference, carry both endpoint bits and all twelve-site multiplicities around cyclic piece contacts. On alternating diamonds, opening any seam and retaining the proposed ports during filtering costs more than \(2^{13N}\) draws at registered strength. A direct width-three solver works on those thin rings. The separate grid-ring comparison gives a growing advantage over the whole-graph fallback. [Proof and comparisons](branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
+
 When a recognized three-shore cell graph has no perfect matching, keep a maximum matching and optimize the remaining third-shore groups. A local insertion gives one false row per unmatched vertex. On this family the ratio of repetition times deficiency to graph size controls whether coordinatewise common point labels can pass. The signed inputs with positive deficiency have a smaller old loss than the soundness promise. [Constructor, competitor and quantitative converse](branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
 
 Any improvement from 18 to 17 positive runs on two unrestricted Hall blocks must switch away from a feasible block and later return. The worst-case companion argument retains the same rectangle under each deletion through the last positive companion. [Selection constraint](branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
