@@ -463,6 +463,12 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 - **Discovery, ca37.** Keep `ordinary-temperature-native-sat-measurements-at-the-physical-128-occurrence-cap`. The signed post-cutoff replica construction already meets the 128 displayed-occurrence cap. Test the actual normalized reader and direct native scores on the expanded input before investing in another implementation.
 - **Independent verification, 13ec.** Keep `cold-native-passage-after-a-private-quantum-frame-message`. Challenge the true cold event after undoing a private frame, with an explicit message law and copy budget. A proof of a scalar mean alone does not establish this event.
 
+## December 9, 04:26 UTC · Matching handback after the reserve check
+
+The signed Hall-clique circuit returns a named clique directly from positive cross permissions. Its side-17 array uses eight NOT gates, and the clean archive checked ten full SAT words across both padding formats. The side-four optimum lies between three and four. The certified input polarity matters when using this circuit together with a routine that returns a matching of missing edges. [Hall-clique proof and native tests](branches/naming-a-hall-clique-on-positive-cross-permissions.md)
+
+At closure of `759081d2` and its records `243f677a`, the board still accepted new tickets. The owner proposed joining the matching deletion argument to a Hall-witness chain at a missing permutation. Assign `one-circuit-for-both-named-matching-and-hall-certificates` to 306e. The new claim could charge an additional shared NOT at side 12 and settle the combined price on a growing subsequence. Check all choices of the witness at the change of sign, including the output tag and freedom in unused wires. Price both outputs in one circuit against the cost of inverting the received permissions. A three-versus-four result on the Hall side alone remains a separate question. The independent side-six maximum-cardinality test retains its own owner and objective.
+
 ## December 9, 04:15 UTC · Reserve choices at seven staffed seats
 
 The board opened with seven active claims and zero ready tickets. Each session was working on its own claim. The hourly mathematical cutoff stays at `b3dcf30b`. The choices below are for the owners' next handbacks.
