@@ -12,12 +12,12 @@ from shared_first_sites_on_three_parallel_sat_cells import optimum
 from uniform_parity_prices_on_planted_parallel_sat_stars import parity
 
 
-def source_with_shared_sites(h0,h1):
+def source_with_shared_sites(h0,h1,*,cells=3):
     """Encode a real identification of site names before either private printer runs."""
     shared = set(range(h0)) | set(range(15,15+h1))
-    remap = {30*(3+2*k)+i+1:91+i for k in (1,2) for i in shared}
+    remap = {30*(3+2*k)+i+1:91+i for k in range(1,cells) for i in shared}
     return [(k, tuple((1 if x>0 else -1)*remap.get(abs(x),abs(x)) for x in slots))
-            for k,slots in stars_with_contacts(4,cells=3)]
+            for k,slots in stars_with_contacts(4,cells=cells)]
 
 
 def local_price_controls():
@@ -33,15 +33,15 @@ def local_price_controls():
           expected, flush=True)
 
 
-def raw_input(native,p):
+def raw_input(native,p,cells=3):
     exterior = {abs(native.mapping[v]):0 for v in native.sites}
-    for group in (3,5,7):
+    for group in range(3,3+2*cells,2):
         # The last site of the second bank is private until the fully identical control.
         # If it was identified, the surviving first group's name sets the parity of all three.
         name = 30*group + 30
         if name in exterior:
             exterior[name] = p
-    for i,group in enumerate((4,6,8)):
+    for i,group in enumerate(range(4,4+2*cells,2)):
         exterior[30*group+1] = i % 2
     canonical = sum((1 ^ exterior[abs(native.mapping[v])] ^ int(native.mapping[v]<0)) << i
                     for i,v in enumerate(native.sites))

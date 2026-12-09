@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import replace
 from fractions import Fraction
+from functools import partial
 from math import comb, lcm
 
 from native_words_at_the_last_sat_temperature_after_a_private_message import LastCellNativeWords
@@ -27,10 +28,12 @@ def orient(banks, first):
     return tuple(result)
 
 
-def parse_cells(native, addresses, incoming):
+def parse_cells(native, addresses, incoming, expected_cells=3):
     addresses = tuple(addresses)
-    if len(native.rows) != 33 or set(addresses) != set(range(33)):
-        raise ValueError("the three-cell receiver requires all 33 distinct retained pivots")
+    count, extra = divmod(len(native.rows),11)
+    if (not count or extra or (expected_cells is not None and count != expected_cells)
+            or set(addresses) != set(range(len(native.rows)))):
+        raise ValueError("the receiver requires all eleven retained pivots of each cell")
     records = native.restriction(addresses)
     pins = BufferedSitePrograms(records, len(native.sites), 1).pinned
     pos = {v: i for i,v in enumerate(native.sites)}
@@ -55,8 +58,8 @@ def parse_cells(native, addresses, incoming):
             free[active].append(banks)
         else:
             raise ValueError("unrecognized boundary of a received star")
-    if fixed_count != 9 or fixed_loss or len(free) != 3 or any(len(banks) != 4 for banks in free.values()):
-        raise ValueError("expected three four-star free packets and nine zero-cost pinned pivots")
+    if fixed_count != 3*count or fixed_loss or len(free) != count or any(len(banks) != 4 for banks in free.values()):
+        raise ValueError("expected four free stars and three zero-cost pinned pivots per cell")
     groups = []
     for scope, four in sorted(free.items(), key=lambda x: sorted(x[0])):
         matches = [x for x in unary if x <= scope]
@@ -74,8 +77,8 @@ def parse_cells(native, addresses, incoming):
         raise ValueError("some unary charges were unassigned")
     all_first = set.union(*(set(s[0]) for s in groups))
     all_second = set.union(*(set(s[1]) for s in groups))
-    if all_first & all_second or len(all_second) != 90:
-        raise ValueError("the three partner groups must be private and disjoint from every first group")
+    if all_first & all_second or len(all_second) != 30*count:
+        raise ValueError("partner groups must be private and disjoint from every first group")
     common = frozenset.intersection(*(s[0] for s in groups))
     if sum(len(s[0]-common) for s in groups) != len(all_first-common):
         raise ValueError("the layout has a pair-only first-site overlap")
@@ -110,13 +113,16 @@ def weighted_choice(table, rng):
 
 
 class SharedSiteWords:
-    def __init__(self, printed, addresses, physical, *, packing=solve_packing):
+    def __init__(self, printed, addresses, physical, *, packing=None, expected_cells=3):
         self.native = LastCellNativeWords(printed)
         self.incoming = sum((1 ^ physical[abs(self.native.mapping[v])] ^ int(self.native.mapping[v] < 0)) << i
                             for i,v in enumerate(self.native.sites))
-        self.pins, self.cells, self.common, self.p = parse_cells(self.native, addresses, self.incoming)
+        self.pins, self.cells, self.common, self.p = parse_cells(self.native, addresses, self.incoming, expected_cells)
         self.h = tuple(map(len, self.common))
-        self.packing = packing
+        if packing is None and len(self.cells) != 3:
+            from finite_packing_of_shared_bank_sat_words import finite_packing
+            packing = partial(finite_packing,cells=len(self.cells))
+        self.packing = solve_packing if packing is None else packing
 
     def signed_word(self):
         shared = mask(self.common[0] + self.common[1])
@@ -138,14 +144,15 @@ class SharedSiteWords:
         value, _, used = self.packing(counts)
         law = defaultdict(Fraction, used)
         every = [Fraction() for _ in counts]
-        for triple, weight in used.items():
-            for z in triple:
-                every[z] += weight/3
+        size = len(self.cells)
+        for pattern, weight in used.items():
+            for z in pattern:
+                every[z] += weight/size
         for z, count in enumerate(counts):
             if count != every[z]:
-                law[z,z,z] += count-every[z]
+                law[(z,)*size] += count-every[z]
         if (min(law.values()) < 0 or sum(law.values()) != sum(counts)
-                or sum(v for t,v in law.items() if sum(t) <= 18) != value):
+                or sum(v for t,v in law.items() if 16*sum(t) < 99*size) != value):
             raise ArithmeticError("the completed shell coupling does not realize its price")
         return law
 
