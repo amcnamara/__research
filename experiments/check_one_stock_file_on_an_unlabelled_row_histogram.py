@@ -98,8 +98,15 @@ def original_block(upstream, directory, digit):
     for mask in (17180, 4698, 49505):
         path = directory / "received.cnf"
         path.write_bytes(body + dimacs_rows(host.printed_permissions(co_graph(4, mask))))
-        ok, _ = stock(upstream / "drat-trim", path, frozen, ("-f", "-I"))
+        ok, log = stock(upstream / "drat-trim", path, frozen, ("-f", "-I"))
         assert ok == (mask == (4698 if digit == 0 else 17180))
+        if not ok and mask != 49505:
+            denials = [[z for j, z in enumerate(row) if mask >> (4 * i + j) & 1]
+                       for i, row in enumerate(receipt.board)]
+            collision = {z for row in denials if len(row) == 2 for z in row}
+            warnings = [line for line in log if "RAT check on proof pivot failed" in line]
+            last = set(map(int, warnings[-1].partition("] ")[2].split()))
+            assert last == collision | {0}
         print("Row-name digit, block profile (1,1), original mask, verified:", digit, mask, ok, flush=True)
 
 
