@@ -156,17 +156,24 @@ def canonical_clauses(rows):
     return Counter(tuple(sorted(clause)) for clause in rows)
 
 
+def measurement_width(pin_count):
+    width=5
+    def required(m):
+        return (1+m+m*(m-1)//2)**2+1
+    while required(width)<pin_count:
+        width+=1
+    if required(width)!=pin_count:
+        raise ValueError("the measurement pins do not form the registered roster")
+    return width
+
+
 class ReceivedShiftFormula:
     def __init__(self,clauses):
         self.clauses=tuple(tuple(c) for c in clauses)
         pins=[c[0] for c in self.clauses if len(c)==1]
-        width=5
-        def pin_count(m):
-            return (1+m+m*(m-1)//2)**2+1
-        while pin_count(width)<len(pins):
-            width+=1
-        if pin_count(width)!=len(pins) or len({abs(t) for t in pins})!=len(pins):
-            raise ValueError("the measurement pins do not form the registered roster")
+        width=measurement_width(len(pins))
+        if len({abs(t) for t in pins})!=len(pins):
+            raise ValueError("each observation wire needs exactly one unit clause")
         observed=canonical_clauses(c for c in self.clauses if len(c)!=1)
         modes=("exact","marked","dense") if width%2==0 else ("exact","marked")
         for mode in modes:
