@@ -195,7 +195,8 @@ def projections(dims):
     return fibers
 
 
-def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None, compare_old_words=()):
+def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None, compare_old_words=(),
+                   compare_local_labels=(), require_perfect=True, site_pool=None):
     # Two distinct support choices at each of five tagged outer sites. Use
     # thirty different tuples. Every selected sequence has positive probability.
     roles = defaultdict(dict)
@@ -209,7 +210,7 @@ def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None, c
     full = (1 << 32768)-1
     for p in range(1, pivots+1):
         if p % 2 == 1:
-            sites = rng.choices(model.labels.sites, k=5)
+            sites = rng.choices(model.labels.sites if site_pool is None else site_pool, k=5)
         f = rng.randrange(1, 2**31)
         for slot, pattern in enumerate([0]+rng.sample(range(1, 32), 29)):
             tokens = [rng.choice(roles[v][pattern >> j & 1]) for j, v in enumerate(sites)]
@@ -279,7 +280,12 @@ def received_trace(model, rng, pivots=24, *, core_weight=4, supplied_old=None, c
             word, score = model.compact_word(printed, received, old=other, fresh_true_literals=leaves)
             assert literal_score(printed, word) == score.failed_rows
             scores.append(score.failed_rows)
-        assert scores[0] == 0
+        for labels in compare_local_labels:
+            word, score = complete_from_local_labels(printed, labels, received, fresh_true_literals=leaves)
+            assert literal_score(printed, word) == score.failed_rows
+            scores.append(score.failed_rows)
+        if require_perfect:
+            assert scores[0] == 0
         reports.append((len(printed), *scores))
     assert reports[0][2] == reports[1][2]
     return len(rows), reused, reports
