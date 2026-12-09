@@ -192,14 +192,12 @@ class CoupledLoss:
         return bits,tuple(t//scale for t in totals),Fraction(start,scale),variance
 
 
-def numbered_matching_pair(printed, *, mode="one bank"):
-    """Return the two complete anchor-zero words and their exact verified losses."""
-    printed = tuple(printed)
-    source,decorated = record_from_native(printed)
-    stars = {s.pivot:source.rows[30*j:30*j+30] for j,s in enumerate(source.stars)}
-    banks,hosts = linear_banks(stars)
+def fitted_matching(banks,hosts,mode):
     if mode == "independent":
         matching,stats = {},None
+    elif mode == "reciprocal":
+        from reciprocal_degree_matching_on_linear_sat_stars import ReciprocalBankMatching
+        matching,stats = ReciprocalBankMatching(banks,hosts).compute()
     elif mode in ("both banks","one bank"):
         matching,stats = bank_matching(banks,hosts,concentrate=(mode=="one bank"))
     else:
@@ -208,16 +206,33 @@ def numbered_matching_pair(printed, *, mode="one bank"):
     best = None
     for balanced in (False,True):
         bits,costs,mean,variance = law.fill(balanced)
-        key = (sum(16*c>=45*len(stars) for c in costs),max(costs),sum(costs))
+        key = (sum(16*c>=45*len(banks) for c in costs),max(costs),sum(costs))
         if best is None or key<best[0]:
             best = key,bits,costs
         if not key[0]:
             break
-    _,bits,costs = best
+    return best,(len(matching),stats,mean,variance)
+
+
+def numbered_matching_pair(printed, *, mode="best"):
+    """Return two complete anchor-zero words selected by the number of strict passes."""
+    printed = tuple(printed)
+    source,decorated = record_from_native(printed)
+    stars = {s.pivot:source.rows[30*j:30*j+30] for j,s in enumerate(source.stars)}
+    banks,hosts = linear_banks(stars)
+    modes = ("one bank","reciprocal") if mode=="best" else (mode,)
+    best = None
+    for policy in modes:
+        item = fitted_matching(banks,hosts,policy)
+        if best is None or item[0][0]<best[0][0]:
+            best = item
+        if best[0][0][1]==0:
+            break
+    (_,bits,costs),stats = best
     physical = {abs(v):abs(v) for row in printed for v in row}
     outputs = tuple(complete_literal_word(printed,source.rows,decorated,physical,stars,
                                           {v:x^flip for v,x in bits.items()})
                     for flip in (0,1))
     if tuple(c for _,c in outputs)!=costs:
         raise ArithmeticError("coupled losses disagree with the original native clauses")
-    return outputs,(len(matching),stats,mean,variance)
+    return outputs,stats
