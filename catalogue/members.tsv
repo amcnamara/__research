@@ -12324,3 +12324,9 @@ scripts/crossed_wiring_baseline.py	1287
 scripts/crossing_defect_comparison.py	1312
 scripts/sharing_circle_baseline.py	1310
 scripts/wiring_curve_baseline.py	1360
+branches/one-circuit-for-both-named-matching-and-hall-certificates.md	040
+experiments/joint_matching_and_hall_witnesses_on_positive_permissions.py	040
+experiments/check_joint_matching_and_hall_witnesses.py	040
+experiments/check_three_inversions_for_optional_joint_certificates.py	040
+lean/HallCliqueDiagonalCertificate.lean	040
+decision/one-circuit-for-both-named-matching-and-hall-certificates	040
