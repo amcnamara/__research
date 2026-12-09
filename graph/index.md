@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The [side-four Hall lower and selector](../branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md) use the positive permission relation of `02080cd3`. Full predecessor constraints refute all eight-run selectors. The rank recurrence, an explicit nine-run table and shared level flags compile the attaining circuit. Both its vertex rails and its printed permission witnesses were independently scored.
+
 **December 7 arithmetic statements.** Use the archive digest, file and conjunct in the [external dependency record](../FRONTIER.md#december-7-number-theory-announcement). In particular `SkolemProblem.lean`, `SkolemDecidable` asserts a computable zero test and its proof is unpublished. The [SAT clock reduction with supplied least period](../branches/sat-zero-detection-with-the-least-period-given.md) is unconditional. The distinct conditional target is a uniform polynomial-time quantum zero test on its image. The abelian sign test uses the earlier November Dirichlet result. [Cyclotomic sign density and dependencies](../branches/cyclotomic-sign-density.md)
 
 Family 036. The exact Hessian of the minimum of the two signed bank counts bounds each source's conditional variance increment on the intersection of two pivot rosters. Summing the increments yields a loss bound even with collisions, and the fallback supplies an explicit outside-source contribution. [Independent source, measurements and proof](../branches/pricing-colliding-pivot-seeds-in-the-signed-sat-banks.md)

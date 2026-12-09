@@ -1,5 +1,7 @@
 # Research strategy
 
+For larger positive-only Hall relations, the side-four local cost is exactly nine runs. Any block transfer must allow each output to depend on permissions outside the block. The verified finite selector and the lower test on asymmetric outputs are available for this comparison. [Side-four test](branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md)
+
 When several independent pivot seeds reach a SAT star through repeated sites, expose each source once and compute the change in the multilinear bank loss from its conditional mean increments. The intersecting site count controls the Hessian on that step. Keep the split law’s exterior-neighbor dependencies when applying the comparison. [Measured collision price](branches/pricing-colliding-pivot-seeds-in-the-signed-sat-banks.md#exposing-all-pivot-seeds-prices-collisions-on-the-received-incidence-graph)
 
 For two interfering SAT signs, test conditional row spectra in both orders. An ordinary heavy-coefficient search can construct full words without an inverse for the conditional frequencies. Price the pre-final amplitude before adopting a chosen-overlap reader. On flat tagged inputs its bounded overlap suffices, whereas the scaled scalar on a nonflat input can encode an exact count. Aggregate witness mass over many raw measurement labels requires a separate projected readout. [Conditional decoder and comparison](branches/listing-witnesses-after-two-formula-derived-sat-phase-tables.md)
