@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The conditional bank-price formula and the two-bundle exact counter bound each fixed exterior on the even gauge orbit. Transcript counting gives the lower bounds. The additive five-row marker identity and binary positional weights attain the numeric query rate. [Native oracle proof and formal statements](../branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
+
 Family 159. A cross-row positive clause becomes unit when it uses the real pair in each double row and one additional pair in a singleton. A wrong collision in a one-double-per-color file yields an all-denied four-product clause with no eligible pivot. This transports perfect hashing in both directions on the original host. [Proof and original comparisons](../branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)
 
 Family 040. Contracting a public matching of size n−1 gives positive directed nonreachability marks. Their paid complements provide a true named Hall cut and its original SAT assignment. A prefix of single-edge deletions forces the optimal inversion count under every tie choice. [Installed cut, exposure cost and raw tests](../branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)

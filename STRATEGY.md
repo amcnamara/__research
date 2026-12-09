@@ -1,5 +1,7 @@
 # Research strategy
 
+On a registered planar SAT template, the feedback available from the physical verifier changes word recovery. Count possible transcripts for binary signs, follow the all-fail path for membership, and use isolated private markers to encode several even-gauge bits into a single exact score. The pure-site signed reader remains the direct incumbent. [Resource bounds and construction](branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
+
 For histogram-constrained matching permissions, joint positive clauses can force every missing bit when the allowed inventories form an antichain. Price these clauses against their minimal forbidden supports and try grouped row counts before paying to enumerate a complete histogram. A cardinality circuit with an asserted output failed at the unit on the actual matching-negative files. The physical splitter comparison identifies a cheaper portfolio boundary for logarithmically many double rows. [Proof and original comparisons](branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)
 
 Use directed nonreachability marks when a near-perfect missing matching is public. Inverting the sum of their marks costs one shared decoder. Without pair locations, the same canonical alternating set is definable from row exposures, but any single such predicate computed wholly by positive gates has the monotone perfect-matching size barrier. [Installed and unnamed comparison](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)

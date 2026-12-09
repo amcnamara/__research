@@ -1,5 +1,7 @@
 # How many signed-clause answers buy a passing planar SAT word?
 
+Family 947. Signed `8ab47a84` and `a5d46e97`. The six-file gauge checker, its original exact-count comparator and the Lean 4.19 full-printer declarations passed from the clean second archive. [Catalogue family](../catalogue/results/0941.md#result-947)
+
 **Theorem, December 9, 2026.** Fix a registered ordinary cubic planar SAT print with \(N\) logical vertices, \(R=2N+31\) and \(P=(7R/2+3)N\) pivots. Either microscopic encoding works. There is an input-computable observed pin word and a family of \(2^{29N}\) signings with identical retained signed parity data at every physical address. Give the reader the entire unperturbed file, the chosen pin values, arbitrary computation and its choice of free parities. Its task is to return a complete physical word with those pins whose literal loss is strictly below \(45P/16\). Against a uniform hidden signing, constant success has the following sharp costs. [Parent signed price and free-site repair](native-passage-on-observed-planar-sat-frames.md) · [Original two-vertex counter](../experiments/check_exact_native_passage_on_two_planar_vertex_bundles.py)
 
 | Information from the hidden numbered file | Worst-case budget for constant success |

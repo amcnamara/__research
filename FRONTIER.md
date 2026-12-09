@@ -1,5 +1,7 @@
 # Research frontier
 
+**How much feedback distinguishes physical words at one fixed planar frame?** Family 947 now has sharp orders under literal-sign, full numeric-score and membership access. The complete signed parity reference and all address weights agree across an exponential orbit. Broader source coverage requires a way to acquire suitable physical words outside the registered template. [Checked boundary](branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
+
 The public one-unmatched-pair question has exact polynomial-size cost ceil(log₂ n). The all-independent permission face already separates the monotone decision wire from the named Hall word. Two installed unmatched pairs would leave both ranks n−1 and n−2 on positive inputs. Any extension has to emit a word across that rank change. [Full circuit, hidden-pair comparison and physical witnesses](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
 
 **December 9 · Planar pair-frame handback.** The damaged grid returns 74/72 against 270 on both files, with earlier adjacent-face and product passes. Its separated-face control gives 29/25, where adjacent pairing declines. On square lanes all ordinary unbalanced joins in the tested tie order give 87/0 against 67.5; component balancing gives 12/0, and the reverse product order gives 0/0. [Reproducible original scores](branches/planar-frustration-in-recovered-sat-pivot-frames.md)

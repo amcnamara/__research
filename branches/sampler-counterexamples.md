@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+At one fixed planar SAT pin frame, independent even changes of the free physical literal signs preserve every retained signed parity and weight. The best fixed exterior at the two-vertex control passes on at most 1.29% or 1.49% of its gauges by printer, granting private optimization. The signed repair and a reader using eight exact losses each return a passing word. [Distinct binary, numerical and membership costs](how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)
+
 **Frustrated labels can still give two passing native words.** Both exact exterior frames fail on a planar grid of growing width, even though local protected votes restore every incidence. The active price proves both native words below the cutoff through one observed corruption per pivot. On the 96-pivot files the full signed fork costs 327/368 and the acquired planar output costs 74/72; earlier product completions also pass. [Signed grids and square-lane controls](planar-frustration-in-recovered-sat-pivot-frames.md)
 
 With fixed complete conditional laws at the same fifteen named sites, four extra common fair bits on the even 11+15 SAT control give at most 0.660575 passage; two on odd 6+10 give at most 0.663404. Five and three respectively lift the sharp rates above two thirds. Both physical encodings have a deterministic zero-loss word. Fixing only the conditional common-site count permits zero extra bits. [Conditional law and full-word comparisons](common-fair-coins-for-two-received-sat-block-laws.md)
