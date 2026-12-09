@@ -38,6 +38,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The fixed-mask extension of the published permutation file has exact general cost n!. A single polynomial stock file recognizing a proper nonminimal class without a fixed mask would test a different operation. On the triangular adversary all row degrees meet the staircase thresholds after sorting; a positive transfer would need to prove the resulting count contradiction within the original files. [Mask bounds and unmodified numbered inputs](branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)
+
 All three global matching ranks grow on a connected received cubic source with affine local tables of rank two. The new reader also handles the mixed ternary/binary family, whose opposite signing has exactly two faulty source elements per frustrated triangle under arbitrary selections. On the 2,254,500-row regular YES input the two complete native words cost zero versus the earlier greedy 360. The small global rank solver also returns zero there. [Proof, signed comparison and cutoff scopes](branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
 
 The constructive matching reader now covers logarithmic binary color rank. Two mixed cells give equal projected graphs on opposite promises and an exact source loss of two per pair on NO. Their fifteen-copy verifier has the smaller regular loss gap 1/50,640. Acquisition on the unrestricted hard matching input remains open. [Input, controls and gap](branches/independent-color-parities-in-a-received-three-shore-sat-matching.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A pairwise incompatible collection of triangular missing-edge graphs forces n! whole-permission masks for the alternate-pivot permutation template. Degree-two sparse examples characterize the polynomial extra-edge regime. Prepending switch deletions implements the masks with every private pad retained. [Proof, fixed files and tests](../branches/fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md)
+
 **Attained color profiles of projected matching components** extends [global parity rank](../branches/independent-color-parities-in-a-received-three-shore-sat-matching.md) and [affine boundary lifting](../branches/fourth-site-sign-profiles.md). Local enumeration and simultaneous isolation produce actual named matchings for every affine point. A connected cubic input separates all three global ranks from local rank two, while a one-cell three-point table defeats the hull. [Proof and complete SAT words](../branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
 
 Projected signed square constraints feed one blossom through fixed-parity ternary tables of read degree two. A zero matching extends through the old signed rings and both native printers; disjoint damaged regions give a constant proper gap under reversed right incidences. Measured donor alignment independently bounds the earlier calibrated bank. [Proof and dependencies](../branches/matching-the-projected-tables-of-signed-sat-squares.md)
