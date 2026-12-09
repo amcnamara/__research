@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Independent fair-site conditional rounding can miss a strict native SAT threshold at every size even on a planted, connected degree-54 family. Reversing the order earns 110q versus 152q in numerical order at every prime size. The smallest two original prints score 6,710/6,710 and 9,272/9,272 respectively. Matching correlated row pairs has a separate order-independent existence guarantee through degree 723 on linear stars. [Exact reader choices and stronger inexpensive controls](conditional-site-rounding-on-a-planted-linear-sat-schedule.md) · [Constructive guarantee](matching-received-row-pairs-on-linear-signed-sat-stars.md)
+
 The same connected payload permits an affine completion that breaks a copy symmetry. Its optimal uniform-bank words obey a lower bound of 105/37 per heavy star in the symbolic stress family. The cheap completion passes the full original test, and also passes the two small printed controls. [Retirement and complete scores](donated-sat-selectors-on-a-connected-signed-payload.md)
 
 A connected cubic system of signed exact-one factors defeats the old Horn projection; the complete native gap also excludes the designated greedy center. Any validated twin-balanced triangle calibration gives a strict word to the existing bank on either old sign. [Constructed family and measured limitation](matching-the-projected-tables-of-signed-sat-squares.md)

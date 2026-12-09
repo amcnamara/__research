@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Matching individual exterior edges extends the earlier whole-component coupling and full-bank tests to linear physical stars through degree 723. The signed slope family gives a separate conditional-rounding counterexample on a planted growing input. [Matching and graph weights](../branches/matching-received-row-pairs-on-linear-signed-sat-stars.md) · [Signed slope schedule](../branches/conditional-site-rounding-on-a-planted-linear-sat-schedule.md)
+
 Family 947. The four-sign pointwise pivot price reduces named-window calibration to two bank counts. Rational moment majorants determine the exact window order. A second finite dual gives both the sharp noisy radius and an actual ten-read binary test. [Local moment certificates](../branches/ten-site-calibration-at-the-signed-parallel-sat-passage-threshold.md) · [Optimal noisy observer](../branches/exact-ten-site-variation-for-two-thirds-sat-passage.md)
 
 Family 947. Recover the ordinary first-fiber draw from numbered planar SAT inputs with few field errors. Equality-edge enumeration obtains ground multiplicity, the exact off-ground trial restores every atom, and the named partition and physical words are computed from observed data. [Acquisition, exact source and physical controls](branches/acquiring-the-ordinary-buffered-planar-sat-source-at-few-field-errors.md)
