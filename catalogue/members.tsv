@@ -12571,3 +12571,8 @@ experiments/naming_hall_cuts_with_one_unmatched_pair.py	040
 experiments/check_named_hall_cuts_with_one_unmatched_pair.py	040
 lean/HallCutOnInstalledPairs.lean	040
 decision/naming-a-hall-cut-with-one-public-unmatched-pair	040
+experiments/check_partial_named_matchings_on_cap_two_completions.py	159
+experiments/check_a_single_threshold_unit_on_the_protected_matching_histogram.py	159
+experiments/check_histogram_proof_on_one_unlocated_extra_edge.py	159
+decision/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram	159
+passage/add72727c76e98e5	159

@@ -198,6 +198,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The hidden row-degree test now has a direct fixed file, a splitter portfolio, and a same-input separation on the original numbered host. A four-switch repair preserves every named shore degree. An ordinary threshold output unit failed on two matching negatives and has a concrete failed resolvent on a satisfiable prefix. Polynomial single-file size for a growing middle histogram with more general auxiliary clauses remains open. [Proof and original comparisons](branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)
+
 The pure quantum whole-pivot comparison now tolerates repeated source intersections with measured average outside charge at most 2,171. The two printed fallback formats have an explicit pair of quantum sources overlapping at 59 sites. Flipping one GHZ phase changes the full mean and gives 338/334 versus 346/340 on a common tape. [Signed physical comparison](branches/which-quantum-pivot-marginals-have-one-classical-implementation.md#repeated-source-intersections-on-an-original-signed-fallback)
 
 The cyclic matching test closes on triangle expansions of 3-vertex-connected cubic graphs. Positive probes recover a perfect old word from the signed source under arbitrary layer frames, including unbounded-width hosts with independent binary and rational directions on a positive fraction of triangles. The LP with two Boolean pins and a matching backtrace also works. Exact negative cycle constraints can coexist with an original folded pass as the input grows. [Original folded bounds and hostile controls](branches/positive-triple-probes-on-cyclic-three-shore-sat-matchings.md)

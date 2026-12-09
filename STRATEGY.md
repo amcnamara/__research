@@ -1,5 +1,7 @@
 # Research strategy
 
+For histogram-constrained matching permissions, joint positive clauses can force every missing bit when the allowed inventories form an antichain. Price these clauses against their minimal forbidden supports and try grouped row counts before paying to enumerate a complete histogram. A cardinality circuit with an asserted output failed at the unit on the actual matching-negative files. The physical splitter comparison identifies a cheaper portfolio boundary for logarithmically many double rows. [Proof and original comparisons](branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)
+
 Use directed nonreachability marks when a near-perfect missing matching is public. Inverting the sum of their marks costs one shared decoder. Without pair locations, the same canonical alternating set is definable from row exposures, but any single such predicate computed wholly by positive gates has the monotone perfect-matching size barrier. [Installed and unnamed comparison](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
 
 **December 9 · Price the two actual SAT orientations.** On planar exterior supports, fit both observed pivot frames and solve the weighted signed cut on the retained active occurrences. A subset-sum computation pays the worse orientation over the zero-net component flips of a minimum cut. On joined positive-weight supports the two-word guarantee of such flips requires a separate test. [Planar price and its scope](branches/planar-frustration-in-recovered-sat-pivot-frames.md)

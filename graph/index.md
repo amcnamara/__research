@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A cross-row positive clause becomes unit when it uses the real pair in each double row and one additional pair in a singleton. A wrong collision in a one-double-per-color file yields an all-denied four-product clause with no eligible pivot. This transports perfect hashing in both directions on the original host. [Proof and original comparisons](../branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)
+
 Family 040. Contracting a public matching of size n−1 gives positive directed nonreachability marks. Their paid complements provide a true named Hall cut and its original SAT assignment. A prefix of single-edge deletions forces the optimal inversion count under every tie choice. [Installed cut, exposure cost and raw tests](../branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
 
 [Planar repair of acquired pivot frames](../branches/planar-frustration-in-recovered-sat-pivot-frames.md) combines the pivot–pair rectangle decoder, the earlier active-edge price and a weighted dual join. A signed linear identity for the difference of the two fixed-pivot losses supplies the component balancing step. The full unrestricted ordinary row-syndrome matroids in the growing controls have a cographic nonplanar minor.
