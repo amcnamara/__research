@@ -4,6 +4,8 @@ Family 947. On one specified two-error planar frame, phase boundaries have exact
 
 Family 159. Conditional dominance through the two product sorters gives a single deletion-free proof for the two-shore Hall degree test. A dominating positive Hall blocker certifies maximality among monotone rules on sorted degree lists. The 36 side-three exceptions that pass and the side-four nonminimal failure locate the difference between the test and stock acceptance. [Theorem and generator](../branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
 
+Family 159. Connected positive substitutions carry the protected fixed-pivot matching lower bound to sparse regular inputs, including every Hamiltonian cycle labeling at degree two. A finite counterexample distinguishes faithful preservation of a one-edge deficiency from the constant-degree gap used in the lower bound. [Signed source and checker](../branches/protected-fixed-pivot-proofs-on-connected-sparse-matching-negatives.md)
+
 Family 947. Independent Bernoulli effective fields have sharp worst-case recovery scales on the normalized original-vertex readout, with quadratic rare failure on bipartite inputs and linear rare failure on a mandatory-root family. The high-field limit can separate these graphs by a quadratic exponent. [Proof, finite laws and both native words](branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md)
 
 Measured marker-bank transport can extend a signed old word through connected exterior pairs. Restricting ordinary odd equations to the large component already gives at most one residual failure per extra selector in the paired-copy example. [Native return and 43-index certificate](../branches/donated-sat-selectors-on-a-connected-signed-payload.md)
