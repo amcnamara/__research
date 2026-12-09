@@ -28,7 +28,7 @@ def orient(banks, first):
     return tuple(result)
 
 
-def parse_cells(native, addresses, incoming, expected_cells=3):
+def recovered_cell_sections(native, addresses, incoming, expected_cells=None):
     addresses = tuple(addresses)
     count, extra = divmod(len(native.rows),11)
     if (not count or extra or (expected_cells is not None and count != expected_cells)
@@ -94,10 +94,16 @@ def parse_cells(native, addresses, incoming, expected_cells=3):
                 raise ValueError("the banks split the common sites differently")
             cell = replace(cell, bijection=cell.bijection[15:]+cell.bijection[:15])
         aligned.append(cell)
-    wanted = {parity((c.section ^ incoming) & mask(first)) for (first,_,_),c in zip(groups,aligned,strict=True)}
-    if len(wanted) != 1 or len({c.section & mask(common) for c in aligned}) != 1:
+    wanted = tuple(parity((c.section ^ incoming) & mask(first)) for (first,_,_),c in zip(groups,aligned,strict=True))
+    return pins,tuple(aligned),tuple(tuple(sorted(s)) for s in shared_order),wanted
+
+
+def parse_cells(native, addresses, incoming, expected_cells=3):
+    pins,cells,common,wanted = recovered_cell_sections(native,addresses,incoming,expected_cells)
+    shared = mask(common[0]+common[1])
+    if len(set(wanted)) != 1 or len({c.section & shared for c in cells}) != 1:
         raise ValueError("a common signed frame and the same vulnerable parity are required")
-    return pins, tuple(aligned), tuple(tuple(sorted(s)) for s in shared_order), wanted.pop()
+    return pins,cells,common,wanted[0]
 
 
 def weighted_choice(table, rng):
