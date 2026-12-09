@@ -50,7 +50,7 @@ class ForceUniformSpin:
 
     def randrange(self,upper):
         self.bounds.append(upper)
-        ground = self.law.g*self.law.q.denominator
+        ground = self.law.ground_envelope*self.law.q.denominator
         if upper == ground+(1 << self.law.N)*self.law.q.numerator:
             return ground
         return 0
@@ -71,7 +71,7 @@ def forced_tail(law):
     assert law.logical_draw(tape) == x and tape.uniform_draws == 2
     assert tape.bounds[-1] == law.q.denominator**(gap-1)
     # Per named logical atom before retry-normalization, the omitted common
-    # divisor is g + 2^N q. Ground and tail paths have disjoint accepted laws.
+    # divisor is the ground envelope plus 2^N q.
     assert law.q * law.q**(gap-1) == law.q**gap
     return x
 
@@ -223,7 +223,7 @@ def growing_hosts():
               "one-error original words examined",law.examined,flush=True)
 
 
-def registered_named_control():
+def registered_named_control(reference=FewFieldReference):
     original = nx.MultiGraph([(0,1)]*3)
     rich,_ = triangle_rich_cubic(original)
     n = len(rich)
@@ -238,14 +238,14 @@ def registered_named_control():
         if ((frame&mask).bit_count()&1) != ((field>>(j//3))&1):
             frame ^= mask&-mask
     # The source receives only the permitted signed records and observed pin values.
-    ref = FewFieldReference(fibers,frame,grid_weight(COLD_CELL))
+    ref = reference(fibers,frame,grid_weight(COLD_CELL))
     law=ref.spins
     levels = histogram(law.n,law.ends,law.field)
     actual = sum(m*law.q**(e-law.floor) for e,m in levels.items())
     ground_tv = (actual-law.g)/actual
     assert 0 < ground_tv < (1<<n)*law.q/law.g
     print("R107 exact ground-only TV",float(ground_tv),"proposal denominator bits",
-          (law.g*law.q.denominator+(1<<n)*law.q.numerator).bit_length(),flush=True)
+          (law.ground_envelope*law.q.denominator+(1<<n)*law.q.numerator).bit_length(),flush=True)
     for label,named in (("exact",ref.draw(Random(719123))),
                         ("tail",ref.lift(ref.spins.parities(forced_tail(ref.spins)),Random(101791)))):
         assert named&fibers.pinned == frame&fibers.pinned
