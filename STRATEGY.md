@@ -1,5 +1,7 @@
 # Research strategy
 
+Retire a fresh fair radius-one exterior draw, including polynomially many retries and testing both complements, as a passage mechanism on the registered nonfallback SAT layouts. Incidence girth separates the thirty row neighborhoods, and the mean covariance budget plus the exact bank-erasure bound leaves a positive loss gap. The theorem permits site-specific nonlinear tables. Rules that share a seed across the whole pivot and globally chosen conditional seed values retain different hypotheses. [Registered proof](branches/fair-radius-one-exterior-rules-on-the-registered-sat-rows.md)
+
 For an odd cubic old host, use a received weighted planar cut to find the bipartite crossing edges. Retain the uncut pair factors after phase contraction or pin one endpoint each and restart the sector choice on every rejection. A direct old MIS already costs 2^b times polynomial; the source must also generate the physical multiplicities and positive-temperature tail. [Exact sector weights and two constructors](branches/ordinary-buffered-sat-words-at-few-uncut-planar-edges.md)
 
 Recognize both shores directly on each received component and price the two critical-row counts using the actual root neighborhoods. Signed majority extends the one-shore Gaussian's 222,594-degree bound through 349,651. Short-cycle signed orthogonal inputs rule out raising the Gaussian common-edge margin there. The registered degree remains outside these ranges. [Constructor and bounds](branches/one-shore-signed-majorities-on-short-cycle-sat-stars.md)

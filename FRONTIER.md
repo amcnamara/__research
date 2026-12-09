@@ -1,5 +1,7 @@
 # Research frontier
 
+The final issued radius-one audit bounds the probability that either complete word passes the registered nonfallback SAT print by twice exp(−1.87·10⁻²¹ P). This grants optimal physical pivots and private completion. Exact sign balance keeps a strict mean gap through spin biases of 1/3500. Two named shore seeds attain zero on the compiler's fixed fallback. [Geometry, edits and finite tests](branches/fair-radius-one-exterior-rules-on-the-registered-sat-rows.md)
+
 The flexible pilot at 12193f97 covers nonbipartite planar buffered SAT sources with b uncut original copies and k field errors, including logarithmic b and logarithmic expected iid field count. At R183 the ordinary source's named gap-five failure has negative log2 probability about 9537.32. The achieved exponent still depends on b+k. The two fresh words give no uniform passage guarantee for arbitrary unobserved fields or the general hot program. [Weighted planar cut and normalized sectors](branches/ordinary-buffered-sat-words-at-few-uncut-planar-edges.md)
 
 The constructive short-cycle comparison now has a polynomial signed-majority reader and a connected Gaussian margin obstruction on the same degree-262,144 family. On the small circulant, its original two words cost 49 and 48 at cutoff 202.5, the previous signed fork costs 288 in either orientation, and both independent orders already pass. [Constructor and bounds](branches/one-shore-signed-majorities-on-short-cycle-sat-stars.md)
