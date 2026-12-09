@@ -274,8 +274,7 @@ def physical(unaligned=False):
         assert old_affine.status == "nonaffine" and new.status == "perfect"
     bits, price = chart.extend(selected)
     assert price == boolean_score(rows,bits) and cost == boolean_score(rows,incumbent)
-    if not unaligned:
-        assert price == 0
+    assert (cost, price) == ((990,120) if unaligned else (540,0))
     print("signed regular input, unaligned, previous and new",len(rows),unaligned,cost,price, flush=True)
     for d in (False,True):
         old, full = complete_native(rows,incumbent,d), complete_native(rows,bits,d)
