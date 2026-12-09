@@ -8,6 +8,7 @@ from check_named_hall_cliques_on_positive_cross_permissions import catalogue, de
 from check_named_hall_cuts_with_one_unmatched_pair import legal
 from check_shared_negations_on_matching_products import pack
 from clique_permissions_on_a_three_occurrence_cover import PermissionHost
+from fair_coin_circuits_for_named_matching_witnesses import compile_by_rank
 from hall_words_with_two_public_unmatched_pairs import two_deficit_cut
 from naming_hall_cliques_on_positive_cross_permissions import hall_clique
 from naming_hall_cuts_with_one_unmatched_pair import installed_cut, unnamed_cut, zero_gated_native
@@ -83,6 +84,28 @@ def all_inputs(n, pairs, extra):
     print('Independent raw face, entries/NOTs, counts by deficit and guessed-pair success, first witnesses',
           n,pairs,len(p.cells),len(p.circuit.ops),len(p.circuit.inversions),sorted(stats.items()),
           sorted(samples.items()),'missed even by all four',dict(no_extension),flush=True)
+
+
+def side_three_exact():
+    # The fixed missing pair is cell zero. These are the nine possible raw named words at top.
+    priority = [54,60,39,23,53,46,58,30,51]
+    edges = {w: needed for needed,w in catalogue(3)}
+    v,menu = deletion_game(3, all_prices=True)
+    assert v[510] == 4 and set(priority) == set(menu[510])
+    labels, runs = [], []
+    for key in range(256):
+        y = key << 1
+        w = next((name for name in priority if not edges[name] & ~y),0)
+        labels.append(w)
+        lower = [key^(1 << i) for i in range(8) if key >> i & 1 and labels[key^(1 << i)]]
+        runs.append(max([int(bool(w))]+[runs[h]+(labels[h]!=w) for h in lower]))
+    assert runs[-1] == max(runs) == 4
+    circuit, outputs, levels, comparisons = compile_by_rank(8,6,[max(0,r-1) for r in runs],labels)
+    assert levels == 4 and sum(len(ports)==1 and table==1 for table,ports in circuit.gates)==2
+    vals = circuit.evaluate(pack(range(256),8),(1<<256)-1)
+    assert labels == [read(outputs,vals,i) for i in range(256)]
+    print('Sharp side-three alternative: entry count, positive runs, raw-cover comparisons',
+          len(circuit.gates),levels,comparisons,flush=True)
 
 
 def pad_graph(k, states):
@@ -416,6 +439,7 @@ def physical():
 if __name__ == '__main__':
     for n in (2,3,4):
         all_inputs(n,tuple((i,i) for i in range(n-2)),(n-2,n-2))
+    side_three_exact()
     print('Disjoint old punctures of price six',old_prices(),flush=True)
     for k in (2,4):
         padded_options(k)
