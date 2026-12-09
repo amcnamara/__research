@@ -14,12 +14,13 @@ from reading_projected_phase_words_with_quadratic_collision_rows import Quadrati
 class HiddenColumnReader:
     """Only the public first/second entry evaluators, the half width and resource bounds enter."""
 
-    def __init__(self, width, first_bit, second_bit):
+    def __init__(self, width, first_bit, second_bit, *, quadratic_fits=None):
         self.forward = ForwardProjectedRows(width, first_bit, second_bit)
         self.tables = self.forward.tables
         self.width, self.size = width, 1 << width
         self.reads = Counter()
         self.columns = ()
+        self.quadratic_fits = quadratic_fits
 
     def first_row_hits(self, y, cutoff, failure, rng):
         row = self.tables.row(True, y, cutoff / 2, cutoff / 8, failure, rng)
@@ -50,22 +51,28 @@ class HiddenColumnReader:
         tau = sqrt(theta)
         draws = ceil(2 * log(4 * max(1, len(self.columns)) / (theta * failure)) / tau)
         for u in self.columns:
-            try:
-                row = QuadraticRow(self.width, lambda v: self.tables.sign(False, u, v) < 0)
-            except ValueError:
-                self.reads['skipped singular fits'] += 1
-                continue
-            dual = {}
-            def signed_slice(y, x):
-                if y not in dual:
-                    dual[y] = row.dual(y)
-                return dual[y] * self.tables.sign(True, y, x)
-            xs = range(self.size) if self.size <= draws else (rng.randrange(self.size) for _ in range(draws))
-            for x in xs:
-                found = list_scalar(self.width, lambda y, _: signed_slice(y, x), tau / 2,
-                                    failure / (4 * draws * len(self.columns)), rng, exact=True)
-                offsets.update(row.shift(t) for t in found)
-                self.reads['first-sign slices for offsets'] += 1
+            bit = lambda v: self.tables.sign(False, u, v) < 0
+            if self.quadratic_fits is None:
+                try:
+                    fits = [QuadraticRow(self.width, bit)]
+                except ValueError:
+                    self.reads['skipped singular fits'] += 1
+                    continue
+            else:
+                fits = self.quadratic_fits(self.width, bit, failure / (6 * len(self.columns)), rng)
+            self.reads['quadratic candidates'] += len(fits)
+            for row in fits:
+                dual = {}
+                def signed_slice(y, x):
+                    if y not in dual:
+                        dual[y] = row.dual(y)
+                    return dual[y] * self.tables.sign(True, y, x)
+                xs = range(self.size) if self.size <= draws else (rng.randrange(self.size) for _ in range(draws))
+                for x in xs:
+                    found = list_scalar(self.width, lambda y, _: signed_slice(y, x), tau / 2,
+                                        failure / (4 * draws * len(self.columns) * len(fits)), rng, exact=True)
+                    offsets.update(row.shift(t) for t in found)
+                    self.reads['first-sign slices for offsets'] += 1
         return offsets
 
     def regular_offsets(self, rho, cut, failure, rng):
