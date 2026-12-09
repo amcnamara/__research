@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The finite shared-bank packing tables supply the conditional private laws. Their strictly additive native verdict on two selected pairs reduces the sharp finite public-source cost to a capped-simplex dot product on each shared assignment. [Proof and native controls](../branches/common-fair-coins-for-two-received-sat-block-laws.md)
+
 Family 040. For the side-four Hall clique, an aligned double puncture keeps one certified block positive while arbitrary companions lose all their local reports. This extends the extra positive run to every ordered product of full four-blocks. The inherited side-five lower matches the ordinary clique upper. [Product descent and paid rank decoder](../branches/hall-witness-switches-on-ordered-triangular-block-hosts.md)
 
 The [independent quantum marginal audit](../branches/which-quantum-pivot-marginals-have-one-classical-implementation.md) extends the `be55a502` full-star POVM argument and the signed `5035358f`/`38d866ee` classical derivatives. Local weighted projections and the operator Hessian yield a collision bound without a shared spectral-label simulation. The two-source star counterexample and original signed file replays separately test joint realization and native costs.

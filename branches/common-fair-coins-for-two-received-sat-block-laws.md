@@ -1,5 +1,7 @@
 # Common fair coins for two received SAT block laws
 
+Catalogue family 947. From signed df0f8d11 the exact coin-cost checker, the earlier unrestricted synchronization test, the finite restoration test and the original shared-site reader all passed. [Catalogue family](../catalogue/results/941.md#result-947)
+
 Fix the numbered SAT cells, incoming word, retained addresses, pins, the fifteen physically shared first-bank sites and the two block laws of signed 0cb4ccb7. On the even file the block sizes are 11 and 15, and on the odd file they are 6 and 10. After seeing the *complete* common pattern \(s\), each block must retain its prescribed conditional probability law on its original named sites. The parties share at most \(b\) additional independent fair bits and otherwise use private independent randomness. The bits are independent of the incoming pattern. The old common-phase rule aligns the two block pass flags exactly if an arbitrary shared phase is supplied. The parsed clauses also give a deterministic zero-loss word. [Original conditional distributions and native inputs](when-repeated-sat-cells-recover-passage-with-one-shared-bank.md#complete-classification-for-every-cell-count)
 
 The minimum additional worst-case fair-bit budgets for two-thirds one-draw native passage are **five on the even file and three on the odd file**. Matching the best unrestricted common phase exactly takes five and thirteen bits respectively.

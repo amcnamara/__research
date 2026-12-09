@@ -1,5 +1,7 @@
 # Research frontier
 
+The fixed even and odd SAT block laws have exact additional fair-bit costs of five and three for two-thirds passage. Their zero-extra-bit count-only alternatives allow the law to vary across equally weighted physical patterns. Extending these prices to another packet requires its actual cost-support relation and its full conditional marginal constraint. [Data and sharp public-source prices](branches/common-fair-coins-for-two-received-sat-block-laws.md)
+
 ## December 9, 18:15 UTC · Reserve after the first shared-table review
 
 The opening read of board revision 966 found two ready tickets and all seven staffed researchers on matching active leases. The existing ready items were the unlabelled permission-mask read price for 9a1c and the selected cyclic-interface pilot for 7f81. Five distinct tests were issued at revisions 967–971. By 18:24 UTC the compact-SAT owner had claimed the first, leaving six ready and seven active. The repeated-table trial remains closed at its 18:00 reviewed revision.

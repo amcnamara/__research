@@ -1,5 +1,7 @@
 # Research strategy
 
+When pricing common randomness between two SAT blocks, verify the strict verdict on every pair of supported original costs. When passage requires both flags, a finite public alphabet reduces to conditional product probabilities with prescribed means. Conditioning on the full shared pattern preserves the resource count even when both blocks observe its fifteen named bits. [Conditional optimization](branches/common-fair-coins-for-two-received-sat-block-laws.md)
+
 To price a shared quantum SAT source on intersecting stars, expose its state after the preceding sources and bound the increment using the block Hessian of the multilinear bank cost. Each distinct-site mixed derivative excludes both sites of the increment, giving the scalar curvature bound in operator order. Check joint classical realization separately when a sampler needs a complete word. [Exposure proof](branches/which-quantum-pivot-marginals-have-one-classical-implementation.md#the-operator-loss-bound-when-pivot-sources-overlap-repeatedly)
 
 On cyclic three-shore SAT inputs, first test the consequences of setting an indexed triple to one. Three rounds of contracting mutual positive implications after the binary elimination recover the hidden matching across independent cyclic degrees of freedom. The more expensive two-pin LP achieves the same coverage. Future tests need a missed signed input or a further obstruction to general acquisition. [Exact local implication and competing LP](branches/positive-triple-probes-on-cyclic-three-shore-sat-matchings.md)

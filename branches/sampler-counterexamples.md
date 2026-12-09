@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+With fixed complete conditional laws at the same fifteen named sites, four extra common fair bits on the even 11+15 SAT control give at most 0.660575 passage; two on odd 6+10 give at most 0.663404. Five and three respectively lift the sharp rates above two thirds. Both physical encodings have a deterministic zero-loss word. Fixing only the conditional common-site count permits zero extra bits. [Conditional law and full-word comparisons](common-fair-coins-for-two-received-sat-block-laws.md)
+
 **Two entangled sources can alter the full loss at a shared pivot.** The degree-sixty signed fallback has a pair of pivots meeting at 59 sites. Two four-qubit GHZ sources and one local projective observable leave every three-site marginal fixed while changing the whole expected loss on 29 pivots. The quantum source-exposure bound prices the overlap even for noncommuting successive effects. [Exact contractions and signed comparison](which-quantum-pivot-marginals-have-one-classical-implementation.md#repeated-source-intersections-on-an-original-signed-fallback)
 
 **A single bad observation can oscillate under all-path majority.** On actual 104-pivot inputs, 91 contaminated and 84 honest paths predict the wrong target and then undo that change in the next synchronous round. A received six-by-six rectangle corrects the target. Its perfect word and opposite one-loss word were checked on both original encodings. [Construction and counting proof](repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)

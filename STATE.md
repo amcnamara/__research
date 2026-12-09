@@ -1,5 +1,7 @@
 # Research state
 
+With the complete conditional block laws fixed at every named shared pattern, the even 11+15 SAT file needs five additional fair bits to reach two-thirds passage and the odd 6+10 file needs three. Exact synchronization on the odd file costs thirteen. Both original numbered formats have a deterministic zero-loss word. [Sharp thresholds and native returns](branches/common-fair-coins-for-two-received-sat-block-laws.md)
+
 The Hall-witness lower now survives arbitrary choices among ordered diagonal blocks. On t unrestricted four-by-four blocks, history-dependent deletion costs 8t runs, while every fixed circuit has at least 8t+1. At t a power of two the uniform polynomial-size named selector is optimal. Two unrestricted blocks take five shared inversions, and a forced missing pair gives the all-input side-five optimum of four. [Block theorem and original word checks](branches/hall-witness-switches-on-ordered-triangular-block-hosts.md)
 
 For independent entangled pivot sources, noncommuting local measurements obey the same collision allowance as the classical model. Average outside charge at most 2,171 leaves the pure mean above the native cutoff at registered degree 3,571,320. Two observable quantum star marginals can already exclude all responses on the prescribed local eigenvalue labels, while richer independent classical messages exactly reproduce the full distribution in that example. [Operator inequality, label obstruction and original words](branches/which-quantum-pivot-marginals-have-one-classical-implementation.md)
