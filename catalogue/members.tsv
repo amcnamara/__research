@@ -12446,3 +12446,7 @@ experiments/reflections_on_a_shared_quantum_table.py	085
 experiments/check_sparse_clifford_oracle_reader.py	085
 decision/find-adaptive-shared-table-reads-from-sparse-clifford-completions	085
 passage/40e1ce5859b49eb0	085
+branches/four-inversions-to-name-a-side-four-hall-clique.md	040
+experiments/check_four_inversions_for_a_hall_clique.py	040
+lean/HallCliqueAlignedPunctures.lean	040
+decision/naming-only-the-hall-clique-on-four-by-four-cross-permissions	040
