@@ -12,44 +12,79 @@ from planar_frustration_on_recovered_sat_pairs import PairSurface, active_rows, 
 from recovering_sat_rows_from_pivot_pair_rectangles import observations, rectangle_predictions
 
 
-def balanced_separator(graph):
-    """Return a half-balanced set of at most 2 sqrt(3n) vertices on a connected planar graph."""
+def least_load_residue(depth, costs, period):
+    """Sweep interval endpoints modulo the period, without expanding integer edge multiplicities."""
+    change = Counter({0: 0})
+    for v, d in depth.items():
+        cost = costs[v]
+        if cost >= period:
+            continue  # Every residue pays this same cost.
+        lo, hi = (d - cost + 1) % period, d % period
+        change[lo] += cost
+        if hi + 1 < period:
+            change[hi + 1] -= cost
+        if lo > hi:
+            change[0] += cost
+    best = None
+    running = 0
+    for level in sorted(change):
+        running += change[level]
+        if best is None or running < best[0]:
+            best = running, level
+    return best[1]
+
+
+def balanced_separator(graph, loads=None):
+    """Halve squared integer load with separator cost at most sqrt(12 times the input mass)."""
     n = len(graph)
+    costs = dict.fromkeys(graph, 1) if loads is None else {v: loads[v] for v in graph}
+    mass = sum(c*c for c in costs.values())
     if n <= 2:
-        return {min(graph)}
-    depth, bags, _ = layered_bags(graph, min(graph))
-    period = min(range(1,isqrt(n)+2), key=lambda k:n//k+3*(k-1))
-    sizes = Counter(d % period for d in depth.values())
-    level = min(range(period),key=lambda r:sizes[r])
-    removed = {v for v,d in depth.items() if d%period==level}
+        return {max(graph, key=lambda v: (costs[v], -v))}
+    depth, bags, _ = layered_bags(graph, min(graph), vertex_cost=costs if loads is not None else None)
+    if loads is None:
+        period = min(range(1, isqrt(mass) + 2), key=lambda k: mass//k + 3*(k-1))
+    else:
+        period = isqrt((mass-1)//3) + 1
+    level = least_load_residue(depth, costs, period)
+    removed = {v for v, d in depth.items() if (d-level) % period < costs[v]}
+    def heavy_part(part):
+        return 2*sum(costs[v]**2 for v in part)>mass
     parts = list(nx.connected_components(graph.subgraph(set(graph)-removed)))
-    heavy = next((part for part in parts if 2*len(part)>n),None)
+    heavy = next((part for part in parts if heavy_part(part)),None)
     if heavy is not None:
         middle = graph.subgraph(heavy)
         candidates = {tuple(sorted(heavy & bag)) for bag in bags}
-        for cut in sorted(candidates,key=lambda s:(len(s),s)):
+        for cut in sorted(candidates,key=lambda s:(sum(costs[v] for v in s),s)):
             rest = middle.subgraph(heavy-set(cut))
-            if all(2*len(part)<=n for part in nx.connected_components(rest)):
+            if not any(heavy_part(part) for part in nx.connected_components(rest)):
                 removed.update(cut)
                 break
         else:
             raise ArithmeticError("no face bag balanced its restricted planar band")
-    if not removed or len(removed)**2>12*n:
+    if not removed or sum(costs[v] for v in removed)**2>12*mass:
         raise ArithmeticError("planar separator exceeded its proved size")
     return removed
 
 
-def planar_order(graph):
+def planar_order(graph, *, weighted=False):
     """List a separator before its children; no crossing between two completed children."""
     order = []
+    loads = dict(graph.degree(weight="weight")) if weighted else None
     stack = sorted(nx.connected_components(graph),key=min,reverse=True)
     while stack:
         sites = stack.pop()
         host = graph.subgraph(sites)
-        cut = balanced_separator(host)
+        if len(sites)==1:
+            order.extend(sites)
+            continue
+        cut = balanced_separator(host,loads)
         order.extend(sorted(cut))
         children = sorted(nx.connected_components(host.subgraph(sites-cut)),key=min,reverse=True)
-        if any(2*len(child)>len(sites) for child in children):
+        def size(part):
+            return sum(loads[v]**2 for v in part) if weighted else len(part)
+        mass = size(sites)
+        if any(2*size(child)>mass for child in children):
             raise ArithmeticError("a planar separator left a component above half")
         stack.extend(children)
     return order
@@ -230,7 +265,8 @@ def ordered_numbered_file(path, side=6, *, greedy_planar=True):
             if 'nonplanar' in str(exc):
                 continue
             raise
-        for ordering,order in (("names",sorted(graph)),("planar",planar_order(graph))):
+        for ordering,order in (("names",sorted(graph)),("planar",planar_order(graph)),
+                               ("weighted planar",planar_order(graph,weighted=True))):
             trial = sweep(graph,counts,fields,seed,price,conflict,order)
             full = dict.fromkeys(names,0)
             full.update(seed)

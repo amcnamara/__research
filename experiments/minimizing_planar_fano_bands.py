@@ -27,16 +27,25 @@ class Factor:
         return max(self.costs.values()) - min(self.costs.values())
 
 
-def layered_bags(graph, root):
-    """Each face bag contains the three root paths in the original BFS tree."""
+def layered_bags(graph, root, *, vertex_cost=None):
+    """Each face bag contains the three paths in an original shortest-path tree."""
     ok, embedding = nx.check_planarity(graph)
     if not ok:
         raise ValueError("The retained class/component incidence graph is nonplanar")
     parent = {root: None}
-    depth = {root: 0}
-    for v, w in nx.bfs_edges(graph, root):
-        parent[w] = v
-        depth[w] = depth[v]+1
+    if vertex_cost is None:
+        depth = {root: 0}
+        for v, w in nx.bfs_edges(graph, root):
+            parent[w] = v
+            depth[w] = depth[v]+1
+    else:
+        if any(vertex_cost[v] <= 0 for v in graph):
+            raise ValueError("weighted root paths require positive vertex lengths")
+        distance = nx.single_source_dijkstra_path_length(graph,root,weight=lambda u,v,data:vertex_cost[v])
+        depth = {v:d+vertex_cost[root] for v,d in distance.items()}
+        for v in graph:
+            if v != root:
+                parent[v] = min(u for u in graph[v] if depth[u]+vertex_cost[v]==depth[v])
     if len(graph) <= 2:
         return depth, [set(graph)], [0]
     tri, _ = triangulate_embedding(embedding)
