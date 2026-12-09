@@ -1,6 +1,36 @@
 """Split the left vertices into paths with one signed pair of ports per input cell."""
 
 from dataclasses import dataclass
+from check_residue_and_shared_inverters_on_clique_permissions import layer_inverter
+
+
+def signed_image(n, cells, matrix):
+    if type(matrix) is not int or not 0 <= matrix < 1 << (n*n):
+        raise ValueError("source matrix outside its declared side")
+    ones = n*n+1
+    target = 0
+    for index, cell in enumerate(cells):
+        if cell == ones:
+            present = True
+        elif cell == 0:
+            present = False
+        else:
+            present = bool(matrix & (1 << (abs(cell)-1))) == (cell > 0)
+        target |= int(present) << index
+    return target
+
+
+def positive_permission_circuit(layout):
+    """Output all target positive permissions when only positive source bits are supplied."""
+    count = layout.n*layout.n
+    circuit, opposite = layer_inverter(count, list(range(count+1)))
+    zero = circuit.gate(0, ())
+    one = circuit.gate(1, ())
+    rails = {0: one, count+1: zero}
+    for i, wire in enumerate(opposite, 1):
+        rails[i] = i-1
+        rails[-i] = wire
+    return circuit, tuple(rails[cell] for cell in layout.cells)
 
 
 @dataclass
@@ -14,19 +44,7 @@ class PathProjection:
         return len(self.degrees)
 
     def image(self, matrix):
-        if not 0 <= matrix < 1 << (self.n*self.n):
-            raise ValueError("source matrix outside its declared side")
-        ones = self.n*self.n+1
-        target = 0
-        for index, cell in enumerate(self.cells):
-            if cell == ones:
-                present = True
-            elif cell == 0:
-                present = False
-            else:
-                present = bool(matrix & (1 << (abs(cell)-1))) == (cell > 0)
-            target |= int(present) << index
-        return target
+        return signed_image(self.n, self.cells, matrix)
 
     def pull_matching(self, selected):
         size = self.size

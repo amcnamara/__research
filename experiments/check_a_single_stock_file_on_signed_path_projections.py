@@ -95,28 +95,42 @@ def path_control():
 
 
 def physical(upstream, directory, jobs, masks):
+    projection = path_projection(2)
+    return physical_projection(
+        upstream, directory, jobs, masks, projection, build(projection.degrees),
+        projection.degrees, (50, 100, 5),
+        "73bee504aa4d9a4e07b07fa017ecf602e8a4540dc0d05cb97f893e8df3a6bff5",
+    )
+
+
+def physical_projection(upstream, directory, jobs, masks, projection, proof_data,
+                        family, counts, expected_hash, target_baseline=None):
     assert sha256((upstream/"drat-trim.c").read_bytes()).hexdigest() == STOCK_SOURCE
-    source_n = 2
-    projection = path_projection(source_n)
+    source_n = projection.n
     m = projection.size
-    host, file, receipt = build(projection.degrees)
+    host, file, receipt = proof_data
     target_proof = directory/"projected.drat"
     file.dump(target_proof)
     file_hash = sha256(target_proof.read_bytes()).hexdigest()
-    assert file_hash == "73bee504aa4d9a4e07b07fa017ecf602e8a4540dc0d05cb97f893e8df3a6bff5"
-    assert len(receipt.conflicts) == 50 and receipt.body_deletions == 100 and receipt.prefix_deletions == 0
+    assert file_hash == expected_hash
+    conflicts, body_deletions, inversions = counts
+    assert len(receipt.conflicts) == conflicts
+    assert (receipt.body_deletions, receipt.prefix_deletions) == (body_deletions, 0)
     small, earlier, _ = build((1, 1))
     prior_proof = directory/"raw-known-one.drat"
     earlier.dump(prior_proof)
+    if target_baseline is not None:
+        prior_target = directory/"target-known-degree.drat"
+        build(target_baseline)[1].dump(prior_target)
     source_body, source_rows = header_body(small)
     target_body, target_rows = header_body(host)
     named = vertex_positions(host, 2*m+2)
     circuit, outputs = augmenting_matcher(m, return_witness=True)
     hall = hall_clique(m)
-    assert len(hall.circuit.inversions) == 5
+    assert len(hall.circuit.inversions) == inversions
     strict = written_checker(upstream, directory)
-    print("received sides, exact target degrees, one file, operations, body/prefix/switch/pad deletions",
-          source_n, m, projection.degrees, file_hash, len(file.ops), (100, 0, 0, 0), flush=True)
+    print("received sides, exposure, one file, operations, body/prefix/switch/pad deletions",
+          source_n, m, family, file_hash, len(file.ops), (body_deletions, 0, 0, 0), flush=True)
 
     def one(z):
         source = directory/f"source-{z}.cnf"
@@ -152,6 +166,9 @@ def physical(upstream, directory, jobs, masks):
         written_ok, _ = stock(strict, target, target_proof, ("-f", "-I"))
         assert ok == negative and written_ok == (negative and not departures)
         prior_ok, _ = stock(upstream/"drat-trim", source, prior_proof, ("-f", "-I"))
+        baseline_ok = None
+        if target_baseline is not None:
+            baseline_ok, _ = stock(upstream/"drat-trim", target, prior_target, ("-f", "-I"))
         measured = 0
         if negative:
             order = tuple(next(j for j in range(m) if matched[i*m+j]) for i in range(m))
@@ -178,19 +195,20 @@ def physical(upstream, directory, jobs, masks):
         identity = sha256(target.read_bytes()).hexdigest()
         for path in (source, target, trace):
             path.unlink()
-        return z, received, ok, written_ok, prior_ok, departures, witness, measured, identity
+        return z, received, ok, written_ok, prior_ok, departures, witness, measured, identity, baseline_ok
 
     results = []
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for result in pool.map(one, masks):
             results.append(result)
-            print("source, target, stock, written, prior raw, departures, source witness, scored rows, digest",
+            print("source, target, stock, written, prior raw, departures, source witness, scored rows, digest, prior target",
                   *result, flush=True)
     if len(results) == 16:
         assert sum(r[2] for r in results) == 7
         assert sum(r[7] for r in results) == 9*(source_rows+target_rows)
     print("total inputs, stock/written/raw prior accepts, literal clauses",
           len(results), *(sum(r[k] for r in results) for k in (2, 3, 4, 7)), flush=True)
+    return results
 
 
 if __name__ == "__main__":

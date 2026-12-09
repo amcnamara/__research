@@ -15,7 +15,7 @@ class RowExposure:
     prefix_deletions: int
 
 
-def expose(file, host, board, degrees):
+def expose_conflicts(file, host, board, conflicts):
     cross = {z for row in board for z in row}
     prefix = tuple(row for deleted, row in file.ops if not deleted)
     removals = []
@@ -33,8 +33,7 @@ def expose(file, host, board, degrees):
             # Under the negation of a conflict this makes every enabled
             # opponent immediately true, including on a later pivot trial.
             file.add(z, -a)
-    conflicts = tuple(clause for row, k in zip(board, degrees, strict=True)
-                      for clause in combinations(row, k+1))
+    conflicts = tuple(conflicts)
     for row in conflicts:
         file.add(*row)
 
@@ -44,6 +43,12 @@ def expose(file, host, board, degrees):
         for row in ((-a, -b), (-a, b), (-a,), (a, -b), (-b,)):
             file.add(*row)
     return RowExposure(board, conflicts, *removals)
+
+
+def expose(file, host, board, degrees):
+    conflicts = (clause for row, k in zip(board, degrees, strict=True)
+                 for clause in combinations(row, k+1))
+    return expose_conflicts(file, host, board, conflicts)
 
 
 def selected_matching(file, board):
@@ -67,14 +72,10 @@ def selected_matching(file, board):
                  for i in range(0, len(outputs), side))
 
 
-def build(degrees):
-    degrees = tuple(degrees)
-    side = len(degrees)
-    if side < 2 or any(type(k) is not int or not 0 <= k <= side for k in degrees):
-        raise ValueError("expected a missing degree in 0..n for each of at least two rows")
+def build_from_exposure(side, acquire):
     host, file, vertices, links, comparators, success = body_prefix(side)
     board = tuple(tuple(links[i, side+j] for j in range(side)) for i in range(side))
-    receipt = expose(file, host, board, degrees)
+    receipt = acquire(file, host, board)
     matching = selected_matching(file, board)
     for row in matching:
         file.add(*row)
@@ -83,3 +84,11 @@ def build(degrees):
     labels = tuple(tuple(-selected for selected in row) for row in matching)
     install_count(file, vertices, comparators, success, labels)
     return host, file, receipt
+
+
+def build(degrees):
+    degrees = tuple(degrees)
+    side = len(degrees)
+    if side < 2 or any(type(k) is not int or not 0 <= k <= side for k in degrees):
+        raise ValueError("expected a missing degree in 0..n for each of at least two rows")
+    return build_from_exposure(side, lambda file, host, board: expose(file, host, board, degrees))
