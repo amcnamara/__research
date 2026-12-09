@@ -246,6 +246,42 @@ def registered():
             assert errors_at(records, word) == errors_at(records, sample)
             got = registered_literal_replay(rich, field, logical, original_vertices=len(old), named_exterior=word)
             assert got == sum(price.actual)
+        near = sample
+        for step in range(2):
+            near, gain = best_two_bit_move(reader, near)
+            price = sum(reader.prices(near).actual)
+            print("best local pair at registered frame", expected, step+1, gain, price, flush=True)
+            if price < CUTOFF*len(records):
+                break
+        assert price < CUTOFF*len(records)
+        edits = (near ^ sample).bit_count()
+        assert (edits-2)*5*ref.repeats <= expected-CUTOFF*len(records) and edits in (2,4)
+        assert errors_at(records, near) == errors_at(records, sample) and (near ^ sample) & fibers.pinned == 0
+        assert registered_literal_replay(rich, field, logical, original_vertices=len(old), named_exterior=near) == price
+        print("minimum named edits to pass, canonical one-based sites", edits,
+              [i+1 for i in range(120*n) if ((near ^ sample) >> i) & 1], flush=True)
+
+
+def best_two_bit_move(reader, word):
+    """Choose one parity-preserving pair by its actual weighted native improvement."""
+    gains = Counter()
+    half = (1 << 15)-1
+    def loss(bits):
+        return min((bits & half).bit_count(), (bits >> 15).bit_count())
+    for kind, _, ends, weight in reader.tables:
+        if kind == 2:
+            continue
+        false = [sum((((word >> site) & 1) ^ sign) << j for j,(site,sign) in enumerate(end)) for end in ends]
+        before = loss(false[0] & false[1])
+        for e in range(2-kind):
+            for j, (a, _) in enumerate(ends[e]):
+                for k in range(j):
+                    b = ends[e][k][0]
+                    after = loss((false[e] ^ (1 << j) ^ (1 << k)) & false[1-e])
+                    gains[min(a,b),max(a,b)] += weight*(before-after)
+    best = max(gains.values())
+    a, b = min(pair for pair, gain in gains.items() if gain == best)
+    return word ^ (1 << a) ^ (1 << b), best
 
 
 if __name__ == "__main__":
