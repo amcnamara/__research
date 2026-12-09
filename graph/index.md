@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Signed coordinate assignment across two exposed banks gives a sharp joint price 15/4 at fixed bundle parities. A weighted matching of bundle pairs prices the rest of a growing repeated-edge print. Opposing literal score comparisons require evaluating both candidate words. [Theorem, selector and native controls](branches/two-parallel-signed-sat-stars-at-fixed-bundle-parities.md)
+
 Families 085, 413 and 2158. A subnormalized amplitude calculation identifies the one or three decisive terminals from polynomial backward supports at each cut. Independent reset rows admit a different reconstruction under P = BQP. A later half split fixes the product of all earlier on-path probabilities and permits one revisit to the row containing the missing sibling. [Coherent algorithm](../branches/sparse-coherent-simulation-of-robust-terminal-oracle-bits.md) · [Three-exit proof and Lean step](../branches/recovering-the-third-exit-of-a-robust-fresh-oracle-walk.md)
 
 Families 085 and 413. Exact-degree bounds on one programmable time bank and operator-norm packing of suffix effects combine with a two-completion sampling argument. A capped backward search of succinct row masks makes distinguishing-address lookup uniform under P = BQP. This handles persistent quantum memory of dimension squared O(log n) and broad temporary scratch. [Proof and executable controls](../branches/finding-distinguishing-oracle-addresses-through-a-small-quantum-memory.md)

@@ -1,5 +1,7 @@
 # Research frontier
 
+The December 9 two-parallel-star pilot established joint mean 15/4 and a verified two-candidate selector. On the 196-pivot cubic print the coupled guarantee passed with bound 532.046 but its actual loss 155 exceeded the incumbent’s 85. On the growing unary control the coupled and direct unary solutions both passed where the prior fixed reader failed. More than two parallel copies require a separate acquisition and score comparison. [Theorem, selector and native controls](branches/two-parallel-signed-sat-stars-at-fixed-bundle-parities.md)
+
 The first disjoint-star coupling now certifies every simple free graph of maximum degree 608 at fixed buffer cost and growing size. A parallel pair costing zero and seven on one literal word explains the multiplicity restriction. The issued two-copy test keeps both copies in the proposed mean and compares the uncoupled conditional repair on the same repeated-edge input. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
 
 ## Robust auxiliary-oracle separation trial

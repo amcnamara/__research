@@ -4125,6 +4125,10 @@ branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md	947
 branches/native-passage-and-repair-on-a-buffered-sat-annulus.md	947
 branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md	947
 branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md	947
+branches/two-parallel-signed-sat-stars-at-fixed-bundle-parities.md	947
+experiments/coupling_two_parallel_stars_in_received_sat_parity_fibers.py	947
+experiments/check_double_star_couplings_at_the_original_sat_verifier.py	947
+decision/couple-two-parallel-native-sat-stars-at-prescribed-parities	947
 experiments/coupling_disjoint_sat_stars_at_fixed_bundle_parities.py	947
 experiments/check_coupled_parity_fiber_words_on_signed_sat_stars.py	947
 decision/couple-disjoint-signed-stars-at-the-measured-bundle-parities	947
