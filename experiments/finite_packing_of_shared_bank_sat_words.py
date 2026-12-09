@@ -69,19 +69,23 @@ def verify(counts, cells, prices, used):
     return value,tuple(prices),used
 
 
-def restricted(counts,cells,patterns,exact):
+def restricted(counts,cells,patterns,exact,*,rewards=None):
     support = [z for z,w in enumerate(counts) if w]
     rows = [Counter(t) for t in patterns]
+    if rewards is None:
+        rewards = [1]*len(patterns)
+    if len(rewards)!=len(patterns):
+        raise ValueError("each proposed path needs one reward")
     if not exact:
         try:
             from scipy.optimize import linprog
         except ImportError:
-            return restricted(counts,cells,patterns,True)
+            return restricted(counts,cells,patterns,True,rewards=rewards)
         matrix = [[-row[z] for z in support] for row in rows]
-        result = linprog([cells*counts[z] for z in support],A_ub=matrix,b_ub=[-1]*len(rows),
+        result = linprog([cells*counts[z] for z in support],A_ub=matrix,b_ub=[-h for h in rewards],
                          bounds=(0,None),method="highs-ds")
         if not result.success:
-            return restricted(counts,cells,patterns,True)
+            return restricted(counts,cells,patterns,True,rewards=rewards)
         prices = [Fraction() for _ in counts]
         for z,v in zip(support,result.x,strict=True):
             prices[z] = Fraction(float(v)).limit_denominator(100000)
@@ -93,7 +97,7 @@ def restricted(counts,cells,patterns,exact):
     y = {z:z3.Real(f"price_{z}") for z in support}
     opt = z3.Optimize()
     opt.add(*(v>=0 for v in y.values()))
-    opt.add(*(z3.Sum([m*y[z] for z,m in row.items()])>=1 for row in rows))
+    opt.add(*(z3.Sum([m*y[z] for z,m in row.items()])>=h for row,h in zip(rows,rewards,strict=True)))
     handle = opt.minimize(cells*z3.Sum([counts[z]*v for z,v in y.items()]))
     if opt.check() != z3.sat:
         raise ArithmeticError("restricted dual unavailable")
@@ -101,9 +105,12 @@ def restricted(counts,cells,patterns,exact):
     for z,v in y.items():
         price[z] = Fraction(str(opt.model().eval(v,model_completion=True)))
     value = Fraction(str(handle.lower()))
-    weights = {t:z3.Real(f"mass_{i}") for i,t in enumerate(patterns) if sum(price[z] for z in t)==1}
+    weights = {t:z3.Real(f"mass_{i}") for i,(t,h) in enumerate(zip(patterns,rewards,strict=True))
+               if sum(price[z] for z in t)==h}
     sat = z3.SolverFor("QF_LRA")
-    sat.add(*(w>=0 for w in weights.values()),z3.Sum(list(weights.values()))==z3.Q(value.numerator,value.denominator))
+    reward = dict(zip(patterns,rewards,strict=True))
+    sat.add(*(w>=0 for w in weights.values()),
+            z3.Sum([reward[t]*w for t,w in weights.items()])==z3.Q(value.numerator,value.denominator))
     sat.add(*(z3.Sum([t.count(z)*w for t,w in weights.items() if z in t]) <= cells*counts[z] for z in support))
     if sat.check() != z3.sat:
         raise ArithmeticError("no rational primal at the restricted dual value")

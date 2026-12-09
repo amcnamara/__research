@@ -34,28 +34,45 @@ class OpposedBankWords:
     def counts(self,weight_vector):
         return tuple(conditional_shells(15,0,w,0,p) for w,(_,p) in zip(weight_vector,self.types,strict=True))
 
-    def fill(self,shared,shells,rng):
+    @cached_property
+    def private_sites(self):
+        return tuple(tuple(i for i,_,_ in cell.bijection if not (self.shared_mask>>i&1)) for cell in self.cells)
+
+    def write_private(self,shared,private_masks):
         if not 0 <= shared < 1<<15:
             raise ValueError("the reference pattern needs fifteen measured names")
         physical_common = self.reference ^ mask(i for j,i in enumerate(self.common) if shared>>j&1)
         out = self.incoming & self.pins
-        for cell,p,z in zip(self.cells,self.parities,shells,strict=True):
+        price = 0
+        for cell,p,sites,private in zip(self.cells,self.parities,self.private_sites,private_masks,strict=True):
             common_bad = (physical_common ^ cell.section)&self.shared_mask
-            a = common_bad.bit_count()
-            private = [i for i,_,_ in cell.bijection if not (self.shared_mask>>i&1)]
-            choices = {j:comb(15,j) for j in range(16) if min(a,j)==z and (a+j)%2==p}
-            if not choices:
-                raise ValueError("local parity and signed section exclude this shell")
-            j = weighted_choice(choices,rng)
-            left = cell.section ^ common_bad ^ mask(rng.sample(private,j))
+            if private & ~mask(sites) or (private.bit_count()+common_bad.bit_count())%2!=p:
+                raise ValueError("private sites or parity disagree with the received cell")
+            left = cell.section ^ common_bad ^ private
             if left & self.shared_mask != physical_common:
                 raise ArithmeticError("a local section changed the common physical bits")
             right = sum(((left>>i&1)^flip)<<k for i,k,flip in cell.bijection)
             out |= left|right
+            price += 5*min(common_bad.bit_count(),private.bit_count())
         loss,word = self.native.complete(out)
-        if loss != 5*sum(shells):
+        if loss != price:
             raise ArithmeticError("emitted signed sections do not attain their literal price")
         return loss,word
+
+    def fill(self,shared,shells,rng):
+        if len(shells)!=len(self.cells):
+            raise ValueError("one shell per received cell is required")
+        masks = [0]*len(self.cells)
+        for (delta,p),members in zip(self.types,self.members,strict=True):
+            a = (shared^delta).bit_count()
+            for i in members:
+                z = shells[i]
+                choices = {j:comb(15,j) for j in range(16) if min(a,j)==z and (a+j)%2==p}
+                if not choices:
+                    raise ValueError("local parity and signed section exclude this shell")
+                j = weighted_choice(choices,rng)
+                masks[i] = mask(rng.sample(self.private_sites[i],j))
+        return self.write_private(shared,masks)
 
     def direct_word(self):
         def best_at(count_vector):

@@ -9,6 +9,7 @@ from itertools import accumulate
 from finite_packing_of_shared_bank_sat_words import budget,cheapest_typed_patterns,restricted
 from received_opposed_shared_bank_sat_sections import OpposedBankWords
 from received_shared_sites_on_three_parallel_sat_cells import weighted_choice
+from verified_opposed_sat_bank_price_tables import price_tables
 
 
 def conditional_data(rows,sizes):
@@ -101,15 +102,23 @@ def complete_mixed_law(rows,sizes,packing):
     return law
 
 
+@cache
+def checked_packing(rows,sizes):
+    candidate=price_tables()[0].get((rows,sizes))
+    if candidate is None:
+        return typed_packing(rows,sizes)
+    return verify_mixed(rows,sizes,*candidate)
+
+
 class MixedSignedBankWords(OpposedBankWords):
     def best_probability(self):
-        return sum(Fraction(m,2**29)*typed_packing(self.counts(key),self.sizes)[0]
+        return sum(Fraction(m,2**29)*checked_packing(self.counts(key),self.sizes)[0]
                    for key,m in self.common_counts.items())
 
     def conditional_law(self,shared):
         w = tuple((shared^delta).bit_count() for delta,_ in self.types)
         rows = self.counts(w)
-        return complete_mixed_law(rows,self.sizes,typed_packing(rows,self.sizes))
+        return complete_mixed_law(rows,self.sizes,checked_packing(rows,self.sizes))
 
     def lift(self,shared,pattern,rng):
         shells = [0]*len(self.cells)
