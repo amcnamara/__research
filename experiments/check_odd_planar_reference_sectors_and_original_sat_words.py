@@ -164,11 +164,13 @@ def all_sector_masses():
                 assert sum(masses)==sum(w*q**(e-best) for e,w in true.items())
             global_envelopes = []
             target = []
+            sector_census = []
             for section in menu.sections:
                 words = [(x,e,w) for x,e,w in old if x&menu.mask==section.bits]
                 floor = min(e for _,e,_ in words)
                 g = sum(w for _,e,w in words if e==floor)
                 assert (section.floor,section.ground_count(direct,menu.endpoints))==(floor,g)
+                sector_census.append((floor, g, section.envelope))
                 envelope = (section.envelope+(1<<menu.free)*q)*q**(floor-best)
                 mass = sum(masses[x] for x,_,_ in words)
                 assert 0 < mass <= envelope
@@ -182,7 +184,7 @@ def all_sector_masses():
             assert [v/sum(accepted) for v in accepted]==[z/sum(masses) for z in target]
             if graph.number_of_nodes()==4 and field==1<<root:
                 assert (best,direct.g)==(-35,18954)
-                assert sorted((s.floor,s.ground_count(direct,menu.endpoints)) for s in menu.sections)==[
+                assert sorted((floor, g) for floor, g, _ in sector_census)==[
                     (-35,4374),(-35,14580),(-31,14580),(-31,16038)]
                 tv = sum(abs(z/sum(target)-Fraction(1,4)) for z in target)/2
                 assert tv > Fraction(49,100)
@@ -190,7 +192,7 @@ def all_sector_masses():
                 section_trials = sum(global_envelopes)/sum(target)
                 assert 127*10**14<direct_trials<128*10**14
                 assert 636*10**13<section_trials<637*10**13
-                print("K4 true one-field sectors",[(s.floor,s.envelope) for s in menu.sections],
+                print("K4 one-field sectors (floor, distinct grounds, ground envelope)", sector_census,
                       "uniform-sector TV",float(tv),"two actual mean trials",float(direct_trials),
                       float(section_trials),"tail gap",direct.energy(forced_sector_restart(by_pins))-best,
                       flush=True)
