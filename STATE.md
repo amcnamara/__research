@@ -1,5 +1,7 @@
 # Research state
 
+**December 9 · Frustrated planar SAT pairs.** A connected received pivot–pair frame can certify both original words despite inconsistent exterior differences in both gauges. The active signed multiplicities price the exact sum at fixed pivots. Balancing the component orientations can reduce the worse loss. A growing fully frustrated grid tolerates one corrupted observation per pivot. [Theorem and complete replays](branches/planar-frustration-in-recovered-sat-pivot-frames.md)
+
 With the complete conditional block laws fixed at every named shared pattern, the even 11+15 SAT file needs five additional fair bits to reach two-thirds passage and the odd 6+10 file needs three. Exact synchronization on the odd file costs thirteen. Both original numbered formats have a deterministic zero-loss word. [Sharp thresholds and native returns](branches/common-fair-coins-for-two-received-sat-block-laws.md)
 
 The Hall-witness lower now survives arbitrary choices among ordered diagonal blocks. On t unrestricted four-by-four blocks, history-dependent deletion costs 8t runs, while every fixed circuit has at least 8t+1. At t a power of two the uniform polynomial-size named selector is optimal. Two unrestricted blocks take five shared inversions, and a forced missing pair gives the all-input side-five optimum of four. [Block theorem and original word checks](branches/hall-witness-switches-on-ordered-triangular-block-hosts.md)

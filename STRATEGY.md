@@ -1,5 +1,7 @@
 # Research strategy
 
+**December 9 · Price the two actual SAT orientations.** On planar exterior supports, fit both observed pivot frames and solve the weighted signed cut on the retained active occurrences. A subset-sum computation pays the worse orientation over the zero-net component flips of a minimum cut. On joined positive-weight supports the two-word guarantee of such flips requires a separate test. [Planar price and its scope](branches/planar-frustration-in-recovered-sat-pivot-frames.md)
+
 When pricing common randomness between two SAT blocks, verify the strict verdict on every pair of supported original costs. When passage requires both flags, a finite public alphabet reduces to conditional product probabilities with prescribed means. Conditioning on the full shared pattern preserves the resource count even when both blocks observe its fifteen named bits. [Conditional optimization](branches/common-fair-coins-for-two-received-sat-block-laws.md)
 
 To price a shared quantum SAT source on intersecting stars, expose its state after the preceding sources and bound the increment using the block Hessian of the multilinear bank cost. Each distinct-site mixed derivative excludes both sites of the increment, giving the scalar curvature bound in operator order. Check joint classical realization separately when a sampler needs a complete word. [Exposure proof](branches/which-quantum-pivot-marginals-have-one-classical-implementation.md#the-operator-loss-bound-when-pivot-sources-overlap-repeatedly)

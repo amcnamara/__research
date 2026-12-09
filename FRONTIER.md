@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 9 · Planar pair-frame handback.** The damaged grid returns 74/72 against 270 on both files, with earlier adjacent-face and product passes. Its separated-face control gives 29/25, where adjacent pairing declines. On square lanes all ordinary unbalanced joins in the tested tie order give 87/0 against 67.5; component balancing gives 12/0, and the reverse product order gives 0/0. [Reproducible original scores](branches/planar-frustration-in-recovered-sat-pivot-frames.md)
+
 The fixed even and odd SAT block laws have exact additional fair-bit costs of five and three for two-thirds passage. Their zero-extra-bit count-only alternatives allow the law to vary across equally weighted physical patterns. Extending these prices to another packet requires its actual cost-support relation and its full conditional marginal constraint. [Data and sharp public-source prices](branches/common-fair-coins-for-two-received-sat-block-laws.md)
 
 ## December 9, 18:15 UTC · Reserve after the first shared-table review

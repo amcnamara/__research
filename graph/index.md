@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Planar repair of acquired pivot frames](../branches/planar-frustration-in-recovered-sat-pivot-frames.md) combines the pivot–pair rectangle decoder, the earlier active-edge price and a weighted dual join. A signed linear identity for the difference of the two fixed-pivot losses supplies the component balancing step. The full unrestricted ordinary row-syndrome matroids in the growing controls have a cographic nonplanar minor.
+
 Family 947. The finite shared-bank packing tables supply the conditional private laws. Their strictly additive native verdict on two selected pairs reduces the sharp finite public-source cost to a capped-simplex dot product on each shared assignment. [Proof and native controls](../branches/common-fair-coins-for-two-received-sat-block-laws.md)
 
 Family 040. For the side-four Hall clique, an aligned double puncture keeps one certified block positive while arbitrary companions lose all their local reports. This extends the extra positive run to every ordered product of full four-blocks. The inherited side-five lower matches the ordinary clique upper. [Product descent and paid rank decoder](../branches/hall-witness-switches-on-ordered-triangular-block-hosts.md)
