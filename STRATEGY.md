@@ -1,5 +1,7 @@
 # Research strategy
 
+For diffuse two-phase SAT outputs, first price the fraction of starting addresses in large fibers and their occupancy in the measured linear projection. If the exceptional frequencies are known, test their normalized second-row Walsh phases. Nondegenerate quadratics give an ordinary heavy-coefficient search for the missing second coordinate and a bounded estimator of the actual joint prefix probabilities. [Projected search and conditional estimator](branches/named-quadratic-collision-rows-in-projected-sat-measurements.md)
+
 Compute the conditional mean at the pinned physical names before using a planar parity sample as a witness. At the registered cubic signing two received parity choices give its exact least and greatest mean, including parallel edges. Read the pure signed exterior and retain every pin when the task calls for a verified word. The branch still requires a uniform reduction from the general YES promise to this signed structure. [Fixed-frame reader and original-word comparison](branches/native-passage-on-observed-planar-sat-frames.md)
 
 **December 9 · Check where a signed parity was acquired.** A designated complete bipartite neighborhood gives a uniform adversarial majority guarantee. Voting on every available three-edge path can alternate forever under a single observed sign error. Sparse regular socket outputs can have no such paths. Exact exterior integration is a further test after recovery. [Rectangle decoder and obstructions](branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)

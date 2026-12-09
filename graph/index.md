@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200. The signed rectangular Walsh identity, forward row truncation and an affine prefix correlation bound transfer diffuse measured mass to a verified SAT word. Tagged radial hidden shifts saturate the large-fiber threshold. A nondegenerate quadratic dual supplies the missing heavy shifts in a finite list of exceptional rows. [Forward proof and exact Lean normalization](../branches/listing-projected-sat-witnesses-from-forward-phase-tables.md) · [Quadratic dual and original gates](../branches/named-quadratic-collision-rows-in-projected-sat-measurements.md)
+
 Family 947. Average the minimum conditional mixed-star price over each measured pin parity, then bound deviations over the independent pinned triples and the independent free bundles. Directly extract the two extremal spin assignments using the ratio 2³⁰ between the exceptional pin and ordinary edge coefficients. Native alignment reaches the exact residual frozen cost on each received print. [Proof and literal checks](../branches/native-passage-on-observed-planar-sat-frames.md)
 
 The original signed-fork verifier and named parity-path reader feed the [pivot–pair rectangle correction](../branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md). Its local bounded-corruption estimate restores the signed row targets; binary elimination and true pivot recompletion then produce both full assignments. An exterior parity cycle supplies an independent consistency condition.
