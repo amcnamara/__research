@@ -1,5 +1,7 @@
 # Research state
 
+The signed 42-cell compact SAT input returns a minimum-loss word directly from its clauses. It loses two old rows and passes both complete folded layouts at 30,000 repetitions. The best disjoint extension of the original partial packing loses four and misses that cutoff. Ordinary factor elimination ties two after the matched colors are fixed. [Complete words and unrestricted finite optimum](branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
+
 On the ordered Hall host, every fixed companion input admits a perfect matching of expensive single punctures in a full side-four block. A selector forbidden to return to an earlier block needs exactly nine positive runs per full block. Three complete words across the side-twenty circuit’s 32nd and 33rd runs satisfy 22,286,376 numbered clauses apiece. [Proof and receipts](branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
 
 An even sign change inside each free bundle of the registered planar SAT family preserves the complete retained law at fixed physical pins. Producing a passing microscopic word costs a linear number of literal signs, order N/log N exact scores, or exponentially many pass/fail attempts at the hard frame. Eight actual score readings per perturbed 251-pivot file recovered the passing word on both encodings. [Proof and original-clause returns](branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)

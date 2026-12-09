@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 1794. On the cyclic compact SAT source, a maximum matching leaves d unassigned vertices. An input-derived overlapping triple at each gives an old word with d failures. Conversely every rare-bit selection yields a matching omitting at most three times its raw loss. This brackets the full folded passage scale for coordinatewise point labels. [Recovered names, original cutoff and conditional elimination](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
+
 The 18-mask certificate for aligned double punctures, the companion deletion game and Hall’s theorem give a perfect matching of expensive single punctures. A separate tag-return argument prices unrestricted within-block dependence. Lean checks the synchronized descent at trust zero. [Proof and physical circuit trace](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
 
 Family 947. The conditional bank-price formula and the two-bundle exact counter bound each fixed exterior on the even gauge orbit. Transcript counting gives the lower bounds. The additive five-row marker identity and binary positional weights attain the numeric query rate. [Native oracle proof and formal statements](../branches/how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)

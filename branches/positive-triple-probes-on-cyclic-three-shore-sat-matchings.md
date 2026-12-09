@@ -44,6 +44,8 @@ Each projected graph remains connected. Even after deleting all six affected ele
 
 ## Signed comparison and the globally inconsistent cycle
 
+The signed negative on 42 cells admits a minimum raw loss of two. The numbered source recovers the local choices before imposing consistency, then backtraces a maximum matching and repairs its two unmatched vertices. At 30,000 repetitions this word passes while all one-layer choices fail. [Deficient matching and growing-width controls](a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
+
 The new reader returns a satisfying signed word, so evaluating the public folded masks at its compatible labels and filling every private path gives zero on both original formats. Across all three projections, even the best tie retains weight \(12k\), whereas a genuine matching gives \(11k\). The earlier quantitative argument used only the three locally attainable layers at arbitrary arrivals and the three preserved double pairs. It gives the same \(3L\ge k-s-b\) bound on the original cost \(L\), where \(s\) counts missed double pairs and \(b\) counts selected triples outside the chosen pairing. The repeated coordinatewise point-label mean exceeds \(0.09380829>3/32\) at every supported \(u\ge10{,}000\) if the tag-average \(s+b\) is at most \(k/4\). The new exact policy needs the numbered signed source for the old word and the public compiler addresses for the complete folded word. [Exact full-law pricing and supported schedules](recovering-a-hidden-matching-from-three-shore-sat-incidence.md#loss-at-every-projected-pairing)
 
 | Logical vertices | Designated triangles | Binary / rational nullity | Probe / best retained subset / flow loss on raw clauses |
