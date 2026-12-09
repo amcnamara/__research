@@ -53,3 +53,22 @@ Before processing row \(j\), with rows numbered starting at one, there are \(n-j
 With **at most one extra** there is a sharper named-matching upper bound of \(\binom n2+n-1\), attained as an optimum at the three tested sides. On a residual side \(t\ge3\) inspect at most \(t\) entries of one row. If only one cell is available, commit it and recurse. If two are available in columns \(a,b\), that row accounts for the sole extra; every other remaining row has exactly one missing cell. Merge \(a,b\) into one category. The other \(t-1\) rows permute the resulting \(t-1\) categories: one occupies one of \(a,b\), and every other column occurs exactly once. Search the singleton categories first so a merged-category answer is always implicit. The category permutation costs at most \(\binom{t-1}{2}\) entries. One further query in the merged category chooses which column is occupied there, giving the other to the parked row. This branch costs at most \(t+\binom{t-1}{2}+1=\binom t2+2\). At side two test both cells of one diagonal, taking the opposite diagonal if either is absent. Induction gives the claimed bound. The category merger uses the one-extra promise; the preceding parking reader needs none.
 
 The direct checker tried all 65,536 side-four boards, including all 24 pure and 288 one-extra boards. The one-extra reader used at most nine queries there. On the growing finite controls it used at most 35 at side eight and 189 at side nineteen. [Sparse selector tests](../experiments/check_sparse_missing_boards_for_one_adaptive_mask.py)
+
+## Received original switch lines and one forward proof
+
+At side four the numbered original has 455,175 variable names, 1,168,296 proper clauses and 315 private pad clauses. For row \(i\), column \(j\) and \(v=2n+2\), the zero-based unordered-pair offset is
+\[
+             a=i(2v-i-1)/2+n+j-i-1 .
+\]
+The reader requests clause \(|F_{\rm body}|+8a+7\) and checks its three names against the public template. The middle literal's sign supplies one missing bit. This uses a constant number of arithmetic operations on \(O(\log |F|)\)-bit addresses per query. On a raw byte stream the cost of indexing is additional. The checker seeks past the fixed public header and body and scans the 360 variable-length tail lines to create a private offset index; only the requested record is exposed to the policy. On a strictly sequential source the initial pass also consumes the ordinary body. No encoded source edge list is supplied to the policy.
+
+Each returned permutation mask prepends 24 deletion records to the **same 222,926-operation file**. On every excluded cell the prologue requests deletion of each possible spelling of its switch. The inherited suffix has its own public clause and enabled-switch deletions. All original pad clauses survive. Each run used stock forward checking on the original binary-identical DIMACS file, with exactly one selected file and no retries. Other checks in the table are independently run comparisons.
+
+| Missing board (row-major integer) | Named reads | Selected mask | Selected stock | Unmasked permutation | Shore degrees | Hidden \(h=2\) histogram |
+|---|---:|---:|---|---|---|---|
+| 33831, diagonal and two extra cells in one row | 9 | 33825 | accepts | rejects | rejects | rejects |
+| 10943, ordered Ferrers | 10 | 10260 | accepts | rejects | accepts | rejects |
+| 37516, two doubled rows | 6 | 4740 | accepts | rejects | rejects | accepts |
+| 33799, board 33831 with cell 5 restored | 8 | 33810 | rejects | rejects | rejects | rejects |
+
+On the first input the actual queried cell indices were \(3,2,7,5,11,8,0,6,4\). The ordered Ferrers reader independently named the same matching in five reads. Written-first-pivot-only replay rejected each selected file. The SAT repair makes the second missing-graph row empty. A separate public Hall circuit read its input permissions, returned original vertices \(2,5,6,7,8\), and the lifted word satisfied all 1,168,296 input clauses. Its 455,175 named bits have SHA-256 ee0b3397a0ad3395b603da4b226a5e8fc32ac2dcd3c36b3655f513551f5e760d. The returned mask on this repair illustrates why an accepted stock proof or actual matching-bit verification is needed for a decision. [Original byte-level replay](../experiments/check_one_adaptively_selected_mask_on_original_matching_clauses.py)

@@ -91,6 +91,7 @@ int main() {
                          : task == Task::one_extra_mask ? "one-extra mask" : "one-extra named";
         std::cout << "Side four " << label << " depth " << price
                   << ", evaluated states " << solver.states << std::endl;
-        if (task == Task::all && (price < 12 || price > 15)) throw std::logic_error("degree bound");
+        int expected = task == Task::all ? 12 : task == Task::one_extra_mask ? 7 : 9;
+        if (price != expected) throw std::logic_error("side-four minimax regression");
     }
 }
