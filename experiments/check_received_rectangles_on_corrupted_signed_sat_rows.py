@@ -1,8 +1,6 @@
 """Exercise the received rectangle SAT reader against native, path and sign controls."""
 
-from collections import Counter, defaultdict
-from fractions import Fraction
-from itertools import product
+from collections import defaultdict
 from math import gcd
 from pathlib import Path
 from random import Random
@@ -21,7 +19,7 @@ from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 from periodic_words_on_a_frustrated_exterior import read_periodic_word
 from global_exterior_cuts_on_balanced_pivot_rows import global_word
 from recovering_sat_rows_from_pivot_pair_rectangles import (
-    containing_rectangle, integrate, observations, rectangle_exterior, rectangle_numbered_file,
+    integrate, observations, rectangle_exterior, rectangle_numbered_file,
 )
 
 PERIOD = 128
