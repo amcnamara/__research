@@ -121,7 +121,7 @@ class EndpointSection:
     envelope: int
     width: int
 
-    def ground_trial(self,law,rng):
+    def old_trial(self,law,rng):
         rank = rng.randrange(self.envelope)
         for chart in self.charts:
             if rank<chart.count:
@@ -131,7 +131,11 @@ class EndpointSection:
         coverage = sum(all(((old>>a)^(old>>b))&1 for a,b in group) for group in self.groups)
         if rng.randrange(coverage):
             return None
-        return law._fill_interiors(old,rng)
+        return old
+
+    def ground_trial(self,law,rng):
+        old = self.old_trial(law,rng)
+        return None if old is None else law._fill_interiors(old,rng)
 
     def ground_count(self,law,endpoints):
         if len(self.charts)==1:
