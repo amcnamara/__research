@@ -2371,6 +2371,7 @@ PhysicalPnp/WitnessPreparationTape.lean	1331
 PhysicalPnp/WitnessQueries.lean	1353
 PhysicalPnp/WordExtensionSearch.lean	1361
 archive/2026-11-30-project-pause.md	045
+archive/2026-12-06-five-hour-run.md	045
 archive/failed-transfers.md	045
 branches/a-balanced-decision-of-large-rank-in-every-affine-basis.md	055
 branches/a-biased-shared-bit-at-the-compact-sat-verifier.md	051
@@ -6437,7 +6438,9 @@ decision/prefix-fraction-decision	1860
 decision/prepare-the-full-gibbs-word-on-the-first-2667-genuine-grid-weights	675
 decision/prescribed-critical-density-sat-obstruction	302
 decision/preselected-matchings-fail-on-sign-aware-hidden-sat-heads	1120
+decision/preserve-four-unresolved-passage-tests-after-the-december-six-closeout	045
 decision/preserving-matching-deficiency-in-physical-sat-conflict-trees	445
+decision/price-a-table-independent-address-in-the-robust-oracle-trial	413
 decision/price-arbitrary-three-neighbor-color-eliminations-on-received-sat-squares	036
 decision/price-contaminated-primary-ancestry-in-the-genuine-signed-banks	1138
 decision/price-dispersed-erasures-on-balanced-expanders	1808
@@ -6560,6 +6563,7 @@ decision/regular-exterior-degrees-on-the-hard-balanced-source	083
 decision/regular-matroid-constructor-at-arbitrary-triangle-depth	1642
 decision/regular-matroid-full-support-syndrome-words	914
 decision/regular-models-of-an-informative-withheld-cold-parity	1950
+decision/reject-one-extra-inversion-after-the-six-matching-block-thresholds	040
 decision/relative-precision-of-four-terminal-planar-count-queries	921
 decision/remove-all-visible-cube-caps-before-testing-planar-hardness	930
 decision/remove-unnumbered-omission-connectors-at-zero-native-cost	926
@@ -6575,6 +6579,7 @@ decision/residual-decision-to-residual-decision-correctness	1256
 decision/resume-signed-frame-and-native-word-tests-within-the-five-hour-admission-window	1402
 decision/retain-the-archive-check-after-reviewing-ten-research-proposals	1409
 decision/retain-the-numbered-constructor-after-the-funded-witness-free-check	1405
+decision/retain-the-polynomial-matching-selector-at-the-exact-inversion-budget	040
 decision/retained-honest-error-equations-price-next-donor-on-one-layout	1113
 decision/retained-matching-stars-exceed-any-hidden-discrepancy-budget	1729
 decision/retire-exact-common-table-projection-at-the-two-hole-minority	670
@@ -6612,6 +6617,7 @@ decision/separate-fitting-precision-from-the-expanding-chart-density-reserve	038
 decision/separate-folded-sat-domains-with-one-fixed-parity-basis	1204
 decision/separate-forks-and-three-choice-services-inside-one-signed-block	036
 decision/separate-the-matching-cutoff-from-the-calibrated-native-gap	036
+decision/separate-the-named-matching-selector-from-its-eligible-edge-flags	040
 decision/separate-the-rainbow-source-bound-from-microscopic-triangle-rounding	1878
 decision/separate-the-selected-matching-price-from-all-available-orderings	1682
 decision/seven-anchor-filters-for-three-copy-list-erasures	997
@@ -6719,6 +6725,7 @@ decision/sum-extensive-fano-sectors-at-original-thermal-weights	1742
 decision/supplied-dpll-tree-to-quartic-xor	2152
 decision/temporary-wire-disagreements-on-equivalent-guarded-matchings	1856
 decision/terminal-cliques-weak-saturation-and-the-cost-of-a-witness-priority	040
+decision/test-an-adaptive-terminal-bit-on-every-auxiliary-oracle	085
 decision/test-group-feedback-deletion-majority-and-weighted-pliability-on-the-actual-print	827
 decision/testing-binary-bank-completeness-is-conp-complete-on-width-two-structures	038
 decision/the-best-exact-nae-optimum-can-miss-the-original-sat-cutoff	1878
