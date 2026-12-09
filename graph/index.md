@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Recover the ordinary first-fiber draw from numbered planar SAT inputs with few field errors. Equality-edge enumeration obtains ground multiplicity, the exact off-ground trial restores every atom, and the named partition and physical words are computed from observed data. [Acquisition, exact source and physical controls](branches/acquiring-the-ordinary-buffered-planar-sat-source-at-few-field-errors.md)
+
 Family 159. Row conflicts and a guarded private binary make the stock checker try enabled cells while all original switch spellings remain. Exact row counts force the named input to the fixed augmenting-path circuit. A k-regular graph incurs precisely k·binom(n,k+1) departures for this natural file order. [Construction and literal alternatives](../branches/a-protected-alternate-pivot-file-for-known-matching-row-degrees.md)
 
 **Three attainable profiles on cubic-edge-coloring SAT instances** extends [affine matching components](../branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md) and [the signed fixed-phase template inverse](../branches/recovering-the-matching-and-a-boolean-word-from-the-fixed-phase-sat-print.md). Proper edge colorings are exactly perfect choices. An input-derived alignment gives a bipartite constructor and all private selections round without loss. [Proof, two positive prints and the complete Petersen negative word](../branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)

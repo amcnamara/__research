@@ -4157,6 +4157,10 @@ branches/the-inversion-cost-of-growing-punctures-on-canonical-sat-lists.md	040
 branches/the-original-independent-set-after-uniform-buffered-sat-frames.md	947
 branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md	947
 branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md	947
+branches/acquiring-the-ordinary-buffered-planar-sat-source-at-few-field-errors.md	947
+experiments/few_field_draws_from_numbered_ornamented_sat_stars.py	947
+experiments/check_few_field_draws_from_original_numbered_sat_stars.py	947
+decision/acquire-the-ordinary-planar-sat-source-at-few-absolute-field-errors	947
 experiments/check_original_vertex_additions_on_two_error_planar_sat_frames.py	947
 lean/OriginalShoreBoundaryMultiplicity.lean	947
 decision/count-original-vertex-additions-at-two-fixed-planar-fields	947
