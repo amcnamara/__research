@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Contract clean old phases in the original buffered bipartite planar SAT source. Recover the field, sample every chart and its full-temperature tail, and correct multiple representations. The fixed-frame work is 2^O(k) times polynomial, and logarithmic-mean iid errors allow an exact polynomial expected-time joint draw. [Proof and native controls](../branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md)
+
 Family 947. The pointwise four-pattern bank price and the private signed partner maps reduce three overlapping 30-site inputs to a conditional packing of cost triples. The packing dual prices every shared pattern and gives the first one-bank crossing at fifteen names. [Exact proof and return](../branches/sharing-original-sites-between-three-uniform-parity-sat-cells.md)
 
 **Common edge labels on misaligned bipartite SAT layers** extends [the three-profile layer reader](../branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md). A shared-star partition lifts a positive witness or sends any faulty word back to a named three-dimensional packing. Without a shared shore the direct conditional expectation still bounds the regular loss fraction by 16/460485. [Recognition, exact prices and complete controls](../branches/common-edge-labels-and-shared-shores-in-received-cubic-sat-layers.md)

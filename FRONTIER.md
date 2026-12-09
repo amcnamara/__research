@@ -1,5 +1,7 @@
 # Research frontier
 
+The flexible choice 5e41e6df gives exact joint ordinary-source acquisition on the bipartite planar twelve-site substitution through logarithmic expected iid field count. A registered nonground word and a fresh draw were evaluated in both original layouts. The old grid family retains growing width and growing residual face cover even after all edge interiors are summed exactly. Extending this guarantee to nonbipartite old inputs requires a received reference cut and bounds on its disagreements with every minimizing word. [Theorem and checks](branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md)
+
 The constructive SAT check reached arbitrary signs at maximum exterior degree 723 on linear stars. Two original files at 732 pivots separate the new complete words from the old fork and bank. The degree-54 signed schedule separately separates named-order conditional rounding, with an all-sizes reverse-order pass and both finite bank passes retained. [First comparison](branches/matching-received-row-pairs-on-linear-signed-sat-stars.md) · [Second comparison](branches/conditional-site-rounding-on-a-planted-linear-sat-schedule.md)
 
 Preserving all nine-site window laws still permits two-thirds single-draw passage on the signed P11 cell. At order ten, the smallest maximum window variation that restores passage is about 0.000030662 for even vulnerable parity and 0.000179603 for odd parity. Both bounds are attained. [Precise local thresholds](branches/exact-ten-site-variation-for-two-thirds-sat-passage.md)

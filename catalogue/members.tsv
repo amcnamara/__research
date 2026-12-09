@@ -4158,6 +4158,11 @@ branches/the-original-independent-set-after-uniform-buffered-sat-frames.md	947
 branches/independent-field-errors-in-the-planar-sat-independent-set-readout.md	947
 branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md	947
 branches/acquiring-the-ordinary-buffered-planar-sat-source-at-few-field-errors.md	947
+branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md	947
+experiments/contracting_clean_phases_in_buffered_planar_sat.py	947
+experiments/check_contracted_planar_phases_on_original_sat_words.py	947
+lean/CleanContractionChartTickets.lean	947
+decision/contract-clean-planar-phases-to-acquire-the-original-sat-word-at-logarithmic-field-count	947
 experiments/few_field_draws_from_numbered_ornamented_sat_stars.py	947
 experiments/check_few_field_draws_from_original_numbered_sat_stars.py	947
 decision/acquire-the-ordinary-planar-sat-source-at-few-absolute-field-errors	947
