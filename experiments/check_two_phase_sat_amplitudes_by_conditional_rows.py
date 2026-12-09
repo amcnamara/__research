@@ -72,5 +72,40 @@ def exact_controls():
     print("exact table pairs, joint amplitudes, soft-truncation and offset inequalities",cases,coordinates)
 
 
+def both_sides_and_switch():
+    from listing_two_phase_words_with_conditional_walsh_queries import ConditionalPhaseLists
+    from received_two_phase_sat_shift_formulas import paired_quadratic
+    rng=Random(53821)
+    generic=0
+    for width in (1,2,3):
+        side=1<<width
+        for _ in range(6):
+            g=[[rng.choice((-1,1)) for _ in range(side)] for _ in range(side)]
+            d=[[rng.choice((-1,1)) for _ in range(side)] for _ in range(side)]
+            reader=ConditionalPhaseLists(width,lambda x,y:(1-g[y][x])//2,
+                                         lambda u,v:(1-d[u][v])//2)
+            exact=full_gate_amplitudes(g,d)
+            delta=Fraction(1,2)
+            alpha=delta**2/(16*side)
+            heavy={w for w,value in exact.items() if abs(value)>=delta}
+            for which in ("first","second"):
+                result=reader.candidates(delta,rng,alpha=alpha,sparse_side=which)
+                assert heavy <= result
+                generic+=len(exact)
+    for width in (2,4,6):
+        side=1<<width
+        def first(x,y):
+            return ((x&y).bit_count()%2) ^ (int(y>=side//2)*paired_quadratic(x,width))
+        g=[[1-2*first(x,y) for x in range(side)] for y in range(side)]
+        d=[[1-2*((u&v).bit_count()%2) for v in range(side)] for u in range(side)]
+        observed=full_gate_amplitudes(g,d)[0,0]
+        expected=(1+Fraction(1,1<<(width//2)))/2
+        assert observed==expected
+        for y in range(side//2,side):
+            assert {abs(c) for c in fwht(g[y])}=={1<<(width//2)}
+    print("unpromised bit queries in both orientations, amplitudes; second-only dense-half controls",generic,3)
+
+
 if __name__=="__main__":
     exact_controls()
+    both_sides_and_switch()
