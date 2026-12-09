@@ -112,6 +112,22 @@ def weighted_choice(table, rng):
     raise ArithmeticError("rank lies outside the probability table")
 
 
+def complete_shell_law(counts,size,packed):
+    value, _, used = packed
+    law = defaultdict(Fraction, used)
+    every = [Fraction() for _ in counts]
+    for pattern, weight in used.items():
+        for z in pattern:
+            every[z] += weight/size
+    for z, count in enumerate(counts):
+        if count != every[z]:
+            law[(z,)*size] += count-every[z]
+    if (min(law.values()) < 0 or sum(law.values()) != sum(counts)
+            or sum(v for t,v in law.items() if 16*sum(t) < 99*size) != value):
+        raise ArithmeticError("the completed shell coupling does not realize its price")
+    return law
+
+
 class SharedSiteWords:
     def __init__(self, printed, addresses, physical, *, packing=None, expected_cells=3):
         self.native = LastCellNativeWords(printed)
@@ -141,20 +157,7 @@ class SharedSiteWords:
         counts = conditional_shells(*self.h, a, b, self.p)
         if not any(counts):
             raise ValueError("the shared counts violate the actual parity")
-        value, _, used = self.packing(counts)
-        law = defaultdict(Fraction, used)
-        every = [Fraction() for _ in counts]
-        size = len(self.cells)
-        for pattern, weight in used.items():
-            for z in pattern:
-                every[z] += weight/size
-        for z, count in enumerate(counts):
-            if count != every[z]:
-                law[(z,)*size] += count-every[z]
-        if (min(law.values()) < 0 or sum(law.values()) != sum(counts)
-                or sum(v for t,v in law.items() if 16*sum(t) < 99*size) != value):
-            raise ArithmeticError("the completed shell coupling does not realize its price")
-        return law
+        return complete_shell_law(counts,len(self.cells),self.packing(counts))
 
     def fill(self, shared, triple, rng):
         counts = [(shared & mask(s)).bit_count() for s in self.common]
@@ -180,12 +183,15 @@ class SharedSiteWords:
             raise ArithmeticError("literal completion violates the shared-word price")
         return loss, word
 
-    def draw(self, rng):
+    def draw_shared(self, rng):
         sites = self.common[0]+self.common[1]
         bits = rng.getrandbits(len(sites))
         if len(sites) == 30 and parity(bits) != self.p:
             bits ^= 1
-        shared = mask(site for i,site in enumerate(sites) if bits >> i & 1)
+        return mask(site for i,site in enumerate(sites) if bits >> i & 1)
+
+    def draw(self, rng):
+        shared = self.draw_shared(rng)
         a,b = [(shared & mask(s)).bit_count() for s in self.common]
         triple = list(weighted_choice(self.conditional_law(a,b),rng))
         rng.shuffle(triple)
