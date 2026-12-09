@@ -1,5 +1,7 @@
 # Research state
 
+On a satisfiable 11-pivot matched-group print, every sampler with a uniform first parity group has single-draw passage at most 0.50666 or 0.52346, according to its parity. The direct signed section and both earlier derandomized readers returned zero loss. Coupling three copies through their costs restores two-thirds passage with both complete group marginals uniform. [Sharp probabilities and physical checks](branches/passage-probabilities-for-correlated-uniform-parity-sat-words.md)
+
 Two specified original fields can force n/4 additions after a normalized planar SAT draw, even with unrestricted deletion. The growing original graph is simple, cubic and bipartite. On a ladder with fixed caps the normalized edit distance divided by n tends to the uniform law on [0,1/4]. The same sample is compared to both maximum shores. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
 
 One fixed forward DRAT file with zero deletions refutes every independent shore relabelling of the triangular missing-edge graph, a family requiring n! fixed masks for the earlier permutation file. Its certificate can choose either shore at each threshold. Together the two files cover all 247 side-three matching negatives. The identity plus one edge defeats both at side four. [Proof and original-checker runs](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)

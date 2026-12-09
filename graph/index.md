@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The four-pattern bank partition bound and an attaining signed bijection determine every one-cell threshold under one uniform marginal. Cyclic quantiles then return a coordinated passing word in three or six cells. A separate dual-code weight calculation pays all four measurement pivots on a connected free-to-free inventory. [Bank inequality](../lean/ParallelBankSignCosts.lean) · [Site-word construction](../branches/passage-probabilities-for-correlated-uniform-parity-sat-words.md) · [Full free-star certificate](../branches/a-short-right-sign-code-for-the-free-parallel-sat-obstruction.md)
+
 Family 947. On one specified two-error planar frame, phase boundaries have exact relative weights 6 for a switched seam and 8 for a vacant column. This fixes the linear edit law and the n/4 worst-case coefficient for recovery of either original maximum shore. [Fixed-frame proof and complete native replay](branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
 
 Family 159. Conditional dominance through the two product sorters gives a single deletion-free proof for the two-shore Hall degree test. A dominating positive Hall blocker certifies maximality among monotone rules on sorted degree lists. The 36 side-three exceptions that pass and the side-four nonminimal failure locate the difference between the test and stock acceptance. [Theorem and generator](../branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
