@@ -26,6 +26,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The constructive matching reader now covers logarithmic binary color rank. Two mixed cells give equal projected graphs on opposite promises and an exact source loss of two per pair on NO. Their fifteen-copy verifier has the smaller regular loss gap 1/50,640. Acquisition on the unrestricted hard matching input remains open. [Input, controls and gap](branches/independent-color-parities-in-a-received-three-shore-sat-matching.md)
+
 Exact scrambled-bank calibration now admits concrete passing SAT repairs on a 54-pivot K5 where the elementary cost estimate is inconclusive. The one-corruption examples still pass with the earlier clean word and a blind single-omission refit. A robust extension would need an acquired signed frame at a genuinely positive error density and new verifier coverage. [Constructive bound and both controls](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
 
 **December 6, 2026 · Repairing the exact NAE face.** Sublinear named edits from even the best exact NAE optimizer cannot attain the original cutoff on the growing simple five-use ring. The optimum linear price is attained from received clauses and can triple for a supplied unfavorable tie with free complement. A general SAT constructor remains open. [Distance and two-printer evidence](branches/the-exact-price-of-editing-an-optimal-nae-word-on-a-simple-sat-ring.md)
