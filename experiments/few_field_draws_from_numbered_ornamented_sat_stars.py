@@ -109,6 +109,10 @@ class OrdinarySpinLaw:
         self.deficit = upper+5*len(ends)+self.n//2-shift
         if self.deficit < 0 or self.deficit > 4*field.bit_count():
             raise ArithmeticError("inconsistent clean-deficit bounds")
+        self._prepare_ground(graph,shore,upper)
+
+    def _prepare_ground(self,graph,shore,upper):
+        all_old = (1 << self.n)-1
         tree = list(nx.bfs_edges(graph,0))
         # Changing a tree edge's target complements exactly its descendant subtree.
         descendants = [1<<i for i in range(self.n)]
@@ -150,6 +154,9 @@ class OrdinarySpinLaw:
             if index < weight:
                 break
             index -= weight
+        return self._fill_interiors(old,rng)
+
+    def _fill_interiors(self,old,rng):
         word = old
         for i,(u,v) in enumerate(self.ends):
             start = self.n+12*i
@@ -157,13 +164,23 @@ class OrdinarySpinLaw:
             word |= rng.choice(options) << start
         return word
 
+    @property
+    def ground_envelope(self):
+        return self.g
+
+    def try_ground(self,rng):
+        return self.ground_word(rng)
+
     def logical_draw(self,rng):
         a,b = self.q.numerator,self.q.denominator
-        ground = self.g*b
+        ground = self.ground_envelope*b
         total = ground+(1<<self.N)*a
         while True:
             if rng.randrange(total) < ground:
-                return self.ground_word(rng)
+                proposal = self.try_ground(rng)
+                if proposal is not None:
+                    return proposal
+                continue
             x = rng.getrandbits(self.N)
             gap = self.energy(x)-self.floor
             if gap < 0:
@@ -205,6 +222,8 @@ class OrdinarySpinLaw:
 
 class FewFieldReference(BufferedBundleWords):
     """Condition directly on the retained named signed rows and the supplied pinned word."""
+    spin_law = OrdinarySpinLaw
+
     def __init__(self,fibers,frame,weight):
         super().__init__(fibers,frame,weight)
         if any(b.bit_count()!=30 for b in self.bundles) or sum(self.bundles)!=(1<<self.sites)-1:
@@ -264,7 +283,7 @@ class FewFieldReference(BufferedBundleWords):
 
     @cached_property
     def spins(self):
-        return OrdinarySpinLaw(self.old,self.nodes,self.ends,self.gauge,self.field,self.weight**self.repeats)
+        return self.spin_law(self.old,self.nodes,self.ends,self.gauge,self.field,self.weight**self.repeats)
 
     def balanced_frame(self,eta,rng,*,orientation=0):
         """Sample the named balanced-frame prior relative to either observed global gauge."""
@@ -297,6 +316,8 @@ class FewFieldReference(BufferedBundleWords):
 
 class NumberedFewFieldSAT:
     """The caller supplies the original clauses; the center count follows from the vertex inventory."""
+    reference = FewFieldReference
+
     def __init__(self,printed):
         self.native = LastCellNativeWords(printed)
         sites = len(self.native.sites)
@@ -306,7 +327,7 @@ class NumberedFewFieldSAT:
         self.fibers = BufferedSitePrograms(self.native.restriction(range(len(self.native.rows))),sites,count)
 
     def condition(self,frame,weight=grid_weight(COLD_CELL)):
-        return FewFieldReference(self.fibers,frame,weight)
+        return self.reference(self.fibers,frame,weight)
 
     def read_pins(self,physical):
         """Translate observed named pin values through the actual printed signed permutation."""
