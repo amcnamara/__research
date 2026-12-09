@@ -1,5 +1,7 @@
 # Research frontier
 
+The constructive short-cycle comparison now has a polynomial signed-majority reader and a connected Gaussian margin obstruction on the same degree-262,144 family. On the small circulant, its original two words cost 49 and 48 at cutoff 202.5, the previous signed fork costs 288 in either orientation, and both independent orders already pass. [Constructor and bounds](branches/one-shore-signed-majorities-on-short-cycle-sat-stars.md)
+
 On the coherent full-bank family, increasing the number of cells reverses the three-cell sampling obstruction. Odd parity first passes at six. Even first passes at seven and fails again at eight through ten. Permanent passage starts at eleven. With a further six names shared, even arbitrarily many cells stay below two thirds. [Sharp finite exclusions, permanent regimes and named words](branches/when-repeated-sat-cells-recover-passage-with-one-shared-bank.md)
 
 The flexible choice 5e41e6df gives exact joint ordinary-source acquisition on the bipartite planar twelve-site substitution through logarithmic expected iid field count. A registered nonground word and a fresh draw were evaluated in both original layouts. The old grid family retains growing width and growing residual face cover even after all edge interiors are summed exactly. Extending this guarantee to nonbipartite old inputs requires a received reference cut and bounds on its disagreements with every minimizing word. [Theorem and checks](branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+Recognize both shores directly on each received component and price the two critical-row counts using the actual root neighborhoods. Signed majority extends the one-shore Gaussian's 222,594-degree bound through 349,651. Short-cycle signed orthogonal inputs rule out raising the Gaussian common-edge margin there. The registered degree remains outside these ranges. [Constructor and bounds](branches/one-shore-signed-majorities-on-short-cycle-sat-stars.md)
+
 For a growing word assembled from individually uniform SAT cells, condition on the actual shared sites before coordinating the finite blocks. A common random phase for their certified passing events keeps every marginal correct and gives a fixed finite set of block distributions for arbitrarily large inputs. The independent-block comparator misses the native threshold on the same printed layouts. [Constructor and strict cutoff](branches/when-repeated-sat-cells-recover-passage-with-one-shared-bank.md)
 
 Use the marked fields recovered from the signed SAT clauses to bound the number of equal old edges before applying planar contraction. Count each parallel interior at its two transported endpoints and select charts by their full numbers of minimizing words. Reciprocal coverage then restores the true physical ground weights. For a prior on fields, average the conditional cost with its exponential moment. [Exact acquired source](branches/contracting-clean-old-phases-for-the-ordinary-buffered-planar-sat-source.md)
