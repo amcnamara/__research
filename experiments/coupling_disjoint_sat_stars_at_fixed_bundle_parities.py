@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
+from functools import lru_cache, partial
 from math import comb
 
 import networkx as nx
@@ -86,6 +86,40 @@ class CoupledWord:
     bound: Fraction
     matched: tuple
     contacts: tuple
+    plans: tuple = ()
+
+
+@dataclass(frozen=True)
+class PairPlan:
+    groups: tuple
+    addresses: tuple
+    mapping: tuple
+    priced_rows: tuple = ()
+    price: Fraction = Fraction()
+
+
+def chosen_bank_mean(rows, block, parity, known, value):
+    """Price vulnerable literals on one or two coordinates of a single parity word."""
+    missing = block & ~known
+    target = parity ^ ((value & known & block).bit_count() & 1)
+    if not missing and target:
+        raise ValueError("fixed bits violate the requested parity")
+    quarters = 0
+    for i, a, j, b in rows:
+        if i == j and a != b:
+            continue
+        support = i | j
+        vulnerable = (i if a else 0) | (j if b else 0)
+        if (vulnerable ^ value) & support & known:
+            continue
+        unknown = support & missing
+        units = 4 >> unknown.bit_count()
+        if missing and unknown == missing:
+            if (vulnerable & missing).bit_count() % 2 != target:
+                continue
+            units *= 2
+        quarters += units
+    return Fraction(quarters, 4)
 
 
 class MatchedFiberRepair:
@@ -116,25 +150,38 @@ class MatchedFiberRepair:
         matching = nx.max_weight_matching(graph, maxcardinality=True)
         self.matched = tuple(sorted(graph[u][v]["address"] for u, v in matching))
 
+    def single_plan(self, k, parity):
+        u, v = self.named.rosters[k]
+        mapping = [(i, j, 1 ^ a ^ b) for i, a, j, b in self.rows[k]]
+        if sum(s for _, _, s in mapping) % 2 != parity[u] ^ parity[v]:
+            i, j, s = mapping[-1]
+            mapping[-1] = (i, j, 1 ^ s)
+        return PairPlan((u, v), (k,), tuple(mapping))
+
+    def pair_plans(self, parity):
+        return tuple(self.single_plan(k, parity) for k in self.matched)
+
     def repair(self, physical):
+        return self._repair(physical, self.pair_plans)
+
+    def _repair(self, physical, select_plans):
         incoming = self.named.canonical(physical)
         parity = {v: (incoming & block).bit_count() % 2 for v, block in self.groups.items()}
+        plans = select_plans(parity)
         root = {v: v for v in self.groups}
         coordinates = list(range(len(self.native.sites)))
         switches = 0
-        for k in self.matched:
-            u, v = self.named.rosters[k]
+        for plan in plans:
+            u, v = plan.groups
             root[v] = u
-            for i, a, j, b in self.rows[k]:
+            for i, j, flip in plan.mapping:
                 coordinates[j] = i
-                switches |= (1 ^ a ^ b) << j
-            if (switches & self.groups[v]).bit_count() % 2 != parity[u] ^ parity[v]:
-                switches ^= 1 << self.rows[k][-1][2]
+                switches |= flip << j
 
         active = []
         incident = defaultdict(list)
         contacts = [0, 0, 0]
-        matched = set(self.matched)
+        matched = {k for plan in plans for k in plan.addresses}
         for k, (u, v) in enumerate(self.named.rosters):
             contacts[int(u not in self.named.free) + int(v not in self.named.free)] += 1
             if k in matched:
@@ -145,14 +192,22 @@ class MatchedFiberRepair:
             rows = tuple((1 << coordinates[i], s ^ ((switches >> i) & 1),
                           1 << coordinates[j], t ^ ((switches >> j) & 1))
                          for i, s, j, t in self.rows[k])
-            active.append((rows, (self.groups[a], self.groups[b]), (parity[a], parity[b])))
+            active.append(partial(star_mean, rows, (self.groups[a], self.groups[b]), (parity[a], parity[b])))
             incident[a].append(len(active) - 1)
             incident[b].append(len(active) - 1)
+        for plan in plans:
+            if plan.priced_rows:
+                u, _ = plan.groups
+                rows = tuple((1 << coordinates[i], a, 1 << coordinates[j], b ^ ((switches >> j) & 1))
+                             for i, a, j, b in plan.priced_rows)
+                active.append(partial(chosen_bank_mean, rows, self.groups[u], parity[u]))
+                incident[u].append(len(active) - 1)
 
         known = self.named.fiber.pinned
         value = incoming & known
-        initial = sum((star_mean(*star, known, value) for star in active), Fraction())
-        bound = TWO_FREE * (contacts[0] - len(matched)) + ONE_FREE * contacts[1] + 15 * contacts[2]
+        initial = sum((mean(known, value) for mean in active), Fraction())
+        bound = (TWO_FREE * (contacts[0] - len(matched)) + ONE_FREE * contacts[1] + 15 * contacts[2]
+                 + sum(plan.price for plan in plans))
         if initial > bound:
             raise ArithmeticError("the actual local means exceed the parity bound")
         for v in sorted(set(root.values()) & self.named.free.keys()):
@@ -160,7 +215,7 @@ class MatchedFiberRepair:
             for site in sites[:-1]:
                 bit = 1 << site
                 known |= bit
-                prices = [sum(star_mean(*active[k], known, value | trial) for k in incident[v])
+                prices = [sum(active[k](known, value | trial) for k in incident[v])
                           for trial in (0, bit)]
                 if prices[1] < prices[0] or (prices[0] == prices[1] and incoming & bit):
                     value |= bit
@@ -175,4 +230,4 @@ class MatchedFiberRepair:
         loss, result = self.native.complete(word)
         if loss > initial:
             raise ArithmeticError("the literal completion exceeded its conditional mean")
-        return CoupledWord(word, result, loss, initial, bound, self.matched, tuple(contacts))
+        return CoupledWord(word, result, loss, initial, bound, tuple(sorted(matched)), tuple(contacts), plans)
