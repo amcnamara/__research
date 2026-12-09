@@ -22,11 +22,24 @@ def histogram_conflicts(board, doubles):
                 yield tuple(cell for pair in choices for cell in pair)
 
 
-def build(n, doubles):
+def build_for_groups(n, groups):
     if n < 2:
         raise ValueError("The original protected construction starts at side two")
+    groups = tuple((tuple(rows), h) for rows, h in groups)
+    indices = [i for group, _ in groups for i in group]
+    if (any(type(i) != int for i in indices) or sorted(indices) != list(range(n))
+            or any(not rows or type(h) != int or not 0 <= h <= len(rows) for rows, h in groups)):
+        raise ValueError("Expected a partition of the named rows and a legal count for each part")
+
+    def conflicts(board):
+        for rows, h in groups:
+            yield from histogram_conflicts([board[i] for i in rows], h)
 
     def acquire(file, host, board):
-        return expose_conflicts(file, host, board, histogram_conflicts(board, doubles))
+        return expose_conflicts(file, host, board, conflicts(board))
 
     return build_from_exposure(n, acquire)
+
+
+def build(n, doubles):
+    return build_for_groups(n, ((range(n), doubles),))

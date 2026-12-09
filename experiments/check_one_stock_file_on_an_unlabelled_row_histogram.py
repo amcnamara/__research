@@ -15,7 +15,7 @@ from check_one_stock_file_on_minimal_missing_matchings import written_checker
 from fixed_stock_file_for_matching_shore_degrees import build as shore_file
 from one_permissive_pivot_file_for_minimal_missing_matchings import build as permutation_file
 from recovering_known_row_degrees_in_a_protected_matching_file import build as labelled_file
-from unlabelled_degree_histogram_in_one_matching_proof import build, histogram_conflicts
+from unlabelled_degree_histogram_in_one_matching_proof import build, build_for_groups, histogram_conflicts
 
 
 def row_masks(n, h):
@@ -63,13 +63,53 @@ def data_checks():
           decisions, forced, witnesses)
 
 
+def block_checks():
+    n = 4
+    board = [[n*i + j for j in range(n)] for i in range(n)]
+    menus = {}
+    for a, b in product(range(3), repeat=2):
+        lines = [sum(1 << e for e in row) for block, count in ((board[:2], a), (board[2:], b))
+                 for row in histogram_conflicts(block, count)]
+        menus[a, b] = lines
+    assert [len(menus[a, 2-a]) for a in range(3)] == [20, 88, 20]
+    words = 0
+    for h in range(n + 1):
+        for word in row_masks(n, h):
+            a = (word & 255).bit_count() - 2
+            outside = 65535 ^ word
+            units = {line & outside for line in menus[a, h-a] if (line & outside).bit_count() == 1}
+            assert sum(units) == outside
+            words += 1
+    print("Two-block inputs, count profiles, line counts at total two:", words, len(menus), [20, 88, 20])
+
+
+def original_block(upstream, directory, digit):
+    assert sha256((upstream / "drat-trim.c").read_bytes()).hexdigest() == STOCK_SOURCE
+    groups = [(tuple(i for i in range(4) if (i >> digit) & 1 == bit), 1) for bit in (0, 1)]
+    host, proof, receipt = build_for_groups(4, groups)
+    assert len(receipt.conflicts) == 88
+    frozen = directory / "one-double-per-block.drat"
+    proof.dump(frozen)
+    names = len(host.fields) + 3 * len(host.permissions)
+    clauses = len(host.clauses) + 8 * len(host.permissions)
+    body = f"p cnf {names} {clauses}\n".encode() + dimacs_rows(host.clauses)
+    print("Block-file operations and SHA-256:", len(proof.ops), sha256(frozen.read_bytes()).hexdigest(),
+          flush=True)
+    for mask in (17180, 4698, 49505):
+        path = directory / "received.cnf"
+        path.write_bytes(body + dimacs_rows(host.printed_permissions(co_graph(4, mask))))
+        ok, _ = stock(upstream / "drat-trim", path, frozen, ("-f", "-I"))
+        assert ok == (mask == (4698 if digit == 0 else 17180))
+        print("Row-name digit, block profile (1,1), original mask, verified:", digit, mask, ok, flush=True)
+
+
 def permute_mask(mask, row, col):
     n = len(row)
     return sum(1 << (n * row[i] + col[j]) for i in range(n) for j in range(n)
                if mask >> (n * i + j) & 1)
 
 
-def original(upstream, directory):
+def original(upstream, directory, *, strict_comparison=False):
     assert sha256((upstream / "drat-trim.c").read_bytes()).hexdigest() == STOCK_SOURCE
     n, h = 4, 2
     host, file, receipt = build(n, h)
@@ -100,12 +140,16 @@ def original(upstream, directory):
     order = tuple(range(n))
     renamings = [(order, order), ((1, 2, 3, 0), order), (order, (2, 0, 3, 1)),
                  ((2, 0, 3, 1), (1, 3, 0, 2))]
-    for parent in (50225, 49505):
+    cases = ((50225, True), (49505, False))
+    if strict_comparison:
+        cases = ((37516, True), (14476, False))
+        renamings = [(order, order)]
+    for parent, has_matching in cases:
         for k, (rows, cols) in enumerate(renamings):
             mask = permute_mask(parent, rows, cols)
             matching = [p for p in permutations(order)
                         if all(mask >> (n * i + p[i]) & 1 for i in order)]
-            assert len(matching) == int(parent == 50225)
+            assert len(matching) == int(has_matching)
             path = directory / "received.cnf"
             path.write_bytes(body + dimacs_rows(host.printed_permissions(co_graph(n, mask))))
             digest = sha256(path.read_bytes()).hexdigest()
@@ -126,9 +170,9 @@ def original(upstream, directory):
             compared = {}
             for key, prior in other_files.items():
                 compared[key], _ = stock(stock_bin, path, prior, ("-f", "-I"))
-            if matching and k in (0, 2):
+            if matching and not strict_comparison and k in (0, 2):
                 assert compared["labelled"]
-            if not matching:
+            if not matching or strict_comparison:
                 assert not any(compared.values())
             pivot_hash = sha256(bytes(n * i + j for i, j in coordinates)).hexdigest()
             failed = [line.strip() for line in written_log if "RAT check on proof pivot failed" in line]
@@ -136,16 +180,23 @@ def original(upstream, directory):
             print("source, relabel, mask, stock/written, departures, prior files, first written failure, "
                   "pivot digest and input SHA-256:", parent, k, mask, (ok, written_ok), departures,
                   compared, failed[0], pivot_hash, digest, flush=True)
-    print("Original names/clauses per file; fully scored satisfiable files:", variables, clauses, 4)
+    print("Original names/clauses per file; fully scored satisfiable files:", variables, clauses, len(renamings))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--physical-only", action="store_true")
+    parser.add_argument("--block-control", action="store_true")
+    parser.add_argument("--row-digit", choices=(0, 1), type=int, default=1)
+    parser.add_argument("--strict-comparison", action="store_true")
     args = parser.parse_args()
     if not args.physical_only:
         data_checks()
+        block_checks()
     if args.upstream:
         with TemporaryDirectory(prefix="pnp-row-histogram-") as directory:
-            original(args.upstream.resolve(), Path(directory))
+            if args.block_control:
+                original_block(args.upstream.resolve(), Path(directory), args.row_digit)
+            else:
+                original(args.upstream.resolve(), Path(directory), strict_comparison=args.strict_comparison)
