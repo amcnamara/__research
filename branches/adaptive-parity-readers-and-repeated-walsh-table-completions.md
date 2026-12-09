@@ -25,3 +25,31 @@ For odd \(m\), omit the last coordinate from the quadratic and take \(\ell\cdot 
   \mathbb E_{\ell\cdot t=1}C_\ell^2=\sum_{x:x\cdot t=0}(p_x-p_{x+t})^2\le\sum_xp_x^2.
 \]
 For a permutation the last sum is \(2^{1-m}<1/9\) at every odd \(m\ge5\). All completions are described by quadratic bits and a linear mask, with a uniform evaluation algorithm once the mask is given. The checker tests 656 such completions, including permutations, merged outputs, an atomic output, and partial merging. An atomic output can simply read its fixed cell and remain gapped. This argument concerns one measured Fourier layer and its subsequent read on the same table. [Exact bias checks](../experiments/check_adaptive_parity_and_fourier_reread_controls.py)
+
+## Every polynomial repetition schedule fails the all-table gap
+
+The proposed machine on \(m\) address qubits starts with \(H^{\otimes m}|0\rangle\), applies \(D_S\) then \(H^{\otimes m}\) exactly \(t\) times, measures \(y\), and returns the bit \(S(y)\). Here \(D_S|x\rangle=(-1)^{S(x)}|x\rangle\). Both the count \(t\) and the mixing gates are fixed independently of the table. The initial proposal uses \(t=m\).
+
+**Necessary period.** If this machine is gapped on all tables at \(m\ge4\), then
+\[
+                    \prod_{p\text{ prime},\;p\le m+1}p\quad\text{divides}\quad t+1.
+\]
+In particular, no polynomially bounded schedule is gapped at all sufficiently large widths. The following legal tables exhibit the failure. Whenever an odd prime \(p\ge5\) in the product does not divide \(t+1\), set \(r=p-1\) and use
+\[
+                 S(x)=\sum_{i=1}^{r-1}x_i x_{i+1}\pmod2.
+\]
+It ignores every other address bit. The Hilbert space factors across the active and silent qubits, including the final read. Write \(A\) for the binary adjacency matrix of the \(r\)-vertex path. Conjugating the initial \(X\)-stabilizers of \(|+\rangle^{\otimes r}\) through the circuit gives \(X\)-component matrix \(P_t(A)\), where \(P_0=1,P_1=z,P_{j+1}=zP_j+P_{j-1}\). In fact the diagonal phase, a product of controlled-Z gates, sends \((X,Z)\) to \((X,Z+AX)\) on the binary generator columns; the Hadamard interchanges the components. The initial pair is \((I,0)\). A full-rank \(X\) component acts by transitive translations on measurement outcomes, so all computational words have the same probability, independent of their phases.
+
+Expanding the tridiagonal characteristic determinant from either endpoint gives \(\det(zI-A)=P_r(z)\). The even index \(r\) has \(P_r(0)=1\). For any nonzero root \(z\) of \(P_r\) in an algebraic closure of the binary field, solve \(z=\lambda+\lambda^{-1}\). Here \(\lambda\ne1\), and substitution into the recurrence gives
+\[
+                    P_j(z)=\frac{\lambda^{j+1}+\lambda^{-(j+1)}}{\lambda+\lambda^{-1}}.
+\]
+Thus \(\lambda^{2p}=1\), hence \(\lambda^p=1\) in characteristic two. Its order is exactly \(p\). The polynomial \(P_t\) has no common root with \(P_r\) if \(p\nmid t+1\). Bézout and Cayley–Hamilton now give invertibility of \(P_t(A)\), even in the presence of repeated roots of \(P_r\).
+
+The two shores of the path have size \(r/2\), and their cross-adjacency matrix is triangular with unit diagonal after ordering the alternating sites along the path. Under a uniform word the phase average is \(2^{-r/2}\), by summing the characters over one shore first. The final acceptance is exactly \((1-2^{-r/2})/2\), strictly between \(1/3\) and \(1/2\). For \(p=3\) put two disjoint length-two factors on four sites and take their XOR. When \(3\nmid t+1\), both measured pairs are uniform independently and the answer is one with probability \(3/8\). For \(p=2\), if \(t\) is even a single nonconstant linear phase bit leaves the final one-qubit distribution uniform. Its reread accepts with probability \(1/2\). This proves each necessary prime divisor. It leaves sufficiency of the divisibility condition open.
+
+For an elementary size bound put \(M=2\lfloor(m+1)/2\rfloor\). The central binomial coefficient is at least \(2^M/(M+1)\) and divides \(\operatorname{lcm}(1,\ldots,M)\). Indeed each summand of its prime valuation \(\lfloor M/p^j\rfloor-2\lfloor M/(2p^j)\rfloor\) is zero or one. Only primes at most \(\sqrt M\) can contribute extra powers beyond the primorial, and they contribute at most \(M^{\sqrt M}\) in total. Thus \(t+1\) must be at least \(2^M/((M+1)M^{\sqrt M})\). Applying the bound first at a shorter width shows that a missing prime of size \(O(1+\log(t+2))\) suffices for any polynomial schedule at all large \(m\). Testing successive primes and evaluating the selected path table requires polynomial time in the stated input model.
+
+**The actual clock.** At \(t=m\), every even \(m\ge2\) has the linear half-completion. At odd \(m\ge5\), the path on \(r=m-1\) sites works even without primality. At time \(r\), Cayley–Hamilton gives \(P_r(A)=0\). The \(r\) independent stabilizers are diagonal there and therefore fix one basis word. One further application of the same phase and full Hadamard gives a uniform distribution on the path. At \(m=3\), the bit string `00000111` in increasing address order gives \(27/64\). At \(m=1\) all four tables are gapped and the bit can be computed by reading them. This treats every width.
+
+Direct integer gate simulation exhausts all 65,536 four-bit-address tables and all smaller ones. For \(m=1,2,3,4\) the numbers in the forbidden open interval are \(0,6,34,34{,}752\); the exact midpoint counts are \(0,6,0,6{,}174\). Separate tests follow the explicit path and linear tables through width 14, perform 61,470 binary polynomial coprimality checks and 3,436 path matrix rank tests, and check 174 prime witnesses through all original gates. An adversarial long clock \(t=200{,}560{,}490{,}129\) satisfies the prime tests through 31. The 36-site path for prime 37 on 257 address bits has verified formula \(262143/524288\). This last evaluation uses the proved formula. [Actual gate arrays, exact arithmetic and prime tests](../experiments/check_prime_period_obstructions_on_one_repeated_quantum_table.py)
