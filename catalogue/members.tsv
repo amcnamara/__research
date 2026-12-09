@@ -12439,3 +12439,10 @@ experiments/joining_planar_sat_ground_counts_at_received_cuts.py	947
 experiments/check_joined_planar_sat_boundary_multiplicities.py	947
 lean/PlanarPieceBoundaryEnergy.lean	947
 decision/join-received-planar-ground-counts-across-small-interfaces	947
+branches/reflections-and-adaptive-reads-of-one-quantum-oracle-table.md	085
+branches/naming-repeated-oracle-reads-by-simulating-sparse-clifford-completions.md	085
+experiments/sparse_clifford_oracle_reader.py	085
+experiments/reflections_on_a_shared_quantum_table.py	085
+experiments/check_sparse_clifford_oracle_reader.py	085
+decision/find-adaptive-shared-table-reads-from-sparse-clifford-completions	085
+passage/40e1ce5859b49eb0	085

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 085. Query hybrid bounds put positive weight on a new cell of one fixed actual certificate whenever a sparse completion predicts the wrong answer. Clifford propagation with logarithmic extra workspace gives an exact finite sum for every candidate address, including relative phases between different query times. The resulting uniform reader corrects two wrong predictions on a 40-bit reflected walk. [Sparse-reference theorem](../branches/naming-repeated-oracle-reads-by-simulating-sparse-clifford-completions.md) · [Optimal reader for the growing signed reflection](../branches/reflections-and-adaptive-reads-of-one-quantum-oracle-table.md)
+
 Family 947. Condition on the original port spins of acquired planar pieces, count the union of their minimizing charts, and join those counts on the contact tree. One uniform-spin arm restores the whole ordinary temperature law, including excited states. [Proof, implementation and original checks](../branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md)
 
 Family 040. Two protected complete rows let every reported three-column maximum choose a charged exterior deletion until only a pendant edge remains. Nine labelled subgraphs then force five further decreases. The complete-column composition gives 32 or more changes on the six-by-six host and fixes the gate count at six. [Proof and circuit replay](../branches/three-column-decreases-of-named-maximum-matchings.md)
