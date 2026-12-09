@@ -44,6 +44,8 @@ Family 040. Removing reported edges on all deficient inputs gives an inversion l
 
 Family 040. A single balanced-split selector limits every two-square side-six chain to 27 decreases. Over 786,432 cross-deletion subsets and all 4,096 six-by-two graphs the checker prices the prefix and the narrow rectangle. [Independent maximum-matching audit](../branches/cross-edge-deletions-between-two-maximum-matching-obstructions.md)
 
+Family 040. Opposing matching and clique outputs give a raw decision tree with one final crossing query. The all-side joint inversion formula uses full degree of bipartite perfect matching and an explicit one-coordinate circuit. Four Lean declarations check the interval and capacity implications. [Joint certificate audit](../branches/bracketing-a-missing-matching-and-a-hall-clique-on-positive-permissions.md)
+
 Family 040. A common graph completion contains all positive outputs of the partial-rail matcher even on NO inputs. Positive row coverage consequently returns either a complete named witness or all zero at the same exact inversion cost. [Total output and incidence checks](../branches/total-named-matching-search-by-positive-row-coverage.md)
 
 Family 040. Reversing the sort of the greedy cycle flags and propagating parity supports on the remaining forest gives both rails of a graph preserving every perfect matching. The uniform gate count attains the earlier face-chain lower bound at every side. [Bounded-component starting point](../branches/graphic-nullity-gates-for-bipartite-matching-witnesses.md) · [All-side proof](../branches/optimal-shared-inversions-for-matching-by-forest-parity.md)
