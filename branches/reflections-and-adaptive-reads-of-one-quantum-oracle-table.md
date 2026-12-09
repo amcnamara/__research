@@ -32,4 +32,6 @@ The independent review at `3efe7ee7` proves that an all-table gap at width \(m\g
 
 The original checker enumerated 1,020 decision values on the physical restrictions, computed 220 reflected probabilities as exact rationals, and obtained a definite decision with 97 actual reads of a 100-bit address table. Its largest observed wrong-answer probability was \(655/8192\). The bound on every table follows from the norm estimate above. [Executable gate and read checks](../experiments/reflections_on_a_shared_quantum_table.py)
 
+The same reflection circuit also admits a generic deterministic reader that receives just the gate list and ordinary access to the table. It constructs the next useful addresses by simulating sparse completions. [Uniform reader for all gapped repeated-table Clifford circuits with logarithmic extra workspace](naming-repeated-oracle-reads-by-simulating-sparse-clifford-completions.md)
+
 Neither family separates uniform deterministic and quantum polynomial time relative to an auxiliary oracle. The reflection walk meets the every-table premise and has an optimal adaptive reader. The full-transform candidate admits legal tables with no decision gap. Both project objectives remain open. [Conditional separation criterion](a-robust-quantum-oracle-separation-would-decide-the-conditional-objective.md)
