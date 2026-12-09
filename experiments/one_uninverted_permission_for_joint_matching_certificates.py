@@ -43,7 +43,7 @@ def optional_joint_words(n, unresolved=None):
         perfect = c.one, c.zero
         for i in range(n):
             perfect = meet(c, perfect, any_pair(c, matched[i*n:(i+1)*n]))
-        vertices = cover_clique(c, n, positive, negative)
+        vertices = cover_clique(c, n, positive, negative, matched=matched)
         return perfect, matched, vertices
 
     (pm0, hall0), match0, vertices0 = endpoint(c.zero, c.one)
