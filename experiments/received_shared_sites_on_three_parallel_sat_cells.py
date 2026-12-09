@@ -28,6 +28,7 @@ def orient(banks, first):
 
 
 def parse_cells(native, addresses, incoming):
+    addresses = tuple(addresses)
     if len(native.rows) != 33 or set(addresses) != set(range(33)):
         raise ValueError("the three-cell receiver requires all 33 distinct retained pivots")
     records = native.restriction(addresses)
@@ -80,7 +81,7 @@ def parse_cells(native, addresses, incoming):
         raise ValueError("the layout has a pair-only first-site overlap")
     aligned = []
     shared_order = None
-    for first, _, cell in groups:
+    for _, _, cell in groups:
         order = tuple(frozenset(i for i,_,_ in bank) & common
                       for bank in (cell.bijection[:15],cell.bijection[15:]))
         if shared_order is None:

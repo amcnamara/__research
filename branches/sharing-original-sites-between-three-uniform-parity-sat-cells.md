@@ -38,3 +38,19 @@ Each numerical instance supplies positive rational masses \(v_t\) and sixteen no
 The receiver takes numbered clauses, the retained addresses and a complete incoming word. It obtains pins from the same greedy center and identifies each first roster by its four contacts with the pins. It verifies the four free sign patterns, the three private partner groups and the signed orientation of every shared site. For full overlap the twelve contact rows have the same first roster. Four are charged to each free packet and all twelve are checked. The receiver recognizes the three-way intersections even when their columns of incidences have size less than thirty. For every proper nonempty overlap, changing one common bit and one private bit in each first group preserves every measured parity and changes the shared parity. Conditioning on a separately fixed shared parity would change the experiment. [Signed receiver and complete-word sampler](../experiments/received_shared_sites_on_three_parallel_sat_cells.py)
 
 The test uses both original printers at 18,810 and 24,750 clauses. It checks each physical word by evaluating the literal clauses, all ninety pins and every measured parity. It also constructs a zero-loss comparison directly from the received signs and an attainable word on each side of the strict threshold at both parities. The scope is the displayed connected signed construction. Incidence in a full compiled reduction is open. [Fixtures, input hashes and whole-word checks](../experiments/check_shared_first_sites_on_numbered_parallel_sat_cells.py)
+
+## Which placements cross two thirds?
+
+Let \(H=h_0+h_1\) and \(a=\min(h_0,h_1)\). The following are all the possible smaller-bank sizes for which the final word can pass with probability at least two thirds. Monotonicity extends the first row to every smaller total and the last row to every greater total.
+
+| Total shared sites \(H\) | Successful \(a\) at even parity | Successful \(a\) at odd parity |
+|---:|---|---|
+| 14 | All 0 through 7 | All 0 through 7 |
+| 15 | 2 through 7 | 1 through 7 |
+| 16 | 5, 7, 8 | 2 through 8 |
+| 17 | None | 8 |
+| 18 | None | None |
+
+The first placement that fails is at fifteen shared sites for either parity. Every placement fails from seventeen sites at even parity and from eighteen sites at odd parity. At sixteen sites, moving one shared name toward a more balanced split can change the even verdict in either direction. The exact optima at \(5+11\), \(6+10\) and \(7+9\) are \(89702925/134217728\), \(357735235/536870912\) and \(89709451/134217728\). The middle one is about 0.666334. The two neighbors both exceed 0.66833. All three inputs have the same cardinalities of every whole first roster, private partner and common roster. [Complete placement census and three physical comparisons](../experiments/check_placement_of_shared_sites_at_the_parallel_sat_cutoff.py)
+
+The two programs verified 76 decisions at 38 unordered placements in the transition region. Three nontrivial conditional optima were solved independently by exact linear rational arithmetic, and damaged certificates were rejected. On eight actual placements and both encodings, 480 output words were scored, including a positive-mass passing and failing word for each parity. The deterministic signed section scored zero throughout, compared with incoming scores of 153 and 141. The earlier whole-group reader returned zero at both endpoint layouts and rejected every proper nonempty overlap at its thirty-site incidence test. Changing two shared literal signs in just one cell preserves its prescribed vulnerable parity but violates the common-frame premise. Both altered encodings rejected this case. [Placement and sign checks](../experiments/check_placement_of_shared_sites_at_the_parallel_sat_cutoff.py)
