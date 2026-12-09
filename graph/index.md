@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. Contracting a public matching of size n−1 gives positive directed nonreachability marks. Their paid complements provide a true named Hall cut and its original SAT assignment. A prefix of single-edge deletions forces the optimal inversion count under every tie choice. [Installed cut, exposure cost and raw tests](../branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
+
 [Planar repair of acquired pivot frames](../branches/planar-frustration-in-recovered-sat-pivot-frames.md) combines the pivot–pair rectangle decoder, the earlier active-edge price and a weighted dual join. A signed linear identity for the difference of the two fixed-pivot losses supplies the component balancing step. The full unrestricted ordinary row-syndrome matroids in the growing controls have a cographic nonplanar minor.
 
 Family 947. The finite shared-bank packing tables supply the conditional private laws. Their strictly additive native verdict on two selected pairs reduces the sharp finite public-source cost to a capped-simplex dot product on each shared assignment. [Proof and native controls](../branches/common-fair-coins-for-two-received-sat-block-laws.md)

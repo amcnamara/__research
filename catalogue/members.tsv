@@ -12566,3 +12566,8 @@ experiments/hall_runs_on_ordered_triangular_blocks.py	040
 experiments/check_hall_runs_on_ordered_triangular_blocks.py	040
 lean/HallCliqueConnectedFamilies.lean	040
 decision/hall-witness-switches-on-ordered-triangular-block-hosts	040
+branches/naming-a-hall-cut-with-one-public-unmatched-pair.md	040
+experiments/naming_hall_cuts_with_one_unmatched_pair.py	040
+experiments/check_named_hall_cuts_with_one_unmatched_pair.py	040
+lean/HallCutOnInstalledPairs.lean	040
+decision/naming-a-hall-cut-with-one-public-unmatched-pair	040

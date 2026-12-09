@@ -1,5 +1,7 @@
 # Research state
 
+With n−1 public missing pairs installed, naming a Hall clique from all remaining positive cross permissions takes exactly ceil(log₂ n) shared NOTs in polynomial size. Contracting the pairs gives a zero-NOT decision. The same search budget survives hidden pair locations with unrestricted size on the promised union. One positive unexposable-row test already needs exponentially many gates there. [Named outputs and original clause tests](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
+
 **December 9 · Frustrated planar SAT pairs.** A connected received pivot–pair frame can certify both original words despite inconsistent exterior differences in both gauges. The active signed multiplicities price the exact sum at fixed pivots. Balancing the component orientations can reduce the worse loss. A growing fully frustrated grid tolerates one corrupted observation per pivot. [Theorem and complete replays](branches/planar-frustration-in-recovered-sat-pivot-frames.md)
 
 With the complete conditional block laws fixed at every named shared pattern, the even 11+15 SAT file needs five additional fair bits to reach two-thirds passage and the odd 6+10 file needs three. Exact synchronization on the odd file costs thirteen. Both original numbered formats have a deterministic zero-loss word. [Sharp thresholds and native returns](branches/common-fair-coins-for-two-received-sat-block-laws.md)

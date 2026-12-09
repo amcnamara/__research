@@ -1,5 +1,7 @@
 # Research strategy
 
+Use directed nonreachability marks when a near-perfect missing matching is public. Inverting the sum of their marks costs one shared decoder. Without pair locations, the same canonical alternating set is definable from row exposures, but any single such predicate computed wholly by positive gates has the monotone perfect-matching size barrier. [Installed and unnamed comparison](branches/naming-a-hall-cut-with-one-public-unmatched-pair.md)
+
 **December 9 · Price the two actual SAT orientations.** On planar exterior supports, fit both observed pivot frames and solve the weighted signed cut on the retained active occurrences. A subset-sum computation pays the worse orientation over the zero-net component flips of a minimum cut. On joined positive-weight supports the two-word guarantee of such flips requires a separate test. [Planar price and its scope](branches/planar-frustration-in-recovered-sat-pivot-frames.md)
 
 When pricing common randomness between two SAT blocks, verify the strict verdict on every pair of supported original costs. When passage requires both flags, a finite public alphabet reduces to conditional product probabilities with prescribed means. Conditioning on the full shared pattern preserves the resource count even when both blocks observe its fifteen named bits. [Conditional optimization](branches/common-fair-coins-for-two-received-sat-block-laws.md)
