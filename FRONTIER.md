@@ -206,6 +206,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+Family 947 has a constructive price for changing the within-spin naming law. At registered repetition the signed-input intervention costs less than N/350+O(1) bits of relative entropy, while constant passage needs linear cost on typical pins. The optimal exponent for that known signed source remains open. [Exact envelopes and controls](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
+
 For every simple connected cubic host of the two-transfer SAT cell, the clauses determine a matching deficiency and a named old word. Writing the deficiency as d, host size as k and repetition as u, the word passes at ud/k ≤ 1600. At ud/k ≥ 7100 every coordinatewise common point-label exterior fails. A fixed positive density of unmatched cells and unbounded raw width are compatible with a strict improvement over packing extensions. The all-YES constructor and general Boolean exteriors remain open. [Proof at the original verifier](branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)
 
 The hidden row-degree test now has a direct fixed file, a splitter portfolio, and a same-input separation on the original numbered host. A four-switch repair preserves every named shore degree. An ordinary threshold output unit failed on two matching negatives and has a concrete failed resolvent on a satisfiable prefix. Polynomial single-file size for a growing middle histogram with more general auxiliary clauses remains open. [Proof and original comparisons](branches/one-protected-matching-proof-from-an-unlabelled-row-degree-histogram.md)

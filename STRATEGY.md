@@ -1,5 +1,7 @@
 # Research strategy
 
+Distinguish free-spin selection using observed pins from inspecting the within-fiber naming tape. On the known signed cubic planar source the acquired sparse bias changes passage at fixed spins, and yields a uniform-lift passage lower of 2^(−N/350−O(1)) on typical registered pins. A short-repetition frozen frame can still defeat every free law. [Entropy price and acquisition](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
+
 For a recovered signed pivot frame, score the two physical orientations separately along the sorted and planar vertex orders. Repeated edge weights enter both the cost and the balance of the planar separators. A 2,462-pivot test changed the minimum-join pair from 8,700/0 to 0/4,227 on the weighted order, with an earlier 0/0 name prefix. This supplies a sufficient growing-family guarantee under measured load and field hypotheses. [Proof and comparison](branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
 
 For the ordinary planar reference, carry both endpoint bits and all twelve-site multiplicities around cyclic piece contacts. On alternating diamonds, opening any seam and retaining the proposed ports during filtering costs more than \(2^{13N}\) draws at registered strength. A direct width-three solver works on those thin rings. The separate grid-ring comparison gives a growing advantage over the whole-graph fallback. [Proof and comparisons](branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)

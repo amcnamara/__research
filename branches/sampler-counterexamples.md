@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Two registered signed 921-pivot prism files keep the observed pins, all coherent spins and retained errors fixed. Biasing the within-fiber names changed 2724 to 2509 and 2668 to 2539 at cutoff 2590.3125. On the separate short prints the frozen pins alone forced 262 and 260 at 227.8125. [Typical frame, entropy price and antipodal controls](the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
+
 A unique minimum signed join on a connected chain of damaged squares costs 435m/0 at cutoff 421.875m, even after optimizing the pivots and flipping independent components. A planar sweep makes both words pass on the growing family. On a shuffled one-tile input every name prefix from four acquired or constant starts missed simultaneous passage, the geometric order gave 0/3, and the two earlier product orders also passed. [Two complete word scores](two-native-sat-orientations-from-a-planar-vertex-order.md)
 
 At one fixed planar SAT pin frame, independent even changes of the free physical literal signs preserve every retained signed parity and weight. The best fixed exterior at the two-vertex control passes on at most 1.29% or 1.49% of its gauges by printer, granting private optimization. The signed repair and a reader using eight exact losses each return a passing word. [Distinct binary, numerical and membership costs](how-many-signed-clause-answers-buy-a-passing-planar-sat-word.md)

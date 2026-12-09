@@ -1,5 +1,7 @@
 # Research state
 
+On one typical set of registered planar SAT pins, every post-observation spin policy has exponentially rare native passage with uniform names. Biasing one consistently signed site on an independent quarter of the free vertices preserves every spin and passes with high probability for less than N/350+O(1) relative-entropy bits. Two signed prism words crossed the native cutoff after exactly two free-site edits. [Law and complete replays](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
+
 On the original signed thirty-row SAT stars, a planar graph of net active requests gives two passing complementary exterior words when the measured conflict, omitted edges, ordering width and full site fields satisfy 8B + 16k + 24W + 12h < 15P. Recursive separators give W < 12 times the Euclidean norm of the kept site loads. The actual registered high-degree socket graph exceeds the planar edge bound. [Two-word constructor and scope](branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
 
 Family 947. The ordinary buffered SAT source now admits exact conditional draws on its measured two-edge-cut cactus, including disconnected induced classes and repeated contacts at one original spin. On 492 old sites it returned the exact whole-graph count at local price 5 versus 4,674. All four registered words on the three-diamond ring passed the original threshold. [Cyclic source and verifier](branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)

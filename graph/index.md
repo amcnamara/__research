@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The signed 29-lane moment, disjoint coverage of 5R pivots at independent vertices, and two bundle concentration bounds give a uniform high-passage intervention. Binary event entropy transfers its cost back to a lower bound for honest naming in every spin fiber. Five repetition bounds are kernel checked. [Observed-pin audit](../branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
+
 Family 036. The planar signed-cut minimum and two full literal fields give a bound on the worse complementary native word along any vertex order. A planar cost separator with original incident net loads and squared balance weights supplies the required single order. Omitted net weight is charged once and every signed field survives. [Proof, executable and exact normalizations](../branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
 
 Family 947. The received boundary-spin tree result extends to two-edge-cut cacti. The local gauge and multiplicity tables feed width-two elimination and one global thermal correction. The alternating signed ring gives an exponential price for discarding any seam and trying to restore its ports by rejection. [Cyclic interface proof](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
