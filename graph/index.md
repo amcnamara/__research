@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 1794. Equal coordinates of the full three-shore SAT incidence kernel expose a hidden cubic matching after neutral ports are wired over two trees. Every projected maximum misses a double pair needed by an exact word in each locally correct cell. Counting the affected endpoints gives a stable lower bound on the original repeated verifier, including suboptimal pairings and off-pair choices. [Proof and named comparisons](../branches/recovering-a-hidden-matching-from-three-shore-sat-incidence.md)
+
 Family 040. On side-four cross permissions, the 13-edge Hall host and joint constraints on aligned two-edge deletions force nine named runs. A four-NOT upper returns zero on each negative input and complete original SAT words on the positive controls. [Small certificates and alignment proof](../branches/four-inversions-to-name-a-side-four-hall-clique.md)
 
 Family 036. The whole-pivot variance bound extends from independent classical seeds to independent multipartite states using local spectral effects. It prices optimized exterior proposals on the registered source and shares the existing perfect fallback. This joins the classical pivot-source argument to the separate compact-print bipartite-source comparison. [Measurement proof](../branches/independent-entangled-pivot-sources-at-the-registered-sat-degree.md)
