@@ -1,5 +1,7 @@
 # Research state
 
+On the original cubic planar SAT print, typical observed pinned names make the ordinary uniform lift pass with probability exp[−Θ(N)], uniformly over free parities chosen after seeing the pins. At the same pin and free parities the signed alignment of the free names attains the entire frozen cost. Both previous registered failures, 294,690 and 292,359, reduce to the true optimum of 984 on each printer. The exact reference draw and deterministic passing word have different named laws. [Observed frames, native costs and conditional probabilities](branches/native-passage-on-observed-planar-sat-frames.md)
+
 **December 9 · Correcting corrupted signed rows.** From the numbered SAT clauses, one verified rectangle per pivot–pair incidence corrects adversarial errors with maximum degree one or two on each side using six or twelve vertices per side. Both original words then lose at most one or two rows per pivot. A connected family gives a perfect word and a companion of loss at most one per pivot. [Proof and native controls](branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)
 
 ## December 9, 18:00 UTC · First hourly audit of the shared-table run

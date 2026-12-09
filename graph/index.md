@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Average the minimum conditional mixed-star price over each measured pin parity, then bound deviations over the independent pinned triples and the independent free bundles. Directly extract the two extremal spin assignments using the ratio 2³⁰ between the exceptional pin and ordinary edge coefficients. Native alignment reaches the exact residual frozen cost on each received print. [Proof and literal checks](../branches/native-passage-on-observed-planar-sat-frames.md)
+
 The original signed-fork verifier and named parity-path reader feed the [pivot–pair rectangle correction](../branches/repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md). Its local bounded-corruption estimate restores the signed row targets; binary elimination and true pivot recompletion then produce both full assignments. An exterior parity cycle supplies an independent consistency condition.
 
 The [side-four Hall lower and selector](../branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md) use the positive permission relation of `02080cd3`. Full predecessor constraints refute all eight-run selectors. The rank recurrence, an explicit nine-run table and shared level flags compile the attaining circuit. Both its vertex rails and its printed permission witnesses were independently scored.

@@ -12450,3 +12450,9 @@ branches/four-inversions-to-name-a-side-four-hall-clique.md	040
 experiments/check_four_inversions_for_a_hall_clique.py	040
 lean/HallCliqueAlignedPunctures.lean	040
 decision/naming-only-the-hall-clique-on-four-by-four-cross-permissions	040
+branches/native-passage-on-observed-planar-sat-frames.md	947
+experiments/pricing_observed_planar_sat_frames_at_the_native_verifier.py	947
+experiments/check_observed_frames_and_native_passage_on_joined_sat_inputs.py	947
+experiments/check_exact_native_passage_on_two_planar_vertex_bundles.py	947
+lean/ObservedPlanarFramePrice.lean	947
+decision/native-passage-and-spin-extrema-on-the-observed-planar-frame	947
