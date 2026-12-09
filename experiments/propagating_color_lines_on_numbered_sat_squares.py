@@ -48,7 +48,7 @@ def endpoint_tables(vertices,squares):
     return {v: tuple(sorted(d)) for v,d in domains.items()},tables
 
 
-def independent_endpoint_word(domains,tables,record=None):
+def independent_endpoint_word(domains,tables,record=None,*,fit_tables=None):
     binary = sorted(v for v,d in domains.items() if len(d) == 2)
     indices = {v: i for i,v in enumerate(binary,1)}
     free = {v for v,d in domains.items() if len(d) > 2}
@@ -85,7 +85,9 @@ def independent_endpoint_word(domains,tables,record=None):
     n = len(binary)
     maximum = max(map(len,clauses),default=0)
     heads = 0
-    if maximum <= 2:
+    if fit_tables is not None:
+        bits = fit_tables(n,tests)
+    elif maximum <= 2:
         selected = solve_binary(n,[(row[0],row[-1]) for row in clauses])
         if selected is None:
             raise ValueError("the projected binary clauses are inconsistent")
@@ -115,10 +117,10 @@ def independent_endpoint_word(domains,tables,record=None):
     return word
 
 
-def forced_functionals(marks,record=None):
+def forced_functionals(marks,record=None,*,fit_tables=None):
     vertices,squares = square_presentation(marks)
     domains,tables = endpoint_tables(vertices,squares)
-    colors = independent_endpoint_word(domains,tables,record)
+    colors = independent_endpoint_word(domains,tables,record,fit_tables=fit_tables)
     if record is not None:
         observed = defaultdict(set)
         for s in squares:
@@ -130,13 +132,15 @@ def forced_functionals(marks,record=None):
     return complete_square_colors(marks,squares,colors)
 
 
-def forced_fork_word(counts, record=None):
+def forced_fork_word(counts, record=None, *, fit_tables=None):
     def solve(formula):
         data = read_domains(formula)
         if data is None:
             return None
         names,fixed,equations,holes = data
-        point = measured_color_solution(equations,holes,forced_functionals,record)
+        def solve_colors(marks,details):
+            return forced_functionals(marks,details,fit_tables=fit_tables)
+        point = measured_color_solution(equations,holes,solve_colors,record)
         return lift_fork_bits(formula,names,fixed,point)
     return extend_fork_assignment(counts,solve)
 
