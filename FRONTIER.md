@@ -38,6 +38,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+All three global matching ranks grow on a connected received cubic source with affine local tables of rank two. The new reader also handles the mixed ternary/binary family, whose opposite signing has exactly two faulty source elements per frustrated triangle under arbitrary selections. On the 2,254,500-row regular YES input the two complete native words cost zero versus the earlier greedy 360. The small global rank solver also returns zero there. [Proof, signed comparison and cutoff scopes](branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
+
 The constructive matching reader now covers logarithmic binary color rank. Two mixed cells give equal projected graphs on opposite promises and an exact source loss of two per pair on NO. Their fifteen-copy verifier has the smaller regular loss gap 1/50,640. Acquisition on the unrestricted hard matching input remains open. [Input, controls and gap](branches/independent-color-parities-in-a-received-three-shore-sat-matching.md)
 
 Exact scrambled-bank calibration now admits concrete passing SAT repairs on a 54-pivot K5 where the elementary cost estimate is inconclusive. The one-corruption examples still pass with the earlier clean word and a blind single-omission refit. A robust extension would need an acquired signed frame at a genuinely positive error density and new verifier coverage. [Constructive bound and both controls](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+**Attained color profiles of projected matching components** extends [global parity rank](../branches/independent-color-parities-in-a-received-three-shore-sat-matching.md) and [affine boundary lifting](../branches/fourth-site-sign-profiles.md). Local enumeration and simultaneous isolation produce actual named matchings for every affine point. A connected cubic input separates all three global ranks from local rank two, while a one-cell three-point table defeats the hull. [Proof and complete SAT words](../branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
+
 Projected signed square constraints feed one blossom through fixed-parity ternary tables of read degree two. A zero matching extends through the old signed rings and both native printers; disjoint damaged regions give a constant proper gap under reversed right incidences. Measured donor alignment independently bounds the earlier calibrated bank. [Proof and dependencies](../branches/matching-the-projected-tables-of-signed-sat-squares.md)
 
 Family 040. Reversing the sort of the greedy cycle flags and propagating parity supports on the remaining forest gives both rails of a graph preserving every perfect matching. The uniform gate count attains the earlier face-chain lower bound at every side. [Bounded-component starting point](../branches/graphic-nullity-gates-for-bipartite-matching-witnesses.md) · [All-side proof](../branches/optimal-shared-inversions-for-matching-by-forest-parity.md)

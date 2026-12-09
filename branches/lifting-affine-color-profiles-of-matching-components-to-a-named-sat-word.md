@@ -44,4 +44,6 @@ To reverse one constraint in each three-cell ring, swap the color on the even-po
 
 On the positive three-cell input the inverse decoded 2,254,500 switched, permuted signed rows. The earlier greedy word lost 360 on both complete layouts, with 42,835,500 bare rows and 56,362,500 decorated rows. The component reader used local rank two and 14 trials, then returned zero in both layouts. On this small positive control the global rank of four is also affordable and the earlier global solver finds a perfect word. The two growing positive families establish the rank separation. On the regular image here the smaller family-specific NO cutoff is 30 for three cells. Both zero and 360 are below one-sixteenth of the regular signed rows.
 
+On the independently switched negative three-cell image the older greedy word lost 90 on both 42,835,500- and 56,362,500-row layouts. Both matching solvers certified infeasibility. Its lower bound of 30 follows from the two unavoidable faulty elements on the source and the fifteen separate copies.
+
 The general acquisition of a passing SAT word remains open.

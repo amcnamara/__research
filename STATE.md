@@ -1,5 +1,7 @@
 # Research state
 
+The three-shore SAT reader now computes the attainable color profiles of each allowed bipartite matching component and returns their named lifts. A connected cubic family has global ranks \((2k-2,8k-2,k-1)\) and local rank two. At 24 cells the component word lost zero and the earlier flow word lost 336 on the same 3,240 rows and both direct native formats. On a separate supported folded packet the earlier word also passed. [Profile acquisition and exact comparisons](branches/lifting-affine-color-profiles-of-matching-components-to-a-named-sat-word.md)
+
 On a growing signed cubic SAT source, one perfect matching of the recovered ternary tables gives two original zero-loss words. Every arbitrary proper word on the opposite sign loses at least a 1/94,680 fraction. The finite original files separate the exact reconstruction from several earlier passing proposals, including the bank at 12,040 failures per word. [Construction and both verifier scores](branches/matching-the-projected-tables-of-signed-sat-squares.md)
 
 A uniform circuit of size $O(n^5)$ now returns a named perfect matching from ordinary bipartite adjacency bits with exactly $\lceil\log_2((n-1)^2+1)\rceil$ shared NOTs, meeting the unrestricted-size lower bound for every side. At side 12 it emits 1,981,737 gates including seven NOTs. All 121 successive deletions of an edge it reported produced verified replacement matchings. [Theorem, circuit and full words](branches/optimal-shared-inversions-for-matching-by-forest-parity.md)
