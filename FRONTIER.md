@@ -54,6 +54,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The connected degree-two cycle now has one protected stock file, with the 50 chosen pivot identities archived. The constructive result includes exact nonuniform row counts and the side-four one-extra-edge control. The upper-bound input family and arbitrary unpaired graphs remain open for a universal file. [Known row counts in the original sign packets](branches/a-protected-alternate-pivot-file-for-known-matching-row-degrees.md)
+
 Three real, injective matching choices survive the full-weight filter. Their three labelled public layers can be recognized and compared using only the incoming partitions. The aligned bipartite SAT reader is exact. The actual 18-choice reader cost 120 on a scrambled misaligned positive with a unique common matching, and the prior greedy word cost 990. These are exact or smaller-gap comparisons; both already clear one-sixteenth. [Signed layer result and both comparators](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)
 
 The protected degree file covers every triangular relabelling with no input or proof deletions. The literal checker also accepted all 36 one-extra-edge exceptions at side three, but rejected the side-four identity with edge (1,2) added. The issued exact-row-degree test concerns alternate pivots and a fixed matching circuit. [Degree theorem and actual files](branches/one-protected-stock-file-from-both-shore-degree-thresholds.md)
