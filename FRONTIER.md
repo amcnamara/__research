@@ -44,6 +44,8 @@ The second iteration gives a uniform deterministic simulation under P = BQP at D
 
 ## Sustained bipartite matching assignment
 
+**Two-sign named certificates at `c366235e` and `f8149107`.** All sides have exact polynomial-size selectors under all three tag and padding conventions. With four vertices on each shore the rising-tag free-field selector needs four inversions and the zero-field selector needs five. Side twelve needs eight in both conventions. The pure three-versus-four Hall-only question on four vertices per shore remains a different finite problem. [Full-input joint theorem](branches/one-circuit-for-both-named-matching-and-hall-certificates.md)
+
 **Actual Hall-clique names at `759081d2`.** At side 17 the positive-permission circuit uses eight NOTs and 254 rank levels. At side three the exact three-NOT budget includes all named SAT bits on either padding. A common supplied maximum matching on two hosts can require different unique vertex words. The full fixed-host optimum at side four lies between three and four NOTs. [Heavy-vertex reconstruction and original words](branches/naming-a-hall-clique-on-positive-cross-permissions.md)
 
 **Maximum-cardinality output at `80ad6795`.** Both sides of the inversion bound coincide at eight for side twelve and on an infinite family where perfect matching or zero uses one fewer. On every three-by-three matrix a three-NOT selector returns an actual maximum. A uniform construction at the smaller budget remains open on the other sides where the general integer bounds differ. [Deficient inputs and signed circuit](branches/the-inversion-price-of-a-maximum-cardinality-bipartite-matching.md)
