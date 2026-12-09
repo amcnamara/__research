@@ -49,7 +49,18 @@ theorem actual_ring : report true = (-241,105378373008) ∧
 theorem disjoint_ports : (List.range 64).all (fun i =>
     !((value true i).1 == -241 && (value false i).1 == -227)) = true := by decide
 
+/-- Either retained seam adds twice its own hot bit after a constant. The empty
+port is uniquely optimal with both seams and loses a full unit whenever any is removed. -/
+private def hotCost (mask state : Nat) : Int :=
+  hot[state]!.1 + 2 * Int.ofNat ((mask % 2)*(state % 2) + (mask / 2)*(state / 2))
+
+theorem every_opening : (List.range 4).all (fun s =>
+    (s == 0 || hotCost 3 0 < hotCost 3 s)) = true ∧
+    (List.range 3).all (fun m => (List.range 4).any (fun s =>
+         hotCost m s + 1 ≤ hotCost m 0)) = true := by decide
+
 #print axioms join_best
 #print axioms actual_ring
 #print axioms disjoint_ports
+#print axioms every_opening
 end CyclicPlanarPortMultiplicities

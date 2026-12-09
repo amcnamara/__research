@@ -17,6 +17,8 @@ from check_odd_planar_reference_sectors_and_original_sat_words import make_law, 
 from check_ordinary_buffered_fiber_on_received_sat_printers import errors_at
 from check_original_vertices_after_uniform_planar_sat_buffer_sampling import local_prices
 from contracting_clean_phases_in_buffered_planar_sat import fill_order
+from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
+from included_rows_at_one_common_sat_temperature import grid_weight
 from joining_cyclic_planar_sat_piece_interfaces import CyclicSpinLaw, NumberedCyclicSAT, PieceCactus
 from joining_planar_sat_ground_counts_at_received_cuts import JoinedSpinLaw, PieceTree, cut_partitions
 from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
@@ -37,12 +39,12 @@ def port_tuple(join, old):
     return tuple(sum(((old >> v) & 1) << j for v, j in p.port_index.items()) for p in join.pieces)
 
 
-def total_by_ports(join, *, omit=None):
+def total_by_ports(join, *, omit=()):
     totals = {}
     for states in product(*(range(len(p.values)) for p in join.pieces)):
         terms = [p.values[s] for p, s in zip(join.pieces, states, strict=True)]
         terms.extend(join.seam_price(a, b, states[a], states[b]) for a, b in join.tree.edges()
-                     if tuple(sorted((a, b))) != omit)
+                     if tuple(sorted((a, b))) not in omit)
         totals[states] = sum(e for e, _ in terms), prod(c for _, c in terms)
     return totals
 
@@ -85,9 +87,14 @@ def check_ports():
             if len(graph) == 12:
                 assert not PieceTree(law, "two-edge cuts", classes).pieces
                 assert len(incumbent.join.pieces) == 1
-                opened = minimizing_law(total_by_ports(join, omit=(0, 2)))
+                opened = minimizing_law(total_by_ports(join, omit={(0, 2)}))
                 tv = sum(abs(truth.get(s, 0) - opened.get(s, 0)) for s in truth.keys() | opened.keys()) / 2
                 assert tv == (1 if field else Fraction(33, 34))
+                if field:
+                    q = grid_weight(COLD_CELL)**(2*law.N+31)
+                    open_count = 554872233690
+                    lower = Fraction(join.count, join.count+(1 << law.N)*q) * open_count / ((1 << (law.N-12))*q)
+                    assert 2**3718 < lower < 2**3719
                 print("three diamonds, field, exact floor and count, closed/open port supports, TV",
                       field.bit_count(), join.floor, join.count, len(truth), len(opened), tv, flush=True)
             if len(graph) == 14:
@@ -102,6 +109,50 @@ def check_ports():
             cases += 1
     print("cut partitions and fields, enumerated old words and distinct exact joint sectors",
           cases, words_checked, states_checked, flush=True)
+
+
+def alternating_ring(length):
+    if length % 2 or length < 4:
+        raise ValueError("the alternating ring requires even length at least four")
+    graph = joined_diamonds(length)
+    high = {v for v in graph if (v//4) % 2 == 0}
+    field = sum(1 << v for v in high)
+    reversed_ports = (1, 0, 7, 8, 9, 10, 11, 2, 3, 4, 5, 6)
+    reflected = sum(((37 >> i) & 1) << j for i, j in enumerate(reversed_ports))
+    assert reflected == 1154
+    for i, (u, v) in enumerate(graph.edges()):
+        if u in high and v in high:
+            mark = 4095
+        elif u in high:
+            mark = 37
+        elif v in high:
+            mark = reflected
+        else:
+            mark = 0
+        field |= mark << (len(graph)+12*i)
+    return graph, field
+
+
+def every_opening():
+    for length in (4, 6, 12, 32):
+        graph, field = alternating_ring(length)
+        law = make_law(CyclicSpinLaw, graph, field, Fraction(1, 256))
+        join = law.join
+        assert (join.floor, join.count) == (-105*length, 1458**length)
+        if length > 4:
+            continue
+        retained = minimizing_law(total_by_ports(join))
+        assert retained == {(0, 3, 0, 3): 1}
+        seams = sorted(tuple(sorted(pair)) for pair in join.tree.edges())
+        for mask in range(1, 1 << length):
+            omitted = {e for i, e in enumerate(seams) if mask >> i & 1}
+            sectors = total_by_ports(join, omit=omitted)
+            opened = minimizing_law(sectors)
+            assert retained.keys().isdisjoint(opened.keys())
+            hit = len({u for e in omitted for u in e if u % 2 == 0})
+            assert sectors[0, 3, 0, 3][0] >= min(e for e, _ in sectors.values()) + hit
+    print("every opening on four alternating diamonds, 15/15 disjoint; exact counts through 32 diamonds",
+          flush=True)
 
 
 def thermal_ports():
@@ -232,6 +283,7 @@ def numbered_ring():
 
 if __name__ == "__main__":
     check_ports()
+    every_opening()
     thermal_ports()
     growing()
     numbered_ring()
