@@ -54,6 +54,12 @@ def signed_map_checks():
         crossed = tuple((i, 1, n+(i+n//2) % n, 0) for i in range(n))
         for parity in (0, 1):
             assert best_bank_plan((0, 1), (0, 1), rows, crossed, parity).price == Fraction(n, 8)
+    # Within-half derangements have no common original pairs. A new coordinate
+    # bijection can use one original pairing on each half at once.
+    first = tuple((i, 0, 30+i, 1) for i in range(30))
+    mixed = tuple((i, 0, 30+15*(i//15)+(i+1)%15, 1) for i in range(30))
+    assert not {(i,j) for i,_,j,_ in first} & {(i,j) for i,_,j,_ in mixed}
+    assert [best_bank_plan((0,1), (0,1), first, mixed, p).price for p in (0,1)] == [0, Fraction(1,2)]
     assert 203 < (2*TWO_FREE-Fraction(15,4)) / (2*TWO_FREE-Fraction(45,8)) < 204
     print("exhaustive independent cost minima, exact prefix means, sharp crossed halves at sizes 4, 6, 30",
           prices, prefixes, flush=True)
