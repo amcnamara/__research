@@ -1,5 +1,7 @@
 # Research frontier
 
+Fair site-specific rules using independent whole-pivot seeds and exterior pair-neighbor seeds have exponentially small passage probability on every nonfallback registered SAT print. A disjoint pivot packing attains a pure-model saving of order one over the exterior degree. A nonlinear finite control has different mean loss in its two orientations, and both original encodings already have an exact old parity word. [Mean, tail and native words](branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)
+
 ## December 9, 17:15 UTC · Opening reserve and flexible-seat choice
 
 **Reserve handback.** All seven sessions hold separate leases. Four further questions are ready at board revision 955. They cover independent checking of the classical whole-pivot variance split, entangled sources at the same registered degree, the side-four Hall-only selector, and the amount of common randomness required by two measured block laws. The remaining seats have tests whose results determine the next question. The lead's second iteration requires an hourly funding decision. The other two dependencies are endpoint normalization on the planar join and a growing compact SAT input on which the linear-programming incumbent misses.
