@@ -1,5 +1,7 @@
 # Research strategy
 
+For a fresh time-indexed routing bank with persistent memory, test which current addresses can change the decision for some later sequence of rows. The existing reset-router reader preserves the heavy visible prefix and fails to preserve a hidden relative phase. The dense Walsh family loses its all-table gap at two input bits per local phase register. [Exit classification](branches/the-all-table-gap-for-terminal-bit-quantum-walks.md) · [Uniform reader and premise checks](branches/a-uniform-reader-for-quantum-walks-with-fresh-local-routers.md)
+
 For incompatible bank partitions, use the actual pivot pairings to couple the uniform parity words of disjoint groups. Price pinned contacts and select only single edges in the first bound. A reversed parallel copy raised its conditional mean to 6.454 after its neighbor was made perfect. The dated parallel-star pilot asks whether both copies can share a cheaper coupling. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
 
 The December 7 [supervisor allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) gives the [robust auxiliary-oracle separation trial](FRONTIER.md#robust-auxiliary-oracle-separation-trial) first priority for up to two full research audits. Test the all-table gap and the cost of computing the decision bit with an adaptive classical reader.

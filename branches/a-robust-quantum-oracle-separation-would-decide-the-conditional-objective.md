@@ -44,3 +44,5 @@ Combining both directions gives the equivalence, at each fixed base \(B\), of a 
     python3 -B experiments/check_certificates_for_robust_total_oracle_machines.py
 
 The checker compares the bounded search against every completion of 10,962 actual subcubes and verifies 2,848 final deterministic certificates. It tests finite conditions forcing or excluding an intermediate quantum probability. On a separate sharp finite control a fresh tagged pair, queried by one coherent parity experiment, defeats any of the tested single-classical-read machines. The tag is carried through both signed printers. That control establishes a one-query distinction only. [Subcube, genericity and native controls](../experiments/check_certificates_for_robust_total_oracle_machines.py)
+
+The [terminal-completion classification](the-all-table-gap-for-terminal-bit-quantum-walks.md) and [fresh reset-router simulation](a-uniform-reader-for-quantum-walks-with-fresh-local-routers.md) settle the heavy-address version of the first adaptive walk trial under the base collapse. The second iteration tests persistent memory across fresh banks.
