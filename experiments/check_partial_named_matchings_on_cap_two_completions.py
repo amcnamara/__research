@@ -50,9 +50,32 @@ def prime_cycles(n):
     return count
 
 
+def shared_completion_with_exact_histogram(n):
+    orders = tuple(permutations(range(n)))
+    masks = [permutation_edges(p) for p in orders]
+    p = permutation_edges(range(n))
+    q = permutation_edges(tuple((i + 1) % n for i in range(n)))
+    union = p | q
+    for doubles in range(n):
+        chosen_rows = (1 << (n * doubles)) - 1
+        for base, other in ((p, q), (q, p)):
+            actual = base | (other & chosen_rows)
+            assert [m for m in masks if m & ~actual == 0] == [base]
+            for i in range(n):
+                row = (actual >> (n * i)) & ((1 << n) - 1)
+                extended = (union >> (n * i)) & ((1 << n) - 1)
+                assert row.bit_count() == 1 + int(i < doubles)
+                assert row & ~extended == 0 and extended.bit_count() == 2
+                if row.bit_count() == 2:
+                    assert row == extended
+    return 2 * n
+
+
 if __name__ == "__main__":
     for side in (2, 3, 4):
         print("Side, matchable completions, served requests, matching-agreement volumes:",
               side, *completion_prices(side))
     print("Hamiltonian shift unions at prime sides 2, 3, 5, 7:",
           [prime_cycles(side) for side in (2, 3, 5, 7)])
+    print("Unique opposite matchings with a common local completion at every h<n:",
+          sum(shared_completion_with_exact_histogram(side) for side in range(2, 8)))
