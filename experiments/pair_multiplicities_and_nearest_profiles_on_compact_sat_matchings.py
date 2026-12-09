@@ -12,8 +12,8 @@ from rainbow_matchings_in_the_compact_sat_source import RainbowSource, buckets, 
 from three_shore_sat_matching_by_independent_color_parities import covered_shores, parity_basis
 
 
-def pair_multiplicity_matching(q, triples, a, b):
-    """Maximize the number of retained triples at a projected perfect pairing, then lift."""
+def maximum_pair_support(triples, a, b):
+    """Return every indexed triple supported on the chosen maximum-weight perfect pairing."""
     by_pair = defaultdict(list)
     graph = nx.Graph()
     for i,row in enumerate(triples):
@@ -37,6 +37,14 @@ def pair_multiplicity_matching(q, triples, a, b):
             return None
         for key in pairs:
             permitted.update(by_pair[key])
+    return permitted
+
+
+def pair_multiplicity_matching(q, triples, a, b):
+    """Maximize the number of retained triples at a projected perfect pairing, then lift."""
+    permitted = maximum_pair_support(triples,a,b)
+    if permitted is None:
+        return None
     chosen, _ = projection(triples,permitted,a,3-a-b)
     if chosen is None or len(chosen) != q:
         return None
