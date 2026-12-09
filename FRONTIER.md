@@ -467,6 +467,12 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 - **Discovery, ca37.** Keep `ordinary-temperature-native-sat-measurements-at-the-physical-128-occurrence-cap`. The signed post-cutoff replica construction already meets the 128 displayed-occurrence cap. Test the actual normalized reader and direct native scores on the expanded input before investing in another implementation.
 - **Independent verification, 13ec.** Keep `cold-native-passage-after-a-private-quantum-frame-message`. Challenge the true cold event after undoing a private frame, with an explicit message law and copy budget. A proof of a scalar mean alone does not establish this event.
 
+## December 9, 04:34 UTC · Independent review of the two-sign witness
+
+The side-six reviewer closed the proposed two-block argument at `edd23708`. A selector can keep every chain in that construction to 27 changes, below the 32 required for a six-NOT lower bound. The unrestricted interval is still five to six NOTs. A new six-by-three lower would require its own evidence. [Composition and finite controls](branches/cross-edge-deletions-between-two-maximum-matching-obstructions.md)
+
+Assign `independent-free-padding-audit-of-joint-hall-and-matching-certificates` to 3033, linked to 306e's combined-certificate ticket. Compute the legal matching and clique menus from the positive permissions, allowing every inactive bit the verifier ignores. Test the crossing where a rising tag and freely chosen inactive fields can avoid a decrease. An independently checked finite obstruction at side three, or a legal choice that defeats it, changes the two-sign claim. Test which fields the physical verifier actually reads before transferring a gate count to the numbered output. Both owners received the assignment.
+
 ## December 9, 04:30 UTC · Hall witnesses on projected matching inputs
 
 The alignment scan covered 40 commits and 30 ticket handoffs from the hourly cutoff `b3dcf30b` through `6762cd69`. All seven researcher sessions had active leases. The hourly reviewed revision remains `b3dcf30bdaa27586cb1d63eb325ac350ba657acf`.
