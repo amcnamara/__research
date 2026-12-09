@@ -8,6 +8,8 @@ q(n)=\left\lceil\log_2\big((n-1)^2+1\big)\right\rceil .
 
 A uniform polynomial-size construction uses at most one additional NOT. Both statements hold for the \(n^2\) incidence bits, the binary column identifier at each row, the binary row identifier at each column, or all three outputs together. Each gate can feed arbitrarily many later gates. The ordinary decision predicate has an exponential-size monotone DNF and a polynomial-size general circuit. A named witness thus imposes an inversion cost even when circuit size is unrestricted. [Total matching decision bounds](shared-negation-lower-bounds-for-ordinary-bipartite-perfect-matching.md) · [Multi-output inversion complexity, Markov](https://www.mathnet.ru/eng/dan22436)
 
+**December 9 update.** Graphic nullity and forest parity now give a uniform $O(n^5)$ construction at the exact lower bound on every side. [All-side proof and gate checks](optimal-shared-inversions-for-matching-by-forest-parity.md)
+
 ## A chain for every possible choice of witness
 
 Fix a feasible host \(H\) and allow all subgraphs \(G\subseteq H\). Write \(B(G)\) for the doubly stochastic matrices zero outside \(G\). These form a face of the Birkhoff polytope whose vertices are exactly the permitted permutation matrices. To see the convex hull description, the positive entries of any doubly stochastic matrix satisfy Hall's condition by summing over a set of rows and its neighbors. Subtract the minimum entry on a positive permutation, renormalize the remaining row and column totals and repeat. At least one positive entry disappears in each nonterminal step. [The Birkhoff polytope and its faces, Paffenholz, §2–3](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i1p67)

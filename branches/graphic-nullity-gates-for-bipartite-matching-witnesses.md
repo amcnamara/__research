@@ -10,6 +10,8 @@ More generally fix an integer \(h\ge1\), using \(\min(h,n)\) on smaller sides. T
 
 shared NOTs when \(h\le n\). Write \(q=\lceil\log_2((n-1)^2+1)\rceil\). The construction attains \(q\) whenever \(h\ge n^2-n+2-2^q\). Its default takes the least such positive \(h\), which is six at side 12. With this choice on arbitrary sides the construction has size \(n^{O(h+1)}\). The argument for polynomial size with optimal inversion count thus covers bounded required \(h\). Each binary row or column identifier is also available using ORs of the corresponding incidence outputs. No permission complements are supplied as inputs.
 
+The later forest-parity construction attains the exact inversion budget for every side in uniform $O(n^5)$ size, including when the required Hall bound here grows. [All-side result](optimal-shared-inversions-for-matching-by-forest-parity.md)
+
 ## A count that can be decoded with shared gates
 
 Let \(m\) be the number of present edges, \(c\) the number of connected components including isolated vertices, and \(d=m-2n+c\) the graphic nullity of the **input graph**. Fix \(b=n+h-1\) and use the level

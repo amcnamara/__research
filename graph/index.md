@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. Reversing the sort of the greedy cycle flags and propagating parity supports on the remaining forest gives both rails of a graph preserving every perfect matching. The uniform gate count attains the earlier face-chain lower bound at every side. [Bounded-component starting point](../branches/graphic-nullity-gates-for-bipartite-matching-witnesses.md) · [All-side proof](../branches/optimal-shared-inversions-for-matching-by-forest-parity.md)
+
 Family 947. Signed coordinate assignment across two exposed banks gives a sharp joint price 15/4 at fixed bundle parities. A weighted matching of bundle pairs prices the rest of a growing repeated-edge print. Opposing literal score comparisons require evaluating both candidate words. [Theorem, selector and native controls](branches/two-parallel-signed-sat-stars-at-fixed-bundle-parities.md)
 
 Families 085, 413 and 2158. A subnormalized amplitude calculation identifies the one or three decisive terminals from polynomial backward supports at each cut. Independent reset rows admit a different reconstruction under P = BQP. A later half split fixes the product of all earlier on-path probabilities and permits one revisit to the row containing the missing sibling. [Coherent algorithm](../branches/sparse-coherent-simulation-of-robust-terminal-oracle-bits.md) · [Three-exit proof and Lean step](../branches/recovering-the-third-exit-of-a-robust-fresh-oracle-walk.md)
