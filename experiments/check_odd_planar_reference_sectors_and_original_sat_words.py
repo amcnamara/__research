@@ -10,6 +10,7 @@ import networkx as nx
 from check_amplified_named_sat_words_from_reversible_preparations import literal_loss
 from check_few_field_draws_from_original_numbered_sat_stars import forced_tail, histogram, physical_pins, ring_grid
 from check_independent_field_errors_on_original_planar_sat_vertices import registered_inventory, registered_literal_replay
+from check_ordinary_buffered_fiber_on_received_sat_printers import errors_at
 from check_original_vertices_after_uniform_planar_sat_buffer_sampling import local_prices
 from contracting_clean_phases_in_buffered_planar_sat import ContractedReference, GroundChart, fill_order
 from contracting_clean_phases_in_buffered_planar_sat import ContractedSpinLaw
@@ -278,6 +279,13 @@ def numbered_odd_cases():
         endpoint_reader = NumberedEndpointSAT(case.native.printed)
         other = endpoint_reader.condition(endpoint_reader.read_pins(pins))
         assert ref.field.bit_count()==1 and ref.spins.g==other.spins.g==18954
+        ground_loss = ref.loss_shift + ref.repeats * ref.spins.floor
+        observed_mass = (
+            (1 << (29 * ref.spins.N)) * ref.weight**ground_loss
+            * sum(old_temperature_weights(ref.spins))
+        )
+        for sampler in (ref, other):
+            assert sampler.relative_partition(Fraction(1, 100)) == observed_mass
         words = [ref.spins.ground_word(Random(19731)),forced_tail(ref.spins),
                  forced_sector_restart(other.spins)]
         costs = []
@@ -329,6 +337,23 @@ def registered_control():
         logical = sum(((named&mask).bit_count()&1)<<i for i,mask in enumerate(masks[:n]))
         print("registered K4",label,hex(logical),flush=True)
         registered_literal_replay(rich,field,logical,original_vertices=4,named_exterior=named)
+    for orientation in (0, 1):
+        observed, errors = direct.balanced_frame(Fraction(2, n), Random(53624), orientation=orientation)
+        conditional = NearCutReference(fibers, observed, w)
+        law = conditional.spins
+        named = conditional.draw(Random(27791))
+        logical_word = 0
+        for i, v in enumerate(conditional.nodes):
+            parity = (conditional.bundles[v] & named).bit_count() & 1
+            logical_word |= (parity ^ conditional.gauge[v]) << i
+        row_loss = errors_at(rows, named).bit_count()
+        assert (named & fibers.pinned) == (observed & fibers.pinned)
+        assert law.field.bit_count() == errors
+        assert row_loss == conditional.loss_shift + conditional.repeats * law.energy(logical_word)
+        ground_loss = conditional.loss_shift + conditional.repeats * law.floor
+        ground_mass = (1 << (29 * n)) * w**ground_loss * law.g
+        assert conditional.relative_partition(Fraction(1, 100)) == ground_mass
+        print("fresh registered odd iid frame", orientation, errors, "actual signed loss", row_loss, flush=True)
 
 
 if __name__=="__main__":
