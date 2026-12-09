@@ -87,6 +87,9 @@ def cyclic_detours():
 
 def rank_control():
     checked = 0
+    singleton = packed_projection(1)
+    assert singleton.cells == path_projection(1).cells == (1, -1, 0, 2)
+    assert [rank_by_augmentation(2, singleton.image(z)) for z in (0, 1)] == [1, 2]
     for n in (3, 4):
         layout = packed_projection(n)
         t = layout.size-n
@@ -118,6 +121,34 @@ def named_reencoding():
     return rows
 
 
+def all_tiny_witnesses():
+    """Restrict every actual Hall set and every perfect matching of each layout."""
+    counts = []
+    for layout in (path_projection(2), packed_projection(2), triangular_projection(2)):
+        m = layout.size
+        matchings = cliques = 0
+        orders = [(order, matching_mask(m, range(m), order)) for order in permutations(range(m))]
+        for old in range(16):
+            target = layout.image(old)
+            for order, mask in orders:
+                if target & mask == mask:
+                    pulled = layout.pull_matching(order)
+                    assert all((old >> (2*i+j)) & 1 for i, j in enumerate(pulled))
+                    matchings += 1
+            for bits in range(1 << (2*m)):
+                if bits.bit_count() < m+1:
+                    continue
+                left = {i for i in range(m) if bits >> i & 1}
+                right = {j for j in range(m) if bits >> (m+j) & 1}
+                if any(target >> (m*i+j) & 1 for i in left for j in right):
+                    continue
+                a, b = layout.pull_clique(left, right)
+                assert len(a)+len(b) >= 3 and all(not (old >> (2*i+j) & 1) for i in a for j in b)
+                cliques += 1
+        counts.append((m, matchings, cliques))
+    return counts
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path)
@@ -130,6 +161,7 @@ if __name__ == "__main__":
     print("side-three four-port detours", three_by_three_detours(), flush=True)
     print("larger disjoint detours and exact matching ranks", cyclic_detours(), rank_control(), flush=True)
     print("positive-source re-encodings and measured NOTs", named_reencoding(), flush=True)
+    print("all tiny target matchings and Hall sets pulled back", all_tiny_witnesses(), flush=True)
     if args.upstream:
         if args.triangular:
             layout = triangular_projection(2)
@@ -153,4 +185,5 @@ if __name__ == "__main__":
         if len(results) == 16 and baseline is not None:
             assert sum(r[2] for r in results) == 7 and all(not r[3] for r in results)
             target_accepts = [r[0] for r in results if r[9]]
+            assert set(target_accepts) == {6, 15}
             print("known (2,2,1) file on the same target bytes accepted", target_accepts)

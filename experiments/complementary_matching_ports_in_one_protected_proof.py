@@ -52,8 +52,8 @@ class PairedProjection:
 
 
 def packed_projection(n):
-    if type(n) is not int or n < 2:
-        raise ValueError("expected a source side of at least two")
+    if type(n) is not int or n < 1:
+        raise ValueError("expected a positive source side")
     if n == 2:
         # The two incoming and two outgoing complements cannot form a detour
         # together with the remaining old matching edge.
@@ -62,8 +62,8 @@ def packed_projection(n):
 
 
 def triangular_projection(n):
-    if type(n) is not int or n < 2:
-        raise ValueError("expected a source side of at least two")
+    if type(n) is not int or n < 1:
+        raise ValueError("expected a positive source side")
     extra = 1
     while extra*(n+extra-1) < n*n:
         extra += 1

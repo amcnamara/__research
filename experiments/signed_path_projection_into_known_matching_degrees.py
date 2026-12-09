@@ -1,7 +1,6 @@
 """Split the left vertices into paths with one signed pair of ports per input cell."""
 
 from dataclasses import dataclass
-from check_residue_and_shared_inverters_on_clique_permissions import layer_inverter
 
 
 def signed_image(n, cells, matrix):
@@ -22,6 +21,8 @@ def signed_image(n, cells, matrix):
 
 def positive_permission_circuit(layout):
     """Output all target positive permissions when only positive source bits are supplied."""
+    from check_residue_and_shared_inverters_on_clique_permissions import layer_inverter
+
     count = layout.n*layout.n
     circuit, opposite = layer_inverter(count, list(range(count+1)))
     zero = circuit.gate(0, ())
@@ -82,8 +83,8 @@ class PathProjection:
 
 
 def path_projection(n):
-    if type(n) is not int or n < 2:
-        raise ValueError("expected a source side of at least two")
+    if type(n) is not int or n < 1:
+        raise ValueError("expected a positive source side")
     size = n*n+1
     cells = [0]*(size*size)
     degrees = []

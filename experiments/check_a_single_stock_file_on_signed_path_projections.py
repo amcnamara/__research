@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from itertools import combinations, permutations
+from math import comb
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -96,11 +97,17 @@ def path_control():
 
 def physical(upstream, directory, jobs, masks):
     projection = path_projection(2)
-    return physical_projection(
+    results = physical_projection(
         upstream, directory, jobs, masks, projection, build(projection.degrees),
         projection.degrees, (50, 100, 5),
         "73bee504aa4d9a4e07b07fa017ecf602e8a4540dc0d05cb97f893e8df3a6bff5",
     )
+    for source, target, _, _, _, departures, *_ in results:
+        actual = sum(comb(projection.size-j-1, k)
+                     for i, k in enumerate(projection.degrees) for j in range(projection.size)
+                     if (target >> (i*projection.size+j)) & 1)
+        assert departures == actual == 2+6*(source & 5).bit_count()+3*(source & 10).bit_count()
+    return results
 
 
 def physical_projection(upstream, directory, jobs, masks, projection, proof_data,
