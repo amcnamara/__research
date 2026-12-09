@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200. The one-table chosen-mask prefix estimator composed with the signed two-phase row identity lists heavy words under a tail bound on either conditional spectrum. Valiant–Vazirani isolation would transfer a uniform successful formula construction to SAT in RP. A prescribed nonflat scalar overlap encodes #SAT on the same easy outer witness family. [Dependencies and original-clause tests](../branches/listing-witnesses-after-two-formula-derived-sat-phase-tables.md)
+
 Family 1794. Equal coordinates of the full three-shore SAT incidence kernel expose a hidden cubic matching after neutral ports are wired over two trees. Every projected maximum misses a double pair needed by an exact word in each locally correct cell. Counting the affected endpoints gives a stable lower bound on the original repeated verifier, including suboptimal pairings and off-pair choices. [Proof and named comparisons](../branches/recovering-a-hidden-matching-from-three-shore-sat-incidence.md)
 
 Family 040. On side-four cross permissions, the 13-edge Hall host and joint constraints on aligned two-edge deletions force nine named runs. A four-NOT upper returns zero on each negative input and complete original SAT words on the positive controls. [Small certificates and alignment proof](../branches/four-inversions-to-name-a-side-four-hall-clique.md)

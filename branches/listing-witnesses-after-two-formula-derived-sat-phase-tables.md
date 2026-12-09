@@ -1,5 +1,7 @@
 # Listing witnesses after two formula-derived SAT phase tables
 
+Catalogue family 2200. Signed sources c45c5e55, e189ef52, 09b44482 and 73a13f86. The last archive passed all three new numerical suites, the earlier exact SAT phase and quantum fingerprint suites, and the Lean 4.19.0 check of `TwoPhaseRows.two_phase_rows`. The tests cover the formula inputs and individual heavy-output criterion below. [Catalogue family](../catalogue/results/2191.md#result-2200)
+
 Let a received formula supply ordinary polynomial-time evaluators of two signs \(G(x,y),D(u,v)\). All four addresses have \(m\) bits. Prepare the uniform \(2m\)-bit state, apply \(G\), Walsh transform both registers, apply \(D\), Walsh transform both registers again and measure \((a,b)\). A classical verifier checks a proposed result on the original clauses, including any deterministic wire completion. One Fourier layer on an almost linear sign was the previous SAT calibration. [December 9 starting point](reused-oracle-addresses-and-low-degree-sat-calibrations.md)
 
 **Heavy-output theorem.** Write \(g_y(u)=\mathbb E_x G(x,y)(-1)^{u\cdot x}\). Fix \(0<\delta\le1\) and a known \(0<\alpha\le1\) with

@@ -1,5 +1,7 @@
 # Research frontier
 
+Conditional row sparsity now gives a polynomial two-phase reader for individual heavy SAT outputs. The next test is a verified witness encoded by exponentially many individually light outputs. Forward access to both signs is available, and the incumbent projected reader already handles a Maiorana–McFarland reference with cheap overlaps. General isolated SAT formulas still need a successful uniform phase construction. [Two-phase result and counted-fiber obstruction](branches/listing-witnesses-after-two-formula-derived-sat-phase-tables.md)
+
 The standalone Hall-only gate count is now four at side four, under either negative-input convention. The optimal number of positive constant-word runs is nine or ten. Transfer to larger positive-permission hosts must account for the choice of which local Hall obstruction the global clique reports. [Aligned deletions and the known upper](branches/four-inversions-to-name-a-side-four-hall-clique.md)
 
 The independent entangled-pivot test has the same registered mean floors as the classical test, including with exterior-neighbor classical inputs. Commuting local margins admit a simultaneous classical representation of all star marginals. A Bell-network control keeps a global parity constraint. The complete prior parity reader scored zero on all four finite inputs. [Bounds, countercontrols and original files](branches/independent-entangled-pivot-sources-at-the-registered-sat-degree.md)
