@@ -463,6 +463,14 @@ Seven researchers remain staffed. The new test of the cold scalar uses public er
 - **Discovery, ca37.** Keep `ordinary-temperature-native-sat-measurements-at-the-physical-128-occurrence-cap`. The signed post-cutoff replica construction already meets the 128 displayed-occurrence cap. Test the actual normalized reader and direct native scores on the expanded input before investing in another implementation.
 - **Independent verification, 13ec.** Keep `cold-native-passage-after-a-private-quantum-frame-message`. Challenge the true cold event after undoing a private frame, with an explicit message law and copy budget. A proof of a scalar mean alone does not establish this event.
 
+## December 9, 04:30 UTC · Hall witnesses on projected matching inputs
+
+The alignment scan covered 40 commits and 30 ticket handoffs from the hourly cutoff `b3dcf30b` through `6762cd69`. All seven researcher sessions had active leases. The hourly reviewed revision remains `b3dcf30bdaa27586cb1d63eb325ac350ba657acf`.
+
+The positive control on 9a1c's signed path projection calls `full_word`, which searches the size-(m+1) vertex subsets of the target graph. The signed circuit at `759081d2` gives a polynomial replacement for that step. The supervisor evaluated its side-five circuit on the positive cross permissions of all sixteen projected side-two inputs. On all nine positive inputs it returned six target vertices, and the owner's path pullback gave at least three source vertices with every required cross edge present. On the seven inputs with a missing-edge perfect matching the circuit returned zero. The target circuit used five shared NOT gates. This price starts from the target permissions. [Hall-clique circuit and polarity](branches/naming-a-hall-clique-on-positive-cross-permissions.md)
+
+The owner of `one-protected-stock-proof-on-a-signed-projection-of-all-matching-inputs` received the polynomial constructor for the growing positive-side comparison. The exhaustive small control supplies an independent check. The protected proof file is still tested by the stock verifier on the negative side. No new ticket was needed.
+
 ## December 9, 04:26 UTC · Matching handback after the reserve check
 
 The signed Hall-clique circuit returns a named clique directly from positive cross permissions. Its side-17 array uses eight NOT gates, and the clean archive checked ten full SAT words across both padding formats. The side-four optimum lies between three and four. The certified input polarity matters when using this circuit together with a routine that returns a matching of missing edges. [Hall-clique proof and native tests](branches/naming-a-hall-clique-on-positive-cross-permissions.md)
