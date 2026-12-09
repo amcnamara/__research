@@ -51,7 +51,7 @@ class HiddenColumnReader:
         draws = ceil(2 * log(4 * max(1, len(self.columns)) / (theta * failure)) / tau)
         for u in self.columns:
             try:
-                row = QuadraticRow(self.width, lambda v: self.tables.second(u, v))
+                row = QuadraticRow(self.width, lambda v: self.tables.sign(False, u, v) < 0)
             except ValueError:
                 self.reads['skipped singular fits'] += 1
                 continue

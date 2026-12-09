@@ -102,14 +102,18 @@ def fixed_case(width, a, b, kernel, seed, *, exhaustive=False, damaged=False):
     if exhaustive:
         g, d = table(read)
         n = len(g)
-        marginals = Counter()
+        marginals, mean_coefficients = Counter(), Counter()
         for row in g:
             coef = fwht(row)
             assert {u for u, val in enumerate(coef) if val} == read.plane
             for u in read.plane:
                 assert abs(coef[u]) == n // 2
                 marginals[u] += Fraction(coef[u]**2, n**3)
+                mean_coefficients[u] += Fraction(coef[u], n**2)
         assert set(marginals.values()) == {Fraction(1,4)}
+        crossed = {u: value**2 for u, value in mean_coefficients.items()}
+        assert max(crossed.values()) < Fraction(1,32)
+        print('same-y/crossed-y masses', sorted(marginals.values()), sorted(crossed.values()), flush=True)
         result = full_gate_amplitudes(g, d)
         assert projected_mass(result, read.projection, target) == Fraction(1,2)
         assert max(v*v for v in result.values()) == Fraction(1,n)
@@ -151,9 +155,65 @@ def moving_case():
           'mass', Fraction(1,4), 'point maximum', Fraction(1, 4 << read.half), dict(reader.reads), flush=True)
 
 
+class MixedColumnFile(HiddenPlaneFile):
+    def __init__(self, clauses):
+        super().__init__(clauses)
+        self.shift = permutation(self.translation, self.width, inverse=True)
+        self.source_sign = cache(lambda t: self.core.base.first_bit(0, permutation(t, self.width, inverse=True) ^ self.shift))
+
+    def first_bit(self, x, y):
+        if y & 7 == 0:
+            return super().first_bit(x, y)
+        u = y ^ self.shift
+        return dot(u, x) ^ self.source_sign(u)
+
+    def second_bit(self, u, v):
+        if u in self.plane:
+            return super().second_bit(u, v)
+        return dot(u, v)
+
+
+def mixed_case():
+    width, a, b = 8, 158, 115
+    raw = permuted(two_address_formula(width, a, b, [(-1, 2)]), 392819)
+    read = MixedColumnFile(raw)
+    units = [1 << i for i in range(width)]
+    reader = HiddenColumnReader(width, read.first_bit, read.second_bit)
+    projection = lambda _: (units, 0)
+    labels = reader.labels(projection, Fraction(1, 2), 4, 1, Random(81379))
+    assert (a, b) in labels and reader.reads['exact bounded-size high-rank lists']
+    scored = {}
+    for label in labels:
+        loss, word = read.core.complete(label)
+        literal = literal_check(raw, word)
+        assert (literal == 0) == (label == (a, b)) and loss <= literal
+        scored[label] = literal
+    g, d = table(read)
+    n = len(g)
+    incidence = Counter()
+    for row in g:
+        incidence.update(u for u, v in enumerate(fwht(row)) if v)
+    assert all(incidence[u] >= n // 8 for u in read.plane)
+    assert max(count for u, count in incidence.items() if u not in read.plane) == 1
+    full = full_gate_amplitudes(g, d)
+    assert full[a, b]**2 > Fraction(1,2)
+    # Isolate the exact exceptional amplitude and its interference with the ordinary one.
+    md = [([-v for v in row] if u in read.plane else row) for u, row in enumerate(d)]
+    rival = full_gate_amplitudes(g, md)
+    regular, quadratic = (full[a,b] + rival[a,b])/2, (full[a,b] - rival[a,b])/2
+    assert regular and quadratic and (regular + quadratic)**2 != regular**2 + quadratic**2
+    parsed = old_probe(read.core.base)
+    _, primary = read.core.complete(parsed)
+    assert parsed == (a,b) and literal_check(raw, primary) == 0
+    print('mixed high rank', len(raw), raw_digest(raw), 'ordinary/exceptional amplitudes', regular, quadratic,
+          'true probability', full[a,b]**2, 'changed sign', rival[a,b]**2, 'labels', sorted(scored.items()),
+          'incumbent zero', dict(reader.reads), flush=True)
+
+
 if __name__ == '__main__':
     fixed_case(6, 45, 37, [(-1,)], 52789, exhaustive=True)
     fixed_case(8, 158, 115, [(-1, 2)], 53863)
     fixed_case(6, 45, 37, [(-1,)], 69406, damaged=True)
     fixed_case(12, 2935, 3582, [(-1, 2), (-3, 4)], 90213)
     moving_case()
+    mixed_case()
