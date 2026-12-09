@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A permission mask on every matchable completion selects the same perfect matching throughout its transcript. Full real degree forces nearly all original matrix reads. Sparse graph promises can avoid a named output. The received selected file and the published hidden-histogram and shore files were compared on the same four signs. [Proof and raw replay](../branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
+
 The two-public-deficit Hall construction shares the threshold gates for exposed rows at both deficient ranks. Two surviving choices of old omission give a lower bound of ceil(3n/2)−1 positive runs. The linked ordered-host audit independently replayed three full side-twenty words of 22,286,376 clauses each. [Two public deficits](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md) · [Independent ordered-host audit](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
 
 Family 947. The signed 29-lane moment, disjoint coverage of 5R pivots at independent vertices, and two bundle concentration bounds give a uniform high-passage intervention. Binary event entropy transfers its cost back to a lower bound for honest naming in every spin fiber. Five repetition bounds are kernel checked. [Observed-pin audit](../branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+To price an adaptive permission mask on all matchable boards, intersect it with the largest compatible missing graph at each leaf. The result must be a matching shared by every feasible completion. Verifying its at most n unknown entries reduces total matching decision to that transcript. On a sparse promise the largest compatible graph may be absent; compare the actual common mask to a named matching there. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
+
 The named Hall cost now separates one and two publicly unmatched pairs by an exact shared NOT at every dyadic side at least four. Both ranks use one decoder and the lower bound tolerates arbitrary words off the positive promise. The conditional P/NP route still requires a statement for unrestricted ordinary computation. [Two-deficit proof](branches/naming-a-hall-word-with-two-public-unmatched-pairs.md)
 
 Distinguish free-spin selection using observed pins from inspecting the within-fiber naming tape. On the known signed cubic planar source the acquired sparse bias changes passage at fixed spins, and yields a uniform-lift passage lower of 2^(−N/350−O(1)) on typical registered pins. A short-repetition frozen frame can still defeat every free law. [Entropy price and acquisition](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)

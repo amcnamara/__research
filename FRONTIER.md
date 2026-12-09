@@ -227,6 +227,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The original-entry selector now has sharp leading query constants of one on unrestricted matchable boards and one-half with a positive sublinear allowance of extra edges. At side four one extra allows an arbitrary mask in seven queries, while a named matching needs nine. These deterministic counts and the original one-file replay give a baseline for the issued bounded-error selection test. [Permutation-mask selector](branches/the-original-entry-price-of-selecting-a-single-matching-proof.md)
+
 Family 947 has a constructive price for changing the within-spin naming law. At registered repetition the signed-input intervention costs less than N/350+O(1) bits of relative entropy, while constant passage needs linear cost on typical pins. The optimal exponent for that known signed source remains open. [Exact envelopes and controls](branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
 
 For every simple connected cubic host of the two-transfer SAT cell, the clauses determine a matching deficiency and a named old word. Writing the deficiency as d, host size as k and repetition as u, the word passes at ud/k ≤ 1600. At ud/k ≥ 7100 every coordinatewise common point-label exterior fails. A fixed positive density of unmatched cells and unbounded raw width are compatible with a strict improvement over packing extensions. The all-YES constructor and general Boolean exteriors remain open. [Proof at the original verifier](branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md)

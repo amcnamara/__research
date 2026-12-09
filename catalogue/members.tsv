@@ -12587,3 +12587,11 @@ experiments/hall_words_with_two_public_unmatched_pairs.py	040
 experiments/check_hall_words_with_two_public_unmatched_pairs.py	040
 lean/TwoOmissionsAtAPublicMatchingCut.lean	040
 decision/naming-a-hall-word-with-two-public-unmatched-pairs	040
+branches/the-original-entry-price-of-selecting-a-single-matching-proof.md	159
+experiments/selecting_one_permission_mask_from_original_matching_entries.py	159
+experiments/check_minimax_depth_for_one_original_matching_mask.py	159
+experiments/check_side_four_depth_for_one_matching_mask.cpp	159
+experiments/check_sparse_missing_boards_for_one_adaptive_mask.py	159
+experiments/check_one_adaptively_selected_mask_on_original_matching_clauses.py	159
+decision/the-original-entry-price-of-selecting-a-single-matching-proof	159
+passage/7dcd3cdb166918c2	159
