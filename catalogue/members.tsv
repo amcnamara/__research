@@ -4124,6 +4124,10 @@ branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md	94
 branches/recovering-field-faces-in-the-original-buffered-planar-sat-word.md	947
 branches/native-passage-and-repair-on-a-buffered-sat-annulus.md	947
 branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md	947
+branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md	947
+experiments/coupling_disjoint_sat_stars_at_fixed_bundle_parities.py	947
+experiments/check_coupled_parity_fiber_words_on_signed_sat_stars.py	947
+decision/couple-disjoint-signed-stars-at-the-measured-bundle-parities	947
 experiments/repairing_scrambled_signed_sat_banks_at_fixed_bundle_parities.py	947
 experiments/check_scrambled_five_bundle_sat_repairs_on_both_numbered_printers.py	947
 decision/repair-scrambled-five-bundle-sat-banks-at-the-original-parities	947

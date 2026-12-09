@@ -1,5 +1,7 @@
 # Research frontier
 
+The first disjoint-star coupling now certifies every simple free graph of maximum degree 608 at fixed buffer cost and growing size. A parallel pair costing zero and seven on one literal word explains the multiplicity restriction. The issued two-copy test keeps both copies in the proposed mean and compares the uncoupled conditional repair on the same repeated-edge input. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
+
 ## Robust auxiliary-oracle separation trial
 
 The target is one uniform polynomial-time quantum machine whose acceptance probability is at most $1/3$ or at least $2/3$ for every ordinary input $x$ and every Boolean table $A$. Seek a single table $A_*$ on which every deterministic polynomial-time machine with access to that same table gives a wrong answer on some $x$. The project’s joint-collapse simulation would turn such a witness into a proof of $\mathrm P=\mathrm{BQP}\Rightarrow\mathrm P\ne\mathrm{NP}$. The witness remains open. [Simulation criterion](branches/a-robust-quantum-oracle-separation-would-decide-the-conditional-objective.md)

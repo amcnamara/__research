@@ -1,5 +1,7 @@
 # Research state
 
+A matching of received thirty-site groups supplies a deterministic parity-preserving SAT repair under arbitrary literal signs and bank pairings. It guarantees passage on every simple free graph of maximum degree at most 608 with a fixed number of pinned contacts and sufficiently many stars. On a 52-pivot input, sixteen incompatible stars drove the old clean exterior to 285 failures. The coupled and uncoupled conditional repairs both scored 45 on both printers, and the coupled mean certified the strict 146.25 cutoff. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
+
 At side 12, a seven-NOT matching selector can spend at most two of its topologically first inversions on outputs determined by total edge count. Two such gates are attainable with unrestricted circuit size. The six original boundary inversions stayed at 111001 throughout all 64 two-square histories. [Sharp tradeoff and named gate check](branches/weight-only-inversions-before-a-named-matching-selector.md)
 
 **December 6 finite run.** The last issued ticket closed at 06:53:43 UTC. All 113 tickets have a recorded disposition, including four inherited questions parked unresolved. The unconditional and P = BQP conditional objectives remain open. [Final report, seven hourly audits and signed handbacks](archive/2026-12-06-five-hour-run.md)

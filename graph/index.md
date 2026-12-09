@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. A signed bijection between two fixed parity fibers eliminates one measured star while preserving uniform marginals on the other contacts. The full-parity Walsh coefficient prices every remaining simple edge. Conflicting parallel copies and a dense random-sign obstruction bound the scope. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
+
 Family 031. The matching-face dimension and the topologically ordered NOT signature give the exact number of weight intervals for an unrestricted-size selector with a prescribed count of downstream inversions. Direct gate and matching enumeration verified the two-square parent. [Proof and executable](../branches/weight-only-inversions-before-a-named-matching-selector.md)
 
 A supplied imperfect literal table at degree five gives loss at most 13b/36 by ten-color rounding. The same connected control admits perfect hidden-table recovery after pure elimination. [Original and complete verifier scores](../branches/passing-five-use-sat-from-imperfect-literal-colors.md)
