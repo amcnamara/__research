@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The [independent quantum marginal audit](../branches/which-quantum-pivot-marginals-have-one-classical-implementation.md) extends the `be55a502` full-star POVM argument and the signed `5035358f`/`38d866ee` classical derivatives. Local weighted projections and the operator Hessian yield a collision bound without a shared spectral-label simulation. The two-source star counterexample and original signed file replays separately test joint realization and native costs.
+
 Family 1794. Tests with one true triple recover the three local choices across cyclic SAT ports and a perfect global word. A positive fraction of disjoint triangles produce spurious currents in both affine spaces. Signed LP witnesses, original prices and a connected exact negative give the control cases. [Original folded verifier and named matching](../branches/positive-triple-probes-on-cyclic-three-shore-sat-matchings.md)
 
 Family 2200. The signed rectangular Walsh identity, forward row truncation and an affine prefix correlation bound transfer diffuse measured mass to a verified SAT word. Tagged radial hidden shifts saturate the large-fiber threshold. A nondegenerate quadratic dual supplies the missing heavy shifts in a finite list of exceptional rows. [Forward proof and exact Lean normalization](../branches/listing-projected-sat-witnesses-from-forward-phase-tables.md) · [Quadratic dual and original gates](../branches/named-quadratic-collision-rows-in-projected-sat-measurements.md)

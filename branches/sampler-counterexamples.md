@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+**Two entangled sources can alter the full loss at a shared pivot.** The degree-sixty signed fallback has a pair of pivots meeting at 59 sites. Two four-qubit GHZ sources and one local projective observable leave every three-site marginal fixed while changing the whole expected loss on 29 pivots. The quantum source-exposure bound prices the overlap even for noncommuting successive effects. [Exact contractions and signed comparison](which-quantum-pivot-marginals-have-one-classical-implementation.md#repeated-source-intersections-on-an-original-signed-fallback)
+
 **A single bad observation can oscillate under all-path majority.** On actual 104-pivot inputs, 91 contaminated and 84 honest paths predict the wrong target and then undo that change in the next synchronous round. A received six-by-six rectangle corrects the target. Its perfect word and opposite one-loss word were checked on both original encodings. [Construction and counting proof](repairing-signed-sat-rows-by-pivot-and-pair-rectangles.md)
 
 Fair independent whole-pivot seeds on the linear registered layouts have optimized expected loss at least 2.81705929268 per pivot. On other layouts the measured average outside intersection charge can reach 2,171 while the lower bound still exceeds 2.8125. On the scaled socket exactly one orientation of the tested draw passed on each printer. The two actual fallback words were perfect. [Independent collision bound and signed scores](pricing-colliding-pivot-seeds-in-the-signed-sat-banks.md)

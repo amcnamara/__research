@@ -174,6 +174,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The pure quantum whole-pivot comparison now tolerates repeated source intersections with measured average outside charge at most 2,171. The two printed fallback formats have an explicit pair of quantum sources overlapping at 59 sites. Flipping one GHZ phase changes the full mean and gives 338/334 versus 346/340 on a common tape. [Signed physical comparison](branches/which-quantum-pivot-marginals-have-one-classical-implementation.md#repeated-source-intersections-on-an-original-signed-fallback)
+
 The cyclic matching test closes on triangle expansions of 3-vertex-connected cubic graphs. Positive probes recover a perfect old word from the signed source under arbitrary layer frames, including unbounded-width hosts with independent binary and rational directions on a positive fraction of triangles. The LP with two Boolean pins and a matching backtrace also works. Exact negative cycle constraints can coexist with an original folded pass as the input grows. [Original folded bounds and hostile controls](branches/positive-triple-probes-on-cyclic-three-shore-sat-matchings.md)
 
 The pure classical pivot-seed variance test now covers imperfect incidence layouts whenever their measured overlap allowance keeps the lower mean above the actual cutoff. For 15+15 rows the sharp lower curvature has magnitude 29.03448135, giving the first sufficient integer degree 47,132 on linear regular layouts. The two printed fallback words pass; an outside source carries the ignored dependence at 118 of 120 scaled pivots. [Proof and scored inputs](branches/pricing-colliding-pivot-seeds-in-the-signed-sat-banks.md)
