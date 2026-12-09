@@ -153,8 +153,28 @@ def run_case(width,mode,a,b,corrupt,seed,*,compare_overlap=True):
           "sampled overlap pairs and distinct scaled-address evaluations",calls,addresses,flush=True)
 
 
+def sampled_conditional_return():
+    """Exercise the outer randomized prefix reader past its direct-transform budget."""
+    width=14
+    planted=(9929,13091)
+    raw=permuted(make_formula(width,"exact",*planted),9017)
+    read=ReceivedShiftFormula(raw)
+    reader=ConditionalPhaseLists(read.width,read.first_bit,read.second_bit,
+                                 sparse_rows=read.sparse_row,l1_bounds=(1,1))
+    candidates=reader.candidates(Fraction(7,8),Random(94873))
+    scores=evaluated(read,candidates)
+    assert scores=={planted:0} and evaluated(read,reference_candidates(read))==scores
+    addresses={index for (first,index) in reader.cached if not first}
+    assert 0<len(addresses)<1<<width
+    assert reader.reads["effective addresses"]!=1<<width
+    print("sampled conditional prefix return",width,len(raw),read.gates.last,raw_digest(raw),
+          "effective calls",reader.reads["effective addresses"],"distinct second rows",len(addresses),
+          "full-word losses",list(scores.values()),flush=True)
+
+
 if __name__=="__main__":
     for mode,width in (("exact",5),("marked",5),("dense",6)):
         for damaged in (False,True):
             run_case(width,mode,13,23,damaged,40287+damaged)
     run_case(10,"marked",789,855,False,6346,compare_overlap=False)
+    sampled_conditional_return()
