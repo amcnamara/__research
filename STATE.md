@@ -1,5 +1,7 @@
 # Research state
 
+The ordinary buffered SAT source now joins connected planar pieces with bounded interfaces even when both global gauges have a linear number of field errors. At each boundary it counts distinct physical fillings, preserves shared spins and retries the thermal draw globally. The 4,199-pivot member of the growing grid chain gave gap-one native scores 11,981 and 11,803 at cutoff 11,809.6875. [Theorem and original words](branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md)
+
 **December 9 · Named maximum matching.** Six shared NOT gates are necessary and sufficient on every six-by-six positive adjacency matrix, including deficient graphs. Two complete column groups force at least 32 decreases in every possible selection of named maximum matchings. The existing polynomial circuit uses six gates. The same lower now fixes the inversion counts at sides 23 and 91. [Proof and controls](branches/three-column-decreases-of-named-maximum-matchings.md)
 
 At registered exterior degree 3,571,320, giving each of sixty sites the common seed of its pivot still leaves expected native loss at least 2.8169963631 per pivot for fair outputs. Adding those seeds to all exterior pair-neighbor seeds retains the earlier 2.8141388617 floor. The original strict cutoff is 2.8125. Both bounds apply to every nonfallback output. The compiler fallback has a clause-derived perfect fair law using only pivot seeds. [Proof and both printers](branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)

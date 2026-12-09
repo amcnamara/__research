@@ -1,5 +1,7 @@
 # Research strategy
 
+On a received tree of planar pieces, estimate the local contraction cost after independently comparing the two field orientations in each piece. Preserve the boundary energy shift and use exact counts on the minimizing states. Retrying all leaf overlap tests jointly can cost three to the number of leaves. A cycle of contacts fails this tree reader's test. [Derivation, actual counts and incumbent costs](branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md)
+
 For maximum-cardinality matching, protect two complete rows while deleting reported edges in a three-column group. This leaves an arbitrary copy of one seven-edge graph. Its nine-mask obstruction supplies the decrease that was missing from the earlier complete-column argument. The resulting bound adds one decrease per triple of columns. Further gains would need to improve that charge. [Seven-edge obstruction](branches/three-column-decreases-of-named-maximum-matchings.md)
 
 Whole-pivot classical randomness does not by itself close the registered SAT acquisition gap. An incidence-wise independent replacement loses at most half of 59 times the conditional bit variance summed over exterior sites. That same variance reduces the available pair-correlation budget. The fresh-law obstruction survives the combination and polynomial retries. Global deterministic fixing and incoming quantum states require their own arguments. [Exact comparison](branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)

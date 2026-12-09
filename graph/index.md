@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Condition on the original port spins of acquired planar pieces, count the union of their minimizing charts, and join those counts on the contact tree. One uniform-spin arm restores the whole ordinary temperature law, including excited states. [Proof, implementation and original checks](../branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md)
+
 Family 040. Two protected complete rows let every reported three-column maximum choose a charged exterior deletion until only a pendant edge remains. Nine labelled subgraphs then force five further decreases. The complete-column composition gives 32 or more changes on the six-by-six host and fixes the gate count at six. [Proof and circuit replay](../branches/three-column-decreases-of-named-maximum-matchings.md)
 
 Family 036. At a registered SAT star the only pivot source shared among its sites is its own. Orthogonal conditional projections price replacing that source by independent incidence copies. The remaining squared norms give the edge covariance budget for the split model, so the nonlinear native loss is bounded in both orientations. [Classical decoupling and sharp order of the saving](../branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)

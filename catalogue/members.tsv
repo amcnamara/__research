@@ -12434,3 +12434,8 @@ branches/three-column-decreases-of-named-maximum-matchings.md	040
 experiments/check_three_column_decreases_of_named_maximum_matchings.py	040
 lean/NineMasksForMaximumMatching.lean	040
 decision/maximum-matching-witness-decreases-on-six-rows-and-three-columns	040
+branches/joining-the-ordinary-planar-sat-word-at-received-boundary-spins.md	947
+experiments/joining_planar_sat_ground_counts_at_received_cuts.py	947
+experiments/check_joined_planar_sat_boundary_multiplicities.py	947
+lean/PlanarPieceBoundaryEnergy.lean	947
+decision/join-received-planar-ground-counts-across-small-interfaces	947
