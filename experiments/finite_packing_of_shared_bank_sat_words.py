@@ -17,16 +17,20 @@ def budget(cells):
 
 def cheapest_patterns(prices, support, cells):
     """One cheapest supported path for each reachable accepted terminal sum."""
-    cap = budget(cells)
+    return cheapest_typed_patterns(prices,(support,)*cells,budget(cells))
+
+
+def cheapest_typed_patterns(prices, layers, cap):
+    """A price index encodes a marginal type and a shell as 16*type + shell."""
     scale = lcm(*(Fraction(v).denominator for v in prices))
-    price = {z:int(scale*prices[z]) for z in support}
+    price = [int(scale*v) for v in prices]
     previous = {0:0}
     parents = []
-    for _ in range(cells):
+    for support in layers:
         stage,back = {},{}
         for old,amount in previous.items():
             for z in support:
-                total = old+z
+                total = old+z%16
                 candidate = amount+price[z]
                 if total <= cap and (total not in stage or candidate < stage[total]):
                     stage[total],back[total] = candidate,z
@@ -38,7 +42,7 @@ def cheapest_patterns(prices, support, cells):
         for back in reversed(parents):
             z = back[total]
             path.append(z)
-            total -= z
+            total -= z%16
         result.append((Fraction(amount,scale),tuple(sorted(path))))
     return result
 
