@@ -12582,3 +12582,8 @@ experiments/check_cyclic_interfaces_on_the_original_planar_sat_source.py	947
 experiments/check_registered_cyclic_planar_sat_words.py	947
 lean/CyclicPlanarPortMultiplicities.lean	947
 decision/close-the-cyclic-interfaces-of-the-observed-planar-sat-source	947
+branches/naming-a-hall-word-with-two-public-unmatched-pairs.md	040
+experiments/hall_words_with_two_public_unmatched_pairs.py	040
+experiments/check_hall_words_with_two_public_unmatched_pairs.py	040
+lean/TwoOmissionsAtAPublicMatchingCut.lean	040
+decision/naming-a-hall-word-with-two-public-unmatched-pairs	040

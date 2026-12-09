@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The two-public-deficit Hall construction shares the threshold gates for exposed rows at both deficient ranks. Two surviving choices of old omission give a lower bound of ceil(3n/2)−1 positive runs. The linked ordered-host audit independently replayed three full side-twenty words of 22,286,376 clauses each. [Two public deficits](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md) · [Independent ordered-host audit](../branches/expensive-single-permission-deletions-in-the-ordered-hall-clique-relation.md)
+
 Family 947. The signed 29-lane moment, disjoint coverage of 5R pivots at independent vertices, and two bundle concentration bounds give a uniform high-passage intervention. Binary event entropy transfers its cost back to a lower bound for honest naming in every spin fiber. Five repetition bounds are kernel checked. [Observed-pin audit](../branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
 
 Family 036. The planar signed-cut minimum and two full literal fields give a bound on the worse complementary native word along any vertex order. A planar cost separator with original incident net loads and squared balance weights supplies the required single order. Omitted net weight is charged once and every signed field survives. [Proof, executable and exact normalizations](../branches/two-native-sat-orientations-from-a-planar-vertex-order.md)

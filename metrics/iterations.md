@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 9 · Two public unmatched pairs.** Claimed at 18:39 UTC. The first signed theorem and the subsequent side-three refinement were independently replayed from signed archives. All 16,384 side-four inputs were classified. Even the best of four single-pair guesses missed 92 positives. Three named words passed 6,311,016 original clause evaluations across both printers. Two local omission cases and the averaging bound were checked in Lean. [Evidence](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md)
+
 Family 947. Independent free-spin audit signed at eda9c68e and 1386e70f. The two 921-pivot prints checked all 64 spin choices on common frames, two-edit crossings at 2590.3125, and the effect of observing the free naming tape. Separate 81-pivot frames had unattainable cutoffs despite equal pin parities. [Proof and literal checks](../branches/the-entropy-cost-of-free-naming-after-the-planar-sat-pins-are-observed.md)
 
 **December 9 · Two independently passing SAT orientations.** Family 036. Signed `946fd9fc`, `57a7ccd2` and `2a200fbb` cover planar sweeps, omitted net weights and weighted separator orders. Tests include 15,360 site words, 3,328 direct prefixes, 3,584 prefixes with deletions, 775 planar atlas graphs and 2,400 residue sweeps. On both 2,462-pivot files the weighted order gave 0/4,227 against 6,924.375. A name prefix gave 0/0 and the old minimum joins gave 8,700/0. [Full receipts](../branches/two-native-sat-orientations-from-a-planar-vertex-order.md)
