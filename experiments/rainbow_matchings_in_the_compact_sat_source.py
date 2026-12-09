@@ -63,12 +63,12 @@ class RainbowSource:
                 patterns.append(cores)
             else:
                 raise ValueError("mixed rare/majority row")
-        xy = nx.Graph()
+        xy = nx.MultiGraph()
         for i in range(len(self.local)):
             endpoints = rare_rows[i]
-            if len(endpoints) != 2 or endpoints[0] == endpoints[1] or xy.has_edge(*endpoints):
-                raise ValueError("expected a simple graph from the two rare occurrences")
-            xy.add_edge(*endpoints)
+            if len(endpoints) != 2 or endpoints[0] == endpoints[1]:
+                raise ValueError("the two rare occurrences need distinct numbered rows")
+            xy.add_edge(*endpoints, key=i)
         if not nx.is_connected(xy) or set(dict(xy.degree()).values()) != {3} or not nx.is_bipartite(xy):
             raise ValueError("expected a connected cubic bipartite rare-row graph")
         side = nx.bipartite.color(xy)
