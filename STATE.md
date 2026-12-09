@@ -1,5 +1,7 @@
 # Research state
 
+Two repeated bipartite SAT layers and their common edge labels can be recovered from signed clauses. On a 4,604,850-row positive the old eighteen matching choices scored 120 and the new common matching scored zero on both complete layouts. On the negative both scored 60. Every recognized input already has a deterministic weak word of regular loss fraction at most 16/460485. [Common matchings and true native losses](branches/common-edge-labels-and-shared-shores-in-received-cubic-sat-layers.md)
+
 On signed numbered SAT stars meeting pairwise in at most one exterior site, individual literal-pair matching now returns a strict native word at arbitrary signs through exterior degree 723. A planted degree-54 family makes independent rounding in the printed site order miss, while reversing the order passes at every size and the previous bank passes the smallest two files. [Degree certificate](branches/matching-received-row-pairs-on-linear-signed-sat-stars.md) · [Named-order comparison](branches/conditional-site-rounding-on-a-planted-linear-sat-schedule.md)
 
 Ten uniform first-shore sites are necessary and sufficient to rule out two-thirds sampled passage on the eleven-pivot signed cell, at either prescribed parity. Nine-site uniform laws attain 0.676027 and 0.670414. The full signed word was recovered on both original formats. [Exact threshold](branches/ten-site-calibration-at-the-signed-parallel-sat-passage-threshold.md)

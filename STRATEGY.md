@@ -1,5 +1,7 @@
 # Research strategy
 
+Price misaligned layers through the actual shared labels. With a common shore, a faulty signed word of loss b yields an old three-dimensional packing missing at most floor(2b/45) elements per shore. A packing gap epsilon before cubic regularization gives a true signed NO fraction at least epsilon/886860. The uniform weak constructor passes one-sixteenth on both promises. Further effort on matching components needs an original verifier comparison outside this weak class. [Shared-shore packing and calibrated weak words](branches/common-edge-labels-and-shared-shores-in-received-cubic-sat-layers.md)
+
 Use weighted matching on actual exterior rows when the recovered stars intersect in at most one site. Compare the output with independent rounding in both site orders and the old bank. The registered regular socket degree lies above the proved range and the independent fair-pair packing audit excludes an initial-mean transfer there. [Constructor](branches/matching-received-row-pairs-on-linear-signed-sat-stars.md) · [Registered-degree audit](branches/how-many-fair-exterior-pairs-can-help-on-the-registered-sat-lift.md)
 
 When testing a local marginal promise, price the actual returned-word event and the smallest detectable variation together. On the P11 files, a randomized ten-site observation chosen before reading the new word detects every two-thirds passing law with the optimal worst-case advantage. [Rational observer and physical reads](branches/exact-ten-site-variation-for-two-thirds-sat-passage.md)

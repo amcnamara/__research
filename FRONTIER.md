@@ -64,6 +64,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The common-label test closed the old eighteen-choice miss. Its best word lost 120 on the same 4,604,850 positive rows where the new one lost zero. A shared shore is recognized by binary constraints, including independent component gauges. The one-sixteenth test already passes throughout the recognized family. In the compact repeated verifier, a near-perfect partial matching would instead need its actual deficit priced against the registered repetition. [New acquisition and limits](branches/common-edge-labels-and-shared-shores-in-received-cubic-sat-layers.md)
+
 The connected degree-two cycle now has one protected stock file, with the 50 chosen pivot identities archived. The constructive result includes exact nonuniform row counts and the side-four one-extra-edge control. The upper-bound input family and arbitrary unpaired graphs remain open for a universal file. [Known row counts in the original sign packets](branches/a-protected-alternate-pivot-file-for-known-matching-row-degrees.md)
 
 Three real, injective matching choices survive the full-weight filter. Their three labelled public layers can be recognized and compared using only the incoming partitions. The aligned bipartite SAT reader is exact. The actual 18-choice reader cost 120 on a scrambled misaligned positive with a unique common matching, and the prior greedy word cost 990. These are exact or smaller-gap comparisons; both already clear one-sixteenth. [Signed layer result and both comparators](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md)
