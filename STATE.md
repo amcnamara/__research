@@ -1,5 +1,7 @@
 # Research state
 
+At side 12, a seven-NOT matching selector can spend at most two of its topologically first inversions on outputs determined by total edge count. Two such gates are attainable with unrestricted circuit size. The six original boundary inversions stayed at 111001 throughout all 64 two-square histories. [Sharp tradeoff and named gate check](branches/weight-only-inversions-before-a-named-matching-selector.md)
+
 **December 6 finite run.** The last issued ticket closed at 06:53:43 UTC. All 113 tickets have a recorded disposition, including four inherited questions parked unresolved. The unconditional and P = BQP conditional objectives remain open. [Final report, seven hourly audits and signed handbacks](archive/2026-12-06-five-hour-run.md)
 
 When each thirty-site group in the received SAT stars has a consistent unordered bank split and compatible signed site switches, a polynomial repair preserves every observed spin and pinned name under arbitrary within-bank pairings. Two-free and one-free stars cost at most 2267/1200 and 109/15 each in the constructive expectation. On a scrambled five-bundle input, a genuine word with 163 failures repaired to 77 at cutoff 151.875 on both printers. [Proof and original inputs](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)

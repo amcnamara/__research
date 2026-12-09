@@ -18,6 +18,8 @@ Test a different allocation of the seven gates. On that sparse example, trace wh
 
 At the next authorized run, `3033` takes a linked independent review of the two-square obstruction. Check every permitted matching after each deletion and which inverter outputs stay fixed. For subsequent claims, check the returned edges against the input and both shores, challenge the gate count under sharing, and check the claimed size bound. The assignment closes with an exact-budget construction for all sides or a proof that polynomial size cannot attain it in general. Record intermediate families and failed approaches under this same question.
 
+The independent two-square check at `ad0301b9` covered both square orders and both deletion endpoints. For seven inversions, at most two leading gates may depend only on raw weight. The sharp unrestricted-size count leaves the graphic-nullity allocation open for direct verification. [Named circuits, weight windows and all-input scope](branches/weight-only-inversions-before-a-named-matching-selector.md)
+
 ## Recent results and open questions
 
 Exact scrambled-bank calibration now admits concrete passing SAT repairs on a 54-pivot K5 where the elementary cost estimate is inconclusive. The one-corruption examples still pass with the earlier clean word and a blind single-omission refit. A robust extension would need an acquired signed frame at a genuinely positive error density and new verifier coverage. [Constructive bound and both controls](branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)

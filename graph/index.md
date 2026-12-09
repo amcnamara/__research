@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 031. The matching-face dimension and the topologically ordered NOT signature give the exact number of weight intervals for an unrestricted-size selector with a prescribed count of downstream inversions. Direct gate and matching enumeration verified the two-square parent. [Proof and executable](../branches/weight-only-inversions-before-a-named-matching-selector.md)
+
 A supplied imperfect literal table at degree five gives loss at most 13b/36 by ten-color rounding. The same connected control admits perfect hidden-table recovery after pure elimination. [Original and complete verifier scores](../branches/passing-five-use-sat-from-imperfect-literal-colors.md)
 
 On a repeated five-bundle complete graph the 150 named sites form a single pair component and every uncorrected four-color opposition section fails. Acquired group bank halves and solved pair-sign equations still yield a strict physical witness at the same observed parities. [Theorem and original printer tests](../branches/repairing-scrambled-signed-sat-banks-at-prescribed-parities.md)
