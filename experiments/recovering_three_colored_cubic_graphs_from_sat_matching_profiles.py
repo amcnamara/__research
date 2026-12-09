@@ -40,8 +40,8 @@ def theta_paths(triples, part, left, right):
     return paths if {e for path in paths for e in path} == part else None
 
 
-def graph_copies(triples, left, right, *, require_alignment=True):
-    """Each connected group returns three graphs indexed by the same actual theta cells."""
+def public_components(triples, left, right):
+    """Recover each connected public graph, including its actual private lifts."""
     third = 3-left-right
     parts = component_edges(triples, range(len(triples)), left, right)
     private, cells = {}, []
@@ -81,13 +81,24 @@ def graph_copies(triples, left, right, *, require_alignment=True):
     if any(d != 3 for _,d in graph.degree()):
         return None
 
-    groups = defaultdict(list)
+    components = []
     for vertices in nx.connected_components(graph):
         copy = graph.subgraph(vertices)
         choices = {data["label"]: data["choice"] for _,_,data in copy.edges(data=True)}
         if len(choices) != copy.number_of_edges():
             return None
         stars = Counter(frozenset(label for _,_,label in copy.edges(v,data="label")) for v in copy)
+        components.append((stars,choices))
+    return components
+
+
+def graph_copies(triples, left, right, *, require_alignment=True):
+    """Each connected group returns three graphs indexed by the same actual theta cells."""
+    components = public_components(triples, left, right)
+    if components is None:
+        return None
+    groups = defaultdict(list)
+    for stars, choices in components:
         groups[frozenset(choices)].append((stars,choices))
     result = []
     for copies in groups.values():
