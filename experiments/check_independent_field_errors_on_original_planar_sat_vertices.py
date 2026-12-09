@@ -177,8 +177,8 @@ def mandatory_check():
           dict(best), flush=True)
 
 
-def registered_literal_replay(graph, field, logical):
-    """Materialize every original name at R=107 and read the clauses in column batches."""
+def registered_literal_replay(graph, field, logical, *, original_vertices=2):
+    """Materialize every original name at registered R and read clauses in column batches."""
     n = len(graph)
     repeats = 2*n+31
     centers = [(n+3*v+1)*30 for v in graph]
@@ -209,7 +209,7 @@ def registered_literal_replay(graph, field, logical):
         stars.extend([(0,tuple(slots))]*count)
     formula = n+repeats*(graph.number_of_edges()+2*field.bit_count()-logical.bit_count()
                          -4*(logical&field).bit_count()+2*pairs_selected(logical,graph.edges))
-    assert wrong == formula and len(stars) == 14345
+    assert wrong == formula and len(stars) == (graph.number_of_edges()+2*n)*repeats+3*n
     rows = np.array(ordinary_rows(stars),dtype=np.int32)
     exterior = raw[np.abs(rows[:,1:])] ^ (rows[:,1:] < 0)
     false_pairs = ~np.any(exterior,axis=1).reshape(-1,30)
@@ -247,7 +247,8 @@ def registered_literal_replay(graph, field, logical):
             cost += int(empty.sum())
         assert cost == plain_cost
         assert len(physical)-1 == len(source)+len(rows)*stride
-        print("registered R107 native addresses", decorated, len(stars), logical&3, wrong,
+        print("registered native addresses", repeats, decorated, len(stars),
+              logical&((1 << original_vertices)-1), wrong,
               len(physical)-1, cost, len(rows)*len(printed[0]), flush=True)
 
 
