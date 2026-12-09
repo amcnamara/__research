@@ -52,7 +52,7 @@ class HiddenLoss:
     def __call__(self, outside):
         assert outside.keys()==self.names and all(outside[v]==b for v,b in self.pins.items())
         score = self.score(outside)
-        if self.queries in (0,1,31,55,127,255):
+        if self.queries in (0,1,31,55,127,199):
             opt,full = self.live.native.complete(canonical(self.live,outside))
             assert opt==score==literal_loss(self.rows,full,set(full))
             assert all(full[v]==b for v,b in outside.items())
@@ -75,11 +75,21 @@ def matrix_checks():
     print("polynomial integer decoding",attempts,examples,flush=True)
 
 
+def bank_count_test():
+    def four_counts(total):
+        return [(a,b,c,total-a-b-c) for a in range(total+1) for b in range(total-a+1)
+                for c in range(total-a-b+1)]
+    left,right = four_counts(14),four_counts(15)
+    least = min(sum(a<b for a,b in zip(first,second,strict=True)) for first in left for second in right)
+    assert least==1 and len(left)*len(right)==554880
+    print("four simultaneous endpoint settings",len(left)*len(right),"count pairs, minimum strict improvements",least)
+
+
 def seventy_original_banks(reader, oracle):
     """Use independent gauges on 70 copies of one actual fixture to check a compressed slope."""
     group = reader.classes[0][0]
     lane = reader.lanes[group][0]
-    base_exterior = reader.context([group],0,(0,0,0,0,0))
+    base_exterior = reader.context([group],0,(0,0,0))
     other = base_exterior.copy()
     other[lane] = 1
     rng = Random(513875)
@@ -158,7 +168,7 @@ def connected_batch():
     for lane in (0,14,28):
         targets = [reader.lanes[g][lane] for g in color]
         positive = set()
-        for pattern in product((0,1),repeat=5):
+        for pattern in product((0,1),repeat=3):
             outside = reader.context(color,lane,pattern)
             offset = oracle.score(outside)
             single = []
@@ -186,5 +196,6 @@ def connected_batch():
 
 if __name__=="__main__":
     matrix_checks()
+    bank_count_test()
     numbered_checks()
     connected_batch()

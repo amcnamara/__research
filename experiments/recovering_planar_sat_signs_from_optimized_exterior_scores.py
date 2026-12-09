@@ -169,7 +169,7 @@ class OptimizedExteriorReader:
     def context(self, chosen, lane, pattern):
         frame = dict.fromkeys(self.names,0)
         frame.update(self.pins)
-        a,b,c,d,other = pattern
+        a,b,other = pattern
         for group in chosen:
             site = self.lanes[group][lane]
             pairs = self.star[group]
@@ -177,10 +177,8 @@ class OptimizedExteriorReader:
             for j,(v,w) in enumerate(pairs):
                 if j==target:
                     frame[v],frame[w] = 0,other
-                elif j//15==target//15:
-                    frame[v],frame[w] = a,b
                 else:
-                    frame[v],frame[w] = c,d
+                    frame[v],frame[w] = a,b
         return frame
 
     def recover(self, score, *, early=True):
@@ -191,7 +189,7 @@ class OptimizedExteriorReader:
         for color in self.classes:
             for lane in range(29):
                 seen = {}
-                for pattern in product((0,1),repeat=5):
+                for pattern in product((0,1),repeat=3):
                     active = [g for g in color if not early or g not in seen]
                     if not active:
                         break
@@ -208,7 +206,7 @@ class OptimizedExteriorReader:
                         if favorable!=seen.setdefault(group,favorable):
                             raise ValueError("the directional sign changed on a declared pure site")
                 if len(seen)!=len(color):
-                    raise ValueError("the 32 pair-bank contexts left a pure direction unseen")
+                    raise ValueError("the eight pair-bank contexts left a pure direction unseen")
                 for group,bit in seen.items():
                     v = self.lanes[group][lane]
                     if bit!=self.preferred[v]:
