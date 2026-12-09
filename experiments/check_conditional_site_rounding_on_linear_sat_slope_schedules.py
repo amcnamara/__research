@@ -78,6 +78,16 @@ def certificate():
         pins[j]=0
         initial=values[0]
     assert initial==152>Fraction(45*54,16)
+    reverse={}
+    for j in range(59,-1,-1):
+        totals=[]
+        for bit in (0,1):
+            reverse[j]=bit
+            totals.append(sum(conditional_on_columns(f,reverse) for f in frames))
+        reverse[j]=int(totals[1]<totals[0])
+    assert sum(v<<j for j,v in reverse.items())==0xa42207b9b071ae
+    assert sum(conditional_on_columns(f,reverse) for f in frames)==110*4**30
+    assert [(60*q)%(60*q-54*59) for q in (61,67,71,73,79)]==[342,684,1038,798,78]
     for a,frame in enumerate(frames):
         arm=(a//2)%2
         for i in range(15*arm,15*(arm+1)):
