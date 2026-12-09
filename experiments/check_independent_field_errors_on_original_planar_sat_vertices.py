@@ -177,8 +177,7 @@ def mandatory_check():
           dict(best), flush=True)
 
 
-def registered_literal_replay(graph, field, logical, *, original_vertices=2):
-    """Materialize every original name at registered R and read clauses in column batches."""
+def registered_inventory(graph):
     n = len(graph)
     repeats = 2*n+31
     centers = [(n+3*v+1)*30 for v in graph]
@@ -187,18 +186,28 @@ def registered_literal_replay(graph, field, logical, *, original_vertices=2):
     display = {i:t for t,i in enumerate(order,1)}
     blocks = [tuple(display[30*v+j] for j in range(30)) for v in range(4*n)]
     assert [blocks[n+3*v+1][0] for v in graph] == list(range(1,n+1))
-    rng = Random(193073)
-    raw = np.zeros(120*n+1,dtype=np.uint8)
-    for v, block in enumerate(blocks):
-        parity_bit = (logical >> v if v < n else field >> ((v-n)//3)) & 1
-        word = rng.getrandbits(30)
-        word ^= parity(word)^parity_bit
-        raw[list(block)] = [(word >> j)&1 for j in range(30)]
-        assert int(np.bitwise_xor.reduce(raw[list(block)])) == parity_bit
     factors = [(u,v,1,repeats) for u,v in graph.edges()]
     for v in graph:
         p,c,d = n+3*v,n+3*v+1,n+3*v+2
         factors.extend(((v,p,0,2*repeats),(c,p,0,1),(c,d,1,1),(d,p,0,1)))
+    return blocks,factors
+
+
+def registered_literal_replay(graph, field, logical, *, original_vertices=2, named_exterior=None):
+    """Materialize every original name at registered R and read clauses in column batches."""
+    n,repeats = len(graph),2*len(graph)+31
+    blocks,factors = registered_inventory(graph)
+    rng = Random(193073)
+    raw = np.zeros(120*n+1,dtype=np.uint8)
+    for v, block in enumerate(blocks):
+        parity_bit = (logical >> v if v < n else field >> ((v-n)//3)) & 1
+        if named_exterior is None:
+            word = rng.getrandbits(30)
+            word ^= parity(word)^parity_bit
+            raw[list(block)] = [(word >> j)&1 for j in range(30)]
+        else:
+            raw[list(block)] = [1^((named_exterior >> (site-1))&1) for site in block]
+        assert int(np.bitwise_xor.reduce(raw[list(block)])) == parity_bit
     stars = []
     wrong = 0
     for u,v,target,count in factors:
