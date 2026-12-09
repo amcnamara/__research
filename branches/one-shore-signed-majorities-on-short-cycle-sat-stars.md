@@ -98,3 +98,20 @@ The literal constructor contains two more elementary tests. Fix \(\beta=0\) and 
 Even allowing variable pivots, testing the pivot literal together with just the left endpoint of every row gives an inconsistent binary system. Four different pivots at \(\alpha=1,b=3\), with \((\beta,d)\in\{0,1\}\times\{0,2\}\), each touch the same two left sites at \(j=4,16\). Prescribe the four possible pairs of false values there. The two rows at opposite pivot signs force contradictory values of the corresponding pivot for its indicated pair. The right projection has the same obstruction at common right intercept nine and \(j=6,18\), using \(\alpha=1,\beta=0,d=0,2,3,4\) and \(b=9-d\). These eight pivots have \(e=1\) and their edges stay in the same stripe, so the planted bits already have the requested difference at all these marks. The executable lists the 34 fixed literal signs and the constant-size bank completion. Each bank with freely fillable signs has at most four fixed positions, within both available sign quotas.
 
 These exclusions leave the earlier full signed-fork entry returning \(7P/2\) on each orientation, while the majority constructor guarantees a strict word at every \(q\ge D=262,144\) and two at every sufficiently large \(q\). The actual registered reduction has a different exterior geometry and degree. The large-degree result uses the matrix identity and indexed clauses. The executable reads 96 large-degree templates plus all 34 fixed marks, and checks the full signed autocorrelation polynomial through \(D=256\). [Signed compiler and original two-printer comparison](../experiments/check_orthogonal_signed_edges_on_short_cycle_sat_stars.py)
+
+### The degree-sixteen print
+
+The finite control has 384 pivots and an original strict cutoff of **1,080**. The following costs pair each actual returned word with its reoptimized exterior complement. The bare file contains 218,880 named clauses and the decorated file contains 288,000. Their SHA-256 prefixes are 12de024b74c9 and 6844ed119564.
+
+| Acquired exterior | First loss | Complement loss |
+| --- | ---: | ---: |
+| Conditional signed majority | 313 | 321 |
+| Fresh signed Gaussian | 853 | 887 |
+| Best pair among 64 signed Gaussian draws across both shores | 828 | 862 |
+| Fresh signed majority | 802 | 811 |
+| Independent, numerical order | 368 | 491 |
+| Independent, reverse order | 430 | 395 |
+| Previous conflict bank | 769 | 660 |
+| Constant exterior, unsigned bipartition and complete signed-fork reader | 1,344 | 1,344 |
+
+The best-of-64 control selects by the larger original cost and then by the sum. On the degree-six files above it gives 128 and 130. Both independent orders, the conflict bank and the signed Gaussian also pass the degree-sixteen files. The exponentially small fresh Gaussian passage bound concerns the degree-262,144 sequence at growing \(q\). [Scoring loop, prescribed signs and complete named outputs](../experiments/check_orthogonal_signed_edges_on_short_cycle_sat_stars.py)

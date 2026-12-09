@@ -8,12 +8,15 @@ from random import Random
 from sys import argv
 from tempfile import TemporaryDirectory
 
+import networkx as nx
 import numpy as np
 
 from check_one_shore_majorities_on_numbered_sat_stars import score_received
 from check_packed_numbered_words_on_physical_sat_conflicts import write_native
 from choosing_pivot_polarities_before_exterior_pairs import named_two_sat
 from high_girth_tables_for_balanced_pivot_sources import optimal_word, ordinary_rows
+from one_shore_majorities_on_numbered_sat_stars import ShoreMajority
+from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 
 
 def transport(k, alpha, beta, shift):
@@ -140,17 +143,55 @@ def planted_control(raw,q):
     print('Planted loss 0; both one-endpoint binary projections inconsistent.',flush=True)
 
 
+def gaussian_menu(path, trials=32):
+    """Grant both orientations and select the best two returned costs before native completion."""
+    wire = PackedNative(path)
+    raw = wire.raw.rows
+    graph = ShoreMajority(raw).graph
+    pieces = nx.bipartite.color(graph)
+    rng = Random(317409)
+    best = None
+    for color in (0,1):
+        roots = sorted(v for v in graph if pieces[v]==color)
+        voted = sorted(set(graph)-set(roots))
+        for _ in range(trials):
+            normals = {u:rng.gauss(0,1) for u in roots}
+            bits = {u:int(z>0) for u,z in normals.items()}
+            for v in voted:
+                bits[v] = int(sum((-1)**data['difference']*normals[u] for u,data in graph[v].items())>0)
+            costs = []
+            for flip in (0,1):
+                word = optimal_word(raw,{u:z^flip for u,z in bits.items()})
+                costs.append(sum(all(word[abs(v)]==(v<0) for v in row) for row in raw))
+            key = max(costs), sum(costs)
+            if best is None or key<best[0]:
+                best = key, bits, tuple(costs)
+    _, bits, costs = best
+    actual = tuple(wire.word(bits,flip)[0].score(wire.rows) for flip in (0,1))
+    assert actual == costs
+    print('Best signed Gaussian among',2*trials,'on',path.name,actual,flush=True)
+    return actual
+
+
 def native(folder):
     raw = source()
     planted_control(raw,12)
     path = Path(folder)
+    expected = {'conditional majority':(313,321), 'fresh signed Gaussian':(853,887),
+                'fresh signed majority':(802,811), 'unsigned bipartition':(1344,1344),
+                'independent':(368,491), 'reverse independent':(430,395), 'constant':(1344,1344),
+                'bank':(769,660), 'full signed fork':(1344,1344)}
+    digests = ('12de024b74c9f0eaef38b3fcf1978613dc315b7af529afa4c0283111f5195b9c',
+               '6844ed119564f0eb06a302788ac7c4086d05867efdbc08d16c6b2d6e1eb917ad')
     all_scores = []
     for decorated in (False,True):
         name = path/('orthogonal-decorated.rows' if decorated else 'orthogonal-bare.rows')
-        write_native(name,raw,decorated)
-        result = score_received(name,constant_per_pivot=F(7,2))
+        assert write_native(name,raw,decorated) == digests[int(decorated)]
+        result = score_received(name,constant_per_pivot=F(7,2),expected=expected)
         assert result['unsigned bipartition'] == result['constant']
-        all_scores.append(result)
+        selected = gaussian_menu(name)
+        assert selected == (828,862)
+        all_scores.append((result,selected))
     assert all_scores[0] == all_scores[1]
 
 
