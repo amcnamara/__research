@@ -45,13 +45,8 @@ def kernel_signatures(triples, q):
     return rows, signatures, len(basis)
 
 
-def matching_from_signatures(rows, signatures, dimension, *, fixed_one):
-    classes = {s: i for i, s in enumerate(sorted(set(signatures)), 1)}
-    names = [classes[s] for s in signatures]
-    tests = {}
-    if fixed_one is not None and fixed_one in classes:
-        # The all-one vector is a particular odd solution on a cubic source.
-        tests[(classes[fixed_one],)] = {(1,)}
+def exact_one_tests(rows, names, pins):
+    tests = {(name,): {(value,)} for name,value in pins.items()}
     for row in rows:
         labels = [names[e] for e in row]
         scope = tuple(sorted(set(labels)))
@@ -59,19 +54,24 @@ def matching_from_signatures(rows, signatures, dimension, *, fixed_one):
         allowed = {b for b in product((0, 1), repeat=len(scope))
                    if sum(w*x for w, x in zip(weights, b, strict=True)) == 1}
         tests[scope] = tests.get(scope, allowed) & allowed
+    return tests
+
+
+def match_exact_one_tests(rows, names, dimension, tests):
+    class_count = len(set(names))
     try:
         reduced = maximal_tables(tests)
     except ValueError as exc:
         if str(exc) not in {"empty projected Boolean table", "inconsistent joined Boolean table"}:
             raise
-        return KernelDecision("infeasible", None, dimension, len(classes), len(tests), 0)
+        return KernelDecision("infeasible", None, dimension, class_count, len(tests), 0)
     occurrences = Counter(v for scope in reduced for v in scope)
     max_uses = max(occurrences.values(), default=0)
-    stats = dimension, len(classes), len(reduced), max_uses
+    stats = dimension, class_count, len(reduced), max_uses
     if max_uses > 2:
         return KernelDecision("above two uses", None, *stats)
     try:
-        word = matching_bits(len(classes), tests)
+        word = matching_bits(class_count, tests)
     except ValueError as exc:
         if "no perfect matching" not in str(exc):
             raise
@@ -80,6 +80,13 @@ def matching_from_signatures(rows, signatures, dimension, *, fixed_one):
     if any(sum(e in selected for e in row) != 1 for row in rows):
         raise AssertionError("the folded matching failed an original three-shore equation")
     return KernelDecision("perfect", selected, *stats)
+
+
+def matching_from_signatures(rows, signatures, dimension, *, fixed_one):
+    classes = {s: i for i, s in enumerate(sorted(set(signatures)), 1)}
+    names = [classes[s] for s in signatures]
+    pins = {classes[fixed_one]:1} if fixed_one is not None and fixed_one in classes else {}
+    return match_exact_one_tests(rows, names, dimension, exact_one_tests(rows,names,pins))
 
 
 def kernel_matching(q, triples):

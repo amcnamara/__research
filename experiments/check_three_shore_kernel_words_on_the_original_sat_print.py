@@ -197,15 +197,17 @@ def two_tree_cover(graph):
     return first, second
 
 
-def joined_cells(graph):
+def joined_cells(graph, *, transfers=None, layers=None):
     """Wire each logical option through one or two neutral input sockets of its cell."""
     assert set(graph) == set(range(len(graph))) and set(dict(graph.degree()).values()) == {3}
     assert nx.is_connected(graph) and not graph.is_multigraph()
-    trees = two_tree_cover(graph)
+    if transfers is None:
+        transfers = two_tree_cover(graph)
     rows = [[9*i+z for z in row] for i in range(len(graph)) for row in CELL]
-    layers = {i: sorted(graph[i]) for i in graph}
-    for side, tree in enumerate(trees):
-        for i,j in tree:
+    if layers is None:
+        layers = {i: sorted(graph[i]) for i in graph}
+    for side, pairs in enumerate(transfers):
+        for i,j in pairs:
             left = 27*i+PORTS[layers[i].index(j)][side]
             right = 27*j+PORTS[layers[j].index(i)][side]
             rows[left][side], rows[right][side] = rows[right][side], rows[left][side]
