@@ -139,6 +139,25 @@ def padded_literal_words():
               count, words, len(host.clauses)+len(suffix), flush=True)
 
 
+def companion_replies(prices, menus):
+    edges = {w: e for e,w in catalogue(4)}
+    kinds = Counter()
+    for g, words in enumerate(menus):
+        for w in words:
+            kids = [g ^ (1 << i) for i in set_bits(edges[w])]
+            h = max(kids, key=prices.__getitem__)
+            assert h & ~g == 0 and w not in menus[h] and prices[h]+1 >= prices[g]
+            if prices[h] == 0:
+                assert prices[g] == 1 and not menus[h]
+                kinds['last deletion'] += 1
+            elif prices[h]+1 == prices[g]:
+                kinds['exact positive'] += 1
+            else:
+                kinds['exceeds cap'] += 1
+    assert all(kinds[key] > 0 for key in ('last deletion', 'exact positive', 'exceeds cap'))
+    print('Companion responses over every local positive word and graph', dict(kinds), flush=True)
+
+
 def worst_chain(allowed, selected, rank):
     g = allowed
     yield g
@@ -191,9 +210,12 @@ if __name__ == '__main__':
         print('Raw family root, price, states, graph labels, moves, terminals',
               hex(root), k, *families.verify(root), flush=True)
     assert prices[0xfff7] == 7 and prices[0xffff] == 8
+    companion_replies(prices, menus)
     all_two_blocks()
     padding(menus)
     selected, rank = certified_selector()
+    physical_blocks((0xffff,)*2, selected, rank, 128)
+    physical_blocks((0xffff,)*4, selected, rank, 128)
     physical_blocks((0x7777, 0x7777, 0xf777), selected, rank, 128)
     physical_blocks((0xffff,)+(0xf777,)*4, selected, rank, 128)
     physical_blocks((0xffff,)+(0xf777,)*20, selected, rank, 16)
