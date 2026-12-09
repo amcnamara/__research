@@ -183,10 +183,9 @@ def expose(file, host, side, links):
     return board
 
 
-def install_count(file, vertices, comparators, success, board):
-    side = len(board)
+def original_selection_count(file, vertices, comparators, success, h):
+    """Certify the original sorter and restore the counter on its input order."""
     n = len(vertices)
-    h = side + 1
     file.add(file.true)
     counts = PrefixCounts(file, vertices, h)
     initial = counts.count.copy()
@@ -210,11 +209,18 @@ def install_count(file, vertices, comparators, success, board):
     file.add(counts.count[-1][h])
     file.add(initial[-1][h])
 
-    # In the second array, route the selected right bits by their now-known row labels.
     counts.values = list(vertices)
     counts.count = initial.copy()
     for isolated in vertices[-2:]:
         file.add(-isolated)
+    return counts
+
+
+def install_count(file, vertices, comparators, success, board):
+    side = len(board)
+    h = side + 1
+    counts = original_selection_count(file, vertices, comparators, success, h)
+    # Route the selected right bits by their now-known row labels.
     labels = [[-board[i][j] for i in range(side)] for j in range(side)]
     for end in range(1, side):
         for j in reversed(range(end)):
