@@ -174,6 +174,11 @@ def audit(upstream, directory, fixture, compare):
             if all(any(pair) for pair in degree_tests(n, z)):
                 assert prior_ok
         columns = "".join(str(coordinate[e][1]) for e in selected)
+        if fixture == "cycle5":
+            assert departures == 20
+            assert columns == "23422322320000003433000000111400000011121112231112"
+        if fixture == "extra4" and negative:
+            assert departures == 7 and columns == "2322000232000113000112"
         print("mask, accepted, written-only, fallback count, actual named pivots, columns, original clauses, input SHA-256",
               z, ok, strict_ok, departures, selected, columns, clauses, source, flush=True)
 
