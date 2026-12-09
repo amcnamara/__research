@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+A connected cubic system of signed exact-one factors defeats the old Horn projection; the complete native gap also excludes the designated greedy center. Any validated twin-balanced triangle calibration gives a strict word to the existing bank on either old sign. [Constructed family and measured limitation](matching-the-projected-tables-of-signed-sat-squares.md)
+
 With balanced square slopes, restricting each free site to its two observed values can remove every witness. The true four-color tables recover the forced missing value and both perfect outputs on a growing Horn family. At any independent free site three neighbors suffice to witness a forbidden boundary. Independent free sites of degree three can also encode arbitrary signed ternaries. [Returned words and boundary on the class](forced-color-lines-and-horn-words-from-numbered-sat-squares.md)
 
 With every signed square balanced, the earlier short-support decoder has no first removal, and the fixed-axis word loses a proper clause on every matching square in the specified port order. At calibrated repetition at least 119,321 both complete nearest words cross 45P/16. The recovered endpoint section gives zero, while calibrated majority already passes on the two finite donor packets. [Literal and full-weight comparisons](recovering-endpoint-slopes-on-balanced-numbered-sat-squares.md)
