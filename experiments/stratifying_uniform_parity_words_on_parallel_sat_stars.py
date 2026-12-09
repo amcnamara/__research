@@ -59,14 +59,8 @@ def cyclic_shells(weights, cells, rng):
     return [bisect_right(ends, (start + i*(denominator//cells)) % denominator) for i in range(cells)]
 
 
-def draw_cell(cell, p, z, rng):
-    choices = [(i, j, comb(15, i) * comb(15, j)) for i in range(16) for j in range(16)
-               if min(i, j) == z and (i + j) % 2 == p]
-    rank = rng.randrange(sum(w for _, _, w in choices))
-    for i, j, count in choices:
-        if rank < count:
-            break
-        rank -= count
+def named_bank_slice(cell, i, j, rng):
+    """Return both shores at prescribed vulnerable counts, uniform within each bank."""
     banks = cell.bijection[:15], cell.bijection[15:]
     left = cell.section
     for bank, k in zip(banks, (i, j), strict=True):
@@ -74,6 +68,17 @@ def draw_cell(cell, p, z, rng):
             left ^= 1 << site
     right = sum(((left >> i & 1) ^ flip) << j for i, j, flip in cell.bijection)
     return left | right
+
+
+def draw_cell(cell, p, z, rng):
+    choices = [(i, j, comb(15, i) * comb(15, j)) for i in range(16) for j in range(16)
+               if min(i, j) == z and (i + j) % 2 == p]
+    rank = rng.randrange(sum(w for _, _, w in choices))
+    for i, j, count in choices:
+        if rank < count:
+            return named_bank_slice(cell, i, j, rng)
+        rank -= count
+    raise ArithmeticError("sample rank exceeds its shell")
 
 
 class StratifiedParitySampler:
