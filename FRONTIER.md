@@ -14,6 +14,8 @@ The December 9 two-parallel-star pilot established joint mean 15/4 and a verifie
 
 The first disjoint-star coupling now certifies every simple free graph of maximum degree 608 at fixed buffer cost and growing size. A parallel pair costing zero and seven on one literal word explains the multiplicity restriction. The issued two-copy test keeps both copies in the proposed mean and compares the uncoupled conditional repair on the same repeated-edge input. [Proof and native scores](branches/coupling-disjoint-signed-sat-stars-at-their-measured-parities.md)
 
+Degree 723 now has a constructive sufficient bound for the paired-row method. Its independent fair starting law cannot certify passage from degree 1220 upward on regular linear layouts. On the registered separated-repair event, a passing initial mean requires more than 0.04097% of the sites in independent joint blocks larger than H/D. Direct conditional fills and biased laws remain distinct candidates. [Independent limits](branches/how-many-fair-exterior-pairs-can-help-on-the-registered-sat-lift.md)
+
 ## Robust auxiliary-oracle separation trial
 
 Centering the true suffix effects at half the identity reduces the class and greedy packing bases to 4 and 9 at the same dimension exponent. Winter’s mixed-state identification codes attain exponentially many gapped columns in the square of the dimension at the geometric level. A uniform, low-query generator for all time-bank inputs is an additional requirement. [Audit and prior identification theorem](branches/checking-common-suffix-pools-on-a-noncommuting-oracle-memory.md)
