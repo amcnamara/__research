@@ -216,9 +216,58 @@ def solve_label_group(first, last, shared, cap, allow_weak, weak_only):
     return blue, status, "conditional mean", trials, rank
 
 
+def numbered_components(triples):
+    """Split before choosing shore roles, which may have independent cyclic gauges."""
+    parent = nx.utils.UnionFind(range(len(triples)))
+    seen = {}
+    for i,row in enumerate(triples):
+        for s,v in enumerate(row):
+            key = s,v
+            if key in seen:
+                parent.union(i,seen[key])
+            else:
+                seen[key] = i
+    groups = defaultdict(list)
+    for i in range(len(triples)):
+        groups[parent[i]].append(i)
+    for indices in groups.values():
+        sides = [sorted({triples[i][s] for i in indices}) for s in range(3)]
+        if len({len(side) for side in sides}) > 1:
+            yield indices, None, 0
+            continue
+        names = [{v:j for j,v in enumerate(side)} for side in sides]
+        rows = [tuple(names[s][v] for s,v in enumerate(triples[i])) for i in indices]
+        yield indices, rows, len(sides[0])
+
+
 def common_layer_matching(q, triples, *, allow_weak=False, record=None, weak_only=False):
-    if not covered_shores(q, triples):
+    if not covered_shores(q,triples):
         return MatchingDecision("infeasible", None, 0, 0, ())
+    selections, statuses, pairs = set(), set(), []
+    rank = trials = 0
+    cap = 8 + (len(triples)//12).bit_length()
+    for indices, rows, n in numbered_components(triples):
+        if rows is None:
+            return MatchingDecision("infeasible", None, 0, trials, ())
+        part = solve_numbered_component(n,rows,cap,allow_weak,weak_only,record)
+        trials += part.trials
+        rank = max(rank,part.rank)
+        if part.selection is None:
+            return MatchingDecision(part.status, None, rank, trials, part.shores)
+        selections.update(indices[j] for j in part.selection)
+        statuses.add(part.status)
+        pairs.append(part.shores)
+    status = combined_status(statuses)
+    return MatchingDecision(status, selections, rank, trials, pairs[0] if len(pairs) == 1 else tuple(pairs))
+
+
+def combined_status(statuses):
+    if "conditional mean" in statuses:
+        return "conditional mean"
+    return "minimum deviation" if "minimum deviation" in statuses else "perfect"
+
+
+def solve_numbered_component(q, triples, cap, allow_weak, weak_only, record):
     for pair in combinations(range(3),2):
         layers = repeated_layers(triples, *pair)
         if layers is None:
@@ -229,7 +278,7 @@ def common_layer_matching(q, triples, *, allow_weak=False, record=None, weak_onl
             first, last = ({e:layer[e] for e in labels} for layer in (layers[0], layers[2]))
             shared = common_shore(first,last)
             blue, status, method, checked, local_rank = solve_label_group(
-                first,last,shared,8+len(layers[0]).bit_length(),allow_weak,weak_only)
+                first,last,shared,cap,allow_weak,weak_only)
             statuses.add(status)
             rank = max(rank,local_rank)
             trials += checked
@@ -241,8 +290,7 @@ def common_layer_matching(q, triples, *, allow_weak=False, record=None, weak_onl
             for layer, edges in zip(layers,(red,green,blue),strict=True):
                 for e in edges:
                     selected.update(layer[e].lift)
-        status = "conditional mean" if "conditional mean" in statuses else (
-            "minimum deviation" if "minimum deviation" in statuses else "perfect")
+        status = combined_status(statuses)
         if status == "perfect" and (len(selected) != q or
                 any(len({triples[e][s] for e in selected}) != q for s in range(3))):
             raise AssertionError("the common matching failed its original numbered elements")
@@ -267,9 +315,27 @@ def pack_shared_rows(labels, rows, blue):
 
 
 def packing_from_selection(q, triples, selected):
-    """Return the recovered triples of the shared-shore source and its actual packed cells."""
+    """Recover disjoint cell names and route the retained labels in each input component."""
     if not covered_shores(q,triples):
         return None
+    all_rows, all_cells, kept = {}, {}, set()
+    for indices, rows, n in numbered_components(triples):
+        if rows is None:
+            return None
+        local = {j for j,i in enumerate(indices) if i in selected}
+        out = pack_numbered_component(rows,local)
+        if out is None:
+            return None
+        packed_rows,cells,packed = out
+        offset = len(all_rows)
+        for label, row in packed_rows.items():
+            all_rows[offset+label] = tuple(offset//3+x for x in row)
+            all_cells[offset+label] = frozenset(indices[j] for j in cells[label])
+        kept.update(offset+e for e in packed)
+    return all_rows, all_cells, kept
+
+
+def pack_numbered_component(triples, selected):
     for pair in combinations(range(3),2):
         layers = repeated_layers(triples,*pair)
         if layers is None:

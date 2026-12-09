@@ -174,6 +174,31 @@ def physical(no):
             print("native",no,name,decorated,receipt,flush=True)
 
 
+def disconnected_gauges():
+    rng = Random(832005)
+    a = [(i//3,3+i%3) for i in range(9)]
+    b = [(i//3,3+t) for i,t in enumerate((0,0,1,2,2,0,1,1,2))]
+    fixtures = [small_layers(False), small_layers(True), [a,a,b]]
+    from common_matchings_in_misaligned_cubic_sat_layers import packing_from_selection
+    for which in ((0,0,0), (0,1,0), (2,2,2)):
+        rows = []
+        for j, index in enumerate(which):
+            q, ts = from_layers(fixtures[index])
+            maps = [rng.sample(range(j*q,(j+1)*q),q) for _ in range(3)]
+            rows.extend(tuple(maps[s][t[(s+j)%3]] for s in range(3)) for t in ts)
+        rng.shuffle(rows)
+        labels = []
+        new = common_layer_matching(3*q,rows,allow_weak=True,record=labels)
+        assert measure(rows,3*q,new.selection) == (2*sum(i>0 for i in which),)*2
+        assert len(labels) == 3
+        if which == (2,2,2):
+            old, cells, take = packing_from_selection(3*q,rows,new.selection)
+            assert len(old) == 27 and len(take) == 6
+            assert len(set().union(*cells.values())) == len(rows)
+            assert all(len({old[i][s] for i in take}) == 6 for s in range(3))
+    print("three scrambled three-component controls with independent shore rotations",flush=True)
+
+
 def packing_checks():
     from itertools import permutations
     from common_matchings_in_misaligned_cubic_sat_layers import packing_from_selection, pack_shared_rows
@@ -283,6 +308,7 @@ if __name__ == "__main__":
         shore_checks()
         growing()
         packing_checks()
+        disconnected_gauges()
     for name in ("yes","no","backward","weak_yes","weak_no"):
         if name in parts:
             gc.collect()
