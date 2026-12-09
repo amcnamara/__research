@@ -259,6 +259,7 @@ def registered_literal_replay(graph, field, logical, *, original_vertices=2, nam
         print("registered native addresses", repeats, decorated, len(stars),
               logical&((1 << original_vertices)-1), wrong,
               len(physical)-1, cost, len(rows)*len(printed[0]), flush=True)
+    return plain_cost
 
 
 def noisy_named_replay():
