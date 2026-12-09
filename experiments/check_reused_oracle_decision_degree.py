@@ -1,6 +1,7 @@
 """Check shared-table address recovery, robust routing, and verified Fourier witnesses."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations, product
 from math import comb
 
@@ -139,6 +140,28 @@ def fourier_readback(values):
     return sum(w * w for bit, w in zip(values, spectrum) if bit)
 
 
+def check_fourier_probability_mesh():
+    errors = []
+    for k, width in ((1, 4), (2, 6), (3, 8)):
+        support = 1 << (2*k)
+        slices = 1 << width
+        size = support*slices
+        mask = (1 << k) - 1
+        base = [((address >> k) & (address & mask)).bit_count() % 2
+                for address in range(support)]
+        untouched = base * (slices - 1)
+        error = Fraction(0)
+        for ones in range(support + 1):
+            table = [int(address < ones) for address in range(support)] + untouched
+            probability = Fraction(fourier_readback(table), size**2)
+            distance = abs(probability - Fraction(ones, support))
+            assert distance**2 <= Fraction(4, slices)
+            error = max(error, distance)
+        errors.append(error)
+    assert errors == [Fraction(165, 1024), Fraction(1071, 32768), Fraction(7395, 1048576)]
+    return errors
+
+
 def check_fourier_proposals():
     for width, forbidden, midpoints in ((2, 0, 0), (3, 38, 36)):
         size = 1 << width
@@ -175,3 +198,4 @@ if __name__ == "__main__":
     print("Optimal last-batch costs with 0, 1, 2, 3 first reads:", check_adaptive_rounds())
     check_fourier_proposals()
     print("Exact Fourier readback and pinned SAT witness probabilities passed.")
+    print("Maximum errors on the three Fourier probability grids:", check_fourier_probability_mesh())
