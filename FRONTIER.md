@@ -1,5 +1,7 @@
 # Research frontier
 
+The flexible pilot at 12193f97 covers nonbipartite planar buffered SAT sources with b uncut original copies and k field errors, including logarithmic b and logarithmic expected iid field count. At R183 the ordinary source's named gap-five failure has negative log2 probability about 9537.32. The achieved exponent still depends on b+k. The two fresh words give no uniform passage guarantee for arbitrary unobserved fields or the general hot program. [Weighted planar cut and normalized sectors](branches/ordinary-buffered-sat-words-at-few-uncut-planar-edges.md)
+
 The constructive short-cycle comparison now has a polynomial signed-majority reader and a connected Gaussian margin obstruction on the same degree-262,144 family. On the small circulant, its original two words cost 49 and 48 at cutoff 202.5, the previous signed fork costs 288 in either orientation, and both independent orders already pass. [Constructor and bounds](branches/one-shore-signed-majorities-on-short-cycle-sat-stars.md)
 
 On the coherent full-bank family, increasing the number of cells reverses the three-cell sampling obstruction. Odd parity first passes at six. Even first passes at seven and fails again at eight through ten. Permanent passage starts at eleven. With a further six names shared, even arbitrarily many cells stay below two thirds. [Sharp finite exclusions, permanent regimes and named words](branches/when-repeated-sat-cells-recover-passage-with-one-shared-bank.md)
