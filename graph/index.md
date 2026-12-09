@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. Two protected complete rows let every reported three-column maximum choose a charged exterior deletion until only a pendant edge remains. Nine labelled subgraphs then force five further decreases. The complete-column composition gives 32 or more changes on the six-by-six host and fixes the gate count at six. [Proof and circuit replay](../branches/three-column-decreases-of-named-maximum-matchings.md)
+
 Family 036. At a registered SAT star the only pivot source shared among its sites is its own. Orthogonal conditional projections price replacing that source by independent incidence copies. The remaining squared norms give the edge covariance budget for the split model, so the nonlinear native loss is bounded in both orientations. [Classical decoupling and sharp order of the saving](../branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)
 
 Families 085 and 413. A deterministic list of succinct tables hits every nonzero Boolean function of logarithmic exact degree. Applying it to prefix disagreements with the real background held fixed composes the fresh-bank evaluator with a reused table. Applying it to verified SAT success gives a constructive criterion. The parity walk prices limited adaptivity and the Fourier witness supplies an explicit forbidden completion. [Derivations and reproducible examples](../branches/reused-oracle-addresses-and-low-degree-sat-calibrations.md)

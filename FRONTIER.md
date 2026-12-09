@@ -1,5 +1,7 @@
 # Research frontier
 
+The six-by-three test closes the named maximum-matching gate gap at side six. Every selector has at least sixteen decreases on the rectangle, and the unrestricted rectangular height remains sixteen or seventeen. The independent Hall-only permission question concerns a different output. [Two protected rows and the exact side-six gate count](branches/three-column-decreases-of-named-maximum-matchings.md)
+
 Fair site-specific rules using independent whole-pivot seeds and exterior pair-neighbor seeds have exponentially small passage probability on every nonfallback registered SAT print. A disjoint pivot packing attains a pure-model saving of order one over the exterior degree. A nonlinear finite control has different mean loss in its two orientations, and both original encodings already have an exact old parity word. [Mean, tail and native words](branches/sharing-one-random-seed-across-a-registered-sat-pivot.md)
 
 ## December 9, 17:30 UTC · Discovery and matching alignment

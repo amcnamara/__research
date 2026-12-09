@@ -12430,3 +12430,7 @@ experiments/check_three_inversions_for_optional_joint_certificates.py	040
 lean/HallCliqueDiagonalCertificate.lean	040
 decision/one-circuit-for-both-named-matching-and-hall-certificates	040
 decision/named-hall-and-matching-certificates-on-a-fixed-public-host	040
+branches/three-column-decreases-of-named-maximum-matchings.md	040
+experiments/check_three_column_decreases_of_named_maximum_matchings.py	040
+lean/NineMasksForMaximumMatching.lean	040
+decision/maximum-matching-witness-decreases-on-six-rows-and-three-columns	040
