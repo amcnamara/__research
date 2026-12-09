@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+- [The 42-cell optimum](../branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md) uses the [deficient matching receiver](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md), a single-damaged-site UNSAT check on the received old clauses and concavity of the signed-binomial minimum. Its all-host bound weights rare and majority disagreements on disjoint sites.
+
 Family 036. Splitting the net SAT pair graph at articulation points and adjacent separating pairs gives a verified planar union when the gluing edges are protected. Each of fourteen signed lanes requires four units per local obstruction. The measured omission and field transfer from the earlier two-word order then proves strict passage. [Signed construction](../branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)
 
 On the union of positive faces decided by a public matching library, deficiency-one maximizers can be intersected using one shared row decoder. Two specific guesses require an additional shared NOT when deficit two is included. [Named Hall words from blind matching completions](../branches/naming-a-hall-word-from-a-library-of-blind-matching-completions.md)

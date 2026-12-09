@@ -1,5 +1,7 @@
 # Research state
 
+**December 9 · Exact price of the 42-cell common-label repair.** Both numbered SAT printers recover a two-loss word. A single-site relaxation is UNSAT, so each tag needs two distinct disagreeing sites. Concavity of the optimized bank minimum implies that the repaired product is cheapest among all tag-dependent common point labels. It certifies native passage through 36,630 repetitions and failure for the entire class from 36,745. The unconditional class question remains open. [Proof, input and numerical scope](branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md)
+
 The signed SAT reader can find minimum-weight planar deletions on growing biconnected chains of eight-site obstructions. On the numbered family of 78t−2 pivots it pays 56t while the old greedy guarantee already exceeds the two-word cutoff before any width or field cost. The same family also has a simpler bank-sign word with at most one loss per pivot in either orientation. [Constructor, certificate and comparator](branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)
 
 ## December 9, 19:00 UTC · Projected SAT witnesses and the cost of reading a signed word
