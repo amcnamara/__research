@@ -2,8 +2,13 @@
 
 from collections import Counter, defaultdict
 from hashlib import sha256
+import os
+from pathlib import Path
 from random import Random
+import shutil
 from struct import Struct
+from subprocess import DEVNULL, run
+from tempfile import TemporaryDirectory
 
 import z3
 
@@ -12,6 +17,7 @@ from check_positive_probes_and_cyclic_ports_on_the_original_sat_verifier import 
     cyclic_rows, forced_odd_triangles,
 )
 from check_sat_loss_at_five_row_junctions import print_native
+from check_three_inversions_for_optional_joint_certificates import verify_positive_lrat
 from check_unconditioned_three_occurrence_native_sources import transformed
 from partial_three_shore_sat_words_from_received_cell_choices import partial_matching_word
 from rainbow_matchings_in_the_compact_sat_source import printed_rows
@@ -67,6 +73,38 @@ def single_site_relaxation(source):
     return str(decision)
 
 
+def certify_relaxation(source):
+    """Replay the integer clauses and every positive unit-propagation hint."""
+    scopes = Counter(tuple(sorted(map(abs, row))) for row in source)
+    order = sorted({v for scope in scopes for v in scope})
+    # Each active damage flag fixes the same binary address to its own distinct index.
+    n = len(order)
+    flag = {v:max(order)+i for i,v in enumerate(order,1)}
+    width = (n-1).bit_length()
+    address = [max(flag.values())+i+1 for i in range(width)]
+    clauses = []
+    for i,v in enumerate(order):
+        for j,bit in enumerate(address):
+            clauses.append((-flag[v],bit if i >> j & 1 else -bit))
+    for row in source:
+        scope = tuple(sorted(map(abs,row)))
+        relax = tuple(flag[v] for v in scope) if scopes[scope] == 1 else ()
+        clauses.append((*row,*relax))
+    default = Path.home()/".elan/toolchains/leanprover--lean4---v4.19.0/bin/cadical"
+    solver = os.environ.get("CADICAL") or shutil.which("cadical") or str(default)
+    with TemporaryDirectory() as directory:
+        cnf = Path(directory)/"single-site.cnf"
+        proof = Path(directory)/"single-site.lrat"
+        cnf.write_text(f"p cnf {address[-1]} {len(clauses)}\n" + "".join(
+            " ".join(map(str,row))+" 0\n" for row in clauses))
+        decision = run([solver,"--plain","--lrat","--no-binary",str(cnf),str(proof)],
+                       stdout=DEVNULL,check=False)
+        assert decision.returncode == 20
+        with proof.open() as lines:
+            checked = verify_positive_lrat(clauses,lines)
+    return len(clauses), checked
+
+
 def receive(printed):
     digest = sha256()
     row_bytes = Struct("<iii")
@@ -93,6 +131,8 @@ def receive(printed):
     print("native", decor, len(printed), len(names), digest.hexdigest(), reports, flush=True)
     verdict = single_site_relaxation(source)
     print("single inconsistent site", decor, verdict, flush=True)
+    if not decor:
+        print("single-site LRAT",certify_relaxation(source),flush=True)
     return reports, verdict
 
 
