@@ -91,7 +91,7 @@ def lift_affine_tables(tables, q):
     return "perfect", selected
 
 
-def component_matching(q, triples, *, maximum_local_rank=None):
+def component_matching(q, triples, *, maximum_local_rank=None, acquire=profile_table):
     """Return a decision on any admitted affine projection. Other exits are explicit."""
     if not covered_shores(q, triples):
         return MatchingDecision("infeasible", None, 0, 0, ())
@@ -114,7 +114,7 @@ def component_matching(q, triples, *, maximum_local_rank=None):
             break
         tables = []
         for part, basis in zip(parts, bases, strict=True):
-            table, checked = profile_table(triples, part, first, second, basis)
+            table, checked = acquire(triples, part, first, second, basis)
             tables.append(table)
             trials += checked
         status, selected = lift_affine_tables(tables, q)

@@ -127,6 +127,27 @@ def growing_ranks():
     print("42 global ranks including all three projections on 14 connected hosts")
 
 
+def mixed_minimum():
+    q, triples = linked_cells(3, cubic=False, negative=True)
+    local = triples[:17]
+    endpoint_masks = [sum(1 << e for e,t in enumerate(local) if t[s] == name)
+                      for s in (0,1) for name in range(7)]
+    perfect = []
+    for mask in range(1 << 17):
+        cost = sum((mask & row).bit_count() != 1 for row in endpoint_masks)
+        assert cost != 1
+        if cost == 0:
+            perfect.append(mask)
+    assert len(perfect) == 6
+    best = 3*q
+    for a,b,c in product(perfect, repeat=3):
+        mask = a | (b << 17) | (c << 34)
+        totals = Counter(t[2] for e,t in enumerate(triples) if mask >> e & 1)
+        best = min(best, sum(totals[v] != 1 for v in range(q)))
+    assert best == 2
+    print("131,072 local selections and 216 compatible triples of matchings give exact negative loss", best)
+
+
 def compact_case(k, seed, native):
     q, triples = linked_cells(k)
     rows, _ = transformed(printed_rows(q, [(y,z,x) for x,y,z in triples]), Random(25401+seed))
@@ -169,7 +190,7 @@ def physical(negative):
           decision.status, decision.rank, decision.trials, flush=True)
     if negative:
         assert decision.status == previous.status == "infeasible" and selected is None
-        assert old_price >= 15
+        assert old_price >= 30
     else:
         assert decision.status == previous.status == "perfect"
         word, cost = chart.extend(selected)
@@ -185,6 +206,7 @@ if __name__ == "__main__":
     if "finite" in chosen:
         all_balanced_tables()
         growing_ranks()
+        mixed_minimum()
     if "compact" in chosen:
         compact_case(24, 2, native=True)
         compact_case(36, 0, native=False)
