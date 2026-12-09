@@ -2,12 +2,33 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from functools import lru_cache
 
 import networkx as nx
 
 from critical_bias_of_independent_exterior_components import bank_cost, sign_average
 from numbering_and_sibling_pairs_on_both_native_sat_printers import record_from_native
 from replaying_cut_orientations_on_the_numbered_folded_quotient import complete_literal_word
+
+
+@lru_cache(maxsize=8192)
+def integer_tails(probabilities):
+    """Numerators of the independent bank tails over one shared denominator."""
+    masses = [1]
+    denominator = 1
+    for probability in probabilities:
+        hits, total = probability.as_integer_ratio()
+        other = total - hits
+        masses = [other*same + hits*previous for same, previous in zip(masses+[0], [0]+masses)]
+        denominator *= total
+    for i in range(len(masses)-2, 0, -1):
+        masses[i] += masses[i+1]
+    return masses[1:], denominator
+
+
+def priced_banks(banks):
+    (a, p), (b, q) = [integer_tails(tuple(sorted(bank))) for bank in banks]
+    return Fraction(sum(x*y for x,y in zip(a,b)), p*q)
 
 
 class ShoreMajority:
@@ -58,18 +79,19 @@ class ShoreMajority:
             for v in voters:
                 self.votes[v] = tuple((u, graph[v][u]["difference"]) for u in sorted(graph[v]))
         self.stars = {}
-        self.influence = defaultdict(set)
+        self.influence = defaultdict(dict)
         for pivot, rows_here in by_pivot.items():
             banks = [[], []]
             for p, a, b in rows_here:
                 if abs(a) not in self.left:
                     a, b = b, a
                 v = abs(b)
+                position = (int(p < 0), len(banks[p < 0]))
                 banks[p < 0].append((abs(a), int(a < 0), v, int(b < 0)))
                 for u, _ in self.votes[v]:
-                    self.influence[u].add(pivot)
+                    self.influence[u][pivot] = position
                 if len(self.votes[v]) % 2 == 0:
-                    self.influence[v].add(pivot)
+                    self.influence[v][pivot] = position
             self.stars[pivot] = banks
         self.seeds = sorted(self.left) + sorted(set(self.influence).difference(self.left))
 
@@ -105,14 +127,25 @@ class ShoreMajority:
 
     def fill(self, *, balanced=False):
         pins = {}
-        prices = {p: self.star_cost(p, pins) for p in self.stars}
+        rates = {p: [[[self.row_probability(row, pins, flip) for row in bank] for bank in banks]
+                     for flip in (0, 1)] for p,banks in self.stars.items()}
+        prices = {p: tuple(priced_banks(banks) for banks in orientations)
+                  for p,orientations in rates.items()}
         totals = tuple(map(sum, zip(*prices.values())))
         initial = totals[0]
         if initial != totals[1]:
             raise ArithmeticError("complementary fair laws have different means")
         for seed in self.seeds:
             pins[seed] = 0
-            zero = {p: self.star_cost(p, pins) for p in self.influence[seed]}
+            zero = {}
+            former = {}
+            for p, (side, index) in self.influence[seed].items():
+                before = []
+                for flip, banks in enumerate(rates[p]):
+                    before.append(banks[side][index])
+                    banks[side][index] = self.row_probability(self.stars[p][side][index], pins, flip)
+                former[p] = before
+                zero[p] = tuple(priced_banks(banks) for banks in rates[p])
             changes = [sum(cost[k] - prices[p][k] for p, cost in zero.items()) for k in (0, 1)]
             options = [tuple(t + sign * d for t, d in zip(totals, changes)) for sign in (1, -1)]
             def key(costs):
@@ -122,7 +155,13 @@ class ShoreMajority:
             bit = int(key(options[1]) < key(options[0]))
             pins[seed] = bit
             for p, value in zero.items():
-                prices[p] = tuple(2*x-y for x, y in zip(prices[p], value)) if bit else value
+                if bit:
+                    side, index = self.influence[seed][p]
+                    for prior, banks in zip(former[p], rates[p]):
+                        banks[side][index] = 2*prior-banks[side][index]
+                    prices[p] = tuple(2*x-y for x,y in zip(prices[p],value))
+                else:
+                    prices[p] = value
             totals = options[bit]
         if any(t.denominator != 1 for t in totals):
             raise ArithmeticError("the fully pinned cost must be integral")

@@ -22,7 +22,7 @@ from high_girth_tables_for_balanced_pivot_sources import ordinary_rows
 from matching_individual_pairs_on_linear_signed_sat_stars import CoupledLoss
 from matching_projected_tables_on_numbered_sat_squares import matched_numbered_pair
 from numbering_and_sibling_pairs_on_both_native_sat_printers import opposite_first_exterior
-from one_shore_majorities_on_numbered_sat_stars import ShoreMajority, majority_numbered_pair
+from one_shore_majorities_on_numbered_sat_stars import ShoreMajority, majority_numbered_pair, priced_banks
 from packed_numbered_words_on_physical_sat_conflicts import PackedNative
 
 
@@ -108,6 +108,10 @@ def local_checks():
                         assert F(hits,2**len(free))==checked.row_probability(row,pins,flip)
                         partials += 1
     assert partials == 108
+    rng = Random(197)
+    for _ in range(128):
+        banks = [tuple(F(rng.randrange(33),32) for _ in range(15)) for _ in (0,1)]
+        assert priced_banks(banks) == bank_cost(*banks)
     _,costs,mean,exposure = checked.fill(balanced=True)
     assert 2*sum(max(0,c-mean)**2 for c in costs) <= exposure
     print('Signed bit and tie choices', count, 'colliding table', joint, 'pinned probabilities', partials, flush=True)
@@ -185,7 +189,7 @@ def source(q=12, degree=6):
     return ordinary_rows(frames)
 
 
-def score_received(path):
+def score_received(path, *, constant_per_pivot=4, expected=None):
     wire = PackedNative(path)
     raw = wire.raw
     rows = tuple(iter_unpack('<iii', wire.rows))
@@ -249,7 +253,9 @@ def score_received(path):
     old = matched_numbered_pair(rows,4)
     normal_words('full signed fork',old.words,old.costs)
     assert old.method == 'constant exterior'
-    assert measured['full signed fork'] == (4*len(raw.stars),)*2
+    assert measured['full signed fork'] == (int(constant_per_pivot*len(raw.stars)),)*2
+    if expected is not None:
+        assert measured == expected
     assert max(measured['conditional majority'])*16 < 45*len(raw.stars)
     with path.open('rb') as stream:
         digest = file_digest(stream,'sha256').hexdigest()
@@ -259,12 +265,16 @@ def score_received(path):
 
 
 def native(folder):
+    expected = {'conditional majority':(49,48), 'fresh signed Gaussian':(134,150),
+                'fresh signed majority':(128,126), 'unsigned bipartition':(213,214),
+                'independent':(61,61), 'reverse independent':(73,60),
+                'constant':(288,288), 'bank':(159,139), 'full signed fork':(288,288)}
     raw = source()
     scores = []
     for decorated in (False, True):
         path = folder/('shore-decorated.rows' if decorated else 'shore-bare.rows')
         write_native(path, raw, decorated)
-        scores.append(score_received(path))
+        scores.append(score_received(path,expected=expected))
     assert scores[0] == scores[1]
 
 
