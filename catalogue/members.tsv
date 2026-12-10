@@ -13063,3 +13063,6 @@ experiments/check_balanced_permanent_steps_for_measured_sat_ports.py	947
 experiments/check_perfect_matchings_from_received_prism_ports.py	947
 experiments/check_twin_reductions_on_a_signed_native_crossing.py	947
 passage/d5d1d4911119e740	947
+experiments/check_compatible_exception_weights_on_numbered_prism_graphs.py	947
+decision/sampling-numbered-prism-words-after-conditioning-on-exceptional-vertices	947
+passage/c50a4030e3923bb8	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Conditioning on exceptional vertices in the numbered prism law](../branches/conditioning-on-exceptional-vertices-in-the-numbered-prism-law.md) recovers the deleted sites and every compatible sector weight. Three sign changes move a two-clique hub from 1/50 to 64/113. On the registered path and star, four complete draws scored 487359/471949 bare and 482258/504033 decorated. Family 947.
+
 The [numbered vacancy audit](../branches/when-uncertain-reference-votes-price-a-signed-prism-majority.md) checks the [degree-six census](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md). Finite erasure of an occupied vertex gives conditional domination and the positive readout. Independent biased endpoints, concentration and the empty-set self-reduction transfer the signed readout to the Sly–Sun counting gap. The two original numbered layouts distinguish the product law from a two-shore mixture.
 
 Family 947 now recovers a native SAT word from the full disjoint phase basis when the phases have connected physical footprints. Every fixed host width permits exact minimization. The planar band method gives an additive certificate charging each table's actual depth span and oscillation while all equations remain enforced. Adjacent signed relays realize nonplanar interactions with unbounded logical width even after twin contraction. [Source, physical scores and input model](../branches/native-sat-words-from-connected-measured-phase-footprints.md)
