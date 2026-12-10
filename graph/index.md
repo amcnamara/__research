@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+- [The last padding pair](../branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md) sharpens the [two-deficit Hall word](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md). It uses the four legal two-omission repairs, monotone closure on a public near-perfect matching and the observed final padding choice. An independent raw deletion game, shared gate arrays and both native padding parities verify the scope.
+
 Family 947. Within a prescribed physical parity sector, toggling a pure site and its companion exchanges the two target slices. Exact conditioned ordinary and pinned bank prices give a uniform nonzero first character. Recovering the signs by numerical subset sums transports every named pivot and private bit at the optimal query order. [All-sector proof and original scores](../branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
 
 The two-sign matching/Hall circuit costs exactly twice the Hall-only inversion budget on every dyadic side with a public near-perfect matching. The result uses the classical directed reliability coefficient and the original two-ended certificate lemma. Both sides of a single-cell switch were verified on numbered SAT inputs. [Paper and code](../branches/joint-hall-and-matching-words-on-an-installed-augmenting-path-host.md)

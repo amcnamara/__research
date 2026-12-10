@@ -253,6 +253,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+- The two-deficit Hall witness now has exact shared-NOT costs at sides 6, 22, 86 and the rest of the family $2(2^s+1)/3$ for odd $s\ge3$. The full-face bounds are $\lceil\log_2\lfloor3n/2\rfloor\rceil$ and $\lceil\log_2(2n-1)\rceil$. Every rooted post-switch bound in the two-omission argument is tight. Any stronger full-face lower must exploit the history before that fixed root or a different transition. [Price and original native words](branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md)
+
 The registered planar SAT score oracle can keep every observed pin and every free parity throughout the measurement. Exact full recovery meets the hard-pin transcript lower bound, and 4800 random contexts per lane and color suffice for constant-probability passage. The remaining input-side question is how to obtain the feedback or a verified word on general SAT YES inputs. [Sharp query bound and both original verifiers](branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
 
 The bounded-error one-extra matching-mask ticket has tight query bounds on the original entries. Randomized selection needs quadratic reads; coherent selection needs linear reads. A mask-free histogram proof also passed both paired inputs. A transfer to full proof-checking time or total decision requires a different argument. [Proof and original-file comparison](branches/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell.md)

@@ -1,5 +1,7 @@
 # Research state
 
+**December 10 · The last pair at a Hall witness rank switch.** A two-deficit public matching face of side $n$ forces at least $\lfloor3n/2\rfloor$ positive constant-word runs. The resulting exact witness circuit uses four shared NOTs at side six and six at side 22, with corresponding bounds for infinitely many even sides. On the switched public face the exact residual price is one run plus the number of flexible matched-pair orientations. Twelve complete original words passed 68,652,232 numbered clauses. [Proof, compiler and signed controls](branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md)
+
 On either registered planar SAT printer, even when every optimized exterior query must preserve the observed pins and the same arbitrary free-bundle parities, a deterministic polynomial reader recovers all hidden even sign changes in Θ(N/log(N+1)) calls and returns a complete optimum. The two 251-pivot layouts passed in all 16 signed parity trials. A short schedule missed two signs in one trial and still scored 164 at cutoff 705.9375. [Uniform proof and numbered returns](branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
 
 ## December 10, 15:00 UTC · Delayed drain audit of the December 9 run
