@@ -42,7 +42,7 @@ def connected_equality(layout):
     print('equivalent 38 choices', native.decorated, repair.rank, clauses, costs, flush=True)
 
 
-def measured_factors(layout, factors, variables, depth, colors):
+def measured_factors(layout, factors, variables, depth, colors, *, neutral_offsets=None):
     """Write physical parity observations. The solver receives neither factors nor color classes."""
     native = layout.reader.native
     groups = sorted(layout.order)
@@ -78,15 +78,23 @@ def measured_factors(layout, factors, variables, depth, colors):
             elif kind == 'unary':
                 assign(0, [(i, j)] * weight)
                 assign(1, [(i, j)] * weight)
+            elif kind == 'capped':
+                # i lists phase/offset pairs. The protected bank caps their sum at 0 or 1.
+                assign(1, [entry for entry in i for _ in range(weight)])
+                assign(0, [(None, int(j))] * weight)
             else:
                 raise ValueError("unknown factor")
         else:
             start = 5*(k-len(factors))
-            assign(1, [(i, 0) for i in range(start, min(variables, start+5)) for _ in range(2)])
+            assign(1, [(i, neutral_offsets[i] if neutral_offsets else 0)
+                       for i in range(start, min(variables, start+5)) for _ in range(2)])
         for lit in lanes:
             if lit in settings:
                 i, sign = settings[lit]
-                copies[i].append((lit, sign))
+                if i is None:
+                    fixed.append(measurement(native, (lit,), sign))
+                else:
+                    copies[i].append((lit, sign))
             else:
                 fixed.append(measurement(native, (lit,), int(lit in baseline)))
     rows = list(fixed)
