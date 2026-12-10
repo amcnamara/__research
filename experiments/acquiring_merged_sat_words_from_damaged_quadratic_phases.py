@@ -1,0 +1,62 @@
+"""List coarse two-phase reports by looking for Walsh coefficients on random affine slices."""
+from fractions import Fraction
+from functools import cache
+from math import ceil, log, sqrt
+
+from affine_hulls_of_global_matching_scores import row_basis
+from correcting_damaged_quadratic_columns_in_projected_sat_words import DamagedColumnReader, usable_margin
+from estimating_fourier_agreement_from_paired_signed_star_queries import combine
+from forward_projected_words_after_two_sat_phase_tables import image
+from listing_two_phase_words_with_conditional_walsh_queries import list_scalar
+
+
+class MergedQuadraticReader(DamagedColumnReader):
+    """At most q first frequencies occur anywhere. Their second rows are near quadratics."""
+
+    def merged_labels(self, second_rows, second_offset, first_report, rho, weighted_density,
+                      q, rng, *, failure=Fraction(1,32)):
+        rho, density = Fraction(rho), Fraction(weighted_density)
+        second_rows = tuple(second_rows)
+        if not (0 < rho <= 1 and 0 <= 4 * density < rho and q > 0 and 0 < failure < 1):
+            raise ValueError('expected a positive measured margin, column bound and confidence')
+        if any(r < 0 or r >= self.size for r in second_rows) or not 0 <= second_offset < 1 << len(second_rows):
+            raise ValueError('invalid affine second-report map')
+        margin = Fraction(1)
+        while not usable_margin(rho, 4 * density, margin):
+            margin /= 2
+        floor = margin**2 / q
+        self.columns = self.marginal_columns(floor, failure / 4, rng)
+        fits = []
+        for u in self.columns:
+            bit = lambda v: self.tables.sign(False, u, v) < 0
+            fits.extend(self.fits(self.width, bit, failure / (4 * len(self.columns)), rng))
+        self.reads['quadratic candidates'] += len(fits)
+        repeats = ceil(2 * log(4 * max(1, len(fits)) / (floor * failure)) / floor)
+        tolerance = failure / (4 * max(1, repeats * len(fits)))
+        coarse = set()
+        for row in fits:
+            # If the quadratic polar matrix is P, the second output is P times the
+            # frequency of the dual-signed function. Symmetry gives these transpose rows.
+            directions = [row.shift(h) for h in second_rows]
+            dual = cache(row.dual)
+            for _ in range(repeats):
+                x, base = rng.getrandbits(self.width), rng.getrandbits(self.width)
+                def slice_sign(t, _random):
+                    y = base ^ combine(directions, t)
+                    return dual(y) * self.tables.sign(True, y, x)
+                found = list_scalar(len(directions), slice_sign, sqrt(float(floor / 2)),
+                                    tolerance, rng, exact=True)
+                coarse.update(c ^ second_offset for c in found)
+                self.reads['random affine slices'] += 1
+        labels = set()
+        for c in coarse:
+            rows, offset = first_report(c)
+            if any(r < 0 or r >= self.size for r in rows) or not 0 <= offset < 1 << len(rows):
+                raise ValueError('invalid affine first-report map')
+            basis = row_basis(image(1 << j, rows) for j in range(self.width))
+            if (1 << len(basis)) * rho <= q:
+                values = [offset]
+                for v in basis:
+                    values += [z ^ v for z in values]
+                labels.update((z, c) for z in values)
+        return labels
