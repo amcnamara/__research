@@ -11,6 +11,18 @@ from joining_cyclic_planar_sat_piece_interfaces import NumberedCyclicSAT
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
 
 
+def exterior_functionals(repair):
+    """Map every changing native site to its nonzero functional on the whole measured kernel."""
+    ref = repair.reference
+    sites = list(indices(((1 << ref.sites) - 1) ^ ref.pinned))
+    _, kernel = fundamental([repair.columns[v] for v in sites])
+    signatures = [0] * len(sites)
+    for j, word in enumerate(kernel):
+        for k in indices(word):
+            signatures[k] |= 1 << j
+    return {v: sig for v, sig in zip(sites, signatures, strict=True) if sig}
+
+
 class ParityRestrictedBankCut(MeasuredBankCut):
     def __init__(self, repair, *, max_parities=1):
         if max_parities < 0:
@@ -19,17 +31,9 @@ class ParityRestrictedBankCut(MeasuredBankCut):
         super().__init__(repair)
 
     def _coordinate_moves(self, repair):
-        ref = repair.reference
-        sites = list(indices(((1 << ref.sites) - 1) ^ ref.pinned))
-        _, kernel = fundamental([repair.columns[v] for v in sites])
-        signatures = [0] * len(sites)
-        for j, word in enumerate(kernel):
-            for k in indices(word):
-                signatures[k] |= 1 << j
         supports = defaultdict(int)
-        for v, signature in zip(sites, signatures, strict=True):
-            if signature:
-                supports[signature] |= 1 << v
+        for v, signature in exterior_functionals(repair).items():
+            supports[signature] |= 1 << v
         # The first actual site fixes the order of classes under every change of equation basis.
         _, self.checks = fundamental(list(supports))
         if len(self.checks) > self.limit:

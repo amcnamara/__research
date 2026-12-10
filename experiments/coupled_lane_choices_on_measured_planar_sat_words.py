@@ -44,7 +44,7 @@ def component_moves(repair):
     return moves, False
 
 
-def _star_terms(ends, base, phase, max_arity=2):
+def star_requirements(ends, base, phase):
     """Return the requirements for each pair that can actually be false."""
     banks = ([], [])
     for slot, pair in enumerate(zip(*ends, strict=True)):
@@ -65,6 +65,11 @@ def _star_terms(ends, base, phase, max_arity=2):
         banks = (banks[0],)
     elif len(banks[1]) <= banks[0].count(()):
         banks = (banks[1],)
+    return banks
+
+
+def _star_terms(ends, base, phase, max_arity=2):
+    banks = star_requirements(ends, base, phase)
     active = {v for bank in banks for pair in bank for v, _ in pair}
     if len(active) > max_arity:
         limit = {2: "two", 3: "three"}.get(max_arity, str(max_arity))
