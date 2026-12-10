@@ -12753,3 +12753,4 @@ experiments/check_local_sat_entries_on_the_original_matching_proof.py	159
 lean/LocalSATMatchingMaskReads.lean	159
 decision/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment	159
 passage/8dddd0ebc89c38e7	159
+experiments/check_source_probes_after_any_original_matching_mask.py	159
