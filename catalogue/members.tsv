@@ -12931,3 +12931,9 @@ experiments/cubic_bank_prices_on_numbered_measured_sat_words.py	947
 experiments/check_ternary_bank_prices_with_indistinguishable_pair_shadows.py	947
 decision/recovering-three-phase-bank-prices-beyond-identical-pair-shadows	947
 passage/588690ed6869eab3	947
+branches/the-native-planar-sat-cutoff-under-single-site-measurements.md	947
+experiments/single_site_measurements_on_planar_cubic_sat_hosts.py	947
+experiments/check_unary_measurements_at_the_native_planar_independent_set_cutoff.py	947
+lean/UnaryMeasuredPlanarPassage.lean	947
+decision/deciding-native-passage-on-a-planar-cubic-host-using-only-single-site-measurements	947
+passage/e4edb7372e9b1292	947

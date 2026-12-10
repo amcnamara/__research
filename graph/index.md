@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947 now realizes planar cubic independent set at the exact native cutoff with only unary observations. Five induced edges and a prefix place the integer optimum on the desired side of strict passage. The general weighted band backtrace covers fixed relative margin on the same planar product domains. [Word extraction and finite checks](../branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)
+
 Family 947. Recover cubic prices directly from the numbered banks, test their mixed differences for a submodular orientation and minimize with a graph cut. The two Pasch trades admit different passing words at identical pair data on the same underlying physical input. Their optimum is 40,232 and the common quadratic word costs 40,446. [All candidate prices and an extensive-margin portfolio bound](../branches/three-phase-bank-prices-beyond-identical-pair-shadows.md)
 
 Family 159. A fixed half-clique selection has identical failed switches on both quantified signs. Every satisfying word on false lies within 1/25,000 and every satisfying word on true is farther than 1/12, across sorter, windows and guards. A deterministic reader addresses every site of the public candidate. [Physical distance theorem](../branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)

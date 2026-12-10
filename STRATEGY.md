@@ -1,5 +1,7 @@
 # Research strategy
 
+On planar SAT bundles with only unary evidence, retain all mixed unary terms and compute the oscillation of the ordinary edge tables from the signed rows. Their sum W yields the inherited additive W/L guarantee. A constructor covering every feasible strict YES would instead solve planar cubic independent set. Near the exact cutoff, use an acquired bounded-width phase table on the subfamilies it certifies. [Hard threshold and measured range](branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)
+
 Recover up to eight actual bank prices per pivot when three measured phases survive. Sum their multilinear coefficients before testing the possible signs of each pair difference. A consistent orientation gives an exact ternary graph cut with private auxiliaries, including a fixed number of parity checks on the original phases. [Numbered acquisition, orientation and native return](branches/three-phase-bank-prices-beyond-identical-pair-shadows.md)
 
 For distance tests on the original Hall encoding, charge 180 physical bits per differing logical literal occurrence between target-cardinality lifts. A full edge disagreement count supplies the lower bound. Layering the insertion sorter bounds the upper cost of changing a vertex. A source-polynomial BQP distance tester on the fixed-candidate class would imply P=NP under P=BQP. [Fixed candidate and all satisfying words](branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
