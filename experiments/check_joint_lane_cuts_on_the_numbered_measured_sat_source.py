@@ -82,6 +82,12 @@ def measured_factors(layout, factors, variables, depth, colors, *, neutral_offse
                 # i lists phase/offset pairs. The protected bank caps their sum at 0 or 1.
                 assign(1, [entry for entry in i for _ in range(weight)])
                 assign(0, [(None, int(j))] * weight)
+            elif kind == 'quartet':
+                assign(0, i)
+                assign(1, i)
+            elif kind == 'constant':
+                assign(0, [(None, 1)] * weight)
+                assign(1, [(None, 1)] * weight)
             else:
                 raise ValueError("unknown factor")
         else:
