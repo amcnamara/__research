@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The measured-prism route has an exact binary-feature sampler for one measured feature per edge, including dense equivalent row presentations. Its two-shore product uses all named interior multiplicities. A nonfactorizing joint feature on a single edge identifies a separate remaining case. [Physical prism proof](../branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
+
 Family 159. The single h=n protected matching file computes a PSPACE-complete succinct decision. Replacing row s by row t gives rank n−1 plus their same-orbit indicator. A reversible quantified clock with clean endpoints realizes both signs using polynomial-time local transitions. The fixed native file accepted two of four original controls. [Proof and actual files](../branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
 
 Family 2200 includes forward recovery of arbitrary-rank SAT phase reports under bounded first incidence. The relative displacement can contribute a large signed correlation even when exact pre-final amplitude access would require inversion. The erased-probe SAT control, zero-product control, full-rank Feistel and nonlinear five-incidence tests price this difference. [Forward-partner theorem and verifier results](../branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)

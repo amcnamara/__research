@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Choosing tied feature phases and an old shore uniformly costs ground TV (5/16) on a numbered twelve-site prism. The ordinary ground/tail returns on its mixed observation cost 1,103,084 and 1,068,994 at cutoff 1,094,934.375. The decorated files cost 1,069,447 and 1,119,608. The exact law includes all four atoms with their physical multiplicities. [Binary component sampler and original verifier](binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
+
 A two-site three-dimensional matching instance projects to cover masses 3/8 and 5/8 at zero temperature. The same prism still allows a perfect decision from approximate single-feature samples. Twelve whole-bundle completions explicitly passed the original SAT cutoff across the YES, NO and reversed-sign controls. On an altered one-lane input one raw site encodes a chosen prefix, with four more complete passing words. [Cover probabilities, physical scores and rank boundary](the-cover-distribution-in-a-measured-planar-sat-prism.md)
 
 The original degree-two SAT socket distinguishes fair joint measurements on independent GHZ and Bell sources. In two signed frames the optimized means are 334.8131 and 341.2957 at a cutoff of 337.5. The earlier signed planar constructor scores zero in both orientations. Independent forest-supported states also admit a measured entropy bound on the high-degree lift. [Native tests and proof](entangled-source-covers-on-the-fixed-signed-sat-lift.md)

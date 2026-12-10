@@ -1,5 +1,7 @@
 # Research strategy
 
+Before charging the width of a long-range binary measurement, test whether the old minimizing words are the two bipartite shores and whether each ornament carries only one measured feature. On that class the true ground counts factor across the inferred parity components. Placing a twin and root feature on the same physical edge can introduce an additional unit for their joint value 11. [Product formula and joint local tables](branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
+
 For a proposed compressed matching verifier, test the single named lap of the reversible QBF clock. A successor and its inverse each cost one local gate evaluation. The circuit for that gate can itself represent an arbitrary parity decision with one work bit. A supplied telescoping toggle gives efficient powers on a narrower growing class. Charge the physical expansion when invoking the existing stock checker. [Proof, clean clock and literal files](branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
 
 To recover high-rank measurements, estimate their parity correlations by listing large displacements of a product of two second-table rows. Forward first-table queries supply the relative partner contribution. This works with bounded ordinary incidence and arbitrary second signs. High-incidence columns in the mixed theorem still need a separate treatment at high first rank. [Forward-partner theorem and verifier results](branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
