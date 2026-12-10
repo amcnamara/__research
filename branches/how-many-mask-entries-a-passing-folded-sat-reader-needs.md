@@ -32,6 +32,8 @@ Let \(\tau_D=\mathbb E_R\sum_{|S|>D}\widehat F_R(S)^2\) in the original right-qu
 \]
 The conditional \(1/D^2\) estimate for uniform independent representatives can be attained. Give both odd supports one entry in the common bin and put the other \(D-1\) entries of each into two different private bins, for odd \(D\). Only one of the \(D^2\) pairs agrees.
 
+Lean 4.19 checks the denominator-cleared finite inequality for an arbitrary weighted list of pairs of projected supports. The input to each draw counts both preimage multiplicities in each common bin. The kernel proves a matching pair exists at equal odd boundaries, charges both tails separately and sums with the actual pair weights. The theorem applies to dyadic Fourier-squared masses after clearing denominators. A clean build with `lean --trust=0 lean/FoldedSupportPointCollision.lean` reports only `propext` and `Quot.sound` for `weighted_point_decoding`. The Fourier identity, repeated-game theorem and native transfer are supplied above and below. [Weighted finite decoding theorem](../lean/FoldedSupportPointCollision.lean)
+
 At zero noise the two slot outputs each have a fair marginal. Their doubly-false probabilities in the opposite banks are \((1+b)/4\) and \((1-b)/4\). Each bank has fifteen independent draws. The optimized normalized price \(H_0(b)\) is the expected minimum of those two binomial counts divided by 30. The exact established bank polynomial gives \(H_0(b)\ge h-gb^2\), with \(h=27065987806868645/2^{58}\) and \(g=44814046060476615/2^{58}\). It uses both polarities of every optimizing pivot. [Complete bank and uniform printing transfer](projected-clause-labels-at-the-compact-sat-verifier.md)
 
 ## Charging optional noise and all high-degree terms
