@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+- [Conditional measured SAT parities](../branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md) extends [cyclic ports](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md) to arbitrary measured exterior XORs. An old or interior spin costs at most five to flip. That bound keeps the local contractions valid at every requested syndrome and supports exact conditioned draws on mixed grid rings.
+
 - [The last padding pair](../branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md) sharpens the [two-deficit Hall word](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md). It uses the four legal two-omission repairs, monotone closure on a public near-perfect matching and the observed final padding choice. An independent raw deletion game, shared gate arrays and both native padding parities verify the scope.
 
 Family 947. Within a prescribed physical parity sector, toggling a pure site and its companion exchanges the two target slices. Exact conditioned ordinary and pinned bank prices give a uniform nonzero first character. Recovering the signs by numerical subset sums transports every named pivot and private bit at the optimal query order. [All-sector proof and original scores](../branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
