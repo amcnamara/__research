@@ -28,3 +28,18 @@ The input can more generally be any valid clock-gate circuit using the previous 
 A counter and the current work register suffice to compute this bit in polynomial space. Substituting the signed quantified gate program for \(F\) gives PSPACE-hardness under ordinary polynomial-time many-one reductions. The input to this problem is the succinct gate description, with the canonical printer public; variable 2 is specified in advance. A bounded-error quantum algorithm returning this bit in source-polynomial time on the guaranteed-satisfiable family would put PSPACE in BQP. Together with \(P=BQP\) this would give \(P=PSPACE\), hence \(P=NP\). A call that emits the entire explicit word costs at least its length. The existence of an efficient random-access word procedure remains open. [Prior expanded-file cost](one-fixed-matching-proof-on-succinct-reversible-orbits.md) · [Uniform copy-and-mirror entry](../experiments/forced_hall_bits_of_satisfiable_reversible_orbit_boards.py)
 
 The logical checker visited all 3,609,984 left sets on 29,664 separated ordered orbit boards at sides through seven and counted 36,744 valid Hall choices. It checked the compact construction on 146 quantified formulas and the general construction on 1,296 gate circuits with 20,736 midpoint and endpoint comparisons. [Exhaustive logical control](../experiments/check_all_hall_choices_and_clean_midpoint_fields.py)
+
+## All complete words on the two original sizes
+
+For each source sign the checker scanned every subset of the \(2n+2\) original vertices with size at least \(n+1\). This included the overfull reports and both isolates. A spare neutral 2-cycle at side six gives two distinct satisfying assignments per source. All six corresponding complete named words were rescored against their original proper clauses, totaling 11,771,696 clause evaluations. The public positive-permission Hall circuit returned one of the listed choices on each input.
+
+| Side | Matrix truth | Received missing board | All clique masks, bit zero = first left vertex | Physical fields 2, 9 |
+| ---: | --- | ---: | --- | --- |
+| 4 | false | 43685 | 94 | 0, 1 |
+| 4 | true | 39273 | 109 | 1, 0 |
+| 6 | false | 52347576965 | 382, 3406 | 0, 1 |
+| 6 | true | 52347310473 | 445, 3469 | 1, 0 |
+
+The side-four inputs have 455,175 variables and 1,168,296 clauses. The side-six inputs have 918,993 variables and 2,358,776 clauses. For a separate check over the entire physical assignment space, append **one** unit pinning either field to its opposite claimed value. A forward RUP-only file checked by stock drat-trim refuted each of the eight resulting formulas. The detector uses the public sorter and product prefix. It derives negative guard units and the two complementary-field implications at the first exact-one panel, then splits on the public vertex representatives. Its finite split has exponential length in the number of vertices. The same bytes at each tested side cover either physical pin and either source truth.
+
+The side-four RUP file has 204,751 additions and SHA-256 \(\texttt{f883abef007fd55d97537bcf716cba521dedebab5872b7e88f35953ad4d5f2b4}\). The side-six file has 441,951 additions and SHA-256 \(\texttt{795747be1d27c60dee3eae8b80d451b72b19e9bdca0684dacce6f6bd718dd445}\). Both retain all original and learned clauses. Use the pinned drat-trim source and compiled executable as the checker's \(\texttt{--upstream}\) directory. [Original prints, alternative lifts, opposite-pin refutations](../experiments/check_pinned_original_fields_on_guaranteed_satisfiable_orbit_boards.py)
