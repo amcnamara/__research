@@ -2,7 +2,7 @@
 
 from collections import Counter
 from functools import cache
-from itertools import combinations
+from itertools import combinations, permutations
 
 import networkx as nx
 
@@ -132,8 +132,43 @@ def ranks_and_rectangles():
           'designated boards and outputs', initial, following, 945, 0, flush=True)
 
 
+def outside_paths():
+    n = 5
+    support = split_host()
+    fixed = sum(1 << (n * i + i) for i in range(n - 1))
+    program = planar_cut(n, support)
+    total_reports = choices = 0
+    for k in range(2, n + 1):
+        cycles = ((4, *middle, 4) for middle in permutations(range(4), k - 1))
+        path = next(p for p in cycles if all(e not in support for e in zip(p, p[1:])))
+        arcs = tuple(zip(path, path[1:]))
+        missing = [fixed | sum(1 << (n * u + v) for j, (u, v) in enumerate(arcs) if not y >> j & 1)
+                   for y in range(1 << k)]
+        reported = gate_word(program, missing, n)
+        menus = []
+        for y, x in enumerate(missing):
+            permits = ((1 << (n * n)) - 1) ^ x
+            words = {w for w in range(1 << (2 * n)) if legal(n, permits, w)}
+            assert (reported[y] in words) if y else (not words and reported[y] == 0)
+            menus.append(words)
+        for y, menu in enumerate(menus[1:], 1):
+            for word in menu:
+                hit = [j for j, (u, v) in enumerate(arcs) if word >> u & word >> (n + v) & 1]
+                assert hit and all(y >> j & 1 for j in hit)
+                for j in hit:
+                    child = y ^ (1 << j)
+                    assert word not in menus[child] and bool(menus[child]) == bool(child)
+                choices += len(hit)
+            total_reports += len(menu)
+        if k == 2:
+            assert list(reversed(reported)) == [1008, 977, 1008, 0]
+        print('variable off-host cells, all-permitted path, number of positive levels', k, path, k)
+    print('all legal reports on outside arcs and their legal invalidating additions', total_reports, choices)
+
+
 if __name__ == '__main__':
     stats = punctures(5, split_host())
     assert stats['feasible split punctures'] == 6 and stats['present unusable'] == 4260
     print('C4 and path, all host signs', dict(stats), flush=True)
     ranks_and_rectangles()
+    outside_paths()
