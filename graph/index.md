@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A fixed half-clique selection has identical failed switches on both quantified signs. Every satisfying word on false lies within 1/25,000 and every satisfying word on true is farther than 1/12, across sorter, windows and guards. A deterministic reader addresses every site of the public candidate. [Physical distance theorem](../branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
+
 Subdivided square equations encode a fixed-square Hall completion in actual missing graphs with components of size at most four. The two four-triple boards share their unique maximum matching. Only the YES board admits a choice preserving deficiency. [Sharp component bound](../branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)
 
 Family 947. The measured native cover reduction and the diamond-ring rank construction give a regular three-occurrence reduction with a common feasible word. The mixed-site polarity test, feature rank and two-seam cut classification yield the sharp additive 22/7 and logarithmic-excess algorithm for the calibrated channels. [Arbitrary full words](../branches/reading-every-compatible-word-at-the-measured-native-cover-cutoff.md) · [Cut and rank proof](../branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)

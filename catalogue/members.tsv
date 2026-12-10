@@ -12919,3 +12919,10 @@ experiments/blind_square_completions_on_components_of_four_vertices.py	040
 experiments/check_circulation_and_disjoint_paths_on_fixed_hall_hosts.py	040
 lean/SquareHostSubdividedArc.lean	040
 decision/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique	040
+branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md	159
+experiments/fixed_candidate_distances_on_succinct_hall_boards.py	159
+experiments/addressing_every_field_of_a_public_hall_candidate.py	159
+experiments/check_all_named_hall_candidate_fields_and_large_distances.py	159
+experiments/check_fixed_candidate_distances_on_complete_numbered_words.py	159
+decision/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words	159
+passage/baf2fc60ae236c40	159

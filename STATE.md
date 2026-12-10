@@ -1,5 +1,7 @@
 # Research state
 
+A single public candidate for a satisfiable succinct Hall formula lies within 1/25,000 of every satisfying original word on false quantified inputs and farther than 1/12 from every such word on true inputs. Its full assignment has a source-polynomial bit reader and the same two failed clauses at each common size. Deciding this distance gap is PSPACE-complete on the clock syntax. [Proof and original files](branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
+
 Blind Hall acquisition on a public square support has a sharp raw component-size threshold. At most three vertices per component gives a polynomial construction. Disjoint three-edge paths already encode restricted exact cover even when the original maximum matching is unique and known. [Proof and full SAT words](branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)
 
 On the registered measured planar diamond ring, the first possible growing failure in the two priced channels occurs at exactly 22/7 above their respective linear rank thresholds. Logarithmic additive excess permits deterministic polynomial-time exact passage and a complete word. A separate regular Exact Cover pair has the same feasible full word on both sides and native optima 40,232 and 40,660 at cutoff 40,345.3125. [Rank theorem](branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md) · [All-word audit](branches/reading-every-compatible-word-at-the-measured-native-cover-cutoff.md)

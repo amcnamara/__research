@@ -1,5 +1,7 @@
 # Research strategy
 
+For distance tests on the original Hall encoding, charge 180 physical bits per differing logical literal occurrence between target-cardinality lifts. A full edge disagreement count supplies the lower bound. Layering the insertion sorter bounds the upper cost of changing a vertex. A source-polynomial BQP distance tester on the fixed-candidate class would imply P=NP under P=BQP. [Fixed candidate and all satisfying words](branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
+
 For a bare original matching route the exposed row to the host-free row through public blocks. With k additional missing edges branch on their two endpoint reasons and solve the resulting integral circulation. Trying uniformly random square permutations can cost 2^h even on a bare matching with h squares. [Algorithms and sharp control](branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)
 
 For calibrated bank-parity or single-site measurements, first reconstruct the weighted feature section and test its affine basic solution. A failed basic solution bounds the remaining dimension by seven times the additive rank excess. The 22/7 finite-offset boundary uses the actual diamond ring and its prescribed pin frame. Arbitrary measured inputs still require a different structural argument. [Recovering and pricing the section](branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
