@@ -48,7 +48,7 @@ def write_corners(rotations, first, second):
     return n, ((1 << n**2)-1) ^ edge_mask(n,pairs)
 
 
-def contracted(vertices, edges, source, sink, states):
+def contracted(vertices, edges, source, sink, states, *, keep_loops=False):
     """Pin stored edges open/closed and return the residual graph, keeping parallel choices."""
     parent = list(range(vertices))
     def find(v):
@@ -59,7 +59,7 @@ def contracted(vertices, edges, source, sink, states):
     for (u,v),state in zip(edges,states):
         if state:
             parent[find(v)] = find(u)
-    residual = [(find(u),find(v)) for u,v in edges[len(states):] if find(u) != find(v)]
+    residual = [(find(u),find(v)) for u,v in edges[len(states):] if keep_loops or find(u) != find(v)]
     return vertices,residual,find(source),find(sink)
 
 
