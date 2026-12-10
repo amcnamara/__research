@@ -1,6 +1,6 @@
 """Learn a passing full SAT word with every optimized query in one specified parity sector."""
 
-from random import Random
+from random import Random, SystemRandom
 
 from physical_sign_gauges_on_fixed_planar_sat_frames import canonical, complete_even, transported
 from pricing_observed_planar_sat_frames_at_the_native_verifier import ObservedFramePrices
@@ -84,7 +84,7 @@ class PrescribedSectorReader(OptimizedExteriorReader):
     def estimate(self, score, *, samples=4800, seed=None, exact=False):
         if not exact and samples<1:
             raise ValueError("one or more independent contexts are required")
-        rng = Random(seed)
+        rng = SystemRandom() if seed is None else Random(seed)
         flips = set()
         calls,tests,zeros = 0,0,0
         for color in self.classes:
