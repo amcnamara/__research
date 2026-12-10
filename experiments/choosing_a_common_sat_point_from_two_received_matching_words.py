@@ -6,7 +6,6 @@ from fractions import Fraction
 from functools import cache
 from itertools import product
 from math import comb
-from random import Random
 
 import networkx as nx
 
@@ -22,29 +21,26 @@ class TuplePointMenu:
         self.model = first.cells.model.source.labels
         self.failed = tuple(frozenset(s for s,v in t.labels.items() if local_word(s,t.word) != v)
                             for t in self.tables)
-        if any(len(s) != 2 for s in self.failed) or not self.failed[0].isdisjoint(self.failed[1]):
-            raise ValueError("need two repaired tables with disjoint pairs of failed scopes")
+        if (len(self.failed[0]) != first.deficiency or len(self.failed[1]) != first.deficiency
+                or not self.failed[0].isdisjoint(self.failed[1])):
+            raise ValueError("the two repaired matchings need distinct failed scopes")
 
     @classmethod
-    def from_numbered(cls, printed, trials=32):
+    def from_numbered(cls, printed):
         source, decorated, mapping = recover_printed_junctions(printed)
         cells = recover_cell_choices(source)
         matching = nx.max_weight_matching(cells.graph, maxcardinality=True)
         first = word_for_cell_matching(cells, matching)
-        failed = {s for s,v in first.labels.items() if local_word(s,first.word) != v}
-        if len(failed) != 2:
-            raise ValueError("the first maximum matching must give a two-defect word")
+        covered = {site for edge in matching for site in edge}
+        exposed = set(cells.graph) - covered
         graph = cells.graph.copy()
-        for seed in range(trials):
-            rng = Random(seed)
-            for a,b in graph.edges:
-                graph[a][b]["weight"] = rng.randrange(10**8)
-            alternative = nx.max_weight_matching(graph, maxcardinality=True)
-            second = word_for_cell_matching(cells, alternative)
-            other = {s for s,v in second.labels.items() if local_word(s,second.word) != v}
-            if len(other) == 2 and failed.isdisjoint(other):
-                return cls(first,second), source, decorated, mapping
-        raise ValueError("the tried public tie orders did not give disjoint failed scopes")
+        for a,b in graph.edges:
+            graph[a][b]["weight"] = int(a in exposed) + int(b in exposed)
+        alternate = nx.max_weight_matching(graph, maxcardinality=True)
+        if not exposed.issubset(site for edge in alternate for site in edge):
+            raise ValueError("the alternative matching did not cover the exposed sites")
+        second = word_for_cell_matching(cells, alternate)
+        return cls(first,second), source, decorated, mapping
 
     def choice(self, scopes):
         difference = sum((s in self.failed[0]) - (s in self.failed[1]) for s in scopes)
