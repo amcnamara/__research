@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+When the measured original prisms give a bipartite graph of twice-used exact-one ports, its weighted perfect matchings supply full named samples at inverse-polynomial accuracy. [Recovery, normalization and thermal verification](../branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+
 The two marked corners of a spherical bare Hall input meet on one successful alternating orbit exactly when the primal and complementary dual connections both hold. Their common blocks factor independently and one-sided blocks use ordinary terminal reliability. [Counting reduction, Lean lemma and full-word sampler](../branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
 
 Family 1794. On the 42-cell source a single-site relaxation that includes every signed occurrence still requires two damaged sites. Two independent small Fourier supports with equal odd projections yield colliding legal points. The original native cutoff excludes degree through 126,978,010 at ten billion repetitions and through 2^89000 at 28 trillion. The multi-point comparator passes at both. [Folded mask access and exact physical checks](../branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)

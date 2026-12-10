@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+One actual perfect matching omits 12/13 of the uniform five-by-five ground projection. Losing a whole old shore costs only 13/59062 on the two-shore control, yet both that event and the positive-gap event in the independently enumerated unit-repeat control exceed 1/10000. The weighted matching sampler accounts for each in the original named law. [Two complete formats and the thermal census](sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+
 A fair estimate for each physical site can miss a SAT-dependent two-site correlation at the original energy minimum. The SAT joint ground probabilities are (1/10,2/5,2/5,1/10), while the otherwise identical UNSAT print gives (1/2,0,0,1/2). A strictly positive-weight nonground UNSAT naming still reads one. [Two-name thermal law and named controls](deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
 
 [Disjoint physical pairs and the least informative read](which-physical-name-parities-reveal-a-measured-sat-spin.md) hold the logical law fixed and change the cheapest physical observable from 30 names to two. The 389,310-pivot star and path have 314,928 and 279,936 ground spins. Three of four sampled ground words miss the original native cutoff while all four repairs pass. This control observes free exterior names of a uniform lift.

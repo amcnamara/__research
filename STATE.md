@@ -1,5 +1,7 @@
 # Research state
 
+A classical sampler now handles signed exact-one prism ports when each remaining phase joins two rows of an acquired bipartite graph. The receiver reconstructs the matching weights on both original shores, includes the positive-temperature tail and uniformly lifts all ordinary named bits. It needs neither a producer graph nor a supplied matching. The general two-name sampling equivalence remains open. [Theorem and physical returns](branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+
 A raw bare Hall matching now yields a conditional sampler when its marked corners lie on distinct spherical faces and every block used by both terminal paths is logarithmically small. The criterion checks primal and complementary dual connectivity on the same physical square states. Even with zero shared edges, exact successful counting on this class is #P-complete. [Proof, estimator premise and numbered words](branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
 
 At ten billion repetitions of the 42-cell signed SAT source, every passing coherent table requires at least 126,978,010 deterministic canonical mask-entry queries in the worst case. Bounded-error quantum evaluation of a definite passing table needs at least 897,321. The existing multi-point character passes. The old source loses two of 5,670 clauses and lies below the NO promise. [Signed source, original verifier and query bounds](branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)

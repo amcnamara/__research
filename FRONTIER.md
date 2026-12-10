@@ -1,5 +1,7 @@
 # Research frontier
 
+**Result of the December 10, 19:00 flexible choice.** On the original five-by-five service graph the receiver acquired thirteen matchings. One relay changed a named edge's probability from 4/13 to 4/22. A second shore of mass 117 among 531,558 ground words matters at accuracy 1/10000. At unit repetition the exact nonground probability was 0.000803466 on both short files. [Complete signed law and verifier controls](branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+
 Approximating the successful matching law on the off-face spherical class already has a classical construction for logarithmic common blocks, even with arbitrarily many such blocks. Exact counting remains #P-complete for disjoint path supports. A growing single common block is the remaining limitation of this enumeration. [Original-input access and limits](branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
 
 **Result of the December 10, 18:45 flexible choice.** With the unmeasured floor held fixed, two free physical names have a SAT-dependent joint law even though each is exactly fair. On the 680,808-pivot pair one observed target changes. The ground probability of their XOR moves from 4/5 to zero, with positive-temperature error less than 2^-4169. [Original memberships, probabilities and verifier costs](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+At each surviving prism shore, evaluate the three actual edge fillings before testing whether two exact-one rows can share a matching port. Keep unary multiplicities and the two shore totals. Polynomial approximation of positive permanents then pays for the complete named sample at inverse-polynomial accuracy. [Recognition and error bound](branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+
 For a spherical bare matching, recover the primal and dual block-cut paths from the signed input. Enumerate each common block separately, estimate each single-sided reliability, and restore the named matching and Hall word. In forty nested lenses this prices 160 local states across 80 shared bits. [Factorization and conditional sampler](branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
 
 Price a proposed folded SAT mask reader by drawing two independent squared Fourier supports. Equality of their odd projections supplies a common bin even after cancellations. Sampling one legal point on each side charges low-degree collision to the signed repeated game, with explicit allowances for both tails, positive fold noise and final printing. For independently sampled stored answers, also charge all within-star name identifications before optimizing pivots. [Finite decoding theorem and native transfer](branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)

@@ -13054,3 +13054,10 @@ passage/232e7504e414b1bc	1794
 branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md	040
 lean/PrimalDualRankBlocks.lean	040
 decision/sampling-off-face-hall-completions-from-primal-and-dual-connectivity	040
+branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md	947
+experiments/check_thermal_mass_of_covered_matching_ports.py	947
+lean/MatchingPortMass.lean	947
+experiments/perfect_matchings_in_received_exact_one_prism_ports.py	947
+experiments/weighted_permanent_for_measured_prism_ports.py	947
+experiments/check_balanced_permanent_steps_for_measured_sat_ports.py	947
+experiments/check_perfect_matchings_from_received_prism_ports.py	947
