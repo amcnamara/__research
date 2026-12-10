@@ -12688,3 +12688,4 @@ experiments/check_single_exception_masks_on_the_numbered_matching_proofs.py	159
 decision/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell	159
 passage/90399c349fbd18ff	159
 decision/naming-a-hall-word-from-a-library-of-blind-matching-completions	040
+decision/acquiring-planar-deletions-from-the-numbered-sat-pairs	036
