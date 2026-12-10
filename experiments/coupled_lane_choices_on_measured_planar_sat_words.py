@@ -44,7 +44,7 @@ def component_moves(repair):
     return moves, False
 
 
-def _star_terms(ends, base, phase):
+def _star_terms(ends, base, phase, max_arity=2):
     """Return the requirements for each pair that can actually be false."""
     banks = ([], [])
     for slot, pair in enumerate(zip(*ends, strict=True)):
@@ -66,8 +66,9 @@ def _star_terms(ends, base, phase):
     elif len(banks[1]) <= banks[0].count(()):
         banks = (banks[1],)
     active = {v for bank in banks for pair in bank for v, _ in pair}
-    if len(active) > 2:
-        raise ValueError("a live star uses more than two measured components")
+    if len(active) > max_arity:
+        limit = {2: "two", 3: "three"}.get(max_arity, str(max_arity))
+        raise ValueError(f"a live star uses more than {limit} measured components")
     variables = tuple(sorted(active))
     table = []
     for index in range(1 << len(variables)):
@@ -77,6 +78,26 @@ def _star_terms(ends, base, phase):
     return variables, table
 
 
+def submodular_network(linear, couplings, start, finish):
+    """Represent twice a binary submodular quadratic, up to a constant."""
+    fields = {i: 2*h for i, h in linear.items()}
+    network = nx.DiGraph()
+    network.add_nodes_from((*fields, start, finish))
+    for (i, j), weight in couplings.items():
+        if weight > 0:
+            raise ValueError("the signed pair prices cannot all be made submodular")
+        fields[i] += weight
+        fields[j] += weight
+        network.add_edge(i, j, capacity=-weight)
+        network.add_edge(j, i, capacity=-weight)
+    for i, field in fields.items():
+        if field > 0:
+            network.add_edge(start, i, capacity=field)
+        elif field < 0:
+            network.add_edge(i, finish, capacity=-field)
+    return network
+
+
 class MeasuredBankCut:
     _coordinate_moves = staticmethod(component_moves)
 
@@ -84,12 +105,19 @@ class MeasuredBankCut:
         self.repair = repair
         self.base = repair.repair().word
         self.moves, self.full = self._coordinate_moves(repair)
+        self._read_prices()
+
+    def local_tables(self, max_arity):
+        phase = {v: i for i, move in enumerate(self.moves) for v in indices(move)}
+        for _, _, ends, weight in self.repair.prices.tables:
+            variables, table = _star_terms(ends, self.base, phase, max_arity)
+            yield variables, table, weight
+
+    def _read_prices(self):
         self.constant = 0
         self.unaries = [0] * len(self.moves)
         self.interactions = Counter()
-        phase = {v: i for i, move in enumerate(self.moves) for v in indices(move)}
-        for _, _, ends, weight in repair.prices.tables:
-            variables, table = _star_terms(ends, self.base, phase)
+        for variables, table, weight in self.local_tables(2):
             self.constant += weight * table[0]
             for j, v in enumerate(variables):
                 self.unaries[v] += weight * (table[1 << j] - table[0])
@@ -122,26 +150,14 @@ class MeasuredBankCut:
             for a, b in nx.bfs_edges(edges, i):
                 gauge[b] = gauge[a] ^ edges[a][b]["reverse"]
 
-        # Twice an attractive quadratic is a linear field plus a nonnegative edge cut.
-        fields = [2 * h * (1 - 2 * gauge[i]) for i, h in enumerate(self.unaries)]
-        network = nx.DiGraph()
-        start, finish = n, n + 1
-        network.add_nodes_from(range(n + 2))
+        fields = {i: h*(1-2*gauge[i]) for i, h in enumerate(self.unaries)}
+        couplings = {}
         for (i, j), weight in self.interactions.items():
             a, b = 1 - 2*gauge[i], 1 - 2*gauge[j]
-            coupling = weight*a*b
-            if coupling > 0:
-                raise ValueError("the signed pair prices cannot all be made submodular")
-            fields[i] += 2*weight*a*gauge[j] + coupling
-            fields[j] += 2*weight*b*gauge[i] + coupling
-            network.add_edge(i, j, capacity=-coupling)
-            network.add_edge(j, i, capacity=-coupling)
-        for i, field in enumerate(fields):
-            if field > 0:
-                network.add_edge(start, i, capacity=field)
-            elif field < 0:
-                network.add_edge(i, finish, capacity=-field)
-        return network, gauge
+            couplings[i, j] = weight*a*b
+            fields[i] += weight*a*gauge[j]
+            fields[j] += weight*b*gauge[i]
+        return submodular_network(fields, couplings, n, n+1), gauge
 
     def best_mask(self):
         network, gauge = self.cut_network()
