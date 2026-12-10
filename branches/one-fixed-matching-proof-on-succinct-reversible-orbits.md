@@ -62,3 +62,5 @@ The side-four native replay used \(c=b=1\). The selector column below is the set
 | 0 and 1 | 38502 | reject | Hall 1, 2, 3, 5, 8 |
 
 The gate checker uses standard Python. The native checker additionally takes the pinned, compiled stock source directory as its required \(\texttt{--upstream}\) argument. [Native inputs, proof and full-word checker](../experiments/check_clean_clock_stock_proofs_on_both_native_orbit_signs.py)
+
+Lean 4.19 proves that the five-segment tree operation is an involution on arbitrary scratch, toggles the target by quantified truth on clean scratch, and reaches the opposite clean target on some lap exactly when the tree is true. The depth-indexed memory type allocates two scratch bits per level and passes the same deeper storage to both children. The Python gate-list comparison checks the time-index implementation separately. The four theorems passed at trust level zero and use only propositional extensionality. [Clean-lap formalization](../lean/CleanQuantifiedClockLaps.lean)
