@@ -12904,3 +12904,10 @@ experiments/check_addressed_five_cycle_programs_and_physical_hamming_radii.py	15
 experiments/check_original_hamming_votes_and_low_loss_on_five_lane_hall_inputs.py	159
 decision/decoding-quantified-truth-from-a-hamming-close-original-hall-word	159
 passage/fad1bc117938e949	159
+branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md	2200
+experiments/high_rank_mixed_sat_reports_after_column_energy_separation.py	2200
+experiments/check_masked_partners_on_high_rank_mixed_sat_words.py	2200
+experiments/check_residual_column_energy_and_both_partner_endpoints.py	2200
+lean/SeparatingRetrievedPhaseColumns.lean	2200
+decision/high-rank-mixed-sat-reports-after-separating-first-column-energies	2200
+passage/4faec1fb18f7b502	2200

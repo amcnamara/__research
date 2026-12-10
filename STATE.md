@@ -1,5 +1,7 @@
 # Research state
 
+The [high-rank mixed-table reader](branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) found a satisfying word on the 76,781-clause calibration after measuring four exceptional columns. It allows ordinary columns of bounded incidence and charges both endpoints of each measured phase partner. General isolated SAT still lacks a formula-to-table construction with a heavy verifying report and these promises.
+
 A uniform five-lane clock turns a Hamming-close original word into a one-query reader of quantified truth. More than 1/3200 of all numbered SAT fields have known orientations, so a 1/12800 error budget allows bounded-error decoding against every legal neutral-cycle choice. On the smallest homogeneous input all eight words per sign passed 5,981,976 clauses; a word with twelve failed clauses missed every marked field when the source was true. [Uniform addresses and actual edits](branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
 
 Each edge of an ordinary clique instance can control one positive permission on a fixed Hall host of linear shore size. All unaugmented boards still have the same Hall word. At polynomial size the coverage bit needs at least log₂ N − 2 log₂ log₂ N − O(1) shared NOTs, while an informative matching returns the old clique by positive wires. [Exact projection and hypotheses](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)

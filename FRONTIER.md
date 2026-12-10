@@ -1,5 +1,7 @@
 # Research frontier
 
+[Masked forward phase partners](branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) now return high-rank reports with ordinary incidence bounded and inverse-polynomial report mass above the explicit rank threshold. The cashable gain is a damaged-unit mixed family on which the prior sparse code emits no report. The structural input-specific decoder still passes. A uniform construction for arbitrary isolated inputs remains missing.
+
 The linear-side graph-to-Hall projection places the ordinary limited-negation clique bounds on the fixed support. It leaves the quantum acquisition premise open. On unique raw matchings the next discriminator is whether extra disjoint length-three paths change the cost of choosing a compatible host match. [Projection and one-edge test](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
 
 **December 10 · Measured native passage with only binary path links.** At the 40,345.3125 native cutoff, a width-three or width-four table restores passage on the bare cubic and decorated K5 inputs missed by equal-column exchange. All compatible words have a provable loss floor. On growing inputs the measured decision is NP-complete even with six-site paths. [Same-input scores and extensive clause-gap transfer](branches/the-native-sat-cutoff-under-binary-path-measurements.md)

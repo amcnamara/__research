@@ -1,5 +1,7 @@
 # Iteration ledger
 
+2026-12-10 — [Mixed high-rank phase acquisition](../branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md). Actual full YES costs 0 on 17,129 and 76,781 clauses. With four damaged unit addresses, the old unmasked singleton method returned no label after 222,262,328 second-sign reads. The signed archive checks the two endpoint restrictions, rare residual, previous high-rank receiver and the Lean isolation identity.
+
 December 10, 2026. The five-lane Hamming test began at 18:17 UTC. It compared a general path subdivision to a homogeneous clock, checked 150,834 gate indices, and scored 103,638,288 pairs of original clauses and legal words. The 182 most damaging side-ten edits preserved the vote. The empty-selection comparator had twelve failures on both signs. [Full control](../branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
 
 **December 10 · Positive clique projection.** Signed 16c86540 and 1adf5692. Tested all 32,768 six-vertex graphs and 655,360 subsets at the half threshold, checked the exact linear shore through 256 vertices, and scored the complete one-edge edit on 88,073,336 and 90,221,376 original clauses. Five Lean statements checked. [Reproducible input and readout](../branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
