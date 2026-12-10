@@ -12702,3 +12702,12 @@ lean/InstalledAugmentingPathCertificates.lean	040
 decision/joint-hall-and-matching-words-on-an-installed-augmenting-path-host	040
 decision/optimal-common-point-labels-on-the-deficient-42-cell-sat-source	1794
 decision/measure-pure-sign-recovery-in-one-prescribed-planar-sat-parity-sector	947
+experiments/conditional_lane_prices_on_prescribed_planar_sat_parities.py	947
+experiments/paired_exterior_queries_in_a_prescribed_planar_sat_sector.py	947
+passage/8f1a24d4832fb7dc	040
+experiments/check_conditional_minima_across_planar_sat_cuts.py	947
+experiments/check_named_parities_at_the_mixed_planar_sat_ring.py	947
+experiments/conditioned_cyclic_planar_sat_spin_words.py	947
+experiments/named_parities_on_observed_planar_sat_fibers.py	947
+branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md	947
+experiments/check_paired_planar_sat_queries_in_one_prescribed_parity_sector.py	947
