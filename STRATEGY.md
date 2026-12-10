@@ -1,5 +1,7 @@
 # Research strategy
 
+The planar flow criterion applies to the public support after each pair of endpoint punctures. Tightening one reverse dart detects every possible matching edge from the same distances, so the original row decoder can use the union of actual references. A raw off-support edge can change the returned word to zero. [Construction and comparison](branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)
+
 Grant the fixed-tree linear-code state spaces when conditioning the cubic SAT source. Charge the rank of the original energy variables left unfixed at the ports, and trace the twelve interior spins within their own factor. An even prism with one unmarked geometric piece already implements syndrome decoding under ternary readout equations, while a passing native word remains cheap there. [Measured energy and rank](branches/locally-supported-measurements-in-the-ordinary-cyclic-planar-sat-source.md) · [Two checked ornament features](branches/exact-cover-in-the-measured-ordinary-word-of-a-homogeneous-planar-sat-prism.md)
 
 For a heavy coarse SAT readout with both ordinary and near-quadratic phase columns, sample first rows and restrict the actual ordinary second signs along the measured directions. Measure the first image separately. Even at incidence one its rank can equal the input width on a report of mass one. [Mixed-column acquisition and literal scores](branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md)

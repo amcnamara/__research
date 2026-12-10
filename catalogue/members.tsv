@@ -12781,3 +12781,8 @@ experiments/check_original_sat_ring_words_under_mixed_local_measurements.py	947
 experiments/measuring_supported_affine_codes_on_planar_sat_ornaments.py	947
 experiments/check_exact_cover_on_measured_planar_sat_prisms.py	947
 lean/MeasuredPlanarOrnamentCodes.lean	947
+branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md	040
+experiments/planar_reference_matchings_for_a_named_hall_word.py	040
+experiments/check_positive_dual_distances_for_planar_hall_witnesses.py	040
+lean/ForcingOnePlanarMatchingEdge.lean	040
+decision/naming-a-hall-word-on-an-unlocated-planar-reference-support	040
