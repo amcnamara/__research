@@ -4,6 +4,8 @@ Two assignments of the right-hand sides of the same exterior measurements give d
 
 ## Acquisition and optimization
 
+The full gate-output basis on a three-gate measured SAT source has mixed differences of both signs. Propagating the affine consequences of the true local bank minima recovers the circuit order and its passing word from the same signed input. [Gate propagation and its cyclic obstruction](propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
+
 Start from the received SAT clauses, exterior pins and signed parity equations of the measured planar frame. Use the equality classes of site changes on the kernel of the measurements, relative to an actual compatible word. Their \(q\) disjoint physical supports have changes \(x\in\mathbb F_2^q\) obeying the recovered \(k\) independent parity checks. The parser computes the two lists of fifteen signed pairs at every pivot. Discard inconsistent literal requirements and a bank dominated by the other's unavoidable losses. When at most three phase coordinates remain per pivot, price every one of its at most eight assignments by the actual minimum of the two counts. Take Boolean finite differences on each table and sum with its received multiplicity. The result on the virtual cube has the unique multilinear form
 \[
  E(x)=c+\sum_i h_i x_i+\sum_{i<j} b_{ij}x_ix_j+

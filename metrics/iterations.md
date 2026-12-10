@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Forced gate choices on measured SAT banks.** Signed be939207, 5032fc20 and e94c8155. The three archived suites passed. The new suite checked every one of 256 gate-output prices on the 32 numbered demand/layout combinations, affine success counts through 2,097,152 response maps, two cyclic controls and 1,797,182,640 clause–word comparisons overall. [Signed operation and measured scores](../branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
+
 2026-12-10 — [Degree-six vacancy census](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md). Two copies of the six-leaf star gave 4096/4225 and 1089/4225 for the same three-argument majority at marked centers or leaves. Eight complete maps were scored on the two signed files. The numerical comparison tested 693 distorted threshold vectors, including 231 nonmonotone vectors.
 
 **December 10 · Recovered bare Hall mass.** Signed 5a8bec9f and 48c71f47. Every tested chart agreed statewise; marking opposite parallel-edge faces changed the count from 12/16 to 8/16. On the 3/2^82 case all 192 sampled named words passed. One compulsory edit produced losses 0,0,1 on 1,482,694,776 and 1,491,468,096 clauses. [Archive replay](../branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+For each received pivot, project the full measurement kernel onto its live sites and enumerate the attained minimum tuples. Impose their affine consequences and repeat. If the projections resolve, a compatible exterior and its private completion attain the joint lower bound. This identifies the order of an acyclic four-entry gate system directly from the banks. [Received propagation and the stopping condition](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
+
 On [degree-six unit-activity prisms](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md), compare the proposed quantum output with the fixed nonlinear census before using full sampling as a premise. The strong exponential approximation gap permits a constant number of disjoint replicas per query. A linear XOR cannot give this calibration under the same independent-ground law.
 
 Recover the two cuts, dart rotation and marked faces from the actual permissions before using a planar reliability estimate for Hall completion. Conditional edge deletion and contraction return named successful matchings even at exponentially small mass. [Received-word sampler](branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)

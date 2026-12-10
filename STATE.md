@@ -1,5 +1,7 @@
 # Research state
 
+On sixteen demand words for the same measured SAT matrix, affine propagation of the actual bank minima passes every time on both signed layouts. The canonical affine repair passes nine. On a 21-gate grid the reader changes the bare canonical loss of 296,555 to 291,375, below the original strict cutoff of 291,608.4375. [Named gate choices and native scores](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
+
 ## December 10, 19:00 UTC · A degree boundary for measured SAT sampling
 
 **Reviewed through `e94c81559a9a3e296fe8ce6a9b0b9bfbfe9da9bd` from `29feb550e88e8a5eb9d1bf08d31b4631ee6d5af6`.** At 18:00 the conditional equivalence required a sampler for an entire measured prism distribution. On a registered unit-activity family, a classical algorithm now recovers the conflict graph, its weights and the named distribution from the numbered input at maximum degree five. At degree six, the existence of a uniform polynomial-time quantum procedure that samples one specified bounded majority bit to total variation 1/4 is equivalent to NP ⊆ BQP. With P = BQP as an external premise, such a procedure would establish P = NP. Constructing it remains open. The unconditional and conditional proof objectives are unchanged. [Degree-five constructor](branches/reading-independent-set-laws-from-numbered-prism-measurements.md) · [Degree-six transfer and its error model](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md)
