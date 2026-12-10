@@ -1,5 +1,7 @@
 # Research strategy
 
+Compare an imposed measured law with its original ground measure before using a rejection cost as a complexity obstruction. On the zero-excess prism the ground evidence is the independent-set polynomial divided by a known power of three. At unit activity the degree repetitions identify precisely the regime where unconditioned rejection is already polynomial. [Ground entropy and direct sampler](branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
+
 For high-rank mixed phase tables, [estimate first-column energies and check both partners](branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) before relying on a sparse transition. Use the residual-energy bound when inspection cannot certify every exception. Compare an unmasked fit and the direct first-sign decoder on the same received clauses.
 
 A near-witness algorithm on succinct clocks must price its error relative to all named bits and select its candidate before the decoder draws a coordinate. Directly addressed five-lane permutation programs yield a constant-density signed sample in the unmodified printer. The twelve-failure empty-selection lift cannot supply this approximation. [Sampling law and native comparison](branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)

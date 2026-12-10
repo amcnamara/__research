@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Unchanged energy after paired spin measurements.** Claimed at 18:24 UTC. The first two literal triples exposed the three allowed digits, with a single middle spin selecting the shore. The two 389,310-pivot files have 774,840,978 unmeasured grounds, with 282,123 and 142,155 retained at activity four. A separate width-four computation checked 524 versus 547 energy levels. The finite density bound was checked on all 1,024 five-vertex graphs. [Named words and rejection counts](../branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
+
 2026-12-10 — [Mixed high-rank phase acquisition](../branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md). Actual full YES costs 0 on 17,129 and 76,781 clauses. With four damaged unit addresses, the old unmasked singleton method returned no label after 222,262,328 second-sign reads. The signed archive checks the two endpoint restrictions, rare residual, previous high-rank receiver and the Lean isolation identity.
 
 December 10, 2026. The five-lane Hamming test began at 18:17 UTC. It compared a general path subdivision to a homogeneous clock, checked 150,834 gate indices, and scored 103,638,288 pairs of original clauses and legal words. The 182 most damaging side-ten edits preserved the vote. The empty-selection comparator had twelve failures on both signs. [Full control](../branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)

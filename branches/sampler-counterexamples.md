@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+An observed instance can retain the exact original energy floor while imposing arbitrary uniform independent sets on its remaining grounds. In a four-vertex star, each original edge provided a different allowed local choice. The measured native repair still passed easily, while every selected maximum-set thermal word in the paired star/path experiment exceeded the native cutoff. [Zero-excess prism and actual native losses](independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
+
 Disjoint phase supports and a planar physical host permit nonplanar frustrated interactions in the true measured native cost. The earlier switchability test declines all eight signed K5 and K3,3 inputs. Exact width-based completion returned 40,232 on both bare YES cases and 40,339 on both decorated YES cases. [Every compatible physical word](the-native-sat-cutoff-under-binary-path-measurements.md)
 
 In the binary measured prism, knowing a minimizing word and its exact energy can coexist with a general uniform independent-set sampling problem. The ordinary star and path inputs both have 1977-cost native repairs, and those two words decode to conflicting original sets. A thermal sample can instead yield a verified independent set. Exact relative ground weights and the distinct-edge positive control are available. [Overlapping feature transfer](independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)

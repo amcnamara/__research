@@ -12911,3 +12911,6 @@ experiments/check_residual_column_energy_and_both_partner_endpoints.py	2200
 lean/SeparatingRetrievedPhaseColumns.lean	2200
 decision/high-rank-mixed-sat-reports-after-separating-first-column-energies	2200
 passage/4faec1fb18f7b502	2200
+branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md	947
+experiments/paired_spin_observations_at_the_original_sat_prism_floor.py	947
+experiments/check_independent_sets_at_the_unmeasured_sat_prism_floor.py	947

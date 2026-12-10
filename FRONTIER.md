@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 result from the 18:15 flexible choice.** The scope moved to individual logical coordinates and the original unmeasured floor. At 389,310 pivots both source signings retain −96. Their unboosted star/path ground evidence is (1/6) and (4/27), and true ordinary rejection already returns named samples there. Larger repetitions have an exponential entropy price. [Zero-excess transfer and full files](branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
+
 [Masked forward phase partners](branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) now return high-rank reports with ordinary incidence bounded and inverse-polynomial report mass above the explicit rank threshold. The cashable gain is a damaged-unit mixed family on which the prior sparse code emits no report. The structural input-specific decoder still passes. A uniform construction for arbitrary isolated inputs remains missing.
 
 The linear-side graph-to-Hall projection places the ordinary limited-negation clique bounds on the fixed support. It leaves the quantum acquisition premise open. On unique raw matchings the next discriminator is whether extra disjoint length-three paths change the cost of choosing a compatible host match. [Projection and one-edge test](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)

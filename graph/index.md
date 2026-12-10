@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two individual spin readouts recover the independent-set law entirely inside the unmarked prism minimum. The graph incidence excess controls the probability of observing the unboosted constraints from the original source. [Exact ground and thermal evidence](../branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
+
 [High-rank mixed SAT reports after separating first-column energies](../branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) — first-energy acquisition and two masked partners bound the residual error by twice its energy times the square root of the Walsh list cap. The finite four-unit disturbance defeats the old unmasked sparse read and the complete returned word satisfies all 17,129 clauses.
 
 Family 159. Barrington’s five-cycle simulation, made random-access on a quantified tree, supplies five common clock lanes. Their dwell gives a uniformly samplable signed set of positive density in the full physical word. All eight neutral choices survive the same worst-case edit budget. [Hamming reader and low-loss countercontrol](../branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
