@@ -1,5 +1,7 @@
 # Research state
 
+A deterministic reader now constructs any named bit of a satisfying Hall assignment from two partitions of the succinct clock address into ternary Boolean tables. It uses one matching-parity determinant per prefix cylinder for parity-supported tables and at most 2^t when t tables contain both parities. The physical constructor works at unbounded treewidth. Both side-37 words passed every one of 73,761,696 original clauses. [Proof and complete file checks](branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
+
 At the original ground level of the measured SAT prism, a guarded circuit gives marker probability (2^h #SAT)/(1+2^h #SAT) in the XOR of two entirely unobserved physical names. Either name alone is exactly fair at every temperature. Sampling that single XOR at any fixed total variation below 1/2 implies NP is contained in BQP, while a fair bit attains 1/2. Existence at positive accuracy in this range remains equivalent to P=NP under P=BQP. [Two-name theorem and original outputs](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
 
 Keeping the original missing graph a union of disjoint three-edge paths, single edges and two isolates requires at least two shore positions per independent clique edge. A positive projection attains this leading cost on every graph, and every successful saturation identifies an old clique. [Size bound and signed-word verification](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two overlapping ternary clock layers now yield all named original Hall fields by pinned matching parity whenever the count of mixed tables is logarithmic. The growing all-allowed permutation host excludes polynomial fixed-overlap DNF and decomposable Boolean AND/OR descriptions. The explicit shared product has 288 overlapping inputs at side eight. [Proof and complete file checks](../branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
+
 Three original minimizing fillings implement parsimonious exact-one gates. A guarded CNF can be decided by sampling one two-name XOR with any fixed advantage over error 1/2. [Reduction and thermal margin](../branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
 
 A projection to disjoint three-edge paths consumes two shore positions per independent clique bit to leading order. The uniform writer reads the input positively and reads an old clique from any successful completion. [Two-sided bounds and raw costs](../branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)

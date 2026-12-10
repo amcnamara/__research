@@ -404,6 +404,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The matching-parity reader closes the issued two-layer ternary Hall-word test. It computes every physical field from a checkable parity condition on the local source tables. A growing subcubic family encodes arbitrary permitted bipartite matchings with unique extensions, and changing one allowed edge switches the protected bit on both dense signs. Unbounded mixed ternary tables retain the previously proved parity-counting hardness. [Proof and complete file checks](branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
+
 [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md) gives a sharp 30-to-two change in the informative read count on the same logical law. The cut theorem prices observations of a uniform named lift. The guarded-circuit decision from a designated pair belongs to its separate construction.
 
 The cumulative-parity input to the two-lane reader can be removed for bounded term overlap and for a circuit with logarithmically many shared product inputs. A single unrestricted product already carries parity-SAT even with ternary relations on both sides. This exposes the joint-product operation for testing further tractable represented sources. [Positive and negative boundaries](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)

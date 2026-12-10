@@ -12968,3 +12968,10 @@ experiments/independent_clique_edges_on_disjoint_hall_paths.py	040
 experiments/check_sparse_clique_projection_and_arbitrary_positive_placements.py	040
 lean/OppositeBitsOnASquareRing.lean	040
 decision/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths	040
+branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md	159
+experiments/matching_parity_prefixes_for_overlapping_hall_source_layers.py	159
+experiments/check_pinned_ternary_matching_signatures_and_joint_prefixes.py	159
+experiments/check_growing_ternary_layers_for_succinct_hall_witnesses.py	159
+experiments/check_matching_prefix_witnesses_on_complete_hall_files.py	159
+decision/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity	159
+passage/9128dc61e35630aa	159

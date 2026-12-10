@@ -1,5 +1,7 @@
 # Research strategy
 
+Inspect the full local Boolean tables when the two layers of a succinct clock share many address bits. Arity-three parity signatures compose by matching their common terminals, and fixing a clock bit forces or removes its bridge. A logarithmic count of mixed-parity tables permits enumerating their parity choices. This extends prefix acquisition to input families with exponential Boolean-decomposition and bounded-overlap DNF costs. The unrestricted two-layer parity decision remains open in BQP. [Proof and complete file checks](branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
+
 Use a parsimonious gate when a marginal estimate must decide the source formula. The three local ground digits already enforce exact-one, and three exact-one clauses enforce an AND with unique auxiliaries. Alternating chains of actual ports give equal multiplicity to both variable values before comparing the two marker sectors. [Signed circuit and lift](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
 
 Use the unique maximum matching at the all-zero corner to price arbitrary positive placements on a disjoint-path host. One complementary pair per ring stage can expose two independent edge incidences. [Lower bound and construction](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)

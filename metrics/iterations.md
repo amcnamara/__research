@@ -1,5 +1,7 @@
 # Iteration ledger
 
+The signed ternary matching-prefix audit checked 43 local tables, 26,419 pinned two-table comparisons, 7,070 mixed-table comparisons and all 528 permission matrices at sides two and three. Two opposite-sign complete files gave determinant losses 0/0 versus 2/4 for the common affine-hull word, with every one of 28,737,990 sites compared per file. Side eight gave 14,833 versus 12,714 joint models and 625-bit physical addresses. [Proof and complete file checks](../branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
+
 **December 10 · Two unmeasured names at a known ground level.** Claimed at 18:57 UTC. All four actual AND inputs had one extension. The five-copy path comparator gave marker probabilities 0.485701 and 0.016053. One sign change on 644 disjoint pairs gave directly measured logical sectors 93,312/373,248 and 93,312/0 at floor −128. Both queried addresses were absent from the pins and measurements. [Complete canonical returns](../branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
 
 **December 10 · Independent clique cells on disjoint Hall paths.** Claimed at 18:58 UTC. Signed 2cb9ae6f and 1b265ae9. The side-five census checked 15,000 top graphs and 43,800 rank-preserving subboards. The unique old edge was recovered from both forms of the successful side-249 witness. Its losses were 0,1,0,1 on 3,215,619,576 and 3,228,533,696 original clauses. [Proof, Lean and solver replay](../branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
