@@ -10,6 +10,15 @@ def best (a b : Entry) : Entry :=
 
 def bit (n j : Nat) : Nat := n / (2^j) % 2
 
+def ornamentEnergy (attachment word : Nat) : Int :=
+  let p := bit word 0
+  let x := bit word 1
+  let y := bit word 2
+  let z := bit word 3
+  let t := bit word 4
+  let pairs := attachment*p + p*x + p*y + x*z + x*t + y*z + y*t + z*t
+  (2*pairs : Nat) - (p+x+y+z+t : Int)
+
 /-- The five-site rooted ornament. Modes one and two read its root and twin parity.
 Mode three reads both, packing the root as the high bit. -/
 def ornament (attachment mode required : Nat) : Entry :=
@@ -17,13 +26,9 @@ def ornament (attachment mode required : Nat) : Entry :=
     let p := bit word 0
     let x := bit word 1
     let y := bit word 2
-    let z := bit word 3
-    let t := bit word 4
     let mark := if mode = 0 then 0 else if mode = 1 then p else if mode = 2 then (x+y)%2
                 else 2*p + (x+y)%2
-    let pairs := attachment*p + p*x + p*y + x*z + x*t + y*z + y*t + z*t
-    let energy : Int := (2*pairs : Nat) - (p+x+y+z+t : Int)
-    if mark = required then best acc (energy,1) else acc) (0,0)
+    if mark = required then best acc (ornamentEnergy attachment word,1) else acc) (0,0)
 
 /-- Two independent ornaments attach to the middle vertices of the three-edge path. -/
 def edge (flat : Bool) (endpoints required : Nat) : Entry :=
@@ -75,4 +80,36 @@ theorem original_joint_features :
       [(-4,5),(-4,4),(-3,2),(-3,4)]] := by decide
 
 #print axioms original_joint_features
+
+def ornamentGrounds (attachment : Nat) : List Nat :=
+  let floor := (ornament attachment 0 0).1
+  (List.range 32).filter fun word => ornamentEnergy attachment word == floor
+
+/-- All original twelve-site words at the mixed-endpoint energy minus five. -/
+def mixedGrounds (endpoints : Nat) : List Nat :=
+  (List.range 4).flatMap fun state =>
+    let a := bit state 0
+    let b := bit state 1
+    let link : Int := (2*(bit endpoints 1*a+a*b+bit endpoints 0*b) : Nat) - (a+b : Int)
+    if link+(ornament a 0 0).1+(ornament b 0 0).1 == -5 then
+      (ornamentGrounds a).flatMap fun left =>
+        (ornamentGrounds b).map fun right => state+4*left+128*right
+    else []
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3000000 in
+theorem original_mixed_ground_words :
+    (mixedGrounds 1, mixedGrounds 2) = ([793,1177,2201],[794,806,838]) := by decide
+
+def namedGroundDigits (endpoints first : Nat) : List Nat :=
+  (mixedGrounds endpoints).map fun word =>
+    4*(bit word 0)+2*(bit word first)+bit word (first+1)
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3000000 in
+theorem original_middle_and_adjacent_digits :
+    (namedGroundDigits 1 10, namedGroundDigits 2 5) = ([4,6,5],[0,2,1]) := by decide
+
+#print axioms original_mixed_ground_words
+#print axioms original_middle_and_adjacent_digits
 end MeasuredPlanarOrnamentCodes

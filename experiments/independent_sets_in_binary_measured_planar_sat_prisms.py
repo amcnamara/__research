@@ -39,6 +39,24 @@ def read_vertices(decoder, word):
                      if (sum(word[v] for v in sites) + offset) % 2)
 
 
+def path_equations(signals, vertices):
+    """Wire signed occurrences to consecutive equal representatives, retaining one decode tap per vertex."""
+    checks, decoding, previous = [], [None]*vertices, [None]*vertices
+    for i,(vertex,offset) in enumerate(signals):
+        if vertex is None:
+            checks.append(((i,),offset))
+        else:
+            if previous[vertex] is None:
+                decoding[vertex] = i,offset
+            else:
+                j,earlier = previous[vertex]
+                checks.append(((j,i),earlier^offset))
+            previous[vertex] = i,offset
+    if any(tap is None for tap in decoding):
+        raise ValueError("an input vertex has no named decode tap")
+    return tuple(checks),tuple(decoding)
+
+
 def compile_independent_sets(graph, copies, prism_side=None):
     if (graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph) or not len(graph)
             or set(graph) != set(range(len(graph))) or not isinstance(copies, int) or copies < 0):
@@ -51,23 +69,12 @@ def compile_independent_sets(graph, copies, prism_side=None):
     prism = nx.circular_ladder_graph(side)
     shore = nx.bipartite.color(prism)
     edges = list(prism.edges())
-    features, checks, decoding = [], [], [None]*len(graph)
-    previous = [None]*len(graph)
+    features, signals = [], []
     cursor = 0
 
     def bind(first, pair, signal):
-        vertex, offset = signal
-        i = len(features)
         features.append(tuple(first+p for p in pair))
-        if vertex is None:
-            checks.append(((i,), offset))
-        else:
-            if previous[vertex] is not None:
-                j, earlier = previous[vertex]
-                checks.append(((j,i), earlier^offset))
-            else:
-                decoding[vertex] = i, offset
-            previous[vertex] = i, offset
+        signals.append(signal)
 
     def allocate(twin=None, root=None, *, twin_end=1):
         nonlocal cursor
@@ -90,16 +97,29 @@ def compile_independent_sets(graph, copies, prism_side=None):
     for v in graph:
         for _ in range(copies):
             allocate(root=(v,0))
-    assert cursor == needed and all(entry is not None for entry in decoding)
-    return BinaryMeasuredGraph(graph, prism, copies, tuple(features), tuple(checks), tuple(decoding),
+    assert cursor == needed
+    checks,decoding = path_equations(signals,len(graph))
+    return BinaryMeasuredGraph(graph, prism, copies, tuple(features), checks, decoding,
                                len(edges)-cursor, len(isolated))
 
 
-class EnumeratedJointFeatures:
-    """Finite reference: enumerate free component phases and old words, retaining all true interior counts."""
+class ReceivedJointFeatures:
+    """Recover the feature components and all constant-size edge tables from the received equations."""
+
+    def edge_features(self, local):
+        pairs = []
+        for a,b in (*sorted(TWIN_PAIRS),ROOT_PAIR):
+            if local[a] != local[b]:
+                raise ValueError("the measurements do not factor through the stated edge parities")
+            if local[a]:
+                pairs.append((a,b))
+        return pairs
+
+    def old_words(self, law):
+        return range(1 << law.n)
 
     def __init__(self, law, columns, target):
-        if law.field or any(columns[:law.n]):
+        if law.field or len(columns) != law.n + 12*len(law.ends) or any(columns[:law.n]):
             raise ValueError("expected a zero-field prism with interior feature measurements")
         self.law, self.target = law, target
         self.blocks = []
@@ -109,32 +129,37 @@ class EnumeratedJointFeatures:
             local = columns[start:start+12]
             marker = [0]*12
             addresses = []
-            for pair in (*sorted(TWIN_PAIRS), ROOT_PAIR):
-                a, b = pair
-                if local[a] != local[b]:
-                    raise ValueError("the measurements do not factor through the stated edge parities")
-                if local[a]:
-                    marker[a] = marker[b] = 1 << len(addresses)
-                    addresses.append(len(feature_columns))
-                    feature_columns.append(local[a])
+            for positions in self.edge_features(local):
+                for i in positions:
+                    marker[i] = 1 << len(addresses)
+                addresses.append(len(feature_columns))
+                feature_columns.append(local[positions[0]])
             if any(column and not assigned for column, assigned in zip(local,marker,strict=True)):
                 raise ValueError("unexpected measured logical site")
             self.blocks.append((tuple(marker),tuple(addresses)))
         self.groups = signed_components(feature_columns,target)
         self.tables = [tuple(edge_options(0,u,v,marker) for u,v in product((0,1),repeat=2))
                        for marker,_ in self.blocks]
+
+
+class EnumeratedJointFeatures(ReceivedJointFeatures):
+    """Finite reference: enumerate free component phases and old words, retaining all true interior counts."""
+
+    def __init__(self, law, columns, target):
+        super().__init__(law, columns, target)
         self.phases = []
         self.grounds = []
         self.floor = None
+        old_words = self.old_words(law)
         for choices in product(*[(0,1) if free else (0,) for free,_ in self.groups]):
-            values = [0]*len(feature_columns)
+            values = [0]*sum(len(members) for _, members in self.groups)
             for (_, members), bit in zip(self.groups,choices,strict=True):
                 for feature, offset in members:
                     values[feature] = bit^offset
             sectors = tuple(sum(values[f] << i for i,f in enumerate(ids)) for _,ids in self.blocks)
             self.phases.append(sectors)
             prices = [tuple(table[0][s] for table in edge) for edge,s in zip(self.tables,sectors,strict=True)]
-            for old in range(1 << law.n):
+            for old in old_words:
                 cost, ways = -old.bit_count(), 1
                 for (u,v), price in zip(law.ends,prices,strict=True):
                     local_cost, count = price[2*((old >> u)&1) + ((old >> v)&1)]
