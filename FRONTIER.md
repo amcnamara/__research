@@ -348,6 +348,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The mirrored orbit reduction transfers a source-polynomial BQP predictor for one forced SAT field to PSPACE in BQP, even with native satisfiability granted on all inputs. A satisfiable incumbent with several valid original words still forces fields 2 and 9. A uniform quantum predictor from the succinct input remains open. [All Hall choices and literal pins](branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
+
 An eleven-edge planar support passed every forced-edge check when its puncture split into a square and a path. On the same host, references can stay unchanged throughout a five-permission outside path that forces the full three-NOT cost. The result constrains named output even when a rank change requires several outside additions. [Primal comparison and complete positive words](branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
 
 One simultaneous flip already solves the 38 joined measured choices. On connected, interacting phase grids even the exact horizontal optima miss passage. The joint constructor uses only signed exterior measurements, pins and the original clauses; unrestricted measurement kernels or frustrated prices can fall outside its test. [Growing separation and native scores](branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md) The separate measured Exact Cover reduction gives strict-passage hardness on feasible fibers and eight numbered cases outside the disjoint-support test. [Hardness and received comparisons](branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. All Hall cliques on a separated orbit board are indexed by the unions of permutation cycles containing t and excluding s. Mirroring a clean computation forces two complementary constant physical fields on a guaranteed-satisfiable family. Both complete alternate encodings and stock wrong-pin proofs passed the finite comparison. [Source and native controls](../branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
+
 Family 040. The planar reference circuit at 0e9b9fb4 agrees with independent primal matching cofactors on disconnected punctures. Five outside permissions in 6b032d9a force five different positive runs on its side-five domain. Both original padded files verify the readout and its one-cell reversal. [Independent verification](../branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
 
 Four public square blocks per old triple encode blind Hall coverage on either ordinary signed printer. Any successful fixed guess determines a unique old solution, while an unsaturated named word is known on both signs. [NP-completeness and signed verification](../branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)

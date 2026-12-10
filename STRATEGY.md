@@ -1,5 +1,7 @@
 # Research strategy
 
+When a proposed algorithm describes one satisfying original word on a succinct board, ask for its prediction at physical address 2 on the mirrored clock. Native satisfiability is guaranteed; every complete word carries the same required value at that address. Price source-polynomial access to that output individually. [Forced bit on guaranteed-satisfiable inputs](branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
+
 For a public punctured matching host, price any required cell by its own availability times the Boolean permanent after deleting both endpoints. This gives an independent primal check on the planar obstruction wires, including remote component failures. Price the remaining off-host path on the actual positive inputs. [Signed split-puncture audit](branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
 
 To evaluate a blind-reference proposal, distinguish testing a supplied choice by matching from producing it. Reciprocal square pairings enforce equal integer sums and actual occurrence arcs impose the old equalities. Rotating each old clause gives exactly four choices per clause per satisfying word; the conditioned uniform law would sample old solutions uniformly. [Exact coverage and weight](branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)

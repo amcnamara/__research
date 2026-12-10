@@ -12872,3 +12872,9 @@ passage/8da736fa3286ab42	040
 passage/bb7b7eeefd20bdac	947
 passage/e2bccd2851305909	040
 passage/f08b8908903b8e6f	947
+branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md	159
+experiments/forced_hall_bits_of_satisfiable_reversible_orbit_boards.py	159
+experiments/check_all_hall_choices_and_clean_midpoint_fields.py	159
+experiments/check_pinned_original_fields_on_guaranteed_satisfiable_orbit_boards.py	159
+decision/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits	159
+passage/c570b730cc2edb02	159

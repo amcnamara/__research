@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 10, 2026. At 18:06 UTC the forced original Hall-bit test reached a second physical readout independently of the previous stock outcome. It enumerated 3,609,984 left sets, checked 1,296 general clock circuits, rescored all six full words and verified eight opposite-pin refutations. The side-six neutral-cycle choice changes the actual word while preserving both required bits. [Evidence](../branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
+
 December 10, family 040. Signed 40e516cc and 6b032d9a. Checked 1,331,200 puncture and forced-cell decisions, 71,680 global marks, 63 dual loops, 4,260 present unusable edges and 348 possible reports on small outside paths. Original word 945 lost zero, one after the edit, and the nonempty-row/column alternative lost 23 on both 11- and 12-vertex files. The original d831e6b9 and independent archives passed. Active review through handback took about eleven minutes. [Proof and limits](../branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
 
 **December 10 · Fixed square host coverage.** Claimed at 18:04 UTC. Signed writer 4234e38a and theorem e99828a7. All 65,536 guesses on each proper four-row input yielded four successes vs none after three raw cells changed. On the odd/even files of 57,224,376/58,958,336 clauses the easy word costs 0,0,4,4; the acquired word costs 0,1,0,1. The affirmative quantum acquisition remains open. [Code, Lean and full words](../branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)
