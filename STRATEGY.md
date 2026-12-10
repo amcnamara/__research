@@ -1,5 +1,7 @@
 # Research strategy
 
+For a measured planar SAT witness, charge the rank of the observed columns along parity-preserving two-name flips. At fixed spins the received signs distinguish ordinary and mixed incidences, giving native excess at most $R(7r+\min(r,N))/4$ and exactly $2Rr$ in the worst case through rank $N$. Conditional sampling still uses the separate residual rank on logical spins. [Proof and matched obstructions](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
+
 For the original signed SAT lift, increasing a fair exterior rule's radius within the tree range still leaves stretched-exponentially small native passage. The fallback permits a shared fair witness. A full pivot–site neighborhood can correlate different rows of one bank and requires a separate argument. [Degree and girth tests](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
 
 For a joint path and Hall report, a fixed set of unresolved positive permissions admits a positive selector precisely when every residual decision is constant or a single raw bit. On a dense installed host only two opposite internal arcs can be left unresolved together. A seven-NOT attempt for the full side-twelve input now needs a different shared computation. [Proof of necessity and explicit sufficiency](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)

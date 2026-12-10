@@ -1,5 +1,7 @@
 # Research state
 
+A polynomial repair now preserves all measured named XORs and every compatible bundle parity on the numbered cubic planar SAT source. It converted the four prior 389,310-pivot outputs to the exact pinned losses 1,964 or 1,902. With $N$ free bundles and residual named-lane rank $r$, the sharp limiting density for uniform original-verifier passage is $r/N=307/56$. A growing family just above that density forces every completion over the same threshold. [Native loss theorem and actual words](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
+
 **December 10 · Local SAT proposals on growing exterior neighborhoods.** On successful signed lifts, the mean optimized loss of either fair orientation exceeds 2.8140819180P at the registered degree. Fresh independent seeds, vertex-specific functions and radii through the certified girth bound are covered. A signed planar solver gives zero on both small physical comparisons. [Proof and complete words](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
 
 A cyclic nine-permission matching host has exact shared-NOT cost three for rising free fields and four for zero fields or a falling tag. A side-twelve subhost retaining 129 of 133 independent permissions now has exact rising-free cost seven. The positive word and the negative proof were checked on the original nine-port prints. [Circuit and tests](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)

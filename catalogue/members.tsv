@@ -12741,3 +12741,8 @@ branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md	03
 experiments/check_growing_exterior_balls_on_registered_sat_stars.py	036
 decision/fair-exterior-rules-on-growing-balls-of-the-registered-sat-lift	036
 passage/5057f4642d0968db	036
+branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md	947
+experiments/repairing_measured_named_planar_sat_words.py	947
+experiments/check_native_repair_after_measuring_planar_sat_names.py	947
+experiments/check_extensive_measured_lane_constraints_on_planar_sat_stars.py	947
+lean/MeasuredPlanarSatLanePrices.lean	947

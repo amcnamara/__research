@@ -1,5 +1,7 @@
 # Research frontier
 
+The ordinary planar native-passage test closes at rank density $307/56$ for the registered cubic source. Odd half-bank parity and nested wrong matched lanes give an original clause obstruction approaching the sufficient bound. The separately selected successor concerns exact normalized sampling with many local logical equations. [Measured repair and sharp density](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
+
 **December 10 · Growing exterior neighborhoods.** The original signed loss and its second derivative rule out conditionally fair local proposals at every compiler radius with 4r+2 at most the removed cycle length. Independent tapes on the same small socket gave individual passes and misses, while signed pair integration returned 0/0. Arbitrary biased or nonlocal constructors remain available. [Exact floor and tail](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
 
 At side twelve the rising-free circuit has seven shared NOTs on 129 independent cross permissions, including all 78 forward arcs. The 133-port problem retains its seven/eight interval. On the nine-port discriminator, zero inactive fields or a falling tag costs exactly one more gate. [Original witnesses and fixed-set limit](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
