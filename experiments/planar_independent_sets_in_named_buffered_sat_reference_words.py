@@ -59,14 +59,22 @@ def numbered_pair_stars(factors, vertices, centers, decorated, seed):
         stars.extend((j,tuple(word)) for j in range(len(stars),len(stars)+count))
     rows = ordinary_rows(stars)
     clauses = [clause for group in print_native(rows,decorated)[2] for clause in group]
+    del rows, stars
     signed,mapping = transformed(clauses,Random(seed))
+    del clauses
     low = [abs(mapping[blocks[v][0]]) for v in centers]
     names = sorted({abs(v) for v in mapping.values()}-set(low))
     renumber = {a:i+1 for i,a in enumerate(low+names)}
-    printed = [tuple(renumber[abs(a)] if a>0 else -renumber[-a] for a in c) for c in signed]
-    native = LastCellNativeWords(printed)
+    physical_blocks = tuple(tuple(renumber[abs(mapping[s])] for s in block) for block in blocks)
+    del mapping, names, low, blocks
+    # Drop each old triple as it is renumbered. The decoder receives the same ordered stream.
+    signed = list(signed)
+    for i, clause in enumerate(signed):
+        signed[i] = tuple(renumber[a] if a > 0 else -renumber[-a] for a in clause)
+    del renumber
+    native = LastCellNativeWords(signed)
     pos = {v:i for i,v in enumerate(native.sites)}
-    masks = tuple(sum(1<<pos[renumber[abs(mapping[s])]] for s in nameset) for nameset in blocks)
+    masks = tuple(sum(1 << pos[v] for v in block) for block in physical_blocks)
     return native,masks
 
 

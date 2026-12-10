@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
 from itertools import combinations
 from math import prod
 from random import Random
@@ -21,7 +22,7 @@ from few_field_draws_from_numbered_ornamented_sat_stars import NumberedFewFieldS
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from included_rows_at_one_common_sat_temperature import grid_weight
 from independent_sets_in_binary_measured_planar_sat_prisms import EnumeratedFeatureReference, compile_independent_sets, read_vertices
-from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
+from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, numbered_pair_stars, triangle_rich_cubic
 from pricing_observed_planar_sat_frames_at_the_native_verifier import ObservedFramePrices
 
 
@@ -117,6 +118,21 @@ def hub_margins():
     assert first == {1:[2,2],2:[3,3],8:[11,12]}
     print("signed hub dose choices, first levels crossing one-quarter and one-half",cases,first,flush=True)
 
+def numbered_streams():
+    # Reference hashes from the signed out-of-place producer at 823c342f.
+    expected = ("da67e1e6f7d2a5bf59ef0282dbc52a46ab75e3fc111c7ab3a173a615d205d88b",
+                "cac65e371ecca70b19a5a299caa95fef61726cbaef6a3d2c5032dd94c9261a32",
+                "402dc685456fa93c1429ad787fd2710f1e5d0afbbc418a8f13557840914453bd",
+                "85afa78cfbf40eaf8efbe23d9e2fa21832541834d35a64a928bb93e09df5158c")
+    seen = []
+    for decorated in (False,True):
+        for centers in ((0,), (1,0)):
+            native,masks = numbered_pair_stars([(0,1,1,2),(0,2,0,1),(1,2,1,3)],3,centers,decorated,4117)
+            data = repr((native.printed,sorted(native.mapping.items()),masks)).encode()
+            seen.append(sha256(data).hexdigest())
+    assert tuple(seen) == expected
+    print("four ordered clause/map/bundle hashes match the original producer",flush=True)
+
 
 def grid_control(side):
     graph = nx.convert_node_labels_to_integers(nx.grid_2d_graph(side, side))
@@ -157,6 +173,8 @@ def measured_pair(decorated, *, registered=False):
     pins = physical_pins(case, case.frame(0, Random(860319)))
     reader = NumberedFewFieldSAT(rows)
     digest = stream_digest(rows)
+    assert digest == ("068723b27ed62af67f84abf03169398e583019613d6499e65229d28127de4145",
+                      "df513d5123c665575bc2b21337a8513fa3f06c13dcfb767f914540fbcfeca3b7")[decorated]
     repeats = 2*len(rich)+31
     weight = grid_weight(COLD_CELL)**repeats
     registered_words = []
@@ -232,6 +250,8 @@ if __name__ == "__main__":
             graph_controls()
             hub_margins()
             grid_control(6)
+        elif mode == "producer":
+            numbered_streams()
         elif mode in ("bare","decorated","registered-bare","registered-decorated"):
             measured_pair(mode.endswith("decorated"), registered=mode.startswith("registered-"))
         else:
