@@ -54,3 +54,22 @@ When the source is a CNF with \(m\) free variables, set \(N=2^m\). Each group en
 A uniform polynomial-time quantum procedure in **source description length** for the stock verdict on the zero/singleton images would put ordinary SAT in BQP. Apply a pairwise-independent affine restriction to isolate a satisfying word with inverse-polynomial probability, run the bounded-time procedure and repeat. Empty sources have the same rejection guarantee on every restriction. Amplify the error of each call below the reciprocal of a suitable polynomial before taking the union of the trials. Multiple-solution inputs outside the promise can only increase the YES acceptance probability. The resulting ordinary bounded-error decider, together with the external premise \(P=BQP\), would imply \(P=NP\). The known selector and explicit proof checker scale in the target side, and the known small-side group writer must solve the group existence question. [Valiant–Vazirani isolation](https://ics.uci.edu/~vazirani/ValVaz.pdf) · [Source-polynomial cost and direct syntax comparison](what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md#a-succinct-total-decision-with-a-different-output-requirement)
 
 The finite control inspected all 66,064 boards at sides two through four and checked 125,556 target comparisons for the distinct signed certificates. All 18 saturated cost-one families at side three produced one of the nine relabelled all-true Hall obstructions. The writer check traced 16,905 assignment reads in 563 empty and singleton examples and tested 136 unrestricted input weights. [Writers and exclusion certificates](../experiments/deficient_reference_boards_for_singleton_sat_proofs.py) · [Exhaustive checks](../experiments/check_deficient_board_certificates_for_pure_and_one_extra_targets.py)
+
+## Received original proofs on the two source orientations within this construction
+
+The side-three replay built each signed target from an ordinary two-variable CNF and read the original nine cross permissions back from their padded packets. Each tape had 283,764 variables and 728,336 clauses. The table gives the actual verdict of the previously published canonical locator followed by its one stock file, the unrestricted matching comparator, and the single \(h=1\) histogram proof. Each reported Hall assignment was scored against the complete original tape.
+
+| Layout and satisfying source assignments | Missing board | Located mask and verdict | Named matching proof | Fixed histogram |
+| --- | ---: | --- | --- | --- |
+| Spokes, none | 17 | 511, reject | reject | reject |
+| Spokes, 0 | 85 | 510, pass | pass | pass |
+| Spokes, 1 | 177 | 495, pass | pass | pass |
+| Spokes, 2 or 3 individually | 273 | 511, pass | pass | pass |
+| Spokes, 0 and 3 | 341 | 511, reject | pass | reject |
+| Spokes, all four | 501 | outside the dense simulator’s two-mark line range | pass | reject |
+| Four bridges, none | 78 | 510, reject | reject | reject |
+| Four bridges, 0, 1, 2 or 3 individually | 86, 106, 270, 204 | 509, 503, 507, 447, all pass | all pass | all pass |
+| Four bridges, 0 and 3 | 212 | 383, pass | pass | pass |
+| Four bridges, all four | 432 | 511, reject | reject | reject |
+
+On 341 the source has two witnesses. The input-only spoke reader observed the last diagonal and returned the identity mask, which passed. The unrestricted matcher returned mask 84, also accepted. On 432 the reader returned original Hall vertices 1, 4, 5, 6. The full SAT word had SHA-256 \(\texttt{e3d4f9bcc0b7460e742bffec3a2eb57de3c8c1034cdd14c8c673c4916181f431}\). On the empty board 78 its Hall word had SHA-256 \(\texttt{84ad15f6fca8174964087b632dc1ef5ecc3450b09ff3692b12a21d890cee7519}\). The 41 distinct stock runs used the original forward checker, all 196 protected pad clauses, and the matching proof’s byte-identical suffix. These outputs compare the promises on the same received graphs. [Original clauses, fixed and selected proofs, Hall words](../experiments/check_stock_verdicts_for_reversed_singleton_sat_inputs.py)
