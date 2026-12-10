@@ -1,5 +1,7 @@
 # Research strategy
 
+On fixed-square hosts the ordinary clique projection preserves all independent graph inputs, the true output polarity and the cost of each internal NOT. At unrestricted size positive gates suffice for coverage decision, while naming a successful choice costs 2 log₂ N up to additive constants. [Witness and decision costs](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
+
 Measured component supports can be disjoint paths and the acquired logical pair-price graph can still encode cubic Max Cut. A bounded-width order gives exact repair by elimination, including frustrated signs rejected by the switchable cut reader. The physical host can have bounded pathwidth in both the hard and tractable cases. [Loss for each logical assignment](branches/the-native-sat-cutoff-under-binary-path-measurements.md)
 
 Group exterior names by equal linear functionals on the homogeneous measurement kernel. The dependencies among the distinct functionals give exactly the parity checks on the groups. For bounded check rank and switchably submodular binary bank prices, pinned cuts enumerate the exact constrained minimum and return every named bit of a minimizing word. [Acquisition and parity-constrained cut theorem](branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)

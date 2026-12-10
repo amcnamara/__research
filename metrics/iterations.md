@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Positive clique projection.** Signed 16c86540 and 1adf5692. Tested all 32,768 six-vertex graphs and 655,360 subsets at the half threshold, checked the exact linear shore through 256 vertices, and scored the complete one-edge edit on 88,073,336 and 90,221,376 original clauses. Five Lean statements checked. [Reproducible input and readout](../branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
+
 **December 10 · Binary path measurements at the native SAT cutoff.** Signed d02a6381, d35fced4 and cf90fee2. Eight signed physical comparisons evaluated 3,938,563,200 original word–clause incidences, plus 64 short-print ternary-program words and three growing graph calibrations through 4,332 bundles. The hostile uncolored construction added up to 3,424 ordinary losses. Lean at trust zero checked four declarations, including decoding any passing word with arbitrary private choices. [Numerical optima, controls and formal dependencies](../branches/the-native-sat-cutoff-under-binary-path-measurements.md)
 
 **December 10 · Parity restrictions on measured planar SAT cuts.** Signed 25194fc5, f242e9ca and 7de1561d. Three signed-archive suites passed. The new suite priced 65,536 numbered virtual words across the four smaller streams, forty random parity-constrained objectives and eight complete sources totaling 1,246,375,680 clause–word comparisons. [Full native prices and redundant observations](../branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)

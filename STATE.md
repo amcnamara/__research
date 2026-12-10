@@ -1,5 +1,7 @@
 # Research state
 
+Each edge of an ordinary clique instance can control one positive permission on a fixed Hall host of linear shore size. All unaugmented boards still have the same Hall word. At polynomial size the coverage bit needs at least log₂ N − 2 log₂ log₂ N − O(1) shared NOTs, while an informative matching returns the old clique by positive wires. [Exact projection and hypotheses](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
+
 Strict passage with feasible exterior measurements on the buffered planar SAT print is NP-complete even when the nonunit observations form disjoint paths on at most six named sites. With paths of length at most 25 sites, a ternary bounded-five input with old clause gap γ gives native optima at least γP/88 below and above the original cutoff. Dropping the measurements preserves the earlier zero-loss repair with the same pins on every input. [Original thresholds and bounded-width controls](branches/the-native-sat-cutoff-under-binary-path-measurements.md)
 
 For measured planar SAT words, a recovered parity changes the original verifier decision on both native layouts. At 103,683 pivots the best terminal-free odd cut loses 291,634 when charged its proper fields. Keeping the terminals in place gives the exact feasible minimum of 291,116, below 291,608.4375. Doubling a single coupling raises that minimum above cutoff. [Signed words and complete scores](branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)

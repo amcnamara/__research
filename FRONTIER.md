@@ -1,5 +1,7 @@
 # Research frontier
 
+The linear-side graph-to-Hall projection places the ordinary limited-negation clique bounds on the fixed support. It leaves the quantum acquisition premise open. On unique raw matchings the next discriminator is whether extra disjoint length-three paths change the cost of choosing a compatible host match. [Projection and one-edge test](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
+
 **December 10 · Measured native passage with only binary path links.** At the 40,345.3125 native cutoff, a width-three or width-four table restores passage on the bare cubic and decorated K5 inputs missed by equal-column exchange. All compatible words have a provable loss floor. On growing inputs the measured decision is NP-complete even with six-site paths. [Same-input scores and extensive clause-gap transfer](branches/the-native-sat-cutoff-under-binary-path-measurements.md)
 
 **December 10 flexible-seat result from the 18:00 selection.** The joint twin/root test at e75838fd and 944c3603 realizes exactly equal mass 12 for every allowed graph-edge choice. An unboosted projection is uniform on all independent sets. Independent copies of each input vertex turn that source into a maximum-set sampler at constant TV. The general quantum sampler remains open. The existing disjoint-feature operation retains polynomial cost on its class. [Same-floor result and original words](branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)

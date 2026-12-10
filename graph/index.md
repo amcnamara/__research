@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Ordinary graph bits occur once each on a fixed square Hall host. A successful matching and its saturation both return the named old clique, giving the unrestricted-size named lower as well as the polynomial-size decision lower. [Proof and original SAT lifts](../branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
+
 Family 947 contains an NP-complete native passage problem under feasible XOR observations along disjoint paths. A vertex coloring of the recovered cubic host confines the active predicate to its mixed contact. The resulting minimum is an affine rescaling of the binary clause count for every logical word. [Reduction and width-based exact repair](../branches/the-native-sat-cutoff-under-binary-path-measurements.md)
 
 Family 947. The parity constraints among the measured exterior groups are recovered from signed numbered equations. Fixedly many checks on switchably submodular binary bank costs give exact native optima. On the 103,683-pivot input these cost 291,116 and 291,634 on opposite sides of the same strict cutoff. [Growing rooted-cut discriminator and literal replay](../branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
