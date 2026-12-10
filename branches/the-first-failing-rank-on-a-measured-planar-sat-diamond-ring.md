@@ -1,0 +1,45 @@
+# The first failing rank on a measured planar SAT diamond ring
+
+On the two registered measured channels reviewed here, logarithmic additive rank excess permits a deterministic polynomial-time exact passage decision and a complete named witness on YES. On the growing substituted diamond ring, **the least additive excess at which a failure can occur infinitely often is exactly 22/7**. This applies to arbitrary nonempty affine equations on the priced features, arbitrary choices of the thick set, the prescribed nested forced lanes, and the calibrated frame with zero pinned-star optimum. The asymptotic rank densities are \(307/56\) for bank parity and \(363/56\) for single sites. The earlier construction gave a bank failure at excess 152 on the same ring. General exterior measurements and other pin frames remain open. Family 947. [Parent native cost](exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md) · [Previous rank bound and diamond interval](rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
+
+## Reading the priced section
+
+The single-site reader fixes unobserved unipolar names to their favorable physical values. All distinguished mixed-sign sites have unit constraints. The remaining free coordinates belong to the measured feature system. Features entirely absent from the observations are set to zero. A basic solution sets nonpivot deviations from favorable values to zero, so its number of false features is at most the feature rank. [Single-site reader and signed regular cover tests](reading-every-compatible-word-at-the-measured-native-cover-cutoff.md)
+
+For bank parity, work in falsity coordinates relative to the actual mixed literal at each site. Recover the free bundles, signed mixed contacts, special site and matched lane classes from the numbered clauses with the existing constructor. Check the given pins against the frame. Affine elimination on the physical measurements identifies every forced-false unit and verifies the calibrated nested lists of length two or three in both banks. It also verifies even total mixed falsity on each bundle. The residual feature is the parity of unreserved sites in the bank opposite the special site. Check that every observed row restricted to free names is in the linear span of the forced units, whole-bundle parities and these features. The test accepts every invertible row presentation of the specified channel. It can reject a feasible extra equation that distinguishes two exteriors with identical features.
+
+Start with the forced units false and all other mixed literals true. In each bundle the direction toggling the distinguished site and one unreserved site in the opposite bank preserves whole-bundle parity and flips exactly its feature. This provides a representative for every feature vector. The span check proves that a given observation holds on the representative exactly when it holds on any word with the same features, pins, units and total parities. Substitute these named representatives into the observations. Binary elimination gives the nonempty affine feature space, or detects inconsistency. The parent native bank count is attained at each representative. The physical reader completes a selected representative and checks every original measurement. Its inputs are the clauses, pins and measurements. The features and thick set are recovered. The literal replay uses the signed single-copy template and the registered repetition schedule. [Row-space receiver](../experiments/recovering_the_minimum_weight_section_of_measured_sat_banks.py)
+
+## Exact decision at logarithmic additive excess
+
+Let \(N\) be the number of free bundles, \(R=2N+31\), \(T\) the thick set, \(t=|T|\) and \(b=|\partial T|\). Count every one of the \(N\) feature coordinates, including padding. Write \(f\) for the rank of their affine system, \(D=N-f\) for its dimension and \(w\) for the weight of a feasible feature vector. In units of \(R\), its minimum native cost and the strict cutoff are
+
+\[
+ S(w)=7N+(7t-b)/2+2w,\qquad K=315N/32+135N/(16R).
+\]
+
+Put \(c=4,\rho=307/56\) for bank parity or \(c=5,\rho=363/56\) for single sites. The residual measurement rank, on directions preserving the bundle parities, is \(r=cN+2t+f\). These ranks follow from the independent forced units and feature parities on the received bundles, as in the parent theorem. Adding a full-bundle parity costs zero residual rank. The special-site unit in the single-site representation costs one per bundle. At fixed \(T,f\), the **largest possible minimum weight is \(f\)**. A basic solution has at most \(f\) ones, and forcing \(f\) distinct features to one attains it. Therefore all nonempty systems at that \(T,f\) pass exactly when \(S(f)<K\). For a fixed prefix order and rank one can scan all eligible prefixes with \(f=r-cN-2t\).
+
+First test the actual basic solution of weight \(w_0\le f\). If it fails, expanding \(S(w_0)\ge K\) gives
+
+\[
+ 7(r-\rho N)\ \ge\ D+2b+\frac{135N}{4R}+8(f-w_0).
+\]
+
+Now enumerate the \(2^D\) feasible feature words and return a complete witness for the first passing one. If the enumeration is exhausted, every allowed complete word fails. The work on this channel is polynomial in the explicit input times \(1+2^{\max(0,\lfloor7(r-\rho N)\rfloor)}\). In particular a fixed multiple of the logarithm of input size above the limiting rank density still permits polynomial decision. The algorithm can start without a supplied rank bound. At \(N=38\) the reader reconstructs the same four feature words from sparse and densely recombined equations on each regular cover instance. Both original formats reproduce the optima of 40,232 and 40,660. Forcing a last feature from zero to one at the same rank on a separate pair changes the optimum from 40,232 to 40,446. [Equivalent rows and finite budgets](../experiments/check_the_rank_excess_of_recovered_sat_bank_sections.py) · [Integer failure lemmas](../lean/NullityAtTheMeasuredCoverPassageThreshold.lean)
+
+## The first possible failure on the ring
+
+There are \(j\) old diamonds and \(N=76j\) free bundles. Each old edge is replaced by a three-edge path with five extra vertices attached at each of its two interior vertices. The twelve interior and attached vertices are private to that edge. At a failed basic solution put \(\Delta=r-\rho N\). Since \(14\Delta\) is an integer, \(\Delta<22/7\) implies \(7\Delta\le21.5\). For \(N>682\), the positive finite-size term above exceeds 16.5. Consequently \(D+2b<5\) and \(2t=27N/56+\Delta+D\). Both \(T\) and its complement then have more than 24 vertices.
+
+On any cut of size at most two with both shores exceeding 24, some old vertices must lie on each side. Otherwise the side with no old vertices meets at most two disjoint twelve-vertex edge packets, since each occupied packet contributes an edge to the cut. An old diamond split across the cut uses at least two of its own internal edges. All other diamonds and all seams would then be monochromatic, forcing both of its terminal vertices to lie on the same side. Separating one or both of its two remaining vertices from both terminals costs at least three edges. Hence every old diamond is monochromatic. The only possibility is a consecutive interval of \(m\) old diamonds with two cut seam paths. All ornaments must follow their attachment and each cut path changes sides exactly once. The interval with both boundary packets excluded has \(76m-12\) vertices. Each of the two boundary packets contributes 0, 6 or 12 more. Thus
+
+\[
+ b=2,\qquad t=76m+6\ell,\qquad \ell\in\{-2,-1,0,1,2\}.
+\]
+
+The finite bound now forces \(D=0\) and \(20.5<7\Delta\le21.5\). With \(f=N\), \(56\Delta=112t-27N\) must be 168 or 172. Their residues modulo 76 are 16 and 20. The five possible residues of \(672\ell\) are 0, 12, 24, 52 and 64. Neither putative failure is possible.
+
+For attainment take \(j=20+112k\), \(m=5+27k\), \(k\ge0\), and the interval with both boundary packets excluded. Then \(N=76j\), \(t=76m-12\), \(b=2\), and \(112t-27N=176\). Force every feature to one, so \(f=N\) and \(\Delta=22/7\). Its minimum native loss exceeds the strict cutoff by \(9N/16+279/2\). Changing one feature's mandated value to zero at the same rank saves \(2R\), giving strict passage on the same original clauses and pins. This first failing rank involves two elementary feasible systems with a fully fixed feature word. The separate NP-completeness theorem uses growing feature systems. [Diamond cuts, attained rank and physical pairs](../experiments/check_the_first_failing_rank_on_measured_sat_diamond_rings.py)
+
+The growing checker builds the actual graphs and counts their cut edges at \(N=1,520,\ 10,032,\ 18,544\). It evaluates the larger native counts by the proved formula. On the \(N=38\) host it reconstructs and scores complete words on both original numbered formats. Lean 4.19 at trust zero checks the two integer failure bounds and the five-offset congruence with propext and Quot.sound. Its three-regular incidence lemma also uses Classical.choice. The topology and acquisition proofs are given above.

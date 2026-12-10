@@ -1,5 +1,7 @@
 """Minimize native clause loss after setting unobserved unipolar exterior sites favorably."""
 
+from collections import Counter
+
 from native_words_at_the_last_sat_temperature_after_a_private_message import LastCellNativeWords
 
 
@@ -12,11 +14,13 @@ class NormalizedMeasuredPrint:
         self.native = native = LastCellNativeWords(printed)
         self.names = tuple(native.mapping[v] for v in native.sites)
         sites = {abs(v) for v in self.names}
-        rows = [(tuple(names), rhs) for names, rhs in observations]
-        measured = {v for names, _ in rows for v in names}
-        if (not (set(pins) | measured) <= sites or any(b not in (0, 1) for b in pins.values())
+        rows = [(Counter(names), rhs) for names, rhs in observations]
+        mentioned = {v for counts, _ in rows for v in counts}
+        if (not (set(pins) | mentioned) <= sites or any(b not in (0, 1) for b in pins.values())
                 or any(rhs not in (0, 1) for _, rhs in rows)):
             raise ValueError("pins and measurements must use received exterior bits")
+        rows = [(tuple(v for v, count in names.items() if count % 2), rhs) for names, rhs in rows]
+        measured = {v for group, _ in rows for v in group}
         positive = set()
         negative = set()
         for clause in native.printed:
