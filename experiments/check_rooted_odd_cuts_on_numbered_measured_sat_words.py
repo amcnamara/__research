@@ -1,18 +1,20 @@
 """Check the signed terminal and parity requirements on both original measured SAT layouts."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 from random import Random
 
 import networkx as nx
 
 from check_direction_basis_choices_on_original_planar_sat_words import (
-    acquired, different_basis, measurement, respects,
+    PairedChoices, acquired, different_basis, measurement, respects,
 )
 from check_joint_lane_cuts_on_the_numbered_measured_sat_source import complete_and_check, measured_factors
 from check_registered_cyclic_planar_sat_words import checked_repeated_words
 from coupled_lane_choices_on_measured_planar_sat_words import MeasuredBankCut
 from parity_restricted_cuts_on_measured_planar_sat_words import ParityRestrictedBankCut, received_parity_word
+from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
 
 
@@ -85,16 +87,48 @@ def small_cut_tests():
     print('signed parity-constrained cuts with arbitrary gauges and rank one/two', cases, flush=True)
 
 
-def numbered(layout, heavy, comparison):
+def triangle_component_control(cut):
+    graph = nx.Graph()
+    graph.add_nodes_from(range(len(cut.moves)))
+    graph.add_edges_from(cut.interactions)
+    triangles = graph.copy()
+    triangles.remove_edges_from([(u, v) for u, v in graph.edges if not (set(graph[u]) & set(graph[v]))])
+    parts = list(nx.connected_components(triangles))
+    assert len(parts) == 3
+    _, gauge = cut.cut_network()
+    base = sum(gauge[v] << v for v in graph)
+    candidates = []
+    for selector in range(8):
+        change = sum(1 << v for j, part in enumerate(parts) if selector >> j & 1 for v in part)
+        mask = base ^ change
+        if cut.feasible(mask):
+            candidates.append((cut.cost(mask), mask))
+    return min(candidates)
+
+
+def numbered(layout, heavy, comparison=None, r=2):
     native = layout.reader.native
-    edges, fields, parity = shore_terms(2, heavy)
+    edges, fields, parity = shore_terms(r, heavy)
+    n = 6*r + 2
+    scale = max(1, (2*r-1)//4)
+    vertices = len(layout.graph)
+    repeats = 2*vertices + 31
+    pivots = (7*repeats + 6)*vertices//2
     # Duplicate edges in one bundle use two registered copies of each designated site bit.
     multiplicities = Counter((i, j) for i, j, _ in edges)
-    factors = [('edge', i, j, w) for (i, j), w in multiplicities.items()]
+    factors = [('edge', i, j, min(2, w-offset)) for (i, j), w in multiplicities.items()
+               for offset in range(0, w, 2)]
     factors += [('unary', i, bit, w) for i, bit, w in fields]
-    factors += [('unary', 0, 0, 1), ('unary', 0, 1, 1)]
+    target = Fraction(45*pivots, 16*repeats) - 8*scale
+    thick = max(t for t in range(vertices+1) if sum(layout.floor(t, opposite=False)) <= target)
+    floor = sum(layout.floor(thick, opposite=False))
+    pairs = -((floor-target)//2)
+    assert 0 <= pairs <= 3
+    factors += [('unary', 0, 0, 1), ('unary', 0, 1, 1)] * pairs
+    floor += 2*pairs
     colors = nx.coloring.greedy_color(layout.graph, strategy='saturation_largest_first')
-    rows, copies = measured_factors(layout, factors, 14, 30, colors)
+    assert max(colors.values()) <= 2
+    rows, copies = measured_factors(layout, factors, n, thick, colors)
     chosen = [copies[i][0] for i in parity]
     rhs = (1 + sum(offset for _, offset in chosen)) % 2
     observable = measurement(native, [lit for lit, _ in chosen], rhs)
@@ -109,7 +143,7 @@ def numbered(layout, heavy, comparison):
         raise AssertionError("the previous independent-support reader unexpectedly accepted")
 
     cut = ParityRestrictedBankCut(repair)
-    assert cut.full and len(cut.moves) == 14 and len(cut.checks) == 1
+    assert cut.full and len(cut.moves) == n and len(cut.checks) == 1
     try:
         ParityRestrictedBankCut(repair, max_parities=0)
     except ValueError as exc:
@@ -127,26 +161,41 @@ def numbered(layout, heavy, comparison):
         origin |= origins.pop() << i
     def mask(word):
         return sum((((word ^ origin) >> i) & 1) << j for j, i in enumerate(order))
-    assert {order[j] for j in range(14) if cut.checks[0] >> j & 1} == set(parity)
+    assert {order[j] for j in range(n) if cut.checks[0] >> j & 1} == set(parity)
     assert sum((origin >> i) & 1 for i in parity) % 2 == 1
 
-    prices, decoy, one = comparison
     parity_mask = sum(1 << i for i in parity)
-    floor = sum(layout.floor(30, opposite=False)) + 2
-    assert floor == 371
-    for word, price in enumerate(prices):
-        m = mask(word)
-        assert cut.feasible(m) == bool((word & parity_mask).bit_count() % 2)
-        assert cut.cost(m) == floor + 2*price
+    if comparison is not None:
+        prices, decoy, one = comparison
+        assert (thick, floor) == (30, 371)
+        for word, price in enumerate(prices):
+            m = mask(word)
+            assert cut.feasible(m) == bool((word & parity_mask).bit_count() % 2)
+            assert cut.cost(m) == floor + 2*price
+    else:
+        decoy = sum(1 << i for i in range(4*r+2, n))
+        neighbors = (mask(x) for i in parity for x in (1 << i, ((1 << n)-1) ^ (1 << i)))
+        single = min(neighbors, key=cut.cost)
+        one = origin ^ sum(((single >> j) & 1) << i for j, i in enumerate(order))
+        assert cut.cost(single) >= floor + 8*scale
+    b = sum(1 << i for i in range(2*r+1, 4*r+2))
     cheapest = cut.best_mask()
+    assert triangle_component_control(cut)[0] == cut.cost(cheapest) == floor + (6+2*int(heavy))*scale
+    if not heavy:
+        assert cheapest == mask(b)
+        for word in (0, (1 << n)-1, decoy, ((1 << n)-1)^decoy):
+            assert (word ^ b).bit_count() >= 2*r+1
+            assert sum(cut.moves[j].bit_count() for j in range(n) if (mask(word)^cheapest) >> j & 1) >= (2*r+1)*4*r
     words = [complete_and_check(cut, m, scrambled, layout.pins) for m in (0, mask(decoy), mask(one), cheapest)]
     assert all(respects(w, rows) for w in words)
     assert received_parity_word(native.printed, layout.pins, scrambled) == (cut.cost(cheapest), words[-1])
-    reports = [checked_repeated_words(native, layout.ref.pinned, 107, words[j:j+2]) for j in (0, 2)]
+    reports = [checked_repeated_words(native, layout.ref.pinned, repeats, words[j:j+2]) for j in (0, 2)]
     costs = reports[0][-1] + reports[1][-1]
-    assert costs[1:] == (40553, 40553, 40339+214*int(heavy))
-    assert (16*costs[-1] < 45*14345) != heavy and 16*min(costs[:-1]) >= 45*14345
-    print('named odd cuts', native.decorated, heavy, 'phase/physical ranks', len(cut.moves)-1, repair.rank,
+    if r == 2:
+        assert costs[1:] == (40553, 40553, 40339+214*int(heavy))
+    assert costs[1] == repeats*(floor+8*scale)
+    assert (16*costs[-1] < 45*pivots) != heavy and 16*min(costs[:-1]) >= 45*pivots
+    print('named odd cuts', r, native.decorated, heavy, 'phase/physical ranks', len(cut.moves)-1, repair.rank,
           'canonical, terminal-relaxed after repair, nearest valid, exact', costs,
           'pivots, names, literal rows', reports[0][:3], flush=True)
 
@@ -158,3 +207,9 @@ if __name__ == '__main__':
         layout = acquired(decoration)
         for heavy in (False, True):
             numbered(layout, heavy, comparisons[heavy])
+        physical, _ = triangle_rich_cubic(nx.circular_ladder_graph(3))
+        packet = independent_set_print(physical, decoration, repeats=1, seed=92119+decoration)
+        larger = PairedChoices(packet.native.printed)
+        del packet
+        for heavy in (False, True):
+            numbered(larger, heavy, r=3)
