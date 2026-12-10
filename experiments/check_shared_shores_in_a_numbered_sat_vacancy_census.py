@@ -79,6 +79,17 @@ def local_minima(state, masks):
     return np.array(energy,dtype=np.int16),np.array(ways,dtype=np.int64),first
 
 
+def received_shores(law):
+    graph = nx.MultiGraph()
+    graph.add_nodes_from(range(law.n))
+    graph.add_edges_from(law.ends)
+    if law.field or not nx.is_connected(graph) or set(dict(graph.degree).values()) != {3}:
+        raise ValueError("expected a connected, zero-field cubic graph")
+    colors = nx.bipartite.color(graph)
+    first = sum(1 << v for v in graph if colors[v])
+    return first, ((1 << law.n) - 1) ^ first
+
+
 class ShoreEnumeration:
     """Enumerate affine feature words directly, independently of the recovered conflict graph."""
     def __init__(self, law, converter, observations):
@@ -120,7 +131,7 @@ class ShoreEnumeration:
             self.keys.append((masks,ids))
         assert int(twin_counts.max())==int(twin_counts.min())
         self.floor=-5*len(law.ends)-law.n//2+int(twin_counts.min())
-        self.shores=(law.shore,law.shore^((1<<law.n)-1))
+        self.shores=received_shores(law)
         self.grounds=[]
         self.shore_counts=[]
         for shore in self.shores:
@@ -195,14 +206,15 @@ def raw_word(reader, case, pins, ref, obs, enum, rng):
 
 def shared_shore(ref, raw):
     law=ref.spins
-    orientations=[(law.shore>>u)&1 for u,_ in law.ends]
+    shores=received_shores(law)
+    orientations=[(shores[0]>>u)&1 for u,_ in law.ends]
     edges=[j for j,o in enumerate(orientations) if o==orientations[0]][:2]
     masks=[5<<(law.n+12*j) for j in edges]
     probes=[raw.physical(m) for m in masks]
     assert len(set(a for ns,_ in probes for a in ns))==120
     assert list(map(raw.spin,probes))==[(m,0) for m in masks]
     table=Counter()
-    for old in (law.shore,law.shore^((1<<law.n)-1)):
+    for old in shores:
         u,v=law.ends[edges[0]]
         uv=2*((old>>u)&1)+((old>>v)&1)
         e,ways,_=local_minima(uv,(5,))
@@ -282,7 +294,7 @@ def original(decorated):
                 def randrange(self, upper):
                     assert 0 <= self.value < upper
                     return self.value
-            assert [arm.majority(FixedTicket(v)) for v in range(4)]==[1,1,1,0]
+            assert [arm.majority(FixedTicket(v)) for v in range(4)]==[0,1,1,1]
             assert rate(enum.table(positive),2)==Fraction(49,65)
             assert rate(enum.table(positive),2)!=Fraction(64*33**2+2*64*33*32+33**2,65**3)
             for bad,msg in ((positive[:1]*3,"distinct"),((positive[0],(positive[1][0],positive[1][1]^1),positive[2]),"polarity")):

@@ -155,6 +155,8 @@ class AcquiredPositiveQueries:
         from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
         from reading_independent_set_laws_from_numbered_prism_measurements import PrismConflictLaw
 
+        if ref.field:
+            raise ValueError("the measured ground law requires a zero-field frame")
         fiber = NamedParityFiber(reader.native, ref, observations)
         model = PrismConflictLaw(ref.spins, fiber.columns, fiber.target)
         if any(w != 1 for w in model.activity):

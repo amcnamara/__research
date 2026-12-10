@@ -7,6 +7,17 @@ import networkx as nx
 from degree_one_calibrators_for_a_signed_prism_vacancy_census import PositiveVacancyReadout
 
 
+class BinaryTape:
+    def __init__(self, word):
+        self.word = word
+
+    def randrange(self, bound):
+        assert bound == 2
+        bit = self.word & 1
+        self.word >>= 1
+        return bit
+
+
 def monotone_balanced(size):
     words=1<<size
     covers=[(u,u^(1<<j)) for u in range(words) for j in range(size) if not (u>>j)&1]
@@ -47,6 +58,11 @@ def all_graphs():
                 prob=Fraction(sum((t>>w)&1 for w in available),len(available))
                 upper=Fraction(sum((t>>w)&1 for w in hi),len(hi))
                 coin=(Fraction(1,2)+upper)/2
+                def readout(flags):
+                    index = sum(bit << j for j, bit in enumerate(flags))
+                    return (t >> index) & 1
+                tapes = 1 << (n+1)
+                assert Fraction(sum(model.bit(readout,BinaryTape(w)) for w in range(tapes)),tapes)==coin
                 eps=Fraction(1,2**(n+2))
                 assert Fraction(1,2)<=prob<=upper
                 assert max(coin-max(0,prob-eps),min(1,prob+eps)-coin)<=Fraction(1,4)
