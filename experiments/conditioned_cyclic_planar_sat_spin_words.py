@@ -59,6 +59,49 @@ def edge_options(field, left, right, columns):
     return table, options
 
 
+def measured_edge_tables(law, columns):
+    minima, fills = [], []
+    for j in range(len(law.ends)):
+        first = law.n + 12*j
+        field = (law.field >> first) & 4095
+        tables, options = zip(*(edge_options(field, a, b, columns[first:first+12])
+                                for a, b in product((0, 1), repeat=2)), strict=True)
+        minima.append(tables)
+        fills.append(options)
+    return minima, fills
+
+
+def fill_measured_interiors(model, edge_ids, old, target, floor, count, rng):
+    """Backtrace the chosen sector over just the edge copies owned by this set of old sites."""
+    law = model.law
+    old_energy = -old.bit_count() - 4*(old & law.field).bit_count()
+    syndrome = target ^ assignment_syndrome(model.columns, old)
+    costs, options = [], []
+    for j in edge_ids:
+        u, v = law.ends[j]
+        state = 2*((old >> u) & 1) + ((old >> v) & 1)
+        costs.append(model.edges[j][state])
+        options.append(model.options[j][state])
+    prefixes = [UNIT]
+    for table in costs:
+        prefixes.append(combine(prefixes[-1], table))
+    if prefixes[-1].get(syndrome) != (floor-old_energy, count):
+        raise ArithmeticError("interior and contracted counts disagree")
+    word = old
+    for i in reversed(range(len(edge_ids))):
+        best = prefixes[i+1][syndrome][0]
+        keys, weights = [], []
+        for s, (price, ways) in costs[i].items():
+            pre = prefixes[i].get(syndrome ^ s)
+            if pre is not None and pre[0]+price == best:
+                keys.append(s)
+                weights.append(pre[1]*ways)
+        s = keys[draw_index(weights, rng)]
+        word |= rng.choice(options[i][s]) << (law.n + 12*edge_ids[i])
+        syndrome ^= s
+    return word
+
+
 def union_coefficients(n, groups):
     weights = Counter()
     for size in range(1, len(groups)+1):
@@ -163,14 +206,7 @@ class MeasuredSpinMinima:
         self.law, self.columns = law, tuple(columns)
         if len(columns) != law.N or any(x < 0 or x.bit_length() > rank for x in columns):
             raise ValueError("incorrect logical syndrome columns")
-        self.edges, self.options = [], []
-        for j in range(len(law.ends)):
-            first = law.n + 12*j
-            field = (law.field >> first) & 4095
-            tables, options = zip(*(edge_options(field, a, b, self.columns[first:first+12])
-                                    for a, b in product((0, 1), repeat=2)), strict=True)
-            self.edges.append(tables)
-            self.options.append(options)
+        self.edges, self.options = measured_edge_tables(law, self.columns)
 
         join = law.join
         self.order, width = fill_order(join.tree)
@@ -230,32 +266,7 @@ class MeasuredSpinMinima:
                 count -= ways
             else:
                 count = ways
-        old_energy = -old.bit_count() - 4*(old & self.law.field).bit_count()
-        syndrome = target ^ assignment_syndrome(self.columns, old)
-        costs = []
-        options = []
-        for j, (u, v) in enumerate(self.law.ends):
-            state = 2*((old >> u) & 1) + ((old >> v) & 1)
-            costs.append(self.edges[j][state])
-            options.append(self.options[j][state])
-        prefixes = [UNIT]
-        for table in costs:
-            prefixes.append(combine(prefixes[-1], table))
-        if prefixes[-1][syndrome] != (floor-old_energy, count):
-            raise ArithmeticError("interior and contracted counts disagree")
-        word = old
-        for j in reversed(range(len(costs))):
-            best = prefixes[j+1][syndrome][0]
-            keys, weights = [], []
-            for s, (price, ways) in costs[j].items():
-                pre = prefixes[j].get(syndrome ^ s)
-                if pre is not None and pre[0]+price == best:
-                    keys.append(s)
-                    weights.append(pre[1]*ways)
-            s = keys[draw_index(weights, rng)]
-            word |= rng.choice(options[j][s]) << (self.law.n + 12*j)
-            syndrome ^= s
-        return word
+        return fill_measured_interiors(self, range(len(self.law.ends)), old, target, floor, count, rng)
 
 
 class ConditionalCyclicReference:
@@ -269,10 +280,13 @@ class ConditionalCyclicReference:
         self.law = ref.spins
         self.minima = None
         if self.fiber.logical:
-            self.minima = MeasuredSpinMinima(self.law, self.fiber.columns, len(self.fiber.logical))
+            self.minima = self.make_minima()
             self.floor, self.g = self.minima.measure()[self.fiber.target]
         else:
             self.floor, self.g = self.law.floor, self.law.g
+
+    def make_minima(self):
+        return MeasuredSpinMinima(self.law, self.fiber.columns, len(self.fiber.logical))
 
     def ground_logical(self, rng):
         if self.minima is None:
