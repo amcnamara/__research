@@ -118,3 +118,32 @@ def bit_projection(value, permutation, labels):
         return value
     i, j, s = value
     return int(permutation[i] == j and labels[i] == s)
+
+
+def tripled(clauses):
+    return tuple(row[h:]+row[:h] for row in clauses for h in range(3))
+
+
+def rotated_entry(projection, u, v):
+    """Project the equal-multiplicity tripling of a source without singleton occurrences."""
+    side = 3*(projection.n-1)+1
+    if not (0 <= u < side and 0 <= v < side):
+        raise ValueError("cell outside the tripled board")
+    terminal = side-1
+    if u == v:
+        return int(u != terminal)
+    if u == terminal:
+        return int(v % 8 == 6)
+    if v == terminal:
+        return int(u % 8 in (3, 7))
+    row, a = divmod(u, 8)
+    col, b = divmod(v, 8)
+    if a not in PORTS or b not in PORTS:
+        return int(row == col and (a, b) in ((2, 4), (4, 2)))
+    ru, hu = divmod(row, 3)
+    rv, hv = divmod(col, 3)
+    old_u = 8*ru + PORTS[(PORTS.index(a)+hu) % 3]
+    old_v = 8*rv + PORTS[(PORTS.index(b)+hv) % 3]
+    if old_u == old_v:
+        return int(hv == hu+1)
+    return projection.entry(old_u, old_v) if hu == 2 and hv == 0 else 0
