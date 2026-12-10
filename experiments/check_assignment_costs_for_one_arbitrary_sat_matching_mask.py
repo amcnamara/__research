@@ -102,7 +102,7 @@ def writer_checks():
 
 
 def rectangular_decisions():
-    total = verified = 0
+    total = verified = checked_masks = 0
     for bits in (1, 2, 3):
         universe = 1 << bits
         side = (1 << (bits // 2)) + (1 << (bits - bits // 2))
@@ -117,13 +117,25 @@ def rectangular_decisions():
             row_mask = (1 << side) - 1
             double = any(((z >> (i * side)) & row_mask).bit_count() >= 2 for i in range(side))
             assert double == bool(truth)
+            full = (1 << (side * side)) - 1
+            assert (full & z == identity) == (not truth)
+            # The two NP certificates for rejection also cover a missing diagonal.
+            for keep in (identity, full, full ^ 1, full ^ (1 << (side - 1))):
+                absent_diagonal = any(not keep >> (i * (side + 1)) & 1 for i in range(side))
+                retained_word = any(
+                    keep >> cell & 1 and satisfies(clauses, word)
+                    for cell in range(side * side)
+                    if (word := decode_rectangle(bits, side, cell)) is not None)
+                assert (keep & z != identity) == (absent_diagonal or retained_word)
+                checked_masks += 1
             for k in range(side * side):
                 if (z & ~identity) >> k & 1:
                     word = decode_rectangle(bits, side, k)
                     assert word is not None and satisfies(clauses, word) and truth >> word & 1
                     verified += 1
             total += 1
-    print("Source CNFs of both signs and verified decoded exceptions:", total, verified)
+    print("Source CNFs, verified decoded exceptions and succinct verification controls:",
+          total, verified, checked_masks)
 
 
 def exact_group_search():
