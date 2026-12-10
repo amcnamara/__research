@@ -12878,3 +12878,7 @@ experiments/check_all_hall_choices_and_clean_midpoint_fields.py	159
 experiments/check_pinned_original_fields_on_guaranteed_satisfiable_orbit_boards.py	159
 decision/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits	159
 passage/c570b730cc2edb02	159
+branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md	947
+experiments/independent_sets_in_binary_measured_planar_sat_prisms.py	947
+experiments/check_joint_feature_prices_on_every_four_vertex_graph.py	947
+experiments/check_independent_set_laws_on_jointly_measured_sat_prisms.py	947

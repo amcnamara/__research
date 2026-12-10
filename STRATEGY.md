@@ -1,5 +1,7 @@
 # Research strategy
 
+Price both the energy and the degeneracy of an identified original ground. Binary equality paths can encode the independent-set polynomial through two measured features on one prism edge even when the empty independent set explicitly attains the floor. Preparing the unmeasured ordinary source leaves an observation probability bounded by (2^N q^{m+1}) for (m) input edges. [Joint table and normalized conditional law](branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
+
 When a proposed algorithm describes one satisfying original word on a succinct board, ask for its prediction at physical address 2 on the mirrored clock. Native satisfiability is guaranteed; every complete word carries the same required value at that address. Price source-polynomial access to that output individually. [Forced bit on guaranteed-satisfiable inputs](branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
 
 For a public punctured matching host, price any required cell by its own availability times the Boolean permanent after deleting both endpoints. This gives an independent primal check on the planar obstruction wires, including remote component failures. Price the remaining off-host path on the actual positive inputs. [Signed split-puncture audit](branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+In the binary measured prism, knowing a minimizing word and its exact energy can coexist with a general uniform independent-set sampling problem. The ordinary star and path inputs both have 1977-cost native repairs, and those two words decode to conflicting original sets. A thermal sample can instead yield a verified independent set. Exact relative ground weights and the distinct-edge positive control are available. [Overlapping feature transfer](independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
+
 Feasibility of all named XORs on the planar cubic source can coexist with unavoidable failure of every original native completion. The two 14,345-pivot measured inputs have optima 40,232 and 40,660, crossing 40,345.3125 on each printer. Each unmeasured repair with the same physical pins scores zero. [Native Exact Cover transfer](exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)
 
 Choosing tied feature phases and an old shore uniformly costs ground TV (5/16) on a numbered twelve-site prism. The ordinary ground/tail returns on its mixed observation cost 1,103,084 and 1,068,994 at cutoff 1,094,934.375. The decorated files cost 1,069,447 and 1,119,608. The exact law includes all four atoms with their physical multiplicities. [Binary component sampler and original verifier](binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)

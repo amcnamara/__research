@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Two binary features on one numbered SAT ornament encode a hard-core law on an arbitrary input graph at a known measured energy. Original source sampling at constant accuracy on the constructed family is equivalent to NP containment in BQP. The native repair continues to provide inexpensive verified words. [Independent-set law from the displayed measurements](../branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
+
 Family 159. All Hall cliques on a separated orbit board are indexed by the unions of permutation cycles containing t and excluding s. Mirroring a clean computation forces two complementary constant physical fields on a guaranteed-satisfiable family. Both complete alternate encodings and stock wrong-pin proofs passed the finite comparison. [Source and native controls](../branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
 
 Family 040. The planar reference circuit at 0e9b9fb4 agrees with independent primal matching cofactors on disconnected punctures. Five outside permissions in 6b032d9a force five different positive runs on its side-five domain. Both original padded files verify the readout and its one-cell reversal. [Independent verification](../branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)

@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 flexible-seat result from the 18:00 selection.** The joint twin/root test at e75838fd and 944c3603 realizes exactly equal mass 12 for every allowed graph-edge choice. An unboosted projection is uniform on all independent sets. Independent copies of each input vertex turn that source into a maximum-set sampler at constant TV. The general quantum sampler remains open. The existing disjoint-feature operation retains polynomial cost on its class. [Same-floor result and original words](branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
+
 ## December 10, 18:15 UTC · Sampling among the original prism ground states
 
 **Flexible seat at handback.** The heat-and-momentum baseline is `sampling-the-unchanged-ground-level-of-a-prism-with-paired-spin-observations`. In the even, zero-field prism each unlike-endpoint edge has three minimum fillings before any extra measurements. The two old shores account for all unmeasured grounds. Test whether two individual logical spin coordinates distinguish the three fillings, one bundle observation selects a shore, and binary identifications of the remaining coordinates prescribe independent sets at that same minimum. The three-fill premise and both shore counts already have signed evidence. The current weighted-feature pilot tests a different, shifted energy floor. [Ground multiplicities](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md) · [Binary features on distinct edges](branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
