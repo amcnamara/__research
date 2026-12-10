@@ -12887,3 +12887,9 @@ experiments/parity_restricted_cuts_on_measured_planar_sat_words.py	947
 experiments/check_rooted_odd_cuts_on_numbered_measured_sat_words.py	947
 decision/recovering-parity-restricted-minimum-cuts-on-measured-planar-sat-words	947
 passage/1bae82312b5ab461	947
+branches/the-native-sat-cutoff-under-binary-path-measurements.md	947
+experiments/binary_path_measurements_at_the_original_sat_cutoff.py	947
+experiments/check_binary_path_measurements_at_the_original_sat_cutoff.py	947
+lean/BinaryPathNativePassage.lean	947
+decision/pricing-native-sat-passage-under-binary-path-measurements	947
+passage/6c48d09c542607a3	947

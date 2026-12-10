@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Disjoint phase supports and a planar physical host permit nonplanar frustrated interactions in the true measured native cost. The earlier switchability test declines all eight signed K5 and K3,3 inputs. Exact width-based completion returned 40,232 on both bare YES cases and 40,339 on both decorated YES cases. [Every compatible physical word](the-native-sat-cutoff-under-binary-path-measurements.md)
+
 In the binary measured prism, knowing a minimizing word and its exact energy can coexist with a general uniform independent-set sampling problem. The ordinary star and path inputs both have 1977-cost native repairs, and those two words decode to conflicting original sets. A thermal sample can instead yield a verified independent set. Exact relative ground weights and the distinct-edge positive control are available. [Overlapping feature transfer](independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
 
 Feasibility of all named XORs on the planar cubic source can coexist with unavoidable failure of every original native completion. The two 14,345-pivot measured inputs have optima 40,232 and 40,660, crossing 40,345.3125 on each printer. Each unmeasured repair with the same physical pins scores zero. [Native Exact Cover transfer](exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)

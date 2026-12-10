@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947 contains an NP-complete native passage problem under feasible XOR observations along disjoint paths. A vertex coloring of the recovered cubic host confines the active predicate to its mixed contact. The resulting minimum is an affine rescaling of the binary clause count for every logical word. [Reduction and width-based exact repair](../branches/the-native-sat-cutoff-under-binary-path-measurements.md)
+
 Family 947. The parity constraints among the measured exterior groups are recovered from signed numbered equations. Fixedly many checks on switchably submodular binary bank costs give exact native optima. On the 103,683-pivot input these cost 291,116 and 291,634 on opposite sides of the same strict cutoff. [Growing rooted-cut discriminator and literal replay](../branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
 
 Two binary features on one numbered SAT ornament encode a hard-core law on an arbitrary input graph at a known measured energy. Original source sampling at constant accuracy on the constructed family is equivalent to NP containment in BQP. The native repair continues to provide inexpensive verified words. [Independent-set law from the displayed measurements](../branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
