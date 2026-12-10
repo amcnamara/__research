@@ -12943,3 +12943,6 @@ experiments/check_blind_independent_set_laws_on_numbered_prisms.py	947
 experiments/check_repeated_prism_conflicts_and_isolated_lifts.py	947
 decision/reading-independent-set-laws-from-numbered-prism-measurements	947
 passage/20a04a5ea41757d4	947
+branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md	947
+experiments/disjoint_name_pairs_at_the_original_planar_sat_floor.py	947
+experiments/check_disjoint_name_measurements_on_the_original_sat_prism.py	947

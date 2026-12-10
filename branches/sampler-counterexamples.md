@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+A matching of two-name XORs can change the normalized law at the same original minimum even when the ordinary native verifier still accepts a polynomial repair. On the same ground vector the four selected thermal namings exceeded the verifier cutoff, and all four signed repairs passed while preserving the decoded set. [Unconditioned spin shortcut and measured obstruction](disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
+
 The native measured cutoff can separate YES from NO while the underlying planar cubic clauses and buffer pins coincide. On two examples, all 29 pure sites per bundle are fixed and each distinguished bit remains free. At fixed values of those bits, optimizing every named pivot and private gadget gives the old independent-set objective. [Both printers and comparison words](the-native-planar-sat-cutoff-under-single-site-measurements.md)
 
 The earlier conditioned Exact Cover prism admitted strict native words on both sides. Extra measured lane constraints make passage itself NP-complete. A three-regular instance pair with a common full feasible word has native optima 40,232/40,660, and private-only changes at the same cover realize 40,345/40,346. On the calibrated diamond ring, 22/7 is the first attainable additive rank excess for a growing failure. [Complete words](./reading-every-compatible-word-at-the-measured-native-cover-cutoff.md) · [Rank boundary](./the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)

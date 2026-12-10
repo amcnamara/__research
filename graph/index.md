@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A disjoint matching on free SAT names can prescribe a uniform independent-set projection at the unchanged prism floor. Arbitrary unary physical pins have an expected-polynomial exact sampler even when they exclude both original shores. [Conditional law and native scores](../branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
+
 Family 040. The fixed-host blind Hall coverage reduction and its local port equations yield disjoint successful menus on reordered original inputs. A three-use hidden permutation and Ambainis's transposition bound price adaptive and coherent acquisition even with a common complete original word. [Independent proof and two printed layouts](../branches/how-many-original-permissions-reveal-a-successful-square-completion.md)
 
 [Read the independent-set distribution from numbered prism measurements](../branches/reading-independent-set-laws-from-numbered-prism-measurements.md) — locally priced signed features recover the shore, graph and actual vertex multiplicities. Weitz at unit activity then supplies a named sampler through degree five, including high treewidth. The two-layout equal-support sign change is detected.
