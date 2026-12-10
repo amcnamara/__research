@@ -328,6 +328,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The unrestricted measured sampler already encodes three-dimensional matching. A sampler for a single requested parity on the same whole-bundle family would also suffice at any fixed TV error below one half. A single raw site has this hardness with one measured lane. The 30-name observable on the original whole-bundle family remains open. [Proof and adaptive test](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)
+
 The one-extra stock verdict can carry isolated SAT, but the target side times its membership-local input cost must grow linearly in the candidate count. The three-row exceptional frozen histogram passes four singletons and fails the all-true source on the same layout. A dense Hall rectangle admits quadratically many single-edge repairs after leaving the selection promise. [Deficient-reference proof and original files](branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
 
 The deficient 42-cell SAT print now separates a single point chosen for an entire tuple from every causal point reader. At 38,000 repetitions the particular count selector already fails. From 1,565,707,539 repetitions all whole-tuple common points fail, while a multi-point character passes at that repetition. General YES acquisition remains open. [Exact prices and restricted projection-game converse](branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
