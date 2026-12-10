@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 036 now carries the quantum version of the sixty-site entropy bound on the fixed signed SAT lift. Independent multipartite states can be routed through every finite cover when each support induces an incidence forest. The graph-cover count yields the measured entropy budget. Quantum Finner gives the dense-pair tail using the older operator mean. [Proof and nonlinear measurements](../branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)
+
 Family 159. A deficient reference has a short certificate excluding every permutation or single-extra board. Alternating spokes attain the growing capacity and two disjoint stars attain the exceptional three-row price, with a necessary multisolution failure at one probe per entry. The stock verdict and complete Hall words were read on the original files. [Proof and physical checks](../branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
 
 A public planar reference support can have unbounded treewidth. Its punctured dual distances still give the possible endpoints and edges of its actual near-matchings using positive gates, followed by the optimal row decoder. [Named Hall result and grid example](../branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)

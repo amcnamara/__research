@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 · Entangled SAT sources.** The measured entropy calculation now applies to intact entangled states on incidence forests. The registered native margin is 1.023286290 × 10⁻⁹ per pivot. Dense pair states admit an exponential tail even without a distance bound. Cyclic multipartite supports can obstruct the independent-sheet construction. [Measured laws and native verifier controls](branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)
+
 On the two-by-four ladder the planar reader covers 7,232 boards beyond the previous square promise. A growing planar grid also defeats polynomial catalogues of square-supported guesses. Acquiring an informative support on arbitrary rank-one inputs remains a separate cost. [Public support theorem](branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)
 
 The measured prism now isolates a concrete conditional objective. Constant-TV sampling under at most three feature bits per observed equation is equivalent to NP containment in BQP. This uses weighted twin disagreement and a flat auxiliary on distinct actual edges. The mixed-basis sampler closes the bounded-local-rank case; a dated successor tests the complete law under binary feature equations. [Fixed prism and same-file verifier](branches/exact-cover-in-the-measured-ordinary-word-of-a-homogeneous-planar-sat-prism.md) · [Cyclic joins at extensive rank](branches/locally-supported-measurements-in-the-ordinary-cyclic-planar-sat-source.md)

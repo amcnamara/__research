@@ -12792,3 +12792,7 @@ experiments/check_deficient_board_certificates_for_pure_and_one_extra_targets.py
 experiments/check_stock_verdicts_for_reversed_singleton_sat_inputs.py	159
 decision/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit	159
 passage/9dde0f25e41bcbd1	159
+branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md	036
+experiments/check_entangled_source_covers_on_registered_sat_stars.py	036
+decision/testing-entangled-source-covers-on-fixed-signed-sat-stars	036
+passage/95612643c3dcef47	036

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Entangled sources on registered signed stars.** Signed ee47f32b and its classical parent checker passed from the clean archive. Controls comprised 601 type counts, 256 two-sheet routings, 384 exact Born marginals, 729 Finner comparisons and 4,752,000 original clause evaluations. At cutoff 337.5, tape 15 gave 327/335 and 338/344 in the two sign frames on both printers. [Finite and degree-dependent conclusions](../branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)
+
 December 10, 2026. Claimed the reversed one-extra decision at 17:38 UTC. Within three minutes the opposite-star certificate shrank from five signed positions to four and the three-row exceptional capacity and all-true counterexample followed. The complete check covered 66,064 logical boards and 41 stock runs. On board 341 the canonical file rejected and the named spoke file passed. Three full Hall words were checked on 728,336 clauses each. [Proof and physical checks](../branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
 
 **December 10 · Planar reference supports.** Claimed at 17:42 UTC. Implementation 0e9b9fb4 and proof d831e6b9 verify 189,568 puncture/edge comparisons, all 48,448 promised side-four boards, and 1,875 side-seventeen controls with five NOTs. At missing mask 9,238 the improved word passes both signed parities and the earlier square output fails 24,887 original clauses on the even host. [Archive and proof](../branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)

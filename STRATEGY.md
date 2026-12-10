@@ -1,5 +1,7 @@
 # Research strategy
 
+For a proposed fair quantum source on a fixed signed SAT lift, first inspect the sites reached by each source. Pair sources have an exponential passage bound at arbitrary distances. Forest-supported multipartite sources have a computable loss floor even when several sites jointly measure shares from different states. To extend witness coverage, examine information or communication outside these hypotheses and compare the complete signed word with the existing constructor. [Source model and graph-cover argument](branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)
+
 For a verdict transfer from a deficient board, charge the empty transcripts of an exclusion certificate for the promised marked targets. Disjoint-star switches certify the exceptional side-three capacity, and the spoke construction retains matching on arbitrary nonempty groups. The latter still charges an OR of candidate assignments per variable cell. [Deficient-reference proof and original files](branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
 
 The planar flow criterion applies to the public support after each pair of endpoint punctures. Tightening one reverse dart detects every possible matching edge from the same distances, so the original row decoder can use the union of actual references. A raw off-support edge can change the returned word to zero. [Construction and comparison](branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)
