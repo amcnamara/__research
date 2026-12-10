@@ -160,9 +160,48 @@ def trial(width, a, p, seed, *, pattern='clean', conflict=False, inconsistent=Fa
                 break
         print('old complete-point entry',len(candidates),'literal scans until first pass or exhaustion',checked,
               'best',best,dict(point.tables.reads),flush=True)
+        assert (len(candidates), checked, best) == (8192, 3316, 0)
+
+
+def first_image_boundary():
+    width, first, high = 8, 158, 7
+    half = width // 2
+    fiber, n = 1 << half, 1 << width
+    raw = permuted(two_address_formula(width, first, (fiber + 1) * high, [(-1,2)]), 521489)
+    read = MergedFile(raw, 'clean')
+    base = read.core.base
+    def second(u, v):
+        return base.second_bit(u,v) ^ paired_quadratic(v & (fiber - 1), half)
+    g = [[1 - 2*base.first_bit(x,y) for x in range(n)] for y in range(n)]
+    d = [[1 - 2*second(u,v) for v in range(n)] for u in range(n)]
+    support = {ab: v*v for ab, v in full_gate_amplitudes(g,d).items() if v}
+    assert support == {(first, high*fiber + lo): Fraction(1,fiber) for lo in range(fiber)}
+    high_rows = [1 << j for j in range(half, width)]
+    def first_map(_c):
+        return [1 << j for j in range(width)], 0
+    def run(cap):
+        reader = MergedQuadraticReader(width, base.first_bit, second, 0)
+        return reader.merged_labels(high_rows, 0, first_map, 1, 0, 0, Random(55324),
+                                    ordinary_incidence=1, first_image_cap=cap)
+    assert run(2) == set()
+    charged = run(n)
+    assert len(charged) == n and (first,high) in charged
+    _, word = read.core.complete((first, (fiber + 1)*high))
+    assert literal_check(raw,word) == 0
+    # On the competing-destination family these are the actual point reader's
+    # fixed floors. At m=32 the regular rows and every exceptional slice miss.
+    point_width = 32
+    max_regular = Fraction(1, 1 << (point_width // 4))
+    max_exceptional = max_regular + Fraction(1, 1 << (point_width // 2))
+    assert max_regular + Fraction(1,256) < Fraction(1,64)
+    assert max_exceptional < Fraction(1,32)
+    print('first-image boundary',len(raw),raw_digest(raw),'rank',width,'charged labels',len(charged),
+          'actual mass',sum(support.values()),'point mass',max(support.values()),'literal',0,
+          'growing point floors', point_width, max_regular, max_exceptional,flush=True)
 
 
 if __name__ == '__main__':
+    first_image_boundary()
     trial(8, 158, 7, 521489)
     trial(8, 158, 7, 521489, pattern='dispersed')
     trial(12, 2935, 51, 649352, conflict=True)
