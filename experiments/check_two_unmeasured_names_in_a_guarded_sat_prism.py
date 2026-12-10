@@ -4,6 +4,7 @@ from fractions import Fraction
 from itertools import product
 from random import Random
 
+from check_amplified_named_sat_words_from_reversible_preparations import literal_loss
 from check_disjoint_name_measurements_on_the_original_sat_prism import original_bits
 from check_few_field_draws_from_original_numbered_sat_stars import physical_pins
 from check_independent_sets_at_the_unmeasured_sat_prism_floor import score_pair
@@ -14,7 +15,8 @@ from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
 from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
 from two_unmeasured_sat_names_in_a_parsimonious_prism import (
-    ComparedPrismReference, ThreeFillShore, compile_guarded_prism, guarded_exact_one,
+    ComparedPrismReference, GuardedExactOne, ThreeFillShore, compile_exact_one_prism,
+    compile_guarded_prism, guarded_exact_one,
 )
 
 
@@ -54,6 +56,51 @@ def sector_count(model,fiber):
     law=model.law
     return sum(ThreeFillShore(law,shore,fiber.logical).count
                for shore in (law.shore,law.shore^((1<<law.n)-1)))
+
+
+def literal_gate(decorated):
+    circuit=GuardedExactOne(6,((4,5,1),(6,3,-1),(5,3,-2)),3)
+    job=compile_exact_one_prism(circuit,6)
+    rich,_=triangle_rich_cubic(job.prism)
+    case=independent_set_print(rich,decorated,repeats=1,seed=74511+decorated)
+    reader=NumberedCyclicSAT(case.native.printed)
+    pins=physical_pins(case,case.frame(0,Random(64571)))
+    obs,probe=job.physical(case)
+    model=ComparedPrismReference(reader,pins,obs,weight=grid_weight(COLD_CELL)**(2*len(rich)+31))
+    taps=job.decoder(case)[:2]
+    totals=[]
+    for a,b,c in product((0,1),repeat=3):
+        more=tuple((sites,offset^v) for (sites,offset),v in zip(taps,(a,b),strict=True))
+        fiber=NamedParityFiber(reader.native,model.ref,obs+more+((probe,c),))
+        totals.append(sector_count(model,fiber))
+    assert totals==[1728,0,1728,0,1728,0,0,1728] and model.g==sum(totals)
+    price,word=reader.native.complete(model.draw(Random(331)))
+    assert literal_loss(case.native.printed,word,set(word))==price
+    abc=[(sum(word[v] for v in s)+o)%2 for s,o in (*taps,(probe,0))]
+    assert abc[0]*abc[1]==abc[2] and all(word[u]^word[v]==rhs for (u,v),rhs in obs)
+    print("layout, eight acquired raw AND sector masses, two unnamed addresses and sampled valuation",
+          decorated,totals,probe,abc,price,flush=True)
+
+
+def static_comparison(decorated):
+    jobs=[compile_guarded_prism(1,cnf,1,8) for cnf in (((1,-1),),((1,),(-1,)))]
+    rich,_=triangle_rich_cubic(jobs[0].prism)
+    case=independent_set_print(rich,decorated,repeats=1,seed=74511+decorated)
+    reader=NumberedCyclicSAT(case.native.printed)
+    pins=physical_pins(case,case.frame(0,Random(64571)))
+    answers=[]
+    for job in jobs:
+        obs,probe=job.physical(case)
+        repair=MeasuredNativeRepair(reader,pins,obs)
+        named=repair.repair().word
+        base,word=reader.native.complete(named)
+        assert all(word[v]==b for v,b in pins.items())
+        assert all(word[a]^word[b]==rhs for (a,b),rhs in obs)
+        assert literal_loss(case.native.printed,word,set(word))==base
+        a,b,c=repair.prices.prices(named).actual
+        assert base==a+b+c
+        answers.append((word[probe[0]]^word[probe[1]],base,(2*len(rich)+31)*(a+b)+c))
+    print("layout, input-only native candidate, raw XOR, literal short loss and registered bank loss",decorated,answers,flush=True)
 
 
 def received(decorated):
@@ -127,4 +174,6 @@ def received(decorated):
 if __name__=="__main__":
     semantic_controls()
     for decorated in (False,True):
+        literal_gate(decorated)
         received(decorated)
+        static_comparison(decorated)

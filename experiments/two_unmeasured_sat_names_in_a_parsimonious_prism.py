@@ -85,11 +85,16 @@ class GuardedPrism:
         return 3**(self.spare+3)*2**(self.source_edges//2)
 
 
-def compile_guarded_prism(variables,cnf,padding,prism_side=None):
-    circuit=guarded_exact_one(variables,cnf,padding)
+def compile_exact_one_prism(circuit,prism_side=None):
+    if not 1<=circuit.marker<=circuit.variables:
+        raise ValueError("the readout must name a circuit variable")
     relations=[tuple((abs(lit)-1,int(lit<0)) for lit in row) for row in circuit.clauses]
     layout=port_layout(circuit.variables,relations,prism_side,reserve=circuit.marker-1)
     return GuardedPrism(circuit,*layout)
+
+
+def compile_guarded_prism(variables,cnf,padding,prism_side=None):
+    return compile_exact_one_prism(guarded_exact_one(variables,cnf,padding),prism_side)
 
 
 class ThreeFillShore:
