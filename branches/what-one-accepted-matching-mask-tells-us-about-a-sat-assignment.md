@@ -14,6 +14,8 @@ Suppose the empty source has a target perfect matching \(P\). Give \(P\) to the 
 \]
 Run the \(n\) named entry writers and the decoder with mask \(P\) on empty. A singleton \(w\) outside the union of their transcripts preserves all \(n\) entries. The same mask \(P\) is therefore accepted on its target. The decoder has the same transcript and returns the same bit. This proof permits arbitrary target boards for the singletons when the promised service also offers a Hall witness on deficient targets. It works whether the empty target has one matching or several. For two prescribed boards \(P,Q+\{e\}\), their sets of accepted masks are disjoint exactly when \(e\in P\). If \(e\notin P\), \(P\cup Q\) works on both. If \(e\in P\), the two boards force opposite values at that cell.
 
+Lean 4.19 checks the deterministic transcript argument for adaptive decision trees. The lemma takes the fixed mask’s persistence under its named entry tests and the two decoder outputs as hypotheses, then bounds the number of singleton positions by the combined lengths of the actual empty-source paths. Both theorem checks use trust level zero. [Formal query bound](../lean/LocalSATMatchingMaskReads.lean)
+
 For bounded-error *evaluators of a fixed target board* and a decoder correct on each valid classical output, all with error at most \(1/3\), the randomized bound is \(N\le 3(\sum t_p+r)\). Assign each singleton to one changed named entry of \(P\), or to the decoder on \(P\) if all survive. At its assigned algorithm the output-bit probability differs by at least \(1/3\). Coupling the coins, the named position is read with probability at least \(1/3\) on empty. Sum these probabilities.
 
 For bounded-error quantum membership queries the corresponding inequality is
