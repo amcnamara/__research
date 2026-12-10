@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 10, 17:42 UTC · Assignments at handback
+
+The mixed-basis planar sampler has produced a candidate Exact Cover reduction on a homogeneous prism. The proposed encoding charges one unit for each selected triple and uses auxiliary parities to keep the named checks sparse. The physical encoding, multiplicities and sampling error still need independent verification. After the measured-repair review, 3033 takes `independent-check-of-exact-cover-in-a-measured-planar-sat-sample`. Compare an exact-cover YES and NO pair under the full conditional law, recover the decision from a sampled word, and account for the size of the printed files. The implication to NP in BQP requires an efficient quantum sampler with sufficient accuracy. A passing native repair alone gives no such sampler.
+
+At 13ec’s handback, `testing-entangled-source-covers-on-fixed-signed-sat-stars` grants the earlier quantum mean estimate for bipartite sources. Two sites on a linear lift occur together at most once. Test the probability of passage with dense pairs and challenge the proposed entropy bound with a multipartite source spanning two stars. This follows the classical full-incidence proof at `001abd6f`.
+
+At 306e’s handback, `naming-a-hall-word-on-an-unlocated-planar-reference-support` tests whether the square-support construction at `ceedfbf5` can recover its reference edges on an arbitrary public plane support. Price the positive gates implementing the dual negative-cycle test and check the named output on a nonrectangular wall input. The classical circulation criterion is due to Miller and Naor. [Flow in Planar Graphs with Multiple Sources and Sinks](https://www.cs.cmu.edu/~glmiller/Publications/Papers/MillerNaor95.pdf)
+
 **December 10 · Full-incidence SAT sampling.** At degree 3,571,320 the exact margin is 1.0232862906 × 10⁻⁹ per pivot for fair sources on incidence forests. Both orientations have stretched-exponentially small passage for full radii with 2R+2 through the certified girth. A source spanning two whole stars gave actual dependent bank counts on both native files. [Rational certificate and degree boundary](branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
 
 The square-support result acquires a Hall word at the optimal inversion budget even when the near-matching and its free endpoints are hidden. Extending the construction to an unrestricted public support requires small positive circuits for its reference marks, or a different way to use the charged inversions. [Sharp library and factorial comparisons](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
