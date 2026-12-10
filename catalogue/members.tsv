@@ -12759,3 +12759,7 @@ experiments/hall_words_from_unlocated_matchings_in_public_squares.py	040
 experiments/check_unlocated_hall_words_on_public_square_supports.py	040
 lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean	040
 decision/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks	040
+branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md	036
+experiments/check_fair_full_incidence_neighborhoods_on_registered_sat_stars.py	036
+decision/pricing-fair-seed-neighborhoods-on-the-full-sat-pivot-incidence	036
+passage/6d80a01564ce88c9	036

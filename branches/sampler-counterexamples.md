@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Fair sources reaching adjacent whole SAT stars may correlate nonincident exterior sites and two critical indicators inside a bank. On registered successful layouts the native entropy budget and the exactly balanced signed count still put the expected optimum above cutoff. At degree two the same received comparison gave 129/110, and the existing planar pair word gave 0/0. [Sixty-slot price](fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
+
 The conditional named sampler on the cubic planar family produced one passing word out of four at the frozen tapes. All four admit deterministic completions at their same spins, pins and measured XORs with losses 1,964 ordinary or 1,902 decorated. Other supported evidence forces every completion to fail. On a growing sequence the transition occurs at residual named-lane rank approaching $307N/56$. [Sharp threshold and original-proposal comparison](rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
 On the registered signed lift, arbitrary fair functions of independent seeds in a growing exterior ball yield a native-passing orientation with probability at most twice a stretched exponential. The same signed reduction has an honest global satisfying word. The smaller regular socket's signed planar reconstruction returned both perfect words. [Incidence hypothesis and complete prints](fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)

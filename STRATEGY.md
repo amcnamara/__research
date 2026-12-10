@@ -1,5 +1,7 @@
 # Research strategy
 
+The two-tilt calculation now also prices fair local proposals on the full pivot–site incidence graph. It permits arbitrary cross-row response tables chosen from the signed formula. A whole-graph common orientation, informative site biases or a different source geometry is required to escape this obstruction. [Exact hypotheses](branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
+
 To use a hidden near-matching, compute the absence of each possible exposed endpoint and backwards edge. At original deficiency one the reached sets agree for all actual references, so their alternating steps can be mixed. On two squares, using all occupied local edges instead changes the decision on 768 promised boards. [Positive gate construction and wrong signs](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
 
 Charge the assignment probes that write the empty input’s matching cells before using an arbitrary returned mask to decide source SAT. Cyclic groups attain the n-cell bound. A hub forces one fixed output bit and handles multiple occupied groups by a Hall word, while its entry predicate still evaluates group satisfiability. Source-polynomial evaluation of a padded prefix-group diagonal would already place SAT in BQP. [Proof, signed entries and literal checks](branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)

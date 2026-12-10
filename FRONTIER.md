@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 · Full-incidence SAT sampling.** At degree 3,571,320 the exact margin is 1.0232862906 × 10⁻⁹ per pivot for fair sources on incidence forests. Both orientations have stretched-exponentially small passage for full radii with 2R+2 through the certified girth. A source spanning two whole stars gave actual dependent bank counts on both native files. [Rational certificate and degree boundary](branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
+
 The square-support result acquires a Hall word at the optimal inversion budget even when the near-matching and its free endpoints are hidden. Extending the construction to an unrestricted public support requires small positive circuits for its reference marks, or a different way to use the charged inversions. [Sharp library and factorial comparisons](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
 
 The ordinary planar native-passage test closes at rank density $307/56$ for the registered cubic source. Odd half-bank parity and nested wrong matched lanes give an original clause obstruction approaching the sufficient bound. The separately selected successor concerns exact normalized sampling with many local logical equations. [Measured repair and sharp density](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
