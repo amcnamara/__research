@@ -1,5 +1,6 @@
 """Check disjoint original names, both shore counts, full lifts and the unary/saturation boundaries."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from random import Random
@@ -53,6 +54,30 @@ def check_component_rows(reader,ref,obs):
     assert rows == tuple(sorted((mask,rhs) for _,mask,rhs in fiber.logical))
     assert len(obs)-len(rows) == len(fiber.lanes)
     return len(rows)
+
+
+def decoded_multiplicities(reader,model,decoder):
+    probes=[]
+    for probe in decoder:
+        fiber=NamedParityFiber(reader.native,model.ref,(probe,))
+        (_,mask,rhs),=fiber.logical
+        assert not fiber.lanes and mask.bit_count()==1
+        edge,bit=divmod(mask.bit_length()-1-model.law.n,12)
+        probes.append((edge,bit,rhs))
+    result=Counter()
+    for phase,old,ways in model.minima.grounds:
+        selected=[]
+        for i,(edge,bit,rhs) in enumerate(probes):
+            u,v=model.law.ends[edge]
+            state=2*((old>>u)&1)+((old>>v)&1)
+            sector=model.minima.phases[phase][edge]
+            words=model.minima.tables[edge][state][1][sector]
+            values={((w>>bit)&1)^rhs for w in words}
+            assert len(values)==1
+            if values.pop():
+                selected.append(i)
+        result[tuple(selected)]+=ways
+    return result
 
 
 def unary_and_partial(reader,case,pins,weight,obs,ref,decorated):
@@ -124,6 +149,10 @@ def received(decorated):
         assert model.fiber.lift_count == 1 << (29*(len(rich)-12))
         assert len(model.fiber.lanes)==348
         decoder = job.decoder(case)
+        masses=decoded_multiplicities(reader,model,decoder)
+        accepted={tuple(v for v in job.graph if mask>>v&1) for mask in range(1<<len(job.graph))
+                  if all(not (mask>>u & mask>>v & 1) for u,v in job.graph.edges())}
+        assert set(masses)==accepted and set(masses.values())=={job.ground_factor}
         rng = Random(30214+decorated)
         samples=[]
         for _ in range(32):

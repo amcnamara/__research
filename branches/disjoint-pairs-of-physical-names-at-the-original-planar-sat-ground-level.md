@@ -47,7 +47,7 @@ For unary observations, \(k<30\) pinned names in a free bundle leave \(2^{29-k}\
 
 ## Same numbered instances
 
-On the registered six-sided prism both layouts had \(P=389{,}310\), cutoff \(1{,}094{,}934.375\), and original logical floor \(-96\). A four-vertex star and path used 360 measured pairs on 720 distinct original names. Both had \(t=12\), lane rank 348, and \(2^{6264}\) named lifts per compatible spin vector. Their counts were \(314{,}928\) and \(279{,}936\) against \(774{,}840{,}978\) before observation. The ground evidence probabilities were \(2^{-348}(8/19683)\) and \(2^{-348}(64/177147)\). The verifier used the largest decoded set in 32 independently generated registered words per sample case, and then used the incumbent parity-preserving repair on that same vector.
+On the registered six-sided prism both layouts had \(P=389{,}310\), cutoff \(1{,}094{,}934.375\), and original logical floor \(-96\). A four-vertex star and path used 360 measured pairs on 720 distinct original names. Both had \(t=12\), lane rank 348, and \(2^{6264}\) named lifts per compatible spin vector. Their counts were \(314{,}928\) and \(279{,}936\) against \(774{,}840{,}978\) before observation. Mapping the output taps through the received signs and summing every minimizing phase gives exactly 34,992 logical witnesses for each of the nine star sets and for each of the eight path sets. The ground evidence probabilities were \(2^{-348}(8/19683)\) and \(2^{-348}(64/177147)\). The verifier used the largest decoded set in 32 independently generated registered words per sample case, and then used the incumbent parity-preserving repair on that same vector.
 
 | Layout | Input | Maximum set returned | Sample loss | Repaired loss |
 | --- | --- | --- | ---: | ---: |
