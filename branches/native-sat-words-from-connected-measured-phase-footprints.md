@@ -1,6 +1,6 @@
 # Native SAT words from connected measured phases
 
-On the buffered planar cubic SAT print, a measured exterior bit can have copies in many bundles. If its occurrences form a connected part of the free host, a host tree decomposition suffices to minimize the original loss exactly. On a large planar host, deleting a set of **prices** gives a certified additive error and still returns a word satisfying every measurement. The interaction graph of the measured bits may be nonplanar and have unbounded treewidth. Both results use the signed numbered clauses, the physical buffer pins and the named affine observations.
+On the buffered planar cubic SAT print, a measured exterior bit can have copies in many bundles. If its occurrences form a connected part of the free host, a host tree decomposition suffices to minimize the original loss exactly. On a large planar host, deleting a set of **prices** gives a certified additive error and still returns a word satisfying every measurement. The interaction graph of the measured bits may be nonplanar and have unbounded treewidth. Both results use the signed numbered clauses, the physical buffer pins and affine observations of named exterior sites. The returned word also fills every pivot, private site and the common anchor.
 
 ## Acquiring the coordinates and prices
 
@@ -97,5 +97,7 @@ An eight-phase test realizes a Möbius ladder on the same 76-bundle prints. Both
 | Decorated | 139,263 / 138,897 | 137,433 / 137,799 |
 
 Exactly one signing per printer has a compatible word strictly below 137,548.125. The eight-phase check evaluated a further 516,447,360 registered word–clause pairs. Including the four 24-phase routing returns, the three finite suites account for 10,587,170,880 registered word–clause pairs. The 76-bundle signed programs were solved from their received clauses and hard observations. [Original eight-phase checker and width comparator](../experiments/check_twin_reductions_on_a_signed_native_crossing.py)
+
+Clean archives of the signed revisions `582b5dfc`, `f3bb0dd6` and `f68062de` reproduced the crossing, wall and eight-phase scores above. The crossing checker ran its full enumeration and the wall checker ran with `--numbered`. All three exited successfully. At `f3bb0dd6`, Lean 4.19 checked the six declarations with `lean -t 0 lean/ConnectedMeasuredSATBands.lean`.
 
 This is a constructor for a specified class of measured inputs. Passing words on general formula inputs, and the conditional implication from P = BQP for P versus NP, remain open.
