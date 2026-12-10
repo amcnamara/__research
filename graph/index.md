@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The measured native cover reduction and the diamond-ring rank construction give a regular three-occurrence reduction with a common feasible word. The mixed-site polarity test, feature rank and two-seam cut classification yield the sharp additive 22/7 and logarithmic-excess algorithm for the calibrated channels. [Arbitrary full words](../branches/reading-every-compatible-word-at-the-measured-native-cover-cutoff.md) · [Cut and rank proof](../branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
+
 Two individual spin readouts recover the independent-set law entirely inside the unmarked prism minimum. The graph incidence excess controls the probability of observing the unboosted constraints from the original source. [Exact ground and thermal evidence](../branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
 
 [High-rank mixed SAT reports after separating first-column energies](../branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) — first-energy acquisition and two masked partners bound the residual error by twice its energy times the square root of the Walsh list cap. The finite four-unit disturbance defeats the old unmasked sparse read and the complete returned word satisfies all 17,129 clauses.

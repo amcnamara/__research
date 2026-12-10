@@ -368,6 +368,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+On the registered diamond family the two calibrated measurement channels admit exact passage in polynomial time at logarithmic rank excess. Eventually every feasible instance below excess 22/7 passes, and there are both signs at equality. Which additional physical measurement spaces permit an exact low-dimensional section beyond the two bank forms? [Finite cutoff and acquisition](branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
+
 The always-satisfiable succinct Hall construction permits adversarial changes to 1/12800 of its native fields while retaining a one-query bounded-error read of QBF. The next decision test concerns the distance of one public candidate to the nearest legal word and must price its full sorter and auxiliary coordinates. [Growing density and four scored inputs](branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
 
 The measured cut reader now admits any fixed number of residual parities among the acquired choices. Its growing test needs an entire large clique of phase changes from either ordinary optimum or either orientation of the terminal-free odd optimum. Three recognized cliques also give an eight-assignment optimum on that particular family. Arbitrary measured fibers and arbitrary bank prices retain their earlier obstructions. [Exact returns and comparator](branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)

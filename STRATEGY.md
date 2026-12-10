@@ -1,5 +1,7 @@
 # Research strategy
 
+For calibrated bank-parity or single-site measurements, first reconstruct the weighted feature section and test its affine basic solution. A failed basic solution bounds the remaining dimension by seven times the additive rank excess. The 22/7 finite-offset boundary uses the actual diamond ring and its prescribed pin frame. Arbitrary measured inputs still require a different structural argument. [Recovering and pricing the section](branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
+
 Compare an imposed measured law with its original ground measure before using a rejection cost as a complexity obstruction. On the zero-excess prism the ground evidence is the independent-set polynomial divided by a known power of three. At unit activity the degree repetitions identify precisely the regime where unconditioned rejection is already polynomial. [Ground entropy and direct sampler](branches/independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
 
 For high-rank mixed phase tables, [estimate first-column energies and check both partners](branches/high-rank-mixed-sat-reports-after-separating-first-column-energies.md) before relying on a sparse transition. Use the residual-energy bound when inspection cannot certify every exception. Compare an unmasked fit and the direct first-sign decoder on the same received clauses.

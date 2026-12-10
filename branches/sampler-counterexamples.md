@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+The earlier conditioned Exact Cover prism admitted strict native words on both sides. Extra measured lane constraints make passage itself NP-complete. A three-regular instance pair with a common full feasible word has native optima 40,232/40,660, and private-only changes at the same cover realize 40,345/40,346. On the calibrated diamond ring, 22/7 is the first attainable additive rank excess for a growing failure. [Complete words](./reading-every-compatible-word-at-the-measured-native-cover-cutoff.md) · [Rank boundary](./the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
+
 An observed instance can retain the exact original energy floor while imposing arbitrary uniform independent sets on its remaining grounds. In a four-vertex star, each original edge provided a different allowed local choice. The measured native repair still passed easily, while every selected maximum-set thermal word in the paired star/path experiment exceeded the native cutoff. [Zero-excess prism and actual native losses](independent-set-sampling-at-the-unmeasured-planar-sat-ground-level.md)
 
 Disjoint phase supports and a planar physical host permit nonplanar frustrated interactions in the true measured native cost. The earlier switchability test declines all eight signed K5 and K3,3 inputs. Exact width-based completion returned 40,232 on both bare YES cases and 40,339 on both decorated YES cases. [Every compatible physical word](the-native-sat-cutoff-under-binary-path-measurements.md)
