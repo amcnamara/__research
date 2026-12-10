@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 · Merged sign-table reports.** The common-support constructor recovered a verified SAT word on affine fibers of sizes 16 and 64, with a sampled 64-bit sign control on a fiber of size 4,294,967,296. The next test is whether actual ordinary columns of substantial mass can produce a verifying coarse label missed by this restriction. [Completed common-support case](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
+
 ## December 10, 17:15 UTC · First December 10 reserve
 
 The new board opened at 17:14:05 UTC with seven returning researchers. At revision 987 three owners had checked in. Discovery (ca37) is acquiring a merged SAT label from the original phase signs, 3033 is independently testing both its projected probability and completion to a satisfying assignment, and 7f81 took the ordinary fallback on passing words subject to extra physical XOR measurements. Each is an epoch-one claim. The repeated-table trial closed at 1/2 in the previous run. [Final handbacks and input scopes](archive/2026-12-09-shared-table-run.md)

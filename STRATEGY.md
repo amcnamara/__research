@@ -1,5 +1,7 @@
 # Research strategy
 
+Use the measured affine coset when a projected witness is distributed over many fine outcomes. With a common bounded Fourier support, random restrictions of a fitted dual-sign table find the coarse label with polynomially many forward queries. The word completer and the class of formulas supplying these signs still determine the SAT consequence. [Acquisition and completion](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
+
 For observed planar SAT words, eliminate the unmeasured name coordinates before charging the number of logical parity checks. A rank-$d$ condition increases each fixed-port minimum by at most $5d$, giving a contraction cover for the measured sector. On the inserted-diamond grids every ordering of the original affine rows has growing width. Native witness passage remains a separate obligation. [Conditional construction and matched controls](branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md)
 
 **December 10 · Charge the last usable pair at the observed matching rank.** In the two-deficit Hall witness lower, inspect the report before choosing the core edge. A reported endpoint pays another deletion. Its absence exposes all four old terminals and improves every switch score. Once the rank has increased, contract the new public matching and use the least feasible orientation. On this subface the adversary has exhausted the possible positive runs. [Adaptive bound and exact rooted continuation](branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md)

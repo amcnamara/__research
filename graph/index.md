@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200. The coset norm for damaged quadratic signs prices the change in the mass of a measured report. A random restriction then finds its unknown label from forward signs, and a bounded common frequency support controls the first-register rank. Lean verifies the exact slice mass under arbitrary linear maps. [Theorem and received SAT comparison](../branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
+
 - [Conditional measured SAT parities](../branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md) extends [cyclic ports](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md) to arbitrary measured exterior XORs. An old or interior spin costs at most five to flip. That bound keeps the local contractions valid at every requested syndrome and supports exact conditioned draws on mixed grid rings.
 
 - [The last padding pair](../branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md) sharpens the [two-deficit Hall word](../branches/naming-a-hall-word-with-two-public-unmatched-pairs.md). It uses the four legal two-omission repairs, monotone closure on a public near-perfect matching and the observed final padding choice. An independent raw deletion game, shared gate arrays and both native padding parities verify the scope.

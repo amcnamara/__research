@@ -12726,3 +12726,9 @@ passage/0b418d7d33e34597	040
 passage/66919a431f883dcd	947
 decision/condition-the-received-cyclic-sat-source-on-actual-named-parities	947
 archive/2026-12-09-shared-table-run.md	045
+branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md	2200
+experiments/acquiring_merged_sat_words_from_damaged_quadratic_phases.py	2200
+experiments/check_merged_phase_reports_on_signed_sat_formulas.py	2200
+lean/AffineSliceFourierMass.lean	2200
+decision/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables	2200
+passage/5ef0bad50c04604a	2200

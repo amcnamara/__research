@@ -1,5 +1,7 @@
 # Acquiring a merged SAT witness from two damaged phase tables
 
+Family 2200. From the signed archive at `ad3729d6`, the merged-label, damaged-sign and independent original-shift suites passed. Compile `ShortParityBoundary`, `FiniteAffineProjectionFourier`, `TwoPhaseWalshRows`, `DistantStarAffineMarginal` and `ProjectedTwoPhaseFourierMass` in order, then check `AffineSliceFourierMass` with that directory on `LEAN_PATH`, Lean 4.19, trust zero and warnings as errors. [Catalogue family](../catalogue/results/2191.md#result-2200)
+
 **Theorem, December 10, 2026.** Let two efficiently computable signs \(G(x,y),D(u,v)\) define the two-phase circuit of the parent, on two \(m\)-bit registers of size \(N=2^m\). All first-row Walsh supports lie in one unknown set \(J\) of size at most \(q\). At each \(u\in J\), the received \(D_u\) differs from some nonsingular quadratic sign \(Q_u\) on a set \(E_u\) of density at most \(1/4-\delta\). Both quadratics and error sets are withheld. Let the reported label be \((L_c a+e_c,c)\), where \(c=Hb+h\) is an affine function of the second outcome and the first readout is publicly computable from \(c\). Put \(K=\ker H\), \(g_y(u)=\mathbb E_x G(x,y)(-1)^{u\cdot x}\) and \(w_u=\mathbb E_y g_y(u)^2\). Give the algorithm a bound
 \[
  D_*\ \ge\ \sum_{u\in J} w_u\max_{C\bmod K^\perp}\frac{|E_u\cap C|}{|C|}.
