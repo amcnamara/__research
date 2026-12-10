@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Mixed phase columns, family 2200.** The signed mixed-column suite, merged-label parent, independent small-tail checker and affine-slice Lean replay passed from `f55c36bf`. At width twelve 2,761,348 first signs and 52,832 second signs gave four reports and literal minimum zero. The prior full-point code returned 8,192 and first passed after 3,316 literal scans. At width eight the linking parity interference changed from +1/32 to −1/32 with fixed sector energies. [Proof and finite comparisons](../branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md)
+
 **December 10 · Selecting one point after the received SAT tuple.** Signed 7b6e088d, 76e27a15 and c0ca5d23. Four clean archive suites passed. Checks included 247 maximum-matching controls, five complete-law prices on both original layouts and 84-cell growing inputs. On the supported 37,500-tag trace all 1,082 bare and 1,352 decorated names were rescored. [Checker and scope](../branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
 
 - December 10 independent measured-word price, family 947. Signed 777d0c82 verifies equivalent measurement bases and 24 complete outputs across 227,224,800 registered clauses. Signed 29b4f92a enumerates two 64-word physical sections and verifies 16 complete words across 2,608,320 additional clauses, including a consistent local stop above the exact minimum. [Evidence and hypotheses](../branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)

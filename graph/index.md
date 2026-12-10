@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200 now includes a forward reader for ordinary and quadratic phase columns on the same SAT file. A second-sign Walsh restriction finds the ordinary contribution to a heavy affine fiber. Four possible reports include the corrected word on 76,781 clauses, with first-image enumeration and a registered raw-bit alternative explicitly priced. [Proof and finite comparisons](../branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md)
+
 Family 1794. On the 42-cell SAT print two recovered maximum matchings repair disjoint failed scopes. A whole-tuple selection of one common evaluation passes at 37,500 repetitions where every causal choice fails. The same true-width packet yields 15, 15 and zero failures on both layouts. The arbitrary whole-tuple point converse uses the established projection-game product theorem. [Constructor, moment bounds and numbered words](../branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
 
 - [Exchanging equally measured sites in a complete planar SAT word](../branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md) checks the rank-based named repair against an independently forced minimum and the unchanged original verifier. Two-column equality certifies each physical exchange. A coupled six-name face tests its scope. Family 947.

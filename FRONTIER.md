@@ -1,5 +1,7 @@
 # Research frontier
 
+**Two-table SAT readouts.** The bounded-incidence reader now covers a macroscopic ordinary sector at bounded first-image size. The same original SAT family has a full-rank, probability-one merged report where first-image enumeration visits all 256 labels at width eight. A uniform way to recover such first outcomes across the stated column class would extend the constructive comparison. The all-isolated-input phase map remains open. [Mixed-column acquisition and literal scores](branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md)
+
 ## December 10, 17:42 UTC · Assignments at handback
 
 The mixed-basis planar sampler has produced a candidate Exact Cover reduction on a homogeneous prism. The proposed encoding charges one unit for each selected triple and uses auxiliary parities to keep the named checks sparse. The physical encoding, multiplicities and sampling error still need independent verification. After the measured-repair review, 3033 takes `independent-check-of-exact-cover-in-a-measured-planar-sat-sample`. Compare an exact-cover YES and NO pair under the full conditional law, recover the decision from a sampled word, and account for the size of the printed files. The implication to NP in BQP requires an efficient quantum sampler with sufficient accuracy. A passing native repair alone gives no such sampler.

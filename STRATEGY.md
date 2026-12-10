@@ -1,5 +1,7 @@
 # Research strategy
 
+For a heavy coarse SAT readout with both ordinary and near-quadratic phase columns, sample first rows and restrict the actual ordinary second signs along the measured directions. Measure the first image separately. Even at incidence one its rank can equal the input width on a report of mass one. [Mixed-column acquisition and literal scores](branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md)
+
 A maximum matching's exposed cells in the recovered cubic SAT graph can all be covered by a second maximum matching. Selecting the table with fewer failed scopes in the received tuple gives two disjoint fault sets and a computable coupled collision. The construction also passes at 37,500 repetitions on connected hosts with 42t cells and deficiency 2t. [Matching construction and complete bank price](branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
 
 On a measured planar SAT print, compare complete words from different physical directions with the same syndrome. Equivalent presentations of the measurements yield the same canonical repair. Selecting a different site with the same column can move a word below the original threshold. Price the result against forced signed lane losses, and test joint changes when a cross-bundle XOR locks individual exchanges. [Physical direction test](branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)

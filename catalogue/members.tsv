@@ -12768,3 +12768,7 @@ experiments/choosing_a_common_sat_point_from_two_received_matching_words.py	1794
 experiments/check_tuple_dependent_points_on_both_deficient_sat_prints.py	1794
 decision/selecting-one-compact-sat-label-from-a-tuple-dependent-menu	1794
 passage/8170e5f1dd0ffa41	1794
+branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md	2200
+experiments/check_mixed_column_mass_in_merged_sat_reports.py	2200
+decision/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word	2200
+passage/847f0a02c9455581	2200
