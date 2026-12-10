@@ -47,3 +47,18 @@ An explicit efficiently iterable subclass uses a supplied Boolean circuit \(p\) 
                   (r,\ z\oplus p(j)\oplus p(r)\oplus a(q\bmod2)).
 \]
 The endpoint calculation therefore takes two evaluations of \(p\) and ordinary binary arithmetic, and the exact stock verdict is \(a\). A uniform efficient evaluator of the *single named lap* on all the quantified images would already decide quantified truth. [Exact parity and power checks](../experiments/check_succinct_reversible_clocks_and_modified_matching_rows.py)
+
+## Literal verification
+
+The signed checker compared all 8,952 ordered distinct name pairs in fixed-point-free permutations at sides two through six with an independent augmenting-path rank computation. It obtained 6,168 matchings and 2,784 explicit Hall obstructions, including parallel edges from 2-cycles. A recursively materialized gate list agreed at all 226,372 indices checked across 242 quantified formulas. The audit covered 1,452 clean laps with both initial answer bits and 68,072 inverse checks including off-trajectory names. At depth 96 it evaluated 1,536 individual cells at side \(2^{386}\). The one-work-bit parity and power controls used 280 selectors and 4,320 exact powered states. [Clock and matching checker](../experiments/check_succinct_reversible_clocks_and_modified_matching_rows.py)
+
+The side-four native replay used \(c=b=1\). The selector column below is the set of ticks at which the answer flips. The empty set and the first singleton are the literal depth-zero reductions of the false and true matrices. The other two inputs exercise a nontrivial last tick. The identical \(h=4\) proof has 229,305 operations, 16 positive triples, 64 public-body deletions and zero prefix, switch or pad deletions. Its SHA-256 is \(\texttt{44a5ef83dd9402dfbbbcd388326256ecd9476048ddaf76b13539116f26837223}\). The reader recovered every permission from the displayed DIMACS suffix. Each rejected file has a satisfying 455,175-bit original assignment that was checked on all 1,168,296 clauses. Matching columns use zero-based board names and Hall vertices use one-based original names.
+
+| Toggle ticks | Received missing board | Stock verdict | Matching columns or Hall vertices |
+| --- | ---: | --- | --- |
+| none | 42410 | reject | Hall 1, 2, 4, 5, 7 |
+| 0 | 42342 | accept | matching 1, 2, 0, 3 |
+| 1 | 38570 | accept | matching 1, 3, 2, 0 |
+| 0 and 1 | 38502 | reject | Hall 1, 2, 3, 5, 8 |
+
+The gate checker uses standard Python. The native checker additionally takes the pinned, compiled stock source directory as its required \(\texttt{--upstream}\) argument. [Native inputs, proof and full-word checker](../experiments/check_clean_clock_stock_proofs_on_both_native_orbit_signs.py)
