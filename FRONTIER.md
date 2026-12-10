@@ -299,6 +299,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The deficient 42-cell SAT print now separates a single point chosen for an entire tuple from every causal point reader. At 38,000 repetitions the particular count selector already fails. From 1,565,707,539 repetitions all whole-tuple common points fail, while a multi-point character passes at that repetition. General YES acquisition remains open. [Exact prices and restricted projection-game converse](branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
+
 At fixed pins and spin parities on the received planar SAT calibration, a one-pass exchange of equally measured pure sites changes strict passage at ranks 214 through 254 on the tested nested sequence. The first sufficient-bound, canonical-output and exact-optimum failures are at ranks 212, 214 and 256. The earlier forced half-bank input at rank 214 still has true optimum 40,660. Global optimization under general measured XORs remains open, including cases where changing an individual bundle is infeasible. [Verified signed cases and coupled four-site boundary](branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)
 
 One accepted frozen matching proof can be uninformative about SAT even when its full-mask verification on the succinct input is coNP-complete. If the empty input has a matching, assignment-local writers and a decoder using r further probes obey nt+r≥2^m. The opposite source sign has its own issued test, starting empty at a Hall-deficient board. [Proof, signed entries and literal checks](branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)

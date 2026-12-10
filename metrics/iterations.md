@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Selecting one point after the received SAT tuple.** Signed 7b6e088d, 76e27a15 and c0ca5d23. Four clean archive suites passed. Checks included 247 maximum-matching controls, five complete-law prices on both original layouts and 84-cell growing inputs. On the supported 37,500-tag trace all 1,082 bare and 1,352 decorated names were rescored. [Checker and scope](../branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
+
 - December 10 independent measured-word price, family 947. Signed 777d0c82 verifies equivalent measurement bases and 24 complete outputs across 227,224,800 registered clauses. Signed 29b4f92a enumerates two 64-word physical sections and verifies 16 complete words across 2,608,320 additional clauses, including a consistent local stop above the exact minimum. [Evidence and hypotheses](../branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)
 
 **December 10 · Full pivot incidence.** Claimed at 17:30 UTC. The signed archive checked 376 literal price classes, 1,094 subset-expansion controls and four complete inputs. Four two-star draws passed both small verifiers, including 129/110 against 337.5, while the older signed planar solver returned 0/0. The original signed-socket comparison also replayed. [Checked prices](../branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+A maximum matching's exposed cells in the recovered cubic SAT graph can all be covered by a second maximum matching. Selecting the table with fewer failed scopes in the received tuple gives two disjoint fault sets and a computable coupled collision. The construction also passes at 37,500 repetitions on connected hosts with 42t cells and deficiency 2t. [Matching construction and complete bank price](branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
+
 On a measured planar SAT print, compare complete words from different physical directions with the same syndrome. Equivalent presentations of the measurements yield the same canonical repair. Selecting a different site with the same column can move a word below the original threshold. Price the result against forced signed lane losses, and test joint changes when a cross-bundle XOR locks individual exchanges. [Physical direction test](branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)
 
 The two-tilt calculation now also prices fair local proposals on the full pivot–site incidence graph. It permits arbitrary cross-row response tables chosen from the signed formula. A whole-graph common orientation, informative site biases or a different source geometry is required to escape this obstruction. [Exact hypotheses](branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)

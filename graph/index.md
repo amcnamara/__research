@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 1794. On the 42-cell SAT print two recovered maximum matchings repair disjoint failed scopes. A whole-tuple selection of one common evaluation passes at 37,500 repetitions where every causal choice fails. The same true-width packet yields 15, 15 and zero failures on both layouts. The arbitrary whole-tuple point converse uses the established projection-game product theorem. [Constructor, moment bounds and numbered words](../branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
+
 - [Exchanging equally measured sites in a complete planar SAT word](../branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md) checks the rank-based named repair against an independently forced minimum and the unchanged original verifier. Two-column equality certifies each physical exchange. A coupled six-name face tests its scope. Family 947.
 
 The entire joint law of the sixty exterior bits at a pivot has a limited entropy deficit for fair independent sources visible on incidence pseudoforests. At the registered exterior degree the original signed false-count tilt converts this into a strict native loss bound even when all thirty critical events can interact. [Exact degree and original controls](../branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)

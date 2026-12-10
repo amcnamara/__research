@@ -12763,3 +12763,8 @@ branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md	036
 experiments/check_fair_full_incidence_neighborhoods_on_registered_sat_stars.py	036
 decision/pricing-fair-seed-neighborhoods-on-the-full-sat-pivot-incidence	036
 passage/6d80a01564ce88c9	036
+branches/a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md	1794
+experiments/choosing_a_common_sat_point_from_two_received_matching_words.py	1794
+experiments/check_tuple_dependent_points_on_both_deficient_sat_prints.py	1794
+decision/selecting-one-compact-sat-label-from-a-tuple-dependent-menu	1794
+passage/8170e5f1dd0ffa41	1794

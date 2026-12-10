@@ -26,6 +26,8 @@ Holding the other coordinate laws fixed, the bias after a split is $(1-p)A+pB$, 
 
 ## The repetition threshold on the 42-cell source
 
+A right reader can improve on this exact fixed-product optimum by choosing one legal point after reading the entire tuple. Two reconstructed tables from disjoint exposed cells pass at 37,500 repetitions, even though fixed-order causal choices already fail from 36,823. The construction prices both original complete verifiers. [Whole-tuple selector](a-single-sat-point-chosen-after-reading-the-whole-clause-tuple.md)
+
 The number $K$ of nontrivial projections for the optimal table is binomial with parameters $u,2/3402$. At $K=0$ the bias is one fair sign. At $K+1$ it has distribution $(4A+B)/5$ for independent copies of the bias at $K$. If $M_j(K)=\mathbb E[b^{2j}\mid K]$, symmetry removes every odd term and gives
 
 $$
