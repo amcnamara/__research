@@ -1,5 +1,7 @@
 # Research state
 
+[Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md) independently verifies the disjoint-pair projection at the original ground floor. Two signed pairings of the same 720 names preserve all spin probabilities and the 6,264-dimensional physical fiber. Their exact costs to obtain any spin information are 30 and two free-name reads. All four measured native repairs pass on the two original printers.
+
 Cumulative swap parity is now acquired from a bounded-overlap disjunction or a syntactically decomposable XOR/product circuit. The resulting assignment passes every original clause. Unrestricted 3-DNF and a single overlapping product of ternary-relation layers already make the protected Hall decision ⊕P-complete. Both 73,761,696-clause files gave zero loss from the acquired prefix and two failures from the termwise predictor. [Source acquisition and complete files](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
 
 On sixteen demand words for the same measured SAT matrix, affine propagation of the actual bank minima passes every time on both signed layouts. The canonical affine repair passes nine. On a 21-gate grid the reader changes the bare canonical loss of 296,555 to 291,375, below the original strict cutoff of 291,608.4375. [Named gate choices and native scores](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)

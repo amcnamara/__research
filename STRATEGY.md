@@ -1,5 +1,7 @@
 # Research strategy
 
+For disjoint measured pairs, price the physical readout by a minimum cut whose induced spin parity varies. One Gomory–Hu tree per component gives at most one probe per bundle for any supplied spin support. Acquiring the support remains a separate problem. [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).
+
 Compute the parity of each restricted clock interval from every consistent term intersection, or by scope-aware arithmetic on a supplied decomposable circuit. Conditioning costs an exponential factor only in the union of shared product inputs. Comparisons beyond this boundary must inspect the joint relation, since both separately tractable factor totals can agree across opposite physical answers. [Prefix formulas and count-preserving compiler](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
 
 For each received pivot, project the full measurement kernel onto its live sites and enumerate the attained minimum tuples. Impose their affine consequences and repeat. If the projections resolve, a compatible exterior and its private completion attain the joint lower bound. This identifies the order of an acyclic four-entry gate system directly from the banks. [Received propagation and the stopping condition](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)

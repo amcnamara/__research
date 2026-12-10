@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 10 independent disjoint-pair audit, family 947. Signed 0906381c and 17a0d84e. Direct enumeration verified 73,728 conditional parity laws and 1,580 minimum-cost contrasts. Eight complete assignments covered 2,055,556,800 signed clauses. A 29-read adaptive transcript extends to opposite ground spins. [signed cut and transcript check](../branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).
+
 December 10, 2026. The 18:57 UTC source-prefix claim first distinguished the three-term reader at prefixes seven and eight. Exact checks include 4,060 term families, 300 arithmetic DAGs and 67 count-preserving bounded-arity compilations. All 28,737,990 physical bit queries on each tested sign matched the materialized word. Both complete received streams returned zero loss, while the uncorrected termwise word failed two actual clauses each. [Signed controls](../branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
 
 **December 10 · Forced gate choices on measured SAT banks.** Signed be939207, 5032fc20 and e94c8155. The three archived suites passed. The new suite checked every one of 256 gate-output prices on the 32 numbered demand/layout combinations, affine success counts through 2,097,152 response maps, two cyclic controls and 1,797,182,640 clause–word comparisons overall. [Signed operation and measured scores](../branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)

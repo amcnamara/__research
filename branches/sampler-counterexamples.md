@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Disjoint physical pairs and the least informative read](which-physical-name-parities-reveal-a-measured-sat-spin.md) hold the logical law fixed and change the cheapest physical observable from 30 names to two. The 389,310-pivot star and path have 314,928 and 279,936 ground spins. Three of four sampled ground words miss the original native cutoff while all four repairs pass. This control observes free exterior names of a uniform lift.
+
 A matching of two-name XORs can change the normalized law at the same original minimum even when the ordinary native verifier still accepts a polynomial repair. On the same ground vector the four selected thermal namings exceeded the verifier cutoff, and all four signed repairs passed while preserving the decoded set. [Unconditioned spin shortcut and measured obstruction](disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
 
 The native measured cutoff can separate YES from NO while the underlying planar cubic clauses and buffer pins coincide. On two examples, all 29 pure sites per bundle are fixed and each distinguished bit remains free. At fixed values of those bits, optimizing every named pivot and private gadget gives the old independent-set objective. [Both printers and comparison words](the-native-planar-sat-cutoff-under-single-site-measurements.md)
