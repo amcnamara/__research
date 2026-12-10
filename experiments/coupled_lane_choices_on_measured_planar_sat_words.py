@@ -78,10 +78,12 @@ def _star_terms(ends, base, phase):
 
 
 class MeasuredBankCut:
+    _coordinate_moves = staticmethod(component_moves)
+
     def __init__(self, repair):
         self.repair = repair
         self.base = repair.repair().word
-        self.moves, self.full = component_moves(repair)
+        self.moves, self.full = self._coordinate_moves(repair)
         self.constant = 0
         self.unaries = [0] * len(self.moves)
         self.interactions = Counter()
@@ -105,8 +107,8 @@ class MeasuredBankCut:
             word ^= self.moves[i]
         return word
 
-    def best_mask(self):
-        """Switch signs on each balanced component and run a standard submodular binary cut."""
+    def cut_network(self):
+        """Return the equivalent nonnegative capacities and the switches on the phase bits."""
         n = len(self.moves)
         edges = nx.Graph()
         edges.add_nodes_from(range(n))
@@ -139,7 +141,12 @@ class MeasuredBankCut:
                 network.add_edge(start, i, capacity=field)
             elif field < 0:
                 network.add_edge(i, finish, capacity=-field)
-        _, (_, far) = nx.minimum_cut(network, start, finish)
+        return network, gauge
+
+    def best_mask(self):
+        network, gauge = self.cut_network()
+        n = len(self.moves)
+        _, (_, far) = nx.minimum_cut(network, n, n + 1)
         return sum((gauge[i] ^ int(i in far)) << i for i in range(n))
 
     def complete(self):
