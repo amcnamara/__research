@@ -12829,3 +12829,8 @@ experiments/check_exact_cover_at_the_native_cutoff_of_measured_sat_lanes.py	947
 lean/NativePassageFromMeasuredCoverLanes.lean	947
 decision/testing-exact-cover-against-the-native-passage-threshold-under-lane-measurements	947
 passage/f7bfb407af9829dc	947
+branches/checking-blind-hall-coverage-on-one-fixed-square-support.md	040
+experiments/blind_hall_coverage_on_a_fixed_square_support.py	040
+experiments/check_blind_coverage_on_length_only_square_hosts.py	040
+lean/BlindSquareHallSum.lean	040
+decision/checking-blind-hall-coverage-on-one-fixed-square-support	040

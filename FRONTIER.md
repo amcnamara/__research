@@ -1,5 +1,7 @@
 # Research frontier
 
+Uniform blind choice on a fixed square template now has a direct conditional class transfer. It needs an informative near-matching on each old YES with inverse-polynomial probability. The easy unsaturated word and the polynomial installed-square circuit on the chosen saturation are available controls. [Acquisition obligation](branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)
+
 **December 10 · Exact Cover in native measured passage.** The original 40,345.3125 cutoff separates optimum 40,232 on YES from 40,660 on NO under feasible physical parity observations. Pivots and private names may be chosen freely. Both printers admit a zero-loss common word with the same pins once the XORs are dropped. The reduction at limiting rank density 307/56 leaves constant additive rank excess open. [Full input and both named repairs](branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)
 
 **December 10 flexible-seat result from the 17:45 selection.** The binary feature sampler of 333b43cc uses a polynomial number of integer products even at rank linear in the prism size. At 4,864 logical sites the tested strip had 31 simultaneous measured bits, and some matchings require linear original boundary-plus-syndrome dimension on every factor tree. The same printer yielded distinct passing and failing exact-source atoms. A joint weighted/root edge has an extra orientation-dependent penalty. [Proof, limits and verifier scores](branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)

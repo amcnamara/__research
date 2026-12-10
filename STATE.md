@@ -1,5 +1,7 @@
 # Research state
 
+Finding whether one allowed near-matching preserves deficiency on a fixed length-only square host is NP-complete. Both raw signs have the same easy original Hall word and installed diagonal. Any successful saturation recovers and verifies an old exact cover. A polynomial quantum acquisition would put NP in BQP. [Reduction and original-word tests](branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)
+
 Deciding strict native passage on the buffered planar SAT source with feasible named parity measurements is NP-complete on either printer, even at width and occurrence three. A separate representation reaches residual rank density 307/56 + o(1). Every passing measured word decodes an exact cover, including words with nonminimizing pivots or private bits. Removing only the added parity observations restores a zero-loss word with the same pins on both input signs. [Reduction, verification and conditional implication](branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)
 
 On the registered 103,683-pivot SAT print with additional exterior measurements, solving each of two rings exactly loses 292,152 clauses. Acquiring their joint signed prices from the numbered equations and taking a graph cut returns the constrained minimum of 290,598, below the strict cutoff of 291,608.4375 on both layouts. [Reader, scope and complete-word checks](branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md)
