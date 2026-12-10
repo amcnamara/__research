@@ -74,3 +74,17 @@ The fixture writer now releases its earlier clause arrays before parsing and ren
 ## Public return on the changed seven-vertex hub
 
 On the one-clique \(K_7\) source with two changed compensators, the input-only call `draw_numbered_with_exceptions` returned the original occupied set \(\{6\}\) on both formats. The bare word used 1,735,955 physical names and scored 15,277. The decorated word used 2,225,015 names and scored 15,425. The common strict cutoff was 15,283.125. The scorer checked every clause and all supplied observations and pins. Both inputs were regenerated from the signed `e55acd4e` archive for this public call. The `public-bare` and `public-decorated` modes check the same inputs, map sizes and scores. [Public receiver and direct literal check](../experiments/check_hidden_hub_sectors_in_received_sat_prisms.py)
+
+## All three signings on the same numbered files
+
+The single-clique cone is \(K_7\). At zero field all seven original vertices are symmetric and any one-vertex deletion suffices. One or two changed head compensators identify the designated old hub by its nonunit activity. Its three ground occupation probabilities are \(1/8,\ 4/11,\ 16/23\). The intermediate change moves the all-unit forecast by \(21/88<1/4\), while the second moves it by \(105/184>1/2\). The receiver used only the printed numeric clauses, pin values and scrambled signed equations. The scorer used the producer's independent decoder on the completed name map. The expected hub probability used for validation was withheld from the sampler.
+
+The following triples give the ordinary sampled word first, followed by one word from the vacant exceptional sector and one from the occupied sector. All eighteen full words were checked against every literal, every supplied pin, the scrambled and original parity checks, and the original independent-set conflicts.
+
+| Source compensator flips | Ground hub probability | Bare costs | Decorated costs |
+| ---: | ---: | --- | --- |
+| 0 | \(1/8\) | 14,961 / 15,146 / 14,894 | 15,345 / 15,219 / 15,189 |
+| 1 | \(4/11\) | 15,158 / 15,108 / 15,104 | 15,376 / 15,268 / 15,200 |
+| 2 | \(16/23\) | 15,277 / 15,009 / 15,070 | 15,425 / 15,243 / 15,459 |
+
+These files contain 5,434 pivots. The strict native cutoff is 15,283.125. They contain 3,097,380 bare clauses and 4,075,500 decorated clauses, with one materialized layer and the effective registered temperature \(w^{1703}\). The earlier path/star comparison additionally rescored every copied clause at its registered repetition. The two-clique and eight-clique tests used the full typed signed feature systems. At one clique the little-endian triple SHA-256 values are `e17d2cbd6c43af3f94cbadf609baddfc1892e01ad84f7a7f6e8bdba82db19553` and `8964522b475b54003d95ebe6e9a9fe6ea8d295e64e4b685f3f6b66e2baf995e6`. All nine bare words and five of the nine decorated words passed. The public returns above agreed with the ordinary two-flip draws on cost and original occupation. [Full sign series](../experiments/check_hidden_hub_sectors_in_received_sat_prisms.py)

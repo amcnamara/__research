@@ -120,6 +120,15 @@ def non_greedy():
     print("non-greedy low-degree deletion, exact two sector weights, branch nodes",model.exceptions,
           (1089,1024),model.stats["branch nodes"],flush=True)
 
+def checked_hub_scores(decorated, matrix):
+    expected = (((14961,15146,14894), (15158,15108,15104), (15277,15009,15070)),
+                ((15345,15219,15189), (15376,15268,15200), (15425,15243,15459)))[decorated]
+    assert matrix == expected
+    cutoff = Fraction(45*5434,16)
+    passing = sum(price < cutoff for row in matrix for price in row)
+    assert passing == (5 if decorated else 9)
+    return passing
+
 
 def raw(cells,decorated, *, public_change=False):
     base=cone(cells)
@@ -196,6 +205,9 @@ def raw(cells,decorated, *, public_change=False):
               "branch",dict(sector.stats),flush=True)
     if cells==1:
         assert outputs[2][2]-outputs[0][2]>Fraction(1,2)
+        matrix = tuple(tuple(price for price,_,_ in entries) for _,_,_,entries in outputs)
+        print("full scored K7 words below the strict native cutoff",checked_hub_scores(decorated,matrix),
+              "of 9",flush=True)
     if cells==2:
         assert outputs[1][2]-outputs[0][2]>Fraction(1,2)
 
