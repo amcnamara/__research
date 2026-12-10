@@ -3,9 +3,11 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
+from math import comb
 from random import Random
 
 import networkx as nx
+import numpy as np
 
 from check_direction_basis_choices_on_original_planar_sat_words import (
     PairedChoices, acquired, different_basis, respects,
@@ -43,6 +45,36 @@ def check_trades():
     assert len(local) == 44 and all(a[i] == b[i] for i in local)
     print('Pasch pair counts, equal radius-two prices, unique best, best common cost',
           len(pair_counts[0]), len(local), WINNERS, 8, flush=True)
+
+
+def common_passing_count(m, strict_limit):
+    best = 0
+    for h in range(m+1):
+        last = min(h, (strict_limit-1-8*m+h)//2)
+        covered = sum(comb(h, j) for j in range(last+1)) << (m-h)
+        best = max(best, covered)
+    return best
+
+
+def compare_portfolios():
+    for m in (1, 2, 3):
+        # All 64^m complete candidates on a path, or a triangle when m=3.
+        words = np.indices((64,)*m, dtype=np.int16).reshape(m, -1)
+        joins = list(nx.path_graph(m).edges())
+        if m == 3:
+            joins.append((0, 2))
+        coupling = sum((words[i] ^ words[j]) & 1 for i, j in joins)
+        tables = np.array([[prices(x, t) for x in range(64)] for t in range(2)], dtype=np.int16)
+        counts = np.array([coupling + sum(tables[(types >> i)&1, word] for i, word in enumerate(words))
+                           for types in range(1 << m)])
+        for limit in range(7*m, 10*m+1):
+            direct = int(np.count_nonzero(counts < limit, axis=0).max())
+            assert direct == common_passing_count(m, limit)
+    for m in (4, 16, 32, 64, 128, 256):
+        assert common_passing_count(m, 7*m+1) == 1
+        reached = common_passing_count(m, 15*m//2)
+        assert 0 < reached < 1 << (m-1)
+        print('half-unit slack per cell: best common candidate among 2^m trade streams', m, reached, flush=True)
 
 
 def phase_tests():
@@ -184,6 +216,7 @@ def numbered(layout, first_types, edges, physical_gauge):
 
 if __name__ == '__main__':
     check_trades()
+    compare_portfolios()
     phase_tests()
     for decorated in (False, True):
         numbered(acquired(decorated), (0,), (), (0,1,0,1,1,0))
