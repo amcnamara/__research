@@ -1,5 +1,9 @@
 # Research state
 
+## December 10, 20:15 UTC · Final handback
+
+All 55 tickets in `dec10-conditional-run` closed by 20:07:46 UTC. The final review through `bda842fe0e43797aa660f6429ba6a362e2b2095b` reconciled all seven owners and all 199 distinct commits cited in the closing notes. The last discovery replay scored 18 complete K7 words. At two sign changes the ordinary samples on both layouts decoded the same occupied set, with native losses 15,277 and 15,425 against 15,283.125. For the general two-name prism promise, sampling either the XOR or the joint pair in uniform quantum polynomial time at any fixed positive error below one half is equivalent to NP ⊆ BQP. Such a sampler remains open. Both the conditional objective under P = BQP and the unconditional objective remain open. [Final report and all signed handbacks](archive/2026-12-10-conditional-run.md)
+
 ## December 10, 20:00 UTC · Two unobserved physical names
 
 **Reviewed through `94424919ddb136183d0c01c42832d62aca5d49a1` from `e94c81559a9a3e296fe8ce6a9b0b9bfbfe9da9bd`.** The hourly review covered 53 commits. In the signed homogeneous even prism, give the algorithm the numbered SAT clauses, frame pins, disjoint measured pairs of physical names and two unobserved names. Each requested bit is individually fair at every temperature. At the registered temperature, a uniform quantum polynomial-time sampler for their XOR on the whole promise, to any fixed positive total variation below one half, exists exactly when NP ⊆ BQP. This also holds for the two-bit joint law. With the external premise P = BQP, existence would give P = NP. Constructing the general sampler is still open. The implication from exact sampling is established in the necessary direction. [Conditional theorem and original numbered controls](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
