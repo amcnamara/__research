@@ -132,7 +132,9 @@ class CorruptedQuadraticFits:
         self.last = []
 
     def __call__(self, width, bit, failure, rng):
-        if self.radius < Fraction(1, 8):
+        # A radius can approach 1/8 exponentially fast while staying far from 1/4.
+        # Use the list decoder unless the translated-majority vote has polynomial slack.
+        if self.radius <= Fraction(width, 8 * (width + 1)):
             candidates = [unique_fit(width, bit, self.radius, failure, rng)]
         else:
             candidates = list_fits(width, bit, self.radius, failure, rng)
@@ -178,3 +180,15 @@ class DamagedColumnReader(HiddenColumnReader):
         elif not 0 < margin <= 1 or not usable_margin(rho, residual, Fraction(margin)):
             raise ValueError('the chosen norm margin is too large for the true event')
         return self.labels(projection, margin**2, q, regular_incidence, rng, failure=failure)
+
+    def coarsened_labels(self, projection, second_report, fiber_bound, rho, residual,
+                         q, regular_incidence, rng, *, failure=Fraction(1, 32)):
+        """List heavy reports when at most fiber_bound second outcomes give the same report."""
+        if not isinstance(fiber_bound, int) or not 1 <= fiber_bound <= self.size:
+            raise ValueError('the second-report fiber bound must lie in the address range')
+        rho = Fraction(rho)
+        if not 0 < rho <= 1:
+            raise ValueError('the report threshold must be a positive probability')
+        full = self.true_labels(projection, rho / fiber_bound, residual,
+                                q, regular_incidence, rng, failure=failure)
+        return {(z, second_report(b)) for z, b in full}

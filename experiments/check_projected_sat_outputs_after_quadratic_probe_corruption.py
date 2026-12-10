@@ -2,8 +2,8 @@
 from fractions import Fraction
 from random import Random
 
-from check_hidden_fourier_columns_on_received_sat_formulas import HiddenPlaneFile, dot, literal_returns, projected_mass
-from check_returned_two_phase_words_on_received_sat_formulas import permuted, raw_digest
+from check_hidden_fourier_columns_on_received_sat_formulas import HiddenPlaneFile, dot, literal_returns
+from check_returned_two_phase_words_on_received_sat_formulas import literal_check, permuted, raw_digest
 from check_two_phase_sat_amplitudes_by_conditional_rows import full_gate_amplitudes
 from correcting_damaged_quadratic_columns_in_projected_sat_words import (
     CorruptedQuadraticFits, DamagedColumnReader, interpolating_points, lift_restrictions, quadratic_list,
@@ -104,7 +104,15 @@ def extremes():
         if (code ^ received_bits).bit_count() <= 2:
             words.add(code)
     assert words == quadratic_list(received_bits,width,Fraction(1,8))
-    print('midpoint list',len(words),'nonsingular',len(result),'exact quarter shears', [3,15,63,255],flush=True)
+    probes = []
+    def recorded(x):
+        probes.append(x)
+        return paired_quadratic(x, width)
+    near_eighth = Fraction(1, 8) - Fraction(1, 2**80)
+    near = CorruptedQuadraticFits(near_eighth)(width, recorded, Fraction(1,100), Random(23))
+    assert probes == list(range(1 << width)) and [frozenset(r.terms) for r in near] == [truth]
+    print('midpoint list',len(words),'nonsingular',len(result),'exact quarter shears', [3,15,63,255],
+          'near-eighth forward entries',len(probes),flush=True)
 
 
 
@@ -132,26 +140,58 @@ def local_cosets():
 def whole_law():
     width = 6
     n = 1 << width
-    g = [[1-2*(dot(x,3)*dot(x,6)) for x in range(n)] for _ in range(n)]
     plane = {0,3,6,5}
     d = [[1-2*(paired_quadratic(v,width) ^ (u==5)) for v in range(n)] for u in range(n)]
-    changed = [row.copy() for row in d]
-    for u in plane:
-        if u & 1:
-            changed[u][0] *= -1
-    before, after = full_gate_amplitudes(g,d), full_gate_amplitudes(g,changed)
-    p = {k:v*v for k,v in before.items() if v}
-    q = {k:v*v for k,v in after.items() if v}
-    assert not p.keys() & q.keys() and sum(p.values()) == sum(q.values()) == 1
-    assert all(sum(p.get((a,b),0) for a in range(n)) == Fraction(1,n) for b in range(n))
-    assert all(sum(q.get((a,b),0) for a in range(n)) == Fraction(1,n) for b in range(n))
-    print('disjoint full laws', len(p), len(q), 'each point', next(iter(p.values())), 'second label', Fraction(1,n),flush=True)
+    for omitted in (2, 4, 6):
+        fiber = 1 << omitted
+        g = [[1 - 2 * ((dot(x,3) * dot(x,6)) ^ paired_quadratic(y >> omitted, width - omitted))
+              for x in range(n)] for y in range(n)]
+        changed = [row.copy() for row in d]
+        for u in plane:
+            if u & 1:
+                for v in range(0, n, fiber):
+                    changed[u][v] *= -1
+        errors = sum(d[u][v] != changed[u][v] for u in plane for v in range(n))
+        assert Fraction(errors, 4 * n) == Fraction(1, 2 * fiber)
+        for bit, signs in enumerate((d, changed)):
+            amplitudes = full_gate_amplitudes(g, signs)
+            masses = {(a,b): value**2 for (a,b), value in amplitudes.items() if value}
+            assert sum(masses.values()) == 1 and len(masses) == n * fiber // 4
+            assert {(dot(a, 3), b >> omitted) for a,b in masses} == {(bit, 0)}
+            assert all(sum(masses.get((a,b), 0) for a in range(n)) == Fraction(1, fiber)
+                       for b in range(fiber))
+        print('disjoint observed laws',omitted,'omitted bits, second atoms',fiber,
+              'weighted corruption',Fraction(1, 2 * fiber),flush=True)
+
+
+def received_coarsening():
+    raw = permuted(two_address_formula(8, 158, 115, [(-1,2)]), 417832)
+    read = DamagedPlaneFile(raw, True, False)
+    target = (dot(158, 3), 115)
+    residual = Fraction(171, 1024)
+    rho = Fraction(7, 20)
+    assert sector(read, target, read.noisy) > rho and rho / 2 > residual
+    reader = DamagedColumnReader(8, read.first_bit, read.noisy, Fraction(3,16))
+    reports = reader.coarsened_labels(read.projection, lambda b: b >> 1, 2, rho, residual,
+                                      4, 0, Random(52664))
+    winners = []
+    for z, high in sorted(reports):
+        for low in range(2):
+            b = 2 * high + low
+            loss, word = read.complete((z,b))
+            assert loss == literal_check(raw, word)
+            if loss == 0:
+                winners.append((z,b))
+    assert winners == [target]
+    print('one omitted SAT bit',raw_digest(raw),'reports',len(reports),'complete verified words',
+          2 * len(reports),'unique zero',winners,flush=True)
 
 
 if __name__ == '__main__':
     extremes()
     local_cosets()
     whole_law()
+    received_coarsening()
     received(12, 2935, 3582, [(-1,2),(-3,4)], 295841, common_zero=True)
     received(8, 158, 115, [(-1,2)], 417832, ambiguous=True)
     received(12, 2935, 3582, [(-1,2),(-3,4)], 295396, damaged=True, common_zero=True)
