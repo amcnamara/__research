@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 
 import networkx as nx
 
@@ -15,12 +15,7 @@ from minimizing_planar_fano_bands import Factor, eliminate, layered_bags
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
 
 
-def host_decomposition(graph):
-    _, tree = nx.approximation.treewidth_min_fill_in(graph)
-    try:
-        sequence = diamond_order(graph)
-    except (ValueError,KeyError):
-        return tree
+def frontier_bags(graph, sequence):
     pending = set(graph)
     boundary = set()
     path = nx.Graph()
@@ -33,11 +28,62 @@ def host_decomposition(graph):
         previous = bag
         pending.remove(v)
         boundary = {a for a in bag if pending.intersection(graph[a])}
-    return min((tree,path),key=lambda t:max(map(len,t)))
+    return path
+
+
+def balanced_host_bags(graph, separator_size):
+    """Search for balanced separators of a fixed size and retain all ancestors in each bag."""
+    if separator_size<1:
+        raise ValueError("the separator size must be positive")
+    bags = nx.Graph()
+    stack = [(frozenset(graph),None)]
+    while stack:
+        remaining,parent = stack.pop()
+        if len(remaining)<=separator_size:
+            cut,parts = remaining,[]
+        else:
+            cut = None
+            for size in range(1,separator_size+1):
+                for candidate in combinations(sorted(remaining),size):
+                    pieces = list(nx.connected_components(graph.subgraph(remaining.difference(candidate))))
+                    if all(2*len(p)<=len(remaining) for p in pieces):
+                        cut,parts = frozenset(candidate),pieces
+                        break
+                if cut is not None:
+                    break
+            if cut is None:
+                return None
+        bag = cut if parent is None else parent|cut
+        bags.add_node(bag)
+        if parent is not None:
+            bags.add_edge(parent,bag)
+        stack.extend((frozenset(part),bag) for part in parts)
+    return bags
+
+
+def host_decomposition(graph):
+    _, tree = nx.approximation.treewidth_min_fill_in(graph)
+    try:
+        sequence = diamond_order(graph)
+    except (ValueError,KeyError):
+        pass
+    else:
+        tree = min((tree,frontier_bags(graph,sequence)),key=lambda t:max(map(len,t)))
+    size = max(map(len,tree))
+    levels = len(graph).bit_length()
+    # At host width w every induced subgraph has a balanced separator of size <=w+1.
+    # Thus either returned tree has O((w+1) log n) entries per bag without advice.
+    cap = 1
+    while cap*levels<size:
+        found = balanced_host_bags(graph,cap)
+        if found is not None:
+            return found
+        cap += 1
+    return tree
 
 
 def checked_bags(graph, tree):
-    if not nx.is_tree(tree) or set().union(*tree) != set(graph):
+    if not len(tree) or not nx.is_tree(tree) or set().union(*tree) != set(graph):
         raise ValueError("the supplied host bags must form a tree covering the free sites")
     for v in graph:
         contains = [bag for bag in tree if v in bag]

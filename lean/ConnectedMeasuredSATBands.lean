@@ -34,7 +34,15 @@ theorem shared_phase (a b c d x residue period : Int) (pos : 0 < period)
 theorem wall_margin (edges : Nat) (large : 8 ≤ edges) :
     36 * 69 * edges < 5000 * (2 * (edges / 2 - edges / 8)) := by omega
 
+/-- Uniform over the physical root. The nearby column can be reached through at
+    most one row of short vertical moves, while the far boundary is forced. -/
+theorem row_depth_range (side near far : Int) (large : 200 ≤ side)
+    (nearBound : 32 * near ≤ 32 * 94 + 45 * (side - 1))
+    (farBound : 15 * (side - 1) - 128 ≤ 2 * far) :
+    5 * side ≤ far - near := by omega
+
 #print axioms retained_index
 #print axioms shared_phase
 #print axioms wall_margin
+#print axioms row_depth_range
 end ConnectedMeasuredSATBands
