@@ -112,4 +112,22 @@ theorem original_middle_and_adjacent_digits :
 
 #print axioms original_mixed_ground_words
 #print axioms original_middle_and_adjacent_digits
+
+def portDigits (active inactive w : Nat) : Nat × Nat × Nat :=
+  (4*bit w (active+3)+2*bit w (active+4)+bit w (active+2),
+   2*bit w (active+5)+bit w (active+6),
+   2*bit w (inactive+5)+bit w (inactive+6))
+
+/-- Separate single-use ports for the alternating source, graph-edge constraint, and shore guard. -/
+theorem original_disjoint_port_digits :
+    ((mixedGrounds 1).map (portDigits 5 0), (mixedGrounds 2).map (portDigits 0 5)) =
+    ([(6,0,0),(1,2,0),(1,1,0)],[(6,0,0),(1,2,0),(1,1,0)]) := by
+  have h₁ := congrArg Prod.fst original_mixed_ground_words
+  have h₂ := congrArg Prod.snd original_mixed_ground_words
+  change mixedGrounds 1 = _ at h₁
+  change mixedGrounds 2 = _ at h₂
+  rw [h₁,h₂]
+  decide
+
+#print axioms original_disjoint_port_digits
 end MeasuredPlanarOrnamentCodes
