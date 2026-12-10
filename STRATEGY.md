@@ -1,5 +1,7 @@
 # Research strategy
 
+For a proposed compressed matching verifier, test the single named lap of the reversible QBF clock. A successor and its inverse each cost one local gate evaluation. The circuit for that gate can itself represent an arbitrary parity decision with one work bit. A supplied telescoping toggle gives efficient powers on a narrower growing class. Charge the physical expansion when invoking the existing stock checker. [Proof, clean clock and literal files](branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
+
 To recover high-rank measurements, estimate their parity correlations by listing large displacements of a product of two second-table rows. Forward first-table queries supply the relative partner contribution. This works with bounded ordinary incidence and arbitrary second signs. High-incidence columns in the mixed theorem still need a separate treatment at high first rank. [Forward-partner theorem and verifier results](branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
 
 A maximal deficient graph is complete outside one Hall rectangle. On a random rectangle of widths k+1 and n−k, a covering host must match a specified k-set of columns into the k+1 rows. This prices public advice even allowing every compatible near-matching. The second moment of the permanent gives the matching probabilistic upper at the polynomial threshold. [Proof and true-installation comparison](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)

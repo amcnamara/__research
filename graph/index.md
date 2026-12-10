@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. The single h=n protected matching file computes a PSPACE-complete succinct decision. Replacing row s by row t gives rank n−1 plus their same-orbit indicator. A reversible quantified clock with clean endpoints realizes both signs using polynomial-time local transitions. The fixed native file accepted two of four original controls. [Proof and actual files](../branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
+
 Family 2200 includes forward recovery of arbitrary-rank SAT phase reports under bounded first incidence. The relative displacement can contribute a large signed correlation even when exact pre-final amplitude access would require inversion. The erased-probe SAT control, zero-product control, full-rank Feistel and nonlinear five-incidence tests price this difference. [Forward-partner theorem and verifier results](../branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
 
 All blind guesses inside a sparse public graph can be granted together. Rectangles and permutation counting distinguish the n/log n average-degree threshold from the n−O(log n) true-installation threshold. On a side-three six-cycle, blind expansion returns a verified word where no host edge is present in the input. [Sharp coverage conditions](../branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)

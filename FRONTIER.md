@@ -332,6 +332,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+A source-polynomial bounded-error quantum verdict on the new succinct reversible-clock boards would put PSPACE in BQP. With the external P=BQP premise this would imply P=NP. Each local entry is already available, including on false inputs; the outstanding operation is the global verdict or the named clean-lap result. The explicit disk files have an exponential side on this reduction. [Proof, clean clock and literal files](branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
+
 The unrestricted measured sampler already encodes three-dimensional matching. A sampler for a single requested parity on the same whole-bundle family would also suffice at any fixed TV error below one half. A single raw site has this hardness with one measured lane. The 30-name observable on the original whole-bundle family remains open. [Proof and adaptive test](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)
 
 The one-extra stock verdict can carry isolated SAT, but the target side times its membership-local input cost must grow linearly in the candidate count. The three-row exceptional frozen histogram passes four singletons and fails the all-true source on the same layout. A dense Hall rectangle admits quadratically many single-edge repairs after leaving the selection promise. [Deficient-reference proof and original files](branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
