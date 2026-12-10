@@ -20,19 +20,24 @@ def find_exceptions(graph, activity, limit, stats):
     def search(removed, left):
         stats["branch nodes"] += 1
         witness = None
+        high_degree = 0
         for v in graph:
             if v not in removed:
                 neighbors = graph[v].keys() - removed
-                rank = (len(neighbors), -v)
-                if len(neighbors) >= 6 and (witness is None or rank > witness[0]):
-                    witness = (rank, [v, *sorted(neighbors)[:6]])
+                if len(neighbors) >= 6:
+                    high_degree += 1
+                    rank = (len(neighbors), -v)
+                    if witness is None or rank > witness[0]:
+                        witness = (rank, [v, *sorted(neighbors)[:6]])
         if witness is None:
             return removed
-        if left:
-            for candidate in witness[1]:
-                result = search(removed | {candidate}, left - 1)
-                if result is not None:
-                    return result
+        # Every high-degree vertex must lie in a remaining deletion's closed neighborhood.
+        if high_degree > left * (1 + witness[0][0]):
+            return None
+        for candidate in witness[1]:
+            result = search(removed | {candidate}, left - 1)
+            if result is not None:
+                return result
         return None
 
     for extra in range(limit-len(forced)+1):

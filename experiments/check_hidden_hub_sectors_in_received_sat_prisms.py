@@ -71,6 +71,14 @@ def verify_weights(model, sampled, cells, level):
     observed=measured[1]/sum(measured)
     target=Fraction(exact[1],sum(exact))
     assert abs(observed-target)<Fraction(1,2**16)
+    # Keep the inferred deletion and every residual valuation on the received graph.
+    # Removing only the measured activity gives the competing all-unit hub law.
+    flat = tuple(w/s.factor for w,s in zip(measured,sampled.sectors,strict=True))
+    flat_probability = flat[1]/sum(flat)
+    exact_flat = Fraction(1, 7**cells+1)
+    assert abs(flat_probability-exact_flat) < Fraction(1,2**16)
+    if target-exact_flat > Fraction(1,2):
+        assert observed-flat_probability > Fraction(1,2) + Fraction(1,1000)
     return found,target
 
 
