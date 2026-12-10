@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+A projection to disjoint three-edge paths consumes two shore positions per independent clique bit to leading order. The uniform writer reads the input positively and reads an old clique from any successful completion. [Two-sided bounds and raw costs](../branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
+
 Original prism ground tables and disjoint named pairs → signed incidence matrix and uniform cycle-space fibers → least varying cut → a cut-tree list of physical probes. The star and path recover the original floor −96 at read thresholds 30 and two. [signed cut and transcript check](../branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).
 
 Family 159. Intersecting source terms or summing decomposable Boolean arithmetic gates recovers prefixes for any named physical Hall witness site. One shared product of two individually tractable ternary layers preserves the exact number of old SAT assignments. [Source reader and whole-file controls](../branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)

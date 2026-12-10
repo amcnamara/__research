@@ -12963,3 +12963,8 @@ experiments/streaming_the_original_half_clique_rows_for_prefix_word_checks.py	15
 experiments/check_acquired_source_prefixes_on_two_complete_hall_files.py	159
 decision/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source	159
 passage/ba5a10012c24e828	159
+branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md	040
+experiments/independent_clique_edges_on_disjoint_hall_paths.py	040
+experiments/check_sparse_clique_projection_and_arbitrary_positive_placements.py	040
+lean/OppositeBitsOnASquareRing.lean	040
+decision/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths	040

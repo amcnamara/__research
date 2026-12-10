@@ -1,5 +1,7 @@
 # Research state
 
+Keeping the original missing graph a union of disjoint three-edge paths, single edges and two isolates requires at least two shore positions per independent clique edge. A positive projection attains this leading cost on every graph, and every successful saturation identifies an old clique. [Size bound and signed-word verification](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
+
 [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md) independently verifies the disjoint-pair projection at the original ground floor. Two signed pairings of the same 720 names preserve all spin probabilities and the 6,264-dimensional physical fiber. Their exact costs to obtain any spin information are 30 and two free-name reads. All four measured native repairs pass on the two original printers.
 
 Cumulative swap parity is now acquired from a bounded-overlap disjunction or a syntactically decomposable XOR/product circuit. The resulting assignment passes every original clause. Unrestricted 3-DNF and a single overlapping product of ternary-relation layers already make the protected Hall decision ⊕P-complete. Both 73,761,696-clause files gave zero loss from the acquired prefix and two failures from the termwise predictor. [Source acquisition and complete files](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)

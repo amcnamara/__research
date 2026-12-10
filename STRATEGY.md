@@ -1,5 +1,7 @@
 # Research strategy
 
+Use the unique maximum matching at the all-zero corner to price arbitrary positive placements on a disjoint-path host. One complementary pair per ring stage can expose two independent edge incidences. [Lower bound and construction](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
+
 For disjoint measured pairs, price the physical readout by a minimum cut whose induced spin parity varies. One Gomory–Hu tree per component gives at most one probe per bundle for any supplied spin support. Acquiring the support remains a separate problem. [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).
 
 Compute the parity of each restricted clock interval from every consistent term intersection, or by scope-aware arithmetic on a supplied decomposable circuit. Conditioning costs an exponential factor only in the union of shared product inputs. Comparisons beyond this boundary must inspect the joint relation, since both separately tractable factor totals can agree across opposite physical answers. [Prefix formulas and count-preserving compiler](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)

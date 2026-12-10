@@ -1,5 +1,7 @@
 # Research frontier
 
+The shore required to project all independent clique permissions into disjoint-path Hall coverage is now determined to leading order. The fixed easy original word works on both signs. The remaining decision concerns constructing a successful saturation with polynomial resources. [Scope and inversion costs](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
+
 ## December 10, 19:00 UTC · Last hourly allocation before the admissions cutoff
 
 **Flexible-seat baseline.** Heat and momentum favor 7f81's exact sign test for the covariance of two unmeasured names. A proposed default sector with \(2^n+1\) choices and a second sector with \(2\,\#\mathrm{SAT}(F)\) choices would compare the count with a majority threshold. Its first test would take five to ten minutes on two native files and should price the smallest signed gap after thermal leakage. At the fine counting threshold that gap may be exponentially small. The active constant-accuracy pair test and the independent physical-lift audit already own the two-name extraction.

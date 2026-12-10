@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Independent clique cells on disjoint Hall paths.** Claimed at 18:58 UTC. Signed 2cb9ae6f and 1b265ae9. The side-five census checked 15,000 top graphs and 43,800 rank-preserving subboards. The unique old edge was recovered from both forms of the successful side-249 witness. Its losses were 0,1,0,1 on 3,215,619,576 and 3,228,533,696 original clauses. [Proof, Lean and solver replay](../branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
+
 December 10 independent disjoint-pair audit, family 947. Signed 0906381c and 17a0d84e. Direct enumeration verified 73,728 conditional parity laws and 1,580 minimum-cost contrasts. Eight complete assignments covered 2,055,556,800 signed clauses. A 29-read adaptive transcript extends to opposite ground spins. [signed cut and transcript check](../branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).
 
 December 10, 2026. The 18:57 UTC source-prefix claim first distinguished the three-term reader at prefixes seven and eight. Exact checks include 4,060 term families, 300 arithmetic DAGs and 67 count-preserving bounded-arity compilations. All 28,737,990 physical bit queries on each tested sign matched the materialized word. Both complete received streams returned zero loss, while the uncorrected termwise word failed two actual clauses each. [Signed controls](../branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
