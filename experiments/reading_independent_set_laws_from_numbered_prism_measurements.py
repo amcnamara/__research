@@ -205,14 +205,14 @@ class UnitHardCore:
 class MeasuredIndependentSetReference:
     """Sample the named positive-temperature word using only its numbered receiver, pins and observations."""
 
-    def __init__(self, reader, pins, observations, *, weight=None):
+    def __init__(self, reader, pins, observations, *, weight=None, sampler_factory=UnitHardCore):
         frame = reader.read_pins(pins)
         ref = reader.condition(frame) if weight is None else reader.condition(frame, weight)
         if ref.field:
             raise ValueError("the zero-field certificate is required before forming a ground law")
         self.fiber = NamedParityFiber(reader.native, ref, observations)
         self.model = PrismConflictLaw(ref.spins, self.fiber.columns, self.fiber.target)
-        self.hard_core = UnitHardCore(self.model.graph, self.model.activity)
+        self.hard_core = sampler_factory(self.model.graph, self.model.activity)
         self.tail_envelope = self.fiber.logical_count * ref.spins.q
         if self.tail_envelope > 1:
             raise ValueError("the registered cold-tail bound is required for polynomial sampling")
