@@ -12,7 +12,9 @@ import networkx as nx
 from check_amplified_named_sat_words_from_reversible_preparations import literal_loss
 from check_blind_independent_set_laws_on_numbered_prisms import scramble, stream_digest
 from check_few_field_draws_from_original_numbered_sat_stars import physical_pins
-from conditioning_on_exceptional_vertices_in_numbered_prism_laws import ExceptionalHardCore, exception_reference
+from conditioning_on_exceptional_vertices_in_numbered_prism_laws import (
+    ExceptionalHardCore, draw_numbered_with_exceptions, exception_reference,
+)
 from few_field_draws_from_numbered_ornamented_sat_stars import NumberedFewFieldSAT
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from included_rows_at_one_common_sat_temperature import grid_weight
@@ -119,7 +121,7 @@ def non_greedy():
           (1089,1024),model.stats["branch nodes"],flush=True)
 
 
-def raw(cells,decorated):
+def raw(cells,decorated, *, public_change=False):
     base=cone(cells)
     hub=6*cells
     levels=[0,1,2] if cells==1 else [0,3]
@@ -134,9 +136,32 @@ def raw(cells,decorated):
     assert all(observations[0]!=o for o in observations[1:])
     del case
     gc.collect()
-    reader=NumberedFewFieldSAT(rows)
     weight=grid_weight(COLD_CELL)**(2*len(rich)+31)
     digest=stream_digest(rows)
+    if cells == 1:
+        assert digest == ("e17d2cbd6c43af3f94cbadf609baddfc1892e01ad84f7a7f6e8bdba82db19553",
+                          "8964522b475b54003d95ebe6e9a9fe6ea8d295e64e4b685f3f6b66e2baf995e6")[decorated]
+    def score_word(price, word, obs, live):
+        assert literal_loss(rows,word,set(word))==price
+        assert all(word[v]==bit for v,bit in pins.items())
+        assert all(sum(word[v] for v in names)%2==bit for names,bit in live+obs)
+        selected=read_vertices(decoder,word)
+        assert not any(u in selected and v in selected for u,v in base.graph.edges)
+        return selected
+
+    if public_change:
+        obs = observations[-1]
+        live = scramble(obs,702317)
+        price,word = draw_numbered_with_exceptions(rows,pins,live,Random(514577+levels[-1]),
+                                                    Fraction(1,4096),limit=1,weight=weight)
+        old = score_word(price,word,obs,live)
+        if cells == 1:
+            assert (price,len(word)) == ((15277,1735955),(15425,2225015))[decorated]
+            assert old == {6}
+        print("public changed hub, layout, clauses/hash, price, named map size, original occupation",
+              decorated,len(rows),digest,price,len(word),sorted(old),flush=True)
+        return
+    reader=NumberedFewFieldSAT(rows)
     outputs=[]
     for level,obs in zip(levels,observations,strict=True):
         live=scramble(obs,702317)
@@ -160,11 +185,7 @@ def raw(cells,decorated):
         results=[]
         for j,x in enumerate(named):
             price,word=reader.native.complete(x)
-            assert literal_loss(rows,word,set(word))==price
-            assert all(word[v]==bit for v,bit in pins.items())
-            assert all(sum(word[v] for v in names)%2==bit for names,bit in live+obs)
-            selected=read_vertices(decoder,word)
-            assert not any(u in selected and v in selected for u,v in base.graph.edges)
+            selected=score_word(price,word,obs,live)
             # On the unweighted K7 every choice of a single exception is valid.
             if j and (level or cells>1):
                 assert (hub in selected)==(j==2)
@@ -187,5 +208,7 @@ if __name__=="__main__":
                 typed(cells)
         elif mode in ("bare","decorated","two-bare","two-decorated"):
             raw(2 if mode.startswith("two-") else 1,mode.endswith("decorated"))
+        elif mode in ("public-bare","public-decorated"):
+            raw(1,mode.endswith("decorated"),public_change=True)
         else:
             raise ValueError(mode)
