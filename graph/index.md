@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Recover cubic prices directly from the numbered banks, test their mixed differences for a submodular orientation and minimize with a graph cut. The two Pasch trades admit different passing words at identical pair data on the same underlying physical input. Their optimum is 40,232 and the common quadratic word costs 40,446. [All candidate prices and an extensive-margin portfolio bound](../branches/three-phase-bank-prices-beyond-identical-pair-shadows.md)
+
 Family 159. A fixed half-clique selection has identical failed switches on both quantified signs. Every satisfying word on false lies within 1/25,000 and every satisfying word on true is farther than 1/12, across sorter, windows and guards. A deterministic reader addresses every site of the public candidate. [Physical distance theorem](../branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
 
 Subdivided square equations encode a fixed-square Hall completion in actual missing graphs with components of size at most four. The two four-triple boards share their unique maximum matching. Only the YES board admits a choice preserving deficiency. [Sharp component bound](../branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)

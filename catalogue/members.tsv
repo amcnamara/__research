@@ -12926,3 +12926,8 @@ experiments/check_all_named_hall_candidate_fields_and_large_distances.py	159
 experiments/check_fixed_candidate_distances_on_complete_numbered_words.py	159
 decision/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words	159
 passage/baf2fc60ae236c40	159
+branches/three-phase-bank-prices-beyond-identical-pair-shadows.md	947
+experiments/cubic_bank_prices_on_numbered_measured_sat_words.py	947
+experiments/check_ternary_bank_prices_with_indistinguishable_pair_shadows.py	947
+decision/recovering-three-phase-bank-prices-beyond-identical-pair-shadows	947
+passage/588690ed6869eab3	947

@@ -1,5 +1,7 @@
 # Research state
 
+Two measured SAT inputs on identical numbered clauses and pins have identical canonical quadratic prices and different unique passing phase words. On both printers the quadratic minimizer costs 40,446 and the full cubic minimizer costs 40,232, below 40,345.3125. Even a portfolio of polynomial size restricted to those pair data has exponentially small success on a growing family with a margin linear in the number of pivots. [Attained prices and exact portfolio count](branches/three-phase-bank-prices-beyond-identical-pair-shadows.md)
+
 A single public candidate for a satisfiable succinct Hall formula lies within 1/25,000 of every satisfying original word on false quantified inputs and farther than 1/12 from every such word on true inputs. Its full assignment has a source-polynomial bit reader and the same two failed clauses at each common size. Deciding this distance gap is PSPACE-complete on the clock syntax. [Proof and original files](branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)
 
 Blind Hall acquisition on a public square support has a sharp raw component-size threshold. At most three vertices per component gives a polynomial construction. Disjoint three-edge paths already encode restricted exact cover even when the original maximum matching is unique and known. [Proof and full SAT words](branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)
