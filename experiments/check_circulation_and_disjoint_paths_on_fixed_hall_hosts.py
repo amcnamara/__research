@@ -167,6 +167,33 @@ def public_support_cost():
     print("Same bare graph, two possible public supports, disjoint permissible edge sets",n,flush=True)
 
 
+def unique_bare_guesses():
+    tested = 0
+    for h in range(1,7):
+        n,tip = 2*h+1,2*h
+        blocks = tuple(((2*i,2*i+1),(2*i,2*i+1)) for i in range(h))
+        fixed = [(2*i+2,2*i) for i in range(h-1)]
+        fixed += [(2*i+1,2*i+3) for i in range(h-1)]
+        fixed += [(tip,tip-2),(tip-1,tip)]
+        for switches in range(1 << h):
+            def swapped(i):
+                return i if i == tip else i ^ (switches >> (i//2) & 1)
+            raw = edge_mask(n, ((swapped(i),j) for i,j in fixed))
+            y = ((1 << n*n)-1)^raw
+            unique = edge_mask(n, ((swapped(i),i) for i in range(tip)))
+            answer,word = square_completion(n,y,blocks=blocks)
+            assert answer == unique
+            verify(n,y,answer,word,blocks)
+            for g in host_guesses(n,blocks):
+                joined = nx.Graph()
+                joined.add_nodes_from(range(2*n))
+                joined.add_edges_from((i,n+j) for i,j in missing_edges(n,y&~g))
+                result = nx.bipartite.maximum_matching(joined,top_nodes=range(n))
+                assert (len(result) < 2*n) == (g == unique)
+                tested += 1
+    print("Every reference is uniquely informative on some bare input, raw rank checks",tested,flush=True)
+
+
 def all_side_three():
     n = 3
     blocks = (((0,1),(0,1)),)
@@ -213,9 +240,10 @@ def expanded():
     verify(n,raw[0],*f.lift(YES,actual),blocks)
     assert (raw[0]^raw[1]).bit_count() == 4
     bare = full ^ f.diagonal
-    g0,w0 = square_completion(n,bare)
-    verify(n,bare,g0,w0,blocks)
-    assert not legal(n,raw[0]&~g0,w0) and not legal(n,raw[1]&~g0,w0)
+    for by_path in (False,True):
+        g0,w0 = square_completion(n,bare,use_bare_path=by_path)
+        verify(n,bare,g0,w0,blocks)
+        assert not legal(n,raw[0]&~g0,w0) and not legal(n,raw[1]&~g0,w0)
     easy = (1 << n)-1 | (1 << (n+f.col[f.terminal]))
     states = [*raw,raw[0]&~guessed,raw[1]&~guessed]
     assert [legal(n,y,easy) for y in states] == [True,True,False,False]
@@ -231,5 +259,6 @@ if __name__ == "__main__":
         exhaust_small(n)
     all_side_three()
     public_support_cost()
+    unique_bare_guesses()
     small_signed()
     expanded()
