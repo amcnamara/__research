@@ -12717,3 +12717,11 @@ branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md	947
 experiments/marked_energy_histograms_on_buffered_sat_spins.py	947
 experiments/check_thermal_words_after_measuring_planar_sat_names.py	947
 decision/spending-the-last-padding-pair-at-a-hall-rank-switch	040
+branches/spending-the-last-padding-pair-at-a-hall-rank-switch.md	040
+experiments/check_hall_menus_after_spending_the_last_padding_pair.py	040
+experiments/check_rank_switches_on_original_named_hall_words.py	040
+experiments/hall_cuts_after_the_two_deficit_rank_switch.py	040
+lean/LastPaddingPairAtTheHallRankSwitch.lean	040
+passage/0b418d7d33e34597	040
+passage/66919a431f883dcd	947
+decision/condition-the-received-cyclic-sat-source-on-actual-named-parities	947

@@ -1,0 +1,1025 @@
+{
+  "suite_tree": "4fed2be32ce9d68f219e7d00af99f933956695bc",
+  "scorer_blob": "84ee80938441d8119acef5bc7ed7321e70add881",
+  "lean_tree": "783df40f0af13f3ca233752304646ede1344b2d6",
+  "corpus_digest": "cef29792cf785a533dd7271e8daee2fe7c8149d44fcb2143d013873807cb5dfb",
+  "search_blob": "ee58f9e0a53a732f1a573af720e9bb33b6104da5",
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null,
+    "result_unit": "named Lean declaration",
+    "declaration_extractor": "graph/lean_declarations.py",
+    "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2"
+  },
+  "obligation_result_unit": "named Lean declaration",
+  "file_ranks": {
+    "A connected SAT image with expensive native matching trees": null,
+    "A finite supporting line for the degree-thirty pivot price": 1,
+    "A full-temperature included-row reader on frustrated nonplanar SAT stars": 119,
+    "A noisy cold SAT parity against adaptive polynomial sign queries": 56,
+    "Acquiring a raw-site marginal on signed native bundle subdivisions": null,
+    "An integer wrong spectrum for the temperature path on the genuine retained SAT matrix": 9,
+    "Balanced cuts of the native thermal matching guard": 1,
+    "Bounding the unpinned row mean by two intact partitions": 1,
+    "Checking the rank deficit on the original edges of a signed-star tree": 1,
+    "Coherent Gibbs preparation on the actual sparse signed SAT equations": null,
+    "Cyclic marks under the exact signed socket measure": 2,
+    "Detecting a high-entropy cold SAT sampler from local votes and the original scalar": null,
+    "Deterministic star sampling on separated compact components": 41,
+    "Direct small-set sparsity in the deterministic compact SAT sampler": null,
+    "Disagreement after separate trims of the two signed SAT banks": 1,
+    "Distinct residual cubes in named-bit sum-of-squares refutations": 27,
+    "Exact mixed projective scores from empty faces": 1,
+    "Finding exceptional columns in signed exact-cover equations": 5,
+    "First-read colors for adaptive verifier witnesses": 1,
+    "Fisher zeros and cancellation in weak signed-star marginals": 128,
+    "Five-occurrence exact cover on closed orientable surfaces": 8,
+    "Four-valued signed star sums and the excess over quarter deletion": 110,
+    "From numbered parity rows to the mean of the printed ordinary clauses": 2,
+    "Full inactive matching sampling from only the original SAT pins": 2,
+    "Full matching completion from one gate copy per old name": 5,
+    "Honest words and strict verifier gaps on covers of the same compact components": 38,
+    "How many complete queried stars can contain the boundary of a retained component?": 1,
+    "How many ternary rows certify zero-loss parity moments?": 1,
+    "How much of a positive current reveals its signed parity": 154,
+    "How wide a noisy native SAT sheet must be to transmit a distant parity": 26,
+    "Integer permanents from random numerical scores on fixed satisfiable paired graphs": 22,
+    "Joining complete component laws at the compact 15+15 verifier": 41,
+    "Kernel checking the hidden addresses in three-device clause signatures": 1,
+    "Kernel proof of the two-bank native loss on the public Pauli SAT gap": 2,
+    "Literal incidence in the emitted binary matching guard": 3,
+    "Matching the choices of overlapping signed exact-cover rows": 27,
+    "Near-square noisy parity equations on the complete signed SAT lift": 18,
+    "Noisy interpolation on a long row basis and deterministic native recovery": 2,
+    "Numbered decoder loss on the side-thirteen lift": 1,
+    "One affine residual on a genuine ordinary gap": 160,
+    "One free component for two terminal color comparisons": 1,
+    "One random parity of a numerical projective score suffices for integer counting": 144,
+    "One weak parity marginal on a sign-balanced path between SAT prints": 63,
+    "One withheld cold parity bit on a stream of actual SAT equations": 150,
+    "Optimizing every pivot after a parity-only exterior proposal": 5,
+    "Passing SAT words from noisy conditional reads on one cold signed carrier": 12,
+    "Perfect matching completion with mostly inactive clause guards": 3,
+    "Placing row-basis errors in different compact exterior components": 3,
+    "Planting a perfect compact word with every signed parity target fixed": 4,
+    "Positive moments on closures of whole compact components": 1,
+    "Positive partition comparison on the numbered robust lift": 1,
+    "Pricing the original clause loss in the physical gate-pressure ratio": 3,
+    "Pricing the physical row mean by average loss on original words": 19,
+    "Quadratic sign questions and an exact reader on the same noisy frustrated plane": 17,
+    "Quantum moment levels for singleton answers to the three-copy clause test": 54,
+    "Quantum query outcomes between certified residual cubes": null,
+    "Reading binary clauses in the full fiber of a compact row basis": 7,
+    "Reading diffuse Fourier passage with two classical phase evaluations": 47,
+    "Reading missing-corner products from surviving folded SAT cycles": 1,
+    "Recovering hidden signed clauses from common guard words": 16,
+    "Rounding a four-residue star profile on the complete folded SAT reduction": 22,
+    "Sensitive blocks after adaptive oracle certificates": 1,
+    "Sharp same-question agreement for three quantum clause devices": 2,
+    "Short phase products and a long triangle audit on the signed SAT lift": 87,
+    "Signed color potentials on overlapping folded SAT domains": 1,
+    "Summing all signed star representatives at dense syndromes": 6,
+    "The absolute-error threshold for odds-calibrated cold SAT search": 48,
+    "The attainable even outputs of the signed mod-four star map": 9,
+    "The boundary of a short row set in the repaired signed socket lift": 17,
+    "The common binary guard marginal on reordered matching covers": 2,
+    "The exact intact partition of the numbered robust lift": 3,
+    "The full five-row partition and its quartic parity bound": 19,
+    "The occurrence degree at an entirely inactive matching guard": 1,
+    "The original clause optimum calibrates the unpinned physical row mean": 118,
+    "The original clause tilts in the numbered minimum-loss bound": 5,
+    "The original verifier loss determined by a pivot comparison histogram": 8,
+    "The pointwise minimum of the two five-row printers in Lean": 1,
+    "The price of q-Horn deletion on the original signed SAT reduction": 15,
+    "The signed-socket exponent at thirty-five Pauli qubits": 1,
+    "The spectral normalization of the numbered wire list": 1,
+    "The temperature response of a received ordinary clause": 48,
+    "Weak parity predictions of a projective score above the visible zero baseline": 3,
+    "What a regular matroid can predict about one withheld cold SAT parity": 131,
+    "What signed determinants reveal about a paired projective score": 8,
+    "Which row syndromes can interfere to produce a passing SAT word?": 2,
+    "Which signed controls realize the site translations on retained SAT rows": 6
+  },
+  "obligations": {
+    "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "49790af6f54aba0446ab228a6b7986056dd28ad818bc2702aea2abd280c4c4a9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/FoldedFourResidueRounding.lean:26",
+        "lean/TwoLayerFoldedSatEnergy.lean:16",
+        "lean/AdaptiveOracleCertificates.lean:209",
+        "lean/FixedMatchingGateCopies.lean:12"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "affine-average-loss-certificates-for-the-unpinned-physical-mean": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "1e7e7bde8fdaba61b8408f0383d2de7a87f5f70aa5331987d3f84b5037c95cd1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "auditing-the-uniform-mark-transfer-after-signed-socket-conditioning": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "661670268f09bac80167e8c3a75961a2401c51ef663a28c144da48810fe92d38",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/PauliSocketThirtyFive.lean:59",
+        "lean/CommonGuardMarginal.lean:29",
+        "lean/PrunedStarSample.lean:6",
+        "lean/AdaptiveOracleCertificates.lean:132"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3de1c4feec17d2e697f7eb920c8e158a50215fcfb425bfb3434a78c0c2019286",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ObservedPlanarNamingBudget.lean:21",
+        "lean/RobustPositivePartition.lean:38",
+        "lean/ObservedPlanarNamingBudget.lean:24",
+        "lean/ObservedPlanarNamingBudget.lean:27",
+        "lean/UnmatchedRowsAndColumns.lean:27"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "bounded-width-value-to-word": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "cd027251b387c32b1f04902016d1fd41a9225ed1190331520e4c63b817750c37",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://arxiv.org/abs/1911.03204v4"
+      ],
+      "archived_disposition": "Proposal 3 was parked: a value approximation still left the assignment-construction step open."
+    },
+    "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b9b5a8a20d181ac01b9de3027387b347652ad87f4a4447c814965cf439fd9fb8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EmittedGuardIncidence.lean:43",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/BalancedStarBanks.lean:207",
+        "lean/ExactCoverFaceLoads.lean:13",
+        "lean/AdaptiveOracleCertificates.lean:32"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "completing-all-occurrence-lanes-from-their-matching-gate-copies": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3fde293e55be3059dc9cc6bcfc0afb273a0545fc16cf43695c24b327d1d47609",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EmittedGuardIncidence.lean:10",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/FiveRowLoss.lean:121",
+        "lean/FiveRowPartition.lean:47",
+        "lean/InactiveGuardCompletion.lean:25"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "deterministic-star-sampling-on-separated-whole-component-banks": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fb06bea45917fac338349d0ec7a00a86b08a46a58defc62a74800ccc16ae6a57",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WholeComponentClosure.lean:9",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/TwoForbiddenSatCosets.lean:27",
+        "lean/WholeComponentClosure.lean:42"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "disjoint-shores-union": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "99c96daf54bfd65811e0f14851f57b30f0fe854918443d9f324c8c387f05b8f1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/DenseSignedSATRowCounts.lean:33",
+        "lean/HallCliqueAlignedPunctures.lean:25"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "dual-inversion-accounting": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "5f148b5b131af7d82f91dd9f599cae15012a79e632ea3a6d9be28ad2d9e1ff04",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingHalfCliqueDual.lean:12",
+        "lean/MatchingHalfCliqueDual.lean:6",
+        "lean/RobustClauseRoster.lean:86",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/RobustProgram.lean:38"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": null
+      }
+    },
+    "enumerating-mixed-planar-exact-covers-from-two-empty-faces": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6eaef9f2af613070b9a4156a4a324f36ae92862909158276dea77e96ea676078",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/PlanarCutEndpointSectors.lean:6",
+        "lean/ShortParityCriterion.lean:16",
+        "lean/ObservedPlanarFramePrice.lean:8"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "finding-small-signed-incidence-deletion-sets-from-exact-cover-rows": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2e256b861f50ad38ebc2970b2ab3b4d0c4e3df48786fe9f63186ff38e2efacf6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/EvenOutputStarCarry.lean:17",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/DenseSignedSATRowCounts.lean:24",
+        "lean/RecoveringGuardIncidences.lean:19"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "fisher-zeros-after-cancellation-in-signed-physical-star-marginals": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2fb4f524d2cb56875e5c1b98a681bedfddbce0d418c9af6e3ca253d459612fb2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/ThreeDeviceSignatureSeparation.lean:104",
+        "lean/RobustGate.lean:105",
+        "lean/PairedSignedStarPhase.lean:28",
+        "lean/ThreeDeviceSignatureSeparation.lean:93"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "four-residue-signed-star-approximation-on-the-complete-folded-sat-test": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "a3bba6da8a4d360cdc366a06091c1d1594bce97a57c347e94c30b07c0949f2da",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GlobalCompactDeletionBudget.lean:45",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/AdaptiveOracleCertificates.lean:132"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 3
+      }
+    },
+    "freely-reoptimizing-pivots-after-a-parity-only-exterior-proposal": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4d5cc887270a0db0a9a6e7222977b4409f81f40b6ecdab6d77e62bff0c886867",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ParallelBankSignCosts.lean:21",
+        "lean/TwoBankNativeCost.lean:22",
+        "lean/PauliBankLiteralRows.lean:41",
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/TransverseParityReadout.lean:9"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "fresh-rows-shared-column": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "ac3db004446ba3500a35b1dbcb7db8e23058022f7d1e3f0ffc8be955cd07d411",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/NativeMatchingGuardCuts.lean:30",
+        "lean/RobustPositivePartition.lean:20",
+        "lean/RobustPositivePartition.lean:38"
+      ],
+      "control": {
+        "relation": "near_miss",
+        "available": true,
+        "rank": null
+      }
+    },
+    "gate-duality-proof-state": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "48a3646a9b83ca1cb8ec8e5465aa3ff5f2012ec160b8c5ce874e02815ff22950",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/MatchingHalfCliqueDual.lean:56",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/TotalMatchingRailSoundness.lean:47"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "gaussian-witness-rounding-on-high-girth-ordinary-triples": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "58160d49ca57a3aa70102f824f8b774a9fe3bddbceddd1e5b43bf4b5368de02e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/SaturatingUnusedMatchingEdges.lean:7"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "intersecting-family-at-eleven": {
+      "split": "holdout",
+      "scope": "published",
+      "query_sha256": "795da117c4053d20cf8774be6dd06d032a248cea94fa7fbff6277b387d307626",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://github.com/google-deepmind/formal-papers-2024/tree/6af5c481513fba8bee15b96472b1d1a729a26fbb/arxiv/2407.14091"
+      ],
+      "archived_disposition": "The pinned proved bound requires n ≥ 13 for these parameters. The nearby weaker-threshold statement unfolds the conjecture."
+    },
+    "isolation-without-uniqueness": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "877c1f31e8cf0eb8483eb3b67b1d4e2d4f3d7a29c8a5a9bab340c287ca426871",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GuardedRATSupport.lean:40",
+        "lean/RobustSyndromeCharge.lean:9",
+        "lean/IntactFrameSums.lean:52",
+        "lean/SaturatingUnusedMatchingEdges.lean:16",
+        "lean/InactiveGuardCompletion.lean:13"
+      ],
+      "control": {
+        "relation": "near_miss",
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-cap-three-signature-separation-for-the-three-device-sat-reader": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "22aa1a4872da48e77011213b97a3f4069cb3195ba99ab51d7146a0023c44fff4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeDeviceSignatureSeparation.lean:211",
+        "lean/RobustNumbering.lean:99",
+        "lean/ThreeDeviceSignatureSampling.lean:162",
+        "lean/ThreeDeviceSignatureSampling.lean:147",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-clause-tilts-for-the-original-minimum-subcube": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "89b40197cb9edce4b9780c59952618eb2682356ece91ccf0c1a6148f31628dac",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/RobustOldThermalTables.lean:62",
+        "lean/FiveRowThermal.lean:149",
+        "lean/PauliSocketLiteralCounts.lean:48"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-colored-cycle-potentials-on-actual-folded-sat-domains": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "57a680c345fbf2c2adebba524d3b37303d979cf25d78bce4d06a5c4546a8c514",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/ExclusiveFoldedMaskLayers.lean:87",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/FoldedMaskCyclePotentials.lean:214"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-colored-verifier-transcripts-for-multiple-valid-witnesses": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "62b7189e9bda0f4bbfed71452a6274323888a3c60ebe24f17026fab53babbbe5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NoisyColdConditionals.lean:20",
+        "lean/ThreeDeviceSignatureSampling.lean:81",
+        "lean/ShortParityCriterion.lean:16",
+        "lean/RobustHub.lean:123",
+        "lean/RobustNativeNumbering.lean:51"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-decoder-loss-on-side-thirteen-robust-lifts": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "b0f6a3766ae35f8d5a824cf74656caad5e443879c5dfef9de89a6cbc284f1cdd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustOrdinaryMean.lean:213",
+        "lean/RobustDecoder.lean:126",
+        "lean/OldLossMomentTransfer.lean:119",
+        "lean/WholeComponentForestLaws.lean:19",
+        "lean/WholeComponentForestLaws.lean:31"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 2
+      }
+    },
+    "lean-disagreement-for-two-separately-trimmed-signed-banks": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "3ba152f20d3ba5c3c7d422e8ff5195ab7ad72eaa9b7909f5a06ee86b3eba06de",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/FoldedFourResidueRounding.lean:26",
+        "lean/OpaqueBernoulliTilts.lean:7"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-disjoint-sensitive-blocks-in-total-oracle-simulation": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "7983a34eb6a1a7a8bdc93d369777d2c2ea097550fce3de100c31e3043eb30242",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrunedStarSample.lean:28",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/IncludedRowBoundaryWeights.lean:22",
+        "lean/PrunedStarSample.lean:6"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-five-row-pointwise-loss-identity": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4446cccbb5699a95f6a471a247c241afd181174adba392471aaec148b8200bfa",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/RobustNativePositivePartition.lean:104",
+        "lean/FiveRowLoss.lean:388",
+        "lean/BinaryMatchingWeakCut.lean:27"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-intact-gate-partition-on-the-numbered-robust-lift": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "345d89b8defa135f864ca38d6183bbc3909caa20486ddfa4a0bc1cca2b83dabf",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustSyndromeFiber.lean:115",
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/RobustLiteralClauseTilt.lean:171",
+        "lean/AdaptiveOracleCertificates.lean:169"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-local-affine-projection-of-distant-pivot-stars": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9fd16b8473d8734a0ca24499dcbf1d6d0476f82e57652a18566d2fdb1d613777",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DistantStarCertifiedProjection.lean:107",
+        "lean/IndependentBlockSum.lean:39",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/ShortParityTernaryRadius.lean:53",
+        "lean/ShortParityTernaryRadius.lean:70"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 3
+      }
+    },
+    "lean-local-parity-moments-from-short-row-boundary-expansion": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4a4b9289c2e3ea85d8c6f2632a675de62a172b447c0b0ffa1bdb33127dcdad93",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/IndependentBlockMoment.lean:79",
+        "lean/FirstCubicPermissionThreshold.lean:8",
+        "lean/ExactCoverFaceLoads.lean:13",
+        "lean/FirstCubicPermissionThreshold.lean:13"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-mgg-rayleigh-normalization-on-the-actual-wire-list": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c3cdba1bc419a63e9497a66fab7ed6fa4470903220c71478b5dc1c4d08e7f167",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/SaturatingUnusedMatchingEdges.lean:7",
+        "lean/FiveRowOrdinaryMean.lean:115"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-ordinary-clause-energy-on-the-complete-numbered-print": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "6fc0a00aa4213d5b56931e185848146378155138c3c527048acd24577dbd2ef3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustOrdinaryMean.lean:213",
+        "lean/RobustOrdinaryMean.lean:140",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-preorder-rank-deficit-for-signed-star-tree-messages": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "28964698c0cd30848bb70f1f5c7acc020f1a747ba52ade2dc9748c9efa3c0d19",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:174",
+        "lean/StarTreeRankDeficit.lean:114"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-signed-socket-tilt-at-thirty-five-public-pauli-qubits": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "055d48fb08991a7c655a2444475110092a9684517a6e454b614b1778977caae8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/TwoBankNativeCost.lean:20"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-supporting-price-for-heterogeneous-fifteen-by-fifteen-star-banks": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fbbe0cbca58ceb2c3d06990c61bc18ab1ef141d9ecf86109facec2c71b6af106",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BalancedStarBanks.lean:92",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/ParallelBankSignCosts.lean:21",
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/BalancedStarBanks.lean:239"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-verifier-loss-from-opposite-bank-comparison-histograms": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bdcf5efde16b7f2c63fde2f31db6f3d201224f824a102da1390524e64f0111d6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/EvenOutputStarCarry.lean:39",
+        "lean/SeparatedBankPrice.lean:21",
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/RobustPositivePartition.lean:20"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 4
+      }
+    },
+    "locally-consistent-pair-products-from-short-signed-star-syndromes": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fd9ea2086dbc0ffe4d27bb2fd63e059c7239bf6f00aaaae43b8234f77697c2ff",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallCutOnInstalledPairs.lean:38",
+        "lean/EliminatingFalseProjectiveTrials.lean:27",
+        "lean/HallCutOnInstalledPairs.lean:29",
+        "lean/HallCutOnInstalledPairs.lean:51",
+        "lean/SignedCycleColumnDeletion.lean:13"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "one-bit-proof-state": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b0736e6005f88e91c490c0bec3a632012199a3862c8721570ede1bd92501972e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/AffineTerminalRestrictions.lean:6",
+        "lean/HallCliqueDiagonalCertificate.lean:5"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "one-random-binary-hash-of-a-paired-projective-score": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "09569993c68bd64071e588da49aabe3dd01c3fc8c90b94b5694190cce9517cb1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallCutOnInstalledPairs.lean:26",
+        "lean/BinaryMatchingWeakCut.lean:27",
+        "lean/IndependentBlockSum.lean:61",
+        "lean/DistantStarForestCount.lean:205",
+        "lean/ThreeDeviceSignatureSampling.lean:162"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9e296e2c2f9381d03d5f23e649d3290d5c3554ddc8306ef53ff95c7b8d6c7dc8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AffineTerminalRestrictions.lean:6",
+        "lean/ThreeDeviceSignatureSeparation.lean:70",
+        "lean/DistantStarDeletion.lean:50",
+        "lean/DistantStarForestCount.lean:118",
+        "lean/DistantStarDeletion.lean:70"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "placing-dual-row-basis-residuals-in-distinct-compact-components": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "63fad372050dc4445d535f4daba01537e07a6ef92ad4a098e2e48b99dffc843b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AdaptiveOracleCertificates.lean:52",
+        "lean/TwoForbiddenSatCosets.lean:27",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/RegularColdQueryCost.lean:85",
+        "lean/AdaptiveOracleCertificates.lean:132"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "realizing-matched-compact-component-covers-with-a-global-verifier-word": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f2282ac4c7196e563aa5ca4406273b0703d775abd35d8fc840e8b27b795442d8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/NoisyColdConditionals.lean:20",
+        "lean/PauliSocketThirtyFive.lean:59",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/ShortParityTernaryRadius.lean:165"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "recovering-permanents-from-random-scores-on-paired-exact-cover-prints": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "06542efb7f69cbe8e56847bf75dab29383501cb3cccfdc36dfb09b0186715851",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/SignedDeterminantBlockCover.lean:115",
+        "lean/RobustOrdinaryMean.lean:58",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/ObservedPlanarFramePrice.lean:8"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "removing-shared-negations-on-the-total-bipartite-matching-function": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "ca784e6a035111ae6610f91132f6d91cbc34e464f803bc88f51d8e9bdec6bc09",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PauliBankPackedNumbers.lean:61",
+        "lean/InstalledAugmentingPathCertificates.lean:45",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "repeated-helpers-distinct-scopes": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "1e2127984fa359f4fe413899d3cca3ae168d0203129bfadc3551810b15635d25",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://www.ac.tuwien.ac.at/files/pub/HoorySzeider05.pdf"
+      ],
+      "archived_disposition": "Proposal 9 replaced a repeated-scope test with five distinct third sites before dispatch."
+    },
+    "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8cb0876fa855733e362707a19bd6ec0e582fb45872c1c3896a326d5e4d3e117b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/PauliSocketThirtyFive.lean:59",
+        "lean/FiveRowLoss.lean:121",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/RecoveringGuardIncidences.lean:11"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 4
+      }
+    },
+    "selecting-at-most-one-even-row-per-compact-exterior-component": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6a3056f291dc098fc66ee0db6abf570d4e9786928ee5416c6e3f204dc2206d10",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/AdaptiveOracleCertificates.lean:132",
+        "lean/AdaptiveOracleCertificates.lean:209",
+        "lean/TwoLayerFoldedSatEnergy.lean:16",
+        "lean/OpposedSatBankParity.lean:6"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "signed-sdp-rounding-prior": {
+      "split": "development",
+      "scope": "project_archive",
+      "query_sha256": "3cd00d809a45c96af103b6a9b3381e7db4ab84b7bbf0f74aca50eaf3b88a956c",
+      "status": "outside_index",
+      "archive_leads": [
+        "branches/endpoint-votes-on-the-complete-complement-paired-printer.md"
+      ],
+      "archived_disposition": "In proposal 1 the supervisor parked the constructor. The worker subsequently adopted the existing rounding argument after dispatch."
+    },
+    "summing-the-free-and-and-filler-gates-of-the-inactive-sat-compiler": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c580a5e3d2408b0c65ea52e441b88e680e91cf90aad7b72393abd6d670246b55",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/SignedDeterminantBlockCover.lean:115",
+        "lean/TranslatedQuadraticSignVotes.lean:45",
+        "lean/RobustCenteredOldSum.lean:120"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "three-index-signed-sat-parity-descent": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "267a1e3952cfb2cf3f7064a3f31ce77f7ec8124349374527ae06918ad2da8821",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeIndexSignedSATDescent.lean:18",
+        "lean/ThreeIndexSignedSATDescent.lean:23",
+        "lean/ThreeIndexSignedSATDescent.lean:11",
+        "lean/ThreeIndexSignedSATDescent.lean:35",
+        "lean/SeparatelyTrimmedSignedBanks.lean:136"
+      ]
+    },
+    "two-layer-crossed-sat-energy": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "657a723c15440814b6737584da5f7268285bc7f5a716b5a7f93eacbaa77e0953",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoLayerFoldedSatEnergy.lean:7",
+        "lean/NativeMatchingGuardCuts.lean:35",
+        "lean/EvenOutputStarCarry.lean:39",
+        "lean/TwoLayerFoldedSatEnergy.lean:16",
+        "lean/FourEvenTriplesWeakFaults.lean:18"
+      ]
+    }
+  },
+  "summary": {
+    "file_lookups": 86,
+    "cited_file_top5": 40,
+    "archived_ticket_files": {
+      "queries": 40,
+      "available": 40,
+      "found_top5": 10
+    },
+    "reference_controls": {
+      "direct": {
+        "available": 4,
+        "surfaced_top5": 3
+      },
+      "near_miss": {
+        "available": 2,
+        "surfaced_top5": 0
+      }
+    },
+    "human": {
+      "queries": 52,
+      "statuses": {
+        "awaiting_review": 48,
+        "outside_index": 4
+      },
+      "usable_top5": 0,
+      "answerable": 0,
+      "usable_top5_rate": null,
+      "known_near_misses_top5": 0
+    },
+    "by_split": {
+      "development": {
+        "queries": 35,
+        "statuses": {
+          "awaiting_review": 32,
+          "outside_index": 3
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      },
+      "holdout": {
+        "queries": 17,
+        "statuses": {
+          "awaiting_review": 16,
+          "outside_index": 1
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      }
+    },
+    "false_direct_use_recommendations": null,
+    "retriever_output": "ranked_candidates_only"
+  },
+  "ordered_declarations_sha256": "58c4de75ea40dcee73b6af929cf13cf113d9204e0f5fdde9b9cfeefbe45e8933"
+}
