@@ -1,5 +1,7 @@
 # Iteration ledger
 
+2026-12-10 — [Degree-six vacancy census](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md). Two copies of the six-leaf star gave 4096/4225 and 1089/4225 for the same three-argument majority at marked centers or leaves. Eight complete maps were scored on the two signed files. The numerical comparison tested 693 distorted threshold vectors, including 231 nonmonotone vectors.
+
 **December 10 · Recovered bare Hall mass.** Signed 5a8bec9f and 48c71f47. Every tested chart agreed statewise; marking opposite parallel-edge faces changed the count from 12/16 to 8/16. On the 3/2^82 case all 192 sampled named words passed. One compulsory edit produced losses 0,0,1 on 1,482,694,776 and 1,491,468,096 clauses. [Archive replay](../branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
 
 December 10, 2026. At the 18:43 UTC claim the first source-bit toggles changed eight clauses apiece including the relocated midpoint edge. All four side-13 input files confirmed their disjoint supports and a single coherent pair read. The candidate failed the same two clauses and the four reconstructed words passed 9,786,336 clauses apiece. The control evaluated 589 exact small Grover trials and two 305-bit output-address families. [Complete source and query costs](../branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)

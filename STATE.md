@@ -1,5 +1,7 @@
 # Research state
 
+A [fixed majority of named vacancy checks](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md) on unit-activity degree-six measured prisms is enough for the conditional hardness decision. Simulating that single bit to additive 1/4 would put NP in BQP. A lone vacancy and the XOR of independent replica vacancies already have formula-independent approximations. The degree-six majority simulator remains open.
+
 On a class recognized from a bare matching, successful square permutations correspond one-for-one to connected edge states in a plane two-terminal network. Exact counting is #P-complete. Relative estimation and approximate conditional sampling take polynomial randomized time by the Feng–Fu–Guo reliability theorem. [Input test and hypotheses](branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
 
 On a two-lane clock with L independent swaps, the fixed candidate’s physical Hamming-distance verdict costs exactly L randomized or ceil(L/2) coherent numbered-clause queries. Zero versus one hidden swap still requires order sqrt(L) coherent queries even when each hidden predicate has a short equality description. A supplied cumulative-parity function gives the entire original satisfying word by direct address. [Two-lane clock and physical query test](branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)

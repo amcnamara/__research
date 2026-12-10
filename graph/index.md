@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[One bounded vacancy census at the degree-six prism threshold](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md) — recover a strong exponential approximation of the independent-set partition from fixed-arity physical majority probabilities. The same replica names under XOR have a formula-independent quarter-accurate coin. A uniform degree-six majority procedure is still missing.
+
 Bare Hall choices on a recovered plane rotation have precisely the two-terminal reliability law when their marked corners share a face. A relative estimator yields a conditional sampler, while exact fair counting is #P-complete. [Raw access, countercontrols and named words](../branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
 
 Family 159. Every clock swap changes eight raw clause signs. The named row oracle gives parity at a cost of L classical reads or ceil(L/2) coherent reads. Even the succinct one-mark subfamily requires unstructured search from rows. Cumulative parity reconstructs every original bit on the same family. [Exact queries and physical outputs](../branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+On [degree-six unit-activity prisms](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md), compare the proposed quantum output with the fixed nonlinear census before using full sampling as a premise. The strong exponential approximation gap permits a constant number of disjoint replicas per query. A linear XOR cannot give this calibration under the same independent-ground law.
+
 Recover the two cuts, dart rotation and marked faces from the actual permissions before using a planar reliability estimate for Hall completion. Conditional edge deletion and contraction return named successful matchings even at exponentially small mass. [Received-word sampler](branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
 
 Charge original row access using the eight disjoint switch signs per two-lane swap. The parity method and the search hybrid apply even with free access to the candidate. For transfer to ordinary SAT, use randomized isolation on the zero-or-one succinct circuits. A BQP algorithm inspecting their descriptions remains the missing step. [Two-lane clock and physical query test](branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)
