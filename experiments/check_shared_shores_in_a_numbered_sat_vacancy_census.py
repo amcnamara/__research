@@ -200,7 +200,8 @@ def raw_word(reader, case, pins, ref, obs, enum, rng):
     loss,word=reader.native.complete(named)
     assert all(word[a]==b for a,b in pins.items())
     assert all(sum(word[a] for a in group)%2==rhs for group,rhs in obs)
-    assert literal_loss(case.native.printed,word,set(word))==loss
+    expected_names={abs(name) for name in reader.native.mapping.values()}
+    assert literal_loss(case.native.printed,word,expected_names)==loss
     return loss,word,spin
 
 
@@ -241,7 +242,11 @@ def original(decorated):
     ref=reader.condition(reader.read_pins(pins),grid_weight(COLD_CELL)**power)
     raw=RawArguments(reader,ref,pins)
     rng=Random(18908+decorated)
-    print("received layout, rows, digest, effective power",decorated,len(case.native.printed),stream_digest(case.native.printed),power,flush=True)
+    digest=stream_digest(case.native.printed)
+    expected=("7599d11cc81e230e015738609a7f405c18f2de09b909d5d25426bb5aba4b8868",
+              "c761a79e28bc6ebe2c6e91b3fd5a500aab228b44836bc0f609ca64b7f3cdde08")
+    assert digest==expected[int(decorated)]
+    print("received layout, rows, digest, effective power",decorated,len(case.native.printed),digest,power,flush=True)
     print("unmeasured equal-shore two-probe law",shared_shore(ref,raw),flush=True)
     for calibration in (False,True):
         graph=nx.disjoint_union(stars,nx.path_graph(2)) if calibration else stars
@@ -276,7 +281,7 @@ def original(decorated):
             if calibration:
                 p=Fraction(odds,65)
                 assert numbers[-1]==p*p+2*p*(1-p)/3
-                assert not pins.keys().intersection(a for ns,_ in taps for a in ns)
+                assert pins.keys().isdisjoint(a for ns,_ in taps for a in ns)
                 assert sum(n for pattern,n in table.items() if pattern[-1])*3==sum(table.values())
         assert numbers==([Fraction(12416,12675),Fraction(5379,12675)] if calibration else
                          [Fraction(4096,4225),Fraction(1089,4225)])
@@ -310,7 +315,7 @@ def original(decorated):
     family=endpoint_arguments(job,case,pins,targets,refs)
     en=ShoreEnumeration(ref.spins,raw,family.observations)
     answers=[rate(en.table(family.taps(j)),3) for j in range(5)]
-    assert sorted(answers)==answers and len(set(answers))==5
+    assert answers==[Fraction(v,81) for v in (25,35,46,56,64)]
     loss,word,_=raw_word(reader,case,pins,ref,family.observations,en,rng)
     print("same numbered file, four degree-one references, five signed threshold rates, named readout",
           answers,loss,[physical_majority(family.taps(j),word) for j in range(5)],flush=True)
