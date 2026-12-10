@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Two unmeasured names at a known ground level.** Claimed at 18:57 UTC. All four actual AND inputs had one extension. The five-copy path comparator gave marker probabilities 0.485701 and 0.016053. One sign change on 644 disjoint pairs gave directly measured logical sectors 93,312/373,248 and 93,312/0 at floor −128. Both queried addresses were absent from the pins and measurements. [Complete canonical returns](../branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
+
 **December 10 · Independent clique cells on disjoint Hall paths.** Claimed at 18:58 UTC. Signed 2cb9ae6f and 1b265ae9. The side-five census checked 15,000 top graphs and 43,800 rank-preserving subboards. The unique old edge was recovered from both forms of the successful side-249 witness. Its losses were 0,1,0,1 on 3,215,619,576 and 3,228,533,696 original clauses. [Proof, Lean and solver replay](../branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
 
 December 10 independent disjoint-pair audit, family 947. Signed 0906381c and 17a0d84e. Direct enumeration verified 73,728 conditional parity laws and 1,580 minimum-cost contrasts. Eight complete assignments covered 2,055,556,800 signed clauses. A 29-read adaptive transcript extends to opposite ground spins. [signed cut and transcript check](../branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).

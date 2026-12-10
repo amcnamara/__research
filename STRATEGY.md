@@ -1,5 +1,7 @@
 # Research strategy
 
+Use a parsimonious gate when a marginal estimate must decide the source formula. The three local ground digits already enforce exact-one, and three exact-one clauses enforce an AND with unique auxiliaries. Alternating chains of actual ports give equal multiplicity to both variable values before comparing the two marker sectors. [Signed circuit and lift](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
+
 Use the unique maximum matching at the all-zero corner to price arbitrary positive placements on a disjoint-path host. One complementary pair per ring stage can expose two independent edge incidences. [Lower bound and construction](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
 
 For disjoint measured pairs, price the physical readout by a minimum cut whose induced spin parity varies. One Gomory–Hu tree per component gives at most one probe per bundle for any supplied spin support. Acquiring the support remains a separate problem. [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md).

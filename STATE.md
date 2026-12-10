@@ -1,5 +1,7 @@
 # Research state
 
+At the original ground level of the measured SAT prism, a guarded circuit gives marker probability (2^h #SAT)/(1+2^h #SAT) in the XOR of two entirely unobserved physical names. Either name alone is exactly fair at every temperature. Sampling that single XOR at any fixed total variation below 1/2 implies NP is contained in BQP, while a fair bit attains 1/2. Existence at positive accuracy in this range remains equivalent to P=NP under P=BQP. [Two-name theorem and original outputs](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
+
 Keeping the original missing graph a union of disjoint three-edge paths, single edges and two isolates requires at least two shore positions per independent clique edge. A positive projection attains this leading cost on every graph, and every successful saturation identifies an old clique. [Size bound and signed-word verification](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
 
 [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md) independently verifies the disjoint-pair projection at the original ground floor. Two signed pairings of the same 720 names preserve all spin probabilities and the 6,264-dimensional physical fiber. Their exact costs to obtain any spin information are 30 and two free-name reads. All four measured native repairs pass on the two original printers.

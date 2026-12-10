@@ -1,5 +1,7 @@
 # Research frontier
 
+**Result of the December 10, 18:45 flexible choice.** With the unmeasured floor held fixed, two free physical names have a SAT-dependent joint law even though each is exactly fair. On the 680,808-pivot pair one observed target changes. The ground probability of their XOR moves from 4/5 to zero, with positive-temperature error less than 2^-4169. [Original memberships, probabilities and verifier costs](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
+
 The shore required to project all independent clique permissions into disjoint-path Hall coverage is now determined to leading order. The fixed easy original word works on both signs. The remaining decision concerns constructing a successful saturation with polynomial resources. [Scope and inversion costs](branches/pricing-the-shore-size-of-an-independent-clique-projection-on-disjoint-hall-paths.md)
 
 ## December 10, 19:00 UTC · Last hourly allocation before the admissions cutoff

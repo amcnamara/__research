@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+A fair estimate for each physical site can miss a SAT-dependent two-site correlation at the original energy minimum. The SAT joint ground probabilities are (1/10,2/5,2/5,1/10), while the otherwise identical UNSAT print gives (1/2,0,0,1/2). A strictly positive-weight nonground UNSAT naming still reads one. [Two-name thermal law and named controls](deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
+
 [Disjoint physical pairs and the least informative read](which-physical-name-parities-reveal-a-measured-sat-spin.md) hold the logical law fixed and change the cheapest physical observable from 30 names to two. The 389,310-pivot star and path have 314,928 and 279,936 ground spins. Three of four sampled ground words miss the original native cutoff while all four repairs pass. This control observes free exterior names of a uniform lift.
 
 A matching of two-name XORs can change the normalized law at the same original minimum even when the ordinary native verifier still accepts a polynomial repair. On the same ground vector the four selected thermal namings exceeded the verifier cutoff, and all four signed repairs passed while preserving the decoded set. [Unconditioned spin shortcut and measured obstruction](disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
