@@ -12823,3 +12823,9 @@ experiments/coupled_lane_choices_on_measured_planar_sat_words.py	947
 experiments/check_joint_lane_cuts_on_the_numbered_measured_sat_source.py	947
 decision/recovering-coupled-lane-choices-for-a-passing-measured-sat-word	947
 passage/2d21b4a973ef5ed3	947
+branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md	947
+experiments/exact_cover_at_the_native_cutoff_of_measured_sat_lanes.py	947
+experiments/check_exact_cover_at_the_native_cutoff_of_measured_sat_lanes.py	947
+lean/NativePassageFromMeasuredCoverLanes.lean	947
+decision/testing-exact-cover-against-the-native-passage-threshold-under-lane-measurements	947
+passage/f7bfb407af9829dc	947

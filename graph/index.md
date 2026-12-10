@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947 now has an Exact Cover reduction directly to the strict measured native passage decision. The nested physical lanes charge each selected feature by twice the registered multiplicity. Three realizable padding choices suffice to place the old threshold between the two optima. The ternary-width and near-critical-rank options leave all observations feasible and preserve a perfect unmeasured word. [Full reduction and actual prints](../branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)
+
 Family 947. Acquire disjoint exterior changes from the scrambled measurement span and compute the literal one- and two-phase price at each surviving bank. A graph cut improves 292,152 to 290,598 on both registered 103,683-pivot prints. The earlier six-name obstruction becomes a cheap one-flip case, while the coupled family has growing width and defeats separate exact ring optimizers. [Signed proof and complete returns](../branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md)
 
 The measured-prism route has an exact binary-feature sampler for one measured feature per edge, including dense equivalent row presentations. Its two-shore product uses all named interior multiplicities. A nonfactorizing joint feature on a single edge identifies a separate remaining case. [Physical prism proof](../branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
