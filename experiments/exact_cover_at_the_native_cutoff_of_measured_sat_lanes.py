@@ -192,13 +192,14 @@ class MeasuredCoverLanes:
                 self.order.append(v)
                 used.add(v)
 
-    def compile(self, system):
-        return LaneEvidence(self, system)
+    def compile(self, system, *, single_sites=False):
+        return LaneEvidence(self, system, single_sites)
 
 
 class LaneEvidence:
-    def __init__(self, layout, system):
+    def __init__(self, layout, system, single_sites):
         self.layout, self.system = layout, system
+        self.single_sites = single_sites
         self.thick, zeros, self.base = tune_cutoff(layout.graph, layout.order, system)
         rows = []
         self.forced = {}
@@ -212,7 +213,11 @@ class LaneEvidence:
             self.forced[v] = tuple(lit for lit in end if layout.layers[lit[0]] in forced)
             self.feature[v] = tuple(lit for lit in layout.opposite[v] if layout.layers[lit[0]] not in forced)
             rows += [measurement(layout.native, (lit,), 1) for lit in self.forced[v]]
-            rows.append(measurement(layout.native, end, 0))
+            if single_sites:
+                self.feature[v] = self.feature[v][:1]
+                rows.append(measurement(layout.native, (layout.special[v],), 1))
+            else:
+                rows.append(measurement(layout.native, end, 0))
             if i >= system.size:
                 rows.append(measurement(layout.native, self.feature[v], self.padding[i - system.size]))
         for terms, rhs in system.rows:
@@ -221,7 +226,8 @@ class LaneEvidence:
         self.observations = tuple(rows)
         widths = [len(names) for names, _ in rows]
         loads = Counter(i for names, _ in rows for i in names)
-        if max(widths) > 39 or max(loads.values()) > 5:
+        width, load = (3, 3) if single_sites else (39, 5)
+        if max(widths) > width or max(loads.values()) > load:
             raise ArithmeticError("the received named measurements exceeded the measured support limits")
 
     def section(self, features):
@@ -233,8 +239,9 @@ class LaneEvidence:
         x = self.layout.fixed
         for v, z in zip(self.layout.order, labels, strict=True):
             false = {site for site, _ in self.forced[v]}
-            if z:
+            if self.single_sites or z:
                 false.add(self.layout.special[v][0])
+            if z:
                 false.add(self.feature[v][0][0])
             for site, sign in self.layout.mixed[v]:
                 x |= (sign ^ int(site in false)) << site

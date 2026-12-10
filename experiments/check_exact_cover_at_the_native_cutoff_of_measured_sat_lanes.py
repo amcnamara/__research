@@ -75,6 +75,45 @@ def growing_price():
               cells, n, peak, len(thick), zeros, base, flush=True)
 
 
+def perturb_unmeasured_sites(evidence, initial):
+    layout = evidence.layout
+    rng = Random(173879)
+    exact = pivot_minimum(layout.native, initial)
+    checks = tuple(evidence_checks(evidence))
+    for _ in range(12):
+        word = initial
+        for v in layout.order:
+            fixed = set(evidence.forced[v])
+            if evidence.single_sites:
+                fixed.update((*evidence.feature[v], layout.special[v]))
+            end = layout.mixed[v]
+            for bank in (end[:15], end[15:]):
+                sites = [i for i, sign in bank if (i, sign) not in fixed and rng.randrange(2)]
+                if not evidence.single_sites and len(sites) % 2:
+                    sites.pop()
+                for i in sites:
+                    word ^= 1 << i
+        price = pivot_minimum(layout.native, word)
+        assert price >= exact
+        assert all(((word & mask).bit_count() % 2) == bit for mask, bit in checks)
+
+
+def evidence_checks(evidence):
+    """Convert only the measured input names back to the exterior bit convention."""
+    native = evidence.layout.native
+    physical = {}
+    for i in range(evidence.layout.ref.sites):
+        address = native.mapping[native.sites[i]]
+        physical[abs(address)] = (i, 1 ^ int(address < 0))
+    for names, rhs in evidence.observations:
+        mask = 0
+        for j in names:
+            site, offset = physical[j]
+            mask ^= 1 << site
+            rhs ^= offset
+        yield mask, rhs
+
+
 def physical(decorated):
     rich, _ = triangle_rich_cubic(nx.MultiGraph([(0, 1)]*3))
     short = independent_set_print(rich, decorated, repeats=1, seed=92113+decorated)
@@ -87,9 +126,9 @@ def physical(decorated):
     pure_cost, pure_word = layout.native.complete(unmeasured.word)
     assert pure_cost == original_cost(layout.native, pure_word) == 0
     total_rows = 0
-    for last, optimum in zip(LAST, (2, 4), strict=True):
+    for (last, optimum), single_sites in product(zip(LAST, (2, 4), strict=True), (False, True)):
         job = CoverParities(6, COMMON+(last,), reserve_pairs=3)
-        evidence = layout.compile(job)
+        evidence = layout.compile(job, single_sites=single_sites)
         obs = evidence.observations
         prices = Counter()
         best = None
@@ -104,8 +143,12 @@ def physical(decorated):
             if best is None or count < best[0]:
                 best = (count, x)
         assert min(prices)==optimum==best[0]
+        perturb_unmeasured_sites(evidence, best[1])
         # Recover the earlier canonical and equal-column words directly from the physical observations.
         earlier = MeasuredNativeRepair(layout.reader, layout.pins, obs)
+        feature_rank = job.elements + len(job.prefixes) + job.pairs
+        assert earlier.rank == (5+int(single_sites))*n + 2*len(evidence.thick) - job.size + feature_rank
+        assert len(earlier.fiber.logical) == (0 if single_sites else n)
         phase = earlier.repair()
         exchanged, _ = exchanged_exterior(earlier, phase)
         reference = best[1]
@@ -144,9 +187,9 @@ def physical(decorated):
         assert (16*strength*short_scores[0] < 45*pivots) == (optimum==2)
         assert 16*strength*(evidence.base+4) < 45*pivots <= 16*strength*(evidence.base+6)
         occur = Counter(v for sites, _ in obs for v in sites)
-        print("decorated, triple, feasible weights, thick, waiting pads, base, actual rank, logical rank, "
+        print("decorated, triple, individual features, feasible weights, thick, idle zeroes, base, actual rank, logical rank, "
               "equations/width/maximum load, native optimum/canonical/exchange, coupled, unconstrained, cutoff",
-              decorated, last, sorted(prices.items()), len(evidence.thick), evidence.padding.count(0),
+              decorated, last, single_sites, sorted(prices.items()), len(evidence.thick), evidence.padding.count(0),
               evidence.base, earlier.rank, len(earlier.fiber.logical),
               (len(obs), max(len(s) for s,_ in obs), max(occur.values())),
               tuple(strength*k for k in short_scores[:3]), cut_result, 0, Fraction(45*pivots,16), flush=True)
