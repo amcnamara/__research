@@ -1,6 +1,6 @@
 # Research state
 
-A classical sampler now handles signed exact-one prism ports when each remaining phase joins two rows of an acquired bipartite graph. The receiver reconstructs the matching weights on both original shores, includes the positive-temperature tail and uniformly lifts all ordinary named bits. It needs neither a producer graph nor a supplied matching. The general two-name sampling equivalence remains open. [Theorem and physical returns](branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
+A classical sampler now handles signed exact-one prism ports when each remaining phase joins two rows of an acquired bipartite graph. The receiver reconstructs the matching weights on both original shores, includes the positive-temperature tail and uniformly lifts all ordinary named bits. The general two-name sampling task is equivalent to NP being contained in BQP. Existence of that unrestricted sampler remains open. [Theorem and physical returns](branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
 
 A raw bare Hall matching now yields a conditional sampler when its marked corners lie on distinct spherical faces and every block used by both terminal paths is logarithmically small. The criterion checks primal and complementary dual connectivity on the same physical square states. Even with zero shared edges, exact successful counting on this class is #P-complete. [Proof, estimator premise and numbered words](branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
 
