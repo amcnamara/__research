@@ -13051,3 +13051,6 @@ experiments/degree_one_calibrators_for_a_signed_prism_vacancy_census.py	947
 lean/FoldedSupportPointCollision.lean	1794
 decision/pricing-mask-queries-for-folded-sat-readers-beyond-one-point-strategies	1794
 passage/232e7504e414b1bc	1794
+branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md	040
+lean/PrimalDualRankBlocks.lean	040
+decision/sampling-off-face-hall-completions-from-primal-and-dual-connectivity	040

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The two marked corners of a spherical bare Hall input meet on one successful alternating orbit exactly when the primal and complementary dual connections both hold. Their common blocks factor independently and one-sided blocks use ordinary terminal reliability. [Counting reduction, Lean lemma and full-word sampler](../branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
+
 Family 1794. On the 42-cell source a single-site relaxation that includes every signed occurrence still requires two damaged sites. Two independent small Fourier supports with equal odd projections yield colliding legal points. The original native cutoff excludes degree through 126,978,010 at ten billion repetitions and through 2^89000 at 28 trillion. The multi-point comparator passes at both. [Folded mask access and exact physical checks](../branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)
 
 Two overlapping ternary clock layers now yield all named original Hall fields by pinned matching parity whenever the count of mixed tables is logarithmic. The growing all-allowed permutation host excludes polynomial fixed-overlap DNF and decomposable Boolean AND/OR descriptions. The explicit shared product has 288 overlapping inputs at side eight. [Proof and complete file checks](../branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)

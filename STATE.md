@@ -1,5 +1,7 @@
 # Research state
 
+A raw bare Hall matching now yields a conditional sampler when its marked corners lie on distinct spherical faces and every block used by both terminal paths is logarithmically small. The criterion checks primal and complementary dual connectivity on the same physical square states. Even with zero shared edges, exact successful counting on this class is #P-complete. [Proof, estimator premise and numbered words](branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
+
 At ten billion repetitions of the 42-cell signed SAT source, every passing coherent table requires at least 126,978,010 deterministic canonical mask-entry queries in the worst case. Bounded-error quantum evaluation of a definite passing table needs at least 897,321. The existing multi-point character passes. The old source loses two of 5,670 clauses and lies below the NO promise. [Signed source, original verifier and query bounds](branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)
 
 A deterministic reader now constructs any named bit of a satisfying Hall assignment from two partitions of the succinct clock address into ternary Boolean tables. It uses one matching-parity determinant per prefix cylinder for parity-supported tables and at most 2^t when t tables contain both parities. The physical constructor works at unbounded treewidth. Both side-37 words passed every one of 73,761,696 original clauses. [Proof and complete file checks](branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
