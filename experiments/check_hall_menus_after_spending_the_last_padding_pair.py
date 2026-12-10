@@ -105,6 +105,15 @@ def raw_switches():
                         scores = [v+h for (_,v),h in zip(choices,hits,strict=True)]
                         assert n+max(scores) >= 3*n//2
                         stats['actual terminal reports'] += 1
+    # If globally oversized outputs were allowed, one killed word could simply shrink.
+    n = 3
+    full = pre_root(n,(None,))
+    large = sum(1 << i for i in (0,1,2,4,5))
+    smaller = large ^ 1
+    child = full ^ edge_bit(n,0,1)
+    assert large in {w for w,_ in feasible(n,full,False)}
+    assert large not in {w for w,_ in feasible(n,child,False)}
+    assert smaller in {w for w,_ in feasible(n,child)} and not (smaller & ~large)
     return dict(stats)
 
 
