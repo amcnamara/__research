@@ -1,5 +1,6 @@
 """Uniform physical lifts and observable XORs for disjoint signed exterior measurements."""
 from functools import reduce
+from itertools import chain
 from operator import xor
 
 import networkx as nx
@@ -15,7 +16,10 @@ class PairedBundles:
     """Each bundle specifies (received free names, XOR offset for its logical spin)."""
 
     def __init__(self, bundles, observations):
-        self.bundles = tuple(bundles)
+        bundles = tuple((tuple(sites), rhs) for sites, rhs in bundles)
+        if any(not sites or rhs not in (0, 1) for sites, rhs in bundles):
+            raise ValueError("expected nonempty bundles with binary spin offsets")
+        self.bundles = bundles
         self.owner = {name: i for i, (sites, _) in enumerate(bundles) for name in sites}
         if len(self.owner) != sum(len(sites) for sites, _ in bundles):
             raise ValueError("bundles overlap")
@@ -83,10 +87,18 @@ class PairedBundles:
                 probes.append((tuple(names), mask, sign))
         return tuple(sorted(probes, key=lambda item: len(item[0])))
 
-    def section(self, spins):
+    def section(self, spins, readings=()):
+        """Solve for a spin and any additional observed raw bit values."""
+        if spins < 0 or spins.bit_length() > len(self.bundles):
+            raise ValueError("logical word has an out-of-range bit")
+        logical = ((row, ((spins >> i) & 1) ^ self.shifts[i]) for i, row in enumerate(self.rows))
+        measured = []
+        for name, value in readings:
+            if name not in self.term or value not in (0, 1):
+                raise ValueError("invalid physical reading")
+            measured.append((self.term[name], value ^ self.offset[name]))
         pivots = {}
-        for i, row in enumerate(self.rows):
-            rhs = ((spins >> i) & 1) ^ self.shifts[i]
+        for row, rhs in chain(logical, measured):
             while row:
                 pivot = row.bit_length()-1
                 if pivot not in pivots:

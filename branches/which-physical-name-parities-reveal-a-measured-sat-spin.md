@@ -24,7 +24,7 @@ With only disjoint free-free pair observations and even bundle widths, complemen
 
 ## Two pairings of the same numbered names
 
-In each original component, 30 parallel physical pairs join two distinct logical bundles. An unused bundle instead has 30 parallel edges to the root. The minimum size of a nonempty cut is 30. The four designated graph-vertex taps vary under the conditional original ground law, and reading a tap bundle realizes this bound. Now retain the same 60 names in each component. In increasing name order join the first sites across bundles and join their second sites likewise. Pair the remaining 28 sites internally in each bundle. Give the first crossing the XOR of the original 30 labels and the other 29 rows label zero. The signed spin equations, dimension, counts, and even the physical name roster agree before and after the change. Each tap now reads as the XOR of two named crossing endpoints on its side, with the original decode offset. A single name is still independent of the spin. This comparison varies the measurement input while fixing both the native clause file and the projected logical law.
+In each original component, 30 parallel physical pairs join two distinct logical bundles. An unused bundle instead has 30 parallel edges to the root. The minimum size of a nonempty cut is 30. The four designated graph-vertex taps vary under the conditional original ground law, and reading a tap bundle realizes this bound. Now retain the same 60 names in each component. In increasing name order join the first sites across bundles and join their second sites likewise. Pair the remaining 28 sites internally in each bundle. Give the first crossing the XOR of the original 30 labels and the other 29 rows label zero. The signed spin equations, dimension, counts, and even the physical name roster agree before and after the change. Each tap now reads as the XOR of two named crossing endpoints on its side, with the original decode offset. A single name is still independent of the spin. With signed decode offset removed, the observed two-bit probabilities are \((1-p)/2,p/2,p/2,(1-p)/2\) in binary order if the decoded spin has probability \(p\) of one. This comparison varies the measurement input while fixing both the native clause file and the projected logical law.
 
 The total signed product of labels preserves the relation between the two bundle parities. The loop labels were set to zero so the two named endpoints on one side alone suffice. Replacing the observations changes the joint physical law. In particular the samples do not have to agree as physical words. There is no assumption of efficient generation of arbitrary conditioned words in this observation theorem.
 
@@ -37,3 +37,24 @@ For the printed prism, the checker obtains each physical name and sign from the 
 The logical ground counts are 314,928 for the star and 279,936 for the four-vertex path, out of 774,840,978 at the original floor \(-96\). The star's center has ground probability \(1/9\), and each leaf \(4/9\). The path gives \(3/8,1/4,1/4,3/8\) in order. The graph has 228 logical sites, 360 measured pairs and 12 root-free components. Its conditional physical exponent is 6,264 and the lane rank is 348. At relative Boltzmann weight \(q\) per unit of extra energy, the possible change in any marginal from the ground law is at most \(2^{228}q/g\) for the corresponding ground count \(g\). The checker tests this quantity against \(2^{-100}\) at the registered finite temperature.
 
 The same signed input has a distinct native search objective. A conditional draw can miss its strict cutoff, and an optimized exterior can pass on the same observations. Prices from reconstructed complete words appear in the replay receipt below. These tests do not establish a general polynomial sampler or settle the project's conditional objective.
+
+## Adaptive transcripts on the received gauges
+
+For each graph and each original printer the independent checker takes two logical ground words with opposite first tap. It chooses 29 names in that tap's original bundle, changing the next address according to the preceding answer. Both full spin words extend the identical transcript. The actual thirtieth bit differs. For each of the two spin words it tests all four possible answers on the new pair, reconstructs a uniform physical lift on each feasible answer and checks the 360 original measurement equations of that pairing. The two admissible answers at each spin have the same rank. The two spin sections give disjoint pairs of answers. Installing the same 29 answers as unary pins alone makes the last site reveal the spin. Adding its thirtieth pin excludes exactly the opposite spin value while leaving the number of lifts of the retained spin unchanged.
+
+The parent also identified a two-site observation in a different construction. Its parsimonious guarded-circuit reduction from a designated pair under a conditional law is a separate result. The present calculation prices the least informative sample read for a given supported law and compares two equally large systems using the same named sites.
+
+## Numbered replay receipt
+
+The following physical scores use the two-crossing observations. Each row checks two fully named assignments on the same 389,310-pivot input. The first samples the uniform conditioned ground law. The second uses the measured native repair on that sample. Each present sign, original pivot and fresh replicated private name was evaluated. The sampler and the repair each satisfy all 360 measurement equations.
+
+| Original layout | Tap graph | Clauses per word | Sample loss | Repair loss |
+| --- | --- | ---: | ---: | ---: |
+| Bare | Star | 221,906,700 | 1,097,727 | 28,275 |
+| Bare | Path | 221,906,700 | 1,125,973 | 27,788 |
+| Decorated | Star | 291,982,500 | 1,093,797 | 38,468 |
+| Decorated | Path | 291,982,500 | 1,135,192 | 38,468 |
+
+The strict cutoff is 1,094,934.375. All four repairs and the decorated star sample pass. The count is eight complete words and 2,055,556,800 numbered clause evaluations. These four seeds provide individual outcomes. The Walsh calculation supplies the exact ground-spin probabilities.
+
+From the repository root run `OPENBLAS_NUM_THREADS=1 python3 -Bu experiments/check_cut_observables_on_disjoint_sat_name_pairs.py`. Its `--transcripts-only` option repeats the component, cut, ground, pin and raw-name read checks without expanding the replicated private names. The independent source review also replayed the original four parallel-pair instances and their unary controls from the signed 3fbfda3d archive. Their 60 unary pins excluding both original shores raised the floor to −95 and gave 6,198,727,824 ground words on each layout.

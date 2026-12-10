@@ -1,5 +1,6 @@
 """Independent literal lift counts, ground Fourier counts and named-word prices on two prism prints."""
-from collections import Counter, defaultdict
+from argparse import ArgumentParser
+from collections import defaultdict
 from fractions import Fraction
 from functools import cache
 from random import Random
@@ -136,7 +137,57 @@ def transform(law):
     return count
 
 
-def test_received(decorated):
+def opposite_tap_sections(model, original, alternative, probes, taps, obs, rewired, rng):
+    idx,offset=taps[0]
+    first=model.ground_logical(rng)
+    for _ in range(1024):
+        other=model.ground_logical(rng)
+        if (first^other)>>idx&1:
+            break
+    else:
+        raise AssertionError("missing the opposite positive-mass tap")
+    assert model.law.energy(first)==model.law.energy(other)==model.floor
+    pending=sorted(original.bundles[idx][0])
+    history=[]
+    reference=original.lift(original.section(first),rng)
+    while len(pending)>1:
+        # The next site really depends on the preceding answer.
+        j=0 if not history or history[-1][1] else -1
+        a=pending.pop(j)
+        history.append((a,reference[a]))
+    last,=pending
+    signatures=[]
+    for spin in (first,other):
+        limited=original.section(spin,history)
+        assert limited is not None and len(limited)==len(original.section(spin))+29
+        raw=original.lift(limited,rng)
+        assert all(raw[a]==v for a,v in history)
+        assert all(parity(raw[a] for a in ns)==v for ns,v in obs)
+        signatures.append(raw[last])
+        side=probes[idx]
+        pairs=set()
+        for mask in range(4):
+            candidate=alternative.section(spin,tuple((a,(mask>>j)&1) for j,a in enumerate(side)))
+            if candidate is None:
+                continue
+            assert len(candidate)==len(alternative.section(spin))+1
+            physical=alternative.lift(candidate,rng)
+            assert all(parity(physical[a] for a in ns)==v for ns,v in rewired)
+            assert (parity(physical[a] for a in side)^offset)==(((spin>>idx)&1)^original.bundles[idx][1]^offset)
+            pairs.add(mask)
+        assert pairs in ({0,3},{1,2})
+    assert signatures[0]^signatures[1]==1
+    pins=tuple(((a,),value) for a,value in history)
+    unary=PairedBundles(original.bundles,pins)
+    assert unary.checks==()
+    for h,spin in enumerate((first,other)):
+        assert unary.character(unary.section(spin),(last,))==signatures[h]
+    all_pinned=PairedBundles(original.bundles,pins+(((last,),signatures[0]),))
+    assert len(all_pinned.checks)==1 and all_pinned.dimension==unary.dimension
+    assert all_pinned.section(first) is not None and all_pinned.section(other) is None
+
+
+def test_received(decorated, *, transcripts_only=False):
     jobs=[compile_disjoint_ports(g,6) for g in (nx.star_graph(3),nx.path_graph(4))]
     rich,_=triangle_rich_cubic(jobs[0].prism)
     case=independent_set_print(rich,decorated,repeats=1,seed=74511+decorated)
@@ -174,6 +225,7 @@ def test_received(decorated):
         rng=Random(3207+13*j+decorated)
         spin=model.ground_logical(rng)
         assert model.law.energy(spin)==model.floor==model.law.floor==-96
+        opposite_tap_sections(model,original,alternative,probes,taps,obs,rewired,Random(2801+decorated+j))
         section=alternative.section(spin)
         raw=alternative.lift(section,rng)
         for idx,offset in taps:
@@ -185,6 +237,9 @@ def test_received(decorated):
         assert len(combined)==len(reader.native.sites)
         named=sum((1^int(reader.native.mapping[v]<0)^combined[abs(reader.native.mapping[v])])<<k
                   for k,v in enumerate(reader.native.sites))
+        if transcripts_only:
+            print('opposite acquired ground words, common adaptive history, resolving pair', decorated, j, g, 29, 2, flush=True)
+            continue
         repair=MeasuredNativeRepair(reader,pins,rewired)
         assert repair.rank==348
         fixed=repair.repair(named).word
@@ -198,6 +253,9 @@ def test_received(decorated):
 
 
 if __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--transcripts-only", action="store_true", help="skip the full repeated-clause pricing")
+    args=parser.parse_args()
     tiny()
     for d in (False,True):
-        test_received(d)
+        test_received(d,transcripts_only=args.transcripts_only)
