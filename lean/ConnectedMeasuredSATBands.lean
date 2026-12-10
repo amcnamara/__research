@@ -41,8 +41,21 @@ theorem row_depth_range (side near far : Int) (large : 200 ≤ side)
     (farBound : 15 * (side - 1) - 128 ≤ 2 * far) :
     5 * side ≤ far - near := by omega
 
+/-- Removing a matching in each partial three-by-three box still leaves room
+    between the two calibrated signs after charging every span. -/
+theorem sparse_wall_margin (edges : Nat) (large : 64 ≤ edges) :
+    36 * 69 * edges < 65536 * (2 * (edges / 32)) := by omega
+
+/-- On the opposite signing the computed lower certificate also clears the
+    strict cutoff, allowing the full two-unit uncertainty in calibration. -/
+theorem sparse_rejection_margin (edges : Nat) (large : 84 ≤ edges) :
+    24 * 69 * (edges + edges / 16) <
+      65536 * (2 * ((edges / 16 + 1) / 2 - 1)) := by omega
+
 #print axioms retained_index
 #print axioms shared_phase
 #print axioms wall_margin
 #print axioms row_depth_range
+#print axioms sparse_wall_margin
+#print axioms sparse_rejection_margin
 end ConnectedMeasuredSATBands
