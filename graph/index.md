@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Read the independent-set distribution from numbered prism measurements](../branches/reading-independent-set-laws-from-numbered-prism-measurements.md) — locally priced signed features recover the shore, graph and actual vertex multiplicities. Weitz at unit activity then supplies a named sampler through degree five, including high treewidth. The two-layout equal-support sign change is detected.
+
 Family 947 now realizes planar cubic independent set at the exact native cutoff with only unary observations. Five induced edges and a prefix place the integer optimum on the desired side of strict passage. The general weighted band backtrace covers fixed relative margin on the same planar product domains. [Word extraction and finite checks](../branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)
 
 Family 947. Recover cubic prices directly from the numbered banks, test their mixed differences for a submodular orientation and minimize with a graph cut. The two Pasch trades admit different passing words at identical pair data on the same underlying physical input. Their optimum is 40,232 and the common quadratic word costs 40,446. [All candidate prices and an extensive-margin portfolio bound](../branches/three-phase-bank-prices-beyond-identical-pair-shadows.md)

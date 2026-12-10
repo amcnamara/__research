@@ -1,5 +1,7 @@
 # Research frontier
 
+The [numbered unit-activity prism sampler](branches/reading-independent-set-laws-from-numbered-prism-measurements.md) now accepts degree at most five with no graph or shore supplied. It recovers the full positive-temperature named law to inverse-polynomial TV using measured multiplicities and ordered neighbor ratios. The six-degree and unrestricted families remain outside this algorithm.
+
 **December 10 · Strict native passage using single-site observations.** The two measured optima are 40,339 and 40,446 across the 40,345.3125 cutoff using the same 1,102 observed names, and 137,433 versus 137,616 on a second actual host. All eight width-three returns reached their optima. A passing word yields a qualifying old independent set; dropping the unary constraints preserves a zero-loss word. [Actual planar graph class and both physical streams](branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)
 
 A known unique original matching leaves blind Hall acquisition NP-complete as soon as disjoint three-edge paths are permitted. Components of at most three vertices admit a polynomial construction. All original unsaturated boards in the reduction have an easy witness. Uniform quantum acquisition on each YES remains an explicit sufficient premise for NP in BQP. [Received-board boundary](branches/acquiring-a-blind-hall-completion-when-the-original-matching-is-unique.md)

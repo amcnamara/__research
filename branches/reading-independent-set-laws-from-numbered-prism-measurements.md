@@ -1,5 +1,7 @@
 # Reading an independent-set law from numbered prism measurements
 
+Family 947. Signed reader `c308a356` and duplicate-conflict audit `b1314550`. [Raw, exact and large controls](../experiments/check_blind_independent_set_laws_on_numbered_prisms.py) · [Additional signed sector tests](../experiments/check_repeated_prism_conflicts_and_isolated_lifts.py).
+
 The numbered SAT clauses, their observed pins and affine measurements determine a polynomial-time approximate sampler for the full named exterior on the unit-activity, maximum-degree-five subfamily of the measured prism in [the original two-feature construction](independent-sets-in-two-binary-features-of-one-planar-sat-edge.md). The sampler derives the encoded graph, its vertex coordinates, component signs, selected old shore and sector counts from those inputs. It draws a complete named word and can run the ordinary native completion on that word. Its output distribution is within any stated rational TV tolerance \(0<\epsilon<1\) of the positive-temperature conditional exterior at the registered temperature. Its expected bit cost is polynomial in the displayed input and \(1/\epsilon\). Arbitrary invertible changes of basis on the observations are allowed, with their displayed size charged. Conditioning those observations and subsequently completing a native witness are separate operations in the proof. The general measured-prism implication for \(\mathrm P=\mathrm{BQP}\) remains open.
 
 ## Acquiring the law

@@ -12937,3 +12937,9 @@ experiments/check_unary_measurements_at_the_native_planar_independent_set_cutoff
 lean/UnaryMeasuredPlanarPassage.lean	947
 decision/deciding-native-passage-on-a-planar-cubic-host-using-only-single-site-measurements	947
 passage/e4edb7372e9b1292	947
+branches/reading-independent-set-laws-from-numbered-prism-measurements.md	947
+experiments/reading_independent_set_laws_from_numbered_prism_measurements.py	947
+experiments/check_blind_independent_set_laws_on_numbered_prisms.py	947
+experiments/check_repeated_prism_conflicts_and_isolated_lifts.py	947
+decision/reading-independent-set-laws-from-numbered-prism-measurements	947
+passage/20a04a5ea41757d4	947
