@@ -52,8 +52,8 @@ def verify_votes(source, labels, word):
     return tuple(histogram[j] for j in range(3))
 
 
-def single_site_relaxation(source):
-    """Give one named site arbitrary behavior in both of its outside rows."""
+def single_site_relaxation(source, *, include_core=False):
+    """Give one site free outside occurrences, optionally also its signed core rows."""
     scopes = Counter(tuple(sorted(map(abs, row))) for row in source)
     core_degree = Counter(v for scope, count in scopes.items() if count == 3 for v in scope)
     assert set(scopes.values()) == {1, 3} and set(core_degree.values()) == {1}
@@ -64,7 +64,7 @@ def single_site_relaxation(source):
     for row in source:
         scope = tuple(sorted(map(abs, row)))
         terms = [ordinary[v] if v > 0 else z3.Not(ordinary[-v]) for v in row]
-        if scopes[scope] == 1:
+        if include_core or scopes[scope] == 1:
             terms.extend(damaged[v] for v in scope)
         solver.add(z3.Or(terms))
     decision = solver.check()
@@ -73,7 +73,7 @@ def single_site_relaxation(source):
     return str(decision)
 
 
-def certify_relaxation(source):
+def certify_relaxation(source, *, include_core=False):
     """Replay the integer clauses and every positive unit-propagation hint."""
     scopes = Counter(tuple(sorted(map(abs, row))) for row in source)
     order = sorted({v for scope in scopes for v in scope})
@@ -88,7 +88,7 @@ def certify_relaxation(source):
             clauses.append((-flag[v],bit if i >> j & 1 else -bit))
     for row in source:
         scope = tuple(sorted(map(abs,row)))
-        relax = tuple(flag[v] for v in scope) if scopes[scope] == 1 else ()
+        relax = tuple(flag[v] for v in scope) if include_core or scopes[scope] == 1 else ()
         clauses.append((*row,*relax))
     default = Path.home()/".elan/toolchains/leanprover--lean4---v4.19.0/bin/cadical"
     solver = os.environ.get("CADICAL") or shutil.which("cadical") or str(default)
