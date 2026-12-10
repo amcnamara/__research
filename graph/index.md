@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. Every clock swap changes eight raw clause signs. The named row oracle gives parity at a cost of L classical reads or ceil(L/2) coherent reads. Even the succinct one-mark subfamily requires unstructured search from rows. Cumulative parity reconstructs every original bit on the same family. [Exact queries and physical outputs](../branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)
+
 A disjoint matching on free SAT names can prescribe a uniform independent-set projection at the unchanged prism floor. Arbitrary unary physical pins have an expected-polynomial exact sampler even when they exclude both original shores. [Conditional law and native scores](../branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
 
 Family 040. The fixed-host blind Hall coverage reduction and its local port equations yield disjoint successful menus on reordered original inputs. A three-use hidden permutation and Ambainis's transposition bound price adaptive and coherent acquisition even with a common complete original word. [Independent proof and two printed layouts](../branches/how-many-original-permissions-reveal-a-successful-square-completion.md)

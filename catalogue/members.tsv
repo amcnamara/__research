@@ -12946,3 +12946,9 @@ passage/20a04a5ea41757d4	947
 branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md	947
 experiments/disjoint_name_pairs_at_the_original_planar_sat_floor.py	947
 experiments/check_disjoint_name_measurements_on_the_original_sat_prism.py	947
+branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md	159
+experiments/physical_clause_queries_on_a_two_lane_hall_clock.py	159
+experiments/check_signed_clause_query_prices_for_a_fixed_hall_candidate.py	159
+experiments/check_one_coherent_pair_read_on_complete_signed_hall_inputs.py	159
+decision/the-original-clause-query-price-of-testing-a-hall-candidate-distance	159
+passage/29579c9c0c90572d	159
