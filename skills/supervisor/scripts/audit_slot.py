@@ -51,7 +51,12 @@ def inputs(repo, db, slot):
                              WHERE a.receipt IS NOT NULL AND s.slot < ?
                              AND (s.slot LIKE '%:00:00Z' OR (?='alignment' AND s.slot LIKE '%:30:00Z'))
                              ORDER BY s.slot DESC LIMIT 1""", (slot, mode)).fetchone()
-    head = git(repo, "rev-parse", "--verify", "HEAD").decode().strip()
+    # An expired hourly lease can already have a signed decision and a prepared
+    # index for its original revision. Preserve that revision and its event cursor.
+    frozen = None
+    if mode == "audit":
+        frozen = db.execute("SELECT head FROM scans WHERE slot=?", (slot,)).fetchone()
+    head = frozen[0] if frozen else git(repo, "rev-parse", "--verify", "HEAD").decode().strip()
     primary = git(repo, "worktree", "list", "--porcelain", "-z").split(b"\0", 1)[0]
     if not primary.startswith(b"worktree "):
         raise ValueError("cannot locate the primary checkout")
@@ -59,7 +64,7 @@ def inputs(repo, db, slot):
     events = []
     ready = None
     last = 0
-    if board.is_file():
+    if not frozen and board.is_file():
         with closing(sqlite3.connect(board.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as tickets:
             tickets.execute("BEGIN")
             # A new board can exist briefly before the worker initializes the schema.
@@ -77,7 +82,8 @@ def inputs(repo, db, slot):
                     events = [dict(row) for row in tickets.execute(
                         "SELECT seq, ticket, action, owner, note FROM events WHERE " + condition +
                         " AND action IN ('checkpoint','release','close') ORDER BY seq", (start,))]
-    db.execute("INSERT OR REPLACE INTO scans(slot, head, event_id) VALUES(?,?,?)", (slot, head, last))
+    if not frozen:
+        db.execute("INSERT OR REPLACE INTO scans(slot, head, event_id) VALUES(?,?,?)", (slot, head, last))
     result = {"previous_head": previous[0] if previous else None, "head": head, "handoffs": events}
     if (Path(repo) / "graph" / "research-tree.html").is_file():
         if mode == "audit":
