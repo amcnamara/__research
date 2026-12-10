@@ -1,5 +1,7 @@
 # Research state
 
+Polynomial fixed libraries of bipartite hosts with at most nd edges cover all rank-one-defect boards by blind saturation exactly when d=Ω(n/log n). Requiring an actually installed near-matching instead gives n−d=O(log n), with an explicit library. [Density theorem and original words](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
+
 On the measured SAT prism, every noncover has at least two extra energy units on a matching YES. Separate queries to one 60-name signed parity at a time suffice to recover a cover for any fixed sampling error below one half. One additional measured lane transfers the same result to one raw Boolean site. Untouched free bits on the original whole-bundle instances are exactly fair. The sampling premise remains open. [Proof and numbered words](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)
 
 On each successful registered signed SAT lift, independent bipartite entanglement between arbitrarily distant exterior sites and fair joint local measurements give passage probability at most twice exp(−4.4236 × 10⁻¹⁶ P). Independent multipartite states on incidence forests obey the measured sixty-site entropy inequality and retain the positive 1.023286290 × 10⁻⁹ mean margin. Both small original printers scored 327/335 versus 338/344 after a change of measurement signs, with an earlier passing word of loss zero in both orientations. [Proof, assumptions and original scores](branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)

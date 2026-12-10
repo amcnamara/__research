@@ -12796,3 +12796,7 @@ branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md	036
 experiments/check_entangled_source_covers_on_registered_sat_stars.py	036
 decision/testing-entangled-source-covers-on-fixed-signed-sat-stars	036
 passage/95612643c3dcef47	036
+branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md	040
+experiments/check_sparse_public_host_libraries_for_hall_words.py	040
+lean/AvoidingHolesInHallSupportRectangles.lean	040
+decision/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word	040

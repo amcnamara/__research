@@ -1,5 +1,7 @@
 # Research strategy
 
+A maximal deficient graph is complete outside one Hall rectangle. On a random rectangle of widths k+1 and n−k, a covering host must match a specified k-set of columns into the k+1 rows. This prices public advice even allowing every compatible near-matching. The second moment of the permanent gives the matching probabilistic upper at the polynomial threshold. [Proof and true-installation comparison](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
+
 Test a proposed local sampler on the prefix of the incident triples at one element. Constant accuracy below one half suffices when the input permits adaptive pruning and a new measured prism on each call. A one-site version requires the extra lane measurement; a fair bit reaches exactly one-half error on every input. [Reduction and finite controls](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)
 
 For a proposed fair quantum source on a fixed signed SAT lift, first inspect the sites reached by each source. Pair sources have an exponential passage bound at arbitrary distances. Forest-supported multipartite sources have a computable loss floor even when several sites jointly measure shares from different states. To extend witness coverage, examine information or communication outside these hypotheses and compare the complete signed word with the existing constructor. [Source model and graph-cover argument](branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)
