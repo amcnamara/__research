@@ -66,11 +66,8 @@ def block_reference_failures(c, n, blocks):
     return no_row, no_col, no_edge
 
 
-def square_cut(n, blocks):
-    """All n² raw permissions are inputs, including all entries outside the public blocks."""
-    c = GateList(n*n)
-    unseen, no_sink, no_back = block_reference_failures(c,n,blocks)
-
+def cut_from_reference_failures(c, n, unseen, no_sink, no_back):
+    """Compile the full Hall word given positive absence rails for a nonempty reference family."""
     def outside_columns(rows):
         return [c.fold(8,(c.either(rows[i],n*i+j) for i in range(n)),1) for j in range(n)]
 
@@ -89,3 +86,9 @@ def square_cut(n, blocks):
         counts, _ = sorted_counts(c,selected[:i]+selected[i+1:])
         vertices.append((yes,counts[n+1]))
     return CutProgram(c,tuple(range(n*n)),decision,tuple(vertices))
+
+
+def square_cut(n, blocks):
+    """All n² raw permissions are inputs, including all entries outside the public blocks."""
+    c = GateList(n*n)
+    return cut_from_reference_failures(c,n,*block_reference_failures(c,n,blocks))
