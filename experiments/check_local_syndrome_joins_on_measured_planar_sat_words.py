@@ -1,7 +1,6 @@
 """Exact local and inherited all-syndrome comparisons on the same measured cyclic SAT laws."""
 
 from fractions import Fraction
-from itertools import product
 from random import Random
 
 import networkx as nx
@@ -61,6 +60,11 @@ def main():
     # All three original local bits equal one for displayed syndrome 100.
     model = LocalMeasuredMinima(law,columns((a^b,b^c,a^b^c),law.N),4)
     assert model.measure()[4][0] == law.floor+3
+    # Whole measurements involving only port spins require no internal rank budget.
+    port_rows = [3 << (4*cell) for cell in (0,2,4)]
+    port = LocalMeasuredMinima(law,columns(port_rows,law.N),7)
+    unrestricted = MeasuredSpinMinima(law,columns(port_rows,law.N),3)
+    assert max(port.local_ranks) == 0 and port.measure()[7] == unrestricted.measure()[7]
 
     rng = Random(8925)
     for graph in (nx.MultiGraph([(0,1)]*3), disconnected_class()):

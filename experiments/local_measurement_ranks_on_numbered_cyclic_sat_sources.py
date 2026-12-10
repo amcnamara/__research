@@ -112,12 +112,12 @@ class LocalMeasuredMinima:
     def component(self, piece, part, edges):
         old_mask = sum(1 << v for v in part.nodes)
         sites = old_mask | sum(interior_sites(self.law, j) for j in edges)
-        rank = len(self.basis(sites))
+        ports = self.ports[piece]
+        port_mask = sum(1 << v for v in ports) & old_mask
+        rank = len(self.basis(sites & ~port_mask))
         self.local_ranks.append(rank)
         component = ContractedComponent(self, part, edges, rank)
         self.components.append(component)
-        ports = self.ports[piece]
-        port_mask = sum(1 << v for v in ports) & old_mask
         words = [sum(((state >> bit) & 1) << v for bit, v in enumerate(ports)) & port_mask
                  for state in self.sizes[piece]]
         table = {(state,): component.measure(port_mask, word) for state, word in enumerate(words)}
