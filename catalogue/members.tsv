@@ -13066,3 +13066,13 @@ passage/d5d1d4911119e740	947
 experiments/check_compatible_exception_weights_on_numbered_prism_graphs.py	947
 decision/sampling-numbered-prism-words-after-conditioning-on-exceptional-vertices	947
 passage/c50a4030e3923bb8	947
+decision/certifying-both-sat-passage-signs-on-sparse-walls-with-connected-phase-footprints	947
+decision/which-physical-name-parities-reveal-a-measured-sat-spin	947
+experiments/check_positive_correlated_vacancies_at_quarter_error.py	947
+lean/PositiveVacanciesAfterNamedReadings.lean	947
+passage/3ed1d296b8cc489e	947
+passage/43c161cd599586ae	947
+passage/72cfaaf91bcaca36	040
+decision/decide-sat-from-the-xor-of-two-unmeasured-planar-sat-names	947
+decision/sample-bipartite-perfect-matchings-from-signed-prism-ports	947
+decision/when-uncertain-reference-votes-price-a-signed-prism-majority	947
