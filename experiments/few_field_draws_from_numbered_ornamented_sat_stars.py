@@ -321,11 +321,11 @@ class FewFieldReference(BufferedBundleWords):
 
 
 class NumberedFewFieldSAT:
-    """The caller supplies the original clauses; the center count follows from the vertex inventory."""
+    """Use original clauses or their signed native parse. Infer center count from the site inventory."""
     reference = FewFieldReference
 
     def __init__(self,printed):
-        self.native = LastCellNativeWords(printed)
+        self.native = printed if isinstance(printed, LastCellNativeWords) else LastCellNativeWords(printed)
         sites = len(self.native.sites)
         count,remainder = divmod(sites,120)
         if remainder or not count:

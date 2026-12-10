@@ -37,6 +37,13 @@ def identical_vote_coin(positive, negative, fair=0):
     return (Fraction(1, 2) + endpoint)/2
 
 
+def identical_majority_bit(positive, negative, fair, rng):
+    rate = identical_vote_coin(positive, negative, fair)
+    precision = 8*(positive+negative+fair)+6
+    threshold_numerator = (rate.numerator << precision)//rate.denominator
+    return int(rng.getrandbits(precision) < threshold_numerator)
+
+
 @dataclass
 class EndpointCensus:
     printed: object
@@ -116,3 +123,75 @@ def partition_from_endpoints(graph, copies, samples, prepare, sample_bit):
         estimate /= reconstructed_vacancy(copies, means)
         remaining.remove_node(vertex)
     return estimate
+
+
+class PositiveVacancyReadout:
+    """Read balanced monotone functions of distinct old vacancies using an acquired unit graph."""
+
+    def __init__(self, graph, marks):
+        marks = tuple(marks)
+        if len(set(marks)) != len(marks) or any(v not in graph for v in marks):
+            raise ValueError("the positive readout requires distinct acquired vertex marks")
+        self.isolated = tuple(graph.degree[v] == 0 for v in marks)
+
+    def bit(self, readout, rng):
+        if rng.randrange(2):
+            return rng.randrange(2)
+        flags = tuple(rng.randrange(2) if isolated else 1 for isolated in self.isolated)
+        return int(readout(flags))
+
+    def majority(self, rng):
+        if len(self.isolated) % 2 != 1:
+            raise ValueError("the simple majority coin requires odd arity")
+        if all(self.isolated):
+            return rng.randrange(2)
+        return int(rng.randrange(4) != 0)
+
+
+class AcquiredPositiveQueries:
+    """Audit several named mark lists against one recovered, unit-activity graph."""
+
+    def __init__(self, reader, ref, observations):
+        from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
+        from reading_independent_set_laws_from_numbered_prism_measurements import PrismConflictLaw
+
+        fiber = NamedParityFiber(reader.native, ref, observations)
+        model = PrismConflictLaw(ref.spins, fiber.columns, fiber.target)
+        if any(w != 1 for w in model.activity):
+            raise ValueError("the projected graph has nonunit activity")
+        if (1 << (model.size+1))*fiber.logical_count*ref.spins.q >= 1:
+            raise ValueError("the thermal envelope is too large for the quarter-error proof")
+        self.native, self.ref, self.graph = reader.native, ref, model.graph
+        self.descriptors = {}
+        for edge, (marker, ids) in enumerate(model.blocks):
+            for j, feature in enumerate(ids):
+                group, sign = model.group_of[feature]
+                if group is not None:
+                    mask = sum(1 << (model.law.n+12*edge+b) for b,tag in enumerate(marker) if tag == 1<<j)
+                    self.descriptors[mask] = group, sign ^ model.occupied[group]
+
+    def read(self, taps):
+        from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
+
+        marks = []
+        for tap in taps:
+            probe = NamedParityFiber(self.native, self.ref, (tap,))
+            if probe.lanes or len(probe.logical) != 1:
+                raise ValueError("the argument does not identify one graph feature")
+            _, mask, rhs = probe.logical[0]
+            if mask not in self.descriptors:
+                raise ValueError("the argument is outside the decoded feature list")
+            group, vacancy_sign = self.descriptors[mask]
+            if self.graph.degree[group] and rhs != vacancy_sign:
+                raise ValueError("a nonisolated argument has occupation polarity")
+            marks.append(group)
+        return PositiveVacancyReadout(self.graph, marks)
+
+
+def numbered_positive_readout(printed, pins, observations, taps, *, weight=None):
+    from few_field_draws_from_numbered_ornamented_sat_stars import NumberedFewFieldSAT
+
+    reader = NumberedFewFieldSAT(printed)
+    frame = reader.read_pins(pins)
+    ref = reader.condition(frame) if weight is None else reader.condition(frame, weight)
+    return AcquiredPositiveQueries(reader, ref, observations).read(taps)

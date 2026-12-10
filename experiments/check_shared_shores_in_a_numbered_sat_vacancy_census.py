@@ -17,7 +17,7 @@ from check_cut_observables_on_disjoint_sat_name_pairs import bits, received_bund
 from check_few_field_draws_from_original_numbered_sat_stars import physical_pins
 from check_original_vertices_after_uniform_planar_sat_buffer_sampling import local_prices
 from constructing_failure_cells import reduce_rows
-from degree_one_calibrators_for_a_signed_prism_vacancy_census import calibrated_ports, endpoint_arguments
+from degree_one_calibrators_for_a_signed_prism_vacancy_census import AcquiredPositiveQueries, calibrated_ports, endpoint_arguments
 from few_field_draws_from_numbered_ornamented_sat_stars import NumberedFewFieldSAT
 from hot_rows_and_cold_hard_equations_on_the_genuine_sat_restriction import COLD_CELL
 from included_rows_at_one_common_sat_temperature import grid_weight
@@ -223,7 +223,8 @@ def original(decorated):
     rich,_=triangle_rich_cubic(source.prism)
     case=independent_set_print(rich,decorated,repeats=1,seed=911123+int(decorated))
     pins=physical_pins(case,case.frame(0,Random(381915)))
-    reader=NumberedFewFieldSAT(case.native.printed)
+    # The fixture already ran LastCellNativeWords on the original numbered triples.
+    reader=NumberedFewFieldSAT(case.native)
     power=2*len(rich)+31
     ref=reader.condition(reader.read_pins(pins),grid_weight(COLD_CELL)**power)
     raw=RawArguments(reader,ref,pins)
@@ -270,6 +271,28 @@ def original(decorated):
         assert numbers[0]-numbers[1]>Fraction(1,2)+2*2**ref.spins.N*ref.spins.q
         print("real calibration edge, two shore masses, affine phases and minimizing phases, joint rates, native loss",
               calibration,tuple(enum.shore_counts),len(enum.phases),len(enum.grounds),numbers,loss,flush=True)
+        if not calibration:
+            positive=pack_census(job,case,pins,(0,1,2)).vacancies
+            acquired=AcquiredPositiveQueries(reader,ref,obs)
+            arm=acquired.read(positive)
+            assert arm.isolated==(False,False,False)
+            class FixedTicket:
+                def __init__(self, value):
+                    self.value=value
+                def randrange(self, upper):
+                    assert 0 <= self.value < upper
+                    return self.value
+            assert [arm.majority(FixedTicket(v)) for v in range(4)]==[1,1,1,0]
+            assert rate(enum.table(positive),2)==Fraction(49,65)
+            assert rate(enum.table(positive),2)!=Fraction(64*33**2+2*64*33*32+33**2,65**3)
+            for bad,msg in ((positive[:1]*3,"distinct"),((positive[0],(positive[1][0],positive[1][1]^1),positive[2]),"polarity")):
+                try:
+                    acquired.read(bad)
+                except ValueError as e:
+                    assert msg in str(e)
+                else:
+                    raise AssertionError("a false raw-name promise was accepted")
+            print("one correlated star, positive majority rate and graph-aware coin",Fraction(49,65),Fraction(3,4),flush=True)
     # Actual registered argument construction with one original endpoint and four real calibration edges.
     job,targets,refs=calibrated_ports(nx.path_graph(2),1,1,prism_side=len(source.prism)//2)
     family=endpoint_arguments(job,case,pins,targets,refs)
