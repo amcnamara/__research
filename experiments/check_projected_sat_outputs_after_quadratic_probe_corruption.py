@@ -164,6 +164,49 @@ def whole_law():
               'weighted corruption',Fraction(1, 2 * fiber),flush=True)
 
 
+def affine_fiber_norm_control():
+    rng = Random(1403)
+    cases = 0
+    for width in range(2, 8):
+        size = 1 << width
+        for dimension in range(1, width):
+            for _ in range(5):
+                directions = []
+                space = {0}
+                while len(directions) < dimension:
+                    step = rng.randrange(1, size)
+                    if step not in space:
+                        directions.append(step)
+                        space |= {v ^ step for v in space}
+                offset = rng.randrange(size)
+                fiber = [offset ^ v for v in space]
+                errors = rng.sample(range(size), size // 4)
+                coset = {v: tuple(dot(v, step) for step in directions) for v in errors}
+                blocks = {}
+                for v in errors:
+                    blocks.setdefault(coset[v], []).append(v)
+                for v in errors:
+                    for w in errors:
+                        gram = sum(character(b, v ^ w) for b in fiber)
+                        block = len(fiber) * character(offset, v ^ w) if coset[v] == coset[w] else 0
+                        assert gram == block
+                largest = max(blocks.values(), key=len)
+                image = [sum(character(offset ^ b, v) for v in largest) for b in fiber]
+                attained = Fraction(sum(y * y for y in image), size * len(largest))
+                assert attained == Fraction(len(fiber) * len(largest), size)
+                cases += 1
+
+    fiber = range(4)
+    norms = []
+    for errors in (range(0, 64, 4), range(16)):
+        blocks = [[v for v in errors if v % 4 == t] for t in fiber]
+        largest = max(blocks, key=len)
+        image = [sum(character(b, v) for v in largest) for b in fiber]
+        norms.append(Fraction(sum(y * y for y in image), 64 * len(largest)))
+    assert cases == 105 and norms == [1, Fraction(1, 4)]
+    print('affine fiber norm', cases, 'Gram matrices and attaining vectors, equal-size errors', norms, flush=True)
+
+
 def received_coarsening():
     raw = permuted(two_address_formula(8, 158, 115, [(-1,2)]), 417832)
     read = DamagedPlaneFile(raw, True, False)
@@ -191,6 +234,7 @@ if __name__ == '__main__':
     extremes()
     local_cosets()
     whole_law()
+    affine_fiber_norm_control()
     received_coarsening()
     received(12, 2935, 3582, [(-1,2),(-3,4)], 295841, common_zero=True)
     received(8, 158, 115, [(-1,2)], 417832, ambiguous=True)
