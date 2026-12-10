@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947 now recovers a native SAT word from the full disjoint phase basis when the phases have connected physical footprints. Every fixed host width permits exact minimization. The planar band method gives an additive certificate charging each table's actual depth span and oscillation while all equations remain enforced. Adjacent signed relays realize nonplanar interactions with unbounded logical width even after twin contraction. [Source, physical scores and input model](../branches/native-sat-words-from-connected-measured-phase-footprints.md)
+
 When the measured original prisms give a bipartite graph of twice-used exact-one ports, its weighted perfect matchings supply full named samples at inverse-polynomial accuracy. [Recovery, normalization and thermal verification](../branches/sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md)
 
 The two marked corners of a spherical bare Hall input meet on one successful alternating orbit exactly when the primal and complementary dual connections both hold. Their common blocks factor independently and one-sided blocks use ordinary terminal reliability. [Counting reduction, Lean lemma and full-word sampler](../branches/sampling-off-face-hall-completions-from-primal-and-dual-connectivity.md)
