@@ -16,6 +16,7 @@ class EnergyMask:
     certified: frozenset
     unseen_weight: Fraction
     exceptional_bound: int
+    method: str
 
     @property
     def union_bound(self):
@@ -129,11 +130,11 @@ class EnergySeparatedReports:
         self.finder.reads['independent column-weight trials'] += trials
         return {u: Fraction(value,trials) for u,value in totals.items()}
 
-    def acquire(self, q, incidence, rho, failure, rng):
+    def acquire(self, q, incidence, rho, failure, rng, *, use_complete_first=True):
         if q < 0 or incidence < 1 or not 0 < rho <= 1 or not 0 < failure < 1:
             raise ValueError('invalid exceptional count, incidence, mass, or confidence')
         if not q:
-            return EnergyMask(frozenset(),frozenset(),Fraction(),0)
+            return EnergyMask(frozenset(),frozenset(),Fraction(),0,'empty')
         base_floor = Fraction(rho)/4
         cut = base_floor / (64*max(2,incidence)**2)
         pool_size = ceil(4/cut**2)
@@ -151,9 +152,23 @@ class EnergySeparatedReports:
             if len(certified) > q:
                 raise ValueError('too many columns exceed the ordinary energy bound')
             if len(certified) == q:
-                return EnergyMask(frozenset(certified),frozenset(certified),Fraction(),q)
+                return EnergyMask(frozenset(certified),frozenset(certified),Fraction(),q,'energy saturation')
+            tables = self.finder.tables
+            n = 1 << self.width
+            if (use_complete_first and theta <= Fraction(1,8)
+                    and sum(first for first,_ in tables.cached) == n):
+                counts = {}
+                for y in range(n):
+                    for u in tables.full_row(True,y):
+                        counts[u] = counts.get(u,0) + 1
+                exceptional = frozenset(u for u,count in counts.items() if count > incidence)
+                if len(exceptional) > q:
+                    raise ValueError('the complete first table exceeds the exceptional count')
+                self.finder.reads['already paid first-row census'] += n
+                return EnergyMask(exceptional,exceptional,Fraction(),len(exceptional),'complete first census')
             if theta <= final_theta:
-                return EnergyMask(frozenset(keep|certified),frozenset(certified),(q-len(certified))*theta,q)
+                return EnergyMask(frozenset(keep|certified),frozenset(certified),(q-len(certified))*theta,
+                                  q,'residual energy')
             theta /= 2
 
     def high_labels(self, mask, first_rows, second_rows, rho, incidence, rng, *,

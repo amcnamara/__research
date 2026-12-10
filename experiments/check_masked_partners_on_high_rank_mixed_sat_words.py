@@ -137,5 +137,6 @@ if __name__ == '__main__':
     trial(8,158,7,521489)
     trial(8,158,7,521489,conflict=False,replay_unmasked=False,specialized=False,prior_cap=False)
     trial(8,158,7,521489,conflict=False,negate=True,replay_unmasked=False,specialized=False,prior_cap=False)
-    trial(8,158,7,521489,broken=True,specialized=False)
+    trial(8,158,7,521489,broken=True,specialized=False,replay_unmasked=False)
     trial(8,158,7,521489,broken='four',specialized=False)
+    trial(12,2935,51,649352,replay_unmasked=False,prior_cap=False)
