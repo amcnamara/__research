@@ -12952,3 +12952,7 @@ experiments/check_signed_clause_query_prices_for_a_fixed_hall_candidate.py	159
 experiments/check_one_coherent_pair_read_on_complete_signed_hall_inputs.py	159
 decision/the-original-clause-query-price-of-testing-a-hall-candidate-distance	159
 passage/29579c9c0c90572d	159
+branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md	040
+experiments/planar_reliability_from_bare_hall_permissions.py	040
+experiments/check_fair_bare_hall_mass_on_recovered_planar_rotations.py	040
+decision/sampling-successful-bare-hall-completions-from-recovered-planar-reliability	040

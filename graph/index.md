@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Bare Hall choices on a recovered plane rotation have precisely the two-terminal reliability law when their marked corners share a face. A relative estimator yields a conditional sampler, while exact fair counting is #P-complete. [Raw access, countercontrols and named words](../branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
+
 Family 159. Every clock swap changes eight raw clause signs. The named row oracle gives parity at a cost of L classical reads or ceil(L/2) coherent reads. Even the succinct one-mark subfamily requires unstructured search from rows. Cumulative parity reconstructs every original bit on the same family. [Exact queries and physical outputs](../branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)
 
 A disjoint matching on free SAT names can prescribe a uniform independent-set projection at the unchanged prism floor. Arbitrary unary physical pins have an expected-polynomial exact sampler even when they exclude both original shores. [Conditional law and native scores](../branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)

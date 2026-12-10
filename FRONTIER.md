@@ -1,5 +1,7 @@
 # Research frontier
 
+Relative-error access to the successful mass on the recovered common-face bare class is already classically available. Exact counting on those same inputs would carry a different conditional implication. Off-face and positive-genus examples invalidate the connectivity evaluation without the input test. [Exact and approximate scopes](branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
+
 **December 10 ordinary flexible handback.** A matching of 360 raw pairs on 720 distinct names retained the original −96 floor on both numbered prism layouts. One omitted pair in each saturated component restored the unconditioned spin law. Sixty unary pins raised the floor to −95, with 6,198,727,824 logical minimizing words obtained by a width-four computation. The complete quantum sampling equivalence already holds at width two in the physical observations. [Experiment and proof](branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
 
 ## December 10, 18:45 UTC · Ticket reserve

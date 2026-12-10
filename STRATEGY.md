@@ -1,5 +1,7 @@
 # Research strategy
 
+Recover the two cuts, dart rotation and marked faces from the actual permissions before using a planar reliability estimate for Hall completion. Conditional edge deletion and contraction return named successful matchings even at exponentially small mass. [Received-word sampler](branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliability.md)
+
 Charge original row access using the eight disjoint switch signs per two-lane swap. The parity method and the search hybrid apply even with free access to the candidate. For transfer to ordinary SAT, use randomized isolation on the zero-or-one succinct circuits. A BQP algorithm inspecting their descriptions remains the missing step. [Two-lane clock and physical query test](branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)
 
 For disjoint pairs of measured names, build the multigraph of the thirty-name bundles. Only components with every lane paired impose an XOR on logical spins. Each saturated component supplies one independent equation. If every component has an uncovered name, draw the original spins directly and solve the naming constraints once. [Exact ranks, counts and signed controls](branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
