@@ -57,15 +57,19 @@ class CoverParities:
 
 def tune_cutoff(graph, order, system):
     """Choose a thick prefix and at most three inactive zero bits without solving the cover."""
+    return tune_additive_cutoff(graph, order, system.size, system.pairs, system.elements // 3)
+
+
+def tune_additive_cutoff(graph, order, active, constant_ones, target):
+    """Calibrate the registered native threshold for inactive padding and a priced integer feature sum."""
     n = len(graph)
     if len(order) != n or set(order) != set(graph) or set(dict(graph.degree()).values()) != {3}:
         raise ValueError("expected an order of the free cubic graph")
     strength = 2 * n + 31
     pivots = (7 * strength + 6) * n // 2
     cutoff = Fraction(45 * pivots, 16 * strength)
-    q = system.elements // 3
-    candidate = 9*n - 2*(system.size - system.pairs) + 2*q
-    if candidate >= cutoff or n - system.size < 3:
+    candidate = 9*n - 2*(active - constant_ones) + 2*target
+    if candidate >= cutoff or n - active < 3:
         raise ValueError("the source needs more freely available padding bundles")
     thick = set()
     for v in order:
@@ -74,7 +78,7 @@ def tune_cutoff(graph, order, system):
         if candidate >= cutoff:
             zeros = (candidate - cutoff) // 2 + 1
             assert 1 <= zeros <= 3 and candidate - 2*zeros < cutoff <= candidate - 2*zeros + 2
-            return thick, zeros, candidate - 2*zeros - 2*q
+            return thick, zeros, candidate - 2*zeros - 2*target
     raise ValueError("the all-thick endpoint is too cheap on this source")
 
 
