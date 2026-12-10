@@ -18,6 +18,7 @@ class ForwardPartnerReader:
             raise ValueError('a positive first-column incidence is required')
         self.width = width
         self.incidence = incidence
+        self.omitted = frozenset()
         self.tables = ConditionalPhaseLists(width, first_bit, second_bit)
         self.reads = Counter()
         self.first_row = cache(self._first_row)
@@ -53,7 +54,12 @@ class ForwardPartnerReader:
                 raise ValueError('a permutation inverse applies only to incidence one')
             return self.bounded_sample(first_shift, second_shift, threshold, failure, rng)
         y = rng.getrandbits(self.width)
+        return self.sample_row_character(y, first_shift, second_shift, threshold, failure, rng, inverse)
+
+    def sample_row_character(self, y, first_shift, second_shift, threshold, failure, rng, inverse=None):
         u, phase = self.first_row(y)
+        if not phase:
+            return 0
         target = u ^ first_shift
         def product(v):
             return self.tables.sign(False,u,v) * self.tables.sign(False,target,v ^ second_shift)
@@ -82,6 +88,8 @@ class ForwardPartnerReader:
             columns = [u for u,g in self.tables.full_row(True,y).items() if abs(g) >= cut]
         else:
             columns = list_scalar(self.width, lambda x, _: first(x), cut, local_failure, rng, exact=True)
+        if self.omitted:
+            columns = [u for u in columns if u not in self.omitted and (u ^ w) not in self.omitted]
         if not columns:
             return 0
         u = rng.choice(columns)
@@ -131,7 +139,8 @@ class ForwardPartnerReader:
     def small_exact_labels(self, rows, offset, rho):
         n = 1 << self.width
         intermediate = fwht(self.tables.sign(True,y,x) for x in range(n) for y in range(n))
-        gated = (value * self.tables.sign(False,i//n,i%n) for i,value in enumerate(intermediate))
+        gated = (0 if i//n in self.omitted else value * self.tables.sign(False,i//n,i%n)
+                 for i,value in enumerate(intermediate))
         sums = Counter()
         first_rows = [w for w,_ in rows]
         second_rows = [t for _,t in rows]
