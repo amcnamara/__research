@@ -12732,3 +12732,8 @@ experiments/check_merged_phase_reports_on_signed_sat_formulas.py	2200
 lean/AffineSliceFourierMass.lean	2200
 decision/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables	2200
 passage/5ef0bad50c04604a	2200
+branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md	040
+experiments/two_uninverted_opposite_arcs_for_named_matching_certificates.py	040
+experiments/check_two_uninverted_arcs_on_installed_matching_hosts.py	040
+lean/OppositeArcsOnInstalledHosts.lean	040
+decision/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host	040

@@ -1,5 +1,7 @@
 # Research state
 
+A cyclic nine-permission matching host has exact shared-NOT cost three for rising free fields and four for zero fields or a falling tag. A side-twelve subhost retaining 129 of 133 independent permissions now has exact rising-free cost seven. The positive word and the negative proof were checked on the original nine-port prints. [Circuit and tests](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
+
 A forward classical reader now recovers heavy merged SAT reports on an exponentially large measured fiber when the first Fourier rows share at most q unknown columns and their second signs are sufficiently close to quadratics. On 76,781 clauses, 128 dispersed sign errors left the satisfying report with probability 3969/4096. Clustering the same errors gave it zero probability. The structural SAT reader and a direct phase-probe method also solve the file. [Theorem and literal comparison](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
 
 ## December 10, 17:00 UTC · December 9 final publication

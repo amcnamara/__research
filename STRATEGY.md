@@ -1,5 +1,7 @@
 # Research strategy
 
+For a joint path and Hall report, a fixed set of unresolved positive permissions admits a positive selector precisely when every residual decision is constant or a single raw bit. On a dense installed host only two opposite internal arcs can be left unresolved together. A seven-NOT attempt for the full side-twelve input now needs a different shared computation. [Proof of necessity and explicit sufficiency](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
+
 Use the measured affine coset when a projected witness is distributed over many fine outcomes. With a common bounded Fourier support, random restrictions of a fitted dual-sign table find the coarse label with polynomially many forward queries. The word completer and the class of formulas supplying these signs still determine the SAT consequence. [Acquisition and completion](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
 
 For observed planar SAT words, eliminate the unmeasured name coordinates before charging the number of logical parity checks. A rank-$d$ condition increases each fixed-port minimum by at most $5d$, giving a contraction cover for the measured sector. On the inserted-diamond grids every ordering of the original affine rows has growing width. Native witness passage remains a separate obligation. [Conditional construction and matched controls](branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md)

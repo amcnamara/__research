@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Leaving both directions of one internal pair raw closes the nine-port cyclic threshold for joint matching and Hall witnesses. A fixed three-arc set already admits an AND or OR section on the dense host, which forces a named-bit decrease. [Dependency on the original path and Hall bracket](../branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
+
 Family 2200. The coset norm for damaged quadratic signs prices the change in the mass of a measured report. A random restriction then finds its unknown label from forward signs, and a bounded common frequency support controls the first-register rank. Lean verifies the exact slice mass under arbitrary linear maps. [Theorem and received SAT comparison](../branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
 
 - [Conditional measured SAT parities](../branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md) extends [cyclic ports](../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md) to arbitrary measured exterior XORs. An old or interior spin costs at most five to flip. That bound keeps the local contractions valid at every requested syndrome and supports exact conditioned draws on mixed grid rings.
