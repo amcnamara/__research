@@ -12695,3 +12695,8 @@ experiments/check_projected_sat_outputs_after_quadratic_probe_corruption.py	2200
 lean/TranslatedQuadraticSignVotes.lean	2200
 decision/recovering-projected-sat-words-after-corrupting-the-quadratic-sign-probes	2200
 passage/6dd78bc0d4b1bda4	2200
+branches/joint-hall-and-matching-words-on-an-installed-augmenting-path-host.md	040
+experiments/joint_words_on_an_installed_augmenting_path_host.py	040
+experiments/check_joint_words_on_an_installed_augmenting_path_host.py	040
+lean/InstalledAugmentingPathCertificates.lean	040
+decision/joint-hall-and-matching-words-on-an-installed-augmenting-path-host	040
