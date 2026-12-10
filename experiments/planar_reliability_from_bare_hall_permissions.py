@@ -1,7 +1,6 @@
 """Recover the two marked ribbon corners and sample informative public square matchings."""
 
 from fractions import Fraction
-from math import ceil, log2
 
 from blind_hall_coverage_on_a_fixed_square_support import square_blocks
 from blind_square_completions_on_components_of_four_vertices import edge_mask, missing_edges
@@ -78,6 +77,46 @@ def possible(vertices,edges,source,sink):
                 reached.add(v)
                 pending.append(v)
     return sink in reached
+
+
+def dyadic_bits(ratio):
+    """Least nonnegative bit count b with 2**b >= the positive rational ratio."""
+    ratio = Fraction(ratio)
+    bits = max(0, ratio.numerator.bit_length() - ratio.denominator.bit_length())
+    return bits + int((ratio.denominator << bits) < ratio.numerator)
+
+
+def connected_edge_state(vertices, edges, source, sink, rng, estimator, epsilon):
+    """Sample the labelled fair edge bits conditional on a terminal connection."""
+    if not 0 < epsilon < 1:
+        raise ValueError("epsilon must lie strictly between zero and one")
+    if not possible(vertices,edges,source,sink):
+        return None
+    if not edges:
+        return 0
+    epsilon = Fraction(epsilon)
+    prefix = []
+    bits = dyadic_bits(8*len(edges)/epsilon)
+    delta = epsilon/(16*len(edges))
+    while len(prefix) < len(edges):
+        branches = [contracted(vertices,edges,source,sink,prefix+[b]) for b in (0,1)]
+        valid = [possible(*graph) for graph in branches]
+        if not any(valid):
+            raise ValueError("lost a feasible conditioned prefix")
+        if not all(valid):
+            prefix.append(int(valid[1]))
+            continue
+        weights = []
+        for graph in branches:
+            if graph[2] == graph[3]:
+                weights.append(Fraction(1))
+            else:
+                estimate = Fraction(estimator(*graph,delta,delta))
+                weights.append(max(Fraction(0),min(Fraction(1),estimate)))
+        total = sum(weights)
+        ratio = weights[1]/total if total else Fraction(1,2)
+        prefix.append(int(rng.getrandbits(bits)*ratio.denominator < (1 << bits)*ratio.numerator))
+    return sum(b << e for e,b in enumerate(prefix))
 
 
 class BareHallReliability:
@@ -178,27 +217,5 @@ class BareHallReliability:
             raise ValueError(self.reason)
         if self.constant is not None:
             return self.named(rng.getrandbits(self.h)) if self.constant else None
-        if not possible(self.vertices,self.edges,self.source,self.sink):
-            return None
-        prefix = []
-        bits = ceil(log2(8*self.h/epsilon))
-        delta = epsilon/(16*self.h)
-        while len(prefix) < self.h:
-            branches = [contracted(self.vertices,self.edges,self.source,self.sink,prefix+[b]) for b in (0,1)]
-            valid = [possible(*graph) for graph in branches]
-            if not any(valid):
-                raise ValueError("lost a feasible conditioned prefix")
-            if not all(valid):
-                prefix.append(int(valid[1]))
-                continue
-            weights = []
-            for graph in branches:
-                if graph[2] == graph[3]:
-                    weights.append(Fraction(1))
-                else:
-                    estimate = Fraction(estimator(*graph,delta,delta))
-                    weights.append(max(Fraction(0),min(Fraction(1),estimate)))
-            total = sum(weights)
-            ratio = weights[1]/total if total else Fraction(1,2)
-            prefix.append(int(rng.getrandbits(bits)*ratio.denominator < (1 << bits)*ratio.numerator))
-        return self.named(sum(b << e for e,b in enumerate(prefix)))
+        state = connected_edge_state(self.vertices,self.edges,self.source,self.sink,rng,estimator,epsilon)
+        return None if state is None else self.named(state)
