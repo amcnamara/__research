@@ -12700,3 +12700,5 @@ experiments/joint_words_on_an_installed_augmenting_path_host.py	040
 experiments/check_joint_words_on_an_installed_augmenting_path_host.py	040
 lean/InstalledAugmentingPathCertificates.lean	040
 decision/joint-hall-and-matching-words-on-an-installed-augmenting-path-host	040
+decision/optimal-common-point-labels-on-the-deficient-42-cell-sat-source	1794
+decision/measure-pure-sign-recovery-in-one-prescribed-planar-sat-parity-sector	947
