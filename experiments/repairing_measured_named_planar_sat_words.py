@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from canceling_unobserved_star_components_in_activity_polynomials import indices
-from named_parities_on_observed_planar_sat_fibers import NamedParityFiber, impose, physical_checks
+from named_parities_on_observed_planar_sat_fibers import NamedParityFiber, impose
 from pricing_observed_planar_sat_frames_at_the_native_verifier import ObservedFramePrices
 from random_column_bases_on_affine_sat import columns_of
 from synthesizing_pauli_clause_updates import parity
@@ -59,6 +59,22 @@ class MeasuredNativeRepair:
         self.rank = len(basis)
         if self.rank != len(self.fiber.lanes):
             raise ArithmeticError("the parity-preserving physical rank changed with the compensating lane")
+
+    def complementary_inventory(self):
+        """Check the signed extra quarter-R bound on the actual distinguished name of each star."""
+        repeats = self.reference.repeats
+        signs = {v: [dict(), dict()] for v in self.special}
+        for kind, groups, ends, weight in self.prices.tables:
+            if kind < 2:
+                for group, end in zip(groups, ends, strict=True):
+                    if group in self.special:
+                        mark = self.special[group]
+                        sign = next(s for v,s in end if v == mark)
+                        counts = signs[group][kind]
+                        counts[sign] = counts.get(sign,0) + weight
+        return all(len(free) == len(mixed) == 1 and set(free).isdisjoint(mixed) and
+                   sum(free.values()) == 3*repeats and sum(mixed.values()) == 2*repeats
+                   for free,mixed in signs.values())
 
     def repair(self, named=None):
         ref = self.reference

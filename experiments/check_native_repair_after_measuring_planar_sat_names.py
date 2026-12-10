@@ -34,6 +34,7 @@ def original(decorated):
                     if not cold.fiber.columns[v] and cold.law.energy(first^(1<<v)) > cold.floor)
     assert gap == 1
     solver = MeasuredNativeRepair(receiver,pins,evidence)
+    assert solver.complementary_inventory()
     repaired = []
     rows = []
     expected = []
@@ -46,6 +47,7 @@ def original(decorated):
         old = solver.prices.section(source)
         result = solver.repair(source)
         assert preserved(cold.ref,source,result.word) and check(result.word)
+        assert old == result.aligned and (old^result.word).bit_count() == 2
         costs = solver.prices.prices(result.word).actual
         assert all(x <= y for x,y in zip(costs,result.certificate,strict=True))
         assert len(result.flipped) <= result.rank == 2
