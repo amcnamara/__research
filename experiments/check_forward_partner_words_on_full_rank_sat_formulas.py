@@ -1,6 +1,7 @@
 """Compare forward-only and supplied-inverse readouts on the original signed SAT clauses."""
 from fractions import Fraction
 from functools import cache
+from itertools import permutations
 from random import Random
 
 from acquiring_merged_sat_words_from_damaged_quadratic_phases import MergedQuadraticReader
@@ -107,6 +108,22 @@ def null_product():
     print('zero partner coefficient', len(values),dict(reader.reads),dict(reader.tables.reads),flush=True)
 
 
+def inverse_sign_control():
+    n = 8
+    correct = [0] * (n//2 + 1)
+    total = 0
+    for p in permutations(range(n)):
+        true_sign_bit = p.index(0) & 1
+        for t in range(n//2 + 1):
+            # Query t even positions and guess odd on a full sequence of misses.
+            prediction = int(all(p[2*i] != 0 for i in range(t)))
+            correct[t] += prediction == true_sign_bit
+        total += 1
+    rates = [Fraction(count,total) for count in correct]
+    assert rates == [Fraction(1,2) + Fraction(t,n) for t in range(n//2 + 1)]
+    print('absolute pre-final sign',total,'permutations','full-slope accuracy',rates,flush=True)
+
+
 def same_report():
     m, a, p = 8, 158, 7
     reads = [PartnerFile(permuted(two_address_formula(m,a,17*p ^ change,[(-1,2)]),521489),damaged=False)
@@ -160,6 +177,7 @@ if __name__ == '__main__':
     run_case(8,158,7,521489,damaged=True)
     run_case(8,158,7,521489,damaged=False)
     null_product()
+    inverse_sign_control()
     same_report()
     run_case(12,2935,51,649352,damaged=True)
     run_case(8,157,12,521918,damaged=True,inconsistent=True)
