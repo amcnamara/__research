@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Every reference in a square-supported family is maximum on a deficient full input. Their common alternating closure gives the same Hall word with a cubic-size circuit; on h squares even the best static covering library can require 2^h arbitrary near-matchings. [Theorem, code and signed original comparison](../branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
+
 Family 159. An empty-source transcript for the n named matching entries and a fixed-mask decoder covers all isolated source assignments. A cyclic arrangement and a hub realize the corresponding local costs. The two-block SAT rectangle distinguishes emitting any mask, computing the canonical omitted cell, and verifying a supplied succinct mask. [Proof and original-file replay](../branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)
 
 - [Completing a SAT shift hidden by the measured phase law](../branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md) checks the December 10 merged affine reader. The parent’s quadratic fits and affine error budget feed a signed prefix estimator with an outside-column allowance. The raw shift comparators distinguish a projected report from its complete SAT word. Family 2200.

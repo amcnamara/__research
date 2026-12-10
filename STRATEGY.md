@@ -1,5 +1,7 @@
 # Research strategy
 
+To use a hidden near-matching, compute the absence of each possible exposed endpoint and backwards edge. At original deficiency one the reached sets agree for all actual references, so their alternating steps can be mixed. On two squares, using all occupied local edges instead changes the decision on 768 promised boards. [Positive gate construction and wrong signs](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
+
 Charge the assignment probes that write the empty input’s matching cells before using an arbitrary returned mask to decide source SAT. Cyclic groups attain the n-cell bound. A hub forces one fixed output bit and handles multiple occupied groups by a Hall word, while its entry predicate still evaluates group satisfiability. Source-polynomial evaluation of a padded prefix-group diagonal would already place SAT in BQP. [Proof, signed entries and literal checks](branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)
 
 For a merged phase report, trace the first register before charging an arbitrary outside-column mass. The resulting acquisition margin is \(\sqrt{\rho-\alpha}-2\sqrt d\). Use two independently sampled first indices in the signed prefix correlation. For a named witness, test the decoder on two low primaries with identical measurement laws and use direct formula signs when the phase oracle still carries their difference. [Forward prefix and completion tests](branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md)

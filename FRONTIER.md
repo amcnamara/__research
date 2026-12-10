@@ -1,5 +1,7 @@
 # Research frontier
 
+The square-support result acquires a Hall word at the optimal inversion budget even when the near-matching and its free endpoints are hidden. Extending the construction to an unrestricted public support requires small positive circuits for its reference marks, or a different way to use the charged inversions. [Sharp library and factorial comparisons](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
+
 The ordinary planar native-passage test closes at rank density $307/56$ for the registered cubic source. Odd half-bank parity and nested wrong matched lanes give an original clause obstruction approaching the sufficient bound. The separately selected successor concerns exact normalized sampling with many local logical equations. [Measured repair and sharp density](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
 **December 10 · Growing exterior neighborhoods.** The original signed loss and its second derivative rule out conditionally fair local proposals at every compiler radius with 4r+2 at most the removed cycle length. Independent tapes on the same small socket gave individual passes and misses, while signed pair integration returned 0/0. Arbitrary biased or nonlocal constructors remain available. [Exact floor and tail](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)

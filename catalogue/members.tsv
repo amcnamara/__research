@@ -12754,3 +12754,8 @@ lean/LocalSATMatchingMaskReads.lean	159
 decision/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment	159
 passage/8dddd0ebc89c38e7	159
 experiments/check_source_probes_after_any_original_matching_mask.py	159
+branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md	040
+experiments/hall_words_from_unlocated_matchings_in_public_squares.py	040
+experiments/check_unlocated_hall_words_on_public_square_supports.py	040
+lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean	040
+decision/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks	040
