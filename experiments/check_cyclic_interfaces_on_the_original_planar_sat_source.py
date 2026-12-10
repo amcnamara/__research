@@ -256,9 +256,18 @@ def growing():
         piece, = whole.join.pieces
         assert piece.sections[0].groups == ((),)
         width = piece.sections[0].charts[0].width
+        local_charts = [chart for block in law.join.pieces for component in block.components
+                        for section in component.sections for chart in section.charts]
+        whole_charts = piece.sections[0].charts
+        def stored(charts):
+            return sum(2*len(choices) for chart in charts for _, _, choices in chart.steps)
+        port_weights = sum(len(weights) for _, _, choices in law.join.steps for weights in choices.values())
         print("grid cycle height, length, sites, uncut, field, new/whole price, whole fill width",
               h, length, len(graph), law.uncut, min(field.bit_count(), law.N-field.bit_count()),
               law.price, whole.price, width, flush=True)
+        print("cyclic local width, retained choice weights in cyclic/whole",
+              max(chart.width for chart in local_charts), stored(local_charts)+port_weights, stored(whole_charts),
+              flush=True)
     thin = joined_diamonds(5)
     assert fill_order(nx.Graph(thin))[1] <= 3
     print("thin five-diamond ring ordinary width", fill_order(nx.Graph(thin))[1], flush=True)
