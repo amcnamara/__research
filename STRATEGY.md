@@ -1,5 +1,7 @@
 # Research strategy
 
+On a measured planar SAT print, compare complete words from different physical directions with the same syndrome. Equivalent presentations of the measurements yield the same canonical repair. Selecting a different site with the same column can move a word below the original threshold. Price the result against forced signed lane losses, and test joint changes when a cross-bundle XOR locks individual exchanges. [Physical direction test](branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)
+
 The two-tilt calculation now also prices fair local proposals on the full pivot–site incidence graph. It permits arbitrary cross-row response tables chosen from the signed formula. A whole-graph common orientation, informative site biases or a different source geometry is required to escape this obstruction. [Exact hypotheses](branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
 
 To use a hidden near-matching, compute the absence of each possible exposed endpoint and backwards edge. At original deficiency one the reached sets agree for all actual references, so their alternating steps can be mixed. On two squares, using all occupied local edges instead changes the decision on 768 promised boards. [Positive gate construction and wrong signs](branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)

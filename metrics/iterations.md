@@ -1,5 +1,7 @@
 # Iteration ledger
 
+- December 10 independent measured-word price, family 947. Signed 777d0c82 verifies equivalent measurement bases and 24 complete outputs across 227,224,800 registered clauses. Signed 29b4f92a enumerates two 64-word physical sections and verifies 16 complete words across 2,608,320 additional clauses, including a consistent local stop above the exact minimum. [Evidence and hypotheses](../branches/exchanging-equally-measured-sites-in-a-complete-planar-sat-word.md)
+
 **December 10 · Full pivot incidence.** Claimed at 17:30 UTC. The signed archive checked 376 literal price classes, 1,094 subset-expansion controls and four complete inputs. Four two-star draws passed both small verifiers, including 129/110 against 337.5, while the older signed planar solver returned 0/0. The original signed-socket comparison also replayed. [Checked prices](../branches/fair-seed-neighborhoods-on-the-full-signed-sat-pivot-incidence.md)
 
 **December 10 · Unlocated square-supported witnesses.** Claimed at 17:29 UTC. All 41,216 promised side-four inputs were compared to exhaustive matchings, including 12,544 with ambiguous exposed sites on both shores. Signed implementation ebba332d and proof ceedfbf5 followed within ten minutes. The wrong-sign comparator fails 24,120 clauses on the positive original input; the new five-set passes every one of 935,376/1,168,296 clauses. Exhausting 35,280 arbitrary guesses at side seven attains the proved sharp eight-entry library. [Evidence](../branches/naming-a-hall-word-from-an-unlocated-matching-in-public-square-blocks.md)
