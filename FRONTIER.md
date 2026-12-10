@@ -253,6 +253,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The registered planar SAT score oracle can keep every observed pin and every free parity throughout the measurement. Exact full recovery meets the hard-pin transcript lower bound, and 4800 random contexts per lane and color suffice for constant-probability passage. The remaining input-side question is how to obtain the feedback or a verified word on general SAT YES inputs. [Sharp query bound and both original verifiers](branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
+
 The bounded-error one-extra matching-mask ticket has tight query bounds on the original entries. Randomized selection needs quadratic reads; coherent selection needs linear reads. A mask-free histogram proof also passed both paired inputs. A transfer to full proof-checking time or total decision requires a different argument. [Proof and original-file comparison](branches/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell.md)
 
 - The repaired 42-cell table dominates every other common point product in optimized expected price. At 30,000 repetitions its native interval lies below 3/32 and the best extension of the retained packing lies above. At 36,631 through 36,744 the compiler tolerance straddles the boundary. Pricing other exteriors or removing that tolerance is open. [42-cell receiver and full-law comparison](branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md)

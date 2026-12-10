@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Within a prescribed physical parity sector, toggling a pure site and its companion exchanges the two target slices. Exact conditioned ordinary and pinned bank prices give a uniform nonzero first character. Recovering the signs by numerical subset sums transports every named pivot and private bit at the optimal query order. [All-sector proof and original scores](../branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
+
 The two-sign matching/Hall circuit costs exactly twice the Hall-only inversion budget on every dyadic side with a public near-perfect matching. The result uses the classical directed reliability coefficient and the original two-ended certificate lemma. Both sides of a single-cell switch were verified on numbered SAT inputs. [Paper and code](../branches/joint-hall-and-matching-words-on-an-installed-augmenting-path-host.md)
 
 Family 2200. An ordinary local Reed–Muller list decoder recovers candidate second-sign polynomials. Orthogonality controls the true projected norm by the weighted perpendicular residual. The earlier unnamed-column procedure then reconstructs possible outcomes and the original verifier checks each witness. [Damaged signs, observed fibers and exact SAT scores](../branches/recovering-projected-sat-words-after-corrupting-the-quadratic-sign-probes.md)

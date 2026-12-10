@@ -1,5 +1,7 @@
 # Research state
 
+On either registered planar SAT printer, even when every optimized exterior query must preserve the observed pins and the same arbitrary free-bundle parities, a deterministic polynomial reader recovers all hidden even sign changes in Θ(N/log(N+1)) calls and returns a complete optimum. The two 251-pivot layouts passed in all 16 signed parity trials. A short schedule missed two signs in one trial and still scored 164 at cutoff 705.9375. [Uniform proof and numbered returns](branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md)
+
 ## December 10, 15:00 UTC · Delayed drain audit of the December 9 run
 
 **Reviewed through `c2a17efbabe1155ca74be68c66341d5993aa345a` from `ee4341d30344d288be7b0fe23eccb9d93f580aa4`.** The late claim captured 27 intervening commits. Six original owners held issued work at the recovery check, including both previously waiting reviews. Admissions closed on December 9 at 19:14:10 UTC. The repeated-table trial closed at iteration one. The conditional objective under P = BQP and the unconditional P versus NP objective both remain open.

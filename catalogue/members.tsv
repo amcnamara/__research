@@ -12711,3 +12711,5 @@ experiments/conditioned_cyclic_planar_sat_spin_words.py	947
 experiments/named_parities_on_observed_planar_sat_fibers.py	947
 branches/recovering-a-full-planar-sat-word-with-all-exterior-queries-in-one-parity-sector.md	947
 experiments/check_paired_planar_sat_queries_in_one_prescribed_parity_sector.py	947
+decision/recovering-a-complete-planar-sat-word-inside-one-prescribed-parity-sector	947
+passage/df1afc778ded7c03	947
