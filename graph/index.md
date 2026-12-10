@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200. An ordinary local Reed–Muller list decoder recovers candidate second-sign polynomials. Orthogonality controls the true projected norm by the weighted perpendicular residual. The earlier unnamed-column procedure then reconstructs possible outcomes and the original verifier checks each witness. [Damaged signs, observed fibers and exact SAT scores](../branches/recovering-projected-sat-words-after-corrupting-the-quadratic-sign-probes.md)
+
 Family 159. A hidden two-row permutation swap forces opposite choices in the same doubled row on two original matching graphs. Charging pure-permutation hits and testing impossibility of learning the entire permutation fixes both bounded-error query orders. The selected files retain every physical pad and both wrong files reject. [Proof and original-file comparison](../branches/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell.md)
 
 - [The 42-cell optimum](../branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md) uses the [deficient matching receiver](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md), a single-damaged-site UNSAT check on the received old clauses and concavity of the signed-binomial minimum. Its all-host bound weights rare and majority disagreements on disjoint sites.

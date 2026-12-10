@@ -12689,3 +12689,9 @@ decision/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extr
 passage/90399c349fbd18ff	159
 decision/naming-a-hall-word-from-a-library-of-blind-matching-completions	040
 decision/acquiring-planar-deletions-from-the-numbered-sat-pairs	036
+branches/recovering-projected-sat-words-after-corrupting-the-quadratic-sign-probes.md	2200
+experiments/correcting_damaged_quadratic_columns_in_projected_sat_words.py	2200
+experiments/check_projected_sat_outputs_after_quadratic_probe_corruption.py	2200
+lean/TranslatedQuadraticSignVotes.lean	2200
+decision/recovering-projected-sat-words-after-corrupting-the-quadratic-sign-probes	2200
+passage/6dd78bc0d4b1bda4	2200

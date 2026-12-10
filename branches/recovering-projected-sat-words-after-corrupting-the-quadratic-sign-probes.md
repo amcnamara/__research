@@ -1,5 +1,7 @@
 # Recovering projected SAT words after corrupting the quadratic sign probes
 
+Signed proof `deaf795b`, measured-fiber and runtime controls `b8bc2544`, and Lean source `e2fd879a` were published on canonical main. From a clean archive of `e2fd879a`, the damaged-column, unnamed-column and named-quadratic SAT suites passed. Compile `ShortParityBoundary` and `FiniteAffineProjectionFourier` in order with Lean 4.19, then check `TranslatedQuadraticSignVotes` with their directory on `LEAN_PATH`, kernel trust zero and warnings as errors. [Result family 2200](../catalogue/results/2191.md#result-2200)
+
 **Theorem, December 9, 2026.** Use the two-forward-phase model and notation of the unnamed-column theorem. At each of at most \(q\) exceptional frequencies \(u\), the *actual* second sign \(D_u\) may differ from a nonsingular quadratic sign \(Q_u\) on an arbitrary fraction \(\epsilon_u\le1/4-\delta\) of its entries. The quadratic, corruption sites and exceptional frequencies are all withheld. The ordinary columns still meet at most \(L\) first rows each. Let \(w_u=\mathbb E_y g_y(u)^2\) be the true first-frequency weight. Given positive inverse-polynomial \(s,\delta\) and the promise
 \[
     s+\sqrt{\sum_{u\in J}4w_u\epsilon_u(1-\epsilon_u)}\ \le\ \sqrt\rho,
