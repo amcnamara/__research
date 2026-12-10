@@ -398,6 +398,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The cumulative-parity input to the two-lane reader can be removed for bounded term overlap and for a circuit with logarithmically many shared product inputs. A single unrestricted product already carries parity-SAT even with ternary relations on both sides. This exposes the joint-product operation for testing further tractable represented sources. [Positive and negative boundaries](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
+
 A growing feedforward SAT gate family is tractable despite genuine changes of sign in the mixed derivatives on the supplied gate-output basis. Granting every demand and optimal private completion, any fixed affine exterior response succeeds with probability at most (3/4)^m on m independent root gates at the calibrated minimum. An ambiguous cyclic control has two genuine passing words. [Registered costs and exact affine bound](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
 
 The two-lane Hamming-distance decision has tight coherent and randomized query bounds on its original numbered clauses. A source description exposing cumulative swap parity gives direct satisfying-word access. Obtaining that parity, or another source-polynomial distance test, from a general succinct gate description remains open. [Two-lane clock and physical query test](branches/the-original-clause-query-price-of-testing-a-hall-candidate-distance.md)

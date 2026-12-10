@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. Intersecting source terms or summing decomposable Boolean arithmetic gates recovers prefixes for any named physical Hall witness site. One shared product of two individually tractable ternary layers preserves the exact number of old SAT assignments. [Source reader and whole-file controls](../branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
+
 Family 947. Eliminate physical measurements and propagate the affine hulls of the local minimum tuples. This acquires all 21 gate choices in two rounds on the 103,683-pivot grid. A common affine rule cannot match the growing family; with the circuit and ordering supplied its evaluation is straightforward. [Literal tests and cyclic obstruction](../branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
 
 [One bounded vacancy census at the degree-six prism threshold](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md) — recover a strong exponential approximation of the independent-set partition from fixed-arity physical majority probabilities. The same replica names under XOR have a formula-independent quarter-accurate coin. A uniform degree-six majority procedure is still missing.

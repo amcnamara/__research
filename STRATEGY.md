@@ -1,5 +1,7 @@
 # Research strategy
 
+Compute the parity of each restricted clock interval from every consistent term intersection, or by scope-aware arithmetic on a supplied decomposable circuit. Conditioning costs an exponential factor only in the union of shared product inputs. Comparisons beyond this boundary must inspect the joint relation, since both separately tractable factor totals can agree across opposite physical answers. [Prefix formulas and count-preserving compiler](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
+
 For each received pivot, project the full measurement kernel onto its live sites and enumerate the attained minimum tuples. Impose their affine consequences and repeat. If the projections resolve, a compatible exterior and its private completion attain the joint lower bound. This identifies the order of an acyclic four-entry gate system directly from the banks. [Received propagation and the stopping condition](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
 
 On [degree-six unit-activity prisms](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md), compare the proposed quantum output with the fixed nonlinear census before using full sampling as a premise. The strong exponential approximation gap permits a constant number of disjoint replicas per query. A linear XOR cannot give this calibration under the same independent-ground law.

@@ -1,5 +1,7 @@
 # Research state
 
+Cumulative swap parity is now acquired from a bounded-overlap disjunction or a syntactically decomposable XOR/product circuit. The resulting assignment passes every original clause. Unrestricted 3-DNF and a single overlapping product of ternary-relation layers already make the protected Hall decision ⊕P-complete. Both 73,761,696-clause files gave zero loss from the acquired prefix and two failures from the termwise predictor. [Source acquisition and complete files](branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md)
+
 On sixteen demand words for the same measured SAT matrix, affine propagation of the actual bank minima passes every time on both signed layouts. The canonical affine repair passes nine. On a 21-gate grid the reader changes the bare canonical loss of 296,555 to 291,375, below the original strict cutoff of 291,608.4375. [Named gate choices and native scores](branches/propagating-affine-consequences-of-minimum-quartets-on-measured-sat.md)
 
 ## December 10, 19:00 UTC · A degree boundary for measured SAT sampling

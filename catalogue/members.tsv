@@ -12956,3 +12956,10 @@ branches/sampling-successful-bare-hall-completions-from-recovered-planar-reliabi
 experiments/planar_reliability_from_bare_hall_permissions.py	040
 experiments/check_fair_bare_hall_mass_on_recovered_planar_rotations.py	040
 decision/sampling-successful-bare-hall-completions-from-recovered-planar-reliability	040
+branches/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source.md	159
+experiments/prefix_parities_from_overlapping_terms_and_decomposable_circuits.py	159
+experiments/check_overlapping_clocks_and_a_single_joint_product_gate.py	159
+experiments/streaming_the_original_half_clique_rows_for_prefix_word_checks.py	159
+experiments/check_acquired_source_prefixes_on_two_complete_hall_files.py	159
+decision/recovering-clock-prefix-parity-from-an-overlapping-succinct-sat-source	159
+passage/ba5a10012c24e828	159
