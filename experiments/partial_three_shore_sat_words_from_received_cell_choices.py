@@ -156,8 +156,13 @@ class PartialWord:
 
 def partial_matching_word(received):
     cells = recover_cell_choices(received)
-    model = cells.model
     matching = nx.max_weight_matching(cells.graph,maxcardinality=True)
+    return word_for_cell_matching(cells, matching)
+
+
+def word_for_cell_matching(cells, matching):
+    """Backtrace an acquired maximum cell matching to an old word and legal labels."""
+    model = cells.model
     choices = {}
     for u,v in matching:
         choices[u] = cells.options[cells.mates[u,v]]

@@ -184,6 +184,11 @@ class ClauseLabelSource:
 
 
 def complete_from_local_labels(printed, labels, addresses, *, fresh_true_literals=()):
+    return complete_from_tuple_points(printed, lambda scopes: tuple(labels[s] for s in scopes),
+                                      addresses, fresh_true_literals=fresh_true_literals)
+
+
+def complete_from_tuple_points(printed, point, addresses, *, fresh_true_literals=()):
     """Map public compiler addresses to raw bits and score the full emitted native word.
 
     The scope list uses the compiler's order of tagged blocks. A fresh exterior site has
@@ -197,7 +202,7 @@ def complete_from_local_labels(printed, labels, addresses, *, fresh_true_literal
             exterior[site] = 0
             continue
         scopes, mask, switch = address
-        index = sum(labels[scope] << (3*i) for i, scope in enumerate(scopes))
+        index = sum(label << (3*i) for i, label in enumerate(point(scopes)))
         exterior[site] = ((mask >> index) & 1) ^ switch
     leaves = {}
     for lit in fresh_true_literals:
