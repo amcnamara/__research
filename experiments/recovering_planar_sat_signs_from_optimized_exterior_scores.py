@@ -95,18 +95,20 @@ class BoundedWeightQueries:
 
 
 @cache
-def weighing_matrix(count):
-    return BoundedWeightQueries(count)
+def weighing_matrix(count,bound=5):
+    return BoundedWeightQueries(count,bound)
 
 
-def integer_differences(score, baseline, targets, repeats):
+def integer_differences(score, baseline, targets, repeats, *, partners=None):
     offset = score(baseline)
-    matrix = weighing_matrix(len(targets))
+    matrix = weighing_matrix(len(targets),10 if partners is not None else 5)
     sums = []
     for row in matrix.rows:
         trial = baseline.copy()
         for i in row:
             trial[targets[i]] ^= 1
+            if partners is not None:
+                trial[partners[i]] ^= 1
         change = score(trial)-offset
         weight,remainder = divmod(change,repeats)
         if remainder:
