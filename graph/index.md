@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. The planar reference circuit at 0e9b9fb4 agrees with independent primal matching cofactors on disconnected punctures. Five outside permissions in 6b032d9a force five different positive runs on its side-five domain. Both original padded files verify the readout and its one-cell reversal. [Independent verification](../branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
+
 Four public square blocks per old triple encode blind Hall coverage on either ordinary signed printer. Any successful fixed guess determines a unique old solution, while an unsaturated named word is known on both signs. [NP-completeness and signed verification](../branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)
 
 Family 947 now has an Exact Cover reduction directly to the strict measured native passage decision. The nested physical lanes charge each selected feature by twice the registered multiplicity. Three realizable padding choices suffice to place the old threshold between the two optima. The ternary-width and near-critical-rank options leave all observations feasible and preserve a perfect unmeasured word. [Full reduction and actual prints](../branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)

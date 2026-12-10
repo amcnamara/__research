@@ -25,7 +25,7 @@ The raw reader recovered each positive permission from its signed private row an
 
 ## Five outside permissions already force all three shared inversions
 
-On the same connected host, fix the four diagonal missing cells at indices 0 through 3 and hold every other host permission at one. Starting from just these diagonals, neither outside missing cell \((4,0)\) or \((0,4)\) supplies a perfect matching alone. The three Hall reports, for no additions and these respective single additions, are 1008, 977 and 1008. Adding both yields a perfect matching and report zero.
+On the same connected host, fix the four diagonal missing cells \((i,i)\) for \(i=0,1,2,3\) and hold every other host permission at one. Starting from just these diagonals, adding either outside missing cell \((4,0)\) or \((0,4)\) alone leaves rank four. The three Hall reports, for no additions and these respective single additions, are 1008, 977 and 1008. Adding both yields a perfect matching and report zero.
 
 For a second face, vary exactly the five outside cells along \((4,0,2,1,3,4)\), using each consecutive pair as a row and column. Fix the other missing cells to the four diagonals. Contract the installed pairs and distinguish the unmatched row four at the start from the unmatched column four at the end. The five cells form the only possible augmenting path. Full rank requires all five to be missing. While some path permission is one, any six-vertex Hall clique must include both unmatched vertices and one endpoint from **each** diagonal pair. Reading those choices in path order starts at a selected row and ends at a selected column, so at some consecutive step both mask endpoints are selected. That step's raw permission must be one.
 

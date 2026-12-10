@@ -1,5 +1,7 @@
 # Research state
 
+With every host permission fixed on a connected side-five planar input, five off-host cells already force three shared NOT gates for a named Hall witness. The actual circuit passed a separate check of 1,331,200 forced-cell and base decisions. Changing one signed permission switched a valid six-vertex report to a perfect matching; the former native word then failed exactly that one clause. [Proof and original words](branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
+
 Finding whether one allowed near-matching preserves deficiency on a fixed length-only square host is NP-complete. Both raw signs have the same easy original Hall word and installed diagonal. Any successful saturation recovers and verifies an old exact cover. A polynomial quantum acquisition would put NP in BQP. [Reduction and original-word tests](branches/checking-blind-hall-coverage-on-one-fixed-square-support.md)
 
 ## December 10, 18:00 UTC · First hourly audit of the conditional run
