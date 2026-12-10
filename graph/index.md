@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A hidden two-row permutation swap forces opposite choices in the same doubled row on two original matching graphs. Charging pure-permutation hits and testing impossibility of learning the entire permutation fixes both bounded-error query orders. The selected files retain every physical pad and both wrong files reject. [Proof and original-file comparison](../branches/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell.md)
+
 - [The 42-cell optimum](../branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md) uses the [deficient matching receiver](../branches/a-passing-compact-sat-word-from-a-deficient-hidden-matching.md), a single-damaged-site UNSAT check on the received old clauses and concavity of the signed-binomial minimum. Its all-host bound weights rare and majority disagreements on disjoint sites.
 
 Family 036. Splitting the net SAT pair graph at articulation points and adjacent separating pairs gives a verified planar union when the gluing edges are protected. Each of fourteen signed lanes requires four units per local obstruction. The measured omission and field transfer from the earlier two-word order then proves strict passage. [Signed construction](../branches/acquiring-planar-deletions-from-the-numbered-sat-pairs.md)

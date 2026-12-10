@@ -12682,3 +12682,8 @@ passage/2757a1a3d216e01f	040
 passage/d8f2c3cab2c3f208	947
 passage/65ecb4cc53d4fbc5	1794
 passage/ba42660b7258a667	036
+experiments/coherent_entry_selection_on_a_matching_with_one_extra_cell.py	159
+experiments/check_bounded_error_selection_of_one_original_matching_mask.py	159
+experiments/check_single_exception_masks_on_the_numbered_matching_proofs.py	159
+decision/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell	159
+passage/90399c349fbd18ff	159

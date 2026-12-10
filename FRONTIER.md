@@ -249,6 +249,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The bounded-error one-extra matching-mask ticket has tight query bounds on the original entries. Randomized selection needs quadratic reads; coherent selection needs linear reads. A mask-free histogram proof also passed both paired inputs. A transfer to full proof-checking time or total decision requires a different argument. [Proof and original-file comparison](branches/bounded-error-selection-of-one-proof-on-a-hidden-matching-with-one-extra-cell.md)
+
 - The repaired 42-cell table dominates every other common point product in optimized expected price. At 30,000 repetitions its native interval lies below 3/32 and the best extension of the retained packing lies above. At 36,631 through 36,744 the compiler tolerance straddles the boundary. Pricing other exteriors or removing that tolerance is open. [42-cell receiver and full-law comparison](branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md)
 
 Optimized exterior feedback and full-word numeric feedback have the same sharp asymptotic query order on the registered planar sign family. The eight finite private-marker probes collapse to one optimized score. At 251 pivots eight optimized calls identify at most 5.6% of all even gauges, while the old eight complete-word queries identify all of them. The new construction uses freely chosen free parities during measurement and keeps all observed pins. [Inputs, distinct finite goals and original verifier](branches/recovering-a-planar-sat-word-from-optimized-exterior-scores.md)
