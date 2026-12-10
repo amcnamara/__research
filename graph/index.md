@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The parity constraints among the measured exterior groups are recovered from signed numbered equations. Fixedly many checks on switchably submodular binary bank costs give exact native optima. On the 103,683-pivot input these cost 291,116 and 291,634 on opposite sides of the same strict cutoff. [Growing rooted-cut discriminator and literal replay](../branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
+
 Two binary features on one numbered SAT ornament encode a hard-core law on an arbitrary input graph at a known measured energy. Original source sampling at constant accuracy on the constructed family is equivalent to NP containment in BQP. The native repair continues to provide inexpensive verified words. [Independent-set law from the displayed measurements](../branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
 
 Family 159. All Hall cliques on a separated orbit board are indexed by the unions of permutation cycles containing t and excluding s. Mirroring a clean computation forces two complementary constant physical fields on a guaranteed-satisfiable family. Both complete alternate encodings and stock wrong-pin proofs passed the finite comparison. [Source and native controls](../branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)

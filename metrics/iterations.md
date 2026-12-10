@@ -1,5 +1,7 @@
 # Iteration ledger
 
+**December 10 · Parity restrictions on measured planar SAT cuts.** Signed 25194fc5, f242e9ca and 7de1561d. Three signed-archive suites passed. The new suite priced 65,536 numbered virtual words across the four smaller streams, forty random parity-constrained objectives and eight complete sources totaling 1,246,375,680 clause–word comparisons. [Full native prices and redundant observations](../branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
+
 **December 10 · Two binary features on one edge.** Claimed at 18:11 UTC. The first three-edge product had equal multiplicities 12 on the three legal graph choices and raised the fourth energy by one. All 3,072 projections of four-vertex graphs at three activities checked on both old shores. Both signed printers and width-four histogram calculations gave the same floor −92 and 891,648 versus 449,280 grounds on a star and path. The Lean joint table has no axioms. [Measured independent sets and native scores](../branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
 
 December 10, 2026. At 18:06 UTC the forced original Hall-bit test reached a second physical readout independently of the previous stock outcome. It enumerated 3,609,984 left sets, checked 1,296 general clock circuits, rescored all six full words and verified eight opposite-pin refutations. The side-six neutral-cycle choice changes the actual word while preserving both required bits. [Evidence](../branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)

@@ -1,5 +1,7 @@
 # Research strategy
 
+Group exterior names by equal linear functionals on the homogeneous measurement kernel. The dependencies among the distinct functionals give exactly the parity checks on the groups. For bounded check rank and switchably submodular binary bank prices, pinned cuts enumerate the exact constrained minimum and return every named bit of a minimizing word. [Acquisition and parity-constrained cut theorem](branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
+
 Price both the energy and the degeneracy of an identified original ground. Binary equality paths can encode the independent-set polynomial through two measured features on one prism edge even when the empty independent set explicitly attains the floor. Preparing the unmeasured ordinary source leaves an observation probability bounded by (2^N q^{m+1}) for (m) input edges. [Joint table and normalized conditional law](branches/independent-sets-in-two-binary-features-of-one-planar-sat-edge.md)
 
 When a proposed algorithm describes one satisfying original word on a succinct board, ask for its prediction at physical address 2 on the mirrored clock. Native satisfiability is guaranteed; every complete word carries the same required value at that address. Price source-polynomial access to that output individually. [Forced bit on guaranteed-satisfiable inputs](branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)

@@ -358,6 +358,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+The measured cut reader now admits any fixed number of residual parities among the acquired choices. Its growing test needs an entire large clique of phase changes from either ordinary optimum or either orientation of the terminal-free odd optimum. Three recognized cliques also give an eight-assignment optimum on that particular family. Arbitrary measured fibers and arbitrary bank prices retain their earlier obstructions. [Exact returns and comparator](branches/recovering-parity-restricted-cuts-on-the-measured-planar-sat-verifier.md)
+
 The mirrored orbit reduction transfers a source-polynomial BQP predictor for one forced SAT field to PSPACE in BQP, even with native satisfiability granted on all inputs. A satisfiable incumbent with several valid original words still forces fields 2 and 9. A uniform quantum predictor from the succinct input remains open. [All Hall choices and literal pins](branches/a-forced-physical-hall-bit-on-guaranteed-satisfiable-succinct-orbits.md)
 
 An eleven-edge planar support passed every forced-edge check when its puncture split into a square and a path. On the same host, references can stay unchanged throughout a five-permission outside path that forces the full three-NOT cost. The result constrains named output even when a rank change requires several outside additions. [Primal comparison and complete positive words](branches/forcing-reference-edges-after-a-planar-hall-puncture-splits.md)
