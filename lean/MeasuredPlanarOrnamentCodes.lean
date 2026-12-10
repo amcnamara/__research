@@ -1,0 +1,55 @@
+import Std
+
+namespace MeasuredPlanarOrnamentCodes
+
+abbrev Entry := Int × Nat
+
+def best (a b : Entry) : Entry :=
+  if a.2 = 0 then b else if b.2 = 0 then a else
+  if a.1 < b.1 then a else if b.1 < a.1 then b else (a.1, a.2 + b.2)
+
+def bit (n j : Nat) : Nat := n / (2^j) % 2
+
+/-- The five-site rooted ornament of an original numbered cubic edge.
+Mode zero ignores its readout, mode one reads its root, mode two reads its twins. -/
+def ornament (attachment mode required : Nat) : Entry :=
+  (List.range 32).foldl (fun acc word =>
+    let p := bit word 0
+    let x := bit word 1
+    let y := bit word 2
+    let z := bit word 3
+    let t := bit word 4
+    let mark := if mode = 0 then 0 else if mode = 1 then p else (x+y)%2
+    let pairs := attachment*p + p*x + p*y + x*z + x*t + y*z + y*t + z*t
+    let energy : Int := (2*pairs : Nat) - (p+x+y+z+t : Int)
+    if mark = required then best acc (energy,1) else acc) (0,0)
+
+/-- Two independent ornaments attach to the middle vertices of the three-edge path. -/
+def edge (flat : Bool) (endpoints required : Nat) : Entry :=
+  (List.range 8).foldl (fun acc state =>
+    let a := bit state 0
+    let b := bit state 1
+    let left := bit state 2
+    let right := (left+required)%2
+    let u := bit endpoints 1
+    let v := bit endpoints 0
+    let first := ornament a (if flat then 1 else 2) left
+    let second := ornament b (if flat then 1 else 0) right
+    let link : Int := (2*(u*a+a*b+v*b) : Nat) - (a+b : Int)
+    best acc (link+first.1+second.1, first.2*second.2)) (0,0)
+
+def table (flat : Bool) := (List.range 4).map (fun uv => (edge flat uv 0, edge flat uv 1))
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3000000 in
+theorem original_weighted_feature : table false = [
+    ((-5,6),(-4,8)), ((-5,3),(-4,6)), ((-5,3),(-4,2)), ((-4,9),(-3,6))] := by decide
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3000000 in
+theorem original_flat_feature : table true = [
+    ((-5,2),(-5,4)), ((-5,1),(-5,2)), ((-5,1),(-5,2)), ((-4,5),(-4,4))] := by decide
+
+#print axioms original_weighted_feature
+#print axioms original_flat_feature
+end MeasuredPlanarOrnamentCodes
