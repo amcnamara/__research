@@ -12737,3 +12737,7 @@ experiments/two_uninverted_opposite_arcs_for_named_matching_certificates.py	040
 experiments/check_two_uninverted_arcs_on_installed_matching_hosts.py	040
 lean/OppositeArcsOnInstalledHosts.lean	040
 decision/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host	040
+branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md	036
+experiments/check_growing_exterior_balls_on_registered_sat_stars.py	036
+decision/fair-exterior-rules-on-growing-balls-of-the-registered-sat-lift	036
+passage/5057f4642d0968db	036

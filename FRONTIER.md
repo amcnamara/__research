@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 10 · Growing exterior neighborhoods.** The original signed loss and its second derivative rule out conditionally fair local proposals at every compiler radius with 4r+2 at most the removed cycle length. Independent tapes on the same small socket gave individual passes and misses, while signed pair integration returned 0/0. Arbitrary biased or nonlocal constructors remain available. [Exact floor and tail](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
+
 At side twelve the rising-free circuit has seven shared NOTs on 129 independent cross permissions, including all 78 forward arcs. The 133-port problem retains its seven/eight interval. On the nine-port discriminator, zero inactive fields or a falling tag costs exactly one more gate. [Original witnesses and fixed-set limit](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
 
 **December 10 · Merged sign-table reports.** The common-support constructor recovered a verified SAT word on affine fibers of sizes 16 and 64, with a sampled 64-bit sign control on a fiber of size 4,294,967,296. The next test is whether actual ordinary columns of substantial mass can produce a verifying coarse label missed by this restriction. [Completed common-support case](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)

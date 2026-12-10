@@ -1,5 +1,7 @@
 # Research state
 
+**December 10 · Local SAT proposals on growing exterior neighborhoods.** On successful signed lifts, the mean optimized loss of either fair orientation exceeds 2.8140819180P at the registered degree. Fresh independent seeds, vertex-specific functions and radii through the certified girth bound are covered. A signed planar solver gives zero on both small physical comparisons. [Proof and complete words](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
+
 A cyclic nine-permission matching host has exact shared-NOT cost three for rising free fields and four for zero fields or a falling tag. A side-twelve subhost retaining 129 of 133 independent permissions now has exact rising-free cost seven. The positive word and the negative proof were checked on the original nine-port prints. [Circuit and tests](branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
 
 A forward classical reader now recovers heavy merged SAT reports on an exponentially large measured fiber when the first Fourier rows share at most q unknown columns and their second signs are sufficiently close to quadratics. On 76,781 clauses, 128 dispersed sign errors left the satisfying report with probability 3969/4096. Clustering the same errors gave it zero probability. The structural SAT reader and a direct phase-probe method also solve the file. [Theorem and literal comparison](branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)

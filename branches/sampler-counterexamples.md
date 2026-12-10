@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the registered signed lift, arbitrary fair functions of independent seeds in a growing exterior ball yield a native-passing orientation with probability at most twice a stretched exponential. The same signed reduction has an honest global satisfying word. The smaller regular socket's signed planar reconstruction returned both perfect words. [Incidence hypothesis and complete prints](fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
+
 - On the received ring of planar grid pieces with a fully marked diamond, the specified XOR of its two whole port bundles raises the global physical-spin minimum by one at every exterior grid setting. Base-law postselection uses more than $2^{13N}$ draws in expectation at registered repetition. On the twelve-old-site control its mean lies between $2^{3891}$ and $2^{3892}$ for that one XOR. The conditional reference uses the acquired local chart and the measured spin equations. [Sector probabilities, direct comparator and verifier scores](measured-named-parities-in-the-ordinary-planar-sat-reference.md)
 
 - The 42-cell source separates the best immutable packing from the repaired common labels at 30,000 repetitions. Both directly lifted words have low old loss, while their projected voting profiles force opposite native verdicts on the complete experiment. The repair is globally optimal over tag-dependent common point products. [Finite and complete-law controls](optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md)

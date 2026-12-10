@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Fair site-specific functions on growing exterior balls of the signed SAT lift have mean optimized loss at least 2.8140819180P at degree 3,571,320. Each row's critical indicators are independent across its pivot's other rows under the stated girth condition. The certificate covers every successful YES layout at these radii. [Proof and original scores](../branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
+
 Leaving both directions of one internal pair raw closes the nine-port cyclic threshold for joint matching and Hall witnesses. A fixed three-arc set already admits an AND or OR section on the dense host, which forces a named-bit decrease. [Dependency on the original path and Hall bracket](../branches/sharing-an-inversion-between-opposite-arcs-on-an-installed-matching-host.md)
 
 Family 2200. The coset norm for damaged quadratic signs prices the change in the mass of a measured report. A random restriction then finds its unknown label from forward signs, and a bounded common frequency support controls the first-register rank. Lean verifies the exact slice mass under arbitrary linear maps. [Theorem and received SAT comparison](../branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md)
