@@ -53,6 +53,32 @@ def independent_subset(graph, selected):
     return result
 
 
+def ordinary_table_range(layout, pins, observations):
+    """Sum the exact ranges of received ordinary star tables on a product of unary domains."""
+    known = dict(pins)
+    for names, bit in observations:
+        if len(names) != 1 or bit not in (0,1):
+            raise ValueError("expected a Boolean single-site observation")
+        name, = names
+        if name in known and known[name] != bit:
+            raise ValueError("incompatible unary observations")
+        known[name] = bit
+    total = 0
+    for kind, _, ends, weight in layout.prices.tables:
+        if kind != 0:
+            continue
+        low, high = [0,0], [0,0]
+        for j, pair in enumerate(zip(*ends,strict=True)):
+            fixed = []
+            for lit in pair:
+                (name,), truth = measurement(layout.native,(lit,),0)
+                fixed.append(None if name not in known else int(known[name] != truth))
+            low[j//15] += fixed == [1,1]
+            high[j//15] += 0 not in fixed
+        total += weight*(min(high)-min(low))
+    return total
+
+
 class UnaryPlanarSelection:
     def __init__(self, layout, target):
         self.layout = layout

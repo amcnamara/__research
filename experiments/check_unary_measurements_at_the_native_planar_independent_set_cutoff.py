@@ -15,7 +15,9 @@ from exact_cover_at_the_native_cutoff_of_measured_sat_lanes import MeasuredCover
 from exchanging_equally_measured_sites_on_a_planar_sat_word import exchanged_exterior
 from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
-from single_site_measurements_on_planar_cubic_sat_hosts import UnaryPlanarSelection, five_calibration_edges, independent_subset, unary_threshold
+from single_site_measurements_on_planar_cubic_sat_hosts import (
+    UnaryPlanarSelection, five_calibration_edges, independent_subset, ordinary_table_range, unary_threshold,
+)
 
 
 def signed_stars(layout):
@@ -70,6 +72,11 @@ def compare(model, source, expected_alpha, seed):
     cutoff = Fraction(45*pivots,16)
     assert all(len(sites)==1 for sites,_ in model.observations)
     assert len({sites for sites,_ in model.observations}) == 29*n
+    edges = layout.graph.number_of_edges()
+    assert ordinary_table_range(layout,layout.pins,model.observations)==edges
+    assert ordinary_table_range(layout,layout.pins,())==15*edges
+    partial = ordinary_table_range(layout,layout.pins,model.observations[::2])
+    assert edges < partial < 15*edges
     solver = MeasuredNativeRepair(layout.reader,layout.pins,model.observations)
     assert solver.rank==29*n
     before = solver.repair()
