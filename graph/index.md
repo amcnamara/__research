@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. An empty-source transcript for the n named matching entries and a fixed-mask decoder covers all isolated source assignments. A cyclic arrangement and a hub realize the corresponding local costs. The two-block SAT rectangle distinguishes emitting any mask, computing the canonical omitted cell, and verifying a supplied succinct mask. [Proof and original-file replay](../branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)
+
 - [Completing a SAT shift hidden by the measured phase law](../branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md) checks the December 10 merged affine reader. The parent’s quadratic fits and affine error budget feed a signed prefix estimator with an outside-column allowance. The raw shift comparators distinguish a projected report from its complete SAT word. Family 2200.
 
 Family 947. Repair measured physical SAT names while preserving every bundle parity by solving the discrepancy on paired lane flips. On the registered cubic planar source the sharp asymptotic threshold for original passage is $307/56$ residual named-lane constraints per free bundle. Search terms include syndrome correction, restricted rank, half-bank parity and native verifier loss. [Proof and executable input controls](../branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)

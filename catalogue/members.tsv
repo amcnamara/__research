@@ -12746,3 +12746,10 @@ experiments/repairing_measured_named_planar_sat_words.py	947
 experiments/check_native_repair_after_measuring_planar_sat_names.py	947
 experiments/check_extensive_measured_lane_constraints_on_planar_sat_stars.py	947
 lean/MeasuredPlanarSatLanePrices.lean	947
+branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md	159
+experiments/locally_writing_matching_masks_from_sat_assignment_tests.py	159
+experiments/check_assignment_costs_for_one_arbitrary_sat_matching_mask.py	159
+experiments/check_local_sat_entries_on_the_original_matching_proof.py	159
+lean/LocalSATMatchingMaskReads.lean	159
+decision/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment	159
+passage/8dddd0ebc89c38e7	159
