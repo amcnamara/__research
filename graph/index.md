@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. A deficient reference has a short certificate excluding every permutation or single-extra board. Alternating spokes attain the growing capacity and two disjoint stars attain the exceptional three-row price, with a necessary multisolution failure at one probe per entry. The stock verdict and complete Hall words were read on the original files. [Proof and physical checks](../branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
+
 A public planar reference support can have unbounded treewidth. Its punctured dual distances still give the possible endpoints and edges of its actual near-matchings using positive gates, followed by the optimal row decoder. [Named Hall result and grid example](../branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)
 
 Family 947. Compile exact cover into sparse measured parities of an even cubic prism, and sample conditional planar words with local syndrome ranks on arbitrary mixed row bases. Search terms include minimum-weight syndrome decoding, flat auxiliary parity, tree realization, conditioned ground counts and complete named backtrace. [Prism reduction](../branches/exact-cover-in-the-measured-ordinary-word-of-a-homogeneous-planar-sat-prism.md) · [Local-rank algorithm](../branches/locally-supported-measurements-in-the-ordinary-cyclic-planar-sat-source.md)

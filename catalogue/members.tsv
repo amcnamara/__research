@@ -12786,3 +12786,9 @@ experiments/planar_reference_matchings_for_a_named_hall_word.py	040
 experiments/check_positive_dual_distances_for_planar_hall_witnesses.py	040
 lean/ForcingOnePlanarMatchingEdge.lean	040
 decision/naming-a-hall-word-on-an-unlocated-planar-reference-support	040
+branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md	159
+experiments/deficient_reference_boards_for_singleton_sat_proofs.py	159
+experiments/check_deficient_board_certificates_for_pure_and_one_extra_targets.py	159
+experiments/check_stock_verdicts_for_reversed_singleton_sat_inputs.py	159
+decision/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit	159
+passage/9dde0f25e41bcbd1	159

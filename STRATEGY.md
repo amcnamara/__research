@@ -1,5 +1,7 @@
 # Research strategy
 
+For a verdict transfer from a deficient board, charge the empty transcripts of an exclusion certificate for the promised marked targets. Disjoint-star switches certify the exceptional side-three capacity, and the spoke construction retains matching on arbitrary nonempty groups. The latter still charges an OR of candidate assignments per variable cell. [Deficient-reference proof and original files](branches/when-stock-matching-proof-acceptance-carries-an-isolated-sat-bit.md)
+
 The planar flow criterion applies to the public support after each pair of endpoint punctures. Tightening one reverse dart detects every possible matching edge from the same distances, so the original row decoder can use the union of actual references. A raw off-support edge can change the returned word to zero. [Construction and comparison](branches/naming-a-hall-word-on-an-unlocated-planar-reference-support.md)
 
 Grant the fixed-tree linear-code state spaces when conditioning the cubic SAT source. Charge the rank of the original energy variables left unfixed at the ports, and trace the twelve interior spins within their own factor. An even prism with one unmarked geometric piece already implements syndrome decoding under ternary readout equations, while a passing native word remains cheap there. [Measured energy and rank](branches/locally-supported-measurements-in-the-ordinary-cyclic-planar-sat-source.md) · [Two checked ornament features](branches/exact-cover-in-the-measured-ordinary-word-of-a-homogeneous-planar-sat-prism.md)
