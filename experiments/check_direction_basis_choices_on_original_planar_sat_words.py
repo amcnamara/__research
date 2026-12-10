@@ -29,7 +29,10 @@ def measurement(native, literals, false_parity):
 
 
 def xor_rows(a, b):
-    return tuple(sorted(set(a[0]) ^ set(b[0]))), a[1] ^ b[1]
+    names = set()
+    for v in (*a[0], *b[0]):
+        names.symmetric_difference_update((v,))
+    return tuple(sorted(names)), a[1] ^ b[1]
 
 
 def different_basis(rows, seed):
