@@ -108,7 +108,12 @@ def controls():
     assert sample_field(b, lambda width: (1 << width)-1, attempts=12) is None
     assert Fraction(len(seen), word_size(b.side)) == Fraction(756, 2330613)
     # One address-dependent edit suffices when the candidate word may change after the query.
-    assert all((int(not sign) ^ sign) == 1 for _, sign in seen)
+    for truth in (0, 1):
+        values = bytearray(truth ^ sign for _, sign in seen)
+        for rank, (_, sign) in enumerate(seen):
+            values[rank] ^= 1
+            assert (values[rank] ^ sign) != truth
+            values[rank] ^= 1
     return len(seen), len(draws), Fraction(len(seen), word_size(b.side))
 
 

@@ -41,3 +41,14 @@ For a fixed approximate word, at most \(W/12800<K/4\) of the marked answers can 
 A source-polynomial BQP construction of the stated bit access on every input would put PSPACE in BQP. Under the external premise \(P=BQP\) it would imply \(P=NP\). Obtaining the close candidate remains open. Full word emission separately costs at least \(W\) output bits. [Ordinary source and expanded verification](one-fixed-matching-proof-on-succinct-reversible-orbits.md)
 
 The independent gate-list recursion checked 242 quantified inputs, 150,834 gate indices and 301,426 clock-slice observations with all five lanes. At depth 96, 4,096 forward/reverse checks and 8,192 original literal-field valuations used direct addresses on a side with 197 bits. At the smallest homogeneous side the exact marked fraction is \(28/86319\), with 756 accepted ranks among the 1,024 possible coin strings in one trial. [Address, finite-gate and uniformity tests](../experiments/check_addressed_five_cycle_programs_and_physical_hamming_radii.py)
+
+## Original Hamming and clause scores
+
+The native replay recovered the missing cells from the received signed permission packets, enumerated every feasible Hall set and rescored each distinct lifted assignment against every original clause. In each case it placed the entire allowed Hamming budget on distinct marked coordinates of the physical word. The vote stayed correct for each assignment. Editing exactly half the marked fields gave a tie in both orientations.
+
+| Layout and source signs | Full sites | Full clauses | Complete satisfying words per sign | Marked fields | Allowed physical edits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Subdivision, false and true | 1,544,139 | 3,963,336 | 1 | 2,448 | 120 |
+| Five-lane clock, false and true | 2,330,613 | 5,981,976 | 8 | 756 | 182 |
+
+The comparator chose no original vertices, evaluated all edge/control gates and used the existing nearest panel lift at the failed sorter row. This candidate missed exactly twelve original clauses on **each** of the four received files. On both true inputs all its signed-marker answers were false. Its Hamming distance to any satisfying word is therefore at least the full number of marked fields. On false inputs its marker votes all read correctly, although the twelve clause failures remain. Across the four files the checker scored 103,638,288 clause/valid-word pairs. [All alternatives, actual corruptions and direct low-loss control](../experiments/check_original_hamming_votes_and_low_loss_on_five_lane_hall_inputs.py)
