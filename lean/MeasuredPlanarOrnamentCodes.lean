@@ -10,8 +10,8 @@ def best (a b : Entry) : Entry :=
 
 def bit (n j : Nat) : Nat := n / (2^j) % 2
 
-/-- The five-site rooted ornament of an original numbered cubic edge.
-Mode zero ignores its readout, mode one reads its root, mode two reads its twins. -/
+/-- The five-site rooted ornament. Modes one and two read its root and twin parity.
+Mode three reads both, packing the root as the high bit. -/
 def ornament (attachment mode required : Nat) : Entry :=
   (List.range 32).foldl (fun acc word =>
     let p := bit word 0
@@ -19,7 +19,8 @@ def ornament (attachment mode required : Nat) : Entry :=
     let y := bit word 2
     let z := bit word 3
     let t := bit word 4
-    let mark := if mode = 0 then 0 else if mode = 1 then p else (x+y)%2
+    let mark := if mode = 0 then 0 else if mode = 1 then p else if mode = 2 then (x+y)%2
+                else 2*p + (x+y)%2
     let pairs := attachment*p + p*x + p*y + x*z + x*t + y*z + y*t + z*t
     let energy : Int := (2*pairs : Nat) - (p+x+y+z+t : Int)
     if mark = required then best acc (energy,1) else acc) (0,0)
@@ -52,4 +53,26 @@ theorem original_flat_feature : table true = [
 
 #print axioms original_weighted_feature
 #print axioms original_flat_feature
+
+/-- Two simultaneous features on one physical edge, with the twin as the high result bit. -/
+def jointEdge (endpoints required : Nat) : Entry :=
+  (List.range 8).foldl (fun acc state =>
+    let a := bit state 0
+    let b := bit state 1
+    let leftRoot := bit state 2
+    let first := ornament a 3 (2*leftRoot + bit required 1)
+    let second := ornament b 1 ((leftRoot + bit required 0)%2)
+    let link : Int := (2*(bit endpoints 1*a+a*b+bit endpoints 0*b) : Nat) - (a+b : Int)
+    best acc (link+first.1+second.1, first.2*second.2)) (0,0)
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3500000 in
+theorem original_joint_features :
+    (List.range 4).map (fun uv => (List.range 4).map (jointEdge uv)) = [
+      [(-5,2),(-5,4),(-4,4),(-4,4)],
+      [(-5,1),(-5,2),(-4,2),(-4,4)],
+      [(-5,1),(-5,2),(-4,2),(-3,6)],
+      [(-4,5),(-4,4),(-3,2),(-3,4)]] := by decide
+
+#print axioms original_joint_features
 end MeasuredPlanarOrnamentCodes
