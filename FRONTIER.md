@@ -334,6 +334,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+One simultaneous flip already solves the 38 joined measured choices. On connected, interacting phase grids even the exact horizontal optima miss passage. The joint constructor uses only signed exterior measurements, pins and the original clauses; unrestricted measurement kernels or frustrated prices can fall outside its test. [Growing separation and native scores](branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md) The separate measured Exact Cover reduction gives strict-passage hardness on feasible fibers and eight numbered cases outside the disjoint-support test. [Hardness and received comparisons](branches/exact-cover-at-the-native-passage-threshold-of-measured-planar-sat-lanes.md)
+
 A source-polynomial bounded-error quantum verdict on the new succinct reversible-clock boards would put PSPACE in BQP. With the external P=BQP premise this would imply P=NP. Each local entry is already available, including on false inputs; the outstanding operation is the global verdict or the named clean-lap result. The explicit disk files have an exponential side on this reduction. [Proof, clean clock and literal files](branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
 
 The unrestricted measured sampler already encodes three-dimensional matching. A sampler for a single requested parity on the same whole-bundle family would also suffice at any fixed TV error below one half. A single raw site has this hardness with one measured lane. The 30-name observable on the original whole-bundle family remains open. [Proof and adaptive test](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)

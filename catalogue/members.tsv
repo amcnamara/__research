@@ -12818,3 +12818,8 @@ branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md	947
 experiments/binary_features_in_the_measured_planar_sat_reference.py	947
 experiments/check_received_binary_feature_words_on_a_planar_sat_prism.py	947
 experiments/check_long_range_binary_features_on_numbered_prism_factors.py	947
+branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md	947
+experiments/coupled_lane_choices_on_measured_planar_sat_words.py	947
+experiments/check_joint_lane_cuts_on_the_numbered_measured_sat_source.py	947
+decision/recovering-coupled-lane-choices-for-a-passing-measured-sat-word	947
+passage/2d21b4a973ef5ed3	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. Acquire disjoint exterior changes from the scrambled measurement span and compute the literal one- and two-phase price at each surviving bank. A graph cut improves 292,152 to 290,598 on both registered 103,683-pivot prints. The earlier six-name obstruction becomes a cheap one-flip case, while the coupled family has growing width and defeats separate exact ring optimizers. [Signed proof and complete returns](../branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md)
+
 The measured-prism route has an exact binary-feature sampler for one measured feature per edge, including dense equivalent row presentations. Its two-shore product uses all named interior multiplicities. A nonfactorizing joint feature on a single edge identifies a separate remaining case. [Physical prism proof](../branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
 
 Family 159. The single h=n protected matching file computes a PSPACE-complete succinct decision. Replacing row s by row t gives rank n−1 plus their same-orbit indicator. A reversible quantified clock with clean endpoints realizes both signs using polynomial-time local transitions. The fixed native file accepted two of four original controls. [Proof and actual files](../branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)

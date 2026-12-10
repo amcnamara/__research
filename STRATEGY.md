@@ -1,5 +1,7 @@
 # Research strategy
 
+Compute the fundamental dependencies of the measured exterior columns before choosing a repair. When these have disjoint supports, price each actual pivot bank as a function of the surviving phases. Switchably submodular pair prices give a global cut, even with unbounded acquired graph width. If only the fixed-spin restriction admits this extraction, its word supplies a feasible upper bound. [Measured directions and native cut](branches/recovering-coupled-lane-choices-for-a-passing-measured-sat-word.md)
+
 Before charging the width of a long-range binary measurement, test whether the old minimizing words are the two bipartite shores and whether each ornament carries only one measured feature. On that class the true ground counts factor across the inferred parity components. Placing a twin and root feature on the same physical edge can introduce an additional unit for their joint value 11. [Product formula and joint local tables](branches/binary-feature-measurements-in-the-ordinary-planar-sat-prism.md)
 
 For a proposed compressed matching verifier, test the single named lap of the reversible QBF clock. A successor and its inverse each cost one local gate evaluation. The circuit for that gate can itself represent an arbitrary parity decision with one work bit. A supplied telescoping toggle gives efficient powers on a narrower growing class. Charge the physical expansion when invoking the existing stock checker. [Proof, clean clock and literal files](branches/one-fixed-matching-proof-on-succinct-reversible-orbits.md)
