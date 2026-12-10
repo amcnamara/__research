@@ -25,7 +25,12 @@ class MergedQuadraticReader(DamagedColumnReader):
         while not usable_margin(rho, 4 * density, margin):
             margin /= 2
         floor = margin**2 / q
-        self.columns = self.marginal_columns(floor, failure / 4, rng)
+        if q == 1:
+            # A Boolean first row with one possible Fourier address is a signed character.
+            self.columns = (self.forward.forward(0)[0],)
+            self.reads['singleton first-sign probes'] += self.width + 1
+        else:
+            self.columns = self.marginal_columns(floor, failure / 4, rng)
         fits = []
         for u in self.columns:
             bit = lambda v: self.tables.sign(False, u, v) < 0

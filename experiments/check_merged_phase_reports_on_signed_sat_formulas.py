@@ -129,7 +129,32 @@ def run_case(width, a, high, seed, *, inconsistent=False):
               'verified word length',len(direct)-1,dict(reader.reads),dict(reader.tables.reads),flush=True)
 
 
+def large_quotient():
+    """A succinct forward instance larger than the exact Walsh fallback in both directions."""
+    width, half = 64, 32
+    hidden_column = 0xB64A73182F59D019
+    hidden_high = 0xA31C4F87
+    # Evaluate the quadratic via the even bits of adjacent pairs.
+    even = 0x5555555555555555
+    def quadratic(x):
+        return (x & (x >> 1) & even).bit_count() % 2
+    def first(x, y):
+        return dot(hidden_column, x) ^ quadratic((y >> half) ^ hidden_high)
+    def second(u, v):
+        return quadratic(v) if u == hidden_column else 0
+    reader = MergedQuadraticReader(width, first, second, 0)
+    report = reader.merged_labels([1 << j for j in range(half, width)], 0, lambda _: ([], 0),
+                                  1, 0, 1, Random(92933))
+    assert report == {(0, hidden_high)}
+    probes = reader.reads['singleton first-sign probes'] + reader.tables.reads['first entries']
+    assert 0 < probes + reader.tables.reads['second entries'] < (1 << half) // 100
+    print('64-bit oracle, hidden fiber',1 << half,'decoded',hex(hidden_high),'first probes',probes,
+          'second probes',reader.tables.reads['second entries'],'slices',reader.reads['random affine slices'],
+          flush=True)
+
+
 if __name__ == '__main__':
     run_case(8, 158, 7, 521489)
     run_case(12, 2935, 51, 649352)
     run_case(8, 157, 12, 521918, inconsistent=True)
+    large_quotient()
