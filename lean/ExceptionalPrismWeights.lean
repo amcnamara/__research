@@ -30,7 +30,24 @@ theorem normalized_sector_bound (a b approx exact trueTotal approxTotal : Nat)
 theorem two_clique_separation :
     2 * 1000 * (64 * 50) > (1000 + 4) * (113 * 50) + 2 * 1000 * 113 := by decide
 
+/-- Clear the positive denominator of the two hub occupation probabilities.
+    These cutoffs distinguish failure of the all-unit forecast from failure
+    of every common quarter-accurate forecast. -/
+theorem half_hub_gap (x b : Int) :
+    2*(b*(x-1)) > (b+x)*(b+1) ↔ (b-1)*x > b*(b+3) := by
+  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul,
+    Int.mul_one, Int.one_mul, Int.mul_comm x b]
+  omega
+
+theorem quarter_hub_gap (x b : Int) :
+    4*(b*(x-1)) > (b+x)*(b+1) ↔ (3*b-1)*x > b*(b+5) := by
+  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_assoc,
+    Int.mul_one, Int.one_mul, Int.mul_comm x b]
+  omega
+
 #print axioms sum_sector_bound
 #print axioms normalized_sector_bound
 #print axioms two_clique_separation
+#print axioms half_hub_gap
+#print axioms quarter_hub_gap
 end ExceptionalPrismWeights

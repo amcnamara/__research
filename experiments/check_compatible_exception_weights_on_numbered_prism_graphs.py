@@ -94,6 +94,29 @@ def grid_partition(side):
         ways = {r: sum(p for s,p in ways.items() if not s & r) for r in rows}
     return sum(ways.values())
 
+def hub_margins():
+    cases = 0
+    first = {}
+    for cells in range(1,121):
+        b = 7**cells
+        crossings = [None,None]
+        for level in range(6*cells+1):
+            x = 4**level
+            gap = Fraction(x,b+x) - Fraction(1,b+1)
+            denominator = (b+x)*(b+1)
+            for i,(k,price) in enumerate(((4,(3*b-1)*x-b*(b+5)), (2,(b-1)*x-b*(b+3)))):
+                assert price != 0 and (gap > Fraction(1,k)) == (price > 0)
+                assert abs(gap-Fraction(1,k)) >= Fraction(1,k*denominator)
+                if price > 0 and crossings[i] is None:
+                    crossings[i] = level
+            # The logical site count N is at least the number of decoded variables.
+            assert 8*denominator < 1 << (13*(6*cells+1)+217)
+            cases += 1
+        if cells in (1,2,8):
+            first[cells] = crossings
+    assert first == {1:[2,2],2:[3,3],8:[11,12]}
+    print("signed hub dose choices, first levels crossing one-quarter and one-half",cases,first,flush=True)
+
 
 def grid_control(side):
     graph = nx.convert_node_labels_to_integers(nx.grid_2d_graph(side, side))
@@ -207,6 +230,7 @@ if __name__ == "__main__":
     for mode in sys.argv[1:] or ("typed","bare","decorated"):
         if mode == "typed":
             graph_controls()
+            hub_margins()
             grid_control(6)
         elif mode in ("bare","decorated","registered-bare","registered-decorated"):
             measured_pair(mode.endswith("decorated"), registered=mode.startswith("registered-"))
