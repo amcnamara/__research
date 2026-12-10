@@ -1,0 +1,156 @@
+"""Recover independent measured exterior changes and minimize their actual binary bank price."""
+
+from collections import Counter
+
+import networkx as nx
+
+from canceling_unobserved_star_components_in_activity_polynomials import fundamental, indices
+from joining_cyclic_planar_sat_piece_interfaces import NumberedCyclicSAT
+from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
+
+
+def _dependencies(columns, flips):
+    _, relations = fundamental(columns)
+    moves = []
+    used = 0
+    for relation in relations:
+        change = 0
+        for i in indices(relation):
+            change ^= flips[i]
+        if not change or change & used:
+            return None
+        moves.append(change)
+        used |= change
+    return tuple(moves)
+
+
+def component_moves(repair):
+    """First try the full exterior fiber. Then restrict to the canonical spins and active lanes."""
+    ref = repair.reference
+    free = list(indices(((1 << ref.sites) - 1) ^ ref.pinned))
+    moves = _dependencies([repair.columns[v] for v in free], [1 << v for v in free])
+    if moves is not None:
+        return moves, True
+    columns, flips = [], []
+    for v in repair.directions:
+        partner = repair.special[repair.where[v]]
+        column = repair.columns[v] ^ repair.columns[partner]
+        if column:
+            columns.append(column)
+            flips.append((1 << v) ^ (1 << partner))
+    moves = _dependencies(columns, flips)
+    if moves is None:
+        raise ValueError("the received affine changes do not have disjoint supports")
+    return moves, False
+
+
+def _star_terms(ends, base, phase):
+    """Return the requirements for each pair that can actually be false."""
+    banks = ([], [])
+    for slot, pair in enumerate(zip(*ends, strict=True)):
+        wanted = {}
+        for v, sign in pair:
+            variable = phase.get(v)
+            # Equality of the base bit and the sign means the literal is initially true.
+            at_true = int(((base >> v) & 1) == sign)
+            if variable is None:
+                if at_true:
+                    break
+            elif wanted.setdefault(variable, at_true) != at_true:
+                break
+        else:
+            banks[slot // 15].append(tuple(wanted.items()))
+    # The minimum can ignore a whole bank even when many unrelated phases touch it.
+    if len(banks[0]) <= banks[1].count(()):
+        banks = (banks[0],)
+    elif len(banks[1]) <= banks[0].count(()):
+        banks = (banks[1],)
+    active = {v for bank in banks for pair in bank for v, _ in pair}
+    if len(active) > 2:
+        raise ValueError("a live star uses more than two measured components")
+    variables = tuple(sorted(active))
+    table = []
+    for index in range(1 << len(variables)):
+        bits = {v: (index >> j) & 1 for j, v in enumerate(variables)}
+        table.append(min(sum(all(bits[v] == value for v, value in pair) for pair in bank)
+                         for bank in banks))
+    return variables, table
+
+
+class MeasuredBankCut:
+    def __init__(self, repair):
+        self.repair = repair
+        self.base = repair.repair().word
+        self.moves, self.full = component_moves(repair)
+        self.constant = 0
+        self.unaries = [0] * len(self.moves)
+        self.interactions = Counter()
+        phase = {v: i for i, move in enumerate(self.moves) for v in indices(move)}
+        for _, _, ends, weight in repair.prices.tables:
+            variables, table = _star_terms(ends, self.base, phase)
+            self.constant += weight * table[0]
+            for j, v in enumerate(variables):
+                self.unaries[v] += weight * (table[1 << j] - table[0])
+            if len(variables) == 2:
+                self.interactions[variables] += weight * (table[3] - table[2] - table[1] + table[0])
+        self.interactions = {edge: value for edge, value in self.interactions.items() if value}
+
+    def cost(self, mask):
+        return (self.constant + sum(self.unaries[i] for i in indices(mask))
+                + sum(w for (i, j), w in self.interactions.items() if mask >> i & mask >> j & 1))
+
+    def exterior(self, mask):
+        word = self.base
+        for i in indices(mask):
+            word ^= self.moves[i]
+        return word
+
+    def best_mask(self):
+        """Switch signs on each balanced component and run a standard submodular binary cut."""
+        n = len(self.moves)
+        edges = nx.Graph()
+        edges.add_nodes_from(range(n))
+        for (i, j), weight in self.interactions.items():
+            edges.add_edge(i, j, reverse=int(weight > 0))
+        gauge = {}
+        for i in range(n):
+            if i in gauge:
+                continue
+            gauge[i] = 0
+            for a, b in nx.bfs_edges(edges, i):
+                gauge[b] = gauge[a] ^ edges[a][b]["reverse"]
+
+        # Twice an attractive quadratic is a linear field plus a nonnegative edge cut.
+        fields = [2 * h * (1 - 2 * gauge[i]) for i, h in enumerate(self.unaries)]
+        network = nx.DiGraph()
+        start, finish = n, n + 1
+        network.add_nodes_from(range(n + 2))
+        for (i, j), weight in self.interactions.items():
+            a, b = 1 - 2*gauge[i], 1 - 2*gauge[j]
+            coupling = weight*a*b
+            if coupling > 0:
+                raise ValueError("the signed pair prices cannot all be made submodular")
+            fields[i] += 2*weight*a*gauge[j] + coupling
+            fields[j] += 2*weight*b*gauge[i] + coupling
+            network.add_edge(i, j, capacity=-coupling)
+            network.add_edge(j, i, capacity=-coupling)
+        for i, field in enumerate(fields):
+            if field > 0:
+                network.add_edge(start, i, capacity=field)
+            elif field < 0:
+                network.add_edge(i, finish, capacity=-field)
+        _, (_, far) = nx.minimum_cut(network, start, finish)
+        return sum((gauge[i] ^ int(i in far)) << i for i in range(n))
+
+    def complete(self):
+        mask = self.best_mask()
+        cost, word = self.repair.reader.native.complete(self.exterior(mask))
+        if cost != self.cost(mask):
+            raise ArithmeticError("the measured binary price did not lift to the original clauses")
+        return cost, word
+
+
+def received_measured_word(printed, pins, observations):
+    reader = NumberedCyclicSAT(printed)
+    cut = MeasuredBankCut(MeasuredNativeRepair(reader, pins, observations))
+    return cut.complete()
