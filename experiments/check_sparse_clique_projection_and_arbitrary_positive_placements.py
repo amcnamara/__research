@@ -125,6 +125,8 @@ def graph_cube(w,k,exhaustive=True):
     assert len(common) == n-1 and len(set(all_touched)) == len(all_touched)
     assert len(p.input_cells) == len(set(p.input_cells)) == b
     flags = [edge_mask(n,[cell]) for cell in p.input_cells]
+    labels = {i:x for i,x in enumerate(p.permission_projection()) if isinstance(x,int)}
+    assert labels == {n*i+j:e for e,(i,j) in enumerate(p.input_cells,1)}
     assert p.permissions(full) == zero | sum(flags)
     for e,flag in enumerate(flags):
         assert p.permissions(1 << e) == zero | flag

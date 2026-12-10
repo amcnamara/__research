@@ -104,14 +104,22 @@ class SparseCliqueCoverage:
         self.diagonal = edge_mask(self.n, ((self.rows[i],self.cols[i]) for i in range(cursor)))
         self.fixed = self.diagonal | edge_mask(self.n, ((self.rows[i],self.cols[j]) for i,j in fixed))
         self.input_cells = [(self.rows[i],self.cols[j]) for i,j in optional]
+        self.constant_ones = ((1 << self.n**2)-1) ^ (self.fixed | edge_mask(self.n,self.input_cells))
         self.read_cells = [(self.rows[self.chains[4*i][0]],self.cols[self.chains[4*i+2][-1]])
                            for i in range(vertices)]
 
     def permissions(self, graph):
         if graph < 0 or graph.bit_length() > len(self.input_cells):
             raise ValueError("expected the ordinary graph edge bits")
-        forbidden = (pair for bit,pair in enumerate(self.input_cells) if not (graph>>bit & 1))
-        return ((1 << self.n**2)-1) ^ (self.fixed | edge_mask(self.n,forbidden))
+        present = (pair for bit,pair in enumerate(self.input_cells) if graph>>bit & 1)
+        return self.constant_ones | edge_mask(self.n,present)
+
+    def permission_projection(self):
+        """Yield raw row-major constants as strings and source input labels as positive integers."""
+        source = {self.n*i+j:e for e,(i,j) in enumerate(self.input_cells,1)}
+        fixed = self.constant_ones.to_bytes((self.n**2+7)//8,"little")
+        for k in range(self.n**2):
+            yield source.get(k,"1" if fixed[k//8] >> (k%8) & 1 else "0")
 
     def read_guess(self, guess):
         return sum((guess >> (self.n*i+j) & 1) << e for e,(i,j) in enumerate(self.read_cells))
