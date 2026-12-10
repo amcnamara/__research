@@ -4,13 +4,9 @@ from forced_hall_bits_of_satisfiable_reversible_orbit_boards import MirroredCloc
 from succinct_reversible_orbits_in_a_fixed_matching_proof import QuantifiedClock
 
 
-class DistanceBoard:
-    def __init__(self, prefix, clauses, *, spare_pair=False, padding_factor=32768, extra=None):
-        source = QuantifiedClock(prefix, clauses)
-        # Both signs take the same identity step out of each original clean state.
-        def forward(tick):
-            return source.gate(tick-1) if tick else None
-        self.original = MirroredClockBoard(source.width, source.width, forward, spare_pair=spare_pair)
+class SubdividedCandidateBoard:
+    def __init__(self, original, *, padding_factor=32768, extra=None):
+        self.original = original
         self.s, self.t = self.original.s, self.original.t
         self.padding = padding_factor*self.original.side if extra is None else extra
         if self.padding < 1:
@@ -39,6 +35,18 @@ class DistanceBoard:
         left = min(i, n)
         right = min(max(i-n, 0), n)
         return int(self.s < left)+int(self.t < left)+right-int(self.t < right)
+
+
+class DistanceBoard(SubdividedCandidateBoard):
+    def __init__(self, prefix, clauses, *, spare_pair=False, padding_factor=32768, extra=None):
+        source = QuantifiedClock(prefix, clauses)
+
+        def forward(tick):
+            # Both signs take the same identity step out of each original clean state.
+            return source.gate(tick-1) if tick else None
+
+        original = MirroredClockBoard(source.width, source.width, forward, spare_pair=spare_pair)
+        super().__init__(original, padding_factor=padding_factor, extra=extra)
 
 
 def gate_occurrences(a, b, compare):
