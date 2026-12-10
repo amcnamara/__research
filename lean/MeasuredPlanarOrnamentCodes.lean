@@ -130,4 +130,17 @@ theorem original_disjoint_port_digits :
   decide
 
 #print axioms original_disjoint_port_digits
+
+def andExtensions (a b : Nat) : List Nat :=
+  (List.range 16).filter fun w =>
+    bit w 1 + bit w 2 + a == 1 &&
+    bit w 3 + bit w 0 + (1-a) == 1 &&
+    bit w 2 + bit w 0 + (1-b) == 1
+
+/-- The output occupies bit zero and the three auxiliary values occupy bits one to three. -/
+theorem unique_and_extensions :
+    [andExtensions 0 0, andExtensions 0 1, andExtensions 1 0, andExtensions 1 1] =
+    [[2],[4],[8],[1]] := by decide
+
+#print axioms unique_and_extensions
 end MeasuredPlanarOrnamentCodes

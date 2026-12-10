@@ -24,15 +24,7 @@ class DisjointPortGraph:
     spare: int
 
     def physical(self, case):
-        observations = []
-        for u,v,target in self.checks:
-            left,a = physical_spin_check(case,(u,),0)
-            right,b = physical_spin_check(case,(v,),0)
-            if len(left) != 30 or len(right) != 30:
-                raise ValueError("expected two original thirty-name bundles")
-            for j,names in enumerate(zip(left,right,strict=True)):
-                observations.append((names,(target^a^b) if j==0 else 0))
-        return tuple(observations)
+        return physical_port_equations(case,self.checks)
 
     def decoder(self, case):
         return tuple(physical_spin_check(case,(site,),offset) for site,offset in self.taps)
@@ -42,12 +34,30 @@ class DisjointPortGraph:
         return 3**(self.spare+3) * 2**(self.source_edges//2)
 
 
-def compile_disjoint_ports(graph, prism_side=None):
-    if (not len(graph) or graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph)
-            or set(graph) != set(range(len(graph)))):
-        raise ValueError("expected a nonempty numbered simple graph")
-    lengths = [2*max(1,(graph.degree(v)-1)//2) for v in range(len(graph))]
-    used = 3+sum(lengths)+graph.number_of_edges()
+def physical_port_equations(case, checks):
+    observations = []
+    for u,v,target in checks:
+        left,a = physical_spin_check(case,(u,),0)
+        right,b = physical_spin_check(case,(v,),0)
+        if len(left) != 30 or len(right) != 30:
+            raise ValueError("expected two original thirty-name bundles")
+        for j,names in enumerate(zip(left,right,strict=True)):
+            observations.append((names,(target^a^b) if j==0 else 0))
+    return tuple(observations)
+
+
+def port_layout(variables, relations, prism_side=None, reserve=None):
+    """Two service ports test noncollision. Using the third imposes exact-one."""
+    degrees = [int(i==reserve) for i in range(variables)]
+    for relation in relations:
+        if len(relation) not in (2,3):
+            raise ValueError("an edge relation uses two or three distinct service ports")
+        for vertex,offset in relation:
+            if not 0<=vertex<variables or offset not in (0,1):
+                raise ValueError("invalid signed source occurrence")
+            degrees[vertex] += 1
+    lengths = [2*max(1,(d-1)//2) for d in degrees]
+    used = 3+sum(lengths)+len(relations)
     side = max(4,2*((used+5)//6)) if prism_side is None else prism_side
     if not isinstance(side,int) or side<4 or side%2 or 3*side<used:
         raise ValueError("the supplied even prism is too small")
@@ -82,15 +92,26 @@ def compile_disjoint_ports(graph, prism_side=None):
             b,y = second.popleft()
             checks.append((a,b,x^y))
         available.append(deque(port for group in groups for port in group))
-    for u,v in sorted(tuple(sorted(e)) for e in graph.edges()):
+    for row in relations:
         active,_,_ = ports(cursor)
         cursor += 1
-        for vertex,site in ((u,active+5),(v,active+6)):
+        for (vertex,sign),position in zip(row,(5,6,3)):
             source,offset = available[vertex].popleft()
-            checks.append((source,site,offset))
+            checks.append((source,active+position,offset^sign))
     assert cursor == used
     assert len({v for u,w,_ in checks for v in (u,w)}) == 2*len(checks)
-    return DisjointPortGraph(graph,prism,tuple(checks),tuple(taps),sum(lengths),len(edges)-used)
+    probe = None if reserve is None else available[reserve].popleft()
+    return prism,tuple(checks),tuple(taps),sum(lengths),len(edges)-used,probe
+
+
+def compile_disjoint_ports(graph, prism_side=None):
+    if (not len(graph) or graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph)
+            or set(graph) != set(range(len(graph)))):
+        raise ValueError("expected a nonempty numbered simple graph")
+    edges = sorted(tuple(sorted(e)) for e in graph.edges())
+    relations = [((u,0),(v,0)) for u,v in edges]
+    prism,checks,taps,total,spare,_ = port_layout(len(graph),relations,prism_side)
+    return DisjointPortGraph(graph,prism,checks,taps,total,spare)
 
 
 class EmptyOriginalFloor(ValueError):
