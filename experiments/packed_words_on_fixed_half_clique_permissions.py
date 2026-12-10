@@ -68,12 +68,14 @@ def field_tables():
     return tuple(np.array(x,dtype=np.uint8) for x in (first,reps,private,losses))
 
 
-def packed_native_word(n,half,factor):
+def packed_native_word(n,half,factor,*,target=None):
     """Emit all individual fields of the registered dense printer and score its grouped rows."""
-    if n<4 or n%2:
-        raise ValueError("expected an even host of side at least four")
+    if n<4 or (target is None and n%2):
+        raise ValueError("expected an even host of side at least four or an explicit clique target")
+    if target is None:
+        target = n//2
     half = set(half)
-    network = CliqueNetwork(n,n//2)
+    network = CliqueNetwork(n,target)
     raw = np.frombuffer(network.evaluate({v+1 for v in half}),dtype=np.uint8)
     source = np.array(network.rows,dtype=np.int32)
     del network.rows,network.gates
