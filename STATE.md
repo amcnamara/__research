@@ -1,5 +1,7 @@
 # Research state
 
+For a length-only square host whose source has a unique solution, the optimal input-independent law on matchings gives worst-case success 3⁻ᵐ. A three-use family with a common original SAT word requires Θ(n²) classical or Θ(n³ᐟ²) coherent reads for any successful completion. Source-wide recovery at the coherent query price still includes the NP-complete offline computation. [Independent physical and query audit](branches/how-many-original-permissions-reveal-a-successful-square-completion.md)
+
 [Blindly recovered prism independent sets](branches/reading-independent-set-laws-from-numbered-prism-measurements.md) now give a classical full named sampler on the registered unit-activity, maximum-degree-five family. Signed edge minima identify the old shore and forbidden pairs, while fill counts identify every vertex activity. This covers growing treewidth. The unbounded-degree family in the conditional hardness equivalence still needs a sampler.
 
 Single-site exterior observations suffice for NP-completeness of deciding strict native passage on an ornamented planar cubic SAT host. Every passing complete word decodes a large independent set of the old connected planar graph. Each compatible word has a loss floor set by its actual selected vertices and internal edges. On this product of local domains the prior planar band algorithm also gives polynomial repair when a fixed fraction of the cutoff is available as margin. [Exact cutoff, original words and prior band theorem](branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)

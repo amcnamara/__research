@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. The fixed-host blind Hall coverage reduction and its local port equations yield disjoint successful menus on reordered original inputs. A three-use hidden permutation and Ambainis's transposition bound price adaptive and coherent acquisition even with a common complete original word. [Independent proof and two printed layouts](../branches/how-many-original-permissions-reveal-a-successful-square-completion.md)
+
 [Read the independent-set distribution from numbered prism measurements](../branches/reading-independent-set-laws-from-numbered-prism-measurements.md) — locally priced signed features recover the shore, graph and actual vertex multiplicities. Weitz at unit activity then supplies a named sampler through degree five, including high treewidth. The two-layout equal-support sign change is detected.
 
 Family 947 now realizes planar cubic independent set at the exact native cutoff with only unary observations. Five induced edges and a prefix place the integer optimum on the desired side of strict passage. The general weighted band backtrace covers fixed relative margin on the same planar product domains. [Word extraction and finite checks](../branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)

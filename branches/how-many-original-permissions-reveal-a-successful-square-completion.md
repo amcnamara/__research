@@ -1,5 +1,7 @@
 # How many original permissions reveal a successful square completion?
 
+Family 040, independent verification of the published fixed-square coverage reduction. Under the external premise P = BQP, a uniform polynomial-time quantum constructor succeeding with inverse-polynomial probability on every compiled YES input would imply P = NP by the parent's verification argument. The general query upper established here still requires an unrestricted exact-one solve after recovering the input. [Parent conditional implication](checking-blind-hall-coverage-on-one-fixed-square-support.md)
+
 For the fixed public square host, the best input-independent distribution succeeds on every uniquely satisfiable \(m\)-row input with probability exactly \(3^{-m}\) in the worst case, whenever there is such an input of that length. On a growing, explicitly generated family of positive three-use inputs, finding any successful matching has randomized classical permission-query complexity \(\Theta(n^2)\), where \(n\) is the side of the bipartite board. This price holds even with its common complete original SAT word in hand. The direct reader on this family runs in polynomial time. The parent proves NP-completeness on the broader input class and prices a uniform law on host matchings. [Fixed host, unique local decoding and rotated counts](checking-blind-hall-coverage-on-one-fixed-square-support.md)
 
 ## The optimal prior

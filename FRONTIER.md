@@ -374,6 +374,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+A common complete original word and arbitrary biased guessing leave an exact 3⁻ᵐ worst-case acquisition probability on uniquely solvable square-host inputs. The sharp classical and coherent query costs are now known. The outstanding general step is polynomial-time solution acquisition from the recovered positive exact-one scopes. [Input-read prices](branches/how-many-original-permissions-reveal-a-successful-square-completion.md)
+
 Three-way prices on the same original planar SAT frame can change the passing word while every canonical pair coefficient and every radius-two price about either constant stays fixed. A common polynomial-size portfolio passes on an exponentially small fraction at a margin linear in the original pivot count. A full six-phase bank census or the acquired cubic cut succeeds on this family. The independent logarithmic rank-excess decision on calibrated half-bank features remains a separate recognized class. [Pasch prices and named comparisons](branches/three-phase-bank-prices-beyond-identical-pair-shadows.md) · [Half-bank section and sharp rank](branches/the-first-failing-rank-on-a-measured-planar-sat-diamond-ring.md)
 
 A quantified input now has one fixed, locally evaluable candidate for which testing the physical distance gap is PSPACE-complete. Both signs give exactly the same failing numbered clauses and the same signed literals. The open computational step is a source-polynomial procedure for testing the gap. [Distances and complete-file comparisons](branches/testing-the-distance-of-a-fixed-candidate-to-all-physical-hall-words.md)

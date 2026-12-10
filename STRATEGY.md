@@ -1,5 +1,7 @@
 # Research strategy
 
+On the square-host reduction, distinguish local report acquisition from saturation verification. The dense permission oracle can reveal all occurrence cycles in O(n³ᐟ²) quantum queries. The polynomial-time hidden-permutation solver relies on a known unique six-variable gadget; the general occurrence hypergraph still requires solving its old exact-one constraints. [Source access and computation](branches/how-many-original-permissions-reveal-a-successful-square-completion.md)
+
 For a [jointly measured prism](branches/reading-independent-set-laws-from-numbered-prism-measurements.md), derive the occupied signs from the forbidden corners and multiply every local fill ratio before choosing a graph sampler. Changing one measured sign on identical supports turned a unit activity into four and changed the exact ground count. Low native loss alone does not certify sampling the measured law.
 
 On planar SAT bundles with only unary evidence, retain all mixed unary terms and compute the oscillation of the ordinary edge tables from the signed rows. Their sum W yields the inherited additive W/L guarantee. A constructor covering every feasible strict YES would instead solve planar cubic independent set. Near the exact cutoff, use an acquired bounded-width phase table on the subfamilies it certifies. [Hard threshold and measured range](branches/the-native-planar-sat-cutoff-under-single-site-measurements.md)
