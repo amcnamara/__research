@@ -147,7 +147,7 @@ def diamond_order(graph):
 class MeasuredCoverLanes:
     """All site IDs, sign offsets, bank classes and base costs are read from the numbered rows."""
 
-    def __init__(self, printed):
+    def __init__(self, printed, *, compact_prefix=True):
         self.reader = NumberedCyclicSAT(printed)
         self.native = self.reader.native
         self.ref = self.reader.condition(0)
@@ -186,7 +186,9 @@ class MeasuredCoverLanes:
             self.pins[abs(name)] = bit ^ 1 ^ int(name < 0)
             self.fixed |= bit << site
         assert self.reader.read_pins(self.pins) == self.fixed
-        if len(self.graph) >= 228:
+        if not compact_prefix:
+            self.order = sorted(self.graph)
+        elif len(self.graph) >= 228:
             self.order = diamond_order(self.graph)
         else:
             self.order = []
