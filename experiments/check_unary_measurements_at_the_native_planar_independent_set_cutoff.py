@@ -192,9 +192,27 @@ def non_ring_reception():
           len(layout.graph),len(model.observations),len(printed),named_cost,flush=True)
 
 
+def all_alignment_counts():
+    graph,_ = triangle_rich_cubic(nx.MultiGraph([(0,1)]*3))
+    supplied = independent_set_print(graph,False,repeats=1,seed=17811).native.printed
+    layout = MeasuredCoverLanes(supplied)
+    choices = {}
+    for k in range(len(graph)+1):
+        _,h,_ = unary_threshold(layout.graph,layout.order,k)
+        choices.setdefault(h,k)
+    assert set(choices)==set(range(5))
+    for h,k in choices.items():
+        model = UnaryPlanarSelection(layout,k)
+        assert len(model.aligned)==h and all_local_completions(model)==(494,40774)
+        price,word = layout.native.complete(model.section(set()))
+        assert price==model.base==original_cost(layout.native,word) and respects(word,model.observations)
+    print("all one-unit alignments on the same received graph, alignment and target",sorted(choices.items()),flush=True)
+
+
 if __name__ == "__main__":
     growing()
     non_ring_reception()
+    all_alignment_counts()
     print("complete original word–clause evaluations",
           sum(controls(d,g,a,seed) for d in (False,True) for g,a,seed in
               ((nx.MultiGraph([(0,1)]*3),16,17811),(nx.complete_graph(4),31,17811))),flush=True)
