@@ -83,6 +83,14 @@ def test_ring(decorated):
     alone = NamedParityFiber(receiver.native, ref, (a,b))
     assert len(fiber.logical) == 1 and len(fiber.lanes) == 2
     assert len(alone.logical) == 0 and alone.lift_count == fiber.lift_count == 1 << (29*len(ref.nodes)-2)
+    left = (whole[0][::2], 1)
+    right = (whole[0][1::2], whole[1] ^ 1)
+    inferred = NamedParityFiber(receiver.native, ref, (left,right))
+    assert len(inferred.lanes) == 1 and inferred.logical == fiber.logical
+    assert not NamedParityFiber(receiver.native, ref, (left,)).logical
+    assert not NamedParityFiber(receiver.native, ref, (right,)).logical
+    partial_word = inferred.lift(inferred.uniform_logical(Random(385)), Random(673))
+    assert all(parity(mask & partial_word) == bit for mask,bit in inferred.checks)
     for invalid in ((whole, (whole[0], 1 ^ whole[1])), (((pin,), 1 ^ physical[pin]),), (((), 1),)):
         try:
             NamedParityFiber(receiver.native, ref, invalid)

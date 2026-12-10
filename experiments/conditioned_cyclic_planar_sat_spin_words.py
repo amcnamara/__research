@@ -11,7 +11,8 @@ from check_original_vertices_after_uniform_planar_sat_buffer_sampling import loc
 from contracting_clean_phases_in_buffered_planar_sat import fill_order, plane_edge_classes, quotient_labels, separator_order
 from joining_cyclic_planar_sat_piece_interfaces import NumberedCyclicSAT
 from joining_planar_sat_ground_counts_at_received_cuts import draw_index
-from named_parities_on_observed_planar_sat_fibers import NamedParityFiber, impose
+from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
+from marked_energy_histograms_on_buffered_sat_spins import sector_histograms
 
 
 def add_min(table, syndrome, energy, ways):
@@ -303,12 +304,9 @@ class ConditionalCyclicReference:
         scale = self.fiber.lift_count * self.ref.weight**(self.ref.loss_shift+self.ref.repeats*self.floor)
         if self.fiber.logical_count*q <= epsilon*self.g:
             return scale*self.g
-        free = [i for i in range(self.law.N) if all(i != p for p, _, _ in self.fiber.logical)]
-        total = Fraction()
-        for value in range(self.fiber.logical_count):
-            word = sum(((value >> j) & 1) << site for j, site in enumerate(free))
-            word = impose(word, self.fiber.logical)
-            total += q**(self.law.energy(word)-self.floor)
+        histograms, _ = sector_histograms(self.law, self.fiber.columns, len(self.fiber.logical))
+        total = sum(count*q**(energy-self.floor)
+                    for energy, count in histograms[self.fiber.target].items())
         return scale*total
 
 

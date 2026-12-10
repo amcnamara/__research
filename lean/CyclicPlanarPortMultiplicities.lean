@@ -63,4 +63,30 @@ theorem every_opening : (List.range 4).all (fun s =>
 #print axioms actual_ring
 #print axioms disjoint_ports
 #print axioms every_opening
+/-- The two old ports are the low two bits of the first diamond's state. -/
+private def sector (opposed : Bool) : Entry :=
+  (((List.range 64).filter (fun i => (((i % 4 == 1) || (i % 4 == 2)) == opposed))).map
+    (value true)).foldl best (100, 0)
+
+set_option maxRecDepth 12000 in
+theorem measured_bundle_xor : sector false = (-241, 105378373008) ∧
+    sector true = (-240, 2221210803600) := by decide
+
+/-- At a free original or interior site, changing zero to one costs at most
+five in either direction, also for a port-fixed induced subgraph. -/
+theorem flip_price (neighbors field : Int) (hn : 0 ≤ neighbors) (hd : neighbors ≤ 3)
+    (hf : field = 0 ∨ field = 1) :
+    -5 ≤ 2*neighbors - 1 - 4*field ∧ 2*neighbors - 1 - 4*field ≤ 5 := by
+  rcases hf with h | h <;> omega
+
+/-- The clean-deficit identity charges three per changed unit of full energy. -/
+theorem measured_deficit (D baseFloor fixedEnergy trial shift budget d : Int)
+    (h1 : D ≤ trial + 3*(fixedEnergy - shift))
+    (h2 : fixedEnergy ≤ baseFloor + 5*d)
+    (h3 : trial + 3*(baseFloor - shift) ≤ budget) :
+    D ≤ budget + 15*d := by omega
+
+#print axioms measured_bundle_xor
+#print axioms flip_price
+#print axioms measured_deficit
 end CyclicPlanarPortMultiplicities

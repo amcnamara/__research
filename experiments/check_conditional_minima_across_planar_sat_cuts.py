@@ -16,6 +16,8 @@ from conditioned_cyclic_planar_sat_spin_words import (
     MeasuredSpinMinima, assignment_syndrome, union_coefficients,
 )
 from joining_cyclic_planar_sat_piece_interfaces import CyclicSpinLaw
+from marked_energy_histograms_on_buffered_sat_spins import sector_histograms
+from readout_frontier import basis_insert
 
 
 def direct(law, checks):
@@ -69,6 +71,11 @@ def small():
         model = MeasuredSpinMinima(law, columns, len(checks))
         exact = direct(law, checks)
         assert exact == model.measure()
+        if not old_only:
+            levels, _ = sector_histograms(law, columns, len(checks))
+            for syndrome, hist in enumerate(levels):
+                assert (min(hist),hist[min(hist)]) == exact[syndrome]
+                assert sum(hist.values()) == 1 << (law.N-len(checks))
         if old_only:
             assert exact == {0: (-241,105378373008), 1: (-240,2221210803600)}
             prices = independent_old_prices(law)
@@ -134,6 +141,46 @@ def growing():
               height,length,law.n,law.price,sections[1][0]-law.floor,sections[1][1].bit_length(),flush=True)
 
 
+def test_split_paths():
+    """Arbitrary placements of the original pair rows between the two endpoint unaries."""
+    rng = Random(97862)
+    tested = 0
+    for side in range(2,10):
+        grid = nx.grid_2d_graph(side,side)
+        site = {v:i for i,v in enumerate(sorted(grid))}
+        for _ in range(32):
+            order = sorted(grid, key=lambda _: rng.random())
+            red = set(order[:len(order)//2])
+            mixed = [r for r in range(side) if 0 < sum((r,c) in red for c in range(side)) < side]
+            if 4*len(mixed) >= side:
+                lines = [[(r,c) for c in range(side)] for r in mixed]
+            else:
+                lines = [[(r,c) for r in range(side)] for c in range(side)]
+            rank = {}
+            for line in lines:
+                # Choose the first adjacent change of color on the line. Its rich
+                # subdivision has two internal path sites, private to this edge.
+                (u,v), = [(u,v) for u,v in zip(line,line[1:]) if (u in red)!=(v in red)][:1]
+                if v in red:
+                    u,v = v,u
+                edge = min(site[u],site[v])*side**2+max(site[u],site[v])
+                a,b = side**2+2*edge, side**2+2*edge+1
+                path = (site[u],a,b,site[v])
+                left, right = 1<<site[u], 1<<site[v]
+                for x,y in zip(path,path[1:]):
+                    pair = (1<<x) ^ (1<<y)
+                    if rng.randrange(2):
+                        left ^= pair
+                    else:
+                        right ^= pair
+                assert left == right and left.bit_count()%2 == 1
+                assert basis_insert(rank,left)
+            assert len(rank)*4 >= side
+            tested += 1
+    print("half-grid cuts, including independent splits of path rows",tested,flush=True)
+
+
 if __name__ == "__main__":
     small()
     growing()
+    test_split_paths()
