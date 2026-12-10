@@ -41,6 +41,8 @@ def required_tail(degree, collision, levels=(0,1)):
 def largest_excluded_degree(collision, tail):
     def excludes(d):
         return required_tail(d,collision) >= tail
+    if not excludes(0):
+        return -1
     lo, hi = 0, 1
     while excludes(hi):
         lo, hi = hi, 2*hi

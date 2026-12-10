@@ -198,13 +198,17 @@ def native_packets(source, noise_bits, seed):
             s = (-1)**partner
             rows.extend((p if j<15 else -p,s*a,s*b) for j,(a,b) in enumerate(star))
     assert min(noisy_changes.values()) > 0 and len(rows)==60*samples
+    assert len({tuple(s for s,_ in r) for r in seen_signed}) < len(seen_signed)
+    tables = [{v:response(kind,bits) for v,bits in addresses.items()}
+              for kind in ("character","majority")]
+    # Independently choose one of two point reads once per named mask.
+    tables.append({v:(bits >> rng.randrange(2)) & 1 for v,bits in addresses.items()})
     report = []
     for decorated in (False,True):
         printed = [cl for block in print_native(rows,decorated)[2] for cl in block]
         hidden, switch = transformed(printed, rng)
         prices = []
-        for kind in ("character","majority"):
-            exterior = {v:response(kind,bits) for v,bits in addresses.items()}
+        for exterior in tables:
             raw = price_exterior(rows, exterior)
             literal = {abs(switch[v]): bit ^ (switch[v]<0) for v,bit in exterior.items()}
             word, physical = complete_printed_exterior(hidden,literal)
@@ -232,7 +236,10 @@ if __name__ == "__main__":
         assert not character.patched and scope_loss==2
         print("attained signed collision counts, compatible-center exceptions",counts,scope_loss,flush=True)
         for bits in (3,25):
-            print("literal signed bank packets",decor,bits,native_packets(source,bits,337+bits),flush=True)
+            trace = native_packets(source,bits,337+bits)
+            expected = {3:(33,30,45), 25:(32,27,40)}[bits]
+            assert trace[2] == [(False,9120,5297,expected),(True,12000,6737,expected)]
+            print("literal signed bank packets",decor,bits,trace,flush=True)
         assert single_site_relaxation(source,include_core=True)=="unsat"
         print("all five signed occurrences relaxed",decor,len(printed),
               certify_relaxation(source,include_core=True),flush=True)
