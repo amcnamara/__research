@@ -12898,3 +12898,9 @@ experiments/ordinary_clique_permissions_on_a_blind_square_host.py	040
 experiments/check_positive_clique_projection_into_square_hall_coverage.py	040
 lean/SquareHallBinaryCounter.lean	040
 decision/projecting-ordinary-clique-permissions-into-blind-hall-coverage	040
+branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md	159
+experiments/random_access_five_lane_hall_words.py	159
+experiments/check_addressed_five_cycle_programs_and_physical_hamming_radii.py	159
+experiments/check_original_hamming_votes_and_low_loss_on_five_lane_hall_inputs.py	159
+decision/decoding-quantified-truth-from-a-hamming-close-original-hall-word	159
+passage/fad1bc117938e949	159

@@ -1,5 +1,7 @@
 # Research strategy
 
+A near-witness algorithm on succinct clocks must price its error relative to all named bits and select its candidate before the decoder draws a coordinate. Directly addressed five-lane permutation programs yield a constant-density signed sample in the unmodified printer. The twelve-failure empty-selection lift cannot supply this approximation. [Sampling law and native comparison](branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
+
 On fixed-square hosts the ordinary clique projection preserves all independent graph inputs, the true output polarity and the cost of each internal NOT. At unrestricted size positive gates suffice for coverage decision, while naming a successful choice costs 2 log₂ N up to additive constants. [Witness and decision costs](branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
 
 Measured component supports can be disjoint paths and the acquired logical pair-price graph can still encode cubic Max Cut. A bounded-width order gives exact repair by elimination, including frustrated signs rejected by the switchable cut reader. The physical host can have bounded pathwidth in both the hard and tractable cases. [Loss for each logical assignment](branches/the-native-sat-cutoff-under-binary-path-measurements.md)

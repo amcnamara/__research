@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 159. Barrington’s five-cycle simulation, made random-access on a quantified tree, supplies five common clock lanes. Their dwell gives a uniformly samplable signed set of positive density in the full physical word. All eight neutral choices survive the same worst-case edit budget. [Hamming reader and low-loss countercontrol](../branches/decoding-quantified-truth-from-a-hamming-close-original-hall-word.md)
+
 Ordinary graph bits occur once each on a fixed square Hall host. A successful matching and its saturation both return the named old clique, giving the unrestricted-size named lower as well as the polynomial-size decision lower. [Proof and original SAT lifts](../branches/projecting-ordinary-clique-permissions-into-blind-hall-coverage.md)
 
 Family 947 contains an NP-complete native passage problem under feasible XOR observations along disjoint paths. A vertex coloring of the recovered cubic host confines the active predicate to its mixed contact. The resulting minimum is an affine rescaling of the binary clause count for every logical word. [Reduction and width-based exact repair](../branches/the-native-sat-cutoff-under-binary-path-measurements.md)
