@@ -13049,3 +13049,5 @@ experiments/check_shared_shores_in_a_numbered_sat_vacancy_census.py	947
 experiments/check_signed_endpoint_majorities_and_contamination.py	947
 experiments/degree_one_calibrators_for_a_signed_prism_vacancy_census.py	947
 lean/FoldedSupportPointCollision.lean	1794
+decision/pricing-mask-queries-for-folded-sat-readers-beyond-one-point-strategies	1794
+passage/232e7504e414b1bc	1794

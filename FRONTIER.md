@@ -404,6 +404,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+Even at 28 trillion repetitions, the two-exception center of the received 42-cell source gives a passing multi-point character. Every passing folded table there has more than 0.00018696 of its squared Fourier mass above degree 2^89000. At ten billion repetitions the native test already excludes low-query independent noisy answers with overwhelming probability. On every satisfiable source a supplied witness gives a passing one-entry reader. Recovering such information uniformly from the signed formula at sound parameters remains open. [Entry-access prices and the passing comparator](branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)
+
 The matching-parity reader closes the issued two-layer ternary Hall-word test. It computes every physical field from a checkable parity condition on the local source tables. A growing subcubic family encodes arbitrary permitted bipartite matchings with unique extensions, and changing one allowed edge switches the protected bit on both dense signs. Unbounded mixed ternary tables retain the previously proved parity-counting hardness. [Proof and complete file checks](branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
 
 [Which physical names reveal a measured SAT spin](branches/which-physical-name-parities-reveal-a-measured-sat-spin.md) gives a sharp 30-to-two change in the informative read count on the same logical law. The cut theorem prices observations of a uniform named lift. The guarded-circuit decision from a designated pair belongs to its separate construction.

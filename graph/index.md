@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 1794. On the 42-cell source a single-site relaxation that includes every signed occurrence still requires two damaged sites. Two independent small Fourier supports with equal odd projections yield colliding legal points. The original native cutoff excludes degree through 126,978,010 at ten billion repetitions and through 2^89000 at 28 trillion. The multi-point comparator passes at both. [Folded mask access and exact physical checks](../branches/how-many-mask-entries-a-passing-folded-sat-reader-needs.md)
+
 Two overlapping ternary clock layers now yield all named original Hall fields by pinned matching parity whenever the count of mixed tables is logarithmic. The growing all-allowed permutation host excludes polynomial fixed-overlap DNF and decomposable Boolean AND/OR descriptions. The explicit shared product has 288 overlapping inputs at side eight. [Proof and complete file checks](../branches/reading-overlapping-succinct-hall-gates-with-perfect-matching-parity.md)
 
 Three original minimizing fillings implement parsimonious exact-one gates. A guarded CNF can be decided by sampling one two-name XOR with any fixed advantage over error 1/2. [Reduction and thermal margin](../branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md)
