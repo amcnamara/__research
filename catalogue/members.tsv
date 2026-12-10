@@ -12772,3 +12772,12 @@ branches/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word.md	
 experiments/check_mixed_column_mass_in_merged_sat_reports.py	2200
 decision/merging-ordinary-and-quadratic-fourier-columns-on-the-same-sat-word	2200
 passage/847f0a02c9455581	2200
+branches/locally-supported-measurements-in-the-ordinary-cyclic-planar-sat-source.md	947
+branches/exact-cover-in-the-measured-ordinary-word-of-a-homogeneous-planar-sat-prism.md	947
+experiments/local_measurement_ranks_on_numbered_cyclic_sat_sources.py	947
+experiments/check_local_syndrome_joins_on_measured_planar_sat_words.py	947
+experiments/check_extensive_scrambled_parities_on_a_cubic_planar_grid_ring.py	947
+experiments/check_original_sat_ring_words_under_mixed_local_measurements.py	947
+experiments/measuring_supported_affine_codes_on_planar_sat_ornaments.py	947
+experiments/check_exact_cover_on_measured_planar_sat_prisms.py	947
+lean/MeasuredPlanarOrnamentCodes.lean	947
