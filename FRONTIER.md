@@ -1,5 +1,7 @@
 # Research frontier
 
+**Full-rank merged SAT readouts.** The forward-characteristic method removes the first-image cap for bounded first incidence. A five-incidence example retained mass 53/64 at the correct full report while the singleton-slope entry omitted it. A high-rank mixture containing both a macroscopic exceptional sector and bounded ordinary incidences is a separate coverage question. A uniform sign-and-completion map on isolated SAT inputs remains open. [Forward-partner theorem and verifier results](branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
+
 Even when a polynomial public host catalogue hits every rank-one board, an all-positive implementation of its coverage tests would compute the monotone matching decision after dualization. The remaining optimal-inversion question concerns paying for the choice and construction of an actual word. [One universal six-cycle and failed saturation](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
 
 **December 10 · Entangled SAT sources.** The measured entropy calculation now applies to intact entangled states on incidence forests. The registered native margin is 1.023286290 × 10⁻⁹ per pivot. Dense pair states admit an exponential tail even without a distance bound. Cyclic multipartite supports can obstruct the independent-sheet construction. [Measured laws and native verifier controls](branches/entangled-source-covers-on-the-fixed-signed-sat-lift.md)

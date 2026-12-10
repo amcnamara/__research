@@ -1,5 +1,7 @@
 # Research strategy
 
+To recover high-rank measurements, estimate their parity correlations by listing large displacements of a product of two second-table rows. Forward first-table queries supply the relative partner contribution. This works with bounded ordinary incidence and arbitrary second signs. High-incidence columns in the mixed theorem still need a separate treatment at high first rank. [Forward-partner theorem and verifier results](branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
+
 A maximal deficient graph is complete outside one Hall rectangle. On a random rectangle of widths k+1 and n−k, a covering host must match a specified k-set of columns into the k+1 rows. This prices public advice even allowing every compatible near-matching. The second moment of the permanent gives the matching probabilistic upper at the polynomial threshold. [Proof and true-installation comparison](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
 
 Test a proposed local sampler on the prefix of the incident triples at one element. Constant accuracy below one half suffices when the input permits adaptive pruning and a new measured prism on each call. A one-site version requires the extra lane measurement; a fair bit reaches exactly one-half error on every input. [Reduction and finite controls](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)

@@ -1,5 +1,7 @@
 # Research state
 
+**December 10 · Full-rank SAT phase reports.** Bounded first Fourier incidence now suffices to recover heavy affine measurements of both registers, with ordinary forward sign access and no first-image enumeration. On 17,129 original clauses, erasing the second unit probes left the correct full-first-word report at probability 965/1024. The reader’s completed word passed, while the old unit-probe decoder failed 691 clauses. The registered first-sign solver passed with 17 probes. [Forward-partner theorem and verifier results](branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
+
 Polynomial fixed libraries of bipartite hosts with at most nd edges cover all rank-one-defect boards by blind saturation exactly when d=Ω(n/log n). Requiring an actually installed near-matching instead gives n−d=O(log n), with an explicit library. [Density theorem and original words](branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
 
 On the measured SAT prism, every noncover has at least two extra energy units on a matching YES. Separate queries to one 60-name signed parity at a time suffice to recover a cover for any fixed sampling error below one half. One additional measured lane transfers the same result to one raw Boolean site. Untouched free bits on the original whole-bundle instances are exactly fair. The sampling premise remains open. [Proof and numbered words](branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)

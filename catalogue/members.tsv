@@ -12800,3 +12800,10 @@ branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md	040
 experiments/check_sparse_public_host_libraries_for_hall_words.py	040
 lean/AvoidingHolesInHallSupportRectangles.lean	040
 decision/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word	040
+branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md	2200
+experiments/forward_partners_for_high_rank_merged_sat_reports.py	2200
+experiments/check_forward_partner_words_on_full_rank_sat_formulas.py	2200
+experiments/check_bounded_incidence_partners_in_signed_sat_reports.py	2200
+lean/ForwardPhasePartnerCorrelation.lean	2200
+decision/acquiring-high-rank-sat-reports-through-forward-phase-partners	2200
+passage/33e987efe24a95f4	2200

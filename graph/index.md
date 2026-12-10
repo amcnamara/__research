@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 2200 includes forward recovery of arbitrary-rank SAT phase reports under bounded first incidence. The relative displacement can contribute a large signed correlation even when exact pre-final amplitude access would require inversion. The erased-probe SAT control, zero-product control, full-rank Feistel and nonlinear five-incidence tests price this difference. [Forward-partner theorem and verifier results](../branches/acquiring-high-rank-sat-reports-through-forward-phase-partners.md)
+
 All blind guesses inside a sparse public graph can be granted together. Rectangles and permutation counting distinguish the n/log n average-degree threshold from the n−O(log n) true-installation threshold. On a side-three six-cycle, blind expansion returns a verified word where no host edge is present in the input. [Sharp coverage conditions](../branches/pricing-sparse-public-host-libraries-for-an-unlocated-hall-word.md)
 
 The weighted and flat prism features of 4ed4465b give a two-unit noncover gap and two possible minimizing endpoint shores. Counting their signed interior lifts yields a 3:5 cover ratio. The compiler's prefix bits allow adaptive half choices and the rank-one physical observation transfers each choice to a single named output. [Independent child of the planar Exact Cover reduction](../branches/the-cover-distribution-in-a-measured-planar-sat-prism.md)
