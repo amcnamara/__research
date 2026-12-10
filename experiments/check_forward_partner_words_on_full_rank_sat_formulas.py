@@ -121,6 +121,41 @@ def same_report():
         print('identical measured law',i,raw_digest(read.source.clauses),calls,exact,repeated,flush=True)
 
 
+def succinct_full_rank():
+    width, half = 40, 20
+    low_mask = (1 << half) - 1
+    a, b = 0x5A3DBF75C1, 0x392AB93CF0
+    keys = (0xF6771, 0x42A39, 0xC4B7F, 0x854BD)
+    def round_word(x,k):
+        return ((x * k) ^ (x >> 7) ^ ((x << 9) & low_mask)) & low_mask
+    @cache
+    def permute(x):
+        l, r = x >> half, x & low_mask
+        for key in keys:
+            l, r = r, l ^ round_word(r,key)
+        return (l << half) | r
+    @cache
+    def unpermute(x):
+        l, r = x >> half, x & low_mask
+        for key in reversed(keys):
+            l, r = r ^ round_word(l,key), l
+        return (l << half) | r
+    def g(x,y):
+        return ((x ^ a) & permute(y ^ b)).bit_count() % 2
+    def d(u,v):
+        q = (v & (v >> 1) & 0x55555).bit_count() % 2
+        return q ^ ((unpermute(u) & v).bit_count() % 2)
+    reader = ForwardPartnerReader(width,g,d)
+    rows = [(1 << i,0) for i in range(width)] + [(0,1 << i) for i in range(half,width)]
+    flip = 0x514126A5DEF00EA
+    labels = reader.joint_labels(rows,flip,Fraction(1),Random(715938))
+    assert labels == {(a | ((b >> half) << width)) ^ flip}
+    assert reader.reads['Walsh product lists'] == 0 and reader.reads['supplied inverse calls'] == 0
+    assert sum(reader.tables.reads.values()) < (1 << width)
+    print('succinct rank',width,'low refinements',1 << half,'reported bits',len(rows),
+          'single offset label',hex(next(iter(labels))),dict(reader.reads),dict(reader.tables.reads),flush=True)
+
+
 if __name__ == '__main__':
     run_case(8,158,7,521489,damaged=True)
     run_case(8,158,7,521489,damaged=False)
@@ -128,3 +163,4 @@ if __name__ == '__main__':
     same_report()
     run_case(12,2935,51,649352,damaged=True)
     run_case(8,157,12,521918,damaged=True,inconsistent=True)
+    succinct_full_rank()
