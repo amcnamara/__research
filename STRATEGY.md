@@ -1,5 +1,7 @@
 # Research strategy
 
+For a merged phase report, trace the first register before charging an arbitrary outside-column mass. The resulting acquisition margin is \(\sqrt{\rho-\alpha}-2\sqrt d\). Use two independently sampled first indices in the signed prefix correlation. For a named witness, test the decoder on two low primaries with identical measurement laws and use direct formula signs when the phase oracle still carries their difference. [Forward prefix and completion tests](branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md)
+
 For a measured planar SAT witness, charge the rank of the observed columns along parity-preserving two-name flips. At fixed spins the received signs distinguish ordinary and mixed incidences, giving native excess at most $R(7r+\min(r,N))/4$ and exactly $2Rr$ in the worst case through rank $N$. Conditional sampling still uses the separate residual rank on logical spins. [Proof and matched obstructions](branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
 For the original signed SAT lift, increasing a fair exterior rule's radius within the tree range still leaves stretched-exponentially small native passage. The fallback permits a shared fair witness. A full pivot–site neighborhood can correlate different rows of one bank and requires a separate argument. [Degree and girth tests](branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+- [Completing a SAT shift hidden by the measured phase law](../branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md) checks the December 10 merged affine reader. The parent’s quadratic fits and affine error budget feed a signed prefix estimator with an outside-column allowance. The raw shift comparators distinguish a projected report from its complete SAT word. Family 2200.
+
 Family 947. Repair measured physical SAT names while preserving every bundle parity by solving the discrepancy on paired lane flips. On the registered cubic planar source the sharp asymptotic threshold for original passage is $307/56$ residual named-lane constraints per free bundle. Search terms include syndrome correction, restricted rank, half-bank parity and native verifier loss. [Proof and executable input controls](../branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
 Fair site-specific functions on growing exterior balls of the signed SAT lift have mean optimized loss at least 2.8140819180P at degree 3,571,320. Each row's critical indicators are independent across its pivot's other rows under the stated girth condition. The certificate covers every successful YES layout at these radii. [Proof and original scores](../branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)

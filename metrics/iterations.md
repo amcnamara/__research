@@ -1,5 +1,7 @@
 # Iteration ledger
 
+- December 10 independent review of merged SAT reports, family 2200. Signed `55463b91` checks 65,536 damage supports, 196,608 identical outcome probabilities and 60 complete words on 1,922,520 clauses. Signed `07281235` checks 372 prefix identities, a positive-rank report of mass \(23/32\), and six further complete candidates on 222,078 clauses with all first frequencies occupied. The parent `30cc44e0` also passed independent clean-archive replay. [Tests and scope](../branches/completing-a-sat-shift-hidden-by-the-measured-phase-law.md)
+
 **December 10 · Native repair after measured exterior parities.** Claimed 17:16 UTC. The frozen four words reached the exact pinned optimum at the first signed checkpoint, 17:19. Both 14,345-pivot printers subsequently gave certified optimal costs 40,339 and 40,660 at cutoff 40,345.3125 and 214 at rank one. The signed proof at 17:29 derives the $307/56$ threshold from the counted original clauses. [Integer scores, rank and graph controls](../branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
 **December 10 · Exterior balls on received SAT stars.** Epoch one claimed at 17:21 UTC. The signed archive and radius-one control reproduced 390 direct nonlinear edge moments, 673 corner differences and the exact radius-four mean 338.2134356911 at cutoff 337.5. The same two physical files have a zero-loss structural pair. [Rational prices and four file hashes](../branches/fair-local-words-on-growing-exterior-balls-of-the-signed-sat-lift.md)
