@@ -1,14 +1,16 @@
 """Reconstruct and rescore measured SAT choices on the original registered signed layouts."""
 
 from collections import defaultdict
+from random import Random
 
 import networkx as nx
 
 from check_direction_basis_choices_on_original_planar_sat_words import (
-    acquired, different_basis, measurement, original_cost, respects,
+    PairedChoices, acquired, different_basis, measurement, original_cost, respects,
 )
 from check_registered_cyclic_planar_sat_words import checked_repeated_words
-from coupled_lane_choices_on_measured_planar_sat_words import MeasuredBankCut
+from coupled_lane_choices_on_measured_planar_sat_words import MeasuredBankCut, received_measured_word
+from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
 from exchanging_equally_measured_sites_on_a_planar_sat_word import exchanged_exterior
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
 
@@ -142,6 +144,7 @@ def cycle_control(layout):
     native = layout.reader.native
     words = [complete_and_check(cut, m, scrambled, layout.pins) for m in (*cheap, returned)]
     assert all(respects(w, rows) for w in words)
+    assert received_measured_word(native.printed, layout.pins, scrambled) == (cut.cost(returned), words[-1])
     reports = [checked_repeated_words(native, layout.ref.pinned, 107, words[j:j+2]) for j in (0, 2)]
     assert all(p == total for p, _, _, _ in reports)
     prices = reports[0][-1] + reports[1][-1]
@@ -151,8 +154,100 @@ def cycle_control(layout):
           'full words / row count', prices, reports[0][2], flush=True)
 
 
+def growing_two_rows(decorated):
+    # The two individually optimal rings put their transition at different ends of four sites.
+    physical, _ = triangle_rich_cubic(nx.circular_ladder_graph(3))
+    packet = independent_set_print(physical, decorated, repeats=1, seed=92119+decorated)
+    layout = PairedChoices(packet.native.printed)
+    del packet
+    graph = layout.graph
+    vertices, spin_count, row_size = len(graph), 32, 16
+    repeats = 2*vertices + 31
+    pivots = (7*repeats + 6)*vertices//2
+    colors = nx.coloring.greedy_color(graph, strategy='saturation_largest_first')
+    assert max(colors.values()) == 2
+    reference = [0]*6 + [1]*2 + [0]*2 + [1]*6
+    edges = [(j+row_size*i, (j+1)%row_size+row_size*i, 2)
+             for i in range(2) for j in range(row_size)]
+    edges += [(j, j+row_size, 1) for j in range(row_size)]
+    factors = [('edge', i, j, w) for i, j, w in edges]
+    for i in range(2):
+        for j, bit in enumerate(reference):
+            factors.append(('unary', row_size*i+j, bit, 1+int(j == (6 if i == 0 else 8))))
+    # In units of two mixed contacts, the joint optimum is 13 and the independent optimum costs 16.
+    thick = next(t for t in range(vertices+1) if
+                 16*repeats*(sum(layout.floor(t, opposite=False))+26) < 45*pivots
+                 <= 16*repeats*(sum(layout.floor(t, opposite=False))+32))
+    rows, copies = measured_factors(layout, factors, spin_count, thick, colors)
+    scrambled = different_basis(rows, 807736)
+    repair = MeasuredNativeRepair(layout.reader, layout.pins, scrambled)
+    cut = MeasuredBankCut(repair)
+    baseline = sum(layout.floor(thick, opposite=False))
+    assert cut.full and repair.fiber.logical_count == 1 and len(cut.moves) == spin_count
+    assert len(cut.interactions) == 48 and not exchanged_exterior(repair, repair.repair())[1]
+    assert all(((cut.base >> lit[0]) & 1) == (lit[1] ^ offset)
+               for group in copies.values() for lit, offset in group)
+    lookup = {sum(1 << lit[0] for lit, _ in g): i for i, g in copies.items()}
+    order = [lookup[m] for m in cut.moves]
+    def encode(bits):
+        return sum(bits[v] << i for i, v in enumerate(order))
+    early = [0]*6 + [1]*10
+    late = [0]*10 + [1]*6
+    # Check the uniqueness of each one-row optimum even after granting exact scalar cycle optimization.
+    for extra, target in ((6, early), (8, late)):
+        local = lambda x: raw_field(x, reference, edges[:row_size]) + int((x >> extra & 1) != reference[extra])
+        x = sum(bit << j for j, bit in enumerate(target))
+        assert local(x) == 6 and all(local(y) > 6 for y in range(1 << row_size) if y != x)
+    independent = encode(early + late)
+    cheap = (0, (1 << spin_count)-1, encode(reference*2), independent)
+    assert [cut.cost(m)-baseline for m in cheap] == [34, 34, 32, 32]
+    for m in cheap:
+        assert all(cut.cost(m ^ (1 << j)) >= cut.cost(m) for j in range(spin_count))
+    best = cut.best_mask()
+    assert cut.cost(best) == baseline + 26
+    native = layout.reader.native
+    words = [complete_and_check(cut, m, scrambled, layout.pins) for m in (0, independent, cheap[2], best)]
+    assert all(respects(w, rows) for w in words)
+    reports = [checked_repeated_words(native, layout.ref.pinned, repeats, words[j:j+2]) for j in (0, 2)]
+    prices = reports[0][-1] + reports[1][-1]
+    assert 16*prices[-1] < 45*pivots <= 16*min(prices[:-1])
+    assert cut.complete() == (cut.cost(best), words[-1])
+    print('joined horizontal choices', decorated, 'physical sites, repeats, measured phases, edges, rank',
+          vertices, repeats, len(cut.moves), len(cut.interactions), repair.rank,
+          'thick, baseline, registered pivots and rows', thick, baseline, pivots, reports[0][2],
+          'canonical, independent rings, unary, full cut', prices, flush=True)
+
+
+def signed_cut_controls():
+    rng = Random(60291)
+    cases = 0
+    for n in range(9):
+        for _ in range(100):
+            gauge = rng.getrandbits(n)
+            cut = MeasuredBankCut.__new__(MeasuredBankCut)
+            cut.moves = tuple(1 << i for i in range(n))
+            cut.constant = rng.randrange(20)
+            cut.unaries = [rng.randrange(-9, 10) for _ in range(n)]
+            cut.interactions = {(i, j): rng.randrange(1, 6)*(1 if (gauge >> i ^ gauge >> j) & 1 else -1)
+                                for i in range(n) for j in range(i) if rng.randrange(4) == 0}
+            assert cut.cost(cut.best_mask()) == min(cut.cost(x) for x in range(1 << n))
+            cases += 1
+    cut.moves = (1, 2, 4)
+    cut.unaries = [0]*3
+    cut.interactions = {(0, 1): 1, (1, 2): 3, (0, 2): 2}
+    try:
+        cut.best_mask()
+    except ValueError as exc:
+        assert "submodular" in str(exc)
+    else:
+        raise AssertionError("a frustrated price triangle passed the switching check")
+    print('exact signed cut controls', cases, 'and a frustrated triangle', flush=True)
+
+
 if __name__ == '__main__':
+    signed_cut_controls()
     for decorated in (False, True):
         received = acquired(decorated)
         connected_equality(received)
         cycle_control(received)
+        growing_two_rows(decorated)
