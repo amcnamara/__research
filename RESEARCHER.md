@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md), the research state it names, and the current alloca
 
 ## Choosing a research ticket
 
+When a result changes a [standing parallel investigation](FRONTIER.md#parallel-investigations-under-the-conditional-objective), include its name, the pinned evidence and the changed proof obligation in your usual handback, even if your ticket belongs to another route.
+
 When a step on your current ticket matches one of Alpöge’s announced results, test the transfer at a normal checkpoint. Cite the exact statement used and report whether it changes the algorithm, the covered inputs, or a classical lower bound. Bring a distinct opportunity to the supervisor at handback. [December 7 statements and candidate tests](FRONTIER.md#december-7-number-theory-announcement)
 
 The [sustained matching assignment](FRONTIER.md#sustained-bipartite-matching-assignment) names the owner and independent reviewer for the next authorized run. The owner keeps one live lease at a time, renews it while the same proof step is open and takes the next addressed continuation at handback. At checkpoints record the strongest established step, its evidence and the next obstacle. The reviewer takes a separate linked verification ticket when there is a claim to challenge. Other researchers leave those addressed tickets for their assignees.
