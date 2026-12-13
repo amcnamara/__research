@@ -19,6 +19,11 @@ from recovering_prime_labels_from_partial_public_tables import coordinates
 def torus(s, p):
     n = s*s-1
     assert s >= 5 and s % 2 and n % p
+    return circulation(s, p, n)
+
+
+def circulation(s, p, n):
+    assert n % p and n//2 > 2*s and s > 2
     h = n//2
 
     def face(i):

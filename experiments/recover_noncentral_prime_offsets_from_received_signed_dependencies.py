@@ -13,9 +13,9 @@ from recover_a_public_pair_from_five_parallel_planes import center
 from recovering_prime_labels_from_partial_public_tables import coordinates, finish
 
 
-def normalize(p, f, allowed):
+def normalize(p, f, allowed, *, minimum=17):
     """Return the inverse of the local step, choosing either orientation."""
-    if p < 17:
+    if p < minimum:
         return None
     counts = Counter(sum(f[x] for x in t) % p for t in allowed)
     if len(counts) == 5 and set(counts.values()) == {p*p}:
@@ -117,6 +117,21 @@ def flow(edges, demand):
     return shift
 
 
+def finish_flow(clauses, chart, offsets):
+    """Back-substitute a proposed bounded error vector in the public chart."""
+    p, _, _, _, _, equations = chart
+    if len(offsets) != len(equations) or any(abs(a) > 2 for a in offsets):
+        return None
+    shifted = []
+    for row, u in zip(equations, offsets):
+        r = dict(row)
+        v = (r.pop(0, 0) - u) % p
+        if v:
+            r[0] = v
+        shifted.append(r)
+    return finish(clauses, chart, shifted)
+
+
 def solve(clauses):
     clauses = tuple(map(tuple, clauses))
     chart = coordinates(clauses, retain=center, normalize=normalize)
@@ -128,16 +143,7 @@ def solve(clauses):
         return None
     edges, demand = result
     offsets = flow(edges, demand)
-    if offsets is None:
-        return None
-    shifted = []
-    for row, u in zip(equations, offsets):
-        r = dict(row)
-        v = (r.pop(0, 0) - u) % p
-        if v:
-            r[0] = v
-        shifted.append(r)
-    return finish(clauses, chart, shifted)
+    return None if offsets is None else finish_flow(clauses, chart, offsets)
 
 
 def proposal(clauses, sign):
