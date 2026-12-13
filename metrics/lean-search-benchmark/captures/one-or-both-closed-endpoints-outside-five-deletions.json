@@ -1,0 +1,13 @@
+{
+  "id": "one-or-both-closed-endpoints-outside-five-deletions",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At two adjacent marked endpoints, compare two probability distributions p,r on legal suffix keys with max(p_i/r_i)/min(p_i/r_i) ≤ R^h, R≈1.6522. On each key let E_i be a pair of occupancy estimates in the five-neighbor Weitz polygon, allowing zero at no endpoint if h=5, only one if h=4. Can the reciprocal of one plus the weighted sum of both estimates vary by less than 1/2, uniformly and with slack for heat? If extra constraints are needed, isolate the missing dependence.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-two-closed-prism-endpoints-beside-five-path-contacts",
+    "captured_at": "2026-12-13T08:40:51+00:00",
+    "head": "3eb5f24c1da16b55e7fd40098f6acae9ce94f306"
+  }
+}
