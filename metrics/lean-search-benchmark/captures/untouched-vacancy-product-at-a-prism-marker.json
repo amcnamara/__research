@@ -1,0 +1,13 @@
+{
+  "id": "untouched-vacancy-product-at-a-prism-marker",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem ratio_product {a b d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 ≤ d)\n    (ha1 : a ≤ 1) (hb1 : b ≤ 1) :\n    let T := fun w => 1+d*w+d*(1+d)/2*w^2\n    T (a+b-a*b) ≤ T a * T b",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-six-prism-contacts-with-an-untouched-closed-target",
+    "captured_at": "2026-12-13T19:03:24+00:00",
+    "head": "ec9a5127df3423343e227feafbeec91271cee4f2"
+  }
+}
