@@ -1,5 +1,7 @@
 # Research strategy
 
+For a [measured four-element product](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md), require one plane at each site explicitly. A Pfaffian by itself enforces column pairing and permits two different pairs at one site. A possible repair would sample a spanning set of weights giving a rank-two alternating matrix at each site before taking its image. Both spanning and efficient simultaneous specialization need proof.
+
 For [required cliques on measured SAT prisms](branches/recovering-required-cliques-in-the-two-name-sat-prism.md), close pairs under outside distinguishers. A selected module pays its nonempty internal count subject to every incident restriction. Project each requirement to all eligible groups. Use exact enumeration on small quotients, mandatory endpoints on line graphs, or maximum weight coverage and a positive activity bias on the recognized graph class. Price nonempty counts by the first selected group to avoid subtraction.
 
 For a proposed [late choice of a prism file](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md), let a caller retain all prefix phases, then read the file completely. Purity conditioned on each disclosed label charges even a mixed implementation. With exchangeable signs, synthesize the change from the two layer laws by orthogonalizing common polynomials on each Schur chain. For approximation measure the error after the disclosure. An arbitrarily small initial bias rules out exact delay without pricing this error.

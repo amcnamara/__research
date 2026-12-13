@@ -13183,3 +13183,7 @@ experiments/nested_coverage_in_measured_prism_conflicts.py	947
 experiments/check_nested_coverage_on_substituted_prism_crowns.py	947
 decision/sampling-weighted-prism-conflicts-beyond-line-graphs-with-required-cliques	947
 passage/e14122bab2ab0eae	947
+branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md	001
+experiments/check_four_element_planes_of_a_measured_sat_pair.py	001
+decision/isolate-four-element-sat-lines-and-test-the-pfaffian-site-choice	001
+passage/1778c8ef2c1f4520	001

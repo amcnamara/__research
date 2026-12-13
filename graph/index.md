@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Two planes from one measured site](../branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md) give an extra Pfaffian term in a product over the field of four elements. The local sum of five exterior products still proves isolation, but the unrestricted minor sum gives the wrong parity at one measured sign. Family 001.
+
 Family 947. [Recovering required cliques in the two-name SAT prism](../branches/recovering-required-cliques-in-the-two-name-sat-prism.md) links signed three-fill tables to weighted stable sets. Nonempty internal counts compose across recovered modules. The repeated crown control escapes the original line-graph test, a single small contraction and direct fork-free counting. Conditional sampling restores all named bits irrespective of native passage.
 
 [Delaying a coherent prism choice](../branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) extends the parity switch to matching low-degree moments. A later disclosure gives the exact private dimension and a free-label equality condition. Boolean lattice chains and rational rotations realize the switch for a bounded number of exchangeable blocks. Lean checks the mask identity and a mod-three obstruction. Family 947.

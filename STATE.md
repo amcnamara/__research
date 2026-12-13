@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:55 UTC · The site condition on a Pfaffian
+
+[The five field directions](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md) still isolate a measured solution. The proposed Pfaffian includes a term choosing two planes at one site and skipping another. At one measured sign this changes the required parity from zero to one on a 50-clause instance. The original width-two solver verifies 25 words there. The general four-element measurement remains open.
+
 ## December 13, 00:54 UTC · Required cliques on measured prism ports
 
 [Recovering signed occupation bits and their required cliques](branches/recovering-required-cliques-in-the-two-name-sat-prism.md) gives an exact two-name and exterior sampler when the recovered prime quotients have logarithmic order. Every selected group must meet all the clique restrictions touching it. A separate approximation theorem uses the positive weighted independent-set algorithm of Dyer, Jerrum, Müller and Vušković on prime quotients without forks or odd holes. The general implication from P = BQP remains open.
