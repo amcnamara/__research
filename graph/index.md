@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two simultaneous counts](../branches/two-missing-residues-after-every-single-count-passes.md) exclude a marker that survives every single certified count. A polynomial search on independent intervals uses planar width and the centered affine offsets.
+
 [Public production with ambiguous prime lifts](../branches/choosing-many-integer-lifts-before-the-first-public-pair.md) extends [unique lifts by integer flow](../branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md). [Lean](../lean/PrimeLiftCycle.lean) checks the charge equalities, the exclusive alternatives and the odd closing test.
 
 [Return a public pair at one exact contact per prime](../branches/testing-two-charge-contacts-with-a-change-of-ternary-target.md), family 947. The acquired bipartite matching removes all rank limits in this class. Switching only signed constants permits cubic positive exact-one inputs, although all local permutations remain attainable separately. A bounded number of changed targets admits a direct completion.

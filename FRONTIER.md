@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:28 UTC · Does the second count depend on the first value?
+
+[The pair criterion](branches/two-missing-residues-after-every-single-count-passes.md) permits two fixed rows. On an independent interval product, can every pair meet its translated lattice while each admissible first value can be excluded by a different second row? Any such separation must allow arbitrary changes of integer representatives. The small rank-one control already needs two lifts.
+
 ## December 13, 22:27 UTC · After the lift implications stop
 
 [The odd-cycle comparison](branches/choosing-many-integer-lifts-before-the-first-public-pair.md#a-continuous-test-with-every-single-choice-prescribed) excludes an interval test even after each individual paired choice is prescribed. Large sets of lifts with no forced binary consequence remain outside the guarantee. A uniform first-pair method still needs to handle arbitrary signed satisfiable formulas.

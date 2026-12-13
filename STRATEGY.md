@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:28 UTC · Keep the offsets through a change of axes
+
+[For two simultaneous totals](branches/two-missing-residues-after-every-single-count-passes.md#a-complete-search-on-independent-groups), use a primitive narrow direction and complete it unimodularly. A rounded shear bounds the second row at an interior hit. At extreme hits reduce the fixed coefficients modulo thirty. Rigid medians are eliminated with their centered targets. The resulting polynomial search has prohibitive worst-case constants.
+
 ## December 13, 22:27 UTC · Forbid pairs of incompatible lifts
 
 [Use capacity inequalities on two vertices or one square](branches/choosing-many-integer-lifts-before-the-first-public-pair.md#forcing-the-choice-around-a-cycle) to form binary clauses from the signed prime chart. A path of implications forces the missing phase. At most a linear number of complete lift vectors is tried after propagation, with ordinary flow and back-substitution at each.

@@ -15185,3 +15185,12 @@ experiments/check_signed_prime_lifts_on_odd_cycles.py	947
 lean/PrimeLiftCycle.lean	947
 decision/producing-a-public-pair-through-many-ambiguous-prime-lifts	947
 passage/0a278784b83fff10	947
+experiments/two_verified_totals_on_independent_token_intervals.py	947
+experiments/shifted_interval_images_in_the_numbered_demand_plane.py	947
+experiments/check_a_missing_joint_residue_after_all_scalar_counts.py	947
+lean/JointDemandWindow.lean	947
+experiments/two_bounded_counts_from_a_missing_planar_lattice_point.py	947
+experiments/check_two_lifts_of_the_same_affine_constraint.py	947
+branches/two-missing-residues-after-every-single-count-passes.md	947
+decision/find-two-simultaneous-counts-missing-the-demand-lattice	947
+passage/fb3ecd95447736a3	947

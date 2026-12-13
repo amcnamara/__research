@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:28 UTC · Two counts must use the same point
+
+[On both signs at widths seven, eight and eight](branches/two-missing-residues-after-every-single-count-passes.md), every single count has a Boolean placement at the wrong trial. Even all the separate difference tests admit consistent numerical answers. Two integer outputs with their sum and difference checked at once exclude that trial. A pair can be found at arbitrary ranks on independent signed intervals.
+
 ## December 13, 22:27 UTC · Ambiguous lifts at the first public address pair
 
 [Odd cycles of recovered prime charges](branches/choosing-many-integer-lifts-before-the-first-public-pair.md) require many changes to the nearest representatives at prime thirteen. Opposite pairs and square inequalities determine every lift. Both choices of every individual pair survive the continuous flow test on both the positive and negative inputs. The public procedure returns a verified pair on the positive family.
