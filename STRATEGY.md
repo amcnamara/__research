@@ -4,7 +4,7 @@
 
 The next six-hour window opens with one iteration on the cubic edge-coloring subfamily. Holyer's reduction makes a quarter-error quantum draw on its whole encoded image sufficient under the external premise $P=\mathrm{BQP}$. Grant known layer recovery, the cographic and quadratic solvers, a perfect matching, and the published coloring algorithms on the projective plane and torus within their scope. Spend the first constructive effort on the cost of obtaining the joint signal after those steps. If the first substantive review leaves exponential rejection or the unknown sector weight in place without a new mechanism, redirect the next constructive handback to the protected bit at a prescribed syndrome. [Objective and review criteria](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker)
 
-Give the existing discovery researcher a six-hour trial devoted to finding and testing connections across the full local archive and public results. The supervisor and the affected researcher record which next test changed. Use their confirmed decisions, search effort and any competing work delayed to judge the case for a further seat. [Discovery assignment](SUPERVISOR.md#current-discovery-assignment)
+Use the eighth researcher for synthesis across the full project archive and public results. Start from an active owner's missing proof step, test a candidate transfer and follow its effect on the owner's next decision. Mathematical discovery retains a separate researcher to propose and test new conjectures. [Research synthesis](SUPERVISOR.md#research-synthesis-assignment) · [Mathematical discovery](SUPERVISOR.md#current-discovery-assignment)
 
 ## December 13, 09:00 UTC · Decide feasibility before pricing private choices
 

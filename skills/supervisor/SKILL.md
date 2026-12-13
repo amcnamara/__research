@@ -1,6 +1,6 @@
 ---
 name: supervisor
-description: Supervise research in a Git project with hourly audits, half-hour alignment, and ticket reserve checks at 15 and 45 minutes past each UTC hour.
+description: Supervise a Git project's research team. Staff its roster on a requested rebuild, audit hourly, align at the half hour, and check the ticket reserve at 15 and 45 minutes past each UTC hour.
 ---
 
 # Supervisor
@@ -8,6 +8,10 @@ description: Supervise research in a Git project with hourly audits, half-hour a
 Use the requested checkout or the current project. Read its repository instructions and current root `SUPERVISOR.md` at setup and on each invocation, including the records needed for that slot. In a linked worktree, look in the primary checkout if the assignment is missing. The current brief defines success, resources, research routes, reporting destination and publication rules. Keep scheduled prompts pointed at that brief so amendments reach ongoing supervision.
 
 ## Configure and dispatch supervision
+
+On a requested team start or rebuild, reconcile the project's current roster with existing researcher sessions and board owners. Resume returning owners. Initialize one persistent `$researcher` session for each missing role, record its actual session and board owner in the project's allocation, and use that identity on retries and later runs. Give each researcher their role, brief and first distinct ticket. Confirm staffing from the session and its first owner-matched checkpoint. Report vacancies and researchers between tickets in the opening receipt.
+
+For the P versus NP project, staff eight researchers under one supervisor. The roster has two constructive researchers and one each for sustained investigation, lower bounds and separation, adaptive exploration, mathematical discovery, independent verification and research synthesis. The project brief identifies the returning owners and the first proof step that synthesis supports. Use the current brief for later allocation changes.
 
 When asked to **start supervision**, inspect the project's existing scheduler and destination first. Prefer updating one trigger to UTC cron `0,15,30,45 * * * *`. Dispatch hourly audits at :00, alignment at :30 and ticket checks at :15 and :45. Preserve the checkout, destination, success criterion and hourly audit instructions. Verify all four dispatches and that each slot has one trigger. If scheduling is unavailable, provide this invocation for a persistent chat or standalone scheduled task:
 
@@ -62,6 +66,8 @@ Before commissioning a follow-up, name in the existing ticket a family the previ
 
 For discovery tickets, pair a recent theorem with a recorded obstruction, or pair two results whose hypotheses and conclusions could compose. Check the closest public primary work, recording the theorem version, status and any unproved map. Judge novelty from a demonstrable change in the argument. Claims about competitors’ private priorities require separate evidence. Trace the proposed implication, then test a control and an obstructing case before assigning proof of a general correspondence. Preserve an unsuccessful pairing with the exact mismatch and a reason to reopen it.
 
+Give the synthesis researcher a separate ticket tied to a live owner's missing proof step. Name the decision that reusing a result could change. At each full audit, follow the handoff to the receiving ticket and record the tested transfer, the recipient's decision or pending response, and the next test. Carry open connections to a successor or record the reason for parking them. Count a shared result once across both tickets. Discovery can pursue a new conjecture in parallel, and independent verification keeps its own parent-linked claims.
+
 If a project uses formal verification, count a proof ticket toward the route that needs its result. Promote a precise reduction, reusable lemma or decisive counterexample when its verification would change a downstream decision. Use the project's declaration, build and assumption checks. A conditional proof leaves its unproved bridge on the frontier.
 
 ## Preserve the project’s research tree
@@ -76,7 +82,7 @@ For a larger team, index the live tickets by owner, question, family and decisiv
 
 Choose **keep, redirect, combine or retire** from the evidence. For the leading direction name one observable result that would justify more investment and one that would justify moving on. Preserve promising work across quiet hours. If the result and allocation still stand, record the cutoff and the single outstanding test briefly.
 
-At each full audit, compare actual ownership and claimable tests with the project’s intended mix of routes, including independent alternatives and discovery or replication when specified. Check whether an alternative still has value if the leading construction fails. Prepare work for an underrepresented route even if the total reserve is ample. Adjust from verified progress, changes in coverage, or an obstruction that survives several variants. Use normal ticket handoffs for a change of direction. A conditional milestone triggers immediate publication and a review of its premises against the project’s final success condition.
+At each full audit, compare actual ownership and claimable tests with the project’s intended mix of routes, including discovery, synthesis and independent verification where staffed. Check whether an alternative still has value if the leading construction fails. Prepare work for an underrepresented route even if the total reserve is ample. Adjust from verified progress, changes in coverage, or an obstruction that survives several variants. Use normal ticket handoffs for a change of direction. A conditional milestone triggers immediate publication and a review of its premises against the project’s final success condition.
 
 Reread the shared records before writing. Integrate verified findings in the designated state file and change strategy or frontier where the direction changes. Commit each verified finding, research-state update or strategy change as soon as it is ready, including during a longer audit or an actionable alignment check. Stage only the supervisor’s changes and push each commit immediately to the project’s designated remote branch. Verify the pushed revision and cite its commit ID in the handoff or receipt.
 

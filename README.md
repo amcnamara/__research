@@ -8,12 +8,13 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-During a research run, one [$supervisor](./skills/supervisor) session coordinates seven [$researcher](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`. The researcher agents have the following roles:
+During a research run, one [$supervisor](./skills/supervisor) session coordinates eight [$researcher](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`.
 
 - Constructive research (2) — Develop algorithms and mathematical constructions that advance the research objective.
 - Sustained investigation (1) — Maintain ownership of a promising theorem or unresolved problem across research iterations.
 - Lower bounds and separation (1) — Investigate fundamental computational limitations and establish when restricted results generalize.
-- Mathematical discovery (1) — Identify and test connections between existing research, prior results, and other areas of mathematics.
+- Mathematical discovery (1) — Propose new mathematical connections and test their predictions on examples and counterexamples.
+- Research synthesis (1) — Start from a proof step another researcher needs. Search earlier project results and public research, test whether a theorem or obstruction applies, and hand the owner evidence that can change their next step.
 - Independent verification (1) — Challenge pivotal claims through independent derivations, counterexamples, replication, and formal verification.
 - Adaptive exploration (1) — Test competing hypotheses and pursue emerging opportunities as research priorities evolve.
 
