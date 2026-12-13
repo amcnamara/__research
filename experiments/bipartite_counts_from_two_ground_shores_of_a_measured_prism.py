@@ -132,7 +132,7 @@ def schedule(n, relative, failure, slack):
 def recover(n, copies, answer):
     """Use only integer operations, allowing arbitrary decisions inside the middle band."""
     j = max((power for power in range(1, n*copies+1) if answer(power)), default=0)
-    # Output a lower dyadic approximation to 2**(j/copies) within 1/copies.
+    # Round 2**(j/copies) down on the grid of spacing 1/copies.
     lo, hi = copies, (copies << n)+1
     goal = (copies**copies) << j
     while hi-lo > 1:
