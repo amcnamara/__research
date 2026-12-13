@@ -14,12 +14,33 @@ TWIN_PAIRS = {(3, 4), (8, 9)}
 ROOT_PAIR = (2, 7)
 
 
+def _feature_rows(columns, height):
+    """Transpose sparse bit columns without changing the order of any row.
+
+    Consecutive zero equations still test their own target bits. Each
+    occurrence of a duplicated column occupies a distinct feature bit.
+    """
+    if (height>=128 and all(c>=0 for c in columns)
+            and 8*sum(c.bit_count() for c in columns)<=height*len(columns)):
+        pending = {}
+        for j,c in enumerate(columns):
+            while c:
+                low = c & -c
+                i = low.bit_length()-1
+                pending[i] = pending.get(i,0) | (1<<j)
+                c ^= low
+        for i in range(height):
+            yield pending.pop(i,0)
+    else:
+        for i in range(height):
+            yield sum(((column >> i) & 1) << j for j, column in enumerate(columns))
+
+
 def feature_expressions(columns, target):
     """Eliminate the constraints and write each feature as an affine bit mask."""
     rows = {}
     height = max([target.bit_length(), *(column.bit_length() for column in columns)])
-    for i in range(height):
-        row = sum(((column >> i) & 1) << j for j, column in enumerate(columns))
+    for i,row in enumerate(_feature_rows(columns,height)):
         rhs = (target >> i) & 1
         while row:
             at = row.bit_length() - 1
