@@ -1,5 +1,7 @@
 # Choosing many integer lifts before the first public pair
 
+[A fixed matrix outside the graphic cases](choosing-the-first-public-pair-on-a-fixed-prime-matrix.md) still permits recovery of the original Boolean formula from the signed clauses. Arbitrary activation of its center shifts gives the full SAT search problem, with the same signed pair counts throughout.
+
 At prime thirteen, the [previous unique-lift procedure](a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md#why-the-prime-matters) can encounter two legal integer demands at one vertex. On its balanced example there are four candidate vectors of lifts and only two have total zero. Trying both already solves that example.
 
 Here a linear number of vertices have two choices. The [public reader](../experiments/choosing_the_prime_lift_before_the_first_public_pair.py) constructs a verified address pair, deterministically in polynomial time, on a growing family where essentially half those vertices must switch. There are exponentially many candidates after testing the total, even if opposite adjacent demands are paired first. On both this family and its negative companion, **every individual pair choice** still has a feasible flow if all other paired choices are relaxed to intervals. A single changed ternary table makes the second input unsatisfiable.

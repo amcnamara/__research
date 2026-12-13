@@ -15225,3 +15225,9 @@ experiments/check_permutation_loads_on_fully_interacting_tokens.py	947
 experiments/check_a_blind_sending_list_for_public_token_placements.py	947
 decision/placing-public-hits-when-every-token-can-block-every-opposite-row	947
 passage/e4c3d4e73867aede	947
+branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md	947
+experiments/fixed_prime_rows_for_an_arbitrary_public_sat_input.py	947
+experiments/check_a_fixed_prime_host_on_both_public_signs.py	947
+lean/PrimeWindowCopy.lean	947
+decision/testing-all-public-formulas-on-one-fixed-host-of-five-prime-planes	947
+passage/9c0bd9e27d3c24a5	947

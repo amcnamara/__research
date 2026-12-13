@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:40 UTC · Fixed prime rows can encode arbitrary first-pair search
+
+[At prime thirteen](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md), one full-column-rank matrix per source size suffices. Every pair of groups occurs at most once and the maximum group degree is fourteen. Moving selected centers by one preserves all signed literal and pair counts while encoding an arbitrary proper SAT formula with exactly the same number of solutions. Boolean clause scopes can change. A uniform producer on this family is equivalent to a general public producer.
+
 ## December 13, 22:39 UTC · Public pairs with all opposite rows interacting
 
 [Exact permutation costs](branches/choosing-the-first-token-list-to-protect-every-opposite-row.md) let the signed formula reader choose a first placement that protects all receiving rows. Every extendible site pattern still works under the uniform bound. On 353182 and 353193 clauses the preceding word lost 1980, both frozen orders left only 35 sites for 45 hits and all six new full words passed. Both forcing signs were checked on selected lead and stitch coordinates. Full verifier acceptance follows from the earlier split proof.

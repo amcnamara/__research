@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:40 UTC · Recover the Boolean problem under the prime tables
+
+[Read the reference groups by degree](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md#recovering-the-source-without-the-naming-tape), solve their central equations and restrict the other groups to two letters apiece. Implication components recover the original formula up to independent complements. When scopes with seven forbidden corners cover the variables this gives a deterministic public pair on every YES. Any accepted pair also yields a source assignment through the existing extractor.
+
 ## December 13, 22:39 UTC · Pay for temporarily omitted sites before repairing the placement
 
 [The sum of squared column deviations](branches/choosing-the-first-token-list-to-protect-every-opposite-row.md) plus a linear charge for assigning a token to an omitted site permits exact conditional averaging on unrestricted permutations. A swap repairs each omission. The same finite moments give a polynomial list of first placements before conflicts are seen. The second placement still reads the exclusion table.

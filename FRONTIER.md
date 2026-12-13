@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:40 UTC · A fixed family for testing a uniform producer
+
+[Only eight of 143 grouped rows per block need a choice of center](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md#the-original-two-calls). Producing a verified pair for every feasible choice would settle general SAT search in the same computational model. The central and graphic tests both decline these inputs. Even the recovered seven-corner rule declines a three-clause example with five witnesses. The general construction remains open.
+
 ## December 13, 22:39 UTC · How much can be fixed before the public exclusions are known?
 
 [At one tight receiving pattern](branches/choosing-the-first-token-list-to-protect-every-opposite-row.md), any list of up to $k-\lceil\sqrt k\rceil-6$ fixed first placements can fail even when the certified extension holds. An $O(k^4)$ list suffices when only the first placement is blind. The argument still requires the recovered charge groups, a sufficient conflict bound and signed clauses. The general SAT producer and recovery from untyped diagonals with these new interactions remain open.

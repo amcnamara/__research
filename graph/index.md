@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Fixed prime matrices and first-pair search](../branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md) give the all-input boundary of [graphic lift choices](../branches/choosing-many-integer-lifts-before-the-first-public-pair.md). [Lean](../lean/PrimeWindowCopy.lean) verifies the two-letter restrictions, cycle and activation. An exhaustive finite calculation forces the reference letters.
+
 Family 947. [Choose a first placement by conditional second moments](../branches/choosing-the-first-token-list-to-protect-every-opposite-row.md). All opposite pairs can interact. The complete signed reader covers every admitted marker and site pattern, including two trials where the usable order reverses.
 
 Family 947. [The paired link signs from diagonal labels](../branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) recover one effective integer despite forbidden partners, missing destinations and whole-group reversals.
