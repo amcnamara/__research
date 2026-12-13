@@ -1,0 +1,13 @@
+{
+  "id": "hall-current-restrictions-with-unrestricted-witnesses",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Formalize the step of a Hall descent where each direct restriction must stay in a chosen family but the comparison at a previous setting can use any smaller restriction. Verify this invariant under product and descent without requiring the previous witness itself to remain in the chosen family.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-shared-inversion-threshold-on-six-free-side-three-hall-blocks",
+    "captured_at": "2026-12-13T07:11:38+00:00",
+    "head": "fccaeac64d1e61c126762aa2d084b913c46c9c19"
+  }
+}
