@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:14 UTC · When all three probes have a common real witness
+
+[The original four-vertex charge example](branches/two-charge-moments-after-a-third-cubic-probe.md) fails because its local readings do not extend through both probed vertices and the connecting edge test. A growing comparison must maintain the real matrix and the conditional binary witnesses on the same support. If the original layout is inconclusive, check whether another validated layout can recover the sign.
+
 ## December 13, 19:11 UTC · Restoring four-port pieces through eight odd junctions
 
 [Four-port verification](branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) leaves more than eight odd junctions per residual component to the general decision test. Petersen already shows the bridge test stops at ten. Extension counts can change under a free replacement.

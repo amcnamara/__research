@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:14 UTC · Both coprime charges fail the prescribed-address moment test
+
+[Each unconditioned mode](branches/two-charge-moments-after-a-third-cubic-probe.md) has a positive semidefinite matrix on all 1,887 labels. The binary probes of two clause records and one real edge indicator leave only the zero cross pair in each mode. The resulting global matrix forces both switches nearly off, contradicting their fixed sum. This recovers both orientations with the original $N/8$ budget. The older conditioned integer pass already solved this example.
+
 ## December 13, 19:15 UTC · An untouched target permits a classical draw
 
 [At six prism contacts](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) a free endpoint in every deletion key gives a classical polynomial sampler for the two marked names within 0.2497 total variation at the registered temperature. This covers one or neither endpoint touched, even if some other contacts recur. The reduction from six-regular counts touches both. The full law and both project objectives remain open.

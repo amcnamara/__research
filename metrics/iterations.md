@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:14 UTC · Family 947. [Two charge modes](../branches/two-charge-moments-after-a-third-cubic-probe.md), signed 532c0813, f9ed1892, c94f01e2 and dfb43e01. About 16 active minutes including one on reuse. Each charge and orientation checked 3,560,769 ordered pairs. Lean exposed the unpinned shortcut in 29513cf1. The corrected probe excludes 15 of 16 and 80 of 81 cross pairs. Four signed-archive runs and Lean 4.19 at trust zero passed. The comparison concerns the original numbering and both prescribed signs.
+
 December 13, 19:15 UTC · [Six contacts with a free target](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md), family 947. Pilot 86c068c0. The old interval comparison took 31 seconds, the free-target calculation about nine minutes. About 21 active minutes including one on reuse. The certificate b67f7e44 gives width 0.4993. The 25c17c29 reader and tests handled 12,342 marked atlas edges, growing grids and both named orientations at 221,692 decoded bundles. Proof 2c826f8e. No new microscopic print. The next test is seven contacts.
 
 December 13, 19:11 UTC · Family 947. [Four-port verification](../branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md). About 9 active minutes including one prior. Signed e42064aa, 720a7220. Clean replay of 36 caps, 1,536 joins, 220 atlas graphs and all 87 original edges on the new control. Raw loop scope corrected in 6c4d22d2.

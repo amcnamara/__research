@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:14 UTC · Check an actual edge bit before reducing a binary ternary
+
+[The corrected test](branches/two-charge-moments-after-a-third-cubic-probe.md#what-the-third-physical-bit-changes) replaces a failed inference from two deterministic pair rows. All seven unit masses in the binary field imitate the forbidden ternary setting through order two. The third physical probe kills incompatible records. The remaining binary clause now has its full table fixed by those moments.
+
 ## December 13, 19:15 UTC · Retain the untouched endpoint in the reference graph
 
 [Weight each key by allowing the untouched target to vary](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) while forbidding its neighbor at the mark. Truncated vacancy and occupation intervals then give two quotients from the same rows. A common slope for all rows bounds their difference by 0.4993. At seven contacts check which comparisons actually arise from admissible suffixes and the deep calibration.

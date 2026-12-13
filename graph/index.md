@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The two charge modes](../branches/two-charge-moments-after-a-third-cubic-probe.md) have an exact Gram representation in the original averaged test. The third physical probe prevents its use in the prescribed-address reader. The proof uses the signed clauses to identify directions that the reader must check.
+
 [Draw both named bits when six prism contacts miss one closed target](../branches/six-contacts-with-an-untouched-closed-prism-endpoint.md), family 947. A common reference measure retaining the free endpoint, 35 rational recursions and two finite slope checks give a polynomial sampler within 0.2497 total variation. The two-touched comparison has a different premise.
 
 [Four-port verification](../branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) validates an exterior return through restored wires and supplies the explicit eight-odd-component kernel.
