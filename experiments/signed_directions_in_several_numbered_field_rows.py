@@ -1,9 +1,11 @@
 """Find the signed direction from relative coefficients, with final row tests."""
 from collections import defaultdict
+from itertools import chain
 
 from shared_integer_from_numbered_cubic_tables import (
     EmptyTable, Space, moments, pin_tests, progressions, settle,
 )
+from shuffled_diagonal_supports_of_shared_demands import candidates as untyped
 
 
 def signed_offset(rows, ids, signs, q):
@@ -82,7 +84,9 @@ def trial(tables, length, stats, candidates=None):
         return False
     try:
         fields = {q: moments(tables, q) for q in (3, 5)}
-        for support in (progressions(length) if candidates is None else candidates):
+        if candidates is None:
+            candidates = chain(untyped(tables), progressions(length))
+        for support in candidates:
             ids = tuple(support)
             if not ids or min(ids) < 0 or max(ids) >= length:
                 raise ValueError('bad support')
@@ -102,6 +106,7 @@ def read_projection(tensor, marker, stats):
         if trial(pin_tests(tensor, marker, b), length, stats[b]):
             live.append(b)
     return live[0] if len(live) == 1 else None
+
 
 def read(m, s, p, t, stats):
     from read_one_integer_from_numbered_syndrome_rows import layouts
