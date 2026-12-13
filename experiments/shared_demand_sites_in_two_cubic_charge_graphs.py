@@ -1,6 +1,6 @@
 """Proper signed ternaries coupling two odd moving charges.
 
-There are 15 distinguished outgoing ports in each graph. The first
+By default there are 15 distinguished outgoing ports in each graph. The first
 demand is b, the last is a constant k, and 13 are freely shared.
 Changing the sign of a single literal selects the valid answer.
 """
@@ -11,22 +11,31 @@ from moving_a_ternary_charge_past_a_prescribed_cubic_probe import torus
 
 
 class Demands(Program):
-    def __init__(self, k, h=10, half=24, segments=5):
+    def __init__(self, k, h=10, half=24, segments=5, *, spread=None):
         self.k = k
         self.col, self.adj, self.edges = torus(h)
         self.inc = {v: [tuple(sorted((v, w), key=self.col)) for w in near.values()]
                     for v, near in self.adj.items()}
-        special = [e for e in self.edges if tuple(map(self.col, e)) == (0, 1)][:15]
-        self.source = dict(zip([1]+list(range(6, 20)), special, strict=True))
+        if spread is None:
+            special = [e for e in self.edges if tuple(map(self.col, e)) == (0, 1)][:15]
+        else:
+            special = []
+            for j in range(spread+2):
+                i = j % h
+                v = i, 2*(j//h)+i % 2, i % 2
+                special.append((v, self.adj[v][3]))
+                assert self.col(v) == 0
+        self.last = len(special)+4
+        self.source = dict(zip([1]+list(range(6, self.last+1)), special, strict=True))
         self.pin = {e[0]: i for i, e in self.source.items()}
-        assert len(self.pin) == 15
-        self.rows, self.where, self.owner = [], [], [None]+[0]*19
+        assert len(self.pin) == len(special)
+        self.rows, self.where, self.owner = [], [], [None]+[0]*self.last
         for v in product(range(2), repeat=3):
             if any(v):
                 self.put(0, tuple(-(i+3) if bit else i+3 for i, bit in enumerate(v)))
         self.put(0, (-1, 2, 3))
         self.put(0, (1, -2, 3))
-        self.put(0, (19 if k else -19, 3, 4))
+        self.put(0, (self.last if k else -self.last, 3, 4))
         self.prefix, self.real, self.shift = {}, {}, {}
 
         def group(o, q):
@@ -77,8 +86,8 @@ class Demands(Program):
         assert self.m <= half and (self.n+len(self.rows)) % 2 == 1
 
     def control(self, b, free):
-        a = {1: b, 2: b, 3: 0, 4: 0, 5: 0, 19: self.k}
-        a.update(zip(range(6, 19), free, strict=True))
+        a = {1: b, 2: b, 3: 0, 4: 0, 5: 0, self.last: self.k}
+        a.update(zip(range(6, self.last), free, strict=True))
         return a
 
     def view(self, q, v, demand, values):
