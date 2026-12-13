@@ -1,0 +1,13 @@
+{
+  "id": "normalized-leaves-of-a-noncommuting-boolean-border",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite family of nonzero vectors v_i and linear endomorphisms M_j with M_j v_i = y_ij v_i for scalar labels y_ij distinguishing every pair of vectors, prove LinearIndependent K v and hence Fintype.card i ≤ Module.finrank K V. No commutation of operators is assumed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/building-a-public-pair-from-the-surviving-standard-monomials",
+    "captured_at": "2026-12-13T20:58:42+00:00",
+    "head": "0edf4ae2ace959034196b41b7291921664515f1d"
+  }
+}
