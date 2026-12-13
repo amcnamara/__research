@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:37 UTC · Keep the parent support at each guard split
+
+[The pinned audit](branches/when-a-pinned-primary-disappears-from-the-guard.md) assigns a free factor to each primary absent from every surviving component, except for a specified pin. Multiplying disjoint supports and summing disjoint signs at small size recovers the complete truth set. A feasibility solver can defer those bits until it restores the requested pins.
+
 ## December 13, 06:37 UTC · Compare the real-selector weight with the marked distance
 
 [Translated physical schedules](branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) attain sharp rates for shifts preserving every real lift on a free-input family. To approach the entropy of all reached syndromes, test whether a different dense encoding permits a much smaller real lift while preserving a constant odd distance and the exact triple grouping.

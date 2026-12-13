@@ -13908,3 +13908,7 @@ lean/TranslatedPrismPackets.lean	947
 branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md	947
 decision/spread-the-forced-sat-phase-over-explicit-legal-reached-packets	947
 passage/037c8a3fcf71a2c8	947
+branches/when-a-pinned-primary-disappears-from-the-guard.md	947
+experiments/check_every_pinned_word_in_a_split_prism_guard.py	947
+decision/when-a-pinned-primary-disappears-from-the-guard	947
+passage/4d53ba17d775316a	947

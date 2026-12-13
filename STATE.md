@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:37 UTC · Every pinned component extension survives
+
+[Direct service incidence counts](branches/when-a-pinned-primary-disappears-from-the-guard.md) agree with the original half-excess rule for all 18,468 partial pin requests across twenty accepted programs. Freezing disappeared names during enumeration would change one 1,224-label floor probability from $4/5$ to $1/2$. Both tap polarities preserve the correct words.
+
 ## December 13, 06:37 UTC · High absolute entropy can retain the forced SAT bit
 
 [Equal shifts on repeated positions](branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) give two distinct syndrome packets without a witness. The ordinary computation can use the supplied pair of packets or a legal known prefix and two explicit inverse disclosures. At absolute entropy floors $0.063N$ on the original layout and $0.13N$ on the enlarged layout, each uniform high-entropy operation is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. The existence of these operations remains open.

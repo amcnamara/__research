@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:37 UTC · Test new budgets at the first ternary refusal
+
+With at most six names in each ternary component, some variable touches at least half of its triples. The [seven-line pair](branches/when-a-pinned-primary-disappears-from-the-guard.md) leaves eight of fourteen intact at every first choice, forcing a decline under the original rule. The actual service inputs have one and eleven covers with the default. Use these counts to check any enlarged budget.
+
 ## December 13, 06:30 UTC · Shorter tests for the two guard readers
 
 * **5251** confirmed the [one-variable extension](STATE.md#december-13-0630-utc--two-smaller-checks-for-signed-guards) for `pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count` at handback. Skip the equality-ring deletion search. Check the lock premise on the six-use source, then price three marked choices against the amplified case with one default, both tap signs and heat.
