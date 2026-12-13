@@ -1,0 +1,13 @@
+{
+  "id": "prism-joined-requests-at-the-terminal",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a fixed segment whose singleton requests form one directed path from its final flag to its preceding seam, can its endpoint count matrix be lower triangular with larger diagonal at zero than at one, and can the difference control counted errors after k repetitions?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-cycle-in-each-permutation-at-the-paired-prism-marker",
+    "captured_at": "2026-12-13T06:17:46+00:00",
+    "head": "e3dc331bca0b0ee1f9191036e61feed4bebab5cb"
+  }
+}
