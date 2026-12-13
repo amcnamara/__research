@@ -15121,3 +15121,8 @@ experiments/check_five_consecutive_planes_on_a_hidden_circulation.py	947
 lean/PrimeWindowCut.lean	947
 decision/producing-a-public-pair-when-the-five-middle-planes-are-inconsistent	947
 passage/03d15c725bffab4d	947
+decision/preserve-a-genuine-extension-through-hidden-binary-classes	947
+branches/all-placements-after-pairing-opposite-token-rows.md	947
+experiments/check_ranked_public_words_with_paired_destination_conflicts.py	947
+experiments/ranked_public_words_with_paired_destination_conflicts.py	947
+lean/PairedDemandContacts.lean	947
