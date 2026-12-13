@@ -1,0 +1,13 @@
+{
+  "id": "recover-a-parity-tag-after-doubling-a-cyclic-order",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite cyclic matching tag z and order d, prove that the doubled determinant label modulo 2d recovers z modulo d, and that the contribution of an isolated matching to the twenty affine slot tests is the coefficient at all ones after removing the constant tag.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-score-on-an-active-binary-chain-without-a-known-slot",
+    "captured_at": "2026-12-13T21:09:37+00:00",
+    "head": "ef8c125d486ff59780f741ef8575c970e5d37a1d"
+  }
+}
