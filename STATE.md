@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:55 UTC · Every fixed positive loss rate permits a forced SAT comparison
+
+[An encoder for each fixed rate](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) gives degree three on both sides and delay $N/8$. Each arm has min-entropy at least $(h_2(1/8)-\epsilon)N$, within $\epsilon N$ of the log of the reached set. A uniform phase or reversible private disclosure correct there is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. No implementation or constant-error uniform-law hardness follows.
+
 ## December 13, 06:52 UTC · One fewer clause gives a one-eighth threshold
 
 At [one clause below twice the primary count](branches/one-clause-below-the-saturated-guarded-prism.md), both constants and one change always work. Existence of a fourth solution is NP-complete, even with three variables of degree five and every other variable of degree six. On the two physical names the existing reader has error strictly below $1/8$ per input. A uniform inverse-polynomial improvement is equivalent to SAT in BQP. The improved sampler remains open.

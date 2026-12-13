@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:55 UTC · Amplify activation before charging the repeated positions
+
+[Iterated contraction and field sampling](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) raise marked distance to at least $21/64$ of the dense block while every selection uses at most $\epsilon/16$ of it. Enumerating all polynomial arguments avoids exact cancellation. The shorter real lifts release enough space for broad translations. At one percent deficit the resulting file length bound has exponent 240 in the label count.
+
 ## December 13, 06:52 UTC · Reroute the last two chain tests
 
 [Attach the spare primary](branches/one-clause-below-the-saturated-guarded-prism.md#avoid-any-seventh-occurrence) at the terminal pair. Two redirections keep the old projection and charge precisely those old words ending the red pool with $10$. Two further replacements spread the three lost incidences without another change in support. On the 74-name test the count falls from 2,019 to 1,515. The [Lean check](lean/OneSparePrismChange.lean) verifies the count identity given the terminal condition.

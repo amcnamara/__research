@@ -13951,3 +13951,10 @@ experiments/check_one_spare_change_at_both_physical_prism_taps.py	947
 lean/OneSparePrismChange.lean	947
 decision/pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count	947
 passage/5821eaaa24736aec	947
+lean/IteratedPrismActivation.lean	947
+experiments/near_uniform_protected_syndromes_by_affine_sampling.py	947
+experiments/check_near_uniform_protected_syndromes_by_affine_sampling.py	947
+lean/PrismLineSample.lean	947
+branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md	947
+decision/translate-the-forced-sat-phase-at-any-fixed-positive-entropy-deficit-rate	947
+passage/b7a8afce37389d72	947
