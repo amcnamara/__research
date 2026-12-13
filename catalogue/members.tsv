@@ -14596,3 +14596,10 @@ experiments/check_transversal_dual_rows_for_interval_interpolation.py	947
 lean/UnorderedCubicIntervals.lean	947
 decision/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums	947
 passage/91bd180be5cfc5fa	947
+experiments/shared_demand_sites_in_two_cubic_charge_graphs.py	947
+experiments/check_each_record_of_the_two_shared_charge_graphs.py	947
+lean/ConditionedAffineCharacterGram.lean	947
+experiments/check_affine_views_after_a_shared_cubic_charge_pin.py	947
+branches/thirteen-shared-demands-survive-every-single-record.md	947
+decision/shield-the-shared-cubic-demands-from-every-single-record-trial	947
+passage/61cb5fe05a1bc10f	947

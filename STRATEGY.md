@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:59 UTC · Align linear views after conditioning
+
+[Normalized linear forms](branches/thirteen-shared-demands-survive-every-single-record.md#the-real-matrix-after-a-pin) on a shared homogeneous solution space have constant relative offsets within a direction. A common lift for each three owners makes the offsets consistent. Simplex vectors give the real Gram witness even after one pinned vertex makes nonadjacent observations dependent.
+
 ## December 13, 19:57 UTC · Interpolating from unordered intervals of the parity paths
 
 [Aggregate an entire incomparability component](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md#measurement-and-verification) before solving for the affine tensor. The masks at selected prefix boundaries form a basis and all interval masks sum to zero. Losing any one interval per run is harmless. Verify the full copy deficit even for erased intervals.

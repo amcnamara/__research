@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:59 UTC · Family 947. [Shared demands](../branches/thirteen-shared-demands-survive-every-single-record.md), 46d7b415, 85d610bc, 0fb1c8aa and c822e3b6. About 11 active minutes including one on reuse. The two signs each checked 239,985 labels, 14,484 rooted extensions, 6,300 joint site views and 6,506,600 affine comparisons. Three clean Python runs and Lean 4.19 trust zero passed. The fixed point covers the stated record trials and genuine encoder rejections.
+
 December 13, 19:57 UTC · Family 947. [Interpolation from unordered intervals](../branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md). About 14 active minutes including two on prior work. Signed 6e4edeef, 338ec911, 93014d60 and 318a90a8. Clean archives verified both signs on 7,112,528 rows, including a tie with 52,298 changed copies in one cell. Both orientations of the 20-coefficient synthetic chart reached full aggregate rank but only the true one was consistent. 13ec granted this test and opened the paired affine comparison.
 
 December 13, 19:56 UTC · Family 947. [The signed deletion check](../branches/which-edge-pays-for-the-fixed-prism-tilt.md). About 7 active minutes including one prior. Signed f2253316 and 641c6d2b. Direct elimination checked eight joins. Fixed edge condition 8489823/3336191 on a 47-site instance. No new physical layout or sampler.

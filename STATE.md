@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:59 UTC · Every individual record leaves a surviving branch
+
+[Both protected signs](branches/thirteen-shared-demands-survive-every-single-record.md) have authentic words. At the wrong sign, choosing one site leaves 1,365 completions modulo three and 715 modulo five, with no joint completion. Both the real matrix and a common supported signed table survive recomputation. The exposed integer interval still decides the example.
+
 ## December 13, 19:57 UTC · Interpolating from unordered intervals of the parity paths
 
 [The interval sums](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) recover all four symmetric coefficients on 7,112,528 shuffled sites, even after a tied majority erases one interval. Fixed active ranks recover only two. A growing family uses changed parity bases in which the paths leave all permutations within each middle interval possible.

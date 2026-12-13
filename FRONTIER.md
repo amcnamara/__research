@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:59 UTC · Multiple records in two prime systems
+
+[An individual tentative bit](branches/thirteen-shared-demands-survive-every-single-record.md) need not determine the active field. A stronger comparison would have the number of relevant sites grow while preserving a narrow interval for the total demand. Price the signs revealed by the auxiliary records and distinguish one possible answer on each fixed set from an online response to later choices.
+
 ## December 13, 19:57 UTC · Interpolating from unordered intervals of the parity paths
 
 The [binary interval sum](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) loses how the individual affine coefficients of a pair are linked. Test one shared choice of swap for all free bits and the constant, including a field basis in which the adjacent sums have a genuine kernel. Additional tap information lies outside the path comparison.
