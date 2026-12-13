@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One release bit](choosing-the-selectors-before-private-prism-guard-pins.md#a-single-private-release) changes the universal selector table to ternary OR with all pair projections still full. The two-cell example has 8,879 complete words. In the four-cell binary example one literal moves the count from zero to 119,570. Each tap sign passed the predecoded checks.
+
 [At a blue start](reading-a-serial-prism-branch-with-two-unobserved-names.md#normalization-and-decision) a known active word pays for the acceptance sampler but cannot bound the complementary branch probability. Changing fourteen local comparisons or twelve successor images on the viable serial family yields opposite near-deterministic XOR laws according to SAT. With all observations held fixed, every other unmeasured free pair is uniform.
 
 [A feasible pinned input](recovering-one-horn-orientation-for-many-selector-prism-attachments.md#checks-and-limits) forces all three selectors to one. The full active conflicts in the tested order defeat adaptive renaming after three resets. Subsumption at the interior gives two units and a Horn implication. Both 20,088-label replays recover a witness. When the fourth cell instead has three independent tails, an odd-parity constraint remains feasible despite the orientation refusal.

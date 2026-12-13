@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:32 UTC · A tractable order on hard extension instances
+
+[Choose the selectors first](branches/choosing-the-selectors-before-private-prism-guard-pins.md). Testing the unpinned tables gives exact expected-polynomial sampling of the measured pair even on a fixed bank per input size where arbitrary private-prefix extension is NP-complete. One programmed switch at each signed clause determines which clauses count. This gives no procedure for all primary prefixes.
+
 ## December 13, 08:32 UTC · Two names inside an always viable serial prism
 
 [The acceptance pair and a private branch](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) have different sampling costs on the same six-use signed guards. The first admits an exact classical draw in expected polynomial time. The second has a quantum sampler with inverse-polynomial improvement over $1/2$ error iff SAT is in BQP. Move fourteen comparisons inside a single bundle to another bundle, or change twelve successors at fixed addresses. On unchanged observations any other pair of unmeasured free names is uniform.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:32 UTC · Charge only pins that have to be queried
+
+[Choose a traversal from the unpinned relations](branches/choosing-the-selectors-before-private-prism-guard-pins.md#the-ordering-test). Pin a private coordinate after all its shared ends are fixed. Every listed word returns to the recovered name order before the marked lift. An early private query touching $b$ unresolved selectors also admits a direct $2^b$ test with polynomial additional work per trial.
+
 ## December 13, 08:32 UTC · Preserve the remote pool choices when amplifying a branch
 
 [Prepend binary clauses](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md#two-maps-on-complete-words) whose consecutive shared occurrences reach both sorted pools before the first active extra contact. Keep the actual exterior choices. Each new clause gives at most four easy patterns and at least six on a satisfying alternative. Only linearly many bits in the old instance need clearing. One available group cannot establish that a different marker has small mass.

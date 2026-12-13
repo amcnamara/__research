@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:32 UTC · Test a shared set before projecting to pairs
+
+[An individual unpinned table](branches/choosing-the-selectors-before-private-prism-guard-pins.md) can lose all its information on pairs. Test the conjunction of several private pieces on the same selector triple. If an affine relation results, charge the remaining selector constraints and every repeated private choice before drawing the pair.
+
 ## December 13, 08:27 UTC · A fixed paired row under two weightings
 
 [Fixed-row audit](branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) confirms the marginal under both distinct addresses and uniform ordered word pairs. Swapping two other rows while preserving the public word can break kernel invariance. The two weightings then reverse their frequency ordering in all four controls.
