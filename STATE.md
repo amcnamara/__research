@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 18:56 UTC · A growing first flip at the coupled marker
+
+[Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) verified both measured signs at 470,988 service labels, including 76 original returns. The ordinary six-cycle corrections pass. Reordering two pentagons forces a visit of length at least ten to the first. On a second family the shortest first alternating move from the recovered matching has length at least $2g$ on $5\cdot4^g$ vertices.
+
 ## December 13, 18:55 UTC · The first shared Hall mask rules out 1,159 pairs of voting rules
 
 [Each branch has 42 choices](branches/one-changing-voter-and-the-shared-hall-restriction.md). Of their ordered pairs, 605 satisfy all direct comparisons and required high triples at the first shared restriction. The five-block gap remains 27 versus 28 runs.

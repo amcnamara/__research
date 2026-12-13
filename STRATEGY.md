@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 18:56 UTC · A growing first flip at the coupled marker
+
+[Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) supports exact pair sampling in expected polynomial time given an exact coloring decision. Uniformly bounded alternating repairs can fail at the first move even with cyclic edge connectivity five. Price a different initial matching or a way to acquire long circuits on the received graph.
+
 ## December 13, 18:55 UTC · Follow one changing voter through the restrictions
 
 [One exception per box](branches/one-changing-voter-and-the-shared-hall-restriction.md) forces a nonconstant common answer to depend on one physical hole choice. Fixing its intersection with each opposite hole tests two different demands on the same exception.

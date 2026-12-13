@@ -14361,3 +14361,9 @@ experiments/check_hall_voting_holes_at_the_shared_first_mask.py	040
 lean/HallVoterCoordinate.lean	040
 decision/forcing-one-voting-tag-across-all-the-five-block-hall-holes	040
 passage/50efd4612fcccf2a	040
+branches/the-two-numbered-cubic-guards-by-complement-cycles.md	947
+experiments/check_both_cubic_flow_markers_by_complement_cycles.py	947
+experiments/check_the_first_short_flip_at_a_cubic_marker.py	947
+experiments/check_a_long_first_alternating_move_on_recovered_pentagons.py	947
+decision/the-two-numbered-cubic-guards-by-complement-cycles	947
+passage/66bc96f68ff3110f	947

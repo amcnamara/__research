@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Growing first flip](../branches/the-two-numbered-cubic-guards-by-complement-cycles.md) verifies the 36/0 odds and tests six-cycle recovery, a ten-cycle exception and an unbounded first-move requirement from the matching outside every pentagon.
+
 Family 040. [One changing voter and the shared Hall restriction](../branches/one-changing-voter-and-the-shared-hall-restriction.md). Of 1,764 pairs of common-answer rules, 605 pass the price-two restriction with all high triples.
 
 [Compare vacancies at two adjacent closed targets among six path contacts](../branches/six-path-contacts-at-two-closed-prism-endpoints.md), family 947. With both targets touched, a quarter-accurate quantum sampler for the two names would suffice for NP containment in BQP. The sharp comparison uses the full thermal bound and 34 disjoint signal copies.

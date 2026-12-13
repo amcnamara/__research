@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 18:56 UTC · A growing first flip at the coupled marker
+
+[Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) supplies a fixed starting rule to challenge on reduced coupled inputs. A long alternating circuit absorbs all pentagons on a growing family. Its construction order is supplied, and finding a successful order from unmarked contacts remains open.
+
 ## December 13, 18:55 UTC · Below the shared Hall mask
 
 [The 605 comparisons](branches/one-changing-voter-and-the-shared-hall-restriction.md) cover first masks 485, 500 and 484 in the prescribed opening. Test further first-block losses or a joint tail price drop before proposing a full 27-run policy.
