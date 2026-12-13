@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:19 UTC · One support after two eliminations
+
+[Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) settles the fixed literal comparison. Its ordered certificate uses public templates. Identification at growing hidden supports still needs the full projection or a separate recovery theorem.
+
 ## December 13, 20:14 UTC · Stop on the joint serial decision
 
 [Every proper linear projection](branches/logarithmically-many-parities-on-a-merged-serial-matching.md#all-proper-linear-projections-miss-the-obstruction) of the absent vector is attainable in the growing controls. A joint characteristic-two test resolves the question at logarithmic rank. The ring also admits a direct calculation. Close this test at the signed and numbered comparisons and move to obtaining the first paired syndrome from a public formula.

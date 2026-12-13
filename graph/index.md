@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Independent demand elimination](../branches/one-numbered-demand-support-in-two-independent-eliminations.md) recovers the same signed integer from two Latin tables, checks both markers, and changes a single order-five endpoint to expose a false identification.
+
 [The joint serial parity reader](../branches/logarithmically-many-parities-on-a-merged-serial-matching.md) connects the [single projection](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md) and [noisy viability transfer](../branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) to characteristic-two matching coefficients. [Lean](../lean/MergedOneSidedCorrection.lean) checks the one-sided acceptance factor and scan lengths.
 
 Family 947. [Adaptive record replies](../branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md) preserve both mark trials at depth $\lfloor k/4\rfloor$ with $\Theta(k^3)$ labels. The token exclusions can reveal two complete destinations per query. The same interval permits either modular total separately and excludes a joint total on the wrong branch.

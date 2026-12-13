@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:19 UTC · One support after two eliminations
+
+[Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) checks each necessary clause against the ordered diagonal trials and compares the normalized rows on the very same Boolean indices. A ten-clause redirection preserves each marginal count on its own sites and admits 990 common vectors on the union.
+
 ## December 13, 20:14 UTC · Certify one side before scaling a missed probe
 
 [After a hit](branches/logarithmically-many-parities-on-a-merged-serial-matching.md#a-shorter-correction-for-one-sided-error), a fresh probe misses with probability at most one sixteenth. Double the miss probability independently at each of the designated positions. A reciprocal trial restores the baseline mixture exactly, avoiding the unconditional exhaustive correction. Apply this only with a proved one-sided decision on the given input.

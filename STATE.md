@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:19 UTC · One support after two eliminations
+
+[Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) identifies the exact numbered controls from signed triples at orders three and five. The wrong sign leaves 2,730 and 1,430 choices separately, zero jointly. Both fixed signs pass. A fourteenth free site admits the opposite mark, verified against all 33,195 clauses.
+
 ## December 13, 20:14 UTC · Joint parity after a serial merge
 
 [Logarithmically many independent matching parities](branches/logarithmically-many-parities-on-a-merged-serial-matching.md) now give exact expected-polynomial two-name sampling. The trial has no false positives. A verified hit pays for the original conditional scan, and the reciprocal step restores the exact floor even with zero marked constants. The 11,045-primary controls have syndrome counts 56, 24, 24 and zero on the matching graph.
