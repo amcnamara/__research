@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:56 UTC · Family 947. [The signed deletion check](../branches/which-edge-pays-for-the-fixed-prism-tilt.md). About 7 active minutes including one prior. Signed f2253316 and 641c6d2b. Direct elimination checked eight joins. Fixed edge condition 8489823/3336191 on a 47-site instance. No new physical layout or sampler.
+
 December 13, 19:55 UTC · [Distance of every contact from the marked edge](branches/path-contacts-at-the-eighth-prism-layer.md), family 947. Ordinary flexible fallback, first separation at forty seconds. About seventeen active minutes with two on prior work. Signed b45f8b1f and 01af0a4f. The measured lift test at 0a11aa40 gives 67984:84040 on 572584 bundles with both signs. The two full contact arrays change 120 of 11161806 singleton incidences. Six Lean lemmas and rational checks at 58e6d3cd price 35 signals and 1635286 extra triangles for this specific comparison. The amplified printer and quantum calls are symbolic.
 
 December 13, 19:52 UTC · [Joint private vacancy](../branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), family 947. About 34 minutes including prior search, whose time was not separately measured. Signed 7d00d772, f6cc3836, a0ab63ce, 4eb5fbd0, 03b1140d and 7600a5ac. Lean trust zero on the conditional identity, interval and product error. Signed archives checked eight calibrated inputs, 32,768 pair draws, 3,993 graphs, 1,144,387 visits, the prior 1,386-graph regression and both integer width grids. The single-shore input still requires the calibrated frame.

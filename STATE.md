@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:56 UTC · Bound the price of the fixed deleted edge
+
+[The signed deletion check](branches/which-edge-pays-for-the-fixed-prism-tilt.md) checks eight tilted joins and the per-name exterior degrees. Every fixed edge in a six-regular component has cancellation factor below $37/13$. The mean bound $5/2$ fails on a specified edge in a 47-site control.
+
 ## December 13, 19:55 UTC · The distance of the nearest moving prism contact
 
 [At distance nine](branches/path-contacts-at-the-eighth-prism-layer.md) the two-name quarter sampler is classical for any number of exceptional triangles and contacts. At distance eight the uniform quantum draw is equivalent to NP containment in BQP, even with one exceptional triangle. The connected service has a disconnected closed graph. The one-triangle version has an enormous fixed path. The unrestricted sampler and both project objectives remain open.

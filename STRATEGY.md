@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:56 UTC · Bound the price of the fixed deleted edge
+
+[The signed deletion check](branches/which-edge-pays-for-the-fixed-prism-tilt.md) deletes unmatched neighbors first and then charges each matched pair three options. The existing schedule gives total log error below $\epsilon/20$ conditional on the rooted estimates.
+
 ## December 13, 19:55 UTC · Turn two extremal trees into modes on one input
 
 [Require the active path to delete the last layer](branches/path-contacts-at-the-eighth-prism-layer.md). The resulting weight loss exceeds a factor of $2^{654099}$. A ring of simultaneous choices pays it with a product of suffix counts. This turns the two conditional endpoints into genuine probabilities on a single measured network.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The signed deletion check](../branches/which-edge-pays-for-the-fixed-prism-tilt.md) verifies all 70 exterior degrees and 128 perturbations of actual rooted calls in a disconnected subtraction. The selected regular edge can cost more than the mean.
+
 [Decide when distant path contacts may be ignored in a prism pair draw](../branches/path-contacts-at-the-eighth-prism-layer.md), family 947. At distance nine, all legal choices preserve the eight-layer interval. At eight, one exceptional triangle can expose the relative degree-six count. Many short paths realize the same weights with 120 differing singleton targets on the full permutation controls.
 
 Family 947. [Two opposite private prism contacts](../branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) permit a classical quarter draw if either private is discounted or has degree at most five. With both unit degrees six, 3,629 patterns pass and 172 uniform estimates remain open. All eight signed controls give certified error below .233.

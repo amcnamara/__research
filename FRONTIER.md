@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:56 UTC · Bound the price of the fixed deleted edge
+
+[The signed deletion check](branches/which-edge-pays-for-the-fixed-prism-tilt.md) separates an arbitrary edge, the regular average and the sharp $49/17$ bound with leaves. The check grants the fixed comparison and makes no claim about removing bridges.
+
 ## December 13, 19:52 UTC · The residual two-private-site intervals
 
 [The two-hub width certificate](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) leaves 172 patterns with two degree-six private units and one to six common units. Any private or common unit touching both marks suffices on the refined grid. At two common units the upper estimate can exceed .5034. An actual graph in every pattern passed. A tighter bound must account for the joint variation or a real missed graph, beyond the failed product identity alone.
