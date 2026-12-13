@@ -1,0 +1,13 @@
+{
+  "id": "cyclic-occupancies-at-a-routed-matching-interface",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem route_injective {r i j : ℕ} (lt : i < j)\n    (range : j < i+r) : i%r ≠ j%r",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows",
+    "captured_at": "2026-12-13T22:31:22+00:00",
+    "head": "0de24902b51795c23494387b2b1973662ca6f5c6"
+  }
+}
