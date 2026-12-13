@@ -1,0 +1,13 @@
+{
+  "id": "retain-a-serial-prism-guard-after-a-local-truth-test",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let good be a finite set of vertices with an undirected reflexive neighborhood closed of size at most six, and fix up to six Boolean membership tests. If some independent subset J of good realizes those tests, repair every independent set S by clearing all tested closed neighborhoods and adding J restricted to the tests. Prove it remains independent, agrees on the tests and differs only inside at most 36 vertices, so a nonempty pinned class has cardinality at least the total divided by 2^36. Seek a Finset formulation reusing SerialPrismPoolMoves.moves.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-successor-transposition-at-the-original-serial-prism-tap",
+    "captured_at": "2026-12-13T08:37:59+00:00",
+    "head": "812537001a44a9bdcd567f65eb158e3b798288bb"
+  }
+}
