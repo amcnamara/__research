@@ -1,0 +1,13 @@
+{
+  "id": "unmated-terminal-separation-by-odd-numerators",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def mass (p : Nat) : Prop := p=0 ∨ p=9 ∨ p=27 ∨ p=117 ∨ p=25 ∨ p=75 ∨ p=45 ∨ p=135 ∨ p=150 ∨ p=180\ntheorem paritySeparation {p q z : Nat} (h : p+q=45+2*z) : (p%2=1 ∧ q%2=0) ∨ (p%2=0 ∧ q%2=1)\ntheorem wrongSide {p : Nat} (h : mass p) : p ≠ 2*45 ∧ p*25 ≠ 8*225\ntheorem singleSide {p q : Nat} (h : mass p) (k : mass q) (t : p+q=225) : (p=45 ∨ p=75) ∨ (q=45 ∨ q=75)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased",
+    "captured_at": "2026-12-13T21:58:32+00:00",
+    "head": "409127613ab5be009484ffe4fce3930b38d30286"
+  }
+}
