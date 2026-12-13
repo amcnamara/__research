@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:52 UTC · Reroute the last two chain tests
+
+[Attach the spare primary](branches/one-clause-below-the-saturated-guarded-prism.md#avoid-any-seventh-occurrence) at the terminal pair. Two redirections keep the old projection and charge precisely those old words ending the red pool with $10$. Two further replacements spread the three lost incidences without another change in support. On the 74-name test the count falls from 2,019 to 1,515. The [Lean check](lean/OneSparePrismChange.lean) verifies the count identity given the terminal condition.
+
 ## December 13, 06:49 UTC · Keep the whole branch cost
 
 Retain the previous balanced search first. Its accepted guard trees remain valid even if another affordable choice leads to a dead end. Then try the [combined charge](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md). Counting binary components by their actual literal volume avoids charging them zero work. The method accepts a child larger than half on each sign. A remaining obstruction is a large connected core after either value of every individual variable. Test joint choices only when their admissible settings can be found cheaply from the received constraints.

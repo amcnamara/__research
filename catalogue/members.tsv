@@ -13945,3 +13945,9 @@ experiments/numbered_measurements_for_unbalanced_prism_guards.py	947
 lean/UnbalancedGuardBudget.lean	947
 decision/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard	947
 passage/dc91e51efa6e4f55	947
+branches/one-clause-below-the-saturated-guarded-prism.md	947
+experiments/one_spare_change_on_the_mixed_six_use_prism_guard.py	947
+experiments/check_one_spare_change_at_both_physical_prism_taps.py	947
+lean/OneSparePrismChange.lean	947
+decision/pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count	947
+passage/5821eaaa24736aec	947

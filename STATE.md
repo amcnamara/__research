@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:52 UTC · One fewer clause gives a one-eighth threshold
+
+At [one clause below twice the primary count](branches/one-clause-below-the-saturated-guarded-prism.md), both constants and one change always work. Existence of a fourth solution is NP-complete, even with three variables of degree five and every other variable of degree six. On the two physical names the existing reader has error strictly below $1/8$ per input. A uniform inverse-polynomial improvement is equivalent to SAT in BQP. The improved sampler remains open.
+
 ## December 13, 06:49 UTC · Charging both signs in a guarded measurement
 
 The [combined guard reader](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) prices all components at both values of a proposed primary name. A strict drop in the sum of $e(2e-1)$, with $e$ the excess over two literals per row, bounds even an unsuccessful search. After acceptance, polynomial delay gives the exact two-name draw in expected polynomial time and the fixed-time guarantee strictly below quarter error. A nested family forces any successful use of the previous half rule on its satisfiable inputs to preassign at least one primary per five cells. The common default survives the one sign change that eliminates all marked words. The general two-name and conditional complexity objectives remain open.

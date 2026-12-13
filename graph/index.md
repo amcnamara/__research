@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The first unblocked change](../branches/one-clause-below-the-saturated-guarded-prism.md) uses the [six-regular terminal orientation](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) and a single spare primary. The fourth-word comparison gives a one-eighth threshold including the physical default and heat.
+
 [Both signs of a switch in a guarded prism](../branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md), family 947. The additive cost of the two component lists certifies polynomial delay and exact expected-polynomial sampling of the two output names. One large child per sign is compatible with a polynomial search. Even sublinear advance pinning cannot rescue the earlier half test on the connected positive family.
 
 [Sample open implication paths on measured prism triangles](../branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md), family 947. An injective rescaling charges every proposal and keeps the residual orbit choices intact. The full thermal sampler covers growing numbers of open paths and arbitrary crossings subject to the residual degree bound.

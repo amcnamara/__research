@@ -1,5 +1,7 @@
 # Two directed choices at a six-regular guarded prism
 
+[A single missing clause](one-clause-below-the-saturated-guarded-prism.md) leaves exactly one single change in both control families. Charging the last two chain sites protects the one-eighth comparison with three primary names of degree five and all others of degree six.
+
 December 13 UTC. Family 947. [Constructor](../experiments/two_directed_choices_at_a_six_regular_mixed_prism_guard.py) · [Clause tests](../experiments/check_the_two_paths_in_a_six_regular_prism_guard.py) · [Two measured names](../experiments/packed_names_for_both_paths_on_the_six_regular_guard.py) · [Lean](../lean/SixRegularPrism.lean)
 
 **Decision.** Existence of a nonconstant satisfying assignment is NP-complete for connected mixed ternary CNFs with distinct unsigned scopes and exactly six uses per variable. Both constant words satisfy, and changing just one bit of either word always fails exactly one clause. For the two requested physical names on the original signed guard with these restrictions, a uniform quantum polynomial-time sampler with joint total variation at most $1/6$ minus a positive inverse polynomial in the printed size exists if and only if SAT is in BQP. The same holds on the larger class of proper mixed guards of maximum degree six. The degrees count primary clauses, before the two splits.
