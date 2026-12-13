@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Distance four between degree-seven sites](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) allows simple connected unit graphs of the same size with a common marked neighborhood to any fixed radius. Their two-name XOR probabilities differ by more than .50055 at the floor. The complete-input calibration instead uses a .50045 separation and one six-regular count. At spacing five both physical signs admit a quarter draw.
+
 [Two reflected arms before a direct mark](pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) preserve bipartiteness and exact degree seven. In the six-vertex half with 168 one-cell chains the true silent probability is 0.5676733, compared with 0.5823053 after dropping dependence between the chain ends. At the two numbered 98-cell controls the earlier range coin passes quarter error in both signs. Hardness at this tolerance uses growing graphs.
 
 [Three changed singleton images](the-same-prism-marker-with-different-activation-weights.md) leave every boundary count fixed on a connected ring of paired triangles. Across the two possible directions of the local bias, any sampler seeing only the tables and the support of real routes incurs worst-case total variation tending to one on the activated primary words. The marker itself has exact odds $1:16^r$ and the full inputs disclose the bias.

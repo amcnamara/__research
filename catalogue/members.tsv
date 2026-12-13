@@ -13873,6 +13873,15 @@ experiments/check_the_terminal_link_of_a_numbered_bipartite_prism_chain.py	947
 lean/OppositeBipartitePrismPorts.lean	947
 decision/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker	947
 passage/a7e42b10f98ab826	947
+branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md	947
+experiments/five_steps_between_seven_contact_prism_flags.py	947
+experiments/periodic_arms_with_four_steps_between_seven_contact_prism_flags.py	947
+experiments/check_the_separated_prism_flags_from_numbered_comparisons.py	947
+experiments/degree_six_counts_from_prism_flags_four_steps_apart.py	947
+experiments/check_counting_by_insertion_with_four_steps_between_prism_flags.py	947
+lean/SpacedPrismFlags.lean	947
+decision/separating-the-seven-contact-sites-in-a-prism-rotation-graph	947
+passage/c944ec8d6c4e77a0	947
 branches/three-changes-of-block-in-eleven-hall-runs.md	040
 lean/TwoFurtherHallSwitches.lean	040
 experiments/check_the_compulsory_stripes_in_eleven_hall_runs.py	040

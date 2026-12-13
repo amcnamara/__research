@@ -4,6 +4,10 @@
 
 [The independent seven-name audit](branches/three-changes-of-block-in-eleven-hall-runs.md) reproduces heights 6, 6 and 11 from 142,859,930 strict positive comparisons per selector. Every optimal rule changes blocks at least three times on some chain. A new table attains three. Returning to the first block at the first sixteen corners raises the sharp minimum to four. Both new four-NOT circuits use all sixteen inversion signatures with five further singleton permissions.
 
+## December 13, 06:27 UTC · Spacing five suffices for the two prism names
+
+[On one recovered conflict graph](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) of maximum degree seven, spacing the sevens by at least five edges gives a classical quarter draw, even at a marked seven. At spacing four a uniform polynomial quantum quarter sampler would put SAT in BQP, already with unit weights. The proof uses a periodic tree and three vacancy measurements per inserted edge. The required unrestricted sampler remains open.
+
 ## December 13, 06:26 UTC · Two opposite ports suffice at exactly seven contacts
 
 [One silent rotation](branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) on simple connected bipartite seven-regular unit conflicts is equivalent to relative approximation of $`\#\mathrm{BIS}`$ at quarter error and every fixed positive error below $D_*=0.2953374448633902\ldots$. This covers both the physical XOR and the joint two names. The earlier classical algorithm attains the endpoint. A single deficit would violate bipartite degree balance. The proof joins opposite deficits with a uniform error bound for every normalized event.

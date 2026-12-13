@@ -4,6 +4,10 @@
 
 The [side-three corner classification](branches/three-changes-of-block-in-eleven-hall-runs.md) leaves eight patterns including both orientations. High contacts alone leave sixteen. A further 19 by 8 restriction excludes the opposite alternating phases. A transfer to larger free blocks needs an independent check on their legal continuations and surplus names.
 
+## December 13, 06:27 UTC · Replace distance by activity
+
+[At spacing four](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) identical marked balls coexist with a full-input independent-set count reduction. Spacing five permits even unit sevens. The next test removes separation and discounts every seven while leaving degree-six sites unrestricted up to unit activity.
+
 ## December 13, 06:26 UTC · Keep the measured guard distinct from a regular count
 
 The [opposite-port transfer](branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) uses the full two-route Latin input. It does not recover the contribution of competing orientations in an original signed guard. Any proposed extension to those measurements has to infer the component weights from the actual labels and pass the physical tolerance at the old refusal.

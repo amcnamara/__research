@@ -2,6 +2,8 @@
 
 [Three block changes in eleven Hall runs](../branches/three-changes-of-block-in-eleven-hall-runs.md) verifies the two free side-three tables on all positive subset pairs, forces the same alternating phase by a checked conflict and minimizes changes of block with a new table.
 
+Family 947. [Separated seven-contact sites](../branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) allow a classical quarter draw at distance five. At distance four a twenty-layer pattern transfers six-regular counts on a simple connected graph. Both physical signs and identified visits are covered.
+
 [A single bipartite rotation with all degrees fixed at seven](../branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md), family 947. The two-terminal table, a uniform bound on normalized event error, a vacancy calibration and the marked gap connect two original names to bipartite independent-set counting. One proof starts from the maximum-degree hardness theorem at activity $77/100$. The smaller construction uses the prior exactly regular whole count and three endpoint measurements.
 
 [The typical protected phase](../branches/the-protected-phase-on-uniform-reached-syndromes.md) is computable in polynomial time with error at most $2^{-0.033N}$ on uniform distinct reached syndromes. The simple decoder has a sharp threshold on systematic families. With a retained record and full disclosure a coherent caller can expose the error at min-entropy deficit about $0.03395880210N$.
