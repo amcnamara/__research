@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:18 UTC · What density still leaves unresolved
+
+[Fixed-index comparison](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) now has a sufficient mean of 4.245 or 4.093 when the minimum degree is two. The respective lower comparisons reach 4.17 and four. Minimum degree three suffices without any mean constraint. The gaps are open. Solving a strip by the same scalar bound would still leave the general marked pair and the conditional objective unresolved.
+
 ## December 13, 19:14 UTC · When all three probes have a common real witness
 
 [The original four-vertex charge example](branches/two-charge-moments-after-a-third-cubic-probe.md) fails because its local readings do not extend through both probed vertices and the connecting edge test. A growing comparison must maintain the real matrix and the conditional binary witnesses on the same support. If the original layout is inconclusive, check whether another validated layout can recover the sign.

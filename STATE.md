@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:18 UTC · Fixing the exterior degree at the prism comparison
+
+[The middle length](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) still transfers degree-six counting at exact exterior mean four even without leaves. Two paths keep all labeled degrees fixed across both tilts for each component. Allowing leaves also gives the transfer at exact mean 4.17. A classical quarter draw suffices at minimum degree three, at mean at least 4.093 without leaves, or at mean at least 4.245 in general. The latter uses a finite bound on the two-core after peeling the pendant trees. Both numbered layouts reproduced the reduced probabilities with either sign.
+
 ## December 13, 19:14 UTC · Both coprime charges fail the prescribed-address moment test
 
 [Each unconditioned mode](branches/two-charge-moments-after-a-third-cubic-probe.md) has a positive semidefinite matrix on all 1,887 labels. The binary probes of two clause records and one real edge indicator leave only the zero cross pair in each mode. The resulting global matrix forces both switches nearly off, contradicting their fixed sum. This recovers both orientations with the original $N/8$ budget. The older conditioned integer pass already solved this example.

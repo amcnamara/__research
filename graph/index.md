@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The prescribed prism length with fixed exterior density](../branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) retains degree-six count inversion at mean four and minimum degree two, with every labeled degree fixed through both probes. The two-core calculation gives a quarter draw from mean 4.245. Minimum degree three alone suffices.
+
 Family 947. [The two charge modes](../branches/two-charge-moments-after-a-third-cubic-probe.md) have an exact Gram representation in the original averaged test. The third physical probe prevents its use in the prescribed-address reader. The proof uses the signed clauses to identify directions that the reader must check.
 
 [Draw both named bits when six prism contacts miss one closed target](../branches/six-contacts-with-an-untouched-closed-prism-endpoint.md), family 947. A common reference measure retaining the free endpoint, 35 rational recursions and two finite slope checks give a polynomial sampler within 0.2497 total variation. The two-touched comparison has a different premise.

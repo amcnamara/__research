@@ -1,5 +1,7 @@
 # Research strategy
 
+At [the fixed seven-layer index](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md), use the unweighted edge product first at minimum degree three or at minimum two with mean at least 4.093. Peeling the trees gives a separate certificate at mean at least 4.245. Degree-preserving switches already transfer general counting at mean four and minimum two, even with one labeled degree vector through both probes on each component. A broader pressure argument must price the correlations along the actual wiring.
+
 ## December 13, 19:14 UTC · Check an actual edge bit before reducing a binary ternary
 
 [The corrected test](branches/two-charge-moments-after-a-third-cubic-probe.md#what-the-third-physical-bit-changes) replaces a failed inference from two deterministic pair rows. All seven unit masses in the binary field imitate the forbidden ternary setting through order two. The third physical probe kills incompatible records. The remaining binary clause now has its full table fixed by those moments.

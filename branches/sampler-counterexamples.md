@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+At [the fixed prism calibration](balancing-the-fixed-prism-marker-at-average-degree-four.md) exact mean four need not force low occupancy, even without leaves. A two-edge change per block keeps every labeled degree in the two-tilt comparison fixed and crosses the quarter gap. Minimum degree three makes the ordinary edge bound sufficient.
+
 [A four-terminal block with a forbidden constant word](four-edge-cuts-at-the-coupled-coloring-marker.md#a-missed-boundary-word-on-every-block) has a trapped odd complementary cycle in at least a sixth of the completions for every feasible exterior matching. On $s^2$ such blocks independent uniform interiors therefore succeed with probability at most $(5/6)^{s^2}$ even on positive wirings. Six ordinary closure decisions and exterior path switches recover a coloring or certify the negative wiring. This comparison is confined to the stated proposal.
 
 [An odd cycle persists with conditional probability at least $21/104$](odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) on each of $m$ blocks for a matching with arbitrary feasible exterior and uniform interior. A union of short cycles [recovers the same colorable input](sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md#same-input-competitors-and-limits) without supplying the blocks. This rules out the uniform interior proposal with at most $m/10$ insertions and polynomial retries.
