@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:11 UTC · Include missing squares on the two free side-four blocks
+
+[All 961 line pairs](branches/a-triangle-against-a-square-before-the-hall-switch.md) accept a table capped at $15+t$ on the residual even with both switch orders, every aligned double and 319 overfull local reports. Restoring the square constraints breaks its empty-switch slice. The claim of $18+t$ runs remains open at $t\ge2$. The [eleven-run example](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) also rules out a direct appeal to additivity on smaller free blocks. A separate open test uses a two-by-two companion that has different legal deletions at two previous settings.
+
 ## December 13, 06:08 UTC · What a paired triangle can hide
 
 [The activation audit](branches/the-same-prism-marker-with-different-activation-weights.md) clears the equal assignment count in the original placement. In the larger contact-permutation family connected rings can retain identical marker odds with asymptotically disjoint conditional assignment laws. The remaining test on one cycle of paired contacts must check which hidden choices survive.

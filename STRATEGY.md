@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:11 UTC · Check the cycle formed by a required rectangle
+
+[A triangle against a triangle or square](branches/a-triangle-against-a-square-before-the-hall-switch.md) forces a common switch when all corners are covered. Two squares instead allow two disjoint sets of high intersections. [An exhaustive selector](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) realizes their alternating reports. One static extra run above the sum of the local deletion prices is enough on two free side-three blocks. Assuming additive costs there would give a false inverter lower bound.
+
 ## December 13, 06:08 UTC · Verify the whole set of extensions
 
 [The triangle contraction](branches/the-same-prism-marker-with-different-activation-weights.md) tracks the intersection and union of selected labels as well as the count. Uniqueness given the pair flags then certifies every optional combination. Use this test when transporting a marked law through another construction. Matching the two boundary totals alone cannot recover the internal weights.

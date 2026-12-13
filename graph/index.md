@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [One genuine return saves an inversion](../branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md). Two free three-by-three blocks require eleven runs instead of twelve. [The mixed rooted proof and the surviving line restriction](../branches/a-triangle-against-a-square-before-the-hall-switch.md) separate this result from two free four-by-four blocks.
+
 [Complete activation fibers and conditional bias](../branches/the-same-prism-marker-with-different-activation-weights.md) verifies the placement weight at both labels. Altering three singleton images preserves every open boundary count while changing the active bit law.
 
 Family 947. [Distinct eighth-layer contacts](../branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) cost a quarter draw through 750,555 exceptional names. At 750,556 the same uniform task reads independent-set counts. Shared inward branches, discounted parents and the physical sign are included.

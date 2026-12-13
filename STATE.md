@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:11 UTC · A genuine return saves an inversion
+
+[Two free side-three Hall blocks](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) take exactly $11+t$ runs with $t$ extra independent permissions, versus $12+t$ when returns are forbidden. At $t=5$ both original 23-input circuits passed all 8,388,608 inputs on 44 signed output bits. The returning program uses four shared NOTs and 58,433 entries, the fixed order five NOTs and 3,310 entries. Each completed word on a return passed 7,146,576 clauses. A [mixed side-four pair](branches/a-triangle-against-a-square-before-the-hall-switch.md) with two aligned holes in one block and three in the other takes $14+t$.
+
 ## December 13, 06:08 UTC · The marker and its hidden choices
 
 [A direct rotation check](branches/the-same-prism-marker-with-different-activation-weights.md) recovered exactly the predicted optional bits for all 79 marked assignment keys on fifteen shuffled inputs. A three-image change outside the formula placement preserves every open boundary count but gives $4:12$ or $12:4$ in place of $8:8$ on the two real paths.
