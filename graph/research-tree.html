@@ -10083,6 +10083,7 @@ function typesetProse(root){
  renderMathInElement(root,{
   delimiters:[
    {left:'$$',right:'$$',display:true},
+   {left:'$`',right:'`$',display:false},
    {left:'$',right:'$',display:false},
    {left:'\\(',right:'\\)',display:false},
    {left:'\\[',right:'\\]',display:true}
@@ -10166,18 +10167,21 @@ const markdown=markdownit({html:false}).use(mdItPluginTex.tex,{
 });
 // Research prose joins math to words, as in "$p_q$th powers". Follow the usual
 // dollar delimiter whitespace rules and keep escaped dollars inside the formula.
+// GitHub protects Markdown-sensitive TeX with a pair of backticks inside the dollars.
+const githubFormula=/\$`([^`\r\n]+)`\$/y;
 const dollarFormula=/\$(?![\s$])((?:\\[\s\S]|[^\\$])+?)(?<!\s)\$(?![$\d])/y;
 markdown.inline.ruler.at('math_inline_dollar',(state,silent)=>{
  const {src,pos,posMax}=state;
  if(src[pos]!=='$'||src[pos-1]==='$')return false;
- dollarFormula.lastIndex=pos;
- const match=dollarFormula.exec(src);
- if(!match||dollarFormula.lastIndex>posMax)return false;
+ const pattern=src[pos+1]==='`'?githubFormula:dollarFormula;
+ pattern.lastIndex=pos;
+ const match=pattern.exec(src);
+ if(!match||pattern.lastIndex>posMax)return false;
  if(!silent){
   const token=state.push('math_inline','math',0);
-  token.content=match[1];token.markup='$';
+  token.content=match[1];token.markup=pattern===githubFormula?'$`':'$';
  }
- state.pos=dollarFormula.lastIndex;
+ state.pos=pattern.lastIndex;
  return true;
 });
 function sourceHref(href,env){

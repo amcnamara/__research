@@ -12,6 +12,8 @@ Read [AGENTS.md](AGENTS.md), the research state it names, and the current alloca
 
 Before publishing a result, check new formulas in the proof note and shared records. For inline TeX containing a Markdown escape such as `\#`, use GitHub’s backtick form inside dollar signs, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Keep the single TeX backslash. Plain inline math such as `$P=NP$` can keep ordinary dollar signs. Use a fenced `math` block for multiline formulas.
 
+The command `node --test graph/test_markdown_math.cjs` checks literal hash symbols in tracked Markdown and exercises the dashboard parser.
+
 ## Choosing a research ticket
 
 When a result changes a [standing parallel investigation](FRONTIER.md#parallel-investigations-under-the-conditional-objective), include its name, the pinned evidence and the changed proof obligation in your usual handback, even if your ticket belongs to another route.

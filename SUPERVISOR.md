@@ -20,6 +20,8 @@ Use the existing P versus NP research chat. Run the full audit on each UTC hour,
 
 At the next staffing check, relay the [Markdown math convention](RESEARCHER.md#writing-math-in-markdown) to active researchers for work in progress. Check it when reviewing new notes and writing summaries or reports. For inline TeX containing Markdown escapes, use GitHub’s backtick form inside dollar signs, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Keep the single TeX backslash. Use a fenced `math` block for multiline formulas.
 
+When reviewing Markdown math, run `node --test graph/test_markdown_math.cjs` to check the dashboard parser and the use of literal hash symbols across tracked notes.
+
 ## Final funded window on November 30, 2026
 
 From 00:45 through 10:45 UTC follow the dated [construction allocation](FRONTIER.md#november-30-0045-utc--final-funded-tests) in every scheduled audit and reserve check. At the 02:45 check record the independent witness-free numbering decision. At 07:45 record new verified coverage or the precise obstruction that retires the tested rule, and dispatch the independent raw-clause replay. At 10:45 deliver the scoped research and replay result against the original verifiers. Preserve the existing project success condition and distinguish a restricted constructor from a general SAT algorithm.
