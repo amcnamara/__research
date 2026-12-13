@@ -10,7 +10,7 @@ import networkx as nx
 
 from no_leaves_in_the_fixed_density_prism_front import (
     HIGH, LOW, END, Schedule, cells, chain, triangles, regular_split, boundary,
-    rooted_graph, calibration, invert,
+    core_pair, dummy, calibration, invert,
 )
 from peeling_the_exterior_at_the_fixed_prism_calibration import (
     P, NumberedCyclicSAT, ParityReference, coin, from_names,
@@ -21,7 +21,7 @@ from check_peeled_density_on_numbered_prism_inputs import (
 )
 from fixed_density_at_the_seven_layer_prism_marker import D, power, product as times
 from tuning_the_connected_prism_front_at_one_fixed_back_length import advance
-from connected_unit_counts_from_a_prism_edge_with_equal_neighborhoods import counts
+from connected_unit_counts_from_a_prism_edge_with_equal_neighborhoods import counts, marker
 from check_the_connected_prism_front_at_one_fixed_back_length import fan_decimal
 
 
@@ -29,6 +29,37 @@ def independent(graph):
     bits = {v:i for i,v in enumerate(graph)}
     masks = [(1<<bits[v])|(1<<bits[w]) for v,w in graph.edges]
     return [s for s in range(1<<len(graph)) if all(s&e!=e for e in masks)]
+
+
+def brute(graph):
+    """Delete directly on the emitted graph, with no knowledge of terminals."""
+    from functools import cache
+    @cache
+    def count(nodes):
+        if not nodes:
+            return 1
+        g = graph.subgraph(nodes)
+        parts = list(nx.connected_components(g))
+        if len(parts)>1:
+            return prod(count(frozenset(p)) for p in parts)
+        v = max(nodes,key=g.degree.__getitem__)
+        return count(nodes-{v})+count(nodes-{v}-set(g[v]))
+    return count(frozenset(graph))
+
+
+def joined():
+    checked = 0
+    for k in (0,1):
+        base,last = core_pair(nx.complete_graph(3),0,2,k,lambda:marker(1,1))
+        v,w = counts(1,1)[0],counts(1,1,True)[0]
+        l,m = advance((5*v,2*w),2,(4*4**k,3*2**k))
+        l,m = advance((l,m),2,(4*4**(1-k),3*2**(1-k)))
+        for h in range(3):
+            full = cells(base,last,2,1,h)
+            i,j,s,t = chain(2,1,h)
+            assert brute(full)==l*(i+j)+m*(s+t)
+            checked += 1
+    print("direct joined counts",checked)
 
 
 def tests():
@@ -43,8 +74,8 @@ def tests():
             Q[s>>i&1][s>>j&1] += 1
         assert tuple(map(sum,zip(*Q)))+tuple(Q[0])==(LOW,HIGH)[h]
         assert Q==([[26,24],[2,2]],[[33,32],[2,1]])[h]
-        assert len(independent(g.subgraph(range(21,25))))==sum(END[:2])
-        assert len(independent(g.subgraph(range(22,25))))==sum(END[2:])
+        assert len(independent(nx.cycle_graph(4)))==sum(END[:2])
+        assert len(independent(nx.path_graph(3)))==sum(END[2:])
     triangle = nx.empty_graph(1)
     triangles(triangle,1,1,0)
     assert [sum(s%2==k for s in independent(triangle)) for k in (0,1)]==[4,2]
@@ -65,15 +96,14 @@ def tests():
         def callback(g,u):
             nonlocal stages
             assert min(dict(g.degree()).values())>=4 and g.degree(u)<=5
+            previous = None
             for k in (0,1):
-                core = rooted_graph(g,u,2,0,1,1)
-                last = len(core)-len(g)-1
-                if k:
-                    triangles(core,2,len(g),6)
-                previous = None
+                core,last = core_pair(g,u,2,k,lambda:marker(1,1))
                 for h in range(5):
                     full = cells(core,last,4,3,h)
                     J = full.subgraph(range(6,len(full)))
+                    assert len(J)==2*(len(g)+8)+4+4*8+3*12
+                    assert J.number_of_edges()==2*(g.number_of_edges()+12)+4+4*12+3*36
                     degrees = dict(J.degree())
                     assert nx.is_connected(J) and 2==min(degrees.values())<=max(degrees.values())==6
                     if previous is not None:
@@ -103,10 +133,11 @@ def decimal_total(sch,k,h,odd,rounding):
         def convert(M):
             return tuple(map(Real,M))
         acc = times(times(power(convert(HIGH),h),power(convert(LOW),a-h)),
-                    times(power(convert(D),b),END))
+                    power(convert(D),b))
         free,taken = (fan_decimal(8,p,odd) for p in (False,True))
         x,y = Real(7*4**k),Real(6*2**k)
-        l,m = advance((free*x,taken*y),r-1,(x,y))
+        l,m = advance((5*free,2*taken),r,(x,y))
+        l,m = advance((l,m),r,(Real(4*4**(1-k)),Real(3*2**(1-k))))
         z = l*(acc[0]+acc[1])+m*(acc[2]+acc[3])
         back = sum(advance(tuple(fan_decimal(7,p,odd) for p in (False,True)),
                            sch.order-1,(Real(1),Real(1))))
@@ -154,7 +185,9 @@ def integer_inversion():
     for k in (0,1):
         v,w = counts(1,1)[0],counts(1,1,True)[0]
         x,y = 7*4**k,6*2**k
-        l,m = advance((v*x,w*y),r-1,(x,y))
+        plain = sum(advance((v*x,w*y),r-1,(x,y)))
+        l,m = advance((5*v,2*w),r,(x,y))
+        l,m = advance((l,m),r,(4*4**(1-k),3*2**(1-k)))
         def total(h):
             i,j,s,t = chain(300,30,h)
             return l*(i+j)+m*(s+t)
@@ -163,9 +196,9 @@ def integer_inversion():
         def answer(h):
             q = total(h)
             return (q>back<<16 or (q<<16>back and h%2==1))
-        pos,estimate = boundary(300,30,back,answer)
+        pos,estimate = boundary(300,30,back,answer,7*dummy(r,k))
         assert not answer(pos-1) and answer(pos)
-        assert F(1,1<<16)<F(l+m,estimate)<1<<18
+        assert F(1,1<<19)<F(plain,estimate)<1<<18
         out.append(F(estimate,1<<r) if k else estimate)
     _,value = invert(6,r,*out,d=1,leaves=1)
     assert 6<value<8
@@ -196,6 +229,7 @@ def physical(decorated):
 
 if __name__=="__main__":
     tests()
+    joined()
     integer_inversion()
     sweep()
     if "--physical" in argv:
