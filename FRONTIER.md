@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:03 UTC · The six-block threshold is settled
+
+[Exactly 33 runs](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) require six shared NOTs. For five free blocks the two complementary triples no longer fit. Test whether overlapping triples still force another loss and whether an earlier intersection can transmit a common name.
+
 ## December 13, 07:57 UTC · Deletions at many selectors
 
 The [two-end separation](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) leaves mixed three-end tests hard. For attachments with one helpful direction in a common orientation, check whether a failed extension forces this bit to rise. A compiled local test must still work when some clauses never arrive. A branch closed by an empty clause can reopen after a deletion. Require recovery and a growing example missed by the earlier readers.

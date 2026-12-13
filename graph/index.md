@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Six free ordered Hall blocks need six shared NOT gates](../branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md). Equality at an earlier restriction plus guarded exclusions gives the sharp 33 runs with any negative convention used here.
+
 [Two-selector tables under every prefix](../branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md), family 947. Disjoint interiors can share two selectors and recompute their witnesses under arbitrary pins. The signed cycle has growing torso width, at least the selector count minus four for any strong q-Horn backdoor. Three-selector cells realize signed OR with full pair projections.
 
 [Switch a forced part of a three-color prism matching](../branches/switching-a-forced-part-of-a-three-color-prism-matching.md), family 947. An equal-incidence exchange injects every exterior extension into the opposite marker sector. Limited branching suffices on connected inputs with a growing number of exceptional triangles and on both earlier twelve-label controls.

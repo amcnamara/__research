@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:03 UTC · Six shared NOT gates are necessary and sufficient on six ordered blocks
+
+[The common name proof](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) forces 33 positive runs of the nineteen-vertex answer on 54 independent permissions. The lower bound allows arbitrary replies on negatives. Three eleven-run pairs attain it with zero on negatives. This resolves a restricted witness cost only.
+
 ## December 13, 07:57 UTC · Two selectors per attachment
 
 The [new numbered guard reader](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) recomputes each pair of allowed selector values under current pins. A binary solve then gives simultaneous witnesses, preserving exact expected-polynomial sampling of the two names on accepted guarded inputs. A growing connected example defeats every bounded q-Horn backdoor torso and the earlier visible-effect cap. Three selectors already realize arbitrary signed 3-CNF, so uniform quarter-error quantum sampling throughout that wider class would imply $P=NP$ under the external premise $P=BQP$. Such a sampler remains open.

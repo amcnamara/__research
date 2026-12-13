@@ -14149,3 +14149,8 @@ experiments/a_third_selector_at_each_prism_attachment.py	947
 lean/TwoSelectorPrism.lean	947
 decision/eliminating-two-selector-boundaries-in-a-numbered-prism-guard	947
 passage/6dc0fb17caa110c5	947
+branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md	040
+experiments/check_a_virtual_answer_before_the_last_hall_puncture.py	040
+lean/VirtualHallAnswer.lean	040
+decision/testing-partial-hall-intersections-after-the-fifth-and-sixth-losses	040
+passage/e8029b1f673812e1	040

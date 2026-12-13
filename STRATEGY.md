@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:03 UTC · Use the full block once more at an earlier intersection
+
+[Carry the earlier answer](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) as a label on uncharged corners. A high face touching any charged corner must have a legal common name. A wholly uncharged face only needs equality. [Lean](lean/VirtualHallAnswer.lean) checks that distinction. Positive RUP eliminates all labelings without a maximality assumption on the omitted set.
+
 ## December 13, 07:57 UTC · Local tables with global implications
 
 Grant [two-selector projection](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) when the local side gives an extension for each permitted setting. At a third selector all pair projections can be full while a single corner is forbidden. Any wider approach must check whether the whole projected relation remains tractable under internal pins. The successful reader restores every pinned bit, even one that disappeared from the residual.
