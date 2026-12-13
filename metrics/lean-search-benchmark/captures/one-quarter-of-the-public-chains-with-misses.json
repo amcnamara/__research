@@ -1,0 +1,13 @@
+{
+  "id": "one-quarter-of-the-public-chains-with-misses",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a sequence of 20 rational densities, assume the first is at most 0.013 and every increase is at most (16/125) times the square root of the previous Bernoulli variance. Is the last density necessarily less than 15/16?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-sided-line-lists-for-a-public-pair-with-missed-chains",
+    "captured_at": "2026-12-13T20:32:27+00:00",
+    "head": "2919b1bb98de7c638743ae80898ad602087a849b"
+  }
+}
