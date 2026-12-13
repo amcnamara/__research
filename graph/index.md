@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The both-absent rotation at four common neighbors](../branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) compares two sets of completions in one connected graph. A quarter-error quantum sampler for that marker would decide independent-set thresholds in BQP. [Lean](../lean/UnitConflictMarker.lean) checks the margin from the raw weights. The [numbered nine-cell controls](../experiments/check_unit_conflict_marker_on_the_numbered_prism.py) check the signed address convention and original verifier. The failure of the previous range estimate uses a separate ordered program.
+
 Family 947. [One back length for the full count transfer](../branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) keeps the print, pins, taps and observation count fixed. The actual disjoint pair list suffices to tune the odds, including on the separate bipartite comparison.
 
 Family 947. [Local marker odds](../branches/when-a-two-route-prism-marker-needs-no-completion-count.md) use the numbered join and the two-route equality circuits before graph pruning. For the both-absent rotation, three other neighbors on each endpoint suffice at quarter accuracy. For a marked active choice the degrees can be arbitrary. At four other neighbors an equal-size pair separates common local answers by $35/69$.

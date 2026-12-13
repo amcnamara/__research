@@ -13570,3 +13570,11 @@ lean/PrismFixedBack.lean	947
 branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md	947
 decision/tuning-the-connected-prism-front-at-one-fixed-back-length	947
 passage/250be23d311c012a	947
+branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md	947
+experiments/unit_independent_sets_with_a_both_absent_prism_marker.py	947
+experiments/check_both_absent_prism_colors_against_independent_set_thresholds.py	947
+experiments/check_a_both_absent_marker_after_the_exact_prism_pruning_stops.py	947
+experiments/check_unit_conflict_marker_on_the_numbered_prism.py	947
+lean/UnitConflictMarker.lean	947
+decision/testing-the-both-absent-marker-on-two-routed-prism-colors	947
+passage/4f1b6c79b71c6708	947

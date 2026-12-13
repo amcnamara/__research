@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:40 UTC · Control both marked odds inside one graph
+
+The [clone and bank construction](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) uses one private color per cell and cycles the two nominations across either position. It calibrates nonempty selections against a known competitor. At four common neighbors the XOR-one probability tends to $2/3$ or $1/9$. After the quarter tolerance and both smaller errors the [formal comparison](lean/UnitConflictMarker.lean) leaves margin $119/4608>1/40$. The construction retains a common feasible word. It uses a triangle, which matters when limiting the graph to bipartite conflicts.
+
 For [the seven-layer comparison](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md), two equal-order bipartite blocks, one bridge and a fixed source allocation preserve the count reduction on one signed input. A useful positive reader must cover the central switches where the earlier pressure enclosure declines. The absolute calibration index, input size and number of measurements are all constant across the sweep.
 
 ## December 13, 04:34 UTC · Read the marked rotation before paying for a count

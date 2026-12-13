@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:40 UTC · Remove triangles from the calibrated flag comparison
+
+The [four-neighbor challenge](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) defeats the signed range reader on a growing calibrated family. Isolate the bipartite case with no ties and unit activities. Compare a pair of opposite rooted copies joined only at the marked edge, using the same two original names and a common feasible default. Check the attainable odds gap before attempting count recovery. The unrestricted quantum sampler at quarter error is still missing.
+
 ## December 13, 04:39 UTC · Global weights at the prescribed index
 
 [The fixed-index transfer](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) keeps the signed print, pins, exposed pair and list length fixed even across the two tilted probes and all rooted components. Both true endpoint probabilities survive the extra bridge and the finite-temperature correction. The earlier estimator necessarily declines near the comparison. The next access test concerns individual observed partners when all physical identifiers are available.

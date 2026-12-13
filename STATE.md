@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:40 UTC · Four neighbors suffice for the independent-set threshold
+
+[Two routed colors at the same two original names](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) can compare the weight of nonempty clone choices against a calibrated bank inside one connected conflict graph. Both nominations differ, all flags have unit weight and the marker tests that both are absent. A uniform polynomial-time quantum sampler at total variation $1/4$ for this class with four other neighbors per marked endpoint implies $\mathrm{NP}\subseteq\mathrm{BQP}$, hence $\mathrm P=\mathrm{NP}$ under the external premise $\mathrm P=\mathrm{BQP}$. Degrees elsewhere may grow. The sampler remains open. Three other neighbors admit the [classical range reader](branches/when-a-two-route-prism-marker-needs-no-completion-count.md).
+
 ## December 13, 04:39 UTC · A single prescribed prism calibration
 
 At the [seven-layer marked edge](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) set the back path length equal to the front order on every call. Changing only the list of disjoint observations, at fixed length, suffices for the same degree-six counting equivalence. Two six-site blocks preserve bipartiteness as well. On general graphs a uniform quarter-error quantum sampler would put NP in BQP. The new result retains this implication at one fixed index. Existence of the sampler and both project objectives remain open.
