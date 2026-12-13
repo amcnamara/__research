@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:50 UTC · Distinguish high degree from repeated names
+
+[The layer-eight ceiling](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md#the-ninth-versus-the-tenth-incident-edge) changes the quarter decision between nine and ten possible contacts. Count the distinct exceptional names when several branches can return to the same vertex. A budget in unrolled paths alone leaves this unresolved.
+
 ## December 13, 05:44 UTC · Separate free blocks from rooted blocks
 
 The [uniform rooted argument](branches/every-independent-permission-after-two-rooted-hall-blocks.md) prices all switches after two ff77 blocks. It also restores the two floors used by the free pair with one switch. The full pair starts at 18 runs. The residual question is whether the three-by-three grid of first punctures and its aligned intersections can retain compatible reports after every switch deletion. The common lower bound for the horizontal, vertical and double-double intersections is 14 plus the number enabled.

@@ -1,5 +1,7 @@
 # Research strategy
 
+[Price both root states](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md#two-independent-banks-in-the-same-graph) before combining separate exterior banks. Center their comparison by the ratio of vacant-root counts and include the spare vertex needed to avoid repeated contacts. One actual external vacancy pays rounding and heat at the exact width threshold. Keep the bipartite count premise separate from the unrestricted one.
+
 ## December 13, 05:46 UTC · Test more than the diagonal after erasure
 
 [Rejected positions](branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md) give full scalar rank on the 108-label control, where two passes of ordinary linear inference already determine every record. On the growing signed example the residual diagonal dimension remains linear. To gain a new class use additional information about compatible pairs or an ordinary inference that eliminates the spurious normalized sector.

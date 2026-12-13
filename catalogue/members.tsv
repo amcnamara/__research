@@ -13767,3 +13767,10 @@ lean/RejectedCubicProjection.lean	947
 branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md	947
 decision/read-the-complement-of-local-cubic-sat-projections	947
 passage/ae23d4b43a8c0a8e	947
+experiments/two_arms_before_an_unrestricted_prism_bank.py	947
+experiments/check_arm_layers_and_root_comparisons_on_weighted_prism_graphs.py	947
+experiments/check_mirrored_bank_attachments_from_numbered_prism_pairs.py	947
+branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md	947
+lean/LastDegreeSixLayer.lean	947
+decision/locating-the-last-degree-six-layer-at-one-measured-rotation	947
+passage/4a57de1451413f72	947

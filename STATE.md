@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:50 UTC · The last controlled layer at one prism marker
+
+[At degree six through distance seven](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md), arbitrary exterior degrees allow a quarter-error sampler for one positive $00$ marker to yield relative independent-set counts. The transfer persists with degree ten at distance eight. Degree nine there already suffices for a polynomial classical draw on the weighted image. The graph is recovered on one shore. Both reduced numbered layouts gave the predicted $10/17$ and $8/15$ floor XOR rates on the same two names per layout.
+
 ## December 13, 05:46 UTC · Two marked signs survive every scalar rejection
 
 On the [ordinary reached SAT syndrome](branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md), a 121-clause formula with a unique satisfying word leaves both marked bits possible under every rejected scalar equation and all normalized diagonal constraints. The construction works on either marker orientation. Ten disjoint changes leave 1,024 candidates. Each displayed wrong bit introduces three selected records in one clause. This failure concerns binary linear inference. The original clauses still expose the bit.

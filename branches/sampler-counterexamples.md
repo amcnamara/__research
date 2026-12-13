@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two matched arms](locating-the-last-degree-six-layer-at-one-measured-rotation.md#the-ninth-versus-the-tenth-incident-edge) put arbitrary counts behind degree six through distance seven and degree ten at distance eight on one connected graph. At a six-cycle calibration the floor XOR moves from .10252427 to .60253246. The common quarter coin fails even with the thermal allowance. A global sampler at that error would approximate counts. Lowering the last cap to nine admits a coin.
+
 [A caller with a private simulation](two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) can be served on all likely count queries while every choice of the hidden embedding leaves a bad address. All 420 small revealed-image tests failed at a chosen address. This limits the inference from one caller to a common count table. The simultaneous low-rank reader was tested separately on 473,088 XOR entries.
 
 ## December 13, 05:34 UTC · Local agreement at a seven-contact marker
