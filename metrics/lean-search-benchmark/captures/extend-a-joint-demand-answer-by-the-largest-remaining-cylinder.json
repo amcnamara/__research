@@ -1,0 +1,13 @@
+{
+  "id": "extend-a-joint-demand-answer-by-the-largest-remaining-cylinder",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem noJoint {I : Type} (x : I → Nat) (range : ∀ i, x i ≤ 13)\n    (ter qu : (I → Nat) → Prop)\n    (block : ∀ a b, ter a → qu b → ∃ i, a i = 0 ∧ b i = 0)\n    (p : ter (fun i => (x i+1)%3)) (q : qu (fun i => (x i+1)%5)) : False\n\ntheorem chooseReply (answers : List Nat) (cost K : Nat) (rate : Nat)\n    (number : answers.length ≤ rate)\n    (mass : K ≤ 2 * (cost * answers.sum)) (pos : 0 < K) :\n    ∃ a ∈ answers, 0 < a ∧ K ≤ 2 * (cost * rate * a)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-a-growing-list-of-integer-demand-counts-simultaneously-feasible",
+    "captured_at": "2026-12-13T22:38:37+00:00",
+    "head": "25f69fd37237f4b615f8af3353fc1ebe92f346fc"
+  }
+}
