@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Acquire the protected chart using a shared affine interchange](../branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md). Five actual paths leave 24 unordered active pairs. Their sums have rank three on four slots. Retaining both full affine words identifies the chart. Corrected transversals give all pairs on the growing family.
+
 Family 947. [One shared swap per pair](../branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md) determines all affine coefficients on growing free-choice charts. Sum equations lose independent compatible directions even on the prescribed space.
 
 [The fresh-vote audit](../branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) checks the exact law, a reused-vote failure and both complementary registered hot charges.

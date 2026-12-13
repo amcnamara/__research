@@ -1,5 +1,7 @@
 # Research frontier
 
+[The paired interpolation test](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) recovers all affine coefficients in the growing shared-switch comparison at the prescribed signs. Its hypothesis still requires a reached address. The live public-input test must obtain one without receiving a short lift.
+
 ## December 13, 20:09 UTC · Shared swaps of affine observations
 
 The [growing uniqueness proof](branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md) assumes correctly indexed paired observations. Park further supplied-address variations. The next task uses the public formula and normalized shift with no starting address.

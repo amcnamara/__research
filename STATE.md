@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:11 UTC · Interpolate a chart from unordered pairs
+
+[One binary switch per affine pair](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) recovered the correct one and zero on 15,172,976-column controls, including a tie erasing one pair. The rank-one projection already returns both. On growing shuffled bases, independent parity paths separate the pairs even though the order inside each pair is unknown. This supplies the observations needed for the growing rigidity proof. The current priority moves to producing an address from a public formula.
+
 ## December 13, 20:09 UTC · Shared swaps of affine observations
 
 [One common interchange per observed pair](branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md) forces the full tensor on the growing free-choice family, conditional on acquiring the indexed pairs. The sums alone have a large compatible kernel on a cyclotomic subsequence. This does not generate an address.

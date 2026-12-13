@@ -14643,3 +14643,9 @@ lean/SharedMaskCubicRigidity.lean	947
 decision/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts	947
 passage/8406fdc1cc833e10	947
 experiments/nine_contacts_at_two_untouched_prism_targets.py	947
+experiments/reading_permuted_cubic_checks_with_one_swap_per_pair.py	947
+experiments/check_affine_swap_bits_on_both_prescribed_syndrome_values.py	947
+lean/AffinePairsAtTheProtectedPin.lean	947
+branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md	947
+decision/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs-of-affine-forms	947
+passage/bac3934ae930974a	947

@@ -1,5 +1,7 @@
 # Research strategy
 
+[Preserve the full pair of affine words](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) when testing hidden positions. One switch per pair covers every coefficient simultaneously. This finishes the supplied-address comparison. Give priority to the [public pair problem](FRONTIER.md#produce-a-verified-pair-from-the-public-formula), where the generator has to find an accepted input to both endpoints.
+
 ## December 13, 20:09 UTC · Shared swaps of affine observations
 
 [Use every coefficient of a pair together](branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md#why-a-discrepancy-cannot-persist). A common swap forces a binary line at each point. Root counting reduces all nonzero columns to one polynomial, and selector slopes rule it out. Carry the distinction between verifying supplied data and generating a public pair to the next test.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Allowing separate interchanges on different coefficients](interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md#actual-tests) loses information. It leaves 196 singleton classes among 256 assignments to four slots of two bits each. A single switch per pair leaves 244. Complete paired ambiguity at small width is incompatible with a free protected mark on the original independent padding.
+
 [Consecutive triples of padding taps can reveal hidden labels](interpolating-the-prescribed-tensor-from-fixed-ranks.md#keeping-every-auxiliary-group-intact). A candidate swap splits eight packets at 314 copies. At 328 copies it preserves every packet and the physical mark. A suitable phase in the field printer allows factorially many indistinguishable label assignments while the bit stays recoverable.
 
 For [one private neighbor on each of two nonadjacent hubs](pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), a direct edge is unnecessary for conditional dependence. Erasing the edge in the 99-cell control leaves opposite determinant signs in the two marker bins and a probability error around 0.0000009185 from multiplying private marginals. Detaching one site gives exact equality. The earlier midpoint error exceeds .271 on all four variants in both orientations.
