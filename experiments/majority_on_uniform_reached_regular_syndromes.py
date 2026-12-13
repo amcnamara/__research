@@ -83,6 +83,13 @@ class Evaluation:
         return tuple(chain.from_iterable(self.forms.words[y] for y in self.evaluate(message)))
 
     def outer(self, symbols):
+        message = self.field_coefficients(symbols)
+        if message is None or any(b > 1 for b in message):
+            return None
+        return self.encoding(message)
+
+    def field_coefficients(self, symbols):
+        """Recover field coefficients. Callers must recheck the received cost."""
         # Berlekamp-Welch with a monic error locator. Free coefficients are zero.
         known = [(i, a) for i, a in enumerate(symbols) if a is not None]
         r = (len(known)-self.length)//2
@@ -116,14 +123,12 @@ class Evaluation:
         message = [0]*self.length
         for j in reversed(range(self.length)):
             f = product[j+r]
-            if f > 1:
-                return None
             message[j] = f
             for i, u in enumerate(locator):
                 product[j+i] ^= self.mul[u][f]
         if any(product):
             return None
-        return self.encoding(message)
+        return tuple(message)
 
     @lru_cache(maxsize=4096)
     def decode(self, received):
