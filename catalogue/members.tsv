@@ -14016,3 +14016,8 @@ experiments/check_connected_probes_through_one_prism_exception.py	947
 lean/OneUnmarkedPrismException.lean	947
 decision/testing-one-unmarked-unit-exception-behind-the-prism-pair	947
 passage/6407c8d047c47883	947
+experiments/check_paired_reached_syndrome_entropy.py	947
+lean/PairedReachedSyndromes.lean	947
+branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md	947
+decision/bound-all-pairs-of-reached-syndromes-at-fixed-affine-order	947
+passage/9a10653df3782660	947

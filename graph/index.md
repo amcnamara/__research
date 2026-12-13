@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Arbitrary pairs of reached addresses](../branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) at a normalized SAT difference lose a positive entropy rate at each fixed order. The count allows distinct short representatives per address. Deciding whether the intersection is empty has a separate NP-complete complement without the reached-target premise.
+
 Family 947. [A single exceptional unit behind the prism pair](../branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) gives a classical quarter guarantee through degree eight with both weights one. A shared nine or a one-sided seven with a discounted mate permits the six-regular reduction.
 
 [A list of feasible settings before the guarded search](../branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md), family 947. A discovered binary component admits few assignments and leaves small separate cells on every choice. At width 64 the whole-component price beats the earlier single-variable rule even with correct guesses and unit propagation. The proof prices every attempt and retains the positive-temperature law of the two output names.

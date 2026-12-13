@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:12 UTC · A fixed order costs a positive entropy rate
+
+[Paired reached addresses](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) lose linearly many bits even if their representatives are chosen independently. At order 20 the asymptotic deficit per position on satisfiable instances lies between 0.0002650981 and 0.0003694404. Nonempty overlap is NP-complete without the reached-target promise. This leaves phase computation on reached addresses open.
+
 ## December 13, 07:11 UTC · One unmarked exception at a prism pair
 
 [Both unit endpoints](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) admit one off-edge unit of degree eight anywhere. A shared degree nine permits a quantum quarter sampler if and only if NP is in BQP. With a discounted endpoint even degree seven has this consequence when the exceptional site sees just the unit root. The other placements at seven allow a classical quarter draw. The general complexity objectives remain open.

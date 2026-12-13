@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:12 UTC · Compress the identical columns before bounding overlap
+
+[Parity replacement on the free pairs](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) leaves at most two pad bits plus the tensor dimension to pay for alternative representatives. Two binary balls at minimum normalized distance now give matching exponential rates. This permits arbitrary address pairs, beyond common shifts preserving all real lifts.
+
 ## December 13, 07:11 UTC · Delete the first neighbor of the prism exception
 
 [Order child visits](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) so a shared high-degree site loses a neighbor on every later branch after one visit through that neighbor. Price the exceptional occupation once in the joint comparison. Mixing the two lower arms of a repeated tree keeps the outer product monotone even under different row weights.
