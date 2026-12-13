@@ -120,8 +120,8 @@ def named(j,w,kind,labels,offsets,rng):
     return free
 
 
-def base_words(decorated):
-    jobs = {(s,e):controls(s,e) for s in (False,True) for e in (True,False)}
+def base_words(decorated,*,build=controls,replacements=120):
+    jobs = {(s,e):build(s,e) for s in (False,True) for e in (True,False)}
     org = jobs[False,True][0]
     factors,variable,perm,labels,offsets,frame,rng = source(org,decorated)
     n = len(labels)//4
@@ -140,7 +140,7 @@ def base_words(decorated):
             else:
                 assert earlier==tap
                 changed = len(set(map(tuple,first))-set(map(tuple,checks)))
-                assert changed==120
+                assert changed==replacements
                 print("equal tap",tap,"change",changed,"of",len(checks),flush=True)
             for index,(bit,w) in enumerate(sorted(choices)):
                 kinds = ("common",) if not bit else (("random","align") if index==1 else ("random",))
@@ -177,8 +177,8 @@ def base_words(decorated):
     return factors,variable,perm,packed,mask
 
 
-def score(decorated):
-    factors,variable,perm,packed,mask = base_words(decorated)
+def score(decorated,*,build=controls,replacements=120):
+    factors,variable,perm,packed,mask = base_words(decorated,build=build,replacements=replacements)
     n = (len(perm)-len(factors)-2)//120
     anchor = len(perm)-1
     form,stride = template(decorated)
@@ -241,18 +241,20 @@ def score(decorated):
     full = counts[0]+repeat*counts[1]
     pivots = (3*n)+(7*n//2)*repeat
     assert np.all(full[[0,2,5]]*16<45*pivots)
-    assert n==73948
     expected = [
         ("892be7af953c6dae3a1d8daf8bc27f6c6d34f77dbc709734243da146810fb9f1",
          "7dda59f4bacb4b48861142329de76c65641aba3b297fc85e2794875eacfb6380"),
         ("e9044112330c91ee1334f91467b54b84c9a5ffb5d0f8b58c98301aa81d00a4a6",
          "2256bfea9a9d047f9bae3e87a3835f97560115cdf71e58c978dff8cb4e1c1f9c"),
     ]
-    assert (digest.hexdigest(),sha256(memoryview(bits)).hexdigest())==expected[int(decorated)]
+    hashes = (digest.hexdigest(),sha256(memoryview(bits)).hexdigest())
+    if build is controls:
+        assert n==73948 and hashes==expected[int(decorated)]
     print("decorated",decorated,"rows",histogram.sum(),"digest",digest.hexdigest())
     print("packed",total,sha256(memoryview(bits)).hexdigest())
     print("single",raw.tolist(),"at",45*len(factors),"/16")
     print("full",full.tolist(),"at",45*pivots,"/16")
+    return hashes
 
 
 if __name__=="__main__":
