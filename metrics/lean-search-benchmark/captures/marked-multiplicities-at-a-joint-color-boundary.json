@@ -1,0 +1,13 @@
+{
+  "id": "marked-multiplicities-at-a-joint-color-boundary",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a bounded-occurrence exact-one instance, group independently chosen finite left/right assignment lists by all occupancy vectors, accepting a pair iff every closing row has total one and the marker OR is the requested bit. Prove that the weighted count of accepted labelled pairs is the sum of the products of their fiber masses over the compatible joint boundary keys, allowing empty fibers and arbitrary multiplicities.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-shared-color-parities-at-both-values-of-the-prism-marker",
+    "captured_at": "2026-12-13T04:10:15+00:00",
+    "head": "908e8bb018a3b56a20d9b728d72ff5653fb9e924"
+  }
+}
