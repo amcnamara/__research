@@ -4,7 +4,7 @@ The input to the cell reader is literal proper CNF, with no image of the
 witness, public pairs or dense encoding supplied. The chart uses only the
 domains of independent small cells after an optional forced hub is removed.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
 
