@@ -405,7 +405,9 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Every marker at four contacts.** [Compare both endpoint means](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md) to finish the arbitrary-label class. The contrasting five-root activation proof still requires a specific marker.
 
-**Mixed marker at six contacts.** [The passive center](branches/a-passive-star-at-a-six-contact-prism-marker.md) gives a gap above half with thermal slack, while five mixed contacts admit quarter accuracy. A fixed flag with two closed targets reads a different event. Price the two possible occupations in each suffix before comparing its threshold.
+**Mixed marker at six contacts.** [The passive center](branches/a-passive-star-at-a-six-contact-prism-marker.md) gives a gap above half with thermal slack, while five mixed contacts admit quarter accuracy.
+
+**Two closed targets at five contacts.** [The two unit levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) allow repeated path meetings and either target forced vacant on some suffixes. The six-contact mixed comparison uses a path position at the mark. A comparison at two closed targets would have to price both occupations on the inactive branch.
 
 **Forced matching exchanges.** [Pin the mark before looking for a trade](branches/switching-a-forced-part-of-a-three-color-prism-matching.md). A local change in one direction supplies a classical quarter-error coin. When no fixed forced exchange works, a choice among replacements indexed by a few exterior labels would need disjoint images, or a charge for overlap.
 

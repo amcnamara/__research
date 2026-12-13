@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:58 UTC · Two closed endpoints beside five prism contacts
+
+[Two additional local levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) give a classical polynomial draw below 0.2497 total variation at the joint vacancy of two live closed endpoints. One exceptional triangle, closed degree six and at most five distinct surviving path contacts suffice. Activation at the exceptional boundary remains a counting test with five. This leaves the conditional objective open.
+
 ## December 13, 08:51 UTC · The two favored Hall exits fit in opposite exception positions
 
 [Two choices of the physical voting hole](branches/two-physical-holes-for-the-same-hall-vote.md) admit either order of the two required reports. All equal-price descendants pass on each separate pair of boxes. The five-block run count remains between 27 and 28.

@@ -14307,3 +14307,11 @@ experiments/check_two_holes_for_a_common_hall_voter.py	040
 lean/HallVoteExceptions.lean	040
 decision/testing-two-physical-holes-for-one-voting-hall-exit	040
 passage/896c1529c02962d3	040
+branches/two-closed-endpoints-beside-five-prism-contacts.md	947
+experiments/two_closed_endpoints_beside_five_prism_contacts.py	947
+experiments/check_two_named_endpoints_and_five_prism_contacts.py	947
+lean/TwoUnitPrismLayers.lean	947
+experiments/check_the_two_unit_layers_at_five_prism_contacts.py	947
+lean/UnitPrismPowerCaps.lean	947
+decision/reading-two-closed-endpoints-beside-five-prism-contacts	947
+passage/97a91663c6db634c	947

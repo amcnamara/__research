@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Sample the joint vacancy of two closed endpoints beside five prism contacts](../branches/two-closed-endpoints-beside-five-prism-contacts.md), family 947. Two unit levels rule out extreme vacancy intervals that made the four-contact estimate inconclusive. With one exceptional triangle at degree six this gives a classical draw below 0.2497 total variation for the two named bits.
+
 Family 040. [Two physical holes for the same Hall vote](../branches/two-physical-holes-for-the-same-hall-vote.md). Each shared profile is exceptional in one box. Both resulting orders pass all equal-price restrictions.
 
 [Passive-star audit](../branches/required-leaves-at-the-passive-prism-marker.md) checked the seven masses, both signs and the perturbed endpoints by direct labelled incidence conditioning.

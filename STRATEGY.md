@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:58 UTC · Endpoint bounds from unit grandchildren
+
+[Keep the lower and upper child products together](branches/two-closed-endpoints-beside-five-prism-contacts.md). AM-GM applied to upper vacancies and their ratios gives a line and a quadratic bound that survive intersection with the previous intervals. Charge the two marked ends under the same normalized suffix weights before testing the aggregate corners.
+
 ## December 13, 08:51 UTC · Use the exceptions on the two shared profiles
 
 [When seven profiles agree in each of two boxes](branches/two-physical-holes-for-the-same-hall-vote.md), their two different favorites exchange roles at the shared inputs. [Lean](lean/HallVoteExceptions.lean) checks the two orders and forces their intersection down to the floor.

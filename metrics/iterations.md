@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:58 UTC · [Two closed endpoints at five contacts](branches/two-closed-endpoints-beside-five-prism-contacts.md), family 947. Ordinary handback after f860647b. About 18 active minutes with one on reuse. The earlier relaxation exceeded half in 27 seconds. Two local levels restored the bound in the initial tests. Exact width at most 144/289. Checked both signed orientations on 184,756 bundles, all 32 masks on 1,043 graphs, 2,541 other mixtures and grids through 41,526 labels. Clean archives c8c3e472, 6ac361f9 and 9f603fd0 include seven Lean declarations. Proof 756b0a26.
+
 December 13, 08:51 UTC · Family 947. [Passive-star audit](../branches/required-leaves-at-the-passive-prism-marker.md). About five active minutes, one prior. Signed archive 697d9700 covered 1,836 labels, checked all 26,035 selections and decoded 26 complete service words. Transfer and wrong-mask control caaafd76 grant insertion calibration and heat.
 
 December 13, 08:46 UTC · Family 947. [Five-contact audit](../branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md). About five active minutes, one prior. Signed archive 0d969c5f enumerated three-column covers, ungrouped suffix masses and 64 plus 4,096 box corners. Denominator check eedd541a grants one-vertex intervals and heat.
