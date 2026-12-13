@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:48 UTC · Two remote unit hubs change prism sampling
+
+[A pair of degree-17 units](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) at distance two from the marks suffices to transfer six-regular independent-set counts, even with any fixed overlap of the twelve extra neighbors. A quantum quarter draw on this class exists exactly when NP is in BQP. Adjacent twins at arbitrary degree allow a classical quarter draw. Deriving such a sampler from P = BQP remains open.
+
 ## December 13, 07:46 UTC · One missing prefix can be tolerated
 
 [Sixty of sixty-four aligned corners](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) suffice for a 27-run remainder if the missing four extend one prefix. The actual preceding replies guarantee six losses on at least 48. A 372-input control admits eight omissions through the preceding comparison checks. The original full problem remains between 32 and 33.

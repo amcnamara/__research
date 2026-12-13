@@ -14111,3 +14111,11 @@ lean/HallPartialDepartures.lean	040
 experiments/check_earlier_lifts_before_the_sixty_hall_corners.py	040
 decision/testing-the-missing-fourth-corner-before-six-aligned-hall-pairs	040
 passage/3695002601be0dc0	040
+branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md	947
+experiments/two_remote_switches_at_a_numbered_prism_pair.py	947
+experiments/check_two_remote_unit_sites_on_measured_prism_bundles.py	947
+experiments/check_counting_through_two_remote_prism_sites.py	947
+experiments/quarter_sampling_with_two_twin_prism_exceptions.py	947
+lean/TwoRemotePrismSites.lean	947
+decision/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair	947
+passage/91b116fd5fb09542	947

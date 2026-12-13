@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:48 UTC · What if both remote units have identical neighbors?
+
+[The two-hub comparison](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) retains five private neighbors for each hub even at full switch overlap. Independent twins have three active patterns and no private contacts. Their .51008 width is inconclusive. Compare the exact normalized law with the adjacent twin sampler, accounting for repeated visits to a fixed set of contacts.
+
 ## December 13, 07:46 UTC · Can a compatible terminal table survive the earlier Hall answers?
 
 [The two last fresh answers](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) charge the extensions of ten selected pairs outside one four-position omission. On a 56-corner test, one terminal table passes every triple with a further price-preserving loss but fails on 318 mixed profiles. Check whether any such table can survive the full set of partial intersections before enlarging the input family.

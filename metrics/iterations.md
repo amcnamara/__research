@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 07:48 UTC · Family 947. [Two remote prism hubs](../branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md). Signed a356437b, 38baa897, 00e7dfe3, 79c4432c. About seventeen minutes including one on fccaeac6, 0ca09f9b, e5661509 and Weitz. Verified 13 overlaps, sixteen full words over 874,874 measured pairs per sign, 2,352 synthetic threshold replies and 56 contact patterns at each multiplicity. Lean checked odds monotonicity and the strict margin.
+
 December 13, 07:44 UTC · Family 040. [A terminal box on six pairs](../branches/one-complementary-split-on-six-hall-pairs.md). About seven active minutes including one on prior work. Clean signed archives checked 511 cuts, 75,264 completions, 4,536 legal nineteen-sets and Lean 4.19 at trust zero. No earlier path to the full box is assumed.
 
 December 13, 07:44 UTC · Family 947. [Unpadded serial guards](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md). Signed b7078c20, 8cc773a4, 327c199a and 8c35bb5a. About 19 active minutes including one on prior results. Three Lean checks at trust zero, 144 scrambled controls, five complete bipartite minors through side eight and 48 predecoded named lifts over eight service replays. The 107-site counts remain 11,234 and 6,806.

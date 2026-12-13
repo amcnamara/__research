@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:48 UTC · Keep all four joint occupations
+
+[Charge common switch neighbors once](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) when both exceptional vertices are active. The resulting odds increase in both the individual vacancy and the union vacancy. For identical neighborhoods and an edge, merge the two active cases and charge one fewer remaining neighbor at each unit contact.
+
 ## December 13, 07:46 UTC · Intersect incompatible extensions before charging another Hall run
 
 [A partial profile with two differently named extensions](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) has a lower level than the maximum allowed there. Overlapping departures from an orientation force one common answer on such profiles. [Two axiom-free Lean lemmas](lean/HallPartialDepartures.lean) verify the path and favorite exclusions.

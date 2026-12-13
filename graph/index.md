@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two remote unit hubs](../branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) permit the conditional count transfer at degree 17. Adjacent twins of arbitrary degree admit a classical quarter draw by charging each contact with one fewer remaining neighbor.
+
 Family 040. [One missing four-position prefix on six Hall pairs](../branches/one-missing-prefix-on-six-aligned-hall-pairs.md) suffices for the terminal lower bound. The original replies force at least 48 charged corners and the five-versus-six gate question stays open.
 
 [One Hall split](../branches/one-complementary-split-on-six-hall-pairs.md) gives a 27-run terminal corner from the seven-corner condition. Independent raw comparisons exclude every nonconstant class cut on all ten divisions.

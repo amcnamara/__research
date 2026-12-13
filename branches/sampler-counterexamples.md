@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two active hubs](pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) with one shared switch in the reduced comparison have joint weight 197/148 times the product prediction. With twelve shared switches on the 90-cell control, the old midpoint misses by .28377 at either sign. A different response at equal neighborhoods leaves the general independent-twin guarantee open.
+
 [Keeping only one internal assignment per effect](branching-on-few-visible-effects-of-many-binary-guard-assignments.md). On the six-effect numbered case exactly three nonzero settings of two internal bits give the same outside formula, with 19,404 completions apiece. Keeping one loses 38,808 marked words. The true count on the positive side is 58,220. A fresh binary test under every prefix restores all four feasible settings including zero, on both tap signs.
 
 [One remote unit](conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) leaves width .5054008 if given the free interval from zero to one even after intersecting the earlier enclosure on the 119-cell example. Charging surviving contacts gives .4879412. This tests the interval choice. The separate 59-cell cycle defeats the old midpoint at both signs.
