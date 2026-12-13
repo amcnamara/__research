@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:15 UTC · Use rational public line scores before rounding
+
+[The public score audit](branches/using-public-line-scores-before-rounding-to-bits.md) still requires a public score on every YES input for a general transfer. A mixed active-point guarantee cannot replace the single-solution premise here.
+
 ## December 13, 21:13 UTC · Keep every observable result of a real trial
 
 [Both sign readers](branches/one-decisive-direction-across-disconnected-demand-groups.md) now handle the disconnected cyclic family. The first successful integer suffices even without a token chart. A candidate hard example must account for the whole observed sequence, the option of testing a smaller support and the information in the numbered clauses. General recovery remains open.

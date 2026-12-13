@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:15 UTC · Use rational public line scores before rounding
+
+[The public score audit](branches/using-public-line-scores-before-rounding-to-bits.md) keeps each repeated slot and the rational centered Walsh magnitudes through interpolation. At the final scale $q$, the smaller field suffices. The ordered line score must work at the chosen size.
+
 ## December 13, 21:13 UTC · Use the first integer that survived
 
 [Separate residue groups](branches/one-decisive-direction-across-disconnected-demand-groups.md) admit exponentially many projected sign choices. Token overlap gives the needed signs directly. The actual integer loop also reveals the number of changes between neighboring orientations. Second differences recover the cycle and all relative phases in quadratically many calls. An exponential search bound based on a single bit per direction loses this information.

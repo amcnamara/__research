@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:15 UTC · Use rational public line scores before rounding
+
+[The public score audit](branches/using-public-line-scores-before-rounding-to-bits.md) lists with $4q\rho^2\ge L$ on one genuine solution. At a mixture of three powers, an exact gap clears even the previous field budget but identifies no legal assignment.
+
 ## December 13, 21:13 UTC · A shared sum across separate charge groups
 
 [On the cyclic destination family](branches/one-decisive-direction-across-disconnected-demand-groups.md) one common sum excludes the wrong mark. Losing even one original group equation at either prime leaves a real witness. Of 1,792 subspace pairs at three groups, exactly 48 suffice. At 103 shuffled sites all representatives were record copies. The signed count from ninety partial token lists leaves 45 or 58 on the two honest trials and excludes both wrong trials.

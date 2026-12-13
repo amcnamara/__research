@@ -14882,3 +14882,6 @@ decision/joining-disconnected-residue-sums-by-overlapping-token-supports	947
 passage/e5560dd737027da7	947
 decision/choose-public-restrictions-after-extracting-a-witness-from-every-verified-pair	947
 experiments/reading_projected_matching_chains_on_the_original_selector_rows.py	947
+branches/using-public-line-scores-before-rounding-to-bits.md	947
+decision/using-public-line-scores-before-rounding-to-bits	947
+passage/38e1d27bb0787e0f	947
