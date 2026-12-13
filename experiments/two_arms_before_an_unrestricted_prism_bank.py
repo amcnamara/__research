@@ -1,0 +1,234 @@
+"""Two separate arms for one acquired rotation marker, with a local degree promise."""
+
+from dataclasses import dataclass,replace
+from fractions import Fraction as F
+from functools import lru_cache
+from math import ceil
+from random import Random
+from types import SimpleNamespace
+
+import networkx as nx
+
+from bipartite_counts_from_two_ground_shores_of_a_measured_prism import numbered,recover
+from eight_layers_of_weighted_flags_at_the_two_route_prism_marker import active_graph
+from receiving_colored_prism_joins_from_numbered_measurements import ReceivedJoin
+from rotations_of_two_routed_colors_at_ranked_prism_joins import RotationFactors
+from two_route_marker_odds_without_counting_prism_completions import marker_bounds
+from unit_independent_sets_with_a_both_absent_prism_marker import unit_contacts
+
+
+@lru_cache(None)
+def arm(h,b=5):
+    if h<0 or b<1:
+        raise ValueError("expected a nonnegative height and positive branching")
+    a,c = 1,1
+    for _ in range(h):
+        a,c = (a+c)**b,a**b
+    return a,c
+
+
+def gap(h,b=5):
+    def probability(k):
+        u,v = arm(k,b)
+        return F(2*v,u+2*v)
+    return abs(probability(h)-probability(h+1))
+
+
+def shift(h,b=5):
+    small,big = arm(h,b)[0],arm(h+1,b)[0]
+    k = big.bit_length()-small.bit_length()
+    return k+int(big>(small<<k))
+
+
+def bounded_region(w,adj,ports,h):
+    """Check distinct neighbors on the entire specified ball, before unfolding."""
+    if h<0:
+        raise ValueError("negative radius")
+    x,y = ports
+    if y not in adj[x] or x not in adj[y]:
+        raise ValueError("positive edge required")
+    fresh,seen = set(ports),set()
+    for _ in range(h+1):
+        if any(len(adj[v])>6 for v in fresh):
+            raise ValueError("degree above six inside requested radius")
+        seen.update(fresh)
+        fresh = {a for v in fresh for a in adj[v]}-seen
+        if not fresh:
+            break
+    return seen
+
+
+def rotation(w,adj,ports,h):
+    """Exact rational interval for 00. External degrees have no upper bound."""
+    bounded_region(w,adj,ports,h)
+
+    def odds(v,deleted,left):
+        kids = sorted(adj[v]-deleted)
+        if not kids:
+            return w[v],w[v]
+        if not left:
+            # Condition the first child on previous removals only. Each
+            # residual neighbor is vacant with conditional probability >=1/2.
+            u = kids[0]
+            witness = w[u]/(1<<len(adj[u]-deleted-{v}))
+            return w[v]/(1<<len(kids)),w[v]/(1+witness)
+        missing = deleted|{v}
+        lo = hi = w[v]
+        for u in kids:
+            a,b = odds(u,missing,left-1)
+            lo,hi = lo/(1+b),hi/(1+a)
+            missing.add(u)
+        return lo,hi
+
+    x,y = ports
+    a,b = odds(x,{y},h)
+    c,d = odds(y,{x},h)
+    return 1/(1+b+d),1/(1+a+c)
+
+
+def guarded_coin(received,h):
+    old = marker_bounds(received.triples,received.marker)
+    if old.kind!="00" or not all(old.activity):
+        return old,old.coin(received)
+    f = RotationFactors(received.triples,received.marker)
+    ports,_ = f.tables[f.at]
+    lo,hi = rotation(*active_graph(f),ports,h)
+    a,b = old.refined
+    bounds = replace(old,refined=(max(a,lo),min(hi,b)))
+    if bounds.refined[0]>bounds.refined[1]:
+        raise ArithmeticError("disjoint enclosures")
+    return bounds,bounds.coin(received)
+
+
+def sample(reader,pins,pairs,tap,rng,h=8):
+    received = ReceivedJoin(reader,pins,pairs,tap)
+    return guarded_coin(received,h)[1].draw(rng)
+
+
+def dimensions(n,edges,copies,bank,h,b=5,unwired=0):
+    """Unwired old vertices all see one new opposite flag per arm."""
+    if not (0<=unwired<n and copies>=1 and bank>=1):
+        raise ValueError("nonempty addressed part and positive parameters required")
+    steps = sum(b**i for i in range(1,h+2))
+    vertices = 2*(1+steps+n*copies+bank+bool(unwired))
+    cells = 1+2*(steps+copies*(edges+unwired)+bank*(b**(h+1)+copies*(n-unwired)))
+    return vertices,cells
+
+
+def contacts(graph,copies,bank,h=7,*,b=5,unwired=()):
+    """Conflict-edge order. The marker itself has distance zero.
+    Every vertex through distance h has degree b+1; the first bank link
+    starts at a flag of distance h+1. No repeated edge is introduced.
+    """
+    if graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph):
+        raise ValueError("simple graph required")
+    A = set(unwired)
+    if not A<=set(graph) or graph.subgraph(A).number_of_edges():
+        raise ValueError("unwired set must be independent")
+    n,k = dimensions(len(graph),graph.number_of_edges(),copies,bank,h,b,len(A))
+    leaves = [(0,),(1,)]
+    edges = [(leaves[0],leaves[1])]
+    for side in range(2):
+        level = [leaves[side]]
+        for _ in range(h+1):
+            next_level = []
+            for v in level:
+                for i in range(b):
+                    next_level.append(v+(i,))
+                    edges.append((v,next_level[-1]))
+            level = next_level
+        gates = [(side,"gate",i) for i in range(bank)]
+        edges.extend((v,g) for v in level for g in gates)
+        for i in range(copies):
+            ids = {v:(side,"copy",i,v) for v in graph}
+            edges.extend((ids[u],ids[v]) for u,v in graph.edges())
+            for v in graph:
+                if v in A:
+                    edges.append((ids[v],(side,"spare")))
+                else:
+                    edges.extend((ids[v],g) for g in gates)
+    assert len(edges)==k
+    return edges
+
+
+def ratio_counts(z,a,n,copies,bank,h=7,*,b=5):
+    """Comparator only. z denotes the true count on the nonisolated request.
+    For a>0 use a bipartition into a and n-a vertices.
+    """
+    Q = z**copies+(1<<(copies*(n-a)) if a else 0)
+    W = ((1<<bank)-1)*((1<<(copies*a))+1 if a else 1)
+    u,v = arm(h+1,b)
+    x,y = arm(h,b)
+    return Q*u+W*x,Q*v+W*y
+
+
+def floor_xor(z,a,n,copies,bank,h=7,*,b=5):
+    x,y = ratio_counts(z,a,n,copies,bank,h,b=b)
+    return F(2*y,x+2*y)
+
+
+@dataclass(frozen=True)
+class Comparison:
+    """The default precision is for h=7, quarter-error draws and a known slack."""
+    h: int = 7
+    slack: F = F(1,10000)
+
+    def __post_init__(self):
+        if self.h<0 or not 0<2*self.slack<=gap(self.h):
+            raise ValueError("slack outside the two-end gap")
+
+    @property
+    def band(self):
+        bits = 3
+        while F(1,1<<(bits-3))>self.slack/4:
+            bits+=1
+        return bits
+
+    def schedule(self,n,eps,eta):
+        eps,eta = F(eps),F(eta)
+        if not (n>0 and 0<eps<1 and 0<eta<1):
+            raise ValueError("invalid input or precision")
+        r = ceil(8*(self.band+1)/eps)
+        rounds = (r*n).bit_length()
+        trials = ceil(2*ceil(rounds/eta).bit_length()/self.slack**2)
+        return r,rounds,trials
+
+    def search(self,n,r,answer):
+        lo,hi = 0,1+r*n
+        while hi-lo>1:
+            j = (lo+hi)//2
+            if answer(j):
+                lo = j
+            else:
+                hi = j
+        return recover(n,r,lambda j:j<=lo)
+
+    def estimate(self,g,eps,eta,sample_xor,*,bipartite=False,decorated=False):
+        """Uniform reduction given a fresh sampler at the numbered interface.
+        The physical instance can be very large even at fixed h.
+        """
+        if g.is_directed() or g.is_multigraph() or nx.number_of_selfloops(g):
+            raise ValueError("simple input graph required")
+        a = {v for v in g if not g.degree(v)}
+        base = g.subgraph(set(g)-a).copy()
+        if not base:
+            return F(1<<len(a))
+        A = set()
+        if bipartite:
+            A = {v for v,c in nx.bipartite.color(base).items() if c==0}
+        n = len(base)-len(A)
+        r,_,trials = self.schedule(n,eps,eta)
+        offset = shift(self.h)
+        def odd(i):
+            x,y = arm(i)
+            return F(2*y,x+2*y)
+        mid = (odd(self.h)+odd(self.h+1))/2
+        larger = odd(self.h+1)>mid
+
+        def test(j):
+            edges = contacts(base,r,offset+j,self.h,unwired=A)
+            program = unit_contacts(edges).program
+            query = numbered(SimpleNamespace(job=program.prism()),Random(55101),decorated)
+            hits = sum(sample_xor(*query) for _ in range(trials))
+            return (hits>trials*mid)==larger
+        return (1<<(len(a)+len(A)))*self.search(n,r,test)
