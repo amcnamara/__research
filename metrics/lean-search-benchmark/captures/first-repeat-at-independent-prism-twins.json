@@ -1,0 +1,13 @@
+{
+  "id": "first-repeat-at-independent-prism-twins",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For u in (0,1], q>0, beta in [0,1), bound u^beta/(1+q*u) by y^beta/(1+q*y) at y=min 1 (beta/((1-beta)*q)), including beta=0 separately. Reuse it on group vacancy g(u)=u*(1+q)/(1+q*u) with scale u^(-i/j) to prove the cap.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair",
+    "captured_at": "2026-12-13T08:00:25+00:00",
+    "head": "56645964186edb9dea5e54d2991f2e2c5274eca8"
+  }
+}
