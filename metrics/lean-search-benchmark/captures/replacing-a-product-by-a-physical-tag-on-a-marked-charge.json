@@ -1,0 +1,13 @@
+{
+  "id": "replacing-a-product-by-a-physical-tag-on-a-marked-charge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A normalized intersection condition at a vertex of a charged SAT lift. Suppose three Boolean variables form a one-hot symbol and three record bits are individually equal to products of one fixed Bool and the respective indicators on all supported local states. Prove a partition identity for the three tag bits without a joint table. For a ternary port with one directed constraint per legal triple modulo three, the sum of signed marginals vanishes modulo three, and shifting one port by one changes it by one independently of the signed values.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transporting-modular-charges-without-the-prescribed-clause-chart",
+    "captured_at": "2026-12-13T19:39:29+00:00",
+    "head": "f6cc3836e2be071dc7604eb5bf9e39a2ef0c9fe1"
+  }
+}
