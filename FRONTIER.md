@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:21 UTC · Implementing the private operation
+
+[Full disclosure](branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md) now prices approximate delay for one mark and adjacent middle weights. For a nonexchangeable pair of affine file laws, the exact Gram criterion determines the attainable delay. The next test is whether the sign needed to switch a Fourier history is computable from its syndrome at a uniform cost. Distinguish reading one phase from producing an entire small support, and from classifying a complete file by elimination.
+
 ## December 13, 01:14 UTC · Nonplanar measurements
 
 [Learning signs on measured matchings](branches/learning-matching-signs-only-in-the-measured-prism-sector.md) reaches unbounded planarization cost and large original syndrome tables at rank one. High parity rank and incompatible signs still exclude general inputs. Price the effect of replacing many attached subgraphs by signatures recovered from the original comparisons, including when their global parity rank grows.

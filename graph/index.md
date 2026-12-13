@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Error and private memory after a delayed prism disclosure](../branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md). Mixed bases attain the leading one-mark error and memory. For adjacent weights the polar map uses exponentially fewer possible states than a classical record. Both physical layouts preserve every programmed tag through repair.
+
 Family 947. [Learn matching signs on one measured sector](../branches/learning-matching-signs-only-in-the-measured-prism-sector.md). An all-eligible ten-vertex graph separates this test from simultaneous sign correction. Signed integer prefix counts lift to the numbered prisms.
 
 Family 947. [Attained parity rank on numbered planar prism matchings](../branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) combines opposite-parity witness acquisition with exact counting on the projected labels. Fully eligible graphs can lose t−1 nominal directions even after no further two-edge split is possible.

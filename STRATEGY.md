@@ -1,5 +1,7 @@
 # Research strategy
 
+[Price a deferred answer after the whole file is revealed](branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md). A matching-label projection in a purification isolates the terms that survive a final measurement. For nearby layers, separate the polar map used by the quantum circuit from the normalized raising map used by classical random correction. If label frequencies can change, cap each conditional testing loss before transferring it to the ideal tag law.
+
 For [sign recovery](branches/learning-matching-signs-only-in-the-measured-prism-sector.md), compute constant, single-edge and crossing moments in the binary label algebra and fit after extracting the measured syndrome. One successful fit prices both the integer count and all forced-minor signs. Abandoning the fit on unrequested matchings admits a strictly larger family.
 
 Use [attained matching rank](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) before pricing every degree-independent mark on one recovered planar graph. After eligibility pruning the degree rank is already exact on bipartite components. On a nonbipartite component each certified affine identity can remove a bit. Always count the projected cell since an affine hull can contain empty labels.

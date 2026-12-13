@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:21 UTC · A delayed prism choice with full disclosure
+
+A [two-basis program](branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md) delays a uniform mark on either of two b-site halves for t=o(√b) calls, with asymptotically optimal error 4t²/b and b mixed dimensions. Keeping only classical labels or retaining every purifying register needs nearly 2b dimensions at this error order. At adjacent central weights on n sites, arbitrary coherent continuations cost order t/n for t≤n. For t=o(n) the quantum program retains log₂ binom(n,t) bits of quantum information up to rounding, against n−o(n) classical bits at any vanishing error. At n=4,097 and t=8 this gives 81 qubits against at least 4,089 classical bits at the tested error. This reduces the source query cost only when the reader can change its internal representation. The ordinary two-name sampler remains open.
+
 ## December 13, 01:14 UTC · A matching sign learned on the observed sector
 
 The [measured-sector sampler](branches/learning-matching-signs-only-in-the-measured-prism-sector.md) at decad9a0 works on nonplanar graphs when the crossing sign is affine on the actual requested matchings. In one ten-vertex example all edges remain eligible, yet flipping one observation makes an affine sign impossible. The accepted setting gives ground XOR probability 35/41 and two passing literal draws. One of the two comparison draws on K₃,₃ failed the cutoff. Lean checks the sign after forcing any matching prefix.
