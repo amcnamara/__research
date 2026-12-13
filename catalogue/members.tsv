@@ -13341,3 +13341,9 @@ branches/parity-of-correlated-occupations-on-a-numbered-prism.md	947
 experiments/check_correlated_parity_intervals_on_degree_six_graphs.py	947
 decision/parity-of-correlated-occupations-on-a-numbered-prism	947
 passage/b5231ef18610d76b	947
+branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md	001
+experiments/compressing_restored_observations_on_a_signed_product_fiber.py	001
+experiments/check_restored_observations_on_the_signed_product_fiber.py	001
+lean/RestoredProductChain.lean	001
+decision/read-every-original-parity-through-low-degree-quadratic-back-substitution	001
+passage/e92ab59ae2774d89	001

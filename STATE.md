@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:46 UTC · Parities after restoring eliminated names
+
+[Degree compression on actual solutions](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) gives a polynomial-time list of complete original assignments realizing every attainable sign of each single XOR. It checks the inverse layers at bounded degree on a recovered low-cut core, including free seeds. A 15th-degree ambient observation needs degree two on its successive valid layers. A private quartic demonstrates the need to keep degree four evaluations there. A failed degree test alone leaves the query open.
+
 ## December 13, 01:43 UTC · One parity on a recovered degree-six graph
 
 The [occupation parity reader](branches/parity-of-correlated-occupations-on-a-numbered-prism.md) recovers signs from the numbered measurements. It supplies a quarter coin on one shore for a clique, a three-vertex path, an independent set or at least 815 distinct marks. Two old shores can give opposite constants on one query. The general small dependent support and relative shore weights remain open. Neither project goal is settled.

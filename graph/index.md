@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Interpolate through nonlinear restoration](../branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on true signed SAT solutions. Bounded degree on a low-cut residual suffices to exhibit a basis of verified complete words for all single parity questions. An eight-word certificate detects a failed degree fit. Family 001.
+
 [One parity at degree six](../branches/parity-of-correlated-occupations-on-a-numbered-prism.md) has a quarter estimate on marked cliques, induced three-vertex paths and arbitrary sets of at least 815 marks within one old shore. A two-shore old endpoint on the same signed files gives 35/37 and 35/163 when the measurements change. Family 947.
 
 Family 947. [Compare the two original shores through one pair](../branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) identifies the missing relative count on the general implication class as #BIS. Retaining the inactive half of each source and each service gives the calibration population using no third layer.

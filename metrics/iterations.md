@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:46 UTC · [Original parity after restoration](../branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md). Signed `25ea1427`, `778600c5`, `4ceddfd4`, `965f4629`. Three clean archive suites. On 1,774 clauses, 1,697 of 6,561 words compress to 25 full witnesses. A 3,581-clause cyclic case uses 15 witnesses, width two, twenty inverse steps. The impossible sign and both attainable signs were tested. Lean 4.19.0 trust zero checked ambient degree and fiber collapse. First scrambled result by minute three of the ordinary fallback.
+
 December 13, 01:43 UTC · [Correlated parity](../branches/parity-of-correlated-occupations-on-a-numbered-prism.md). Signed c0ce7588 with a concurrent integration, e7eb2bd9, 0af300b2 and 200d9730. Clean replays passed 11,290 graph and mark cases, 208 predecessor cases, both registered layouts and five trust-zero arithmetic lemmas. Two of four full words passed the cutoff. About 17 active minutes including prior comparison.
 
 December 13, 01:40 UTC · [Two shore counts](../branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md), family 947. Signed aa4689b9, 06a964aa, b3dc1e15, 0f6aaed3 and 67159db1. The clean archive covered 204 graph comparisons, 225 twin estimates, 504 adverse threshold patterns, three axiom-free Lean 4.19 local lemmas and both full layouts. The ground XORs were 9/13 versus 9/25 and 17/25 versus 17/49. Six of eight thermal draws passed the strict native cutoff. About 15 active minutes.

@@ -1,5 +1,7 @@
 # Research strategy
 
+For a [restored observation](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on a low-cut product, propagate representatives for degree 2d and test each quadratic back-substitution for degree d by interpolation on those actual solutions. Include every free digit. An inconsistent degree fit has a certificate of real parameter points and a detected coordinate. Exact filtered counts and sampling at exponentially rare signs require further arguments.
+
 For [one physical XOR](branches/parity-of-correlated-occupations-on-a-numbered-prism.md), reduce by the actual named lifts and price the marked graph after checking the affine offset on each old shore. Use interval odds at external degree at most five and erase disjoint neighborhoods for large supports. Charge the old shore masses before combining incompatible estimates.
 
 For [signed implications beyond dimension two](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md), retain the two distinct ground populations. Their ratio can encode a #BIS estimate even when elementary feasibility holds on both sides. On small condensed orders test whether cancelling opposing prices before approximating the population removes the dependence on large activity exponents.
