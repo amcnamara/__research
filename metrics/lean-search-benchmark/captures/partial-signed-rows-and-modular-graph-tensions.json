@@ -1,0 +1,13 @@
+{
+  "id": "partial-signed-rows-and-modular-graph-tensions",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For arbitrary graph endpoints v,w : E → V, show that proper 3-colorability is equivalent to a nonzero signed vector t,z_e,r_e with entries 0,1,-1, where z_e is a vertex gradient modulo three and 2r_e=t+z_e modulo five. Show that the resulting marker restrictions t*(h+beta+kappa)=0 in both fields, 0≤h≤13 and beta,kappa Boolean imply h=13*kappa and beta=kappa. Also check full-support gradient equivalence independently.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-common-signed-row-on-the-actual-demand-projections",
+    "captured_at": "2026-12-13T20:56:12+00:00",
+    "head": "28df907690854e5055c55e92c88b8717bd8dfe02"
+  }
+}
