@@ -1,0 +1,13 @@
+{
+  "id": "lift-any-site-pattern-to-two-matched-token-assignments",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Extend an injective placement to a new token by moving at most one occupant to a fresh site when at most two tokens miss that fresh site. Preserve all earlier allowed entries with unique destinations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-paired-exclusions-and-disconnected-demands-to-both-public-addresses",
+    "captured_at": "2026-12-13T21:46:38+00:00",
+    "head": "f97b048b94d2d002d7871cb6600ab31f153d5775"
+  }
+}
