@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:23 UTC · Three positive uses at the two unmeasured names
+
+[The two-name sampler implication](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) holds with three positive exact-one service partitions and a fixed default word. A successor permutation on the first contacts of the last partition carries the whole instance. Every guarded assignment receives the same extension factor. At any fixed positive TV error below 1/2 this marginal sampling condition is equivalent to NP ⊆ BQP, hence to P = NP under the external premise P = BQP. The unrestricted sampler remains open.
+
 ## December 13, 01:21 UTC · A delayed prism choice with full disclosure
 
 A [two-basis program](branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md) delays a uniform mark on either of two b-site halves for t=o(√b) calls, with asymptotically optimal error 4t²/b and b mixed dimensions. Keeping only classical labels or retaining every purifying register needs nearly 2b dimensions at this error order. At adjacent central weights on n sites, arbitrary coherent continuations cost order t/n for t≤n. For t=o(n) the quantum program retains log₂ binom(n,t) bits of quantum information up to rounding, against n−o(n) classical bits at any vanishing error. At n=4,097 and t=8 this gives 81 qubits against at least 4,089 classical bits at the tested error. This reduces the source query cost only when the reader can change its internal representation. The ordinary two-name sampler remains open.

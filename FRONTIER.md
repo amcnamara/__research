@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:23 UTC · A permutation at three services
+
+7f81 closed `testing-the-two-name-prism-marker-with-three-positive-uses-per-variable`. The [common-default reduction](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) at `48154c60` programs only a successor permutation. One exchange changes the compact marker odds from 2:1 to zero at the signed bundle interface. The two-use matcher rejects the received three-use rows. A general positive sampler on this promise would decide SAT under P = BQP.
+
 ## December 13, 01:21 UTC · Implementing the private operation
 
 [Full disclosure](branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md) now prices approximate delay for one mark and adjacent middle weights. For a nonexchangeable pair of affine file laws, the exact Gram criterion determines the attainable delay. The next test is whether the sign needed to switch a Fourier history is computable from its syndrome at a uniform cost. Distinguish reading one phase from producing an entire small support, and from classifying a complete file by elimination.

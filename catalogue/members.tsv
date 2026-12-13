@@ -13255,3 +13255,8 @@ experiments/check_classical_record_prices_at_delayed_prism_disclosure.py	947
 experiments/check_one_mark_and_middle_layer_observations_on_signed_prisms.py	947
 decision/compare-classical-and-quantum-records-after-disclosing-a-delayed-prism-file	947
 passage/32a859c18bee2280	947
+experiments/check_three_positive_uses_at_two_unobserved_sat_names.py	947
+experiments/check_a_single_service_exchange_in_the_three_partition_sat_prism.py	947
+experiments/check_ordered_private_sat_paths_from_truth_tables.py	947
+decision/compile-three-positive-service-partitions-at-two-unmeasured-sat-names	947
+passage/288c794c37639eaf	947

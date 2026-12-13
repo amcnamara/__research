@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Compile three positive service partitions](../branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) with constant extension multiplicity and a common default at two unobserved Boolean names. A successor permutation carries the SAT instance at fixed size. This preserves the conditional sampling equivalence beyond the signed two-use matching construction. Family 947.
+
 Family 947. [Error and private memory after a delayed prism disclosure](../branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md). Mixed bases attain the leading one-mark error and memory. For adjacent weights the polar map uses exponentially fewer possible states than a classical record. Both physical layouts preserve every programmed tag through repair.
 
 Family 947. [Learn matching signs on one measured sector](../branches/learning-matching-signs-only-in-the-measured-prism-sector.md). An all-eligible ten-vertex graph separates this test from simultaneous sign correction. Signed integer prefix counts lift to the numbered prisms.
