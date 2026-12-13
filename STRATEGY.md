@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:15 UTC · Compare the full price of a joint draw
+
+For [exchanged Latin cells](branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md), retain each distinct local rotation even when two choices activate the same contacts. The disjoint parts each cost a bipartite matching calculation. At the original pins, keep the common lift and the inversion when converting to marker odds. The [separate-proposal obstruction](branches/separate-proposals-on-a-colored-matching-ring.md) restricts full proposals and pointwise positive estimates. It leaves direct sampling of a single bit open.
+
 ## December 13, 04:00 UTC · Price the requested marker first
 
 Keep the full boundary table as a reference on small inputs. After the [collision](experiments/check_marker_marginals_across_repeated_color_joins.py), demand a sufficient joint statistic or a direct estimate of the requested bit. After the [proposal bound](branches/separate-proposals-on-a-colored-matching-ring.md), charge how the two sides agree on their shared flags. A proposed lower bound for sampling entire assignments leaves cheaper two-name estimates possible.

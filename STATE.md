@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:15 UTC · A distant color exchange can suppress the marker
+
+[Reciprocal exchanges](branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md) admit a classical approximation sampler for the entire measured exterior when deleting logarithmically many exceptional cells leaves a bipartite graph of single choices. On an s by s torus with two attached chains, changing a nomination a linear distance away in the number of cells moves the marker probability from near one to near zero. Every exact boundary-mask join has exponentially many states in s. Allowing constant nominations on a whole shore restores the SAT marker. The unrestricted sampler and both complexity objectives remain open.
+
 ## December 13, 04:00 UTC · What the two sides of a matching must share
 
 **Reviewed through `c4122e8fa2dfcd49321ee458c1104fbaf82f419e` from `67a07301638fb0ebc2ac49a6c8c78752bc88c1b5`.** The central guarantee is **unchanged**. Previously a uniform quantum sampler for two unmeasured names on every guarded three-cycle input would put SAT in BQP. We can now recover both weights when the required joint tables stay small. We can rule out retaining only the individual color counts. Neither result gives the general sampler. P = BQP remains an external premise and both proof objectives are open.

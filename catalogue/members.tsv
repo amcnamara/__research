@@ -13507,3 +13507,11 @@ experiments/check_packed_numbered_prism_three_cycle_inputs.py	947
 lean/UnorderedPrismPairs.lean	947
 decision/recovering-marker-joins-from-unordered-numbered-three-cycle-prism-measurements	947
 passage/f508974eac90f9ea	947
+branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md	947
+lean/ExchangedPrismRotations.lean	947
+experiments/check_named_rotation_samples_on_exchanged_prism_colors.py	947
+experiments/exchanged_prism_colors_across_a_growing_torus.py	947
+experiments/check_torus_edge_joins_on_the_rotating_prism_marker.py	947
+experiments/sat_markers_from_all_equal_and_bijective_color_nominations.py	947
+decision/sample-a-rotation-cover-across-reciprocal-prism-color-exchanges	947
+passage/9ac8b9b45ceb9599	947
