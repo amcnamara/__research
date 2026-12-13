@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:21 UTC · Empty fork masks across all thermal trials
+
+[Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) verified the disjoint mask counts from signed rows. The five-unit control has 31 empty initial masks and one core with 89,411,558,400 completions. Its mean mask starts per decision-only floor call are 32/131.
+
 ## December 13, 08:00 UTC · Combining guarded choices through two selectors
 
 **The two-name sampler now works in expected polynomial time on growing guards where a list of joint choices can be exponential.** At 07:00 the constructor paid for both signs of one split. [Grouping visible effects](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) at `551993ef` reduced 1,920 binary words to 48 effects on one recovered input. [Two-selector projection](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) at `2190c793`, integrated in `a41e8612`, permits arbitrarily many such contacts when each private component sees at most two selectors, their own constraints are binary and the local solver supports the pins. Recompute the four possible boundary entries under each prefix. A missing entry forbids one bit pair. Satisfying the resulting 2-CNF simultaneously gives compatible local witnesses. Restoring vanished names and branching on the complete primary word preserves multiplicities in the exact thermal draw. The growing cycle has backdoor torso width at least $k-4$ for every strong q-Horn backdoor.

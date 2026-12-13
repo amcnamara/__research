@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:21 UTC · Family 947. [Serial scan audit](../branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md). About nine active minutes, one prior. Four raw signed sources and 480 grouped outcomes over 14 probe laws verified by 74cd8025 and fbde2b19. Signed 185bc977 reached 4,096 empty masks. Proof b5590ac1. Thermal spectrum controlled.
+
 December 13, 08:16 UTC · Family 947. [Many selector contacts](../branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) took about nineteen active minutes. Reused the adaptive renaming test, projection and split budget. Signed a52b5ecc, 983aae0e, 41d163f7, 872c23f0 and proof 1b329251. The signed small replay matched all three logs, including 157,464 deletion queries. Four predecoded runs read 32,931,434 comparisons apiece. The duplicate physical archive replay is running. Lean d670a14b after capture 94a6429f passed three axiom-free checks twice.
 
 December 13, 08:15 UTC · Family 947. [Independent prism twins](../branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md). Signed 0c2935d2, 29fe164e, 4c9d507e. About 25 minutes including one on e5661509, 00e7dfe3, 38baa897 and the Weitz identity. Lean trust zero for the group tilt and power maximum. The integer certificate covers 336 patterns. Both recovered 271-cell signs passed with 4,096 draws each at the triple level. The larger measured-bundle replay is separate.

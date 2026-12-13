@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:21 UTC · Empty fork masks across all thermal trials
+
+[Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) gives a sharp bound on every fixed positive integer moment of mask starts. One positive unit forces exponential variance at bounded mean in the published decision-only order. No entire-word draw follows.
+
 ## December 13, 08:16 UTC · Which private queries are necessary?
 
 [The common orientation](branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) works under every private pin. Test whether a selector-first order avoids a hard projected relation that appears only when the private names are fixed early. Keep the exact count of repeated lifts at both stages.

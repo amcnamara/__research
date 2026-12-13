@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:21 UTC · Empty fork masks across all thermal trials
+
+[Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) accounts for thermal restarts by dividing per-trial work by success probability. The additive three in the initial population absorbs the extra calls at the registered strength.
+
 ## December 13, 08:00 UTC · Preserve the full law when combining local witnesses
 
 Keep the numbered two-name problem as the constructive priority. The [two-selector test](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) removes the need to enumerate joint effects. It asks for a local extension under each boundary setting, checks the resulting short clauses together and charges enumeration against full words. The signed ternary cell rules out simply projecting each relation onto its pairs. Check next whether a common orientation or choosing the selector bits first keeps the reachable prefixes tractable. Require the correct unconditional marker law, a zero sector test and the expected running time including thermal restarts. A fast draw conditional on a satisfying word would leave the SAT step.

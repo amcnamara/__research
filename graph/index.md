@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Serial scan audit](../branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) independently counted active cores and verified both signed offsets through thermal retries. The first half of the serial masks can be empty on a one-unit input.
+
 Family 947. [One orientation for unbounded selector contacts](../branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) combines signed subsumption with an interior forest that remains valid after arbitrary occurrence deletion. The least-model search works at all primary prefixes despite exponential visible patterns and nonbinary projections.
 
 Family 947. [Two independent remote twins](../branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) merge to activity three. A joint update after deleting the ordinary children brings all 336 contact cases below the quarter threshold at the two named bits.
