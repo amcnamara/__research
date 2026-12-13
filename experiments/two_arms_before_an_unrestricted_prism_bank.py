@@ -32,6 +32,8 @@ def expanded(h,b=5,terminal=None):
     """h ordinary levels above the parents of the bank-facing leaves."""
     if terminal is None:
         return arm(h+1,b)
+    if hasattr(terminal,"counts"):
+        return terminal.counts(h,b)
     if terminal<1 or h<0 or b<1:
         raise ValueError("invalid tree profile")
     x,y = 1<<terminal,1
@@ -78,7 +80,7 @@ def bounded_region(w,adj,ports,h,outer_degree=6):
     return seen
 
 
-def rotation(w,adj,ports,h,outer_degree=6):
+def rotation(w,adj,ports,h,outer_degree=6,*,prefer_unit=False):
     """Exact rational interval for 00. External degrees have no upper bound."""
     bounded_region(w,adj,ports,h,outer_degree)
 
@@ -90,6 +92,10 @@ def rotation(w,adj,ports,h,outer_degree=6):
             # Condition the first child on previous removals only. Each
             # residual neighbor is vacant with conditional probability >=1/2.
             u = kids[0]
+            if prefer_unit:
+                # An extra incoming unit parent remains usable even after
+                # other incident branches have been conditionally deleted.
+                u = next((a for a in kids if w[a]==1 and len(adj[a])<=6),u)
             witness = w[u]/(1<<len(adj[u]-deleted-{v}))
             return w[v]/(1<<len(kids)),w[v]/(1+witness)
         missing = deleted|{v}
@@ -106,13 +112,13 @@ def rotation(w,adj,ports,h,outer_degree=6):
     return 1/(1+b+d),1/(1+a+c)
 
 
-def guarded_coin(received,h,outer_degree=6):
+def guarded_coin(received,h,outer_degree=6,*,prefer_unit=False):
     old = marker_bounds(received.triples,received.marker)
     if old.kind!="00" or not all(old.activity):
         return old,old.coin(received)
     f = RotationFactors(received.triples,received.marker)
     ports,_ = f.tables[f.at]
-    lo,hi = rotation(*active_graph(f),ports,h,outer_degree)
+    lo,hi = rotation(*active_graph(f),ports,h,outer_degree,prefer_unit=prefer_unit)
     a,b = old.refined
     bounds = replace(old,refined=(max(a,lo),min(hi,b)))
     if bounds.refined[0]>bounds.refined[1]:
@@ -129,7 +135,8 @@ def dimensions(n,edges,copies,bank,h,b=5,unwired=0,terminal=None):
     """Unwired old vertices all see one new opposite flag per arm."""
     if not (0<=unwired<n and copies>=1 and bank>=1):
         raise ValueError("nonempty addressed part and positive parameters required")
-    leaves = b**h*(b if terminal is None else terminal)
+    leaves = (terminal.leaves(h,b) if hasattr(terminal,"leaves")
+              else b**h*(b if terminal is None else terminal))
     steps = sum(b**i for i in range(1,h+1))+leaves
     vertices = 2*(1+steps+n*copies+bank+bool(unwired))
     cells = 1+2*(steps+copies*(edges+unwired)+bank*(leaves+copies*(n-unwired)))
@@ -154,7 +161,10 @@ def contacts(graph,copies,bank,h=7,*,b=5,unwired=(),terminal=None):
         for distance in range(h+1):
             next_level = []
             for v in level:
-                for i in range(terminal if distance==h and terminal is not None else b):
+                width = b
+                if distance==h and terminal is not None:
+                    width = terminal.children(v[1:]) if hasattr(terminal,"children") else terminal
+                for i in range(width):
                     next_level.append(v+(i,))
                     edges.append((v,next_level[-1]))
             level = next_level
@@ -194,11 +204,15 @@ class Comparison:
     h: int = 7
     slack: F = F(1,10000)
     outer_degree: int = 6
+    profile: object = None
+
+    def terminal(self):
+        return self.outer_degree-1 if self.profile is None else self.profile
 
     def __post_init__(self):
         if self.h<0 or self.outer_degree<6:
             raise ValueError("invalid profile")
-        diff,_,den = cross(self.h,terminal=self.outer_degree-1)
+        diff,_,den = cross(self.h,terminal=self.terminal())
         if not 0<self.slack*den<=abs(diff):
             raise ValueError("slack outside the two-end gap")
 
@@ -243,7 +257,7 @@ class Comparison:
             A = {v for v,c in nx.bipartite.color(base).items() if c==0}
         n = len(base)-len(A)
         r,_,trials = self.schedule(n,eps,eta)
-        last = self.outer_degree-1
+        last = self.terminal()
         offset = shift(self.h,terminal=last)
         diff,num,den = cross(self.h,terminal=last)
 
