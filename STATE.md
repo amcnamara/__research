@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:57 UTC · One moving cycle still carries every simple conflict graph of minimum degree two
+
+[One self-opposite contact on every prism triangle](branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md) forces deterministic implications. Their orbits are independent-set variables. Duplicating at most one exclusion per edge joins the moving contacts in a single cycle with no change in weights. For the two untouched names the sharp error comparison at effective degree seven remains $0.2953374448633902\ldots$. A uniform polynomial-time quantum sampler below it on the whole promise would settle $\mathrm P=\mathrm{NP}$ under $\mathrm P=\mathrm{BQP}$. No such sampler is supplied.
+
 ## December 13, 05:57 UTC · Branch on the recovered guarded clauses
 
 [Testing both signs of each candidate](branches/finding-balanced-branches-in-a-signed-prism-guard.md) finds a variable whose restrictions halve the excess in every surviving component. Successful recognition gives an exact two-name sampler in expected polynomial time with heat included. Three-connected signed grids need a fixed q-Horn backdoor meeting all $m^2$ cells but permit logarithmic branch depth. In the linked 49-variable example the two switch counts are 8,448 and 27,525,120. A single sign change kills both. The test declines another signed input with 42 solutions.

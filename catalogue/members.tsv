@@ -13787,3 +13787,10 @@ experiments/affine_primary_reads_from_component_prism_guards.py	947
 lean/GuardedAffineProjection.lean	947
 decision/recovering-component-branching-on-the-signed-guarded-prism-image	947
 passage/01c37a402a5bfbac	947
+branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md	947
+experiments/one_fixed_singleton_per_triangle_in_the_measured_prism.py	947
+experiments/check_both_taps_on_one_cycle_of_moving_prism_contacts.py	947
+experiments/check_single_successors_on_the_received_prism_triangles.py	947
+lean/PermutedPrismFlags.lean	947
+decision/read-a-single-cycle-of-moving-prism-contacts-as-an-independent-set	947
+passage/7b1dde6a5273d9c5	947
