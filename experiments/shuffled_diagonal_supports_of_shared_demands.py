@@ -90,3 +90,14 @@ def read_projection(tensor,marker,stats):
         if trial(data,length,stats[b],candidates=choices):
             live.append(b)
     return live[0] if len(live)==1 else None
+
+
+def read(m,s,p,t,stats):
+    """Try each validated physical layout on the matrix, syndrome, mark and budget."""
+    from read_one_integer_from_numbered_syndrome_rows import layouts
+    for layout,(tensor,marker) in layouts(m,s,p,t):
+        log = stats[layout] = {}
+        value = read_projection(tensor,marker,log)
+        if value is not None:
+            return value
+    return None
