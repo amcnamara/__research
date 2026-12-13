@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:24 UTC · The formula can travel entirely through singleton contacts
+
+[One homogeneous pair of rules](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) carries the guarded SAT odds to the two untouched physical names. At fixed padded size all paired endpoints and nominations stay fixed. The paired graph can be planar and triangle-free with components of at most 18 vertices. Only the singleton permutation changes. A uniform polynomial-time quantum sampler below half error on this class would give $\mathrm{NP}\subseteq\mathrm{BQP}$. Its existence remains open.
+
 ## December 13, 05:19 UTC · Conditional samples and the zero continuation
 
 [Extra completions of nonzero words](branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) preserve the marker laws but can make sampling after affine pins exponentially expensive. At $W=2^m$ and maximum pin rank $r<m$, order $2^{2m-r}$ samples are necessary even with a sufficiently small constant fraction of the optimal count budget. A known link of the written input still decides the sign.

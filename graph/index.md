@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Transmit the SAT marker through singleton contacts over a fixed pair graph](../branches/fixed-pairs-on-one-shore-of-the-measured-prism.md), family 947. Each left cell ties two contacts and each right cell picks one of three. A matching weight with a separate factor at every uncovered vertex allows the guarded reduction even over small planar components. The signed comparison preserves the default and changes four singleton targets.
+
 [Conditional matching samples after affine pins](../branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) cost order $\min(WM,W^2\log M)$ at multiplicity $W$ and minimum live flat size $M\ge2$. A likelihood bound prices interleaved counts, including coherent calls. One ordered link still reveals the joined marker odds.
 
 Family 040. [Nineteen Hall runs on two free blocks and a switch](../branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md). Two coupled 2,077-point restrictions force the extra run despite the legal voluntary change on smaller blocks. The original side-nine signed outputs pass before and after one cross permission is deleted.

@@ -13689,3 +13689,12 @@ experiments/check_adaptive_pins_and_filtered_parities_on_a_matching_cut.py	947
 branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md	947
 decision/price-conditional-samples-and-affine-counts-on-a-diluted-matching-cut	947
 passage/e71806398d1ebbfe	947
+branches/fixed-pairs-on-one-shore-of-the-measured-prism.md	947
+experiments/check_all_three_addresses_on_the_fixed_pair_prism_guard.py	947
+experiments/triangle_free_pair_components_under_cycle_routed_prism_singletons.py	947
+lean/OneShorePrismCopy.lean	947
+experiments/check_the_same_pairs_at_both_shores_of_a_numbered_prism.py	947
+experiments/fixed_pairs_and_cycle_routed_singletons_in_the_measured_prism.py	947
+experiments/check_both_signs_after_contracting_the_fixed_prism_pairs.py	947
+decision/route-singletons-over-fixed-pairs-at-the-two-name-prism-marker	947
+passage/e1a3d37cbbb5c4ef	947

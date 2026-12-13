@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:24 UTC · Keep singleton availability after selecting pairs
+
+[Fixed pairs](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) leave a product of local completion counts at uncovered vertices, some of which vanish. A uniform matching of the vertices with no singleton input survives at most a $(2/3)^r$ fraction of the time on the guarded examples with $r$ first-split rows. Joining the full three-address tables instead recovered both counts and selections at 1,620 cells. The general cost of retaining the singleton choices still matters.
+
 ## December 13, 05:19 UTC · Separate the cost of a parity list from its sample size
 
 [The joint count and sample reader](branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) charges the posterior concentration caused by adaptive samples before comparing count oracles. At small multiplicity it filters by an explicit exponential Walsh transform. Test whether an ordinary input already supplies all those counts at polynomial cost and whether an efficient sign reader can dispense with that transform.

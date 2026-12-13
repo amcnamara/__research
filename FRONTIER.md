@@ -70,6 +70,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Mixed reciprocal nominations.** [The unique copy](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) settles the preceding mixed question positively on simple bipartite contact graphs. It has eight paired cells on one side, three paired and four distinct on the other. All ties can be far apart without changing the original marker odds. The next restriction asks for all ties on one shore with the other entirely distinct, as selected at f0061fb0.
 
+**Ties on one shore.** [A twelvefold zero](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) gives equal multiplicity at both ends of a three-way copy. This settles the preceding one-shore question even with small planar components in the paired graph. An odd region without a singleton input supplies the pin. Requiring degree two everywhere in the paired graph removes that argument. The issued cycle test is at 3cf61fad.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |
