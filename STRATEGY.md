@@ -1,5 +1,7 @@
 # Research strategy
 
+Use [contact counts](branches/separating-central-weight-layers-by-independent-prism-attachments.md) in both root states to test tunable switches. A common scalar survives any continuation. Vary it on a constant-size three-cycle of tokens to keep the ID oracle local. Price the actual normalized gap after both thermal allowances before choosing central layers.
+
 ## December 13, 05:04 UTC · Charge the precision of a joint count
 
 [The translated product queries](branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) concentrate many candidate frequencies in one count. Each doubling of the signal amplitude costs a factor four in support size. Check whether an intended sampler supplies counts to this precision and whether direct access to individual links already gives the sign.

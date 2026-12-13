@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:07 UTC · Central weights through one prism contact
+
+[Two equal-vacancy trees](branches/separating-central-weight-layers-by-independent-prism-attachments.md) carry one bit each at a fixed calibration. Both classical and quantum quarter-error sampling require a linear number of individual measurement reads, even on average with early stopping. This improves the switched cylinder’s logarithmic loss. The matched graphs have treewidth at most three. Reading their full wiring permits a polynomial time sampler.
+
 ## December 13, 05:04 UTC · Precision at the matching cut
 
 [Two coherent quadratic counts](branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) decide the hidden marker sign exactly. On this same family, the optimal deterministic depth is three at even widths from six and four at odd widths from nine. For a fixed number of observations, the bounded-error cost falls with the detectable polar rank. No fast count implementation for arbitrary written inputs follows.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:07 UTC · Constant-size attachments settle individual reads
+
+[The weight test](branches/separating-central-weight-layers-by-independent-prism-attachments.md) reaches linear individual query cost at the same middle index in both layouts. The remaining issue for the conditional objective is processing global information from the full input. For a single recovered rotation graph, test whether its incident weights permit the degree-six local estimate and handle the forced markers separately.
+
 ## December 13, 05:04 UTC · Change the Hall starting masks
 
 [The rooted result](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) uses the special price-four peaks below ff77. On two fully free blocks the optimum is 18 without companions. Test 19 when a separate cell can be switched off. A first differing reply on the extra slice may keep a previously legal report, so appending a run to an arbitrary chain still needs justification.

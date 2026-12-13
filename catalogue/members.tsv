@@ -13656,3 +13656,9 @@ experiments/check_two_coherent_matching_reads_at_odd_and_even_width.py	947
 experiments/identical_root_vacancies_at_the_measured_prism_marker.py	947
 experiments/translated_quadratic_counts_on_hidden_prism_incidence_bits.py	947
 lean/QuadraticColorSign.lean	947
+experiments/check_the_two_numbered_tree_switches_at_fixed_length.py	947
+branches/separating-central-weight-layers-by-independent-prism-attachments.md	947
+lean/PrismTreeWeights.lean	947
+experiments/check_stopping_costs_on_two_central_prism_layers.py	947
+decision/separating-central-weight-layers-by-independent-prism-attachments	947
+passage/8f6f15a63c029304	947

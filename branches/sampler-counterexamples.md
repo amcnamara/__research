@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Independent attachments](separating-central-weight-layers-by-independent-prism-attachments.md) require linearly many individual observation or partner replies for a quarter-error pair on the calibrated seven-layer family. All signed right-hand sides stay zero. Aggregate weight access or complete graph traversal evades this restricted lower bound. The smaller two-tree physical replays already pass under the earlier interval estimate.
+
 [Quadratic measurements](how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) require explicit precision on the hidden parity family. At absolute tolerance $1/2$ on the live signed mean, one table can serve both signs, preventing even quarter-accurate name sampling with up to $m-10$ classical live observations. Exact counts give a two-call coherent sign reader. The written single-link shortcut persists.
 
 Restricting the [untied conflict graph to bipartite edges](reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) still lets the two marked odds change together. With six-cycles in both copies, 18 repetitions and 45 bank vertices, the two ordered programs give XOR probabilities about $0.111573$ and $0.650194$. The prior midpoint near $0.388889$ misses both by more than a quarter. This comparison retains growing degrees away from the measured edge.
