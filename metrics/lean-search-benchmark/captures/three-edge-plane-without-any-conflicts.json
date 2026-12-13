@@ -1,0 +1,13 @@
+{
+  "id": "three-edge-plane-without-any-conflicts",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def one (b : Bool) : Nat := if b then 1 else 0\ndef mass (a b c u v w : Bool) : Nat :=\n  let f := (b && c) ^^ u\n  let g := (a && c) ^^ v\n  let h := (a && b) ^^ w\n  one f + one g + one h + one (f ^^ g ^^ c) + one (f ^^ h ^^ b) +\n    one (g ^^ h ^^ a) + one (f ^^ g ^^ h ^^ a ^^ b ^^ c ^^ true)\ntheorem exact_unconflicted :\n    ∀ a b c u v w : Bool, 1 ≤ mass a b c u v w ∧\n      (mass a b c u v w = 1 ↔ (a && b && c) = false ∧\n        u = false ∧ v = false ∧ w = false)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts",
+    "captured_at": "2026-12-13T21:18:01+00:00",
+    "head": "d0d254b62450eda139778386743126572b3bd23b"
+  }
+}
