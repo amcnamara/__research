@@ -1,0 +1,13 @@
+{
+  "id": "hall-clique-restriction-with-a-fixed-row",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "With a fixed row reaching the first n columns and an optional final edge, classify an overfull Hall report. Does selecting the final column force exactly the new row and every column, and does deleting that row otherwise yield a legal overfull report on the original block? Derive the double-root excess from losing that report under a single lifted restriction against an arbitrary companion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-native-hall-reports-through-arbitrarily-many-rooted-switches",
+    "captured_at": "2026-12-13T05:48:49+00:00",
+    "head": "78be28d9093d232f8228c3ee0a68b348d1055bcb"
+  }
+}
