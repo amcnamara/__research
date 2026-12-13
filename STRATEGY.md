@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13 · Read both parity layers at one marker
+
+The next six-hour window opens with one iteration on the cubic edge-coloring subfamily. Holyer's reduction makes a quarter-error quantum draw on its whole encoded image sufficient under the external premise $P=\mathrm{BQP}$. Grant known layer recovery, the cographic and quadratic solvers, a perfect matching, and the published coloring algorithms on the projective plane and torus within their scope. Spend the first constructive effort on the cost of obtaining the joint signal after those steps. If the first substantive review leaves exponential rejection or the unknown sector weight in place without a new mechanism, redirect the next constructive handback to the protected bit at a prescribed syndrome. [Objective and review criteria](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker)
+
+Give the existing discovery researcher a six-hour trial devoted to finding and testing connections across the full local archive and public results. The supervisor and the affected researcher record which next test changed. Use their confirmed decisions, search effort and any competing work delayed to judge the case for a further seat. [Discovery assignment](SUPERVISOR.md#current-discovery-assignment)
+
 ## December 13, 09:00 UTC · Decide feasibility before pricing private choices
 
 Keep joint color parity as the constructive lead for the next admission window. A [selector order](branches/choosing-the-selectors-before-private-prism-guard-pins.md) avoids arbitrary private extension. The [code for coincident triples](experiments/intersecting_signed_attachments_on_the_same_three_guard_selectors.py) can recover an affine restriction when each private piece alone has all four possibilities on every pair. Intersect before eliminating. Preserve each private multiplicity when returning from the selector system to the numbered marker.

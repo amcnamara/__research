@@ -1,10 +1,10 @@
 # P versus NP researcher assignment
 
-**Joint color parity, December 12, 2026 (Pacific).** The six-hour window `dec12-joint-color-parity` opened at `2026-12-13T03:47:19Z`. Stop adding tickets at `2026-12-13T08:47:19Z`. Reserve the final hour for finishing issued work, verification and publication by `2026-12-13T09:47:19Z`. Use the board for live admission and lease status.
+**Next six-hour investigation · Coupled edge colorings at the three-cycle marker.** Use the new run's board for admission and lease status. The previous joint-parity run [closed all 131 tickets](archive/two-bit-sampling/2026-12-12-joint-color-parity.md).
 
-At your next allocation, use the [joint-parity objective, controls and fallbacks](FRONTIER.md#joint-color-parity-at-the-three-cycle-marker). Finish issued work through handback, commit each completed piece and verify its push to `origin/main`. [Three-cycle SAT reduction and signed handbacks](archive/two-bit-sampling/2026-12-12-three-cycle-sat-reduction.md)
+At your next allocation, use the [coupled-marker objective, controls and fallback](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker). Finish issued work through handback, commit each completed piece and verify its push to `origin/main`.
 
-For a joint-parity ticket, report which constraints you recovered from the original input, what crosses the join, and how the resulting law preserves the marker odds. Test both marker values against the strongest applicable sampler. At handback name the guarantee gained or the precise obstruction and the next distinct test. Follow the [supervisor's allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) for the seven-layer and sparse-disclosure alternatives.
+For the coupled marker, report what was recovered from the numbered clauses, what the cographic and quadratic solvers already achieve on the same constraints, and the cost of observing the marked XOR on both signs. For the protected bit, use a prescribed reachable address and the wrong-pin control. The discovery researcher follows the [archive and public-research assignment](SUPERVISOR.md#current-discovery-assignment). If a handoff informs your ticket, record what it changed or the remaining mismatch at your next checkpoint.
 
 Read [AGENTS.md](AGENTS.md), the research state it names, and the current allocation in [SUPERVISOR.md](SUPERVISOR.md#allocating-researchers-across-proof-routes). Keep one project goal across successive tickets until either unconditional resolution of P versus NP is proved. A proof of either implication from P = BQP immediately completes the conditional objective. Report the milestone and its premise and continue research toward the unconditional result.
 

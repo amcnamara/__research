@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 · Cubic edge-coloring objective for the next window
+
+A retrospective through the `dd441a94` closeout combined the signed guard's equal-weight even triples with an older cubic coloring reduction. The resulting family alone is sufficient for the conditional objective if its sampler can be built. The matched primary controls have 904 names and 2,940 clauses each, with 36 and zero colorings. On the separate $K_4$ control, the default and six marked representatives passed the numbered services under both signs. The registered compiler supplies the finite-temperature step. A uniform efficient quantum draw remains open. The [worked retrospective](metrics/reuse-trial.md#two-binary-flows-at-the-three-cycle-marker) also records the two classical comparators and the trellis obstruction for the protected-bit fallback. The [next-window objective](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker) carries these findings forward from the completed run.
+
 ## December 13, 09:15 UTC · Joint color parity at closeout
 
 **All 131 handbacks are complete.** The [report](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) reconciles the seven researchers, including 26 linked checks. The closeout reviewed the evidence after the [09:00 pin](#december-13-0900-utc--recovering-guard-choices-before-private-pins) through `8f30315214c49c6f9cb71d98b1ee57e38063c0b1`. The hourly Lean search snapshots retain their original revisions.
