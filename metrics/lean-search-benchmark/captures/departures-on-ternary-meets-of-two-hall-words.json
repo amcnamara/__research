@@ -1,0 +1,13 @@
+{
+  "id": "departures-on-ternary-meets-of-two-hall-words",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a family of partial binary assignments, when all pair meets avoiding one orientation force equal reports, prove that connectivity of the departure incidence graph yields a single external report. Require conflicting assigned values on two fixed-sign representatives for exclusion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-missing-fourth-corner-before-six-aligned-hall-pairs",
+    "captured_at": "2026-12-13T07:36:41+00:00",
+    "head": "85d5e5523fba49ea89af760226bf1476ddda6cac"
+  }
+}
