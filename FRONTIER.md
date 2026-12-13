@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:04 UTC · Repeated terms in one count
+
+[The tension reductions](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md) price one use of each selected site. Test whether a shared integer with bounded repetitions can still reject the wrong trial on the same inputs. A candidate must retain a useful interval after scaling and use the same affine offsets as the numbered projections. The separate cluster reader already decides these inputs.
+
 ## December 13, 21:01 UTC · A line through one active selector point
 
 A score on a [random incident line](branches/distinguishing-a-line-through-a-live-public-selector-point.md) can start the search for an assignment. The split-pencil example uses public multiplicities. On materialized tables it duplicates direct search. A useful extension must obtain scores without constructing the full list of candidates, or separate a genuine solution from the mixed-source control.

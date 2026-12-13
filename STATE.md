@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:04 UTC · A hard certificate with an easy marker
+
+[Full and partial signed-row existence](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md) are NP-complete for two ordinary languages using the numbered matrix and a site tuple. All reduced inputs are reachable and protected. Fourteen combinations of cluster counts suffice to decide each marker. The four-clique partial test has 1,573 sites, no nonempty common signed direction and working marker decisions on both signings. This is a restriction on the certificate search.
+
 ## December 13, 21:01 UTC · A line through one active selector point
 
 A public [score on an ordered line](branches/distinguishing-a-line-through-a-live-public-selector-point.md) suffices for a verified pair when conditioning one random slot to be active for a genuine selector creates the required gap relative to field size. A constant gap for an odd sum of three powers can select only an invalid direction. The formula-only score remains missing in general.

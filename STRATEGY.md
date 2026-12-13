@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:04 UTC · Keep a count for each cluster
+
+[Project the same sites into both fields](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md#reading-the-bit-by-a-different-polynomial-test). Group simultaneous columns using one sign for all primes. Test each group's integer totals against the real capacity bound. When the product of the surviving list sizes is polynomial, check all combinations in both systems at once. This succeeds on the two graph reductions even when no signed row exists.
+
 ## December 13, 21:01 UTC · A line through one active selector point
 
 Use [signed eigenvalue multiplicities](branches/distinguishing-a-line-through-a-live-public-selector-point.md#a-score-before-verifying-a-matrix-leaf) as a scalar prediction when the characteristic polynomial splits into linear forms with enough mass on one solution. On explicit multiplication tables use direct eigenvector branching and raw validation. For conservative scalar rejections, first check the size of the common kernel. Above the root-count allowance by an inverse polynomial, enumeration already suffices.

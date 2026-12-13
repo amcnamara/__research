@@ -14812,3 +14812,13 @@ lean/ScalarRejectionRank.lean	947
 experiments/testing_active_scores_on_public_multiplication_tables.py	947
 decision/testing-weak-line-discrimination-before-the-first-public-pair	947
 passage/d93d89dc7c8dae82	947
+experiments/cluster_counts_before_a_common_signed_row.py	947
+experiments/check_cluster_counts_on_a_numbered_prescribed_matrix.py	947
+experiments/numbered_charge_projections_from_graph_tensions.py	947
+experiments/check_tensions_and_integer_lists_on_the_numbered_clusters.py	947
+lean/ClusterTensionSigns.lean	947
+experiments/named_direction_check_on_the_prescribed_matrix.py	947
+experiments/check_finding_the_tensor_scale_from_the_prescribed_rows.py	947
+branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md	947
+decision/signed-row-existence-on-the-actual-numbered-projections	947
+passage/089eef7520958e8e	947
