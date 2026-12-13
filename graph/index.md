@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Cancel common vacancies at one exceptional prism triangle](../branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md), family 947. Three layers give classical quarter-error sampling of both names with four surviving contacts and a path-determined mark. The graph may have degree six and a linear cut to forests.
+
 [All incident line scores](../branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) give a polynomial protected-bit reader at any fixed affine order on uniform reached inputs. Chain ties can erase a full field support and force a decline on both signs, with an explicit legal caller exposing the difference.
 
 [Two additional probes](../branches/which-local-probes-refute-a-binary-guard-switch.md) refute each wrong switch using thirty cell clauses. Independent component tables verify the simultaneous price, disappeared bits and signed prefixes.

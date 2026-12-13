@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:30 UTC · Four orbits at the exceptional triangle
+
+[Cancellation of shared requirements](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) yields a polynomial classical sampler with error below 0.24923 for the two physical names whenever the exceptional state and open paths determine their XOR and meet at most four surviving closed orbits. Degree six and arbitrary cuts are allowed. At five distinct roots the earlier conditional count transfer applies. A tap that reads an additional free closed choice is a separate question.
+
 ## December 13, 07:28 UTC · Typical syndromes on the full affine print
 
 [Weighting all incident lines](branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) gives a deterministic protected-bit reader at each fixed order. At order 20 the guaranteed bad fraction is at most $2^{-0.00025833N}$ for large instances. The same-family uniform caller has exponentially small trace error. A separate, high-entropy caller forces a wrong relative sign.

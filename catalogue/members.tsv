@@ -14061,3 +14061,10 @@ experiments/check_incident_affine_prism_votes.py	947
 branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md	947
 decision/decode-affine-line-samples-by-reweighting-all-incident-votes	947
 passage/c09ebf23d4db9f72	947
+branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md	947
+experiments/four_closed_orbits_at_one_measured_prism_triangle.py	947
+experiments/check_vacancy_ratios_at_four_prism_orbits.py	947
+experiments/check_the_two_prism_names_touching_four_closed_orbits.py	947
+lean/SymmetricPrismVacancies.lean	947
+decision/cancel-common-orbit-vacancies-at-the-exceptional-prism-marker	947
+passage/12a05723758a57e0	947

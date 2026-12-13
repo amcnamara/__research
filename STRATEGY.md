@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:30 UTC · Use a common graph for each pair of requirements
+
+[Delete the common vacancies first](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) and bound the two short products by three layers of ordered conditioning. Sum first against one fixed key, then take reciprocals and sum again. This keeps one factor below nine across both entire sectors. Separate absolute mass estimates can lose the desired accuracy on the same inputs.
+
 ## December 13, 07:28 UTC · Sweep confidence before charging repeated positions
 
 [First bound the cost of overlapping lines](branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) by the second factorial moment. Tilting the physical word distribution and using the tangent to binary relative entropy shows what failing every chain margin costs. The tilt appears only in the proof. The deterministic decoder uses integer comparisons throughout.
