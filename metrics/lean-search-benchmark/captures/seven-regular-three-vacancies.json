@@ -1,0 +1,13 @@
+{
+  "id": "seven-regular-three-vacancies",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For an exposed edge with nonnegative masses A,B,C,D before enforcing the conflict, R=4/5, S=58^3/(58^3+43^3), Q=A+R(B+C)+R^2 D, p=(A+R C)/Q, q=(A+R B)/Q, b=(A+S C)/(A+R B+S C+R S D), t=S/R, prove (A+B+C)/Q=(p+q+(R-2)(b(t+(1-t)q)-t p)/(1-t))/R. Show this expression is 30-Lipschitz in the sup norm over three approximate vacancy probabilities. Recover p from an uncapped marginal to additive 5ε/4. Include A>0 and the all-vacant contribution.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts",
+    "captured_at": "2026-12-13T05:43:57+00:00",
+    "head": "12aabc94679da7c5b57929845089849026b2c777"
+  }
+}
