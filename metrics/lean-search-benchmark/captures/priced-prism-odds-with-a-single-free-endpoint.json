@@ -1,0 +1,13 @@
+{
+  "id": "priced-prism-odds-with-a-single-free-endpoint",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem normalize (Z D : ℝ) (hz : 0 < Z) (hd : 0 ≤ D) :\n    let a := Z^46\n    let b := Z^10 * (Z^6+D^6)^6\n    let c := Z^41 * D^5\n    let d := Z^5 * D^5 * (Z^6+D^6)^6\n    let u := D/Z\n    let t := u^5*(1+(1+3*((1+u^6)⁻¹)^6)⁻¹)\n    (3*c+2*d)/(3*a+b+3*c+2*d) = t/(1+t)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-seven-path-contacts-with-one-closed-prism-target-untouched",
+    "captured_at": "2026-12-13T19:17:13+00:00",
+    "head": "1e79323e0eef2efd42f98b89ba62a27c4bfae66f"
+  }
+}
