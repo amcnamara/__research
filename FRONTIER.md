@@ -798,6 +798,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13 UTC.** [The independent syndrome check](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) permits missing scalar rows and valid but spurious matrix answers, including a nonzero alternating matrix at the zero form. A rank-one difference agrees at eight of sixteen positions, defeating the four-position bound for legitimate differences. The outstanding SAT step is how to recover reliable rows when the diagonal is unknown and large.
+
 ## December 13, 04:12 UTC · What remains after restoring measurement order
 
 [Numbered acquisition](branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) at `10060b73` recovers the endpoints, shared colors, polarity and multiplicity for the calibrated three-cycle family. Rerunning the packed signed inputs through `69440961` verified both orientations of the controls, including zero marked ground mass. The next question is how accurately the two output names can be sampled on a routed conflict graph even when exact counting by pendant and twin removal stops. The arbitrary three-cycle question remains open.

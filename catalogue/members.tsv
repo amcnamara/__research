@@ -13523,3 +13523,9 @@ experiments/check_distant_marker_switch_with_the_measured_prism_bundles.py	947
 lean/MarkedColorJoin.lean	947
 decision/joining-shared-color-parities-at-both-values-of-the-prism-marker	947
 passage/7382eae671e2821c	947
+branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md	947
+lean/PrismSyndromeAnchorFilter.lean	947
+experiments/check_anchor_filters_on_hostile_prism_slices.py	947
+experiments/check_a_majority_of_misleading_prism_syndrome_layers.py	947
+decision/filtering-transposed-syndrome-lists-when-most-layers-are-wrong	947
+passage/93d4bd20ea608023	947

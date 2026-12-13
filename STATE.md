@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:18 UTC · When most syndrome layers are wrong
+
+[The complete regular matrix](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) gave 14,128 incorrect dense votes and 2,494 correct ones on either sign. Independent elimination recovered minima 158,567 and 141,287, so only the minority sign met the budget. The two-stage decoder also admits a deterministic affine search for each fixed dense relative radius below \(9d^3/8\) on its zero-diagonal space, granting the scalar lists. The general SAT diagonal remains unrestricted.
+
 ## December 13, 04:18 UTC · Exact marker weights after identifying two routed colors
 
 [Joint color parity](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) admits an exact classical exterior sampler from the measured numbered clauses when a short boundary tree is available or the two routed colors reduce by pendant and twin operations. In a connected clique family, four distant color labels change the ground marker probability from at most \(3/8\) to at least \(8/9\) while the same default survives. Explicit boundary width and all three independent color ranks grow. Both full 18-block layouts gave \(2/3\) versus zero after the signed inversion, with thermal uncertainty below \(2^{-2000}\). The unrestricted conditional objective stays open.

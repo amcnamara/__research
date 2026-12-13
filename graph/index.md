@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The affine anchor proof](../branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) uses the symmetric zero-diagonal contraction bounds and scalar lists, then selects a simultaneous score filter from a pairwise independent family. The regular decoder's full distance test rejects a wrong majority of locally certified answers.
+
 [Joint color parity with labelled multiplicities](../branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) uses the [numbered quotient](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) and the [Lean joint sum](../lean/MarkedColorJoin.lean). Two routed colors can collapse many boundary rows to weighted independent-set flags. The acquired clique example changes marker odds at a distant edit even with linearly many independent checks in each projection. The exact algorithm requires a small boundary or an accepted reduction of the conflict graph.
 
 [Draw joint rotations across a decorated torus](../branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md), family 947. A disjoint permanent cover preserves both marker weights despite large exact boundary tables. All-equal nominations on one shore preserve the SAT marker. The coordinator's [separate-proposal control](../branches/separate-proposals-on-a-colored-matching-ring.md) charges complete proposed choices and pointwise positive estimates.

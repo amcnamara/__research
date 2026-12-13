@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:18 UTC · Retain candidates by simultaneous agreement
+
+[The affine position test](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) needs enough guessed truths to reduce the total number of wrong survivors below the agreement gap. A single score pass then recovers the listed truths. Wrong matrices must still belong to their own checked spaces. Keep the final full-word minimization even when nearly every layer decodes to one sign.
+
 ## December 13, 04:18 UTC · Keep multiplicities when identifying rotations
 
 On [two routed colors](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md), equate missing-corner flags around their observed cycles. Co-nomination merges two flags and doubles the inactive weight. Distinct nominations give a conflict. Pin the marked rotation’s incident values and divide by the number of its local alternatives. Exact pendant and twin reductions can then preserve both original masses even when the explicit joint parity boundary is large. At a general conflict graph isolate the cost of estimating the event that both flags are absent.
