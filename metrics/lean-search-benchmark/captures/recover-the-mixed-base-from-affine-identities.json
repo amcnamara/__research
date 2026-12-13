@@ -1,0 +1,13 @@
+{
+  "id": "recover-the-mixed-base-from-affine-identities",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "F is a field, V a module over F, r x : V →ₗ[F] F is evaluation on a word x : X. Columns j : J give coordinates a x j including the constant. Use Submodule.span and Submodule.span_le, LinearMap.ker and Finset.mul_sum to prove that coefficient vectors of families s : J → V with ∀ x, ∑ j, a x j * r x (s j) = 0 span the hidden hyperplane ker b. Generators g of ker b admit an annihilator scalar row with some entry one. On the rejected points r x = b and the affine evaluation vectors span.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-mixed-filter-without-a-linear-pfaffian-certificate",
+    "captured_at": "2026-12-13T22:17:29+00:00",
+    "head": "87992aaeb4b3b0d36f28a27995b829bbe1ad6e54"
+  }
+}
