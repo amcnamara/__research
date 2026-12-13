@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:04 UTC · One caller at exponential accuracy
+
+[One fixed short-history superposition](branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md) and two ordered private disclosures suffice for the SAT transfer. For any fixed $c>0$ the family can be chosen so that uniform accuracy $2^{-cN}$ is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. The common prefix and written inverse operations matter. Dephasing the index or permitting a final-channel simulation leaves exact polynomial constructions.
+
 ## December 13, 06:59 UTC · Exact sector sizes from competing path bounds
 
 [Ordered interval elimination](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) counts both marked sectors and unpacks any selected rank in polynomial bit time with $O(\log n/\log\log n)$ exceptional paired triangles and a computed cut of $O(\log n)$ orbits. The remainder is a forest with at most one path per tree and arbitrary degree. The thermal sampler on the measured frame is then exact in expected polynomial time.

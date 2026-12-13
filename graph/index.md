@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[One fixed caller](../branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md) suffices at exponential accuracy for the forced SAT transfer. The retained history index stays coherent and external. A measurable test of the full register costs the square root of the selected mass.
+
 [Count and unrank the open paths of measured prism triangles](../branches/counting-switch-positions-by-their-first-tight-prism-bounds.md), family 947. First tight bounds give exact integer counts in growing dimension. One-path forest weights preserve the original multiplicities.
 
 Family 040. [One common switch on a Hall cube](../branches/a-common-switch-on-three-hall-blocks.md) gives exactly $17+3m+t$ runs. The side-20 and side-25 programs both cross to six shared NOTs and their four completed SAT words pass.

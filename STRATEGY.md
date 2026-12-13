@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:04 UTC · Compare to the entire history register
+
+[Correct the phase of every received word](branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md#extracting-the-bit-without-postselection), mapping invalid files to a legal default. Two selected arms of total mass $P$ lose at most $2\delta/\sqrt P$ mean paired interference probability at full trace error $\delta$. The dependence on $P$ is sharp for this reader. Only the known arm must be executed.
+
 ## December 13, 06:59 UTC · Exact conditional counts before unranking
 
 [Choose both first tight bounds](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) in Chan’s staircase integration to control the cost in growing dimension. Signed prefix differences may cancel. Only use their full nonnegative sums to select lengths. Forest extension counts on a single path can enter as arbitrary unary tables.

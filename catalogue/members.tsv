@@ -13983,3 +13983,8 @@ experiments/check_signed_prefix_counts_on_measured_prism_paths.py	947
 lean/FirstPrismPathBounds.lean	947
 decision/count-and-unrank-the-open-paths-of-measured-prism-triangles	947
 passage/f4eca16c8cb1b62c	947
+experiments/check_one_uniform_caller_at_the_affine_prism_cut.py	947
+lean/OneCallerCharacter.lean	947
+branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md	947
+decision/extract-the-protected-sat-bit-from-one-coherent-history-caller	947
+passage/a608734e1de6014f	947

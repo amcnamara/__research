@@ -214,6 +214,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 07:04 UTC · Count possible pairs at a fixed order
+
+[The caller test](branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md) benefits from large translated packets. For a fixed code order, count all reached syndromes whose translate by the public target is also reached, even when the two short representatives can be chosen independently. Compare the resulting ceiling with the earlier simultaneous physical shifts.
+
 ## December 13, 06:55 UTC · Test one uniform caller
 
 [The two broad sign comparisons](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) can occupy exponentially small fractions of the full ball of short schedules. Test whether one fixed public superposition of schedules already suffices to extract the SAT bit from very accurate private disclosures. Keep the caller's ordered record external and charge conditioning on both selected arms.
