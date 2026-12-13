@@ -31,7 +31,8 @@ def proper(n,formula,seed=1338):
     return printed(sites,charts,lambda token,j:token<k,seed)
 
 
-def printed(sites,charts,rule,seed):
+def printed(sites,charts,rule,seed,*,side=10):
+    assert side>=4 and side%2==0
     rng=Random(seed)
     m,k=len(sites),len(sites[0])
     first=7+m*k
@@ -39,7 +40,7 @@ def printed(sites,charts,rule,seed):
             for r in product(range(2),repeat=3) if any(r)]
     rows=header+[(-1,2,3),(1,-2,3),(-2,3,4),(-6,3,4)]
     for q,s in charts:
-        h=10
+        h=side
         while h*h//2<len(s):
             h+=2
         p=Demands(0,h,40+4*(m*k).bit_length(),1,spread=len(s)-2)

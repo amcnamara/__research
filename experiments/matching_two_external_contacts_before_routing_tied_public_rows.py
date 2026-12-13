@@ -86,6 +86,65 @@ def ports(model):
                 yield Port(model,vs,entry)
 
 
+def routed(port):
+    """Sufficient certificate from the recovered edges. Other ports may work."""
+    try:
+        _route(port.ordinary.copy(),set(port.entry.values()))
+        return True
+    except (KeyError,ValueError,StopIteration):
+        return False
+
+
+def _route(g,slots):
+    count=len(slots)
+    check(count>=3 and count%3==0)
+    check(all(y<0 and y in g for y in slots))
+    check(all(g.degree(x)==(2 if x in slots else 3) for x in g))
+    if count==3:
+        check(len(g)==5 and all(set(g[x])==slots for x in set(g)-slots))
+        return
+    d=2 if count%2==0 else 3
+    check(count%(3*d)==0)
+
+    def step(pair):
+        a,b=pair
+        left=set(g[a])
+        check(a!=b and len(left)==2 and left==set(g[b]))
+        arms=[next(iter(set(g[x])-{a,b})) for x in left]
+        check(len(set(arms))==2 and all(g.degree(z)==3 for z in arms))
+        g.remove_nodes_from(left|{a,b})
+        return set(arms)
+
+    by_neighbors=defaultdict(set)
+    for v in slots:
+        by_neighbors[frozenset(g[v])].add(v)
+    first=[step(pair) for pair in by_neighbors.values() if len(pair)==2]
+    check(d*len(first)==count)
+    if d==2:
+        bundles=first
+    else:
+        singles=[next(iter(pair)) for pair in by_neighbors.values() if len(pair)==1]
+        check(len(first)==len(singles))
+        bundles=[]
+        remaining=set(range(len(first)))
+        for v in singles:
+            (i,w),=[(i,u) for i in remaining for u in first[i]
+                    if set(g[v])==set(g[u])]
+            remaining.remove(i)
+            other,=first[i]-{w}
+            second=step((v,w))
+            contact,=[u for u in second if set(g[u])==set(g[other])]
+            last=step((contact,other))
+            bundles.append(last|(second-{contact}))
+    children=list(nx.connected_components(g))
+    check(len(children)==d)
+    for vs in children:
+        check(all(len(b&vs)==1 for b in bundles))
+        incoming=set.union(*bundles)&vs
+        check(len(incoming)==count//d)
+        _route(g.subgraph(vs).copy(),incoming)
+
+
 def direct(model,trace=None):
     """Try every recognized port. No old subset enumeration on failures."""
     if not model.all_or_none:
