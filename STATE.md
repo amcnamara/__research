@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 23:00 UTC · One verified assignment among exponentially many hidden choices
+
+[The trigger test](branches/one-public-word-from-hidden-trigger-products.md) recovers a hidden affine slice from signed triples when two or more controls each impose all its equations. A satisfiable slice covered by the earlier binary reader gives both public addresses. A growing family has no affine 2-CNF chart, every nonzero mask needs rank at least $h+2$ for $h$ controls, and even the complete list of true words is exponential. Both signs passed through 91,850 clauses. The unrestricted public pair problem remains open.
+
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
 
 [Extending the evaluation space](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md) enumerates all words on the recognized signed inputs with a hidden binary clause base and a fixed number of mixed quadratic filters in time polynomial in the input length and the output count. With a polynomial cap the clock is polynomial on both outcomes. On the growing family the number of qualifying words can be polynomial even when every nonzero affine identity mask has growing rank. The reader returned all 70 assignments on 11,480 and 13,272 signed clauses. No unrestricted first-pair algorithm follows.

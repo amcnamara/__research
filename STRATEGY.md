@@ -1,5 +1,7 @@
 # Research strategy
 
+[Recover the assignment that an entire hidden control group imposes](branches/one-public-word-from-hidden-trigger-products.md#recover-the-space-of-constrained-forms). Close the transposed polar preservers under composition and split their actions on successive layers of the Jacobson radical. Maps killing the preceding layer remove the ambiguity of a lift. On each proposed span of constraints, restrict until the affine differences can all be expressed by the polar maps. Every section then has the intended common left eigenlabel on the correct span.
+
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
 
 [Compress the prefix of each product](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-projection-through-a-product-cut) in the known space of evaluations through degree d minus one. For one filter, four extra variable positions cover all exchanges and allow recovery of the next degree by elimination. The proof prices the temporary columns, including 45,270 for a 76-word control. Two extra degrees are sharp for the static span.

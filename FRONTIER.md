@@ -1,5 +1,7 @@
 # Research frontier
 
+[The active slice](branches/one-public-word-from-hidden-trigger-products.md) can be found without any separating mask even at growing identity rank and exponential solution count. When only the inactive controls are viable, a six-variable quadratic leaves 28 words and the new reader can decline. The earlier small-rank counter covers that example. Finding a public word when every recovered restriction fails and the remaining polar rank is large is still open.
+
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
 
 [A fixed public ordering](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#a-growing-separation-in-the-supplied-order) forces the older full monomial table to exceed every polynomial size for each fixed degree, even with polynomially many actual words. The new computation can still require exponential time when the accepted count itself grows exponentially. Seek a first word without building the entire evaluation space. The unique-word controls also require more than a promise on the number of solutions.

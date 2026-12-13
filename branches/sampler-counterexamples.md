@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Exponential output and high rank can coexist with an easy first assignment](one-public-word-from-hidden-trigger-products.md#why-a-short-list-of-equation-masks-can-miss-every-choice). With $h$ controls and $h$ additional pairs, there are $61\cdot3^h+2^h-1$ words in $8+3h$ primary bits. A uniform primary trial has exponentially small success. The minimum affine identity rank is $h+2$. A common slice fixes all old bits and leaves the controls free.
+
 [Odd cycles force arbitrarily long rejection sums](reading-a-mixed-public-equation-from-affine-support-identities.md#when-three-summands-are-insufficient). With all pairs off the cycle forbidden and the sum of the edge products as the filter, exactly the edges are rejected. An odd sum reaching a true word has to use the full rim after cancellations. The original class reader already gets a word here.
 
 [Removing any one equation restores the obstruction](affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#a-family-defeating-every-indexed-omission). In the displayed origin convention each omitted span regenerates the full closure. Every indexed search keeps choosing the feasible zero while the remaining preserver loses its common kernel. The full affine dependencies give a verified word. Reversing choices can change the earlier result.

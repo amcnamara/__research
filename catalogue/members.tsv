@@ -15264,3 +15264,11 @@ experiments/forcing_large_staircases_on_a_short_public_word_list.py	947
 lean/PaddedMacaulayProducts.lean	947
 decision/enumerating-mixed-public-words-by-extending-low-degree-evaluations	947
 passage/51247d32103bad84	947
+branches/one-public-word-from-hidden-trigger-products.md	947
+experiments/recovering_public_patterns_for_hidden_trigger_products.py	947
+experiments/growing_product_conditions_with_a_hidden_free_choice.py	947
+experiments/check_ambiguous_directions_of_a_hidden_trigger_space.py	947
+experiments/trace_obstruction_to_a_binary_chart_for_hidden_triggers.py	947
+lean/SeparatingHiddenTriggers.lean	947
+decision/recovering-a-public-word-from-many-hidden-triggers-without-a-separating-mask	947
+passage/3f87108bcf2a1c8f	947
