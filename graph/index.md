@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Read variable assignments under odd public prefixes](../branches/reading-the-variable-word-at-odd-public-selector-prefixes.md), family 947. A failed word gives three odd children. The first-rank threshold is sharp at 39 for order twenty. One branch also succeeds at a fixed high-density start where all linear contractions fail to yield rank one.
+
 [The centered scalar audit](../branches/a-selector-on-either-side-of-the-centered-public-cut.md) connects the repeated-symbol test to the centered list on the public quarter budget.
 
 Family 947. [Crossed signed counts](../branches/one-signed-count-among-crossed-modular-relations.md) recover one common orientation at growing rank. Even after independent pool reversals leave token clauses intact, the combined field comparisons determine a single signed sum up to complement. Both membership checks and the real interval are necessary.

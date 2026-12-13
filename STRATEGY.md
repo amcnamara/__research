@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:54 UTC · Charge the odd sectors of a violated clause
+
+[Read the variable marginals](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) and check the assignment directly. Each failure supplies three distinct odd records and lowers first-axis rank by at least two on the next step. Disjoint prefix indicators bound the ranks across larger cuts. Record priority or a coded contraction can still succeed where simple branching fails.
+
 ## December 13, 20:50 UTC · Check the centered selector when maximal symbols do not suffice
 
 [The centered scalar audit](branches/a-selector-on-either-side-of-the-centered-public-cut.md) certifies the interpolation budget by $2048Q$ under the published Parseval charge. A compact polynomial can replace the matrix solve whenever its own weighted degree fits.

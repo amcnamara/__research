@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:54 UTC · Read a literal word before demanding rank one
+
+[Odd-prefix extraction](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) at order twenty succeeds on a normalized public table with first-axis rank below 39 or middle rank below 59049. Nineteen three-state cells attain the first failure rank. On 262144 cells with a different set of permitted records, one branch succeeds despite impossibility of all eighteen-step rank-one contractions on that start. No rule yet supplies a successful start on every satisfiable input.
+
 ## December 13, 20:50 UTC · Check the centered selector when maximal symbols do not suffice
 
 [The centered scalar audit](branches/a-selector-on-either-side-of-the-centered-public-cut.md) forces the soft interpolation path on both sides of the centered cutoff. The same root gives scores 4128 and 4130 around 4128.768 after a single balanced exchange.

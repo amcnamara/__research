@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:54 UTC · A public tensor can give a word after its rank-one test fails
+
+[Odd prefixes](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) give a uniform sufficient rank criterion. The first-rank guarantee ends exactly at $2d-1$. Public cell recognition already solves the examples by a different method. Any general use needs to show how the public formula yields a good start or why a verified assignment survives other ranks.
+
 ## December 13, 20:53 UTC · Flexible pilot on affine restrictions
 
 **Heat and momentum baseline.** Give 7f81 `testing-random-affine-buckets-for-a-first-public-selector` at the next ordinary handback. The [field test](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md#a-common-diagonal-with-many-different-witnesses) now supplies independent false choices on the same public input. Grant [Valiant and Vazirani, Theorem 1.1](https://ics.uci.edu/~vazirani/ValVaz.pdf#page=3) on randomized reduction to unique solutions. The missing guarantee is simultaneous retention of a real solution and an enumerable diagonal projection after imposing the whole bucket through every slot of one tensor. In five active minutes compare both counts on the bounded genuine family and a small positive control. Inverse-polynomial joint success could feed [the two verified calls](branches/verifying-a-public-pair-without-a-supplied-lift.md). An exponential upper bound retires this bucket rule. Isolation alone leaves the test open.

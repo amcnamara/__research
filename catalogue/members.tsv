@@ -14789,3 +14789,9 @@ experiments/check_the_soft_list_at_the_public_chain_threshold.py	947
 lean/CenteredSelector.lean	947
 decision/a-selector-on-either-side-of-the-centered-public-cut	947
 passage/a299e4f8781939e9	947
+branches/reading-the-variable-word-at-odd-public-selector-prefixes.md	947
+experiments/odd_prefixes_on_public_sat_selector_moments.py	947
+lean/OddSelectorLeaves.lean	947
+experiments/check_odd_prefixes_before_generating_a_public_pair.py	947
+decision/read-the-variable-word-at-odd-public-selector-prefixes	947
+passage/9f2e5ca644a907c6	947
