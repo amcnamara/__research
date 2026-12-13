@@ -1,0 +1,13 @@
+{
+  "id": "noisy-viability-with-a-shifted-thermal-reserve",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let z and p be real numbers with 0<z, z≤p, p+z≤1. Let b be a mass in (0,1], u the independent pilot error in [0,1], v in [0,1] satisfying b*z*v=u. Let x be a wrong guess's chance of returning the first outcome in [0,1]. Show p+z*(p-x) is in [0,1] and mixing that result with p at rate (1-b)*v in the rare b arm exactly corrects the pilot law (1-u)*p+u*x. Also prove a trial of weight z from the marked hot output added to the marked floor and removed there preserves all normalized outcome weights.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/correcting-a-noisy-viability-bit-at-the-merged-serial-prism-marker",
+    "captured_at": "2026-12-13T19:53:05+00:00",
+    "head": "46d7b415fed0079d483946631a07e9abd437fa36"
+  }
+}
