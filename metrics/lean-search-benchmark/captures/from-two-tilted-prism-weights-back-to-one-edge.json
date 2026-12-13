@@ -1,0 +1,13 @@
+{
+  "id": "from-two-tilted-prism-weights-back-to-one-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For bins a,b,c,d at one deleted edge, assume d≤min(a,b,c) and a>0. A seven-vertex replacement has mass A=11a+8b+8c+6d and B=7a+5b+5c+4d at its spine vacancy and occupation. Prove 2A−3B=a+b+c, 5/8≤B/A≤7/11, and the log error of 2−3t is at most 21 times log error in t in that interval.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/removing-exterior-bridges-at-the-mean-four-prism-calibration",
+    "captured_at": "2026-12-13T19:57:01+00:00",
+    "head": "318a90a884cda82c4de5302ec1715a280fa23da5"
+  }
+}
