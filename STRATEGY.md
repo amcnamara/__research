@@ -1,5 +1,15 @@
 # Research strategy
 
+## December 13, 20:00 UTC · Pay for the first address
+
+**Redirect at handback under [the 20:06 UTC allocation](FRONTIER.md#public-address-pairs-and-a-shared-integer-demand).** The [archived verifier](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md#a-decision-transfer-on-the-same-print) covers nearly every pair conditional on having two reachable endpoints. [Even a uniform reachable address](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) can lose exponentially on the second endpoint. Credit no success probability for conditional coverage alone.
+
+From a public formula build the original forced two-promise print and shift, then pay for every attempt to produce an address accepted at both ends. If every YES has unconditional probability at least $1/q(n)$, then $\lceil q(n)\ln 3\rceil$ independent polynomial-clock attempts suffice. NO has no accepted pair. This gives SAT in RP classically or BQP quantumly. The latter implies $P=NP$ under the external premise $P=\mathrm{BQP}$. Neither the producer nor either project milestone has been proved. Keep a proposal if it removes the hidden input on a growing family. Park a rule that needs a short lift, a known witness or exponentially rare conditioning. Check the negative clock even on rejected proposals.
+
+**Combine the two congruences only after recovering their support.** Test equality of numbered coefficients including offsets and complements, then bound one sum by both token capacities. A common interval with no compatible integer rejects the tested sign. Without a certified common expression, retain both signs. Use the free fourteenth demand as a false-rejection check. The precise new bottleneck is acquisition from numbered data.
+
+Only [distance eight](branches/path-contacts-at-the-eighth-prism-layer.md) in the actual guarded SAT image remains funded for prism sampling. Require a printed embedding with both sectors and the original multiplicities. A necessary invariant violated under every allowed relabeling closes that embedding alone. Hold additional Hall cases until an argument covers all choices or changes another conclusion.
+
 ## December 13, 20:11 UTC · Keep a common transcript while moving the defects
 
 [Reserving every demand in a touched row](branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md#responding-before-the-next-question-is-known) lets the responder repair changed demands inside the two remaining large components. One can answer before knowing which graph or auxiliary record will be opened next. The witnesses over the two fields agree on that transcript and can disagree on unrevealed totals.
