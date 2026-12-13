@@ -52,3 +52,42 @@ For each of the ten port pairs join the first tap names by one added measured XO
 These are complete costs over 389,310 registered stars, using the ordinary measured reference draw and the existing spin-preserving repair. Those routines already handle this width. The received matching reader rejects the dangling ports. The sampled-current computation above operates on the projected table. The open operation is recognition and lifting on a growing graph, including the multiplicity of each allowed value. This test gives no unrestricted sampler or P versus NP implication.
 
 A separate [signed twin-chain control](deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md#how-many-monotone-current-observations-suffice-on-a-chain-of-twins) at c2efe32f tests a single observable across inputs. Its two controllable source weights reverse the direction of monotonicity. On both formats the equality probabilities are 513/545, 48/305, 48/305 and 129/145. The parent proves sharp orders for fresh monotone queries on that chain, where reading the signs directly already solves it. Our common-table obstruction allows mixed parameter changes but requires consistent products across queries.
+
+## Growing graphs given projected tables
+
+Allow arbitrary graphs of these two-gate blocks. At a vertex use one common polarity for all incident block inputs. In each block reserve the other two leaves and the shared gate port privately. The source-chain factor per assignment cancels. Thus the ground primary law is a product of the \(M_s\) and optional unaries. The [rational implementation](../experiments/mixed_signed_prism_block_ratios.py) also takes more general tables under this sufficient check.
+
+1. Input nonnegative rational weights, a list of pins and all ordered edge entries. Charge pins at their actual value. Absorb pin-to-site factors and loop diagonals into the unaries and multiply parallel edges entrywise, transposing to one orientation. Retain all scalar factors. An isolated site is allowed.
+2. At each residual site require \(0\le w_1\le w_0\) and put \(\lambda=w_1/w_0\). Zero total unary or zero fixed scalar certifies empty support. For every remaining pair require
+\[
+ W=\begin{pmatrix}A&b\\ c&d\end{pmatrix},\qquad
+ b,c>0,\quad A\ge2\max(b,c),\quad 0\le d\le\min(b,c).
+\]
+   This condition survives transposition and entrywise composition. The all-vacant word now certifies feasibility. When eliminating a site pinned to zero, multiply its neighbor's activity by \(b/A\). For a pin to one use \(d/c\). These ratios stay at most one. In the latter case the all-vacant scalar of the remainder includes the eliminated activity and \(c/A\) per incident edge, relative to its previous value. A failure of the input inequalities means this algorithm gives no guarantee.
+3. Write \(R_v\) for occupied mass divided by vacant mass. In the graph without \(v\), replace each incident row zero by row one, one at a time. Immediately before dividing the two partition sums for edge \(i\), omit that factor, keeping earlier edges as row-one unaries and later ones as row-zero unaries. If \(R_i\) is its endpoint ratio in that hybrid, telescoping gives
+\[
+ R_v=\lambda_v\prod_i f_i(R_i),\qquad f_i(x)=\frac{c_i+d_i x}{A_i+b_i x}.
+\]
+   Each missing endpoint ratio is a recursive call on fewer vertices. The hybrids include all conditioning on a cycle. The all-vacant assignment remains available in each hybrid. This identity does not assume independent neighbors.
+
+On \([0,1]\), \(0<f_i\le 2/3\) since \(c_i\le A_i/2\), \(d_i\le b_i\) and \(b_i\le A_i/2\). If the derivative is nonnegative its magnitude is at most \(d_i/A_i-(d_i/A_i)^2\), using \(b_ic_i\ge d_i^2\). Otherwise it is at most \(b_ic_i/A_i^2\). Both bounds are at most \(1/4\). Consequently the sum of absolute partials at degree \(m\ge1\) is at most \(D=(m/4)(2/3)^{m-1}\). This also proves \(R_v\le\lambda_v\).
+
+Charge each recursion edge \(B=\max(1,\lceil\log_2 m\rceil)\) levels. Then \(2^B\le2m\) and
+\[
+ 2^B D^2\le m^3(4/9)^{m-1}/8\le1.
+\]
+Check \(m=1,2,3,4\), then use \(4(m+1)^3\le9m^3\). [CenteredPrismProducts.branch_truncation](../lean/CenteredPrismProducts.lean) proves the cleared arithmetic for all positive degrees. Lean 4.19.0 with --trust=0 -DwarningAsError=true reports only propext and Quot.sound for both public declarations. The analytic estimate and recursion argument here are mathematical proofs outside Lean.
+
+With level budget \(L\), use zero at exhausted nonleaves and exact activities at isolates. By induction the absolute error is at most \(2^{-L/2}\), since one step multiplies the maximum child error by at most \(D\), even when the next budget is negative. An upper bound below that tolerance permits early zero. The implementation uses \((2/3)^m\) and optionally the product of the endpoint maxima on \([0,\lambda_i]\), since all hybrid factors reduce activities. The positive-budget nodes at a given charged depth \(h\) number at most \(2^h\), by passing at most \(2^{-B}\) of the parent weight to each child. Including overshoots gives \(O((1+n)2^L)\) nodes for \(n\) sites. A path introduces polynomially many unary products of input rationals. Each fractional linear transform needs only the bit length of its child's numerator and denominator (their maximum), plus the table bit size and a constant, by clearing denominators first. Products add these bit bounds. Exact rational arithmetic therefore costs polynomial time in the displayed size and tree size.
+
+For \(0<\epsilon\le1\) and \(n>0\), take \(L=2\lceil\log_2(2n/\epsilon)\rceil\). Successively pin zero and multiply the original all-vacant weight by each \(1+\widehat R_v\). The absolute log error is at most \(\epsilon/2\), giving relative error at most \(\epsilon\). To draw, successively pin according to \(\widehat R_v/(1+\widehat R_v)\), rounded down to \(L/2\) fair bits. The map is 1-Lipschitz. Each of the two errors per step costs at most \(\epsilon/(2n)\), hence total variation at most \(\epsilon\) by sequential coupling. Zero probabilities stay zero. Empty graphs are exact. For the original \(M_s\), sample the private fillings locally after this step. This proves deterministic approximate counting and fixed-budget approximate sampling on the supplied class. Exact expected-time refinement is a separate test by 3033.
+
+[Finite checks](../experiments/check_mixed_signed_prism_block_ratios.py) compare the actual rounded tape at every reachable leaf with direct enumeration, including reversed parallel entries, loops, a biased isolate and pins. The 136 nonempty cases had 1,032 rounded leaves, worst TV \(267369/8888320\) at tolerance \(1/8\), 698 inexact messages among the short-budget probes and exact counts at the requested precision. Eight inconsistent pins had zero mass. Reversing the table without changing the common frame, or allowing excess residual activity, can leave the certified class.
+
+For an even core \(n\), make a clique with aligned edges within each half, opposite signs across halves, and one new private opposite edge per core vertex. The width is at least \(n-1\). Occupied core sites lie on a single side. A vacant core vertex has three pendant completions and an occupied one has one. Thus
+\[
+ Z=2^{\binom n2}3^n+2\sum_{j=1}^{n/2}\binom{n/2}j 2^{\binom{n-j}2}3^{n-j}.
+\]
+The most likely primary atom has probability at most \((2/3)^n\), despite the all-vacant word being feasible. At \(n=6,10,16,32,64\), relative errors were below .000644 for tolerance \(1/16\). The last typed graph has 2,080 edges and returned 23 occupied sites in a legal word. Symmetry already gives a direct count here. The general recurrence needs no such symmetry.
+
+**Acquisition still due.** The input of this last algorithm contains weights and the common orientation. A numbered receiver must find the hidden two-gate grouping or a substitute factorization, keep the multiplicity of every boundary state, orient all incident entries consistently, and restore private choices, shore probabilities and every unobserved name. A projection that discards the shared port cannot accept an arbitrary further attachment there. Hard exact-one circuits are outside the premise.
