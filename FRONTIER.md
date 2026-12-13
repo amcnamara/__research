@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:12 UTC · Count through the unused rotation
+
+[Opening a proper induced component](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) resolves the saturation step. The original graph in each probe can shrink even on a regular orientation of five vertices. The remaining problem is a relative scheme on the full outdegree-two class or a sampler for the silent physical XOR with four other neighbors at each marked end.
+
 ## December 13, 05:07 UTC · Constant-size attachments settle individual reads
 
 [The weight test](branches/separating-central-weight-layers-by-independent-prism-attachments.md) reaches linear individual query cost at the same middle index in both layouts. The remaining issue for the conditional objective is processing global information from the full input. For a single recovered rotation graph, test whether its incident weights permit the degree-six local estimate and handle the forced markers separately.

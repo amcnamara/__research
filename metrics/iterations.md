@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 05:12 UTC · Family 947. [Proper induced probes](../branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md). About 14 active minutes including one on prior checks. Signed 3714a31e replayed 228 directed openings, 205 atlas graphs, 50 endpoint comparisons and 352 bisection states. One 5,431-vertex layer and two terminal controls were built. The 30,759,540,605,131,596,612,010-vertex probe was priced symbolically. Lean dadc15d7 checked seven local declarations at trust zero.
+
 December 13, 05:07 UTC · [Tree switches](../branches/separating-central-weight-layers-by-independent-prism-attachments.md), family 947. Signed 06c65465, f1c3d880, e0d253a8 and 31dcc68a. Signed archive checks covered 510 placements, 160 containment slices, 355248 stopped-reader comparisons and six Lean lemmas. Both physical replays recovered all four reduced wirings. The large comparison used 1048576 switches in compact form.
 
 December 13, 05:04 UTC · [Quadratic matching counts](../branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md), family 947. Signed d54d450c, 83ee90e9, ca1a676a, aa0327cd. Clean archives passed the new readers and parity regression. Checked 11,264 midpoint comparisons, actual labelled joins at widths three through six, and 680 odd and 1,728 even coherent arithmetic cases. Lean 4.19 at trust zero checked the centered sum and sign cancellation. Exact one-call exclusion uses the two mean overlaps for widths from 1,024. About 16 active minutes including one prior search.

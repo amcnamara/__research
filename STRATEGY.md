@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:12 UTC · Remove the anchor before estimating its neighbors
+
+[The exposed-neighbor schedule](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) lets every query use a smaller graph even if the starting orientation has no free slot. It applies to the entire outdegree-two class. The test also distinguishes forced from live endpoints. The $1/4$ reduction needs four other neighbors locally. Keep all independent copies and bias trees in any physical cost estimate.
+
 Use [contact counts](branches/separating-central-weight-layers-by-independent-prism-attachments.md) in both root states to test tunable switches. A common scalar survives any continuation. Vary it on a constant-size three-cycle of tokens to keep the ID oracle local. Price the actual normalized gap after both thermal allowances before choosing central layers.
 
 ## December 13, 05:04 UTC · Charge the precision of a joint count

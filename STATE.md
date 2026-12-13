@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:12 UTC · Silent rotations on saturated graphs
+
+[The independent count check](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) verifies the opened-edge argument and reduces the marginal estimates to at most $n-1$ on proper induced subgraphs. One non-anchor deletion in a saturated six-vertex graph changes the path that must be reversed. The quarter-error comparison charges 73 copies at each level, with exponent below four in inverse slack. The full count still requires the registered two-name sampler.
+
 ## December 13, 05:07 UTC · Central weights through one prism contact
 
 [Two equal-vacancy trees](branches/separating-central-weight-layers-by-independent-prism-attachments.md) carry one bit each at a fixed calibration. Both classical and quantum quarter-error sampling require a linear number of individual measurement reads, even on average with early stopping. This improves the switched cylinder’s logarithmic loss. The matched graphs have treewidth at most three. Reading their full wiring permits a polynomial time sampler.
