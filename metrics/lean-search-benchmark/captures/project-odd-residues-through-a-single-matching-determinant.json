@@ -1,0 +1,13 @@
+{
+  "id": "project-odd-residues-through-a-single-matching-determinant",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem extract {J E K : Type} [Fintype J] [Fintype E] [Field K]\n    (wt : E → K) (good : E → Prop) [DecidablePred good]\n    (char : J → E → K)\n    (odd : (Fintype.card J : K) = 1)\n    (on : ∀ e, good e → ∀ j, char j e = 1)\n    (twist : ∀ e, ¬good e → ∃ a : K, a ≠ 1 ∧\n      ∃ σ : Equiv.Perm J, ∀ j, char (σ j) e = a * char j e) :\n    (∑ j, ∑ e, wt e * char j e) = ∑ e, if good e then wt e else 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows",
+    "captured_at": "2026-12-13T21:49:11+00:00",
+    "head": "32dd83e6d4420177886a9d14691aae242f91fefe"
+  }
+}
