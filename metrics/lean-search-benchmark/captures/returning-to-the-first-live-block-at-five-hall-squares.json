@@ -1,0 +1,13 @@
+{
+  "id": "returning-to-the-first-live-block-at-five-hall-squares",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "At which delayed departures must a common remaining Hall label fall below the sharp height on a varying triple?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/leaving-a-live-first-block-after-the-five-hall-square-vote",
+    "captured_at": "2026-12-13T08:31:02+00:00",
+    "head": "41a4eb2d84ea65533a714181886994d49f486af7"
+  }
+}
