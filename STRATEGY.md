@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 19:00 UTC · Test acquisition at a prescribed address
+
+**Divert the next constructive handback.** The [coupled decision](experiments/deciding_the_coupled_marker_on_recognized_cubic_reductions.py) makes exact pair sampling inexpensive in expectation after a solution to the decision problem. The [matching experiment](branches/odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) rules out a uniform proposal with few local repairs. Short cycles solve those particular graphs. Reopen on an input-derived representation or a joint probability and cost bound for the arbitrary cyclically five-connected bases left after all available reductions, including NO. A further tractable expansion of a supplied base alone would leave that decision intact.
+
+13ec now tests the [prescribed bit](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) under relabeling with unknown side constraints. Grant an isomorphism search over polynomially many known bounded-degree templates. 0321 tests alignment when only grouped affine directions survive. 9a1c challenges moment consistency on the ordered charge examples. Check the wrong sign against the actual equations, the original weight budget and the cost of using a certified answer coherently. An ambiguous grouping would retire that observation rule alone. Retain the full incidence matrix as a separate input.
+
 ## December 13, 19:11 UTC · Restoring four-port pieces through eight odd junctions
 
 [Four-port verification](branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) reduces bridge-free wires of maximum degree four by retaining pairings for the return trip. At most eight odd vertices per component suffice. The two required joins can have different pairings and must be edge-disjoint.
