@@ -67,6 +67,9 @@ def scramble(program, seed):
     # The receiver sees only its own graph traversal, with both internal symmetries scrambled.
     ref = SimpleNamespace(spins=law,nodes=nodes,gauge=dict(zip(names,native_frame.offsets)),
                           bundles=dict(zip(names,native_frame.masks)),sites=30*N,fixed_word=0)
+    if seed == 2:
+        ref.bundle_sites = {k: range(30*i,30*i+30) for i,k in enumerate(names)}
+        del ref.bundles
     reader = SimpleNamespace(native=native_frame.native,condition=lambda pins:ref,read_pins=lambda x:x)
     return reader, measured, tap[::-1]
 

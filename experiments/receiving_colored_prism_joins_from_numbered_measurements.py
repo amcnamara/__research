@@ -20,8 +20,9 @@ class BundlePairs:
         self.bundles = []
         self.gauge = []
         address = {}
+        indexed = getattr(ref, "bundle_sites", None)
         for i, v in enumerate(ref.nodes):
-            sites = tuple(indices(ref.bundles[v]))
+            sites = tuple(indices(ref.bundles[v])) if indexed is None else tuple(indexed[v])
             if len(sites) != 30:
                 raise ValueError("expected thirty free lanes per spin")
             self.bundles.append(sites)
