@@ -1,0 +1,13 @@
+{
+  "id": "number-of-active-ternary-ties-at-two-charge-contacts",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem ties_count {n k h : ℕ} (hk : k ≤ n) (balance : n - k + 3*h = n) :\n    k = 3*h ∧ k%3 = 0 ∧ k/3 = h",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-charge-contacts-with-a-change-of-ternary-target",
+    "captured_at": "2026-12-13T22:22:22+00:00",
+    "head": "8c8ff9b97f687bd536a08803b8256a5826405bcf"
+  }
+}
