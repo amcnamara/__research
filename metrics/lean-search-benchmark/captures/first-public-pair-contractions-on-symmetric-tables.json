@@ -1,0 +1,13 @@
+{
+  "id": "first-public-pair-contractions-on-symmetric-tables",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a binary symmetric bilinear form B on a coordinate space with B(e_i,e_i)=B(e_i,w), show B(l,l)=B(l,w) for every l by cancelling paired mixed terms. If a partial contraction M(x,y)=T(l,x,y) is a normalized rank-one square and the symmetric slice B(x,y)=T(w,x,y) satisfies these equalities, prove the recovered vector evaluates to one on l. Also verify the normalized density threshold and the 12th alternating moment lower bound.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-public-contractions-for-a-first-verified-syndrome-pair",
+    "captured_at": "2026-12-13T20:25:03+00:00",
+    "head": "c7f4ec6e17b4931700519a11ba77dfb28da67d56"
+  }
+}
