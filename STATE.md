@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:32 UTC · What a rank-two evaluation sees
+
+[Rank-two plane weights](branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) give an exact polynomial-time evaluation of the corrected legal sum, including translations. A fixed choice independent of the coefficients detects a random feasible chain on 2r+1 sites with probability at most (11/12)^r. The failure extends to scalar-feedback lists. The chain has an easy witness from its equations. Instance-dependent choices for general products remain open.
+
 ## December 13, 01:32 UTC · Cut laws on sparse indicators
 
 [The sparse cut sampler](branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) recovers labelled edges and jointly satisfiable signs from original measured prism clauses. Perfect bond draws give the two named bits at positive temperature. Matching the supports on both shores can reduce their unknown-weight comparison to one extra term. A growing grid of nonplanar cells is beyond the prior information bases, small syndrome trees and two-use affine matching bases with few extra checks. General signed cosets remain open.

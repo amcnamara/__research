@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:32 UTC · [Measured rank-two weights](../branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md). Signed `4244e1e4`, `62bba9e6`, `53dfc489`, `5da493d0`. Four clean archive suites, 364 decomposable images, 784 weighted comparisons, all 49 ordered space pairs and 696 complete signed assignments. A 25-site chain passed 862 triples. Lean 4.19.0 trust zero verified the eight-root module. First deficient component by minute one and the twelve-type obstruction at minute 5.4.
+
 December 13, 01:32 UTC · [Graphic indicator laws](../branches/ferromagnetic-cut-laws-on-received-prism-indicators.md). Signed 1077cfc9, 491b61e2 and 3828709c. The first ten minutes recovered both finite graphs and 599 common masks on the 840-edge grid, where the earlier tree reaches width 16 above budget 14. Early greedy alignment selected incompatible independent sets. Prioritizing the received triangle counts acquired all common units. Clean replay matched 83,088 inclusion tests, 4,632 balance tests and eight complete signed words on both printers.
 
 December 13 UTC · [Restoring the complete logical word](../branches/how-long-can-a-restored-prism-draw-keep-branching.md), family 947. Signed 9615a00b and cb633704. Actual threshold transitions on 96 models, 626 requested environments, 288 with a restart. Both layouts confirmed 8,742,330 equiprobable minimum-energy words and four draws on 1,797,333,120 registered literal evaluations. Three Lean 4.19 arithmetic checks at trust zero.

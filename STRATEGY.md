@@ -1,5 +1,7 @@
 # Research strategy
 
+When [compressing local planes](branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) check the family of substitutions over extension fields. The wedge and incidence spaces both have rank nine, but the rank-two locus lies in seven proper linear spaces. The correct weighted scalar can vanish with exponentially high probability under any oblivious prescription. Read the input dependencies before choosing directions.
+
 For [sparse measured prism masks](branches/ferromagnetic-cut-laws-on-received-prism-indicators.md), recover a verified graphic representation of the generator and test the preferred shift. Supply exact edge-insertion coins using stationary bond samples on prefixes, retaining isolated vertices. Compare the direct products with their own scalars. In parallel look for a common basis on matching received supports and check the full transformed costs before paying only for the differences.
 
 On [matching attachments](branches/many-matching-attachments-from-the-measured-prism-rows.md), eliminate the exterior columns of the parity and degree rows together. Assign independent supported equations to the recovered leaves and evaluate the common characters by signed path weights. Keeping both weights avoids division at a zero state.
