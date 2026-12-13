@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:34 UTC · List a mixed filter at fixed rank
+
+[Compress affine identities by field evaluation](branches/short-lists-of-hidden-equations-from-affine-identities.md#a-separating-evaluation). Guess each small image, solve its linear constraints and keep masks of bounded rank. Some evaluation separates the annihilating factors outside each target space. At fixed rank the remaining kernel then has bounded dimension.
+
 ## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
 
 [A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) classifies every slope after the two coordinate tests. Checking attainment on actual placements can save one comparison at maximum coefficient thirteen. A single modular row still admits a placement.

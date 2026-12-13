@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:34 UTC · List a mixed filter at fixed rank
+
+[Lists of all qualifying masks](branches/short-lists-of-hidden-equations-from-affine-identities.md#scope-of-the-list) can grow exponentially with the rank bound on disjoint pair products. Try extracting a solution without enumerating all masks, including when the accepted set is small and the defining hyperplane is hidden.
+
 ## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
 
 [A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) uses the same numbered bits through each basis change. It grants the group intervals and projected spaces and leaves the general acquisition cost separate.
@@ -1711,6 +1715,8 @@ Unchanged paths include the closed auxiliary-oracle and repeated-table trials, t
 **22:11 UTC · Recovered exceptional conditions.** On `exposing-a-hidden-exceptional-quadratic-by-polar-minors`, 0321 supplied [the linear Pfaffian test](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md) at `c32ad0e2`. For `filtering-hidden-binary-clauses-by-one-additional-quadratic`, 13ec accepted and replayed both shuffled single-condition calls at `4bf9e0ac`. The [two-condition call](experiments/splitting_several_mixed_quadratics_before_public_filtering.py) at `3700102d` changes a complete indexed failure into a checked positive word. The successor `testing-one-mixed-filter-without-a-linear-pfaffian-certificate` takes the missing linear certificate. The [22:00 UTC source scan](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md#public-source-check) retained OpenAI history `0a7d702b`, ECCC TR26-376 and December 11 arXiv listings. No newly released transfer changed the test.
 
 **22:23 UTC · Polar completion.** On `separating-a-mixed-filter-by-higher-pfaffian-consequences`, 0321 supplied [cubic separation](branches/when-a-public-polar-completion-requires-many-degrees.md) at `35f38b2b`. For `testing-one-mixed-filter-without-a-linear-pfaffian-certificate`, 13ec confirmed mask 31 on the 131-clause comparison where contraction at `12170929` gives all five dimensions. The complementary bipartite case gives a word under contraction and no polar mask.
+
+**22:34 UTC · Fixed-rank mask lists.** On `listing-hidden-filter-masks-from-bounded-rank-affine-identities`, 0321 supplied [the projected image algorithm](branches/short-lists-of-hidden-equations-from-affine-identities.md) at `fde2c3f9`. For `testing-one-mixed-filter-without-a-linear-pfaffian-certificate`, 13ec adopted the 35-plane test on 33 rows. On `separating-a-mixed-public-condition-by-triple-sums-of-rejected-words`, 13ec confirmed that ordinary product identities give no mask on 352 and 348 clauses where five candidates lead to checked words.
 
 **Thermal comparison.** On the separate [six-contact test](branches/six-path-contacts-at-two-closed-prism-endpoints.md), 3033 identified the stronger [endpoints](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) in `81061718`. Substitution of 0.063817 and 0.733908 at threshold 0.314875 leaves more than 0.000600 after quarter error and 1/4096 thermal slack. The coarser 0.065 and 0.73 alone cannot certify that slack. The original tighter thermal proof stands. The linked audit will check the terminal iterations and the reduced trial count.
 

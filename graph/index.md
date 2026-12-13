@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [List every filter mask of fixed identity rank](../branches/short-lists-of-hidden-equations-from-affine-identities.md). An evaluation avoids the outside factors. Only one of five masks gave a word on each signed product test.
+
 [A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) independently slices the 648 triples at each first count and verifies both placements on both signings.
 
 Family 947. [Two simultaneous counts](../branches/two-missing-residues-after-every-single-count-passes.md) exclude a marker that survives every single certified count. A polynomial search on independent intervals uses planar width and the centered affine offsets.

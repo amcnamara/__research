@@ -15198,3 +15198,10 @@ branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md	947
 experiments/check_two_numbered_totals_by_fixing_the_first.py	947
 decision/which-linear-comparisons-exclude-the-four-numbered-pairs	947
 passage/68776995b67d2f4a	947
+branches/short-lists-of-hidden-equations-from-affine-identities.md	947
+experiments/listing_public_filter_masks_by_projecting_the_affine_identities.py	947
+experiments/receiving_every_projected_mask_on_the_signed_clauses.py	947
+experiments/checking_projection_collisions_against_an_affine_rank_oracle.py	947
+lean/ProjectedAffineMask.lean	947
+decision/listing-hidden-filter-masks-from-bounded-rank-affine-identities	947
+passage/77b90ab5dc3b4e80	947

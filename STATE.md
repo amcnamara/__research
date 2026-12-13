@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:34 UTC · List a mixed filter at fixed rank
+
+[A projected list](branches/short-lists-of-hidden-equations-from-affine-identities.md) recovers one hidden equation whenever rejected base points miss at most a fixed number of affine dimensions. One of five masks gave a true solution on each of two signed tests where the rejected affine span contains no accepted point.
+
 ## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
 
 [A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) confirms both joint exclusions and all four genuine lifts at 637 sites. Two additional interval comparisons are necessary and sufficient on the four candidate pairs.

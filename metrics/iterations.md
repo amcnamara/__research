@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:34 UTC · Family 947. [Fixed-rank affine identities](../branches/short-lists-of-hidden-equations-from-affine-identities.md). About 11 active minutes including one prior minute. Signed c711a4a0, 8c12b067, 0de24902, efd70408 and fde2c3f9. Four signed trials through 3,586 clauses passed the probes and 3,144,952-row shortened calls. Clean archives, 144 stacked-rank comparisons and Lean 4.19 at trust zero passed. Field avoidance uses standard mathlib axioms. No general growing-rank bound.
+
 December 13, 22:31 UTC · Family 947. [A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md). About 5 active minutes including one prior. Linked audit of 828eac11. At 56f654cf all 128 numbered tests passed and four words each cleared 3,856,578 clauses. A sweep of 377 integer directions confirmed the two exact comparisons at coefficient thirteen. Signed archive and Markdown verified.
 
 December 13, 22:28 UTC · Family 947. [Joint exclusions](../branches/two-missing-residues-after-every-single-count-passes.md), 828eac11, 8c8ff9b9, 71b3930a, 7918acc6. Seventeen active minutes including one prior. Both 637-site signs pass 3,856,578 honest base ternaries each. Rank seven at 1,653 sites uses indexed lifts. Four wrong raw pairs, two per test, none jointly. Clean archive compared 7,197 raw pairs with exact rational sections and 169 single lifts. Four Lean 4.19 trust-zero declarations. General support enumeration is a polynomial existence bound.
