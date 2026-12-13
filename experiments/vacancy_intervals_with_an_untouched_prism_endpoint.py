@@ -89,14 +89,17 @@ def unit_layers():
 
 
 def mixtures(h,width=WIDTH):
+    assert h in (5,6)
+    return certify_box(XC,YC+(((F(0),F(0)),) if h==5 else ()),spread(h),width)
+
+
+def certify_box(vacancies,occupations,k,width):
     # If z is an attainable upper vacancy, certify vacancy at least z-width.
     # For each row, F(z)=q-(1+q*l)z, G(z)=p-(1+p*u)(z-width).
     # f,g denote their respective zeros with f<g, t is the slope ratio.
-    assert h in (5,6)
     rows=[]
-    k=spread(h)
-    for p,q in XC:
-        for l,u in YC+(((F(0),F(0)),) if h==5 else ()):
+    for p,q in vacancies:
+        for l,u in occupations:
             g=p/(1+p*u)+width
             f=q/(1+q*l)
             assert f<g

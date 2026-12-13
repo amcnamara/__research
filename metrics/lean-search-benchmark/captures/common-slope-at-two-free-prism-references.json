@@ -1,0 +1,13 @@
+{
+  "id": "common-slope-at-two-free-prism-references",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem geometric {A B x y X Y : ℝ} (hx : 0 < x) (hy : 0 < y)\n    (hX : 0 < X) (hY : 0 < Y)\n    (left : A/x ≤ B/X) (right : A/y ≤ B/Y) :\n    A / Real.sqrt (x*y) ≤ B / Real.sqrt (X*Y)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-seven-path-contacts-when-both-closed-prism-targets-are-untouched",
+    "captured_at": "2026-12-13T19:27:58+00:00",
+    "head": "0254763a9b5dad46e83545b0263f199382d34a65"
+  }
+}

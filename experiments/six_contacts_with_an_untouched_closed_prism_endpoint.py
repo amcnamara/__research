@@ -134,19 +134,24 @@ def compare(ratios,contacts,ports,weights):
 
 class Untouched(ClosedMarker):
     """Keep the signed coin. Recognize the two-live-closed-target case only."""
+    _limit, _limit_name, _unit = 6, "six", Unit
+
+    def _evaluate(self):
+        return compare(self.ratios,self.contacts,self.ports,self.keys)
+
     def __init__(self,triples,marker):
         PathGeometry.__init__(self,triples,marker)
         self.contacts = frozenset(i for _,i in self.delete if not self.disabled>>i&1)
-        if len(self.breaks)!=1 or len(self.contacts)>6:
-            raise ValueError("expected one exceptional triangle and at most six contacts")
+        if len(self.breaks)!=1 or len(self.contacts)>self._limit:
+            raise ValueError("expected one exceptional triangle and at most "+self._limit_name+" contacts")
         u,mode = self.data.mark
         if u not in self.fixed or mode==2 or not all(v in self.owner for v in self.data.require[u]):
             raise ValueError("expected two closed targets at the marked fixed flag")
         self.ports = tuple(self.owner[v] for v in self.data.require[u])
         if any(self.disabled>>v&1 for v in self.ports):
             raise ValueError("a marked orbit is disabled")
-        self.ratios = Unit({i:set(members(row)) for i,row in enumerate(self.adj)
-                                   if not self.disabled>>i&1})
+        self.ratios = self._unit({i:set(members(row)) for i,row in enumerate(self.adj)
+                                  if not self.disabled>>i&1})
         x,y = self.ports
         assert y in self.ratios.adj[x] and x!=y
         self.keys = Counter()
@@ -158,7 +163,7 @@ class Untouched(ClosedMarker):
                 blocked = self.blocked(pos)
                 if blocked is not None:
                     self.keys[frozenset(members(blocked & ~self.disabled))]+=1
-        self.absence = l,u = compare(self.ratios,self.contacts,self.ports,self.keys)
+        self.absence = l,u = self._evaluate()
         self.interval = self.absence if mode==1 else (1-u,1-l)
 
 
