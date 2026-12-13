@@ -19,7 +19,7 @@ def check(ok):
         raise ValueError("outside the shared-demand family")
 
 
-def orient_print(clauses):
+def orient_print(clauses,*,multiple=False):
     """Undo flips on padding and one-hot groups, including their prefix gates."""
     check(__debug__)  # the archived table recognizer uses checked assertions
     check(clauses and all(len(r)==len(set(map(abs,r)))==3 and 0 not in r
@@ -47,7 +47,7 @@ def orient_print(clauses):
     part=[r for r in rows if all(abs(i) in fixed for i in r)
           or any(abs(i) in tags for i in r)]
     # c0ed6528 fits both Latin operations and eliminates their columns.
-    data,pads,value=reader(part)
+    data,pads,value=reader(part,multiple=multiple)
     check(set(x for g in value for x in g)==atoms and set(pads)==set(fixed))
     return rows,flip,data,pads,value,tags
 
