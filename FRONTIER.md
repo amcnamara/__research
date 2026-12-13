@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:46 UTC · One forced key among three identical deletions
+
+[Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) confirms the common denominator on a repeated orbit. Dropping a single forced key gives $3/4$, below the valid lower endpoint $185/241$. The estimate retains its five-contact scope.
+
 ## December 13, 08:43 UTC · One extra contact without a hub edge
 
 [The exclusive calculation](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) removes the joint occupied state. [Independent twins](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) combine all three nonempty states. A single private neighbor on only one side makes their weights depend on its occupancy. Check whether the joint vacancy bound still suffices and distinguish a child of the marker from a more distant contact.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:46 UTC · One forced key among three identical deletions
+
+[Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) holds the vacant weight fixed for every suffix with the same deletion, then multiplies occupied odds by the live fraction. Corner enumeration checks both orientations independently of the optimizer.
+
 ## December 13, 08:43 UTC · Use one denominator for both inserted hubs
 
 [Inclusion and exclusion](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) bounds the two active probabilities together. When a hub forces every outside neighbor of one endpoint absent, combine the bound with a single remaining hub calculation on that arm. This lowers the width certificate at the opposite private arms from .505325 to .495771.

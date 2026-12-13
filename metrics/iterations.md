@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:46 UTC · Family 947. [Five-contact audit](../branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md). About five active minutes, one prior. Signed archive 0d969c5f enumerated three-column covers, ungrouped suffix masses and 64 plus 4,096 box corners. Denominator check eedd541a grants one-vertex intervals and heat.
+
 December 13, 08:43 UTC · Family 947. [Exclusive hub occupations](../branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md). Signed f3ba88d4, 6c7dbd87 and 057db8fe. About 28 minutes including one on e5661509, 79c4432c and 4c9d507e. Lean at trust zero, 504 integer and graph controls, 3,136 rounded comparisons, twelve full ground words checked at 884,594 received pairs per sign. The earlier 29fe164e replay also passed both 2,634,194-pair lists.
 
 December 13, 08:42 UTC · Family 947. [One merged cycle](../branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md). Signed 33891fb2, 22f5a5f7 and be67181c. About ten active minutes including one on predecessors. Twelve same-address service tests on 141 primary names, 28 small named lifts across two physical signs, and four trust-zero Lean modules. One six-cycle is essential.

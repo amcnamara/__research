@@ -14289,3 +14289,7 @@ experiments/check_two_exclusive_prism_guards.py	947
 lean/ExclusivePrismGuards.lean	947
 decision/testing-exclusive-occupation-of-two-remote-prism-hubs	947
 passage/0317b5b658544489	947
+branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md	947
+experiments/check_shared_inactive_weights_by_signed_prism_selections.py	947
+decision/one-forced-and-two-live-keys-at-a-five-contact-prism	947
+passage/c89a3bb16462f067	947

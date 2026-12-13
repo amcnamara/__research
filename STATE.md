@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:46 UTC · One forced key among three identical deletions
+
+[Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) recovered joint absence probabilities $26/33$ and $31/38$ by enumerating labelled covers. The same inactive weights apply to both contributions even when the marked path can never activate.
+
 ## December 13, 08:43 UTC · Adding the edge between the two distant prism hubs
 
 [The two exclusive occupations](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) give a classical quarter draw on the earlier count comparison with that single extra edge. Each unit endpoint must have its outside neighbors covered by its assigned hub, with the other unit degrees capped at six. The 504 cases include crossed and shared contacts. The largest certified width is below .496779. The result leaves adjacency alone and the project objectives open.
