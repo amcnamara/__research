@@ -15256,3 +15256,11 @@ experiments/check_the_individual_charge_groups_on_one_common_paired_count.py	947
 lean/RepeatedPlanePartition.lean	947
 decision/identifying-disconnected-charge-groups-from-untyped-diagonal-forms	947
 passage/2dfe81a9b7188a28	947
+branches/extending-public-evaluation-spaces-with-two-extra-degrees.md	947
+experiments/extending_the_low_evaluations_of_a_mixed_public_filter.py	947
+experiments/charging_two_more_degrees_for_a_public_filter.py	947
+experiments/reading_all_public_words_with_exclusive_trigger_blocks.py	947
+experiments/forcing_large_staircases_on_a_short_public_word_list.py	947
+lean/PaddedMacaulayProducts.lean	947
+decision/enumerating-mixed-public-words-by-extending-low-degree-evaluations	947
+passage/51247d32103bad84	947

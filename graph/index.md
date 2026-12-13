@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Enumerate public words using two extra degrees](../branches/extending-public-evaluation-spaces-with-two-extra-degrees.md). All accepted assignments can be computed in polynomial input and output time under hidden binary constraints with a fixed number of mixed quadratic filters.
+
 Family 947. [Seventeen frozen representatives](../branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) first defeat the aggregate paired sum while both single-prime completions still exist. The numbered diagonal forms alone recover the required groups.
 
 Family 947. [Common placements for growing lists of counts](../branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md) survive even the adaptive selection of polynomial-size sums until order n divided by log n questions, for n groups on the stated inputs. Exact Boolean attainment gives a matching upper bound.

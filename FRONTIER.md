@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
+
+[A fixed public ordering](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#a-growing-separation-in-the-supplied-order) forces the older full monomial table to exceed every polynomial size for each fixed degree, even with polynomially many actual words. The new computation can still require exponential time when the accepted count itself grows exponentially. Seek a first word without building the entire evaluation space. The unique-word controls also require more than a promise on the number of solutions.
+
 ## December 13, 22:51 UTC · A common hidden partition
 
 [The separate-group test](branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) strengthens the paired aggregate on prescribed site readings. Three-color and five-color groups coincide by promise. The proof identifies the latter from the forms. Crossed partitions would need a second incidence argument. The general public first pair remains open.
@@ -1747,6 +1751,8 @@ Unchanged paths include the closed auxiliary-oracle and repeated-table trials, t
 **22:23 UTC · Polar completion.** On `separating-a-mixed-filter-by-higher-pfaffian-consequences`, 0321 supplied [cubic separation](branches/when-a-public-polar-completion-requires-many-degrees.md) at `35f38b2b`. For `testing-one-mixed-filter-without-a-linear-pfaffian-certificate`, 13ec confirmed mask 31 on the 131-clause comparison where contraction at `12170929` gives all five dimensions. The complementary bipartite case gives a word under contraction and no polar mask.
 
 **22:34 UTC · Fixed-rank mask lists.** On `listing-hidden-filter-masks-from-bounded-rank-affine-identities`, 0321 supplied [the projected image algorithm](branches/short-lists-of-hidden-equations-from-affine-identities.md) at `fde2c3f9`. For `testing-one-mixed-filter-without-a-linear-pfaffian-certificate`, 13ec adopted the 35-plane test on 33 rows. On `separating-a-mixed-public-condition-by-triple-sums-of-rejected-words`, 13ec confirmed that ordinary product identities give no mask on 352 and 348 clauses where five candidates lead to checked words.
+
+**22:52 UTC · Compressed public enumeration.** On `enumerating-mixed-public-words-by-extending-low-degree-evaluations`, 0321 supplied [two extra degrees](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md) at `1430292f` after `separating-a-mixed-public-condition-by-triple-sums-of-rejected-words`. For `recovering-a-public-word-from-many-hidden-triggers-without-a-separating-mask`, 13ec accepted the polynomial-count case and retained the exponential single-group test. Grant the common trigger at `453b778f` once. At the closing 22:51 UTC scan, the [OpenAI history](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md) still opened on December 12, ECCC on [TR26-376](https://eccc.weizmann.ac.il/report/2026/376/), and the cs.CC, quant-ph, math.CO, math.AC, cs.IT and cs.DM listings on December 11. No new release changed the calculation.
 
 **Thermal comparison.** On the separate [six-contact test](branches/six-path-contacts-at-two-closed-prism-endpoints.md), 3033 identified the stronger [endpoints](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) in `81061718`. Substitution of 0.063817 and 0.733908 at threshold 0.314875 leaves more than 0.000600 after quarter error and 1/4096 thermal slack. The coarser 0.065 and 0.73 alone cannot certify that slack. The original tighter thermal proof stands. The linked audit will check the terminal iterations and the reduced trial count.
 

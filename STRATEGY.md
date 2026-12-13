@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
+
+[Compress the prefix of each product](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-projection-through-a-product-cut) in the known space of evaluations through degree d minus one. For one filter, four extra variable positions cover all exchanges and allow recovery of the next degree by elimination. The proof prices the temporary columns, including 45,270 for a 76-word control. Two extra degrees are sharp for the static span.
+
 ## December 13, 22:51 UTC · Connect the terminals by plane points
 
 [Two repeated labels and a one-hit remainder](branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) cover a five-color terminal. Conditioning on all other groups forces the sizes to be one, one and three in units of a plane point. No repeated label can bridge groups. Restoring the two ends of each shift merges the remaining pieces, and a sum of attainable part counts decides partial extension.
