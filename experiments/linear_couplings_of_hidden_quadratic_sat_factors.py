@@ -206,3 +206,27 @@ class CoupledJoin(FactoredJoin):
     @property
     def ranks(self):
         return () if self.network is None else self.network.ranks
+
+    def scalar_witness(self):
+        """Earlier Schur choice on acquired two-input scalar factors, without any count."""
+        net = self.network
+        if not net or any(r != 1 for r in net.ranks) or any(len(x) != 2 for x in net.inputs):
+            raise ValueError("expected only two-input scalar polar factors")
+        packed = lambda x: net.inverse(net.q(x))
+        first, second = zip(*net.inputs)
+        constant = packed(0)
+        cols = []
+        u = 0
+        for i, b in enumerate(second):
+            column = packed(b) ^ constant
+            mask = (2 << i)-1
+            # Exactly one of the two completions extends the invertible prefix.
+            if len(independent(v & mask for v in (*cols, column))) < i+1:
+                u ^= first[i]
+                column ^= 1 << i
+            cols.append(column)
+        solve, kernel = solver(cols)
+        assert not kernel
+        word = u ^ linear(second, solve(packed(u)))
+        assert not net.q(word)
+        return self._restore(word, 0)

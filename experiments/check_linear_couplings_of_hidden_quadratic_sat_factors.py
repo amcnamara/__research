@@ -97,8 +97,12 @@ def inspect(n, mode, flip, target):
     labels, blocks = printed(n, mode, flip)
     joint = CoupledJoin(labels, blocks)
     net = joint.network
-    assert net and joint.count() == target, (mode, n, flip, target, joint.count())
+    assert net
     assert net.ranks == (3 if mode == "cycle" else 2 if mode == "pair" else 1,)*n
+    if net.ranks == (1,)*n:
+        word = joint.scalar_witness()
+        assert not net.cache and all(legal(rows, word) for rows in blocks)
+    assert joint.count() == target, (mode, n, flip, target, joint.count())
     prior = FactoredJoin(labels, blocks)
     if mode != "none":
         assert prior.ranks == (net.rank,)

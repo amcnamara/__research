@@ -252,6 +252,11 @@ class FactoredJoin:
         for ux, p in self.parts:
             index, digit = divmod(index, p.count())
             word ^= linear(ux, p.unrank_bits(digit))
+        return self._restore(word, index)
+
+    def _restore(self, word, index):
+        """Lift reduced coordinates and the index of the free completion."""
+        core = self.core
         word = core.origin ^ linear(core.basis, word)
         for masks, directions, inverse, free in reversed(core.radical_steps):
             index, digit = divmod(index, 1 << len(free))
