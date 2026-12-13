@@ -77,3 +77,33 @@ For total error $0<\eta<1$ and $m$ flags, request relative error and failure pro
 For the remaining error, `ReceivedJoin.draw` races the estimated total times `unit` against $Dq$. Accept the former directly, or in the latter case select a uniformly random eligible logical word of gap $h$, accepting with probability $q^{h-1}$ for $h\ge1$ and zero at gap zero. On a miss retry only this race. Thus the estimated ground total competes with the exact positive-gap mass. The estimate is positive and $Dq$ is negligible, giving constant expected attempts. At each accepted normalized choice the ratio to an exact transition is between $e^{-5\xi}$ and $e^{5\xi}$ from the relative error bound. This holds also for any mixture of successful estimates given the history. There are at most $m+2$ such choices on a complete path, including the initial accepted phase, so $e^{5(m+2)\xi}-1$ bounds the remaining TV discrepancy. The unchanged lift preserves this bound. The two errors sum to less than $\eta/2$, leaving slack to cap the expected polynomial procedure by Markov's inequality. Projecting to the two names or to their XOR cannot increase TV.
 
 The upper transfer grants a relative count oracle. It supplies no unconditional polynomial approximation algorithm for arbitrary bipartite independent sets.
+
+## Checks at the acquired flags and the two physical names
+
+Signed `26438fa2`. The [graph and successor checker](../experiments/check_bipartite_counts_at_one_both_absent_rotation.py) prices all 15 nonempty labelled subgraphs of a two-by-two rectangle plus an isolated vertex. With direct, one-neighbor and four-neighbor access, two bank sizes and both marker polarities, the 180 cases agree with independent one-side enumeration and the prior exact pruning rule. All 540 sampled selections satisfy its labelled verifier. The new reader rejects a triangle and a marker on an active rotation. Thirty power searches, including adversarial replies throughout the ambiguity band, gave valid relative estimates. These use 5,697,216 synthetic replies to test the decision schedule. They assume correct signs outside the band.
+
+Here is a separate same-size comparison from the ordered successor program alone. The first source has three disjoint edges, the second is a complete three-by-three bipartite graph. In the final line add a disjoint six-cycle to **each** source before building the two connected halves. Thus the respective counts change from $27,15$ to $486,270$. The test uses capacity $T=t$ for each displayed pair. Both members have the same number of cells, the same default and the same two tap addresses under the compiler.
+
+| Access | Copies | Bank size | Cells | XOR on first | XOR on second | Earlier signed midpoint on both |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct | 12 | 16 | 1,617 | 0.66006500 | 0.05303594 | 0.33334859 |
+| Four other neighbors | 24 | 32 | 5,737 | 0.11119446 | 0.66391376 | 0.38888889 |
+| Four, with a six-cycle | 18 | 45 | 12,681 | 0.11157280 | 0.65019395 | 0.38888889 |
+
+The midpoint of `77bff7d8` misses on both sides in every displayed pair at quarter tolerance. The first two pairs are already solved exactly by the [pendant and twin rule](joining-shared-color-parities-at-both-values-of-the-prism-marker.md). Both six-cycle tests fail that rule, with midpoint errors over $0.261$ even after the thermal correction below $2^{-2000}$. A preliminary six-cycle comparison at $r=16,t=40$ gave an error of only about $0.248845$ on the second graph. Increasing the number of copies is material. These sizes price the programs. Their full clause files were not enumerated.
+
+For growing instances one can adjoin a six-cycle before amplification and divide the estimate by 18. Its induced copy prevents complete pendant and twin reduction by the hereditary characterization used in the parent proof. On the four-neighbor family with increasing $t$, the [refined rule](when-a-two-route-prism-marker-needs-no-completion-count.md) assigns each external neighbor a lower odds bound of $2^{-t}$. Its two endpoint upper bounds approach one while its lower bounds stay at $1/16$. Choosing $r,t$ proportional with threshold rate strictly between the two base rates thus gives the limiting midpoint errors $5/18$ on both graphs. This concerns those two prior solvers. A specialized algorithm can of course count the two fixed base graphs. The full equivalence concerns arbitrary bipartite sources.
+
+At four, the displayed bounded probability also equals `UnitConflictMarker.floorXor Q B` after canceling $H_0$. The [existing Lean comparison](../lean/UnitConflictMarker.lean) therefore applies with the two arguments exchanged. For instance at $|L-t|\ge15$ the required dominance is at least $2^{14}$ in either direction and it leaves a margin $119/4608$ at quarter error with thermal change below $1/1024$. The graph realization and power search above are mathematical proofs with executable checks.
+
+The [one-frame replay](../experiments/check_the_bipartite_marker_on_one_numbered_prism_frame.py) starts after the old host and frame are decoded. It takes one input edge, $r=1$, $d=4$ and $T=2$. At 33 cells and 101,612 bundles, both bank sizes have 320,834 disjoint measured pairs and the same two reserved names 162119 and 162120 in the identity numbering. Exactly 3,360 pair entries change partners. Every target, the other partner at every entry and the explicit default spin word stay fixed. The [old order reader](../experiments/weighted_order_ideals_on_measured_prism_implications.py) refuses the three-root services. The new induced counts and the earlier exact rotation rule agree.
+
+| Bank size | Membership counts before the common factor | Physical XOR-one probability at the floor |
+|---|---|---|
+| 1 | $(500,2500)$ | $1/6$ |
+| 2 | $(972,2916)$ | $1/4$ |
+
+The code checks the registered thermal mass inequality against the named counts by integer cross multiplication. Each input gives one full measured exterior from exact counts and one with a perturbed count oracle. The latter perturbations are small enough here to round back to the same three top counts. Both complete outputs on each input satisfy every signed pair, with observed XOR zero and zero excess in these four draws. These few draws test the constraints and lifting. The law follows from the mass calculation. This replay uses the measured bundle interface of `eabb7156`. It does not reprint the earlier [full signed parser controls](receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) or run a large physical count oracle.
+
+    python3 -B experiments/check_bipartite_counts_at_one_both_absent_rotation.py
+    python3 -B experiments/check_the_bipartite_marker_on_one_numbered_prism_frame.py
