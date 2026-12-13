@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:42 UTC · How much order suffices for the bit
+
+[Propagation](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md) permits linearly many strict components but needs the final order to have few extensions. A pair of paths sharing only a tied endpoint pair can stall. Try interpolating the tensor at ranks already forced in every extension. Verify the remaining multiplicities against the [received affine inventory](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md). A family with factorially many genuine order candidates would distinguish this from listing the orders.
+
 ## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
 
 [The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) checks both punctures at each axis. The larger family count does not require distinct switched terminals. The remaining issue is compatibility of simultaneous replies on both symbols under the actual two layers.

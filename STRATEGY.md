@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:42 UTC · Infer comparisons before proposing orders
+
+When two checks have no common strict comparison, [close the existing comparisons transitively](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md#propagation) before orienting the other path. The [independent tree analysis](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) keeps its width bound on the free choices. Its hypotheses concern exact representations of the projected support. Computing only the prescribed phase can still succeed on the same changing bases.
+
 ## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
 
 [The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) uses the full-block bonus exactly at the earlier intersection. Lowering that level alone permits a different virtual answer in a mixed test with one paid extension. Wholly unpaid tests waive the loss exclusion.

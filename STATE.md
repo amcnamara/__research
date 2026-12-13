@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:42 UTC · Orient disconnected groups of checks
+
+[Transitive comparison](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md) recovers the prescribed bit on a connected regular incidence graph with $1+B/256$ strict comparison components for $B$ dense tensor cells. A bridge through forced taps preserves the weight budget and homogeneous equations. At 11,753,392 columns the marked data cell appeared in only two isolated checks. The earlier order test declined both permutations. The new reader returned the correct one and zero, including after 16,176 changes in the repeated sites.
+
 ## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
 
 [The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) confirms the one-sided switch substitution for the six side-three blocks. Thirty constant replies cover the eighteen individual omissions. Including every eligible one-edge guard forces switched witnesses in at least 32 specified families under the inherited comparison.
