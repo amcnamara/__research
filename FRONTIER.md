@@ -679,6 +679,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 01:56 UTC · A small measured order with large prices
+
+[Clipped residual cuts](branches/cancelling-opposing-prices-in-the-measured-sat-prism.md) keep the sampling exponent independent of large unary exponents, subject to the Liu–Yin preprint. The numbered comparison recovered 384 versus 1281 and 1536 versus 1281 ground words. Can a positive log-supermodular marginal of smaller dimension retain this bound after hidden choices have been summed out, even if its logarithm is no longer pairwise?
+
 ## December 13, 01:40 UTC · One unmeasured pair and bipartite counts
 
 [The measured two-name comparison](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) uses the old endpoint to distinguish the two shore masses. The lower bound holds on acyclic degree-six unit tables or three-use tables with directed cycles. Degree five and the former small-exception regime keep their positive algorithms. The next issue is how far the actual normalized sampler can go at small order size without a #BIS oracle.

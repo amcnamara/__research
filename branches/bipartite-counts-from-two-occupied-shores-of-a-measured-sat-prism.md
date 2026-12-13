@@ -1,5 +1,7 @@
 # Bipartite counts from two occupied shores of a measured SAT prism
 
+[Cancellation after maximum flow](cancelling-opposing-prices-in-the-measured-sat-prism.md) grants the external Liu–Yin preprint and gives a direct sampler with exponent independent of large score lengths. It uses one weighted switch for both old populations, including their non-power-of-two ratio.
+
 **Decision in family 947.** Consider the original numbered homogeneous SAT prism, frame pins, a matching of signed pair observations and two other unmeasured free names. Assume the [signed implication test](weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) through condensation succeeds on each surviving ground shore, all other shores are certified empty and at least one survives. Drop its dimension restriction. At the registered temperature the following two tasks are equivalent under randomized polynomial oracle reductions.
 
 * Approximate the number of independent sets of a bipartite graph (#BIS) to requested relative error with high probability.

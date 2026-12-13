@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:56 UTC · Large opposing prices at the two-name sampler
+
+[The residual cut construction](branches/cancelling-opposing-prices-in-the-measured-sat-prism.md) grants the November Liu–Yin preprint and samples measured implication orders of combined size d at cost exp(O(d^(1/3) log^(4/3)(d+2))) times polynomial factors in the printed length and log inverse TV error. The exponent is independent of the recovered unary bit lengths. The algorithm retains both original populations and the thermal correction without a relative counting oracle. General two-name sampling and the implication from P = BQP remain open.
+
 ## December 13, 01:55 UTC · The threshold for a genuine marked edge on two shores
 
 [One pair of unobserved names](branches/one-edge-in-both-degree-six-prism-shores.md) reads two adjacent primary occupations with zero offset on either recovered unit graph. At maximum degree six a classical reader achieves total variation 31/102. Any fixed smaller positive tolerance gives relative independent-set counts, so a uniform quantum quarter sampler on general inputs is equivalent to NP ⊆ BQP. Its construction remains open. The bipartite case gives the separate #BIS comparison.

@@ -13370,3 +13370,10 @@ experiments/check_two_genuine_marked_edges_against_an_old_prism_endpoint.py	947
 lean/PrismMarkedEdge.lean	947
 decision/one-edge-in-both-degree-six-prism-shores	947
 passage/9193963cb78cb654	947
+branches/cancelling-opposing-prices-in-the-measured-sat-prism.md	947
+experiments/cancelling_large_exponents_in_measured_prism_orders.py	947
+experiments/printing_opposing_prices_in_both_measured_sat_shores.py	947
+experiments/check_cancelling_large_exponents_in_measured_prism_orders.py	947
+lean/PrismResidualCuts.lean	947
+decision/cancelling-large-opposing-weights-in-measured-prism-implication-orders	947
+passage/686a3e50246b7a67	947

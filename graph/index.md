@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Small residual cut prices on the measured implication order](../branches/cancelling-opposing-prices-in-the-measured-sat-prism.md) use maximum closure and a single marker. The external positive sampling theorem applies after cancellation and the reference event restores exact thermal odds in the ideal trial.
+
 [One marked edge on both shores](../branches/one-edge-in-both-degree-six-prism-shores.md) gives total variation 31/102 by a bounded classical coin. Better fixed accuracy on the general degree-six family would recover independent-set counts. The same two names changed ground probability from 13186/20771 to 70/1097 on the measured layouts. Family 947.
 
 Family 947. [Simulating one written caller](../branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) costs polynomial time at fixed unresolved width by matching exactly the files opened on one side of the cut and still live on the other. Adaptive opening, omission and reuse preserve a scalar success effect on every input, provided unused guesses have unique padding. Reversing the written caller supplies its final state. Private synthesis for arbitrary callers remains open.

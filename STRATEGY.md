@@ -1,5 +1,7 @@
 # Research strategy
 
+To [sample the original two measured shores](branches/cancelling-opposing-prices-in-the-measured-sat-prism.md), calibrate the marker by the weights at the two inactive extreme assignments. Remove a maximum flow before limiting residual prices. Rejection restores each multiplicity. A trial hitting one specified ground pays the inverse population in the positive-gap arm. The remaining bottleneck is the dimension after integrating out private or independent sites.
+
 For [two occupied shores](branches/one-edge-in-both-degree-six-prism-shores.md), price each marked edge before combining sector weights. A high-rate edge and a low-rate edge turn that normalization into a degree-six counting problem even with equal offsets. Grant the local 31/102 coin at the endpoint and retain the earlier 67159db1 old-endpoint comparison.
 
 For [interleaved file choices](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md), divide the caller in time. Fix an incoming file as concrete data and check its class only at the ancestor responsible for it. Force every unused guess to zero, including slots reopened later. Otherwise the filtering probability can depend on the unknown user state. A short causal list of eventual classes can also suffice even at unbounded overlap.
