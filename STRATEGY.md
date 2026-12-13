@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:24 UTC · Repair one forbidden match with four pairs
+
+[An indegree argument](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md) recovers an allowed matching using every color once, even with isolated sites and asymmetric losses. Hold fixed the two occupied sets, choose a target with many incoming choices, then permute four holders. All four pairs become legal. At most $k$ repairs preserve the parent count of marker and site patterns.
+
 ## December 13, 22:23 UTC · Cubic recovery of a mixed public condition
 
 Apply [degree-three elimination](branches/when-a-public-polar-completion-requires-many-degrees.md#the-coefficient-calculation) to the row coefficients. The recovered linear mask separates one exceptional equation. This also succeeds on odd wheels with the hub split into one tip per spoke, where linear combinations alone miss every mask.

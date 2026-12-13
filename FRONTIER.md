@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:24 UTC · After the two fixed placement orders fail
+
+[Simultaneous placement](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md) reads signed triples and uses one partner per token. It does not give the count of all full words for independent conflict tables. Wider interactions would require charging the effect of one reassignment on every affected row. The public result is restricted to this formula grammar.
+
 ## December 13, 22:23 UTC · Cubic recovery of a mixed public condition
 
 [A determinant substitution](branches/when-a-public-polar-completion-requires-many-degrees.md#a-degree-lower-bound-for-this-calculation) transfers the coloring degree bound to coefficient proofs on dense binary bases. These cases admit affine contraction. Test bounded-rank identity maps when a single row cannot be isolated directly.

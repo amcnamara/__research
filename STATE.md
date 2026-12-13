@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:24 UTC · Both public addresses after changing the paired exclusions
+
+[Each token pair can exclude a separate set of destinations](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md). For $k$ pairs, maximum directional losses $a+b\le k-8$ suffice to extend every admissible marker and site pattern. On two signed formulas with 348661 and 348673 clauses, keeping either first placement left just 35 destinations for 45 hits. Joint repairs passed all clauses and selected coordinates on both public prints. The full expanded verifier guarantee uses the prior split proof.
+
 ## December 13, 22:23 UTC · Cubic recovery of a mixed public condition
 
 [Cubic Pfaffian consequences](branches/when-a-public-polar-completion-requires-many-degrees.md) produce a verified assignment on all eight shuffles of 131 signed clauses when the affine contraction and every indexed omission fail. A matched 155-clause negative has zero words. The construction uses only the public signed input.

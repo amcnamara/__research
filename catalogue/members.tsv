@@ -15155,3 +15155,9 @@ experiments/testing_color_completions_of_the_public_polar_space.py	947
 lean/ColoringPfaffianCoefficients.lean	947
 decision/separating-a-mixed-filter-by-higher-pfaffian-consequences	947
 passage/eb1849db3ee9707b	947
+branches/four-token-pairs-can-repair-a-forbidden-public-choice.md	947
+experiments/public_pairs_with_color_dependent_exclusions.py	947
+lean/FourTokenReroute.lean	947
+experiments/check_public_pairs_with_color_dependent_exclusions.py	947
+decision/jointly-placing-public-token-pairs-with-independent-forbidden-destinations	947
+passage/5d60a729da8d1050	947

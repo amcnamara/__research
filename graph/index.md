@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Four pairs repair a public conflict](../branches/four-token-pairs-can-repair-a-forbidden-public-choice.md). On both offsets each sequential order is at least ten first moves short. The same site count and both public addresses survive asymmetric exclusions.
+
 Family 947. [Cubic separation and the coloring degree limit](../branches/when-a-public-polar-completion-requires-many-degrees.md). The first 60 extra five-variable cases are covered. Split odd wheels give a growing separation.
 
 Family 947. [An affine bit at a field point and its square](../branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) fixes the encoder after arbitrary permutations of charge labels for every sufficiently large growing input. The actual first moduli pass the separate four-position test.
