@@ -16,7 +16,7 @@ from check_received_binary_feature_words_on_a_planar_sat_prism import expect_err
 from conditioned_cyclic_planar_sat_spin_words import assignment_syndrome
 from joining_planar_prism_matching_regions_at_recovered_edge_cuts import JoinedShore
 from planar_matchings_with_parities_on_reused_prism_ports import (
-    PlaneShore, recovered_rows, reduce_equations, unconditioned_ports,
+    PlaneShore, edge, recovered_rows, reduce_equations, unconditioned_ports,
 )
 from signed_prism_ports_as_general_perfect_matchings import GeneralShore
 from readout_frontier import basis_insert
@@ -159,6 +159,29 @@ def ranks(job,s):
         assert len(basis)==s.h
 
 
+def attained_rank(ports,roots,checks,h):
+    """Use true matching differences, including all changes to degree-reduced marks."""
+    graph = ports.graph
+    labels,_,rank = reduce_equations(graph,ports.taps,checks)
+    assert nx.number_connected_components(graph)==len(roots)==len(ports.taps)
+    basis = {}
+    used = set()
+    for u,v,_ in ports.taps.values():
+        comp = graph.subgraph(nx.node_connected_component(graph,u)).copy()
+        assert used.isdisjoint(comp)
+        used.update(comp)
+        one = list(nx.max_weight_matching(comp.subgraph(set(comp)-{u,v}),maxcardinality=True))+[(u,v)]
+        comp.remove_edge(u,v)
+        zero = list(nx.max_weight_matching(comp,maxcardinality=True))
+        assert 2*len(one)==2*len(zero)==len(comp)
+        delta = 0
+        for a,b in zero+one:
+            delta ^= labels[edge(a,b)]
+        basis_insert(basis,delta)
+    assert len(basis)==rank==len(roots)-h
+    return rank
+
+
 def check():
     for k in (1,4,5,6,7):
         job = design(k)
@@ -177,7 +200,7 @@ def check():
                 expect_error(lambda: JoinedShore(law,old,logical),"connected matching graph")
                 tabs,roots,checks = recovered_rows(law,old,logical)
                 ports,_ = unconditioned_ports(tabs,roots)
-                rank = reduce_equations(ports.graph,ports.taps,checks)[2]
+                rank = attained_rank(ports,roots,checks,s.h)
                 limit = (len(ports.graph)+len(tabs)).bit_length()
                 if k>1:
                     assert rank>limit
