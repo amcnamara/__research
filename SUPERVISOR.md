@@ -1,6 +1,8 @@
 # P versus NP research supervisor
 
-**Next six-hour research run.** Lead with the [joint color-parity investigation](FRONTIER.md#joint-parity-in-the-next-six-hour-run) under P = BQP. The [December 12 run](archive/2026-12-12-parallel-run.md) closed all 54 tickets. Use the new board window's actual opening and admission cutoff when the operator starts it.
+**Joint color parity, December 12, 2026 (Pacific).** The six-hour window `dec12-joint-color-parity` opened at `2026-12-13T03:47:19Z`. Stop adding tickets at `2026-12-13T08:47:19Z`. Reserve the final hour for finishing issued work, verification and publication by `2026-12-13T09:47:19Z`. Write this run's final report to [the two-bit sampling archive](archive/two-bit-sampling/) as `2026-12-12-joint-color-parity.md`. For future reports use a research direction directory and a date followed by the mathematical topic. Use the date the run started in Pacific time. Update the archive index when publishing.
+
+Lead with the [joint color-parity investigation](FRONTIER.md#joint-parity-in-the-next-six-hour-run) under P = BQP. The [December 12 run](archive/2026-12-12-parallel-run.md) closed all 54 tickets.
 
 Give one constructive researcher the shared-color weight calculation at both marker values and another the cost of recovering the joining data from the numbered inputs. Compare the rare-parity cover with the best existing joined-strip sampler at the flexible handback. Link an independent check to the first claim that changes the proof path. Discovery can test the seven-layer sector weights and the independent transfer researcher can test the sparse protected bit while the principal result is pending. Use the existing [staff allocation](#allocating-researchers-across-proof-routes).
 
