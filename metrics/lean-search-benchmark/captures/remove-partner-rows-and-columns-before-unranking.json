@@ -1,0 +1,13 @@
+{
+  "id": "remove-partner-rows-and-columns-before-unranking",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove that after removing both destinations in a paired forbidden event, the unseen holes of an active mixed row vanish iff its unique internal column was chosen. Show why unranking can retain only counts of intact holes and a count of joint contacts.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-full-placements-behind-a-paired-public-demand-pattern",
+    "captured_at": "2026-12-13T22:03:57+00:00",
+    "head": "0bdb18e350ddee62d2c3c663748033d425097d6e"
+  }
+}
