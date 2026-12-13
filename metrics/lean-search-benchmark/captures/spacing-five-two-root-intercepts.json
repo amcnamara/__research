@@ -1,0 +1,13 @@
+{
+  "id": "spacing-five-two-root-intercepts",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem spaced_width (a c k H : ℝ) (pa : 0 < a) (ac : a ≤ c)\n    (ph : 0 < H) (h : c ≤ k^2*a-H) :\n    1/a - 1/c ≤ (k-1)^2/H",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-the-seven-contact-sites-in-a-prism-rotation-graph",
+    "captured_at": "2026-12-13T06:22:21+00:00",
+    "head": "02dc76ec9b6e68a8a7b5f6b5141eacd9dba499c5"
+  }
+}
