@@ -1,0 +1,13 @@
+{
+  "id": "padded-products-across-a-compressed-macaulay-layer",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a function on fixed-length lists of factors (Option α with none representing one), if it is invariant under adjacent exchanges and under replacing two copies of a variable by one copy and a unit, prove that two equal-length lists with the same support of present variables have the same value. This justifies the projection of the Boolean Macaulay rows across one truncated product boundary.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/enumerating-mixed-public-words-by-extending-low-degree-evaluations",
+    "captured_at": "2026-12-13T22:38:28+00:00",
+    "head": "25f69fd37237f4b615f8af3353fc1ebe92f346fc"
+  }
+}
