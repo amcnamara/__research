@@ -73,7 +73,9 @@ def dense_interval(shores,degree=5,height=8,*,minimum=False):
     if minimum:
         valid = (len(outside)>0 and not outside.is_directed() and not outside.is_multigraph()
                  and not nx.number_of_selfloops(outside) and nx.is_connected(outside)
-                 and all(3<=k<=6 for _,k in outside.degree()))
+                 and all(2<=k<=6 for _,k in outside.degree())
+                 and (min(dict(outside.degree()).values())>=3
+                      or 2000*outside.number_of_edges()>=4093*len(outside)))
     if a!=b or a<=0 or j!=n0+len(outside) or not valid:
         raise ValueError("need common scalar, prescribed length and certified density")
     # B_(n0+m)/B_n0 >= phi^m / 2. This uniform shortcut avoids a

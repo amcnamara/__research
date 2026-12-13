@@ -13,7 +13,7 @@ from no_leaves_in_the_fixed_density_prism_front import (
     core_pair, dummy, calibration, invert,
 )
 from peeling_the_exterior_at_the_fixed_prism_calibration import (
-    P, NumberedCyclicSAT, ParityReference, coin, from_names,
+    P, NumberedCyclicSAT, ParityReference, coin, from_names, dense_interval,
 )
 from check_peeled_density_on_numbered_prism_inputs import (
     front, triangle_rich_cubic, independent_set_print, physical_pins, stream_digest,
@@ -82,6 +82,28 @@ def tests():
     assert all(5*x>=6*y and 2*x<=3*y for x,y in zip(HIGH,LOW,strict=True))
     for i,j in product(range(3,7),repeat=2):
         assert 2**i+2**j-1<P**(i+j)
+    g,t = F(104147,100000),F(17616,10000)
+    for i,j in product(range(2,7),repeat=2):
+        assert (2**i+2**j-1)*g**(2*i*j-2*(i+j))<=t**(i+j)
+    assert t**1000<g**2093*P**1000
+    for h in range(3):
+        base,u = marker(1,1)
+        first = cells(base,u,2,1,h)
+        J = first.subgraph(range(len(base),len(first)))
+        assert len(J)==28 and J.number_of_edges()==59 and min(dict(J.degree()).values())==2
+        pair = frozenset((0,1))
+        shores = [(first,pair,1),(calibration(len(first),1),pair,1)]
+        try:
+            dense_interval(shores,1,2)
+        except ValueError as e:
+            assert "certified density" in str(e)
+        else:
+            raise AssertionError("expected refusal at 59/14")
+        low,high = dense_interval(shores,1,2,minimum=True)
+        direct = [(brute(c),brute(c.subgraph(set(c)-pair))) for c,_,_ in shores]
+        rate = 1-F(sum(v for _,v in direct),sum(n for n,_ in direct))
+        assert low<=rate<=high and high-low<F(499,1000)
+        print("mean 59/14",h,rate,float(high-low))
     A,B,FIB = F(16898,10000),F(16392,10000),F(1618034,1000000)
     for M,q,v,direction in [(HIGH,95558,A,1),(LOW,92603,B,-1)]:
         a,b,c,d = M
