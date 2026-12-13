@@ -13889,3 +13889,11 @@ experiments/check_three_changes_of_block_in_eleven_hall_runs.py	040
 experiments/compare_all_positive_subsets_of_two_ordered_hall_blocks.cpp	040
 decision/three-changes-of-block-in-eleven-hall-runs	040
 passage/e332218d9c7bfac9	040
+branches/two-single-cycles-at-the-signed-prism-marker.md	947
+experiments/a_single_prism_cycle_in_each_of_two_orders.py	947
+experiments/check_twin_cycle_counts_at_the_two_prism_names.py	947
+experiments/reading_the_interleaved_prism_arms_without_their_order.py	947
+experiments/check_recovered_interleaved_arms_on_numbered_prism_pairs.py	947
+lean/PrismInterleavedArms.lean	947
+decision/transmit-the-sat-marker-through-two-single-prism-cycles	947
+passage/4e871e7f92f294d4	947

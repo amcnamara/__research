@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:31 UTC · The two-name comparison survives both single-cycle restrictions
+
+[Alternating inner and outer positions](branches/two-single-cycles-at-the-signed-prism-marker.md) in each interval gives one paired cycle and one cycle of singleton destinations indexed by their preceding flags. Every satisfying assignment has equal weight when the tips are empty. The total remaining weight can be made exponentially small relative to the default. At any fixed positive error below half, uniform quantum sampling of the two names on this promise is equivalent to NP containment in BQP. The sampler remains open.
+
 ## December 13, 06:27 UTC · Three changes of block suffice in eleven Hall runs
 
 [The independent seven-name audit](branches/three-changes-of-block-in-eleven-hall-runs.md) reproduces heights 6, 6 and 11 from 142,859,930 strict positive comparisons per selector. Every optimal rule changes blocks at least three times on some chain. A new table attains three. Returning to the first block at the first sixteen corners raises the sharp minimum to four. Both new four-NOT circuits use all sixteen inversion signatures with five further singleton permissions.

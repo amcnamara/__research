@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:31 UTC · Open each interval at a spare destination
+
+[Each interval](branches/two-single-cycles-at-the-signed-prism-marker.md) forms a directed path through both arms. Put the real return on the preceding seam to break the last real cycle, then close the partial permutation once. Exact counts at both tips and the coverage of the exit give a direct reader in time exponential in just the number of real flags and tips. At 1029 flags it used 128 settings. The ordinary three-address join also passed the smaller comparison.
+
 ## December 13, 06:27 UTC · Price the next two tag changes together
 
 For [two free Hall blocks](branches/three-changes-of-block-in-eleven-hall-runs.md), subtract the companion-only height from a whole slice while the chosen block keeps reporting. If this violates the local lower bound, one descendant leaves that block while it remains viable. Clearing the companion forces the return. [Lean](lean/TwoFurtherHallSwitches.lean) checks this step with the local price and ordering assumptions explicit.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Transmit the SAT marker on two single prism cycles](../branches/two-single-cycles-at-the-signed-prism-marker.md), family 947. The relative singleton ordering is one cycle on a single paired ring. Interleaving gives exact extension prices and suppresses total extra weight without exact isolation. The signed receiver infers the orientation from measured triples.
+
 [Three block changes in eleven Hall runs](../branches/three-changes-of-block-in-eleven-hall-runs.md) verifies the two free side-three tables on all positive subset pairs, forces the same alternating phase by a checked conflict and minimizes changes of block with a new table.
 
 Family 947. [Separated seven-contact sites](../branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) allow a classical quarter draw at distance five. At distance four a twenty-layer pattern transfers six-regular counts on a simple connected graph. Both physical signs and identified visits are covered.
