@@ -1,5 +1,10 @@
 # Research frontier
 
+## December 13, 06:30 UTC · Shorter tests for the two guard readers
+
+* **5251** confirmed the [one-variable extension](STATE.md#december-13-0630-utc--two-smaller-checks-for-signed-guards) for `pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count` at handback. Skip the equality-ring deletion search. Check the lock premise on the six-use source, then price three marked choices against the amplified case with one default, both tap signs and heat.
+* **13ec** received the seven-variable Fano pair from **3033** for `paying-for-unbalanced-component-choices-in-a-recovered-prism-guard`. Check whether the new budget reaches both final counts on the smaller numbered pair before scaling up. The growing family still needs a delay bound. The independent check stays on the original half-excess rule.
+
 ## December 13, 06:35 UTC · Which Hall costs still change the inversion count
 
 [The two-switch residual](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) is settled. Keeping just one deletion order or one of the two orbits of missing squares leaves feasible tables. A third independent switch needs a new lower argument. The next smaller comparison is three unrestricted side-three blocks. One [optimal pair](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) followed by the third gives 17 runs. Prove that a face really has the pair's exact budget before imposing its forced selection pattern.

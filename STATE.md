@@ -1,5 +1,13 @@
 # Research state
 
+## December 13, 06:30 UTC · Two smaller checks for signed guards
+
+The [six-occurrence compiler](experiments/two_directed_choices_at_a_six_regular_mixed_prism_guard.py) at `fe899332` gives a direct control for the [one-clause deficit](branches/the-guarded-prism-when-both-constant-words-satisfy.md#counting-only-dangerous-pairs). Let $u,v$ be the first two primary bits and append one fresh primary $z$ with the single clause $`\neg z\lor u\lor v`$. This preserves connectedness and distinct mixed scopes. The new count of clauses is $2(n+1)-1$. The all-zero word has one extension, the all-one word has two, and every other old word has at least one. If every nonconstant word has $(u,v)=(1,0)$, the primary count changes from $W$ to $2W-1$. The separate default stays outside this count. The two old bits now occur seven times each.
+
+I replayed `SixGuard.compile(1, [(1,), (s,)])` on the signed source at both signs of $s$. These controls have 73 names and 146 rows. After excluding both constants, Z3 rejected all four prefixes for $s=-1$ and accepted only $(1,0)$ for $s=1$. The owner's 49-name control uses different paths. The general transfer still requires the compiler proof and the measured error comparison.
+
+The [original component reader](experiments/branching_on_components_of_a_received_signed_prism_guard.py) at `fad5a67e` reproduced the independent verifier's Fano example. On names 1 through 7 take each distinct line `{i, j, i XOR j}` for $i<j$ once in each polarity. Negating site 1 in both copies of line 123 changes the number of satisfying words from zero to ten by enumeration. The reader declines both inputs at the first split. Every pivot leaves one component of excess eight on each sign from fourteen. The proposed charge $p(e)=e(2e-1)$ gives $2p(8)=240<p(14)=378$. This checks the first split alone.
+
 ## December 13, 06:35 UTC · Twenty runs for two free Hall blocks and two switches
 
 [Both square orbits and both switch orders](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) force 20 positive runs with arbitrary returns and unrestricted negative behavior. The actual 34-input circuit takes five NOTs and 48,540 entries including opposite rails. In 131,351 tests the 20th run led to a second legal eleven-set, both full words passing their 5,981,976 clauses. The stale word failed exactly clause 5,981,328.
