@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:16 UTC · One order works under all private pins
+
+[Signed subsumption](branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) lets an interior depend on arbitrarily many selectors. A polynomial test finds a common Horn renaming and recovers extensions at every prefix. Both tap signs on each predecoded frame gave 48,467,034 marked completions or zero. The original two-bit law follows by first replacement with the positive-temperature correction.
+
 ## December 13, 08:15 UTC · Equal open neighborhoods at two remote units
 
 [Two nonadjacent unit exceptions](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) of arbitrary degree with identical neighborhoods admit a classical quarter draw at the two measured prism names. The marked edge has unit endpoints and both exceptions lie at distance at least two. Each other unit has degree at most six. Discounts at most half can have arbitrary degree. The general conditional implication remains open.

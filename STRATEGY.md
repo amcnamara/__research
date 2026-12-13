@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:16 UTC · Choose the conflict after conditioning
+
+[Keep every branch under deletions](branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md#reusing-an-interior-search), recording empty rows by occurrence. At an actual failure keep only inclusion-minimal active interior clauses, with one representative per equality. This reduces the signed conflicts that must admit a simultaneous renaming. A failed orientation alone leaves feasibility open.
+
 ## December 13, 08:15 UTC · Eliminate a whole group of neighbors
 
 [After coalescing the three nonempty twin patterns](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md), leave all unit contacts until the end of each ordered product. Charge their joint vacancy once. A contact still present on a later sibling path has lost a neighbor when the earlier child touched it. Carrying this information across siblings reduces the three-contact width certificate from above .50395 to below .499752.

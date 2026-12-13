@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A feasible pinned input](recovering-one-horn-orientation-for-many-selector-prism-attachments.md#checks-and-limits) forces all three selectors to one. The full active conflicts in the tested order defeat adaptive renaming after three resets. Subsumption at the interior gives two units and a Horn implication. Both 20,088-label replays recover a witness. When the fourth cell instead has three independent tails, an odd-parity constraint remains feasible despite the orientation refusal.
+
 [Four unit contacts at one endpoint](conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md#a-missed-signed-input) leave the former twin reader at width .50021166 on the 271-cell control. The new reader certifies .49691254 at depth four in 389 extra visits and .49640115 at full depth. Both output inversions have error below .248457. This is a failure of the older certificate.
 
 [One affine half](paying-for-unknown-blue-forks-from-one-viable-prism-core.md#why-the-earlier-entries-stop) cannot pay for the signed serial family with a hidden SAT switch. Fixing one exact-one label while keeping an active word always leaves a nonaffine lock or split projection. Each of four 267-site replays at the original taps has 10,146 oriented pins, only two entirely binary outcomes and one completion each. The new exact pair sampler charges a full active core. The comparator is a certificate test and declines here.

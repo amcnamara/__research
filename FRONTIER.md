@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:16 UTC · Which private queries are necessary?
+
+[The common orientation](branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) works under every private pin. Test whether a selector-first order avoids a hard projected relation that appears only when the private names are fixed early. Keep the exact count of repeated lifts at both stages.
+
 ## December 13, 08:15 UTC · Does mutual exclusion suffice at two remote units?
 
 [The independent twin sampler](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) requires identical neighborhoods. Adjacent hubs with different private neighbors cannot use that merger. Compare their two exclusive occupied sectors against their common vacant sector, on both arms and with unequal numbers of additional contacts. The earlier calibrated gap of .486223 falls short of half.

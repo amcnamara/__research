@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One orientation for unbounded selector contacts](../branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) combines signed subsumption with an interior forest that remains valid after arbitrary occurrence deletion. The least-model search works at all primary prefixes despite exponential visible patterns and nonbinary projections.
+
 Family 947. [Two independent remote twins](../branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) merge to activity three. A joint update after deleting the ordinary children brings all 336 contact cases below the quarter threshold at the two named bits.
 
 [Use one inactive distribution at five closed contacts](../branches/one-inactive-distribution-at-five-closed-prism-contacts.md), family 947. The mixed absence marker admits classical quarter accuracy. Interchanging the height of the first tree with that of the other four defeats a reader limited to the three-layer views.
