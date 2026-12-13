@@ -2,9 +2,9 @@
 
 Both proof objectives remain open. The run established a separation between finding an exact witness and meeting the original loss threshold on several explicit SAT families. On satisfiable five-use instances even an exact not-all-equal optimizer can miss that threshold on every tie. On the signed rainbow promise an efficient algorithm returns a passing word. The conclusions and their input promises are recorded below.
 
-## Run and publication
+## Ticket history and verification
 
-The seven research sessions worked on the existing dec06-five-hour-run board. Admissions opened at 00:49:18 UTC and closed at the user-authorized 06:30:00 UTC on December 6. The runner retained its original dispatch cursor across the extension. At reconciliation the board had zero outstanding tickets. The nine inherited tickets and 104 new tickets account for all 113 dispositions, including four inherited questions parked unresolved. The 109 other handbacks record completed investigations, some of which established negative results. The board recorded 207 ticket checkpoints. The last ticket closed at 06:53:43 UTC. Signature and ancestry checks covered 373 distinct commits cited by these handbacks. Every admission preceded the cutoff. [Deadline change](https://github.com/amcnamara/__research/commit/a9f29a790dcea455a8e17f1e8f1d5fc51337e890) · [Final project brief](https://github.com/amcnamara/__research/commit/2ca8dcd692731c00d507c0d647fa02110d812f8b)
+Seven researchers investigated exact SAT witnesses and verifier loss bounds. Admissions opened at 00:49:18 UTC and closed at the user-authorized 06:30:00 UTC on December 6. The runner retained its original dispatch cursor across the extension. At reconciliation the board had zero outstanding tickets. The nine inherited tickets and 104 new tickets account for all 113 dispositions, including four inherited questions parked unresolved. The 109 other handbacks record completed investigations, some of which established negative results. The board recorded 207 ticket checkpoints. The last ticket closed at 06:53:43 UTC. Signature and ancestry checks covered 373 distinct commits cited by these handbacks. Every admission preceded the cutoff. [Deadline change](https://github.com/amcnamara/__research/commit/a9f29a790dcea455a8e17f1e8f1d5fc51337e890) · [Final project brief](https://github.com/amcnamara/__research/commit/2ca8dcd692731c00d507c0d647fa02110d812f8b)
 
 The dated hourly reviews preserve the revision examined at each cutoff. The final report also includes results handed back after the last reviewed revision. Each linked publication was checked against the live canonical main branch.
 
@@ -39,7 +39,7 @@ The 102 completed intervals from a researcher’s closure to that researcher’s
 
 The supervisor’s four parkings were `cold-joint-cycle-after-pin-reversal`, `first-entrance-of-polarized-clone-clouds-in-the-folded-sat-sweep`, `joint-spectral-passage-without-the-extra-site-color`, `paired-expander-after-mandatory-split`. [Signed disposition](https://github.com/amcnamara/__research/commit/4c562438f44126a6228571e0f32882f1dd7ae129)
 
-## What the run established
+## Results and limits
 
 The sharp dyadic inversion formula allows arbitrary AND/OR circuit size. The independent affine SAT lower bound concerns polynomial-size circuits with few internal inversions, even on equations solved by Gaussian elimination. Neither statement rules out polynomial-time SAT. [Dyadic witness theorem](../../branches/the-exact-dyadic-inversion-cost-of-proper-sat-permissions.md) · [Affine decision lower bound](../../branches/near-logarithmic-negations-for-proper-affine-sat-decision.md)
 

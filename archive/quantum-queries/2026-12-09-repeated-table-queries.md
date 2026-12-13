@@ -2,9 +2,9 @@
 
 The repeated-table experiment produced a growing quantum decision with a gap on every Boolean table. An ordinary adaptive reader computes the same decision with exactly **r+1** table entries at r stages. A second result gives a deterministic polynomial-time reader for uniform polynomial-size Clifford circuits that repeatedly query the same table, have logarithmically many extra qubits and satisfy the gap on every table. Both results hold without a complexity-class premise. The unconditional P versus NP problem and both proposed implications from **P = BQP** remain open. The funded decision was **repeated table 1/2 · repeated table closed**. [Reflected walk and optimal reader](../../branches/reflections-and-adaptive-reads-of-one-quantum-oracle-table.md) · [Clifford reader](../../branches/naming-repeated-oracle-reads-by-simulating-sparse-clifford-completions.md) · [Independent verification](../../branches/adaptive-parity-readers-and-repeated-walsh-table-completions.md)
 
-## Run record
+## Ticket history and verification
 
-The final slot was December 10 at 17:00 UTC for `dec09-shared-table-run`. The ticket board reported **finished, 40 of 40 closed, zero outstanding**. The reviewed revision is `5ed823a8be6bb924501207d71a6f43ab5ebc00b9`. The preceding hourly audit reviewed `417257a08f576a7e14e6ec22bee1fb3af33b76b4`. The seven commits between those revisions include the signed conditional-sampling theorem and its full-clause archive, the Hall audit handback, both final tree decisions and the preceding hourly publication. [Reviewed changes](https://github.com/amcnamara/__research/compare/417257a08f576a7e14e6ec22bee1fb3af33b76b4...5ed823a8be6bb924501207d71a6f43ab5ebc00b9) · [Previous run](../matching-circuits/2026-12-08-shared-negations-for-perfect-matching.md)
+The repeated quantum query investigation concluded on December 10 at 17:00 UTC with **all 40 tickets closed**. The reviewed revision is `5ed823a8be6bb924501207d71a6f43ab5ebc00b9`. The preceding hourly audit reviewed `417257a08f576a7e14e6ec22bee1fb3af33b76b4`. The seven commits between those revisions include the signed conditional-sampling theorem and its full-clause archive, the Hall audit handback, both final tree decisions and the preceding hourly publication. [Reviewed changes](https://github.com/amcnamara/__research/compare/417257a08f576a7e14e6ec22bee1fb3af33b76b4...5ed823a8be6bb924501207d71a6f43ab5ebc00b9) · [Shared negations for perfect matching](../matching-circuits/2026-12-08-shared-negations-for-perfect-matching.md)
 
 | UTC | Board evidence |
 | --- | --- |
@@ -47,7 +47,7 @@ Only the fresh decorated word passed. The gap-one tape deliberately selects that
 
 ## Rebuild and independent checks
 
-The final tree contains 1,775 decisions, 7,087 indexed research commits and 3,307 evidence references. It retains all 450 historical cases and adds the measured-parity sampler and the priced last-pair Hall rank switch to the rendered decisions. The final catalogue covers 12,727 records across 225 pages, including this run report. All 45 earlier Lean checkpoint artifacts matched their Git blobs. [Cumulative tree](../../graph/research-tree.html) · [Numbered catalogue](../../CONTENTS.md) · [Dated 17:00 receipt](../../metrics/search-checkpoints/rebuilds/2026-12-10T170000Z.json)
+The final tree contains 1,775 decisions, 7,087 indexed research commits and 3,307 evidence references. It retains all 450 historical cases and adds the measured-parity sampler and the priced last-pair Hall rank switch to the rendered decisions. The final catalogue covers 12,727 records across 225 pages, including this report. All 45 earlier Lean checkpoint artifacts matched their Git blobs. [Cumulative tree](../../graph/research-tree.html) · [Numbered catalogue](../../CONTENTS.md) · [Dated 17:00 receipt](../../metrics/search-checkpoints/rebuilds/2026-12-10T170000Z.json)
 
 The final Lean index has 207 files, 3,813 passages and 2,578 declarations. SQLite FTS5/BM25 placed the cited file in the top five for 40/86 file queries and 10/40 archived-ticket queries. All archived target files were available. Direct controls scored 3/4, known near misses 0/2. Six file ranks shifted outside the top five. No benchmark target entered or left the top five. Of 52 human queries, 48 await judgment and four lie outside the index. The human-rated denominator is zero. [Pinned search manifest](../../metrics/search-checkpoints/943845e4341cc561f517923492a0ab8684ebf09a4006e849a013af802def1901-lean-bm25.json) · [Full evaluation](../../metrics/search-checkpoints/evaluations/6c61e00f78ed26a24c00d696078b91e02c5b25e959a2faf74c486fe55c6ea406.json)
 
@@ -59,7 +59,7 @@ During admissions, 31 transitions from a close to the same owner's next claim to
 
 ## Issued tickets and verified handbacks
 
-All 40 tickets issued to `dec09-shared-table-run` closed once. The cited handback notes reference 151 distinct signed commits, all verified in the ancestry of `5ed823a8`. Each entry gives the result and a tested limit or comparator.
+Each of the 40 tickets closed exactly once. The cited handback notes reference 151 distinct signed commits, all verified in the ancestry of `5ed823a8`. Each entry gives the result and a tested limit or comparator.
 
 ### Repeated tables and proof selection · 9a1c · 4 tickets
 
