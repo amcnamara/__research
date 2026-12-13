@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A square-root deficit](../branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) uses [the terminal orientation](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) to program a conflict graph and [the two constants](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) to count legal changes by weight. The comparison includes both physical marker signs.
+
 [The central Hall restriction](../branches/one-common-restriction-of-the-eight-hall-inputs.md) forces 17 runs and five shared NOTs directly on the original ten-sets. An alternative proof in Lean uses only the cyclic parallel comparisons and the local edge laws.
 
 [One fixed caller](../branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md) suffices at exponential accuracy for the forced SAT transfer. The retained history index stays coherent and external. A measurable test of the full register costs the square root of the selected mass.

@@ -1176,6 +1176,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 07:07 UTC · Keep the degree cap while removing clauses
+
+[The square-root comparison](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) uses terminals of degree $6+d$. At occurrence at most six the earlier simultaneous changes already give superpolynomially many words for deficit growing faster than $\log n$. Can the redirections at [one missing clause](branches/one-clause-below-the-saturated-guarded-prism.md) be repeated to test the other side on the final primary count?
+
 ## December 13, 06:52 UTC · Charge growing clause deficits
 
 [One missing clause](branches/one-clause-below-the-saturated-guarded-prism.md) allows just three satisfying words. As the deficit grows, count independent subsets of the two conflict graphs, including the many choices of each fixed size. Compare the resulting marker guarantee with simultaneous restrictions on new primary pairs using the inactive rail heads. Price the deficit against the final primary count.

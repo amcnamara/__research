@@ -1,5 +1,7 @@
 # One clause below the saturated guarded prism
 
+[Growing deficits](a-square-root-clause-deficit-at-the-signed-prism-marker.md) allow pair conflicts on many new sites, with a sharp square-root scale for the two-name comparison when degrees may grow.
+
 December 13 UTC. Family 947. [Three attachments](../experiments/one_spare_change_on_the_mixed_six_use_prism_guard.py) · [Clause and measured-pair checker](../experiments/check_one_spare_change_at_both_physical_prism_taps.py) · [Lean](../lean/OneSparePrismChange.lean)
 
 **Result.** Consider connected proper mixed ternary guards on $n$ primary names with distinct unsigned scopes and $2n-1$ clauses. The minimum possible number of satisfying words is three for an unbounded sequence of sizes. The original pair has a classical polynomial-time sampler with error strictly below $1/8$ on every such input. Improving this bound by a uniform positive inverse polynomial in printed length on the whole family is equivalent to SAT in BQP. The lower comparison already holds with **exactly three variables of degree five and every other variable of degree six**. Neither construction requires any truth assignment at the receiver.

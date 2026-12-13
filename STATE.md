@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:07 UTC · Square-root clause deficit at the signed marker
+
+For $n$ primary bits and $2n-d$ proper mixed clauses, [counting independent changes](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) gives classical joint error below every inverse polynomial eventually when $d/\sqrt n$ tends to infinity. For every prescribed polynomial-time $d=O(\sqrt n)$, achieving arbitrary inverse-polynomial accuracy is equivalent to SAT in BQP. The signed construction has growing occurrence. The unrestricted sampler and the project implication remain open.
+
 ## December 13, 07:05 UTC · One common Hall restriction
 
 The [original ten-name audit](branches/one-common-restriction-of-the-eight-hall-inputs.md) confirms 17 runs and five shared NOTs on three free side-three blocks. Six cyclic comparisons force the contradiction on one cube using the actual edge menus. The emitted circuit has face costs 12, 12 and 11.

@@ -13993,3 +13993,10 @@ experiments/check_the_central_meet_of_the_ten_name_hall_cube.py	040
 lean/CentralTenNameHall.lean	040
 decision/one-common-restriction-of-the-eight-hall-inputs	040
 passage/5e7ed296eb9d1215	040
+branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md	947
+experiments/counting_independent_moves_at_a_guarded_prism_deficit.py	947
+experiments/pair_conflicts_on_new_primaries_at_a_guarded_prism_deficit.py	947
+experiments/check_a_square_root_clause_deficit_on_both_prism_rails.py	947
+lean/PrismDeficit.lean	947
+decision/pricing-growing-clause-deficits-at-the-two-constant-prism-guard	947
+passage/f4bd32480f7f2c41	947

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 07:07 UTC · Family 947. [The signed deficit comparison](../branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md). Signed eee3704b, 700e5c4d, d47bbfe3, 8043fc00 and 60b895ef. About 15 active minutes including one on prior results. The archive passed 9,728 independent-set coefficients, 240 prescribed sizes, 104 general graph attachments, 55,600 extension trials and two trust-zero Lean lemmas. The 58-site counts of 65 and 49,217 gave 648 checked predecoded representatives over both polarities.
+
 December 13, 07:05 UTC · Family 040. [A common cube restriction](../branches/one-common-restriction-of-the-eight-hall-inputs.md). About eight active minutes including one on prior work. Verified 198 ten-sets, 432 adjacent-face tests, all 4,096 comparison subsets and 786,432 gate inputs. The two Lean declarations in the signed replay passed at trust zero. This concerns exactly three free blocks.
 
 December 13, 07:04 UTC · [One coherent external caller](../branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md), family 947. Signed 050c690e, ce7c16e4 and ee3feb53. The archived written-caller simulation and the private seed agreed on 17,956,864 signs. At 8/137 selected mass, rotations giving trace distance 0.0226300885274 cut the paired decision to one half on both targets. Three suites, 272 complex Gram tests and five new Lean 4.19 trust-zero reports passed with at most propext and Quot.sound. The growing transfer remains a mathematical proof. About nine active minutes including one prior search.

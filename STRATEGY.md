@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:07 UTC · Count legal changes of each weight
+
+[Count extensions](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md#count-changes-of-each-size) of a legal simultaneous change set and divide by the number of parents. The [Lean check](lean/PrismDeficit.lean) verifies the finite bound. A graph of new pair conflicts gives the matching order of the smallest log count, $\log(d+2)+(d^2/n)\log(1+n/d)$ at positive deficit. For growing cliques the earlier single subcube can miss every inverse-polynomial tolerance even when the new count suffices.
+
 ## December 13, 07:05 UTC · Compare every low intersection to one input
 
 For the [side-nine Hall cube](branches/one-common-restriction-of-the-eight-hall-inputs.md), impose both aligned holes in all three blocks. Its price equals every low meet's floor, forcing a common name even on disjoint edges. One face then has only high edges. This independently checks the shared-wire milestone including all 153 overfull names at the top.
