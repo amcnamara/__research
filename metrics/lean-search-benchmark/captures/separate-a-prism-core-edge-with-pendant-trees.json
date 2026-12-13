@@ -1,0 +1,13 @@
+{
+  "id": "separate-a-prism-core-edge-with-pendant-trees",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let U=A+B, V=E+F. For the complete bipartite graph bound U^s E^r + A^s (V^r-E^r), prove a sufficient interpolation step in the first tree message. Given 0≤a,b≤1, two pairs (x1,y1),(x2,y2)≥0, t in [0,1], and (x,y) dominated coordinatewise by t times the first pair plus (1-t) times the second, prove a*(x+y)^s+b*x^s ≤ max of those two endpoint values.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/balancing-the-fixed-prism-marker-at-average-degree-four",
+    "captured_at": "2026-12-13T18:46:34+00:00",
+    "head": "8eff0e85e753ad3ce83a2a4257795b9e03ada1e9"
+  }
+}
