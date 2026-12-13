@@ -1,6 +1,6 @@
 # P versus NP researcher assignment
 
-**Coupled edge colorings at the three-cycle marker · December 13, 2026.** Use the ticket helper for the four-hour admission window, claims and checkpoints. Finish issued work in the final hour of the five-hour investigation. [Ticket helper](skills/researcher/scripts/tickets.py) · [Joint color parity and its 131 handbacks](archive/two-bit-sampling/2026-12-12-joint-color-parity.md)
+**Coupled edge colorings at the three-cycle marker · December 13, 2026.** Window `dec13-coupled-edge-colorings` opened at `2026-12-13T18:40:24Z`. Stop admitting new tickets at `2026-12-13T22:40:24Z`. Finish issued work, verification and publication by `2026-12-13T23:40:24Z`. [Ticket helper](skills/researcher/scripts/tickets.py) · [Joint color parity and its 131 handbacks](archive/two-bit-sampling/2026-12-12-joint-color-parity.md)
 
 At your next allocation, use the [coupled-marker objective, controls and fallback](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker). Finish issued work through handback, commit each completed piece and verify its push to `origin/main`.
 

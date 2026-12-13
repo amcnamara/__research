@@ -1,6 +1,6 @@
 # P versus NP research supervisor
 
-**Coupled edge colorings at the three-cycle marker · December 13, 2026.** The board admits tickets for four hours. Finish issued work and publish within five hours of opening. The [joint color parity investigation](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) closed all 131 tickets. Publish the report as `archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md`. Update the [archive index](archive/README.md) and dashboard navigation at publication.
+**Coupled edge colorings at the three-cycle marker · December 13, 2026.** Window `dec13-coupled-edge-colorings` opened at `2026-12-13T18:40:24Z`. Stop admitting new tickets at `2026-12-13T22:40:24Z`. Finish issued work, verification and publication by `2026-12-13T23:40:24Z`. The [joint color parity investigation](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) closed all 131 tickets. Publish the report as `archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md`. Update the [archive index](archive/README.md) and dashboard navigation at publication.
 
 Lead with [one iteration on the coupled marker](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker) under the external premise $P=\mathrm{BQP}$. A uniform quarter-error quantum sampler on every encoded cubic graph would put SAT in BQP. The missing operation is to obtain the two-bit law with polynomial cost on growing reduced graphs, including inputs with no coloring.
 
