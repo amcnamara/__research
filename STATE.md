@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:15 UTC · Entropy at the printed length
+
+The [independent affine test](branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) confirms the fixed positive loss bound. The earlier 3,354,616-row control needs its actual marked density to beat twice the delay by four. The separate 2,337,208-row test charges the running parities and fits 831,872 rank bits despite rejection under the older one-eighth reserve.
+
 ## December 13, 07:13 UTC · One exceptional triangle at degree six
 
 [One open triangle](branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md) already makes quantum sampling of the two measured prism names within any fixed positive error below a half equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$. Quarter error needs only five contacts with surviving closed orbits. The no-exception degree-six coin and the degree-five sampler remain valid. Under the external premise $\mathrm P=\mathrm{BQP}$, constructing the new sampler would prove $\mathrm P=\mathrm{NP}$. Existence is open.

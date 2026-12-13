@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The affine shift ceiling](../branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) gives 831,872 rank bits with both running parity sets charged. All fixed-argument controls and both corrected file comparisons passed.
+
 [Test one exceptional triangle at the degree-six prism marker](../branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md), family 947. Five closed-root vacancies give a quarter-error counting transfer on one physical pair. The proof prices the default sector and all suffixes. No efficient general sampler follows.
 
 [Arbitrary pairs of reached addresses](../branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) at a normalized SAT difference lose a positive entropy rate at each fixed order. The count allows distinct short representatives per address. Deciding whether the intersection is empty has a separate NP-complete complement without the reached-target premise.

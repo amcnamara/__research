@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:15 UTC · Reachable affine addresses
+
+[The printed schedule test](branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) separates fixed positive loss from uniform sampling. Shrinking the matrix exponent alone would leave the required phase reader open. A distinguishing test must address acquisition of the forced sign or a stronger law on the same family.
+
 ## December 13, 07:11 UTC · Price a remote unit at arbitrary degree
 
 [The unmarked exception result](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) settles the near comparison with one common site. When neither end sees the exceptional site, its neighbors may appear in many branches. Compare the two deletion sectors with their true weights, allowing unbounded degree at the exception and arbitrary discounted continuations.

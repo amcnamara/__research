@@ -14028,3 +14028,8 @@ experiments/check_the_two_names_of_a_prism_with_one_open_triangle.py	947
 lean/OnePrismTriangle.lean	947
 decision/test-one-exceptional-triangle-at-the-degree-six-prism-marker	947
 passage/c29e5cf952cd180c	947
+branches/which-affine-syndrome-shifts-fit-the-printed-checks.md	947
+experiments/check_physical_shift_caps_at_the_marked_affine_syndrome.py	947
+experiments/check_affine_slot_ranks_for_the_delayed_syndrome.py	947
+decision/which-affine-syndrome-shifts-fit-the-printed-checks	947
+passage/fc68dc197ac70118	947
