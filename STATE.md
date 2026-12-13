@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:31 UTC · A remote exception of arbitrary degree
+
+[One exceptional unit away from both prism roots](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) allows a polynomial classical quarter draw for the two named bits. Both roots have activity one. Every other unit has degree at most six and discounted sites have unrestricted degree. The receiver charges the surviving neighbors of the exception on each path. The general complexity objectives remain open.
+
 ## December 13, 07:30 UTC · Four orbits at the exceptional triangle
 
 [Cancellation of shared requirements](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) yields a polynomial classical sampler with error below 0.24923 for the two physical names whenever the exceptional state and open paths determine their XOR and meet at most four surviving closed orbits. Degree six and arbitrary cuts are allowed. At five distinct roots the earlier conditional count transfer applies. A tap that reads an additional free closed choice is a separate question.

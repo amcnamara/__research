@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One remote unit](conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) leaves width .5054008 if given the free interval from zero to one even after intersecting the earlier enclosure on the 119-cell example. Charging surviving contacts gives .4879412. This tests the interval choice. The separate 59-cell cycle defeats the old midpoint at both signs.
+
 [One shared exceptional site](testing-one-unmarked-unit-exception-behind-the-prism-pair.md) gives 3,378 unmarked and 18,249 marked choices when absent, and 16,384 marked choices when present. The old midpoint misses by .253284 at either sign, while the new bound is below .206597. Separate half-weight trees make the counting comparison at a common degree nine.
 
 [Two banks of switches and a forced bit](branching-on-a-recovered-binary-component-with-few-allowed-assignments.md). Every candidate first name fails the earlier combined charge after unit propagation at width two or more. On the 55,719-label input the earlier minimum cost is 309,336, against a limit of 225,456. The fourteen joint settings cost 160,272. The separate compact numbered case gives 19,404 marked words versus none, with a common default and both tap signs. These limits apply to the priced search, leaving other ways to recognize the forced values open.

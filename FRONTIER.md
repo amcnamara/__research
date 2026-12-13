@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:31 UTC · Compare two exceptional occupations jointly
+
+[The single remote site](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) permits a quarter draw. With two remote units the joint sector pays the vacancy of a shared neighbor once. Compare twins with separate arms, testing the normalized readout and the received two-name law before assigning a cost to overlaps.
+
 ## December 13, 07:28 UTC · Which obligations survive local probes?
 
 [Two further bits](branches/which-local-probes-refute-a-binary-guard-switch.md) suffice to expose the wrong switch values on the first two-bank family, with no ordering supplied. One more bit fails everywhere. This leaves open the case of many genuinely different residual effects.

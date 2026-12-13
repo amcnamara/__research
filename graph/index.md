@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One remote unit of arbitrary degree](../branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) allows a classical quarter draw on the numbered pair. The contact order controls all 56 initial patterns with unrestricted discounted degrees.
+
 [Cancel common vacancies at one exceptional prism triangle](../branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md), family 947. Three layers give classical quarter-error sampling of both names with four surviving contacts and a path-determined mark. The graph may have degree six and a linear cut to forests.
 
 [All incident line scores](../branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) give a polynomial protected-bit reader at any fixed affine order on uniform reached inputs. Chain ties can erase a full field support and force a decline on both signs, with an explicit legal caller exposing the difference.

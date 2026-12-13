@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:31 UTC · Preserve later contacts in the ordered recursion
+
+[Reserve the common children](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) of the marked roots and the exceptional unit. Visit other contacts before them. Each surviving unit with at most four remaining neighbors gives a vacancy factor at most 16/17 after the exception is deleted. Later siblings can pay this cost even when their descendants overlap.
+
 ## December 13, 07:30 UTC · Use a common graph for each pair of requirements
 
 [Delete the common vacancies first](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) and bound the two short products by three layers of ordered conditioning. Sum first against one fixed key, then take reciprocals and sum again. This keeps one factor below nine across both entire sectors. Separate absolute mass estimates can lose the desired accuracy on the same inputs.
