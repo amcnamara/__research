@@ -13334,3 +13334,10 @@ experiments/check_bipartite_counts_from_two_ground_shores_of_a_measured_prism.py
 lean/TwoShorePrismCounts.lean	947
 decision/pricing-height-three-prism-implications-by-bipartite-independent-set-counts	947
 passage/2b6238f79fd9b021	947
+experiments/parity_of_correlated_occupations_on_a_numbered_prism.py	947
+experiments/check_parity_of_correlated_occupations_on_a_numbered_prism.py	947
+lean/PrismParityWindow.lean	947
+branches/parity-of-correlated-occupations-on-a-numbered-prism.md	947
+experiments/check_correlated_parity_intervals_on_degree_six_graphs.py	947
+decision/parity-of-correlated-occupations-on-a-numbered-prism	947
+passage/b5231ef18610d76b	947

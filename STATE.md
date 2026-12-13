@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:43 UTC · One parity on a recovered degree-six graph
+
+The [occupation parity reader](branches/parity-of-correlated-occupations-on-a-numbered-prism.md) recovers signs from the numbered measurements. It supplies a quarter coin on one shore for a clique, a three-vertex path, an independent set or at least 815 distinct marks. Two old shores can give opposite constants on one query. The general small dependent support and relative shore weights remain open. Neither project goal is settled.
+
 ## December 13, 01:40 UTC · Two occupied shores in the SAT prism
 
 [Comparing their masses at one old endpoint](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) makes sampling two unmeasured names on the signed implication class equivalent to relative approximation of bipartite independent-set counts. A fixed positive TV tolerance below one half suffices. Height two and unit activities already attain the lower bound. The upper reduction includes arbitrary recovered dyadic prices and original thermal normalization. Both the unconditional polynomial sampler and the implication from P = BQP remain open.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:43 UTC · Primary parity and shore choice
+
+The [local parity estimates](branches/parity-of-correlated-occupations-on-a-numbered-prism.md) need no full independent-set sample. In contrast, two surviving shores can issue opposite constants. The next test is whether a primary edge in each shore with equal offset can already reveal the global weight comparison.
+
 ## December 13, 01:38 UTC · Which description is available for reversal?
 
 [An explicit private switch](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) at 2a44aef7 would decide ordinary SAT even though the entire disclosed file has an easy linear classifier. The next test grants only a written caller choosing classes adaptively. Can a bounded number of open affine interfaces be simulated for this caller alone? A separate guess for every choice costs exponentially. At a cut through the schedule only the crossing choices need guesses if recursively simulated subintervals have a success effect proportional to identity on every input.

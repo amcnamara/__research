@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[One parity at degree six](../branches/parity-of-correlated-occupations-on-a-numbered-prism.md) has a quarter estimate on marked cliques, induced three-vertex paths and arbitrary sets of at least 815 marks within one old shore. A two-shore old endpoint on the same signed files gives 35/37 and 35/163 when the measurements change. Family 947.
+
 Family 947. [Compare the two original shores through one pair](../branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) identifies the missing relative count on the general implication class as #BIS. Retaining the inactive half of each source and each service gives the calibration population using no third layer.
 
 [Protecting a forced prism sign](../branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) follows the explicit affine file switch. Degree three yields length Q⁶ and delay B/8. The proof compares independent suffix purifications on one prefix state per offset. Under global distance, reversible uniform synthesis permits whole-word Walsh decoding, with candidate verification on unreachable syndromes.
