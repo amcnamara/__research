@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [The missing meets of two guarded Hall layers](../branches/the-missing-meets-of-two-guarded-hall-layers.md). Both layers pass the 200 separate tests with the same endpoint replies. Two further intersections exclude these endpoints.
+
 Family 947. [Counting affine copies after both shuffles](../branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) gives a fixed-width tensor certificate. Three retained directions handle two addresses it misses. Independent minimization after pinning also works on linked planes defeating every sublinear global projection rank.
 
 [The missing-record check](../branches/one-missing-record-in-the-two-charge-shift.md) independently eliminates clause weights using shared literal moments at both wrong pins. The only surviving zero-tag pairs extend to the true words. A single unavailable shift record and the summed zero-tag estimate strengthen the original certificate.

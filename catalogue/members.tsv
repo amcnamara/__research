@@ -14487,3 +14487,8 @@ experiments/check_collapsed_counts_of_permuted_prescribed_syndromes.py	947
 lean/UnorderedSyndromeInventory.lean	947
 decision/aligning-the-collapsed-cubic-code-at-a-prescribed-syndrome	947
 passage/6db43e902a1c02a5	947
+branches/the-missing-meets-of-two-guarded-hall-layers.md	040
+experiments/check_the_two_hall_layers_above_their_first_forced_meets.py	040
+lean/ForcedHallLayerMeet.lean	040
+decision/coupling-the-enabled-and-disabled-hall-answers-at-every-guard	040
+passage/27c2bf36db7006c4	040

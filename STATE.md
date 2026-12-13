@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:28 UTC · Two switch layers agree until the first missing Hall intersections
+
+[One simultaneous table](branches/the-missing-meets-of-two-guarded-hall-layers.md) uses 3,800 original entries on 71,211 comparable pairs. After removing its intermediate replies, the terminal names alone force two incompatible floor intersections. This rules out that table. The six blocks and a singleton still cost 33 or 34 runs, both at six shared NOTs.
+
 ## December 13, 19:26 UTC · Reading the prescribed bit after grouping equal affine forms
 
 [Three retained directions](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) recover both signs on ten addresses of the shuffled 1,130,296-row example, including the two missed by all accepted tensor charts. The shared affine inventory can admit inequivalent symmetric charts. Fixing the mark and splitting into independent pieces also solves the linked Fano planes where one logarithmic-rank projection fails.

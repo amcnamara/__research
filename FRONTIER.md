@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:28 UTC · One departure choice across the two Hall layers
+
+[Five forced ties](branches/the-missing-meets-of-two-guarded-hall-layers.md) exhaust both symbols of a position for one terminal assignment. Release the endpoint names and test the common choice of symbol per position, retaining the mixed predecessors.
+
 ## December 13, 19:26 UTC · Reading the prescribed bit after grouping equal affine forms
 
 [The fixed-width enumeration](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) has a growing exponent. After appending many free binary choices, test whether any projection retaining enough weight for the wrong pin can still have a low-width decoding tree. The receiving test also asks when disconnected incidence comparisons can be oriented.

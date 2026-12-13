@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:28 UTC · When a disabled high fixes an enabled reply
+
+[A common earlier intersection](branches/the-missing-meets-of-two-guarded-hall-layers.md) transfers the disabled answer even on a mixed profile with no paid switch. [Lean](lean/ForcedHallLayerMeet.lean) checks this step and how distinct forced answers lower a shared restriction.
+
 ## December 13, 19:26 UTC · Reading the prescribed bit after grouping equal affine forms
 
 [Charge only missing copies](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md#paying-only-for-missing-occurrences) of a guessed affine tensor word, keeping constants and mark in common variables. For every fixed width this transfers the ordered pin tests. With the marker fixed, a direct sum of logarithmic-rank pieces admits exact weight minimization by separate enumeration.
