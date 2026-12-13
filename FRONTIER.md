@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:40 UTC · One padding bit at fixed address rank
+
+[The translated rank test](branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) shows why a good rank leaves placement unresolved. An inverse-polynomial hit rate under the stated conditional atom bound still suffices for deterministic recovery from the public direction list. Arbitrary direction generation and high Shannon entropy alone remain outside this argument.
+
 ## December 13, 20:39 UTC · When a token has only part of the demand set
 
 [The recovered range](branches/two-token-capacities-after-every-prefix-is-shuffled.md) uses a token visiting every candidate site. Test what sign information survives from overlapping proper subsets, and whether independently reversed regions can be joined using the two field rows. The token computation takes the site representatives as input.

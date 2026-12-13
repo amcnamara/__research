@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:40 UTC · One padding bit at fixed address rank
+
+[The translated rank test](branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) removes a difference when a kernel word has at most one missing position and its toggle reduces weight. On a deterministic public list, each history can lose $o(N^{5/6})$ bits of conditional min-entropy and the high-rank direction search still applies.
+
 ## December 13, 20:39 UTC · Obtain orientation before joining field evidence
 
 [Across distinct sites](branches/two-token-capacities-after-every-prefix-is-shuffled.md), conflicts of positive labels forcing a site value group different destinations of one token. A component covering all sites orients the sum up to reversal. Check unit mass by rational elimination, both capacities by separate same-site exclusions and both field offsets by row membership. The first test still succeeds on the two broken-exclusion examples.

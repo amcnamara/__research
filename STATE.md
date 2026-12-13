@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:40 UTC · One padding bit at fixed address rank
+
+[The translated rank test](branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) checks distinct addresses over every translated small space. The preimage and conditional bias factors are simultaneously tight. On 3,144,952 rows, one extra padding bit eliminates all jointly reachable pairs at fixed rank 786,238.
+
 ## December 13, 20:39 UTC · Both signs after shuffling all token chains
 
 [The component test](branches/two-token-capacities-after-every-prefix-is-shuffled.md) recovers both bounds on the growing numbered projection given one label per site. At 43 sites with 41 record aliases, all thirty components independently gave nineteen negative terms after first-site normalization. The reversed wrong total must be 14 or 29, outside 15 through 28. The test used sparse consequences of the original numbered clauses and binary masks. The full matrix at this size was not built.

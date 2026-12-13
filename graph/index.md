@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The translated rank test](../branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) checks the two separate multiplicity losses, an indispensable second systematic set, endpoint-preserving kernel changes and a one-bit obstruction at the actual weight boundary.
+
 Family 947. [The signed range after every token prefix is shuffled](../branches/two-token-capacities-after-every-prefix-is-shuffled.md) uses one component per token to orient all 43 sites. Removing either tested exclusion preserves all components while permitting 14 or 29.
 
 [Pin entire field symbols in every remaining slot](../branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md), family 947. The obstruction survives a fixed false diagonal across many different joint tests. At fixed order a growing guarded source needs $\Theta(L/\log Q)$ evaluations imposed on one tensor to rule out that diagonal. Separate lists fall below the interpolation criterion.

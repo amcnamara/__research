@@ -14742,3 +14742,8 @@ lean/TokenComponentsAtDistinctSites.lean	947
 experiments/check_token_capacities_when_every_prefix_is_shuffled.py	947
 decision/recovering-the-two-token-capacities-after-shuffling-all-prefix-rows	947
 passage/701fe723c4ec8007	947
+branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md	947
+experiments/check_one_more_padding_bit_on_a_rank_twice_budget_address_space.py	947
+experiments/check_syndrome_addresses_after_removing_a_dominated_difference.py	947
+decision/how-a-single-padding-bit-eliminates-every-ranked-address-pair	947
+passage/65610bc94c3be6e3	947
