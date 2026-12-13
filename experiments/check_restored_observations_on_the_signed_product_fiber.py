@@ -1,9 +1,10 @@
 """Check a growing hidden staircase, cyclic residual, free seeds and a failing inverse."""
-from itertools import product
+from itertools import combinations, product
 from operator import xor
 from functools import reduce
 from random import Random
 from check_centroid_factors_of_refactored_sat_joins import Print, legal, matrix
+from check_one_observation_on_coupled_binary_pairs import coloring_gate
 from compressing_restored_observations_on_a_signed_product_fiber import (
     ExcessDegree, Moments, RestoredObservations, boundary_layers)
 from linear_couplings_of_hidden_quadratic_sat_factors import CoupledJoin
@@ -157,8 +158,40 @@ def tiny():
         assert set(reader.outcomes([1]))==signs
 
 
+def degree_controls():
+    labels,blocks,_,_,wires,probe,_ = chain(3,mix=False)
+    j = CoupledJoin(labels,blocks)
+    few = [x for x in moment_masks(len(j.core.basis),3) if not j.network.q(x)]
+    points = [j._restore(x,0) for x in few]
+    assert len(few)==65 and all(w[probe]==0 and legal(blocks[0],w) for w in points)
+    assert set(RestoredObservations(labels,blocks,2).outcomes([probe]))=={0,1}
+    # A real four-dimensional cube in this fiber witnesses the missing top coefficient.
+    targets = set()
+    flags = []
+    for k in range(j.count()):
+        w = j.unrank(k)
+        if not any(w[i] for i in wires[1:8:2]):
+            targets.add(tuple(w[i] for i in wires[:8:2]))
+            flags.append(w[probe])
+    assert len(flags)==len(targets)==16 and sum(flags)==1
+    print("degree-three representative list misses a private one on the 16-word cube")
+    for n in (3,4):
+        labels,blocks,marker=coloring_gate(n,list(combinations(range(n),2)))
+        try:
+            RestoredObservations(labels,blocks,2)
+        except ExcessDegree as e:
+            assert e.layer==2 and len(e.points)==8
+        else:
+            raise AssertionError("the nonlinear coloring flag passed the cap")
+        j = CoupledJoin(labels,blocks)
+        values = {j.unrank(k)[marker] for k in range(j.count())}
+        assert values==({0,1} if n==3 else {0})
+        print("coloring",n,"cap failed, actual marker outcomes",values)
+
+
 if __name__=="__main__":
     tiny()
+    degree_controls()
     for n,cycle,free in ((3,False,True),(5,False,False),(5,True,True),
                           (7,False,False),(10,True,False)):
         check(n,cycle,free)
