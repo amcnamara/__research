@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:06 UTC · Public degree closure before the first pair
+
+[The Boolean multiplication test](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) recovers all genuine assignments when the initial standard monomials fit a polynomial cap. The ordinary invariant quotient works too. An overlapping family with one real source assignment leaves at least $2^m$ products for $m$ independent false switches. This remains true for degree-twenty polynomial calculus closure, invertible affine changes of coordinates and every graded monomial order. Full rank on a private bank preserves the obstruction even under additional mixed equations. The bound concerns forming that table. No general public pair generator follows.
+
 ## December 13, 21:07 UTC · Interleaving all public labels
 
 [The first local switch record](branches/what-the-first-random-label-costs-on-public-prism-equations.md) can exclude a genuine assignment even after simplifying the public guard. Raw whole-label deletion and individual scalar minimization with two-record propagation fail exponentially on growing connected examples under polynomial restarts and sublinear local reversals. Local equations modulo three and a cheaper degree-based branch both recover verified pairs on these examples.

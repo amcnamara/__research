@@ -1,5 +1,7 @@
 # Research frontier
 
+[The public multiplication closure](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) leaves an exponential initial table even for a unique genuine source word. Explicit singularity probes can be replaced by direct common eigenvector search when the table does fit. For an active-chain score to change the cost, test computing the projection before materializing those products. Matching projections could reach large true counts under a graph representation. The switch example has no such representation established, and testing its obvious source assignment already works.
+
 ## December 13, 21:07 UTC · Public generation after interleaved priorities
 
 [A mandatory zero fiber](branches/what-the-first-random-label-costs-on-public-prism-equations.md#exact-probabilities-and-repair-costs) blocks every contraction and the half-chain output even with $0.239B$ changes. The scalar argument uses public two-record propagation before minimizing. General raw scalar orders and arbitrary repairs remain open, as does finding any verified pair on every YES input.

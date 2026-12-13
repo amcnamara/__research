@@ -14839,3 +14839,12 @@ experiments/check_interleaved_public_pivots_and_the_ternary_charge.py	947
 experiments/check_two_record_propagation_before_random_scalar_pivots.py	947
 decision/testing-interleaved-random-label-orders-on-the-public-selector-equations	947
 passage/4e5b282c67a42374	947
+branches/how-many-public-monomials-survive-before-the-first-verified-pair.md	947
+experiments/surviving_public_selector_monomials.py	947
+experiments/checking_noncommuting_borders_on_overlapping_selector_rows.py	947
+experiments/reading_a_public_border_through_both_numbered_syndromes.py	947
+experiments/affine_switches_in_a_public_monomial_order.py	947
+experiments/checking_the_public_switch_guards_after_affine_equations.py	947
+lean/IndependentBooleanBorderLeaves.lean	947
+decision/building-a-public-pair-from-the-surviving-standard-monomials	947
+passage/bd96b969c9f4f6f4	947

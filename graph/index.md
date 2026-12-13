@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Before building the public monomial table](../branches/how-many-public-monomials-survive-before-the-first-verified-pair.md), test its size under the available degree bound. A connected guarded family can retain $2^m$ products under all graded monomial orders and affine changes, including mixed equations with full rank on the stated bank. On a bounded table verify every common eigenvalue word against the original equations.
+
 [Interleaving the raw public labels](../branches/what-the-first-random-label-costs-on-public-prism-equations.md) uses [the rank stop](../branches/which-public-selector-pivots-give-the-first-verified-address.md) and the [two-call guarantee](../branches/verifying-a-public-pair-without-a-supplied-lift.md). [The Lean descent](../lean/LexPublicFiber.lean) applies to the scalar argument once the two-record support and replacement are established.
 
 Family 947. [Reconstructing conservation from anonymous affine forms](../branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) proves that diagonal forms and pair zeros suffice on the prescribed growing family. The sparse experiment recovered every corner on six packets. A sharp pair of compressed observations on another family loses the mark.

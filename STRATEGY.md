@@ -1,5 +1,7 @@
 # Research strategy
 
+Test [the initial public multiplication table](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) before pricing search on the table. Distinct common eigenvalue prefixes admit independent vectors without any commutation assumption. The table can already require exponential space after the bounded-degree consequences are used. Reordering those rows and affine compensation do not cure this on switched graph pigeonholes. A useful further projection would obtain a selector before constructing the full table.
+
 ## December 13, 21:07 UTC · Check whether local arithmetic changes a public choice
 
 [Eliminate identities on sets of up to nine sites](branches/what-the-first-random-label-costs-on-public-prism-equations.md#a-public-correction-on-the-same-inputs). The actual signed clauses recover all internal choices on the charge construction over the three-element field. The binary version fixes only the padding. Preserve separate tests for raw whole-label deletion and for scalar entries after propagation, since binary slice sums can cancel.
