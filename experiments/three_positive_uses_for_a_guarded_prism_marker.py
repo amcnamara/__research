@@ -1,5 +1,10 @@
 """Three positive service uses per bit, with a constant factor for each original row."""
 from collections import Counter, defaultdict
+from math import prod
+
+import networkx as nx
+
+from conditioned_cyclic_planar_sat_spin_words import edge_options
 
 from two_unmeasured_sat_names_in_a_parsimonious_prism import (
     GuardedExactOne, compile_exact_one_prism, guarded_exact_one,
@@ -51,10 +56,26 @@ class ThreePositiveUses:
         rows = [tuple(self.complement[-x] if x < 0 else x for x in row)
                 for row in old.clauses]
         rows.extend((x,t,zero) for x,t in self.complement.items() if x != zero)
+        self.split(rows,True)
+
+    @classmethod
+    def positive(cls,old):
+        """Allow prior constant folding with an explicitly retained readout variable."""
+        if (any(len(row)!=3 or min(row)<1 for row in old.clauses) or
+            {x for row in old.clauses for x in row} != set(range(1,old.variables+1))):
+            raise ValueError("expected positive rows and no absent variable")
+        obj = cls.__new__(cls)
+        obj.old,obj.complement = old,{}
+        obj.split(old.clauses,False)
+        return obj
+
+    def split(self,rows,repeat_constant):
+        old = self.old
         degrees = Counter(x for row in rows for x in row)
         # Repeating the constant row additionally keeps the two compact controls the same size.
         self.rows = tuple(row for i,row in enumerate(rows)
-                          for _ in range(1+int(i==0 or any(degrees[x]==1 for x in row))))
+                          for _ in range(1+int((i==0 and repeat_constant) or
+                                               any(degrees[x]==1 for x in row))))
         self.m = m = len(self.rows)
         copies = defaultdict(list)
         color = [[],[],[]]
@@ -107,3 +128,39 @@ class ThreePositiveUses:
 
 def three_use_marker(variables, cnf, padding):
     return ThreePositiveUses(guarded_exact_one(variables,cnf,padding))
+
+
+def original_ground(job, word, index=0):
+    """Original logical spin word at a full positive assignment and a filling index."""
+    v = job.circuit.variables
+    if not valid(job.circuit,word) or not 0 <= index < job.ground_factor:
+        raise ValueError("expected a positive service solution and valid filling index")
+    if job.source_edges!=2*v or len(job.circuit.clauses)!=v:
+        raise ValueError("expected three service uses with two chain edges")
+    shore = nx.bipartite.color(job.prism)
+    n = len(shore)
+    result = sum(y<<x for x,y in shore.items())
+    radices = []
+    for i,(left,right) in enumerate(job.prism.edges()):
+        fills = edge_options(0,shore[left],shore[right],(0,)*12)[1][0]
+        active = 0 if shore[left] else 5
+        if 3 <= i < 3+2*v:
+            name,phase = divmod(i-3,2)
+            want = literal(word,name+1)^phase
+            fills = [w for w in fills if (w>>(active+3))&1==want]
+        elif 3+2*v <= i < 3+3*v:
+            row = job.circuit.clauses[i-3-2*v]
+            want = tuple(literal(word,x) for x in row)
+            fills = [w for w in fills
+                     if tuple((w>>(active+j))&1 for j in (5,6,3))==want]
+        radices.append(len(fills))
+        index,pos = divmod(index,len(fills))
+        result |= fills[pos] << (n+12*i)
+    if index or prod(radices)!=job.ground_factor:
+        raise ArithmeticError("unexpected number of logical lifts")
+    if any(((result>>a)^(result>>b))&1!=t for a,b,t in job.checks):
+        raise ArithmeticError("failed signed port pairing")
+    site, offset = job.probe
+    if ((result>>site)&1)^offset != literal(word,job.circuit.marker):
+        raise ArithmeticError("probe marker mismatch")
+    return result
