@@ -1,0 +1,13 @@
+{
+  "id": "unpinned-contrast-beside-one-guarded-pigeon",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem unpinnedOwner {C J : Type} [Fintype J] [DecidableEq J] [DecidableEq C]\n    (A : Set C) (anchor : C) (ha : anchor ∉ A)\n    (wide : A.Nontrivial) (u : C → ZMod 2) (v : J → C → ZMod 2) (k : ZMod 2)\n    (base : ∀ a ∈ A, u a + ∑ i, v i anchor = k)\n    (one : ∀ a ∈ A, ∀ j b, b ≠ a →\n      u a + ∑ i, v i (if i = j then b else anchor) = k) :\n    ∀ j b c, v j b = v j c",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-both-pinned-diagonal-dimensions-before-a-public-commitment",
+    "captured_at": "2026-12-13T21:18:29+00:00",
+    "head": "a7af93244a898a5d43447bade7b1c2d86cf1e491"
+  }
+}
