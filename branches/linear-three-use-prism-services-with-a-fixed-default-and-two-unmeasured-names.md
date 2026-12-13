@@ -79,3 +79,60 @@ Join the mixed rows by an edge for each shared tag. In each block this is the bi
 If every class occurs twice in the quotient, build one edge per class between its two row positions. Require the resulting graph to be bipartite. The two prescribed classes of rows in the length-two case guarantee this. The selected labels form exactly a perfect matching, including distinguishable parallel edges. Pick its row partners with probabilities proportional to the edge multiplicity times the permanent of the remaining minor, and select a labelled parallel edge uniformly. Restore the unique tags, sample every compatible filling independently with its correct multiplicity, then lift uniformly through the actual affine observations. In particular the first compact positive input gives three labelled parallel edges. The negative one has a four-use class and fails this matching test.
 
 For the full registered law, the [existing weighted matching sampler](sampling-weighted-perfect-matchings-in-the-measured-planar-sat-prism.md) takes ground mass \(D\operatorname{per}(A)\) and an arm of weight \(2^{N-t}q\) drawing a uniform compatible logical word. A uniform proposal at gap \(d>0\) survives with probability \(q^{d-1}\), while a floor proposal on this arm restarts. Every rejection restarts the entire race. Exact counts therefore give the exact law. At registered strength the expected number of proposals is at most \(1+2^Nq\). The same bound holds for a clipped positive integral-scale mass estimate of at least one. The old analysis prices the adaptive estimates and bit costs using [Jerrum, Sinclair and Vigoda, Theorem 1](https://people.eecs.berkeley.edu/~sinclair/perm2.pdf). At requested TV error \(\eta\), per-minor relative error \(\eta/[64(N+1)]\) and failure \(\eta/[64(N+1)^2]\) suffice with at most \(2(N+1)^2\) estimates. Support tests handle zero minors. Time is polynomial in the explicit input and \(1/\eta\) in expectation. Finite controls use the exact small-matrix branch. The three-cycle reduction does not provide a general matching algorithm for its quotient.
+
+## Reproduction and finite comparisons
+
+The equality test and the rotated local relation are in `check_linear_positive_triples_on_a_programmable_prism.py`. With the program from `f598789f` the signed bundle checks give the following numbers. A change count refers to logical contacts, each supported by thirty physical pairs. The assignment counts are before multiplying by \(D\) and the common lane factor.
+
+| Final blocks | Input comparison | Free names checked | Contacts changed | Unmarked and marked counts |
+|---:|---|---:|---:|---|
+| 2 | Doubled folded triples | 22,800 | 2 | (1,2) and (1,0) |
+| 9 | Guarded \(x\lor\neg x\) and \(x\land\neg x\), one padding bit | 93,480 | 6 | (1,4) and (1,0) |
+| 12 | Three ordered classes with one switched pair of slots | 125,400 | 4 | (1,2) and (1,0) |
+| 18 | Folded comparison split again | 186,960 | 4 | (1,2) and (1,0) |
+
+For two blocks the changed contact indices are 68 and 71, for eighteen they are 554, 563, 635 and 644. The twelve-block comparison uses a separate fixed list found by a seed-7 search. The first side-four candidate worked after 1,500 attempts at side three. This establishes attainment of the four-contact lower bound without a minimum-block claim. The small counts use the earlier width-based edge tables. For twelve and eighteen blocks the check uses the [independent split on the three local fillings](../experiments/check_numbered_transposition_of_two_three_use_prism_contacts.py) instead. For the 81-block guarded refinement only the cycle structure, default and decoding were checked. Fifty additional padded guards tested default recovery.
+
+The [ordered check](../experiments/check_recovered_successor_lengths_on_linear_prism_ports.py) scrambles physical signs, lane order and pair orientations. The [unordered check](../experiments/check_unordered_linear_prism_service_rows.py) also shuffles the entire list of measurements. At two blocks both recover the matching factor three on the positive program. The negative program has quotient rows \(E(a,s,s)\) twice. In particular deduplicating the two \(s\) positions would change the answer. On cyclic matrices with two diagonal ports and one shifted port the two readers got 5, 17 and 65 matchings. On 512 additional shuffles of the service tables including random root labels, row order and within-row permutations, the unordered reader agreed with every original cycle as a set. This is a finite control on the recognition argument.
+
+### Original numbered inputs
+
+The [literal regression](../experiments/check_physical_linear_successors_on_prism_measurements.py) uses the [earlier signed exchange files](the-named-overlap-after-two-prism-service-contacts-change.md). The two folded programs now use the rotated last partition. Compared with that earlier implementation, the tag rotation replaces the first name at 360 observed pairs, retaining the second endpoints, targets, taps and default. Comparing the two **linear** programs instead moves exactly 60 pairs. A transposition of this kind is independent of the gauge changes used to create the common print.
+
+| Layout | Explicit clauses | Signed digest prefix | Changed free signs in producing the print | Unmeasured names | Exchanged bundles |
+|---|---:|---|---:|---|---|
+| Bare | 2,815,800 | `6521d0f8` | 362 | 1,399,436 and 1,421,410 | 649 and 487 |
+| Decorated | 3,705,000 | `068f73bf` | 380 | 1,861,788 and 1,961,922 | 649 and 421 |
+
+Both have 68,400 pins, \(M=60\), \(N=760\), \(V=18\), \(U=3\), \(t=74\), 2,234 measured pairs, lane rank 2,160 and named dimension 19,880 at fixed spins. Direct elimination and the separate three-filling count recover the original floor \(-320\) and XOR counts \(191102976,382205952\) on the first and \(191102976,0\) on the second, each times \(2^{19880}\). The old repeated-tag example had four times the logical mass, consistent with removal of its two binary choices.
+
+The one-repeat file supplies the signed rows. For sampling we used the registered \(q\) for \(R=1551\), explicitly supplied at these compressed inputs. The registered \(P=4127940\) gives strict cutoff \(11609831.25\). The ordered run of `ea791a67` uses the matching sampler on the positive case and the finite width sampler on the negative case. From seed 51081 it retained the first occurrence of each feasible XOR, at trials 1 and 5 on the positive case and 1 on the negative. The one-repeat columns are literal counts on the complete named outputs. Registered columns multiply actual losses by their repetition counts, leaving pinned-only terms at one copy. Each repair retained the pins, measured XORs and requested output XOR. The displayed successful or failed native words are controls on the same sampled spins. These selected words cannot estimate marginal probabilities.
+
+| Print and case | XOR | One repeat | Repaired | Registered | Repaired at registered strength |
+|---|---:|---:|---:|---:|---:|
+| Bare positive | 1 | 14,129 | 6,990 | 11,809,629 | 737,040 |
+| Bare positive | 0 | 13,999 | 6,984 | 11,607,999 | 727,734 |
+| Bare negative | 0 | 13,957 | 6,997 | 11,542,857 | 747,897 |
+| Decorated positive | 1 | 13,714 | 6,810 | 11,471,314 | 763,210 |
+| Decorated positive | 0 | 13,565 | 6,818 | 11,240,215 | 775,618 |
+| Decorated negative | 0 | 13,766 | 6,811 | 11,551,966 | 764,761 |
+
+Across all six measured samples and their six repairs, the fixed loss recovered from the two columns as \((1551L_1-L_{1551})/1550\) is 6,519 bare or 6,322 decorated. Only the remaining loss repeats.
+
+The literal `bare registered` option in the same signed archive evaluated every repeated clause in batches with a fresh pivot and private addresses on each added copy. It assigned 1,242,601,141 physical sites per word and evaluated all 2,352,925,800 clauses of the registered bare layout on both the fixed default and the first marked matching sample. Their actual losses were 11,733,630 and 11,809,629. Both exceed the cutoff. The marked sample matches the multiplication in the table exactly. An earlier comparison drawing instead from the finite width sampler on this positive input gave 13,975 on one copy and 11,570,775 on the same full registered scan. To reproduce that exploratory draw, replace `(model if no else acquired).draw(rng)` by `model.draw(rng)` at `ea791a67` on the bare registered run. Different legal ground words at the same XOR need not have the same native cost. No claim of a full registered scan on the decorated layout is used here.
+
+In the separate order-erasure run at `371ec762` the acquisition saw just the ordinary reader, the pins, the shuffled pairs and the registered weight. The taps were used for checking. Each layout again gave two marked and one unmarked quotient solutions on the positive input and one unmarked on the negative. The full short-file literal checks on the extra unordered matching draws gave 14,191 bare and 13,944 decorated losses, both at XOR one.
+
+From a fresh Git archive run with `OPENBLAS_NUM_THREADS=1`, Python 3, NetworkX and NumPy. The first three commands and the trust-zero Lean check passed together at `9ac72e30`. The last four commands passed on the indicated source archives.
+
+```sh
+python3 -Bu experiments/check_linear_positive_triples_on_a_programmable_prism.py
+python3 -Bu experiments/check_recovered_successor_lengths_on_linear_prism_ports.py
+python3 -Bu experiments/check_unordered_linear_prism_service_rows.py
+# ea791a67
+python3 -Bu experiments/check_physical_linear_successors_on_prism_measurements.py bare registered
+python3 -Bu experiments/check_physical_linear_successors_on_prism_measurements.py decorated
+# 371ec762
+python3 -Bu experiments/check_unordered_linear_prism_service_rows.py bare
+python3 -Bu experiments/check_unordered_linear_prism_service_rows.py decorated
+```
