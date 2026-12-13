@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:15 UTC · Eliminate a whole group of neighbors
+
+[After coalescing the three nonempty twin patterns](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md), leave all unit contacts until the end of each ordered product. Charge their joint vacancy once. A contact still present on a later sibling path has lost a neighbor when the earlier child touched it. Carrying this information across siblings reduces the three-contact width certificate from above .50395 to below .499752.
+
 ## December 13, 08:14 UTC · Compare the two ratios with one reference mass
 
 [Normalize the inactive weights](branches/one-inactive-distribution-at-five-closed-prism-contacts.md) by active mass or a default key. Subtract one from occupation odds before rescaling each term. Its sign controls the change of both ratios with one inequality. Using only radius-three induced views can cost over a half in diameter. The guarantee uses ordered neighborhoods through depth thirteen.

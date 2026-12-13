@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two independent remote twins](../branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) merge to activity three. A joint update after deleting the ordinary children brings all 336 contact cases below the quarter threshold at the two named bits.
+
 [Use one inactive distribution at five closed contacts](../branches/one-inactive-distribution-at-five-closed-prism-contacts.md), family 947. The mixed absence marker admits classical quarter accuracy. Interchanging the height of the first tree with that of the other four defeats a reader limited to the three-layer views.
 
 [Raw Hall comparison](../branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) isolated the 26 versus 27 comparison and the two opposite favorite requirements on the same triple. The previous universal refutation remains separate.

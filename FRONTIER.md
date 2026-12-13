@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:15 UTC · Does mutual exclusion suffice at two remote units?
+
+[The independent twin sampler](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) requires identical neighborhoods. Adjacent hubs with different private neighbors cannot use that merger. Compare their two exclusive occupied sectors against their common vacant sector, on both arms and with unequal numbers of additional contacts. The earlier calibrated gap of .486223 falls short of half.
+
 ## December 13, 08:12 UTC · Two favorite reports on one terminal triple
 
 [Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) verified the transfer under nested nonmaximal unpaid sets, including all 1,260 nineteen-name reports at the full input. The general six-inversion result uses the original checked finite obstruction.

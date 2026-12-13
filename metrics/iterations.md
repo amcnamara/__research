@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:15 UTC · Family 947. [Independent prism twins](../branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md). Signed 0c2935d2, 29fe164e, 4c9d507e. About 25 minutes including one on e5661509, 00e7dfe3, 38baa897 and the Weitz identity. Lean trust zero for the group tilt and power maximum. The integer certificate covers 336 patterns. Both recovered 271-cell signs passed with 4,096 draws each at the triple level. The larger measured-bundle replay is separate.
+
 December 13, 08:14 UTC · [Five contacts at the mixed tap](branches/one-inactive-distribution-at-five-closed-prism-contacts.md), family 947. Pilot 92153a0f. About 17 active minutes with two on reuse. First exact comparison in 28 seconds, common-weight bound by minute four. Repeating a contact multiplied the both-off mass by six. Five mixed contacts admit error below 0.2493. Two signed frames gave physical XOR 25/53. Two connected 485,676-label systems have the same simple radius-three views and gap 0.528006. Exact forests distinguish them. Archive pins b3946785, d725aa53 and 64199731. Lean reuses the spaced reciprocal bound.
 
 December 13, 08:12 UTC · Family 040. [Raw Hall comparison](../branches/two-favorite-hall-reports-for-the-same-terminal-triple.md). About six active minutes, one prior. Clean eb54954e raw comparisons and the four declarations at 824dfccb passed. Both controls admit 31 voluntary changes without payment. Proof 07b887fe.

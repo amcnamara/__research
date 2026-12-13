@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:15 UTC · Equal open neighborhoods at two remote units
+
+[Two nonadjacent unit exceptions](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) of arbitrary degree with identical neighborhoods admit a classical quarter draw at the two measured prism names. The marked edge has unit endpoints and both exceptions lie at distance at least two. Each other unit has degree at most six. Discounts at most half can have arbitrary degree. The general conditional implication remains open.
+
 ## December 13, 08:14 UTC · Five contacts at a mixed marker
 
 [One inactive distribution](branches/one-inactive-distribution-at-five-closed-prism-contacts.md) gives a classical two-name sampler below 0.2493 total variation on one exceptional triangle at residual degree six. Up to five distinct surviving orbits meet the paths. Reading joint absence at a path and an orbit cancels one deletion. The earlier five-root implication still holds at the path-activation mark.
