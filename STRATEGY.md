@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:01 UTC · A line through one active selector point
+
+Use [signed eigenvalue multiplicities](branches/distinguishing-a-line-through-a-live-public-selector-point.md#a-score-before-verifying-a-matrix-leaf) as a scalar prediction when the characteristic polynomial splits into linear forms with enough mass on one solution. On explicit multiplication tables use direct eigenvector branching and raw validation. For conservative scalar rejections, first check the size of the common kernel. Above the root-count allowance by an inverse polynomial, enumeration already suffices.
+
 ## December 13, 20:58 UTC · Count cancelling planes in a mixed public selector
 
 [The mixed selector audit](branches/when-a-plane-cancels-a-public-selector.md) counts two-dimensional cancellations among surviving selections. The stop $r\le\max(1,j-3)$ leaves a final potential below 0.113. The public reader and count input stay unchanged.

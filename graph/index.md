@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A line through a live selector point](../branches/distinguishing-a-line-through-a-live-public-selector-point.md) can reveal a genuine assignment. The signed eigenvalue count works on split pencils, while three valid powers can give a constant gap in the wrong direction.
+
 [The mixed selector audit](../branches/when-a-plane-cancels-a-public-selector.md) checks the local moment rank and gives a two-dimensional cancellation estimate at the public count threshold.
 
 Family 947. [Overlapping token rows](../branches/recovering-a-demand-without-a-single-complete-token-list.md) identify a signed sum and two sparse capacities at 103 sites with no complete list. A split leaves independent reversals. The former Gram approach is still available.

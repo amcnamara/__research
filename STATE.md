@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:01 UTC · A line through one active selector point
+
+A public [score on an ordered line](branches/distinguishing-a-line-through-a-live-public-selector-point.md) suffices for a verified pair when conditioning one random slot to be active for a genuine selector creates the required gap relative to field size. A constant gap for an odd sum of three powers can select only an invalid direction. The formula-only score remains missing in general.
+
 ## December 13, 20:58 UTC · Count cancelling planes in a mixed public selector
 
 [The mixed selector audit](branches/when-a-plane-cancels-a-public-selector.md) verifies both public count budgets by reversing the scalar recurrence. The order-twenty argument can stop at rank 17. Power expansion can fail at rank equal to order for arbitrary totals and one higher for total one.

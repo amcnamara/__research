@@ -14805,3 +14805,10 @@ branches/when-a-plane-cancels-a-public-selector.md	947
 experiments/check_mixed_selector_stops_on_full_moment_kernels.py	947
 decision/when-a-plane-cancels-a-public-selector	947
 passage/de446239c1741d1c	947
+branches/distinguishing-a-line-through-a-live-public-selector-point.md	947
+experiments/when_a_weak_line_gap_selects_a_public_flip.py	947
+experiments/reading_a_public_pair_after_scalar_rank_rejections.py	947
+lean/ScalarRejectionRank.lean	947
+experiments/testing_active_scores_on_public_multiplication_tables.py	947
+decision/testing-weak-line-discrimination-before-the-first-public-pair	947
+passage/d93d89dc7c8dae82	947
