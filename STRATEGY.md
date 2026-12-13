@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:28 UTC · Keep the square intersections
+
+[The two compulsory reports](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) survive arbitrary legal extraction. Omitting square intersections from the graph of aligned double deletions leaves 48 extra equality patterns, each separating two disjoint triples of one rectangle. Include the full incidence of the square meets in extensions of the restricted Hall levels.
+
 At the [seven-layer marker](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), use actual wiring when comparing sector counts. Moving a twist along a dual path incurs terminal errors only on the blocks touching the path. A logarithmic width then suffices to hide the calibrated difference from every ball of radius below half a turn. A global tree decomposition finds it on this family.
 
 ## December 13, 04:20 UTC · Test the block total before trusting local agreement

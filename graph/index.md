@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The full nine-name reply](../branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) uses the companion floors and permutation bottlenecks. The level-capped aligned doubles induce a bipartite graph without a strong link. The local rule for every fixed extraction forces a common actual reply.
+
 Family 947. [Two closures of a prism attachment](../branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md) hide a normalized gap above one half from identical marked balls, with the sharp Θ(n/log n) order from empty distance layers. The counts remain available globally by treewidth.
 
 [Exact projected SAT slices](../branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) can force the wrong total even on unique satisfiable inputs. The surviving forms contain the true annihilator. Adding one false position gives full rank and defeats every interpolation obeying the surviving reports. A nearest solution within factor 7/5 at the field-one position would recover an actual satisfying assignment.

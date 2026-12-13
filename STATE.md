@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:28 UTC · Whole Hall replies
+
+[The independent comparison](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) forces one actual nine-name set in the other block after deletion of any required top cell under a 17-run cap. This includes all cells of an overfull top. The reduction to 15 runs holds for each fixed pair of raw reports. Testing feasibility of the residual products remains separate.
+
 ## December 13, 04:24 UTC · The radius of a histogram reader
 
 For the [two connected seven-layer shores](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), the worst-case information threshold from all rooted ball histograms is Θ(n/log n) in recovered vertices. One fixed terminal block from the published hard-core result gives two closures with identical marked balls below half a turn. Their normalized XOR probabilities differ by more than one half. The full graph reader can count both in polynomial time. The converse histogram estimate uses random deletion order and an empty distance layer, allowing expensive local processing.
