@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Matching outside a flexible component](../branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md), family 947. Counting forces exactly one third of the tied rows to be active. Routing that load inside the component justifies exposing the other two contacts as one edge per tie. The six-port control with thirteen feasible choices out of fifteen shows why connectivity alone is insufficient.
+
 [Fixed prime matrices and first-pair search](../branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md) give the all-input boundary of [graphic lift choices](../branches/choosing-many-integer-lifts-before-the-first-public-pair.md). [Lean](../lean/PrimeWindowCopy.lean) verifies the two-letter restrictions, cycle and activation. An exhaustive finite calculation forces the reference letters.
 
 Family 947. [Choose a first placement by conditional second moments](../branches/choosing-the-first-token-list-to-protect-every-opposite-row.md). All opposite pairs can interact. The complete signed reader covers every admitted marker and site pattern, including two trials where the usable order reverses.

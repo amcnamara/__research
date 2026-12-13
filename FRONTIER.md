@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:41 UTC · Which sets of active rows extend together?
+
+[The flexible-component test](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md#reading-the-certificate) suffices when every subset of the prescribed size extends. One connected six-port component excluded exactly two pairs and rejected the actual proposed matching while another worked. The remaining issue on such inputs is choosing a jointly extendible outside matching. Unrestricted target changes already include cubic positive exact-one satisfiability.
+
 ## December 13, 22:40 UTC · A fixed family for testing a uniform producer
 
 [Only eight of 143 grouped rows per block need a choice of center](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md#the-original-two-calls). Producing a verified pair for every feasible choice would settle general SAT search in the same computational model. The central and graphic tests both decline these inputs. Even the recovered seven-corner rule declines a three-clause example with five witnesses. The general construction remains open.

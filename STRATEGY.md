@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:41 UTC · Choose the outside contacts first
+
+[Remove the tied rows](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md#first-select-the-other-two-contacts) and try at most three components meeting each tie once at a distinct port. Contract the other two contacts to one labelled edge. A perfect matching outside fixes the occupied set inside. Check the actual residual matching before lifting. The recursive switch test certifies flexible components on a growing family without any supplied ordering.
+
 ## December 13, 22:40 UTC · Recover the Boolean problem under the prime tables
 
 [Read the reference groups by degree](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md#recovering-the-source-without-the-naming-tape), solve their central equations and restrict the other groups to two letters apiece. Implication components recover the original formula up to independent complements. When scopes with seven forbidden corners cover the variables this gives a deterministic public pair on every YES. Any accepted pair also yields a source assignment through the existing extractor.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:41 UTC · Matching with arbitrarily many tied rows
+
+[The third contact of every tied row](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md) can enter a common component that accepts any required set of occupied ports. Recovering this component and matching the other two contacts gives a deterministic verified public pair on every YES in that family. With 27 ties the old search exceeded its cap of 1847945 clauses. The new selection restored all 205944 variables. A second input of the same size failed the necessary exterior matching test.
+
 ## December 13, 22:40 UTC · Fixed prime rows can encode arbitrary first-pair search
 
 [At prime thirteen](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md), one full-column-rank matrix per source size suffices. Every pair of groups occurs at most once and the maximum group degree is fourteen. Moving selected centers by one preserves all signed literal and pair counts while encoding an arbitrary proper SAT formula with exactly the same number of solutions. Boolean clause scopes can change. A uniform producer on this family is equivalent to a general public producer.
