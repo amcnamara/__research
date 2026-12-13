@@ -101,7 +101,7 @@ def reduce_tags(m):
 
 
 class Charges:
-    def __init__(self,clauses):
+    def __init__(self,clauses,*,defer_cap=False):
         self.raw=tuple(map(tuple,clauses))
         rows,self.flip,self.tables,pads,self.values,tags=orient_print(
             self.raw,multiple=True)
@@ -154,7 +154,8 @@ class Charges:
                               for j,b in opts) for opts in self.options)
         reduce_tags(self)
         # Check the public resource cap before building any group arrays.
-        check(prod(self.orders)<=len(self.raw))
+        if not defer_cap:
+            check(prod(self.orders)<=len(self.raw))
 
     def lift(self,b,choices):
         vals=dict(self.fixed)
@@ -247,6 +248,8 @@ class Fourier:
     def __init__(self,model,bits=fresh):
         self.model=model
         n=len(model.sites)
+        if hasattr(model,"raw"):
+            check(prod(model.orders)<=len(model.raw))
         self.field=field=Binary(n)
         self.characters=tuple(product(*(range(q) for q in model.orders)))
         def lookup(value):

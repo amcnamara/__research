@@ -1,0 +1,13 @@
+{
+  "id": "remaining-prime-residue-after-a-prefix-matching",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem live_subtype {G : Type} [AddCommGroup G]\n    (U V : AddSubgroup G) (target : G) (x₀ : G)\n    (h : target - x₀ ∈ U) (k : x₀ ∈ V) :\n    Nonempty ({x : G // target - x ∈ U ∧ x ∈ V} ↪ ↥(U ⊓ V))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-public-token-matchings-across-small-residue-intersections",
+    "captured_at": "2026-12-13T22:00:29+00:00",
+    "head": "8b4fd9b4ff2c0904aa4fe31558e10e94c28c304a"
+  }
+}
