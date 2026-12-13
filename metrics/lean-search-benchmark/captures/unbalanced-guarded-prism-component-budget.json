@@ -1,0 +1,13 @@
+{
+  "id": "unbalanced-guarded-prism-component-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For an input guard forest each connected node has nonnegative integer excess e. Strict decrease of the sum of child budgets w*(2*w-1) across BOTH signs below the parent budget bounds all committed splits, including partial searches that decline. Bound total literal volume when all direct children together have at most twice the original literal count, even at zero excess. Does this drop hold for a ternary switch separating 3a+6k, a, a from 5a+16k with an unbalanced child over half?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard",
+    "captured_at": "2026-12-13T06:43:19+00:00",
+    "head": "7074c67568e47c89a6c1b3785be306e400a95d8b"
+  }
+}
