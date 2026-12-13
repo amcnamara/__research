@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:49 UTC · All orders versus a recovered tree
+
+The [linked clique construction](branches/branching-syndromes-of-measured-sat-prism-shores.md) gives a polynomial tree sampler beyond all exact linear syndrome orders. Each row of its Fano triples interacts with other clusters. The compact example ties the planar matching sampler. On the growing input every two-use linear base needs one additional row per cluster vertex beyond the first two. A stronger test would retain large intersections on every tree and acquire a different exact proposal directly from grouped indicator weights.
+
 ## December 13, 00:49 UTC · Measuring an already matched port
 
 The original two-name investigation now [acquires already-used planar choices](branches/planar-matchings-with-parities-on-reused-prism-ports.md) at logarithmic parity rank. A single long equation survives even after adding arbitrary matching identities on the connected grid. Many independent equations still cost exponentially many twists in the global reader. The next test is to recover separate planar matching regions, condition each on a small local set of checks and verify whether their effects can be joined exactly.

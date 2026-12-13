@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Branching measured syndromes](../branches/branching-syndromes-of-measured-sat-prism-shores.md) extend the linear shore count with a verified tree acquisition. Complete links across a ternary tree force a median cut in every linear order. The Fano restrictions give the sharp number of extra parity rows above a two-use base. Both comparisons concern the same indicator coordinates.
+
 Family 947. [Planar matching ports with extra observations](../branches/planar-matchings-with-parities-on-reused-prism-ports.md) retain an exact sampler at logarithmic residual rank. A single target switches the two-name probability from 6/37 to 18/19 at the original floor. The connected grid requires exponentially many completable partial syndromes on every binary tree of original interiors.
 
 Family 947. [Testing the general prism matching weights](../branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) links the recovered two-use port graph to exact forced-edge minors, an adaptive square-root error bound and a positive thermal event with neither original shore surviving.

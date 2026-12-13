@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 00:49 UTC · [Branching prism](../branches/branching-syndromes-of-measured-sat-prism-shores.md). Signed 0b0ebe7c, 398e4d85, 07805bff and f299d2ae. The first ten minutes produced the 12- and 18-edge optimum-order checks. A tie in the decorated control initially cost an extra bit of width. Larger-degree priority recovered width two on both layouts and 200 reroutings. At 8,100 logical letters there are 64 tree states against a linear floor of 1,024. Both signed 18-edge controls were scored over 221,906,700 and 291,982,500 repeated addresses per word.
+
 December 13 UTC · [Conditional weights and matching accuracy](../branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md), family 947. Signed 679aab6f tested 468 viable and 210 impossible prefixes and two literal numbered layouts. Four-cycle control gave TV 49151/8388608 at relative count allowance 1/128. The registered replay checked eight words with 943,409,280 literal clause evaluations. The external unweighted count guarantee was granted.
 
 December 13, 00:43 UTC · [Mixed private gates](../branches/recovering-mixed-gate-weights-on-the-numbered-prism.md). Signed b2417eca, 4590b319 and e4276766. The replay on both formats checks 12 complete thermal draws, two forced gap-one outcomes, 104 near-threshold comparisons and both determinant patterns up to K20. Six thermal draws exceed the native cutoff. Lean checked three threshold identities at trust zero. About 15 active minutes, including two of prior search.

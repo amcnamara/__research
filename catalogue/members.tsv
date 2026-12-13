@@ -13154,3 +13154,10 @@ experiments/check_recovered_prism_matchings_with_a_third_port_use.py	947
 experiments/check_long_reused_checks_on_planar_prism_matching_grids.py	947
 decision/recovering-planar-prism-matchings-with-parities-on-already-used-ports	947
 passage/d0a053340aefb19a	947
+branches/branching-syndromes-of-measured-sat-prism-shores.md	947
+experiments/check_signed_two_name_draws_on_the_branching_prism.py	947
+experiments/branching_syndrome_tables_on_the_measured_sat_prism.py	947
+experiments/check_fano_ports_on_branching_measured_prisms.py	947
+experiments/check_linked_fano_columns_against_measured_prism_matchings.py	947
+decision/recovering-branching-shore-syndromes-when-every-linear-order-is-expensive	947
+passage/02c57b2938fd5622	947

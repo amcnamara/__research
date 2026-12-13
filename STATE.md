@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:49 UTC · Branching two-name counts
+
+[The branching prism sampler](branches/branching-syndromes-of-measured-sat-prism-shores.md) recovers a logarithmic-width tree from measured spin columns. In a growing family all linear orders of the same actual alphabets require superpolynomially many states. The active Fano restrictions also require exactly \((t-2)B\) extra parity checks over a two-use linear base, even with hidden parity wires. The sampler returns the normalized pair at positive temperature when at least one original ground survives.
+
 ## December 13, 00:49 UTC · Measuring an already matched port
 
 The [planar matching reader](branches/planar-matchings-with-parities-on-reused-prism-ports.md) at cd5f408f recovers parity constraints on choices that already join two rows and samples the full registered law exactly in expected polynomial time for logarithmic extra rank. A single target among 1,319 disjoint observations moved the ground XOR of the unmeasured pair from 6/37 to 18/19. All four sampled words passed on 221,906,700 or 291,982,500 clauses. Both earlier syndrome readers handle these finite files. On the growing connected grid every binary tree of three-state interiors needs exponentially many completable keys in the grid side, while the new reader uses two signed Pfaffians per minor.

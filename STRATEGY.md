@@ -1,5 +1,7 @@
 # Research strategy
 
+On [measured prism fillings](branches/branching-syndromes-of-measured-sat-prism-shores.md), compute a column basis before selecting the old shore and a check graph afterward. Try a branching order before abandoning the syndrome method. Count the surviving labels including coincidences and retain the thermal correction. In tests against matching methods, grant both elimination of private variables and extra independent parity rows.
+
 For [extra XORs on matching ports](branches/planar-matchings-with-parities-on-reused-prism-ports.md), defer the equations while building the unconditioned graph. Substitute the actual designated edges and eliminate the matching degree equations first. Normalize all twisted Pfaffians of a minor by the untwisted sign. Measure the remaining rank and distinguish a rare sector from an empty one exactly.
 
 Use [square-root probability distance](branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) to compose relative count errors across adaptive matching choices. Charge failures on the first query of each distinct minor. Recompute the minimum when adding a physical observation that eliminates every original ground word. The ground sampler then has no positive shore weight to normalize.
