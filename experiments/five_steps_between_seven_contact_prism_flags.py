@@ -30,7 +30,7 @@ def least(ok,cap=2*S):
     return b
 
 
-def terminal(d):
+def terminal(d,*,Q=Q):
     denom = ((1<<d)+1)**Q
     return tuple(max(S,least(lambda c:c**Q*denom >= (S**Q<<(i+d*Q))))
                  for i in range(Q+1))
@@ -46,7 +46,7 @@ def assemble(previous):
     return rows
 
 
-def propagate(numerators,original):
+def propagate(numerators,original,*,Q=Q):
     # numerator[j] / S**6 bounds u / l**(j/Q).
     powers = [v**Q for v in numerators]
     out = [S]
@@ -69,7 +69,7 @@ def propagate(numerators,original):
     return tuple(out)
 
 
-def intercept(numerators,*,root=KROOT):
+def intercept(numerators,*,root=KROOT,Q=Q):
     K = root**2
     best = F(1)
     for j in range(1,Q):
