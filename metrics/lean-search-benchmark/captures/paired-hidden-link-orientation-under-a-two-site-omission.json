@@ -1,0 +1,13 @@
+{
+  "id": "paired-hidden-link-orientation-under-a-two-site-omission",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem uniqueReversal {R I : Type} (live : R → I → Prop) (root : R)\n    (overlap : ∀ r, ∃ i, live r i ∧ live root i) (cover : ∀ i, ∃ r, live r i)\n    (a b : R → Bool) (u v : I → Bool)\n    (heq : ∀ r i, live r i → (a r ^^ u i) = (b r ^^ v i)) :\n    ∀ i, (u i ^^ v i) = (a root ^^ b root)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-paired-demand-signs-when-only-normalized-diagonals-remain",
+    "captured_at": "2026-12-13T22:25:11+00:00",
+    "head": "f360ca42bbb271f5795a1d6ce51fcc291cb3750d"
+  }
+}
