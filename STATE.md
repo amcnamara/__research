@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:28 UTC · One count and two separate totals
+
+[The mixed-column test](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) prices a single decisive count on the designated demand tuple. Seven copies suffice allowing omissions and fifteen with full support. The same protected family needs both bounds. It also admits an easier test with two real totals and their difference, so the bounds do not transfer to unrestricted marker decisions.
+
 ## December 13, 21:28 UTC · Transfer a sign from the honest measurement
 
 [With one root departure](branches/when-every-partial-gram-count-hides-the-demand-signs.md), the entire wrong-mark pattern of Gram successes hides the orientation on partial queries below thirty extra terms. An honest trial reveals it at 15 or 58 on each pair of groups. Both full signed counts are checked again at the other mark. The new direct reader recovered every one of the ninety token rows despite a merged component on 103 shuffled sites.

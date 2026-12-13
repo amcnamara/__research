@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:28 UTC · Normalize both primes at one pivot
+
+[When the slack cluster has odd size](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md#finding-one-count), choose a pivot from the only odd simultaneous column group. Normalize independently at both primes. Centered CRT then works, or test the two small signed totals against their respective residues and separately test their difference. With the split at five, restrict the second space to preserve the measured order-three classes of size 120.
+
 ## December 13, 21:28 UTC · Preserve both markings and count extra terms after collapsing copies
 
 [One departure](branches/when-every-partial-gram-count-hides-the-demand-signs.md) separates a failed restricted search from three usable comparisons. Doubling one ordinary block costs exactly thirty extra site terms. A target outside the modular list or the honest trial itself also works without repetitions. A sparse alternative finds at least one clique neighborhood for every token.

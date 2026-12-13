@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [On arbitrary cluster equations](../branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) the sharp maximum multiplicities in one decisive count are seven allowing omissions and fifteen for full support. Two normalized small totals plus a difference test also decide both markers.
+
 Family 947. [Recovering the signs with a single allowed root departure](../branches/when-every-partial-gram-count-hides-the-demand-signs.md). Sharp thirty-extra threshold on one restricted trial. Honest-mark, off-list and sparse neighborhood alternatives work on the same family.
 
 [The internal-edge check](../branches/two-pair-passes-after-erasing-the-literal-conflicts.md) links the anonymous demand proof to a two-pass smaller graph and a test of both 13/14 signs.

@@ -14934,3 +14934,11 @@ experiments/comparing_gram_totals_before_and_after_one_group_is_doubled.py	947
 experiments/check_all_partial_counts_below_thirty_extra_terms.py	947
 decision/hiding-demand-signs-from-every-gram-total-on-partial-supports	947
 passage/679efa506f640cf7	947
+experiments/centered_integer_from_arbitrary_projected_charge_rows.py	947
+experiments/check_two_mixed_charge_columns_and_a_full_support_obstruction.py	947
+experiments/mixed_charge_rows_with_both_projection_obstructions.py	947
+experiments/check_the_two_projection_obstructions_on_signed_shifts.py	947
+lean/MixedChargeWeights.lean	947
+branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md	947
+decision/mixed-charge-weights-on-arbitrary-cluster-equations	947
+passage/d7c5116a0ac230ed	947

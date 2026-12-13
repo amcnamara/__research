@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:28 UTC · When both fields split a rigid cluster
+
+[The mixed-column reader](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) uses an intact order-three class to remove the extra order-five half equations. Test the case where both fields subdivide the sites. Grant the direct join of both partitions and the two-total comparison first.
+
 ## December 13, 21:28 UTC · Recover rows when no individual neighborhood suffices
 
 [The single-departure result](branches/when-every-partial-gram-count-hides-the-demand-signs.md) grants an effective second trial, the entire list of integers, and repetitions as distinct comparisons. Test extra cross-row exclusions at every destination. A concrete distinction now needs a recovery beyond the simple neighborhoods and a comparison with both marks.
