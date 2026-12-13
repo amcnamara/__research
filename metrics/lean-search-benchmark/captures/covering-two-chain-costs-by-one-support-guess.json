@@ -1,0 +1,13 @@
+{
+  "id": "covering-two-chain-costs-by-one-support-guess",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a guessed chain support and the actual normalized binary word, can their Hamming disagreement plus the true support size simultaneously bound both endpoint costs after the repetition chain is split in half?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/verifying-a-public-pair-without-a-supplied-lift",
+    "captured_at": "2026-12-13T20:14:25+00:00",
+    "head": "021bf6ea355d5fcedecce2655cfd15c0169c598a"
+  }
+}
