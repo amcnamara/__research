@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:24 UTC · Public capacity at a hidden switch
+
+[The signed capacity reader](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) obtains a verified pair on a connected family where both signs of each switch leave equal unit closures. On the inter-demand graph $DI+2A$ is positive definite at one sign. At the other, its kernel recovers three occupied classes. A common anchor leaves exactly three genuine assignments while $2^m$ provisional products survive degree twenty. Strict rejection on both sides gives the matched NO family. This uses the regular exclusion graph recovered from the clauses. General public generation remains open.
+
 ## December 13, 21:23 UTC · The shared sum survives erasing every conflict
 
 [On the sparse affine promise](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md), anonymous columns and the marker recovered all 121,297 distinct forbidden settings after deleting 2,568,615 pair conflicts at 43 sites. A second affine change preserved the same signed expression in the observed coordinates. The interval kept 15 or 28 on the honest settings and excluded 14 and 29 on both wrong trials.

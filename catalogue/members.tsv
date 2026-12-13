@@ -14906,3 +14906,11 @@ experiments/check_charge_decisions_without_pair_conflicts.py	947
 lean/ThreeEdgeBasis.lean	947
 decision/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts	947
 passage/21f84ca6b9d3e1e9	947
+branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md	947
+experiments/reading_both_capacity_trials_at_a_hidden_switch.py	947
+experiments/checking_equal_switch_closures_on_two_correspondence_graphs.py	947
+experiments/anchoring_public_capacity_across_many_switched_graphs.py	947
+experiments/reading_switch_witnesses_at_the_actual_public_address_rows.py	947
+lean/SaturatedPublicDemand.lean	947
+decision/using-public-capacity-to-remove-false-switches-before-monomial-search	947
+passage/4a13fc976cc2f326	947

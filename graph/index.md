@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover a signed trial from its regular exclusions](../branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md). The same quadratic form rejects a bad setting and its equality kernel gives three choices at the other. The public formula alone selects a first verified address on this family. Both trial closures have the same size and the initial degree-bounded table may still be exponential.
+
 Family 947. [Reading the charge after all conflicts are erased](../branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md) on the free single and pair relaxation gives the two signed residues and token interval on identical observed labels. A four-clause collision separates that reconstruction from identifying every signed row of an arbitrary formula.
 
 [Coupled ternary grids](../branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) link [the larger unit closure](../branches/what-the-first-random-label-costs-on-public-prism-equations.md) to the [affine trit dictionary](../branches/mixed-characteristic-masks-of-live-trits.md). [Lean](../lean/TernaryShiftRecovery.lean) checks the torus inverse using commuting translations.

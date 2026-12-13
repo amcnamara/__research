@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Repeated switches with a shared anchor](real-capacity-at-both-branches-of-a-hidden-public-switch.md#compile-both-branches-and-link-their-answers) give equal immediate unit closures and feasible fractional clique capacities at the wrong signs. Blind simultaneous tie choices have success $2^{-m}$ under independent sign flips. The actual unit search fails in both tested one-switch orientations. The regular spectral reader recovers the three real source assignments. A four-layer attempt had a negative eigenvalue despite a genuine word. Seven layers restore saturation.
+
 [Uniform order on a merged ternary grid](signed-ternary-words-when-neither-public-switch-setting-propagates.md#without-the-extra-exclusions) gives the larger unit closure at most $3^{-\lceil N/13\rceil}$ success after both a correct shift and all copy identifications. The integral carrier reader returns the first public pair from the original rows.
 
 [Ten false common eigenvalue words](how-many-public-monomials-survive-before-the-first-verified-pair.md#cost-of-the-ordinary-comparison) occur on a six-variable contradiction even after degree-three elimination. The separate switch family leaves exponentially many products before constructing those matrices although the source has only one genuine assignment. An arbitrary priority chosen separately at each degree can hide the size by introducing cyclic rewrites.

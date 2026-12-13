@@ -1,5 +1,7 @@
 # Research strategy
 
+Use [strict and equality tests on occupied literals](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) before building public multiplication tables. Recovered cliques already handle the graph pigeon controls. A regular correspondence graph can pass all clique capacities while the real matrix forces the switch. At equality read the kernel classes and verify each against the signed formula. The unanchored score and the real Gram projection supply separate comparisons.
+
 ## December 13, 21:23 UTC · Read shared axes by decreasing multiplicity
 
 [Quotient the affine forms by the literal pairs](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md). A shared pair coordinate always enters a greedy basis before any combination involving it. The three-term expansions therefore isolate the variable triples. Two simultaneous axis replacements can change the apparent corner, but ordinary and terminal chain clauses resolve every such choice on the growing charge examples.

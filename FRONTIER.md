@@ -1,5 +1,7 @@
 # Research frontier
 
+[Repeated anchored trials](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) obtain one verified public pair despite the exponential initial monomial count. A duplicated site can leave 1,095 choices of degrees 30 and 31, outside the regular spectral test. The irregular weighted comparison recovers the original quotient in this example. A representation for arbitrary signed inputs, or a way to find an exposed solution without forming the table, is still missing.
+
 ## December 13, 21:23 UTC · A corner ambiguity with the same observed labels
 
 [Four signed clauses change together](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md) under a triangular substitution while all 38 affine columns and the marker stay fixed. Their 32 assignment losses coincide. Recovering the complete loss for other formulas is a separate test. The successful charge comparison still uses a free representation of singles and pairs. The reduction from general numbered data and the first public pair remain open.
