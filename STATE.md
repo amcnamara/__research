@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · What each side of a color cut must reveal
+
+[The independent check](branches/which-color-marginals-determine-the-prism-marker.md) confirms all 181,486 distinct partial entries on the two twelve-block programs and both projections. On a growing linear family, two continuations agree on every marginal of fewer than \(k\) crossing colors, including their total weight. With the very same left piece the two marker probabilities at the floor are \(2/3\) and zero. The gap exceeds \(1/2\) at registered temperature. Retaining the guard and one parity of \(k\) colors works on this family.
+
 ## December 13, 03:55 UTC · First shared-color and rotation checks
 
 From the signed [shared-color source](https://github.com/amcnamara/__research/blob/3d389b5b6f4e945d2be399dca291f7c10d19a8bc/experiments/shared_color_completions_at_the_prism_marker.py) and its [checker](experiments/check_both_marker_sectors_in_shared_color_joins.py), the supervisor replayed all 4,096 divisions of the twelve labels in each program with and without the third class. Both projections have marker counts \((6,8)\). The full counts are \((1,2)\) and \((1,0)\), giving probabilities \(2/3\) and zero. A cut records every shared row already used, including colors and matching endpoints. Reject double uses and require coverage when a row leaves the boundary. Each surviving pair contributes the product of its completion counts. Reading the two restrictions of a solution recovers the unique pair that contributed it. A marker labels one edge, so its two partial flags combine by OR. The routed ring replay reached 256 blocks with counts \((2^{256},1)\) and peak boundary size nine in the tested order. A boundary of size \(b\) permits up to \(2^{b+1}\) entries, and the direct merge scans pairs of entries. The independent verifier and numbered reader received the interface. These tests use supplied triples.

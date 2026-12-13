@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The marker marginal check](../branches/which-color-marginals-determine-the-prism-marker.md) uses the labelled three-class quotient, the orientation lemma for censored third rows and the common physical lift multiplicity. Every bounded order of marginals fails on some cut, while the full join and a specified guard parity distinguish the two continuations.
+
 [Preserve the SAT marker on linear three-use service partitions](../branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md). Rotating two tag positions yields one extension, a common default and a programmable permutation even on three-cycles. Shuffling the signed measurements leaves the equality classes recoverable. Two classes give the bipartite matching comparison. Family 947.
 
 [Signed hub recovery](../branches/four-valent-hubs-in-signed-prism-cut-laws.md) extends cubic indicator sampling by verifying the three- and four-edge stars and fixing one low-site elimination across all signed prefixes. The calibrated nonplanar family reverses the two normalized XOR probabilities on fixed addresses. A [random permutation argument](../branches/permutation-sweeps-at-unit-prism-influence.md) multiplies maximum uncertainty by at most \(1-1/289575\) per sweep on \((3,5)\)-biregular graphs. All signed prefactors and the positive-temperature correction survive.

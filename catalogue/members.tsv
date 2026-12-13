@@ -13484,3 +13484,8 @@ decision/retire-separate-positive-proposals-for-distant-coupled-color-flags	947
 decision/review-two-stage-decoding-of-zero-diagonal-regular-syndromes	947
 decision/check-the-pressure-error-in-the-seven-layer-comparison	947
 decision/test-simultaneous-deletions-when-a-hall-tag-can-return	040
+branches/which-color-marginals-determine-the-prism-marker.md	947
+experiments/check_high_order_marker_marginals_on_linear_prism_colors.py	947
+lean/PrismColorMarginals.lean	947
+decision/which-color-marginals-determine-the-prism-marker	947
+passage/52cb58ed618be305	947

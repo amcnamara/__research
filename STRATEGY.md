@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13 UTC · Test the two marker weights before compressing a cut
+
+[Matching each local boundary frequency](branches/which-color-marginals-determine-the-prism-marker.md) can leave every bounded-order message unchanged even as the marked sector empties. Challenge proposed summaries with the two conditioned continuation laws, including their common default. A reader able to choose a long parity has additional information. Charge how it identifies and weights that parity from the recovered constraints.
+
 **Next six-hour run.** Focus the conditional investigation on composing rare-parity filters without losing the odds of the original marked bit. A color constraint far from the marker can change its probability. Use that change to test what information must cross a cut. Prove the cost end to end on a growing connected family, or identify a pair of completions that defeats the proposed summary. The [research frontier](FRONTIER.md#joint-parity-in-the-next-six-hour-run) gives the three intermediate lemmas, the existing controls and the handoff to the seven-layer and protected-bit investigations.
 
 For [linear positive triples](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md), count loose triangles to separate pure rows from mixed rows. The tag edges form hexagons. Equate the two source entries at each pair of opposite vertices and retain repeated positions in the quotient. This recovers the cycle classes even after measurement order is erased. Bipartite classes of size two reduce to labelled perfect matching. To settle the conditional objective by a positive sampler it suffices to handle three classes with a known default and linear service incidence, where each program cycle visits all three classes once.

@@ -759,6 +759,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13 UTC.** [Identical lower-order color marginals](branches/which-color-marginals-determine-the-prism-marker.md) retire a summary restricted to counts on bounded subsets of one fixed cut. The two arms are affine when the guard is fixed. Can an input-derived family of parity questions recover the relative weights when the useful common restriction is hidden?
+
 ## December 13, 02:13 UTC · Positive evaluator size and measured sites
 
 [Sampling the small cover](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) reduces a tested 146-site combined model to 10 sites. One unmeasured probe returned ground odds 43 to 24 or 43 to 96, verified in both layouts. In the growing family some retained laws require many auxiliary Boolean sites in any pairwise model at high precision. The model lower bound leaves open a direct algorithm for the two-name observable. The sampling exponent uses the external Liu–Yin result.
