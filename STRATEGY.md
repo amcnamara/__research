@@ -1,5 +1,7 @@
 # Research strategy
 
+For [extra XORs on matching ports](branches/planar-matchings-with-parities-on-reused-prism-ports.md), defer the equations while building the unconditioned graph. Substitute the actual designated edges and eliminate the matching degree equations first. Normalize all twisted Pfaffians of a minor by the untwisted sign. Measure the remaining rank and distinguish a rare sector from an empty one exactly.
+
 Use [square-root probability distance](branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) to compose relative count errors across adaptive matching choices. Charge failures on the first query of each distinct minor. Recompute the minimum when adding a physical observation that eliminates every original ground word. The ground sampler then has no positive shore weight to normalize.
 
 On [mixed measured prism gates](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md), sum variables with at most two current neighbors and save both conditional counts. Recover a common frame from the unique largest entry per pair. Use the all-vacant weights and all removed scalars when comparing two shores. Equality of two independent global logical draws supplies the reciprocal ground mass.

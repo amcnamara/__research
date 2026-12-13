@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:49 UTC · Measuring an already matched port
+
+The [planar matching reader](branches/planar-matchings-with-parities-on-reused-prism-ports.md) at cd5f408f recovers parity constraints on choices that already join two rows and samples the full registered law exactly in expected polynomial time for logarithmic extra rank. A single target among 1,319 disjoint observations moved the ground XOR of the unmeasured pair from 6/37 to 18/19. All four sampled words passed on 221,906,700 or 291,982,500 clauses. Both earlier syndrome readers handle these finite files. On the growing connected grid every binary tree of three-state interiors needs exponentially many completable keys in the grid side, while the new reader uses two signed Pfaffians per minor.
+
 ## December 13 UTC · Conditional matching weights on original prisms
 
 [Independent audit](branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) verified all viable and first impossible prefixes of a signed ten-bit control. The final dangling parity must preserve weights. At total matching order S, relative accuracy proportional to ε/√S suffices for adaptive unranking. A labelled counter perturbation realizes that order on disjoint four-cycles recovered from connected numbered prisms. On the flipped original sign, adding a measured parity eliminates both original shores but leaves exactly 198 compatible logical minima one unit above the floor.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Planar matching ports with extra observations](../branches/planar-matchings-with-parities-on-reused-prism-ports.md) retain an exact sampler at logarithmic residual rank. A single target switches the two-name probability from 6/37 to 18/19 at the original floor. The connected grid requires exponentially many completable partial syndromes on every binary tree of original interiors.
+
 Family 947. [Testing the general prism matching weights](../branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) links the recovered two-use port graph to exact forced-edge minors, an adaptive square-root error bound and a positive thermal event with neither original shore surviving.
 
 The [recovered mixed gate law](../branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) uses signed indicator tables, exact elimination and the interval ratio estimate. Enclosing successive vacancy factors lets the receiver select the normalized old shore without supplying a partition total. At K20, 190 hidden centers restore a legal word after a change of row basis. The physical two-shore replay has 1,509,921 and 7,232,409 grounds before naming. Family 947.

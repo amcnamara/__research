@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:49 UTC · Measuring an already matched port
+
+The original two-name investigation now [acquires already-used planar choices](branches/planar-matchings-with-parities-on-reused-prism-ports.md) at logarithmic parity rank. A single long equation survives even after adding arbitrary matching identities on the connected grid. Many independent equations still cost exponentially many twists in the global reader. The next test is to recover separate planar matching regions, condition each on a small local set of checks and verify whether their effects can be joined exactly.
+
 ## December 13, 00:43 UTC · Activity and polarity after private elimination
 
 The [blind signed reader](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) accepts 82,080 minima in a four-vertex example. A single bias reversal leaves 47,520 minima with activity two. Reversing an outer occurrence instead leaves 53,568 minima with conflicting polarities. Both fail recognition. The width-three incumbent still handles these finite inputs. A broader bound would need to withstand many such edits on a growing instance.

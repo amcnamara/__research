@@ -13148,3 +13148,9 @@ experiments/check_conditional_weights_of_signed_prism_matching_ports.py	947
 experiments/conditional_accuracy_for_general_prism_matching_counts.py	947
 decision/conditional-accuracy-and-pinned-weights-of-general-prism-matchings	947
 passage/22e1f4ed4e7ff203	947
+branches/planar-matchings-with-parities-on-reused-prism-ports.md	947
+experiments/planar_matchings_with_parities_on_reused_prism_ports.py	947
+experiments/check_recovered_prism_matchings_with_a_third_port_use.py	947
+experiments/check_long_reused_checks_on_planar_prism_matching_grids.py	947
+decision/recovering-planar-prism-matchings-with-parities-on-already-used-ports	947
+passage/d0a053340aefb19a	947
