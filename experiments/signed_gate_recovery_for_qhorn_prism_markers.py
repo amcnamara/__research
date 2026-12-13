@@ -24,15 +24,26 @@ class SignedGuard(InnerSplit):
     Its first-stage cycle name is primary[j-1]. Free padding bits remain explicit primary choices.
     """
 
-    def __init__(self,rec):
+    def __init__(self,rec,*,allow_rail_first=False):
         super().__init__(rec.triples,rec.marker,rec.inverted)
-        require(not self.inverted and len(self.rows)>=4,"expected an unfolded guard")
+        require(len(self.rows)>=4 and (allow_rail_first or not self.inverted),
+                "expected an unfolded guard")
         rows = tuple(tuple(sorted(r)) for r in self.rows)
         mark = self.mark
         zero = self.zero = only(x for x,k in Counter(rows[1]).items() if k==2)
         const = only(set(rows[1])-{zero})
         require(mark not in (zero,const) and len(set(rows[0]))==3,"invalid marker")
         end = rows.index(rows[1],2)
+        # Optional comparator with the ordinary marker's rail equation moved
+        # to the front. Keep the physical slot order for propagation and lifts.
+        self.rail_first = allow_rail_first and end+1<len(rows) and rows[end+1]!=rows[0]
+        if self.rail_first:
+            require(self.rows[0][2]==zero,"wrong front rail order")
+            mark = self.rows[0][1]
+            j = rows.index(rows[end+1],end+2)
+            rows = list(rows)
+            rows[j],rows[0] = rows[0],rows[j]
+        require(not self.inverted or self.rail_first,"expected a tapped rail")
         require(end+1<len(rows) and rows[end+1]==rows[0],"missing displaced final duplicate")
 
         # Unordered literal pairs, apart from the distinguished zero rail.
@@ -159,7 +170,7 @@ class SignedGuard(InnerSplit):
     def complete(self,bits):
         """Lift an entire accepted primary word, including unused inputs."""
         require(len(bits)==self.n and all(v in (0,1) for v in bits),"wrong primary word")
-        out = propagate(self.rows,dict(zip(self.primary,bits,strict=True))|{self.mark:1})
+        out = propagate(self.rows,dict(zip(self.primary,bits,strict=True))|{self.mark:1^self.inverted})
         require(out is not None,"rejected word")
         pins,left = out
         require(not left and pins.keys()==self.names,"nonunique gate completion")
@@ -253,7 +264,7 @@ def read_floor_primaries(rec,g,raw):
         v = values[r]
         require(groups.setdefault(label,v)==v,"inconsistent equality circuit")
     selected = {j for j,label in enumerate(rec.labels) if groups[label]}
-    require(rec.marker in selected,"unmarked word")
+    require((rec.marker in selected)^bool(rec.inverted),"unmarked word")
     bits = []
     for x in g.primary:
         slot = g.cycles[x-1][0]
