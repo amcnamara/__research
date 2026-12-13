@@ -102,6 +102,11 @@ class Layout:
 
     def runs(self,program):
         require(program.m==self.m and program.advances(3),"expected three service classes")
+        yield from self.program_runs(program)
+
+    def program_runs(self,program):
+        """The measured wiring also accepts longer successor cycles."""
+        require(program.m==self.m,"wrong number of service blocks")
         yield np.array(self.calibration_rows())
         backward = np.argsort(program.successor)
         for i in chunks(self.v):
@@ -129,7 +134,7 @@ def local_rows(rows):
     return sorted((min(a,b),max(a,b),c) for a,b,c in rows)
 
 
-def read(n,runs,local,taps):
+def read_program(n,runs,local,taps):
     """Read the calibration, source links and three services in arbitrary order."""
     require(n>0 and n%76==0,"bad frame")
     # 3*side=3+27*m+spare, with 0 or 3 spare links.
@@ -169,7 +174,11 @@ def read(n,runs,local,taps):
     require(np.array_equal(np.sort(dest),np.arange(3*m)),"missing tag address")
     for i in chunks(v):
         require(np.array_equal(by_source[i],layout.groups(i,dest)),"altered comparison")
-    program = Program(tuple(map(int,np.argsort(dest))),inv)
+    return Program(tuple(map(int,np.argsort(dest))),inv)
+
+
+def read(n,runs,local,taps):
+    program = read_program(n,runs,local,taps)
     require(program.advances(3),"not a three-cycle program")
     return program
 
@@ -203,6 +212,11 @@ def check_small():
     print("verified ten physical measurement lists and four complete compiler comparisons")
 
 def verify_return(program,selection,marked):
+    require(program.advances(3),"expected three service classes")
+    return verify_program_return(program,selection,marked)
+
+
+def verify_program_return(program,selection,marked):
     """Restore a physical floor representative and rescore every comparison.
 
     Use one 12-bit filling per old edge. Only lane zero is used on ordinary
@@ -242,7 +256,7 @@ def verify_return(program,selection,marked):
         return (wire[e]>>j)&1
 
     tap = layout.probe(program.inverted)
-    for rows in layout.runs(program):
+    for rows in layout.program_runs(program):
         a,b,p = rows.T
         require(np.all((a!=tap)&(b!=tap)) and
                 np.array_equal(lane_zero(a)^lane_zero(b),p),"bad measured links")

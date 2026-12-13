@@ -89,7 +89,7 @@ def resolve(rows,targets=None,*,trace=None):
     return rows
 
 
-def solve_starts(rows,stats):
+def solve_starts(rows,stats,solver=None):
     trace = []
     f = resolve(rows,trace=trace)
     stats["projected"] = f.copy()
@@ -97,6 +97,17 @@ def solve_starts(rows,stats):
     for c in f:
         scope = tuple(sorted(map(abs,c)))
         by_scope[scope].add(tuple(int(-x in c) for x in scope))
+    stats["scopes"] = len(by_scope)
+    out = (solver or solve_affine)(by_scope,stats)
+    if out is None:
+        return None
+    # A variable missing after tautological resolution can be chosen freely.
+    for x,clauses in reversed(trace):
+        out[x] = int(any(not any(out.get(abs(t),0)==(t>0) for t in c) for c in clauses))
+    return out
+
+
+def solve_affine(by_scope,stats):
     checks = []
     for scope,forbidden in by_scope.items():
         good = set(product(range(2),repeat=len(scope)))-forbidden
@@ -104,22 +115,17 @@ def solve_starts(rows,stats):
             checks.extend(equations(scope,good))
         except ValueError as e:
             raise Outside("nonaffine signed start group") from e
-    stats["scopes"] = len(by_scope)
     z = solve_gf2(checks)
     if z is None:
         return None
-    out = {x:(z>>(x-1))&1 for x in set().union(*by_scope)}
-    # A variable missing after tautological resolution can be chosen freely.
-    for x,clauses in reversed(trace):
-        out[x] = int(any(not any(out.get(abs(t),0)==(t>0) for t in c) for c in clauses))
-    return out
+    return {x:(z>>(x-1))&1 for x in set().union(*by_scope)}
 
 
 def satisfied(rows,values):
     return all(any(values[abs(t)]==(t>0) for t in c) for c in rows)
 
 
-def project(rows,p,stats):
+def project(rows,p,stats,solver=None):
     fixed = forced(p)
     if fixed is None:
         return None
@@ -152,7 +158,7 @@ def project(rows,p,stats):
             row = frozenset(rename[x] for x in c)
             if not opposite(row):
                 oriented.add(row)
-    values = solve_starts(oriented,stats)
+    values = solve_starts(oriented,stats,solver)
     if values is None:
         return None
     word = {}
@@ -165,14 +171,14 @@ def project(rows,p,stats):
     return direct|word
 
 
-def find(rule):
+def find(rule,solver=None):
     """Return a witnessed positive group, certify no group, or decline."""
     stats = []
     outside = []
     for i,(rows,_,_,_) in enumerate(rule.cells):
         stats.append({})
         try:
-            core = project(rows,rule.p,stats[-1])
+            core = project(rows,rule.p,stats[-1],solver)
         except Outside as err:
             outside.append(str(err))
             continue
@@ -198,17 +204,19 @@ def representative(rule,first):
 
 class MixedMarker(MergedMarker):
     """A received record, with no viability bit. Inherit the entire late sampler."""
-    def __init__(self,rec):
+    Guard = SignedGuard
+
+    def __init__(self,rec,*,solver=None):
         self.rec = rec
         old = rec.edit.record
-        self.g = SignedGuard(old,allow_rail_first=True)
+        self.g = self.Guard(old,allow_rail_first=True)
         self.p = SignedPaths(self.g.clauses)
         self.patterns = tuple(ActivatedSignals(self.g).equality(old,rec.edit.pair))
         self.rule = RestrictedCells(self.p,self.patterns)
         self.first = self.rule.acquire()
         self.stats = []
         if self.first is None:
-            self.first,self.stats = find(self.rule)
+            self.first,self.stats = find(self.rule,solver)
         self.credit = 0 if self.first is None else self.rule.mass(*self.first)
 
     def nonconstant(self):
