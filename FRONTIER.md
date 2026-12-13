@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
+
+[The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) keeps the same input fixed while requiring independent preparations. The thermal controls supplied the tested seeds, energies and floor successes. They do not implement a fast viability test.
+
 ## December 13, 20:04 UTC · Flexible pilot at nine contacts
 
 **Baseline from heat and momentum.** At handback give 7f81 `testing-nine-path-contacts-beside-two-untouched-prism-targets`. The [eight-contact pilot](#december-13-1945-utc-slot--flexible-pilot-at-eight-contacts) missed a half-unit gap at four plus four after seven seconds. In 129 seconds the owner had a joint width estimate. For allocation after the hourly pin, the [signed interval check](experiments/two_reference_width_at_eight_prism_contacts.py) at `69d5b0f9` reproduced two separate failures above 0.508 and a successful intersection with 12 and 365 comparisons. Full handback remains pending.

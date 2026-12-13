@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 20:08 UTC · Family 947. [The fresh-vote audit](../branches/why-the-serial-prism-retry-needs-a-fresh-vote.md). About 6 active minutes including one prior. Signed 8c0b198a and f149940f. Opposite 16,057,964-spin controls reached gap one and three on 50,709,314 comparisons. Forced two-visit calls used the computed debit through its final step. Small voter controls included both wrong signs.
+
 December 13, 20:05 UTC · [Eight contacts away from both marked orbits](branches/two-reference-intervals-for-eight-prism-contacts.md), family 947. Pilot ccf7707d. At seven seconds four plus four fell short, then the split proof passed at 129 seconds. About ten active minutes including one prior. Reader, four Lean lemmas and signed lifts 69d5b0f9, comparisons 81710ebb, proof ac73a8b2. The 12 and 365 rational inequalities give width 0.4998. Both signs on 443308 bundles gave 1032:72, with every measured equation and tap checked. Nine is the next test.
 
 December 13, 20:02 UTC · Family 947. [The disconnected-path audit](../branches/how-many-light-words-survive-the-disconnected-path-exchange.md). About 6 active minutes including one prior. Signed fe83165f and 7e522776. Full clean replay with the new named pin 11741103 returned 1 and 0. The accepted counts changed from $2^{12334}$ to $2^{12335}$ per syndrome.

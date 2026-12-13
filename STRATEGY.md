@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
+
+[The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) conditions on the ordinary majority and compares the two normalized return probabilities. Their weighted average exceeds the fresh law by an explicit positive rational term whenever the two guesses differ and the vote has nontrivial error.
+
 ## December 13, 20:05 UTC · Restrict each normalization to the range it certifies
 
 [Price one key with both endpoints absent, then with both free](branches/two-reference-intervals-for-eight-prism-contacts.md). Keep the two probability intervals independent. At a common upper bound through 0.89 the vacant estimate controls the opposite end. Above 0.89 use the total estimate. This removes the need to locate one simultaneous optimizing choice of weights.

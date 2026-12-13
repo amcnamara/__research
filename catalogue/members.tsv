@@ -14634,3 +14634,7 @@ lean/IntervalSwitchAtEightContacts.lean	947
 experiments/check_intersections_of_two_eight_contact_prism_intervals.py	947
 decision/two-reference-intervals-for-eight-prism-contacts	947
 passage/2d311ac5ca9c3792	947
+branches/why-the-serial-prism-retry-needs-a-fresh-vote.md	947
+experiments/check_fresh_votes_and_retries_on_the_noisy_prism_pair.py	947
+decision/why-the-serial-prism-retry-needs-a-fresh-vote	947
+passage/00619cb4466140e2	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
+
+[The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) verifies the fresh thermal law including the empty marked floor. Charging and discarding a single seed passed at both opposite tap signs. Reusing only the ordinary majority across attempts can bias the output.
+
 ## December 13, 20:05 UTC · Quarter accuracy for eight contacts missing the pair
 
 [Intersecting vacant and total weight estimates](branches/two-reference-intervals-for-eight-prism-contacts.md) gives a classical polynomial sampler for either signed pair at error below 0.24991 on all eight-contact placements missing both closed targets. The two individual relaxations exceed half on different examples. The calibrated four-plus-four separation reaches only 0.49681. The coupled coloring question and both project objectives remain open.
