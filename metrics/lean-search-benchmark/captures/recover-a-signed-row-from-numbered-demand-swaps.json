@@ -1,0 +1,13 @@
+{
+  "id": "recover-a-signed-row-from-numbered-demand-swaps",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Two equal-weight vectors differing only by one exchange extend to feasible projections modulo q. Prove any projected affine row has equal coefficients on those named bits, after orienting both columns by their genuine complement flips. Include the offset from complementing selected bits and uniqueness after normalization modulo three and five. Reuse ConditionedAffineCharacterGram.opposite on the interval with common lower endpoint divisible by fifteen.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-one-bounded-sum-from-the-two-numbered-charge-systems",
+    "captured_at": "2026-12-13T20:22:32+00:00",
+    "head": "52b62597679fa7a1d12f9166cd251f594fd0faac"
+  }
+}
