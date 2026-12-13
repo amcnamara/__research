@@ -1,0 +1,13 @@
+{
+  "id": "token-lists-from-implication-conflicts-across-distinct-sites",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If for each signed site a graph has multiple labels per positive token choice and other labels are isolated, and across distinct sites two labels conflict exactly when they select the same named token, can common representative selection and the connected components recover the full rectangular capacity independently of the order of every prefix?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-two-token-capacities-after-shuffling-all-prefix-rows",
+    "captured_at": "2026-12-13T20:28:27+00:00",
+    "head": "f25a818be77c6cdf776ac0b6156f9bfff4a12a2f"
+  }
+}
