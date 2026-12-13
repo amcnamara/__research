@@ -1,5 +1,7 @@
 # Research strategy
 
+For [arithmetic joins](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md), first eliminate affine private directions and record the boundary row space with its multiplicity. Use the centroid of the polar map, then test the full quadratic map on the idempotent projections. Identical polars can have nine or seven roots. When linear terms alone prevent splitting, measure both linear maps across each proposed cut.
+
 On [signed measured prisms](branches/conditioning-on-exceptional-vertices-in-the-numbered-prism-law.md), test whether a small deletion set leaves the unit degree-five regime. The received compensator signs set the exceptional activities. Even when two choices have the same activity, the number of available residual configurations can differ. The connected grid and incompatible-sector controls check both factors. At eight six-cliques, eleven sign changes invalidate the all-unit hub forecast while twelve exclude every common quarter-accurate scalar forecast.
 
 For measured prism readouts, check the recovered activity, polarity and common shore before invoking a replica law. Balanced monotone positive queries admit a classical quarter-error response. The signed counting target survives with every vote unpinned, using independent single-edge endpoints and a single global thermal error. A general quantum scalar algorithm on these signed inputs would imply NP ⊆ BQP. [Proof and scope](branches/when-uncertain-reference-votes-price-a-signed-prism-majority.md)

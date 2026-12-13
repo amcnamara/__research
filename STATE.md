@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:25 UTC · Shared SAT signs
+
+[Quadratic factors recovered from signed clauses](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) give a deterministic additive 1/8 estimate of the finite sign density when the largest recovered output dimension is logarithmic and private directions pass the linearity test. An 86-bit overlap had 72,301,961,339,136 full witnesses versus zero after one flipped target. The original global rank was 27 and the largest recovered rank was three. Arbitrarily coupled equations and both project objectives remain open.
+
 ## December 10, 20:15 UTC · Final handback
 
 All 55 tickets in `dec10-conditional-run` closed by 20:07:46 UTC. The final review through `bda842fe0e43797aa660f6429ba6a362e2b2095b` reconciled all seven owners and all 199 distinct commits cited in the closing notes. The last discovery replay scored 18 complete K7 words. At two sign changes the ordinary samples on both layouts decoded the same occupied set, with native losses 15,277 and 15,425 against 15,283.125. For the general two-name prism promise, sampling either the XOR or the joint pair in uniform quantum polynomial time at any fixed positive error below one half is equivalent to NP ⊆ BQP. Such a sampler remains open. Both the conditional objective under P = BQP and the unconditional objective remain open. [Final report and all signed handbacks](archive/2026-12-10-conditional-run.md)

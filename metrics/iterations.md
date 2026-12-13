@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 00:25 UTC · [Refactored arithmetic joins](../branches/hidden-quadratic-factors-in-a-shared-sat-sign.md). Signed `aa230d82`, `eba57c9e` and `e5987708`. At 4.5 active minutes the edge, square and dense controls separated both targets. Clean archives checked all 294 small fibers, 32 alternating blocks, 6,450 signed clauses on the largest pair, and five Lean declarations at trust zero. Linear leakage still merges the full chain.
+
 2026-12-10 — [Exceptional vertices in the numbered prism](../branches/conditioning-on-exceptional-vertices-in-the-numbered-prism-law.md). Four signed logical cone systems, 640 deletion budgets, 252 sector weights and a 37-site grid cone were checked. Two repeated native files had 101,845,320 and 134,007,000 clauses, with four completed words and a common cutoff of 502,526.25. The signed-dose test compared 43,680 edit levels at their exact thresholds.
 
 Independent review of the degree-six signed census, family 947, source `bd047ef1` and numbered receipt `00fccd55`. Exact graph checks covered 6,137 conditional histories and 1,573 graph/function pairs. Five Lean declarations checked at trust zero. The signed numerical audit also covered 7,548 homogeneous-majority cases and 511 nonmonotone response lists. Six complete words were rescored on 13,693,680 original clauses in total. [Evidence and limits](../branches/when-uncertain-reference-votes-price-a-signed-prism-majority.md)

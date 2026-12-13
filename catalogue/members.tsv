@@ -13079,3 +13079,9 @@ decision/when-uncertain-reference-votes-price-a-signed-prism-majority	947
 decision/represent-the-two-name-sat-correlation-by-positive-currents	947
 decision/glue-the-cyclotomic-sat-sign-across-shared-variables	001
 archive/2026-12-10-conditional-run.md	045
+branches/hidden-quadratic-factors-in-a-shared-sat-sign.md	001
+experiments/centroid_factors_of_refactored_sat_joins.py	001
+experiments/check_centroid_factors_of_refactored_sat_joins.py	001
+lean/QuadraticJoinCentroid.lean	001
+decision/recover-hidden-quadratic-factors-in-a-shared-sat-sign	001
+passage/36d130e1fc76e4a1	001
