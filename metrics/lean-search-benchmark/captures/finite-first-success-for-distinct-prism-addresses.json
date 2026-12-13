@@ -1,0 +1,13 @@
+{
+  "id": "finite-first-success-for-distinct-prism-addresses",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over Nat, a polynomial-time trial reports distinct pinned syndrome addresses i with integer masses a_i, common denominator D and failure F. For k trials recover the first-return counts g(k+1)=D^k + F*g(k), g(0)=0. Show sum_i a_i*g(k) + F^k = D^k, then sum of residual counts Z-s*b_i equals s*(Z-sum_i b_i) when these are nonnegative. Need a finite-list statement for exact correction charging failed trials.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-distinct-paired-syndromes-after-an-arbitrary-address-pin",
+    "captured_at": "2026-12-13T08:19:47+00:00",
+    "head": "185bc977f2363d3418a372a6c682900f4a40ba2a"
+  }
+}
