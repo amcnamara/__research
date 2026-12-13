@@ -1,0 +1,13 @@
+{
+  "id": "pinned-closure-private-site",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite collection of ternary constraints touching a set of old sites, a nonempty set of q new constraints has more than 3q/2 fresh sites. Prove that one fresh site belongs to exactly one new constraint, hence can be peeled when summing signed or rational local probabilities. Show the corresponding sum on a normalized signed weight with singleton units and pair products equals one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-joint-consistency-beyond-the-nine-site-public-charge",
+    "captured_at": "2026-12-13T21:49:59+00:00",
+    "head": "32dd83e6d4420177886a9d14691aae242f91fefe"
+  }
+}
