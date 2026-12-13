@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:07 UTC · Public generation after interleaved priorities
+
+[A mandatory zero fiber](branches/what-the-first-random-label-costs-on-public-prism-equations.md#exact-probabilities-and-repair-costs) blocks every contraction and the half-chain output even with $0.239B$ changes. The scalar argument uses public two-record propagation before minimizing. General raw scalar orders and arbitrary repairs remain open, as does finding any verified pair on every YES input.
+
 ## December 13, 21:06 UTC · What the affine observations omit
 
 [All large sparse comparisons](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) now recover the needed ternary exclusions from anonymous forms and disagreement edges. The numerical relaxation is constructed at the producer. Directly reducing the full affine solution space need not preserve its sparse signatures. On four pairs of 1,130,296-row examples the reduced observations lose a decisive bit recoverable from one off-diagonal tensor entry. The general first public pair remains open.

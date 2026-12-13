@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:07 UTC · Interleaving all public labels
+
+[The first local switch record](branches/what-the-first-random-label-costs-on-public-prism-equations.md) can exclude a genuine assignment even after simplifying the public guard. Raw whole-label deletion and individual scalar minimization with two-record propagation fail exponentially on growing connected examples under polynomial restarts and sublinear local reversals. Local equations modulo three and a cheaper degree-based branch both recover verified pairs on these examples.
+
 ## December 13, 21:06 UTC · The numbered comparison can omit its literal table
 
 [Affine forms and pair conflicts](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) supply the needed restrictions for both signs on the shuffled charge families. The separate sparse replay recovered all 121,297 distinct forbidden assignments on 43 sites from 886,405 anonymous forms and 2,568,615 unordered edges. It received no clause groups. At 14 sites the wrong bit remains possible. Four pairs of actual miniature inputs instead have identical reduced observations and opposite marks.

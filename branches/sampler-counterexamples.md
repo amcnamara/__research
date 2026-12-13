@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Random interleaving of labels](what-the-first-random-label-costs-on-public-prism-equations.md) loses the mandatory assignment in a linear number of cells with exponentially high probability. With raw records first, whole-fiber deletion has a $1/7$ sufficient event per cell. The scalar ordering test uses added two-record propagation. The same signed controls yield a public pair by a field-three correction or degree-based propagation.
+
 [Removing a spanning set of masks](recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md#a-growing-comparison-where-exact-zeroing-fails) makes exact zeroing impossible at fixed positive count deficit. The thirteen-term normalized example has an illegal diagonal and exceeds the initial rank cap. On the shortened print the same mask at both signs leaves 704 and 641 minimum omissions. Ordinary dense predecoding lists only zero, yet the incident counts give both passing pairs.
 
 [Variable-priority moments](which-public-selector-pivots-give-the-first-verified-address.md) fail on a connected public formula at 262,144 ambiguous private cells. Every binary contraction sequence fails and modifying up to $0.239B$ half-chain choices still leaves the first endpoint outside the short ball. A different priority gives a verified pair on the same source.

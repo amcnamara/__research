@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:07 UTC · Check whether local arithmetic changes a public choice
+
+[Eliminate identities on sets of up to nine sites](branches/what-the-first-random-label-costs-on-public-prism-equations.md#a-public-correction-on-the-same-inputs). The actual signed clauses recover all internal choices on the charge construction over the three-element field. The binary version fixes only the padding. Preserve separate tests for raw whole-label deletion and for scalar entries after propagation, since binary slice sums can cancel.
+
 ## December 13, 21:06 UTC · Test the span of conflicting records
 
 [Look for the constant one](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) in the span of events that a proposed setting forces to zero. This joins repeated clauses on a triple without identifying their individual blocks. The full written entrance uses affine consistency, while the sparse replay uses complementary forms and repeated signed pairs to assign the two field alphabets.

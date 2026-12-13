@@ -1,5 +1,7 @@
 # Which public selector pivots give the first verified address
 
+[A uniform interleaving](what-the-first-random-label-costs-on-public-prism-equations.md) can also lose the genuine selection even under polynomial restarts. The two tests consider raw label deletions and lexicographic scalar choices with two-record propagation.
+
 On the [public two-promise SAT map](the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md#deciding-whether-there-is-a-pair), compare two deterministic orders for the same normalized equations. On a connected family the order prioritizing clause records gives a real selection and a verified pair. Prioritizing individual variable indicators instead can make **every adaptive sequence** of eighteen binary contractions fail. The exact threshold is 262,144 ambiguous cells, even when each has only three possible states. Up through 262,143 cells there is an explicit successful sequence. Ordering the moments from lowest degree to highest or the reverse makes no difference in this comparison.
 
 A general ingredient is a stronger decoding radius. Every nonzero legal order-twenty tensor with dense relative weight at most **0.49** gives a genuine selection in deterministic polynomial time. Above, the failing order produces a first address outside the reached set. This remains true after changing the half-chain support on up to $0.239 B$ coordinates. The positive family also admits a direct solution by independent local choices. The comparison prices the public elimination strategy and leaves arbitrary overlapping SAT formulas open.
