@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:21 UTC · Count conflicts between legal moves about both constants
+
+[Single and paired changes](branches/the-guarded-prism-when-both-constant-words-satisfy.md#counting-only-dangerous-pairs) at the signed prism guard give inverse-polynomial error classically at any fixed average degree below six. A mixed triple blocks one individual flip on one side and contributes at most one conflict edge on the other. At maximum degree five the reader certifies at least $n/36$ jointly usable changes. The one-clause control at 73,948 spins improves its bound from $97/1152$ to $43/1152$ at both tap signs.
+
 ## December 13, 06:15 UTC · Count every terminal setting after joining
 
 [On a single paired cycle](branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md) alternating words defeat any universal local pin. The four-flag transfer has rows $(2,0)$ and $(2,1)$. Assign the real flags, centers and terminal bits first. A nonzero terminal allows at most one extension on its arm. Charging every other arm at its maximum gives an exponentially small total after linear repetition, even when all requests interact. At short length the two marker signs can differ substantially.

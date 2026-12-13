@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:21 UTC · Two known solutions set a one-sixth marker threshold
+
+[Both constant primary words](branches/the-guarded-prism-when-both-constant-words-satisfy.md) give a classical polynomial-time sampler strictly below $1/6$ joint error on every finite guard that admits them. At exactly seven uses each, even a uniform inverse-polynomial improvement would put SAT in BQP. The reduction has connected, proper mixed triples with distinct scopes. Each of the two signed measurement controls has 540 primary names and 207,360 labels. The true floor odds against one default are two and four. No such improved general sampler is supplied.
+
 ## December 13, 06:15 UTC · One cycle of paired contacts retains the SAT marker
 
 [Repeated four-flag segments on one paired cycle](branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md) make the total weight of all unintended choices arbitrarily small relative to the unmarked floor. Every satisfying assignment has equal intended weight. A uniform polynomial-time quantum sampler of the two free names at any fixed positive error below half is equivalent on this promise to NP containment in BQP. Its construction is missing. Arbitrary placement of the singleton destinations is allowed.

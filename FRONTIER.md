@@ -1051,6 +1051,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 06:21 UTC · Check simultaneous saturation at degree six
+
+[Two cyclic orders](branches/the-guarded-prism-when-both-constant-words-satisfy.md#make-every-occurrence-count-exactly-seven) enforce an equality bank at cost six occurrences per site. A seventh use carries a general clause. At six, the case with only two solutions must block every single change about both constants exactly once. Test whether propagation along the two corresponding directed graphs still allows a general decision with no unintended markers. The measured input distinguishes additional mass against a single default.
+
 ## December 13, 05:57 UTC · Price known solutions of the signed guard
 
 [Balanced component branching](branches/finding-balanced-branches-in-a-signed-prism-guard.md) resolves the signed grids. The complete tripartite formula in that test has 42 accepting words and no balanced first decision. A different entry point is to price two given solutions against one default, including the finite-temperature tail. For proper mixed-sign clauses the two constant words always work. The relevant obstruction is detecting or amplifying any additional choices under bounded occurrence.

@@ -13847,3 +13847,9 @@ experiments/check_boundary_weights_in_one_cycle_of_paired_prism_contacts.py	947
 experiments/check_named_lifts_from_one_cycle_of_prism_pairs.py	947
 decision/transmit-sat-on-one-cycle-of-paired-prism-contacts	947
 passage/97aa772a58b640f6	947
+branches/the-guarded-prism-when-both-constant-words-satisfy.md	947
+experiments/counting_legal_moves_on_two_mixed_prism_constants.py	947
+experiments/check_the_one_sixth_guarded_prism_marker.py	947
+lean/TwoConstantPrism.lean	947
+decision/pricing-the-guarded-marker-when-both-constant-words-satisfy	947
+passage/e23a7a9c471bf26a	947

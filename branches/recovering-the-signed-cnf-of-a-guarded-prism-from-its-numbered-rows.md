@@ -1,5 +1,7 @@
 # Recovering the signed CNF of a guarded prism from its numbered rows
 
+[Both constant words](the-guarded-prism-when-both-constant-words-satisfy.md) give the pair directly at error strictly below one sixth on every finite input passing that check. Even with both constants known, improving that guarantee by a fixed inverse polynomial on seven-regular mixed guards would place SAT in BQP.
+
 [Balanced component branching](finding-balanced-branches-in-a-signed-prism-guard.md) applies this same inverse when a single q-Horn chart fails. It includes both polarities of the displaced marker rail and allows distinct charts on either side of every recovered splitter. The three-connected grids give an unbounded separation from every fixed logarithmic backdoor.
 
 December 13 UTC. Family 947. [Receiver and decoder](../experiments/signed_gate_recovery_for_qhorn_prism_markers.py) · [Reproduction](../experiments/check_signed_gate_recovery_for_qhorn_prism_markers.py) · [Lean checks](../lean/GuardedHornProfiles.lean)

@@ -1,5 +1,7 @@
 # Finding balanced branches in a signed prism guard
 
+[Two seven-regular signed controls](the-guarded-prism-when-both-constant-words-satisfy.md#literal-controls-and-scope) miss the balanced test and the single chart. Their floor odds are two and four to one. The existence of the two constant assignments supplies a weaker sampler directly.
+
 December 13 UTC. Family 947. [Reader](../experiments/branching_on_components_of_a_received_signed_prism_guard.py) · [Signed inputs and controls](../experiments/check_component_branches_of_the_signed_prism_guard.py) · [Affine readouts](../experiments/affine_primary_reads_from_component_prism_guards.py) · [Component budget](../lean/GuardedComponentBudget.lean) · [Affine bound](../lean/GuardedAffineProjection.lean)
 
 **Result.** On the ordinary double split, a polynomial acquisition test can find different branch variables inside the components produced by the two possible values of a switch. Each accepted tree gives an exact classical draw of the two physical names in expected polynomial time, with the original heat correction. The fixed polynomial time option has joint total variation strictly below $1/4$. The receiver takes only the numbered clauses, calibrated frame, unordered comparisons with their outcomes and the two output addresses. It receives no old names, split variables, solution or count.
