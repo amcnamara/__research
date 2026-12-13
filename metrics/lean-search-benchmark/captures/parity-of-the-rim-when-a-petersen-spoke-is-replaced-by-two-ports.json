@@ -1,0 +1,13 @@
+{
+  "id": "parity-of-the-rim-when-a-petersen-spoke-is-replaced-by-two-ports",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "The outer and inner 5-cycles of a Petersen graph select matchings x and y indexed by their edge starts, advancing by 1 and by 2 modulo five. For each vertex i=1,2,3,4 the incidence indicators of the two matchings at i agree. Vertex zero of either cycle may connect to an external port. Prove that the parity of the five outer selected edges is even and both port incidences agree. Use no realization or parity hypothesis about the exterior.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-reused-parity-on-merged-serial-matching-choices",
+    "captured_at": "2026-12-13T19:41:06+00:00",
+    "head": "f9e404cad8f3135438f47a5335faddc60f9e7986"
+  }
+}
