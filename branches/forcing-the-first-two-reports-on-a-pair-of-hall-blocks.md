@@ -62,3 +62,19 @@ This proves a necessary first switch and an equivalent residual problem. A choic
 [TwoPunctureTagGrid.lean](../lean/TwoPunctureTagGrid.lean) checks the implication from these local report conditions to the contradiction on two or three rows. In `capped_rows_impossible`, the inputs are a triple with a third element available for every pair, distinct A favorites, agreement somewhere for each two rows, the separation of unequal pairs, a legal constant A rule, and the three forced corners for a repeated constant B. The preceding geometry and level argument supply these hypotheses. `prepend` checks the strict level step when adding the two priority tests. The graph geometry and the construction of the level function remain mathematical arguments with the finite check above.
 
 Lean 4.19.0 with `lean --trust=0 -DwarningAsError=true lean/TwoPunctureTagGrid.lean` reports only propext for `incompatible`, propext and Quot.sound for `prepend`, and those two plus Classical.choice for `two_rows` and `capped_rows_impossible`.
+
+## An assignment on the collinear masks fails at a single additional mask
+
+Use the first column in each block for \(W,V\). Retain precisely the residual masks of price at least six with collinear missing cells. The [compressed table and checker](../experiments/check_partial_levels_on_the_two_punctured_hall_faces.py) give a legal partial assignment at level at most 15 on all \(38^2\) pairs. There are 300 entries at 13, 716 at 14 and 428 at 15. These numbers are labels satisfying the necessary inequalities. They need not be minimal levels in a larger selector. The check includes all 13,440 strict comparisons, the forced common-word tests across price-six submasks including 531 pairwise meets, and the exclusion for doubles against collinear triples on both sides. A finite CNF search supplied the table. Verification only uses the Python standard library and the parent checkers.
+
+Three entries suffice to rule out an extension with these same levels and words. The following masks are hexadecimal and the five-set labels are decimal.
+
+| A mask | B mask | Level | Tag | Local five-set |
+| --- | --- | ---: | --- | ---: |
+| effe | fffe | 14 | A | 236 |
+| fff6 | ffee | 13 | A | 110 |
+| effe | fff8 | 13 | B | 206 |
+
+At \((\mathtt{6ff6},\mathtt{fffe})\) the first report is illegal, so the level must fall to 13 by the floor \(6+7\). Intersecting with the second and third inputs gives \((\mathtt{6ff6},\mathtt{ffee})\) and \((\mathtt{6ff6},\mathtt{fff8})\). Each retains the extra unit on B, hence each must be at level 13. Comparisons would force both A110 and B206 at the omitted input. This incompatibility uses one doubly punctured square in A and no continuation to a negative pair.
+
+A next restriction retains all masks with price at least six, giving 164 or 239 choices per axis. This includes the noncollinear intersection above. Exclusion there for each of the three products would prove 18. Feasibility there would require a further extension to lower prices. A bounded 80-second CaDiCaL 2.1.2 attempt on the first shape with at least one collinear axis per pair returned unknown. The partial assignment only excludes that particular continuation.
