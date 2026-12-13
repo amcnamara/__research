@@ -1,0 +1,13 @@
+{
+  "id": "hall-companions-with-different-deletions-at-earlier-masks",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For every legal companion answer w at mask x, choose a submask a losing w at exactly one lower price. For every earlier y above x with equal price or one more, a possibly different loss b below y must dominate a and lower its price by one. Prove closure for the product with additive rank and show this preserves the Hall grid's certificates from earlier settings without assuming a common deleted edge.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-two-by-two-companion-beside-two-rooted-hall-blocks",
+    "captured_at": "2026-12-13T06:14:06+00:00",
+    "head": "d2dba13c9266d9efebea3ee9482bf6e886f854a5"
+  }
+}
