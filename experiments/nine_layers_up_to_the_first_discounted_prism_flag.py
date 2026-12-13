@@ -42,16 +42,16 @@ def prove(h,s,units):
         exponents.append(v)
     assert 0<v<=w<=1
     a,b,c,d = data[-1]
-    slope = s*c/b
+    slope = s*d/a
     k = F(1+isqrt(floor(slope*D*D)),D)
     intercept = units*(1-s)*d+F(2-units,2)
     assert k*k>=slope>1+intercept
-    # Use the smaller slope for the upper bound on c. Only round up the numerator.
+    # The larger slope still gives an upper bound for every nonnegative low odds.
     width = (k-1)**2/(slope-1-intercept)
     assert width< (F(497081,10**6) if units==2 else F(499285,10**6))
     print("height,unit roots,theta numerators / 1000",h,units,
           [floor(z*1000) for z in exponents])
-    print("lower slope,upper intercept,width",float(slope),float(intercept),up(width))
+    print("upper slope,upper intercept,width",float(slope),float(intercept),up(width))
 
 
 def end(d,w,h,fan):
