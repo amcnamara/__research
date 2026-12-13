@@ -1,0 +1,13 @@
+{
+  "id": "weighted-merged-prism-signals-after-clearing-untested-switches",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For fixed nonconstant core, let L be its lock completions, f the tested lock values, U the eligible switches, C their closed neighborhoods, T all tested pool vertices. For an arbitrary predicate P of (f l, S ∩ T), prove that its number of successes on L × moves C U equals the sum over lock signatures and P-accepted S₀ ∈ moves C (U ∩ T) of the number of locks in that signature times the number of full switch sets restricting to S₀. A P-accepted signature occurs iff the restricted set itself satisfies the switch constraints. No assumption that every tested vertex is eligible.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exact-sampling-at-a-serial-prism-marker-after-one-nonconstant-survives",
+    "captured_at": "2026-12-13T08:58:08+00:00",
+    "head": "1e1fbc8eab3685374bd640a4376c4d481cead664"
+  }
+}
