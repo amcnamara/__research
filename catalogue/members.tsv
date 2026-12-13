@@ -15053,3 +15053,9 @@ lean/SlackDemandPivot.lean	947
 branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md	947
 decision/signed-groups-from-one-step-changes-in-a-numbered-maximum	947
 passage/c47d4c0d5ca43086	947
+branches/one-saturation-for-hidden-classes-of-binary-clauses.md	947
+experiments/lifting_hidden_binary_classes_in_one_pass.py	947
+experiments/checking_one_pass_over_hidden_literal_classes.py	947
+lean/HiddenLiteralRadicalLayers.lean	947
+decision/lifting-a-recovered-graph-basis-to-signed-public-binary-clauses	947
+passage/cdaf52c1a013cfbf	947

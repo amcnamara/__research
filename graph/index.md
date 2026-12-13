@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Read every hidden binary class after a single saturation](../branches/one-saturation-for-hidden-classes-of-binary-clauses.md). A fixed sequence of subspaces suffices even when the polar graph fails to lift edge by edge.
+
 Family 947. [One-step changes of a maximum](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md) recover hidden groups with slack and relative signs. Two independently split groups give the same bounded count in both fields. The width obstruction only applies to scalar maxima.
 
 [The damaged prime clause audit](../branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) counts 2,072,132 surviving clause records on each of the two prime prints.

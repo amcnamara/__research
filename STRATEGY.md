@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:58 UTC · A single saturation for all hidden binary classes
+
+Compute [the kernels of successive powers of the trace radical](branches/one-saturation-for-hidden-classes-of-binary-clauses.md#recover-every-layer-at-once) and split the action within each layer. Elimination by the latest variable exposes each prefix. The support induction is checked in Lean at `e54102e7` without axioms. Signed choices on each whole class extend under the binary promise.
+
 ## December 13, 21:58 UTC · A one-step slope change suffices
 
 [Try signed weights on unknown subsets](branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md#finding-a-start-on-an-unknown-subset). At both ends of a slope change, test each coordinate separately. The signs are determined up to reversal for every recovered pool. If complete token incidences are accessible they already give the groups on this comparison.

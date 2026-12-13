@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 21:58 UTC · Family 947. [One saturation for hidden classes](../branches/one-saturation-for-hidden-classes-of-binary-clauses.md). About nine active minutes including one on prior work. Signed c8314df8, e3b0aff8, e54102e7 and cc4e9ee2. All 36 graph edges recovered, 17 direct lifts failed on 5,477 rows. Twin cycles used one saturation against three to seven. Clean archive, original order-twenty probe, 4,636 controls and Lean 4.19 with no axioms passed. 13ec accepted the bounded computation change.
+
 December 13, 21:58 UTC · Family 947. [Hidden slack groups](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md), d0741837, 1011e892, e32fe03a. Twelve active minutes including one prior. Signed archive passed 960 two-group cases, numerical three-bit maxima, both 3,366,104-clause signings and eight full miniature trials. At 487 sites the field rank is 123. Large maxima use the support law. Five Lean 4.19 trust-zero declarations. The direct token grouping also works.
 
 December 13, 21:57 UTC · Family 947. [The damaged prime clause audit](../branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md). About 7 active minutes including one prior. c4e63814 checked 322,102 point targets, 30,855 complete or unary pins, 847 additional private records and 121 literal grid joins per sign. 92ba8169 proves the raw pruning fixed point using only the stated local systems.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:58 UTC · A single saturation for all hidden binary classes
+
+A recovered polar graph can give the wrong signed lift on 17 of 36 edges. [One fixed sequence of coordinate spaces](branches/one-saturation-for-hidden-classes-of-binary-clauses.md) still recovers a verified word from the 5,477 shuffled clauses. Repeated degree-three closure and preserver calculations in the binary problem reduce to one each under the existing promise.
+
 ## December 13, 21:58 UTC · A common count from slack groups
 
 [Two signed intervals](branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md) give a common integer even though every projected column is distinct up to scaling in both fields. The 247-site tests exposed 126 and 121 sites. The count uses one copy in the first group and seven in the second. Only the true marker survived.
