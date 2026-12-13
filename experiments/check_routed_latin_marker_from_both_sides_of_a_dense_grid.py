@@ -12,6 +12,7 @@ from affine_component_profiles_for_three_shore_sat_matchings import component_ma
 from check_both_marker_sectors_in_shared_color_joins import ring
 from linear_positive_triples_on_a_programmable_prism import Split, linear
 from rainbow_matchings_in_the_compact_sat_source import projection
+from rotation_covers_for_exchanged_latin_prism_colors import RotationCover
 from rotations_of_two_routed_colors_at_ranked_prism_joins import IndependentWeights, RoutedLatin
 from shared_color_completions_at_the_prism_marker import SharedColorTable
 from three_shore_sat_matching_by_independent_color_parities import parity_basis,ranked_matching
@@ -115,7 +116,7 @@ def row_distance(triples,mark,swaps):
     return min(distances[j] for j in swaps)
 
 
-def priors(triples):
+def priors(triples,marker):
     q = len(triples)//3
     ranks = []
     for first,second in combinations(range(3),2):
@@ -124,6 +125,20 @@ def priors(triples):
         rows,feasible = parity_basis(triples,allowed,first,second)
         assert feasible
         ranks.append(len(rows))
+        permuted = [(r[first],r[second],r[3-first-second]) for r in triples]
+        graph = nx.Graph(((0,u),(1,v)) for u,v,_ in permuted)
+        assert not nx.check_planarity(graph)[0]
+        if second==1:
+            assert all(len({w for a,b,w in permuted[9*i:9*i+9]})==5
+                       for i in range(len(permuted)//9))
+        else:
+            assert nx.is_connected(graph) and graph.number_of_edges()>9
+        try:
+            RotationCover(permuted,marker)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("three exported colors already suffice")
     r = ranked_matching(q,triples)
     local = component_matching(q,triples)
     return ranks,r.status,local.status
@@ -147,7 +162,7 @@ def marked_replay(job,do_prior=True):
             assert j is None or int(job.mark in x)==j
         odds = Fraction(engine.counts()[1],sum(engine.counts()))
         out.append(odds)
-        prior = priors(tr) if do_prior else ()
+        prior = priors(tr,job.mark) if do_prior else ()
         if do_prior:
             n = len(job.cells)
             lost = 2*(r-1) if job.tied else 0
