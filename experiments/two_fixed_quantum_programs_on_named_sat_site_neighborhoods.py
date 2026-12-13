@@ -35,14 +35,16 @@ class BufferedSitePrograms:
             remaining = row
             while remaining:
                 bit = remaining & -remaining
-                incident[bit].append(i)
+                # Index by position. Keeping all one-hot masks as keys requires
+                # quadratic bit storage and repeatedly colliding integer hashes.
+                incident[bit.bit_length()-1].append(i)
                 remaining ^= bit
         used = set()
         centers = []
-        for bit in sorted(incident):
-            if used.isdisjoint(incident[bit]):
-                centers.append(bit)
-                used.update(incident[bit])
+        for position in sorted(incident):
+            if used.isdisjoint(incident[position]):
+                centers.append(1 << position)
+                used.update(incident[position])
                 if len(centers)==count:
                     break
         if len(centers) != count:
