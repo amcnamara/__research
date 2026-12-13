@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Signed information bases](../branches/packed-information-sets-on-surviving-sat-prism-shores.md) turn the November 29 affine envelope toward the free indicator coordinates of a measured SAT prism. This handles a growing family outside every small syndrome tree and the ordinary graphic hypothesis. Every two-use parity base preserving the tested Fano support needs linearly many extra rows in the number of light letters.
+
 Family 947. [Recover matching regions before joining their parity tables](../branches/joining-planar-matching-regions-on-the-measured-prism.md). A growing connected chain with linear global rank has price one. Literal switched draws give 16/33 versus 17/33 at the original floor.
 
 Family 947. [Matching the first surviving level](../branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) combines the cubic endpoint budget with signed port counts and a shifted thermal race. The spare center control preserves the two-name comparison even though no original ground word survives.

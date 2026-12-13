@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On [linked Fano indicators](packed-information-sets-on-surviving-sat-prism-shores.md), the most probable coordinate word gives a two-name XOR prediction wrong by more than \(3/4\) at one sign. The direct dual product sampler costs at least \((5/4)^h/Z\) proposals at dimension \(h\) with \(Z<5/3\). Disjoint information sets instead give bounded expected attempts. On both compact layouts 1,019 physical pairs give \(5/1189\) and \(160/197\) up to the positive thermal tail. The earlier tree method agrees on those controls.
+
 On the [same received cube at excess one](matching-the-first-nonempty-level-of-a-measured-sat-prism.md), equality of two spare centers triples the compatible logical mass while preserving the two-name ground probability. Rejecting both original shores as empty would drop the entire positive observation. A separate comparison forces the old word itself to change and still admits 8,503,056 logical minima.
 
 In the [activity-two prism](exact-conditional-coins-after-reversing-prism-activities.md), clipping every recovered weight to one changes the asymptotic frequency of occupied pendant triangles from 3/7 to 3/11. A threshold on their physical taps gives TV tending to one even when the thermal tail is retained. Querying neighbors without their vacant-row tilt also changed all 216 finite triangle checks.

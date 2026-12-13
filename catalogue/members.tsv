@@ -13209,3 +13209,10 @@ experiments/check_parity_labels_across_recovered_planar_prism_regions.py	947
 experiments/check_original_two_name_words_across_joined_matching_regions.py	947
 decision/joining-planar-prism-matching-regions-with-many-independent-parity-checks	947
 passage/88ed94f1fa73efad	947
+branches/packed-information-sets-on-surviving-sat-prism-shores.md	947
+experiments/check_named_draws_from_packed_information_sets.py	947
+experiments/check_primal_and_dual_prices_on_measured_prism_shores.py	947
+experiments/information_bases_on_surviving_measured_prism_shores.py	947
+experiments/check_packed_fano_choices_on_measured_prism_shores.py	947
+decision/sampling-measured-prism-words-from-disjoint-information-bases-on-each-shore	947
+passage/2bd23bbe01791045	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:08 UTC · Beyond trees of prism letters
+
+The [information-set method](branches/packed-information-sets-on-surviving-sat-prism-shores.md) needs enough repeated information to control its trial cap. Its Fano tests lie outside ordinary cut spaces. At sparse graphic generators, the same cap may be exponential. Test recovery of the labelled graph, active biases and both shore masses from the original numbered observations before applying a bond sampler. Grant the existing graphic recognizer and fixed-parameter ferromagnetic mixing.
+
 ## December 13, 00:59 UTC · Independent checks across matching regions
 
 The [original two-name investigation](branches/joining-planar-matching-regions-on-the-measured-prism.md) now covers connected chains with growing parity rank and exponentially many true table entries at a cut of every tree of individual interiors. Region discovery still uses small cuts and planar local matchings. On nonplanar inputs test whether a measured parity removes a genuine matching sign obstruction before paying for all twists.

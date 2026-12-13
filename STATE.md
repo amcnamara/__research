@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:08 UTC · Exact draws from recovered indicator equations
+
+[Disjoint information sets](branches/packed-information-sets-on-surviving-sat-prism-shores.md) give an exact positive-temperature two-name sampler when the recovered ground indicators are affine and the computed trial cap is polynomial. The growing family has light Fano triples coupled to a dense set of pair sums. It defeats logarithmic width on every tree of these alphabets. At one sign the unique most probable free-coordinate vector predicts XOR zero with true probability of one above \(3/4\). The unrestricted conditional goal remains open.
+
 ## December 13, 00:59 UTC · Independent checks across matching regions
 
 The [regional sampler](branches/joining-planar-matching-regions-on-the-measured-prism.md) at bd863075 acquires nested two-edge cuts and prices the cycle-label spans on their two sides. A connected chain of 14 grids has global rank 13 but needs local rank one and at most four actual keys. In the smaller numbered case six recovered regions gave exact probabilities 16/33 and 17/33 at the original floor. The two bare draws failed and both decorated draws passed the original verifier.

@@ -1,5 +1,7 @@
 # Research strategy
 
+When a ground edge exposes one indicator, [price its actual signed copies](branches/packed-information-sets-on-surviving-sat-prism-shores.md) after all XORs have been eliminated. Pack bases in the generator of what remains free. A proposed shore enters the same rejection trial as its competitors and the positive-energy term. Choosing the shore permanently from its upper mass can change the measured answer.
+
 For [joined prism matchings](branches/joining-planar-matching-regions-on-the-measured-prism.md), normalize labels on the spanning forest of each actual region. Retain the crossing matching and only those internal sums compatible with the other side's affine space. Reorient the remaining graph after deleting vertices matched outside. The cost then depends on local rank and prefix overlap.
 
 For a homogeneous bipartite base, [enumerate old cuts and interior costs together](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) up to a fixed excess h. Freeze all equal-end interiors and only the mixed interiors with strictly positive local cost. Subtract their full bit patterns from the measured rows before testing signed matching ports. An unsupported remaining case prevents normalization even when another case is feasible.
