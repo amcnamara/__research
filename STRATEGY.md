@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:09 UTC · Separate the paid mode before decoding
+
+[For each possible shift](branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md#counting-atypical-addresses-despite-multiple-representatives) count short representatives using independent fair bits on the changed positions and a common outside bias. Far shifts are negligible on distinct addresses. After charging the extra triples, one fixed margin lets the field lists recover both short words with exponentially high probability on both sides.
+
 ## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
 
 [Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) lets the basis generate columns and direct field cost filter them. A short binary code counts wrong projections. The anchor tests themselves are linear in the mask. Keep the original physical verification, since all eight symmetric small tensors can survive.

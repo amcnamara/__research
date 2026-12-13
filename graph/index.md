@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One ternary marginal](../branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md) of a uniform paired address retains the SAT decision even with a public default lift. Exchanging two layers induces a symmetry on distinct addresses and preserves the short-word comparison.
+
 [Projected field check](../branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) checked the all-mask transpose against 4,096 basis comparisons and certified the order-twenty paired advantage by positive series bounds.
 
 Family 040. [Six free ordered Hall blocks need six shared NOT gates](../branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md). Equality at an earlier restriction plus guarded exclusions gives the sharp 33 runs with any negative convention used here.

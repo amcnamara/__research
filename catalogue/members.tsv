@@ -14160,3 +14160,10 @@ experiments/basis_only_field_lists_at_the_prism_anchors.py	947
 experiments/check_basis_lists_at_the_field_prism_anchors.py	947
 decision/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold	947
 passage/ca40af5030056440	947
+experiments/check_one_row_of_a_paired_syndrome_with_a_known_lift.py	947
+lean/PairedPrismRowSymmetry.lean	947
+experiments/paired_prism_with_a_public_short_syndrome_shift.py	947
+experiments/check_the_public_default_on_two_regular_paired_shifts.py	947
+branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md	947
+decision/sample-one-raw-row-of-a-paired-syndrome-with-a-known-default	947
+passage/a971bedc59db97b0	947

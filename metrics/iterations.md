@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:09 UTC · Family 947. [Known default and single-row test](../branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md). Signed e3702bc1, 56645964, c1f78c01 and 56538e61. About 16 active minutes including one on prior transfers. Exhausted 760,099 short words per small matrix. Verified both recovered words on both signs at 14,068,816 and 14,089,976 checks. Lean 4.19 trust zero checked two address symmetries using propext and Quot.sound.
+
 December 13, 08:06 UTC · Family 947. [Projected field check](../branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md). About ten active minutes, one prior. Signed f13998f6 and c760f196 archive replays verified 55 tied candidates, two singular roots, the exact rate sign at five orders and three anchor trials on a full scalar axis. Proof 44900986. No new physical print.
 
 December 13, 07:57 UTC · [Two-selector boundary](../branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md), family 947. About twenty active minutes. Granted the prior binary projection, fixed-size interior tables and Ganian, Ramanujan and Szeider Lemma 6 for supplied backdoors. Signed e3810887, bba7ce58 and 89a50f10, proof 2190c793. All three signed archive logs matched. Four numbered experiments had 21,286,874 comparisons each in predecoded frames. The two signed growth tests had 139,293 service labels each. Lean 7b1d3ac5 after capture 2548f6ed passed four axiom-free checks twice.

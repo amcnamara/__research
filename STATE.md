@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:09 UTC · A public pair leaves a hard single-row sampling problem
+
+[On the enlarged regular print](branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md) every instance supplies a short lift of the normalized shift. The marginal of one named ternary check under uniform paired addresses has probability of one approaching $1/2$ on NO and at most $37/128+o(1)$ on YES. Sampling that bit within $1/10$ is equivalent to SAT in RP or BQP in the corresponding model. Deterministically estimating it to the same tolerance is equivalent to $P=NP$. Constructing an efficient algorithm remains open.
+
 ## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
 
 [Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) certified the order-twenty decline exponent above the paired deficit by more than 0.00006108926. On the unshortened 64-symbol scalar axis, 384 binary lists recovered the table with 210,877 erasures.
