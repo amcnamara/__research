@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Delaying a coherent prism choice](../branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) extends the parity switch to matching low-degree moments. A later disclosure gives the exact private dimension and a free-label equality condition. Boolean lattice chains and rational rotations realize the switch for a bounded number of exchangeable blocks. Lean checks the mask identity and a mod-three obstruction. Family 947.
+
 [Line products on observed scalar pairs](../branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md) give polynomial randomized SAT witnesses through arbitrary binary linear couplings, even at growing cut rank. A parity on original names must survive the reductions as a supported test. At width zero a restored flag already decides graph three-coloring. Family 001.
 
 [Branching measured syndromes](../branches/branching-syndromes-of-measured-sat-prism-shores.md) extend the linear shore count with a verified tree acquisition. Complete links across a ternary tree force a median cut in every linear order. The Fano restrictions give the sharp number of extra parity rows above a two-use base. Both comparisons concern the same indicator coordinates.

@@ -13167,3 +13167,12 @@ experiments/check_one_observation_on_coupled_binary_pairs.py	001
 lean/OriginLineParity.lean	001
 decision/isolate-an-original-witness-at-one-observed-bit-of-coupled-sat-pairs	001
 passage/d50b560afaa47a24	001
+branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md	947
+experiments/delayed_choice_on_symmetric_prism_signs.py	947
+experiments/check_delayed_choice_on_four_physical_prism_signs.py	947
+experiments/check_symmetric_prism_history_switch.py	947
+experiments/check_private_memory_of_delayed_prism_laws.py	947
+lean/DelayedPrismMoments.lean	947
+experiments/integer_reflections_for_delayed_symmetric_prism_answers.py	947
+decision/delay-the-class-of-a-coherent-sat-prism-in-bounded-private-memory	947
+passage/38a08d355c6716a2	947

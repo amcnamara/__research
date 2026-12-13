@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:52 UTC · Error after disclosing an entire file
+
+[Exact coherent delay](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) can end at the first call even on one-hot files. For one mark uniform in either half, compare adding a late mark to an empty file with writing one provisional mark on each side. Measure the entire law including the caller’s retained phases and subsequent disclosure. Price the required storage and the resulting one-mark oracle transfer against the earlier reproducible-field lower bound.
+
 ## December 13, 00:49 UTC · All orders versus a recovered tree
 
 The [linked clique construction](branches/branching-syndromes-of-measured-sat-prism-shores.md) gives a polynomial tree sampler beyond all exact linear syndrome orders. Each row of its Fano triples interacts with other clusters. The compact example ties the planar matching sampler. On the growing input every two-use linear base needs one additional row per cluster vertex beyond the first two. A stronger test would retain large intersections on every tree and acquire a different exact proposal directly from grouped indicator weights.

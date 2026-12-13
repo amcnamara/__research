@@ -1,5 +1,7 @@
 # Research strategy
 
+For a proposed [late choice of a prism file](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md), let a caller retain all prefix phases, then read the file completely. Purity conditioned on each disclosed label charges even a mixed implementation. With exchangeable signs, synthesize the change from the two layer laws by orthogonalizing common polynomials on each Schur chain. For approximation measure the error after the disclosure. An arbitrarily small initial bias rules out exact delay without pricing this error.
+
 To decide [one extra observation on scalar products](branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md), isolate a root on a product of two-point lines. Average choices with independent formal weights, keeping any repeated column on the same line. Low-degree measured indicators cost a polynomial at fixed degree. A single nonlinear output recovered by a deep circuit can already encode SAT, so check the observation after reductions.
 
 On [measured prism fillings](branches/branching-syndromes-of-measured-sat-prism-shores.md), compute a column basis before selecting the old shore and a check graph afterward. Try a branching order before abandoning the syndrome method. Count the surviving labels including coincidences and retain the thermal correction. In tests against matching methods, grant both elimination of private variables and extra independent parity rows.
