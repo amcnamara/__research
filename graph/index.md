@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Two local matching choices can agree in law across incompatible projections](../branches/testing-two-local-matching-choices-against-both-public-residue-systems.md), family 947. On the signed source both primes have solutions realizing every local permutation with equal weight. Every pair of projection solutions on hard negatives still disagrees on a linear number of common names. The reduction uses exact cubic regularization.
+
 [The joint prime audit](../branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) checks the order-seven ties and the order-47 preimages under the same conditioning rule.
 
 Family 947. [Index every placement and public assignment](../branches/all-placements-after-pairing-opposite-token-rows.md) on paired demand clauses by counting surviving partner contacts. Checked 131940 small residuals and two full scrambled inputs.

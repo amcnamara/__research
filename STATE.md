@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:18 UTC · Local matching laws agree across incompatible public tests
+
+[Two actual charges per component](branches/testing-two-local-matching-choices-against-both-public-residue-systems.md) suffice for NP-complete joint feasibility on numbered clauses. Each prime supplies six full projection witnesses in polynomial time. Every local permutation occurs once in each list. On the hard negatives every pair of projection solutions differs on at least ten shared names per unit of matching deficit. Singleton images admit a direct test.
+
 ## December 13, 22:16 UTC · Condition the joint prime weights at a larger width
 
 [The joint prime audit](branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) raises the symmetric supported pin and test width to $\lfloor h/16\rfloor$ under the existing expansion assumption. At fixed prime 29 this gives a linear width on the original names.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:18 UTC · Price joint compatibility after recovering both projections
+
+[Six projected words per prime](branches/testing-two-local-matching-choices-against-both-public-residue-systems.md#two-separate-lists-from-the-actual-print) realize the same full local permutation law on either outcome. This retires componentwise agreement as a sufficient channel to the first public address. The general public-pair producer remains open.
+
 ## December 13, 22:18 UTC · Flexible pilot on two contacts per switch
 
 **Heat and momentum baseline.** Give 7f81 `testing-two-charge-contacts-with-a-change-of-ternary-target` at handback. Use one contact at each prime for every binary matching choice. Within five minutes try the same cubic bipartite incidence twice. First demand exactly one hit at each endpoint. Then change the ternary row targets to allow zero or three hits, keeping the quinary side exact and testing whether the separate laws still agree on every local permutation. Start from shuffled signed clauses. A verified pair on the first family would remove the ordering cost there. A reduction on the second would rule out using two contacts alone to extend that algorithm. A change in incidence or advice from the generator would leave the comparison open.
