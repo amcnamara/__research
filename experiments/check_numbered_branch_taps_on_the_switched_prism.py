@@ -11,7 +11,7 @@ from check_exact_prism_sampling_across_late_sat_branches import (
     ActiveFiber, BlueSearch, CheckBundles, PaidPair, SignedPaths,
     actual_program, all_pivots_true, data, ok, real_pair, switched)
 from check_registered_positive_heat_after_blue_fork_search import gap_one
-from reading_one_blue_branch_in_a_serial_prism import branch_slot, place_first, shifted_reserve
+from reading_one_blue_branch_in_a_serial_prism import amplified, branch_slot, place_first, shifted_reserve
 
 
 def controls():
@@ -82,13 +82,13 @@ def free_probe(a,e):
     return seat
 
 
-def branches(g,z,words,inverse,physical):
+def branches(g,z,words,inverse,physical,expected_first=1):
     program = actual_program(g.N,g.clauses,inverse)
     rec = data(SimpleNamespace(program=program))
     paid = PaidPair(rec)
     guard = paid.g
     assert guard.clauses==tuple(tuple(sorted(c,key=abs)) for c in g.clauses)
-    assert paid.rule.first[z]==1
+    assert paid.rule.first[z]==expected_first
     positive,opposite = [branch_slot(guard,z,inv) for inv in (False,True)]
     slot = opposite if inverse else positive
     new,perm = place_first(program,slot)
@@ -162,6 +162,15 @@ def reserve_test():
 if __name__=="__main__":
     reserve_test()
     all_pivots_true()
+    # The all-one trial always works. The earlier all-zero trial
+    # can itself find a hidden assignment on some YES inputs.
+    for first in (0,1):
+        g,z = amplified(1,((1,1,2*first-1),),1)
+        words = [tuple(g.encode([1,b,1,1])) for b in (1,0)]
+        branches(g,z,words,False,False,expected_first=first)
+        print("amplified signed trial at switch",first,flush=True)
+    if "--trials-only" in argv:
+        raise SystemExit(0)
     for g,counts in controls():
         z,words = census(g,counts)
         if g.N==141:
