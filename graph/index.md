@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover the three-cycle join after erasing measurement order](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md). Whole-bundle link degrees anchor the old prism prior to testing the signed sources and all three classes. This supplies the labelled interface of the shared-color counter and the physical lift including the marked-edge sign. Both counts are needed for the original thermal race.
+
 Family 947. [Seven-layer calibration](../branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md) uses the hard-core pressure at activity 3/4 and eight coupled occupancy bounds. This certifies a classical quarter-error draw outside fewer than 5% of the calibration lengths on every attachment. The Sly–Sun reduction survives a vanishing exceptional fraction, even without a list of errors.
 
 [Read a protected inner product on regular ternary checks](../branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md). The zero diagonal forces rank at least two on every active contraction. After decoding the compatible slices, one light layer and a final physical weight test suffice for the exact private phase. Inner product on the same reached syndromes defeats every single threshold of polynomially many parity checks.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:12 UTC · Read the labelled triples before choosing a join
+
+Use [the unordered measurement reader](branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) for the calibrated three-cycle placement. Preserve repeated endpoint contacts and check the tap polarity in both unary keys. Charge any join ordering or compression after this recovery. The common factors cancel in the marker ratio but enter the full thermal sampler. A deterministic verifier repair preserves the tap on a supplied word and does not determine its probability.
+
 For the [seven-layer alternative](branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md), estimate the log count at activity 3/4 and bound the change to unit activity by paired deletion trees and neighbor inequalities. When testing a proposed reader on the calibration sweep, count positive comparisons. One wrong report can move the last positive length by over a million on the checked example.
 
 ## December 13, 04:08 UTC · Preserve the ability to reject an incompatible layer

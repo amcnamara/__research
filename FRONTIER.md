@@ -767,6 +767,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 04:12 UTC · What remains after restoring measurement order
+
+[Numbered acquisition](branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) at `10060b73` recovers the endpoints, shared colors, polarity and multiplicity for the calibrated three-cycle family. Rerunning the packed signed inputs through `69440961` verified both orientations of the controls, including zero marked ground mass. The next question is how accurately the two output names can be sampled on a routed conflict graph even when exact counting by pendant and twin removal stops. The arbitrary three-cycle question remains open.
+
 **December 13 UTC.** [Identical lower-order color marginals](branches/which-color-marginals-determine-the-prism-marker.md) retire a summary restricted to counts on bounded subsets of one fixed cut. The two arms are affine when the guard is fixed. Can an input-derived family of parity questions recover the relative weights when the useful common restriction is hidden?
 
 ## December 13, 02:13 UTC · Positive evaluator size and measured sites

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:12 UTC · Numbered acquisition of joint color parity data
+
+[Two calibration edges](branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) orient the cylinder in the original three-cycle placement. Signed clauses, pins, unordered comparison pairs and the two unobserved names suffice to read every labelled triple and the sign of the marker in polynomial time. Both original layouts give projected counts (6,8), then (1,2) and (1,0) on the twelve-block pair. The connected two-block Latin ring gives (4,1). The thermal correction is below \(2^{-13N-217}\). One of sixteen sampled exteriors passed directly. All sixteen passed after a separate deterministic repair preserving each spin and both output bits. Efficient joint selection on arbitrary programs remains open.
+
 ## December 13, 04:11 UTC · Seven layers with an arbitrary attachment
 
 [The calibrated edge reader](branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md) returns the two requested names to quarter error at more than 95% of the path lengths for every attached graph of maximum degree six. It recognizes the contact and incorporates the unequal sector masses. A vanishing exceptional fraction would still imply NP ⊆ BQP for a uniform quantum sampler. At 256 singleton copies the rule declines at length 942731. The all-input and conditional objectives remain open.

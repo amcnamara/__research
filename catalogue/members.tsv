@@ -13501,3 +13501,9 @@ experiments/check_the_attached_edge_coin_on_numbered_prisms.py	947
 lean/CalibratedPrismPressure.lean	947
 decision/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment	947
 passage/e98f0d3f310d6769	947
+branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md	947
+experiments/packed_numbered_prism_three_cycle_inputs.py	947
+experiments/check_packed_numbered_prism_three_cycle_inputs.py	947
+lean/UnorderedPrismPairs.lean	947
+decision/recovering-marker-joins-from-unordered-numbered-three-cycle-prism-measurements	947
+passage/f508974eac90f9ea	947
