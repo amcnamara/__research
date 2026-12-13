@@ -14293,3 +14293,8 @@ branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md	947
 experiments/check_shared_inactive_weights_by_signed_prism_selections.py	947
 decision/one-forced-and-two-live-keys-at-a-five-contact-prism	947
 passage/c89a3bb16462f067	947
+branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md	040
+experiments/check_one_switch_before_the_six_block_hall_projection.py	040
+lean/HallSwitchAcrossLayers.lean	040
+decision/testing-one-switch-against-the-six-block-virtual-hall-answer	040
+passage/3c2fa91eb0fce507	040

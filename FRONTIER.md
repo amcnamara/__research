@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:47 UTC · Couple the two Hall projections after a singleton deletion
+
+[Triple 2,3,6](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) permits the comparison that 2,3,4 excludes. Before asserting any extra run, couple the high assignments across these and other triples. This issue is separate from the five-block early departure.
+
 ## December 13, 08:46 UTC · One forced key among three identical deletions
 
 [Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) confirms the common denominator on a repeated orbit. Dropping a single forced key gives $3/4$, below the valid lower endpoint $185/241$. The estimate retains its five-contact scope.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two deletion orders on a switched Hall projection](../branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md). Both sets of high assignments can be disjoint until another triple is charged.
+
 [Five-contact audit](../branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) checked both signs and the zero-active fallback against all 71 labelled covers on two repeated-contact inputs.
 
 Family 947. [One edge between the two remote hubs](../branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) permits a classical quarter draw on the private-arm comparison. A shared denominator prices all 504 covered arm types and fails its required implication on an uncovered connected input.

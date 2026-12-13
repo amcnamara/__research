@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:47 UTC · Disable a switched report at the earlier intersection and the terminal
+
+[Simultaneous high levels](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) let the [Lean comparison](lean/HallSwitchAcrossLayers.lean) transfer a common ordinary answer. Individual layer counts alone miss the necessary overlap on the tested triple.
+
 ## December 13, 08:46 UTC · One forced key among three identical deletions
 
 [Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) holds the vacant weight fixed for every suffix with the same deletion, then multiplies occupied odds by the live fraction. Corner enumeration checks both orientations independently of the optimizer.

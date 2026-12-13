@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:47 UTC · A switched answer can separate the high assignments
+
+[On six free Hall blocks and one additional permission](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) both deletion orders and all 21,924 tested comparisons allow disjoint high assignments in the two layers. A distinct triple rules out this table. The exact positive run count is 33 or 34, each with six shared inversions.
+
 ## December 13, 08:46 UTC · One forced key among three identical deletions
 
 [Five-contact audit](branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) recovered joint absence probabilities $26/33$ and $31/38$ by enumerating labelled covers. The same inactive weights apply to both contributions even when the marked path can never activate.
