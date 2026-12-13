@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Joint color parities at the three-cycle marker
+
+At `abacedcc` the twelve-block replay recovered the same 14 projected matchings in both programs. Enforcing all color parities changed the marker-off/on counts to \((1,2)\) and \((1,0)\). On independent Latin-square blocks a polynomial-length flat list of ordinary edge pins incurs exponential proposal cost under the existing thinning rule, although sampling each block separately is easy. The [calculation and scope](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md#joint-color-parities-at-the-marker) motivate the [next six-hour objective](FRONTIER.md#joint-parity-in-the-next-six-hour-run). A polynomial-cost joint filter for the SAT reduction remains open.
+
 ## December 13, 02:45 UTC · December 12 parallel run closed
 
 **Closeout reviewed through `07ccb973d9204e8af40cd33821b7f43e4b0aaf37`.** The [final report and all 54 handbacks](archive/2026-12-12-parallel-run.md) reconcile the seven original sessions of `dec12-parallel-run`. The last handback closed at 02:33:37 UTC. The board reported finished with zero outstanding. The last hourly review remains at `67a07301638fb0ebc2ac49a6c8c78752bc88c1b5`.
