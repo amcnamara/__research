@@ -59,3 +59,16 @@ One attaining chain starts with hexadecimal masks 3ffff, 2ffef, 2dfef, using the
 With $q$ shared NOT gates on a chain, each new NOT can at most double the number of intervals with constant inverter outputs. In each existing interval its input is monotone, so it changes at most once. Every ordinary positive wire is monotone within each final interval. The output has constant weight on positive inputs, hence is constant there on each interval.
 
 Conversely the table costs only a fixed number of gates independent of $t$. A positive threshold for each level is the disjunction of its minimal masks. Record each such mask's answer alongside its conjunction. At the exact level every enabled minimal mask has the same answer by comparability. Merge these unary levels and the singletons by positive sorting. The shared inversion decoder needs $\lceil\log_2(11+t)\rceil$ inversions since zero can be merged with one on the positive domain, and the ordinary first threshold gates the output off elsewhere. Reversing the sort obtains the complementary level bits for free. For the priority comparator, use the two individual six-run tables with exactly the same decoder. The construction is polynomial in the stated input length and applies to this prescribed host. No lower bound on unrestricted computation follows.
+
+## Signed outputs at the change of budget
+
+The [second checker](../experiments/check_a_return_saving_one_inversion_on_twenty_three_permissions.py) emits both circuits using the same decoder. For each it interprets the actual binary gates in batches and compares all 22 output bits and their 22 opposite bits on **all 8,388,608 inputs**, including zero on both fields when there is no positive witness. The low nine bits encode A and the next nine B. The last five are the separate singleton permissions. The counts include the two constant entries.
+
+| Selector | Unsigned entries | With opposite names | Shared NOTs | Attained runs |
+| --- | ---: | ---: | ---: | ---: |
+| First live block | 2,210 | 3,310 | 5 | 17 |
+| Returning pair first | 57,333 | 58,433 | 4 | 16 |
+
+The inversion saving costs more ordinary gates in these two constructions. The lower bound concerns only inversions. On the positive domain the output has weight twelve, so sorting the chosen names and reversing the comparator tape gives the opposite bits without further inversions.
+
+The returning selector changes tag from B to A when hexadecimal input 7effef becomes 7edfef. The two twelve-sets ffd8 and 2ffd each produce a 2,784,348-bit word satisfying all 7,146,576 original numbered clauses on its own input. The earlier word fails exactly clause 7,145,144 on the later input, which deletes the zero-based cross cell $(4,15)$. The physical test adds two isolates to the two eleven-vertex shores. Filling and reading the original clauses is separate from pricing the 44 membership outputs.

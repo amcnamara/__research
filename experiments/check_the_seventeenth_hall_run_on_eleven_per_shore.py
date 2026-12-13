@@ -50,6 +50,12 @@ def compile_padded(selected, rank, padding, *, root=ROOT):
         panels.append((1, [{3: cursor}]))
         cursor += 1
     assert cursor == c.inputs
+    return decode_panels(c, panels, counts)
+
+
+def decode_panels(c, panels, counts):
+    """Decode fixed-weight local names using their concatenated rank thresholds."""
+    assert len(counts) == sum(len(levels) for _, levels in panels)
     total, tape = sorted_counts(c, counts)
     live = total[1]
     # On positives T1 is true. Merge zero with one in the rank decoder
@@ -159,13 +165,13 @@ def trace(selected, rank, padding, *, root=ROOT):
     return [(chain[j], reports[j]) for j in indices]
 
 
-def native(records):
-    vertices = 2*(7+len(records[0][0]))
+def native(records, *, side=None, permission=permits):
+    vertices = 2*(1 + (6+len(records[0][0]) if side is None else side))
     pairs = tuple(combinations(range(vertices), 2))
     layout = OriginalRows(vertices)
     before = None
     for gs, word in records:
-        graph = np.array([permits(gs, *p) for p in pairs], dtype=np.uint8)
+        graph = np.array([permission(gs, *p) for p in pairs], dtype=np.uint8)
         missing = {p for p, b in zip(pairs, graph, strict=True) if not b}
         chosen, count, price = packed_native_word(vertices, set_bits(word), missing)
         bits = np.zeros(chosen.sites+1, dtype=np.uint8)
