@@ -50,7 +50,7 @@ def signed(h,t,sign,seed):
     return encode(5+t+3*h,component(h,t),sign,seed)
 
 
-def encode(n,system,sign,seed):
+def encode(n,system,sign,seed,*,preserve=False):
     rng = Random(seed)
     rows = list(prohibited([1,2,3],any))
     number = n+3
@@ -79,6 +79,10 @@ def encode(n,system,sign,seed):
     span = {}
     selected = [f for f in polys if insert(span,sum(1<<columns[x] for x in f)) is not None]
     for i,f in enumerate(selected):
+        if preserve:
+            if len([x for x in f if x.bit_count()==2])<4:
+                raise ValueError('short equation')
+            continue
         for _ in range(50):
             g = rng.choice(selected)
             if g is not f:

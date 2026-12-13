@@ -138,7 +138,7 @@ def maximal(n,A):
     return U,r,k,len(C)
 
 
-def local(n,eqs,U):
+def local(n,eqs,U,*,all_values=False):
     """Return one admissible assignment on a free class or clique class."""
     pairs = wedge_masks(n)
     position = {x:i for i,x in enumerate(pairs)}
@@ -162,13 +162,13 @@ def local(n,eqs,U):
             f.add(0)
         equations.append(f)
     if not equations:
-        return 0,0
+        return ([],0) if all_values else (0,0)
     if len(equations)!=len(U)*(len(U)-1)//2:
         return None
     assignments,_ = search(len(U),2,equations)
     if len(assignments)!=len(U)+1:
         return None
-    return assignments[0],len(assignments)
+    return (assignments if all_values else assignments[0]),len(assignments)
 
 
 def decide(n,eqs):

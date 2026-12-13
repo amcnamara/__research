@@ -1,0 +1,13 @@
+{
+  "id": "pinning-one-coordinate-of-a-free-class",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given arbitrary sets I and W and x : W → I → Bool projecting onto every word, outside tag t : W → Bool, and t w = a i → x w i = b i for every i, prove that a is constant, hence restriction to any affine section leaves just the unit t ≠ a or the single implication t = a → y = y0 on the remaining coordinates.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/filtering-hidden-binary-clauses-by-one-additional-quadratic",
+    "captured_at": "2026-12-13T22:02:31+00:00",
+    "head": "45c7980cef6081692731237f434ad06d8c3433b8"
+  }
+}
