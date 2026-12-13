@@ -1,0 +1,13 @@
+{
+  "id": "one-distribution-for-five-prism-vacancies",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Suppose two feasible assignments of positive key weights have pairwise relative variation at most K < 9 including the active mass and every inactive row. Each inactive row has odds in [0,1] varying within 1+u ≤ R(1+l). Can the inactive probability after including those odds differ by less than a half? Does shared normalization of A/B and C/B suffice at five affected vacancies?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-five-closed-contacts-at-a-mixed-prism-marker",
+    "captured_at": "2026-12-13T07:57:12+00:00",
+    "head": "5d74d9495f46e81eb66e6f47e65f0b10e138f566"
+  }
+}

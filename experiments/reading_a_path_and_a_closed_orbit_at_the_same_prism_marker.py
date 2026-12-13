@@ -58,6 +58,10 @@ def estimate(ratios,v,A,B,live):
 
 
 class MixedTap(PathGeometry):
+    contact_limit = 4
+    engine = Ratios
+    refusal = "expected at most four contacts including a live marked orbit"
+
     def __init__(self,triples,marker):
         super().__init__(triples,marker)
         if len(self.breaks)!=1:
@@ -73,10 +77,10 @@ class MixedTap(PathGeometry):
         self.position = i,h = self.loc[p]
         self.orbit = v = self.owner[q]
         self.contacts = {j for _,j in self.delete if not self.disabled>>j&1}
-        if v not in self.contacts or len(self.contacts)>4:
-            raise ValueError("expected at most four contacts including a live marked orbit")
-        self.ratios = Ratios({j:set(members(row)) for j,row in enumerate(self.adj)
-                              if not self.disabled>>j&1})
+        if v not in self.contacts or len(self.contacts)>self.contact_limit:
+            raise ValueError(self.refusal)
+        self.ratios = self.engine({j:set(members(row)) for j,row in enumerate(self.adj)
+                                   if not self.disabled>>j&1})
         self.active = A = Counter()
         self.vacant = B = Counter()
         self.live = live = Counter()
@@ -99,9 +103,14 @@ class MixedTap(PathGeometry):
                     B[d]+=1
                     if not blocked>>v&1:
                         live[d]+=1
-        self.x,self.y,self.absence = estimate(self.ratios,v,A,B,live)
+        self.absence = self._bounds()
         l,r = self.absence
         self.interval = (l,r) if kind==1 else (1-r,1-l)
+
+    def _bounds(self):
+        self.x,self.y,interval = estimate(self.ratios,self.orbit,self.active,
+                                         self.vacant,self.live)
+        return interval
 
     def coin(self,model):
         if self.source!=tuple(model.triples) or self.marker!=model.marker:
