@@ -1,0 +1,13 @@
+{
+  "id": "either-an-actual-diagonal-cube-or-two-independent-columns",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem cubeOrIndependent {ι : Type} (T : ι → ι → ι → Bool)\n    (swap : ∀ i j k, T i j k = T j i k)\n    (tailSwap : ∀ i j k, T i j k = T i k j) :\n    (∀ i j k, T i j k = (T i i i && T j j j && T k k k)) ∨\n      ∃ a b c d x y z, T x a b = true ∧ T y c d = true ∧ T z a b ≠ T z c d",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-one-protected-bit-at-the-prescribed-reachable-syndrome",
+    "captured_at": "2026-12-13T18:51:12+00:00",
+    "head": "36f9cc189c1e9fbcec07cce81a2eead28fc7eaee"
+  }
+}
