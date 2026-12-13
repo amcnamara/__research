@@ -1,0 +1,13 @@
+{
+  "id": "remote-unit-preserved-contacts-on-a-measured-prism-pair",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "The root path leaves at least r protected unit neighbors of z, each with at most four other free neighbors. An injection from independent sets avoiding one of them to sets including it paired with a four-bit record cannot decrease integer-scaled weight. Use Finset.sum_le_sum_of_inj and a power inequality. Desired statement: for p : Nat → Nat with 17*p (i+1) ≤ 16*p i whenever i<n prove 17^n*p n ≤ 16^n*p 0. Also need weighted sum bound from the finite injection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair",
+    "captured_at": "2026-12-13T07:24:42+00:00",
+    "head": "63f497ab9b982246e131760b1796c1777d2a3557"
+  }
+}
