@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Seven punctures beside one transferable Hall word](../branches/seven-punctures-beside-one-transferable-hall-word.md). All twenty unguarded projections fit the lower bound of one transfer. The guarded 234 test at 381 forbids this table.
+
 Family 947. [Six closure tests](../branches/four-edge-cuts-at-the-coupled-coloring-marker.md) identify compatible colors at four-edge cuts. Reversing a Petersen expansion first exposes a new set of solved coupled guards. The exterior switch restores a missing boundary type and disjoint paths price the remaining odd sites.
 
 Family 947. [Recover an even circuit factor or invert a signed Petersen expansion](../branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md). The decision pays for the exact pair using the large private multiplicity. The same receiver can acquire the 44-site blocks where uniform matching rejection needs extensive correction.

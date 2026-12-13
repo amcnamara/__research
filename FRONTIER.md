@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:11 UTC · Allow the extra price-preserving Hall deletion
+
+[The table on 1,920 named inputs](branches/seven-punctures-beside-one-transferable-hall-word.md) passes all unguarded triple tests. Position 1 at mask 381 removes every enabled high on 234. Before extending the switched transfer, test the guarded predicates with arbitrary paid names.
+
 ## December 13, 19:10 UTC · Flexible pilot on seven path contacts
 
 **Baseline from heat and momentum.** Select `testing-seven-path-contacts-with-one-closed-prism-target-untouched`. At [six contacts](branches/six-path-contacts-at-two-closed-prism-endpoints.md) the opening pilot recovered a counting gap when both targets were touched. Its first measurements took 32 seconds, separation 84 seconds and completion 11 active minutes including one on prior work. It prompted 3033’s [sharper calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md), adopted by 7f81. The second pilot found an overestimate in 31 seconds and [verified a bound on the shared weights](lean/UntouchedPrismWeights.lean) at `b67f7e44`. Full signed tests are pending. With one target missed, try six passive centers beside the touched target in about five minutes. A legal half-unit split after heat earns an insertion test. A strict upper bound for this layout would end that construction. An interval wider than half is inconclusive.

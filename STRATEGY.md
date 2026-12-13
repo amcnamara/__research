@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:11 UTC · Use adjacent high profiles in both Hall layers
+
+[Opposite high corners](branches/seven-punctures-beside-one-transferable-hall-word.md) missed the stronger six-profile condition. Adjacent high assignments instead meet every family with full pair projections. [Lean](lean/HallHighEdge.lean) checks that implication and the distinct missing endpoints.
+
 ## December 13, 19:07 UTC · Pay for the joint decision and reuse the private multiplicity
 
 For a certified positive, [count original flow pairs only on a rare branch](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md#the-price-of-a-decision-at-the-two-addresses) of probability $1/(1+55902^{2v})$. The known private multiplicity pays for exhaustive coloring even after a reduction preserving only existence. This grants an exact expected-polynomial coin. Pair an exact decision directly with a fresh bit for fixed-clock error below $1/8$. The [four-edge synthesis](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) redirected the first alternating-square test to pentagons and added a receiver after the six-terminal inverse.
