@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:42 UTC · Probe a pivot before filtering the real totals
+
+[Reverse all other weights one at a time](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md#the-sweep). A change of two in the difference of the two pivot maxima detects a rigid pool. At that change a second flip identifies each other member and its polarity. For this support law the integer endpoint is exact even though extra interior integers can pass the Gram relaxation.
+
 ## December 13, 21:42 UTC · Test whether a recovered common total lifts
 
 [On the growing two-injection inputs](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md#tokens-and-the-exact-fiber), each admissible subset has a complete injection on each side. Use separate digits for placements, field solutions and dummy bits. Two observable lead bits per orbit then recover the whole selector polynomial. On incomplete lists, check feasibility of the chosen destinations before using the aggregate.

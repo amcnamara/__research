@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:42 UTC · Both fields can split the same rigid pools
+
+[Integer maxima on the real screen](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) give the rigid partition and its relative signs. With six 120-site rigid pools on 853 sites the recovered groups restore the common count. The old restriction erases all order-five rows and direct column propagation proposes an incompatible direction. When token lists are available their separate components can also recover these groups.
+
 ## December 13, 21:42 UTC · Ranking complete assignments from the shuffled demand clauses
 
 [The unmarked reader](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) orients independently flipped variables, identifies each token and recovers both charged rows. It counts and retrieves all source assignments, each producing a distinct canonical ordered pair on either fixed public sign. The 73-demand return satisfied all 378649 received clauses. The paired guarantee uses the exact-support proof, with eight literal shortened verifier calls.

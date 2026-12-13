@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Unfiltered maximum totals](../branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) recover hidden rigid pools by pivot differences. A growing crossed-quarter family then admits one decisive count. Two existing token proposals also recover the necessary components.
+
 [Retrieve complete demand words and both public addresses](../branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md), family 947. The reader takes shuffled signed clauses alone, computes a common total and unpacks any valid rank. The leading syndrome coordinates distinguish the resulting ordered pairs on each public sign.
 
 [A true public label before the full border](../branches/one-public-selector-before-completing-the-multiplication-table.md). The first Wong sequence gives a space where evaluation supplies a simultaneous left eigenvector even without a constant. One more degree supplies its right counterpart. The proof separates this public pair test from materializing every surviving product and states the visibility requirement.

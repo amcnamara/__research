@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:42 UTC · Several nonrigid pools
+
+[The rigid test](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) needs a jump of two. If the upper and lower capacities differ, the pivot can have a whole interval of intermediate slopes. Test whether a deterministic starting order leaves that interval. Compare the already available orientation from token lists or large known groups.
+
 ## December 13, 21:42 UTC · Lifting a chosen residue through all public positions
 
 [Complete token lists](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) let the two common residues determine a constructive assignment search on the shuffled, switched source, even with no supplied marker. Variable token lists may invalidate the subset count. A positive transfer should acquire the actual choices and pay for a shared assignment through every field. The full public producer on arbitrary satisfiable inputs remains open.

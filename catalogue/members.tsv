@@ -14992,3 +14992,12 @@ experiments/check_complete_ranked_public_words_from_shuffled_demand_clauses.py	9
 lean/PublicPairLeads.lean	947
 decision/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum	947
 passage/79d333bc831b0f92	947
+experiments/rigid_site_groups_from_changes_of_a_real_total.py	947
+experiments/check_rigid_groups_using_only_the_maximum_gram_total.py	947
+experiments/crossed_quarters_in_two_hidden_demand_groups.py	947
+experiments/check_a_signed_scalar_sweep_at_crossed_quarters.py	947
+experiments/check_when_crossing_two_half_rows_already_ties.py	947
+lean/RigidSiteSlope.lean	947
+branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md	947
+decision/read-rigid-demand-groups-from-the-maximum-gram-total	947
+passage/be0a1cc69ef3b1e6	947
