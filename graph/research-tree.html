@@ -10195,6 +10195,8 @@ function sourceHref(href,env){
   path=decodeURIComponent(url.pathname.slice(root.pathname.length));
   anchor=decodeURIComponent(url.hash.slice(1));
  }catch{return url.href}
+ const correction=correctedCitation(env.revision,path,anchor);
+ if(correction)return correction;
  if(reportFor(path))return reportUrl(path)+url.hash;
  if(env.revision===snapshotRevision&&Object.hasOwn(docs,path))return addr(path,anchor||1);
  const route=path===env.path?env.route:evidenceRoutes.get(env.revision+':'+path);
@@ -10327,6 +10329,31 @@ const reportPath=path=>archiveNav.moves[path]||path;
 const reportFor=path=>archiveNav.reports[reportPath(path)];
 const reportUrl=path=>gitUrl('main',reportPath(path));
 const treeModel = JSON.parse($('research-history').textContent);
+// Some archived notes cited work before the corresponding file or section landed.
+// Resolve those citations without moving valid links off their original revisions.
+const revisionOrder=new Map(treeModel.order.map((rev,index)=>[rev,index]));
+const firstPublication=new Map();
+for(const {rev,files} of treeModel.commits){
+ for(const [status,path] of files){
+  if(status==='A'&&!firstPublication.has(path))firstPublication.set(path,rev);
+ }
+}
+const sectionPublication=new Map([
+ ['FRONTIER.md#cyclic-arithmetic-and-quotient-circuits','611b1af368e8b909142c5036c0c237965ef6f8f6'],
+ ['FRONTIER.md#current-objectives-for-cross-domain-transfers','611b1af368e8b909142c5036c0c237965ef6f8f6'],
+ ['branches/acquiring-compatible-words-on-signed-two-site-exteriors.md#what-transfers-to-the-compact-sat-reduction','e87d664fa875f30a76be16f8facf8eafd745e007']
+]);
+function correctedCitation(revision,path,anchor){
+ if(path==='branches/numbering-and-sibling-pairs-on-both-native-sat-printers.md')
+  return gitUrl(revision,'experiments/numbering_and_sibling_pairs_on_both_native_sat_printers.py');
+ if(path==='branches/temperature-averaged-row-loss-on-the-full-signed-sat-restriction.md')
+  return gitUrl(revision,'branches/temperature-averaged-included-row-loss-on-the-full-signed-sat-restriction.md');
+ if(path==='branches/the-common-binary-guard-marginal-on-reordered-matching-covers.md'&&anchor==='exact-conditional-completion')
+  return gitUrl(revision,path)+'#absolute-clamped-masses-and-complete-samples';
+ const published=sectionPublication.get(path+'#'+anchor)||firstPublication.get(path);
+ if(published&&revisionOrder.get(revision)<revisionOrder.get(published))
+  return gitUrl(published,path)+(anchor?'#'+encodeURIComponent(anchor):'');
+}
 // The catalogue, related records, search results and new bookmarks use the same public URLs.
 for(const e of treeModel.entries){
  e.title=archiveNav.decisions[e.id]?.title||e.title;
