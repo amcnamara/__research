@@ -1,0 +1,13 @@
+{
+  "id": "single-unit-seven-separates-two-prism-odds",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On grid s = 10^24 write (a,b) for upper bound on small branch and lower bound on large one. Mixed connector for a single unit degree-seven terminal uses upper a'=ceil(s^(j+k+1)/((s+b)^j*(s+d)^k)) and lower b'=floor(s^(j+k+1)/((s+a)^j*(s+c)^k)) from pairs (a,b),(c,d), optional half. Need Nat decide for 10 levels and 16 levels: s*(Dhi-Dlo)*10^6 > 500404*Dlo*Dhi where Dhi=s+x.2+y.2 and Dlo=s+x.1+y.1. Any reusable arithmetic certificate?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/one-missing-discount-at-the-marked-prism-edge",
+    "captured_at": "2026-12-13T06:54:29+00:00",
+    "head": "dcb2a00bedd5d4737a5e295d1ecb9c8c7b193464"
+  }
+}
