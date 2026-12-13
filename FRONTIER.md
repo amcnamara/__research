@@ -679,6 +679,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13 UTC.** [A stable three-use marker exchange](branches/the-named-overlap-after-two-prism-service-contacts-change.md) survives both numbered layouts. Thirty partial reversions separate agreement on a two-name marginal from agreement on full exteriors. The latter bound grants every other input and hides only the restored lane. A reader seeing the entire matching can distinguish these systems directly.
+
 ## December 13, 01:56 UTC · A small measured order with large prices
 
 [Clipped residual cuts](branches/cancelling-opposing-prices-in-the-measured-sat-prism.md) keep the sampling exponent independent of large unary exponents, subject to the Liu–Yin preprint. The numbered comparison recovered 384 versus 1281 and 1536 versus 1281 ground words. Can a positive log-supermodular marginal of smaller dimension retain this bound after hidden choices have been summed out, even if its logarithm is no longer pairwise?

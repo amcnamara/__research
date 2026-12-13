@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · How many named lifts survive a contact exchange?
+
+[Two independently parsed marker files](branches/the-named-overlap-after-two-prism-service-contacts-change.md) retain one complete default. Rewiring two whole contacts drops the marker probability from 2/3 to zero at the floor and preserves exactly 2⁻²⁹ of the named marker-zero lifts. Restoring just one lane brings the probability back to 2/3 under a disjoint pair system outside the whole-contact promise.
+
 ## December 13, 01:56 UTC · Large opposing prices at the two-name sampler
 
 [The residual cut construction](branches/cancelling-opposing-prices-in-the-measured-sat-prism.md) grants the November Liu–Yin preprint and samples measured implication orders of combined size d at cost exp(O(d^(1/3) log^(4/3)(d+2))) times polynomial factors in the printed length and log inverse TV error. The exponent is independent of the recovered unary bit lengths. The algorithm retains both original populations and the thermal correction without a relative counting oracle. General two-name sampling and the implication from P = BQP remain open.

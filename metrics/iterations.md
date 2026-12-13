@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Named overlap after a service exchange](../branches/the-named-overlap-after-two-prism-service-contacts-change.md), family 947. Signed 949d4c9b, d5fdc625 and 94f2b10c. Both layouts independently confirm logical XOR counts 764,411,904 versus twice that, then the same first count versus zero, with 2¹⁹⁸⁸⁰ named lifts each. All 30 single-lane reversions, 29 intermediate sizes and five Lean 4.19 checks at trust zero. Four complete assignments on 10,897,761,600 repeated literal clauses. The two bare scores exceed the cutoff and both decorated scores pass.
+
 December 13, 01:56 UTC · [Large opposing prices](../branches/cancelling-opposing-prices-in-the-measured-sat-prism.md), family 947. Signed f744ebce, 7767c20e, 72f6ce71 and 7f9febd3. Four trust-zero Lean declarations, 2480 cut masks, 2480 square tests, 5460 thermal weights, 530 balanced insertions. Both bare draws passed and both decorated draws missed at cutoff 2962040.625. The archive enumerated small positive evaluators. The general runtime uses external preprint LY26. About 15 active minutes.
 
 December 13, 01:55 UTC · [Two edge markers](../branches/one-edge-in-both-degree-six-prism-shores.md). Signed 9eaee642, 0535afee, 880bda59. Clean runs verified six Lean lemmas, 109 old and new graph comparisons, 2,044 adverse threshold extremes and the earlier numerical suite. Each numbered layout passed one of two literal words, with 600,306,900 and 789,877,500 clauses. About 12 active minutes including the old NAND comparison.
