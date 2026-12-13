@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
+
+[Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) certified the order-twenty decline exponent above the paired deficit by more than 0.00006108926. On the unshortened 64-symbol scalar axis, 384 binary lists recovered the table with 210,877 erasures.
+
 ## December 13, 08:03 UTC · Six shared NOT gates are necessary and sufficient on six ordered blocks
 
 [The common name proof](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) forces 33 positive runs of the nineteen-vertex answer on 54 independent permissions. The lower bound allows arbitrary replies on negatives. Three eleven-run pairs attain it with zero on negatives. This resolves a restricted witness cost only.

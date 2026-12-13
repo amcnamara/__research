@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
+
+[Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) preserves the sufficient radius with logarithmically many list calls per field position. Producing a uniform reached pair remains open. The exponent comparison reverses at order 44 for the stated bounds.
+
 ## December 13, 08:03 UTC · The six-block threshold is settled
 
 [Exactly 33 runs](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) require six shared NOTs. For five free blocks the two complementary triples no longer fit. Test whether overlapping triples still force another loss and whether an earlier intersection can transmit a common name.

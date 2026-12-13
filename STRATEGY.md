@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
+
+[Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) lets the basis generate columns and direct field cost filter them. A short binary code counts wrong projections. The anchor tests themselves are linear in the mask. Keep the original physical verification, since all eight symmetric small tensors can survive.
+
 ## December 13, 08:03 UTC · Use the full block once more at an earlier intersection
 
 [Carry the earlier answer](branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md) as a label on uncharged corners. A high face touching any charged corner must have a legal common name. A wholly uncharged face only needs equality. [Lean](lean/VirtualHallAnswer.lean) checks that distinction. Positive RUP eliminates all labelings without a maximality assumption on the omitted set.

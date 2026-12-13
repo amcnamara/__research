@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Projected field check](../branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) checked the all-mask transpose against 4,096 basis comparisons and certified the order-twenty paired advantage by positive series bounds.
+
 Family 040. [Six free ordered Hall blocks need six shared NOT gates](../branches/a-sixth-shared-inversion-on-six-free-hall-blocks.md). Equality at an earlier restriction plus guarded exclusions gives the sharp 33 runs with any negative convention used here.
 
 [Two-selector tables under every prefix](../branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md), family 947. Disjoint interiors can share two selectors and recompute their witnesses under arbitrary pins. The signed cycle has growing torso width, at least the selector count minus four for any strong q-Horn backdoor. Three-selector cells realize signed OR with full pair projections.
