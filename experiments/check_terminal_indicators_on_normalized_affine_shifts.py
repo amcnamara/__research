@@ -82,6 +82,13 @@ def subspaces(generators):
     return spaces.values()
 
 
+def histogram(forms):
+    # Drop constants and, in the unpinned comparison, the literal control.
+    counts = Counter(forms[2:])
+    return sorted((a,counts[x^1]) for x,a in counts.items()
+                  if x>=2 and 0<counts[x^1]<=a)
+
+
 def signed_graphs():
     for q in (3,5):
         for k in (None,0,1):
@@ -97,6 +104,10 @@ def signed_graphs():
                     assert f[2+2*i]==f[2+2*q+2*((i-k)%q)]
                 if q==5:
                     assert fixed_shift(Counter(f))==k
+                    assert histogram(f)==sorted(([(21,3)]*4+[(13,10)]*2+[(27,9)])
+                        if k==0 else ([(21,3)]*3+[(24,6)]*2+[(8,5)]*4))
+                else:
+                    assert histogram(f)==[(14,3)]*3
                 continue
             # All q times two legal assignments on the two controlled alphabets.
             words = []
@@ -122,6 +133,8 @@ def signed_graphs():
             for basis in h:
                 projected = [reduce_by(a,basis) for a in f]
                 count = Counter(projected)
+                assert histogram(projected)==(
+                    [(6,5)]*4+[(9,1)]*8+[(12,4)]*2 if q==5 else [(5,1)]*6)
                 if q==5:
                     assert zero_polarity(count,projected[1])==projected[0]
                     for x,y,u,r in comparisons(count,projected[0]):
