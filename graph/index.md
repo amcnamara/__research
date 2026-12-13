@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Repeated demand terms](../branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) let one integer read both graph families. Three copies per site suffice with full support and two with omissions. A split at five defeats the earlier product cutoff on the same written inputs.
+
 Family 947. [Recover a public pair from an active binary chain score](../branches/reading-a-public-pair-from-an-unanchored-active-chain.md) without a slot hint. A doubled cyclic group preserves the parity projections of isolated matchings.
 
 [The public score audit](../branches/using-public-line-scores-before-rounding-to-bits.md) compares true slot weighting with any-hit conditioning and checks the smaller field rule.

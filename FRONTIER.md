@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:19 UTC · Beyond the tension generators
+
+[The bounds three and two](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) use particular projected rows. For arbitrary cluster generators, price a shared count after separate row reduction at each prime. Can one bounded repetition allowance handle every such system, and can the absence of a cheaper decisive count be witnessed on genuine numbered inputs?
+
 ## December 13, 21:18 UTC · An active binary chain without a known slot
 
 [Group-labelled matching](branches/reading-a-public-pair-from-an-unanchored-active-chain.md#an-input-only-score-before-the-monomial-table) allows parity queries after one shared isolation trial, without a monomial basis. The public correspondence graphs still lack this representation. Keep the direct edge solver as the comparator and pursue recovered capacity on the private false switches.

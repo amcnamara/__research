@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:19 UTC · Three copies for full support
+
+[The two tension families](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) have a polynomial one-integer reader with three copies per site, or two allowing omissions. Two with full support would still require a proper coloring. Splitting the order-five equations gives a growing test where the earlier separate list product exceeds its cutoff and the new integer decides both signs.
+
 ## December 13, 21:18 UTC · An active binary chain without a known slot
 
 A public [score on a final binary position](branches/reading-a-public-pair-from-an-unanchored-active-chain.md) with sufficient advantage on one genuine solution recovers a verified pair using a padded auxiliary polynomial. Native slot parity can hide a superlogarithmic number of bits. A matching projection supplies the score on labelled ladders with exponentially many solutions. Direct edge projections are cheaper. No general public score is known.

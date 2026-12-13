@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:19 UTC · Acquire one repeated count
+
+[Group at three before checking five](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md#acquiring-the-count). Use the odd cluster and the three-column identities, reduce the proposed integer vector in both fields, and correct for every negative copy. Invertible changes of basis preserve this test. Each copy pays the real tolerance.
+
 ## December 13, 21:18 UTC · An active binary chain without a known slot
 
 Replace one whole row of the slot tests at a time. [Unsigned Walsh decoding](branches/reading-a-public-pair-from-an-unanchored-active-chain.md#a-quantitative-transfer-for-a-genuine-solution) reveals a polynomial with weighted coefficients. Choosing exponents ending in ten one-bits ensures its support reveals the selector without guessing any contributing slots. Return to the original print for both verifier calls.
