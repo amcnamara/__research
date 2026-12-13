@@ -139,3 +139,31 @@ python3 -B experiments/check_bridgeless_prism_calibration_at_mean_four.py
 cd /Users/amcnamara/Workspace/math
 PATH="$HOME/.elan/bin:$PATH" lake env lean --trust=0 -DwarningAsError=true /Users/amcnamara/Workspace/pnp/lean/ClosedPrismEdge.lean
 ```
+
+## What the two numbers read on a smaller print
+
+[The received test](../experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py) shortens both markers to a single pendant per end. It uses one opened $K_7$, the seven-site substitution, a dummy, the extra triangle and five new vertices closing the backbone in place of the long transfer segment. Both exteriors have 25 vertices, 50 edges, identical numbered degrees, no bridges and two cut vertices. The front has 29 vertices and the back has the other short marker and a path of length 29. The two tilts use 75 sources and 54 services. The graph on which the physical print is based has 1,672 vertices.
+
+Only the 11,429 disjoint signed pair observations vary between tilts. The input decoder reuses `LastCellNativeWords`, which `independent_set_print` computes from the signed clauses alone. The receiver gets that parse, physical pins, observed pairs, temperature and two remaining physical names. It gets neither the requested shore graphs nor their vertex meanings. It recovers 200,640 exterior sites and 379 residual equations, then checks the affine tap against each of the two lists of local fillings. Only afterwards compare to the generated graphs, requiring an isomorphism preserving the marked edge, a zero offset on both, all activities one and both multiplicative constants exactly 27.
+
+A direct attempt to sum the three original interior choices of every edge together was stopped. On the two original edge orders, [least-current-degree elimination](../experiments/contracting_clean_phases_in_buffered_planar_sat.py) with every cross-edge equation present reaches widths 33 and 29. These refer to that order and graph, without a lower bound on all solvers. Instead [eliminate private incidences and absorb their weights](../experiments/absorbing_incidence_weights_on_measured_prism_pairs.py) on each fixed shore before counting. On the source graphs the same degree heuristic then gives widths six and one. Compute total mass and both-vacant mass by integer elimination on each recovered graph.
+
+| Tilt | Front XOR zero | Front XOR one | Back XOR zero | Back XOR one | Ground probability of one |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1871424 | 2043360 | 117628686 | 131512869 | $4946527/9372457$ |
+| 1 | 1781568 | 1929312 | 117628686 | 131512869 | $4942303/9364905$ |
+
+These logical counts include 27 on each side. The common named multiplicity cancels. Both small rates are near $.528$, so this checks the literal measurement and lifting step only. The separation uses the larger markers and the long run of transfer blocks.
+
+To test restoration directly, on tilt zero set all recovered roots vacant on the front. On tilt one select one of the two marked sites on the back and leave its other sites vacant. Restore the eliminated roots and full interiors by their original lists, lift to the named fiber and independently test the logical energy, the physical pins, every observed XOR, the designated two bits and the loss on all written clauses. These are prescribed ground witnesses. No frequency claim is made about the returned pair.
+
+The base file prints every star once. At fixed pins, 3,375 copies of each free or mixed star at the original temperature give the same distribution on exterior names as one copy with the weight raised to that power. Fixed-only factors cancel. In a direct clause scan, each private name and pivot points to one star, and all such references in each clause must agree. Weight every unsatisfied clause by that star's multiplicity. This describes the full assignment by giving every fresh private name the bit of its original. The scan checks the total of 19,755,516 stars against the separate price by star types. It avoids allocating a separate row for every copy. On four-cycle controls at repetitions 2, 3 and 7 the weighted scan also agrees with [literal replication](../experiments/check_registered_cyclic_planar_sat_words.py) of fresh names for two words on each layout.
+
+```sh
+export PYTHONPATH=experiments OPENBLAS_NUM_THREADS=1
+python3 -B experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py small
+python3 -B experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py bare
+python3 -B experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py decorated
+```
+
+The bare base has 6,194,760 rows, SHA-256 `9db25b6c2794f5ad1ffb3a6eaafe7b6580fbd62525073614df87eab4d9bd80b7` on little-endian signed int32 triples. The held numbers are 3143705 and 3452376. Tilts zero and one return bits $(0,0)$ and $(0,1)$ with literal losses 30800 and 30521 on that base. Charging the recovered free and mixed losses 3375 times gives 55988590 and 55046965. The large run uses `set.intersection` to find each clause owner. The checked-in form probes the same dictionary on the three names, and reproduces all six fresh-name tests. A second scan of the base clauses by owner gave both costs over 11260644120 rows counted with multiplicity. The decorated comparison on this same 25-site exterior is pending at this checkpoint.
