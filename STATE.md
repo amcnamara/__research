@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:12 UTC · Two favorite reports on one terminal triple
+
+[Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) sustained the earlier equality used in the six-block lower bound. Of 200 tests passing on the specified 48 paid terminals alone, 36 require one favorite and four require its opposite once the earlier label is restored.
+
 ## December 13, 08:10 UTC · A viability bit suffices for the exact serial pair
 
 On [the six-use serial prism](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) every viable core has at least $2^{b+1+\lfloor L/5\rfloor}$ completions at $b$ blue forks and $L$ literal sites. Given one correct decision, the two original names have an exact expected-polynomial sampler. A received trial works on both sides of a switch hiding arbitrary SAT. Finding a viable core or certifying its absence remains NP-hard in general.

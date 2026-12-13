@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:12 UTC · Two favorite reports on one terminal triple
+
+[Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) verified the transfer under nested nonmaximal unpaid sets, including all 1,260 nineteen-name reports at the full input. The general six-inversion result uses the original checked finite obstruction.
+
 ## December 13, 08:06 UTC · Fewer binary lists at the paired threshold
 
 [Projected field check](branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) preserves the sufficient radius with logarithmically many list calls per field position. Producing a uniform reached pair remains open. The exponent comparison reverses at order 44 for the stated bounds.

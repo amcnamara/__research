@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:12 UTC · Family 040. [Raw Hall comparison](../branches/two-favorite-hall-reports-for-the-same-terminal-triple.md). About six active minutes, one prior. Clean eb54954e raw comparisons and the four declarations at 824dfccb passed. Both controls admit 31 voluntary changes without payment. Proof 07b887fe.
+
 December 13, 08:10 UTC · Family 947. [Blue fork charges](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md). Signed 6d36b135, b470c90d, 5d74d949, e27701bc, 5dacbaeb and ffa3ec89. About 25 active minutes including one on prior results. Trust-zero Lean and 805 scrambled cores. Four measured 267-name replays, 2,344 grouped thermal histories and four forced gap-one tapes at the registered strength. The hard internal pin is a separate query.
 
 December 13, 08:09 UTC · Family 947. [Known default and single-row test](../branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md). Signed e3702bc1, 56645964, c1f78c01 and 56538e61. About 16 active minutes including one on prior transfers. Exhausted 760,099 short words per small matrix. Verified both recovered words on both signs at 14,068,816 and 14,089,976 checks. Lean 4.19 trust zero checked two address symmetries using propext and Quot.sound.

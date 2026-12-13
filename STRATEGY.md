@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:12 UTC · Two favorite reports on one terminal triple
+
+[Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) found that a wholly unpaid terminal test can forbid its virtual label. Enforce legality only when a paid extension enters. Compare both lower settings to the earlier intersection, since they can be incomparable.
+
 ## December 13, 08:10 UTC · Allow inspection to start after crediting a guaranteed group
 
 [Pin one private start per blue fork](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md#a-disjoint-list-of-core-assignments). This gives disjoint dual-Horn lists including both-zero forks. On a proved positive, reserve the guaranteed weight from the first nonempty group before looking for it. All empty masks combined cost polynomial work in expectation. The argument relies on a common marker value across the active groups.
