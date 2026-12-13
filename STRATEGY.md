@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:03 UTC · Use the discrepancy on a single shift
+
+[The last five-color indicators](branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md) split into portions on the two halves of a control. A semantically empty difference can still occur as an affine label. Accept either that unmated form or zero. The opposite half would give an impossible conditional mass of two fifths. Then group the token leaves by their membership across constant XORs.
+
 ## December 13, 22:02 UTC · Read the first integer before the full verdict
 
 [Walking from a failed guess to its complement](branches/how-many-sites-can-a-gram-measurement-omit.md#a-crossing-recovers-even-the-omitted-groups) finds an aligned position whose replacement exposes an omitted group. An explicit four-wise cover gives a polynomial list in the allowed range. A proper subset cannot eliminate the entire list of modular integers on the wrong trial.

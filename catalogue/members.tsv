@@ -15071,3 +15071,11 @@ lean/PartialDemandCrossing.lean	947
 experiments/check_first_integer_on_partial_signed_gram_sums.py	947
 decision/locating-the-omission-threshold-for-recovering-group-signs-from-gram-queries	947
 passage/610c15de233f2d92	947
+branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md	947
+experiments/exact_normalized_diagonals_by_three_block_marginals.py	947
+experiments/check_terminal_indicators_on_normalized_affine_shifts.py	947
+experiments/reading_both_charges_from_normalized_diagonals_alone.py	947
+experiments/check_both_charges_after_every_conflict_pair_is_erased.py	947
+lean/UnmatedShiftEvents.lean	947
+decision/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased	947
+passage/3bdbd4c12c2376a6	947

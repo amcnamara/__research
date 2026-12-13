@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The last shifted indicator](../branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md) distinguishes the zero half of each control. On the true normalized layout the anonymous diagonal forms determine both token banks and the bounded integer with all conflict edges withheld.
+
 Family 947. [Find the group signs by probing only the first eligible integer](../branches/how-many-sites-can-a-gram-measurement-omit.md) with a fixed list at the polynomial omission threshold, then pay separately for the final exclusion.
 
 [A public pair from five parallel planes](../branches/pinning-linear-sized-records-before-the-first-public-pair.md) extends [individual damaged-table pins](../branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) to linear-width joint pins. [Lean](../lean/PinnedPrimeClosure.lean) checks the private vertex and signed cancellation used to transport the weights.

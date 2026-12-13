@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:03 UTC · The normalized columns give the signed common integer
+
+[On the true charge layout](branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md), a shuffled list of normalized diagonal forms with all multiplicities and the marker determines both signs of the varying demands, the fixed shift and both token banks. With every pair conflict withheld the 43-site test identified all 1,290 leaves and returned 28 or 15 at the genuine marker and nothing at the opposite one. The 14-site control still keeps both markers.
+
 ## December 13, 22:02 UTC · How much of a paired sum may be omitted
 
 [The first eligible integer](branches/how-many-sites-can-a-gram-measurement-omit.md) determines the signs by a fixed polynomial list at $O(\sqrt{m\log m})$ omitted sites per probe on known paired groups. This matches the polynomial boundary of the previous lower bound. Three 73-site queries on 103 numbered sites recovered the phases in each trial, using the proved integer ranges.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:03 UTC · From an admitted layout to the original numbered rows
+
+[The affine charge reader](branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md) now works on the true normalized image, even through additional cubic equations that collapse independent pair coordinates. Its output alone does not certify an arbitrary alternate layout. Determine what changes when the input withholds the field modulus.
+
 ## December 13, 22:02 UTC · When a partial Gram test cannot exclude
 
 [The full decision](branches/how-many-sites-can-a-gram-measurement-omit.md#a-final-full-test-has-a-different-job) under the original rule still needs a separate test on all sites. On every proper subset there is a modular pattern and a real witness agreeing there. Earlier signed directions are recovered without that full test. These conclusions concern scalar probes on known groups. Hidden groups and unrestricted verification require separate analysis.
