@@ -144,3 +144,46 @@ With row weight at most two, equations on two coordinates fix their relative val
 With column weight at most two and **one marked coordinate**, make each two-entry column an edge between its checks. Give a one-entry column a second endpoint at an extra vertex whose syndrome is the XOR of all the others. Ignore empty columns. A marked empty column is invalid for \(t>0\). For \(t=0\) answer zero. The kernel consists of even subgraphs. Delete the marked edge. Its endpoints are now at distance at least \(2t\) or disconnected, since a shorter path would make a cycle of length at most \(2t\) containing it. Conversely such a short odd kernel word contains such a cycle.
 
 Root a breadth-first search at one endpoint. Take the \(2t\) balls of radii \(0,\dots,2t-1\). The original marked edge crosses every cut, and each other edge crosses at most one. XOR of the syndromes inside a ball gives the parity on its cut. If the marked bit is zero, at most \(t\) cuts report one. If it is one, at most \(t-1\) other edges can disagree so at least \(t+1\) cuts report one. Return **strict majority**. This needs a single traversal and a prefix XOR on distance layers, linear in the explicit graph and \(t\) on a word RAM. After the public search the circuit uses fixed XOR lists and a counter. No matching computation is necessary for this observable. Both degree-two readers extend to the exact private circuit by the preceding phase construction.
+
+## Reproducible checks
+
+The Python replays below take no arguments. The last uses the same numbered-host dependencies as the private affine test, the other arithmetic controls use standard Python.
+
+* [Graph cuts](../experiments/check_shell_votes_on_a_single_affine_prism_edge.py), 67a07301. Enumerating every ordered four-column matrix of column weight at most two on three checks, all marked positions and budgets one and two gave 8,640 protected parameter sets and rejected the other 10,568. All 63,936 short histories agreed, including 8,928 ties. The odd cycles of lengths \(2t+1\) for \(1\le t\le9\) gave another 349,524 histories. All 66,196 ties meant zero. All 59,279 instances at the least positive vote meant one. Each even cycle of length \(2t\) supplies two conflicting histories with equal syndrome.
+* [Variable copies and regular ties](../experiments/check_uniform_repetition_and_ternary_prism_offsets.py), 5c142d46. With two binary blocks the equal-sum relation determines one label coordinate from the other three. Project to these three bits before applying all eight binary linear forms in each mode. The 15 nonempty pair relations gave six forced and nine flexible choices, checking 160 lifted words over the two layouts. At one forced target outside the row-space shortcut, the \(1/28\) layout had size 16,184 and \(t=578\). The two short words cost 550 and 544. The shortest nonzero lifted difference with unchanged marked bit cost 1,094, and the shortest marked difference cost 1,226. The extra zero groups also give unmarked differences of weight two. Both marked orientations passed independent full matrix rank checks.
+* [Regular amplification](../experiments/check_marked_phases_after_regular_ternary_amplification.py), 59c6a574. All 37,440 assignments on chains of length two through five, the seven rank comparisons through length eight, all 32 local zero-group assignments and all 1,024 first-mode triples at \(Q=4\) passed. For three one-block cubic controls use all four binary forms in each mode. For two further controls the original syndrome has words of weights 8, 8 and 10 on disjoint supports, with only the last giving the opposite marked value. The first two words already give a short unmarked difference. The kernel contains a marked difference of weight 18, ruling out the row-space bypass. Zero-sum triples are supplied by placing each pair of active bits next to a zero. These are direct tests of the compiler's algebraic premises on small binary codes. The field-size theorem uses a larger encoder.
+
+For these five controls the replay visits every check, counts each column, and passes every lifted source word through the printed rows. It also computes the two actual files from the same pseudorandom seed and checks their characters. Projection forces each core and each chain given the old word. Hence the minimum over the marked kernel is attained by setting every free zero-group pair and padding bit to zero and minimizing over the enumerated old kernel.
+
+| Regular control | \(N\) | \(t=N/8\) | Answers within budget | Least marked kernel weight |
+|---|---:|---:|---|---:|
+| Cubic zero | 1,147,296 | 143,412 | 0 | none |
+| Cubic one | 1,147,296 | 143,412 | 1 | none |
+| Both labels | 1,141,176 | 142,647 | 0 and 1 | 235,454 |
+| Forced zero, no elimination | 1,133,696 | 141,712 | 0 | 300,746 |
+| Forced one, no elimination | 1,133,016 | 141,627 | 1 | 300,566 |
+
+The first two are direct row-space cases. The third intentionally violates the promise. For the fourth the two true representative costs are both 133,664, and the other singleton costs 167,082. For the fifth the two true costs are both 133,586 and the opposite singleton costs 166,980.
+
+[Lean 4.19.0](../lean/SparsePrismWeights.lean), b661f196 and c1c2d797, checks the five-variable zero group, the ternary chain equations and exact replicated weight, incidence balance, and the strict delay budget conditional on the cubic slice counts and the displayed lift inequalities. It also checks the shell decision on arbitrary lists of selected endpoints with adjacent capped distances, charging the marked endpoints at zero and \(2t\). The distance premise comes from the graph proof above. Neither matrix generation nor quantum circuit synthesis is formalized here. From lean/ use `lean --trust=0 -DwarningAsError=true SparsePrismWeights.lean`. For the 13 axiom reports in namespace SparsePrismWeights, `taps` and `same` use `propext`. The five declarations `chain`, `amplified`, `cubic_slack`, `marked_vote` and `start` use `propext` and `Quot.sound`. The six declarations `incidence`, `budget`, `once`, `toggle`, `cutTally` and `shell_read` also use `Classical.choice`.
+
+## One physical comparison on each layout
+
+[The numbered replay](../experiments/check_one_changed_comparison_on_a_regular_affine_prism.py), 2395ded9, uses a separate small promised regular instance. With low-order bit first the row masks are
+\[
+               37,\ 26,\ 21,\ 42,\ 208,\ 224,\ 73,\ 134 .
+\]
+All degrees are three. Mark bit zero. The nonzero kernel masks are 15, 197 and 202. Thus \(d_p=4\), \(N=8\) and \(t=1\). Masks 3 and 12 disagree at the next call. The [numbered prism](what-it-costs-to-switch-an-affine-prism-file-in-private.md#paying-for-the-original-numbered-signs) takes the XOR of the first four signs and echoes the rest. The probe therefore reads \(h\) because mask 15 belongs to the kernel.
+
+On each layout the checker rebuilds all 128 files from the measured comparison fields at indices \(780+90i\), \(0\le i<8\), and verifies each against a direct clause program. All 256 seed inputs are retained, including aliases. At each of the nine legal syndromes, read a solving seed from the disclosed file and kick its character back through the inverse Walsh transform and the class phase. All 4,608 integer amplitude entries per layout agree with the required signed basis vectors. This tests the exact Fourier implementation on that instance.
+
+Layout seeds 82300 and 82301, pin seed 1192, file seed 109 and draw seeds \(1246+h\) give masks 179 and 178. At fixed seed **only index 780** changes. The comparison is a measured input field shared by many microscopic clauses. Both probes and every sign and pin were checked on both the raw and the repaired words. There are 532 spins, repetition 1,095 and 2,040,486 pivots. The replay evaluates the short literal stream with [exact repeated-bank multiplicities](how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md#the-same-experiments-on-the-measured-signs). This gives the full clause price without allocating billions of rows.
+
+| Layout | Clauses | Class | Raw loss | Repaired loss |
+|---|---:|---:|---:|---:|
+| Bare | 1,163,077,020 | 0 | 5,520,027 | 380,097 |
+| Bare | 1,163,077,020 | 1 | 5,550,687 | 381,192 |
+| Decorated | 1,530,364,500 | 0 | 5,758,685 | 339,530 |
+| Decorated | 1,530,364,500 | 1 | 5,745,545 | 340,625 |
+
+Against the strict threshold 5,738,866.875 the two raw bare words and all four repaired words pass. The two raw decorated words fail. Repair preserves the program and changes the output law. The finite replay illustrates observation of the marked sign and does not supply a general private compiler.
