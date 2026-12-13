@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:09 UTC · Shared swaps of affine observations
+
+[One common interchange per observed pair](branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md) forces the full tensor on the growing free-choice family, conditional on acquiring the indexed pairs. The sums alone have a large compatible kernel on a cyclotomic subsequence. This does not generate an address.
+
 ## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
 
 [The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) verifies the fresh thermal law including the empty marked floor. Charging and discarding a single seed passed at both opposite tap signs. Reusing only the ordinary majority across attempts can bias the output.

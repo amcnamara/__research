@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One shared swap per pair](../branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md) determines all affine coefficients on growing free-choice charts. Sum equations lose independent compatible directions even on the prescribed space.
+
 [The fresh-vote audit](../branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) checks the exact law, a reused-vote failure and both complementary registered hot charges.
 
 [Intersect two reference intervals at the eight-contact prism marker](../branches/two-reference-intervals-for-eight-prism-contacts.md), family 947. Neither separate relaxation bounds the width by half on all rows. Their intersection suffices for a classical draw to error below 0.24991 when both marked endpoints remain available.

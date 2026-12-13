@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 20:09 UTC · Family 947. [Genuine paired observations](../branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md). About 11 active minutes including two on prior work and release checks. Signed 7b9c977e, 779d7fac and c31feefc. Both signs give equal and unequal pairs at degree 54. Lean verifies the counting step. 13ec accepts this result conditional on the pair acquisition their finite tests address. Scope changes to public inputs.
+
 December 13, 20:09 UTC · [Frozen endpoint test](../experiments/nine_contacts_at_two_untouched_prism_targets.py), family 947, pilot 08687d04. With two active keys on a five-plus-four split and three on a four-plus-four split with one separate root, endpoint gaps are 0.503596 and 0.503899. First arithmetic at seven seconds, about three active minutes including one prior. Signed 754441d6. The priority change stops the pilot here. Both gaps assume the listed weights. Suffix realization, numbered lift and any complexity implication are untested.
 
 December 13, 20:08 UTC · Family 947. [The fresh-vote audit](../branches/why-the-serial-prism-retry-needs-a-fresh-vote.md). About 6 active minutes including one prior. Signed 8c0b198a and f149940f. Opposite 16,057,964-spin controls reached gap one and three on 50,709,314 comparisons. Forced two-visit calls used the computed debit through its final step. Small voter controls included both wrong signs.

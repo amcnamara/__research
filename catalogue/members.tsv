@@ -14638,3 +14638,8 @@ branches/why-the-serial-prism-retry-needs-a-fresh-vote.md	947
 experiments/check_fresh_votes_and_retries_on_the_noisy_prism_pair.py	947
 decision/why-the-serial-prism-retry-needs-a-fresh-vote	947
 passage/00619cb4466140e2	947
+branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md	947
+experiments/testing_rigidity_of_paired_affine_observations.py	947
+lean/SharedMaskCubicRigidity.lean	947
+decision/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts	947
+passage/8406fdc1cc833e10	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:09 UTC · Shared swaps of affine observations
+
+[Use every coefficient of a pair together](branches/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts.md#why-a-discrepancy-cannot-persist). A common swap forces a binary line at each point. Root counting reduces all nonzero columns to one polynomial, and selector slopes rule it out. Carry the distinction between verifying supplied data and generating a public pair to the next test.
+
 ## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
 
 [The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) conditions on the ordinary majority and compares the two normalized return probabilities. Their weighted average exceeds the fresh law by an explicit positive rational term whenever the two guesses differ and the vote has nontrivial error.
