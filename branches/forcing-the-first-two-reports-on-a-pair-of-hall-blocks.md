@@ -56,3 +56,9 @@ Put \(I_W=\{x:W\nsubseteq x\}\) and similarly define \(I_V\) for the required ce
 Row and column permutations, local transposition, and exchange of the two extracted blocks leave three products to check. Their rectangle sizes are \(4,4\), \(4,6\) and \(6,6\). The single-coordinate ideals have 61,440 and 64,512 masks, respectively, of which 23,617 and 26,689 are locally positive. Even the locally negative masks must be retained while the other block is positive. The finite check also extracts and canonically restores all 440 eligible nine-name sets, including 328 with overfull local parts.
 
 This proves a necessary first switch and an equivalent residual problem. A choice on just the top grid of punctures need not extend to its lower masks. The exact 17-versus-18 answer and any transfer to unrestricted computation remain open.
+
+## Checked propagation
+
+[TwoPunctureTagGrid.lean](../lean/TwoPunctureTagGrid.lean) checks the implication from these local report conditions to the contradiction on two or three rows. In `capped_rows_impossible`, the inputs are a triple with a third element available for every pair, distinct A favorites, agreement somewhere for each two rows, the separation of unequal pairs, a legal constant A rule, and the three forced corners for a repeated constant B. The preceding geometry and level argument supply these hypotheses. `prepend` checks the strict level step when adding the two priority tests. The graph geometry and the construction of the level function remain mathematical arguments with the finite check above.
+
+Lean 4.19.0 with `lean --trust=0 -DwarningAsError=true lean/TwoPunctureTagGrid.lean` reports only propext for `incompatible`, propext and Quot.sound for `prepend`, and those two plus Classical.choice for `two_rows` and `capped_rows_impossible`.
