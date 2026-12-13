@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:48 UTC · Counts near any nonzero legal tensor
+
+[The public point reader](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md) finds a real selection even if the hidden tensor has an invalid diagonal. It suffices to cover a quarter of the chains with at most four missed active chains per million, or $9/25$ with one miss per hundred million. The same one-sided deficits in counts by line suffice. The proof chooses small-rank contractions, while the actual reader needs only the counts. A public procedure producing eligible counts on all YES formulas is missing.
+
 ## December 13, 20:46 UTC · The shared count survives shuffled labels
 
 [Two lists from binary truth tables](branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) suffice under a common permutation of all literal and record labels on the tensor axes. Among 43 shuffled sites, 41 chosen labels were clause records. Both field equations oriented the count to its complement. Under the honest zero signing, 28 survived. On the wrong trial neither 14 nor 29 lies in the recovered interval. The full proof retains the physical encoder layout. The large replay uses sparse consequences, including a literal table for the separate field comparison.

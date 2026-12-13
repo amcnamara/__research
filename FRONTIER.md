@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:48 UTC · Generate informative counts from the signed formula
+
+[Each fixed count table](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md#public-cost-and-a-limitation-on-fixed-lists) can supply at most $3921\cdot19Q^{37}$ candidate words before checking the formula. A library indexed by size alone cannot serve all forced sign patterns. Find a formula-dependent construction or a first pair through a separate public selector calculation. The genuine conditional score and arbitrary normalized tensor cases need separate checks for weak correlations.
+
 ## December 13, 20:46 UTC · Shuffling the tensor labels no longer hides the prescribed sum
 
 [The shuffled-label reader](branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) gives a polynomial candidate list on both fixed and growing charge families, with no variable prefix. At fourteen sites the second sign remains possible. The unresolved numerical step is recovering all typed local information on the large sparse controls without the extra true-literal exclusions. Producing a valid first pair from a public formula remains separate.

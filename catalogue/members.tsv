@@ -14767,3 +14767,10 @@ experiments/check_shuffled_diagonal_supports_of_shared_demands.py	947
 experiments/check_shared_demand_supports_without_a_literal_chart.py	947
 decision/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled	947
 passage/a20c9fc8415ebe69	947
+experiments/stopping_at_a_small_rank_on_missed_prism_chains.py	947
+lean/DescendingSupportPotential.lean	947
+experiments/checking_a_fixed_quarter_on_numbered_prism_rows.py	947
+experiments/checking_a_mixed_selector_at_the_low_rank_stop.py	947
+branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md	947
+decision/testing-a-public-support-bound-with-a-constant-fraction-of-missed-chains	947
+passage/8532a8b189e8f21b	947

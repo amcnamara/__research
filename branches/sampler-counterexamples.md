@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Removing a spanning set of masks](recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md#a-growing-comparison-where-exact-zeroing-fails) makes exact zeroing impossible at fixed positive count deficit. The thirteen-term normalized example has an illegal diagonal and exceeds the initial rank cap. On the shortened print the same mask at both signs leaves 704 and 641 minimum omissions. Ordinary dense predecoding lists only zero, yet the incident counts give both passing pairs.
+
 [Variable-priority moments](which-public-selector-pivots-give-the-first-verified-address.md) fail on a connected public formula at 262,144 ambiguous private cells. Every binary contraction sequence fails and modifying up to $0.239B$ half-chain choices still leaves the first endpoint outside the short ball. A different priority gives a verified pair on the same source.
 
 [The same affine rank](derandomizing-affine-slices-at-a-public-syndrome-pair.md#what-ran) at 256 on the 1,024-site invertible circulant gives a paired reach probability above $0.35$ or below $10^{-15}$ depending on support placement. [Flat shifts on the SAT print](when-public-prism-shifts-miss-the-paired-address-verifier.md#public-shifts-and-explicit-checks) can put every address inside the paired set and miss the second verification every time. Neither effect excludes arbitrary public proposals.

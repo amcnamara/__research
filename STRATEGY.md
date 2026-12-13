@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:48 UTC · Preserve the public point test through contraction
+
+[Stop at small column rank](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md#stop-before-too-many-terms-can-interact). The sum of the retained point density and a multiple of the uncovered field support can increase by only an explicit factor when a scalar slot is fixed. At the first small rank the full Boolean moment expansion is an XOR of genuine powers. Conditioning on one term costs less than two percent in roots and collisions. Use [the centered list](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) on the original fibers.
+
 ## December 13, 20:46 UTC · Select the coordinates before selecting the signs
 
 [Use two-sided repetition](branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) to identify growing demands among untyped binary events. Count copies of the higher-probability event in each complementary class to rule out spurious sites. The five-color bound is thirteen. The field projection and interval test must still agree on the exact same representatives, which can include clause records.
