@@ -14,7 +14,7 @@ Each unmentioned old edge supplies three choices. A mentioned one supplies two w
 \]
 The [ferromagnetic reader](ferromagnetic-cut-laws-on-received-prism-indicators.md) requires a simultaneous solution to all preferences. Here a cycle with odd preference sum is allowed.
 
-Take a basis of dependencies among the \(m_e\). A triple is a weight-three support in the generated code precisely when the corresponding three columns of this check matrix sum to zero. Enumerate the triples by pair sums. In a connected cubic graph all vertex stars appear. If their count is already \(2|E|/3\), use all. Otherwise retain each triple for which deleting its columns **from the graphic representation** leaves one matroid component. Test this by joining the members of fundamental circuits, as in the [earlier flow test](aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md), which used the dual contraction on its cographic input.
+Take a basis of dependencies among the \(m_e\). A triple is a weight-three support in the generated code precisely when the corresponding three columns of this check matrix sum to zero. Enumerate the triples by pair sums. In a connected cubic graph all vertex stars appear. If their count is already \(2|E|/3\), use all. Otherwise use the nonseparating cocircuit test. Retain each triple for which deleting its columns **from the graphic representation** leaves one matroid component. Test this by joining the members of fundamental circuits, as in the [earlier flow test](aligning-unmarked-edge-planes-on-planar-sat-flow-sources.md), which used the dual contraction on its cographic input.
 
 For a simple three-vertex-connected cubic graph every cut of size three either isolates a vertex or has edges left on both sides. Indeed a side with no internal edges has three crossing edges per vertex. A deleted star leaves a two-vertex-connected graph after ignoring the isolated vertex, so its edge matroid is connected. For instance any two incident edges now lie on a common cycle. Deleting a nonstar cut disconnects the matroid. This proves the identification guarantee even with nontrivial three-cuts. In the triangular prism the seventh triple consists of the three spokes and is removed by this test.
 
@@ -32,7 +32,7 @@ The algorithm evaluates the integer sums. A single pair of weight ratio \(r\ge1\
 
 Precompute each retained site's exact heat-bath table over at most six neighbors with one common integer denominator. For one random update choose a uniform retained site and uniform digit with that denominator. On partial assignments run all table entries compatible with the known bits. Mark the updated site unknown exactly when their answers differ. Every concrete start is covered. Conditional on the partial state the probability of an unknown update is the range of the table probabilities there, bounded by the sum of influences from the unknown neighbors. For \(n>0\) retained sites the maximum unknown probability therefore drops by a factor at most \(1-1/(9n)\) per random step. The union bound after \(t\) updates is \(n\exp[-t/(9n)]\).
 
-Start unknown and replay a single history of independent updates from progressively earlier times by doubling its length. Once all bits are known, every earlier start gives this same answer. The displayed tail summed over doubling lengths gives \(O(n\log(n+1))\) expected update applications including replays. Applying the history to a stationary start proves exactness. An empty retained set requires no history. Restore removed spins independently from their conditional weights. This procedure applies equally to inconsistent signs, graph prefixes, and an empty edge set.
+For coupling from the past, start unknown and replay a single history of independent updates from progressively earlier times by doubling its length. Once all bits are known, every earlier start gives this same answer. The displayed tail summed over doubling lengths gives \(O(n\log(n+1))\) expected update applications including replays. Applying the history to a stationary start proves exactness. An empty retained set requires no history. Restore removed spins independently from their conditional weights. This procedure applies equally to inconsistent signs, graph prefixes, and an empty edge set.
 
 ## Keeping both normalizers
 
@@ -107,3 +107,29 @@ Their difference tends to one for the growing choice of \(J\). The full register
 The [checker](../experiments/check_signed_cubic_indicator_recovery.py) at 43ac1198 and 52c04213 checked all \(2\cdot3^9\) signed subgraphs of \(K_{3,3}\) and the triangular prism. The 536,540 vertex conditional comparisons against complete enumeration agreed. It also checked 800 shuffled basis changes, both compact scalar-restored comparisons, and 192 ground returns. On the first compact graph the changed-edge ratio without the scalars is \(46/51\).
 
 Growing logical tests used genuine old slots at torus sides 3 through 6. At side six the prism has 918 old edges, 540 effective masks and 360 detected stars per side. The computed old branch widths are 17 and 17 at budget 14. The packed bound exceeds \(10^{84}\). At side three the earlier unary attained rank is 46 at budget 12. On the two orientations of the nine-change side-six comparison, 16 ground draws each used 17 and 19 proposals, respectively, with 20 and 31 exact graph draws including discarded samples. Every returned logical word was checked against all actual parity equations. Large instances were tested at the logical interface. Original-clause runs use separate compact controls.
+
+## Numbered replay
+
+[Signed original-input checker a2977984](../experiments/check_frustrated_cubic_laws_on_original_prism_clauses.py) runs the two complete physical printers. The earlier unfrustrated reader declines, and a specific inconsistent shore is also tested directly for frustrated preferences. Both the earlier exact branch count and packed sampler cover these **compact** controls. For every instance count the four individually pinned lifts again with the linear syndrome program. They have relative weights \(((1-p)/2,p/2,p/2,(1-p)/2)\) in lexicographic order. The width-four path test was too small on the two-cell control, so this independent check uses the ordinary bit-length width budget. The thermal interval about each ground answer has width below \(2^{-2000}\).
+
+| Signed masks in the two old shores | Measured pairs | Old masses | Ground XOR |
+|---|---:|---:|---:|
+| One negative \(K_{3,3}\) and positive \(K_{3,3}\) | 614 | 11,178 and 37,179 | \(46/199\) |
+| One negative \(K_{3,3}\) and signed triangular prism | 614 | 11,178 and 33,534 | \(1/4\) |
+| First line with merged RHS | 614 | 11,178 and 37,179 | \(46/199\) |
+| Same pair addresses, one RHS switched | 614 | 12,393 and 33,534 | \(17/63\) |
+| Two negative \(K_{3,3}\) cells and two positive ones | 1,229 | 374,843,052 and 1,382,278,041 | \(2116/9919\) |
+| Same pair addresses, two RHSs switched | 1,229 | 460,759,347 and 1,124,529,156 | \(867/2983\) |
+
+The second line used the prefix comparison, and the last two used the separated-region method with empty boundaries. The other lines used the one-factor omission. The joint two-cell exercise holds every observed and queried name fixed. Both changes are genuine observed XOR bits. Nonempty boundaries were exercised on the larger logical tests above.
+
+| Row of table | Bare sampled and repaired losses | Decorated sampled and repaired losses |
+|---|---:|---:|
+| 1 | 508,086 and 38,751 | 484,644 and 38,759 |
+| 2 | 511,436 and 41,431 | 504,409 and 38,759 |
+| 3 | 495,691 and 38,751 | 521,829 and 37,084 |
+| 4 | 496,696 and 41,096 | 486,319 and 38,759 |
+| 5 | 1,883,703 and 146,262 | 1,938,093 and 138,669 |
+| 6 | 1,925,238 and 142,428 | 1,904,865 and 143,142 |
+
+The first four lines read 563,160 bare or 741,000 decorated signed clauses at one layer. At \(R=335\) the repeated words had 101,845,320 or 134,007,000 rows and strict cutoff \(502526.25\). The last two read 1,126,320 or 1,482,000. At \(R=639\) the repeated words had 388,060,560 or 510,606,000 rows and cutoff \(1914772.5\). All 24 full words were checked against the pins, measurements, and [literal clauses at their repeated addresses](../experiments/check_registered_cyclic_planar_sat_words.py), for 5,481,484,800 word-row evaluations. Repeated lists were generated by address in batches. Six of twelve initial samples missed the cutoff. All repairs passed. The distribution claim is for the initial sample. A repair can change the requested bits.
