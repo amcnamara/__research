@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The compulsory walks of a six-use guard](../branches/which-prism-guard-words-use-the-same-two-paths.md) constrain all nonconstant words. Individual words can support three pairs. The folded count at fixed route bits agrees with all 53,280 tested ranks.
+
 [A marked SAT sign near the full reached entropy](../branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) survives at any fixed positive deficit rate on a corresponding three-check family. Sampling distinct slots on each affine line amplifies marked distance while genuine choices stay light. Each ordered comparison has an explicit known branch.
 
 Family 947. [The first unblocked change](../branches/one-clause-below-the-saturated-guarded-prism.md) uses the [six-regular terminal orientation](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) and a single spare primary. The fourth-word comparison gives a one-eighth threshold including the physical default and heat.

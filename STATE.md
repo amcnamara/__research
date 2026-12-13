@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:56 UTC · Two paths inside a six-use guard
+
+The [compulsory walks of a six-use guard](branches/which-prism-guard-words-use-the-same-two-paths.md) survive renaming and repeated literals. All 24 refutations checked the claimed direction or the necessity of a disjoint pair. Two inputs with identical route graphs and one viable pair each give 11,234 versus 6,806 full words including the constants. A 16-state count per pool gives every multiplicity once all route bits are fixed.
+
 ## December 13, 06:55 UTC · Every fixed positive loss rate permits a forced SAT comparison
 
 [An encoder for each fixed rate](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) gives degree three on both sides and delay $N/8$. Each arm has min-entropy at least $(h_2(1/8)-\epsilon)N$, within $\epsilon N$ of the log of the reached set. A uniform phase or reversible private disclosure correct there is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. No implementation or constant-error uniform-law hardness follows.

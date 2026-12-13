@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:56 UTC · Conditioning the signed guard
+
+[The six-occurrence route test](branches/which-prism-guard-words-use-the-same-two-paths.md) recovers the lock and both paths. Which restrictions permit summing the two conditional pool counts over all route assignments in polynomial time? A sufficient statistic must retain the effect of filler rows away from the chosen paths.
+
 ## December 13, 06:45 UTC · Flexible pilot on a single exceptional triangle
 
 **Baseline under heat and momentum.** At the next handback give 7f81 `testing-one-exceptional-triangle-against-degree-six-prism-orbits`. With [no broken orbits](branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md), residual degree six admits quarter error on the two names. The [open path sampler](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md) allows many breaks at degree five. Can a single triangle with no fixed request change the degree-six answer? In five active minutes price its four settings with a long suffix whose first steps exclude marked vertices in independent replicas. Use forced-off partners on the tail. Count short suffixes too. Test whether one measured pair can separate the two probabilities by more than half. That would motivate calibrating counts via the [three vacancy comparisons](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md). The [majority experiment](branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md) used many names. Compulsory dilution would redirect this wiring to an upper bound. A failed example alone leaves the general case open.

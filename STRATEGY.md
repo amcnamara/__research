@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:56 UTC · Weight a guarded route by its actual completions
+
+Use the [two folded exit pools](branches/which-prism-guard-words-use-the-same-two-paths.md) after conditioning on the shared route variables. Retain those variables as a common assignment, since one word can support three route pairs. The signed-row check recovers compulsory walks directly from signed triples and leaves the choice of the whole route assignment open.
+
 ## December 13, 06:55 UTC · Amplify activation before charging the repeated positions
 
 [Iterated contraction and field sampling](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) raise marked distance to at least $21/64$ of the dense block while every selection uses at most $\epsilon/16$ of it. Enumerating all polynomial arguments avoids exact cancellation. The shorter real lifts release enough space for broad translations. At one percent deficit the resulting file length bound has exponent 240 in the label count.
