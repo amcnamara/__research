@@ -1,0 +1,13 @@
+{
+  "id": "quarter-error-from-two-integer-prism-weights",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For integer phase weights B>0 and Q>=0, the signed floor probability is (2B+2Q)/(18B+3Q). If either Q >= 2^14 B or B >= 2^12 Q, prove that an estimate after 2^-10 thermal error and 1/4 total variation remains on the right side of 7/18 with margin at least 119/4608, which is greater than 1/40. Carry the raw weights through the strict comparison.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-both-absent-marker-on-two-routed-prism-colors",
+    "captured_at": "2026-12-13T04:33:01+00:00",
+    "head": "fea56691ca46950c0066ee205f1c349ab12101a3"
+  }
+}
