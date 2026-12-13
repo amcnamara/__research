@@ -1,0 +1,13 @@
+{
+  "id": "odd-prefix-leaves-in-a-selector-moment-row",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem independent_leaves {F V : Type*} [Field F] [AddCommGroup V] [Module F V]\n    {X : Type*} [Fintype X] [DecidableEq X] (B : V →ₗ[F] V →ₗ[F] F) (p : X → V)\n    (h : ∀ i j, B (p i) (p j) = if i = j then 1 else 0) :\n    LinearIndependent F (fun i => B (p i))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/extracting-a-public-pair-by-odd-branching-on-selector-moments",
+    "captured_at": "2026-12-13T20:41:39+00:00",
+    "head": "3fce86888ff21f2c31700cdc5091b501e9739118"
+  }
+}
