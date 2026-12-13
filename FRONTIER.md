@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 13, 22:18 UTC · Flexible pilot on two contacts per switch
+
+**Heat and momentum baseline.** Give 7f81 `testing-two-charge-contacts-with-a-change-of-ternary-target` at handback. Use one contact at each prime for every binary matching choice. Within five minutes try the same cubic bipartite incidence twice. First demand exactly one hit at each endpoint. Then change the ternary row targets to allow zero or three hits, keeping the quinary side exact and testing whether the separate laws still agree on every local permutation. Start from shuffled signed clauses. A verified pair on the first family would remove the ordering cost there. A reduction on the second would rule out using two contacts alone to extend that algorithm. A change in incidence or advice from the generator would leave the comparison open.
+
+Grant [the exact-cover matching step](branches/matching-after-contracting-signed-exact-cover-components.md), [Döcker et al., Proposition 2.2](https://arxiv.org/pdf/2611.31145#page=4) on supplied positive two-partition instances, and [Moore and Robson, §3.1](https://arxiv.org/pdf/math/0003039#page=7) on cubic positive one-in-three SAT. Check the signed acquisition and return of the physical word. Count the number of altered targets explicitly.
+
+**Alternative and selection.** In five minutes challenge the order used by the [residue calculation](branches/joining-public-token-matchings-across-small-residue-intersections.md) on a shuffled narrow family. Recovering a small cut order could save the calculation. A large width for every order would retire it there. One bad order would leave the issue open. Select the baseline directly because it tests an order-independent construction and its precise limit. The three-contact test and 306e's independent forbidden destinations do not decide this. No draw. Review within fifteen active minutes and stop on an existing equivalent reader or a decisive comparison.
+
 ## December 13, 22:16 UTC · Condition the joint prime weights at a larger width
 
 [The joint prime audit](branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) finds that one fixed signed law of units fails at order 47 for the specified singleton orders. The pin-dependent construction still passes. Helper 296 can have zero signed mass, so one must handle a group preimage.
@@ -39,6 +47,8 @@
 Grant [Ostrovsky and Rosenbaum, Theorem 2.2 and Appendix A](https://arxiv.org/pdf/1412.1130#page=6) for occurrence at most three and the [exact regularization](branches/rainbow-matchings-on-the-two-pure-shores-of-the-compact-sat-source.md#preserving-the-exact-matching-deficit-at-degree-three) at `d6a01542`. The [three parity profiles](branches/three-attainable-matching-profiles-encode-cubic-edge-coloring-on-signed-sat-inputs.md) at `b3dcf30b` use another source and do not establish the two-prime premise. Keep any hardness claim on the exact input family.
 
 **Alternative and selection.** In five minutes test the current ordering on a relabelled narrow family where every pair of component spans meets trivially but a prefix meets the suffix nontrivially. A recovered order could extend the constructive algorithm. An exponential overlap for every order would rule out that target, while finding just one bad order leaves it open. Prefer the baseline directly because it tests whether ordering can be dispensed with at the minimum nontrivial image size. Neither signed interval recovery nor paired placement counting answers that question. No draw. Review after twenty active minutes.
+
+**Observed through 22:18.** The first comparison took 46 seconds and the three-choice control about four minutes. The [signed projection code](experiments/two_public_matching_charges_at_each_three_shore_contact.py) at `6da3ef99` and [checks](experiments/check_equal_permutation_marginals_on_two_signed_charges.py) at `7923e794` give six witnesses on each side with equal local permutation laws. Swapping two contacts changed joint feasibility from zero to one on 180,305 clauses. This rules out relying on local agreement alone there and motivates the two-contact test. Total effort and further uptake await handback. The alternative was unrun.
 
 ## December 13, 22:03 UTC · From an admitted layout to the original numbered rows
 
