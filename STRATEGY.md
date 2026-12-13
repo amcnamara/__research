@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:46 UTC · Select the coordinates before selecting the signs
+
+[Use two-sided repetition](branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) to identify growing demands among untyped binary events. Count copies of the higher-probability event in each complementary class to rule out spurious sites. The five-color bound is thirteen. The field projection and interval test must still agree on the exact same representatives, which can include clause records.
+
 ## December 13, 20:43 UTC · Stop at rank below the remaining order
 
 [Choosing dual forms on a small column space](branches/which-public-selector-pivots-give-the-first-verified-address.md#a-stronger-dense-threshold) recovers a full selection at dense relative weight at most $0.49$ for any nonzero legal order-twenty tensor. This more permissive rank stop uses the tensor itself. Recovering from incomplete chain information still requires pricing collisions.

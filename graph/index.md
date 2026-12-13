@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The common count after arbitrary diagonal relabeling](../branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) uses implication, equality and opposition. The same representatives feed two signed field projections and the token interval. The growing 73-site replay selects 71 clause records. The physical field layout is retained.
+
 [Public selector pivots](../branches/which-public-selector-pivots-give-the-first-verified-address.md) link the [complete assignment reader](../branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) with the [first pair verifier](../branches/verifying-a-public-pair-without-a-supplied-lift.md). [Orthogonal units](../lean/OrthogonalSelectorUnits.lean) give the dimension charge for arbitrary contractions and distinct nonzero names attain it.
 
 Family 947. [A quarter of public chains with missed ones](../branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) yields one genuine selector from counts alone. An entire hidden neighborhood can defeat line interpolation while its incidence still reveals a scalar correlation.

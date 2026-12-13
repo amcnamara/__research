@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:46 UTC · The shared count survives shuffled labels
+
+[Two lists from binary truth tables](branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) suffice under a common permutation of all literal and record labels on the tensor axes. Among 43 shuffled sites, 41 chosen labels were clause records. Both field equations oriented the count to its complement. Under the honest zero signing, 28 survived. On the wrong trial neither 14 nor 29 lies in the recovered interval. The full proof retains the physical encoder layout. The large replay uses sparse consequences, including a literal table for the separate field comparison.
+
 ## December 13, 20:43 UTC · Public pivots at 262,144 ambiguous cells
 
 [Record-priority pivots](branches/which-public-selector-pivots-give-the-first-verified-address.md) yield a first verified address pair on an independent family with a forced shared variable. Variable priority misses at 262,144 ambiguous cells in either degree order, even with arbitrary adaptive binary contractions. The same first endpoint remains outside the reached set after changing $0.239B$ support choices. A direct local solver ties the positive result.

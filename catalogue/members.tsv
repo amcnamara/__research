@@ -14760,3 +14760,10 @@ experiments/check_sparse_public_starts_and_the_last_decodable_selector_cell.py	9
 lean/OrthogonalSelectorUnits.lean	947
 decision/building-a-first-pair-by-sparse-elimination-of-public-selector-moments	947
 passage/844e08a7bcf758e3	947
+branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md	947
+lean/ShuffledDemandLabels.lean	947
+experiments/shuffled_diagonal_supports_of_shared_demands.py	947
+experiments/check_shuffled_diagonal_supports_of_shared_demands.py	947
+experiments/check_shared_demand_supports_without_a_literal_chart.py	947
+decision/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled	947
+passage/a20c9fc8415ebe69	947
