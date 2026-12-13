@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 20:09 UTC · [Frozen endpoint test](../experiments/nine_contacts_at_two_untouched_prism_targets.py), family 947, pilot 08687d04. With two active keys on a five-plus-four split and three on a four-plus-four split with one separate root, endpoint gaps are 0.503596 and 0.503899. First arithmetic at seven seconds, about three active minutes including one prior. Signed 754441d6. The priority change stops the pilot here. Both gaps assume the listed weights. Suffix realization, numbered lift and any complexity implication are untested.
+
 December 13, 20:08 UTC · Family 947. [The fresh-vote audit](../branches/why-the-serial-prism-retry-needs-a-fresh-vote.md). About 6 active minutes including one prior. Signed 8c0b198a and f149940f. Opposite 16,057,964-spin controls reached gap one and three on 50,709,314 comparisons. Forced two-visit calls used the computed debit through its final step. Small voter controls included both wrong signs.
 
 December 13, 20:05 UTC · [Eight contacts away from both marked orbits](branches/two-reference-intervals-for-eight-prism-contacts.md), family 947. Pilot ccf7707d. At seven seconds four plus four fell short, then the split proof passed at 129 seconds. About ten active minutes including one prior. Reader, four Lean lemmas and signed lifts 69d5b0f9, comparisons 81710ebb, proof ac73a8b2. The 12 and 365 rational inequalities give width 0.4998. Both signs on 443308 bundles gave 1032:72, with every measured equation and tap checked. Nine is the next test.
