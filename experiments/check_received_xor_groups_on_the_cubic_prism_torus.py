@@ -9,14 +9,13 @@ from a_common_horn_orientation_on_many_prism_selectors import HornJoins
 from intersecting_signed_attachments_on_the_same_three_guard_selectors import (
     Joint,First,solve_gf2)
 from signed_gate_recovery_for_qhorn_prism_markers import SignedGuard
+from reading_the_guarded_split_twice_at_the_numbered_prism_marker import Delay
 from tripartite_prism_groups_on_a_cubic_torus import affine,torus,forward,one
 
 
-def close_rows(rec,guard,w):
+def force_rows(guard,pending):
     # Incident-row worklist as in check_numbered_branch_taps_on_the_switched_prism.
     # Start before any propagation, including the repeated entries of the zero rail.
-    pending = list(zip(guard.primary,w,strict=True)) if w is not None else []
-    pending.append((guard.mark,guard.inverted^int(w is not None)))
     at = defaultdict(list)
     for row in guard.rows:
         for x in set(row):
@@ -36,6 +35,46 @@ def close_rows(rec,guard,w):
             assert 0<=rem<=len(free)
             if rem==0 or len(free)==1:
                 pending.extend((y,rem) for y in free)
+    return fixed
+
+
+def residual(guard):
+    fixed = force_rows(guard,[(guard.mark,1^guard.inverted)])
+    live = set()
+    for row in guard.rows:
+        rem = 1-sum(fixed.get(x,0) for x in row)
+        free = tuple(sorted(x for x in row if x not in fixed))
+        if free:
+            assert len(free)==len(set(free))>=2 and rem==1
+            live.add(free)
+        else:
+            assert rem==0
+    return fixed,tuple(sorted(live))
+
+
+def old_price(rec,guard,cells):
+    exposed = residual(guard)
+    old = Delay(guard.names,exposed,len(rec.triples))
+    # A disjoint subfamily in the actual surviving ternaries charges even an
+    # optimal static exposure set. Check the original greedy charge as well.
+    used = set()
+    exposed_names = set(old.branch)
+    for row in old.rows:
+        if len(row)!=3:
+            continue
+        assert not exposed_names.isdisjoint(row)
+        if used.isdisjoint(row):
+            used.update(row)
+    pack = len(used)//3
+    cap = len(rec.triples).bit_length()
+    assert len(old.branch)>=pack>=3*cells>cap
+    print("disjoint live triples, old pins, cap",pack,len(old.branch),cap,flush=True)
+
+
+def close_rows(rec,guard,w):
+    pending = list(zip(guard.primary,w,strict=True)) if w is not None else []
+    pending.append((guard.mark,guard.inverted^int(w is not None)))
+    fixed = force_rows(guard,pending)
     assert fixed.keys()==guard.names
     assert all(sum(fixed[x] for x in row)==1 for row in guard.rows)
     true = {x for x,b in fixed.items() if b}
@@ -54,6 +93,7 @@ def compare():
         rec = forward(n,f,inv)
         g = SignedGuard(rec,allow_rail_first=True)
         fixed,left = g.propagate(0)
+        assert residual(g)==g.propagate(1)
         assert not left and fixed.keys()==g.names
         assert close_rows(rec,g,None)=={x for x,b in fixed.items() if b}
         word = Joint(g.clauses).ordered({})
@@ -123,6 +163,7 @@ def test(side,bad,*,received):
         guard = SignedGuard(rec,allow_rail_first=True)
         print("received, signed rows",len(rec.triples),len(guard.clauses),flush=True)
         close_rows(rec,guard,None)
+        old_price(rec,guard,5*len(eqs))
         clauses = guard.clauses
         assert guard.n==N
     else:
