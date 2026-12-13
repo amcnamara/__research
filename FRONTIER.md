@@ -824,6 +824,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 04:34 UTC · Where the quarter-error rule stops
+
+[Joint color parity](branches/when-a-two-route-prism-marker-needs-no-completion-count.md) at two-route cells now needs a separate treatment only for a both-absent marker outside the weight test, at the level of the requested marginal. With four other neighbors per endpoint the midpoint can miss even after refinement. Check which of the recognition assumptions the actual guarded compiler satisfies on each projection before using or rejecting this rule for SAT.
+
 **December 13 UTC.** [A universal extraction argument](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) transfers a forced second reply to full nine-name outputs. In the sustained matching investigation this removes any gain from using extra local names at the top. The remaining selector question is on the three 15-run products, including their noncollinear masks.
 
 **December 13 UTC.** [The independent syndrome check](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) permits missing scalar rows and valid but spurious matrix answers, including a nonzero alternating matrix at the zero form. A rank-one difference agrees at eight of sixteen positions, defeating the four-position bound for legitimate differences. The outstanding SAT step is how to recover reliable rows when the diagonal is unknown and large.

@@ -1,5 +1,7 @@
 # Reading the colored join and its marker from unordered numbered measurements
 
+On [cells with at most two routed colors](when-a-two-route-prism-marker-needs-no-completion-count.md) the recovered inversion bit and a local interval can already suffice for the two-name law. The argument uses the same lift and temperature bound.
+
 December 13 UTC, family 947. [Reader](../experiments/receiving_colored_prism_joins_from_numbered_measurements.py) · [Packed signed input](../experiments/packed_numbered_prism_three_cycle_inputs.py) · [Lean checks](../lean/UnorderedPrismPairs.lean)
 
 **Result.** For the [calibrated three-cycle compiler](linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md), the signed numbered input, physical frame, unordered collection of measured pairs with outcomes and two untouched addresses determine an ordered list of distinguishable edges with both matching endpoints and every third-shore color. They also determine the index of the marked edge, whether to complement its bit and the common multiplicity of both sectors. The procedure takes polynomial time. It needs no source formula, orientation, row identifiers, program permutation, assignment or join decomposition. In particular it supplies the inputs to the [shared-color counter](../experiments/shared_color_completions_at_the_prism_marker.py) and [routed rotation reader](../experiments/rotations_of_two_routed_colors_at_ranked_prism_joins.py).

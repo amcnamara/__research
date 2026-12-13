@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:34 UTC · Read the marked rotation before paying for a count
+
+[Identify the two-route flags](branches/when-a-two-route-prism-marker-needs-no-completion-count.md) and preserve both inactive choices at a tied cell. Divide completion weights by the mass with both endpoints off. The ratios are activity times the probability of avoiding the corresponding remaining neighbors. One more occupancy bound gives room for thermal and rounding error even at interval width $1/2$. Reserve costlier methods for uncovered cases or full exterior generation.
+
 ## December 13, 04:33 UTC · Separate reading the bit from pricing a slice
 
 A [distance estimator](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) that is accurate on every reached input would have to detect a better satisfying assignment even where the public default supplies the correct bit. Test shortcuts that avoid optimizing the field-root count. This construction relies on the supplied coefficient order.

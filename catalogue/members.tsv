@@ -13557,3 +13557,9 @@ lean/ProjectedSatPlacement.lean	947
 branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md	947
 decision/estimate-the-projected-sat-distance-with-a-public-reaching-assignment	947
 passage/8682d216210ce765	947
+branches/when-a-two-route-prism-marker-needs-no-completion-count.md	947
+experiments/check_two_route_marker_odds_without_counting_prism_completions.py	947
+lean/TwoRoutePrismRange.lean	947
+experiments/two_route_marker_odds_without_counting_prism_completions.py	947
+decision/recovering-the-range-of-each-two-route-marker-from-numbered-prism-signs	947
+passage/dd0556010191d156	947

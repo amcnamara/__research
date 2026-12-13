@@ -1,5 +1,7 @@
 # When a two-route prism marker needs no completion count
 
+**Complementary comparison.** The [unit-activity transfer](testing-the-both-absent-marker-on-two-routed-prism-colors.md) at fea587af reaches the opposite side of this bound. For a $00$ marker with any fixed $d\ge2$ other neighbors per endpoint, a polynomial quantum procedure at any fixed positive error strictly below $(1/(1+2^{1-d})-1/3)/2$ on the whole subclass would give $\mathrm{NP}\subseteq\mathrm{BQP}$. Here the midpoint method meets the endpoint, including thermal cost. Thus at four other neighbors the missing quarter-accurate procedure already suffices for the conditional target under $\mathrm P=\mathrm{BQP}$. Neither result requires membership in the upstream guarded-gate image.
+
 December 13 UTC, family 947. [Reader](../experiments/two_route_marker_odds_without_counting_prism_completions.py) · [Controls](../experiments/check_two_route_marker_odds_without_counting_prism_completions.py) · [Lean inequalities](../lean/TwoRoutePrismRange.lean)
 
 ## Scope and decision

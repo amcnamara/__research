@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:34 UTC · When the local odds suffice for two names
+
+On [two-route three-cycle inputs](branches/when-a-two-route-prism-marker-needs-no-completion-count.md), the numbered signs identify the marked rotation and the complement to apply. A classical coin on the untouched pair has joint error below $1/3$ throughout. It beats $1/4$ for every rotation except possibly the one selecting neither of two different flags. Even there three other neighbors per endpoint suffice at arbitrary degrees elsewhere. The argument includes the exact interval-width boundary and the registered thermal cost. All 120 feasible signed physical trials passed. At four other neighbors the [unit transfer](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) puts SAT in BQP given a uniform quantum solution. That general sampler remains open.
+
 ## December 13, 04:33 UTC · One projected value on reached inputs
 
 [The all-ones slice](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) of a regular SAT syndrome can encode ordinary SAT even when a satisfying word and the marked sign are supplied. Nine copies separate one-percent relative estimates at $123/500$ of the slice length. Both orientations and both answers are reached at delay $N/8$. The public order keeps each copy’s blocks together. The general phase reader remains open.

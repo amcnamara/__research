@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Local marker odds](../branches/when-a-two-route-prism-marker-needs-no-completion-count.md) use the numbered join and the two-route equality circuits before graph pruning. For the both-absent rotation, three other neighbors on each endpoint suffice at quarter accuracy. For a marked active choice the degrees can be arbitrary. At four other neighbors an equal-size pair separates common local answers by $35/69$.
+
 [The least projected distance](../branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) with a public reaching assignment already decides ordinary SAT to one percent relative error. Every regular instance in this comparison has a known marked bit. The reduction uses a public permutation of blocks before encoding.
 
 [The full nine-name reply](../branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) uses the companion floors and permutation bottlenecks. The level-capped aligned doubles induce a bipartite graph without a strong link. The local rule for every fixed extraction forces a common actual reply.
