@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:28 UTC · Transfer a sign from the honest measurement
+
+[With one root departure](branches/when-every-partial-gram-count-hides-the-demand-signs.md), the entire wrong-mark pattern of Gram successes hides the orientation on partial queries below thirty extra terms. An honest trial reveals it at 15 or 58 on each pair of groups. Both full signed counts are checked again at the other mark. The new direct reader recovered every one of the ninety token rows despite a merged component on 103 shuffled sites.
+
 ## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
 
 [The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) recovers all needed literal conflicts from a triangle and a disjoint four-clique per clause. One positive-pair pass needs eighteen internal edges in the worst isolated case. Two need nine.

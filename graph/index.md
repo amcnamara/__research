@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recovering the signs with a single allowed root departure](../branches/when-every-partial-gram-count-hides-the-demand-signs.md). Sharp thirty-extra threshold on one restricted trial. Honest-mark, off-list and sparse neighborhood alternatives work on the same family.
+
 [The internal-edge check](../branches/two-pair-passes-after-erasing-the-literal-conflicts.md) links the anonymous demand proof to a two-pass smaller graph and a test of both 13/14 signs.
 
 [Compare both dimensions before a public selector commitment](../branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md), family 947. Every minimum can remove the only satisfying word. On the opposite signed star pattern a sequence of three commitments recovers all 2586 sites. Clique capacities succeed on both families.

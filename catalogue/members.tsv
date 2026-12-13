@@ -14926,3 +14926,11 @@ experiments/check_complement_triggers_at_the_two_numbered_demand_signs.py	947
 lean/PairPassesOnAnonymousRecords.lean	947
 decision/two-pair-passes-after-erasing-the-literal-conflicts	947
 passage/e2de0c31e94eff05	947
+branches/when-every-partial-gram-count-hides-the-demand-signs.md	947
+experiments/recover_token_rows_from_a_simple_conflict_neighborhood.py	947
+lean/OneDepartureInterval.lean	947
+experiments/check_anonymous_charges_with_one_root_departure.py	947
+experiments/comparing_gram_totals_before_and_after_one_group_is_doubled.py	947
+experiments/check_all_partial_counts_below_thirty_extra_terms.py	947
+decision/hiding-demand-signs-from-every-gram-total-on-partial-supports	947
+passage/679efa506f640cf7	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:28 UTC · Preserve both markings and count extra terms after collapsing copies
+
+[One departure](branches/when-every-partial-gram-count-hides-the-demand-signs.md) separates a failed restricted search from three usable comparisons. Doubling one ordinary block costs exactly thirty extra site terms. A target outside the modular list or the honest trial itself also works without repetitions. A sparse alternative finds at least one clique neighborhood for every token.
+
 ## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
 
 [The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) tests one pair at a time, including all equal labels and triggering the complement of a zero trial. The marginal equations survive additional restrictions of the normalized tensor.

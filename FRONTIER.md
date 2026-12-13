@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:28 UTC · Recover rows when no individual neighborhood suffices
+
+[The single-departure result](branches/when-every-partial-gram-count-hides-the-demand-signs.md) grants an effective second trial, the entire list of integers, and repetitions as distinct comparisons. Test extra cross-row exclusions at every destination. A concrete distinction now needs a recovery beyond the simple neighborhoods and a comparison with both marks.
+
 ## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
 
 [The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) preserves the given-address decision for a sparse supplied graph. Recovering the necessary information on the genuine diagonal projection without any graph remains separate.
