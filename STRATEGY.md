@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 09:05 UTC · Keep the second unit during the private vacancy test
+
+[The private site](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md#a-group-containing-the-private-unit) is measured with the common hub still present. Then compute the shared group vacancy with both hubs removed and the private site vacant. The same conditional weight pays for the two completions in which the first hub is active. A cubic inequality separates the two vacancy exponents for the integer check.
+
 ## December 13, 09:03 UTC · Preserve at least one feasible prefix
 
 [Two separate normalized choices](branches/two-independent-taps-for-the-pinned-prism-sampler.md) give a point versus the full four-point law when the marked value is absent. [Assign three SAT tests to the three nonzero settings](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md#printing-any-three-inclusion-tests-on-these-two-positions) by charging each activation in a repeated parity triple. The extra cost rules out two activations masquerading as one. Compare the point and the three possible pairs of nonzero settings to delete a prefix safely, even above the $3/8$ limit of a single comparison.

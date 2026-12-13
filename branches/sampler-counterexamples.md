@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One private contact](charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md#exact-controls-and-limits) invalidates merging the three nonempty remote occupations into three copies of the common-only row. On the direct 12-site control this gives 262/463 against 260/459. At one further step it gives 393/728 against 391/722. Both are underestimates. The small cases still pass the earlier cheap interval. The conditional reader also pays for the asymmetric 99-cell failures.
+
 [Without the arm assignment](testing-exclusive-occupation-of-two-remote-prism-hubs.md#comparisons-and-the-missing-implication), substituting certain vacancy when the hub occurs predicts .612094 instead of .940487 on a connected 15-vertex weighted graph. The two signs miss by .32839 even with the exact conditional input to that formula. This leaves other readers open.
 
 [Two merged first-class slots](a-single-merged-cycle-at-the-original-serial-prism-tap.md#literal-checks) exclude every nonconstant word on the contradictory 141-name control. The original viability certificate cannot be carried through the swap. On the repeated control the positive-start and negative-start tests retain 864,576 and 717,120 nonconstant words. The 147,456 words with both starts zero explain the difference.

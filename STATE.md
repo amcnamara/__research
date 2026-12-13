@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 09:05 UTC · One unequal neighbor on the two distant prism units
+
+[The signed pair still admits a polynomial classical draw](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) with total variation below .249949. The two remote units are nonadjacent, their neighborhoods differ by one site and all other unit degrees are at most six. On the 99-cell controls the previous midpoint misses by .28805 or .29178. Keeping all four occupations gives certified error below .22070 at both signs. This extends the calibrated one-shore result. The project objectives remain open.
+
 ## December 13, 09:03 UTC · The two-fifths threshold on a pinned syndrome pair
 
 [The two-position joint law](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md) admits a classical sampler at total variation $2/5$ using at most $4N+6$ fair bits. The first syndrome has a displayed member and exactly two unpinned positions. Invalid outputs are allowed. At every fixed positive error below $2/5$, polynomial-time sampling is equivalent to SAT in RP classically or SAT in BQP quantumly. The error threshold for a single released row or the XOR of both is $1/3$. The lower direction uses a single pad column as displacement and original three-regular checks at delay $N/8$. The external premise $P=\mathsf{BQP}$ would turn an efficient quantum sampler below the threshold into $P=NP$. Such a sampler remains open.

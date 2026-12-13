@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 09:05 UTC · Private units on opposite sides of a common neighborhood
+
+[One private neighbor](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) retains the quarter draw. [Five private neighbors on each side](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) already permit the count comparison behind independent hubs. A single private unit on each side would require controlling their simultaneous vacancy when both hubs are occupied. The one-sided estimate does not supply this joint probability.
+
 ## December 13, 08:51 UTC · Join voting choices past the first price decrease
 
 [Both orders survive](branches/two-physical-holes-for-the-same-hall-vote.md) when changing the designated voting hole alone. Any extension needs common answers across other voters or a lower first mask. The comparisons do not give a full five-block selector.
