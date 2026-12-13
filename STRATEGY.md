@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 04:00 UTC · Price the requested marker first
+
+Keep the full boundary table as a reference on small inputs. After the [collision](experiments/check_marker_marginals_across_repeated_color_joins.py), demand a sufficient joint statistic or a direct estimate of the requested bit. After the [proposal bound](branches/separate-proposals-on-a-colored-matching-ring.md), charge how the two sides agree on their shared flags. A proposed lower bound for sampling entire assignments leaves cheaper two-name estimates possible.
+
+The next comparison on [two routed colors](experiments/rotations_of_two_routed_colors_at_ranked_prism_joins.py) is between deletion bounds at a known tap and a competing bank of choices at the same tap. Compute probabilities with all rotation multiplicities. A range of width below one half leaves room for a single midpoint coin. A larger range defeats that coin alone. For a hardness transfer show the same gap with the encoded decision on the original signs, including the default, the common physical factors and the thermal tail.
+
 ## December 13, 04:12 UTC · Read the labelled triples before choosing a join
 
 Use [the unordered measurement reader](branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) for the calibrated three-cycle placement. Preserve repeated endpoint contacts and check the tap polarity in both unary keys. Charge any join ordering or compression after this recovery. The common factors cancel in the marker ratio but enter the full thermal sampler. A deterministic verifier repair preserves the tap on a supplied word and does not determine its probability.
