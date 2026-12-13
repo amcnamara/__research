@@ -1,5 +1,7 @@
 # Field anchors for the protected bit on paired SAT syndromes
 
+[One accepted address](from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) suffices for the full assignment by a deterministic descent from the two retained words. This uses the same indexing and shift, including flexible source choices.
+
 Keep [the fixed affine three-check print](the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md), with its public indexing and parameters. At the one-percent setting $d=20$, there is a **deterministic polynomial-time** reader of the marked bit whose fraction of declines on uniform distinct reached syndromes is at most $2^{-0.00043052N}$ for all sufficiently large $N$. It verifies every nondeclining answer by producing a short word. This improves on [the unique reader](decoding-all-incident-lines-of-the-affine-syndrome-prism.md) even on the sequence where ties limit that reader's bad exponent to $0.00026956$ or less.
 
 The [paired-address count](the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) at the public normalized difference loses at most $0.00036945N$ entropy bits for large satisfiable inputs. So on a uniform such pair this reader **verifies both ends** with exponentially high probability. Finding such pairs on an ordinary written instance is the missing computational step. In particular this does not compute the answer on the normalized syndrome itself.

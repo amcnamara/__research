@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Greedy contractions of both verified words](../branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) turn the [field-anchor pair test](../branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) into a full witness. The [repeated-form identity](../lean/PublicPairContraction.lean) rules out a uniform tensor start even with arbitrary adaptive binary contractions on the growing family.
+
 Family 947. [A half-chain split and a scalar list](../branches/verifying-a-public-pair-without-a-supplied-lift.md) transfer a single correlated prediction to both physical verifications. The public prediction and general pair generation remain open.
 
 Family 947. [Two real capacities for one numbered demand](../branches/two-real-capacities-for-one-numbered-demand.md) certify both endpoints for all placements, with signed and erased-exclusion controls.

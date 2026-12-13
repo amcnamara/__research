@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:29 UTC · An assignment from one paired syndrome
+
+[One verified pair](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) now yields a full satisfying assignment at order twenty, even with many viable inputs. The same deterministic search applies to any nonzero legal dense word below $21/64$. It turns a successful restriction of the public equations to a sufficiently small support into a witness. Finding a first pair on every YES remains open.
+
 ## December 13, 20:27 UTC · From one scalar prediction to two verified addresses
 
 [One verified pair](branches/verifying-a-public-pair-without-a-supplied-lift.md) from the public formula with inverse-polynomial success on every YES and a polynomial clock on both sides suffices for one-sided SAT decision. A known selection gives a deterministic split, and 57 percent agreement with one encoded selection suffices even after unknown row complements. No general public predictor or producer is known.

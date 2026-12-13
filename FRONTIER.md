@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:29 UTC · Choose a public start before contracting
+
+[Moments through order eleven](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#how-many-low-moments-distinguish-all-short-differences) distinguish actual short tensor differences. The public equations still have order-twenty freedom on the connected control. Test whether a sparse pivot order finds a real selection or a false normalized table. Distinguish an address in the overlap from one accepted at both ends.
+
 ## December 13, 20:27 UTC · From one scalar prediction to two verified addresses
 
 [The point criterion](branches/verifying-a-public-pair-without-a-supplied-lift.md) tests a small prediction. An envelope containing one quarter of the dense positions may hide every line through a sparse collection of points. Test constraints outside this envelope with a fixed positive fraction of misses and compare field symbols surviving on each line.

@@ -14698,3 +14698,9 @@ lean/PublicPairSplit.lean	947
 experiments/interpolating_public_field_lists_before_a_paired_verification.py	947
 decision/verifying-a-public-pair-without-a-supplied-lift	947
 passage/d424dea8d7db4df5	947
+branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md	947
+experiments/extracting_a_selection_from_a_verified_public_syndrome_pair.py	947
+experiments/check_first_contractions_on_public_and_verified_prism_tables.py	947
+lean/PublicPairContraction.lean	947
+decision/testing-public-contractions-for-a-first-verified-syndrome-pair	947
+passage/ebe7be75d25e1b63	947

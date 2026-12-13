@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:29 UTC · Price the tensor selected by elimination
+
+[Greedy descent](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#greedy-descent) needs only a sufficiently light legal tensor. Even all adaptive binary contractions of a uniform normalized solution have exponentially small success on a connected YES family. Require a targeted public choice and count every candidate before using the verifier.
+
 ## December 13, 20:27 UTC · From one scalar prediction to two verified addresses
 
 [Erase entire incident lines](branches/verifying-a-public-pair-without-a-supplied-lift.md#erase-lines-using-only-predicted-field-points) for a guessed set of field points. The zero-direction line keeps a vote on each untouched point. A good prediction exposes one scalar fiber with error at most 45/128. For public field lists compare reciprocal sizes with the remaining interpolation degree after trying the leading bits.
