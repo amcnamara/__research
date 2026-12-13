@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:40 UTC · Fixed positive misses on a quarter of the public chains
+
+[Threshold the mean over incident lines](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md#extract-a-small-set-of-points-by-averaging) even where every local polynomial list is unrestricted. A second moment bounds nonzero points lost. On a selector product, conditioning successively on nineteen live factors then forces one scalar indicator with centered correlation at least 0.126 times its standard deviation. Use its weighted list before attempting either physical call.
+
 ## December 13, 20:40 UTC · One padding bit at fixed address rank
 
 [The translated rank test](branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) removes a difference when a kernel word has at most one missing position and its toggle reduces weight. On a deterministic public list, each history can lose $o(N^{5/6})$ bits of conditional min-entropy and the high-rank direction search still applies.

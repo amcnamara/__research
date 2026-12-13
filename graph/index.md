@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A quarter of public chains with missed ones](../branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) yields one genuine selector from counts alone. An entire hidden neighborhood can defeat line interpolation while its incidence still reveals a scalar correlation.
+
 [The translated rank test](../branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) checks the two separate multiplicity losses, an indispensable second systematic set, endpoint-preserving kernel changes and a one-bit obstruction at the actual weight boundary.
 
 Family 947. [The signed range after every token prefix is shuffled](../branches/two-token-capacities-after-every-prefix-is-shuffled.md) uses one component per token to orient all 43 sites. Removing either tested exclusion preserves all components while permitting 14 or 29.

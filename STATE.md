@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:40 UTC · Fixed positive misses on a quarter of the public chains
+
+[One count per incident line](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) suffices to recover a genuine selector and verify the pair if the counts average at most one quarter of the positions and their mean one-sided deficit is at most four per million. This includes publicly proposed sets with that many missed ones. No procedure producing such counts on every YES is known.
+
 ## December 13, 20:40 UTC · One padding bit at fixed address rank
 
 [The translated rank test](branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) checks distinct addresses over every translated small space. The preimage and conditional bias factors are simultaneously tight. On 3,144,952 rows, one extra padding bit eliminates all jointly reachable pairs at fixed rank 786,238.
