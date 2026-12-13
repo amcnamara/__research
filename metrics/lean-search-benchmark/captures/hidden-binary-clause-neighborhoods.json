@@ -1,0 +1,13 @@
+{
+  "id": "hidden-binary-clause-neighborhoods",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over Bool with xor, let E be a symmetric irreflexive adjacency relation and X : I → I → Bool. For every E i j, require that all missing exterior-square coefficients (X ∧ 1 + 1 ∧ X) at nonedge (a,b) vanish. Is this equivalent to every true X a i carrying the open neighbors of i other than a into the neighbors of a?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-the-hidden-binary-literals-in-a-public-span-of-quadratic-equations",
+    "captured_at": "2026-12-13T21:50:00+00:00",
+    "head": "32dd83e6d4420177886a9d14691aae242f91fefe"
+  }
+}
