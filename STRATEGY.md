@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:52 UTC · Count contaminated field positions
+
+[Guess transposed field values](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md#why-a-whole-field-position-can-be-trusted) and check every binary projection. One surviving wrong column needs at least half the projections to be wrong. Charge positions once regardless of the number of possible columns. This supports deterministic polynomial list recovery with growing field size and a final verification on the full ternary print.
+
 ## December 13, 07:48 UTC · Keep all four joint occupations
 
 [Charge common switch neighbors once](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) when both exceptional vertices are active. The resulting odds increase in both the individual vacancy and the union vacancy. For identical neighborhoods and an edge, merge the two active cases and charge one fewer remaining neighbor at each unit contact.

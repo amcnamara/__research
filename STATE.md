@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:52 UTC · Verify both endpoints on typical paired SAT syndromes
+
+[The field list decoder](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) on the fixed order-20 matrix has decline exponent above $0.00043052$, exceeding the entropy deficit bound $0.00036945$ for normalized pairs on YES. A polynomial-time sampler within $1/10$ of uniform on the distinct paired addresses exists precisely when SAT is in RP for classical sampling or BQP for quantum sampling. The verifier needs no supplied lifts. Efficient generation from the public formula remains open.
+
 ## December 13, 07:48 UTC · Two remote unit hubs change prism sampling
 
 [A pair of degree-17 units](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) at distance two from the marks suffices to transfer six-regular independent-set counts, even with any fixed overlap of the twelve extra neighbors. A quantum quarter draw on this class exists exactly when NP is in BQP. Adjacent twins at arbitrary degree allow a classical quarter draw. Deriving such a sampler from P = BQP remains open.

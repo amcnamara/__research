@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 07:52 UTC · Family 947. [Field list reader](../branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md). Signed fb3116ef, 8afdf877, a563b3c6 and ea7e754f. About 23 active minutes including two on list and generation bounds. The binary check covered 65,536 hard centers, 1,024 with erasures and 532,575 anchor branches. Both signs returned verified words on 3,144,952 ternary checks with ties and a wrong untied vote. The earlier unique decoder declined. Lean 4.19 at trust zero verified two position counts with propext and Quot.sound.
+
 December 13, 07:48 UTC · Family 947. [Two remote prism hubs](../branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md). Signed a356437b, 38baa897, 00e7dfe3, 79c4432c. About seventeen minutes including one on fccaeac6, 0ca09f9b, e5661509 and Weitz. Verified 13 overlaps, sixteen full words over 874,874 measured pairs per sign, 2,352 synthetic threshold replies and 56 contact patterns at each multiplicity. Lean checked odds monotonicity and the strict margin.
 
 December 13, 07:44 UTC · Family 040. [A terminal box on six pairs](../branches/one-complementary-split-on-six-hall-pairs.md). About seven active minutes including one on prior work. Clean signed archives checked 511 cuts, 75,264 completions, 4,536 legal nineteen-sets and Lean 4.19 at trust zero. No earlier path to the full box is assumed.

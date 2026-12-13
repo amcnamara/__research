@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Binary lists and field anchors](../branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) recover both short words on almost all paired SAT addresses at order 20. A sampler of the distinct addresses alone would supply the SAT decision.
+
 Family 947. [Two remote unit hubs](../branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) permit the conditional count transfer at degree 17. Adjacent twins of arbitrary degree admit a classical quarter draw by charging each contact with one fewer remaining neighbor.
 
 Family 040. [One missing four-position prefix on six Hall pairs](../branches/one-missing-prefix-on-six-aligned-hall-pairs.md) suffices for the terminal lower bound. The original replies force at least 48 charged corners and the five-versus-six gate question stays open.

@@ -14119,3 +14119,11 @@ experiments/quarter_sampling_with_two_twin_prism_exceptions.py	947
 lean/TwoRemotePrismSites.lean	947
 decision/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair	947
 passage/91b116fd5fb09542	947
+experiments/deterministic_tensor_lists_for_affine_prism_votes.py	947
+experiments/check_binary_tensor_lists_with_anchors.py	947
+experiments/field_anchors_for_incident_prism_lists.py	947
+experiments/check_field_anchors_on_tied_prism_rows.py	947
+lean/PrismFieldAnchors.lean	947
+branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md	947
+decision/read-both-protected-addresses-using-field-anchors-on-binary-lists	947
+passage/147aef1d81c4778c	947
