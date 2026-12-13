@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:50 UTC · Check the centered selector when maximal symbols do not suffice
+
+[The centered scalar audit](branches/a-selector-on-either-side-of-the-centered-public-cut.md) certifies the interpolation budget by $2048Q$ under the published Parseval charge. A compact polynomial can replace the matrix solve whenever its own weighted degree fits.
+
 ## December 13, 20:49 UTC · Share an orientation across primes
 
 [Equal or opposite columns](branches/one-signed-count-among-crossed-modular-relations.md#input-and-operation) transmit a sign even across a change of field. Verify membership of the assembled vector and restore both affine offsets. Swapping selected and unselected demands proves the exact ranks, using signed partial injections when a swap would exceed a private token capacity by one.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:50 UTC · Check the centered selector when maximal symbols do not suffice
+
+[The centered scalar audit](branches/a-selector-on-either-side-of-the-centered-public-cut.md) forces the soft interpolation path on both sides of the centered cutoff. The same root gives scores 4128 and 4130 around 4128.768 after a single balanced exchange.
+
 ## December 13, 20:49 UTC · One count at growing rank
 
 [Crossing the projected rows](branches/one-signed-count-among-crossed-modular-relations.md) decides both marked signs at the prescribed numbered input when the separate field ranks grow linearly with the demand count. On 253 sites, each field has rank eight. After permuting 9,371,878 labels, 248 of the selected representatives are records. The sparse replay excludes the opposite marker for each signing. The large matrix guarantee is proved, and eight smaller matrix inputs were checked directly.

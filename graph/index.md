@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The centered scalar audit](../branches/a-selector-on-either-side-of-the-centered-public-cut.md) connects the repeated-symbol test to the centered list on the public quarter budget.
+
 Family 947. [Crossed signed counts](../branches/one-signed-count-among-crossed-modular-relations.md) recover one common orientation at growing rank. Even after independent pool reversals leave token clauses intact, the combined field comparisons determine a single signed sum up to complement. Both membership checks and the real interval are necessary.
 
 [Extract a genuine selection from counts near a mixed tensor](../branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md). The two density caps are $1/4$ and $9/25$. Small-rank contractions identify a correlated public fiber even with a fixed positive deficit. The first verified pair still needs public acquisition of appropriate counts.

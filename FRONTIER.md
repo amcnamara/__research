@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:50 UTC · Check the centered selector when maximal symbols do not suffice
+
+[The centered scalar audit](branches/a-selector-on-either-side-of-the-centered-public-cut.md) settles the scalar rounding check. The mixed case uses a separate low-rank argument for the existence of a correlated fiber. Finding sufficient public counts on every satisfiable input remains open.
+
 ## December 13, 20:49 UTC · Limits of the connected column criterion
 
 [Crossed rows](branches/one-signed-count-among-crossed-modular-relations.md) leave one candidate up to reversal. For disconnected comparisons, price acquiring any signed row on the full demand tuple in both fields. Abstract linear spaces would have to arise from the actual numbered computations. A complexity bound on this search would still leave open the cost of deciding the marker.
