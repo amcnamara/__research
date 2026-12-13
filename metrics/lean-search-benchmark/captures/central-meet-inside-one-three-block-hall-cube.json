@@ -1,0 +1,13 @@
+{
+  "id": "central-meet-inside-one-three-block-hall-cube",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a three-dimensional Boolean cube with arbitrary corner answers, one common central name determines which perpendicular edge meets can be low by its tag's two distinct favorites. Every high edge has equal corner answers and, at any tag fixed along it, that answer has to be that tag's favorite on this face. Assuming only cyclic pairs of parallel edges cannot both be low, prove False, without adjacent cubes or a majority assumption.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-two-overlapping-hall-cubes-on-original-ten-name-reports",
+    "captured_at": "2026-12-13T07:03:03+00:00",
+    "head": "3c85d71a45f57c1226dfc297e394c54d550f3c72"
+  }
+}
