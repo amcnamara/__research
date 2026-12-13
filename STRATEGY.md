@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:41 UTC · The second switch at a serial prism cell
+
+[Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) keeps the preceding second switch in the zero-default pool. The two states give 7, 46 and 301 interiors with all negative occurrences held high. [Lean](lean/SerialPoolTransfer.lean) checks the resulting amplification budget.
+
 ## December 13, 08:40 UTC · Use the normalization as a candidate first address
 
 [Shift by a single pad column](branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md#paying-for-both-lifts) and leave the copied total positions visible. Equalities in the two cores rule out partial activation. The normalized lift has room for the extra site on YES and exceeds twice the budget on NO.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:41 UTC · The second switch at a serial prism cell
+
+[Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) confirms the original branch odds and reduces the sufficient length from $2r$ to $\lceil 10r/7\rceil$ for the same erased width, precision and spare bit. Both numbered slot signs read the expected branches, including the independent default.
+
 ## December 13, 08:40 UTC · One address or two on the original matrix
 
 [Freeing only the copied total](branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md) on the first syndrome makes a second eligible address equivalent to satisfiability. The known pair uses the zero word and one public pad site. The row law is constant zero or a fair bit. Any fixed error below $1/4$ gives the decision. At equality a quarter coin works if the sampler may propose an invalid address.

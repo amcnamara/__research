@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:41 UTC · The second switch at a serial prism cell
+
+[Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) found a failed clause on names 196 to 198 if the next pool site is retained. Clearing the neighboring sites restores the map for every tested exterior. This changes the size of the marker reduction. Efficient acquisition of the two-name law remains open.
+
 ## December 13, 08:36 UTC · A voting exit after both early Hall losses
 
 [At masks 485 and 500](branches/two-returns-to-a-live-first-hall-block.md) a common exit through a voter would need its majority favorite and a single exceptional profile. Test whether those exceptions can coexist when the voter has two possible holes for each bit. Five independent switches still require a separate argument.

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:41 UTC · Family 947. [Serial pool audit](../branches/a-second-switch-in-the-serial-prism-pools.md). About fourteen active minutes, one prior. Clean f7198f18 checked both exterior maps and 18 numbered selections. Larger lengths 279 and 459 checked geometry and amplification. Lean 4.19.0 trust zero 31d4149a, proof b6717b4f.
+
 December 13, 08:40 UTC · Family 947. [Two copied totals](../branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md). Signed b150add1, 81253700 and 7c216c3e. About six active minutes including one on prior work. Both signs tested against every printed equation. Ranks 35,684 and 36,220 on 36,072 and 36,616 rows gave only equal total bits. The nondefault minima were 9,500 and 1,928 or 1,930, plus one at the mate. Lean 4.19 trust zero checked the support consequence and the strict threshold.
 
 December 13, 08:39 UTC · [Mixed tap at six contacts](branches/a-passive-star-at-a-six-contact-prism-marker.md), family 947. Pilot f860647b. About 11 active minutes, one on prior comparisons. First exact gap at 27 seconds. Joint vacancy changes by 0.532866. All seven alternatives checked on up to 5,076 labels per sign. Two smaller measured frames each had 583,274 comparisons, XOR counts 6 and 15, and three checked lifts. The hard inputs were priced symbolically. Three clean archive suites at e001e4f8 included four Lean declarations. Proof 74390450.
