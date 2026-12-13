@@ -233,3 +233,22 @@ The [small implementation](../experiments/approximate_prism_interfaces_against_d
 Two large checks evaluate the scalar formulas only. At \(b=2^{60}\) and \(t=2^{20}\) blank-then-write gave 0.00195312376 on the selected Grover test. The optimal error lies between 0.00000379984 and 0.00000381470, with \(m/b\ge0.99608\) required at the constructive bound. At \(n=1,073,741,825\), \(t=1,024\), the central error lies between \(9.53208\cdot10^{-7}\) and \(9.53677\cdot10^{-7}\). At least 0.99707 of the stated dimension is necessary at the latter construction's error.
 
 [ProvisionalSignBudget.lean](../lean/ProvisionalSignBudget.lean) checks the integer estimates. For the first projection argument take ceilings of \(\sqrt b\,q_r/2\) and \(b f_r/2\). For the enhanced wrong-side branch use \(\sqrt b\,q_r/4\) and \(b f_r/8\). For channel differences take ceilings of \(\sqrt b/4\) times the maximum consecutive trace norm and \(b/16\) times the second-difference trace norm. Each pair obeys the two integer recurrences of **Envelope**. The first bound on \(b\epsilon\) is checked by **single_space** and the classical-record bound by **classical_record**, both using **prefix_bounds**. The falling-factor estimate is **harmonic_mass**. Under pinned Lean 4.19.0 run `lean --trust=0 -DwarningAsError=true ProvisionalSignBudget.lean` from the lean directory. All four axiom reports contain only propext and Quot.sound. The channel, dimension and gate arguments are mathematical proofs.
+
+## The same experiments on the measured signs
+
+The [numbered control](../experiments/check_one_mark_and_middle_layer_observations_on_signed_prisms.py) uses the [four-toggle host](how-long-a-coherent-prism-can-delay-choosing-its-answer.md) and reads all four bits back from **each returned word**. In least-significant order the signs are \(c,a,b,d\) at comparison indices 510, 600, 930 and 960. In each layout the template and all clauses are fixed. The only toggles are the four target bits. The zero or one ground-sector XOR is
+\[
+           H=d\oplus((c\oplus a)\wedge(c\oplus b)).
+\]
+At \(b_{\rm half}=2\) the one-hot masks 2 and 4 give zero, 1 and 8 give one. The four provisional pairs are 3, 5, 10, 12. Erasing one of the two marks in each pair gives the requested class, and a chronological blank prefix is mask 0. The provisional and blank masks are legitimate settings of the device outside this one-mark promise. On tying \(d=c\) the central layers of the three independent bits are 2, 4, 9 and 6, 11, 13. Querying either copy of \(c\) costs one underlying bit request.
+
+With seeds 45321 and 45322 the physical pairs are (760136, 765015) and (905085, 986630). For each of these 13 masks in each layout exactly one sector has floor count 27,648 and the other count is zero. Each conditional draw used seed \(9011+\text{mask}\). Its original score and the score after the [simultaneous repair](rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md) were measured separately. Both words preserve the toggles, pins, reported XOR and logical spins. Repair changes the distribution.
+
+The verifier computes every signed literal on the received streams of 1,407,900 and 1,852,500 clauses. [The multiplicity check](../experiments/check_signed_cover_samples_on_original_sat_prisms.py) identifies the source triple by the private names, weights repeated banks by 791 and fixed padding once, and checks the resulting costs against the independently recovered local charges. This scores the repeated assignments by exact multiplicity. It does not enumerate every separately renamed private copy. At \(P=1,053,170\) the strict cutoff is \(45P/16=2,962,040.625\).
+
+| Layout | Repeated clauses | Passing draw masks | Largest repaired loss |
+|---|---:|---|---:|
+| Ordinary | 600,306,900 | 4, 8, 9 | 203,193 |
+| Decorated | 789,877,500 | 0, 2, 6, 8, 9 | 175,614 |
+
+All 26 repairs passed. The conditional samples test the disclosed structure and literal verifier. This finite count of passing seeds is not an estimate of the thermal probability. The simulation guarantee is for the sign interface. Recovering an XOR by sampling an ordinary, otherwise unrestricted physical input remains the missing operation.
