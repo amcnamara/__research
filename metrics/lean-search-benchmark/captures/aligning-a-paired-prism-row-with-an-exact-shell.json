@@ -1,0 +1,13 @@
+{
+  "id": "aligning-a-paired-prism-row-with-an-exact-shell",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given v : Mask n, r : Nat, weight v ≤ 2*r and 2*r ≤ n, construct x with weight x = r and weight (sx x v) = r - (weight v % 2). Also need the obstruction for linear M with odd column weights on the opposite shell, and the inherited row swap on ordered pairs of exact weights.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-one-paired-syndrome-row-on-exact-weight-shells",
+    "captured_at": "2026-12-13T08:29:46+00:00",
+    "head": "99e0e44485980c04d7a165f75de7713cd58b9fc9"
+  }
+}
