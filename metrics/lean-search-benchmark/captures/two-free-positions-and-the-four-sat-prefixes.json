@@ -1,0 +1,13 @@
+{
+  "id": "two-free-positions-and-the-four-sat-prefixes",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem excludedPair (d a b c r e : Nat) (total : r+a+b+c = d)\n    (zero : 3*d ≤ 5*r) (largest : b ≤ a ∧ c ≤ a)\n    (close : 5*e < 2*d) (pair : 2*d ≤ 3*(b+c+e)) : False",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-inclusive-quarter-on-two-released-syndrome-rows",
+    "captured_at": "2026-12-13T08:56:22+00:00",
+    "head": "72f5a7a9403e4166d64a01ffad0ae45d51434234"
+  }
+}
