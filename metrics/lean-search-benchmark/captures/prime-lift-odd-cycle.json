@@ -1,0 +1,13 @@
+{
+  "id": "prime-lift-odd-cycle",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a cyclic strip of odd length q at least seven with lift bits u,v on adjacent demands 5−13u,−5+13v, prove that a common six-edge net bound 12 forces u=v. Neighboring upper charges have net bound 12 and adding two fixed sites with total at least seven gives net bound 16 except at the closing edge. Derive a unique alternating lift, starting with zero, and a contradiction if the closing bound is present too.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/producing-a-public-pair-through-many-ambiguous-prime-lifts",
+    "captured_at": "2026-12-13T22:20:34+00:00",
+    "head": "cfe6a9323f0741d8c3c4a7c5ab8c03891933e641"
+  }
+}
