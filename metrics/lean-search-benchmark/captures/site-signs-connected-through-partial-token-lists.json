@@ -1,0 +1,13 @@
+{
+  "id": "site-signs-connected-through-partial-token-lists",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given two sign labellings on the sites of a nonempty connected family of token lists, each list forcing one fixed bit per incident site up to its own complement, if the two labellings agree at one site, they agree everywhere. In a disconnected graph either island can be flipped.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/orienting-overlapping-token-lists-with-no-complete-demand-row",
+    "captured_at": "2026-12-13T20:42:42+00:00",
+    "head": "96c01fcd9f263bb1e42c14622608e0ee65107896"
+  }
+}
