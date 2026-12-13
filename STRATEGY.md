@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:23 UTC · Pay for exceptional changes with their opposite bits
+
+A legal change with six conflicts has an isolated opposite change. The [Lean sum over six copies](lean/SixUsePrismDeficit.lean) gives at least $2\cdot 7^{d/12}$ satisfying words when $n-d\ge5$. Two [inactive rail constructions](branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md#program-two-graphs-and-preserve-the-paths) attain equality for every sublinear deficit divisible by twelve. Consecutive successors retain all active extensions. A short 131-site wiring loses 3,538,944 of them.
+
 ## December 13, 07:16 UTC · Keep certificates outside the current family
 
 The [same local deletion test](branches/a-restricted-descent-before-six-free-hall-blocks.md) fails on 30 side-three reports. It suffices to keep a viable set for the current setting and allow comparison witnesses anywhere under the initial mask. Products retain this property. [Lean](lean/HallCurrentAndEarlier.lean) verifies the product and induction with the finite tests and geometric assumptions separate.

@@ -14038,3 +14038,9 @@ experiments/check_the_price_gap_on_six_free_hall_blocks.py	040
 lean/HallCurrentAndEarlier.lean	040
 decision/testing-the-shared-inversion-threshold-on-six-free-side-three-hall-blocks	040
 passage/099434da93a8fdd0	040
+branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md	947
+experiments/cliques_on_both_signed_prism_rails_at_six_uses.py	947
+experiments/check_both_signed_prism_rails_at_six_uses.py	947
+lean/SixUsePrismDeficit.lean	947
+decision/pricing-a-growing-clause-deficit-with-no-seventh-occurrence	947
+passage/80f863a679d837da	947

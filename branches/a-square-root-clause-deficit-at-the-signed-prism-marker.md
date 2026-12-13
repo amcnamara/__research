@@ -1,5 +1,7 @@
 # A square-root clause deficit at the signed prism marker
 
+[Maximum occurrence six](logarithmic-clause-deficits-without-a-seventh-occurrence.md) gives a logarithmic threshold. Two rails realize the extremal cliques using only degree-five and degree-six primary names.
+
 December 13 UTC. Family 947. [Signed pair reader](../experiments/counting_independent_moves_at_a_guarded_prism_deficit.py) · [Exact-size constructor](../experiments/pair_conflicts_on_new_primaries_at_a_guarded_prism_deficit.py) · [Checks](../experiments/check_a_square_root_clause_deficit_on_both_prism_rails.py) · [Lean](../lean/PrismDeficit.lean)
 
 **Result.** Use connected proper mixed triples with distinct unsigned scopes on $n$ primaries. Set $d=2n-m\ge0$ for $m$ clauses. There is no occurrence cap here. Write $W_{\min}(n,d)$ for the smallest number of satisfying words among such inputs. On feasible pairs,

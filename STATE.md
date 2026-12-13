@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:23 UTC · Logarithmic deficit at six occurrences
+
+With $n$ primary variables, $2n-d$ mixed triples and at most six uses, [the two-name accuracy threshold](branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) is logarithmic. Above that order the classical coin has superpolynomially small error. On every prescribed polynomial-time $d=O(\log n)$, arbitrary inverse-polynomial accuracy is equivalent to SAT in BQP, even with exactly $3d$ names of degree five and all others of degree six. A general sampler remains open.
+
 ## December 13, 07:16 UTC · Four free side-three blocks cost 22 runs
 
 [Restricting direct moves](branches/a-restricted-descent-before-six-free-hall-blocks.md) makes each of the 512 starting masks available as a companion. Six full blocks cost at least 32 and admit 33. The proof at four uses two overlapping faces with disjoint mandatory tags. Both legal outputs at the last change passed 8,414,696 clauses each on side twelve and 18,197,336 each on side eighteen.

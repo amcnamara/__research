@@ -1228,6 +1228,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 07:23 UTC · Price the active sector without extra variables
+
+[The degree-six comparison](branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) uses extra variables inside the SAT paths. On a serial guard with no extras, test whether a single viable pair of paths gives many independent changes in the [two conditional pools](branches/which-prism-guard-words-use-the-same-two-paths.md). Preserve the unequal 107-name counts. A sufficient lower bound could give a two-name sampler from a decision about the recovered paths alone.
+
 ## December 13, 07:07 UTC · Keep the degree cap while removing clauses
 
 [The square-root comparison](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) uses terminals of degree $6+d$. At occurrence at most six the earlier simultaneous changes already give superpolynomially many words for deficit growing faster than $\log n$. Can the redirections at [one missing clause](branches/one-clause-below-the-saturated-guarded-prism.md) be repeated to test the other side on the final primary count?
