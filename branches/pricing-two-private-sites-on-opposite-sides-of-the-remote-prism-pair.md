@@ -122,6 +122,19 @@ At root height 29, combine the two arms using the [two-intercept bound](../lean/
 | 9 | 555 | 0 | 0 |
 | At least 10 | 556 | 0 | 0 |
 
+Two tests of the graph alone follow by retaining the keys of the inconclusive rows. **A private site touching both marks always suffices.** A common unit touching both marks also suffices with just one possible exception. In that exception $K=1$ and the two private sites touch opposite marks, one each. In fact 174 of the 175 inconclusive keys have $c=0$. The sole other key is $(K,a,b,c,X,Y_0)=(1,0,0,1,2,1)$. No inconclusive key has overlapping private masks. These statements follow from the same integer rows without a further estimate.
+
+```python
+from fractions import Fraction
+from pricing_two_private_sites_on_remote_prism_hubs import pairbounds
+
+bad = [(k,*key) for k in range(1,7)
+       for key,value in pairbounds(k,two=True).items()
+       if value >= Fraction(49999,100000)]
+assert len(bad)==175 and all(not (x&y) for k,a,b,c,x,y in bad)
+assert [key for key in bad if key[3]]==[(1,0,0,1,2,1)]
+```
+
 With one reduced budget the case $K=4$ and $(a,b,c,X,Y_0)=(4,0,0,1,0)$ gives $33019708571648/66041712470173<.499983$. With two full budgets the case $K=2$ and $(1,1,0,2,1)$ gives the insufficient bound $53687091200/106842232767>.5034$. The width estimate alone leaves this pattern undecided.
 
 Rounding outward at $2^{-112}$ changes the two-unit width by less than $5\cdot10^{-11}$. Ordinary products and reciprocals have each partial derivative bounded by one. A path encounters at most one restoration with derivative at most four and then at most one single-hub tilt of derivative at most two. The two private steps are multiplied in parallel, each with its own recursion. Only one group on a path can require both orders. Maxima and minima propagate the larger input error. Each visit rounds at most five children and the final multiplication per end. Thus 256 grid units per visit cover the propagated width, and $4(5^{30}-1)/4$ visits suffice for both roots including the two orders. The [signed midpoint and thermal correction](../experiments/two_route_marker_odds_without_counting_prism_completions.py) costs at most $2^{-23}$ beyond half the width. The resulting error is below $.249996$. A fresh fair first bit and the signed XOR give the ordered pair. The discounted fallback uses its own earlier depth and precision. Identification, interval intersection and the bounded-depth search are polynomial in the calibrated input size, with a very large constant. On unrecognized inputs or intervals that do not certify, the reader can refuse.
