@@ -150,7 +150,34 @@ def weights(degree, radius, deficit, distance):
     return tuple(values)
 
 
+@cache
+def _private_truths(decorated):
+    """Use the ordinary printer's zero anchor and unmodified canonical completion."""
+    stride = 13 if decorated else 10
+    words = [lift_word(((1,2,3),),truth,decorated,0,False) for truth in range(8)]
+    return tuple(tuple((word >> (4+j)) & 1 for j in range(stride)) for word in words)
+
+
 def lift_named_word(rows, raw, decorated):
+    """Emit an ordinary private path per row without shifting a whole-file integer."""
+    if (isinstance(rows,(tuple,list)) and rows and raw
+            and max(raw)==max(abs(a) for row in rows for a in row)
+            and all(b in (0,1) for b in raw.values())):
+        table = _private_truths(bool(decorated))
+        result = raw.copy()
+        cursor = max(raw)+1
+        result[cursor] = 0
+        for row in rows:
+            truth = sum((int(raw[abs(a)]) ^ (a < 0)) << j for j,a in enumerate(row))
+            for bit in table[truth]:
+                cursor += 1
+                result[cursor] = bit
+        return result
+    return _packed_lift_named_word(rows, raw, decorated)
+
+
+def _packed_lift_named_word(rows, raw, decorated):
+    """Original implementation, retained for the legacy offset convention on unused names."""
     names = sorted(raw)
     index = {v: i for i, v in enumerate(names, 1)}
     dense = [tuple(index[abs(a)] * (1 if a > 0 else -1) for a in row) for row in rows]
