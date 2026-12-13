@@ -15026,3 +15026,9 @@ lean/PairedDemandReroute.lean	947
 experiments/check_public_addresses_from_disconnected_demands_with_paired_exclusions.py	947
 decision/lifting-paired-exclusions-and-disconnected-demands-to-both-public-addresses	947
 passage/b92b7836005e589b	947
+branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md	947
+experiments/signed_token_destinations_with_separate_field_supports.py	947
+experiments/check_public_choices_on_incomplete_two_sign_token_rows.py	947
+lean/SignedTokenCharacters.lean	947
+decision/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows	947
+passage/f6ded42aed22acb9	947

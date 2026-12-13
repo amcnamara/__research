@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover a public address pair through separately signed destinations](../branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md), family 947. The two raw field projections can both pass when the joint coefficient vanishes. On 60 tokens factoring the incidence rows cuts 922640625 character choices to fifteen. A bounded random trial returns a full signed witness on the positive.
+
 Family 947. [Give both public forcing signs a verified pair](../branches/two-public-addresses-when-token-choices-interfere.md) after acquiring several charge groups and forbidden token partners from signed clauses alone. Each counted site pattern has a constructive placement.
 
 [The first lead audit](../branches/a-single-fixed-lead-on-canonical-public-pairs.md) uses a single first lane and prices its affine reconstruction on disjoint triples.

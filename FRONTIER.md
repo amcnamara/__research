@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:56 UTC · When the remaining group is too large
+
+[Factoring the matching incidence rows](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md) permits growing raw rank. The public reader still charges the full product of the remaining orders. Test actual local matching images and their shared residues before trying a global determinant. The unrestricted public-pair question remains open.
+
 ## December 13, 21:52 UTC · How many placements complete a fixed token pattern
 
 [One verified pair per projection](branches/two-public-addresses-when-token-choices-interfere.md#counting-and-lifting) suffices for the paired public formula. The method counts site patterns with a legal placement. Counting every lift also requires retaining which partner conflicts and two-site holes coincide. General public production on all satisfiable inputs remains open.

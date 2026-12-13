@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:56 UTC · Recover signed destinations before choosing a public pair
+
+[Irregular token lists](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md) can change sign at individual sites. After factoring the two incidence systems, a polynomial product of the remaining field orders suffices for a single trial of success at least one half on every covered YES. The 60-token tests on 215711 clauses differ in one literal. All separate projections survive on NO. The YES trial filled all 24664 variables.
+
 ## December 13, 21:52 UTC · Public addresses with paired choices
 
 [Signed triples alone](branches/two-public-addresses-when-token-choices-interfere.md) now give the exact number of extendible marker and site projections on paired token lists across disconnected charge groups. Every rank gives a completed assignment and verified pairs on both forcing signs. The full assignment check reached 1182845 clauses. At 347225 clauses, independent choices failed exactly row 253996. The lead and stitch checks ran on actual coordinates. Full print verification uses the split proof.

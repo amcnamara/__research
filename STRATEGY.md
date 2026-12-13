@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:56 UTC · Project the charge vector of one matching
+
+[Trim forbidden edges and center the charge rows](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md#what-survives-the-matching-equations) using both shores. For odd orders three and five evaluate all determinant characters on the same random field entries. A nonzero coefficient lets one fix successive real edges by cofactors on that same tape. This pays for the joint residue even if no individual sign proposal decides it.
+
 ## December 13, 21:52 UTC · Extend each counted site pattern before requesting addresses
 
 [Place one side first](branches/two-public-addresses-when-token-choices-interfere.md#which-projections-extend). If the paired exclusions act by a permutation, fixing those choices deletes at most one more option from each remaining row and column. With three occupied alternatives and at most two rows blocked at a vacancy, one displacement suffices. The charge groups then need to track only the common total.
