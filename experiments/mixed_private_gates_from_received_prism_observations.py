@@ -18,7 +18,7 @@ from perfect_matchings_in_received_exact_one_prism_ports import (
 )
 
 
-def eliminate_private(roots,tables):
+def eliminate_private(roots,tables,*,eligible=None):
     """Eliminate a variable exactly whenever its remaining neighbors fit in two bits."""
     factors = [(t.roots,{x:len(w) for x,w in t.words.items()}) for t in tables]
     active = set(roots)
@@ -28,7 +28,8 @@ def eliminate_private(roots,tables):
         for scope,_ in factors:
             for v in scope:
                 neighbors[v].update(scope)
-        candidates = [v for v in active if len(neighbors[v]-{v})<=2]
+        candidates = [v for v in active if len(neighbors[v]-{v})<=2
+                      and (eligible is None or v in eligible)]
         if not candidates:
             return sorted(active),factors,records
         v = min(candidates)

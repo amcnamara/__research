@@ -1,6 +1,7 @@
 """Recognize a hard-core law only after summing measured private ports and absorbing incidences."""
 
 from fractions import Fraction as F
+from itertools import product
 from math import prod
 
 import networkx as nx
@@ -19,11 +20,21 @@ from scaling_conflicting_ports_in_the_numbered_prism import select_frame
 class AbsorbedShore:
     """All constants are logical multiplicities. The caller need not identify a single graph edge."""
 
-    def __init__(self,law,old,logical):
+    def __init__(self,law,old,logical,*,opposed_only=False):
         self.old,self.n=old,law.n
         size,raw=port_tables(law,old,logical)
         self.fixed,self.tables=remove_forced(raw)
-        roots,factors,self.trace=eliminate_private(set(range(size))-self.fixed.keys(),self.tables)
+        eligible=None
+        if opposed_only:
+            labels={v:set() for v in range(size)}
+            for t in self.tables:
+                if len(t.roots)==2 and len(t.words)==3:
+                    missing,=set(product(range(2),repeat=2))-t.words.keys()
+                    for v,b in zip(t.roots,missing,strict=True):
+                        labels[v].add(b)
+            eligible={v for v in labels if len(labels[v])==2}
+        roots,factors,self.trace=eliminate_private(set(range(size))-self.fixed.keys(),
+                                                 self.tables,eligible=eligible)
         scalar,unary,binary=group_core(roots,factors)
         self.frame=select_frame(unary,binary)
         self.roots=tuple(roots)
@@ -79,7 +90,18 @@ class AbsorbedReference(ReceivedMatchingReference):
         return self.choose_logical(rng,tolerance)
 
 
-def draw_absorbed_word(printed,pins,observations,rng,*,weight=None,epsilon=F(1,64)):
+class OpposedShore(AbsorbedShore):
+    def __init__(self,law,old,logical):
+        super().__init__(law,old,logical,opposed_only=True)
+
+
+class OpposedReference(AbsorbedReference):
+    shore_type=OpposedShore
+
+
+def draw_absorbed_word(printed,pins,observations,rng,*,weight=None,epsilon=F(1,64),
+                       opposed_only=False):
     reader=NumberedCyclicSAT(printed)
-    model=AbsorbedReference(reader,pins,observations,weight=weight)
+    reference=OpposedReference if opposed_only else AbsorbedReference
+    model=reference(reader,pins,observations,weight=weight)
     return reader.native.complete(model.draw(rng,epsilon=epsilon))
