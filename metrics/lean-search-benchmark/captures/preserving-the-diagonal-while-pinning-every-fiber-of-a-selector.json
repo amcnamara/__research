@@ -1,0 +1,13 @@
+{
+  "id": "preserving-the-diagonal-while-pinning-every-fiber-of-a-selector",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem pinned_diagonal {V F : Type*} [Field F] [AddCommGroup V] [Module F V]\n   (P : V →ₗ[F] V) (T : V → F) (l : V →ₗ[F] F)\n   (hd : ∀ x, T x = l x) (hP : ∀ x, l (P x) = l x) (x : V) :\n   T (P x) = T x",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-field-values-against-public-selector-equations-before-pair-generation",
+    "captured_at": "2026-12-13T20:28:32+00:00",
+    "head": "be265cdde9b36e6045c5b20db5b3962461331acc"
+  }
+}
