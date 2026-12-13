@@ -91,6 +91,8 @@ These forms are independent. No fixed rank cap therefore lists the desired mask 
 
 ## Verification
 
+For the formal-point calculation, [PairPolarsFromEvaluationTensors](../lean/PairPolarsFromEvaluationTensors.lean) checks the double sum at a fixed selector. In `contraction`, $f$ is $f_c$, $l$ is the linear form $x\mapsto c\cdot B_F(x,w)$ and the two list summaries are exactly the constant and $l$ coordinates of the tensor equations. The proof allows arbitrary lists and repeated points. `recovery` combines any list of polar contributions summing to the desired bit. Both declarations passed Lean 4.19.0 with `--trust=0 -DwarningAsError=true` and no axioms. The dimension bound, tensor characterization, existence of the representations and completeness of the cubic calculation remain mathematical arguments. The [captured search](../metrics/lean-search-benchmark/captures/pair-polars-from-affine-evaluation-tensors.json) located a [single-list parity lemma](../lean/SevenCornerDomainTransform.lean). The earlier [pair telescope](../lean/AffineSupportFromPairsOfRejectedWords.lean) assumes individually flat evaluations. Here only the two summaries are fixed.
+
 The [checker](../experiments/check_public_filter_masks_by_truth_table_contractions.py) at `5807a0b0` grants the [stacked rank control](../experiments/checking_projection_collisions_against_an_affine_rank_oracle.py). It independently ran the following tests.
 
 * All 816 multisets of three Boolean quadratics on two bits, including dependencies, unary rows and constants. For each one, enumerate the 512 triples of affine multipliers, retain identities by pointwise evaluation and compare all ranks with the tensor test. The published deterministic list agreed on all 3,264 calls at caps zero through three.

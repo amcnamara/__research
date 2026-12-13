@@ -1,0 +1,13 @@
+{
+  "id": "pair-polars-from-affine-evaluation-tensors",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "α : Type\nS T : List α\nf l : α → Bool\nb z t : Bool\nhs : parity S f = b\nht : parity T f = b\nhs' : parity S (fun x => f x && l x) = (b && z)\nht' : parity T (fun x => f x && l x) = (b && t)\n⊢ parity S (fun x => parity T (fun y => (f x && f y) && xor (l x) (l y))) = (b && xor z t)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-public-mask-projections-by-evaluating-every-boolean-multiplier",
+    "captured_at": "2026-12-13T22:40:54+00:00",
+    "head": "9a282ffc3677d5906b0d4d5ce0089b41bf364677"
+  }
+}
