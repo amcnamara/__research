@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the [same received cube at excess one](matching-the-first-nonempty-level-of-a-measured-sat-prism.md), equality of two spare centers triples the compatible logical mass while preserving the two-name ground probability. Rejecting both original shores as empty would drop the entire positive observation. A separate comparison forces the old word itself to change and still admits 8,503,056 logical minima.
+
 In the [activity-two prism](exact-conditional-coins-after-reversing-prism-activities.md), clipping every recovered weight to one changes the asymptotic frequency of occupied pendant triangles from 3/7 to 3/11. A threshold on their physical taps gives TV tending to one even when the thermal tail is retained. Querying neighbors without their vacant-row tilt also changed all 216 finite triangle checks.
 
 On the [branching signed-prism family](branching-syndromes-of-measured-sat-prism-shores.md), every linear ordering of the restricted edge labels needs at least two to the power \(h\lceil t/2\rceil\) nonempty syndrome states. The acquired tree uses at most \(2^{2t}\). The 18-edge physical fixture admits the older planar matching sampler at extra rank three. The active-clique version at 84 and 540 old edges gives earlier ranks 12 and 52 at budgets 11 and 13. A completed thermal sample can fail the strict native cutoff even when its repaired word passes.

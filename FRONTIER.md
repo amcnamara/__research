@@ -544,6 +544,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**Raised measured floors.** [A fixed excess is covered](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) when the projected sectors all pass the two-use test or have verifiable zero weight. The spare center comparison on a growing nonbipartite family raises the floor by one and triples the logical multiplicity. Investigate growing excess only with additional structure controlling the number or aggregation of exceptional interiors.
+
 ## December 13, 00:54 UTC · Sampling on nested measured ports
 
 [Substituting the eight-vertex crown into itself](branches/recovering-required-cliques-in-the-two-name-sat-prism.md) gives a connected graph containing a fork. One partition into logarithmic groups leaves an induced claw. Recursive recovery returns exact occupation arms 772362 and 386181 on 3335 signed logical joins. On the separate numbered claw, changing one observation gives XOR probabilities 25/281 and 25/26 up to thermal error. The general problem still includes uncovered prime quotients and incompatible signs.

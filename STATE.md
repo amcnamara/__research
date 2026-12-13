@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Moving the measured prism floor
+
+[The first surviving level](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) recovers 198 distinct logical words in 11 disjoint cases after a single measured pair eliminates both original shores. Each word lifts uniformly, and a second free pair has XOR one on 45 of them. Fixed excess permits polynomial support recovery when every remaining compatible table passes the signed two-use test. Approximate sampling on growing graphs uses the general perfect matching count premise.
+
 ## December 13, 00:57 UTC · Admitting reversed prism activities
 
 [Exact conditional coins](branches/exact-conditional-coins-after-reversing-prism-activities.md) now accept every recovered unary activity through two with the same oriented pair test. The receiver charges the hidden-variable restoration, two unequal shores and positive-gap thermal correction. A [product root](branches/normalizing-prism-shores-without-pilot-tosses.md) uses bounded expected scaled calls. Two of eight complete words missed the native cutoff. The unrestricted sampler and both project goals remain open.

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Disjoint matching sectors at positive excess](../branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md), family 947. Signed 4f03fb53 found 198 raised words, 432 sectors with changed old endpoints and 93,312 sectors on a separate level-two cube. Four complete words checked against 471,704,640 clause evaluations. Two passed the strict cutoff. Four local Lean 4.19 lemmas passed at trust zero. Finite counts were exact.
+
 December 13, 00:57 UTC · [Reversed unaries](../branches/exact-conditional-coins-after-reversing-prism-activities.md). Signed 05fad4bb, 9fb150e1, b5e715d9 and coordinator c3fc755c. Clean archives checked eight full physical words, 216 exact triangles, 192 growing logical draws, the 336-factor clipping control, the prior interval method and the product roots. Lean 4.19 trust zero checked both cleared bounds. About 13 active minutes including the prior comparison.
 
 December 13, 00:55 UTC · [The plane-choice counterexample](../branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md). Signed `0593f953`, `0472104b`. The clean archive checked 32 local identities, all 800 translated plane boxes on both signs and 25 original words on 50 triples. At zero the legal pairs have determinant and repeated counts (1,5) and (0,4). The extra pair has (1,0). Time from claim to decisive test was about 0.6 minutes.

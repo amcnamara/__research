@@ -1,5 +1,7 @@
 # Research strategy
 
+For a homogeneous bipartite base, [enumerate old cuts and interior costs together](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) up to a fixed excess h. Freeze all equal-end interiors and only the mixed interiors with strictly positive local cost. Subtract their full bit patterns from the measured rows before testing signed matching ports. An unsupported remaining case prevents normalization even when another case is feasible.
+
 On [recovered signed prism pairs](branches/exact-conditional-coins-after-reversing-prism-activities.md), first tilt a queried neighbor by its vacant-row weight ratio. A fresh normalized occupation is needed only between the two endpoint thresholds. The tilted activity drops to at most one, giving less than one expected child per recursive call. The same scaled coins supply both crossed products in the [shore comparison](branches/normalizing-prism-shores-without-pilot-tosses.md).
 
 For a [measured four-element product](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md), require one plane at each site explicitly. A Pfaffian by itself enforces column pairing and permits two different pairs at one site. A possible repair would sample a spanning set of weights giving a rank-two alternating matrix at each site before taking its image. Both spanning and efficient simultaneous specialization need proof.

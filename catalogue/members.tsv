@@ -13197,3 +13197,9 @@ experiments/prism_shore_product_coins.py	947
 experiments/check_prism_shore_product_coins.py	947
 decision/exact-conditional-coins-after-reversing-prism-activities	947
 passage/8af0dc8e5386b5ee	947
+branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md	947
+experiments/first_nonempty_matching_level_of_a_measured_sat_prism.py	947
+experiments/check_shifted_matching_weights_on_numbered_sat_prisms.py	947
+lean/BoundedPrismExcess.lean	947
+decision/matching-the-first-nonempty-level-of-a-measured-sat-prism	947
+passage/ddd14424640512bf	947
