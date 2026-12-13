@@ -1,5 +1,7 @@
 # Research strategy
 
+At the [seven-layer marker](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), use actual wiring when comparing sector counts. Moving a twist along a dual path incurs terminal errors only on the blocks touching the path. A logarithmic width then suffices to hide the calibrated difference from every ball of radius below half a turn. A global tree decomposition finds it on this family.
+
 ## December 13, 04:20 UTC · Test the block total before trusting local agreement
 
 [At each encoded form](branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) test for a normalized tensor contracting to zero. The surviving span of codimension one gives a directly verifiable solution. Full rank can coexist with unique SAT and perfect agreement on all surviving projections. Seek an operation that can reject a compatible but globally incorrect report without already finding a nearest projected word.

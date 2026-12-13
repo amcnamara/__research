@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:24 UTC · Scope of the local marker comparison
+
+[All marked ball histograms](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md) require radius of order n/log n for quarter error, even with the true contact and both scalars. The lower examples allow polynomial-time treewidth counting. The next comparison fixes the calibration path length at the front order and tests whether the received front alone can tune the global weights.
+
 ## December 13, 04:18 UTC · The residual Hall selector
 
 The [forced prefix](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) reduces the unrestricted two-block question to three down-sets. At 3184a8a3 a particular assignment fails at 6ff6. Test all assignments on the residual price-six and higher masks, including mixed intersections. The three shapes use 164 by 164, 164 by 239 and 239 by 239 states. A viable table would still need extension to the lower masks.

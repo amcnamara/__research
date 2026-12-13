@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 04:24 UTC · [Histogram radius](../branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), family 947. Signed ee829e4a archive checked 4,476 paired centers, 37,136 dual paths, 65,536 two-lane phase arrays, 7,854 vacancy queries and six Lean 4.19 lemmas at trust zero. The fixed balanced phase law is a published input. The finite K5,5 calculation uses exact integer counts of recovered graphs.
+
 December 13, 04:20 UTC · [Projected SAT syndrome](../branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md), family 947. Signed 88a469fd and 72a1eca5. Three clean-archive Python suites passed. Four 899-label checks each covered 808,201 binary pair fibers and 46,237,517 nonzero triples. Fourteen normalized tensors on three small formulas used all 16,777,216 actual field forms by multiplicity. The large distance estimates used symbolic bounds. About 11 active minutes.
 
 December 13, 04:18 UTC · [Two-stage syndrome audit](../branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md), family 947. Signed 441a0748, ab079a7f, 13539f1c and 2fe6ba37. All 1,130,296 rows yielded residual rank 2,353 of 2,354. Only 33 check bits were nonzero on two planted signs. At 544 dense errors the false tensor had fifteen agreeing slices and received distance 608. Lean 4.19 verified the finite selection theorem at trust zero using propext and Quot.sound.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:24 UTC · The radius of a histogram reader
+
+For the [two connected seven-layer shores](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), the worst-case information threshold from all rooted ball histograms is Θ(n/log n) in recovered vertices. One fixed terminal block from the published hard-core result gives two closures with identical marked balls below half a turn. Their normalized XOR probabilities differ by more than one half. The full graph reader can count both in polynomial time. The converse histogram estimate uses random deletion order and an empty distance layer, allowing expensive local processing.
+
 ## December 13, 04:20 UTC · A unique SAT word missed by consistent projections
 
 [Exact projected membership](branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) leaves mutually agreeing rows of rank 899 on a unique proper SAT instance, for either marked sign. The required rank is 898. The false position comes from a locally consistent mod-three charge system with no global solution. This failure persists at delay \(N/8\) for every initial representative. Granting a factor \(7/5\) nearest projected solution in the all-ones slice would instead give ordinary SAT search. The value comparison in that argument uses unreached NO syndromes.
