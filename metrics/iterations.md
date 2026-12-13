@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 00:27 UTC · [Shared ports](../branches/centered-correlations-on-two-signed-prism-gates.md). Signed archives 1952fc04 and d0c46857 replayed both formats, eight physical words, 240 joint cells, 64 current weights, 1,032 rounded leaves and two Lean degree inequalities at trust zero. The two signs have 116,640 and 93,312 logical minima, each with 2^6165 lifts. The independent monotone probe comparison is c2efe32f. About 15 active minutes including two of prior search.
+
 December 13, 00:25 UTC · [Refactored arithmetic joins](../branches/hidden-quadratic-factors-in-a-shared-sat-sign.md). Signed `aa230d82`, `eba57c9e` and `e5987708`. At 4.5 active minutes the edge, square and dense controls separated both targets. Clean archives checked all 294 small fibers, 32 alternating blocks, 6,450 signed clauses on the largest pair, and five Lean declarations at trust zero. Linear leakage still merges the full chain.
 
 2026-12-10 — [Exceptional vertices in the numbered prism](../branches/conditioning-on-exceptional-vertices-in-the-numbered-prism-law.md). Four signed logical cone systems, 640 deletion budgets, 252 sector weights and a 37-site grid cone were checked. Two repeated native files had 101,845,320 and 134,007,000 clauses, with four completed words and a common cutoff of 502,526.25. The signed-dose test compared 43,680 edit levels at their exact thresholds.

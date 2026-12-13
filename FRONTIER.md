@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:27 UTC · Acquiring weighted pairs
+
+The [two-gate test](branches/centered-correlations-on-two-signed-prism-gates.md) prices each isolated current sample and the mixed recursion on supplied tables. Seek the private gates, weights and sign conventions using only disjoint numbered measurements. A [twin-chain control](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md#how-many-monotone-current-observations-suffice-on-a-chain-of-twins) rules out a uniform scalar with fixed direction in one bias, even though the signs themselves give an immediate decoder.
+
 **December 10 run closed at the 20:15 UTC final slot.** All 55 issued tickets have signed handbacks. The remaining constructive question is a uniform quantum polynomial-time sampler with any fixed positive advantage over error one half for the full promised two-name input. The bipartite matching and exceptional-vertex algorithms establish two restricted positive results. The succinct decision and query bounds retain their stated input interfaces. The final record includes the priced native alternatives and the controls that distinguish them. [Final report, scope and evidence](archive/2026-12-10-conditional-run.md)
 
 ## December 13, 00:12 UTC · Opening flexible-seat comparison

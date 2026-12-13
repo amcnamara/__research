@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The [centered two-gate law](../branches/centered-correlations-on-two-signed-prism-gates.md) uses the ground multiplicities from the guarded circuit. A positive current sampler works on one projected block. The five-port test excludes simultaneous products. The degree-weighted bound gives approximate counting and sampling for supplied pair tables of both signs. Family 947.
+
 The [shared SAT sign](../branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) combines reduced equations with their private multiplicities. Projectors of the full quadratic map recover factors after mixing the boundary and equation bases. An exact count and original witness give a constant-gap decision for logarithmic largest output dimension. Family 001.
 
 [Conditioning on exceptional vertices in the numbered prism law](../branches/conditioning-on-exceptional-vertices-in-the-numbered-prism-law.md) recovers the deleted sites and every compatible sector weight. Three sign changes move a two-clique hub from 1/50 to 64/113. On the registered path and star, four complete draws scored 487359/471949 bare and 482258/504033 decorated. Family 947.

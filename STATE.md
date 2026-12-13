@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:27 UTC · Two shared exact-one gates
+
+[Positive currents and signed tables](branches/centered-correlations-on-two-signed-prism-gates.md) give an exact sampler for one two-gate block. A single ferromagnetic product model fails to fit all 15 centered measurements under every port orientation on both numbered formats. A polynomial recursion handles supplied mixed pair tables at arbitrary degree with suitable unary ratios. Recovering that representation from the numbered data is the next constructive test. Both project objectives remain open.
+
 ## December 13, 00:25 UTC · Shared SAT signs
 
 [Quadratic factors recovered from signed clauses](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) give a deterministic additive 1/8 estimate of the finite sign density when the largest recovered output dimension is logarithmic and private directions pass the linearity test. An 86-bit overlap had 72,301,961,339,136 full witnesses versus zero after one flipped target. The original global rank was 27 and the largest recovered rank was three. Arbitrarily coupled equations and both project objectives remain open.

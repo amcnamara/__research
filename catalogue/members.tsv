@@ -13085,3 +13085,12 @@ experiments/check_centroid_factors_of_refactored_sat_joins.py	001
 lean/QuadraticJoinCentroid.lean	001
 decision/recover-hidden-quadratic-factors-in-a-shared-sat-sign	001
 passage/36d130e1fc76e4a1	001
+branches/centered-correlations-on-two-signed-prism-gates.md	947
+experiments/centered_currents_on_two_signed_prism_gates.py	947
+experiments/check_numbered_two_gate_prism_currents.py	947
+lean/CenteredPrismProducts.lean	947
+experiments/mixed_signed_prism_block_ratios.py	947
+experiments/check_mixed_signed_prism_block_ratios.py	947
+experiments/check_unate_readouts_of_two_unmeasured_prism_names.py	947
+decision/centered-correlations-on-two-signed-prism-gates	947
+passage/9826095a1b24ccc2	947
