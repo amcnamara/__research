@@ -13489,3 +13489,8 @@ experiments/check_high_order_marker_marginals_on_linear_prism_colors.py	947
 lean/PrismColorMarginals.lean	947
 decision/which-color-marginals-determine-the-prism-marker	947
 passage/52cb58ed618be305	947
+lean/ZeroDiagonalPrism.lean	947
+experiments/decode_a_received_marked_regular_syndrome.py	947
+experiments/check_every_layer_of_a_marked_regular_syndrome.py	947
+decision/read-the-protected-inner-product-phase-using-symmetric-slice-lists	947
+passage/ee9cc339495e4347	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:08 UTC · An exact private phase beyond one threshold of parity votes
+
+[One fixed regular family](branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md) at delay \(N/8\) requires at least \(2^m\) parity terms in a single threshold on its syndromes, with \(N=O(m^{12})\). A deterministic polynomial-time decoder nevertheless supplies the exact phase for every caller, including histories with unmarked weight-two differences. [The Lean proof](lean/ZeroDiagonalPrism.lean) checks the two independent columns at each active contraction. On a 1,130,296-check example the first 7,849 layers led to the wrong bit on both signs. The original weight check recovered the correct signs at 141,287 and rejected the two inputs at 141,288. The unrestricted regular problem remains open.
+
 ## December 13 UTC · What each side of a color cut must reveal
 
 [The independent check](branches/which-color-marginals-determine-the-prism-marker.md) confirms all 181,486 distinct partial entries on the two twelve-block programs and both projections. On a growing linear family, two continuations agree on every marginal of fewer than \(k\) crossing colors, including their total weight. With the very same left piece the two marker probabilities at the floor are \(2/3\) and zero. The gap exceeds \(1/2\) at registered temperature. Retaining the guard and one parity of \(k\) colors works on this family.

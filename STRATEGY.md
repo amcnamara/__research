@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:08 UTC · Preserve the ability to reject an incompatible layer
+
+[Weighted shell votes](branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md) can require exponentially many parities on an easy regular phase family. For a transfer through cubic symmetry, check how many wrong matrix slices vanish on the correct comparison positions. Bound this number on differences at the actual projected constraints and verify the selected layer against every coordinate. The forced-label estimate alone controls a narrower set of contractions.
+
 ## December 13 UTC · Test the two marker weights before compressing a cut
 
 [Matching each local boundary frequency](branches/which-color-marginals-determine-the-prism-marker.md) can leave every bounded-order message unchanged even as the marked sector empties. Challenge proposed summaries with the two conditioned continuation laws, including their common default. A reader able to choose a long parity has additional information. Charge how it identifies and weights that parity from the recovered constraints.

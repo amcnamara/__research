@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Read a protected inner product on regular ternary checks](../branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md). The zero diagonal forces rank at least two on every active contraction. After decoding the compatible slices, one light layer and a final physical weight test suffice for the exact private phase. Inner product on the same reached syndromes defeats every single threshold of polynomially many parity checks.
+
 [The marker marginal check](../branches/which-color-marginals-determine-the-prism-marker.md) uses the labelled three-class quotient, the orientation lemma for censored third rows and the common physical lift multiplicity. Every bounded order of marginals fails on some cut, while the full join and a specified guard parity distinguish the two continuations.
 
 [Preserve the SAT marker on linear three-use service partitions](../branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md). Rotating two tag positions yields one extension, a common default and a programmable permutation even on three-cycles. Shuffling the signed measurements leaves the equality classes recoverable. Two classes give the bipartite matching comparison. Family 947.
