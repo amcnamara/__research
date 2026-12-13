@@ -8,6 +8,10 @@ For a joint-parity ticket, report which constraints you recovered from the origi
 
 Read [AGENTS.md](AGENTS.md), the research state it names, and the current allocation in [SUPERVISOR.md](SUPERVISOR.md#allocating-researchers-across-proof-routes). Keep one project goal across successive tickets until either unconditional resolution of P versus NP is proved. A proof of either implication from P = BQP immediately completes the conditional objective. Report the milestone and its premise and continue research toward the unconditional result.
 
+## Writing math in Markdown
+
+Before publishing a result, check new formulas in the proof note and shared records. For inline TeX containing a Markdown escape such as `\#`, use GitHub’s backtick form inside dollar signs, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Keep the single TeX backslash. Plain inline math such as `$P=NP$` can keep ordinary dollar signs. Use a fenced `math` block for multiline formulas.
+
 ## Choosing a research ticket
 
 When a result changes a [standing parallel investigation](FRONTIER.md#parallel-investigations-under-the-conditional-objective), include its name, the pinned evidence and the changed proof obligation in your usual handback, even if your ticket belongs to another route.
