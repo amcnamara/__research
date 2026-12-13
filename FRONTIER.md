@@ -22,6 +22,12 @@ The [two-gate test](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 **Selected pilot for 7f81.** At handback take `recovering-witnesses-across-linear-couplings-of-quadratic-sat-factors`. The baseline has a signed failure case, can expand actual witness recovery, and is the only test pursuing this arithmetic step. The other constructors already have separate tests on physical ports. The baseline wins directly. The three-use test stays parked. After publication of this choice at `f61ed831`, 7f81 claimed it at 00:25:46 UTC and confirmed the two root counts and a mixed-basis cycle as the first tests.
 
+## Matching follow-ups in the December 12 run
+
+Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. For the queued claw test, identify a growing connected family beyond the line-graph and exceptional-vertex samplers, then recover its required cliques and their weights from the numbered input. For the queued planar parity test, recover the equations on reused ports and compare the same growing family with the disjoint-parity and syndrome samplers. In either case check both shore weights and the thermal error at the requested two-bit accuracy. Record a failure of recognition or coverage against the specific method it rules out.
+
+The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
+
 ## Parallel investigations under the conditional objective
 
 Opened December 11, 2026 for the next funded iterations. Continue the original investigation of what P = BQP implies for P versus NP alongside two independent tests. The starting evidence is the [December 10 closeout](archive/2026-12-10-conditional-run.md). The tracks persist across admission windows. At the December 13, 00:16 UTC opening check all seven original sessions held distinct epoch-one claims at board revision 1046. The table tracks handbacks and current claims. The full [two-name sampling question](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md) remains open.
