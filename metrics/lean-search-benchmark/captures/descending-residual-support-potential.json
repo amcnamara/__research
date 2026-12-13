@@ -1,0 +1,13 @@
+{
+  "id": "descending-residual-support-potential",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For child contributions A P and nonzero count H on a uniform finite slice, prove a nonempty minimal child has potential at most the parent bound divided by survival. I need an integer Lean proof of: given x y K L s t n q : Nat, 0<s, 0<n, x*s ≤ y*n, y*q ≤ n*K, t*n ≤ s*q, show t*x ≤ n*K; plus precise finite survival products for j=2..20, r=max(1,j-9), 128*2^r times survival is 63*(2^(r+1)−1), cost inflation with stopping collision bound 2^(r−1)−1. Check the quarter and .36 envelopes with explicit integer round-up.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-public-support-bound-with-a-constant-fraction-of-missed-chains",
+    "captured_at": "2026-12-13T20:38:58+00:00",
+    "head": "0c9a00be7a5dbe169b2190d97e4b1b88d2d4e4c8"
+  }
+}
