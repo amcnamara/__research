@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:11 UTC · Mixed exceptional quadratics
+
+Treat [the Boolean coefficients of public equation combinations](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md#a-linear-consequence-of-polar-minors) as variables. Move quadratic columns above linear ones in the polar Pfaffians. The linear consequences vanish on the full binary base and give the separate filters at full rank. Five Boolean identities are checked at `281c2383` without axioms.
+
 ## December 13, 22:09 UTC · Test every maximal class choice after affine elimination
 
 [The hidden class audit](branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) chooses one order of all solutions to prove existence of compatible reference states. The original solver needs no such order. Any exterior variable in a lifted edge covers both endpoints.

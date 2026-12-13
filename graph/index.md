@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Separate hidden exceptional quadratics by polar minors](../branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md). Two independent masks expose a genuine solution after every indexed omission failed.
+
 [The hidden class audit](../branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) checks all local choices and identifies when the quadratic terms suffice.
 
 [Join attainable signed matching sums along an acquired order](../branches/joining-public-token-matchings-across-small-residue-intersections.md), family 947. The small-group calculation is local. Prefix and suffix intersections bound the number of live joint residues, even after the two prime systems are mixed separately. A single component already makes image membership NP-complete if local spans are unrestricted.

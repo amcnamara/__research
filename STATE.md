@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:11 UTC · Mixed exceptional quadratics
+
+[Linear consequences of the four-index Pfaffians](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md) recover a fixed number of exceptional conditions after arbitrary row mixing when their rank equals the codimension of a hidden binary base. On 1,271 clauses the two recovered masks give a verified word versus zero solutions. All 172 indexed omissions declined on both prints.
+
 ## December 13, 22:09 UTC · Test every maximal class choice after affine elimination
 
 [The hidden class audit](branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) validates all admissible settings of each maximal class. After degree-three closure and affine elimination, a graph basis of the polar span alone suffices to obtain the hidden binary presentation.

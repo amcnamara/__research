@@ -15090,3 +15090,12 @@ experiments/check_all_choices_of_a_hidden_maximal_clause_class.py	947
 experiments/check_affine_tails_on_every_four_variable_polar_graph.py	947
 decision/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses	947
 passage/02387b308102a0d0	947
+branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md	947
+experiments/separating_one_mixed_quadratic_by_polar_minors.py	947
+experiments/checking_the_mixed_pfaffian_filter_on_signed_rows.py	947
+experiments/affine_exceptions_from_linear_multiples_of_hidden_clauses.py	947
+experiments/splitting_several_mixed_quadratics_before_public_filtering.py	947
+experiments/when_linear_pfaffians_expose_the_exceptional_row.py	947
+lean/BooleanPfaffianHyperplane.lean	947
+decision/exposing-a-hidden-exceptional-quadratic-by-polar-minors	947
+passage/6ff0fc2614c34396	947
