@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Draw both named bits when six prism contacts miss one closed target](../branches/six-contacts-with-an-untouched-closed-prism-endpoint.md), family 947. A common reference measure retaining the free endpoint, 35 rational recursions and two finite slope checks give a polynomial sampler within 0.2497 total variation. The two-touched comparison has a different premise.
+
 [Four-port verification](../branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) validates an exterior return through restored wires and supplies the explicit eight-odd-component kernel.
 
 Family 040. [Seven punctures beside one transferable Hall word](../branches/seven-punctures-beside-one-transferable-hall-word.md). All twenty unguarded projections fit the lower bound of one transfer. The guarded 234 test at 381 forbids this table.

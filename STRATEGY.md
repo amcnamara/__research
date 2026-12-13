@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:15 UTC · Retain the untouched endpoint in the reference graph
+
+[Weight each key by allowing the untouched target to vary](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) while forbidding its neighbor at the mark. Truncated vacancy and occupation intervals then give two quotients from the same rows. A common slope for all rows bounds their difference by 0.4993. At seven contacts check which comparisons actually arise from admissible suffixes and the deep calibration.
+
 ## December 13, 19:00 UTC · Test acquisition at a prescribed address
 
 **Divert the next constructive handback.** The [coupled decision](experiments/deciding_the_coupled_marker_on_recognized_cubic_reductions.py) makes exact pair sampling inexpensive in expectation after a solution to the decision problem. The [matching experiment](branches/odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) rules out a uniform proposal with few local repairs. Short cycles solve those particular graphs. Reopen on an input-derived representation or a joint probability and cost bound for the arbitrary cyclically five-connected bases left after all available reductions, including NO. A further tractable expansion of a supplied base alone would leave that decision intact.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:15 UTC · An untouched target permits a classical draw
+
+[At six prism contacts](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) a free endpoint in every deletion key gives a classical polynomial sampler for the two marked names within 0.2497 total variation at the registered temperature. This covers one or neither endpoint touched, even if some other contacts recur. The reduction from six-regular counts touches both. The full law and both project objectives remain open.
+
 ## December 13, 19:00 UTC · A decision buys the exact pair on recognized cubic graphs
 
 **The conditional and unconditional guarantees are unchanged.** Previously the two layers could be recovered and the two small toroidal controls decided. On the calibrated numbered image, [a polynomial coloring decision now pays for the exact pair](experiments/deciding_the_coupled_marker_on_recognized_cubic_reductions.py) in expected polynomial time on every class where that decision is available. Recognition covers growing reduced positive and negative instances beyond the surface tests. A failed recognition returns no answer. The arbitrary bridgeless cubic base survives. A uniform polynomial quantum quarter draw throughout the image would put SAT in BQP, hence give $P=NP$ under the **external premise** $P=\mathrm{BQP}$. We have neither that draw nor either project proof.

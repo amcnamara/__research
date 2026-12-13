@@ -495,7 +495,7 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Two closed targets at five contacts.** [The two unit levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) allow repeated path meetings and either target forced vacant on some suffixes.
 
-**Two closed targets at six contacts.** [Forcing both targets vacant together](branches/six-path-contacts-at-two-closed-prism-endpoints.md) gives an actual XOR separation above half using all six contacts on one path. The five-contact upper estimate had allowed a wider interval even without this joint touch. Check the legal suffixes and the common occupation weights with at least one endpoint untouched.
+**Two closed targets at six contacts.** [Forcing both targets vacant together](branches/six-path-contacts-at-two-closed-prism-endpoints.md) supplies the degree-six counting comparison. [Missing at least one](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) permits a classical polynomial two-name draw with error below a quarter. Test seven contacts while retaining an untouched target. A pair of small graphs with a gap above half can already be separated locally. Require the same gap at the guaranteed deep endpoints after heat.
 
 **Forced matching exchanges.** [Pin the mark before looking for a trade](branches/switching-a-forced-part-of-a-three-color-prism-matching.md). A local change in one direction supplies a classical quarter-error coin. When no fixed forced exchange works, a choice among replacements indexed by a few exterior labels would need disjoint images, or a charge for overlap.
 
