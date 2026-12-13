@@ -23,6 +23,7 @@ from named_parities_on_observed_planar_sat_fibers import NamedParityFiber
 from parity_of_correlated_occupations_on_a_numbered_prism import ParityReference
 from planar_independent_sets_in_named_buffered_sat_reference_words import independent_set_print, triangle_rich_cubic
 from repairing_measured_named_planar_sat_words import MeasuredNativeRepair
+from seven_or_eight_matched_layers_at_a_prism_edge import common_probability, draw_eight
 
 
 def physical(decorated):
@@ -88,6 +89,25 @@ def physical(decorated):
     assert masses==[744,2160]
     assert invert(3,2,*masses,1,1)==(F(3,4),F(4))
     print("restored ratio and count",masses,invert(3,2,*masses,1,1),flush=True)
+    # Shared neighbor, diamond and a common path. The only extra vertex is at distance nine.
+    first=nx.Graph([(0,1),(0,2),(1,2),(2,3),(2,4),(3,5),(4,5)]+[(v,v+1) for v in range(5,10)])
+    second=first.copy()
+    second.add_edge(10,11)
+    equal=two_layers(first,second,side=12)
+    eq,pair=equal.physical(case)
+    assert pair==fixed
+    model=ParityReference(reader,pins,eq,weight=weight)
+    predicted=common_probability(model,pair)
+    returned=draw_eight(model,pins,pair,Random(271+decorated))
+    appended=NamedParityFiber(reader.native,model.ref,eq+((pair,0),))
+    (_,mask,rhs),=set(appended.logical)-set(model.fiber.logical)
+    bins=[logical_bins(model.law,s.old,model.fiber.logical,mask,rhs) for s in model.shores]
+    assert sorted(len(s.graph) for s in model.shores)==[11,12]
+    actual=F(sum(y for x,y in bins),sum(x+y for x,y in bins))
+    assert len(eq)==2099 and actual==F(157,263) and predicted==F(7703305,12905737)
+    assert sorted(bins)==[(4782969,7085880),(7735419,11455506)]
+    assert abs(actual-predicted)+F(1,65536)+model.fiber.logical_count*model.law.q < F(1,4)
+    print("eight-layer match",pair,len(eq),bins,actual,predicted,returned,flush=True)
     P,n,clauses,costs=checked_repeated_words(reader.native,reader.fibers.pinned,repeats,words)
     assert list(costs)==prices
     assert (repeats,P,n,clauses)==(943,1506396,(453479917,589055557)[decorated],P*(570,750)[decorated])
