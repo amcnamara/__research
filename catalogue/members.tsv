@@ -13229,3 +13229,9 @@ experiments/check_required_triangles_in_recovered_prism_line_graphs.py	947
 lean/RequiredPrismTriangles.lean	947
 decision/recovering-triangular-line-graphs-and-required-matching-stars-from-prism-conflicts	947
 passage/cbcde86488c73035	947
+branches/attained-parity-rank-on-numbered-planar-prism-matchings.md	947
+experiments/feasible_parity_rank_for_planar_prism_matchings.py	947
+experiments/check_feasible_parity_rank_for_planar_prism_matchings.py	947
+lean/AttainedPrismRank.lean	947
+decision/attained-parity-rank-on-numbered-planar-prism-matchings	947
+passage/a5fc01ffc9bc3ffc	947

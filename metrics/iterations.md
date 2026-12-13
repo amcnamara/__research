@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Feasible planar matching labels](../branches/attained-parity-rank-on-numbered-planar-prism-matchings.md), family 947. Signed 04eb496b and 75b56d50. All 1,584 signed cells on 99 graphs checked, including 124 empty cells inside affine hulls. Degree rank 11 became zero or one. Four complete words on 1,027,778,400 repeated clause evaluations, two above and two below the native cutoff. Three local Lean 4.19 checks passed at trust zero.
+
 December 13, 01:12 UTC · [Required stars and triangles](../branches/required-stars-and-triangles-in-signed-prism-line-graphs.md). Signed ad14d277, 703a9d8f, 7c9217a2 and cafe35db. Trust-zero Lean verified the shared side, incidence sizes and order uniqueness. The archived checker compared 1700 weighted requests with 620 zeros and 2499 named outputs. At cutoff 1094934.375 the actual repeated losses were 1081130 and 1078208 bare, 1132204 and 1053310 decorated. Both two-shore checks returned the smaller relative count 133/4783102. About 17 active minutes.
 
 December 13, 01:10 UTC · [Positive scaling on the received prism](../branches/scaling-conflicting-ports-in-the-numbered-prism.md). Signed 42b313f0, d16af78e and 7980ba25. Lean trust zero checked four arithmetic statements. Clean replays covered 160 growing logical restorations, eight full numbered words, all 16 orientations on three signings and two predecessor suites. About twelve active minutes including the one-endpoint comparison.

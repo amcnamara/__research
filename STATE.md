@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Which matching parities actually vary?
+
+[The planar support check](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) recovers the affine dimension of the actual matching labels using one opposite-parity test per coordinate. On a three-edge-connected, fully eligible graph with 48 service vertices, 11 degree-independent marks cost only one live bit, with 170 and 154 matchings. Both numbered layouts recover unequal positive shore masses and all physical lift counts. The test retains the original surviving-floor assumption.
+
 ## December 13, 01:12 UTC · Required prism triangles
 
 [Reconstructing a general line graph](branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) covers every consistent occupation system of that form on the two original shores, including overlapping triangle requests. Adjacent triangles force two endpoint saturations. The remaining components have at most one exposed site. A polynomial reduction to unweighted simple perfect matching counts supplies an approximate two-name sampler under the external general matching theorem. Neither a general sampler nor the implication from P = BQP is established.

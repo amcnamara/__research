@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Attained parity rank on numbered planar prism matchings](../branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) combines opposite-parity witness acquisition with exact counting on the projected labels. Fully eligible graphs can lose t−1 nominal directions even after no further two-edge split is possible.
+
 Family 947. [Stars and required triangles in recovered line graphs](../branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) reduces each acquired shore to an unweighted perfect matching count, with a conditional sampling result under the external Liu and Meng preprint theorem. Dense roots have quadratic whole-edge syndrome width. On both physical layouts an ambiguous root preserves the entire law of the named labels.
 
 The [conflicting-port sampler](../branches/scaling-conflicting-ports-in-the-numbered-prism.md) combines exact local rescaling with tilted occupation queries having at most 18/19 expected children after the first request. The recovered two-shore control has masses 850,581 and 7,232,409. Choosing a fair shore changes the two-name probability by more than .349. Family 947.

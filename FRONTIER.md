@@ -578,6 +578,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**Planar matching labels.** [Actual support reduces the rank](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) exponentially in counting cost on a connected growing family without two-edge cuts. The earlier 600-service parity remains live. A next question is whether occupied boundary labels can be learned efficiently when only restricted completions extend across several regions.
+
 ## December 13, 01:12 UTC · A triangular root for the two-name investigation
 
 [Required stars and cycles](branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) now allow dense nonbipartite roots with irregular activities. A 39-label print gives normalized counts 22773/8 and 35217/16 at 1000 logical joins. Both tested orders need width 38 at budget 14. On the separate full diamond changing one service link moves the probe XOR from 5/7 to 4/13 up to thermal error. The reader still needs a consistent interpretation of occupation. Hard directed implications can violate it.
