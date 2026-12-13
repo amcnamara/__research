@@ -4,7 +4,7 @@ from random import Random
 
 from check_the_real_capacity_interval_on_both_token_injections import compressed
 from modular_transport_from_three_diagonal_bits import record
-from numbered_token_components_across_distinct_demand_sites import recover
+from numbered_token_components_across_distinct_demand_sites import recover, orientations as propose
 from two_injections_for_growing_cubic_charge_demands import Injections, fit, holds
 from two_real_capacities_on_numbered_token_rows import certify
 
@@ -84,11 +84,23 @@ def witnesses(p, evidence, drop):
     return sum(x)
 
 
+def anonymous(t, labels, p):
+    info = {}
+    got = propose(t, labels, info)
+    assert info == dict(components=2*p.size, covering=2*p.size, distinct=1)
+    ans, = got
+    assert tuple(x for x, _ in ans) == tuple(labels) and ans[0][1] == 1
+    return ans
+
+
 def replay(p, seed, drop=None, aliases=False):
     idx = None if drop is None else p.exclude[drop, 0, 1, 0]
     t, ids, witness = shuffled(p, seed, idx, aliases)
     if drop is None:
         assert certify(t, ids, p.size, p.L) is None
+    # Remove the polarities entirely for the second pass.
+    signs = anonymous(t, [i for i, _ in ids], p)
+    assert signs == tuple((i, b ^ (1-ids[0][1])) for i, b in ids)
     stats = {}
     answer = recover(t, ids, p.L, stats)
     # Test-only matching of the discovered leaf lists to the original keys.
@@ -133,10 +145,29 @@ def unlocated(p):
         for side in (a, b):
             for u in side[1:]:
                 record(t, (side[0], u), ((1, 1), (0, 0)))
+    proposed = anonymous(t, ids, p)
     stats = {}
-    ans = recover(t, support, p.L, stats)
+    ans = recover(t, proposed, p.L, stats)
+    assert proposed == tuple((i, 1-b) for i, b in support)
+    assert sum(b for _, b in proposed) == 24
+    assert sum(x not in set(perm[:2*p.n]) for x in ids) == 41
+    assert support[0][1] == 0
+    # Compare with the established two signed field equations, here
+    # entered as a test oracle on raw labels. 8fa4a090 uses this offset.
+    from shared_integer_from_numbered_cubic_tables import orient
+    for beta in (0, 1):
+        raw = {x: (2*b-1) for x, b in support}
+        offset = beta+p.k+sum(1-b for _, b in support)
+        for q in (3, 5):
+            term = {(i,): a % q for i, a in raw.items()}
+            term[()] = offset % q
+            signs, residue = orient(term, ids, q)
+            assert signs == tuple(2*b-1 for _, b in proposed)
+            assert residue == (p.nsites+beta+p.k) % q
+    print("Anonymous sign count, negative terms, reversed wrong offset", len(proposed),
+          sum(1-b for _, b in proposed), p.nsites+1)
     assert ans is not None and ans.bounds == (p.size, p.size+13)
-    print("Other reader, supplied signs, interval", ids[:3], len(t), stats, ans.bounds, flush=True)
+    print("Other reader, inferred signs, interval", ids[:3], len(t), stats, ans.bounds, flush=True)
 
 
 if __name__ == "__main__":

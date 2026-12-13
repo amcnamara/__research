@@ -192,3 +192,46 @@ def recover(tables, support, L, stats=None):
                     return None
     proof = Interval(sites, tuple(tuple((t, ()) for t in side) for side in tokens), L)
     return proof if max(proof.errors) < 1 else None
+
+
+def orientations(tables, ids, stats=None):
+    """Propose signed tuples up to whole complement. No presumed polarity.
+
+    Every candidate still needs BOTH the real range and the field tests.
+    """
+    ids = tuple(ids)
+    if len(ids) < 2 or len(set(ids)) != len(ids) or min(ids) < 0:
+        return ()
+    try:
+        g, _ = reduce_tables(tables)
+        arcs, _ = implications_and_sums(g)
+        active = scopes(arcs, g, literals(ids))
+    except EmptyTable:
+        return ()
+    adj = defaultdict(set)
+    for u, (_, i) in active.items():
+        for x in reachable(arcs, 2*u+1):
+            v = x//2
+            if x % 2 == 0 and v in active and active[v][1] != i:
+                adj[u].add(v)
+                adj[v].add(u)
+    used, proposals = set(), set()
+    kept = total = 0
+    for u in sorted(adj):
+        if u in used:
+            continue
+        group = reachable(adj, u)
+        used |= group
+        total += 1
+        signs = defaultdict(set)
+        for v in group:
+            b, i = active[v]
+            signs[i].add(b)
+        if len(signs) != len(ids) or any(len(s) != 1 for s in signs.values()):
+            continue
+        kept += 1
+        flip = int(0 in signs[0])
+        proposals.add(tuple((x, next(iter(signs[i])) ^ flip) for i, x in enumerate(ids)))
+    if stats is not None:
+        stats.update(components=total, covering=kept, distinct=len(proposals))
+    return tuple(sorted(proposals))

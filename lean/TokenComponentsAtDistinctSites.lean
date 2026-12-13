@@ -53,6 +53,19 @@ theorem commonTarget (g : Columns V I T) (r : V → V → Prop)
     r a (g.base (g.tag a) (g.site a)) ∧ r (g.base (g.tag a) (g.site a)) a :=
   ⟨toLeaf a, target _ ((sameToken g _ _).mpr (g.baseTag _ _).symm) (g.baseSite _ _)⟩
 
+/-- Each selected occurrence forces its raw site bit. Starting with
+either sign of token, normalize the same first site to true. -/
+theorem recoverSigns (g : Columns V I T) (sign : T → Bool)
+    (coord : I → Bool) (raw : V → Bool) (root : V) (sites : I → V) (i₀ : I)
+    (observed : ∀ v, raw v = (coord (g.site v) == sign (g.tag v)))
+    (connected : ∀ i, Connected g.conflict root (sites i))
+    (ordered : ∀ i, g.site (sites i) = i) (i : I) :
+    (raw (sites i) == raw (sites i₀)) = (coord i == coord i₀) := by
+  rw [observed, observed, ordered, ordered,
+      ← (sameToken g _ _).mp (connected i), ← (sameToken g _ _).mp (connected i₀)]
+  cases sign (g.tag root) <;> cases coord i <;> cases coord i₀ <;> decide
+
+#print axioms recoverSigns
 #print axioms sameToken
 #print axioms everySite
 #print axioms commonTarget
