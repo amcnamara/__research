@@ -1,0 +1,13 @@
+{
+  "id": "a-single-triple-vote-after-five-hall-squares",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove that a majority of three partially specified bits is persistent under erasure while it remains forced. With a fourth unconstrained position and at most one fixed vote, force either prescribed majority on at least two different assignments of the three varying positions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-five-free-hall-blocks-need-the-third-extra-run",
+    "captured_at": "2026-12-13T08:15:06+00:00",
+    "head": "9ddfb694403f14bd3bac95a1e1e6df17eb8f445f"
+  }
+}

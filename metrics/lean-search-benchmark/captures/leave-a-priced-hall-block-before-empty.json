@@ -1,0 +1,13 @@
+{
+  "id": "leave-a-priced-hall-block-before-empty",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a finite ordered selector whose positive replies in the first block admit a restriction dropping only one unit of local price and one unit of height, prove that a cap of p+h−1 from price p to a tail of height h forces the selector to leave that block while its menu is positive. Allow a later return.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-five-free-hall-blocks-need-the-third-extra-run",
+    "captured_at": "2026-12-13T08:22:00+00:00",
+    "head": "77be4c9a825d75574a56d1c1839be2c3c3eb4009"
+  }
+}
