@@ -44,14 +44,14 @@ def counts(d,leaves,blocked=False):
     return a*A+odd,odd
 
 
-def rooted_graph(graph,root,r,extra,d=5,leaves=5):
+def rooted_graph(graph,root,r,extra,d=5,leaves=5,*,attachment=None):
     if (root not in graph or graph.degree(root)>5 or not nx.is_connected(graph)
             or max(dict(graph.degree()).values())>6 or graph.is_multigraph() or graph.is_directed()
             or nx.number_of_selfloops(graph) or r<1 or extra not in (0,1) or not leaves):
         raise ValueError("need an attachable root, connected degree-six graph and a positive copy count")
     numbered_graph=nx.convert_node_labels_to_integers(graph)
     index=list(graph).index(root)
-    g,last=marker(d,leaves)
+    g,last=marker(d,leaves) if attachment is None else attachment()
     for _ in range(r):
         x=len(g)
         g.add_edge(last,x)
@@ -65,10 +65,10 @@ def rooted_graph(graph,root,r,extra,d=5,leaves=5):
     return g
 
 
-def calibration(j,d=5):
+def calibration(j,d=5,*,attachment=None):
     if j<0:
         raise ValueError("negative path length")
-    g,last=marker(d,0)
+    g,last=marker(d,0) if attachment is None else attachment()
     for _ in range(j):
         v=len(g)
         g.add_edge(last,v)
@@ -78,10 +78,13 @@ def calibration(j,d=5):
 
 def path_value(size,activity,d=5,leaves=5,*,odd=False):
     """Independent-set polynomial, with the first occupied vertex blocking the attachment."""
-    vacant=counts(d,leaves)[odd]
+    return path_sum(size,activity,counts(d,leaves)[odd],counts(d,leaves,True)[odd])
+
+
+def path_sum(size,activity,vacant,blocked):
     if not size:
         return vacant
-    taken=counts(d,leaves,True)[odd]*activity
+    taken=blocked*activity
     for _ in range(size-1):
         vacant,taken=vacant+taken,vacant*activity
     return vacant+taken
@@ -95,12 +98,12 @@ def forecast(size,z,removed,extra,d=5,leaves=5,*,odd=False):
     return (z<<extra)**size*path_value(size,F(removed,z<<extra),d,leaves,odd=odd)
 
 
-def invert(n,r,plain,leaf,d=5,leaves=5):
+def invert(n,r,plain,leaf,d=5,leaves=5,*,evaluate=None):
     """Project odds to [1/2,1], then round an r-th root down on the grid 1/r."""
     if min(plain,leaf,r)<=0:
         raise ValueError("positive mass and copies required")
     def phi(t):
-        return path_value(r,t,d,leaves)
+        return path_value(r,t,d,leaves) if evaluate is None else evaluate(r,t)
     lo,hi=r,2*r
     while lo<hi:
         m=(lo+hi)//2
@@ -122,30 +125,32 @@ def invert(n,r,plain,leaf,d=5,leaves=5):
     return estimated,F(a,r)
 
 
-def approximate_root(graph,root,eps,failure,sampler,rng,*,decorated=False):
+def approximate_root(graph,root,eps,failure,sampler,rng,*,decorated=False,
+                     anchors=(None,None),evaluate=None,calibrator=calibration_count,
+                     slack=SLACK,midpoint=MID):
     """A fresh pair oracle on the received file is the only unimplemented input."""
     if not (0<eps<1 and 0<failure<1):
         raise ValueError("invalid tolerances")
     r=ceil(F(12000)/eps)
     def read(extra):
-        front=rooted_graph(graph,root,r,extra)
+        front=rooted_graph(graph,root,r,extra,attachment=anchors[0])
         limit=2*len(front)
-        trials=ceil(2*(ceil(2*(limit+1)/failure).bit_length()+1)/SLACK**2)
-        result=calibration_count(0)
+        trials=ceil(2*(ceil(2*(limit+1)/failure).bit_length()+1)/slack**2)
+        result=calibrator(0)
         for j in range(limit+1):
-            job=two_layers(front,calibration(j))
+            job=two_layers(front,calibration(j,attachment=anchors[1]))
             data=numbered(job,rng,decorated)
             wins=0
             for _ in range(trials):
                 a,b=sampler(*data)
                 wins+=a^b
-            if F(wins,trials)>MID:
-                result=calibration_count(j)
+            if F(wins,trials)>midpoint:
+                result=calibrator(j)
         return result
-    return invert(len(graph),r,read(0),read(1))[1]
+    return invert(len(graph),r,read(0),read(1),evaluate=evaluate)[1]
 
 
-def count_general(graph,eps,failure,sampler,rng,*,decorated=False):
+def count_general(graph,eps,failure,sampler,rng,*,decorated=False,root_estimator=approximate_root):
     """Split only before producing a query. Both graphs inside each query are connected."""
     if (graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph)
             or any(d>6 for v,d in graph.degree()) or not (0<eps<1 and 0<failure<1)):
@@ -153,7 +158,7 @@ def count_general(graph,eps,failure,sampler,rng,*,decorated=False):
     n=max(1,len(graph))
     def estimate(piece):
         root=next(v for v in piece if piece.degree(v)<=5)
-        return approximate_root(piece,root,F(eps)/(8*n),F(failure)/(2*n),sampler,rng,decorated=decorated)
+        return root_estimator(piece,root,F(eps)/(8*n),F(failure)/(2*n),sampler,rng,decorated=decorated)
     def by_parts(h):
         return prod(estimate(h.subgraph(c)) for c in nx.connected_components(h))
     result=1
