@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
+
+[The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) sets ten public masks so exactly slot one survives. At fixed orbit minimum one, the remaining hash returns a scalar linear test on the selector polynomial.
+
 ## December 13, 21:49 UTC · Counting after a failed closed-space search
 
 After an exhaustive failed simultaneous left search, use [the invisible affine equations](branches/counting-after-every-closed-evaluation-fails.md#the-information-retained-on-failure) as the linear input to the quadratic solver at `e5313c1f`. The transfer permits logarithmic remaining rank and is checked in Lean at `b869565a` for the vanishing step. Repeating the same low-degree closed-space search on the quotient cannot expose anything further.

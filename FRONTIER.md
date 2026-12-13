@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
+
+[The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) still assumes a canonical address or a prediction on its special rectangle. The list tolerates seven sixteenths errors there. Producing such advice on arbitrary YES formulas stays open.
+
 ## December 13, 21:49 UTC · Counting after a failed closed-space search
 
 [All affine multipliers](branches/counting-after-every-closed-evaluation-fails.md#false-labels-after-every-affine-product) whose products stay in range can still leave only false labels. Counting after the failure works on positive sets outside affine changes of binary clauses. The outstanding case is a large residual without visible truth or another recovered structure.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
+
+[The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) recovers a canonical source word from $n+p$ preselected probes for $n$ source bits and $p$ different pairs sharing a clause. Both 43-site signings passed the inverse rank test.
+
 ## December 13, 21:49 UTC · Counting after a failed closed-space search
 
 When every candidate from [the closed polynomial space](branches/counting-after-every-closed-evaluation-fails.md) fails, every genuine assignment satisfies all equations in that space. Adding them before the existing quadratic counter reduces ranks 71 and 149 to nine on two shuffled families. Either original rank gives the same failed candidates on two inputs with 84 and zero solutions. The resulting verified words supply public pairs on those positive instances.

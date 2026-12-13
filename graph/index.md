@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The first lead audit](../branches/a-single-fixed-lead-on-canonical-public-pairs.md) uses a single first lane and prices its affine reconstruction on disjoint triples.
+
 Family 947. [Count public assignments after the closed-space candidates all fail](../branches/counting-after-every-closed-evaluation-fails.md). Equations forced on every remaining word reduce the exact quadratic count from rank 149 to nine.
 
 [Constraint-pinned integer feasibility on public inputs](../branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) links [the prime reader](../branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) and [signed local weights](../branches/all-characteristics-on-one-rigid-mask.md). [Lean](../lean/DamagedPrimeTables.lean) checks the charge contradiction with either error admitted per table.

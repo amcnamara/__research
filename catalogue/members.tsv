@@ -15014,3 +15014,9 @@ experiments/shuffled_quadratic_rows_behind_false_eigenwords.py	947
 lean/InvisibleBooleanActions.lean	947
 decision/testing-affine-products-when-no-public-word-sees-the-closed-space	947
 passage/3f0b16dd78af9f39	947
+branches/a-single-fixed-lead-on-canonical-public-pairs.md	947
+experiments/one_fixed_lead_of_a_canonical_public_pair.py	947
+experiments/check_one_fixed_lead_on_signed_demand_programs.py	947
+experiments/listing_a_binary_selector_from_one_noisy_lead.py	947
+decision/a-single-fixed-lead-on-canonical-public-pairs	947
+passage/09a932e1b134755b	947
