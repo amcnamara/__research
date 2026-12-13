@@ -1,0 +1,13 @@
+{
+  "id": "shared-normalization-for-exclusive-prism-guards",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For X,Y in [0,1] and normalized s,t with (3+X)s+2t<=1+X, (3+Y)t+2s<=1+Y, s<=X/(1+X), t<=Y/(1+Y), show X+(1-X)s+Y+(1-Y)t<=f(X)+f(Y) where f(X)=max(.06+1.06X,(.06+1.82X)/(1+X)). Derive the first constraint from a,b in [0,1], X(1+b)>=2a+b-1, s=a/(1+a+b), t=b/(1+a+b). Give a tangent upper bound for the rational branch.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-exclusive-occupation-of-two-remote-prism-hubs",
+    "captured_at": "2026-12-13T08:31:57+00:00",
+    "head": "9b1fc3148f5eca7e8f59b5fe94f8c308c8a07787"
+  }
+}
