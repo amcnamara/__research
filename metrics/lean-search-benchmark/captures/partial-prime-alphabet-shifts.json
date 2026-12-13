@@ -1,0 +1,13 @@
+{
+  "id": "partial-prime-alphabet-shifts",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For functions f, g and h from a prime field to itself, assume f(x)+g(x+d)+h(2x+d) = 0 for every x and for d equal to zero, 2a, 2b, where a,b are distinct nonzero residues. Show that g is affine by differencing, the transitivity of a prime step and constant first differences. This certifies recovering additive labels even when each pair of conditional slices has at most a single common contact.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-growing-prime-alphabet-before-producing-the-first-public-pair",
+    "captured_at": "2026-12-13T21:25:35+00:00",
+    "head": "f8f2a8313aa4db6a74bf4bb20c647bdc22409918"
+  }
+}
