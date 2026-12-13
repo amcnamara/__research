@@ -1,0 +1,13 @@
+{
+  "id": "repeated-demand-two-copy-gradient",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given maps a b : E → V into graph vertices, an integer gradient z : E → Int of potentials modulo 3, t∈{−2,−1,1,2} and entries z,r nonzero with abs ≤2 such that (2r−t−z)%5=0, prove equivalence of existence to a proper mod-3 coloring. Also produce nowhere-zero entries bounded by 3 unconditionally, and entries of magnitude ≤2 when zeros are allowed away from the distinguished coefficient t.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-repeated-terms-in-one-bounded-sum-on-numbered-demands",
+    "captured_at": "2026-12-13T21:15:37+00:00",
+    "head": "64445383243bce1246509f50b69e3cbf0efa6a4e"
+  }
+}
