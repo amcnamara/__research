@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Reconstructing conservation from anonymous affine forms](../branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) proves that diagonal forms and pair zeros suffice on the prescribed growing family. The sparse experiment recovered every corner on six packets. A sharp pair of compressed observations on another family loses the mark.
+
 Family 947. [A common signed row on a designated tuple](../branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md) is NP-complete to detect, even allowing any nonempty subset. The two graph reductions have polynomial protected-bit readers via real bounds on separate cluster counts and joint substitution into both field systems.
 
 Family 947. [A line through a live selector point](../branches/distinguishing-a-line-through-a-live-public-selector-point.md) can reveal a genuine assignment. The signed eigenvalue count works on split pencils, while three valid powers can give a constant gap in the wrong direction.

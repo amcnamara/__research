@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:06 UTC · The numbered comparison can omit its literal table
+
+[Affine forms and pair conflicts](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) supply the needed restrictions for both signs on the shuffled charge families. The separate sparse replay recovered all 121,297 distinct forbidden assignments on 43 sites from 886,405 anonymous forms and 2,568,615 unordered edges. It received no clause groups. At 14 sites the wrong bit remains possible. Four pairs of actual miniature inputs instead have identical reduced observations and opposite marks.
+
 ## December 13, 21:04 UTC · A hard certificate with an easy marker
 
 [Full and partial signed-row existence](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md) are NP-complete for two ordinary languages using the numbered matrix and a site tuple. All reduced inputs are reachable and protected. Fourteen combinations of cluster counts suffice to decide each marker. The four-clique partial test has 1,573 sites, no nonempty common signed direction and working marker decisions on both signings. This is a restriction on the certificate search.

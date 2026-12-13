@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:06 UTC · Test the span of conflicting records
+
+[Look for the constant one](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) in the span of events that a proposed setting forces to zero. This joins repeated clauses on a triple without identifying their individual blocks. The full written entrance uses affine consistency, while the sparse replay uses complementary forms and repeated signed pairs to assign the two field alphabets.
+
 ## December 13, 21:04 UTC · Keep a count for each cluster
 
 [Project the same sites into both fields](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md#reading-the-bit-by-a-different-polynomial-test). Group simultaneous columns using one sign for all primes. Test each group's integer totals against the real capacity bound. When the product of the surviving list sizes is polynomial, check all combinations in both systems at once. This succeeds on the two graph reductions even when no signed row exists.

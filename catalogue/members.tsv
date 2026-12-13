@@ -14822,3 +14822,12 @@ experiments/check_finding_the_tensor_scale_from_the_prescribed_rows.py	947
 branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md	947
 decision/signed-row-existence-on-the-actual-numbered-projections	947
 passage/089eef7520958e8e	947
+branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md	947
+experiments/check_affine_cover_against_seven_odd_record_masses.py	947
+experiments/diagonal_columns_and_zero_products_in_one_numbered_layout.py	947
+experiments/check_diagonal_columns_before_probing_tensor_slices.py	947
+lean/AffineDemandCover.lean	947
+experiments/numbered_affine_partitions_of_demands.py	947
+experiments/check_untyped_partition_demands_after_an_arbitrary_shuffle.py	947
+decision/reconstructing-demand-conservation-from-anonymous-affine-partitions	947
+passage/455cdda6cf9194d3	947

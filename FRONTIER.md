@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:06 UTC · What the affine observations omit
+
+[All large sparse comparisons](branches/reconstructing-demand-conservation-from-anonymous-affine-partitions.md) now recover the needed ternary exclusions from anonymous forms and disagreement edges. The numerical relaxation is constructed at the producer. Directly reducing the full affine solution space need not preserve its sparse signatures. On four pairs of 1,130,296-row examples the reduced observations lose a decisive bit recoverable from one off-diagonal tensor entry. The general first public pair remains open.
+
 ## December 13, 21:04 UTC · Repeated terms in one count
 
 [The tension reductions](branches/searching-for-a-shared-signed-row-can-be-harder-than-reading-the-marker.md) price one use of each selected site. Test whether a shared integer with bounded repetitions can still reject the wrong trial on the same inputs. A candidate must retain a useful interval after scaling and use the same affine offsets as the numbered projections. The separate cluster reader already decides these inputs.
