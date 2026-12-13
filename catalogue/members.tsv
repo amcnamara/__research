@@ -14074,3 +14074,11 @@ experiments/check_measured_unit_pairs_behind_a_remote_prism_exception.py	947
 lean/RemotePrismException.lean	947
 decision/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair	947
 passage/32d4a33945311cf9	947
+branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md	947
+experiments/branching_on_visible_binary_effects_in_prism_guards.py	947
+experiments/check_visible_binary_effects_in_prism_guards.py	947
+experiments/recovering_the_numbered_prism_guard_with_six_binary_effects.py	947
+experiments/check_forced_pins_before_prism_effects.py	947
+lean/VisiblePrismEffects.lean	947
+decision/branching-on-few-visible-effects-of-many-binary-guard-assignments	947
+passage/11902664b4bcbfb5	947

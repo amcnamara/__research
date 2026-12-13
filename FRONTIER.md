@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:37 UTC · Exponentially many visible patterns
+
+The [current acquisition](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) stops at a literal-volume cap on realizable patterns. A different case has small interfaces onto many separate outside pieces, with exponentially many joint effects. Test whether their feasible boundaries can be acquired from the signed rows and returned to the binary solver under every pin. Grant two-variable projection and the earlier component solvers. Require a growing input that the effect list misses.
+
 ## December 13, 07:31 UTC · Compare two exceptional occupations jointly
 
 [The single remote site](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) permits a quarter draw. With two remote units the joint sector pays the vacancy of a shared neighbor once. Compare twins with separate arms, testing the normalized readout and the received two-name law before assigning a cost to overlaps.

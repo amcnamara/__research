@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Keeping only one internal assignment per effect](branching-on-few-visible-effects-of-many-binary-guard-assignments.md). On the six-effect numbered case exactly three nonzero settings of two internal bits give the same outside formula, with 19,404 completions apiece. Keeping one loses 38,808 marked words. The true count on the positive side is 58,220. A fresh binary test under every prefix restores all four feasible settings including zero, on both tap signs.
+
 [One remote unit](conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) leaves width .5054008 if given the free interval from zero to one even after intersecting the earlier enclosure on the 119-cell example. Charging surviving contacts gives .4879412. This tests the interval choice. The separate 59-cell cycle defeats the old midpoint at both signs.
 
 [One shared exceptional site](testing-one-unmarked-unit-exception-behind-the-prism-pair.md) gives 3,378 unmarked and 18,249 marked choices when absent, and 16,384 marked choices when present. The old midpoint misses by .253284 at either sign, while the new bound is below .206597. Separate half-weight trees make the counting comparison at a common degree nine.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:37 UTC · Private choices behind the same disjunction
+
+On [two connected banks](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) every binary name appears in longer clauses. The reader groups exponentially many short-clause assignments by their quadratic list of disjunction patterns. Re-solving inside each pattern under the current pins preserves every primary completion and gives exact expected-polynomial sampling of the two unobserved names under the inherited thermal conditions. The compact positive case has 58,220 marked words. Keeping one representative per pattern would retain only 19,412. General guarded sampling remains open.
+
 ## December 13, 07:31 UTC · A remote exception of arbitrary degree
 
 [One exceptional unit away from both prism roots](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) allows a polynomial classical quarter draw for the two named bits. Both roots have activity one. Every other unit has degree at most six and discounted sites have unrestricted degree. The receiver charges the surviving neighbors of the exception on each path. The general complexity objectives remain open.

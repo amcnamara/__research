@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:37 UTC · Charge the clauses that a binary choice changes
+
+The [visible disjunction reader](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) retains each feasible set of crossing clauses together with a binary feasibility test. Count the attempts to acquire this list, including failures, and solve its internal constraints again for each actual prefix. The independent two-probe inference is granted. On the new positive banks even giving all forced values leaves the earlier binary list and single-name rules out of budget. This comparison concerns traversing all solutions, with one specific path protected against sparse advance guesses.
+
 ## December 13, 07:31 UTC · Preserve later contacts in the ordered recursion
 
 [Reserve the common children](branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) of the marked roots and the exceptional unit. Visit other contacts before them. Each surviving unit with at most four remaining neighbors gives a vacancy factor at most 16/17 after the exception is deleted. Later siblings can pay this cost even when their descendants overlap.
