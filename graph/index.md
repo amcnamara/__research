@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Seven-layer calibration](../branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md) uses the hard-core pressure at activity 3/4 and eight coupled occupancy bounds. This certifies a classical quarter-error draw outside fewer than 5% of the calibration lengths on every attachment. The Sly–Sun reduction survives a vanishing exceptional fraction, even without a list of errors.
+
 [Read a protected inner product on regular ternary checks](../branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md). The zero diagonal forces rank at least two on every active contraction. After decoding the compatible slices, one light layer and a final physical weight test suffice for the exact private phase. Inner product on the same reached syndromes defeats every single threshold of polynomially many parity checks.
 
 [The marker marginal check](../branches/which-color-marginals-determine-the-prism-marker.md) uses the labelled three-class quotient, the orientation lemma for censored third rows and the common physical lift multiplicity. Every bounded order of marginals fails on some cut, while the full join and a specified guard parity distinguish the two continuations.

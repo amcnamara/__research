@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+At the [attached prism edge](estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md), straight and crossed four-rung ladders have equal radius-one neighborhood histograms. With 768 copies, the same calibration length 948433 forces opposite decisions at quarter error. Counts from global small-width elimination still work. The pressure rule separately declines on a tree with 256 singleton copies.
+
 [Two continuations](which-color-marginals-determine-the-prism-marker.md) have a common default and every right count on fewer than \(k\) shared colors agrees even after conditioning on the guard. The same left matching test gives marked weight two versus zero. Only the summary at that cut is excluded. Reading the internal constraints reveals a separating parity.
 
 On the [four-valent prism torus](four-valent-hubs-in-signed-prism-cut-laws.md) the relative coloring sum after \(k\) separated sign switches belongs to \([(13/15)^k,(86/93)^k]\). With the original \(1:3\) scalar the two ground XOR probabilities tend to zero and one at identical addresses. The [six-hub control](permutation-sweeps-at-unit-prism-influence.md) has all influence rows exactly one. One of 2,234 observed signs changes the ground XOR from \(64/313\) to \(83/275\) on both prints, with thermal error below \(2^{-2000}\). Each compact input is also accessible to the earlier counting methods.

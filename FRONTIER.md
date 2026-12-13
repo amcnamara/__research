@@ -19,6 +19,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 04:11 UTC · Which seven-layer calibrations are missed?
+
+[The seven-layer comparison](branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md) recovers the marked pair to quarter error on more than nineteen of every twenty lengths per graph. The unknown lengths may include the true threshold. A vanishing fraction of exceptions would suffice for the conditional objective via the exponential counting gap. Next test how far into the arbitrary attachment two identical histograms of rooted neighborhoods can persist while requiring different answers at the same length.
+
 ## December 13, 04:08 UTC · Which cubic contractions hide a wrong answer?
 
 The [two-level decoder](branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md) covers arbitrary callers at the full \(N/8\) delay on a family whose reached syndromes encode inner product. A logarithmic-dimensional diagonal ambiguity is affordable by enumeration. On a general SAT input the total block sum can vanish while individual diagonal entries survive. Test whether exact projection onto each local matrix space can leave mutually consistent candidates whose only interpolant has the wrong block sum.

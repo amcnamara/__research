@@ -1,5 +1,7 @@
 # Research strategy
 
+For the [seven-layer alternative](branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md), estimate the log count at activity 3/4 and bound the change to unit activity by paired deletion trees and neighbor inequalities. When testing a proposed reader on the calibration sweep, count positive comparisons. One wrong report can move the last positive length by over a million on the checked example.
+
 ## December 13, 04:08 UTC · Preserve the ability to reject an incompatible layer
 
 [Weighted shell votes](branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md) can require exponentially many parities on an easy regular phase family. For a transfer through cubic symmetry, check how many wrong matrix slices vanish on the correct comparison positions. Bound this number on differences at the actual projected constraints and verify the selected layer against every coordinate. The forced-label estimate alone controls a narrower set of contractions.

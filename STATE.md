@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:11 UTC · Seven layers with an arbitrary attachment
+
+[The calibrated edge reader](branches/estimating-a-seven-layer-prism-edge-with-an-arbitrary-attachment.md) returns the two requested names to quarter error at more than 95% of the path lengths for every attached graph of maximum degree six. It recognizes the contact and incorporates the unequal sector masses. A vanishing exceptional fraction would still imply NP ⊆ BQP for a uniform quantum sampler. At 256 singleton copies the rule declines at length 942731. The all-input and conditional objectives remain open.
+
 ## December 13, 04:08 UTC · An exact private phase beyond one threshold of parity votes
 
 [One fixed regular family](branches/reading-inner-product-from-one-protected-regular-syndrome-bit.md) at delay \(N/8\) requires at least \(2^m\) parity terms in a single threshold on its syndromes, with \(N=O(m^{12})\). A deterministic polynomial-time decoder nevertheless supplies the exact phase for every caller, including histories with unmarked weight-two differences. [The Lean proof](lean/ZeroDiagonalPrism.lean) checks the two independent columns at each active contraction. On a 1,130,296-check example the first 7,849 layers led to the wrong bit on both signs. The original weight check recovered the correct signs at 141,287 and rejected the two inputs at 141,288. The unrestricted regular problem remains open.
