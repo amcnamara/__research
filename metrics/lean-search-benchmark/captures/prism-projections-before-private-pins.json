@@ -1,0 +1,13 @@
+{
+  "id": "prism-projections-before-private-pins",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "When selector words satisfy all pair projections of the unpinned tables of private components, prove that one can test extension of a given selector prefix using any selected feasible word if private pins occur only on components whose selectors are fixed. Require pair closure only on unpinned tables, respect all private pins and allow pins leaving more than one selector completion globally.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-the-selectors-before-private-prism-guard-pins",
+    "captured_at": "2026-12-13T08:23:41+00:00",
+    "head": "7e772cdbea5b55b9676d203119c61d770c064fb2"
+  }
+}
