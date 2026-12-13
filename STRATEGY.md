@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:34 UTC · Bound the two orders before taking a geometric mean
+
+[Keep either marked endpoint free in the denominator](branches/two-untouched-targets-at-seven-prism-contacts.md) and use the same slope for every key and order. The comparison transfers to the geometric reference by a between-values inequality even on negative residuals. The stronger bounds come from two extra inequalities on genuine unit roots. An interval wider than half from the old corners did not establish a counting gap.
+
 ## December 13, 19:33 UTC · Four labels settle the order of connected syndrome paths
 
 [The independent tied-end test](branches/four-label-coverage-of-the-tied-syndrome-paths.md) connects observation paths by changing one member of a triple at a time. Keep the received mark fixed when reversing a candidate source order. Audit the full incidence and affine capacity separately.

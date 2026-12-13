@@ -14516,3 +14516,11 @@ branches/four-label-coverage-of-the-tied-syndrome-paths.md	947
 experiments/checking_the_order_of_the_tied_syndrome_endpoints.py	947
 decision/four-label-coverage-of-the-tied-syndrome-paths	947
 passage/5c94ffc49fddfea9	947
+branches/two-untouched-targets-at-seven-prism-contacts.md	947
+experiments/two_untouched_targets_at_seven_prism_contacts.py	947
+experiments/joint_interval_for_two_untouched_prism_targets.py	947
+lean/TwoFreePrismReferences.lean	947
+experiments/check_two_untouched_targets_at_seven_prism_contacts.py	947
+experiments/check_two_untouched_targets_on_numbered_prism_measurements.py	947
+decision/two-untouched-targets-at-seven-prism-contacts	947
+passage/9447ba8d119f8ed0	947

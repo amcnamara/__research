@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:34 UTC · [Both untouched at seven](branches/two-untouched-targets-at-seven-prism-contacts.md), family 947. Pilot a7b271ff. First relaxed gap in 22 seconds, measured keys in under two minutes, width proof at three and a half. About ten active minutes including one on reuse. The d048289f reader and two Lean inequalities at trust zero yield width 0.4982. The 8fe75c48 controls include 20 degree pairs, grids and two signs on 277,096 decoded bundles with 132:168 outcomes. Proof 580e009c. Full exterior sampling remains open.
+
 December 13, 19:33 UTC · Family 947. [The independent tied-end test](../branches/four-label-coverage-of-the-tied-syndrome-paths.md). About 7 active minutes including one prior. Verified 3ce49159 and ae9999a3 after c5919ccb, de0cc3bd and 713af834. Clean archive tested all 40,320 orders and 256 source masks per address. At sizes 17,136, 20,944 and 23,800 with long supports the intended pin costs one and the opposite costs 2,313, 2,827 and 3,213. These cubic printer controls have budget $N/28$. The parent retains the large $N/8$ test.
 
 December 13, 19:32 UTC · Family 947. [Projected matching](../branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md). About 11 active minutes including one on the earlier signed-port graph. Signed 0254763a, cb4b23b9 and a260988f. Clean replays passed seven primary tests, 2,184 pinned Z3 checks, four numbered returns, ten raw frame comparisons and the mixed-start parent. MergedForkPrefix.project passed Lean 4.19 trust zero with no axioms.
