@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:41 UTC · One singleton per vertex still permits the SAT marker
+
+[Disjoint triangles of paired contacts](branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) have an empty default and unit weight on each surviving matching. The singleton permutation carries the formula. Each satisfying input contributes exactly $2^{p+2n+15m}$ distinct matchings for $n$ variables, $m$ clauses and $p$ padding flags. Uniform polynomial-time quantum sampling of the two names at any fixed positive TV error below half on this promise is equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$. The existence of this sampler remains open.
+
 ## December 13, 05:35 UTC · Noisy parity and matching counts
 
 [Unit extra multiplicity](branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) gives a polynomial-time equivalence between computing the two-name law at pin rank $r$ and learning parity with noise $1/3$ on $m-r$ bits from classical examples, for either classical randomized or quantum processing. The randomized compiler for a single exact reversible count circuit on all translations and pins instead costs classical learning on $r$ bits. The comparison concerns access at the cut. The written graph still exposes one informative link.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Compute the marker odds from activated paths over disjoint triangles](../branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md), family 947. A choice of three paired flags with one singleton target per flag permits a unique default. The activated paths contribute a known multiple of the satisfying count. The sampled XOR is as strong as SAT at every fixed positive error below half.
+
 [The two noisy parity dimensions](../branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) at the matching cut are complementary. The all-address compiler from measured examples uses the pin rank. The sign problem with exact counts and conditional samples uses the remaining dimension. A random embedding hidden from one algorithm need not answer every address correctly.
 
 [A sharp sampling tolerance at seven contacts](../branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947. The two-cycle of six-child deletion controls the threshold for one unit rotation with both flags absent. At equality one missing branch pays for thermal and bit errors. Every smaller fixed positive error restores the degree-six counting transfer. Signed 98d08a01.

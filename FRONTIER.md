@@ -88,6 +88,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Ties on one shore.** [A twelvefold zero](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) gives equal multiplicity at both ends of a three-way copy. This settles the preceding one-shore question even with small planar components in the paired graph. An odd region without a singleton input supplies the pin. Requiring degree two everywhere in the paired graph removes that argument. The issued cycle test is at 3cf61fad.
 
+**Cycles of pairs.** [A permutation on triangles](branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) retains the SAT odds with every singleton target used exactly once. An inactive dummy is forced by pointing to its two conflicting neighbors in the same triangle. More restrictive promises would forbid these local targets or require a single cycle. Any new claim has to distinguish active directed cycles from their optional predecessors.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

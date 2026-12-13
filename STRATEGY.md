@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:41 UTC · Exclude the other exit
+
+[First-true paths through disjoint paired triangles](branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) use a separate contact for each test. An active arm forces its exit. Forbidding both exits together prevents extra partial paths even when an active step needs no predecessor. Missing this condition raised the toy count from 16 to 48. The remaining auxiliary choices give an exact common power of two.
+
 ## December 13, 05:35 UTC · Check the quantifier on a count circuit
 
 The [private embedding](branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) simulates one bounded algorithm by charging its coherent query mass on exceptional spans. A fixed measured file serving every possible address must handle even the exceptional spans. Charge the two requirements separately. The published noisy parity algorithm gives polynomial cost through a constant times $\log m\log\log m$ in the corresponding dimension.
