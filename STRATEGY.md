@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:51 UTC · Use the exceptions on the two shared profiles
+
+[When seven profiles agree in each of two boxes](branches/two-physical-holes-for-the-same-hall-vote.md), their two different favorites exchange roles at the shared inputs. [Lean](lean/HallVoteExceptions.lean) checks the two orders and forces their intersection down to the floor.
+
 ## December 13, 08:51 UTC · A required leaf at the sixth prism contact
 
 [The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) groups raw labels into squares, exhausts their three-label subsets and covers every third name exactly once. Reading the center separately from the first leaf recovers all seven path alternatives.

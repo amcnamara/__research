@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:51 UTC · The two favored Hall exits fit in opposite exception positions
+
+[Two choices of the physical voting hole](branches/two-physical-holes-for-the-same-hall-vote.md) admit either order of the two required reports. All equal-price descendants pass on each separate pair of boxes. The five-block run count remains between 27 and 28.
+
 ## December 13, 08:51 UTC · A required leaf at the sixth prism contact
 
 [The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) found 10,483 XOR ones in 26,035 labelled selections for both signs. The decision margin at $13/25$ exceeds $3/200$ at both endpoints after charging heat and a quarter of sampling error.

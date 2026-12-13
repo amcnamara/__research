@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:51 UTC · Join voting choices past the first price decrease
+
+[Both orders survive](branches/two-physical-holes-for-the-same-hall-vote.md) when changing the designated voting hole alone. Any extension needs common answers across other voters or a lower first mask. The comparisons do not give a full five-block selector.
+
 ## December 13, 08:51 UTC · A required leaf at the sixth prism contact
 
 [The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) excludes the shortcut of testing for any required orbit on the center and leaf cut. That would introduce $7776/26035$ error at the floor. The conditional counting transfer still needs the sampler.

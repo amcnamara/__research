@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two physical holes for the same Hall vote](../branches/two-physical-holes-for-the-same-hall-vote.md). Each shared profile is exceptional in one box. Both resulting orders pass all equal-price restrictions.
+
 [Passive-star audit](../branches/required-leaves-at-the-passive-prism-marker.md) checked the seven masses, both signs and the perturbed endpoints by direct labelled incidence conditioning.
 
 Family 040. [Two deletion orders on a switched Hall projection](../branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md). Both sets of high assignments can be disjoint until another triple is charged.
