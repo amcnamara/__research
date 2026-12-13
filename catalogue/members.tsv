@@ -13873,3 +13873,10 @@ experiments/check_the_terminal_link_of_a_numbered_bipartite_prism_chain.py	947
 lean/OppositeBipartitePrismPorts.lean	947
 decision/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker	947
 passage/a7e42b10f98ab826	947
+branches/three-changes-of-block-in-eleven-hall-runs.md	040
+lean/TwoFurtherHallSwitches.lean	040
+experiments/check_the_compulsory_stripes_in_eleven_hall_runs.py	040
+experiments/check_three_changes_of_block_in_eleven_hall_runs.py	040
+experiments/compare_all_positive_subsets_of_two_ordered_hall_blocks.cpp	040
+decision/three-changes-of-block-in-eleven-hall-runs	040
+passage/e332218d9c7bfac9	040

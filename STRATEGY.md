@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:27 UTC · Price the next two tag changes together
+
+For [two free Hall blocks](branches/three-changes-of-block-in-eleven-hall-runs.md), subtract the companion-only height from a whole slice while the chosen block keeps reporting. If this violates the local lower bound, one descendant leaves that block while it remains viable. Clearing the companion forces the return. [Lean](lean/TwoFurtherHallSwitches.lean) checks this step with the local price and ordering assumptions explicit.
+
 ## December 13, 06:26 UTC · Price both ends of the completion
 
 Grant [Narang's regular whole-count construction](https://arxiv.org/pdf/2610.38164#page=15). In the [marked comparison](branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) retaining two occupied endpoints changes only the last entry of the independent table by a relative factor $1-\delta_L$ with $\delta_L\le4^{-L}$. Charge all copied attachments before conditioning. The regular source then allows one direct chain or six chains per side position and the opposite tilt in the edge-deletion formula.
