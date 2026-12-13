@@ -26,6 +26,15 @@ def template(decorated):
 
 def emit(program, decorated, seed):
     """Return shuffled signed triples, frame, shuffled observed pairs, unobserved names."""
+    rows,pins,series = emit_series((program,),decorated,seed)
+    observations,tap = next(series)
+    return rows,pins,observations,tap
+
+
+def emit_series(programs, decorated, seed):
+    """Encode many programs on one signed file, exposing only observations and taps."""
+    programs = iter(programs)
+    program = next(programs)
     job = program.prism()
     graph, _ = triangle_rich_cubic(job.prism)
     n = len(graph)
@@ -62,17 +71,28 @@ def emit(program, decorated, seed):
     frame = rng.integers(0, 2, (3*n, 30), dtype=np.int8)
     frame[:, 0] ^= np.asarray((offsets[n:]+frame.sum(axis=1))%2, dtype=np.int8)
     pins = dict(zip(map(int, labels[n:].flat), map(int, frame.flat), strict=True))
-    observations = []
-    for u, v, z in job.checks:
-        rhs = int(z ^ offsets[u] ^ offsets[v])
-        observations.extend(((int(x), int(y)), rhs if i == 0 else 0)
-                            for i, (x, y) in enumerate(zip(labels[u], labels[v], strict=True)))
-    u, phase = job.probe
-    observations.extend(((int(labels[u, j]), int(labels[u, j+1])),
-                         int(phase ^ offsets[u]) if j == 0 else 0) for j in range(0, 28, 2))
-    tap = tuple(map(int, labels[u, 28:]))
-    rng.shuffle(observations)
-    observations = [(pair[::-1] if rng.integers(2) else pair, z) for pair, z in observations]
+
+    def measure(item):
+        observations = []
+        for u, v, z in item.checks:
+            rhs = int(z ^ offsets[u] ^ offsets[v])
+            observations.extend(((int(x), int(y)), rhs if i == 0 else 0)
+                                for i, (x, y) in enumerate(zip(labels[u], labels[v], strict=True)))
+        u, phase = item.probe
+        observations.extend(((int(labels[u, j]), int(labels[u, j+1])),
+                             int(phase ^ offsets[u]) if j == 0 else 0) for j in range(0, 28, 2))
+        tap = tuple(map(int, labels[u, 28:]))
+        rng.shuffle(observations)
+        return tuple((pair[::-1] if rng.integers(2) else pair, z) for pair, z in observations),tap
+
+    original = measure(job)
+
+    def series():
+        yield original
+        for other in programs:
+            if other.m != program.m:
+                raise ValueError("program sizes must agree on a common signed file")
+            yield measure(other.prism())
 
     # print_native on disjoint path-private names, with the original single anchor.
     result = np.empty((len(source)*len(form), 3), dtype=np.int32)
@@ -90,7 +110,7 @@ def emit(program, decorated, seed):
         result[first*len(form):first*len(form)+len(triples)] = np.take_along_axis(triples, order, 1)
     # Shuffle opaque records instead of copying individual Python triples.
     rng.shuffle(result.view("V12").ravel())
-    return result, pins, tuple(observations), tap
+    return result,pins,series()
 
 
 def panels(rows, batch=262144):
