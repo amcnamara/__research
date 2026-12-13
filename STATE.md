@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:46 UTC · One useful parity and one written link
+
+[The hidden support comparison](branches/learning-one-long-parity-at-a-colored-matching-boundary.md) gives a sharp sample and query tradeoff for the marker law. With $s$ uniform live boundary draws and $s\le m-10$, classical and coherent readers need order $2^{m-s}$ and $2^{(m-s)/2}$ exact parity counts respectively. One numbered link directly gives the answer. The broad physical sampler remains open.
+
 ## December 13, 04:45 UTC · Eighteen runs on two Hall blocks
 
 [The two-block optimum](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) at 9355e15e is exactly 18 positive runs, even for arbitrary returns and unconstrained negative outputs. A common restriction of all three residual products has 49 masks per block. Without the 36 restrictions from lower continuations a table passes all 32,568 strict comparisons. With them, an independent checker verifies 169,218 RUP additions ending in the empty clause. The shared inversion cost remains five.

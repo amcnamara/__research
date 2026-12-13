@@ -47,6 +47,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 04:46 UTC · Parity counts after independent samples
+
+The [one-link test](branches/learning-one-long-parity-at-a-colored-matching-boundary.md) closes the hidden-frequency comparison on the registered family. At $m+4$ independent live observations no count oracle is required. A stronger lower bound on proposals from written data must handle access to actual interior partners, including the one reporting the last output complement.
+
 ## December 13, 04:33 UTC · Scope of the projected distance obstruction
 
 [One-percent estimation](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) on a public order of the blocks would decide ordinary SAT on reached inputs. This leaves a fixed global variable-first order and a direct phase without a distance estimate open. For joint color parity, test access to a useful long Fourier coefficient against arbitrary adaptive parity queries, direct samples and the written graph.

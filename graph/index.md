@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Finding the useful long parity](../branches/learning-one-long-parity-at-a-colored-matching-boundary.md) on a connected three-cycle prism costs exponentially many parity queries even after seeing a linear fraction of the live boundary samples. A reader of one specified ordered link decides the sign. This limits the lower bound to the cut interface.
+
 Family 040. [The two-block Hall optimum](../branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) is 18 runs. [Closing missing rectangles](../branches/rectangle-closure-in-the-three-residual-hall-products.md) preserves the high-price comparison. A shared collinear triple with 36 continuation exclusions rules out 15 residual runs on every shape. The proof allows returns and arbitrary negative words.
 
 [Correcting a cubic SAT projection](../branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) uses the symmetric double-contraction identity and the original block constraints. Every pair marginal survives the correction. The signed original formulas give rank 899 on positions of full field degree alone, excluding the all-survivor fit. The rank-107 control still reaches the full budget.

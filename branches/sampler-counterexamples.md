@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Adaptive parity counts on a fixed cut](learning-one-long-parity-at-a-colored-matching-boundary.md) require order $2^{m-s}$ classical or $2^{(m-s)/2}$ coherent calls after $s\le m-10$ independent live observations of the right incidences. A single specified ordered prism link gives the sign and hence a quarter-accurate pair law. This connected example restricts only the cut messages.
+
 On the [four-common-neighbor comparison](testing-the-both-absent-marker-on-two-routed-prism-colors.md), the signed midpoint of the two-route range reader is about $0.388889$ on both 8,073-cell ordered programs. The two errors exceed $0.275$ before the negligible registered temperature change. Exact twin and pendant pruning also stops. The nine-cell numbered pair independently checks the two addresses and the common default, but both previous algorithms suffice there.
 
 The [middle calibration length](tuning-the-connected-prism-front-at-one-fixed-back-length.md) can be a missed input of the pressure reader on every sweep. A uniform independent subset supplies an extensive variance correction from below. Conditional means of the bipartite blocks leave extensive slack above. The interval covers both extreme odds at a central switch even when the contact is included.

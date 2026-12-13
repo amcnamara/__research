@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:46 UTC · Check the link that implements the parity
+
+A [right-side parity query](branches/learning-one-long-parity-at-a-colored-matching-boundary.md) has only one informative frequency on the new family. The inverse from the written program exposes the sign before any counts. Test measurement access and alternative joint summaries separately before charging a physical sampler for the frequency search.
+
 ## December 13, 04:45 UTC · Compare a finite table with its required continuations
 
 [Rechoosing early answers](branches/rectangle-closure-in-the-three-residual-hall-products.md) repairs the failure at 6ff6. [Three collinear punctures](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) expose the obstruction in every rectangle orientation. With a square of holes in the other block, at least one puncture must pay an extra run. Deleting a common companion edge until its price reaches zero is essential to this argument.

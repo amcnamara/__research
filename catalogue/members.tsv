@@ -13601,3 +13601,10 @@ branches/eighteen-hall-runs-when-either-block-can-be-revisited.md	040
 experiments/check_eighteen_hall_runs_on_two_ordered_blocks.py	040
 decision/testing-the-price-six-intersections-in-the-three-residual-hall-products	040
 passage/d440fdc9e71045e0	040
+experiments/hidden_walsh_query_on_the_colored_matched_prism.py	947
+experiments/check_hidden_walsh_queries_at_prism_colors.py	947
+experiments/check_one_numbered_prism_link_for_a_hidden_parity_sign.py	947
+lean/HiddenColorParityQueries.lean	947
+branches/learning-one-long-parity-at-a-colored-matching-boundary.md	947
+decision/price-guarded-long-parity-queries-after-sampling-colored-matching-incidences	947
+passage/6be278913ff116df	947
