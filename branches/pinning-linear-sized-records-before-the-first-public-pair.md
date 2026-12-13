@@ -1,5 +1,7 @@
 # Pinning linear-sized records before the first public pair
 
+[A circulation recovered from signed dependencies](a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md) produces the first public pair when even the best common absolute offset leaves a quarter of the rows to change. This needs control of the divergence lifts and makes no further hierarchy claim.
+
 A [previous comparison](a-first-public-pair-when-every-local-record-admits-integer-weights.md) survives every single constraint pin, but the contradiction fits on nine sites. Here a positive fraction of all sites can be inspected **jointly**, even after prescribing any surviving section on another set of that size.
 
 There are growing pairs of connected proper signed SAT formulas with the following properties.

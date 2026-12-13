@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:12 UTC · Recover the units before combining errors
+
+[Normalize the five values](branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md#from-signed-triples-to-unscaled-errors) in each recovered addition chart. Four-term dependencies yield stars with independent signs. If the signs fit and the rank is right, an integer flow with capacity two per direction supplies all offsets simultaneously. At degree four, prime 17 suffices for unique lifting.
+
 ## December 13, 22:11 UTC · Search the width left by rigid elimination
 
 [Center the residue and the total together](branches/which-single-integer-counts-can-exclude-a-demand-trial.md#elimination-with-a-recorded-lift). In the independent interval model every decisive scalar has at most thirteen units of variation from its group medians and weighted group widths. Eliminate rigid medians with recorded coefficients. Two lists of lengths six and seven cover the remaining search at arbitrary field rank.

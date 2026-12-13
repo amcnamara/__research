@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:12 UTC · When the nearest lift fails
+
+[At prime 13](branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md#why-the-prime-matters), nearest representatives on a true YES can sum to zero and still demand 45 across a cut of capacity 32. Trying the few ambiguous lifts works on these finite examples. A growing family with many coupled lift choices would test the next step in producing a public pair.
+
 ## December 13, 22:11 UTC · From a missing integer to a missing pair
 
 [The one-count search](branches/which-single-integer-counts-can-exclude-a-demand-trial.md) leaves the simultaneous test open. Can each single projection meet its required residue while the joint image misses the required lattice translate? Check the two-dimensional width constraint before treating a pair as more informative.

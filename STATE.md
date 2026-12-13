@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:12 UTC · A first public pair with many forced changes
+
+[Five allowed offsets](branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md) yield a deterministic pair producer on hidden circulation systems at prime 17 and above. At least a quarter of the rows in a growing positive family must depart from any common absolute offset. On the nearest negative input the only violating cut splits the graph in half.
+
 ## December 13, 22:11 UTC · Which single counts can exclude a marker
 
 [The median decomposition](branches/which-single-integer-counts-can-exclude-a-demand-trial.md) gives a polynomial search on independent signed intervals, even for coefficients varying within each group. On a growing example a common half mixture satisfies both centered field systems and every difference test. A single count using weights one and four excludes the opposite marker. Adding a site admits both marks.
