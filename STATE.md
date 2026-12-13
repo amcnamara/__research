@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:16 UTC · Condition the joint prime weights at a larger width
+
+[The joint prime audit](branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) raises the symmetric supported pin and test width to $\lfloor h/16\rfloor$ under the existing expansion assumption. At fixed prime 29 this gives a linear width on the original names.
+
 ## December 13, 22:13 UTC · Every complete assignment on paired public demands
 
 [The exact count and unranking](branches/all-placements-after-pairing-opposite-token-rows.md) now include all partner-compatible token placements and all free field and dummy choices. Each 347225-clause example gave a 2807-bit count. The checker scored five ranks per input, including different placements behind a single site pattern. The result applies to the paired source family.

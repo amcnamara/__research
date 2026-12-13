@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:16 UTC · Family 947. [The joint prime audit](../branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md). About 7 active minutes including one prior. ec41a6ef compared 5,926,068 pin and observation cells, 78,157 negative extensions and both 1,031,825-clause streams. 38c4ad1e gives the width calculation and the obstruction using scores 576 apart on only 564 differing positions.
+
 December 13, 22:12 UTC · Family 947. [Forced changes to middle planes](../branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md). About twelve active minutes including one on prior methods. Signed a7a79050, 830c7358, 7ea6e5ae and 2f87ed0d. Clean archives checked 8,388,608 unoriented cuts per input, 170,246 signed clauses per side, two actual compressed marks, four shortened checks and both smaller-prime counterexamples. The three preceding prime suites, Lean 4.19 trust zero and Markdown passed.
 
 December 13, 22:11 UTC · Family 947. [Decisive single counts](../branches/which-single-integer-counts-can-exclude-a-demand-trial.md), aa4df021, 408253fd, ed3b1bdd. Thirteen active minutes including one prior. Clean archive compared 823,228 lifts and 54,525 median calculations. Both opposite signs excluded at rank six and on a proper subset at rank two. At the released width both trials pass complete 2,925,786-clause base words. Larger counts use interval witnesses. Seven Lean 4.19 trust-zero checks.

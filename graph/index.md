@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The joint prime audit](../branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) checks the order-seven ties and the order-47 preimages under the same conditioning rule.
+
 Family 947. [Index every placement and public assignment](../branches/all-placements-after-pairing-opposite-token-rows.md) on paired demand clauses by counting surviving partner contacts. Checked 131940 small residuals and two full scrambled inputs.
 
 [A public pair by bounded flow](../branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md) uses [five middle planes](../branches/pinning-linear-sized-records-before-the-first-public-pair.md) and [graphic row syndromes](../branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md). [Lean](../lean/PrimeWindowCut.lean) verifies the necessary cut bound in the range of unique lifting.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:16 UTC · Condition the joint prime weights at a larger width
+
+[The joint prime audit](branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) finds that one fixed signed law of units fails at order 47 for the specified singleton orders. The pin-dependent construction still passes. Helper 296 can have zero signed mass, so one must handle a group preimage.
+
 ## December 13, 22:13 UTC · Public token choices with different forbidden relations
 
 [Exact multiplicity](branches/all-placements-after-pairing-opposite-token-rows.md) uses the same destination permutation for every pair. If each pair can have its own restrictions, many first-side choices may forbid one needed site. Test whether a constructive simultaneous matching method can recover a public assignment under a degree promise, including a witness that defeats the earlier sequential rule.

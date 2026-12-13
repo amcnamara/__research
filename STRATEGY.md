@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:16 UTC · Condition the joint prime weights at a larger width
+
+[The joint prime audit](branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md) uses the closure on the union of the two requests. Charge the pin sites once and choose a single positive extension for all signed and rational conditionals.
+
 ## December 13, 22:13 UTC · Delete contacts before counting single-side choices
 
 [A partial placement](branches/all-placements-after-pairing-opposite-token-rows.md#a-residual-count) leaves a matching of simultaneous forbidden contacts. Each contact meeting a surviving two-site hole must consume it entirely. Inclusion-exclusion followed by the two rook counts uses only a fixed number of type counts. This permits ranking both token assignments together.
