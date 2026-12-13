@@ -20,7 +20,7 @@ A port has one root of degree six and every other vertex of degree seven. Joinin
 | $L$ | 61 | 66,065,625 | 11,390,625 | $5/29$ |
 | $H$ | 43 | 195,112 | 79,507 | $(43/58)^3$ |
 
-* In a nine-clique remove two edges from the root and a matching on the six remaining vertices outside those three. The residual eight-vertex graph has the empty set, eight singleton sets and three independent pairs. With the root occupied there are three choices.
+* In a nine-clique remove two edges from the root and a matching on the six remaining vertices outside those three. This is the degree-seven instance of the odd-degree completion graph in [Narang, Section 2](https://arxiv.org/pdf/2610.38164#page=8), used there to preserve the independent-set optimum up to a known offset. We need the two full counts. The residual eight-vertex graph has the empty set, eight singleton sets and three independent pairs. With the root occupied there are three choices.
 * In a seven-clique keep one vertex as root. Attach one $M$ to each other vertex. The root ratio is $1/(1+6\cdot4/5)$.
 * Take three pairs of disjoint seven-cliques. In each pair distinguish one vertex in each clique and join the six other positions across the pair by a perfect matching. Connect one new root to the six distinguished vertices. With the root vacant one pair contributes $8^2-6$, and with it occupied $7^2-6$.
 
