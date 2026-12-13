@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:03 UTC · Four-edge cuts after the Petersen inverse
+
+[Six cap decisions](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) at `99386846` replace unpinned four-terminal pieces while preserving colorability. A free degree-four vertex can require an exterior recoloring on expansion. Two-odd-vertex residual components use ordinary flow. The [combined reader](experiments/four_port_marker_after_petersen_recovery.py) at `0fd61550` distinguishes three pairs of previously declined expansions up to 4,082 vertices. The 234-vertex pair passed through 57,219 signed clauses. Both signs of the smaller 18-vertex pair passed at 706,131 numbered services with 24 versus zero colorings. The exact expected-time two-bit draw still depends on an exact decision on the recovered class.
+
 ## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
 
 [Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) recovered the four weights directly at 39 and 1,155 flags. With the actual 80 levels even $1/4096$ heat leaves margin above $0.0006$ at the original cut. The coarse endpoints alone would lose this guarantee.

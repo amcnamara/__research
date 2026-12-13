@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:03 UTC · Check the base after reversing a coloring expansion
+
+Grant [six cap tests and the exterior path switch](branches/four-edge-cuts-at-the-coupled-coloring-marker.md#charge-the-residual-by-its-odd-vertices) on acquired four-edge shores. Count the odd vertices left after all valid replacements. Even a growing graph with no cyclic four-cut can reveal many of them after the [Petersen inverse](experiments/four_port_marker_after_petersen_recovery.py). Charge the cost of every closure decision. Further transfers should address the surviving cubic input or the cost of obtaining a useful reduction on that input.
+
 ## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
 
 [Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) uses $0.31534$ and 15 times the earlier trials at 80 final levels, replacing the 2,500 multiplier. A 66-level alternative uses $5^{14}$ fewer terminal copies per branch and 1,600 times the base trials.
