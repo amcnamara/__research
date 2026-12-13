@@ -1,0 +1,13 @@
+{
+  "id": "thirteen-units-of-variation-before-every-centered-residue-occurs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem fourteen (D h : Int) (hD : 14 ≤ D) :\n    ∃ j : Int, 0 ≤ j ∧ j ≤ D ∧ (2*j-D-h) % 15 = 0\ntheorem thirteen (j : Int) (hj : 0 ≤ j ∧ j ≤ 13) : (2*j-13) % 15 ≠ 0\ntheorem shrinkVariation (u v h : Int) (hu : 0 ≤ u) (hle : u ≤ v)\n    (hp : (v-u) % 2 = 0)\n    (gap : ∀ i : Int, 0 ≤ i → i ≤ v → (2*i-v-h)%15 ≠ 0) :\n    ∀ j : Int, 0 ≤ j → j ≤ u → (2*j-u-h)%15 ≠ 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-decisive-integer-when-several-projected-rows-survive-the-pool-test",
+    "captured_at": "2026-12-13T22:05:25+00:00",
+    "head": "3a8fa1a4484e8bd137c8144b41ec0129c593f3c4"
+  }
+}
