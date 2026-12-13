@@ -14105,3 +14105,9 @@ experiments/check_one_split_on_six_hall_pairs.py	040
 lean/OneSplitOnSixHallPairs.lean	040
 decision/one-complementary-split-on-six-hall-pairs	040
 passage/dc1237fa99db6e3c	040
+branches/one-missing-prefix-on-six-aligned-hall-pairs.md	040
+experiments/check_one_missing_prefix_on_six_aligned_hall_pairs.py	040
+lean/HallPartialDepartures.lean	040
+experiments/check_earlier_lifts_before_the_sixty_hall_corners.py	040
+decision/testing-the-missing-fourth-corner-before-six-aligned-hall-pairs	040
+passage/3695002601be0dc0	040

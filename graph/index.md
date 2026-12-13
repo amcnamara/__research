@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [One missing four-position prefix on six Hall pairs](../branches/one-missing-prefix-on-six-aligned-hall-pairs.md) suffices for the terminal lower bound. The original replies force at least 48 charged corners and the five-versus-six gate question stays open.
+
 [One Hall split](../branches/one-complementary-split-on-six-hall-pairs.md) gives a 27-run terminal corner from the seven-corner condition. Independent raw comparisons exclude every nonconstant class cut on all ten divisions.
 
 Family 947. [One viable route pair](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md) uses [the signed lock and fixed-core count](../branches/which-prism-guard-words-use-the-same-two-paths.md) and the [calibrated first replacement](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md). It gives unpadded amplification and a recovered exact rule on small core components.

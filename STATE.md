@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:46 UTC · One missing prefix can be tolerated
+
+[Sixty of sixty-four aligned corners](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) suffice for a 27-run remainder if the missing four extend one prefix. The actual preceding replies guarantee six losses on at least 48. A 372-input control admits eight omissions through the preceding comparison checks. The original full problem remains between 32 and 33.
+
 ## December 13, 07:44 UTC · Four partial assignments force the Hall loss
 
 [One split](branches/one-complementary-split-on-six-hall-pairs.md) verifies the 27-run bound on the full terminal box. Every one of 4,536 genuine nineteen-name choices can be lost at price four on an appropriate sign. Lean checked the reduction from the seven-corner hypotheses.

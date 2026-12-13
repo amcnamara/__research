@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:46 UTC · Intersect incompatible extensions before charging another Hall run
+
+[A partial profile with two differently named extensions](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) has a lower level than the maximum allowed there. Overlapping departures from an orientation force one common answer on such profiles. [Two axiom-free Lean lemmas](lean/HallPartialDepartures.lean) verify the path and favorite exclusions.
+
 ## December 13, 07:44 UTC · Use the side away from the tag
 
 [The four-input proof](branches/one-complementary-split-on-six-hall-pairs.md) takes two maximal partial assignments on each of two complementary triples. Choose the side away from the common tag and vary one differing coordinate against the other two positions of the tagged side. This removes the need to identify all ten splits before the loss.

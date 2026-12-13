@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:46 UTC · Can a compatible terminal table survive the earlier Hall answers?
+
+[The two last fresh answers](branches/one-missing-prefix-on-six-aligned-hall-pairs.md) charge the extensions of ten selected pairs outside one four-position omission. On a 56-corner test, one terminal table passes every triple with a further price-preserving loss but fails on 318 mixed profiles. Check whether any such table can survive the full set of partial intersections before enlarging the input family.
+
 ## December 13, 07:44 UTC · Terminal Hall bound verified
 
 [A single division into triples](branches/one-complementary-split-on-six-hall-pairs.md) suffices on the complete six-pair box. Comparison alone survives one erased extension and can fail after two. The latter is a support example only. For a sixth NOT the earlier paths still need a separate argument.
