@@ -13094,3 +13094,10 @@ experiments/check_mixed_signed_prism_block_ratios.py	947
 experiments/check_unate_readouts_of_two_unmeasured_prism_names.py	947
 decision/centered-correlations-on-two-signed-prism-gates	947
 passage/9826095a1b24ccc2	947
+branches/sampling-two-names-by-the-surviving-prism-syndromes.md	947
+experiments/shore_syndrome_intersections_on_numbered_sat_prisms.py	947
+experiments/check_ternary_shore_trajectories_on_signed_prisms.py	947
+experiments/check_shore_syndrome_intersections_on_numbered_sat_prisms.py	947
+experiments/check_thermal_correction_on_surviving_prism_shores.py	947
+decision/sampling-two-unmeasured-sat-names-by-surviving-shore-syndrome-intersections	947
+passage/85a0c375286daafe	947

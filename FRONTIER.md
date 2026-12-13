@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:29 UTC · Acquiring an order for the two-name distribution
+
+[Surviving prism syndromes](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) admit a width-two order despite extensive measurement rank. The disjoint physical matching enforces one parity on arbitrarily many old edges, so the signed comparison parser and the two earlier matching and conflict samplers decline. For the next test compare against every order of the restricted columns. Require a recovered tree with logarithmic intersection dimensions, both old-shore weights and actual named samples.
+
 ## December 13, 00:27 UTC · Acquiring weighted pairs
 
 The [two-gate test](branches/centered-correlations-on-two-signed-prism-gates.md) prices each isolated current sample and the mixed recursion on supplied tables. Seek the private gates, weights and sign conventions using only disjoint numbered measurements. A [twin-chain control](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md#how-many-monotone-current-observations-suffice-on-a-chain-of-twins) rules out a uniform scalar with fixed direction in one bias, even though the signs themselves give an immediate decoder.

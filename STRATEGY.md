@@ -1,5 +1,7 @@
 # Research strategy
 
+After the [two old shores](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) are fixed, compute syndrome differences on genuine fillings before pricing ranks. Sort repeated subspaces of the kernel together. Keep actual three-way multiplicities and the positive-temperature correction. A branching computation earns extra coverage if an acquired tree has small intersections and every linear order of those same alphabets is expensive.
+
 On [shared exact-one ports](branches/centered-correlations-on-two-signed-prism-gates.md), distinguish fitting one centered XOR from retaining every comparison in one positive current model. Sum private fillings first. Keep common endpoint orientations, activities and the scalar needed for each shore before applying the ratio recursion.
 
 For [arithmetic joins](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md), first eliminate affine private directions and record the boundary row space with its multiplicity. Use the centroid of the polar map, then test the full quadratic map on the idempotent projections. Identical polars can have nine or seven roots. When linear terms alone prevent splitting, measure both linear maps across each proposed cut.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The measured prism ground distribution](../branches/sampling-two-names-by-the-surviving-prism-syndromes.md) uses the original three-state fillings, affine lift and thermal correction. Grouping equal kernel projections controls the acquired syndrome intersections. A high-arity residual parity prevents signed-equality decomposition, and transposed rails make every direct error order expensive.
+
 The [centered two-gate law](../branches/centered-correlations-on-two-signed-prism-gates.md) uses the ground multiplicities from the guarded circuit. A positive current sampler works on one projected block. The five-port test excludes simultaneous products. The degree-weighted bound gives approximate counting and sampling for supplied pair tables of both signs. Family 947.
 
 The [shared SAT sign](../branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) combines reduced equations with their private multiplicities. Projectors of the full quadratic map recover factors after mixing the boundary and equation bases. An exact count and original witness give a constant-gap decision for logarithmic largest output dimension. Family 001.

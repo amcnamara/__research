@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:29 UTC · Two unobserved names at positive temperature
+
+[Restricting each measured edge to its three surviving fillings](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) gives an exact expected-polynomial sampler when the acquired syndrome width is logarithmic and at least one original ground survives. On a transposed prism grid, a single measured sign changes the limiting XOR probability from zero to one. Both layouts retain width two after grouping equal projections of the binary kernel. The full two-name problem remains open.
+
 ## December 13, 00:27 UTC · Two shared exact-one gates
 
 [Positive currents and signed tables](branches/centered-correlations-on-two-signed-prism-gates.md) give an exact sampler for one two-gate block. A single ferromagnetic product model fails to fit all 15 centered measurements under every port orientation on both numbered formats. A polynomial recursion handles supplied mixed pair tables at arbitrary degree with suitable unary ratios. Recovering that representation from the numbered data is the next constructive test. Both project objectives remain open.
