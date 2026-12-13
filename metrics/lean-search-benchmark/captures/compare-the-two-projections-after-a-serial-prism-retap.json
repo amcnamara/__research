@@ -1,0 +1,13 @@
+{
+  "id": "compare-the-two-projections-after-a-serial-prism-retap",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Bound a retargeted serial marker by counting injections into two families over a common finite context. For finite E,H,C, an injective E → C × (Fin B → Bool) × (Fin k → Fin 4) and an injective (C × (Fin k → Fin 6)) → H imply 2^p * (Fintype.card E + 1) ≤ Fintype.card H if E is nonempty and 2*(B+p+1) ≤ k. Need product and function-space cardinalities, the injective cardinality inequality, and natural power order after 4^2 * 2 ≤ 6^2.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/moving-the-two-unobserved-prism-names-to-a-serial-branch",
+    "captured_at": "2026-12-13T08:19:37+00:00",
+    "head": "185bc977f2363d3418a372a6c682900f4a40ba2a"
+  }
+}
