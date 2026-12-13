@@ -139,6 +139,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 06:25 UTC · Spread a protected comparison without its witness
+
+[Chain majorities](branches/the-protected-phase-on-uniform-reached-syndromes.md) give exponential accuracy up to an explicit min-entropy deficit. Price an ensemble of reached syndromes carrying a common forced SAT comparison. Keep preparation from the public description distinct from physically obtaining the state with at most the allowed prefix queries.
+
 ## December 13, 06:14 UTC · Which reached syndromes can direct decoding cover
 
 [Every trial on one surviving record](branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) can leave a wrong marked phase possible. Keep the same three-check compiler and compare uniform short errors, distinct reached syndromes and the targeted SAT instance. A trace estimate should allow a caller retaining an entangled reference.

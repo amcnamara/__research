@@ -13858,3 +13858,9 @@ experiments/check_different_companion_deletions_on_two_rooted_hall_blocks.py	040
 lean/DescendingHallCompanions.lean	040
 decision/testing-one-two-by-two-companion-beside-two-rooted-hall-blocks	040
 passage/f1e3fcdac723429d	040
+experiments/majority_on_uniform_reached_regular_syndromes.py	947
+experiments/check_majority_on_uniform_reached_regular_syndromes.py	947
+lean/ReachedSyndromeMass.lean	947
+branches/the-protected-phase-on-uniform-reached-syndromes.md	947
+decision/read-the-protected-phase-on-uniform-reached-cubic-syndromes	947
+passage/72a1628e4a588807	947

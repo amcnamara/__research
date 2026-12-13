@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:25 UTC · The typical regular syndrome
+
+[Counting distinct syndromes](branches/the-protected-phase-on-uniform-reached-syndromes.md) after compressing free auxiliary pairs gives a polynomial phase switch with trace error at most $2\cdot 2^{-0.0015N}$ for a syndrome min-entropy loss at most $0.03N$ bits. This includes a coherent reference. On systematic layouts a caller reveals a relative phase mistake at loss rate 0.03395880210… for this rule. The particular normalized SAT syndrome can still return the wrong answer.
+
 ## December 13, 06:22 UTC · The fifth Hall inversion on side ten
 
 [Two aligned doubles with smaller companions](branches/two-different-deletions-before-a-common-hall-restriction.md) require exactly $14+3m+t$ runs for $m$ independent two-by-two blocks and $t$ independent single cells. At $m=1,t=0$ one 32-input circuit attains 17 runs with five shared NOTs and 8,533 entries including opposite name rails. Both complete words passed 5,981,976 clauses apiece. Reusing the first word after the final change failed exactly clause 5,981,424.

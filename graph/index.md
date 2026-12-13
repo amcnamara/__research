@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The typical protected phase](../branches/the-protected-phase-on-uniform-reached-syndromes.md) is computable in polynomial time with error at most $2^{-0.033N}$ on uniform distinct reached syndromes. The simple decoder has a sharp threshold on systematic families. With a retained record and full disclosure a coherent caller can expose the error at min-entropy deficit about $0.03395880210N$.
+
 Family 040. [Two different deletions before a common Hall restriction](../branches/two-different-deletions-before-a-common-hall-restriction.md). The exact $14+3m+t$ price beside two ff77 roots reaches five NOTs at side ten. The product proof permits a different loss above each corner.
 
 Family 947. [Two constants in the signed guard](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) give the one-sixth threshold after [both prism splits](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md). The seven-use transfer multiplies only additional assignments. The opposing degree-five bound uses simultaneous moves and the original heat correction.

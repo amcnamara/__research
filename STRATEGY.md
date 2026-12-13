@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:25 UTC · How diffuse can the hard input be
+
+[The typical-case reader](branches/the-protected-phase-on-uniform-reached-syndromes.md) handles an exponentially broad range of weights per syndrome. To test a computational implication for any reader, place the chosen SAT comparison inside a syndrome distribution prepared without a witness. A detectable relative phase requires a reference with known value. Charge all randomness and spaces against the distinct reached set.
+
 ## December 13, 06:22 UTC · Keep a common restriction when earlier losses differ
 
 For the [two-by-two continuation](branches/two-different-deletions-before-a-common-hall-restriction.md), report 13 at mask 3 cannot lose a single common edge at price one below both predecessors 7 and 11. The simultaneous certificates occur in a 72-point partial table. Choose different losses leaving 5 and 10, then restrict 3 to the empty mask below both. [Lean](lean/DescendingHallCompanions.lean) verifies this rule, additive product closure and the descent under explicit grid hypotheses.
