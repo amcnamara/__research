@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Use one inactive distribution at five closed contacts](../branches/one-inactive-distribution-at-five-closed-prism-contacts.md), family 947. The mixed absence marker admits classical quarter accuracy. Interchanging the height of the first tree with that of the other four defeats a reader limited to the three-layer views.
+
 [Raw Hall comparison](../branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) isolated the 26 versus 27 comparison and the two opposite favorite requirements on the same triple. The previous universal refutation remains separate.
 
 Family 947. [Late serial searches](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) combine [the pool changes](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md), [an independent-set bound](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) and [late inspection](../branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md). One viability bit gives exact sampling on the original pair.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:14 UTC · Five contacts at a mixed marker
+
+[One inactive distribution](branches/one-inactive-distribution-at-five-closed-prism-contacts.md) gives a classical two-name sampler below 0.2493 total variation on one exceptional triangle at residual degree six. Up to five distinct surviving orbits meet the paths. Reading joint absence at a path and an orbit cancels one deletion. The earlier five-root implication still holds at the path-activation mark.
+
 ## December 13, 08:12 UTC · Two favorite reports on one terminal triple
 
 [Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) sustained the earlier equality used in the six-block lower bound. Of 200 tests passing on the specified 48 paid terminals alone, 36 require one favorite and four require its opposite once the earlier label is restored.

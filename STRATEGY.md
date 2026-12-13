@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:14 UTC · Compare the two ratios with one reference mass
+
+[Normalize the inactive weights](branches/one-inactive-distribution-at-five-closed-prism-contacts.md) by active mass or a default key. Subtract one from occupation odds before rescaling each term. Its sign controls the change of both ratios with one inequality. Using only radius-three induced views can cost over a half in diameter. The guarantee uses ordered neighborhoods through depth thirteen.
+
 ## December 13, 08:12 UTC · Two favorite reports on one terminal triple
 
 [Raw Hall comparison](branches/two-favorite-hall-reports-for-the-same-terminal-triple.md) found that a wholly unpaid terminal test can forbid its virtual label. Enforce legality only when a paid extension enters. Compare both lower settings to the earlier intersection, since they can be incomparable.

@@ -337,7 +337,7 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Four surviving contacts.** [Cancel common vacancies](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) before summing over the opposite sector. Three layers settle path-determined marks at degree six. For a mixed tap split the inactive case according to the actual closed flag, allowing a different suffix to have already forbidden it.
 
-**Mixed contact.** [All inactive suffixes carry weight](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) even when a second meeting has already forced the orbit vacant. Four contacts suffice. The earlier five-contact obstruction measures path activation alone. The same threshold for a mixed event would require a new comparison.
+**Mixed contact.** [All inactive suffixes carry weight](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) even when a second meeting has already forced the orbit vacant. Four contacts suffice. The earlier five-contact obstruction measures path activation alone. [The five-contact bound](branches/one-inactive-distribution-at-five-closed-prism-contacts.md) now gives error below 0.2493 for the mixed event. The proof cancels the marked vacancy and keeps the two inactive sums on one set of weights. A tap between two closed orbits needs a separate estimate.
 
 **Forced matching exchanges.** [Pin the mark before looking for a trade](branches/switching-a-forced-part-of-a-three-color-prism-matching.md). A local change in one direction supplies a classical quarter-error coin. When no fixed forced exchange works, a choice among replacements indexed by a few exterior labels would need disjoint images, or a charge for overlap.
 

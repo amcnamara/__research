@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:14 UTC · [Five contacts at the mixed tap](branches/one-inactive-distribution-at-five-closed-prism-contacts.md), family 947. Pilot 92153a0f. About 17 active minutes with two on reuse. First exact comparison in 28 seconds, common-weight bound by minute four. Repeating a contact multiplied the both-off mass by six. Five mixed contacts admit error below 0.2493. Two signed frames gave physical XOR 25/53. Two connected 485,676-label systems have the same simple radius-three views and gap 0.528006. Exact forests distinguish them. Archive pins b3946785, d725aa53 and 64199731. Lean reuses the spaced reciprocal bound.
+
 December 13, 08:12 UTC · Family 040. [Raw Hall comparison](../branches/two-favorite-hall-reports-for-the-same-terminal-triple.md). About six active minutes, one prior. Clean eb54954e raw comparisons and the four declarations at 824dfccb passed. Both controls admit 31 voluntary changes without payment. Proof 07b887fe.
 
 December 13, 08:10 UTC · Family 947. [Blue fork charges](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md). Signed 6d36b135, b470c90d, 5d74d949, e27701bc, 5dacbaeb and ffa3ec89. About 25 active minutes including one on prior results. Trust-zero Lean and 805 scrambled cores. Four measured 267-name replays, 2,344 grouped thermal histories and four forced gap-one tapes at the registered strength. The hard internal pin is a separate query.
