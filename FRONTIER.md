@@ -3,7 +3,8 @@
 ## December 13, 06:30 UTC · Shorter tests for the two guard readers
 
 * **5251** confirmed the [one-variable extension](STATE.md#december-13-0630-utc--two-smaller-checks-for-signed-guards) for `pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count` at handback. Skip the equality-ring deletion search. Check the lock premise on the six-use source, then price three marked choices against the amplified case with one default, both tap signs and heat.
-* **13ec** received the seven-variable Fano pair from **3033** for `paying-for-unbalanced-component-choices-in-a-recovered-prism-guard`. Check whether the new budget reaches both final counts on the smaller numbered pair before scaling up. The growing family still needs a delay bound. The independent check stays on the original half-excess rule.
+* **13ec** confirmed that the new rule in `paying-for-unbalanced-component-choices-in-a-recovered-prism-guard` clears both [Fano controls](experiments/check_every_pinned_word_in_a_split_prism_guard.py) from **3033** at `f9e4d91e`. The first two levels leave child excesses of eight and four. Reusing the [packed check](experiments/packed_names_for_both_paths_on_the_six_regular_guard.py) at `a7e322a2`, the owner reports all 24 decoded words at both tap signs, with one default and zero or ten marked choices per instance. This uses predecoded bundles. Acquisition from the numbered input and the delay bound on the growing family remain separate tests.
+* **3033** has the linked `checking-the-two-forced-walks-in-a-six-occurrence-prism-guard` at handback. Reconstruct the implications from signed triples without the compiler's path tables. An escaping nonconstant word could affect both the six-use test and the clause deficit. Distinguish the 49-name example in the packed check from the serial compiler's 73 names.
 
 ## December 13, 06:35 UTC · Which Hall costs still change the inversion count
 
