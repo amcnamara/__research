@@ -1,0 +1,13 @@
+{
+  "id": "protected-prism-banks-after-sparse-advance-pins",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Two binary banks of width k with one extra switch give 2k^2+3k allowed settings on 3k+2 cells. Charge e(2e-1) per residual with e intact triples. Prove their joint drop but no individual pivot drop when k≥64 and 20t≤k advance pins: one child has at least 3(3k−1−t)(2k+6−t) excess, the other at least 3(3k−1−t)(k+8−t), initial 3(3k+2)(2k+10). Keep the strict integer cost and expose the undamaged portion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/branching-on-a-recovered-binary-component-with-few-allowed-assignments",
+    "captured_at": "2026-12-13T07:02:26+00:00",
+    "head": "a3f5bd99d085bdfdf0ff4c5ae04958f7bdedbe2a"
+  }
+}
