@@ -386,3 +386,40 @@ class PackedReader:
         law.uncut = 0
         return SimpleNamespace(spins=law, sites=len(self.native.sites), gauge=gauge,
                                fixed_word=fixed, nodes=self.nodes, bundle_sites=self.bundle_sites)
+
+
+def repair(reader, model, named):
+    """Keep the taps and every spin. Align one side of each whole-bundle comparison.
+
+    This is a deterministic verifier control, not a sample with the original law.
+    Input named must be an actual exterior returned by the model.
+    """
+    native, fiber = reader.native, model.fiber
+    raw = np.unpackbits(np.frombuffer(named.to_bytes((len(native.sites)+7)//8, "little"),
+                                     dtype=np.uint8), bitorder="little")
+    exterior = native.source[native.order, 1:].reshape(-1,60)
+    signs = np.zeros(len(native.sites),dtype=np.uint8)
+    np.bitwise_or.at(signs,native.ext.ravel(),np.where(exterior<0,2,1).astype(np.uint8).ravel())
+    result = raw.copy()
+
+    def align(i):
+        sites = np.asarray(fiber.bundles[i])
+        values = signs[sites]
+        mixed = np.flatnonzero(values == 3)
+        if len(mixed)>1:
+            raise ValueError("multiple mixed-sign names")
+        pivot = sites[mixed[0] if len(mixed) else 0]
+        result[sites] = (values==2)
+        result[pivot] ^= np.bitwise_xor.reduce(result[sites]^raw[sites])
+
+    for i in fiber.singles:
+        align(i)
+    for i, entries in fiber.pairs.items():
+        align(i)
+        for a,b,t in entries:
+            result[b] = int(result[a]) ^ t
+    # The bundle containing both output names has not changed at any lane.
+    blocks = np.asarray(fiber.bundles)
+    if np.bitwise_xor.reduce((result^raw)[blocks],axis=1).any():
+        raise ArithmeticError("changed spin")
+    return to_int(result)
