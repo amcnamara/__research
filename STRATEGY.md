@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:45 UTC · Check which equations survive integer averaging
+
+[One extra tuple](branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md#two-certificates-on-one-untouched-table) makes every triple of point marginals attainable by signed integer weights within the positive LP support. Jointly testing six recovered tables on nine sites detects this contradiction. The number of occurrences still identifies the appropriate restriction for constructing the YES word.
+
 ## December 13, 21:42 UTC · Probe a pivot before filtering the real totals
 
 [Reverse all other weights one at a time](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md#the-sweep). A change of two in the difference of the two pivot maxima detects a rigid pool. At that change a second flip identifies each other member and its polarity. For this support law the integer endpoint is exact even though extra interior integers can pass the Gram relaxation.

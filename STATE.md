@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:45 UTC · Equal signed pairs and opposite satisfiability
+
+[An extra triple on every addition plane](branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) lets both formulas pass CLAP and its stronger integer pruning at every recovered record, including every unary choice. The original Boolean clauses retain all projected pins. Cleaning the same tables still produces a verified address pair on the promised YES.
+
 ## December 13, 21:42 UTC · Both fields can split the same rigid pools
 
 [Integer maxima on the real screen](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) give the rigid partition and its relative signs. With six 120-site rigid pools on 853 sites the recovered groups restore the common count. The old restriction erases all order-five rows and direct column propagation proposes an incompatible direction. When token lists are available their separate components can also recover these groups.

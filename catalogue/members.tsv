@@ -15001,3 +15001,9 @@ lean/RigidSiteSlope.lean	947
 branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md	947
 decision/read-rigid-demand-groups-from-the-maximum-gram-total	947
 passage/be0a1cc69ef3b1e6	947
+branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md	947
+experiments/check_public_pairs_when_integer_weights_extend_every_local_record.py	947
+experiments/integer_weights_after_pinning_a_public_prime_table.py	947
+lean/DamagedPrimeTables.lean	947
+decision/testing-unrestricted-integer-pins-after-every-public-table-is-damaged	947
+passage/80b7e47ff8f96d2d	947

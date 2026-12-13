@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:45 UTC · Joint tests beyond one pinned record
+
+[The nine-site comparison](branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md#what-still-works) uses commuting translations. A stronger public test would keep a recoverable YES word and a genuine NO after small joint consistency checks, even when no short cycle displays the contradiction. The all-input producer remains open.
+
 ## December 13, 21:42 UTC · Several nonrigid pools
 
 [The rigid test](branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) needs a jump of two. If the upper and lower capacities differ, the pivot can have a whole interval of intermediate slopes. Test whether a deterministic starting order leaves that interval. Compare the already available orientation from token lists or large known groups.

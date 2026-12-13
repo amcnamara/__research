@@ -1,5 +1,7 @@
 # Additive labels from three partial shifts on public clauses
 
+[When every table has one additional record](a-first-public-pair-when-every-local-record-admits-integer-weights.md), the recovered field still yields the first public pair but the stronger constraint-pinned CLAP comparison accepts both formulas. The two raw inputs have the same signed pair counts.
+
 The two signed endpoints can be produced on a growing class of proper SAT inputs with **unbounded prime alphabets**, despite independent arbitrary renamings of their letters. Each local table can have only three allowed records per letter. Even two arbitrary missing exclusions per such table are harmless. The recovery uses neither a typed alphabet nor a proposed address.
 
 Grant the [numbered demand solver](one-numbered-demand-support-in-two-independent-eliminations.md#recovering-the-two-rows) at c0ed6528. It already discovers groups, orders symbols by a cycle from two slices of a full prime addition table, and fits the equations. Grant also [elimination with known digits](mixed-characteristic-masks-of-live-trits.md) at 4984590c and the [signed trit solver](signed-ternary-words-when-neither-public-switch-setting-propagates.md). Here **no pair of slices need even supply two points of a translation**. The new step is to recover the field and digits when complete slices are unavailable. The subsequent linear solve is ordinary elimination.
