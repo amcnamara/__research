@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:23 UTC · Charge the occupation that survives the full restriction
+
+[Keep all three suffixes](branches/seven-prism-contacts-with-one-target-untouched.md) on the path beside the forced-vacancy contacts. Each can still contain the missed target. The two distinct boundary choices and their endpoint occupations give five classes. Their calibrated XOR means differ by over 0.50435. Test the remaining placement with both targets out of reach using the same weights in both occupied sectors.
+
 ## December 13, 19:20 UTC · Separate viable starts from their true weight
 
 [Project the two starts of each blue fork](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md#decide-existence-from-the-received-clauses) before invoking the signed affine intersection test. For positive clauses and disjoint exclusions, both-zero starts may be promoted for feasibility. The sampler must still scan all original masks, including those with both starts zero, and pay the exact conditioned count. The resulting pair has the original law on accepted cases.

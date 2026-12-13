@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Measure a pair with one untouched target at seven prism contacts](../branches/seven-prism-contacts-with-one-target-untouched.md), family 947. A free tail permits three distinct active choices. Including the surviving endpoint occupations recovers the relative counting comparison at degree six. A quantum quarter sampler is equivalent to NP containment in BQP.
+
 [Mixed fork starts](../branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) add an acquired witness to the [exact merged pair](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md). The [periodic parity lemma](../lean/MixedForkTorus.lean) forces the checkerboard over the entire family. Recovery keeps all private multiplicities and leaves the independent default unchanged.
 
 Family 040. [One-sided Hall switches and the eighteen guard families](../branches/one-sided-hall-switches-and-the-eighteen-guard-families.md). Substitution excludes the earlier retained levels. Each guard family has a separate named omission table.

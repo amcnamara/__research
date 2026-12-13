@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:23 UTC · A seventh contact with one free target
+
+[Three legal suffix lengths](branches/seven-prism-contacts-with-one-target-untouched.md) give a gap above half at the deep comparison odds while one of the two marked orbits stays untouched. For these paired triangles with closed degree at most six, a uniform quantum polynomial quarter draw on the seven-contact promise with at least one missed target exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. The same holds for XOR. Six such contacts have a classical sampler. The quantum sampler and both project objectives remain open.
+
 ## December 13, 19:20 UTC · Mixed starts recovered after a serial cycle merge
 
 [The signed replay](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) counts 717,120 nonconstant words versus zero on the two 141-primary service inputs when the private start at 74 must be high. Both uniform trials miss. On the 11,439-name signed test the largest simplified component still has 576 names. Eliminating occurrences reveals seventeen affine constraints, giving a complete primary word with a 1,307-bit group mass or proving absence. Reuse the exact original pair sampler with that credit.

@@ -14469,3 +14469,10 @@ experiments/check_mixed_fork_starts_on_merged_prism_guards.py	947
 lean/MixedForkTorus.lean	947
 decision/recovering-a-mixed-fork-start-after-the-serial-prism-cycle-merge	947
 passage/e9a73d8bf9e37f2c	947
+branches/seven-prism-contacts-with-one-target-untouched.md	947
+experiments/seven_prism_contacts_with_one_target_untouched.py	947
+experiments/check_seven_prism_contacts_with_one_target_untouched.py	947
+experiments/check_one_free_target_at_a_numbered_seven_contact_prism.py	947
+lean/OneFreePrismEndpoint.lean	947
+decision/seven-prism-contacts-with-one-target-untouched	947
+passage/23d065ffcd53a321	947
