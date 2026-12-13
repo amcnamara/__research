@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:21 UTC · Replace the free-segment rank test by four power sums
+
+[The diagonal of the encoded tensor](branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) retains just the encoded diagonals. If every low argument yielded only low bits, iterated squaring would restrict the four odd power sums of a four-position change. Short primitive elements and a Vandermonde matrix contradict the growing supply of changes. A quartic inversion tests the actual sizes independently.
+
 ## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
 
 [The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) uses one polynomial per list deletion to verify necessity. On this biclique a uniform draw away from the shared center has sharp worst-case success $8/62$ against quadratic tests.

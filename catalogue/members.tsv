@@ -15142,3 +15142,10 @@ branches/which-public-filter-is-lost-by-deleting-a-listed-word.md	947
 experiments/check_all_free_bits_and_saturating_quadratic_tests.py	947
 decision/which-public-filter-is-lost-by-deleting-a-listed-word	947
 passage/1123fae7cabd16e3	947
+branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md	947
+experiments/four_changed_labels_in_two_binary_field_charts.py	947
+experiments/one_diagonal_for_a_hidden_binary_modulus.py	947
+experiments/check_the_charge_modulus_after_an_arbitrary_label_permutation.py	947
+lean/TwoModuliDegree.lean	947
+decision/selecting-a-normalized-charge-layout-without-a-supplied-modulus	947
+passage/4259ac75e321f740	947

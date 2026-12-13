@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An affine bit at a field point and its square](../branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) fixes the encoder after arbitrary permutations of charge labels for every sufficiently large growing input. The actual first moduli pass the separate four-position test.
+
 [The indexed filter audit](../branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) tracks the test lost with each deleted word and both possible free-bit branches.
 
 [Two local matching choices can agree in law across incompatible projections](../branches/testing-two-local-matching-choices-against-both-public-residue-systems.md), family 947. On the signed source both primes have solutions realizing every local permutation with equal weight. Every pair of projection solutions on hard negatives still disagrees on a linear number of common names. The reduction uses exact cubic regularization.

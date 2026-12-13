@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:21 UTC · An unknown field modulus at the numbered entrance
+
+[Two values on the repeated diagonal](branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) identify the irreducible for all sufficiently large growing charge systems after every pre-encoding permutation. Separate quartic counts cover every such order at the first moduli for 13, 14 and 43 sites. The ordered outer assembly is still used. A bounded exception can use a full certificate or a finite, exponentially costly cube search for the marker.
+
 ## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
 
 [The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) checks all 124 restrictions in the five-by-five biclique. Each listed word is the only listed hit of some quadratic condition. Both signed files admitted 44 complete words.

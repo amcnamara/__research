@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:21 UTC · The zero-padding and modulus boundary
+
+[At the certified sizes](branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) a receiver obtains the same signed sum using only unit masks at diagonal cells and a scalar inverse. Competing shorter descriptions discard only zero forms. Ties among genuinely different proposals at bounded exceptional sizes can still require a marker test. Arbitrarily shuffling the final physical rows is outside this claim.
+
 ## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
 
 [The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) grants the separate task of acquiring a hidden base among mixed rows. The free-bit test uses the known base at each restriction and the numbered indexed reader on both actual gate prints.
