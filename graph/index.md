@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Two additional probes](../branches/which-local-probes-refute-a-binary-guard-switch.md) refute each wrong switch using thirty cell clauses. Independent component tables verify the simultaneous price, disappeared bits and signed prefixes.
+
 Family 040. [A second equal-price deletion forces 27 remaining runs on six paired punctures](../branches/a-second-change-at-price-four-on-six-hall-blocks.md). The result excludes the 729-point relaxation, with the preceding losses still open.
 
 Family 947. [The logarithmic deficit](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) uses [the six-use path construction](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) and [independent changes of a given size](../branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md). The two signed rails realize arbitrary conflict graphs of maximum degree five at sufficiently large dimensions.

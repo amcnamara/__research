@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 07:28 UTC · Family 947. [Signed switch audit](../branches/which-local-probes-refute-a-binary-guard-switch.md). About twelve active minutes including one on prior work. A clean archive tested 1,275 pins and prefixes, 3,138 single extra signs, both branches after two different attacks at width 64 and the old and new readers. Lean 4.19 checked the unit lemma at trust zero. The audit starts at the primary rows.
+
 December 13, 07:23 UTC · Family 947. [The bounded-degree comparison](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md). Signed a813d279, 6997d1a4, c28c527e and 824989c5. About 16 active minutes including one on related bounds. The archive passed six trust-zero axiom checks, 810 small inputs, 209 graph pairs, 240 prescribed dimensions and 68 predecoded representatives across both signed taps. The 133-name counts were 14 and 677,117,966. The earlier ordered reader already certifies 14.
 
 December 13, 07:15 UTC · Family 947. [Checking lines and complete shift schedules](../branches/which-affine-syndrome-shifts-fit-the-printed-checks.md). About ten active minutes including one on prior work. Signed replays checked 768 complete small tables, all hash arguments of two field-size lines at order fourteen, five loss rates and both signs on 5,691,824 ternary rows in total. Full growing printer size was bounded algebraically.

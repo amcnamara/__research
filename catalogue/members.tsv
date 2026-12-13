@@ -14049,3 +14049,9 @@ experiments/check_the_second_equal_price_change_on_six_hall_blocks.py	040
 lean/HallBinaryPairs.lean	040
 decision/testing-a-second-change-at-equal-price-on-six-free-hall-blocks	040
 passage/9a57d5589a93d39f	040
+branches/which-local-probes-refute-a-binary-guard-switch.md	947
+experiments/refuting_a_prism_switch_with_two_residual_bits.py	947
+experiments/check_live_cells_at_the_binary_prism_branch.py	947
+lean/TwoProbesInsideAPrismGuard.lean	947
+decision/which-local-probes-refute-a-binary-guard-switch	947
+passage/bbfe9fd1228f05b2	947

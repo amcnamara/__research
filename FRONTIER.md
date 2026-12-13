@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:28 UTC · Which obligations survive local probes?
+
+[Two further bits](branches/which-local-probes-refute-a-binary-guard-switch.md) suffice to expose the wrong switch values on the first two-bank family, with no ordering supplied. One more bit fails everywhere. This leaves open the case of many genuinely different residual effects.
+
 ## December 13, 07:24 UTC · Can six earlier moves be charged simultaneously?
 
 [Every full box of six aligned pairs](branches/a-second-change-at-price-four-on-six-hall-blocks.md) costs at least 27 runs at a corner. Four changes follow from the earlier estimate. Test whether the last two can always be charged or whether an exceptional profile can stay one level higher. Compare all compatible partial assignments before applying a full-box lower bound.

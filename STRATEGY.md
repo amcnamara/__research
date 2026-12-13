@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:28 UTC · Separate the trial from its price
+
+[Both banks](branches/which-local-probes-refute-a-binary-guard-switch.md) resist the individual split rule after unit propagation. Trying two additional endpoints before committing to a split learns the switches directly and preserves arbitrary caller pins. Test future branch examples after granting such local refutations.
+
 ## December 13, 07:24 UTC · Use both assignments when swapping positions between triples
 
 [The projection argument](branches/a-second-change-at-price-four-on-six-hall-blocks.md) works on seven of eight corners. This forces at least two maximal assignments per triple. Vary one shared coordinate to carry the answer to a new split. Every split then agrees with six out of ten, including itself. [Lean](lean/HallBinaryPairs.lean) verifies the connectivity and counting lemmas.

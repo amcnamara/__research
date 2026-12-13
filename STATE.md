@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:28 UTC · Two additional probes settle the binary switches
+
+[Local unit tests](branches/which-local-probes-refute-a-binary-guard-switch.md) agree with the joint reader on 1,275 signed extensions. Every one of the 4,096 settings of disappeared bits survives over a single marked word. At width 64, even 1,331 correct exposures can leave both children too expensive. Lean checked the two-probe conflict without axioms.
+
 ## December 13, 07:24 UTC · A second deletion rules out every complete 26-run box
 
 [The six aligned pairs](branches/a-second-change-at-price-four-on-six-hall-blocks.md) require at least 27 remaining runs in some corner. Each of two real continuations defeats the previous 729-point table on sixteen profiles whose pair projections are complete. Both new words pass all 18,197,336 clauses. The earlier six-block problem still lies between 32 and 33.
