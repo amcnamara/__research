@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Without the arm assignment](testing-exclusive-occupation-of-two-remote-prism-hubs.md#comparisons-and-the-missing-implication), substituting certain vacancy when the hub occurs predicts .612094 instead of .940487 on a connected 15-vertex weighted graph. The two signs miss by .32839 even with the exact conditional input to that formula. This leaves other readers open.
+
 [Two merged first-class slots](a-single-merged-cycle-at-the-original-serial-prism-tap.md#literal-checks) exclude every nonconstant word on the contradictory 141-name control. The original viability certificate cannot be carried through the swap. On the repeated control the positive-start and negative-start tests retain 864,576 and 717,120 nonconstant words. The 147,456 words with both starts zero explain the difference.
 
 [One release bit](choosing-the-selectors-before-private-prism-guard-pins.md#a-single-private-release) changes the universal selector table to ternary OR with all pair projections still full. The two-cell example has 8,879 complete words. In the four-cell binary example one literal moves the count from zero to 119,570. Each tap sign passed the predecoded checks.

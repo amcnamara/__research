@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:43 UTC · Use one denominator for both inserted hubs
+
+[Inclusion and exclusion](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) bounds the two active probabilities together. When a hub forces every outside neighbor of one endpoint absent, combine the bound with a single remaining hub calculation on that arm. This lowers the width certificate at the opposite private arms from .505325 to .495771.
+
 ## December 13, 08:42 UTC · Restore the six-cycle before charging the marker
 
 [Undo the unique last-to-first transposition](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md#recover-the-missing-equality) and keep the merged labels equal. Evaluate the two constants separately. An accepted prefix of the signed guard is always true, so each tested signal on a solution depends on at most three primary values. At a surviving core, preserving the equality costs at most 38 bits of lock and pool choices.

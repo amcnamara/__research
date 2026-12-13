@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:43 UTC · One extra contact without a hub edge
+
+[The exclusive calculation](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) removes the joint occupied state. [Independent twins](branches/conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md) combine all three nonempty states. A single private neighbor on only one side makes their weights depend on its occupancy. Check whether the joint vacancy bound still suffices and distinguish a child of the marker from a more distant contact.
+
 ## December 13, 08:41 UTC · The second switch at a serial prism cell
 
 [Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) found a failed clause on names 196 to 198 if the next pool site is retained. Clearing the neighboring sites restores the map for every tested exterior. This changes the size of the marker reduction. Efficient acquisition of the two-name law remains open.

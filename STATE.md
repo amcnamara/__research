@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:43 UTC · Adding the edge between the two distant prism hubs
+
+[The two exclusive occupations](branches/testing-exclusive-occupation-of-two-remote-prism-hubs.md) give a classical quarter draw on the earlier count comparison with that single extra edge. Each unit endpoint must have its outside neighbors covered by its assigned hub, with the other unit degrees capped at six. The 504 cases include crossed and shared contacts. The largest certified width is below .496779. The result leaves adjacency alone and the project objectives open.
+
 ## December 13, 08:42 UTC · A single transposition tests which serial assignments survive
 
 [With the original addresses and all fourteen local comparisons](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md), exchanging two successor images changes sixty named pairs. It imposes a single equality. Retaining zero, one or both constant words gives sharp joint errors $1/2,1/4,1/6$ respectively. Any inverse-polynomial improvement by a uniform quantum sampler decides SAT in BQP. The edit creates one six-cycle. If any nonconstant word survives, exponentially many still do.
