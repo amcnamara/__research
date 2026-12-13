@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Expose a mixed condition by an odd sum of rejected points](../branches/reading-a-mixed-public-equation-from-affine-support-identities.md). A cubic identity cancels across the intermediate points, even when their assignments violate the base. A polynomial-size calculation on public rows recovers a usable equation for the binary witness search.
+
 Family 947. [List every filter mask of fixed identity rank](../branches/short-lists-of-hidden-equations-from-affine-identities.md). An evaluation avoids the outside factors. Only one of five masks gave a word on each signed product test.
 
 [A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) independently slices the 648 triples at each first count and verifies both placements on both signings.

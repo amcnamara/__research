@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:34 UTC · Long sums expose a public condition
+
+[The affine support of a product](branches/reading-a-mixed-public-equation-from-affine-support-identities.md) gives a cubic calculation recovering the hidden output functional if any accepted word lies in the affine hull of the rejected base words. The computation uses no supplied examples. Odd cycles need arbitrarily long sums for that criterion. Signed 4,604-clause controls at growing rank gave words and a first verified pair by the existing split. Pure product presentations can defeat the separating calculation.
+
 ## December 13, 22:34 UTC · List a mixed filter at fixed rank
 
 [A projected list](branches/short-lists-of-hidden-equations-from-affine-identities.md) recovers one hidden equation whenever rejected base points miss at most a fixed number of affine dimensions. One of five masks gave a true solution on each of two signed tests where the rejected affine span contains no accepted point.

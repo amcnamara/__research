@@ -1,5 +1,7 @@
 # Research strategy
 
+[Multiply two evaluations by a polar column](branches/reading-a-mixed-public-equation-from-affine-support-identities.md#a-linear-consequence-from-an-arbitrary-odd-sum). The identities on row selectors telescope along any odd sum of rejected assignments ending in a genuine word. Linear elimination on supports of size at most three suffices irrespective of the number of summands. Other methods can still find words when this calculation has no mask.
+
 ## December 13, 22:34 UTC · List a mixed filter at fixed rank
 
 [Compress affine identities by field evaluation](branches/short-lists-of-hidden-equations-from-affine-identities.md#a-separating-evaluation). Guess each small image, solve its linear constraints and keep masks of bounded rank. Some evaluation separates the annihilating factors outside each target space. At fixed rank the remaining kernel then has bounded dimension.

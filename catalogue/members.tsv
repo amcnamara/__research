@@ -15205,3 +15205,9 @@ experiments/checking_projection_collisions_against_an_affine_rank_oracle.py	947
 lean/ProjectedAffineMask.lean	947
 decision/listing-hidden-filter-masks-from-bounded-rank-affine-identities	947
 passage/77b90ab5dc3b4e80	947
+branches/reading-a-mixed-public-equation-from-affine-support-identities.md	947
+experiments/separating_a_public_equation_by_affine_closure_of_its_support.py	947
+experiments/checking_public_row_products_against_rejected_cycle_sums.py	947
+lean/AffineSupportFromPairsOfRejectedWords.lean	947
+decision/separating-a-mixed-public-condition-by-triple-sums-of-rejected-words	947
+passage/e4cb94b72622520b	947

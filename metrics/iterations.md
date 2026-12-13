@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:34 UTC · Family 947. [Affine support over arbitrary odd sums](../branches/reading-a-mixed-public-equation-from-affine-support-identities.md) at da4767e8 and 7d2850a5. About eight active minutes including one on prior work. Checked 1,280 row selections and 404 affine supports, growing masks through length 401 and verified words through 113 rows on those trials. Both 4,604-clause signs passed including original probes and 3,144,952-row shortened calls. Replayed the 352 and 348 clause list bypass. Clean archive and three trust-zero Lean 4.19 declarations with no axioms.
+
 December 13, 22:34 UTC · Family 947. [Fixed-rank affine identities](../branches/short-lists-of-hidden-equations-from-affine-identities.md). About 11 active minutes including one prior minute. Signed c711a4a0, 8c12b067, 0de24902, efd70408 and fde2c3f9. Four signed trials through 3,586 clauses passed the probes and 3,144,952-row shortened calls. Clean archives, 144 stacked-rank comparisons and Lean 4.19 at trust zero passed. Field avoidance uses standard mathlib axioms. No general growing-rank bound.
 
 December 13, 22:31 UTC · Family 947. [A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md). About 5 active minutes including one prior. Linked audit of 828eac11. At 56f654cf all 128 numbered tests passed and four words each cleared 3,856,578 clauses. A sweep of 377 integer directions confirmed the two exact comparisons at coefficient thirteen. Signed archive and Markdown verified.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Odd cycles force arbitrarily long rejection sums](reading-a-mixed-public-equation-from-affine-support-identities.md#when-three-summands-are-insufficient). With all pairs off the cycle forbidden and the sum of the edge products as the filter, exactly the edges are rejected. An odd sum reaching a true word has to use the full rim after cancellations. The original class reader already gets a word here.
+
 [Removing any one equation restores the obstruction](affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#a-family-defeating-every-indexed-omission). In the displayed origin convention each omitted span regenerates the full closure. Every indexed search keeps choosing the feasible zero while the remaining preserver loses its common kernel. The full affine dependencies give a verified word. Reversing choices can change the earlier result.
 
 [A failed first word and a failed indexed omission](one-more-quadratic-on-the-hidden-binary-public-input.md#received-controls-and-acquisition-boundary). Both unfiltered positive returns violate the extra equation. Degree-bounded restriction obtains an accepted word instead. On two 1,091-clause encodings with 18 witnesses all indexed omissions decline but polar minor recovery followed by the same filter succeeds. These are limits of the respective heuristics.

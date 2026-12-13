@@ -1,5 +1,7 @@
 # Research frontier
 
+[When the affine hull meets a true word](branches/reading-a-mixed-public-equation-from-affine-support-identities.md), the public coefficient test works at unbounded codimension. At 352 and 348 clauses the five generator products defeat every linear consequence common to products. The separate fixed-rank list succeeds on both. Test direct assignment recovery when this obstruction and the number of missing dimensions grow together.
+
 ## December 13, 22:34 UTC · List a mixed filter at fixed rank
 
 [Lists of all qualifying masks](branches/short-lists-of-hidden-equations-from-affine-identities.md#scope-of-the-list) can grow exponentially with the rank bound on disjoint pair products. Try extracting a solution without enumerating all masks, including when the accepted set is small and the defining hyperplane is hidden.
