@@ -34,15 +34,15 @@ def labels():
     return selected, rank
 
 
-def compile_padded(selected, rank, padding):
-    c = GateList(28+padding)
+def compile_padded(selected, rank, padding, *, root=ROOT):
+    c = GateList(2*root.bit_count()+padding)
     cursor, counts, panels = 0, [], []
     for _ in range(2):
         raw = [c.zero]*16
-        for e in set_bits(ROOT):
+        for e in set_bits(root):
             raw[e] = cursor
             cursor += 1
-        thresholds, starts = local_starts(c, raw, ROOT, selected, rank)
+        thresholds, starts = local_starts(c, raw, root, selected, rank)
         counts.extend(thresholds)
         panels.append((4, starts))
     for _ in range(padding):
@@ -118,9 +118,9 @@ def reference(sample, selected):
     return 0
 
 
-def trace(selected, rank, padding):
-    circuit, wires, opposite, size = compile_padded(selected, rank, padding)
-    allowed = (ROOT, ROOT) + (1,)*padding
+def trace(selected, rank, padding, *, root=ROOT):
+    circuit, wires, opposite, size = compile_padded(selected, rank, padding, root=root)
+    allowed = (root, root) + (1,)*padding
     chain = [allowed]
     for i, g in enumerate(allowed):
         path = list(worst_chain(g, selected, rank)) if i < 2 else [1, 0]
@@ -131,7 +131,7 @@ def trace(selected, rank, padding):
     samples.extend(tuple(rng.getrandbits(16) & g for g in allowed) for _ in range(240))
     samples.extend((0, 0, *((x >> j) & 1 for j in range(padding))) for x in range(1 << padding))
     # Exhaust both diagonal tables separately with every other panel empty.
-    for x in submasks(ROOT):
+    for x in submasks(root):
         samples.extend(((x, 0, *(0,)*padding), (0, x, *(0,)*padding)))
     order = [(i, e) for i, g in enumerate(allowed) for e in set_bits(g)]
     reports = []
@@ -150,28 +150,30 @@ def trace(selected, rank, padding):
                 assert all(permits(gs, i, k) for i, k in combinations(set_bits(actual), 2))
             reports.append(actual)
     starts = [j for j, w in enumerate(reports[:len(chain)]) if w and (not j or w != reports[j-1])]
-    assert len(starts) == 14+padding and len(circuit.inversions) == (len(starts)-1).bit_length()
+    assert len(starts) == 2*rank[root]+padding and len(circuit.inversions) == (len(starts)-1).bit_length()
     assert circuit.ops.count(2) == len(circuit.inversions)
     print('Shore, inputs, gates before and after signed outputs, NOTs, cases, runs',
           8+padding, len(order), size, len(circuit.ops), len(circuit.inversions),
           len(samples), len(starts), flush=True)
-    return [(chain[j], reports[j]) for j in starts[-2:]]
+    indices = starts[-1]-1, starts[-1]
+    return [(chain[j], reports[j]) for j in indices]
 
 
 def native(records):
-    pairs = tuple(combinations(range(24), 2))
-    layout = OriginalRows(24)
+    vertices = 2*(7+len(records[0][0]))
+    pairs = tuple(combinations(range(vertices), 2))
+    layout = OriginalRows(vertices)
     before = None
     for gs, word in records:
         graph = np.array([permits(gs, *p) for p in pairs], dtype=np.uint8)
         missing = {p for p, b in zip(pairs, graph, strict=True) if not b}
-        chosen, count, price = packed_native_word(24, set_bits(word), missing)
+        chosen, count, price = packed_native_word(vertices, set_bits(word), missing)
         bits = np.zeros(chosen.sites+1, dtype=np.uint8)
         data = chosen.first + chosen.reps
         bits[1:8*len(data)+1] = np.unpackbits(np.frombuffer(data, dtype=np.uint8), bitorder='little')
         assert layout.rows == count and sum(layout.costs(bits, graph)) == price == 0
-        print('Last permissions, twelve-set, named bits, rows, SHA-256 of uint8 including zero',
-              gs[2:], hex(word), chosen.sites, count, sha256(bits.tobytes()).hexdigest())
+        print('Last input masks, clique, named bits, rows, SHA-256 of uint8 including zero',
+              gs, hex(word), chosen.sites, count, sha256(bits.tobytes()).hexdigest())
         if before is not None:
             old_bits, old_graph = before
             lost, = np.flatnonzero(old_graph != graph)
