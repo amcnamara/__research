@@ -1,0 +1,13 @@
+{
+  "id": "count-at-one-deleted-regular-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given roots of a six-regular connected graph H and adjacent endpoints u,v, let N(F) count independent sets after removing F. Prove N(∅)+N({u,v})=N({u})+N({v}) and bound the absolute error of the resulting three-term count by 3εN(∅) if each term has relative error at most ε. Can the bound be sharpened using the common deleted term?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/balancing-the-fixed-prism-marker-at-average-degree-four",
+    "captured_at": "2026-12-13T19:11:51+00:00",
+    "head": "f9ed1892cf81c9592ac8d93dce3771486ecf48e3"
+  }
+}
