@@ -1,0 +1,13 @@
+{
+  "id": "degree-seven-sixth-power-odds-at-the-marked-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For real occupied-to-empty odds x let f(x) = 1 / (1+x)^6. On the interval [253/1000,258/1000] show that for x≤y the difference f(x)−f(y) is at least (6/5)(y−x). Show the endpoints cross the interval. Prove f iterated 30 more times on the low and high exterior gives at most 1/32 or at least 4/5 respectively. Two such copies linked by an edge give simultaneous vacancy 1/(1+2x), separated above and below 2/3 after a quarter TV error and 1/1024 for temperature.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph",
+    "captured_at": "2026-12-13T05:05:07+00:00",
+    "head": "cada6bdaaa3ccf831136a98f5902f8db74b2831a"
+  }
+}
