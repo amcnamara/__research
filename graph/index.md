@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Conditional matching samples after affine pins](../branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) cost order $\min(WM,W^2\log M)$ at multiplicity $W$ and minimum live flat size $M\ge2$. A likelihood bound prices interleaved counts, including coherent calls. One ordered link still reveals the joined marker odds.
+
 Family 040. [Nineteen Hall runs on two free blocks and a switch](../branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md). Two coupled 2,077-point restrictions force the extra run despite the legal voluntary change on smaller blocks. The original side-nine signed outputs pass before and after one cross permission is deleted.
 
 [Six children and one incoming edge](../branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) connect the [eight-layer upper bound](../branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) to the [degree-six vacancy count](../branches/one-bounded-vacancy-census-at-the-degree-six-prism-threshold.md). Single-rotation sampling on one surviving shore at degree seven would give degree-six relative counting. The [Lean certificate](../lean/SevenContactRotation.lean) checks the nonlinear expansion and the measured margin.

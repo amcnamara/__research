@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:19 UTC · Separate the cost of a parity list from its sample size
+
+[The joint count and sample reader](branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) charges the posterior concentration caused by adaptive samples before comparing count oracles. At small multiplicity it filters by an explicit exponential Walsh transform. Test whether an ordinary input already supplies all those counts at polynomial cost and whether an efficient sign reader can dispense with that transform.
+
 ## December 13, 05:17 UTC · Keep both settings of an extra permission
 
 [On the two ordered blocks](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) a voluntary change can move from one slice to the crossing without lengthening the chain. Use the two aligned doubles to force the first two reports. If the nine remaining top inputs all select the switch, turn it off and invoke the earlier common-face refutation. Otherwise a local choice at one of the nine normalizes a coupled test.

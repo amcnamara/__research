@@ -13683,3 +13683,9 @@ experiments/check_two_slices_of_the_nineteenth_hall_run.py	040
 experiments/check_the_nineteenth_hall_run_on_nine_per_shore.py	040
 decision/testing-one-independent-permission-after-two-free-hall-blocks	040
 passage/821159f69b6beddf	040
+experiments/one_ordered_link_on_a_diluted_matching_cut.py	947
+lean/AffinePinnedMatchingCounts.lean	947
+experiments/check_adaptive_pins_and_filtered_parities_on_a_matching_cut.py	947
+branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md	947
+decision/price-conditional-samples-and-affine-counts-on-a-diluted-matching-cut	947
+passage/e71806398d1ebbfe	947

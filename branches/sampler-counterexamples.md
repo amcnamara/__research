@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Multiplicity confined to nonzero words](when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) can block the live-sample shortcut even after arbitrary affine pins of rank $m-1$. At $W=2^m$, samples alone need order $2^m$ draws at that rank while a single further equality isolates zero. This obstruction concerns the cut interface. One fixed link of the ordered printer still decides the sign.
+
 Two copies of a [complete bipartite terminal](testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md#evidence-and-limits) with parts two and six give $35/99$ or $65/69$ at the same ordinary tap. The earlier exact and interval rules both suffice because the neighborhoods differ. The counting transfer uses a tuned source and disjoint copies, preserving every flag degree between two and seven. It includes no empirical claim of physically printing a query with more than $10^{58}$ cells.
 
 [Independent attachments](separating-central-weight-layers-by-independent-prism-attachments.md) require linearly many individual observation or partner replies for a quarter-error pair on the calibrated seven-layer family. All signed right-hand sides stay zero. Aggregate weight access or complete graph traversal evades this restricted lower bound. The smaller two-tree physical replays already pass under the earlier interval estimate.

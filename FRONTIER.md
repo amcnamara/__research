@@ -79,6 +79,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 05:19 UTC · Computing the conditional reader
+
+At unit extra multiplicity, [linear samples](branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) suffice with unrestricted processing. Test simulation of every low-rank count address simultaneously from classical examples of noisy parity. Preserve coherent queries to the fixed count table and distinguish fresh measured samples from a coherent example oracle.
+
 ## December 13, 05:04 UTC · Strength of conditional matching samples
 
 [The quadratic comparison](branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) keeps the original live law, so a linear number of independent live samples already suffices. Test a common multiplicity on nonzero live words when the continuation accepts only zero. Charge exact linear counts and conditional samples after affine constraints on the data, including fibers with very few free bits.

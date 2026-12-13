@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:19 UTC · Conditional samples and the zero continuation
+
+[Extra completions of nonzero words](branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) preserve the marker laws but can make sampling after affine pins exponentially expensive. At $W=2^m$ and maximum pin rank $r<m$, order $2^{2m-r}$ samples are necessary even with a sufficiently small constant fraction of the optimal count budget. A known link of the written input still decides the sign.
+
 ## December 13, 05:17 UTC · A nineteenth Hall run
 
 [Both switch settings](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) together force 19 runs on two free side-four blocks and one independent permission. The two separate tables in the control fail 477 comparisons where the switch falls. A checked refutation uses 145,038 additions. The signed-output selector has 48,231 entries and five NOTs. Two original words each pass 4,920,896 clauses. The earlier word loses clause 4,920,232 after a single deletion.
