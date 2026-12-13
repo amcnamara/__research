@@ -1,0 +1,13 @@
+{
+  "id": "paid-incoming-contacts-on-a-viable-serial-prism-route",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In an unpadded serial prism guard count independent changes around a fixed viable route. A core position with at most one predecessor has an incoming filler. At most two selected contacts reach a pool site, the first site of either pool is excluded, and each remaining candidate conflicts with at most four others. Prove the resulting linear bound on the greedy choices.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-single-viable-route-pair-in-an-unpadded-six-use-prism-guard",
+    "captured_at": "2026-12-13T07:33:40+00:00",
+    "head": "42a66a1bc80ff6dc4e0cbc814121758a95db9032"
+  }
+}
