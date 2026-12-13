@@ -1,0 +1,13 @@
+{
+  "id": "two-exceptions-on-shared-voting-hall-punctures",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Which reports must occupy the two shared profiles of two oriented majority stars if the common voting favorites are distinct and at most one report can differ in each star?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-physical-holes-for-one-voting-hall-exit",
+    "captured_at": "2026-12-13T08:49:10+00:00",
+    "head": "d8bae9ccb983a4c10ee7530b957e0d3b47c1b0d3"
+  }
+}
