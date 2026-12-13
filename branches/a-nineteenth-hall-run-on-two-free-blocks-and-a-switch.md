@@ -18,7 +18,7 @@ L(x,y,z)\ \ge\ v(x)+v(y)+z+[\text{at least one of the masks is of type }F,D,T].
 
 Use the following three stronger facts.
 
-* At any two doubles the [rooted result](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) gives $L(D,E,z)\ge14+z$. Permute rows and columns and transpose on the extracted local games to put both doubles in the proved orientation.
+* At any two doubles the [rooted result](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) gives $L(D,E,z)\ge14+z$. For $z=0,1$ use the [corrected local prices](every-independent-permission-after-two-rooted-hall-blocks.md#price-the-internal-permission-on-the-actual-masks). The original full-cone embedding of 0800 in 589f0051 fails at a zero mask. The six lifted masks and the two local rules suffice for both bounds used here. Permute rows and columns and transpose on the extracted local games to put both doubles in the proved orientation.
 * At three collinear single punctures against any fixed companion of total price $K$, the levels cannot all be $7+K$. At equality an extracted local report would survive every additional hole aligned with the first, by the double floor. Hence it avoids both endpoints of the first hole. The [joint deletion argument](forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md#three-connected-cheap-punctures-cannot-coexist) through companion price zero proves the exclusion.
 * Doubles are linked if distinct and their intersection still has price six. Each double has its own distinct favorite, the unique report legal at every price-six restriction of that double.
 

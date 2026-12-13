@@ -54,6 +54,56 @@ def geometry():
           [hex(p | BRIDGE) for p in PEAKS])
 
 
+def checked_lifts():
+    """Check the local price lift on the grid only. It fails on the whole cone."""
+    assert not MENU[BRIDGE] and PRICE[BRIDGE] == 0
+    assert PRICE[0x3377] == PRICE[0x3b77] == 4
+    for g in with_meets(PEAKS):
+        h = g | BRIDGE
+        assert PRICE[g] == 4 and PRICE[h] == 5
+        assert not g & BRIDGE and not h & ~ROOT
+        assert MENU[h] == MENU[g] | {244} and NEED[244] == 0x0f00
+        assert BRIDGE & NEED[244]
+        common = {w for w in MENU[g] if not NEED[w] & forbidden(g)}
+        lifted = {w for w in MENU[h] if not NEED[w] & forbidden(h)}
+        robust = forbidden(g) & forbidden(h)
+        assert lifted == common | {244}
+        assert common == {w for w in MENU[g] if not NEED[w] & robust}
+        if g in PEAKS:
+            assert common == {dict(zip(PEAKS, (55, 87, 103)))[g]}
+        print('Peak or meet, lifted price, common words, robust losses',
+              hex(g), PRICE[h], sorted(lifted), hex(g & robust))
+    # Check both activation orders, including crossed settings of the two
+    # internal coordinates. The levels are those of the original game.
+    meets = comparisons = 0
+    for a, b in product((0, BRIDGE), repeat=2):
+        for x, y in product(PEAKS, repeat=2):
+            assert PRICE[(x | a) & (y | b)] == 4 + int(bool(a & b))
+            meets += 1
+    for a, b, c, d in product((0, BRIDGE), repeat=4):
+        if c & ~a or d & ~b:
+            continue
+        for x, y, xx, yy in product(PEAKS, repeat=4):
+            u, v = x | a, y | b
+            r, s = (x & xx) | c, (y & yy) | d
+            assert not (r & ~u or s & ~v)
+            assert PRICE[u]+PRICE[v]-PRICE[r]-PRICE[s] == (a != c)+(b != d)
+            if a != c:
+                assert 244 not in MENU[r]
+            if b != d:
+                assert 244 not in MENU[s]
+            comparisons += 1
+    assert (meets, comparisons) == (36, 729)
+    companion_words = 0
+    for g, menu in enumerate(MENU):
+        assert bool(menu) == (PRICE[g] > 0)
+        for w in menu:
+            assert any(PRICE[g ^ e] >= PRICE[g]-1 for e in edges(NEED[w]))
+            companion_words += 1
+    print('Mixed meets, two-axis comparisons, companion reports',
+          meets, comparisons, companion_words)
+
+
 def initial_control():
     # A candidate on the earlier 18 masks. The first byte stores level and
     # block, the second the five-vertex mask, in stage-product order.
@@ -95,7 +145,7 @@ def with_meets(group):
 class TerminalGrid:
     """Necessary comparisons, with level excess truncated to 0, 1 or 2+."""
 
-    def __init__(self, k):
+    def __init__(self, k, *, local_lift=False):
         self.k = k
         self.db = []
         self.ids = {}
@@ -130,7 +180,12 @@ class TerminalGrid:
                 for pair in combinations(choices, 2):
                     if opposite != pair[0]:
                         continue
-                    for e in edges(forbidden(axis) & axis):
+                    losses = forbidden(axis) & axis
+                    if local_lift:
+                        # Only use a shared losing edge that can be removed
+                        # at constant price with either setting of 0800.
+                        losses &= forbidden(axis | BRIDGE)
+                    for e in edges(losses):
                         i, j = divmod(e.bit_length()-1, 4)
                         banned = []
                         for peak in pair:
@@ -215,9 +270,13 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable Python assertions for the certificate checks.')
     geometry()
+    checked_lifts()
     initial_control()
     bundled = Path.home()/'.elan/toolchains/leanprover--lean4---v4.19.0/bin/cadical'
     solver = os.environ.get('CADICAL') or str(bundled if bundled.exists() else 'cadical')
     with TemporaryDirectory() as tmp:
         for k in range(5):
             TerminalGrid(k).verify(solver, Path(tmp))
+        print('Only common losses for either setting of each internal 0800')
+        for k in range(5):
+            TerminalGrid(k, local_lift=True).verify(solver, Path(tmp))
