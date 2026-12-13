@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:03 UTC · Price the largest local block separately from the interface
+
+[The polar calculation](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md#why-the-polar-block-cannot-split) gives a single block on both coupled flows of any simple three-edge-connected cubic graph. Lean checks the decisive determinant argument. On cyclically five-edge-connected graphs with $v\ge10$ vertices, restricting by fewer than $(v-2)/98$ independent affine conditions still leaves too many directions for the cographic solver. Charge any further implied pins and identify the operation that changes the representation before retrying these two tests.
+
 ## December 13, 19:03 UTC · Check the base after reversing a coloring expansion
 
 Grant [six cap tests and the exterior path switch](branches/four-edge-cuts-at-the-coupled-coloring-marker.md#charge-the-residual-by-its-odd-vertices) on acquired four-edge shores. Count the odd vertices left after all valid replacements. Even a growing graph with no cyclic four-cut can reveal many of them after the [Petersen inverse](experiments/four_port_marker_after_petersen_recovery.py). Charge the cost of every closure decision. Further transfers should address the surviving cubic input or the cost of obtaining a useful reduction on that input.

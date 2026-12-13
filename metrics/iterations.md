@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:03 UTC · Family 947. [Classical coupled selectors](../branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md). About 23 active minutes including two on prior results. Signed 88942d71, 59be3e3f, 5f51d89d, 5faab2d0 and 5cfa2918. Clean archives reproduced 15 prefixes, 4,095 single pins, 200 mixed batches, the 36/0 counts, six canonical measured replays and the 126/198/286-vertex signed returns. Lean 4.19 trust zero verified CoupledFlowCentroid.zeroOrIdentity. No all-input decision.
+
 December 13, 19:02 UTC · Family 947. [Six-contact calibration](../branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md). About 6 active minutes including one prior. Signed 65e446ae, 86b2a27a. Clean replay of all 56 small lifts, 20,790-label orders at both roots and signs, 546/1008/1176 simulated adaptive decisions per schedule. Symbolic high-depth costs only.
 
 December 13, 18:58 UTC · Family 947. [Prescribed protected-bit test](../branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md), 90d07ce7, 8a8d8d75, 69a2018d, f8e2a257. About 18 active minutes including two on reuse. Three clean-archive suites passed. The 8,692-clause test eliminated 1,080 coefficients on each wrong sign. The older signed tables retained 28,257 records. Separately 16 syndromes on 1,130,296 checks passed both readers and one further case needed the older one. Lean 4.19 at trust zero checked the cube alternative and the arithmetic, with the field count and semidefinite transfer proved in the note.

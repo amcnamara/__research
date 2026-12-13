@@ -1,5 +1,7 @@
 # Intersecting signed attachments on the same three guard selectors
 
+[The coupled comparison](where-the-classical-solvers-stop-on-coupled-edge-colorings.md) recovers the mixed 312-clause refusal below with both a bond and a quadratic gate. Keeping the same assembly on two coupled graph layers leads to a single polar block and a linear pin requirement for the cographic route under cyclic five-connectivity.
+
 December 13 UTC · Family 947 · [Reader](../experiments/intersecting_signed_attachments_on_the_same_three_guard_selectors.py) · [Signed controls](../experiments/tripartite_prism_groups_on_a_cubic_torus.py) · [Lean](../lean/IntersectionPrismGuard.lean)
 
 **Result.** Several private pieces can each exclude one assignment of three shared bits. All their individual pair projections can be full. Intersecting the tables **on the same three names** recovers parity constraints that can be coupled on a growing graph. On the class certified below, one obtains polynomial-delay enumeration of the complete marked primary words and an exact expected-polynomial sampler for the two unmeasured names at the registered temperature. Repeated exclusions can leave the equations unchanged and still change the marker odds.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The numbered coupled comparison](where-the-classical-solvers-stop-on-coupled-edge-colorings.md#exact-small-comparisons) gives six feasible selector choices of three distinct weights on the same mixed guard. Counting one copy each gives marked probability $6/7$ on the floor. The correct probability is $W/(1+W)$ for $W=9{,}534{,}477{,}525{,}804$ on both signs. This is an exact-law discrepancy and by itself lies below quarter error.
+
 [An odd selector triple](intersecting-signed-attachments-on-the-same-three-guard-selectors.md#one-support-with-unequal-weights) has three one-hot assignments of weight 614,922 each and one all-one assignment of weight 2,347,884 after a repeated exclusion. Using only four selector assignments would price the marked floor probability at $4/5$ instead of $4192650/4192651$. Even the intersection has full pair projections.
 
 [The pool contact at primary 83](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#reproduction-and-limits) rules out simply dropping whole cores after a single last-to-first transposition. Two nonconstant cores survive, with counts reduced from 165,888 and 248,832 to 62,208 and 82,944. The signed floor odds are 145,153 to one including the retained constant. Four checked positive-gap seeds satisfy the edited comparisons while violating the displaced two. Reusing the old thermal support also fails.

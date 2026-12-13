@@ -14378,3 +14378,12 @@ branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md	94
 experiments/check_the_margin_at_six_prism_contacts_by_direct_elimination.py	947
 decision/calibrating-the-six-closed-prism-contacts-at-the-true-temperature	947
 passage/a4b731fab991b711	947
+branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md	947
+experiments/coupled_flows_from_the_numbered_prism_marker.py	947
+experiments/classical_selector_comparisons_on_coupled_flows.py	947
+experiments/numbered_comparison_runs_at_the_coupled_coloring_guard.py	947
+experiments/pinned_flow_directions_on_reduced_coupled_guards.py	947
+experiments/check_the_classical_solvers_at_the_coupled_prism_marker.py	947
+lean/CoupledFlowCentroid.lean	947
+decision/testing-the-classical-solvers-on-the-recovered-coupled-coloring-guard	947
+passage/6dd9e27a45a020e0	947

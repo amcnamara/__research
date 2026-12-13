@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:03 UTC · A positive reduced control after both representation tests fail
+
+[Generalized Petersen graphs](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md#a-growing-reduced-control-with-a-cheap-classical-solution) of parameters $h^2-1,h$ for even $h\ge8$ have girth eight and growing grid minors. Eight-cycle incidence recovers a matching. One flip leaves two even cycles. The signed input test returned full primary words through 69,933 clauses. Grant this cheap coloring and the established Castagna–Prins result. A uniform decision or direct joint sampler on unrestricted reduced inputs remains open.
+
 ## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
 
 [Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) moves the price of using a hypothetical sampler at six contacts. The 66-level minimum concerns separation from the two boundary values alone. A sampler on the whole family remains open.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:03 UTC · One quadratic block on the coupled coloring guard
+
+[Both selector solvers](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md) recover the 312-clause control, with 9,534,477,525,804 marked words. The two 904-name controls have 54 distinct directions at cographic cap 39. The quadratic routine has width zero but one rank-18 block, giving 36 or zero colorings by enumeration. All 508,667,114 measured pairs per control passed the numbered replay at each polarity, using exact lane groups and the known frame. The repeated native clauses are implicit.
+
 ## December 13, 19:03 UTC · Four-edge cuts after the Petersen inverse
 
 [Six cap decisions](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) at `99386846` replace unpinned four-terminal pieces while preserving colorability. A free degree-four vertex can require an exterior recoloring on expansion. Two-odd-vertex residual components use ordinary flow. The [combined reader](experiments/four_port_marker_after_petersen_recovery.py) at `0fd61550` distinguishes three pairs of previously declined expansions up to 4,082 vertices. The 234-vertex pair passed through 57,219 signed clauses. Both signs of the smaller 18-vertex pair passed at 706,131 numbered services with 24 versus zero colorings. The exact expected-time two-bit draw still depends on an exact decision on the recovered class.

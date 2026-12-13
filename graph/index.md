@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Coupled selectors](../branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md) join the [signed private weights](../branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md) to the cographic and quadratic comparators. [The centroid lemma](../lean/CoupledFlowCentroid.lean) prevents any polar splitting on three-edge-connected cubic inputs. A cut tree controls affine pinning. The two signs and the eight-cycle control distinguish a representation failure from colorability.
+
 [Six-contact calibration](../branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) checks incidence counts, both marker signs and independent adaptive thresholds. The sharper 80-level comparison drops the trial multiplier from 2,500 to 15.
 
 Family 947. [One global capacity test](../branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) rules out the wrong prescribed bit on the regular pigeon family. The $N/8$ budget forces a cube, and the local tables of that cube must admit one positive semidefinite matrix. The phase is exact on this certified domain.
