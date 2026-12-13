@@ -154,6 +154,62 @@ It has norm at most one. Ideal success is the average of \(\|R\psi_w\|^4/p\), at
 \]
 Take \(\alpha=\sqrt\epsilon\) for positive vanishing error. When \(t=o(n)\), \(r/D=1-t/(n-t+1)\) tends to one. In particular charging only the entropy of the choice between two classes would miss nearly all of the information the caller can demand.
 
+## What changes when the retained memory must be classical?
+
+A classical cut of size \(m\) means that the caller and retained record are jointly classical on the latter register in one fixed basis. Arbitrary private quantum operations and discarded work are allowed before the cut. With the fresh-register disclosure test, for either \(h\) every subnormalized caller state for output label \(w\) has the form
+\[
+       \sigma_{h,w}=\sum_{j=1}^m p_j q_h(w\mid j)\tau_j,
+\]
+where \(p\) is a distribution and \(\tau_j\) are normalized states independent of \(h\). This is stronger than separately measuring an \(m\)-dimensional quantum program in a basis chosen after the cut.
+
+### The one-mark cost doubles
+
+Use both Grover tests in superposition on disjoint arms, with initial vector \(\xi=(u\oplus u)/\sqrt2\). On revealed label \(i\) in arm \(h\), the ideal final vector is the sum of \(cu+sg_i\) in that arm and \(u\) in the other, divided by \(\sqrt2\). Project onto the direct sum of the two excitation spaces by \(J\). For each ideal output the column obtained by applying its subnormalized state to \(\xi\) and then \(J\) is
+\[
+        (A/b)\,g_{h,i},\qquad A=s(1+c)/(2\sqrt2).
+\]
+For either class the actual columns differ by a sum of vector norms at most \(2\epsilon\), by the trace-norm test on the entire disclosure. All actual columns lie in a common space \(V\) of dimension at most \(m\), spanned by \(J\tau_j\xi\). The same conclusion holds for a pure joint state at the cut when **every** purifying register is counted. In that case all disclosed states are supported on the caller's Schmidt support of dimension at most \(m\), so take its image by \(J\).
+
+For \(A\ne0\), the sum over both arms of squared distances from \(g_{h,i}\) to \(V\) is at most \(4b\epsilon/|A|\), since each distance is at most one. Taking the trace against the two tight frames gives
+\[
+               m\ \ge\ 2(b-1)(1-2\epsilon/|A|).
+\]
+Thus for \(1\le t=o(\sqrt b)\) and any error \(O(t^2/b)\), a classical record needs \((2-o(1))b\) possible labels. The enhanced reflection construction uses \(2b\). For a fully purified program the common-direction construction uses \(2b-1\). This explains why keeping the inaccessible environment in the two-basis proof as *charged* storage would change the result.
+
+### An exponential difference on the middle layers
+
+Put \(L=\binom nk\). For \(t\ge1\), use \(t\) fresh identical phase probes. Each probe has an extra idle coordinate, giving the tensor power of
+\[
+ v_w=(|{\rm idle}\rangle+\sum_i(-1)^{w_i}|i\rangle)/\sqrt{n+1}.
+\]
+Accept by testing this pure state after disclosure. Two distinct words on the same central layer differ on an even number of sites from 2 through \(n-1\). Their absolute overlap on the full tensor power is at most \(r_0=(1-4/(n+1))^t\), including near complements. Denote the tensor-power projector by \(A_w\). Assign each target \(w\) of one requested layer to the record \(j\) maximizing \(\mathrm{Tr}(A_w\tau_j)\). Write \(d_w=1-\max_j\mathrm{Tr}(A_w\tau_j)\).
+
+A group of \(l\ge1\) words assigned to the same record has sum of projectors of norm at most \(1+(l-1)r_0\), by the absolute row sums of their Gram matrix. This holds on **every subgroup** as well. Put \(a=1-r_0\). The group's sum of deficits truncated at \(a\) is at least \((l-1)a\). Charge \(a\) on each word at or above that threshold and apply the subgroup estimate to all remaining words. For the actual tag law \(q\), one has \(\sum_w q_w d_w\le\epsilon\), since the ideal rejection probability is zero. Total variation from uniform is at most \(\epsilon\). Transferring the **truncated** deficits costs at most \(a\epsilon\), even if a simulated record never emits some labels. Hence
+\[
+ (1-m/L)a\le L^{-1}\sum_w\min(d_w,a)\le(1+a)\epsilon,
+ \qquad
+ \frac mL\ge1-\frac{(2-r_0)\epsilon}{1-r_0}.
+\]
+In particular \(\epsilon\sim t/n\), \(t=o(n)\), requires at least \((3/4-o(1))L\) classical labels.
+
+For arbitrary \(\epsilon=o(1)\) use just one probe and pad with inactive calls. At least a fraction \(1-\epsilon-\epsilon/\delta\) under the uniform law have \(d_w\le\delta\), for any \(0<\delta<1/2\). Two such words assigned to the same record have overlap at least \(1-2\delta\) in absolute value by the two-projector bound. They are within \(\delta(n+1)\) in Hamming distance of each other or of each other's complement. Thus each record handles at most \(2\sum_{i\le\delta(n+1)}\binom ni\) such words. Choosing \(\delta=\sqrt\epsilon\) for positive vanishing error gives \(\log_2 m\ge n-o(n)\), even for a single query. By comparison the quantum program retains only \(\lceil\log_2 n\rceil\) qubits at one query and \(\log_2\binom nt+O(1)=o(n)\) for \(t=o(n)\).
+
+### A classical procedure of the same error order
+
+Choose the initial layer fairly and a uniform file from it. Answer with that actual file. Retain only the file, including its layer, in \(2L\) possible classical records. If the other layer is requested, flip a uniform eligible bit. Once the changed file is revealed, the original file is conditionally uniform among its \(k+1\) neighbors on the original layer. For each revealed label one could use the unwanted-mark projection bound, conjugating the replies by the revealed signs, to obtain an overall bound \(2t^2/(k+1)\). Averaging over the labels before estimating the coherent change improves this to
+\[
+       \epsilon\le t/(n-2t+2)+t/(k+1),\qquad 1\le t\le k .
+\]
+
+Indeed let \(f\) be the array of normalized pure caller states on the initial layer after \(t\) calls, and \(g\) its counterpart on the target layer. Use the uniform mean squared norm on arrays. Averaging over neighbors sends \(f\) to \(z=Af\), where \(A\) is the raising matrix or its adjoint divided by \(k+1\). Relative to the polar identification the multipliers are \(1-j/(k+1)\) on the reached chains \(j\le t\). Consequently
+\[
+ \|z-g\|\le t/(k+1)+2t/(n-2t+2),
+ \qquad 1-\|z\|^2\le 2t/(k+1).
+\]
+At each target label \(w\) the conditional mixture of old pure states dominates \(z_w z_w^*\) by positivity of the covariance. Its excess has mean trace \(1-\|z\|^2\). Comparing the two outer products as in the projection estimate and taking the mean yields error at most \(\|z-g\|+(1-\|z\|^2)/2\) in the switched branch. This branch has probability half. In particular, for \(t=o(n)\) the classical procedure needs at most \((3+o(1))t/n\) error. The record lower bound at this guarantee is still \((1/4-o(1))L\). The comparison concerns storage across a cut. With polynomial explicit file size the exponential dimension is only a linear number of classical bits.
+
+The [classical-record checker](../experiments/check_classical_record_prices_at_delayed_prism_disclosure.py) checked 36 two-arm programs, 49,230 groups of tensor-power projectors, 150 nonuniform tag controls and 96 full readouts after the adjacent-bit correction. In 75 of the changed tag controls the actual mean projection deficit was below its uniform surrogate. At \(n=4097,t=8\) the classical guarantee is \(16352/2788689\). At that error the label bound requires 4,089 classical bits, the explicit procedure retains 4,092, and the quantum construction needs 81 qubits at its smaller error. The bit comparison uses exact integers and rational bounds, while the small density matrices were checked numerically.
+
 ## Implementation and the original oracle comparison
 
 In the one-mark algorithm a basis change sending the uniform vector to the first coordinate implements the two frames. A controlled reflection is a basis change, a sign on equality and the inverse change. For the centered vectors one can use a permutation taking the address to the first position and a rotation against the uniform vector on the remaining positions. These operations use a polynomial number of gates in \(b\). They need only polynomial in \(\log b\) gates with binary-indexed arithmetic and uniform interval preparation, by choosing successive binary digits with probabilities given by the remaining counts in the two child intervals. In the centered case the basis vector at the distinguished position and the uniform vector on its complement form an orthogonal pair, so the signed rotation is explicit. Computing the child sizes and angles, then uncomputing the workspace, suffices. For the two-basis method the inverse Fourier transform can always be synthesized by a polynomial in \(b\) number of two-level rotations, and at powers of two the usual binary Fourier circuit costs \(O(\log^2 b)\) ideal gates. For arbitrary \(b\) the phase on a Fourier address can instead be implemented by a reversible phase gradient on the uniform interval and its inverse. Approximate final Fourier measurement requires only phase estimation of the cyclic shift. Each controlled power is modular addition, and precision finer than \(1/(3b)\) identifies the nearest multiple of \(1/b\). Use guard bits for arbitrarily small failure, and trace out the eigenvector, which removes cross terms between distinct labels. The adjacent-layer procedure uses the [qubit Schur recursion](https://arxiv.org/pdf/quant-ph/0407082#page=3) with \(O(n^3)\) individually controlled rotations and polynomial-size address arithmetic. No dense singular value decomposition enters the implementation. Dimension counts are for the supported spaces, with qubit counts given by rounding their binary logarithms up. They use exact ideal rotations. For a fixed universal gate set approximating each elementary operation to \(\eta/L\) for \(L\) operations adds at most \(O(\eta)\) error by telescoping. One may map any mass escaping the intended compressed space to a fixed record. After measurement the ordinary file can be used indefinitely with exact reversible Boolean access.
