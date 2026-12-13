@@ -2,6 +2,8 @@
 
 [Noisy viability](../branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) on any promised serial subset suffices for exact expected-polynomial two-name sampling. It extends the [correct-bit scan](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) and uses [the residual-sampling principle](../branches/exact-physical-sampling-from-a-bounded-error-sat-decision.md) with a fresh-trial estimate of the correction. The [Lean check](../lean/NoisyMergedPrism.lean) covers the finite balance identities.
 
+[Interpolate a protected cubic tensor from fixed ranks](../branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md). A forced information set determines both signs of a prescribed shuffled syndrome even when many hidden label assignments fit every auxiliary check. The projection cost test still needs the actual mark and affine multiplicities.
+
 Family 040. [The antipode of six switched Hall answers](../branches/the-antipode-of-six-switched-hall-answers.md). An absent or switched opposite terminal forces a wholly ordinary charged row. A one-family omission permits three different replies on one disabled high.
 
 Family 947. [Thirteen shared demands](../branches/thirteen-shared-demands-survive-every-single-record.md) preserve a wrong sign through every separate record trial. One fixed bit changes the true answer. The recomputed binary and modular screens still have witnesses on the ordered print. The proof checks conditioned Gram matrices by grouping linear forms.

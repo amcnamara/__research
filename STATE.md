@@ -4,6 +4,10 @@
 
 [On every promise subset of the merged serial guards](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md), bounded-error nonconstant viability, exact expected-polynomial sampling of the registered pair, and beating total variation $1/(2(1+c))$ by an inverse polynomial are equivalent. The only decision queries are fresh trials on the same input. The empty marked sector uses one charged higher-energy word. On two 16,057,964-spin controls its gaps were three and one.
 
+## December 13, 20:01 UTC · Recover the tensor before completing an order
+
+[Forced positions of a prescribed cubic tensor](branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md) suffice for binary interpolation on growing shuffled inputs with at least $(q/4)!$ possible hidden assignments, including the zero groups, syndrome and marked column. The calibrated controls returned both bits on 12,225,584 rows while the earlier order test declined. The earlier affine inventory already covers small width. The growing proof uses the original capacity argument on a recovered information set.
+
 ## December 13, 20:00 UTC · The opposite terminal of six switched Hall answers
 
 [The opposite label](branches/the-antipode-of-six-switched-hall-answers.md) forces a wholly ordinary row with some payment if it is switched or missing. An induced 4,640-entry table with 58 switched endpoints has three distinct replies on a single disabled high when one guard family is omitted. Reinstating it rules out this support.

@@ -14608,6 +14608,14 @@ experiments/check_the_antipode_of_six_switched_hall_positions.py	040
 lean/HallSwitchedAntipode.lean	040
 decision/testing-the-untouched-terminal-when-all-live-hall-answers-are-switched	040
 passage/9074165f4f76a11e	040
+experiments/interpolating_a_prescribed_tensor_at_the_forced_ranks.py	947
+experiments/check_factorial_tails_of_permuted_regular_prism_checks.py	947
+experiments/check_moving_two_triples_with_every_tap_of_the_regular_syndrome.py	947
+experiments/check_aligned_live_field_aliases_after_prescribed_interpolation.py	947
+lean/ForcedCubicRanks.lean	947
+branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md	947
+decision/recovering-the-prescribed-tensor-from-fixed-ranks-of-a-partial-order	947
+passage/837f60fb7283aa69	947
 branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md	947
 experiments/noisy_survival_at_the_merged_prism_marker.py	947
 experiments/check_an_empty_activated_sector_under_noisy_prism_decisions.py	947

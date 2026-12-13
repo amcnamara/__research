@@ -4,6 +4,8 @@
 
 [The equivalence](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) allows two-sided error on the single post-merge viability bit. It covers arbitrary promise subsets, with no closure under restrictions. Test low-rank parity constraints on matching choices with this criterion. A joint obstruction must survive the old single-parity decision in every linear direction.
 
+[Fixed ranks](branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md) and [interval sums](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) give different input tests. Moving dense coordinate 42 into the unranked tail drops the singleton rank from four to three on a true prescribed input. Test shared swaps within unresolved adjacent pairs against both methods. Reaching all addresses on a protected cubic matrix remains open.
+
 ## December 13, 20:00 UTC · When the opposite terminal is ordinary
 
 [The switched antipode argument](branches/the-antipode-of-six-switched-hall-answers.md) leaves a retained ordinary opposite label open. Test whether different marked colors can reach that terminal through separate mixed rows. Preserve the 168 rows where the omission splits the active extensions.

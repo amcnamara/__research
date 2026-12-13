@@ -4,6 +4,8 @@
 
 [The vote correction](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md#the-rare-correction) pays for a full primary scan only on an exceptional branch and accounts for mistaken searches on the ordinary branch. Given the truth on the exceptional branch, scaling designated error positions makes the residual coin exact without evaluating any oracle probability. This permits one-sided matching tests whenever all retained cases obey their promises.
 
+[Recover an information set](branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md) from the partial order of real checks. Treat the tensor slots as affine functions in common physical coordinates. This replaces an exponential search over the slots by one elimination on each forced orientation. Keep the deficit bound for every trial, including an incorrect chart. Where interval sums lose rank, constrain the entire pair of observed affine functions with one switch.
+
 ## December 13, 20:00 UTC · Use the ordinary color of the opposite Hall terminal
 
 [The substitution](branches/the-antipode-of-six-switched-hall-answers.md) only needs one common switched endpoint in every mixed disabled high. [Lean](lean/HallSwitchedAntipode.lean) verifies the forced failure when the ordinary coloring is impossible.

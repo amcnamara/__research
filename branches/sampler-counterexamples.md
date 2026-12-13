@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Consecutive triples of padding taps can reveal hidden labels](interpolating-the-prescribed-tensor-from-fixed-ranks.md#keeping-every-auxiliary-group-intact). A candidate swap splits eight packets at 314 copies. At 328 copies it preserves every packet and the physical mark. A suitable phase in the field printer allows factorially many indistinguishable label assignments while the bit stays recoverable.
+
 For [one private neighbor on each of two nonadjacent hubs](pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), a direct edge is unnecessary for conditional dependence. Erasing the edge in the 99-cell control leaves opposite determinant signs in the two marker bins and a probability error around 0.0000009185 from multiplying private marginals. Detaching one site gives exact equality. The earlier midpoint error exceeds .271 on all four variants in both orientations.
 
 [Two isolated comparisons can be the only checks reading the marked tensor cell](orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md#evidence). Requiring connected strict overlaps declined both 11,753,392-row signs. Indirect comparisons oriented all paths. A shared tied pair alone can leave both directions possible.
