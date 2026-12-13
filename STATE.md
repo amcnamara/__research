@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:54 UTC · Required cliques on measured prism ports
+
+[Recovering signed occupation bits and their required cliques](branches/recovering-required-cliques-in-the-two-name-sat-prism.md) gives an exact two-name and exterior sampler when the recovered prime quotients have logarithmic order. Every selected group must meet all the clique restrictions touching it. A separate approximation theorem uses the positive weighted independent-set algorithm of Dyer, Jerrum, Müller and Vušković on prime quotients without forks or odd holes. The general implication from P = BQP remains open.
+
 ## December 13, 00:52 UTC · Memory for delayed prism answers
 
 [One operation on the private register](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) can postpone choosing the file class through t coherent calls exactly when its two laws match through degree 2t. The minimum dimension is the common history rank when all records count. Free classical labels still require 2t qubits and reaching this lower bound forces a mixture of signed copies of parity halves. A uniform compiler realizes the optimal exact delay on polynomially many count layers with ideal rotations, with arbitrary precision on a fixed universal gate set. Majority has zero exact delay. Weight modulo three hides linearly many calls but needs at least 2t+1 qubits for t positive. This prices the compiler. Ordinary quantum acquisition of the two-name distribution remains open.

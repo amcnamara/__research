@@ -1,5 +1,7 @@
 # Research strategy
 
+For [required cliques on measured SAT prisms](branches/recovering-required-cliques-in-the-two-name-sat-prism.md), close pairs under outside distinguishers. A selected module pays its nonempty internal count subject to every incident restriction. Project each requirement to all eligible groups. Use exact enumeration on small quotients, mandatory endpoints on line graphs, or maximum weight coverage and a positive activity bias on the recognized graph class. Price nonempty counts by the first selected group to avoid subtraction.
+
 For a proposed [late choice of a prism file](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md), let a caller retain all prefix phases, then read the file completely. Purity conditioned on each disclosed label charges even a mixed implementation. With exchangeable signs, synthesize the change from the two layer laws by orthogonalizing common polynomials on each Schur chain. For approximation measure the error after the disclosure. An arbitrarily small initial bias rules out exact delay without pricing this error.
 
 To decide [one extra observation on scalar products](branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md), isolate a root on a product of two-point lines. Average choices with independent formal weights, keeping any repeated column on the same line. Low-degree measured indicators cost a polynomial at fixed degree. A single nonlinear output recovered by a deep circuit can already encode SAT, so check the observation after reductions.

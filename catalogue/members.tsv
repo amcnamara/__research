@@ -13176,3 +13176,10 @@ lean/DelayedPrismMoments.lean	947
 experiments/integer_reflections_for_delayed_symmetric_prism_answers.py	947
 decision/delay-the-class-of-a-coherent-sat-prism-in-bounded-private-memory	947
 passage/38a08d355c6716a2	947
+branches/recovering-required-cliques-in-the-two-name-sat-prism.md	947
+experiments/required_cliques_in_signed_measured_prism_conflicts.py	947
+experiments/check_required_cliques_in_signed_measured_prism_conflicts.py	947
+experiments/nested_coverage_in_measured_prism_conflicts.py	947
+experiments/check_nested_coverage_on_substituted_prism_crowns.py	947
+decision/sampling-weighted-prism-conflicts-beyond-line-graphs-with-required-cliques	947
+passage/e14122bab2ab0eae	947

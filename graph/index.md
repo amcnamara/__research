@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recovering required cliques in the two-name SAT prism](../branches/recovering-required-cliques-in-the-two-name-sat-prism.md) links signed three-fill tables to weighted stable sets. Nonempty internal counts compose across recovered modules. The repeated crown control escapes the original line-graph test, a single small contraction and direct fork-free counting. Conditional sampling restores all named bits irrespective of native passage.
+
 [Delaying a coherent prism choice](../branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) extends the parity switch to matching low-degree moments. A later disclosure gives the exact private dimension and a free-label equality condition. Boolean lattice chains and rational rotations realize the switch for a bounded number of exchangeable blocks. Lean checks the mask identity and a mod-three obstruction. Family 947.
 
 [Line products on observed scalar pairs](../branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md) give polynomial randomized SAT witnesses through arbitrary binary linear couplings, even at growing cut rank. A parity on original names must survive the reductions as a supported test. At width zero a restored flag already decides graph three-coloring. Family 001.
