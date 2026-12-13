@@ -14529,3 +14529,8 @@ experiments/check_one_hall_coordinate_before_dropping_a_guard.py	040
 lean/HallBeforeGuard.lean	040
 decision/forcing-one-common-departure-across-the-two-hall-layers	040
 passage/33eddc36152ce0bb	040
+branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md	947
+experiments/check_tree_width_after_pinning_the_shuffled_cubic_syndrome.py	947
+lean/PinnedCubicTreeSlices.lean	947
+decision/testing-small-decoding-trees-after-pinning-the-permuted-cubic-bit	947
+passage/a384997c3a04d2f4	947

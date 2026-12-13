@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:41 UTC · Decoding trees after fixing the marked cubic bit
+
+[An exact support tree](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) with edge dimension below $u-18$ leaves both projected costs below budget on the appended free-pair family. Grouping equal affine functions and canceling complementary terms still leaves this obstruction. In the 64-pair check both source orientations require at least 46 bits of shared information for a projection reaching budget.
+
 ## December 13, 19:40 UTC · One Hall coordinate before the guard
 
 [The two live orientations](branches/one-hall-coordinate-before-the-guard.md) agree on a 3,978-entry control with 94,839 comparable pairs. Two tests using a fourth puncture rule out this selection of terminal names, even after forgetting all but 23. Arbitrary terminal choices still leave 33 versus 34.

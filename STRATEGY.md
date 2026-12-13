@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:41 UTC · Decoding trees after fixing the marked cubic bit
+
+[Weight one two-factor slice](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md#width-on-a-fixed-slice) by surviving physical copies. On every balanced cut both sides span all but eight directions of the same pinned image. A field count controls aliasing across the two pins. This prices exact support representations while leaving a direct bit calculation open.
+
 ## December 13, 19:40 UTC · Read a disabled Hall assignment through the fourth puncture
 
 [Restoring a guard](branches/one-hall-coordinate-before-the-guard.md) gives a common parent of two incomparable inputs. [Lean](lean/HallBeforeGuard.lean) checks why a high disabled answer fixes a live enabled symbol there, and how a further loss excludes both choices.
