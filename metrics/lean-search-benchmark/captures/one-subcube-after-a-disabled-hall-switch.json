@@ -1,0 +1,13 @@
+{
+  "id": "one-subcube-after-a-disabled-hall-switch",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If two high settings force a common legal assignment in a subcube after disabling the switch, may the two enabled and disabled height tests still be disjoint on every shared projection? How much of a second projected triple must be homogeneous if the first triple allows fewer than two high settings?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/linking-two-different-triples-across-the-six-block-hall-switch",
+    "captured_at": "2026-12-13T18:55:53+00:00",
+    "head": "9079766b863660a694fd63241e0f64e15074c44d"
+  }
+}
