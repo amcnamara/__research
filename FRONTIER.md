@@ -594,6 +594,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 01:25 UTC · Recovering directions in the two-name investigation
+
+[A signed 12-by-12 order](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) has 734 logical comparisons and tested syndrome widths 144 at budget 13. A separate layered family forces exponentially many extendable states in every whole-edge order. The weighted reader restores both populations at ground fraction 19/177166 for the smaller one on a full numbered test. The three-by-three standard order fails the dimension condition. The count beyond that condition still needs to be priced on the original input.
+
 **Planar matching labels.** [Actual support reduces the rank](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) exponentially in counting cost on a connected growing family without two-edge cuts. The earlier 600-service parity remains live. A next question is whether occupied boundary labels can be learned efficiently when only restricted completions extend across several regions.
 
 ## December 13, 01:12 UTC · A triangular root for the two-name investigation

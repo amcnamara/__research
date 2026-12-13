@@ -1,5 +1,7 @@
 # Research strategy
 
+When [a measured prism has incompatible occupation signs](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md), first exclude values implying their opposites. Test instead for signs making the missing binary corners opposite. On the resulting implication order, orient the incomparable pairs transitively. Charge every site under the first maximum covering it. Later maxima need compare their lower sets only with the preceding one.
+
 On [opposed measured contacts](branches/absorbing-incidence-weights-on-measured-prism-pairs.md), select private centers by their opposite missing bits before checking vertex activity. This preserves even degree-one vertices and isolates for the deletion argument. Disjoint unobserved pairs can carry both endpoint calibrations on one measured file. Use exactly one endpoint per reference edge.
 
 For [three positive service partitions](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md), compute the common count of extensions instead of requiring a unique extension. Ordering the copies by the known default keeps the signed host, default, XOR targets and both queried names fixed at a common size. The missing sampler already needs to handle permutations preserving the two default classes.

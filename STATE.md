@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:25 UTC · Measured prism implications
+
+[The weighted order reader](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) exactly samples original two-name exteriors when each surviving shore reduces to binary implications whose condensed order has dimension at most two. It infers signs, implied pins, equalities and prices, then uses the weighted ideal recurrence of Steiner. The growing signed layers defeat explicit storage even of extendable syndromes. The unrestricted two-name problem and the implication from P = BQP remain open.
+
 ## December 13, 01:25 UTC · Hidden unit weights on numbered prisms
 
 [Absorbing the two incidences per pair](branches/absorbing-incidence-weights-on-measured-prism-pairs.md) recovers a degree-five unit graph even with raw activity 32 everywhere. At degree six the earlier conditional census can use a fixed number of unsigned unobserved pair XORs with pins and measured equations held fixed across threshold queries. A quantum quarter-error reader on all these inputs would imply NP ⊆ BQP. Its construction remains open. Neither project goal has been met.

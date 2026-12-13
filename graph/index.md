@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Acquire weighted ideals of a two-dimensional order](../branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) recovers the true implication signs where no common occupation value works. The exact sampler retains all multiplicities below the maximal elements. It prices both old shores and the thermal remainder on the measured SAT prism.
+
 The [absorbed incidence sampler](../branches/absorbing-incidence-weights-on-measured-prism-pairs.md) handles the 320 and 576 ground sectors before a single parity-target edit leaves 544 grounds. Their two-name probabilities at the floor are 13/14 and 1/17. In the degree-six transfer, calibration selects which unobserved pairs enter the unsigned majority without changing the measured law. Family 947.
 
 [Compile three positive service partitions](../branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) with constant extension multiplicity and a common default at two unobserved Boolean names. A successor permutation carries the SAT instance at fixed size. This preserves the conditional sampling equivalence beyond the signed two-use matching construction. Family 947.

@@ -13268,3 +13268,10 @@ experiments/check_opposed_centers_on_growing_prism_graphs.py	947
 experiments/unobserved_name_pairs_for_a_bounded_prism_census.py	947
 decision/absorbing-incidence-weights-on-measured-prism-pairs	947
 passage/808d5ffd1dd4e92d	947
+branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md	947
+experiments/weighted_order_ideals_on_measured_prism_implications.py	947
+experiments/check_weighted_order_ideals_on_measured_prism_implications.py	947
+lean/WeightedPrismIdeals.lean	947
+experiments/check_attained_ideal_prefixes_on_measured_prism_layers.py	947
+decision/acquiring-weighted-order-ideals-from-contradictory-prism-occupation-signs	947
+passage/36edf469d1d363f0	947
