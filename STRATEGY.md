@@ -1,5 +1,7 @@
 # Research strategy
 
+For [sign recovery](branches/learning-matching-signs-only-in-the-measured-prism-sector.md), compute constant, single-edge and crossing moments in the binary label algebra and fit after extracting the measured syndrome. One successful fit prices both the integer count and all forced-minor signs. Abandoning the fit on unrequested matchings admits a strictly larger family.
+
 Use [attained matching rank](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) before pricing every degree-independent mark on one recovered planar graph. After eligibility pruning the degree rank is already exact on bipartite components. On a nonbipartite component each certified affine identity can remove a bit. Always count the projected cell since an affine hull can contain empty labels.
 
 On [triangular prism conflicts](branches/required-stars-and-triangles-in-signed-prism-line-graphs.md), keep the original label weights while recovering any simple root. Distinguish a request at one endpoint from a choice of one edge of a triangle. Pair triangles sharing a side, then carry the one possible hole in each remaining incidence tree, pricing every internal choice. This preserves both shore normalizations even if a different valid root exchanges the two descriptions.

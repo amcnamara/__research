@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:14 UTC · Nonplanar measurements
+
+[Learning signs on measured matchings](branches/learning-matching-signs-only-in-the-measured-prism-sector.md) reaches unbounded planarization cost and large original syndrome tables at rank one. High parity rank and incompatible signs still exclude general inputs. Price the effect of replacing many attached subgraphs by signatures recovered from the original comparisons, including when their global parity rank grows.
+
 ## December 13, 01:00 UTC · First parallel review
 
 Keep the matching priority. The [regional algorithm](branches/joining-planar-matching-regions-on-the-measured-prism.md) at `bd863075` found a chain of cuts and derived local label coordinates from numbered data. Fourteen linked grids required at most four live keys against a global rank of 13. The smaller native comparison ties the earlier whole-graph reader. The [clique receiver](branches/recovering-required-cliques-in-the-two-name-sat-prism.md) at `f441aeb9` reconstructs mixed required and optional choices. Nested crown substitutions evade direct fork-free recognition and a single level of small groups. Require both an acquired operation and a growing missed family before extending either result. A supplied partition, or a match on every earlier input without further coverage, ends that variant.

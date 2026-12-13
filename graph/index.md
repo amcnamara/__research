@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Learn matching signs on one measured sector](../branches/learning-matching-signs-only-in-the-measured-prism-sector.md). An all-eligible ten-vertex graph separates this test from simultaneous sign correction. Signed integer prefix counts lift to the numbered prisms.
+
 Family 947. [Attained parity rank on numbered planar prism matchings](../branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) combines opposite-parity witness acquisition with exact counting on the projected labels. Fully eligible graphs can lose t−1 nominal directions even after no further two-edge split is possible.
 
 Family 947. [Stars and required triangles in recovered line graphs](../branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) reduces each acquired shore to an unweighted perfect matching count, with a conditional sampling result under the external Liu and Meng preprint theorem. Dense roots have quadratic whole-edge syndrome width. On both physical layouts an ambiguous root preserves the entire law of the named labels.

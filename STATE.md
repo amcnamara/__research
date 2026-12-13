@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:14 UTC · A matching sign learned on the observed sector
+
+The [measured-sector sampler](branches/learning-matching-signs-only-in-the-measured-prism-sector.md) at decad9a0 works on nonplanar graphs when the crossing sign is affine on the actual requested matchings. In one ten-vertex example all edges remain eligible, yet flipping one observation makes an affine sign impossible. The accepted setting gives ground XOR probability 35/41 and two passing literal draws. One of the two comparison draws on K₃,₃ failed the cutoff. Lean checks the sign after forcing any matching prefix.
+
 ## December 13 UTC · Which matching parities actually vary?
 
 [The planar support check](branches/attained-parity-rank-on-numbered-planar-prism-matchings.md) recovers the affine dimension of the actual matching labels using one opposite-parity test per coordinate. On a three-edge-connected, fully eligible graph with 48 service vertices, 11 degree-independent marks cost only one live bit, with 170 and 154 matchings. Both numbered layouts recover unequal positive shore masses and all physical lift counts. The test retains the original surviving-floor assumption.
