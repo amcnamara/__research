@@ -1,0 +1,13 @@
+{
+  "id": "switching-the-forced-part-of-a-prism-marker",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Give a sufficient local condition for injection from one Boolean slice of the legal rotations into the other. If all occupied assignments agree on S and replacing that projection by a nonempty common vector preserves all original constraints, can an empty vacant default prevent equality of sizes? How to turn the strict gap into a rounded physical probability?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/switching-a-forced-prism-marker-block-without-discarding-its-extensions",
+    "captured_at": "2026-12-13T07:42:33+00:00",
+    "head": "a563b3c68404c8384fe55d64a69ce0f0dfc749f5"
+  }
+}
