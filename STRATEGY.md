@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:37 UTC · Compare the real-selector weight with the marked distance
+
+[Translated physical schedules](branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) attain sharp rates for shifts preserving every real lift on a free-input family. To approach the entropy of all reached syndromes, test whether a different dense encoding permits a much smaller real lift while preserving a constant odd distance and the exact triple grouping.
+
 ## December 13, 06:35 UTC · Track a surviving puncture for each switch
 
 [Disabling either switch](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) leaves an expensive puncture of any proposed top rectangle on the other slice. The [Lean splice](lean/HallPuncturesAfterOneDisabledSwitch.lean) uses a fresh selector on that slice so no compatibility of first choices is assumed. The [finite test](experiments/check_both_orders_for_the_twentieth_hall_run.py) keeps both large-block choices and all switch-only patterns, checking 532,213 positive-hint additions over two cases.

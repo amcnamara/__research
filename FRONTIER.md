@@ -162,6 +162,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 06:37 UTC · Close the gap between entropy measures
+
+[The broad private comparison](branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) transfers the forced bit at a linear absolute entropy floor. Test a stronger claim for a fixed loss rate from the uniform reached law, charging all parameters in the generated three-check matrix. Compare to the signed ambient reader on the original cubic layout.
+
 ## December 13, 06:25 UTC · Spread a protected comparison without its witness
 
 [Chain majorities](branches/the-protected-phase-on-uniform-reached-syndromes.md) give exponential accuracy up to an explicit min-entropy deficit. Price an ensemble of reached syndromes carrying a common forced SAT comparison. Keep preparation from the public description distinct from physically obtaining the state with at most the allowed prefix queries.

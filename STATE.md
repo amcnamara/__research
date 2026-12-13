@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:37 UTC · High absolute entropy can retain the forced SAT bit
+
+[Equal shifts on repeated positions](branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) give two distinct syndrome packets without a witness. The ordinary computation can use the supplied pair of packets or a legal known prefix and two explicit inverse disclosures. At absolute entropy floors $0.063N$ on the original layout and $0.13N$ on the enlarged layout, each uniform high-entropy operation is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. The existence of these operations remains open.
+
 ## December 13, 06:30 UTC · Two smaller checks for signed guards
 
 The [six-occurrence compiler](experiments/two_directed_choices_at_a_six_regular_mixed_prism_guard.py) at `fe899332` gives a direct control for the [one-clause deficit](branches/the-guarded-prism-when-both-constant-words-satisfy.md#counting-only-dangerous-pairs). Let $u,v$ be the first two primary bits and append one fresh primary $z$ with the single clause $`\neg z\lor u\lor v`$. This preserves connectedness and distinct mixed scopes. The new count of clauses is $2(n+1)-1$. The all-zero word has one extension, the all-one word has two, and every other old word has at least one. If every nonconstant word has $(u,v)=(1,0)$, the primary count changes from $W$ to $2W-1$. The separate default stays outside this count. The two old bits now occur seven times each.

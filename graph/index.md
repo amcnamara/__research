@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Translations of a forced SAT phase](../branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) preserve both legal query schedules and the measurable relative sign. A uniform reversible disclosure for syndrome entropy at least $0.063N$ on the original layout, or $0.13N$ on the enlarged one, suffices for ordinary quantum SAT. Each floor is absolute.
+
 Family 040. [A twentieth Hall run on two free four-by-four blocks and two switches](../branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md). Both deletion orders and both square orbits distinguish the refutation from three passing controls. Twenty runs still cost five NOTs.
 
 [Transmit the SAT marker on two single prism cycles](../branches/two-single-cycles-at-the-signed-prism-marker.md), family 947. The relative singleton ordering is one cycle on a single paired ring. Interleaving gives exact extension prices and suppresses total extra weight without exact isolation. The signed receiver infers the orientation from measured triples.

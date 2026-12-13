@@ -13902,3 +13902,9 @@ experiments/check_both_orders_for_the_twentieth_hall_run.py	040
 lean/HallPuncturesAfterOneDisabledSwitch.lean	040
 decision/testing-which-square-meets-force-the-second-free-hall-switch	040
 passage/4f4fe70ff6472fae	040
+experiments/packets_of_translated_protected_sat_syndromes.py	947
+experiments/check_packets_of_translated_protected_sat_syndromes.py	947
+lean/TranslatedPrismPackets.lean	947
+branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md	947
+decision/spread-the-forced-sat-phase-over-explicit-legal-reached-packets	947
+passage/037c8a3fcf71a2c8	947
