@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) independently slices the 648 triples at each first count and verifies both placements on both signings.
+
 Family 947. [Two simultaneous counts](../branches/two-missing-residues-after-every-single-count-passes.md) exclude a marker that survives every single certified count. A polynomial search on independent intervals uses planar width and the centered affine offsets.
 
 [Public production with ambiguous prime lifts](../branches/choosing-many-integer-lifts-before-the-first-public-pair.md) extends [unique lifts by integer flow](../branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md). [Lean](../lean/PrimeLiftCycle.lean) checks the charge equalities, the exclusive alternatives and the odd closing test.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
+
+[A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) uses the same numbered bits through each basis change. It grants the group intervals and projected spaces and leaves the general acquisition cost separate.
+
 ## December 13, 22:28 UTC · Does the second count depend on the first value?
 
 [The pair criterion](branches/two-missing-residues-after-every-single-count-passes.md) permits two fixed rows. On an independent interval product, can every pair meet its translated lattice while each admissible first value can be excluded by a different second row? Any such separation must allow arbitrary changes of integer representatives. The small rank-one control already needs two lifts.

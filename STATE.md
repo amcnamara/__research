@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
+
+[A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) confirms both joint exclusions and all four genuine lifts at 637 sites. Two additional interval comparisons are necessary and sufficient on the four candidate pairs.
+
 ## December 13, 22:28 UTC · Two counts must use the same point
 
 [On both signs at widths seven, eight and eight](branches/two-missing-residues-after-every-single-count-passes.md), every single count has a Boolean placement at the wrong trial. Even all the separate difference tests admit consistent numerical answers. Two integer outputs with their sum and difference checked at once exclude that trial. A pair can be found at arbitrary ranks on independent signed intervals.

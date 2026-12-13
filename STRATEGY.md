@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:31 UTC · Which linear comparisons exclude the four numbered pairs
+
+[A section at the first demand total](branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md) classifies every slope after the two coordinate tests. Checking attainment on actual placements can save one comparison at maximum coefficient thirteen. A single modular row still admits a placement.
+
 ## December 13, 22:28 UTC · Keep the offsets through a change of axes
 
 [For two simultaneous totals](branches/two-missing-residues-after-every-single-count-passes.md#a-complete-search-on-independent-groups), use a primitive narrow direction and complete it unimodularly. A rounded shear bounds the second row at an interior hit. At extreme hits reduce the fixed coefficients modulo thirty. Rigid medians are eliminated with their centered targets. The resulting polynomial search has prohibitive worst-case constants.

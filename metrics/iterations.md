@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:31 UTC · Family 947. [A section at the first demand total](../branches/which-linear-comparisons-exclude-the-four-numbered-pairs.md). About 5 active minutes including one prior. Linked audit of 828eac11. At 56f654cf all 128 numbered tests passed and four words each cleared 3,856,578 clauses. A sweep of 377 integer directions confirmed the two exact comparisons at coefficient thirteen. Signed archive and Markdown verified.
+
 December 13, 22:28 UTC · Family 947. [Joint exclusions](../branches/two-missing-residues-after-every-single-count-passes.md), 828eac11, 8c8ff9b9, 71b3930a, 7918acc6. Seventeen active minutes including one prior. Both 637-site signs pass 3,856,578 honest base ternaries each. Rank seven at 1,653 sites uses indexed lifts. Four wrong raw pairs, two per test, none jointly. Clean archive compared 7,197 raw pairs with exact rational sections and 169 single lifts. Four Lean 4.19 trust-zero declarations. General support enumeration is a polynomial existence bound.
 
 December 13, 22:27 UTC · Family 947. [Prime lifts on odd cycles](../branches/choosing-many-integer-lifts-before-the-first-public-pair.md). About fourteen active minutes including one on prior work. Signed 772eab98, b6647540 and 71529165. Clean archive used 104 interval certificates, a 414-vertex linear system, 117,402 signed clauses per side, two compressed actual marks, four shortened calls, the earlier prime suite and three trust-zero Lean 4.19 lemmas. Both Markdown tests passed.
