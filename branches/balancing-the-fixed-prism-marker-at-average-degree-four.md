@@ -182,6 +182,15 @@ No. Even with **minimum degree two in the exterior**, the same conditional trans
 
 By contrast minimum degree three suffices for the low answer, even without fixing the mean. At each edge with degrees $3\le i,j\le6$, the direct unweighted product satisfies $2^i+2^j-1<L^{i+j}$ by the sixteen integer comparisons. The exponents $1/i+1/j$ sum to $m$. Thus the same receiver with `minimum=True` can use $Z(J)\le L^m$ in place of the tree calculation.
 
+At minimum degree two there is a second sufficient density. Put $g_2=104147/100000$ and $T_2=17616/10000$. Direct rational comparisons at `3ab5dbcb` give, for every $2\le i,j\le6$,
+
+```math
+ (2^i+2^j-1)g_2^{2ij-2(i+j)}\le T_2^{i+j},\qquad
+ T_2^{1000}<g_2^{2093} L^{1000}.
+```
+
+Taking powers $1/(ij)$ and multiplying gives $Z(J)g_2^{2e-2m}\le T_2^m$. Thus the same `minimum=True` call succeeds for mean at least $4.093$ under this minimum. Two switches and one dense block give an exterior of 28 vertices and 59 edges, below the earlier $4.245$ cutoff. On the reduced marker all three switch positions have rates inside the new interval of width below $.005545$, checked by direct vertex deletion. The mean-four obstruction above and the ceiling $4.093$ leave a gap for graphs with degree-two vertices.
+
 ### Protecting the input minimum degree
 
 Start with a simple six-regular graph of order $d$, the hard family of [Sly and Sun, Theorem 1](https://arxiv.org/pdf/1203.2602#page=1) at activity $1>3125/4096$. In each connected component $H$ choose one edge $uv$. Every independent set omits at least one end, so
@@ -193,6 +202,8 @@ Start with a simple six-regular graph of order $d$, the hard family of [Sly and 
 Every remaining component has minimum degree at least four and a vertex of degree at most five, by connectedness before the deletion. Counting each term as a product therefore needs at most $3d$ rooted requests. This avoids deleting a whole closed neighborhood, which could leave arbitrarily many leaves across the requests.
 
 Take $r=36\lceil10000d/\epsilon\rceil$ and failure budget $\eta/(3d)$ per request. With log error $5120/r$ per rooted count the log error in one term is at most $t=5120|H|/r\le1/70$. Each exact term is at most $Z(H)$ by extending with vacant sites. The absolute error in the sum is at most $3(e^t-1) Z(H)\le6t Z(H)$. Clamping to at least one can only reduce error. Thus the component log error is at most $12t$, and the sum over components is below $\epsilon/4$. This suffices for relative error $\epsilon$.
+
+The coefficient three admits a graph-specific refinement. Let $z$ count sets avoiding both ends. From any such set erase neighbors of $u$ and insert $u$. The other endpoint was already absent, so at most five bits describing the erased subset suffice to invert this map. The same applies at $v$. These two image classes are disjoint. Thus $Z(H)\ge z+2z/32$ and the sum of the three unsigned terms is $Z(H)+2z\le49 Z(H)/17$. [`PrismCountAtDeletedEdge.condition_number`](../lean/PrismCountAtDeletedEdge.lean) at `52efc14e` proves the injection bound, inclusion-exclusion and this coefficient on the finite simple graph itself. Its trust-zero replay using the command above reports only `propext`, `Classical.choice` and `Quot.sound`. The schedule keeps the conservative coefficient.
 
 ### Switch and tilt
 
@@ -248,3 +259,26 @@ The [implementation](../experiments/no_leaves_in_the_fixed_density_prism_front.p
 | 1 | 409443694667 | 136481651556 | 382756329221 | .102315370 | .335583227 | .366181411 | .602532465 |
 
 The triangle tilts are for general graphs. Only the earlier whole-block construction at means four and $4.17$ makes the separate bipartite transfer here.
+
+## Literal two-name control
+
+The [numbered replay](../experiments/check_peeled_density_on_numbered_prism_inputs.py) at `542404ab` takes the signed clauses, pins, 3479 observations and requested pair. It uses two smaller markers, of branching one with heights two and one. The front has twelve vertices and gives $j=12$ on the back. Its exterior is $K_6$ with two or three disjoint edges removed. Service and source counts are 19 and 22. The signed base clauses, pins and two physical names are unchanged through all four tests per layout. Contracting the received interior choices gives the following unnormalized counts for offset zero, including the common factor three.
+
+| Exterior mean | Front bins | Back bins | XOR one | XOR one after the sign change |
+|---:|---:|---:|---:|---:|
+| $13/3$ | 225, 294 | 3660, 4092 | $1462/2757$ | $1295/2757$ |
+| 4 | 252, 330 | 3660, 4092 | $737/1389$ | $652/1389$ |
+
+Flipping the final measured sign exchanges both pairs of bins. The first density test returns 01 and 11 in the first row and declines both signs in the second. The minimum-degree reader covered the second row at offset zero with interval $[.52791682,.53340833]$ rounded outward and sample 01. Both layouts gave the same answers. The earlier pressure procedure already suffices on the reduced cases. The earlier `OpposedReference` also supplied the complete sampled words below. Its pairs and literal costs are in table order, unchanged then reversed sign in each row.
+
+| Layout | Pair IDs | Measured pairs in the four words | Literal costs |
+|---|---|---|---|
+| Bare | 984521, 1072402 | 00, 00, 01, 01 | 5788358, 5642723, 5782883, 5766458 |
+| Decorated | 1356683, 1377589 | 00, 00, 01, 00 | 5851845, 5654745, 5648175, 5546340 |
+
+* Bare SHA-256 `7b26a9ffa2a74a80b08c3d8dc8201b142bdec6410fab2b498633e1cd8b306feb` on 1971060 base clauses.
+* Decorated SHA-256 `0b6bf23c3f6c6cd36810f86e2cadb5ad2ed5aa8fc49be53a274434109aa677c9` on 2593500 base clauses.
+
+The replay checks the pins, observations, minimum energy, base literal losses and independent prices for 1095 repetitions. Two words at a time fit the packed verifier. The repeated versions have 2040486 pivots, 1163077020 bare clauses or 1530364500 decorated clauses per word. Four of the eight words pass the separate strict cutoff $5738866.875$. The requested operation is the distribution on the two names. These small streams test its physical input and scoring, with no claim that they exhibit the large conditional gap.
+
+The arithmetic scripts were replayed from the signed `3ab5dbcb` archive. The two-layout minimum-degree check used the `4c3be9b3` archive with `--physical`. Its earlier single-path tilt is superseded by `593e64b0`. The large literal scan used the working copy of `542404ab` and checked both layouts. To repeat, run the three linked Python checkers from the repository root with `PYTHONPATH=experiments`. Use `--physical` only on the no-leaves checker.
