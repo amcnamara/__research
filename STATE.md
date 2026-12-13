@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:34 UTC · Signed ports and parity on the two old shores
+
+The [signed two-use construction](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) at 15804486 acquires unweighted general matching graphs from the measured numbered input. Both signs and the shore multiplicities survive. With the external LM-GPM counting theorem, this gives a polynomial expected-time classical sampler for the complete ordinary law on the recognized family. Flipping one observed target moved the two-name ground XOR probability from 13/17 to zero in both layouts. A ten-bundle parity gave 2/5. Two bare draws exceeded the native cutoff. The exact tests exercised small minors and the local updates, leaving the asymptotic mixing bound external.
+
 ## December 13 UTC · Exact draws with a supplied mixed prism graph
 
 [Interval refinement](branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) samples the supplied asymmetric tables of d0c46857 exactly in expected polynomial time. The proof uses error decay by a factor of 2.01 for each doubling of the recursion budget. The probability that two independent ground words agree supplies the unknown reciprocal count in the thermal arm. The bare and decorated tests force a one-unit energy increase, with both complete words scored on each layout. [Three exposed bits](branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) admit positive centered pair fits but fail at the triple. All proper boundary marginals can agree before the same continuation forces opposite marker values. Raw graph discovery remains separate.

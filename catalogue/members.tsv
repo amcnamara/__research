@@ -13123,3 +13123,11 @@ experiments/check_exact_thermal_and_occupied_prism_draws_on_numbered_sat.py	947
 lean/ExactPrismCavityWidth.lean	947
 decision/exact-sampling-without-a-count-on-mixed-prism-blocks	947
 passage/cfa82ebd50b3d274	947
+branches/signed-two-use-prism-ports-as-general-perfect-matchings.md	947
+experiments/signed_prism_ports_as_general_perfect_matchings.py	947
+experiments/check_signed_two_use_matchings_on_both_prism_shores.py	947
+lean/PrismMatchingParity.lean	947
+experiments/general_graph_perfect_matching_counts_for_prism_ports.py	947
+experiments/check_general_matching_marked_updates.py	947
+decision/sampling-signed-two-use-prism-ports-by-general-perfect-matchings	947
+passage/bfc2fe944fcaeb52	947

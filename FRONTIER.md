@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:34 UTC · Signed ports and parity on the two old shores
+
+The [original two-name investigation](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) can now allow nonbipartite rows, opposite incidences and long parity checks when every grouped port has at most two uses. The next acquisition test is to recover parities on choices that already join two planar matching rows. Raw disjoint pairs can still reuse a choice through duplicate literal positions. Count a rare sector before testing its conditional word. Unbounded reuse on the original promise remains open.
+
 ## December 13, 00:32 UTC · Signed conflict cliques on recovered prism ports
 
 In the original two-name problem, [matching every required clique while leaving other endpoints optional](branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) covers unbounded shared uses on a growing rook graph. On two genuine layouts, the same hidden pair has XOR probability \(320/409\) or \(5/409\) up to the registered thermal correction. A uniform all-input algorithm must also handle interactions beyond two clique incidences per bit. Native passage of the sampled completion is a separate test. The newer two-use matcher ties the small count but rejects larger boards. Every order of whole edges has at least r²/2−2 syndrome width and exp(Θ(r log r)) distinct completable states at some cut.

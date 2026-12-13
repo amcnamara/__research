@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Signed two-use ports](../branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) reduce ground counting on both shores to unweighted perfect matchings with local multiplicity factors. A ten-bundle check gives a ground XOR probability of 2/5 on each original printer. The growing sampler invokes the external general matching FPRAS.
+
 Family 947. [Exact mixed-table sampling](../branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) uses the projected pair law, a sharper derivative bound and a collision of independent ground draws. [Signed continuations](../branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) separate centered pair fits from the triple and test the conditional calculation against both original clause formats.
 
 Family 947. [Partial matchings on recovered signed prism ports](../branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) reuse the numbered exact-one reconstruction and the thermal lift. Signed clique extraction with at most two incidences per bit gives a bipartite monomer–dimer law when its graph passes the color test. Covering required vertices and retaining every size recovers all 209 words on a four-by-four board after division by the common filling factor. A single measured sign can force opposite two-name marginals to within \(r^2 2^{-4r}+Dq\) of the extremes.
