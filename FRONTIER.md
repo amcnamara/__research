@@ -921,6 +921,13 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+**December 13, 09:15 UTC · Final handbacks.** The [joint color parity report](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) reconciles 131 closed tickets, including the last four integrations after the [09:00 review](STATE.md#december-13-0900-utc--recovering-guard-choices-before-private-pins). The evidence cutoff for closeout is `8f303152`. No live claims or waiting tickets remain. The seven owners and evidence paths in the 09:00 table stand. These decisions carry forward without dispatch.
+
+* Keep the [mixed selector test](#joint-color-parity-at-the-three-cycle-marker) first. For 13ec, `intersecting-signed-attachments-on-the-same-three-guard-selectors` closed at `d23df3ea`. The torus comparison covers coupled affine constraints. Reducing a genuine remaining binary clause without losing private multiplicity is the next test. For 5251, `exact-sampling-at-a-serial-prism-marker-after-one-nonconstant-survives` closed at `3ed0705a`. Test recovered mixed starts only where the survival decision has independent structure.
+* Retain the one-private-site boundary at `940ea4f4` for ca37, `charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites`. The two-site extension needs a joint vacancy estimate. For 9a1c, `testing-the-inclusive-quarter-on-two-released-syndrome-rows` closed at `24f35a06`. The two-fifths joint and one-third individual thresholds concern addresses. The protected bit of an arbitrary short representative is still missing.
+
+The 7f81 two-closed-endpoint question, 306e ordered Hall problem and 3033 independent checks retain the dispositions below. The other standing paths are unchanged. The auxiliary-oracle and repeated-table trials stay closed.
+
 **December 13, 09:00 UTC · Keep the recovered selector order.** [Reviewed evidence through 25224715](STATE.md#december-13-0900-utc--recovering-guard-choices-before-private-pins). At revision 1224 there were four live claims and no open tickets. The other three researchers had already finished. All four owners subsequently completed their existing claims at epoch one. Their later records below identify the handoffs for closeout without moving the evidence cutoff. No new admissions. Retain the following questions for a future window.
 
 | Researcher | Evidence and remaining decision |

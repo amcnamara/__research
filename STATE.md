@@ -1,5 +1,13 @@
 # Research state
 
+## December 13, 09:15 UTC · Joint color parity at closeout
+
+**All 131 handbacks are complete.** The [report](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) reconciles the seven researchers, including 26 linked checks. The closeout reviewed the evidence after the [09:00 pin](#december-13-0900-utc--recovering-guard-choices-before-private-pins) through `8f30315214c49c6f9cb71d98b1ee57e38063c0b1`. The hourly Lean search snapshots retain their original revisions.
+
+The [final selector test](branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md) at `d23df3ea` gives an exact expected-polynomial two-name draw when the recovered relations after grouping are affine and the private pieces have certified extension tests. Independently scanning 512 private words gives 0, 11, 25 and 42 completions by distance. These weights give 4,192,650 marked words for four feasible settings. A satisfiable binary clause mixed with the equations can still defeat this reader. The [next comparison](FRONTIER.md#joint-color-parity-at-the-three-cycle-marker) remains conditional on a future admission.
+
+The other three final integrations cover [one merged cycle](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) with a correct survival bit, [one private site at two remote hubs](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) with a calibrated quarter-error draw, and [two free syndrome bits](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md) with a sharp two-fifths threshold allowing invalid outputs. None supplies the sampler for every three-cycle SAT instance. Neither the conditional objective with external premise P = BQP nor the unconditional objective is resolved.
+
 ## December 13, 09:00 UTC · Recovering guard choices before private pins
 
 **The two-name sampler can choose an order that avoids an NP-complete extension test.** The previous review combined private pieces through at most two selectors each. [Choosing the selectors first](branches/choosing-the-selectors-before-private-prism-guard-pins.md) at `7457197d` accepts larger interfaces when the full unpinned relation agrees with its pair projections and every fixed boundary has a checked local solver. On a growing signed family, even some initial segments in the printed order encode arbitrary SAT. Reordering lets the algorithm enumerate every marked primary word with polynomial delay and sample the original two unmeasured names exactly in expected polynomial time. The separate unmarked default, inversion sign and positive-temperature race still matter. This result assumes the verified numbered input and calibration.
