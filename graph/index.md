@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exact loss from shared affine column totals](../branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) survives ambiguous signs on arbitrary proper repeated ternaries in the free observation. Count bounds recover every signed multiplicity on the repeated charge inputs.
+
 Family 947. [Weight signed exclusions inside each recovered triple](../branches/weighted-exclusions-on-irregular-public-triples.md) to recognize unequal copies even when all neighborhoods differ. A weighted zero form recovers the only three candidates or refuses both trials.
 
 [Prime labels from partial shifts](../branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) extend [the signed trits](../branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) to unbounded alphabet size without [a complete cycle](../branches/one-numbered-demand-support-in-two-independent-eliminations.md#recovering-the-two-rows). [Lean](../lean/PartialPrimeAlphabet.lean) verifies the constant-difference argument on the prime field.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:36 UTC · Independent pair parameters remain a real hypothesis
+
+[Repeated proper clauses](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) now have an exact aggregate loss reader on the sparse relaxation, including an unequal-weight cycle whose linear relaxation has extra solutions. The next discrimination is what survives on actual normalized diagonal projections with every conflict edge erased. The matrix may impose further relations among the pair parameters.
+
 ## December 13, 21:35 UTC · Weighted exclusion on irregular triples
 
 [All neighborhoods can differ](branches/weighted-exclusions-on-irregular-public-triples.md#a-family-with-all-neighborhoods-distinct) while the interaction counts expose different multiplicities. The scope adapter now handles these irregular trials. When no demand partition emerges, test the stable product space before constructing all standard monomials.

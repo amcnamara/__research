@@ -14954,3 +14954,10 @@ experiments/check_irregular_public_capacity_before_reading_the_switch.py	947
 lean/WeightedExclusionTriples.lean	947
 decision/recovering-a-weighted-exclusion-certificate-from-irregular-public-triples	947
 passage/3d652b7881e80c80	947
+branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md	947
+experiments/exact_loss_from_the_shuffled_affine_columns.py	947
+experiments/check_loss_after_switching_shared_affine_corners.py	947
+experiments/check_repeated_demands_without_pair_observations.py	947
+lean/ColumnBudgetSwitch.lean	947
+decision/recovering-signed-loss-despite-ambiguous-anonymous-corners	947
+passage/44cfab1f70d577be	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:36 UTC · Recover the cost before choosing an integral explanation
+
+[Every surviving local change](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) moves the shared label value by twice the local change in loss. Sum over matched columns to remove the ambiguity, even with negative coefficients. When the consumer needs signed clauses, propagate the saturated bounds first. This recovers every requested charge multiplicity before field elimination.
+
 ## December 13, 21:35 UTC · Weighted exclusion on irregular triples
 
 Use the [signed demand partition](branches/weighted-exclusions-on-irregular-public-triples.md#input-and-certificate) to balance weighted degrees inside each triple. The resulting zero energy for any transversal is checked at `f96d68eb` in Lean. A proposed partition still needs the exact matrix certificate for completeness, and each candidate needs a signed assignment check.

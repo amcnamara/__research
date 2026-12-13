@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:36 UTC · The exact loss survives the hidden sign switches
+
+[Matching shared column multiplicities](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) over the rationals recovers every assignment cost for arbitrary proper repeated ternaries on the free affine observation. On the charge families, positive repetitions permit full signed recovery. The 43-site input exposed 952,359 anonymous columns, with 227 choices fixed by 62 count equations and no conflict edges. The two fields counted the complement on identical labels, retaining 28 or 15 on the honest trials.
+
 ## December 13, 21:35 UTC · Weighted exclusion on irregular triples
 
 The [weighted test](branches/weighted-exclusions-on-irregular-public-triples.md) recovers three assignments from shuffled triples even when all 1,260 option neighborhoods differ. The unweighted forms fail on both signs. Copying the first host vertex arbitrarily preserves a strict refusal or the three kernel candidates under the recovered weights. The public pair follows by the existing assignment split on these inputs.
