@@ -1,0 +1,13 @@
+{
+  "id": "joint-lattice-point-excluded-when-both-scalar-differences-pass",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem joint (u v : Int) (h : u%15 = 0) (g : (v-11)%15 = 0)\n    (hu : 0 ≤ u ∧ u ≤ 15) (hv : -8 ≤ v ∧ v ≤ 15)\n    (minus : -8 ≤ u-v ∧ u-v ≤ 16)\n    (plus : 0 ≤ u+v ∧ u+v ≤ 22) : False\ntheorem differenceParity (a b : Int) :\n     let roundUp := fun z : Int => z + 15*(z%2)\n     ((roundUp a)-(roundUp b))-(a-b)=0 ∨\n     ((roundUp a)-(roundUp b))-(a-b)=15 ∨\n     ((roundUp a)-(roundUp b))-(a-b)= -15",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-simultaneous-counts-when-every-single-count-survives",
+    "captured_at": "2026-12-13T22:18:10+00:00",
+    "head": "8911ce73a3e6cf5cf2d82ee2f79ee490d81a5ecd"
+  }
+}
