@@ -1,0 +1,13 @@
+{
+  "id": "prime-table-residual-separation",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two commuting translation stencils A=I+U−V and C=I+S−T on a prime torus, suppose both residual equations admit one off-plane record of residue 1 at each table. Show that a target shift by four at one C table is impossible over any prime p≥11, by bounding a difference of binary residual terms. This certifies a genuine NO under damaged constraints.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-unrestricted-integer-pins-after-every-public-table-is-damaged",
+    "captured_at": "2026-12-13T21:38:10+00:00",
+    "head": "ca3158cd5e581e52931604f3c1b073ce719e8742"
+  }
+}
