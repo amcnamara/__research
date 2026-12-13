@@ -1,0 +1,13 @@
+{
+  "id": "parity-multiplicities-for-shared-prism-triples",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let a list of forbidden triples contain each even pattern and no odd patterns, with repetitions allowed. A cell on a fixed selector triple has multiplicity 0, 11, 25 or 42 according to Hamming distance 0, 1, 2 or 3 from its forbidden pattern. Prove the product is positive exactly on the odd triples and there equals 42 for each occurrence of the complementary pattern times 11 for every other occurrence. Deduce the changed weights after one repeated sign.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/intersecting-signed-attachments-on-the-same-three-guard-selectors",
+    "captured_at": "2026-12-13T08:41:48+00:00",
+    "head": "be67181c7fe7a014913460184b962151a22316e3"
+  }
+}
