@@ -22,7 +22,7 @@ from planar_matchings_with_parities_on_reused_prism_ports import (
     recovered_rows, unconditioned_ports, PlaneShore,
 )
 from signed_cubic_cuts_of_the_measured_sat_prism import (
-    CubicShore,Kernel,align,aligned_ground,cubic_edges,
+    CubicShore,Kernel,align,aligned_ground,cubic_edges,boundary_comparison,boundary_ground,
 )
 
 
@@ -81,7 +81,7 @@ def torus(side):
 def plan(edges,rows,bad,restrict):
     degrees = Counter(v for e in edges for v in e)
     assert set(degrees.values())=={3}
-    assert len(rows)==len(edges)-len(degrees)+1
+    assert len(rows)==len(edges)-len(degrees)+nx.number_connected_components(nx.Graph(edges))
     span = LinearBasis()
     uses = Counter()
     for i,row in enumerate(rows):
@@ -107,15 +107,33 @@ def plan(edges,rows,bad,restrict):
     return offsets,checks
 
 
-def carrier(side=0,prism_second=False,seed=34003):
+def carrier(side=0,prism_second=False,seed=34003,*,joint=0,reverse=False):
     """All cycles are encoded via disjoint original pairs. One spare fixes the 1:3 ratio."""
-    first = torus(side) if side else (K,SQUARES,{8})
+    if side:
+        first = torus(side)
+    elif joint>1:
+        first = ([(u+6*i,v+6*i) for i in range(joint) for u,v in K],
+                 [tuple(9*i+j for j in row) for i in range(joint) for row in SQUARES],
+                 {9*i+8 for i in range(joint)})
+    else:
+        first = K,SQUARES,{8}
     if prism_second:
         assert not side
         second = ([(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(0,3),(1,4),(2,5)],
                   [(0,1,2),(3,4,5),(0,3,6,7),(1,4,7,8)],{1})
     else:
-        second = (first[0],first[1],first[2]-{min(first[2])})
+        if side and joint>1:
+            distinct = {sorted(first[2])[r*side+c] for r,c in
+                        product(range(0,side-1,2),repeat=2)}
+        else:
+            distinct = set(sorted(first[2])[:max(1,joint)])
+        second = (first[0],first[1],first[2]-distinct)
+        if reverse:
+            first,second = second,first
+    if joint:
+        assert not prism_second and len(distinct)==joint
+    else:
+        assert not reverse
     plans = [plan(*first,True),plan(*second,False)]
     size = len(plans[0][0])
     assert size==1+len(plans[1][0])
@@ -125,6 +143,7 @@ def carrier(side=0,prism_second=False,seed=34003):
     colors = nx.bipartite.color(prism)
     mapping = Random(seed).sample(range(len(edges)),size)
     rows = []
+    twins = {}
     for flip,(offsets,checks) in enumerate(plans):
         slots = [0]*len(offsets)
         def use(i):
@@ -135,6 +154,19 @@ def carrier(side=0,prism_second=False,seed=34003):
         for j,(ids,rhs) in enumerate(checks):
             positions,signs = zip(*(use(i) for i in ids))
             b = (rhs+sum(offsets[i] for i in ids))%2
+            if joint and j<len(plans[1][1]) and plans[0][1][j][1]!=plans[1][1][j][1]:
+                active = (b+sum(signs))%2
+                inactive = (len(ids)+sum(signs))%2
+                if not flip:
+                    twins[j] = positions,active,inactive
+                else:
+                    left,a,z = twins[j]
+                    assert plans[0][1][j][0]==ids
+                    combined = left+positions
+                    if a^inactive^active^z:
+                        combined += (len(prism)+12*j+int(not colors[edges[j][0]]),)
+                    rows.append((combined,a^inactive))
+                continue
             if (len(ids)+b)%2:
                 positions += (len(prism)+12*j+int(not (colors[edges[j][0]]^flip)),)
             rows.append((positions,(b+sum(signs))%2))
@@ -146,6 +178,7 @@ def carrier(side=0,prism_second=False,seed=34003):
         if i:
             rows.append(((i,j),colors[i]^colors[j]))
     positions = [x for sites,_ in rows for x in sites]
+    assert len(twins)==joint
     assert len(set(positions))==len(positions) and 0 not in positions and colors[0]
     return SimpleNamespace(prism=prism,rows=rows,probe=0,graphs=(first,second))
 
@@ -255,6 +288,8 @@ def first_cell():
     assert bounds==[Fraction(4363,18037),Fraction(509,2081)]
     assert bounds[1]+Fraction(1,256)+Fraction(1,1<<20)<Fraction(1,4)
     assert max(abs(p-Fraction(31,128)) for p in bounds)+Fraction(1,1<<20)<Fraction(1,256)
+    assert 1/(1+9*odds[1])==Fraction(524,2051)
+    assert Fraction(524,2051)-bounds[1]>2*(Fraction(1,256)+Fraction(1,1<<20))
     print("sixteen boundaries, XOR bounds",dict(d),bounds)
 
 
@@ -301,6 +336,50 @@ def growing():
               work.shared,work.steps,sum(bits),flush=True)
 
 
+def simultaneous():
+    for side,joint in ((0,1),(0,2),(3,1),(4,4),(5,4),(6,9)):
+        jobs = [carrier(side,joint=joint,reverse=flip) for flip in (False,True)]
+        assert [p for p,b in jobs[0].rows]==[p for p,b in jobs[1].rows]
+        assert sum(x!=y for x,y in zip(*(j.rows for j in jobs),strict=True))==joint
+        rng = Random(3927+side)
+        totals = []
+        for flip,job in enumerate(jobs):
+            law,old,logical,fiber = typed(job,0)
+            ss = [CubicShore(law,x,logical) for x in (old,old^((1<<law.n)-1))]
+            assert 3*ss[0].scale==ss[1].scale
+            assert (align(ss) is not None)==(joint==1)
+            comp = boundary_comparison(ss)
+            assert comp and len(comp[1])==joint and comp[0]==1-flip
+            ratios = Counter(Fraction(t[flip],t[1-flip]) for b,rows in comp[1] for t in rows)
+            if side:
+                assert min(ratios)==Fraction(4363,4558) and max(ratios)==Fraction(509,524)
+                assert sum(ratios.values())==16*joint
+                assert all(len(b)==4 for b,rows in comp[1])
+            else:
+                assert ratios=={Fraction(46,51):joint}
+                a,b = map(insertion_checks,ss)
+                assert a/b==Fraction(1,3)*Fraction(46,51)**(joint*(1-2*flip))
+                totals.append(a+b)
+            for i,shore in enumerate(ss):
+                if side or i==flip:
+                    expect_error(lambda:CutShore(law,shore.old,logical),"frustrated")
+                if side==6:
+                    expect_error(lambda:BranchShore(law,shore.old,fiber,
+                                 (law.n+12*len(law.ends)).bit_length()),"syndrome width")
+            work = CutWork()
+            trials = 16 if side else 128
+            hits = 0
+            for _ in range(trials):
+                x = boundary_ground(ss,comp,rng,work)
+                assert assignment_syndrome(fiber.columns,x)==fiber.target
+                hits += x&1
+            print("joint side, switches, reverse, proposals, exact cuts, steps, first shore",
+                  side,joint,flip,work.shared,work.draws,work.steps,hits,flush=True)
+        if not side:
+            assert totals[0]!=totals[1]
+
+
 if __name__=="__main__":
     growing()
+    simultaneous()
     small()

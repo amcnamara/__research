@@ -1,6 +1,6 @@
 """Exact draws from frustrated, inferred cubic cut laws on a matched SAT prism."""
 
-from collections import defaultdict
+from collections import Counter,defaultdict
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
@@ -182,8 +182,8 @@ class CubicShore(InformationShore):
         return self.lift(self.coordinate(y),rng)
 
 
-def align(shores):
-    """Recover corresponding masks from the actual carrier sets, allowing one signed difference."""
+def correspondence(shores):
+    """Recover corresponding masks from the actual carrier sets."""
     if len(shores)!=2 or shores[0].h!=shores[1].h:
         return None
     tags = []
@@ -206,13 +206,6 @@ def align(shores):
         for j in set_bits(row):
             syndromes[j] |= 1<<i
             target ^= signs[j]<<i
-    if target:
-        if target not in syndromes:
-            return None
-        omit = syndromes.index(target)
-        signs[omit] ^= 1
-    else:
-        omit = None
     masks = [columns[1][i] for i in shores[0].forest]
     try:
         inverse = dual_units(masks)
@@ -224,6 +217,21 @@ def align(shores):
             image ^= columns[1][j]
         if image:
             return None
+    return order,inverse,signs,syndromes,target
+
+
+def align(shores):
+    hit = correspondence(shores)
+    if hit is None:
+        return None
+    order,inverse,signs,syndromes,target = hit
+    if target:
+        if target not in syndromes:
+            return None
+        omit = syndromes.index(target)
+        signs[omit] ^= 1
+    else:
+        omit = None
     shift = preferred(inverse,(signs[i] for i in shores[0].forest))
     return order,omit,inverse,shift
 
@@ -248,6 +256,108 @@ def aligned_ground(shores,alignment,rng,work):
         return shores[i].lift(code,rng)
 
 
+def changed_regions(edges,signs):
+    """Propose centers of four short odd circuits. The full syndrome is checked later."""
+    adj = defaultdict(dict)
+    for j,(u,v) in enumerate(edges):
+        adj[u][v] = adj[v][u] = j
+    votes = Counter()
+    vertices = defaultdict(set)
+    def visit(path,js):
+        for u,j in adj[path[-1]].items():
+            if u==path[0] and len(path) in (4,5) and path[1]<path[-1]:
+                cycle = js+[j]
+                if sum(signs[i] for i in cycle)%2:
+                    votes.update(cycle)
+                    for i in cycle:
+                        vertices[i].update(path)
+            elif len(path)<5 and u>path[0] and u not in path:
+                visit(path+[u],js+[j])
+    for v in adj:
+        visit([v],[])
+    return {i:vertices[i] for i,w in votes.items() if w==4}
+
+
+@lru_cache(maxsize=256)
+def boundary_table(count,factors,defect,total):
+    """Each entry includes all internal and boundary edges, counted once."""
+    masses = []
+    for exterior in range(1<<(total-count)):
+        m,n = 0,0
+        for interior in range(1<<count):
+            x = interior|(exterior<<count)
+            a = sum((x>>u^x>>v^b)&1==0 for u,v,b in factors)
+            u,v,b = factors[defect]
+            m += 1<<a
+            n += 1<<(a+(1 if (x>>u^x>>v^b)&1 else -1))
+        masses.append((m,n))
+    return tuple(masses)
+
+
+def boundary_comparison(shores):
+    """Price many sign changes by summing small, separated vertex sets."""
+    hit = correspondence(shores)
+    if hit is None:
+        return None
+    order,inverse,signs,syndromes,target = hit
+    base = shores[0]
+    blocks = changed_regions(base.edges,signs)
+    if not blocks or any(len(b)>10 for b in blocks.values()):
+        return None
+    owner = {}
+    for j,block in blocks.items():
+        target ^= syndromes[j]
+        for v in block:
+            if v in owner:
+                return None
+            owner[v] = j
+    if target:
+        return None
+    groups = defaultdict(list)
+    for i,(u,v) in enumerate(base.edges):
+        if u in owner and v in owner and owner[u]!=owner[v]:
+            return None
+        if u in owner or v in owner:
+            groups[owner.get(u,owner.get(v))].append(i)
+    candidates = {0,1}
+    tables = []
+    for j,block in blocks.items():
+        indices = groups[j]
+        outside = tuple(sorted({v for i in indices for v in base.edges[i]}-block))
+        if len(outside)>4:
+            return None
+        ids = {v:i for i,v in enumerate(tuple(sorted(block))+outside)}
+        terms = tuple((ids[u],ids[v],b) for u,v,b in (base.factors[i] for i in indices))
+        masses = boundary_table(len(block),terms,indices.index(j),len(ids))
+        candidates = {i for i in candidates if all(pair[i]>=pair[1-i] for pair in masses)}
+        if not candidates:
+            return None
+        tables.append((outside,masses))
+    larger = min(candidates)
+    if 4*shores[larger].scale<sum(s.scale for s in shores):
+        return None
+    factors = tuple((u,v,b^(larger and i in blocks)) for i,(u,v,b) in enumerate(base.factors))
+    return larger,tables,factors
+
+
+def boundary_ground(shores,comparison,rng,work):
+    larger,tables,factors = comparison
+    while True:
+        work.shared += 1
+        i = rational_index([s.scale for s in shores],rng)
+        if i!=larger:
+            colors = kernel(shores[0].vertices,factors).draw(rng,work)
+            for outside,masses in tables:
+                y = sum(colors[v]<<j for j,v in enumerate(outside))
+                if rng.randrange(masses[y][larger])>=masses[y][i]:
+                    break
+            else:
+                # The ratio trial chooses only the shore. Draw a fresh complete word.
+                return shores[i].draw_exact(rng,work)
+        else:
+            return shores[i].draw_exact(rng,work)
+
+
 class SignedCubicReference(MeasuredCutReference):
     shore_type = CubicShore
 
@@ -256,6 +366,7 @@ class SignedCubicReference(MeasuredCutReference):
         self.observations = tuple(observations)
         ReceivedMatchingReference.__init__(self,reader,pins,self.observations,weight=weight)
         self.core = align(self.shores)
+        self.comparison = None if self.core else boundary_comparison(self.shores)
 
     def logical_draw(self,rng,*,work=None):
         if work is None:
@@ -263,6 +374,8 @@ class SignedCubicReference(MeasuredCutReference):
         def ground():
             if self.core is not None:
                 return aligned_ground(self.shores,self.core,rng,work)
+            if self.comparison is not None:
+                return boundary_ground(self.shores,self.comparison,rng,work)
             return choose(self.shores,rng,work).draw_exact(rng,work)
         def feasible(x):
             return all((x&row).bit_count()%2==b for _,row,b in self.fiber.logical)
