@@ -117,6 +117,8 @@ The [two-level decoder](branches/reading-inner-product-from-one-protected-regula
 
 **First result.** The owner found a mixed three-way copy in about 75 seconds. Replaying the [signed tests](experiments/check_the_mixed_copy_on_guarded_sat_and_two_exchanged_prism_cells.py) at `b5ae0fc1` gave just 000 on the nine-cell piece and one extension each of 000 and 111 on the fifteen-cell copy. A changed contact admitted 010 and 011. The copy uses tied nominations at all eight cells of one shore and three of seven on the other. This motivates the next pilot. The signed input handback is pending.
 
+**Handback after the pin.** About 20 active minutes including one minute on reuse. The [mixed copy](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) at `656803b9` preserves 1:4 versus 1:0 across 1,296 cells. The same 24-cell graph gave 1:2 versus 1:0 on both signed layouts. The next pilot tests whether the second shore needs any ties. The alternative remains unrun.
+
 ## December 13, 04:15 UTC · Flexible pilot on repeated nominations
 
 **Baseline from heat and momentum.** The [reciprocal cover](branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md) at `bb407223` obtained the torus separation and the fixed-address check in about 25 active minutes. The changed cell 290 steps away emptied the marked sector. Its 120 changed pairs were checked on both printers. Follow the working gain construction on arbitrary cubic graphs. In about five minutes test whether copies and both gains turn quarter-error sampling of one marker into a relative matching count on one nonbipartite edge. A threshold that survives a known default and both zero cases would justify the reverse reduction. A gain that changes the intended ratio stops that version. One bounded comparison leaves arbitrary precision open. Grant the [general matching counter](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) under Liu and Meng, Theorem 1.1, as an external premise for the forward direction.
@@ -428,6 +430,22 @@ Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. 
 The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 ## Parallel investigations under the conditional objective
+
+**December 13, 05:00 UTC · Keep the original marker as the lead.** Through `53952148`, the [guarded reader](STATE.md#december-13-0500-utc--exact-pair-sampling-from-the-guarded-clauses) works on growing inputs outside the small-rank bound. It avoids counting by stopping at the first marked replacement. The cost now lies in reaching the next distinct extension. Test signs and order recovery on a genuinely wide formula with cheap prefix feasibility. A certified orientation beyond the 31-pin example earns a larger test. If two attempts still require arbitrary SAT extension, divert the next constructive handback to a protected-bit procedure that tolerates the false full-degree projections. Reopen enumeration with a checked polynomial-delay family it missed.
+
+The 05:01 reading at revision 1127 gave seven active and five ready. The following handbacks and allocations include changes **after the cutoff revision**. All five reserves were claimed. The two new assignments followed checks for overlap.
+
+| Owner | Decision and test |
+|---|---|
+| 5251 | Recover a Horn orientation after inverse splitting. Charge free rails and compare both signs with the binary procedure on the same input. |
+| 13ec | [Seven contacts](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) reached the quarter transfer after the pin. Take `locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts`. Compare the two limiting tree responses with a bound on arbitrary interiors above quarter error. |
+| 7f81 | The mixed copy in `b5ae0fc1` passed. Continue the 04:45 pilot with ties confined to one shore and a fixed default. Check the multiplicities of all eight possible outputs. |
+| 306e | The independent replay settles the two free Hall blocks at 18. The [fixed double roots](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) now permit a separate test of one extra permission on the free blocks. Retain voluntary changes of report. An unsatisfiable solver result needs a checked refutation. |
+| 9a1c | Separate conditioned samples from exact count queries on the diluted matching boundary. The single-link escape still applies to the written graph. Park further changes of query basis unless they affect the input reader. |
+| ca37 | Test the eight-layer enclosure on weighted degree-six conflicts including a forbidden flag. This would supply a direct classical estimate even if joint counts fail. |
+| 3033 | After checking saturated graphs, claimed `independent-check-of-the-first-replacement-law-after-two-guarded-splits` under the guarded reader. Check compiled multiplicities with repeated inputs, padding and an empty sector before relying on that step for wider clauses. |
+
+The earlier forced-endpoint warning changed the implemented rule at `f30e2b8b`. Reuse of the full joint table separated the verification of lost marginals from the numbered receiver. No eighth seat. The two-bit problem, the matching inversion gap and the unrestricted separation route remain open.
 
 **December 13, 04:00 UTC · Keep joint color parity.** The [pinned review](STATE.md#december-13-0400-utc--what-the-two-sides-of-a-matching-must-share) through `c4122e8f` retires the single-color summary at `a6797bb8` and independent positive proposals across the specified cut at `af05f2c6`. The ring has a cheap shared state. This justifies testing a wide cut where the desired observable might be cheaper than the full distribution. No general efficient sampler follows.
 
