@@ -1,0 +1,13 @@
+{
+  "id": "trace-radical-layers-of-hidden-coordinate-classes",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For binary vectors, if all operators of a radical have support only along a strict relation and it contains every matrix unit on that relation, show the common kernel of length-k products equals exactly the coordinate space supported where no such chain of length k starts. Lean type with R : I → I → Prop and V := I → Bool. Check matrix-unit action and iterated annihilator subspaces.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-a-recovered-graph-basis-to-signed-public-binary-clauses",
+    "captured_at": "2026-12-13T21:53:27+00:00",
+    "head": "a21abc16608aecdd6d4c08c5d25df5955351ffa7"
+  }
+}
