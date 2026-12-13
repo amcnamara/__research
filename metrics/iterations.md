@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Restoring the complete logical word](../branches/how-long-can-a-restored-prism-draw-keep-branching.md), family 947. Signed 9615a00b and cb633704. Actual threshold transitions on 96 models, 626 requested environments, 288 with a restart. Both layouts confirmed 8,742,330 equiprobable minimum-energy words and four draws on 1,797,333,120 registered literal evaluations. Three Lean 4.19 arithmetic checks at trust zero.
+
 December 13, 01:25 UTC · [Signed implication orders](../branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md). Signed 99e4ff4d, 74a64b9d, aa098084, a9480abd and 566ce9c6. Lean 4.19 at trust zero verified three lemmas with no axioms. Clean checks covered 15126 ideals, 209 orientation graphs, 96 arbitrary signings and 1782 logical joins on ten layers. The fully printed chain probes were 5/13 and 7/11 before the thermal correction. One of eight repeated verifier draws passed. About 13 active minutes.
 
 December 13, 01:25 UTC · [Absorbed weights and free pairs](../branches/absorbing-incidence-weights-on-measured-prism-pairs.md). Signed a8eb1a94, 1da2b772, d929f231, a86cea1a and 5560dad0. Clean archives passed all 208 small graphs, degree-five tori through 64 sites, 192 assignments per layout in the five-vote test, two predecessor checks and trust-zero Lean. Two of eight complete words missed the native cutoff. About 14 active minutes including the prior comparison.

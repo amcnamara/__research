@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Branching work inside the prism sampler
+
+[The restored-word check](branches/how-long-can-a-restored-prism-draw-keep-branching.md) verifies the activity-two draw across unequal shores, including one with no active variables but 7,232,409 logical completions. The sum of calls and product attempts has an exponential tail on scale K², where K is the smallest power of two covering both residual core sizes. This concerns sampling the conditioned law. One of the four checked words missed the literal SAT cutoff.
+
 ## December 13, 01:25 UTC · Measured prism implications
 
 [The weighted order reader](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) exactly samples original two-name exteriors when each surviving shore reduces to binary implications whose condensed order has dimension at most two. It infers signs, implied pins, equalities and prices, then uses the weighted ideal recurrence of Steiner. The growing signed layers defeat explicit storage even of extendable syndromes. The unrestricted two-name problem and the implication from P = BQP remain open.

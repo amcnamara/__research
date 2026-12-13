@@ -594,6 +594,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13 UTC.** [The restored-word check](branches/how-long-can-a-restored-prism-draw-keep-branching.md) validates the signed activity-two law and the work inside the repeated requests. Extending that tail estimate to scaled kernels requires a new bound on the probability of an ambiguous threshold and the activity of the queried child. The present check grants the fast two-shore selector.
+
 ## December 13, 01:25 UTC · Recovering directions in the two-name investigation
 
 [A signed 12-by-12 order](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) has 734 logical comparisons and tested syndrome widths 144 at budget 13. A separate layered family forces exponentially many extendable states in every whole-edge order. The weighted reader restores both populations at ground fraction 19/177166 for the smaller one on a full numbered test. The three-by-three standard order fails the dimension condition. The count beyond that condition still needs to be priced on the original input.

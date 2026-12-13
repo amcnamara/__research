@@ -13275,3 +13275,9 @@ lean/WeightedPrismIdeals.lean	947
 experiments/check_attained_ideal_prefixes_on_measured_prism_layers.py	947
 decision/acquiring-weighted-order-ideals-from-contradictory-prism-occupation-signs	947
 passage/36edf469d1d363f0	947
+branches/how-long-can-a-restored-prism-draw-keep-branching.md	947
+experiments/check_actual_thresholds_in_the_prism_branch_sampler.py	947
+experiments/check_restored_words_after_branching_on_unequal_prism_shores.py	947
+lean/BranchingPrismExponentialTail.lean	947
+decision/how-long-can-a-restored-prism-draw-keep-branching	947
+passage/0271d4dff16fd3c6	947

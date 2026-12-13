@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13 UTC · Account for unfinished branches
+
+[The restored-word check](branches/how-long-can-a-restored-prism-draw-keep-branching.md) bounds every possible recursive request in a product before exposing early stops. Apply the resulting conditional moment to a fixed padded prefix of the adaptive root race and again to the thermal proposals. Reuse the bound on fresh calls when the probabilities fall under the activity-two criterion.
+
 When [a measured prism has incompatible occupation signs](branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md), first exclude values implying their opposites. Test instead for signs making the missing binary corners opposite. On the resulting implication order, orient the incomparable pairs transitively. Charge every site under the first maximum covering it. Later maxima need compare their lower sets only with the preceding one.
 
 On [opposed measured contacts](branches/absorbing-incidence-weights-on-measured-prism-pairs.md), select private centers by their opposite missing bits before checking vertex activity. This preserves even degree-one vertices and isolates for the deletion argument. Disjoint unobserved pairs can carry both endpoint calibrations on one measured file. Use exactly one endpoint per reference edge.
