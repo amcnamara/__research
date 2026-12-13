@@ -8,7 +8,7 @@ import networkx as nx
 
 from calibrated_seven_layer_prism_weights import (
     SoftOdds,branch,calibration_estimate,classify,coin,front_estimate,
-    interval_from_graphs,mixture,
+    interval_from_graphs,mixture,robust_index,
 )
 from connected_unit_counts_from_a_prism_edge_with_equal_neighborhoods import calibration,rooted_graph
 from seven_or_eight_matched_layers_at_a_prism_edge import fan,fan_counts
@@ -92,6 +92,25 @@ def collision():
     assert low<<16<=integers(j)<=high>>16
     print("identical radius-one histograms, opposite calibrated decisions",r,j,
           low.bit_length(),integers(j).bit_length(),high.bit_length())
+    size=2*(976562+9*r)+1
+    true_index=j-1
+    while integers(true_index)>low:
+        true_index-=1
+    decisions=bytearray([1])*(true_index+1)+bytearray(size-1-true_index)
+    decisions[-1]=1
+    assert robust_index(decisions)==true_index+1 and size-1-true_index>1000000
+    print("one rogue last high, displacement",size-1-true_index,1)
+
+
+def adverse():
+    tests=0
+    for true_count in range(1,14):
+        for bits in range(1<<12):
+            flags=[(bits>>i)&1 for i in range(12)]
+            false=sum(b!=(i<true_count) for i,b in enumerate(flags))
+            assert abs(robust_index(flags)-min(true_count-1,11))<=false
+            tests+=1
+    print("arbitrary errors",tests)
 
 
 def soft():
@@ -166,6 +185,7 @@ if __name__=="__main__":
         for pin in (False,True):
             assert branch(5,h,pin)==fan_counts(h,pin)
     soft()
+    adverse()
     collision()
     uncertain()
     full_graph()

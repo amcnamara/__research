@@ -157,6 +157,13 @@ def calibration_estimate(degree, height, j):
     return Sector(total,total,p,p)
 
 
+def robust_index(decisions):
+    """Recover the last high index from the count, including adversarial scattered errors."""
+    if not decisions or any(bit not in (0,1) for bit in decisions):
+        raise ValueError("one binary decision for every length required")
+    return max(0,sum(decisions)-1)
+
+
 def mixture(front, back, scalar_front=1, scalar_back=1):
     """An interval common to the normalized ground laws given these count bounds."""
     low,high = F(scalar_front)*front.low,F(scalar_front)*front.high
