@@ -1,0 +1,13 @@
+{
+  "id": "virtual-hall-label-through-the-last-full-block",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given monotone run labels with strict drop on any name change, preterminal heights ≤27, intersections at height ≥26 under one full block, and a terminal face at ≥26, prove that assigning the common 26-level name to every uncharged extension forces equality of all labels on any such face. Restrict loss exclusions to faces with a charged extension.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-partial-hall-intersections-after-the-fifth-and-sixth-losses",
+    "captured_at": "2026-12-13T07:57:24+00:00",
+    "head": "5d74d9495f46e81eb66e6f47e65f0b10e138f566"
+  }
+}
