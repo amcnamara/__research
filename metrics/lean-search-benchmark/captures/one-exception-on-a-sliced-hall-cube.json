@@ -1,0 +1,13 @@
+{
+  "id": "one-exception-on-a-sliced-hall-cube",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a subset of the binary cube suppose one half per free coordinate has constant label and their incidence graph is connected. Show all but at most one point have the same label, then apply to the two alternative Hall restrictions after one activated guard loss.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-terminal-hall-disagreements-on-a-live-loss-slice",
+    "captured_at": "2026-12-13T19:41:26+00:00",
+    "head": "e32015ecacc9eac459e41abba0259c1ac84d724a"
+  }
+}
