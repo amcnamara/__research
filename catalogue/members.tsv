@@ -13977,3 +13977,9 @@ experiments/check_the_switch_on_three_free_hall_blocks.py	040
 lean/HallCubeSwitch.lean	040
 decision/forcing-a-common-switch-in-the-three-block-hall-cube	040
 passage/931b179ba909386d	040
+branches/counting-switch-positions-by-their-first-tight-prism-bounds.md	947
+experiments/exact_counts_from_competing_prism_path_bounds.py	947
+experiments/check_signed_prefix_counts_on_measured_prism_paths.py	947
+lean/FirstPrismPathBounds.lean	947
+decision/count-and-unrank-the-open-paths-of-measured-prism-triangles	947
+passage/f4eca16c8cb1b62c	947

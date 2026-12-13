@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:59 UTC · Exact conditional counts before unranking
+
+[Choose both first tight bounds](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) in Chan’s staircase integration to control the cost in growing dimension. Signed prefix differences may cancel. Only use their full nonnegative sums to select lengths. Forest extension counts on a single path can enter as arbitrary unary tables.
+
 ## December 13, 06:57 UTC · Use the low cycle between the two possible labels
 
 [A single Hall cube](branches/a-common-switch-on-three-hall-blocks.md) suffices even with external reports. Two different labels on high edges would cut a six-cycle at the floor. All six edges must give one answer, which cannot be local and must descend on any external loss. [Lean](lean/HallCubeSwitch.lean) checks the coloring implication. A fixed slice actually permits two labels and 35 voluntary changes, so the simultaneous descent matters.

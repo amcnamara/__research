@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Count and unrank the open paths of measured prism triangles](../branches/counting-switch-positions-by-their-first-tight-prism-bounds.md), family 947. First tight bounds give exact integer counts in growing dimension. One-path forest weights preserve the original multiplicities.
+
 Family 040. [One common switch on a Hall cube](../branches/a-common-switch-on-three-hall-blocks.md) gives exactly $17+3m+t$ runs. The side-20 and side-25 programs both cross to six shared NOTs and their four completed SAT words pass.
 
 Family 947. [One marked unit seven](../branches/one-missing-discount-at-the-marked-prism-edge.md) permits discounted degree twelve at quarter error. Discounted degree thirteen supports the six-regular count reduction. Two unattenuated marked weights also suffice for the reduction at degree fifteen.

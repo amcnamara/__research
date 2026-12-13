@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:59 UTC · Exact sector sizes from competing path bounds
+
+[Ordered interval elimination](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) counts both marked sectors and unpacks any selected rank in polynomial bit time with $O(\log n/\log\log n)$ exceptional paired triangles and a computed cut of $O(\log n)$ orbits. The remainder is a forest with at most one path per tree and arbitrary degree. The thermal sampler on the measured frame is then exact in expected polynomial time.
+
 ## December 13, 06:57 UTC · A common switch on three Hall blocks
 
 [The six low intersections](branches/a-common-switch-on-three-hall-blocks.md) give the exact optimum $17+3m+t$ runs for three free side-three blocks, $m$ free side-two blocks and $t$ singletons. One extra cell forces the sixth NOT at sides 20 and 25 in two different families. Four complete original words pass, two on 22,286,376 clauses each and two on 34,320,576 each. The result concerns named Hall search.

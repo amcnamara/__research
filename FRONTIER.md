@@ -203,6 +203,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Open implication paths.** [Translated suffix lengths](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md) support an approximate full draw at a growing number of broken triangle orbits with degree-five residual exclusions. Exact sector counts still require a separate operation. Compare eliminating a length by its tightest lower and upper bounds when few closed orbits remain.
 
+**Exact open-path counts.** [First tight prism bounds](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) give both counts and exact unranking with a logarithmic cut to one-path trees. For one exceptional triangle and many degree-six orbits without a small cut, check the four boundary choices and all suffix mixtures separately.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |
