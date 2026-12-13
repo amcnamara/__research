@@ -15173,3 +15173,15 @@ branches/the-offset-and-the-placement-at-thirteen-demand-units.md	947
 experiments/check_unreduced_offsets_at_thirteen_demand_units.py	947
 decision/the-offset-and-the-placement-at-thirteen-demand-units	947
 passage/6815d59f24849ce5	947
+branches/testing-two-charge-contacts-with-a-change-of-ternary-target.md	947
+experiments/paired_endpoints_at_two_public_charge_targets.py	947
+experiments/check_the_same_charge_incidence_with_different_ternary_targets.py	947
+lean/PairedChargeTies.lean	947
+decision/testing-two-charge-contacts-with-a-change-of-ternary-target	947
+passage/fbd078d52262a75d	947
+branches/choosing-many-integer-lifts-before-the-first-public-pair.md	947
+experiments/choosing_the_prime_lift_before_the_first_public_pair.py	947
+experiments/check_signed_prime_lifts_on_odd_cycles.py	947
+lean/PrimeLiftCycle.lean	947
+decision/producing-a-public-pair-through-many-ambiguous-prime-lifts	947
+passage/0a278784b83fff10	947

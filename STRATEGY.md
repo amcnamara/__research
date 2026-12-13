@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 13, 22:27 UTC · Forbid pairs of incompatible lifts
+
+[Use capacity inequalities on two vertices or one square](branches/choosing-many-integer-lifts-before-the-first-public-pair.md#forcing-the-choice-around-a-cycle) to form binary clauses from the signed prime chart. A path of implications forces the missing phase. At most a linear number of complete lift vectors is tried after propagation, with ordinary flow and back-substitution at each.
+
+## December 13, 22:27 UTC · Read the actual targets before matching
+
+[Check each eight-entry truth table](branches/testing-two-charge-contacts-with-a-change-of-ternary-target.md#acquisition-before-selecting-the-pair) against its signed constant after eliminating the private alphabet. Ordinary endpoints need a matching. A tied endpoint uses three edges or zero. Charge the selection of the active ties separately before matching ordinary residual vertices and restoring all original site values.
+
 ## December 13, 22:26 UTC · Raw offsets at thirteen units of demand
 
 [Raw demand offsets](branches/the-offset-and-the-placement-at-thirteen-demand-units.md) separates a real interval test from a supplied scalar on actual placements. Even coprime coefficients can have holes. Tracking cardinalities and residues per pool checks the latter on independent intervals.

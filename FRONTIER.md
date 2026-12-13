@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 13, 22:27 UTC · After the lift implications stop
+
+[The odd-cycle comparison](branches/choosing-many-integer-lifts-before-the-first-public-pair.md#a-continuous-test-with-every-single-choice-prescribed) excludes an interval test even after each individual paired choice is prescribed. Large sets of lifts with no forced binary consequence remain outside the guarantee. A uniform first-pair method still needs to handle arbitrary signed satisfiable formulas.
+
+## December 13, 22:27 UTC · Paying for the active ties
+
+[The cost at two contacts](branches/testing-two-charge-contacts-with-a-change-of-ternary-target.md#arbitrary-mixtures) is now a subset selection followed by ordinary matching. The remaining cost when many ternary rows require zero or three is the joint choice of their occupied neighbors. The matching reduction has no order assumption.
+
 ## December 13, 22:26 UTC · Raw offsets at thirteen units of demand
 
 [Raw demand offsets](branches/the-offset-and-the-placement-at-thirteen-demand-units.md) leaves acquisition of a decisive row under a different placement test separate. On this control the existing scalar search already excludes the wrong sign.

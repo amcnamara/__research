@@ -1,5 +1,13 @@
 # Research state
 
+## December 13, 22:27 UTC · Ambiguous lifts at the first public address pair
+
+[Odd cycles of recovered prime charges](branches/choosing-many-integer-lifts-before-the-first-public-pair.md) require many changes to the nearest representatives at prime thirteen. Opposite pairs and square inequalities determine every lift. Both choices of every individual pair survive the continuous flow test on both the positive and negative inputs. The public procedure returns a verified pair on the positive family.
+
+## December 13, 22:27 UTC · Two contacts suffice for a public matching test
+
+[One contact per prime](branches/testing-two-charge-contacts-with-a-change-of-ternary-target.md) with an exact-one test on both ends gives deterministic public pair production at unrestricted charge rank. If $k$ ternary rows allow zero or three instead, exactly $k/3$ must take all their contacts. Guessing those rows and completing a matching works for logarithmic $k$. Changing every ternary target already permits NP-complete joint feasibility with the same separate local laws.
+
 ## December 13, 22:26 UTC · Raw offsets at thirteen units of demand
 
 [Raw demand offsets](branches/the-offset-and-the-placement-at-thirteen-demand-units.md) rechecks all 96 scalar exclusions in 384 decisions against the numbered packets. Both fixed signs give the unique marker at width thirteen. The extra site admits both markers as complete words.
