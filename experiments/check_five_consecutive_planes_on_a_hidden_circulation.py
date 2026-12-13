@@ -178,6 +178,41 @@ def actual(s=5):
                   result.Q, bit, hit, w, tie, stitch)
 
 
+def small_prime():
+    """A star of charge eight. Nearest integer lifts would reject this YES."""
+    n, edges, rows, _ = torus(5, 13)
+    offsets = [2*(int(u == 0)-int(v == 0)) for u, v in edges]
+    b = divergence(n, edges, offsets)
+    assert b[0] == 8 and Counter(b) == {8: 1, -2: 4, 0: n-5}
+    lifted = [(x+6) % 13-6 for x in b]
+    assert sum(lifted) == -13 and flow(edges, lifted) is None
+    raw, word, _ = formula_with_offsets(rows, 13, 613, offsets)
+    assert all(any(word[abs(l)] == int(l > 0) for l in row) for row in raw)
+    assert solve(raw) is None
+    print("prime 13, clauses, nearest sum, true sum", len(raw),
+          sum(lifted), sum(b))
+    n, edges, rows, _ = torus(7, 13)
+    h = n//2
+    def weight(u, v):
+        if h//2 in (u, v):
+            return 2 if u != h//2 else -2
+        if h+h//2 in (u, v):
+            return -2 if u != h+h//2 else 2
+        return 2*(int(u < h)-int(v < h))
+
+    offsets = [weight(u, v) for u, v in edges]
+    b = divergence(n, edges, offsets)
+    lifted = [(x+6) % 13-6 for x in b]
+    assert sum(lifted) == 0
+    assert sum(b[:h]) == 32 and sum(lifted[:h]) == 45
+    assert flow(edges, lifted) is None
+    raw, word, _ = formula_with_offsets(rows, 13, 681, offsets)
+    assert all(any(word[abs(l)] == int(l > 0) for l in row) for row in raw)
+    assert solve(raw) is None
+    print("prime 13, clauses, balanced sum, nearest cut, true cut", len(raw),
+          sum(lifted), sum(lifted[:h]), sum(b[:h]))
+
+
 def first():
     p = 47
     E = circuit(p)
@@ -197,6 +232,7 @@ def first():
 if __name__ == "__main__":
     scrambled()
     actual()
+    small_prime()
     if "--circuit" in argv:
         first()
     if "--shorter" in argv:
