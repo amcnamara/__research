@@ -27,30 +27,50 @@ def arm(h,b=5):
     return a,c
 
 
-def gap(h,b=5):
-    def probability(k):
-        u,v = arm(k,b)
-        return F(2*v,u+2*v)
-    return abs(probability(h)-probability(h+1))
+@lru_cache(None)
+def expanded(h,b=5,terminal=None):
+    """h ordinary levels above the parents of the bank-facing leaves."""
+    if terminal is None:
+        return arm(h+1,b)
+    if terminal<1 or h<0 or b<1:
+        raise ValueError("invalid tree profile")
+    x,y = 1<<terminal,1
+    for _ in range(h):
+        x,y = (x+y)**b,x**b
+    return x,y
 
 
-def shift(h,b=5):
-    small,big = arm(h,b)[0],arm(h+1,b)[0]
+def cross(h,b=5,terminal=None):
+    """Signed difference numerator, midpoint numerator and common denominator."""
+    u,v = arm(h,b)
+    x,y = expanded(h,b,terminal)
+    left,right = 2*v*(x+2*y),2*y*(u+2*v)
+    return right-left,left+right,2*(u+2*v)*(x+2*y)
+
+
+def gap(h,b=5,terminal=None):
+    diff,_,den = cross(h,b,terminal)
+    return F(2*abs(diff),den)
+
+
+def shift(h,b=5,terminal=None):
+    small,big = arm(h,b)[0],expanded(h,b,terminal)[0]
     k = big.bit_length()-small.bit_length()
     return k+int(big>(small<<k))
 
 
-def bounded_region(w,adj,ports,h):
+def bounded_region(w,adj,ports,h,outer_degree=6):
     """Check distinct neighbors on the entire specified ball, before unfolding."""
-    if h<0:
-        raise ValueError("negative radius")
+    if h<0 or outer_degree<6:
+        raise ValueError("negative radius or final cap below six")
     x,y = ports
     if y not in adj[x] or x not in adj[y]:
         raise ValueError("positive edge required")
     fresh,seen = set(ports),set()
-    for _ in range(h+1):
-        if any(len(adj[v])>6 for v in fresh):
-            raise ValueError("degree above six inside requested radius")
+    for distance in range(h+1):
+        cap = outer_degree if distance==h else 6
+        if any(len(adj[v])>cap for v in fresh):
+            raise ValueError("degree above layer cap inside requested radius")
         seen.update(fresh)
         fresh = {a for v in fresh for a in adj[v]}-seen
         if not fresh:
@@ -58,9 +78,9 @@ def bounded_region(w,adj,ports,h):
     return seen
 
 
-def rotation(w,adj,ports,h):
+def rotation(w,adj,ports,h,outer_degree=6):
     """Exact rational interval for 00. External degrees have no upper bound."""
-    bounded_region(w,adj,ports,h)
+    bounded_region(w,adj,ports,h,outer_degree)
 
     def odds(v,deleted,left):
         kids = sorted(adj[v]-deleted)
@@ -86,13 +106,13 @@ def rotation(w,adj,ports,h):
     return 1/(1+b+d),1/(1+a+c)
 
 
-def guarded_coin(received,h):
+def guarded_coin(received,h,outer_degree=6):
     old = marker_bounds(received.triples,received.marker)
     if old.kind!="00" or not all(old.activity):
         return old,old.coin(received)
     f = RotationFactors(received.triples,received.marker)
     ports,_ = f.tables[f.at]
-    lo,hi = rotation(*active_graph(f),ports,h)
+    lo,hi = rotation(*active_graph(f),ports,h,outer_degree)
     a,b = old.refined
     bounds = replace(old,refined=(max(a,lo),min(hi,b)))
     if bounds.refined[0]>bounds.refined[1]:
@@ -100,40 +120,41 @@ def guarded_coin(received,h):
     return bounds,bounds.coin(received)
 
 
-def sample(reader,pins,pairs,tap,rng,h=8):
+def sample(reader,pins,pairs,tap,rng,h=8,outer_degree=6):
     received = ReceivedJoin(reader,pins,pairs,tap)
-    return guarded_coin(received,h)[1].draw(rng)
+    return guarded_coin(received,h,outer_degree)[1].draw(rng)
 
 
-def dimensions(n,edges,copies,bank,h,b=5,unwired=0):
+def dimensions(n,edges,copies,bank,h,b=5,unwired=0,terminal=None):
     """Unwired old vertices all see one new opposite flag per arm."""
     if not (0<=unwired<n and copies>=1 and bank>=1):
         raise ValueError("nonempty addressed part and positive parameters required")
-    steps = sum(b**i for i in range(1,h+2))
+    leaves = b**h*(b if terminal is None else terminal)
+    steps = sum(b**i for i in range(1,h+1))+leaves
     vertices = 2*(1+steps+n*copies+bank+bool(unwired))
-    cells = 1+2*(steps+copies*(edges+unwired)+bank*(b**(h+1)+copies*(n-unwired)))
+    cells = 1+2*(steps+copies*(edges+unwired)+bank*(leaves+copies*(n-unwired)))
     return vertices,cells
 
 
-def contacts(graph,copies,bank,h=7,*,b=5,unwired=()):
+def contacts(graph,copies,bank,h=7,*,b=5,unwired=(),terminal=None):
     """Conflict-edge order. The marker itself has distance zero.
-    Every vertex through distance h has degree b+1; the first bank link
-    starts at a flag of distance h+1. No repeated edge is introduced.
+    The last constrained layer has terminal children per vertex (default b).
+    The first bank link starts at distance h+1. All edges are distinct.
     """
     if graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph):
         raise ValueError("simple graph required")
     A = set(unwired)
     if not A<=set(graph) or graph.subgraph(A).number_of_edges():
         raise ValueError("unwired set must be independent")
-    n,k = dimensions(len(graph),graph.number_of_edges(),copies,bank,h,b,len(A))
+    n,k = dimensions(len(graph),graph.number_of_edges(),copies,bank,h,b,len(A),terminal)
     leaves = [(0,),(1,)]
     edges = [(leaves[0],leaves[1])]
     for side in range(2):
         level = [leaves[side]]
-        for _ in range(h+1):
+        for distance in range(h+1):
             next_level = []
             for v in level:
-                for i in range(b):
+                for i in range(terminal if distance==h and terminal is not None else b):
                     next_level.append(v+(i,))
                     edges.append((v,next_level[-1]))
             level = next_level
@@ -151,19 +172,19 @@ def contacts(graph,copies,bank,h=7,*,b=5,unwired=()):
     return edges
 
 
-def ratio_counts(z,a,n,copies,bank,h=7,*,b=5):
+def ratio_counts(z,a,n,copies,bank,h=7,*,b=5,terminal=None):
     """Comparator only. z denotes the true count on the nonisolated request.
     For a>0 use a bipartition into a and n-a vertices.
     """
     Q = z**copies+(1<<(copies*(n-a)) if a else 0)
     W = ((1<<bank)-1)*((1<<(copies*a))+1 if a else 1)
-    u,v = arm(h+1,b)
+    u,v = expanded(h,b,terminal)
     x,y = arm(h,b)
     return Q*u+W*x,Q*v+W*y
 
 
-def floor_xor(z,a,n,copies,bank,h=7,*,b=5):
-    x,y = ratio_counts(z,a,n,copies,bank,h,b=b)
+def floor_xor(z,a,n,copies,bank,h=7,*,b=5,terminal=None):
+    x,y = ratio_counts(z,a,n,copies,bank,h,b=b,terminal=terminal)
     return F(2*y,x+2*y)
 
 
@@ -172,9 +193,13 @@ class Comparison:
     """The default precision is for h=7, quarter-error draws and a known slack."""
     h: int = 7
     slack: F = F(1,10000)
+    outer_degree: int = 6
 
     def __post_init__(self):
-        if self.h<0 or not 0<2*self.slack<=gap(self.h):
+        if self.h<0 or self.outer_degree<6:
+            raise ValueError("invalid profile")
+        diff,_,den = cross(self.h,terminal=self.outer_degree-1)
+        if not 0<self.slack*den<=abs(diff):
             raise ValueError("slack outside the two-end gap")
 
     @property
@@ -218,17 +243,14 @@ class Comparison:
             A = {v for v,c in nx.bipartite.color(base).items() if c==0}
         n = len(base)-len(A)
         r,_,trials = self.schedule(n,eps,eta)
-        offset = shift(self.h)
-        def odd(i):
-            x,y = arm(i)
-            return F(2*y,x+2*y)
-        mid = (odd(self.h)+odd(self.h+1))/2
-        larger = odd(self.h+1)>mid
+        last = self.outer_degree-1
+        offset = shift(self.h,terminal=last)
+        diff,num,den = cross(self.h,terminal=last)
 
         def test(j):
-            edges = contacts(base,r,offset+j,self.h,unwired=A)
+            edges = contacts(base,r,offset+j,self.h,unwired=A,terminal=last)
             program = unit_contacts(edges).program
             query = numbered(SimpleNamespace(job=program.prism()),Random(55101),decorated)
             hits = sum(sample_xor(*query) for _ in range(trials))
-            return (hits>trials*mid)==larger
+            return (hits*den>trials*num)==(diff>0)
         return (1<<(len(a)+len(A)))*self.search(n,r,test)

@@ -11,7 +11,7 @@ import networkx as nx
 from eight_layers_of_weighted_flags_at_the_two_route_prism_marker import estimate_received
 from rotations_of_two_routed_colors_at_ranked_prism_joins import RotationFactors,RoutedLatin
 from two_arms_before_an_unrestricted_prism_bank import (
-    Comparison,arm,contacts,dimensions,gap,guarded_coin,ratio_counts,rotation,shift,
+    Comparison,arm,contacts,cross,dimensions,gap,guarded_coin,ratio_counts,rotation,shift,
 )
 from unit_independent_sets_with_a_both_absent_prism_marker import unit_contacts
 
@@ -22,7 +22,11 @@ def count(g,marked=()):
     def ways(allowed):
         if not allowed:
             return 1
-        v = max(allowed,key=g.degree)
+        sub = g.subgraph(allowed)
+        blocks = tuple(nx.connected_components(sub))
+        if len(blocks)>1:
+            return prod(ways(frozenset(block)) for block in blocks)
+        v = max(allowed,key=sub.degree)
         rem = allowed-{v}
         return ways(rem)+ways(rem-set(g[v]))
     return ways(frozenset(g)-set(marked))
@@ -124,6 +128,53 @@ def bands(comp):
     print("adversarial searches",total,"band, copies, rounds, trials",comp.band,r,T,m)
 
 
+def final_cap():
+    """Alter only the cap in the last controlled layer. The two signs use
+    disjoint copies. The upper direction prices every positive weight.
+    """
+    for cap,bound in ((9,499793720248),(10,500008308749)):
+        terminal = cap-1
+        diff,_,den = cross(8,terminal=terminal)
+        assert bound*den < -2*diff*10**12 < (bound+1)*den
+        c = shift(8,terminal=terminal)
+        print("last cap",cap,"gap",2*abs(diff)/den,"offset",c)
+        g = nx.cycle_graph(6)
+        A = (0,2,4)
+        for h in range(2):
+            edges = contacts(g,2,2,h,unwired=A,terminal=terminal)
+            graph = nx.Graph(edges)
+            assert nx.is_bipartite(graph)
+            x,y = ratio_counts(18,len(A),6,2,2,h,terminal=terminal)
+            assert count(graph)==x*(x+2*y)
+            assert count(graph,edges[0])==x*x
+            prog = unit_contacts(edges)
+            rec = SimpleNamespace(triples=prog.triples,marker=prog.marker,inverted=True,
+                                  law=SimpleNamespace(N=1,q=F(1,1<<(13*len(edges)+100))))
+            try:
+                guarded_coin(rec,h,cap-1)
+            except ValueError as error:
+                assert "degree above" in str(error)
+            else:
+                raise AssertionError("cap violation missed")
+            _,coin = guarded_coin(rec,h,cap)
+            assert abs(coin.probability()-F(2*y,x+2*y))<=coin.error<gap(h,terminal=terminal)/2
+        if cap==10:
+            comp = Comparison(8,F(1,250000),10)
+            r,rounds,m = comp.schedule(3,F(1,5),F(1,100))
+            assert comp.band==23
+            print("ten, band / copies / rounds / trials",comp.band,r,rounds,m)
+            center = (18**r).bit_length()-1-3*r
+            for j in (center-24,center+24):
+                t = c+j
+                u,v = ratio_counts(18,3,6,r,t,8,terminal=terminal)
+                if j<center:
+                    assert 2*v*10**6<102525*(u+2*v)
+                else:
+                    assert 2*v*10**6>602532*(u+2*v)
+                print("ten, compact",t,dimensions(6,6,r,t,8,unwired=3,terminal=terminal),
+                      2*v/(u+2*v))
+
+
 def full_depth():
     for h in (7,8):
         width = gap(h)
@@ -154,3 +205,4 @@ if __name__=="__main__":
     fixtures()
     outside()
     full_depth()
+    final_cap()

@@ -107,3 +107,18 @@ At $h=7$ the offset is 327050. The following are compact integer calculations wi
 At $s=1/10000$, take $b=19$. With $\epsilon=1/5$, $\eta=1/100$, $d=6$ the schedule charges 800 copies per arm and at most 13 comparisons of 2,200,000,000 fresh draws each. The finite search check exercised 378 adversarial threshold paths on the integer normalized counts through six bits. The large sampling schedule is a polynomial bound only.
 
 [LastDegreeSixLayer](../lean/LastDegreeSixLayer.lean) at 3e8906fc checks the individual propagation step `path_step`, terminal conversion `read_gain`, independence calculation after joining two identical arm sums `joined` and contaminated ratio estimate `compare`. Lean 4.19.0 with mathlib c44e0c8e passed `lake env lean --trust=0 -DwarningAsError=true` on all four with only propext, Classical.choice and Quot.sound. The graph induction, threshold reduction and physical interpretation are separate arguments. The checker and the Lean file both passed in the clean 3e8906fc archive.
+
+## The ninth versus the tenth incident edge
+
+Keep the degree bound six through distance **seven**. Limit degree to $D$ at distance **eight** only, with no restriction farther out. The quarter guarantee holds for $D=9$. The relative count comparison applies already at $D=10$.
+
+For a general last distance $h$ and fixed $D\ge6$, change only the initial pair of bounds to $L_0=2^{1-D}$ and $U_0=1$. Continue with the five-child recurrence. In the weighted proof the depth-zero normalized ends are still both equal to the activity. The sequences remain nested since $L_1=1/32\ge L_0$ and $U_1\le U_0$, so the admissible exponent $L(1+U)/(U(1+L))$ remains nondecreasing. The condition $4LU\le1$ holds initially and follows from $L\le(1+U)^{-5}$ thereafter. Thus the same width proof applies. The finite strict improvement also survives. Only the terminal may have more than five children, and this step uses the first remaining neighbor for its upper improvement. All ancestors have at most five children. The final cap is checked on **graph distance**. A longer unfolding path returning to a smaller distance encounters the stricter bound.
+
+For the lower direction retain every vertex through depth $h$. Give each terminal $D-1$ bank-facing leaf children. An empty bank uses the pair obtained by starting at $(2^{D-1},1)$ and performing $h$ regular five-child updates. A nonempty bank still uses $(A_h,B_h)$. These replace the two pairs throughout the same comparison, including the offset and midpoint. In the size formula replace the final $5^{h+1}$ by $(D-1)5^h$ in both the tree and the bank links. The parameter `outer_degree` implements this on both the drawing and the reduction side, with default six.
+
+| $D$ at distance 8 | Offset | Absolute difference of pure XOR probabilities |
+|---:|---:|---:|
+| 9 | 2,799,074 | strictly between .499793720248 and .499793720249 |
+| 10 | 3,189,137 | strictly between .500008308749 and .500008308750 |
+
+The integer test checks the two strict enclosures by cross multiplication. For each cap it also checks two reduced-depth bipartite wirings by deletion, including rejection at the preceding cap. At ten the six-cycle at 960 copies per arm and bank sizes 3,190,236 and 3,190,284 gives floor XOR .1025242658… and .6025324621…. The larger wiring has 22,450,068,435,931 cells. For quarter error, $s=1/250000$ allows $b=23$. At the preceding $\epsilon,\eta$ this comparator uses up to 12 rounds of 1,375,000,000,000 samples. Again only the counts, precision and query sizes were computed at this scale.
