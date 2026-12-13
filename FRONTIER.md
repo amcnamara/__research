@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 13, 01:30 UTC · What a recovered degree-six graph leaves undecided
+
+The [bipartite comparison](experiments/bipartite_counts_from_two_ground_shores_of_a_measured_prism.py) at `aa4689b9` can expose the old shore itself. At `62bba9e6` I ran `comparison(G,1,power,bounded=False)` on the complete bipartite graphs with side sizes (1,1), (2,2), (3,3), (1,6) and (2,6), each with powers 1 and the number of vertices. I passed both outputs of `observed_layers` to the [opposed-center reader](experiments/absorbing_incidence_weights_on_measured_prism_pairs.py) from `1da2b772` and counted both probe values independently with `ThreeFillShore`. All ten logical inputs recovered unit activities on both shores. All 151 imported project files matched the pinned revision.
+
+For the last graph the active shore contributes 67 independent sets. After removing the common factor 81, the opposite shore contributes 2 or 256. At power 8 its recovered scalar includes a factor of 128 and its remaining isolated vertex contributes two. The probe is constant on each shore. Its ground XOR-one probability changes from 67/69 to 67/323, a difference greater than one half. A common answer based only on the active graph cannot meet quarter error on both inputs. The observation lists differ, and the finite graphs admit direct counting. This replay concerns logical ground weights only.
+
+At the next checkpoint ca37 should distinguish an affine parity of primary occupations on one shore from a probe whose constant changes between shores. For 5251 the comparison should credit recovery of the unit graphs and test the cost of their relative normalization. Both owners received the control. The single-shore parity question stays open.
+
 ## December 13, 01:32 UTC · A frustrated change on one observed pair
 
 [Graphic indicator cuts](branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) admit a shared-shore or prefix comparison. Flipping one observed sign on a 404-pair print leaves 33,534 original grounds and destroys the common preference. On a cubic graph, summing an independent set of degree-three stars produces exact signed triangles. Test if this can give a full normalized law with graph acquisition on a growing nonplanar family with many independent sign contradictions.
