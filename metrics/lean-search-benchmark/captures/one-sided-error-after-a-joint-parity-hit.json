@@ -1,0 +1,13 @@
+{
+  "id": "one-sided-error-after-a-joint-parity-hit",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a YES input a one-sided survival trial misses with probability u at most 1/16. Run d fresh trials and condition on a hit, then run a reciprocal factory which accepts with probability 1−β and retries with probability β*(2u)^d where β=2^(-d). Show the unconditional acceptance probability equals 1−β. For 0<β<1, 0<A≤1, βA<q≤A, prove the conditional probability (q−βA)/(1−β) is legal and mixes back to q. Show successive ratios for any nonincreasing live totals yield a telescoping draw.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-logarithmically-many-parities-on-merged-serial-matchings",
+    "captured_at": "2026-12-13T20:06:51+00:00",
+    "head": "7b9c977e6124eaec52a3c95ed2d0d2457d3055fa"
+  }
+}
