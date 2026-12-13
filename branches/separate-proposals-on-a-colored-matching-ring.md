@@ -1,6 +1,6 @@
 # Separate proposals for joint color parities on a connected matching ring
 
-Control for the [opening cover comparison](../FRONTIER.md#joint-parity-in-the-next-six-hour-run), family 947. A distant exchange changes the ground marker probability from \(2/3\) to zero. Both alternatives have simple exact local samplers. Nevertheless a positive sampler that repeatedly proposes the two sides separately can pay exponentially even with arbitrary distributions on each side. A related bound applies to estimating each sector by nonnegative contributions from proposed matchings. It does not apply to an algorithm computing just the marker or aggregating completion weights before proposing.
+Control for the [opening cover comparison](../FRONTIER.md#joint-color-parity-at-the-three-cycle-marker), family 947. A distant exchange changes the ground marker probability from \(2/3\) to zero. Both alternatives have simple exact local samplers. Nevertheless a positive sampler that repeatedly proposes the two sides separately can pay exponentially even with arbitrary distributions on each side. A related bound applies to estimating each sector by nonnegative contributions from proposed matchings. It does not apply to an algorithm computing just the marker or aggregating completion weights before proposing.
 
 ## A control with two complementary ports
 

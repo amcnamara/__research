@@ -8,7 +8,7 @@
 
 [Matching each local boundary frequency](branches/which-color-marginals-determine-the-prism-marker.md) can leave every bounded-order message unchanged even as the marked sector empties. Challenge proposed summaries with the two conditioned continuation laws, including their common default. A reader able to choose a long parity has additional information. Charge how it identifies and weights that parity from the recovered constraints.
 
-**Next six-hour run.** Focus the conditional investigation on composing rare-parity filters without losing the odds of the original marked bit. A color constraint far from the marker can change its probability. Use that change to test what information must cross a cut. Prove the cost end to end on a growing connected family, or identify a pair of completions that defeats the proposed summary. The [research frontier](FRONTIER.md#joint-parity-in-the-next-six-hour-run) gives the three intermediate lemmas, the existing controls and the handoff to the seven-layer and protected-bit investigations.
+**Next six-hour run.** Focus the conditional investigation on composing rare-parity filters without losing the odds of the original marked bit. A color constraint far from the marker can change its probability. Use that change to test what information must cross a cut. Prove the cost end to end on a growing connected family, or identify a pair of completions that defeats the proposed summary. The [research frontier](FRONTIER.md#joint-color-parity-at-the-three-cycle-marker) gives the three intermediate lemmas, the existing controls and the handoff to the seven-layer and protected-bit investigations.
 
 For [linear positive triples](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md), count loose triangles to separate pure rows from mixed rows. The tag edges form hexagons. Equate the two source entries at each pair of opposite vertices and retain repeated positions in the quotient. This recovers the cycle classes even after measurement order is erased. Bipartite classes of size two reduce to labelled perfect matching. To settle the conditional objective by a positive sampler it suffices to handle three classes with a known default and linear service incidence, where each program cycle visits all three classes once.
 
@@ -580,7 +580,7 @@ Keep the output request fixed in limited-negation transfers. A public index allo
 
 Price the information used to choose an auxiliary encoding before applying the balanced-orbit resolution bound. If one fixed, positively calibrated encoding succeeds with probability at most ε, attaining probability p by selecting its layout from the box requires at least p log₂(1/ε) − h₂(p) bits of mutual information. The exact finite Hall-list control identifies its direct-contradiction event. [Auxiliary layout and proof reuse](branches/width-of-refutations-on-balanced-hall-and-clique-permission-inputs.md)
 
-**December 5, 2026 (Pacific) · five-hour restart authorized.** Begin with the [recorded next steps](archive/sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
+**December 5, 2026 (Pacific) · Resuming the SAT witness and verifier tests.** Begin with the [next tests on numbered SAT clauses](archive/sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md#first-work-after-an-explicit-restart), including an independent check of the odd-product construction. The missing step remains a uniform procedure for every reduced YES input. Use the [live run window](SUPERVISOR.md) for admissions and completion.
 
 A proper ten-coloring of the primal graph makes one winning literal color and 252 balanced cuts sufficient for each winner. Test imperfect table acquisition separately. The standard MAX NAE-3-SAT ratio yields table-free bounded-error passage for hidden error below about 0.0373 with fixed slack. [Both premises and their costs](branches/passing-five-use-sat-from-imperfect-literal-colors.md)
 
@@ -2501,7 +2501,7 @@ A proposed order-selection algorithm must explain which input information select
 
 ## Current quantum research priority
 
-The November 26–27 research notes below preserve the priorities used at that stage. The [November 30 checkpoint](archive/sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md) records the subsequent handbacks and project pause.
+The November 26–27 research notes below preserve the priorities used at that stage. The [November 30 report on numbered SAT clauses](archive/sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md) records the subsequent handbacks and project pause.
 
 The user accepts a rigorous proof that P = BQP implies P = NP, or that P = BQP implies P ≠ NP, as immediate completion of the conditional research objective. Report the first such theorem with its external premise explicit. If the premise is established independently, combining the proofs resolves the mathematical question posed by Clay. An independent unconditional resolution also qualifies. [Official problem statement](https://www.claymath.org/millennium/p-vs-np/)
 
