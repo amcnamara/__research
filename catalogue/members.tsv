@@ -14298,3 +14298,7 @@ experiments/check_one_switch_before_the_six_block_hall_projection.py	040
 lean/HallSwitchAcrossLayers.lean	040
 decision/testing-one-switch-against-the-six-block-virtual-hall-answer	040
 passage/3c2fa91eb0fce507	040
+branches/required-leaves-at-the-passive-prism-marker.md	947
+experiments/check_the_passive_prism_cut_by_labelled_incidence.py	947
+decision/required-leaves-at-the-passive-prism-marker	947
+passage/55d99c44794e73a3	947

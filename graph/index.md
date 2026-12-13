@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Passive-star audit](../branches/required-leaves-at-the-passive-prism-marker.md) checked the seven masses, both signs and the perturbed endpoints by direct labelled incidence conditioning.
+
 Family 040. [Two deletion orders on a switched Hall projection](../branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md). Both sets of high assignments can be disjoint until another triple is charged.
 
 [Five-contact audit](../branches/one-forced-and-two-live-keys-at-a-five-contact-prism.md) checked both signs and the zero-active fallback against all 71 labelled covers on two repeated-contact inputs.

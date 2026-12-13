@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:51 UTC · A required leaf at the sixth prism contact
+
+[The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) groups raw labels into squares, exhausts their three-label subsets and covers every third name exactly once. Reading the center separately from the first leaf recovers all seven path alternatives.
+
 ## December 13, 08:47 UTC · Disable a switched report at the earlier intersection and the terminal
 
 [Simultaneous high levels](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) let the [Lean comparison](lean/HallSwitchAcrossLayers.lean) transfer a common ordinary answer. Individual layer counts alone miss the necessary overlap on the tested triple.

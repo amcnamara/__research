@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:51 UTC · A required leaf at the sixth prism contact
+
+[The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) excludes the shortcut of testing for any required orbit on the center and leaf cut. That would introduce $7776/26035$ error at the floor. The conditional counting transfer still needs the sampler.
+
 ## December 13, 08:47 UTC · Couple the two Hall projections after a singleton deletion
 
 [Triple 2,3,6](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) permits the comparison that 2,3,4 excludes. Before asserting any extra run, couple the high assignments across these and other triples. This issue is separate from the five-block early departure.

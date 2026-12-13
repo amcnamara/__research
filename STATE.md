@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:51 UTC · A required leaf at the sixth prism contact
+
+[The passive-star audit](branches/required-leaves-at-the-passive-prism-marker.md) found 10,483 XOR ones in 26,035 labelled selections for both signs. The decision margin at $13/25$ exceeds $3/200$ at both endpoints after charging heat and a quarter of sampling error.
+
 ## December 13, 08:47 UTC · A switched answer can separate the high assignments
 
 [On six free Hall blocks and one additional permission](branches/two-orders-of-a-switch-before-the-six-block-hall-projection.md) both deletion orders and all 21,924 tested comparisons allow disjoint high assignments in the two layers. A distinct triple rules out this table. The exact positive run count is 33 or 34, each with six shared inversions.
