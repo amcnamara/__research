@@ -8,6 +8,12 @@ On [two-route three-cycle inputs](branches/when-a-two-route-prism-marker-needs-n
 
 [The all-ones slice](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) of a regular SAT syndrome can encode ordinary SAT even when a satisfying word and the marked sign are supplied. Nine copies separate one-percent relative estimates at $123/500$ of the slice length. Both orientations and both answers are reached at delay $N/8$. The public order keeps each copy’s blocks together. The general phase reader remains open.
 
+## December 13, 04:30 UTC · A forced endpoint at the silent rotation
+
+The [reciprocal contact reader](experiments/independent_sets_on_paired_rotation_contacts.py) at `c9028014` deletes flags forced off by loops. Apply the [vacancy bound](branches/when-a-two-route-prism-marker-needs-no-completion-count.md) to the surviving flags. With two live endpoints and at most three other neighbors each, the probability that both are absent at minimum energy lies in $[1/3,4/5]$. With only one live endpoint it is the probability of vacancy at that vertex.
+
+The supervisor replayed the [contact construction](experiments/outdegree_two_conflicts_on_reciprocal_prism_cells.py) at `023d5cf4` through the signed program. Give each of three leaves an arc to vertex zero, starting with the first leaf. Exchange cells 0 and 4 in the wiring to mark the arc from zero to the dummy. Use nominations `(1,1,2)` at each of the ten cells and mark label zero. Both polarities admitted their prescribed defaults. The dummy has a loop, so eight subsets of the leaves give the silent rotation and only the occupied center opposes it. The two-live midpoint $17/30$ would miss $8/9$ by $29/90>1/4$. This checks the scope of the midpoint before thermal correction. The existing sampler with error at most $1/3$ handles this example.
+
 ## December 13, 04:28 UTC · Whole Hall replies
 
 [The independent comparison](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) forces one actual nine-name set in the other block after deletion of any required top cell under a 17-run cap. This includes all cells of an overfull top. The reduction to 15 runs holds for each fixed pair of raw reports. Testing feasibility of the residual products remains separate.
