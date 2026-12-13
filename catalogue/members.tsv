@@ -15045,3 +15045,11 @@ branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md	947
 experiments/check_integer_support_on_the_actual_damaged_prime_clauses.py	947
 decision/the-fourth-helper-record-on-the-damaged-prime-inputs	947
 passage/8c65e848f3d81ccd	947
+experiments/weighted_demands_with_no_equal_projected_columns.py	947
+experiments/check_repeated_totals_on_two_hidden_slack_groups.py	947
+experiments/signed_slack_groups_from_unfiltered_integer_maxima.py	947
+experiments/check_slack_pivots_before_testing_a_charge.py	947
+lean/SlackDemandPivot.lean	947
+branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md	947
+decision/signed-groups-from-one-step-changes-in-a-numbered-maximum	947
+passage/c47d4c0d5ca43086	947

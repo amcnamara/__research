@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 21:58 UTC · Family 947. [Hidden slack groups](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md), d0741837, 1011e892, e32fe03a. Twelve active minutes including one prior. Signed archive passed 960 two-group cases, numerical three-bit maxima, both 3,366,104-clause signings and eight full miniature trials. At 487 sites the field rank is 123. Large maxima use the support law. Five Lean 4.19 trust-zero declarations. The direct token grouping also works.
+
 December 13, 21:57 UTC · Family 947. [The damaged prime clause audit](../branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md). About 7 active minutes including one prior. c4e63814 checked 322,102 point targets, 30,855 complete or unary pins, 847 additional private records and 121 literal grid joins per sign. 92ba8169 proves the raw pruning fixed point using only the stated local systems.
 
 December 13, 21:57 UTC · Family 947. [Binary variables hidden by linear combinations](../branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) at f97b048b, 4adac7e7, 93a7862c and 24506432. About 14 active minutes including two on prior work. All 4,096 three-name subsets, 540 additional formulas and four signed extensions passed. The lead independently replayed 1,384 cases with 1,340 witnesses. Torus controls through 33,007 original clauses. Both original orientation probes and full shortened checks on 3,144,952 rows passed. Two Lean 4.19 declarations at trust zero have no axioms. Clean archives matched. One-pass synthesis accepted.

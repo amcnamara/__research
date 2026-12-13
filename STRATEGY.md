@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:58 UTC · A one-step slope change suffices
+
+[Try signed weights on unknown subsets](branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md#finding-a-start-on-an-unknown-subset). At both ends of a slope change, test each coordinate separately. The signs are determined up to reversal for every recovered pool. If complete token incidences are accessible they already give the groups on this comparison.
+
 ## December 13, 21:57 UTC · Determine every surviving record after pinning a damaged prime clause
 
 [The damaged prime clause audit](branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) moves integer marginals by a single cycle on two rows of an uncleaned Latin table. On a split helper, independent uniform choices on the two sides allow the signed pair correction.

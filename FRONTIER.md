@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:58 UTC · More than one relation left on the signed groups
+
+[The two-interval test](branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md#which-test-distinguishes-the-signs) leaves one generator per field after imposing signed constancy. With higher ranks, test whether a polynomial search can find a decisive count whenever any group-constant linear combination suffices. Include the rigid groups and both corrected residues.
+
 ## December 13, 21:57 UTC · Determine every surviving record after pinning a damaged prime clause
 
 [The damaged prime clause audit](branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) separates constraint pinning from one nine-site consistency test. Among 121 joins on the negative print just one was empty, and three allowed a single completion.

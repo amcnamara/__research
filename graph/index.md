@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One-step changes of a maximum](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md) recover hidden groups with slack and relative signs. Two independently split groups give the same bounded count in both fields. The width obstruction only applies to scalar maxima.
+
 [The damaged prime clause audit](../branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) counts 2,072,132 surviving clause records on each of the two prime prints.
 
 [Pin one class of a hidden binary system](../branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md). Even when the quadratic system is one direct factor, its polarized equations can reveal classes of variables. The algorithm returns a genuine assignment and its first verified pair without recovering the full basis. The unique-word obstruction distinguishes a condition on the equations from a condition on the solution set.

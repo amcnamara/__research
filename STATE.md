@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:58 UTC · A common count from slack groups
+
+[Two signed intervals](branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md) give a common integer even though every projected column is distinct up to scaling in both fields. The 247-site tests exposed 126 and 121 sites. The count uses one copy in the first group and seven in the second. Only the true marker survived.
+
 ## December 13, 21:57 UTC · Determine every surviving record after pinning a damaged prime clause
 
 [The damaged prime clause audit](branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) confirms both supported prime systems and finds exactly 847 extra helper records per sign. Every extra pattern rules out an actual group solution.
