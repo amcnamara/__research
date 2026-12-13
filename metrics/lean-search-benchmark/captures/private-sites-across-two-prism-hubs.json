@@ -1,0 +1,13 @@
+{
+  "id": "private-sites-across-two-prism-hubs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For two nonadjacent hubs with opposite private contacts, a private-vacancy factor is Y B (1+s+2s e)/(1+B s e + Y B s(1+e)). Can the prior H(Y,B,s) control it even when the two vacancy events are dependent? Need local mass identity, lower product and monotone replacement of e by one, Y,B,s,e in [0,1].",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair",
+    "captured_at": "2026-12-13T19:35:28+00:00",
+    "head": "16521d6a71739d7a9ef61937e243f526c7d19b96"
+  }
+}
