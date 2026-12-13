@@ -76,6 +76,31 @@ def row_totals():
     expect_error(lambda:rules([],[(v,0) for v in other]),"supercritical")
 
 
+def signed_multiplicities():
+    """Allow every identification of ten uses, even unrealizable stars."""
+    def partitions(total,least=1):
+        if not total:
+            yield ()
+        for m in range(least,total+1):
+            for rest in partitions(total-m,m):
+                yield (m,)+rest
+    trials = tight = 0
+    for mult in partitions(10):
+        # Complement each neighbor separately. Order equal-sized groups as listed.
+        for neg in product(*(range(m//2+1) for m in mult)):
+            double = [(i,int(j<k)) for i,(m,k) in enumerate(zip(mult,neg,strict=True))
+                      for j in range(m)]
+            alpha = rules([],double)[-1]
+            if alpha==1:
+                assert not any(neg) and max(mult)<=2
+                tight += 1
+            else:
+                assert alpha<=1-Fraction(1,130)
+            trials += 1
+    assert (trials,tight)==(382,6)
+    print("signed multiplicity lists, unit rows",trials,tight)
+
+
 def uniform_event():
     prob = [Fraction(3,2)**(j-5) for j in range(11)]
     prob = [t/(1+t) for t in prob]
@@ -176,5 +201,6 @@ def run():
 
 if __name__=="__main__":
     row_totals()
+    signed_multiplicities()
     uniform_event()
     run()
