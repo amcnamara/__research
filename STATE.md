@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:58 UTC · Eighteen Hall runs with every top choice free
+
+[The independent matching test](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) verified the lower bound on two free ordered four-by-four blocks with no symmetry reduction. The check replayed 704,539 proof additions. A common report on every comparable neighborhood allows an apparent 15-run residual, but a matching spread across two steps rules out a single choice on that component. Dropping either direction of the continuation tests also admits a table. The inversion cost stays at five.
+
 ## December 13, 04:55 UTC · A bipartite comparison inside one prism rotation
 
 [Two opposite roots](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) make quarter-error sampling of one both-absent event equivalent under randomized polynomial oracle reductions to relative approximation of the number of independent sets in a bipartite graph. The measured prism has one surviving ground shore, one private color and two distinct nominations per cell. Four other neighbors per marked flag suffice, with growing degrees elsewhere. A relative count oracle also gives full thermal exterior sampling. This comparison supplies no such oracle or general SAT solver.

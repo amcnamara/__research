@@ -13621,3 +13621,8 @@ experiments/check_bipartite_counts_at_one_both_absent_rotation.py	947
 experiments/check_the_bipartite_marker_on_one_numbered_prism_frame.py	947
 decision/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles	947
 passage/f31d46f061b94196	947
+branches/when-all-neighboring-hall-reports-still-fail-to-glue.md	040
+lean/HallMatchingAlongEqualLevels.lean	040
+experiments/check_all_top_tags_and_neighbor_reports_on_the_hall_face.py	040
+decision/when-all-neighboring-hall-reports-still-fail-to-glue	040
+passage/fb9d0c8a798fd6c2	040

@@ -1,5 +1,7 @@
 # Research frontier
 
+**December 13, 04:58 UTC · Sustained matching.** [The unrestricted top-menu replay](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) confirms 18 positive Hall runs on the two free blocks. A common report must persist through the whole component of equal levels. Both directions of the cheap-puncture exclusions matter. The next question is what lower faces can force when the starting holes are already fixed.
+
 ## December 13, 04:55 UTC · Limit every flag degree
 
 [Opposite bipartite copies](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) respect a bound of four other neighbors at each end of the marked conflict, but their private neighbors and bank vertices have unbounded degree. Check a uniform degree cap of seven on the entire unit conflict graph. Separate the range of finite rooted-tree responses from an actual reduction using an unknown count or a rigorous enclosure on all signed inputs.

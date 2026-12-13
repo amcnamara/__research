@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:58 UTC · Propagate the actual Hall word across each level
+
+[The two-step obstruction](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) defeats a block tag plus a separately chosen witness on every comparable neighborhood. Retain equality of all selected names along walks and test continuations on either axis. The two free blocks have exact price 18. The fixed double-hole question concerns a different starting face.
+
 ## December 13, 04:55 UTC · Use both ends of a bipartite calibration
 
 In [the mirrored construction](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md), each endpoint controls independent copies of the same input and an opposing bank. If the endpoint weights are $H_0,H_1$ before joining them, the three admissible masses are $H_0^2,H_0H_1,H_1H_0$. Thus the physical XOR at the inverted tap compares two calibrated counts even on one surviving shore. Conversely, three induced bipartite counts on the received conflict graph suffice for the rotation probabilities. The old two-shore comparison remains useful at an old endpoint with binary services.
