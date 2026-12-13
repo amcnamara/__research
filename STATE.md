@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:54 UTC · Overlapping partial token lists
+
+[The three-pool test](branches/recovering-a-demand-without-a-single-complete-token-list.md) identifies 103 sites including 99 record representatives. Each of the ninety recovered rows visits 60 or 73 sites. Their relative signs give 53 negative terms and one interval 45 through 58. Both wrong signs have six modular totals and none in range. The literal tests use sparse consequences. The growing argument allows the previous adaptive queries to depth proportional to the cube root of the label count.
+
 ## December 13, 20:54 UTC · Read a literal word before demanding rank one
 
 [Odd-prefix extraction](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) at order twenty succeeds on a normalized public table with first-axis rank below 39 or middle rank below 59049. Nineteen three-state cells attain the first failure rank. On 262144 cells with a different set of permitted records, one branch succeeds despite impossibility of all eighteen-step rank-one contractions on that start. No rule yet supplies a successful start on every satisfiable input.

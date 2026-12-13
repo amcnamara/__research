@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:54 UTC · Use the sites in common between two token lists
+
+[One shared site](branches/recovering-a-demand-without-a-single-complete-token-list.md) fixes the relative reversal of two destination lists. Propagate along overlaps, check each partial row and each actual column, then reduce the signed sum in both field spaces. A disconnected example leaves the relative phase undetermined by this graph alone.
+
 ## December 13, 20:54 UTC · Charge the odd sectors of a violated clause
 
 [Read the variable marginals](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) and check the assignment directly. Each failure supplies three distinct odd records and lowers first-axis rank by at least two on the next step. Disjoint prefix indicators bound the ranks across larger cuts. Record priority or a coded contraction can still succeed where simple branching fails.

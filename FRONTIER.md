@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:54 UTC · Separate field groups and a connected token graph
+
+[The overlapping cycle](branches/recovering-a-demand-without-a-single-complete-token-list.md) gives the sparse interval, while both field spaces on this instance can still identify the signs. Test several disconnected residue groups. Require each local total separately to survive the real constraints and check the aggregate on the same numbered sites.
+
 ## December 13, 20:54 UTC · A public tensor can give a word after its rank-one test fails
 
 [Odd prefixes](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) give a uniform sufficient rank criterion. The first-rank guarantee ends exactly at $2d-1$. Public cell recognition already solves the examples by a different method. Any general use needs to show how the public formula yields a good start or why a verified assignment survives other ranks.

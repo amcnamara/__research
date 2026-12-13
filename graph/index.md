@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Overlapping token rows](../branches/recovering-a-demand-without-a-single-complete-token-list.md) identify a signed sum and two sparse capacities at 103 sites with no complete list. A split leaves independent reversals. The former Gram approach is still available.
+
 [Read variable assignments under odd public prefixes](../branches/reading-the-variable-word-at-odd-public-selector-prefixes.md), family 947. A failed word gives three odd children. The first-rank threshold is sharp at 39 for order twenty. One branch also succeeds at a fixed high-density start where all linear contractions fail to yield rank one.
 
 [The centered scalar audit](../branches/a-selector-on-either-side-of-the-centered-public-cut.md) connects the repeated-symbol test to the centered list on the public quarter budget.

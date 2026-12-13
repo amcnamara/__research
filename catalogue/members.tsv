@@ -14795,3 +14795,9 @@ lean/OddSelectorLeaves.lean	947
 experiments/check_odd_prefixes_before_generating_a_public_pair.py	947
 decision/read-the-variable-word-at-odd-public-selector-prefixes	947
 passage/9f2e5ca644a907c6	947
+branches/recovering-a-demand-without-a-single-complete-token-list.md	947
+experiments/signs_and_capacities_from_overlapping_token_lists.py	947
+lean/SignsFromOverlappingTokenLists.lean	947
+experiments/check_overlapping_partial_token_rows_on_both_marks.py	947
+decision/orienting-overlapping-token-lists-with-no-complete-demand-row	947
+passage/b49e7eb0bed2dc90	947
