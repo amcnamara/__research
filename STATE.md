@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:32 UTC · Partial matchings on measured prism ports
+
+The [numbered two-name sampler for partial matchings](branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) recovers signed conflict cliques with optional and required vertices. It samples the full measured exterior at registered temperature on recognized bipartite instances with a surviving ground. On an \(r\)-by-\(r\) board the exact-one reader stops, reaching degree five costs at least \(r^2-7r/2\) deletions, and one changed measured sign takes the XOR toward opposite extremes. General inputs remain open.
+
 ## December 13, 00:32 UTC · Compiling written and opaque gates
 
 [One physical sign per switch](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) realizes a promise with B fields and fractional certificate B. A compiler for zero versus one mark among N hidden entries must pay p + √B q = Ω(√N) in preprocessing and reproducible first reads. For a continuing coherent implementation of a uniform file of the right parity, p + ⌈B/2⌉q = Ω(√N) is tight in query order. The ordinary compiler instead reads gate predecessors and substitutes local clauses with unique extensions. Both relativized controls can sample ordinary explicit files. General efficient quantum sampling remains open.

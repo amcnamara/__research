@@ -13108,3 +13108,9 @@ experiments/check_two_name_signs_from_an_opaque_oracle.py	947
 lean/DeferredOracleParity.lean	947
 decision/compile-two-name-sat-prisms-from-opaque-or-written-gates	947
 passage/4c635a71c0a31575	947
+branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md	947
+experiments/all_matching_sizes_on_measured_sat_prism_ports.py	947
+experiments/check_shared_matching_ports_on_the_numbered_sat_prism.py	947
+decision/sampling-all-matching-sizes-from-shared-conflicts-on-the-two-name-sat-prism	947
+experiments/check_measured_rook_graphs_against_two_use_and_syndrome_samplers.py	947
+passage/30677bd60ae81ac3	947

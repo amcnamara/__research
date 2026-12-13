@@ -1,5 +1,7 @@
 # Research strategy
 
+For [shared measured prism choices](branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md), form cliques of signed values before charging a vertex for high degree. Two uses in different cliques can consume two endpoints or choose between them according to the signs. When the recovered graph is bipartite, omit dummy links at required vertices and sum the permanent weights at every matching size with their factorial corrections. The method leaves a claw centered at one sign unresolved.
+
 [Gate substitution](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) needs the written predecessor list. For a proposed transfer through an opaque gate, identify when its physical signs are committed. With a good common classical record use the zero file’s fractional certificate and the zero-input conditional state, even for a destructive read. With private state that carries over between requests test the complete interaction. For parity, query histories up to weight strictly less than half the file length admit a common change of basis before later requests.
 
 After the [two old shores](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) are fixed, compute syndrome differences on genuine fillings before pricing ranks. Sort repeated subspaces of the kernel together. Keep actual three-way multiplicities and the positive-temperature correction. A branching computation earns extra coverage if an acquired tree has small intersections and every linear order of those same alphabets is expensive.

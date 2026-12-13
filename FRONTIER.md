@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:32 UTC · Signed conflict cliques on recovered prism ports
+
+In the original two-name problem, [matching every required clique while leaving other endpoints optional](branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) covers unbounded shared uses on a growing rook graph. On two genuine layouts, the same hidden pair has XOR probability \(320/409\) or \(5/409\) up to the registered thermal correction. A uniform all-input algorithm must also handle interactions beyond two clique incidences per bit. Native passage of the sampled completion is a separate test. The newer two-use matcher ties the small count but rejects larger boards. Every order of whole edges has at least r²/2−2 syndrome width and exp(Θ(r log r)) distinct completable states at some cut.
+
 ## December 13, 00:32 UTC · Delaying the physical file choice
 
 The [one-mark comparison](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) prices local gate substitution against both oracle controls. An evolving private parity register can defer selecting an answer class until call ⌈B/2⌉. For two further classes test which moments force the first different coherent transcript, whether one private operation suffices for every continuation and how to implement it uniformly. Keep one-field marginal sampling separate from fixed-file access.
