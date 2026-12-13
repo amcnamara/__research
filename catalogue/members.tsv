@@ -14408,3 +14408,5 @@ experiments/check_trapped_matchings_at_the_coupled_marker.py	947
 lean/OddMatchingRepairs.lean	947
 decision/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph	947
 passage/2ed0d40587c30725	947
+decision/transferring-coloring-or-flow-theorems-to-the-reduced-cubic-marker	947
+passage/3f190375f03da8eb	947

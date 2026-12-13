@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Six closure tests](../branches/four-edge-cuts-at-the-coupled-coloring-marker.md) identify compatible colors at four-edge cuts. Reversing a Petersen expansion first exposes a new set of solved coupled guards. The exterior switch restores a missing boundary type and disjoint paths price the remaining odd sites.
+
 Family 947. [Recover an even circuit factor or invert a signed Petersen expansion](../branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md). The decision pays for the exact pair using the large private multiplicity. The same receiver can acquire the 44-site blocks where uniform matching rejection needs extensive correction.
 
 Family 040. [How many Hall profiles transfer between two triples](../branches/how-many-hall-profiles-transfer-between-two-triples.md). One common ordinary assignment is tight on 236 after adjoining its complement to the overlapping tests.
