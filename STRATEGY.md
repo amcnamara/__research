@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:28 UTC · Sweep confidence before charging repeated positions
+
+[First bound the cost of overlapping lines](branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) by the second factorial moment. Tilting the physical word distribution and using the tangent to binary relative entropy shows what failing every chain margin costs. The tilt appears only in the proof. The deterministic decoder uses integer comparisons throughout.
+
 ## December 13, 07:28 UTC · Separate the trial from its price
 
 [Both banks](branches/which-local-probes-refute-a-binary-guard-switch.md) resist the individual split rule after unit propagation. Trying two additional endpoints before committing to a split learns the switches directly and preserves arbitrary caller pins. Test future branch examples after granting such local refutations.

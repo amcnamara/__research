@@ -274,6 +274,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 07:28 UTC · Recover a legal tensor despite tied coordinates
+
+[Complete ties](branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md#a-legal-input-on-which-the-erasure-sweep-always-declines) may erase the entire support of an illegal homogeneous direction. Test a list at the outer tensor step when wrong untied votes coexist with these erasures. Compare solving the remaining binary equations directly and count only physically verified candidates.
+
 ## December 13, 07:12 UTC · Recover the sampled field table from noisy lines
 
 [Every nonzero tensor](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) already pays a positive fixed fraction in the full line print. Test a polynomial reader via all the lines incident at each field position. Price concentration of wrong answers and erasures on the same corruption set, then compare its uniform accuracy exponent against the one-caller test.

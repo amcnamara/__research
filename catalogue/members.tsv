@@ -14055,3 +14055,9 @@ experiments/check_live_cells_at_the_binary_prism_branch.py	947
 lean/TwoProbesInsideAPrismGuard.lean	947
 decision/which-local-probes-refute-a-binary-guard-switch	947
 passage/bbfe9fd1228f05b2	947
+experiments/decode_affine_prism_by_all_incident_lines.py	947
+lean/PrismIncidentCost.lean	947
+experiments/check_incident_affine_prism_votes.py	947
+branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md	947
+decision/decode-affine-line-samples-by-reweighting-all-incident-votes	947
+passage/c09ebf23d4db9f72	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:28 UTC · Typical syndromes on the full affine print
+
+[Weighting all incident lines](branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) gives a deterministic protected-bit reader at each fixed order. At order 20 the guaranteed bad fraction is at most $2^{-0.00025833N}$ for large instances. The same-family uniform caller has exponentially small trace error. A separate, high-entropy caller forces a wrong relative sign.
+
 ## December 13, 07:28 UTC · Two additional probes settle the binary switches
 
 [Local unit tests](branches/which-local-probes-refute-a-binary-guard-switch.md) agree with the joint reader on 1,275 signed extensions. Every one of the 4,096 settings of disappeared bits survives over a single marked word. At width 64, even 1,331 correct exposures can leave both children too expensive. Lean checked the two-probe conflict without axioms.

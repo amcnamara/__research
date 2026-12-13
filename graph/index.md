@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[All incident line scores](../branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md) give a polynomial protected-bit reader at any fixed affine order on uniform reached inputs. Chain ties can erase a full field support and force a decline on both signs, with an explicit legal caller exposing the difference.
+
 [Two additional probes](../branches/which-local-probes-refute-a-binary-guard-switch.md) refute each wrong switch using thirty cell clauses. Independent component tables verify the simultaneous price, disappeared bits and signed prefixes.
 
 Family 040. [A second equal-price deletion forces 27 remaining runs on six paired punctures](../branches/a-second-change-at-price-four-on-six-hall-blocks.md). The result excludes the 729-point relaxation, with the preceding losses still open.

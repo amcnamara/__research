@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 07:28 UTC · Family 947. [Incident-line decoder](../branches/decoding-all-incident-lines-of-the-affine-syndrome-prism.md). Signed 3f2ec06e, deac8ae6, 1a16f4ac and 17004269. The checker ran 262,144 excess bounds, 384 field interpolations, eight order-two tensors and two marked orientations on 3,354,616 ternary equations. Four fresh Lean 4.19 trust-zero declarations used only propext and Quot.sound. About 16 active minutes including one on prior decoding bounds.
+
 December 13, 07:28 UTC · Family 947. [Signed switch audit](../branches/which-local-probes-refute-a-binary-guard-switch.md). About twelve active minutes including one on prior work. A clean archive tested 1,275 pins and prefixes, 3,138 single extra signs, both branches after two different attacks at width 64 and the old and new readers. Lean 4.19 checked the unit lemma at trust zero. The audit starts at the primary rows.
 
 December 13, 07:23 UTC · Family 947. [The bounded-degree comparison](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md). Signed a813d279, 6997d1a4, c28c527e and 824989c5. About 16 active minutes including one on related bounds. The archive passed six trust-zero axiom checks, 810 small inputs, 209 graph pairs, 240 prescribed dimensions and 68 predecoded representatives across both signed taps. The 133-name counts were 14 and 677,117,966. The earlier ordered reader already certifies 14.
