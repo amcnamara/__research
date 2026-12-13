@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:34 UTC · Requiring all seven contacts
+
+[Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md) closes the error boundary on the simple unit class through degree seven, including positive temperature and both physical signs. The count comparison uses vertices of lower degree. For the regular restriction, first price a one-port completion and its induced field. A whole-count reduction without the received two-name readout leaves that check open.
+
 ## December 13, 05:28 UTC · Direct access can improve the sequential price
 
 [The two-tap audit](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) confirms the guarded pair and gives a precise limit on what long final delays obstruct. The example with a common first literal still admits easy rejection on the received rows. A useful next test would have small marked density and an expensive residual, without a known free half.

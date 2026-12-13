@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:34 UTC · Use the finite graph at the limiting tolerance
+
+[Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md). Grant the weighted tangent proof and the earlier degree-seven source comparison. At the limiting two-cycle width, locate one absent child in the ordered deletion tree. Each edge preserves at least $1/256$ of its gain. With $6^j>n$ at the first such integer, depth $32j+48$ suffices on $n$ flags. For a count transfer aim strictly below half the limiting width. A positive error margin $\gamma$ costs $O(\log(1/\gamma))$ additional six-child levels and $O(1/\gamma^2)$ trial inflation.
+
 ## December 13, 05:29 UTC · Preserve the distinction between the pair and the exterior
 
 [All-negative proper triples](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md#why-the-full-exterior-is-a-stronger-request) admit the exact two-name sampler even when a complete exterior draw to error $1/4$ would put SAT in BQP. Use private bits to penalize edges of an occupied clone set. Deleting one endpoint injectively frees at least one whole group of bits. The decoded support recovers a maximum independent set with probability at least $43/64$ including the default, heat and sampling errors. The full sample is a stronger premise.

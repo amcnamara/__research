@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:34 UTC · The precision needed at one rotation
+
+[Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947, signed 98d08a01. For one received unit conflict graph of degrees two through seven, test the rotation with both endpoints absent. Let $a$ be the small point of the two-cycle of $F(x)=(1+x)^{-6}$ and $b=F(a)$. At total variation $D_*=(1/(1+2a)-1/(1+2b))/2$, about 0.295337445, a finite classical polynomial sampler returns both names with the true temperature allowance. An incomplete branch within logarithmic depth pays for the rounding. Every smaller fixed positive error is equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$ for uniform quantum sampling on this class, by the earlier counting reduction with more levels. Under the external premise $\mathrm P=\mathrm{BQP}$ this would give $\mathrm P=\mathrm{NP}$. The premise and the smaller-error algorithm remain open.
+
 ## December 13, 05:29 UTC · Recover the original gate signs from numbered prism measurements
 
 [The signed receiver](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) reconstructs a CNF with exactly the marked primary assignments on the ordinary double split. Free padding choices survive. Every recovered q-Horn formula gives an exact two-name draw in classical expected polynomial time, also strict quarter error in fixed polynomial time. A single sign change on the 31-site cycle takes 3,010,350 marked words to zero. The prior reader spends 31 pins against 13. Uniform generation on arbitrary guards remains open.

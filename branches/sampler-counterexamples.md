@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+## December 13, 05:34 UTC · Local agreement at a seven-contact marker
+
+[Equal terminals and one finite missing branch](locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947. On 6,205 simple contacts the two floor probabilities are 0.957593 and 0.360802 while the previous range coin gives 0.653242 for both. Their ordered neighborhoods can agree to arbitrary fixed depth with the same graph size and a separation strictly above twice the limiting tolerance. The acquired graph still permits a polynomial variable-depth sampler at that tolerance. The old range coin passes both smaller 25-cell controls.
+
 On [connected all-negative ternary guards](recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md#why-the-full-exterior-is-a-stronger-request) the two original names can be sampled exactly. Requiring a whole exterior draw even to joint error $1/4$ would put SAT in BQP. The implication uses a marked clone support decoded from the numbered exterior, with probability at least $43/64$ of attaining maximum size. This is a conditional comparison of outputs.
 
 [Weighted rotation graphs](covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) with the same number of flags and the same weighted two-ball have both-absent probabilities above .92232 and below .41755. The old signed midpoint misses by more than .27 in the first graph. The new eight-layer rule covers all positive degree-six two-route instances, including those with arbitrary inactive multiplicities.

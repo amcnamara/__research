@@ -13724,3 +13724,10 @@ experiments/check_signed_gate_recovery_for_qhorn_prism_markers.py	947
 lean/GuardedHornProfiles.lean	947
 decision/recovering-a-horn-orientation-after-the-guarded-prism-compiler	947
 passage/97a8fddb10022c21	947
+branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md	947
+experiments/the_error_threshold_at_seven_contacts_per_prism_flag.py	947
+experiments/check_the_error_threshold_at_seven_contacts_per_prism_flag.py	947
+experiments/check_seven_contacts_at_two_original_prism_names.py	947
+lean/SevenContactDeficit.lean	947
+decision/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts	947
+passage/0d624540247bb2b0	947
