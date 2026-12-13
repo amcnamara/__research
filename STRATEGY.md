@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:43 UTC · Use a directed cycle when every outlet is occupied
+
+[The one-rotation comparison](branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md) attaches a tree to a queried vertex using one free outgoing edge. If there is no sink, open a directed cycle, query both endpoints by reversing the remaining path, then recover the deleted edge's contribution by a conditional probability. This reaches saturated graphs at the same orientation bound. Remove forced flags before using the marked interval.
+
 ## December 13, 04:40 UTC · Control both marked odds inside one graph
 
 The [clone and bank construction](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) uses one private color per cell and cycles the two nominations across either position. It calibrates nonempty selections against a known competitor. At four common neighbors the XOR-one probability tends to $2/3$ or $1/9$. After the quarter tolerance and both smaller errors the [formal comparison](lean/UnitConflictMarker.lean) leaves margin $119/4608>1/40$. The construction retains a common feasible word. It uses a triangle, which matters when limiting the graph to bipartite conflicts.

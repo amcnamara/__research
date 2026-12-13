@@ -13578,3 +13578,15 @@ experiments/check_unit_conflict_marker_on_the_numbered_prism.py	947
 lean/UnitConflictMarker.lean	947
 decision/testing-the-both-absent-marker-on-two-routed-prism-colors	947
 passage/4f1b6c79b71c6708	947
+branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md	947
+experiments/charging_a_uniform_independent_set_count_to_one_silent_prism_rotation.py	947
+experiments/check_the_silent_prism_amplifier_and_saturated_graphs.py	947
+lean/SilentPrismRotation.lean	947
+experiments/named_prism_samples_from_two_nominated_rotations.py	947
+experiments/check_native_outdegree_two_prism_contraction.py	947
+experiments/outdegree_two_conflicts_on_reciprocal_prism_cells.py	947
+experiments/check_the_silent_and_nominated_prism_rotations.py	947
+experiments/independent_sets_on_paired_rotation_contacts.py	947
+experiments/check_paths_and_cycles_on_reciprocal_prism_contacts.py	947
+decision/recover-independent-set-counts-from-a-single-silent-prism-rotation	947
+passage/d55c4a2a875c48ed	947

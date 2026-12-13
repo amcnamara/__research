@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:43 UTC · One unused rotation measures an independent set count
+
+[Two nominations per reciprocal cell](branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md) recover exactly the uniform independent set law on graphs admitting at most two outgoing edges per vertex. A nominated tap permits quarter error directly. For the unused rotation, three other live neighbors per endpoint suffice for error $7/30$. With four, quarter error is equivalent to a polynomial relative approximation scheme for counts on this entire graph class. The dense clone comparison with a private color does not supply that scheme or a hardness result for this class.
+
 ## December 13, 04:40 UTC · Four neighbors suffice for the independent-set threshold
 
 [Two routed colors at the same two original names](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) can compare the weight of nonempty clone choices against a calibrated bank inside one connected conflict graph. Both nominations differ, all flags have unit weight and the marker tests that both are absent. A uniform polynomial-time quantum sampler at total variation $1/4$ for this class with four other neighbors per marked endpoint implies $\mathrm{NP}\subseteq\mathrm{BQP}$, hence $\mathrm P=\mathrm{NP}$ under the external premise $\mathrm P=\mathrm{BQP}$. Degrees elsewhere may grow. The sampler remains open. Three other neighbors admit the [classical range reader](branches/when-a-two-route-prism-marker-needs-no-completion-count.md).
