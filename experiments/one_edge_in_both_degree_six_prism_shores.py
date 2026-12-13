@@ -107,7 +107,7 @@ class TwoEdges:
         return tuple(equations),pair
 
 
-def two_layers(first,second,*,side=None):
+def two_layers(first,second,*,side=None,services=None,sources=None):
     """Reserve vertices 0 and 1 on each layer as the two endpoints of an actual edge."""
     graphs=(first,second)
     for g in graphs:
@@ -115,6 +115,10 @@ def two_layers(first,second,*,side=None):
                 set(g)!=set(range(len(g))) or not g.has_edge(0,1) or any(d>6 for v,d in g.degree())):
             raise ValueError("simple numbered graphs of maximum degree six with edge 01 required")
     T=max(g.number_of_edges() for g in graphs)
+    if services is not None:
+        if type(services) is not int or services<T:
+            raise ValueError("insufficient edge service budget")
+        T=services
     contacts=[]
     sizes=[]
     for g in graphs:
@@ -126,6 +130,10 @@ def two_layers(first,second,*,side=None):
         sizes.append([max(1,d-2) for d in degree])
         contacts.append(service)
     S=max(map(sum,sizes))
+    if sources is not None:
+        if type(sources) is not int or sources<S:
+            raise ValueError("insufficient source budget after edge padding")
+        S=sources
     minimum=max(4,2*((S+T+5)//6))
     if side is None:
         side=minimum
