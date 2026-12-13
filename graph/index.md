@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Interval sums](../branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) recover a prescribed cubic tensor when the ranks fixed by path comparison leave undetermined coefficients. Erasing the interval containing an exactly tied cell still recovers the bit in the shuffled check.
+
 [The signed deletion check](../branches/which-edge-pays-for-the-fixed-prism-tilt.md) verifies all 70 exterior degrees and 128 perturbations of actual rooted calls in a disconnected subtraction. The selected regular edge can cost more than the mean.
 
 [Decide when distant path contacts may be ignored in a prism pair draw](../branches/path-contacts-at-the-eighth-prism-layer.md), family 947. At distance nine, all legal choices preserve the eight-layer interval. At eight, one exceptional triangle can expose the relative degree-six count. Many short paths realize the same weights with 120 differing singleton targets on the full permutation controls.

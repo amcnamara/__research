@@ -14589,3 +14589,10 @@ branches/which-edge-pays-for-the-fixed-prism-tilt.md	947
 experiments/check_named_degrees_and_errors_in_the_prism_tilt.py	947
 decision/which-edge-pays-for-the-fixed-prism-tilt	947
 passage/fe5b03cb2ea44080	947
+branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md	947
+experiments/interpolating_binary_tensor_rows_from_unordered_intervals.py	947
+experiments/check_an_unordered_interval_read_on_both_prescribed_pins.py	947
+experiments/check_transversal_dual_rows_for_interval_interpolation.py	947
+lean/UnorderedCubicIntervals.lean	947
+decision/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums	947
+passage/91bd180be5cfc5fa	947

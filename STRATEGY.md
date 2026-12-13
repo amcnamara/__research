@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:57 UTC · Interpolating from unordered intervals of the parity paths
+
+[Aggregate an entire incomparability component](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md#measurement-and-verification) before solving for the affine tensor. The masks at selected prefix boundaries form a basis and all interval masks sum to zero. Losing any one interval per run is harmless. Verify the full copy deficit even for erased intervals.
+
 ## December 13, 19:56 UTC · Bound the price of the fixed deleted edge
 
 [The signed deletion check](branches/which-edge-pays-for-the-fixed-prism-tilt.md) deletes unmatched neighbors first and then charges each matched pair three options. The existing schedule gives total log error below $\epsilon/20$ conditional on the rooted estimates.

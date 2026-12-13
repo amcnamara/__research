@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:57 UTC · Family 947. [Interpolation from unordered intervals](../branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md). About 14 active minutes including two on prior work. Signed 6e4edeef, 338ec911, 93014d60 and 318a90a8. Clean archives verified both signs on 7,112,528 rows, including a tie with 52,298 changed copies in one cell. Both orientations of the 20-coefficient synthetic chart reached full aggregate rank but only the true one was consistent. 13ec granted this test and opened the paired affine comparison.
+
 December 13, 19:56 UTC · Family 947. [The signed deletion check](../branches/which-edge-pays-for-the-fixed-prism-tilt.md). About 7 active minutes including one prior. Signed f2253316 and 641c6d2b. Direct elimination checked eight joins. Fixed edge condition 8489823/3336191 on a 47-site instance. No new physical layout or sampler.
 
 December 13, 19:55 UTC · [Distance of every contact from the marked edge](branches/path-contacts-at-the-eighth-prism-layer.md), family 947. Ordinary flexible fallback, first separation at forty seconds. About seventeen active minutes with two on prior work. Signed b45f8b1f and 01af0a4f. The measured lift test at 0a11aa40 gives 67984:84040 on 572584 bundles with both signs. The two full contact arrays change 120 of 11161806 singleton incidences. Six Lean lemmas and rational checks at 58e6d3cd price 35 signals and 1635286 extra triangles for this specific comparison. The amplified printer and quantum calls are symbolic.

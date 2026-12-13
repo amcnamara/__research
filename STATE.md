@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:57 UTC · Interpolating from unordered intervals of the parity paths
+
+[The interval sums](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) recover all four symmetric coefficients on 7,112,528 shuffled sites, even after a tied majority erases one interval. Fixed active ranks recover only two. A growing family uses changed parity bases in which the paths leave all permutations within each middle interval possible.
+
 ## December 13, 19:56 UTC · Bound the price of the fixed deleted edge
 
 [The signed deletion check](branches/which-edge-pays-for-the-fixed-prism-tilt.md) checks eight tilted joins and the per-name exterior degrees. Every fixed edge in a six-regular component has cancellation factor below $37/13$. The mean bound $5/2$ fails on a specified edge in a 47-site control.
