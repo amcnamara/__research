@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:05 UTC · Which cube tests can be omitted?
+
+[The ten-name experiment](branches/one-common-restriction-of-the-eight-hall-inputs.md) finds precisely two sufficient six-comparison subsets after granting the high and low menus. Dropping one corner leaves 33 legal patterns in the same relaxation. Realization below those seven points is a separate question.
+
 ## December 13, 06:57 UTC · A sixth inversion on six free Hall blocks
 
 [The common-label argument](branches/a-common-switch-on-three-hall-blocks.md) works for three free side-three blocks with companions admitting compatible losses. Six free side-three blocks have an upper bound of 33 runs from three pairs. Test whether a four-block rule costs 21, then decide if a six-block rule can cost 32. On the previous triple the three empty faces cost 12, 12 and 11. Check a face budget before assuming an optimal phase there.

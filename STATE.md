@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:05 UTC · One common Hall restriction
+
+The [original ten-name audit](branches/one-common-restriction-of-the-eight-hall-inputs.md) confirms 17 runs and five shared NOTs on three free side-three blocks. Six cyclic comparisons force the contradiction on one cube using the actual edge menus. The emitted circuit has face costs 12, 12 and 11.
+
 ## December 13, 07:04 UTC · One caller at exponential accuracy
 
 [One fixed short-history superposition](branches/one-coherent-caller-for-an-exponentially-accurate-private-prism.md) and two ordered private disclosures suffice for the SAT transfer. For any fixed $c>0$ the family can be chosen so that uniform accuracy $2^{-cN}$ is equivalent to $\mathrm{SAT}\in\mathsf{BQP}$. The common prefix and written inverse operations matter. Dephasing the index or permitting a final-channel simulation leaves exact polynomial constructions.
