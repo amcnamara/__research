@@ -124,3 +124,63 @@ For a direct lift control use the ordinary labelled selector in each sector on t
 | Decorated | 01, 00 | 282301, 282172 | 4701007957, 4697023534 | 339485574, 338867834 |
 
 Each unmodified word exceeds the threshold. The verifier repair preserves the taps, pins, measured links and spins, and both repaired words pass on each layout. The repair is a separate deterministic control. The marginal sampler does not require or perform it.
+
+## Least sufficient radius with the marked degrees supplied
+
+Fix the $00$ marker and the global cap six. Give a local rule the inversion bit, the two outside degrees $d,e$ at the marked flags and the induced weighted ball of radius $h$ around them, including all internal collisions. Give it the file size if desired. It sees no outside neighbors of a boundary vertex or other global wiring. This prices a summary **after** acquisition. It places no locality restriction on the acquisition algorithm.
+
+The [exact interval reader and table check](../experiments/which_weighted_prism_flags_need_the_eighth_layer.py) at c37250dc give the full table for positive dyadic activities. Put the smaller activity $x$ first, and break a tie by putting the smaller degree first. Every row that needs a positive radius has second activity one. Every unlisted case needs radius zero.
+
+| $x$ | $d$ | $e$ | Minimum radius | Width witnessed one level earlier, lower bound | Sufficient width, upper bound |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 3 | 4 | 1 | .508771 | .484453 |
+| 1 | 3 | 5 | 2 | .503751 | .471322 |
+| 1 | 4 | 4 | 2 | .527666 | .494912 |
+| 1 | 4 | 5 | 4 | .506658 | .492482 |
+| 1 | 5 | 5 | 8 | .500217 | .496093 |
+| 1/2 | 3 | 5 | 1 | .514284 | .482004 |
+| 1/2 | 4 | 4 | 1 | .514284 | .484415 |
+| 1/2 | 4 | 5 | 2 | .506296 | .484876 |
+| 1/2 | 5 | 4 | 1 | .527535 | .495176 |
+| 1/2 | 5 | 5 | 2 | .517795 | .499031 |
+| 1/4 | 4 | 5 | 1 | .510778 | .474095 |
+| 1/4 | 5 | 5 | 1 | .517960 | .479721 |
+
+Here is the calculation for unequal outside degrees. At depth zero use the supplied degree in the leaf bound. For $h\ge1$ set $L=L_{h-1},U=U_{h-1}$. For $i=d,e$ write $A_i=(1+U)^{-i}$ and $B_i=(1+L)^{-i}$. At depth zero take instead $A_i=2^{-i}, B_i=1$. Put
+
+```math
+p=xA_d+A_e,\qquad q=xB_d+B_e,\qquad
+K=\left(\frac{1+q}{1+p}\right)^2 .
+```
+
+For each positive sufficient radius and each tested positive predecessor the checker verifies $r\le KA_i/B_i\le1$ for both $i$, where $r$ is at the child level. Hence the same slope $K$ is valid on both ends by the root variant of the power inequality. The numerator comparison above with $A=1+p,B=1+q$ gives width at most $1/(1+p)-1/(1+q)$. For zero radius the formula follows directly. Outward rounding after each child-level update to multiples of $10^{-24}$ and rational inequalities suffice. The unlisted cases reduce to $`x\in\{1,1/2,1/4\}`$, the previously handled total activity at most one or the total at most $9/8$. At this last cap the crude bound is $256/265-8/17$, by monotonicity of $1/(1+s/32)-1/(1+s)$. All sufficient widths are below .4991. Exact recursion on the indicated ball uses rational products of polynomial bit length since it has bounded depth and branching. The same rounded coin and thermal correction fit the slack.
+
+For sharpness use separate incident branches on each end. For positive predecessor radius make every nonroot internal site have five descendants. Stop at the boundary or continue all branches one level. At predecessor radius zero keep the supplied outside degrees, taking separate neighbors with activity one or $2^{-20}$ and no further neighbors. Thus the external inputs are **positive** even in the small-activity case. In all rows the witnessed difference exceeds .5001. The two thermal errors are each below $2^{-24}$, so a single prediction cannot be within $1/4$ of both laws. The projection from pairs to XOR preserves this obstruction.
+
+These are actual two-route choices. Duplicate each edge contact for valid circuit lengths, insert the appropriate number of single-nomination cells per discounted vertex, and use the identity default with inverted $00$ tap. At each cell use the Latin square colored by row plus column mod three, routing the nominated corners in the first row to successive uses of the same flag. One or two nominated corners are distinct from the diagonal. The [earlier acquisition](joining-shared-color-parities-at-both-values-of-the-prism-marker.md) applies. Padding by no-route cells equalizes the number of cells in opposed continuations without affecting the normalized law. The physical comparison counts, file size and common temperature then agree. Twenty-four finite flag controls exercise every positive-depth branch. The sharpness checks for the largest regular trees use exact recurrences instead of generating the files.
+
+## A growing miss for the earlier refined coin
+
+The [weighted grid test](../experiments/testing_weighted_prism_markers_above_an_arbitrary_grid.py) gives two connected graphs with the same complete weighted radius-two ball, the same number of vertices and edges, the same activities and the same marker inversion. Use a square torus of side $t\ge5$. Join the marked adjacent flags to the same five mutually nonadjacent flags. Each of the five has four private children. Exactly one child has weight $1/2$ and a link to a fixed torus site. All other activities are one. Add 99 more vertices.
+
+* In the first graph put four leaves on the half-weight child and five on each of the other 19 children.
+* In the second make the 99 vertices a path, attaching it to a different torus site.
+
+All positive degrees are at most six. There are $126+t^2$ vertices, $131+2t^2$ distinct edges and $263+4t^2$ cells after duplicating each edge and adding one unary choice. Both graphs contain an induced cycle of length at least five. The [exact leaf and twin routine](../experiments/rotations_of_two_routed_colors_at_ranked_prism_joins.py) cannot finish. Removing a leaf or isolate preserves the cycle. When a twin on the cycle is removed, its mate is outside the cycle, since the cycle has no twins. Substitute the mate.
+
+Condition on the whole torus, and the attached path when present. For child $j$ of neighbor $i$, let $a_{ij}$ be the number of its private leaves and $z_{ij}$ its activity, reset to zero if the torus blocks it. Before either marked flag is active let
+
+```math
+R_i=\prod_j \frac{2^{a_{ij}}}{2^{a_{ij}}+z_{ij}},
+\qquad A=\prod_{i=1}^5(1+R_i).
+```
+
+The $00$ rate is $A/(A+2)$, since either active endpoint forbids all five common neighbors. In the first graph each child vacancy is at least $32/33$, so the rate exceeds .92232. In the second four neighbors have $R_i=1/16$ and the fifth has at most $1/8$, so the rate is below .41755. Both statements survive arbitrary reweighting by compatible exteriors. In particular the two true XOR probabilities differ by more than one half even after charging heat.
+
+For every instance the old refined interval for $00$ is $[13/37,16/17]$. The smallest neighborhood product at a common neighbor is $8(1+1/2)=12$, so both upper odds are $12/13$. The lower odds are $1/32$. Thus its inverted midpoint is approximately .353736089, missing the first graph by more than .27 even with thermal allowance. The signed comparison uses the ordinary recovered program order, with a rigorous upper bound on the single-gap penalty. The penalty check does not change the returned coin.
+
+At sides 5, 8, 17 and 32 both earlier pruning runs declined and both earlier midpoints agreed. At side 32 both programs use 4359 cells, 39231 ordered triples and $N=13417040$ logical spins. The eight-layer rounded reader gives XOR .077477290 versus .589845428. The exact interval reader gives .077435329 versus .589865327. These runs use the actual ordered programs and the calibrated bound. Only the smaller controls above were physically printed. An algorithm with the global wiring can make different decisions from the local rule.
+
+## Verification scope
+
+[Lean checks](../lean/EightLayerPrismWeights.lean), 49ea9943, prove the child tangent, both slope bounds, the alternative use of the two prior ratios and the passage to reciprocal width. The first uses [Mathlib’s real Bernoulli inequality](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean#L160). All five declarations checked at trust zero with Lean 4.19.0 and mathlib c44e0c8e, with only propext, Classical.choice and Quot.sound. The tree induction, parser and table coverage are the arguments and checks above. The signed b33c5bc2 archive reproduced the 18-line numbered receipt byte for byte, including both base-file hashes and all eight full-word prices.
