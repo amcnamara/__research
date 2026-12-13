@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 09:08 UTC · Intersect before deciding how to solve selector constraints
+
+[Keep all private solvers](branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md#what-is-recovered) when several project onto the same support. Test joint membership, remove forced coordinates, group again with surviving short clauses and certify every excluded point. The resulting equations handle graphs of unbounded treewidth. The [faulty torus](branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md#adaptive-renaming) needs every distinct corner to refute it by individual conflicts. Adaptive Horn learning solves one tested positive but cannot certify this family of negatives with those clauses alone.
+
 ## December 13, 09:06 UTC · Count lock and pool choices within each local pattern
 
 [Restore the two signals](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#project-a-pattern-with-exact-weights) and partition accepted words by at most six primary bits. Clearing untested switches projects each pattern to the core. Restore the pins in the two strip counts. Deduct prepaid mass just once, identifying a known group by both pattern and core. A surviving group loses at most 38 bits, so one decision still covers the empty fork searches. Thermal proposals use the edited observations.

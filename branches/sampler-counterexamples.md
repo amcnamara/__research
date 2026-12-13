@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[An odd selector triple](intersecting-signed-attachments-on-the-same-three-guard-selectors.md#one-support-with-unequal-weights) has three one-hot assignments of weight 614,922 each and one all-one assignment of weight 2,347,884 after a repeated exclusion. Using only four selector assignments would price the marked floor probability at $4/5$ instead of $4192650/4192651$. Even the intersection has full pair projections.
+
 [The pool contact at primary 83](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#reproduction-and-limits) rules out simply dropping whole cores after a single last-to-first transposition. Two nonconstant cores survive, with counts reduced from 165,888 and 248,832 to 62,208 and 82,944. The signed floor odds are 145,153 to one including the retained constant. Four checked positive-gap seeds satisfy the edited comparisons while violating the displaced two. Reusing the old thermal support also fails.
 
 [One private contact](charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md#exact-controls-and-limits) invalidates merging the three nonempty remote occupations into three copies of the common-only row. On the direct 12-site control this gives 262/463 against 260/459. At one further step it gives 393/728 against 391/722. Both are underestimates. The small cases still pass the earlier cheap interval. The conditional reader also pays for the asymmetric 99-cell failures.

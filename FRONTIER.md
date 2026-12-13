@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 09:08 UTC · What remains after grouping equal selector triples
+
+[The intersection test](branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md) declines even a satisfiable two-group input when one remaining binary disjunction has no affine description. A narrower future test could reduce those short clauses modulo the acquired equations. First grant units, equal or opposite linear forms and any consequent tautologies. Require a growing received input with an actual old refusal and verify both marker sectors including private multiplicity. General conjunctions of parity and disjunctions remain open for this sampler.
+
 ## December 13, 09:05 UTC · Private units on opposite sides of a common neighborhood
 
 [One private neighbor](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) retains the quarter draw. [Five private neighbors on each side](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) already permit the count comparison behind independent hubs. A single private unit on each side would require controlling their simultaneous vacancy when both hubs are occupied. The one-sided estimate does not supply this joint probability.

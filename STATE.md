@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 09:08 UTC · Exact pair sampling from intersected selector tables
+
+[Group private attachments by their selector names](branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md). In the recovered signed prism, each piece can allow every pair of values while several on the same three selectors force one parity. Checking the entire residual system for affine tables gives a polynomial-delay traversal of complete marked words, hence exact expected-polynomial sampling of the two unmeasured names. Repeating one of the four exclusions gives 4,192,650 words with unequal multiplicities across four permitted triples. Arbitrary mixtures with binary clauses remain outside this guarantee.
+
 ## December 13, 09:06 UTC · Exact two-name sampling after a serial cycle merge
 
 [One correct bit on nonconstant survival](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) suffices for an exact classical draw in expected polynomial time at the original positive temperature. This covers one last-to-first transposition, including tests of two internal guard signals. Uniform blue starts suffice on a growing family with a pinned pool switch. Deciding survival after an arbitrary such edit remains NP-hard.

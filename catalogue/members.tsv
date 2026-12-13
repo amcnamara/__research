@@ -14346,3 +14346,5 @@ experiments/measured_prism_pairs_after_joining_private_guards.py	947
 experiments/restoring_private_words_from_intersected_prism_tables.py	947
 experiments/tripartite_prism_groups_on_a_cubic_torus.py	947
 lean/IntersectionPrismGuard.lean	947
+decision/intersecting-signed-attachments-on-the-same-three-guard-selectors	947
+passage/7d21e0b57ecca374	947
