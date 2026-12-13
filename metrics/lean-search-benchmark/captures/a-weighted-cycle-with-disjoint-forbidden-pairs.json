@@ -1,0 +1,13 @@
+{
+  "id": "a-weighted-cycle-with-disjoint-forbidden-pairs",
+  "family": "valued-csp",
+  "kind": "missing_premise",
+  "scope": "published",
+  "query": "A directed acyclic network with disjoint forbidden pairs is closed by one return arc. Does a known path reduction give exactly one active induced choice per satisfying assignment, including exclusion of extra partial paths when a used vertex needs a successor but does not require a predecessor? Need the exact count of active unary edges after adding independent optional predecessor flags and realization by triangles with one outgoing singleton and one target per flag.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-reciprocal-prism-copies-on-cycles-of-paired-contacts",
+    "captured_at": "2026-12-13T05:27:38+00:00",
+    "head": "188d9bdf535c089c4b7632070e890ec3cbdc83dd"
+  }
+}
