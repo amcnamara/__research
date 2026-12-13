@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 02:21 UTC · Preserve the marked differences when making checks sparse
+
+[Regular ternary disclosure](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) needs weight control on both a reached syndrome and the differences that change its marked bit. Partition the nonzero functionals of one tensor mode into zero-sum triples. A ternary chain then copies their entire weight without a new padding wire per copy. Spare groups may have short unmarked kernel words. For a single marked edge in a graph, read the syndrome on successive balls after deleting that edge and take a strict majority.
+
 [Recognize the two rails inside each maximal square component](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) before paying for all its measurements. Test equal sections by their signed tables after private elimination. In a coupled chain, complementary determinant failures can cancel exactly on joining two neighboring sections. Keep the shared labels in the final conditional draw even at a vanishing global transform.
 
 ## December 13, 02:00 UTC · Price the operation that must be uniform

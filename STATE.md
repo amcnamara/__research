@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 02:21 UTC · One changed comparison in a regular file
+
+[The private disclosure transfer](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) keeps its equivalence to SAT in BQP at error 1/10 with exactly three incidences per row and per column, one marked coordinate and delay one eighth of the final length. A deterministic phase reader on this promise is equivalent to P = NP. If either maximum incidence is two, one can read the phase in polynomial time. A general efficient reader on the regular family is still missing. Whether P = BQP by itself resolves P versus NP remains open.
+
 ## December 13, 02:21 UTC · Coupled parities in one long measured strip
 
 [Recovered strips](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) admit a reversal from nearly certain agreement to nearly certain disagreement after changing one observed sign. All individual half tables fail. Joining consecutive halves reveals a three-bit computation on 260 and 412 services with full attained ranks 13 and 17. Every edge survives both observed targets. At 6e0b22b2 both original printers yielded 989/2011 and 1022/2011 at the phase probe and 1577/2011 and 1586/2011 at a free rung. Three of four complete phase draws passed at 1,247 repetitions. The result concerns a restricted class of numbered inputs.

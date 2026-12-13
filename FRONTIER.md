@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 02:21 UTC · The smallest remaining degree in this transfer
+
+[An exact 3-regular matrix and one switch](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) retain the full private disclosure problem. The remaining operation is to produce the correct relative phase on every reachable syndrome with one protected coordinate. In the column-degree-two algorithm, every unmarked edge can spoil at most one of the cuts. A column with three incidences can contribute odd parity even after all three endpoints have entered a ball. A useful extension must handle those contributions and the permitted short unmarked differences. A circuit that reverses one written caller has a weaker interface.
+
 ## December 13, 02:21 UTC · Recovered strips and the unrestricted two-name test
 
 The [joined strip](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) at 6e0b22b2 now costs three parity bits at unbounded attained rank and permits one sign to reverse the limiting answer. The measured dependencies still reduce to a sequence of private equations and one shared label. A further matching continuation should require actual interdependent constraints across the recovered pieces, a price beyond the present rank and cut tests, and a recovery algorithm using only the original named data. The full implication under P = BQP remains open.
