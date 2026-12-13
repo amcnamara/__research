@@ -1386,6 +1386,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 08:32 UTC · How much can a single successor swap change?
+
+[The two branch placements](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) use fourteen local pairs moved together or twelve changed successors. With the tap addresses and fourteen observations fixed, can one same-class successor transposition select the same hard sector? Check whether any viable word survives, whether ordered three-cycles persist and how the original multiplicities change.
+
 ## December 13, 08:10 UTC · What can another physical pair reveal?
 
 [The original two names](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) can be sampled exactly on the positive promise while a single internal pin still asks a SAT question. Can the legal unmeasured sites expose such a branch, with both the original weights and a substantial gap? Account for the independent default, both constant words and the full completion multiplicities. Record any change to the allowed measurements.

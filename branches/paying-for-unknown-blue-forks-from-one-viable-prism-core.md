@@ -1,5 +1,7 @@
 # Paying for unknown blue forks from one viable prism core
 
+[Moving the readout to a blue start](reading-a-serial-prism-branch-with-two-unobserved-names.md) changes the sampling problem even on the always viable switched family. The alternative branch can outweigh the acquired completion exponentially. The two physical constructions require changing observations.
+
 December 13 UTC. Family 947. [Receiver](../experiments/paying_for_blue_fork_search_in_a_serial_prism.py) · [Count and print checks](../experiments/check_exact_prism_sampling_across_late_sat_branches.py) · [Positive heat](../experiments/check_registered_positive_heat_after_blue_fork_search.py) · [Lean](../lean/BluePrismForkCharge.lean)
 
 **Result.** On the [serial six-use image](two-directed-choices-at-the-six-regular-guarded-prism.md), **one correct decision** about existence of a nonconstant primary word suffices for an **exact expected-polynomial draw of the two measured names**. The algorithm needs no witness or extension oracle after this decision. The same conclusion holds on the promise of existence alone. Alternatively one can check an actual active core and use its exact number of completions. No extra padding, path weights or small component hypothesis is needed.

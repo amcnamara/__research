@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:32 UTC · Family 947. [Serial branch probabilities](../branches/reading-a-serial-prism-branch-with-two-unobserved-names.md). Signed 25f76eb9, b2bf5db5, 5de54700, a71c925b and 9b1fc314. About 22 active minutes including two on predecessors. Lean checked the interval and injection bounds. Raw exchanges verified 672 easy words and 8,256 restorations. Eighteen labelled assignments on 16,057,964 logical spins passed both physical placements. Bundle coordinates were predecoded.
+
 December 13, 08:28 UTC · [Every label at four contacts](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md), family 947. Pilot 19bfa7f9. About 13 active minutes with two on reuse. First mass comparison at 41 seconds and joint inequality by minute four. Old residuals have no closed edges. Their 240 remaining labels need a solo orbit. New controls include 54 actual edge labels. All 2,052 exact probabilities and 1,380 graph comparisons passed. The two signed frames gave physical XOR 15/31 versus a coin near 0.52903. Clean archives f075d41f and acdfe70b include five Lean checks. Proof a2ef9a80.
 
 December 13, 08:27 UTC · Family 947. [Fixed-row audit](../branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md). About five active minutes, one prior. Clean 89b8e278 rebuilt the two kernels from the incidence rows, tested both shift signs and counted the common-mode fibers. Independent entropy proof 2b848d3a.

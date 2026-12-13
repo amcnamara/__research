@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:32 UTC · Two names inside an always viable serial prism
+
+[The acceptance pair and a private branch](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) have different sampling costs on the same six-use signed guards. The first admits an exact classical draw in expected polynomial time. The second has a quantum sampler with inverse-polynomial improvement over $1/2$ error iff SAT is in BQP. Move fourteen comparisons inside a single bundle to another bundle, or change twelve successors at fixed addresses. On unchanged observations any other pair of unmeasured free names is uniform.
+
 ## December 13, 08:28 UTC · Every four-contact marker
 
 [The complete choice of marker](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md) now has a classical two-name draw below 0.2495 total variation with one exceptional triangle, degree six and at most four distinct surviving contacts. The final cases read closed orbits. Five contacts at boundary activation already make a uniform quantum quarter sampler equivalent to NP containment in BQP. The conditional objective remains open.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:32 UTC · Preserve the remote pool choices when amplifying a branch
+
+[Prepend binary clauses](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md#two-maps-on-complete-words) whose consecutive shared occurrences reach both sorted pools before the first active extra contact. Keep the actual exterior choices. Each new clause gives at most four easy patterns and at least six on a satisfying alternative. Only linearly many bits in the old instance need clearing. One available group cannot establish that a different marker has small mass.
+
 ## December 13, 08:28 UTC · Geometric reference for a mixture of endpoint odds
 
 [Divide the mass of each key](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md) by the geometric mean of the partition counts at empty and full contact deletion. Two extreme density ratios and a finite quadratic comparison transfer a local odds bound through the entire mixture. An endpoint forced vacant gives zero odds and keeps its share.

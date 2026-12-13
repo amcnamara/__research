@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[At a blue start](reading-a-serial-prism-branch-with-two-unobserved-names.md#normalization-and-decision) a known active word pays for the acceptance sampler but cannot bound the complementary branch probability. Changing fourteen local comparisons or twelve successor images on the viable serial family yields opposite near-deterministic XOR laws according to SAT. With all observations held fixed, every other unmeasured free pair is uniform.
+
 [A feasible pinned input](recovering-one-horn-orientation-for-many-selector-prism-attachments.md#checks-and-limits) forces all three selectors to one. The full active conflicts in the tested order defeat adaptive renaming after three resets. Subsumption at the interior gives two units and a Horn implication. Both 20,088-label replays recover a witness. When the fourth cell instead has three independent tails, an odd-parity constraint remains feasible despite the orientation refusal.
 
 [Four unit contacts at one endpoint](conditioning-on-two-nonadjacent-remote-twins-at-the-prism-pair.md#a-missed-signed-input) leave the former twin reader at width .50021166 on the 271-cell control. The new reader certifies .49691254 at depth four in 389 extra visits and .49640115 at full depth. Both output inversions have error below .248457. This is a failure of the older certificate.

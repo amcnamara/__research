@@ -14232,3 +14232,10 @@ lean/TwoClosedPrismOrbits.lean	947
 experiments/check_every_marker_at_four_prism_contacts.py	947
 decision/every-marker-on-one-prism-triangle-with-four-closed-contacts	947
 passage/5613dde681ca1782	947
+branches/reading-a-serial-prism-branch-with-two-unobserved-names.md	947
+experiments/reading_one_blue_branch_in_a_serial_prism.py	947
+experiments/check_the_six_local_choices_at_a_serial_prism_marker.py	947
+experiments/check_numbered_branch_taps_on_the_switched_prism.py	947
+lean/SerialPrismBranch.lean	947
+decision/moving-the-two-unobserved-prism-names-to-a-serial-branch	947
+passage/21ac9c195353bf68	947
