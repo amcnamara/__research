@@ -1,0 +1,13 @@
+{
+  "id": "hall-cube-six-cheap-intersections",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On the twelve edges of a Boolean three-cube, let high edges meet every opposed parallel pair on each face. Prove that all high edges carry one common label if incident high edges agree and the six low edges around an antipodal pair of stars cannot coexist. Deduce that a local label cannot occur when perpendicular high edges require different local favorites across two opposite faces.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-a-common-switch-in-the-three-block-hall-cube",
+    "captured_at": "2026-12-13T06:51:19+00:00",
+    "head": "36a188f3e3fd787446c2b8a11dfa8c05d3d777c2"
+  }
+}
