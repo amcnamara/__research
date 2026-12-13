@@ -1,0 +1,13 @@
+{
+  "id": "preserving-a-projection-after-a-six-regular-prism-rewire",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "After adding one fresh bit z and rerouting two red chain ends plus two forced inactive heads to it, prove the exact extension rule and count: each old solution has z=1 iff A, z=0 iff u≤v, and at least one extension. Here AB is a terminal pair avoiding 01, u,v are the final two red chain bits and every solution with A=B was constant. Show why the count loss is exactly the old words at u=1,v=0.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-first-unblocked-flip-at-a-guard-one-clause-below-twice-the-variable-count",
+    "captured_at": "2026-12-13T06:47:35+00:00",
+    "head": "91dd35a3ef40078961b13a00b2a74ab37af153f0"
+  }
+}
