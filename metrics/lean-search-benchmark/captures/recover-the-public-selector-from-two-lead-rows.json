@@ -1,0 +1,13 @@
+{
+  "id": "recover-the-public-selector-from-two-lead-rows",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem recover {K H : Type} [Field K] [Fintype K]\n    (p q : K[X]) (hp : p.natDegree < Fintype.card K) (hq : q.natDegree < Fintype.card K)\n    (B : K → H → ZMod 2) (R : H → H) (lead : H → Prop)\n    (sep : ∀ x y, (∀ h, B x h = B y h) → x = y)\n    (cyc : ∀ x h, B x (R (R h)) = B x h + B x (R h))\n    (cov : ∀ h, ∃ u, lead u ∧ (h = u ∨ h = R u ∨ h = R (R u)))\n    (heads : ∀ z u, lead u →\n      (B (p.eval z) u, B (p.eval z) (R u)) = (B (q.eval z) u, B (q.eval z) (R u))) :\n    p = q",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-both-public-addresses-after-recovering-a-numbered-demand-sum",
+    "captured_at": "2026-12-13T21:34:27+00:00",
+    "head": "8ee2bbe2f5611bbdde6a5aee2e1de1a2888dfdd7"
+  }
+}
