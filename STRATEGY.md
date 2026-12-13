@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 13, 22:00 UTC · Preserve extendibility under hidden equations
+
+Keep the [public pair objective](FRONTIER.md#produce-a-verified-pair-from-the-public-formula). On recognized gate systems, recover whole variable classes from [degree-three consequences](branches/one-saturation-for-hidden-classes-of-binary-clauses.md). Preserve a common extension across the prefix. The dimension minimum, a literal lift of every recovered edge and a unique truth set have each failed as sufficient selection rules. Park further variants until a test certifies preservation of a genuine word.
+
+Invest in the mixed-equation route if it obtains a verified pair on a growing family where both indexed deletion and linear minor tests decline. Move on if the proposed observation leaves no common legal output, or if success still requires locating an unknown exceptional row by exponential search. A lower bound on recovering a particular basis would leave alternative witnesses open.
+
+Keep signed matching and numbered capacities as independent tests. Count all attempts in the public clock. For the numbered input require the same representatives, offsets and bounded expression at both primes, plus an actual rejection certificate. Test whether joint integrality detects a failure invisible to every individual count. Park further changes to single coefficients under the same interval assumptions. Reopen if the interval model changes.
+
 ## December 13, 22:12 UTC · Recover the units before combining errors
 
 [Normalize the five values](branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md#from-signed-triples-to-unscaled-errors) in each recovered addition chart. Four-term dependencies yield stars with independent signs. If the signs fit and the rank is right, an integer flow with capacity two per direction supplies all offsets simultaneously. At degree four, prime 17 suffices for unique lifting.
