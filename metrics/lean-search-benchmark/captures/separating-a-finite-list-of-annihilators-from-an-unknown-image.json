@@ -1,0 +1,13 @@
+{
+  "id": "separating-a-finite-list-of-annihilators-from-an-unknown-image",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a projection p of an affine coefficient space and subspace U, if the affine image of a form lies in p(U) and p avoids every collision outside U in a tested set, prove that all annihilators of supported product equations lie in U. Derive a bound from the rank of the space of Boolean products.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/listing-hidden-filter-masks-from-bounded-rank-affine-identities",
+    "captured_at": "2026-12-13T22:27:51+00:00",
+    "head": "7b89428fb3acf84d2eb9cee5541835a033f429ad"
+  }
+}
