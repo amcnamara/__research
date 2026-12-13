@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A failed first word and a failed indexed omission](one-more-quadratic-on-the-hidden-binary-public-input.md#received-controls-and-acquisition-boundary). Both unfiltered positive returns violate the extra equation. Degree-bounded restriction obtains an accepted word instead. On two 1,091-clause encodings with 18 witnesses all indexed omissions decline but polar minor recovery followed by the same filter succeeds. These are limits of the respective heuristics.
+
 [One planted word behind a scalar algebra](finding-binary-clauses-in-a-mixed-public-quadratic-system.md#why-the-equation-hypothesis-matters). Each signed control has exactly one solution but degree-three elimination cannot supply the binary class used for first-pair production. Joining twelve-bit cells by the even subspace on connector pairs leaves one word and a one-dimensional algebra. The observed obstruction concerns this presentation test.
 
 [The side of a public multiplication action matters](one-public-selector-before-completing-the-multiplication-table.md#why-one-extra-degree-suffices). On five variables the only right label is the invalid mask 6. The only left label gives the genuine mask 1. One more degree transfers the latter to the right. With $k$ linked copies there are $k$ true left labels and $k$ false right labels, while the other $2^{3k}$ true points vanish on the whole stable space.

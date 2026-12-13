@@ -1,5 +1,7 @@
 # Research frontier
 
+[When one equation is withheld](branches/one-more-quadratic-on-the-hidden-binary-public-input.md), a hidden binary base supplies genuine words and a minimum list of evaluation points. A separate polar minor calculation can supply that base after mixing all outputs. Test the lost case where even a rank-two representative of the extra polar exists modulo the edges and the visible indices and linear minor tests both fail. A different usable description would suffice.
+
 ## December 13, 22:11 UTC · Mixed exceptional quadratics
 
 [The exact linear criterion](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md#exact-scope-for-a-single-residual) succeeds in 11,750 more five-variable cases than the independent four-set witness. A globally rank-four exceptional row can still evade it. Distinguish a genuinely decomposable representative of the exceptional coset from failure of linear elimination alone.

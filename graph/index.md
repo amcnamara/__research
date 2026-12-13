@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Hit every later quadratic condition with a minimum list](../branches/one-more-quadratic-on-the-hidden-binary-public-input.md#one-list-before-seeing-the-conditions). Thirty-one of 63 solutions suffice for the mixed bipartite base. All sixteen are essential on two disjoint cliques. Nonvanishing on a restricted hidden binary presentation gives the extraction step, also used after a separate recovery of mixed equations.
+
 Family 947. [Separate hidden exceptional quadratics by polar minors](../branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md). Two independent masks expose a genuine solution after every indexed omission failed.
 
 [The hidden class audit](../branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) checks all local choices and identifies when the quadratic terms suffice.

@@ -1,5 +1,7 @@
 # Research strategy
 
+[Before committing a class choice](branches/one-more-quadratic-on-the-hidden-binary-public-input.md#pin-just-one-bit-when-the-class-is-free), check whether the required polynomial stays nonzero somewhere on the residual solutions. An independent class takes a single linear pin. A clique needs only its dimension plus one trials. The resulting minimum list serves every subsequent filter of fixed degree. Arbitrarily many parity conditions can already express a clique across parts.
+
 ## December 13, 22:11 UTC · Mixed exceptional quadratics
 
 Treat [the Boolean coefficients of public equation combinations](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md#a-linear-consequence-of-polar-minors) as variables. Move quadratic columns above linear ones in the polar Pfaffians. The linear consequences vanish on the full binary base and give the separate filters at full rank. Five Boolean identities are checked at `281c2383` without axioms.

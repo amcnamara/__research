@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:11 UTC · A fixed number of extra public equations
+
+[Filter the hidden binary system](branches/one-more-quadratic-on-the-hidden-binary-public-input.md) after withholding a bounded number of the recovered quadratics. An arbitrary bit of an independent maximal class can be fixed safely because every outside neighbor, when triggered, determines the entire class. Degree-bounded vanishing tests select an extendible bit or clique word. The two signed positives reject their first unfiltered solutions yet give verified words. This produces an address pair on the stated presentation promise. General public inputs remain open.
+
 ## December 13, 22:11 UTC · Mixed exceptional quadratics
 
 [Linear consequences of the four-index Pfaffians](branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md) recover a fixed number of exceptional conditions after arbitrary row mixing when their rank equals the codimension of a hidden binary base. On 1,271 clauses the two recovered masks give a verified word versus zero solutions. All 172 indexed omissions declined on both prints.
