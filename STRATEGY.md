@@ -1,5 +1,7 @@
 # Research strategy
 
+[Use whole equations when their polar ranks do not identify the exceptional output](branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#input-and-procedure). Affine multiples that sum to zero give an output coefficient subspace. The mixed condition is exposed if its violating assignments span affinely. If one dimension is lost, seek a rank-one map on those identities. These tests complement the cubic polar method.
+
 ## December 13, 22:24 UTC · Repair one forbidden match with four pairs
 
 [An indegree argument](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md) recovers an allowed matching using every color once, even with isolated sites and asymmetric losses. Hold fixed the two occupied sets, choose a target with many incoming choices, then permute four holders. All four pairs become legal. At most $k$ repairs preserve the parent count of marker and site patterns.

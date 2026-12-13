@@ -15161,3 +15161,11 @@ lean/FourTokenReroute.lean	947
 experiments/check_public_pairs_with_color_dependent_exclusions.py	947
 decision/jointly-placing-public-token-pairs-with-independent-forbidden-destinations	947
 passage/5d60a729da8d1050	947
+branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md	947
+experiments/recovering_a_binary_base_by_contracting_affine_identities.py	947
+experiments/testing_affine_identities_when_the_mixed_polar_has_rank_two.py	947
+lean/CoefficientsOfAffineIdentities.lean	947
+experiments/two_by_two_minors_of_the_affine_identity_map.py	947
+experiments/testing_two_minors_on_mixed_public_equations.py	947
+decision/testing-one-mixed-filter-without-a-linear-pfaffian-certificate	947
+passage/2f4b8a81ca2b0600	947

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Removing any one equation restores the obstruction](affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#a-family-defeating-every-indexed-omission). In the displayed origin convention each omitted span regenerates the full closure. Every indexed search keeps choosing the feasible zero while the remaining preserver loses its common kernel. The full affine dependencies give a verified word. Reversing choices can change the earlier result.
+
 [A failed first word and a failed indexed omission](one-more-quadratic-on-the-hidden-binary-public-input.md#received-controls-and-acquisition-boundary). Both unfiltered positive returns violate the extra equation. Degree-bounded restriction obtains an accepted word instead. On two 1,091-clause encodings with 18 witnesses all indexed omissions decline but polar minor recovery followed by the same filter succeeds. These are limits of the respective heuristics.
 
 [One planted word behind a scalar algebra](finding-binary-clauses-in-a-mixed-public-quadratic-system.md#why-the-equation-hypothesis-matters). Each signed control has exactly one solution but degree-three elimination cannot supply the binary class used for first-pair production. Joining twelve-bit cells by the even subspace on connector pairs leaves one word and a one-dimensional algebra. The observed obstruction concerns this presentation test.

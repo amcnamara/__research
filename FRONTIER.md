@@ -1,5 +1,7 @@
 # Research frontier
 
+[Two added bits leave 19 true words and no rank-one candidate](branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#one-and-two-extra-bits). After the original proof checkpoint, the separate fixed-rank test reported 35 projected planes and the unique mask 8589934591, giving word 4. Grant that transfer at fixed rank. With many added bits the rank equals their count. Test whether the affine closure of a product's support separates the lost direction without bounding that rank.
+
 ## December 13, 22:24 UTC · After the two fixed placement orders fail
 
 [Simultaneous placement](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md) reads signed triples and uses one partner per token. It does not give the count of all full words for independent conflict tables. Wider interactions would require charging the effect of one reassignment on every affected row. The public result is restricted to this formula grammar.

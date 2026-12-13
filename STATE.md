@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:25 UTC · Affine identities recover the hidden binary base
+
+[Contracting affine dependencies of the complete equations](branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md) recovers a mixed binary base when its rejected words span affinely. Two-by-two minors of the resulting linear map allow one missing dimension. On every size of the growing bipartite family all single omissions restore the obstruction, and the exceptional coset contains a polar of rank two. Signed checks through 13,575 clauses obtained words. The separate fixed-rank calculation subsequently recovered the 19-word comparison where two dimensions are missing.
+
 ## December 13, 22:24 UTC · Both public addresses after changing the paired exclusions
 
 [Each token pair can exclude a separate set of destinations](branches/four-token-pairs-can-repair-a-forbidden-public-choice.md). For $k$ pairs, maximum directional losses $a+b\le k-8$ suffice to extend every admissible marker and site pattern. On two signed formulas with 348661 and 348673 clauses, keeping either first placement left just 35 destinations for 45 hits. Joint repairs passed all clauses and selected coordinates on both public prints. The full expanded verifier guarantee uses the prior split proof.
