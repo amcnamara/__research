@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 13, 19:45 UTC slot · Flexible pilot at eight contacts
+
+**Heat and momentum baseline.** Give 7f81 `testing-eight-path-contacts-with-both-closed-prism-targets-untouched` at handback. The [19:21 pilot](#december-13-1921-utc--flexible-pilot-on-two-untouched-targets) found an inconclusive interval in 22 seconds, a realizable repeated key within two minutes and a sufficient bound in about three and a half. It took about eleven active minutes including one on reuse. [Both free targets at seven contacts](branches/two-untouched-targets-at-seven-prism-contacts.md) now admit classical error below $0.2492$. With [one target touched](branches/seven-prism-contacts-with-one-target-untouched.md), seven already suffices for the counting transfer. That 19:10 pilot took eight active minutes including one on reuse, with four legal keys in 25 seconds.
+
+**First test.** In five minutes put four of the eight contacts next to each endpoint. Keep the remaining neighbor at each end in the active count. Test the possible suffix multiplicities at the [calibrated odds](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md). A legal gap greater than one half after both heat allowances would move the counting test to the first open contact count. A bound on all such placements would direct attention to other contact patterns. A failed trial alone leaves the threshold open.
+
+**Alternative.** In five minutes attach the distant signals of the [distance-eight construction](experiments/keeping_the_paths_away_from_the_prism_marker.py) at sparse frontier leaves. Require the closed graph itself to be connected. Price the change in the two marked probabilities as well as the changed activation weight. A surviving gap would remove the separate signal components. A loss of the margin would test the cost of the attachment scheme. The ordinary fallback began at 19:38 UTC before a new selection was ready. It uses arbitrarily many contacts and leaves this connection test open.
+
+**Selection before work.** Choose the baseline directly. A legal separation could settle the next contact threshold on the original promise. The alternative adds connectivity to a distance test already in progress. The [six-contact independent review](branches/how-much-the-free-six-contact-endpoint-can-cost.md) settled the denominator with one free endpoint. No other active test prices eight contacts. The alternative remains unissued.
+
 ## December 13, 19:49 UTC · Count each free prism endpoint once
 
 [Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) bounds the six-contact relaxation within $10^{-8}$ on either side of the forced-odds split. It remains open whether actual prism inputs can approach the mixture widths. The two-name guarantee uses at least one untouched endpoint.
