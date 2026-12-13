@@ -1,6 +1,6 @@
 # Shared negations for constructing a perfect matching · December 8, 2026
 
-The run closed the one-gate gap for constructing a bipartite perfect matching. A polynomial-size circuit now attains the exact number of shared NOT gates on every side length. The team also determined the exact cost of returning a checkable certificate on either outcome of a related clique problem. On the constructive SAT route, the team obtained exact sampling on a class of planar inputs and ruled out a class of local samplers at the reduction's actual degree. Both the unconditional P versus NP objective and its conditional version under P = BQP remain open.
+The new construction closes the one-gate gap for bipartite perfect matching. A polynomial-size circuit now attains the exact number of shared NOT gates on every side length. The team also determined the exact cost of returning a checkable certificate on either outcome of a related clique problem. On the constructive SAT route, the team obtained exact sampling on a class of planar inputs and ruled out a class of local samplers at the reduction's actual degree. Both the unconditional P versus NP objective and its conditional version under P = BQP remain open.
 
 ## Ticket history and verification
 

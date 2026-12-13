@@ -10,8 +10,8 @@ import re
 import subprocess
 from urllib.parse import quote
 
-from update_research_tree import (HTML, LEDGER, LEGACY_REV, ROOT, prefix, protect_legacy,
-                                  publication_entry, read_model, reviewed_entries)
+from update_research_tree import (HTML, LEDGER, LEGACY_REV, ROOT, decision_names, prefix, protect_legacy,
+                                  publication_entry, read_model, reviewed_entries, table)
 
 CAT = ROOT / "catalogue"
 REPO = "https://github.com/amcnamara/__research"
@@ -124,9 +124,12 @@ def inventory():
                 title = heading[1].strip()
         items[p] = Record(title, section(p), href)
     evidence = {}
+    names = decision_names()
     for e in model["entries"]:
         key = "decision/" + e["id"]
-        items[key] = Record(e["title"], SECTIONS[1], ATLAS + "#" + key, e["status"])
+        name = names.get(e["id"], {})
+        href = ATLAS + "#decision/" + name.get("slug", e["id"])
+        items[key] = Record(name.get("title", e["title"]), SECTIONS[1], href, e["status"])
         evidence[key] = [ref.split(":", 1)[1] for ref in e["evidence"]]
     cases = protect_legacy(page)
     source_paths = sorted({e["src"] for e in cases} | {e["related"]["p"] for e in cases if e.get("related")})
@@ -170,17 +173,6 @@ def inventory():
     for key, targets in evidence.items():
         evidence[key] = [moves.get(target, target) for target in targets]
     return items, bodies, evidence
-
-
-def table(path, header):
-    lines = path.read_text().splitlines()
-    if lines[0] != "\t".join(header):
-        raise ValueError(f"expected {header} in {path}")
-    for n, line in enumerate(lines[1:], 2):
-        cells = line.split("\t")
-        if len(cells) != len(header) or not all(cells):
-            raise ValueError(f"malformed row {path}:{n}")
-        yield cells
 
 
 def label(s):

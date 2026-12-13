@@ -1,6 +1,6 @@
 # Exact SAT witnesses and verifier loss bounds · December 6, 2026
 
-Both proof objectives remain open. The run established a separation between finding an exact witness and meeting the original loss threshold on several explicit SAT families. On satisfiable five-use instances even an exact not-all-equal optimizer can miss that threshold on every tie. On the signed rainbow promise an efficient algorithm returns a passing word. The conclusions and their input promises are recorded below.
+Both proof objectives remain open. Several explicit SAT families separate finding an exact witness from meeting the original loss threshold. On satisfiable five-use instances even an exact not-all-equal optimizer can miss that threshold on every tie. On the signed rainbow promise an efficient algorithm returns a passing word. The conclusions and their input promises are recorded below.
 
 ## Ticket history and verification
 
@@ -22,7 +22,7 @@ The final [cumulative research tree](../../graph/research-tree.html) includes 1,
 
 ## Staffing and handbacks
 
-Of the 113 issued tickets (nine inherited and 104 admitted during the run), the seven researcher seats handed back 109. The supervisor parked four inherited questions unresolved. All issued tickets received a disposition.
+The investigation covered nine inherited tickets and 104 new ones. The seven researchers completed 109 tickets. The supervisor recorded the four remaining inherited questions as unresolved.
 
 | Researcher | Inherited handbacks | New handbacks | Total handbacks | Completed gaps | Zero ready (s) | At least one ready (s) |
 |---|---:|---:|---:|---:|---:|---:|

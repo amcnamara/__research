@@ -13,7 +13,7 @@ from itertools import islice
 from pathlib import Path
 
 from lean_declarations import lean_declaration_rows
-from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, protect_legacy, read_model
+from update_research_tree import HTML, LEDGER, LEGACY_REV, ROOT, decision_names, protect_legacy, read_model
 
 sys.path.insert(0, str(ROOT / "skills/researcher/scripts"))
 from tickets import board_path, report
@@ -83,12 +83,14 @@ def catalogue_rows():
 
 
 def tree_rows():
+    names = decision_names()
     with LEDGER.open(encoding="utf-8") as stream:
         for line_no, line in enumerate(stream, 1):
             if line.strip():
                 entry = json.loads(line)
                 key = "tree/" + entry["id"]
-                yield (entry["title"], entry["status"] + " " + entry["reason"],
+                title = names.get(entry["id"], entry)["title"]
+                yield (title, entry["status"] + " " + entry["reason"],
                        key, key, f"graph/research-tree.jsonl:{line_no}  " + " ".join(entry["evidence"]))
     page = HTML.read_text(encoding="utf-8")
     for case in protect_legacy(page):

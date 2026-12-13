@@ -1444,7 +1444,7 @@ Numbers identify families within this project. Discipline names and ordering fol
 - [1399. Test joint wire agreement with one ternary measurement or counted prefix](catalogue/results/1391.md#result-1399)
 - [1400. Select a received-sign initialization test at the first flexible-seat handback](catalogue/results/1391.md#result-1400)
 - [1401. Select the signed quotient cut test for the second flexible-seat handback](catalogue/results/1401.md#result-1401)
-- [1402. Select the connected signed-word test for the final funded window](catalogue/results/1401.md#result-1402)
+- [1402. Connected SAT witnesses and verification on numbered clauses](catalogue/results/1401.md#result-1402)
 - [1403. Recover a passing word after orienting sixty cut pieces](catalogue/results/1401.md#result-1403)
 - [1404. Set safely matched sites after choosing the other high-scope bits](catalogue/results/1401.md#result-1404)
 - [1405. Keep the numbered input after the 02:45 decision](catalogue/results/1401.md#result-1405)

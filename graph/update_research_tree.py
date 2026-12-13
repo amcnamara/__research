@@ -16,6 +16,7 @@ ROOT = HERE.parent
 HTML = HERE / "research-tree.html"
 LEDGER = HERE / "research-tree.jsonl"
 MARK = '<script type="application/json" id="research-history">'
+NAV = '<script type="application/json" id="archive-navigation">'
 # Include every era and directory, including files subsequently renamed or deleted.
 # Publications themselves must not trigger an endless sequence of quiet-hour refreshes.
 PUBLICATION_FILES = {"graph/research-tree.html", "graph/research-tree.jsonl", "graph/search_checkpoint.py",
@@ -196,6 +197,63 @@ def js_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def table(path, header):
+    lines = path.read_text().splitlines()
+    if not lines or lines[0] != "\t".join(header):
+        raise ValueError(f"expected {header} in {path}")
+    for n, line in enumerate(lines[1:], 2):
+        cells = line.split("\t")
+        if len(cells) != len(header) or not all(cells):
+            raise ValueError(f"malformed row {path}:{n}")
+        yield cells
+
+
+def decision_names():
+    names = {}
+    slugs = set()
+    for key, slug, title in table(ROOT / "catalogue/archive-decisions.tsv", ["decision", "slug", "title"]):
+        if key in names or slug in slugs or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"invalid archive decision {key} -> {slug}")
+        names[key] = {"slug": slug, "title": title}
+        slugs.add(slug)
+    return names
+
+
+def archive_navigation(rows):
+    # Keep the editorial labels separate from the append-only history and its pinned sources.
+    names = decision_names()
+    ids = {row["id"] for row in rows}
+    if names.keys() - ids or any(item["slug"] in ids for item in names.values()):
+        raise ValueError("unknown decision or conflicting bookmark in archive-decisions.tsv")
+    reports = {}
+    topic = None
+    for line in (ROOT / "archive/README.md").read_text().splitlines():
+        if line.startswith("## "):
+            topic = line[3:].strip()
+        elif line.startswith("- ["):
+            link = re.fullmatch(r"- \[(.+?)\]\(([\w-]+/[\w-]+\.md)\)(?: · (.+))?", line)
+            if not topic or not link:
+                raise ValueError(f"expected a report under an archive topic: {line}")
+            title, dest, date = link.groups()
+            path = "archive/" + dest
+            if path in reports or not (ROOT / path).is_file():
+                raise ValueError(f"missing or duplicate archive report: {path}")
+            reports[path] = {"topic": topic, "title": title, "date": date}
+    moves = {}
+    for old, new in table(ROOT / "catalogue/archive-moves.tsv", ["previous", "current"]):
+        if old in moves or new not in reports or old in reports:
+            raise ValueError(f"invalid report link {old} -> {new}")
+        moves[old] = new
+    return {"reports": reports, "moves": moves, "decisions": names}
+
+
+def render_navigation(page, rows):
+    if page.count(NAV) != 1:
+        raise ValueError("expected one archive navigation block")
+    head, tail = page.split(NAV)
+    return head + NAV + js_json(archive_navigation(rows)) + "</script>" + tail.split("</script>", 1)[1]
+
+
 def update(through, check):
     through = git("rev-parse", "--verify", through + "^{commit}").decode().strip()
     page = HTML.read_text()
@@ -235,6 +293,7 @@ def update(through, check):
                 ',"blobs":' + js_json(blobs) + '}')
     head, rest = page.split(MARK, 1)
     result = head + MARK + contents + "</script>" + rest.split("</script>", 1)[1]
+    result = render_navigation(result, rows)
     if check and result != page:
         raise ValueError("research-tree.html is stale. Run the same command without --check.")
     if result != page:
