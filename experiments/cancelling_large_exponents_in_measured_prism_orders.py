@@ -149,11 +149,14 @@ class BothOrders:
 class ReceivedResidualReference(ReceivedMatchingReference):
     shore_type = OrderShore
 
+    def ground_proposal(self):
+        return BothOrders(self.shores)
+
     def logical_draw(self, rng, *, sampler, epsilon=F(1, 100)):
         error = F(epsilon)
         if not 0 < error < 1:
             raise ValueError("need a TV target in (0,1)")
-        merged = BothOrders(self.shores)
+        merged = self.ground_proposal()
         anchor = self.shores[0].restore(set())
         q = self.law.q
         tail = self.fiber.logical_count*q
