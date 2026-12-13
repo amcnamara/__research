@@ -112,7 +112,7 @@ class ParityReference(ReceivedMatchingReference):
         self.observed = tuple(observations)
         super().__init__(reader,pins,self.observed,weight=weight)
 
-    def inspect(self,sites):
+    def inspect(self,sites,*,price=True):
         """Each triple is (mark set, constant, ground interval). None denotes a free fair bit."""
         try:
             refined = NamedParityFiber(self.native,self.ref,self.observed+((tuple(sites),0),))
@@ -128,7 +128,7 @@ class ParityReference(ReceivedMatchingReference):
         out=[]
         for shore in self.shores:
             marks,c = affine_mark(shore,mask,rhs)
-            out.append((marks,c,flipped(bounds(shore.graph,marks),c)))
+            out.append((marks,c,flipped(bounds(shore.graph,marks),c) if price else None))
         return out
 
     def probability(self,sites):

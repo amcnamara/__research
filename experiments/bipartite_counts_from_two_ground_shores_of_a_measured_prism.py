@@ -44,9 +44,12 @@ class Comparison:
         return 3**self.job.spare
 
 
-def comparison(graph, copies, power, *, side=None, bounded=True):
-    """Generate both branches in one prism. The logical probe is an old endpoint."""
-    if (graph.is_directed() or graph.is_multigraph() or not nx.is_bipartite(graph) or
+def comparison(graph, copies, power, *, side=None, bounded=True, allow_nonbipartite=False):
+    """The optional unrestricted NAND control keeps the old endpoint but drops the order promise."""
+    if allow_nonbipartite and bounded:
+        raise ValueError("the unrestricted control uses source chains without directed cycles")
+    if (graph.is_directed() or graph.is_multigraph() or nx.number_of_selfloops(graph) or
+            (not allow_nonbipartite and not nx.is_bipartite(graph)) or
             not graph or copies < 1 or not 1 <= power <= copies*len(graph)):
         raise ValueError("expected a nonempty bipartite graph and a realizable threshold")
     g = nx.disjoint_union_all([graph]*copies)
