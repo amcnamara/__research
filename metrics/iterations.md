@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:33 UTC · Family 947. [The independent tied-end test](../branches/four-label-coverage-of-the-tied-syndrome-paths.md). About 7 active minutes including one prior. Verified 3ce49159 and ae9999a3 after c5919ccb, de0cc3bd and 713af834. Clean archive tested all 40,320 orders and 256 source masks per address. At sizes 17,136, 20,944 and 23,800 with long supports the intended pin costs one and the opposite costs 2,313, 2,827 and 3,213. These cubic printer controls have budget $N/28$. The parent retains the large $N/8$ test.
+
 December 13, 19:32 UTC · Family 947. [Projected matching](../branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md). About 11 active minutes including one on the earlier signed-port graph. Signed 0254763a, cb4b23b9 and a260988f. Clean replays passed seven primary tests, 2,184 pinned Z3 checks, four numbered returns, ten raw frame comparisons and the mixed-start parent. MergedForkPrefix.project passed Lean 4.19 trust zero with no axioms.
 
 December 13, 19:31 UTC · Family 947. [Moving charge](../branches/a-moving-charge-survives-every-numbered-cubic-layout.md), 12793cd4, dd0a0422, 16f760fb and c56d0602. About 14 active minutes including one on reuse. At 38,801 labels, 19,900 deletion pairs and 243 defect moves per sign passed. Rank 22 recovers the modulus. Four clean Python checks and Lean 4.19 at trust zero passed. Large field positions were checked by index. This is an obstruction to the specified reader.

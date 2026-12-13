@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:33 UTC · Four labels settle the order of connected syndrome paths
+
+[The independent tied-end test](branches/four-label-coverage-of-the-tied-syndrome-paths.md) connects observation paths by changing one member of a triple at a time. Keep the received mark fixed when reversing a candidate source order. Audit the full incidence and affine capacity separately.
+
 ## December 13, 19:32 UTC · Test the projected constraints on the two actual starts
 
 [Every serial case](branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md#what-the-projection-always-preserves) admits the bounded occurrence elimination before the grouped decision. Lean verifies the greatest permitted prefix even under arbitrary high and low pins. Signed exact-one tables with two uses give a perfect matching decision. The matching restores one group. True private multiplicities and late masks remain with the original pair solver.

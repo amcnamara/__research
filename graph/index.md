@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent tied-end test](../branches/four-label-coverage-of-the-tied-syndrome-paths.md) compares every compatible order on six eight-label controls and both marked signs. At 72 labels a connected triple-covering family has at least 1,024 orders.
+
 [The merged guard](../branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md) now uses [signed matching paths](../branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) after private-start projection. [The prefix theorem](../lean/MergedForkPrefix.lean) handles high and low pins. One perfect matching acquires a nonconstant and thus pays for the exact two-name sampler.
 
 Family 947. [A moving charge](../branches/a-moving-charge-survives-every-numbered-cubic-layout.md) defeats the prescribed moment reader at both signs in every numbered layout. Extending an odd-denominator conditional distribution to three extra owners supplies the binary test tensors. Comparing physical differences forces the field size and squaring map.

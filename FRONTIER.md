@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:33 UTC · Four labels settle the order of connected syndrome paths
+
+[The independent tied-end test](branches/four-label-coverage-of-the-tied-syndrome-paths.md) shows that even a connected family covering all triples can leave exponentially many internal swaps. The open comparison is how much order information the affine chart actually needs. The proof only prices path data.
+
 ## December 13, 19:32 UTC · Beyond two uses of a signed serial choice
 
 [Six disagreeing wires](branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md#two-signs-with-no-bridge-and-the-same-total-parity) give nonbipartite bridgeless cases with consistent linear parity. One has a matching, the other loses two vertices by a five-vertex cut. Both defeat the affine and uniform trials. A parity reusing these two-ended choices requires another decision procedure and recovery from the signed pattern.

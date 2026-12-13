@@ -14512,3 +14512,7 @@ experiments/check_symmetric_and_opposite_fork_choices_after_the_prism_merge.py	9
 lean/MergedForkPrefix.lean	947
 decision/matching-exactly-one-choices-after-projecting-a-merged-serial-guard	947
 passage/26905c6ec90d434a	947
+branches/four-label-coverage-of-the-tied-syndrome-paths.md	947
+experiments/checking_the_order_of_the_tied_syndrome_endpoints.py	947
+decision/four-label-coverage-of-the-tied-syndrome-paths	947
+passage/5c94ffc49fddfea9	947
