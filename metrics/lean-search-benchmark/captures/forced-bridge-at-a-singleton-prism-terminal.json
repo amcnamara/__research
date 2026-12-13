@@ -1,0 +1,13 @@
+{
+  "id": "forced-bridge-at-a-singleton-prism-terminal",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem forcedBridge (a b c d u x y q : Nat) (hA : a+b+u=1) (hB : a+c+d=1)\n    (hC : b+c+d=1) (hU : u+x+y=1) (hQ : u+q≤1) :\n    u=1 ∧ a=0 ∧ b=0 ∧ x=0 ∧ y=0 ∧ q=0 ∧ c+d=1",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-reciprocal-prism-copies-with-all-ties-on-one-shore",
+    "captured_at": "2026-12-13T05:15:20+00:00",
+    "head": "0bf512563251f0245e1d241805abffc66c886568"
+  }
+}
