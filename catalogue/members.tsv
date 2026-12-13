@@ -14337,3 +14337,12 @@ experiments/check_a_merged_prism_marker_with_pinned_pool_choices.py	947
 lean/MergedPrismSignals.lean	947
 decision/exact-sampling-at-a-serial-prism-marker-after-one-nonconstant-survives	947
 passage/601b700d8f3c646f	947
+branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md	947
+experiments/check_adaptive_horn_conflicts_on_intersected_prism_triples.py	947
+experiments/check_affine_intersections_at_the_prism_selector_order.py	947
+experiments/check_received_xor_groups_on_the_cubic_prism_torus.py	947
+experiments/intersecting_signed_attachments_on_the_same_three_guard_selectors.py	947
+experiments/measured_prism_pairs_after_joining_private_guards.py	947
+experiments/restoring_private_words_from_intersected_prism_tables.py	947
+experiments/tripartite_prism_groups_on_a_cubic_torus.py	947
+lean/IntersectionPrismGuard.lean	947
