@@ -24,7 +24,7 @@ def sample(k, m, scrambled):
     return p, signs, out
 
 
-def reader(rows):
+def reader(rows, *, multiple=False):
     # Seven forbidden corners on one scope specify the pad.
     scopes = defaultdict(set)
     for r in rows:
@@ -88,7 +88,7 @@ def reader(rows):
         assert len(perm) == 2 * q and len(h) == q
         tuples = [(value[g][i], value[h][perm[i, b]], b) for i in g for b in (0, 1)]
         from_square(q, (g, h, d), tuples, equations[q])
-    return {q: residual(q, r) for q, r in equations.items()}, pads, value
+    return {q: residual(q, r, multiple=multiple) for q, r in equations.items()}, pads, value
 
 
 def from_square(q, tags, tuples, out):
@@ -99,7 +99,7 @@ def from_square(q, tags, tuples, out):
     out.append(dict(zip((*tags, -1), (1, a, b, c))))
 
 
-def residual(q, eq):
+def residual(q, eq, *, multiple=False):
     basis = {}
     live = []
     for e in eq:
@@ -115,6 +115,8 @@ def residual(q, eq):
                 break
             for t, a in basis[g].items():
                 e[t] = (e.get(t, 0) - v * a) % q
+    if multiple:
+        return tuple(live), basis
     u, = live
     return u, basis
 

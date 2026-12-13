@@ -1,0 +1,13 @@
+{
+  "id": "realize-any-residue-vector-with-nonzero-total-by-token-transfers",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a cycle of token lists, show any sequence of residues in Z/15 with nonzero sum has integer realization by 15 outgoing choices split into opposite signs per pool. Supply the cyclic difference recurrence and a witness of the spare count between 0 and 13, and verify impossibility for zero total on the wrong mark.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-disconnected-residue-sums-by-overlapping-token-supports",
+    "captured_at": "2026-12-13T20:57:43+00:00",
+    "head": "53a57c5087821dea8c04a7ad427fa8a5c758f26f"
+  }
+}

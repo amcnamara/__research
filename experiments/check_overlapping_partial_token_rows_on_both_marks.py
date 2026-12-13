@@ -32,6 +32,10 @@ class Ring(Demands):
         half = 32+4*k.bit_length()
         super().__init__(bit, h, half, t+4, spread=n)
         assert max(Counter(self.source[6+i][0][0] for i in self.sites[0]).values()) <= 4
+        self.add_lists(rng, split, half)
+
+    def add_lists(self, rng, split, half):
+        sizes, n = self.sizes, self.nsites
         self.begin = len(self.rows)
         self.leaves, self.order, self.prefixes = {}, {}, {}
         self.exclusions = {}
@@ -134,7 +138,7 @@ def inputs(p, beta, seed):
     return tables, ids, (perm, classes.repeated)
 
 
-def field_test(tables, proof):
+def projected_fields(tables, ids, *, multiple=False):
     """Use the prior literal Latin elimination on the ternary exclusions only.
 
     The support and orientation have already been determined, without this call.
@@ -142,10 +146,7 @@ def field_test(tables, proof):
     """
     from check_one_numbered_demand_support_by_two_independent_eliminations import reader, tell
     from itertools import product
-    from shared_integer_from_numbered_cubic_tables import Space, totals
-    from signed_directions_in_several_numbered_field_rows import verify
-    ids = tuple(i for i, _ in proof.support)
-    signs = tuple(2*b-1 for i, b in proof.support)
+    from shared_integer_from_numbered_cubic_tables import Space
     original, pins, alias = [], {}, []
     bits = tuple(product(range(2), repeat=3))
     for s, table in tables.items():
@@ -163,17 +164,27 @@ def field_test(tables, proof):
             (v,), = table
             pins[s[0]+1] = v
     Random(21443).shuffle(original)
-    eq, pad, _ = reader(original)
+    eq, pad, _ = reader(original, multiple=multiple)
     known = tell(original, {**pins, **dict.fromkeys(pad, 0)})
     projected = {}
     for q, (row, _) in eq.items():
         sp = Space(q, ids)
         for a in alias:
             sp.add(a)
-        sp.add({() if j == -1 else (j-1,): b for j, b in row.items()})
+        for single in row if multiple else (row,):
+            sp.add({() if j == -1 else (j-1,): b for j, b in single.items()})
         for i, b in known.items():
             sp.add({(i-1,): 1, (): -b})
         projected[q] = sp.on(ids)
+    return projected
+
+
+def field_test(tables, proof):
+    from shared_integer_from_numbered_cubic_tables import totals
+    from signed_directions_in_several_numbered_field_rows import verify
+    ids = tuple(i for i, _ in proof.support)
+    signs = tuple(2*b-1 for i, b in proof.support)
+    projected = projected_fields(tables, ids)
     result = verify(projected, ids, signs)
     assert result is not None and set(result) == {3, 5}
     vals = totals(len(ids), result)
