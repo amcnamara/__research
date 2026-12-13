@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:42 UTC · Lifting a chosen residue through all public positions
+
+[Complete token lists](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) let the two common residues determine a constructive assignment search on the shuffled, switched source, even with no supplied marker. Variable token lists may invalidate the subset count. A positive transfer should acquire the actual choices and pay for a shared assignment through every field. The full public producer on arbitrary satisfiable inputs remains open.
+
 [The public subspace reader](branches/one-public-selector-before-completing-the-multiplication-table.md) needs a true evaluation nonzero somewhere on its stable space. The affine-product comparison already gives a false sole label under all degree-preserving affine multipliers. The remaining problem is finding a word when all those polynomials vanish on every solution. A bound on one residual parameter after adding them would give a conditional extension.
 
 ## December 13, 21:38 UTC · Locate the support boundary for scalar queries

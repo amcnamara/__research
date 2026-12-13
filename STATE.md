@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:42 UTC · Ranking complete assignments from the shuffled demand clauses
+
+[The unmarked reader](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) orients independently flipped variables, identifies each token and recovers both charged rows. It counts and retrieves all source assignments, each producing a distinct canonical ordered pair on either fixed public sign. The 73-demand return satisfied all 378649 received clauses. The paired guarantee uses the exact-support proof, with eight literal shortened verifier calls.
+
 ## December 13, 21:41 UTC · A public selector on a partial multiplication space
 
 [The stable subspace test](branches/one-public-selector-before-completing-the-multiplication-table.md) recovers every solution evaluating some vector of that space to one, in polynomial time on both outcomes at fixed degree. Both signed orientations passed the shortened verifier. The initial table can still be exponential on a unique-solution family in the recovered quadratic variables. There are satisfiable systems with no visible point. This leaves the unrestricted public pair open.

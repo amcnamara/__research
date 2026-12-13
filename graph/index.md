@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Retrieve complete demand words and both public addresses](../branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md), family 947. The reader takes shuffled signed clauses alone, computes a common total and unpacks any valid rank. The leading syndrome coordinates distinguish the resulting ordered pairs on each public sign.
+
 [A true public label before the full border](../branches/one-public-selector-before-completing-the-multiplication-table.md). The first Wong sequence gives a space where evaluation supplies a simultaneous left eigenvector even without a constant. One more degree supplies its right counterpart. The proof separates this public pair test from materializing every surviving product and states the visibility requirement.
 
 Family 947. [Two hits in the same token row](../branches/two-hits-in-the-same-token-row.md). Paired forbidden choices, exact capacity recovery on shuffled inputs, weighted observation limits on either marking and a linear-call full-support alternative.

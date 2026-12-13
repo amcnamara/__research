@@ -14986,3 +14986,9 @@ experiments/two_dimensional_actions_inside_a_hidden_sum_of_public_cells.py	947
 lean/OneMoreDegreeOfPublicBooleanProducts.lean	947
 decision/recovering-a-public-selector-from-a-closed-subspace-before-the-full-border	947
 passage/76d1f1e25695252b	947
+branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md	947
+experiments/a_first_public_pair_by_completing_an_unmarked_demand_sum.py	947
+experiments/check_complete_ranked_public_words_from_shuffled_demand_clauses.py	947
+lean/PublicPairLeads.lean	947
+decision/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum	947
+passage/79d333bc831b0f92	947

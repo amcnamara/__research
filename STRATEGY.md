@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:42 UTC · Test whether a recovered common total lifts
+
+[On the growing two-injection inputs](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md#tokens-and-the-exact-fiber), each admissible subset has a complete injection on each side. Use separate digits for placements, field solutions and dummy bits. Two observable lead bits per orbit then recover the whole selector polynomial. On incomplete lists, check feasibility of the chosen destinations before using the aggregate.
+
 Before completing the public border compute [the largest space of lower-degree products preserved by the variables](branches/one-public-selector-before-completing-the-multiplication-table.md). Test simultaneous left eigenvectors against the original clauses. A right eigenvector can miss the genuine label at the same degree. One extra degree suffices to carry every visible genuine label to the right. If all leaves fail, the entire space must vanish at every real assignment. These additional equations can still assist a residual solver.
 
 ## December 13, 21:38 UTC · Separate raw conflicts from the reach of scalar observations
