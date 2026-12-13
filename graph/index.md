@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two hits in the same token row](../branches/two-hits-in-the-same-token-row.md). Paired forbidden choices, exact capacity recovery on shuffled inputs, weighted observation limits on either marking and a linear-call full-support alternative.
+
 [The token lift](../branches/thirteen-available-destinations-for-the-projected-demand-rows.md) checks the 58-site projection used by the repeated terms and supplies a smaller realization.
 
 Family 947. [Exact loss from shared affine column totals](../branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) survives ambiguous signs on arbitrary proper repeated ternaries in the free observation. Count bounds recover every signed multiplicity on the repeated charge inputs.

@@ -14968,3 +14968,11 @@ experiments/check_degree_four_marginals_with_thirteen_eligible_sites.py	947
 lean/SignedMomentDefaults.lean	947
 decision/thirteen-available-destinations-for-the-projected-demand-rows	947
 passage/751236c01026016e	947
+branches/two-hits-in-the-same-token-row.md	947
+experiments/two_neighborhoods_for_anonymous_demand_capacity.py	947
+lean/PairedDemandQueries.lean	947
+experiments/check_the_conflicts_of_paired_demand_rows.py	947
+experiments/first_gram_prefix_for_paired_demand_rows.py	947
+experiments/check_gram_prefixes_when_the_rows_are_paired.py	947
+decision/recovering-both-token-bounds-when-no-single-neighborhood-is-a-row	947
+passage/b33358b0c8be928f	947

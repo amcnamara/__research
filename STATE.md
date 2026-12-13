@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:38 UTC · Two hits recover both numbered capacities
+
+[Paired tokens](branches/two-hits-in-the-same-token-row.md) add a cross-row exclusion at every hit. The two earlier searches declined both measurements, while intersections recovered all ninety rows on 103 shuffled sites. With 3, 4 and 5 groups, a swap turned each passing word into one missing exactly one new contact. Full-support Gram logs also recover the signs.
+
 ## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
 
 [The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) retains the exact projected rows on the original signings and on 30-site clusters with 43 sites at the offset. Five simultaneous readings can have signed mass $-9$, which vanishes at three.

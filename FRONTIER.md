@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:38 UTC · Locate the support boundary for scalar queries
+
+[Both marks on paired lists](branches/two-hits-in-the-same-token-row.md) give an exponential obstruction when each scalar measurement omits a fixed fraction of the sites. The bound remains superpolynomial for more than order $\sqrt{m\log m}$ omissions, and the full-support measurement succeeds. The numbered conflict reader already succeeds on the same family. The lower bound concerns the measured search for signs alone.
+
 ## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
 
 [The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) leaves the price of finding a signed row distinct from the polynomial bit reader. The 13-destination condition is sufficient. Its minimum remains open.

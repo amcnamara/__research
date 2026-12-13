@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:38 UTC · Separate raw conflicts from the reach of scalar observations
+
+[With a forbidden partner per hit](branches/two-hits-in-the-same-token-row.md), any two adjacent choices in a token row expose the entire row by intersection. On this family observing both settings and allowing repeated terms still leaves every measurement of at most $k+13$ sites in its full range. Full-support logs use at most $m+1$ calls to recover and test the decisive direction.
+
 ## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
 
 [The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) expands each two-token record as a sum of single-token tests before forming degree-four moments. Temporary defaults can be completed on the three labels of each tested relation.
