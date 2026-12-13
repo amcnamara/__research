@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:13 UTC · Use the first integer that survived
+
+[Separate residue groups](branches/one-decisive-direction-across-disconnected-demand-groups.md) admit exponentially many projected sign choices. Token overlap gives the needed signs directly. The actual integer loop also reveals the number of changes between neighboring orientations. Second differences recover the cycle and all relative phases in quadratically many calls. An exponential search bound based on a single bit per direction loses this information.
+
 ## December 13, 21:00 UTC · Test the choice made before verification
 
 Keep public generation first. A [single verified pair](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) already gives a SAT witness on the full construction. Start with just the public formula and the fixed map. Require both physical checks, polynomial work on YES and NO and inverse-polynomial success on every YES. Invest if a formula-dependent restriction can retain one real extension while reducing the search to a polynomial list, or supplies the [sufficient line counts](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md) directly. A unique YES with a smaller false branch would retire the minimum-dimension rule. Restrict any matching example to its actual input class and compare direct edge queries.

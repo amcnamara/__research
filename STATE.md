@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:13 UTC · A shared sum across separate charge groups
+
+[On the cyclic destination family](branches/one-decisive-direction-across-disconnected-demand-groups.md) one common sum excludes the wrong mark. Losing even one original group equation at either prime leaves a real witness. Of 1,792 subspace pairs at three groups, exactly 48 suffice. At 103 shuffled sites all representatives were record copies. The signed count from ninety partial token lists leaves 45 or 58 on the two honest trials and excludes both wrong trials.
+
 ## December 13, 21:00 UTC · A verified pair gives a full SAT witness
 
 **Previously** we could read a prescribed address on restricted inputs and prove high conditional coverage among reachable pairs. **Now** every address passing [both physical checks](branches/verifying-a-public-pair-without-a-supplied-lift.md) on the indexed order-20 two-promise construction yields a [deterministic polynomial recovery of a satisfying assignment](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md), even when there are many. Conversely a known solution supplies a pair by splitting the active chains. Both calls must report verification. A returned zero can also mean decline. **Unchanged** for generating a first pair on every YES from the public formula alone. A uniform deterministic producer would settle P = NP. Inverse-polynomial success with polynomial clocks on both sides suffices for SAT in RP or BQP in the respective models. The latter would imply P = NP under the external premise P = BQP. The producer is missing. Neither objective is met.

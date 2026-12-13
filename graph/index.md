@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One decisive sum across disconnected residue groups](../branches/one-decisive-direction-across-disconnected-demand-groups.md). Exact subspace criterion, overlapping token reader and sign recovery from the first Gram success. The exponential menu comparison keeps only aggregate answers.
+
 [Retain a real selector in a small public affine bucket](../branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md), family 947. The same tensor must satisfy every restriction for one diagonal. A full image keeps too many false words and a deficient image is rare. Both exponential orders for the joint event are attained on proper formulas with either sign.
 
 [The signed demand audit](../branches/the-small-side-of-a-shuffled-demand-class.md) gives the sharp two-sided copy threshold and checks the field orientation through forty-three named record choices.

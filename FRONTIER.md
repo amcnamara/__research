@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:13 UTC · Keep every observable result of a real trial
+
+[Both sign readers](branches/one-decisive-direction-across-disconnected-demand-groups.md) now handle the disconnected cyclic family. The first successful integer suffices even without a token chart. A candidate hard example must account for the whole observed sequence, the option of testing a smaller support and the information in the numbered clauses. General recovery remains open.
+
 ## December 13, 21:10 UTC · Isolation of genuine assignments can leave an exponential projection
 
 [The affine trial](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) prices both a true hit and the right to enumerate. Uniform individual residuals with universal differences allow larger success than fresh targets, still exponentially small. The deterministic choice of target from the full system remains outside this obstruction.
