@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:42 UTC · Restore the six-cycle before charging the marker
+
+[Undo the unique last-to-first transposition](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md#recover-the-missing-equality) and keep the merged labels equal. Evaluate the two constants separately. An accepted prefix of the signed guard is always true, so each tested signal on a solution depends on at most three primary values. At a surviving core, preserving the equality costs at most 38 bits of lock and pool choices.
+
 ## December 13, 08:41 UTC · The second switch at a serial prism cell
 
 [Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) keeps the preceding second switch in the zero-default pool. The two states give 7, 46 and 301 interiors with all negative occurrences held high. [Lean](lean/SerialPoolTransfer.lean) checks the resulting amplification budget.

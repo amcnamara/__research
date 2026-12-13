@@ -1,5 +1,7 @@
 # Reading a serial prism branch with two unobserved names
 
+[A single successor transposition](a-single-merged-cycle-at-the-original-serial-prism-tap.md) retains the old addresses at a cost of sixty changed comparisons, but it creates a six-cycle. It tests survival of the hard branch. By comparison, the twelve changed images here preserve all serial assignments and read a different value on them.
+
 **Decision.** There are unpadded [six-use serial guards](two-directed-choices-at-the-six-regular-guarded-prism.md) with a polynomially acquired active completion on every input. The [original two names](paying-for-unknown-blue-forks-from-one-viable-prism-core.md) admit an exact classical draw in expected polynomial time. On the same signed primary instances, allowing a primary branch to be read at two names makes sampling within $1/2-1/\mathrm{poly}(S)$ in total variation as hard as deciding SAT. Here $S$ is the length of the complete numbered input. The first name remains exactly fair. Error $1/2$ is immediate from two independent fair bits.
 
 Two changes of the observation scheme suffice individually.

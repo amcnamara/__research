@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:42 UTC · A single transposition tests which serial assignments survive
+
+[With the original addresses and all fourteen local comparisons](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md), exchanging two successor images changes sixty named pairs. It imposes a single equality. Retaining zero, one or both constant words gives sharp joint errors $1/2,1/4,1/6$ respectively. Any inverse-polynomial improvement by a uniform quantum sampler decides SAT in BQP. The edit creates one six-cycle. If any nonconstant word survives, exponentially many still do.
+
 ## December 13, 08:41 UTC · The second switch at a serial prism cell
 
 [Serial pool audit](branches/a-second-switch-in-the-serial-prism-pools.md) confirms the original branch odds and reduces the sufficient length from $2r$ to $\lceil 10r/7\rceil$ for the same erased width, precision and spare bit. Both numbered slot signs read the expected branches, including the independent default.

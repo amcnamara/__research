@@ -1408,6 +1408,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 08:42 UTC · Exact sampling at a surviving merged cycle
+
+[One surviving nonconstant](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md#why-preserving-a-nonconstant-assignment-changes-the-conclusion) gives exponentially many primary words after one transposition. Can the signed reader compile the equality to local pins, retaining the exact charge for empty fork searches and hot restarts? The one-swap hardness controls change the answer to the nonconstant feasibility question.
+
 ## December 13, 08:32 UTC · How much can a single successor swap change?
 
 [The two branch placements](branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) use fourteen local pairs moved together or twelve changed successors. With the tap addresses and fourteen observations fixed, can one same-class successor transposition select the same hard sector? Check whether any viable word survives, whether ordered three-cycles persist and how the original multiplicities change.

@@ -14276,3 +14276,9 @@ experiments/check_the_boundary_of_the_two_serial_prism_pools.py	947
 lean/SerialPoolTransfer.lean	947
 decision/a-second-switch-in-the-serial-prism-pools	947
 passage/e901d04e7d656b90	947
+branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md	947
+experiments/one_coalesced_cycle_at_the_original_serial_prism_tap.py	947
+experiments/check_one_swapped_successor_on_the_signed_serial_prism.py	947
+lean/SerialPrismContactPins.lean	947
+decision/testing-one-successor-transposition-at-the-original-serial-prism-tap	947
+passage/028957cfce883e26	947

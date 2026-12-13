@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two merged first-class slots](a-single-merged-cycle-at-the-original-serial-prism-tap.md#literal-checks) exclude every nonconstant word on the contradictory 141-name control. The original viability certificate cannot be carried through the swap. On the repeated control the positive-start and negative-start tests retain 864,576 and 717,120 nonconstant words. The 147,456 words with both starts zero explain the difference.
+
 [One release bit](choosing-the-selectors-before-private-prism-guard-pins.md#a-single-private-release) changes the universal selector table to ternary OR with all pair projections still full. The two-cell example has 8,879 complete words. In the four-cell binary example one literal moves the count from zero to 119,570. Each tap sign passed the predecoded checks.
 
 [At a blue start](reading-a-serial-prism-branch-with-two-unobserved-names.md#normalization-and-decision) a known active word pays for the acceptance sampler but cannot bound the complementary branch probability. Changing fourteen local comparisons or twelve successor images on the viable serial family yields opposite near-deterministic XOR laws according to SAT. With all observations held fixed, every other unmeasured free pair is uniform.

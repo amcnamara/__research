@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One merged cycle](../branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md) filters [the activated branch](../branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) by a recovered equality. The threshold depends on the number of surviving constants. [Independent pool choices](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) explain the separate nonconstant survival promise.
+
 [Serial pool audit](../branches/a-second-switch-in-the-serial-prism-pools.md) gives a shorter sufficient length, checks boundary erasure from signed rows and counts both branches with constants and default.
 
 Family 947. [Two unpinned total rows](../branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md) give a one-address versus two-address decision on the original protected SAT matrix. A single public pad column supplies the shift and the known pair. The quarter-error endpoint depends on whether invalid proposals are permitted.
