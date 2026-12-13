@@ -1,0 +1,13 @@
+{
+  "id": "signed-directions-from-crossed-numbered-relations",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Signs at numbered demand sites are hidden. In each prime 3 and 5 a candidate gives full ±1 coefficients, constant on each class of equal projected columns and opposite on opposite columns. Prove any common candidate normalized at the root is unique on the union of reachable signed edges. Show the local implication directly from a swapped pair of extendible assignments in one prime, even when other choices of field allow independent signs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-common-signed-demand-among-many-field-relations",
+    "captured_at": "2026-12-13T20:44:13+00:00",
+    "head": "ed653f7e35bed9b63081acfec5f9ba84a5b9f8c1"
+  }
+}
