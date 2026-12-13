@@ -14885,3 +14885,6 @@ experiments/reading_projected_matching_chains_on_the_original_selector_rows.py	9
 branches/using-public-line-scores-before-rounding-to-bits.md	947
 decision/using-public-line-scores-before-rounding-to-bits	947
 passage/38e1d27bb0787e0f	947
+branches/reading-a-public-pair-from-an-unanchored-active-chain.md	947
+decision/testing-a-score-on-an-active-binary-chain-without-a-known-slot	947
+passage/615c99d7c2a142f2	947

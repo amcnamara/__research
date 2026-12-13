@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:18 UTC · An active binary chain without a known slot
+
+A public [score on a final binary position](branches/reading-a-public-pair-from-an-unanchored-active-chain.md) with sufficient advantage on one genuine solution recovers a verified pair using a padded auxiliary polynomial. Native slot parity can hide a superlogarithmic number of bits. A matching projection supplies the score on labelled ladders with exponentially many solutions. Direct edge projections are cheaper. No general public score is known.
+
 ## December 13, 21:15 UTC · Use rational public line scores before rounding
 
 [The public score audit](branches/using-public-line-scores-before-rounding-to-bits.md) lists with $4q\rho^2\ge L$ on one genuine solution. At a mixture of three powers, an exact gap clears even the previous field budget but identifies no legal assignment.

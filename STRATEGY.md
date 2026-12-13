@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:18 UTC · An active binary chain without a known slot
+
+Replace one whole row of the slot tests at a time. [Unsigned Walsh decoding](branches/reading-a-public-pair-from-an-unanchored-active-chain.md#a-quantitative-transfer-for-a-genuine-solution) reveals a polynomial with weighted coefficients. Choosing exponents ending in ten one-bits ensures its support reveals the selector without guessing any contributing slots. Return to the original print for both verifier calls.
+
 ## December 13, 21:15 UTC · Use rational public line scores before rounding
 
 [The public score audit](branches/using-public-line-scores-before-rounding-to-bits.md) keeps each repeated slot and the rational centered Walsh magnitudes through interpolation. At the final scale $q$, the smaller field suffices. The ordered line score must work at the chosen size.

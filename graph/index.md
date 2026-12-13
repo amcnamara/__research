@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover a public pair from an active binary chain score](../branches/reading-a-public-pair-from-an-unanchored-active-chain.md) without a slot hint. A doubled cyclic group preserves the parity projections of isolated matchings.
+
 [The public score audit](../branches/using-public-line-scores-before-rounding-to-bits.md) compares true slot weighting with any-hit conditioning and checks the smaller field rule.
 
 Family 947. [One decisive sum across disconnected residue groups](../branches/one-decisive-direction-across-disconnected-demand-groups.md). Exact subspace criterion, overlapping token reader and sign recovery from the first Gram success. The exponential menu comparison keeps only aggregate answers.
