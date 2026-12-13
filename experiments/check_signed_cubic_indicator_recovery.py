@@ -236,7 +236,30 @@ def small():
               kernel_audit(job.graphs[1][0]),flush=True)
 
 
+def first_cell():
+    # The second shore has no negative preference in this cell.
+    internal = torus(3)[0][:13]
+    assert len(set(internal))==13 and internal[-1]==(2,5)
+    d = Counter()
+    for outside in range(16):
+        masses = [0,0]
+        for x in range(1024):
+            agrees = sum(((x>>u^x>>v)&1)==0 for u,v in internal)
+            agrees += 4-((x>>6)^outside).bit_count()
+            masses[(x>>2^x>>5)&1] += 1<<agrees
+        d[Fraction(masses[1],sum(masses))] += 1
+    assert d=={Fraction(2084,6837):2,Fraction(992,3183):8,
+               Fraction(247,786):4,Fraction(238,759):2}
+    odds = [(1+3*t)/6 for t in (min(d),max(d))]
+    bounds = [r/(1+r) for r in odds]
+    assert bounds==[Fraction(4363,18037),Fraction(509,2081)]
+    assert bounds[1]+Fraction(1,256)+Fraction(1,1<<20)<Fraction(1,4)
+    assert max(abs(p-Fraction(31,128)) for p in bounds)+Fraction(1,1<<20)<Fraction(1,256)
+    print("sixteen boundaries, XOR bounds",dict(d),bounds)
+
+
 def growing():
+    first_cell()
     for side in range(3,7):
         job = carrier(side)
         law,logical,fiber,ss = read(job)
