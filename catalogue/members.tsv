@@ -14481,3 +14481,9 @@ experiments/check_the_shift_record_after_both_cubic_tags.py	947
 lean/MissingRecordOnACubicShift.lean	947
 decision/one-missing-record-in-the-two-charge-shift	947
 passage/ab1273544f6a6454	947
+branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md	947
+experiments/reading_a_marked_syndrome_from_an_unordered_affine_inventory.py	947
+experiments/check_collapsed_counts_of_permuted_prescribed_syndromes.py	947
+lean/UnorderedSyndromeInventory.lean	947
+decision/aligning-the-collapsed-cubic-code-at-a-prescribed-syndrome	947
+passage/6db43e902a1c02a5	947

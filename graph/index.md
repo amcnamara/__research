@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Counting affine copies after both shuffles](../branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) gives a fixed-width tensor certificate. Three retained directions handle two addresses it misses. Independent minimization after pinning also works on linked planes defeating every sublinear global projection rank.
+
 [The missing-record check](../branches/one-missing-record-in-the-two-charge-shift.md) independently eliminates clause weights using shared literal moments at both wrong pins. The only surviving zero-tag pairs extend to the true words. A single unavailable shift record and the summed zero-tag estimate strengthen the original certificate.
 
 [Measure a pair with one untouched target at seven prism contacts](../branches/seven-prism-contacts-with-one-target-untouched.md), family 947. A free tail permits three distinct active choices. Including the surviving endpoint occupations recovers the relative counting comparison at degree six. A quantum quarter sampler is equivalent to NP containment in BQP.

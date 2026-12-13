@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:26 UTC · Reading the prescribed bit after grouping equal affine forms
+
+[Three retained directions](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) recover both signs on ten addresses of the shuffled 1,130,296-row example, including the two missed by all accepted tensor charts. The shared affine inventory can admit inequivalent symmetric charts. Fixing the mark and splitting into independent pieces also solves the linked Fano planes where one logarithmic-rank projection fails.
+
 ## December 13, 19:25 UTC · When one missing shift record settles the two charge tags
 
 [The missing-record check](branches/one-missing-record-in-the-two-charge-shift.md) reconstructs all 1,887 labels on both signed inputs. The third edge tests leave only the zero pair in each mode. After individual record exclusions the two tags suffice for this same elimination. The summed switch bound improves from $1446\gamma$ to $586\gamma$.

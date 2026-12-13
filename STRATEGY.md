@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:26 UTC · Reading the prescribed bit after grouping equal affine forms
+
+[Charge only missing copies](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md#paying-only-for-missing-occurrences) of a guessed affine tensor word, keeping constants and mark in common variables. For every fixed width this transfers the ordered pin tests. With the marker fixed, a direct sum of logarithmic-rank pieces admits exact weight minimization by separate enumeration.
+
 ## December 13, 19:25 UTC · When one missing shift record settles the two charge tags
 
 [The missing-record check](branches/one-missing-record-in-the-two-charge-shift.md) uses a permanent singleton exclusion before checking signed pair marginals. A ternary clause imitates its forbidden pattern over the binary field only if all seven records are present. A pair row alone cannot justify substitution in an unrestricted ternary relation.
