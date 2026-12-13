@@ -13515,3 +13515,11 @@ experiments/check_torus_edge_joins_on_the_rotating_prism_marker.py	947
 experiments/sat_markers_from_all_equal_and_bijective_color_nominations.py	947
 decision/sample-a-rotation-cover-across-reciprocal-prism-color-exchanges	947
 passage/9ac8b9b45ceb9599	947
+branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md	947
+experiments/rotations_of_two_routed_colors_at_ranked_prism_joins.py	947
+experiments/check_routed_latin_marker_from_both_sides_of_a_dense_grid.py	947
+experiments/check_two_routed_colors_on_numbered_prism_files.py	947
+experiments/check_distant_marker_switch_with_the_measured_prism_bundles.py	947
+lean/MarkedColorJoin.lean	947
+decision/joining-shared-color-parities-at-both-values-of-the-prism-marker	947
+passage/7382eae671e2821c	947

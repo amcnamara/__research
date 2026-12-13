@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:18 UTC · Exact marker weights after identifying two routed colors
+
+[Joint color parity](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) admits an exact classical exterior sampler from the measured numbered clauses when a short boundary tree is available or the two routed colors reduce by pendant and twin operations. In a connected clique family, four distant color labels change the ground marker probability from at most \(3/8\) to at least \(8/9\) while the same default survives. Explicit boundary width and all three independent color ranks grow. Both full 18-block layouts gave \(2/3\) versus zero after the signed inversion, with thermal uncertainty below \(2^{-2000}\). The unrestricted conditional objective stays open.
+
 ## December 13, 04:15 UTC · A distant color exchange can suppress the marker
 
 [Reciprocal exchanges](branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md) admit a classical approximation sampler for the entire measured exterior when deleting logarithmically many exceptional cells leaves a bipartite graph of single choices. On an s by s torus with two attached chains, changing a nomination a linear distance away in the number of cells moves the marker probability from near one to near zero. Every exact boundary-mask join has exponentially many states in s. Allowing constant nominations on a whole shore restores the SAT marker. The unrestricted sampler and both complexity objectives remain open.

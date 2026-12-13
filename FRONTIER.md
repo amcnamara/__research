@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:18 UTC · The next marker decision after weighted rotations
+
+The [two-color sampler](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) covers a distant switch at growing width. Its positive test stops when an induced graph has neither isolates, leaves nor twins. Check the probability of both incident flags being absent against a competing bank of independent vertices at the same original two addresses. Compare bounded neighborhoods at the quarter-error threshold. A default completion alone supplies no estimate of the other completions.
+
 ## Joint color parity at the three-cycle marker
 
 **Lead question under P = BQP.** From the ordinary numbered clauses, supplied frame, measured pairs and two output addresses of the three-cycle SAT reduction, sample the marker XOR within total variation \(1/4\). At the ground level its probability is \(Z_1/(Z_0+Z_1)\), where \(Z_b\) counts valid choices at marker \(b\). The known default contributes one logical choice at zero, and padding contributes \(2^h\#\mathrm{SAT}(F)\) at one, up to common lift factors. The existing reduction bounds the positive-temperature error. A uniform polynomial-time quantum sampler on the reduction's image for every CNF \(F\) would put SAT in BQP and hence prove P = NP under the external premise. That sampler remains open. [Three-cycle reduction and recovery](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md)

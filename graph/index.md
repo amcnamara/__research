@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Joint color parity with labelled multiplicities](../branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) uses the [numbered quotient](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) and the [Lean joint sum](../lean/MarkedColorJoin.lean). Two routed colors can collapse many boundary rows to weighted independent-set flags. The acquired clique example changes marker odds at a distant edit even with linearly many independent checks in each projection. The exact algorithm requires a small boundary or an accepted reduction of the conflict graph.
+
 [Draw joint rotations across a decorated torus](../branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md), family 947. A disjoint permanent cover preserves both marker weights despite large exact boundary tables. All-equal nominations on one shore preserve the SAT marker. The coordinator's [separate-proposal control](../branches/separate-proposals-on-a-colored-matching-ring.md) charges complete proposed choices and pointwise positive estimates.
 
 [Recover the three-cycle join after erasing measurement order](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md). Whole-bundle link degrees anchor the old prism prior to testing the signed sources and all three classes. This supplies the labelled interface of the shared-color counter and the physical lift including the marked-edge sign. Both counts are needed for the original thermal race.

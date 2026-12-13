@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:18 UTC · Keep multiplicities when identifying rotations
+
+On [two routed colors](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md), equate missing-corner flags around their observed cycles. Co-nomination merges two flags and doubles the inactive weight. Distinct nominations give a conflict. Pin the marked rotation’s incident values and divide by the number of its local alternatives. Exact pendant and twin reductions can then preserve both original masses even when the explicit joint parity boundary is large. At a general conflict graph isolate the cost of estimating the event that both flags are absent.
+
 ## December 13, 04:15 UTC · Compare the full price of a joint draw
 
 For [exchanged Latin cells](branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md), retain each distinct local rotation even when two choices activate the same contacts. The disjoint parts each cost a bipartite matching calculation. At the original pins, keep the common lift and the inversion when converting to marker odds. The [separate-proposal obstruction](branches/separate-proposals-on-a-colored-matching-ring.md) restricts full proposals and pointwise positive estimates. It leaves direct sampling of a single bit open.
