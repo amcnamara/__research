@@ -1,5 +1,7 @@
 # Exact two-name sampling after one serial prism cycle merge
 
+[Fresh noisy decisions](exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) on the same input now suffice. The equivalence includes any inverse-polynomial gain over the constant-count midpoint on each promised subfamily. The exceptional correction retains the true positive-temperature law.
+
 [The mixed-start reader](recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) recovers a viable group even when both uniform trials below fail. A doubly zero fork can be raised in the feasibility calculation, then the unmodified paid scan retains all choices. The test applies to exact affine groups after the signed projection.
 
 **Result.** On the [single last-to-first transposition](a-single-merged-cycle-at-the-original-serial-prism-tap.md) of an unpadded serial six-use guard, one correct bit suffices for an exact classical draw of the two unobserved names in expected polynomial time. The bit says whether **a nonconstant primary word survives the edit**. The existence promise alone therefore suffices on the positive class. There is an automatic procedure on a growing class below. Both conclusions include the registered positive temperature.

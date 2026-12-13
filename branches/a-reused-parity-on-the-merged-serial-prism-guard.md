@@ -1,5 +1,7 @@
 # A reused parity on the merged serial prism guard
 
+[An exact draw from fresh noisy answers](exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) also permits a bounded-error extension of the matching decision. A randomized miss can enter the corrected law without being certified as absence.
+
 **Decision.** After one [permitted serial merge](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md), the two-use test can be extended to one additional parity of already matched choices. The parity and its offsets are recovered from the signed rows. In a nonplanar example, one such row distinguishes a 750-bit group from absence although every edge belongs to some matching and the degree equations allow both targets. On the positive sector no affine correction of the Pfaffian signs exists.
 
 ## Project the signed input

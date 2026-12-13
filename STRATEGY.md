@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:01 UTC · Use a fresh noisy decision instead of testing every absent group
+
+[The vote correction](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md#the-rare-correction) pays for a full primary scan only on an exceptional branch and accounts for mistaken searches on the ordinary branch. Given the truth on the exceptional branch, scaling designated error positions makes the residual coin exact without evaluating any oracle probability. This permits one-sided matching tests whenever all retained cases obey their promises.
+
 ## December 13, 20:00 UTC · Use the ordinary color of the opposite Hall terminal
 
 [The substitution](branches/the-antipode-of-six-switched-hall-answers.md) only needs one common switched endpoint in every mixed disabled high. [Lean](lean/HallSwitchedAntipode.lean) verifies the forced failure when the ordinary coloring is impossible.
