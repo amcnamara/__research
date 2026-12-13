@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:28 UTC · An exact prescribed bit under two permutations
+
+[The prescribed syndrome reader](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md) tolerates independent row and column permutations and an unknown basis of dense checks on a growing SAT family. Overlapping XOR paths give eight candidate orders. Any certificate on the actual marked column is sound. Both guarded orientations and the ordered perturbation budget survive. On 9,063,856 written rows the reader returned one and zero after different shuffles. The growing field instances remain analytical.
+
 ## December 13, 19:28 UTC · Two switch layers agree until the first missing Hall intersections
 
 [One simultaneous table](branches/the-missing-meets-of-two-guarded-hall-layers.md) uses 3,800 original entries on 71,211 comparable pairs. After removing its intermediate replies, the terminal names alone force two incompatible floor intersections. This rules out that table. The six blocks and a singleton still cost 33 or 34 runs, both at six shared NOTs.

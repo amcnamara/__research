@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:28 UTC · Preserve comparisons when grouping repeated cells
+
+Grant [small rank and independent components](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md). For [unknown parity wiring](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md) one can keep the strict comparisons on overlapping paths and certify the sign with the inherited real capacity test. The small-rank comparison redirected the test to free binary records. At $u\ge3r+9$ such records, every rank-$r$ projection by itself leaves both pins below the threshold. A list of complete bounded-degree templates also misses some incidence types.
+
 ## December 13, 19:28 UTC · When a disabled high fixes an enabled reply
 
 [A common earlier intersection](branches/the-missing-meets-of-two-guarded-hall-layers.md) transfers the disabled answer even on a mixed profile with no paid switch. [Lean](lean/ForcedHallLayerMeet.lean) checks this step and how distinct forced answers lower a shared restriction.

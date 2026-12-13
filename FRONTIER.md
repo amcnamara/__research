@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:28 UTC · Ordering when overlap fails
+
+[The path test](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md#orientations) needs a connected set of strict comparisons and few final ties. The linked four-label improvement already suffices on dense supports. Try recovering orientations when paths in different components have no shared strict comparison. Grant [collapsed affine inventory tests](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) and test the separate decoding-tree proposal on free records. The present rank bound alone leaves that proposal open. Arbitrary reached addresses remain open.
+
 ## December 13, 19:28 UTC · One departure choice across the two Hall layers
 
 [Five forced ties](branches/the-missing-meets-of-two-guarded-hall-layers.md) exhaust both symbols of a position for one terminal assignment. Release the endpoint names and test the common choice of symbol per position, retaining the mixed predecessors.

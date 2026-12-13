@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Read a prescribed bit from connected XOR paths after two permutations](../branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md). Unknown dense parity bases yield exponentially many incidence types. A single low-rank projection leaves both pins cheap on the growing family.
+
 Family 040. [The missing meets of two guarded Hall layers](../branches/the-missing-meets-of-two-guarded-hall-layers.md). Both layers pass the 200 separate tests with the same endpoint replies. Two further intersections exclude these endpoints.
 
 Family 947. [Counting affine copies after both shuffles](../branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) gives a fixed-width tensor certificate. Three retained directions handle two addresses it misses. Independent minimization after pinning also works on linked planes defeating every sublinear global projection rank.
