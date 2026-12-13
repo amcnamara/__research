@@ -245,14 +245,14 @@ def small_tensor(table):
     return tensor
 
 
-def small_read(rows,rhs,mark,stats):
+def small_read(rows,rhs,mark,stats,*,orders_of=infer):
     """Fixed four-form comparison. Only the supplied matrix, address and marker enter."""
     try:
         physical = Unordered(rows,rhs,mark)
         stats.update(paths=sorted(sum(map(len,p)) for p in physical.paths),
                      data=len(physical.big),terminals=len(physical.terminals))
         require(len(rows)%136==0 and len(physical.big)==64,"not the small frame")
-        candidates = infer(physical.paths,physical.big)
+        candidates = orders_of(physical.paths,physical.big)
         k = len(rows)//68
         pool = physical.trace(k)
         minority = sum(cost for _,cost in pool.values())
