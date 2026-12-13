@@ -1,0 +1,13 @@
+{
+  "id": "powers-of-two-in-the-eighth-layer-prism-odds",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem forced_residue {a b c d Z D m K k : ℕ} (hZ : Z ≠ 0) (hD : D ≠ 0)\n    (hK : K ≠ 0) (h0 : a < 2*k*b) (hc : 2*k*d < c)\n    (ha : a ≠ 0)\n    (same : a*(2*k*b-a)*Z^m = K*c*(c-2*k*d)*D^m) :\n    (padicValNat 2 (a*(2*k*b-a))) % m =\n    (padicValNat 2 K + padicValNat 2 (c*(c-2*k*d))) % m",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-a-guarded-sat-image-realizes-the-eighth-layer",
+    "captured_at": "2026-12-13T20:12:36+00:00",
+    "head": "5a8e5148f886f06951c5896765146c11536ad123"
+  }
+}
