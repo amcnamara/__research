@@ -1,5 +1,7 @@
 # Research strategy
 
+The [closed prism comparison](branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) replaces one edge by a seven-site graph with one attachment. It recovers the original count as $2A-3B$ from its vacant and occupied bins, with $A$ at most eleven times that count. Closing two long paths costs a constant factor even when deleting the original edge creates bridges. Keep the marked attachment outside the exterior.
+
 ## December 13, 20:20 UTC · Test a shared multiplier before transporting a law
 
 [Cancel the common lift and compare the two sector counts](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md). For identical signal copies, an exact integer ratio forces a residue on the powers of two of the fixed coefficients alone. At distance eight every candidate residue is nonzero for both budgets. This concludes the guarded-image investigation. Return to public address production.

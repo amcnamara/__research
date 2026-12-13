@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:23 UTC · Bridge-free exteriors at exact mean four
+
+[The closed calibration](branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) preserves the counting transfer at fixed length. The smallest periodic test on 36 sites stays below the Fibonacci rate, while grouping two periods admits a crossing. This closes the issued density test. The incoming marker edge remains outside the exterior and cut vertices are allowed. No further prism variant is proposed under the current allocation.
+
 ## December 13, 20:19 UTC · One support after two eliminations
 
 [Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) settles the fixed literal comparison. Its ordered certificate uses public templates. Identification at growing hidden supports still needs the full projection or a separate recovery theorem.

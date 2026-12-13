@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+The [fixed-degree closed paths](removing-exterior-bridges-at-the-mean-four-prism-calibration.md) admit a pressure crossing at 72 vertices on two graphs with identical labeled degrees and 144 edges. The largest per-site multiplier tested with one 36-site period is below the Fibonacci rate. Grouping two such periods gives a multiplier above it. The reduction uses long grouped paths and only four closing cuts. The small spectral test alone would leave the counting consequence open.
+
 [Allowing separate interchanges on different coefficients](interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md#actual-tests) loses information. It leaves 196 singleton classes among 256 assignments to four slots of two bits each. A single switch per pair leaves 244. Complete paired ambiguity at small width is incompatible with a free protected mark on the original independent padding.
 
 [Consecutive triples of padding taps can reveal hidden labels](interpolating-the-prescribed-tensor-from-fixed-ranks.md#keeping-every-auxiliary-group-intact). A candidate swap splits eight packets at 314 copies. At 328 copies it preserves every packet and the physical mark. A suitable phase in the field printer allows factorially many indistinguishable label assignments while the bit stays recoverable.

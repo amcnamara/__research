@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:23 UTC · Closing the fixed-degree prism exterior
+
+[Every exterior edge can lie on a cycle](branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) at exact mean four and $j=n$. A quarter sampler for all those two-name inputs would still approximate independent-set counts on arbitrary simple six-regular graphs. The two tilts keep all labeled degrees and remove the bridges of the cut source. This is a conditional reduction on measured prism inputs. No sampler or construction inside the [guarded SAT image](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) follows.
+
 ## December 13, 20:20 UTC · Distance eight lies outside the guarded SAT image
 
 [The distance-eight ring](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) violates the first guarded service row. At both copy budgets neither XOR sector count divides the other, even after exchanging the signs. A guard has one default and an integral marked count. On a common size the registered heat cannot close this gap. The result excludes this exact transfer. Approximate simulation and both project objectives remain open.

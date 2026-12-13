@@ -14681,3 +14681,6 @@ experiments/check_the_guard_and_the_eighth_prism_layer_on_equal_numbered_frames.
 lean/GuardedPrismOdds.lean	947
 decision/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print	947
 passage/43c13555ee3b937e	947
+experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py	947
+decision/removing-exterior-bridges-at-the-mean-four-prism-calibration	947
+passage/6fe6637592be7e76	947
