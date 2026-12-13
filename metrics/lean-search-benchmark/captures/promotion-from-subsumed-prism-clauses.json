@@ -1,0 +1,13 @@
+{
+  "id": "promotion-from-subsumed-prism-clauses",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given Boolean selectors in a common orientation and an unsatisfiable family of active interior clauses under the current interior pins, keep active clauses subsuming every original active clause by literal inclusion. Prove every feasible selector extension above the current word must satisfy some selector literal on the kept clauses. A unique possible positive head must rise, and no possible head rules out all upper extensions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-one-horn-orientation-for-many-selector-prism-attachments",
+    "captured_at": "2026-12-13T08:08:45+00:00",
+    "head": "56538e617626f8ced9c23a2435d323764fcd444b"
+  }
+}
