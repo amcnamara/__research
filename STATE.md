@@ -6,7 +6,7 @@
 
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
 
-[Extending the evaluation space](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md) enumerates all words on the recognized signed inputs with a hidden binary clause base and a fixed number of mixed quadratic filters in time polynomial in the input length and the output count. With a polynomial cap the clock is polynomial on both outcomes. On the growing family the number of qualifying words can be polynomial even when every nonzero affine identity mask has growing rank. The reader returned all 70 assignments on 11,480 and 13,272 signed clauses. No unrestricted first-pair algorithm follows.
+[Extending the evaluation space](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md) enumerates all words on the recognized signed inputs with a hidden binary clause base and a fixed number of mixed quadratic filters in time polynomial in the input length and the output count. With a polynomial cap the clock is polynomial on both outcomes. On the growing family the number of qualifying words can be polynomial even when every nonzero affine identity mask has growing rank. The reader returned all 70 assignments on 11,480 and 13,272 signed clauses. No unrestricted first-pair algorithm follows. The [replay with either source value](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#which-bit-the-shortened-calls-used) verifies the original probes with a separate forced bit. Substituting the opposite source bit in the shortened comparison loses the second endpoint.
 
 ## December 13, 22:51 UTC · The first seventeen site pins
 
