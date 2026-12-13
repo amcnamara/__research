@@ -10256,9 +10256,82 @@ const names={failure:'Documented failure',park:'Deferred',barrier:'Hardness or p
 const slug=s=>s.toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu,'').replace(/ /g,'-');
 const addr=(p,n=1)=>'#doc/'+encodeURIComponent(p)+'/'+encodeURIComponent(n);
 const familyName=f=>meta.families[f]||'Additional source passages';
+// Display verified replacements for moved papers and incorrect identifiers.
+// Keep the original citations in the signed snapshots and raw Markdown view.
+const citationUpdates=new Map([
+ ["https://archive.numdam.org/articles/10.5802/aif.1573/",
+  "https://www.numdam.org/articles/10.5802/aif.1573/"],
+ ["https://arxiv.org/html/2610.00502v3#S7.SS3.Thmtheorem7.4",
+  "https://arxiv.org/html/2610.00502v3#S7.Thmtheorem4"],
+ ["https://cnls.lanl.gov/~chertkov/Papers/02DPTRU.pdf",
+  "https://doi.org/10.1109/TIT.2002.1003839"],
+ ["https://cobase-www.cs.ucla.edu/papers/NiepertAAAI14.pdf",
+  "https://starai.cs.ucla.edu/papers/NiepertAAAI14.pdf"],
+ ["https://cs-www.cs.yale.edu/homes/spielman/PAPERS/87533.pdf",
+  "https://arxiv.org/pdf/1204.3873"],
+ ["https://cs-www.cs.yale.edu/homes/spielman/PAPERS/expandersIT.pdf",
+  "https://doi.org/10.1109/18.556667"],
+ ["https://cs-www.cs.yale.edu/homes/spielman/PAPERS/Marcus_Spielman_SrivastavaIFI.pdf",
+  "https://doi.org/10.4007/annals.2015.182.1.7"],
+ ["https://doi.org/10.1007/s00037-021-00201-y",
+  "https://doi.org/10.1007/s00037-020-00201-y"],
+ ["https://doi.org/10.1016/0022-0000(88)90037-0",
+  "https://doi.org/10.1016/0022-0000(88)90003-7"],
+ ["https://doi.org/10.1016/0304-3975(92)90015-A",
+  "https://doi.org/10.1016/0304-3975(92)90234-7"],
+ ["https://hott.github.io/book/hott-online-76-ga40a78c.pdf",
+  "https://hott.github.io/book/hott-online.pdf.html"],
+ ["https://johnwatrous.com/wp-content/uploads/TQI.pdf",
+  "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf"],
+ ["https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gausssums.pdf",
+  "https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf"],
+ ["https://leandojo.org/leandojo.html#benchmarks",
+  "https://leandojo.org/leandojo"],
+ ["https://math.wvu.edu/~hlai2/Pdf/Hong-Jian_Lai_Pdf/034-JGT_1995.pdf",
+  "https://doi.org/10.1002/jgt.3190190311"],
+ ["https://math.wvu.edu/~hlai2/Pdf/Hong-Jian_Lai_Pdf/052-JGT_1999.pdf",
+  "https://doi.org/10.1002/(SICI)1097-0118(199904)30:4%3C277::AID-JGT3%3E3.0.CO;2-D"],
+ ["https://math.wvu.edu/~hlai2/Pdf/Hong-Jian_Lai_Pdf/058-DM_2001_1.pdf",
+  "https://doi.org/10.1016/S0012-365X(00)00070-4"],
+ ["https://math.wvu.edu/~hlai2/Pdf/Hong-Jian_Lai_Pdf/078-JGT_2005.pdf",
+  "https://doi.org/10.1002/jgt.20075"],
+ ["https://math.wvu.edu/~hlai2/Pdf/Hong-Jian_Lai_Pdf/299_DM_2022.pdf",
+  "https://doi.org/10.1016/j.disc.2022.112825"],
+ ["https://mikael-monet.net/share/papers/adleman1978.pdf",
+  "https://doi.org/10.1109/SFCS.1978.37"],
+ ["https://par.cse.nsysu.edu.tw/resource/paper/2016/160607/Some%20APX-completeness%20results%20for%20cubic%20graphs.pdf",
+  "https://doi.org/10.1016/S0304-3975(98)00158-3"],
+ ["https://perso.math.univ-toulouse.fr/ledoux/files/2023/11/GB-concentration-v1.pdf",
+  "https://perso.math.univ-toulouse.fr/ledoux/files/2025/07/GB-concentration-v1.pdf"],
+ ["https://research-explorer.ista.ac.at/download/19879/19887/2025_EuropJournCombinatorics_Dvorak.pdf",
+  "https://doi.org/10.1016/j.ejc.2025.104138"],
+ ["https://research.cs.aalto.fi/nc/sources/MSc_Thesis_Melik.pdf",
+  "https://aaltodoc.aalto.fi/handle/123456789/17013"],
+ ["https://stanford.edu/~sfh/knot.pdf",
+  "https://sfushidahardy.github.io/pdfs/knot.pdf"],
+ ["https://weizmann.esploro.exlibrisgroup.com/weizmann-esploro/outputs/journalArticle/The-PCP-theorem-by-gap-amplification/993267791603596",
+  "https://www.cs.umd.edu/users/gasarch/TOPICS/pcp/dinur.pdf"],
+ ["https://www.aiinternational.org/Papers/AAAI/1996/AAAI96-031.pdf",
+  "https://cdn.aaai.org/AAAI/1996/AAAI96-031.pdf"],
+ ["https://www.aya.or.jp/~babalabo/DownLoad/Plesnik%208.4.192-196.pdf",
+  "https://doi.org/10.1016/0020-0190(79)90023-1"],
+ ["https://www.cip.ifi.lmu.de/~grinberg/algebra/redeiberge.pdf",
+  "https://arxiv.org/pdf/2307.05569"],
+ ["https://www.dil.univ-mrs.fr/~regis/papers/report-and-article.greyc-2003-and-tcs-2004.on-unique-3-colorability-and-linear-parsimonious-reductions-in-the-plane.pdf",
+  "https://doi.org/10.1016/j.tcs.2004.02.003"],
+ ["https://www.mat.uniroma2.it/~pasquale/dida/aa2223/asd2/aspvall1979linear.pdf",
+  "https://doi.org/10.1016/0020-0190(79)90002-4"],
+ ["https://www2.cs.sfu.ca/~kabanets/papers/DKMW.pdf",
+  "https://pages.cs.wisc.edu/~dieter/Papers/isolation-full.pdf"],
+ ["https://www2.cs.sfu.ca/~kabanets/papers/IJK09.pdf",
+  "https://www.cs.columbia.edu/~rjaiswal/list-decoding-conf.pdf"],
+ ["https://www2.math.ethz.ch/EMIS/monographs/md/matroiddecompositionbook.pdf",
+  "https://ftp.gwdg.de/pub/misc/EMIS/monographs/md/matroiddecompositionbook.pdf"]
+]);
+const citationHref=href=>citationUpdates.get(href)||href;
 function mdlinks(text,p){
  return [...text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].flatMap(([,label,dest])=>{
-  if(/^https?:\/\//i.test(dest))return [[label,dest]];
+  if(/^https?:\/\//i.test(dest))return [[label,citationHref(dest)]];
   if(/^(?:[a-z][\w+.-]*:|\/)/i.test(dest))return [];
   const href=sourceHref(dest,{path:p,revision:snapshotRevision});
   return href.startsWith('#doc/')?[[label,href]]:[];
@@ -10342,7 +10415,7 @@ markdown.inline.ruler.at('math_inline_dollar',(state,silent)=>{
  return true;
 });
 function sourceHref(href,env){
- if(/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href))return href;
+ if(/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href))return citationHref(href);
  const root=new URL(repoWeb+'/blob/'+env.revision+'/');
  const url=new URL(href.startsWith('/')?root.href+href.slice(1):href,gitUrl(env.revision,env.path));
  if(!url.href.startsWith(root.href)||url.search)return url.href;
