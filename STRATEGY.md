@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:56 UTC · Test a trade after pinning the marker
+
+[Propagate the pinned selection](branches/switching-a-forced-part-of-a-three-color-prism-matching.md) and cover only the endpoints of its forced triples. Each replacement with opposite status gives a separate injection preserving all exterior choices. The default certifies a nonempty source or an unused image point. Two probe rounds give a 21-triple exchange on 160 internal rows independently of outside extensions.
+
 ## December 13, 07:55 UTC · Keep the smaller maximal families
 
 [The direction-tree calculation](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) recovers all maximal omissions before the last two Hall replies. A tree remains maximal off the fixed edge exactly when each deleted vertex has degree at least three, for at least three coordinates. This test preserves all incomparable omissions.

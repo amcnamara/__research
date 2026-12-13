@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:56 UTC · Switch a forced part of a labelled matching
+
+[A conditional exchange](branches/switching-a-forced-part-of-a-three-color-prism-matching.md) gives a polynomial classical quarter-error pair sampler whenever propagation and limited branching certify a replacement on the same three vertex sets. It handles both marker signs, including one connected family with arbitrarily many exceptional triangles. On 480 general degree-three tables, 431 of 960 directions were inconclusive.
+
 ## December 13, 07:55 UTC · Which Hall omissions need a test?
 
 [Both late replies](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) must use fresh blocks. Every exceptional case has a six-profile certificate. Among 4,886 inclusion-maximal uncovered families, 128 have five points away from the exceptional edge and six have four. Considering only the 4,752 largest families misses them.

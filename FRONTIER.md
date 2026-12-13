@@ -307,6 +307,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Mixed contact.** [All inactive suffixes carry weight](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) even when a second meeting has already forced the orbit vacant. Four contacts suffice. The earlier five-contact obstruction measures path activation alone. The same threshold for a mixed event would require a new comparison.
 
+**Forced matching exchanges.** [Pin the mark before looking for a trade](branches/switching-a-forced-part-of-a-three-color-prism-matching.md). A local change in one direction supplies a classical quarter-error coin. When no fixed forced exchange works, a choice among replacements indexed by a few exterior labels would need disjoint images, or a charge for overlap.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

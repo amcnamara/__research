@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Switch a forced part of a three-color prism matching](../branches/switching-a-forced-part-of-a-three-color-prism-matching.md), family 947. An equal-incidence exchange injects every exterior extension into the opposite marker sector. Limited branching suffices on connected inputs with a growing number of exceptional triangles and on both earlier twelve-label controls.
+
 [Earlier Hall replies](../branches/which-prefix-families-avoid-the-sixth-hall-loss.md) require fresh blocks. Projection witnesses and direction trees give the exact list of 4,886 maximal omissions under the selection rule.
 
 Family 947. [Binary lists and field anchors](../branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) recover both short words on almost all paired SAT addresses at order 20. A sampler of the distinct addresses alone would supply the SAT decision.

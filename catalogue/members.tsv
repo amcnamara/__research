@@ -14133,3 +14133,10 @@ lean/SixProfilesBeforeTheLastHallReply.lean	040
 experiments/omitted_hall_profiles_away_from_a_fixed_edge.py	040
 decision/which-prefix-families-avoid-the-sixth-hall-loss	040
 passage/9b60c1cd3e6f2858	040
+branches/switching-a-forced-part-of-a-three-color-prism-matching.md	947
+experiments/switching_a_forced_matching_in_the_three_color_prism_marker.py	947
+experiments/check_forced_switches_on_paired_prism_triangles.py	947
+experiments/check_named_exteriors_at_a_prism_switch.py	947
+lean/ForcedPrismExchange.lean	947
+decision/switch-a-forced-prism-matching-without-discarding-exterior-choices	947
+passage/bbcd1d6ff81f6828	947
