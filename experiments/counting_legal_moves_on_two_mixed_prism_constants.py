@@ -23,7 +23,8 @@ def minimum_degree_choices(adj):
     return tuple(keep)
 
 
-def legal(n, rows):
+def move_graphs(n, rows):
+    """Both sets of legal singleton changes and their joint conflicts."""
     graphs = [{i:set() for i in range(1,n+1)} for _ in range(2)]
     single = [set(),set()]
     for row in rows:
@@ -37,10 +38,14 @@ def legal(n, rows):
                 i,j = names
                 graphs[b][i].add(j)
                 graphs[b][j].add(i)
+    return tuple({i:vs-single[b] for i,vs in g.items() if i not in single[b]}
+                 for b,g in enumerate(graphs))
+
+
+def legal(n, rows):
     cubes = []
     vertices = edges = 0
-    for b,g in enumerate(graphs):
-        graph = {i:vs-single[b] for i,vs in g.items() if i not in single[b]}
+    for graph in move_graphs(n,rows):
         vertices += len(graph)
         edges += sum(map(len,graph.values()))//2
         cubes.append(minimum_degree_choices(graph))
