@@ -1,0 +1,13 @@
+{
+  "id": "both-ends-of-one-numbered-integer-demand",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a common bounded sum on the numbered token coordinates, how does one certify lower and upper capacity simultaneously despite an additive PSD tolerance, uniformly over all token placements?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/certifying-both-ends-of-the-real-demand-interval-from-numbered-token-rows",
+    "captured_at": "2026-12-13T20:13:11+00:00",
+    "head": "5a8e5148f886f06951c5896765146c11536ad123"
+  }
+}
