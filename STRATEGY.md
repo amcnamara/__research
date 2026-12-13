@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:58 UTC · Count cancelling planes in a mixed public selector
+
+[The mixed selector audit](branches/when-a-plane-cancels-a-public-selector.md) counts two-dimensional cancellations among surviving selections. The stop $r\le\max(1,j-3)$ leaves a final potential below 0.113. The public reader and count input stay unchanged.
+
 ## December 13, 20:54 UTC · Use the sites in common between two token lists
 
 [One shared site](branches/recovering-a-demand-without-a-single-complete-token-list.md) fixes the relative reversal of two destination lists. Propagate along overlaps, check each partial row and each actual column, then reduce the signed sum in both field spaces. A disconnected example leaves the relative phase undetermined by this graph alone.

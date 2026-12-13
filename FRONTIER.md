@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:58 UTC · Count cancelling planes in a mixed public selector
+
+[The mixed selector audit](branches/when-a-plane-cancels-a-public-selector.md) leaves the successful public count generator open. The plane estimate at rank 18 no longer forces the quarter-budget argument.
+
 ## December 13, 20:54 UTC · Separate field groups and a connected token graph
 
 [The overlapping cycle](branches/recovering-a-demand-without-a-single-complete-token-list.md) gives the sparse interval, while both field spaces on this instance can still identify the signs. Test several disconnected residue groups. Require each local total separately to survive the real constraints and check the aggregate on the same numbered sites.

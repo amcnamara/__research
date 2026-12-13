@@ -14801,3 +14801,7 @@ lean/SignsFromOverlappingTokenLists.lean	947
 experiments/check_overlapping_partial_token_rows_on_both_marks.py	947
 decision/orienting-overlapping-token-lists-with-no-complete-demand-row	947
 passage/b49e7eb0bed2dc90	947
+branches/when-a-plane-cancels-a-public-selector.md	947
+experiments/check_mixed_selector_stops_on_full_moment_kernels.py	947
+decision/when-a-plane-cancels-a-public-selector	947
+passage/de446239c1741d1c	947

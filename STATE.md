@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:58 UTC · Count cancelling planes in a mixed public selector
+
+[The mixed selector audit](branches/when-a-plane-cancels-a-public-selector.md) verifies both public count budgets by reversing the scalar recurrence. The order-twenty argument can stop at rank 17. Power expansion can fail at rank equal to order for arbitrary totals and one higher for total one.
+
 ## December 13, 20:54 UTC · Overlapping partial token lists
 
 [The three-pool test](branches/recovering-a-demand-without-a-single-complete-token-list.md) identifies 103 sites including 99 record representatives. Each of the ninety recovered rows visits 60 or 73 sites. Their relative signs give 53 negative terms and one interval 45 through 58. Both wrong signs have six modular totals and none in range. The literal tests use sparse consequences. The growing argument allows the previous adaptive queries to depth proportional to the cube root of the label count.
