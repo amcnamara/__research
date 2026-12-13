@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 00:57 UTC · [Reversed unaries](../branches/exact-conditional-coins-after-reversing-prism-activities.md). Signed 05fad4bb, 9fb150e1, b5e715d9 and coordinator c3fc755c. Clean archives checked eight full physical words, 216 exact triangles, 192 growing logical draws, the 336-factor clipping control, the prior interval method and the product roots. Lean 4.19 trust zero checked both cleared bounds. About 13 active minutes including the prior comparison.
+
 December 13, 00:55 UTC · [The plane-choice counterexample](../branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md). Signed `0593f953`, `0472104b`. The clean archive checked 32 local identities, all 800 translated plane boxes on both signs and 25 original words on 50 triples. At zero the legal pairs have determinant and repeated counts (1,5) and (0,4). The extra pair has (1,0). Time from claim to decisive test was about 0.6 minutes.
 
 December 13, 00:54 UTC · [Weighted prism cliques](../branches/recovering-required-cliques-in-the-two-name-sat-prism.md). Signed 4c61c97e, b9266bc9, 95bc47b9 and f441aeb9. Clean archives checked 6091 biased count estimates with 990 exact zeros, 96 weighted nested controls, 12807 logical joins at side four and the shuffled 512-vertex crown. Repeated words scored 1116260 and 1149376 bare and 1069409 and 1088889 decorated at 1094934.375. The direct counter ties on the small claw. About 22 active minutes.

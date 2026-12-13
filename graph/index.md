@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+With [normalized conditional queries](../branches/exact-conditional-coins-after-reversing-prism-activities.md), a reversed site may have activity two even when all other sites do. Its tilted children have activity at most one. The [pilot-free comparison](../branches/normalizing-prism-shores-without-pilot-tosses.md) uses quadratic expected scaled calls on the recovered lists of conditional vacancies. At 84 sites a connected test separates the true and clipped event probabilities by .5534. Family 947.
+
 [Two planes from one measured site](../branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md) give an extra Pfaffian term in a product over the field of four elements. The local sum of five exterior products still proves isolation, but the unrestricted minor sum gives the wrong parity at one measured sign. Family 001.
 
 Family 947. [Recovering required cliques in the two-name SAT prism](../branches/recovering-required-cliques-in-the-two-name-sat-prism.md) links signed three-fill tables to weighted stable sets. Nonempty internal counts compose across recovered modules. The repeated crown control escapes the original line-graph test, a single small contraction and direct fork-free counting. Conditional sampling restores all named bits irrespective of native passage.

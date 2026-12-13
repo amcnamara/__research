@@ -13187,3 +13187,13 @@ branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md	001
 experiments/check_four_element_planes_of_a_measured_sat_pair.py	001
 decision/isolate-four-element-sat-lines-and-test-the-pfaffian-site-choice	001
 passage/1778c8ef2c1f4520	001
+experiments/subcritical_draws_on_reversed_prism_activities.py	947
+experiments/check_subcritical_draws_on_reversed_prism_activities.py	947
+lean/SubcriticalPrismCalls.lean	947
+branches/exact-conditional-coins-after-reversing-prism-activities.md	947
+experiments/check_thermal_separation_after_clipping_prism_weights.py	947
+branches/normalizing-prism-shores-without-pilot-tosses.md	947
+experiments/prism_shore_product_coins.py	947
+experiments/check_prism_shore_product_coins.py	947
+decision/exact-conditional-coins-after-reversing-prism-activities	947
+passage/8af0dc8e5386b5ee	947

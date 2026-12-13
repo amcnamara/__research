@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:57 UTC · Admitting reversed prism activities
+
+[Exact conditional coins](branches/exact-conditional-coins-after-reversing-prism-activities.md) now accept every recovered unary activity through two with the same oriented pair test. The receiver charges the hidden-variable restoration, two unequal shores and positive-gap thermal correction. A [product root](branches/normalizing-prism-shores-without-pilot-tosses.md) uses bounded expected scaled calls. Two of eight complete words missed the native cutoff. The unrestricted sampler and both project goals remain open.
+
 ## December 13, 00:55 UTC · The site condition on a Pfaffian
 
 [The five field directions](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md) still isolate a measured solution. The proposed Pfaffian includes a term choosing two planes at one site and skipping another. At one measured sign this changes the required parity from zero to one on a 50-clause instance. The original width-two solver verifies 25 words there. The general four-element measurement remains open.

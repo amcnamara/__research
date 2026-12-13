@@ -1,5 +1,7 @@
 # Research strategy
 
+On [recovered signed prism pairs](branches/exact-conditional-coins-after-reversing-prism-activities.md), first tilt a queried neighbor by its vacant-row weight ratio. A fresh normalized occupation is needed only between the two endpoint thresholds. The tilted activity drops to at most one, giving less than one expected child per recursive call. The same scaled coins supply both crossed products in the [shore comparison](branches/normalizing-prism-shores-without-pilot-tosses.md).
+
 For a [measured four-element product](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md), require one plane at each site explicitly. A Pfaffian by itself enforces column pairing and permits two different pairs at one site. A possible repair would sample a spanning set of weights giving a rank-two alternating matrix at each site before taking its image. Both spanning and efficient simultaneous specialization need proof.
 
 For [required cliques on measured SAT prisms](branches/recovering-required-cliques-in-the-two-name-sat-prism.md), close pairs under outside distinguishers. A selected module pays its nonempty internal count subject to every incident restriction. Project each requirement to all eligible groups. Use exact enumeration on small quotients, mandatory endpoints on line graphs, or maximum weight coverage and a positive activity bias on the recognized graph class. Price nonempty counts by the first selected group to avoid subtraction.

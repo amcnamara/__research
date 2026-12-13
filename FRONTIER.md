@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:57 UTC · The remaining corner conflict
+
+The [activity-two sampler](branches/exact-conditional-coins-after-reversing-prism-activities.md) accepts the formerly rejected 47,520-ground file and a growing family with every site reversed. The 53,568-ground reversal at one outer port still has inconsistent preferred corners. A single exceptional root can be conditioned explicitly. Check whether many such disagreements can be absorbed into local positive scalings while retaining the accepted unary and pair bounds.
+
 ## December 13, 00:52 UTC · Error after disclosing an entire file
 
 [Exact coherent delay](branches/how-long-a-coherent-prism-can-delay-choosing-its-answer.md) can end at the first call even on one-hot files. For one mark uniform in either half, compare adding a late mark to an empty file with writing one provisional mark on each side. Measure the entire law including the caller’s retained phases and subsequent disclosure. Price the required storage and the resulting one-mark oracle transfer against the earlier reproducible-field lower bound.
