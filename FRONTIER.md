@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:00 UTC · When the opposite terminal is ordinary
+
+[The switched antipode argument](branches/the-antipode-of-six-switched-hall-answers.md) leaves a retained ordinary opposite label open. Test whether different marked colors can reach that terminal through separate mixed rows. Preserve the 168 rows where the omission splits the active extensions.
+
 ## December 13, 19:59 UTC · Multiple records in two prime systems
 
 [An individual tentative bit](branches/thirteen-shared-demands-survive-every-single-record.md) need not determine the active field. A stronger comparison would have the number of relevant sites grow while preserving a narrow interval for the total demand. Price the signs revealed by the auxiliary records and distinguish one possible answer on each fixed set from an online response to later choices.

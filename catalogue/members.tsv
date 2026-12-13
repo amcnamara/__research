@@ -14603,3 +14603,8 @@ experiments/check_affine_views_after_a_shared_cubic_charge_pin.py	947
 branches/thirteen-shared-demands-survive-every-single-record.md	947
 decision/shield-the-shared-cubic-demands-from-every-single-record-trial	947
 passage/61cb5fe05a1bc10f	947
+branches/the-antipode-of-six-switched-hall-answers.md	040
+experiments/check_the_antipode_of_six_switched_hall_positions.py	040
+lean/HallSwitchedAntipode.lean	040
+decision/testing-the-untouched-terminal-when-all-live-hall-answers-are-switched	040
+passage/9074165f4f76a11e	040

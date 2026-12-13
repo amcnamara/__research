@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:00 UTC · The opposite terminal of six switched Hall answers
+
+[The opposite label](branches/the-antipode-of-six-switched-hall-answers.md) forces a wholly ordinary row with some payment if it is switched or missing. An induced 4,640-entry table with 58 switched endpoints has three distinct replies on a single disabled high when one guard family is omitted. Reinstating it rules out this support.
+
 ## December 13, 19:59 UTC · Every individual record leaves a surviving branch
 
 [Both protected signs](branches/thirteen-shared-demands-survive-every-single-record.md) have authentic words. At the wrong sign, choosing one site leaves 1,365 completions modulo three and 715 modulo five, with no joint completion. Both the real matrix and a common supported signed table survive recomputation. The exposed integer interval still decides the example.

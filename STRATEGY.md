@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:00 UTC · Use the ordinary color of the opposite Hall terminal
+
+[The substitution](branches/the-antipode-of-six-switched-hall-answers.md) only needs one common switched endpoint in every mixed disabled high. [Lean](lean/HallSwitchedAntipode.lean) verifies the forced failure when the ordinary coloring is impossible.
+
 ## December 13, 19:59 UTC · Align linear views after conditioning
 
 [Normalized linear forms](branches/thirteen-shared-demands-survive-every-single-record.md#the-real-matrix-after-a-pin) on a shared homogeneous solution space have constant relative offsets within a direction. A common lift for each three owners makes the offsets consistent. Simplex vectors give the real Gram witness even after one pinned vertex makes nonadjacent observations dependent.
