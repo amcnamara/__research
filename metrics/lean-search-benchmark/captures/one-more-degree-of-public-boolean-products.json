@@ -1,0 +1,13 @@
+{
+  "id": "one-more-degree-of-public-boolean-products",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a quotient map q : V → Z, a finite list of selected Boolean operators B : I → V → V commuting and idempotent modulo q, each respecting q and preserving a fixed evaluation F : V → Bool, can one construct from F x = true a representative y with F y = true and q (B i y) = q y for every listed operator?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-public-selector-from-a-closed-subspace-before-the-full-border",
+    "captured_at": "2026-12-13T21:35:25+00:00",
+    "head": "9d04a65efe26ec4385198a8487ed52f9d696f195"
+  }
+}
