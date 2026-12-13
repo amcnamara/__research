@@ -13216,3 +13216,10 @@ experiments/information_bases_on_surviving_measured_prism_shores.py	947
 experiments/check_packed_fano_choices_on_measured_prism_shores.py	947
 decision/sampling-measured-prism-words-from-disjoint-information-bases-on-each-shore	947
 passage/2bd23bbe01791045	947
+experiments/scaling_conflicting_ports_in_the_numbered_prism.py	947
+experiments/check_scaling_conflicting_ports_in_the_numbered_prism.py	947
+branches/scaling-conflicting-ports-in-the-numbered-prism.md	947
+lean/ConflictingPrismPorts.lean	947
+experiments/check_activity_cap_after_two_conflicts_at_one_prism_site.py	947
+decision/scaling-conflicting-ports-in-the-numbered-prism	947
+passage/d6a0f67336d85031	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:10 UTC · Limits of moving the pair weights
+
+[Recovered scalings](branches/scaling-conflicting-ports-in-the-numbered-prism.md) tolerate a reversed incidence at each of many distinct sites. Two at the same endpoint already force activity sixteen in the unique possible frame on 54,432 minima. This excludes the particular test. Conditioning that one endpoint still suffices on the finite case. Aggregate weights in a different interaction representation may support another acquisition.
+
 ## December 13, 01:08 UTC · Beyond trees of prism letters
 
 The [information-set method](branches/packed-information-sets-on-surviving-sat-prism-shores.md) needs enough repeated information to control its trial cap. Its Fano tests lie outside ordinary cut spaces. At sparse graphic generators, the same cap may be exponential. Test recovery of the labelled graph, active biases and both shore masses from the original numbered observations before applying a bond sampler. Grant the existing graphic recognizer and fixed-parameter ferromagnetic mixing.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:10 UTC · Conflicting prism signs
+
+[Simultaneous positive scaling](branches/scaling-conflicting-ports-in-the-numbered-prism.md) admits the 53,568-ground input and a growing matching of disagreements. The receiver allows compensated activity four at a site touching only nonpositive determinants. Actual equal-name probabilities differ by more than half between the fixed-support endpoint controls, even allowing the thermal tail. Five of eight thermal draws missed the native cutoff. The unrestricted measured sampler and both project goals remain open.
+
 ## December 13, 01:08 UTC · Exact draws from recovered indicator equations
 
 [Disjoint information sets](branches/packed-information-sets-on-surviving-sat-prism-shores.md) give an exact positive-temperature two-name sampler when the recovered ground indicators are affine and the computed trial cap is polynomial. The growing family has light Fano triples coupled to a dense set of pair sums. It defeats logarithmic width on every tree of these alphabets. At one sign the unique most probable free-coordinate vector predicts XOR zero with true probability of one above \(3/4\). The unrestricted conditional goal remains open.
