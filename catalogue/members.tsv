@@ -14576,3 +14576,12 @@ experiments/pricing_two_private_sites_on_remote_prism_hubs.py	947
 experiments/check_small_conflict_graphs_with_opposite_private_sites.py	947
 decision/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair	947
 passage/ff3276589a206638	947
+branches/path-contacts-at-the-eighth-prism-layer.md	947
+experiments/keeping_the_paths_away_from_the_prism_marker.py	947
+experiments/check_the_eighth_layer_switch_at_a_prism_marker.py	947
+experiments/check_the_distant_prism_contacts_on_original_names.py	947
+experiments/packing_the_full_eighth_layer_prism_switch.py	947
+lean/PrismSuffixRing.lean	947
+experiments/pricing_the_short_tails_on_the_eighth_prism_layer.py	947
+decision/path-contacts-at-the-eighth-prism-layer	947
+passage/27e77913846d8b97	947

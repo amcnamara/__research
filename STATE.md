@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:55 UTC · The distance of the nearest moving prism contact
+
+[At distance nine](branches/path-contacts-at-the-eighth-prism-layer.md) the two-name quarter sampler is classical for any number of exceptional triangles and contacts. At distance eight the uniform quantum draw is equivalent to NP containment in BQP, even with one exceptional triangle. The connected service has a disconnected closed graph. The one-triangle version has an enormous fixed path. The unrestricted sampler and both project objectives remain open.
+
 ## December 13, 19:52 UTC · Two private sites at the prism marker
 
 [Conditioning the second vacancy](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) gives a classical quarter draw on the calibrated single-shore marker with nonadjacent remote hubs sharing all neighbors except one each, whenever a private site is discounted or has degree at most five. With both private degrees six the bound covers 3,629 of 3,801 incidence patterns. The earlier midpoint misses by more than .271 on all eight signed controls. The new error there is below .233.

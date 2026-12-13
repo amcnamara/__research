@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:55 UTC · Turn two extremal trees into modes on one input
+
+[Require the active path to delete the last layer](branches/path-contacts-at-the-eighth-prism-layer.md). The resulting weight loss exceeds a factor of $2^{654099}$. A ring of simultaneous choices pays it with a product of suffix counts. This turns the two conditional endpoints into genuine probabilities on a single measured network.
+
 For [opposite private sites](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), retain the opposite hub while pricing the first private vacancy. The second site needs a conditional bound, since deleting the private edge still leaves correlations. When both are in one group, charge the common contacts to the first step before deleting that site. Only the second step can treat the first as already vacant.
 
 ## December 13, 19:49 UTC · Count each free prism endpoint once
