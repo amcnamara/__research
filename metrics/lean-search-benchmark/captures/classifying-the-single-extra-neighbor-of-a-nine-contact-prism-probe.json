@@ -1,0 +1,13 @@
+{
+  "id": "classifying-the-single-extra-neighbor-of-a-nine-contact-prism-probe",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem odds_monotone {u v a b c d x y : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)\n    (ha : 0 ≤ a) (hb : a ≤ b) (hx : 0 ≤ x) (hxy : x ≤ y)\n    (h1 : a ≤ c) (h2 : b ≤ d) (h3 : c ≤ d) :\n    (a+x*b)/(1+x) ≤ (c+y*d)/(1+y)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-nine-path-contacts-beside-two-untouched-prism-targets",
+    "captured_at": "2026-12-13T20:06:22+00:00",
+    "head": "7830f7169168e90ffc34c06cc4825ca68dcbbc71"
+  }
+}
