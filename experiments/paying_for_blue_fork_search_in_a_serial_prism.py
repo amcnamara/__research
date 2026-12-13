@@ -158,6 +158,48 @@ class PaidForks:
         return 0
 
 
+def zero_run(rng,size):
+    """Exact 2**(-size), stopping at the first nonzero block."""
+    while size>0:
+        k = min(4096,size)
+        if rng.getrandbits(k):
+            return False
+        size -= k
+    return True
+
+
+def dyadic_pair(floor_coin,rec,rng):
+    """Same accepted weights as exact_pair without a long rational gcd."""
+    q = rec.law.q
+    f = rec.fiber.logical_count
+    d = rec.unit
+    require(d>0 and f>0,"empty reference")
+    if q.numerator!=1 or q.denominator & (q.denominator-1) or f & (f-1):
+        return exact_pair(floor_coin,rec,rng)
+    k = q.denominator.bit_length()-1
+    t = (d & -d).bit_length()-1
+    c = d>>t
+    e = k+t+1-f.bit_length()
+    if e<0:
+        return exact_pair(floor_coin,rec,rng)
+    require(k>0,"positive inverse temperature required")
+    while True:
+        if rng.randrange(c+1):
+            bit = floor_coin(rng)
+            break
+        if not zero_run(rng,e) or floor_coin(rng):
+            continue
+        w = rec.fiber.uniform_logical(rng)
+        gap = rec.law.energy(w)-rec.law.floor
+        require(gap>=0,"negative thermal gap")
+        if gap and zero_run(rng,k*(gap-1)):
+            site,sign = rec.fiber.probe
+            bit = ((w>>site)&1)^sign
+            break
+    a = rng.getrandbits(1)
+    return a,a^bit
+
+
 class PaidPair:
     """Takes the calibrated triple list, tap and heat through ReceivedJoin.
 
@@ -175,4 +217,4 @@ class PaidPair:
             self.rule = PaidForks(g.clauses,core=answer)
 
     def draw(self,rng):
-        return exact_pair(self.rule.floor_coin,self.rec,rng)
+        return dyadic_pair(self.rule.floor_coin,self.rec,rng)
