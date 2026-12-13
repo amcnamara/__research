@@ -14,12 +14,18 @@ Q = 48
 S = 1<<31
 H = 21
 GRID = 1<<88
-EXP = np.arange(1,Q)/Q
-P = EXP[:,None]*EXP[None,:]
-LOG = np.log(P)
-RAT = np.minimum(1,EXP[:,None]/EXP[None,:])
+
+
+@lru_cache(None)
+def exponents(size):
+    """Each nonempty input row represents i/size for 1 <= i < size."""
+    t = np.arange(1,size)/size
+    p = t[:,None]*t[None,:]
+    return t,p,np.log(p),np.minimum(1,t[:,None]/t[None,:]),tuple(range(1,size))
+
+
+EXP,P,LOG,RAT,IS = exponents(Q)
 ONE = (S,)*(Q-1)
-IS = tuple(range(1,Q))
 
 
 def largest(caps):
@@ -27,20 +33,26 @@ def largest(caps):
 
 
 def mul(*caps):
-    cur = ONE
+    cur = (S,)*len(caps[0]) if caps else ONE
     for c in caps:
-        cur = tuple((x*y+S-1)//S for x,y in zip(cur,c))
+        cur = tuple((x*y+S-1)//S for x,y in zip(cur,c,strict=True))
     return cur
 
 
-def scalar(f):
+def scalar(f,Q=Q):
+    EXP,_,_,_,IS = exponents(Q)
     a,b = f.numerator,f.denominator
     r = tuple(ceil(S*float(f)**t)+1 for t in EXP)
     assert all(x**Q*b**i>=S**Q*a**i for i,x in zip(IS,r))
     return r
 
 
-END = tuple(max(S,(x*32+32)//33) for x in scalar(F(2)))
+@lru_cache(None)
+def terminal(Q):
+    return tuple(max(S,(x*32+32)//33) for x in scalar(F(2),Q))
+
+
+END = terminal(Q)
 HALF = scalar(F(3,2))
 UNIT = largest([END,HALF])
 
@@ -48,6 +60,9 @@ UNIT = largest([END,HALF])
 @lru_cache(None)
 def parent(prod):
     """C_j bounds u/l^(j/Q). Bound (1+u)^(i/Q)/(1+l)."""
+    Q = len(prod)+1
+    EXP,P,LOG,_,IS = exponents(Q)
+    END = terminal(Q)
     d = np.log(np.array(prod)/S)
     z = (d+EXP*LOG)/(1-EXP)
     for _ in range(7):
@@ -74,6 +89,8 @@ def parent(prod):
 @lru_cache(None)
 def group(prod,q):
     """Price A*(1+r)/(1+r*A) above, A below, with r <= q."""
+    Q = len(prod)+1
+    EXP,_,_,RAT,IS = exponents(Q)
     peak = np.minimum(1,(1-RAT)/(RAT*float(q)))
     score = RAT*np.log(np.array(prod)/S)+(1-RAT)*np.log(np.maximum(peak,1.e-99))
     score += np.log((1+float(q))/(1+float(q)*peak))
@@ -96,6 +113,8 @@ def group(prod,q):
 
 def intercept(row,root):
     # upper u - root^2 * lower l
+    Q = len(row)+1
+    EXP,_,_,_,_ = exponents(Q)
     num,den = root.numerator**2,root.denominator**2
     y = (np.log(np.array(row)/S)+EXP*np.log(EXP*den/num))/(1-EXP)
     j = int(np.argmin(y+np.log1p(-EXP)))+1
