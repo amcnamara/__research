@@ -51,7 +51,7 @@ def eliminate_private(roots,tables):
         active.remove(v)
 
 
-def orient_core(roots,factors):
+def orient_core(roots,factors,kernel_type=ExactPairs):
     """Infer one common heavy corner per endpoint from all its combined pair tables."""
     scalar = 1
     unary = {v:[1,1] for v in roots}
@@ -86,19 +86,19 @@ def orient_core(roots,factors):
     for v,w in unary.items():
         if frame.setdefault(v,int(w[1]>w[0])):
             w.reverse()
-    kernel = ExactPairs(unary,edges)
+    kernel = kernel_type(unary,edges)
     if not kernel.scale:
         raise EmptyShore("no residual filling")
     return scalar,frame,kernel
 
 
 class PrivateGateShore:
-    def __init__(self,law,old,logical):
+    def __init__(self,law,old,logical,*,kernel_type=ExactPairs):
         self.old,self.n = old,law.n
         size,raw = port_tables(law,old,logical)
         self.fixed,self.tables = remove_forced(raw)
         roots,factors,self.trace = eliminate_private(set(range(size))-self.fixed.keys(),self.tables)
-        self.scalar,self.frame,self.kernel = orient_core(roots,factors)
+        self.scalar,self.frame,self.kernel = orient_core(roots,factors,kernel_type)
 
     def mass(self,tolerance):
         return self.scalar*self.kernel.partition(tolerance)
