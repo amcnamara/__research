@@ -1,0 +1,13 @@
+{
+  "id": "permuted-cubic-rank-price",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given n binary evaluation rows and three exceptional filters in sequence retaining at most 9n/512, 10n/512 and 12n/512 choices after each prefix, prove any selected positions whose Boolean product is determined on the fibers of a linear map and changes when no exception holds number at most 31n^3/512. Infer that even adding all auxiliary sites 8D at 128D≤k n^3 does not force the marked sign at threshold N/8.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-prescribed-prism-bit-after-permuting-both-shores",
+    "captured_at": "2026-12-13T19:22:08+00:00",
+    "head": "12793cd482c92af952a10c229f911a0c0f19586a"
+  }
+}
