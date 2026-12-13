@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:08 UTC · Many switch names with few legal settings
+
+The [binary component reader](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) acquires a short list of assignments using 2-SAT on the recovered primary clauses. It charges every surviving setting and retains all private choices on extension. Acceptance gives polynomial delay and exact expected-polynomial sampling of the original two names at positive temperature. On a connected family of bank width $k$ the first protected singleton still costs too much after at most $k/20$ correct advance pins and unit propagation, for $k$ at least 64. This extends coverage within the guarded image. The general conditional objective stays open.
+
 ## December 13, 07:07 UTC · Square-root clause deficit at the signed marker
 
 For $n$ primary bits and $2n-d$ proper mixed clauses, [counting independent changes](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) gives classical joint error below every inverse polynomial eventually when $d/\sqrt n$ tends to infinity. For every prescribed polynomial-time $d=O(\sqrt n)$, achieving arbitrary inverse-polynomial accuracy is equivalent to SAT in BQP. The signed construction has growing occurrence. The unrestricted sampler and the project implication remain open.

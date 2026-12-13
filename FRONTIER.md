@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:08 UTC · Recover only what the rest of the guard uses
+
+The [joint settings constructor](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) accepts both signs on 55,719 service labels, where the prior pin limit is 16 against a computed 168. Its overflow test also shows where this technique stops. Look for an exponential list of binary choices with a small number of patterns on external rows. Require a full solution for every feasible primary prefix, including names private to the binary part. Check earlier branching and the original thermal marker on the identical inputs.
+
 ## December 13, 07:05 UTC · Which cube tests can be omitted?
 
 [The ten-name experiment](branches/one-common-restriction-of-the-eight-hall-inputs.md) finds precisely two sufficient six-comparison subsets after granting the high and low menus. Dropping one corner leaves 33 legal patterns in the same relaxation. Realization below those seven points is a separate question.

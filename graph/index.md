@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A list of feasible settings before the guarded search](../branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md), family 947. A discovered binary component admits few assignments and leaves small separate cells on every choice. At width 64 the whole-component price beats the earlier single-variable rule even with correct guesses and unit propagation. The proof prices every attempt and retains the positive-temperature law of the two output names.
+
 Family 947. [A square-root deficit](../branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md) uses [the terminal orientation](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) to program a conflict graph and [the two constants](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) to count legal changes by weight. The comparison includes both physical marker signs.
 
 [The central Hall restriction](../branches/one-common-restriction-of-the-eight-hall-inputs.md) forces 17 runs and five shared NOTs directly on the original ten-sets. An alternative proof in Lean uses only the cyclic parallel comparisons and the local edge laws.

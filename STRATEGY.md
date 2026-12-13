@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:08 UTC · Separate setting counts from their external effects
+
+Use the [binary settings test](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) after the single-variable search. A cap on full settings prevents an unpriced scan of many identical residuals. The next useful check is whether a polynomial list of effects on external clauses can replace exponentially many settings while preserving extension for every pinned primary prefix. A model for each effect alone does not preserve the marked count.
+
 ## December 13, 07:07 UTC · Count legal changes of each weight
 
 [Count extensions](branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md#count-changes-of-each-size) of a legal simultaneous change set and divide by the number of parents. The [Lean check](lean/PrismDeficit.lean) verifies the finite bound. A graph of new pair conflicts gives the matching order of the smallest log count, $\log(d+2)+(d^2/n)\log(1+n/d)$ at positive deficit. For growing cliques the earlier single subcube can miss every inverse-polynomial tolerance even when the new count suffices.
