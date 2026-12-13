@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 21:00 UTC · Test the choice made before verification
+
+Keep public generation first. A [single verified pair](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) already gives a SAT witness on the full construction. Start with just the public formula and the fixed map. Require both physical checks, polynomial work on YES and NO and inverse-polynomial success on every YES. Invest if a formula-dependent restriction can retain one real extension while reducing the search to a polynomial list, or supplies the [sufficient line counts](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md) directly. A unique YES with a smaller false branch would retire the minimum-dimension rule. Restrict any matching example to its actual input class and compare direct edge queries.
+
+Keep the numbered sum as an independent constructive route. Test whether a weighted integer avoids enumerating many incompatible orientations when [crossed field relations](branches/one-signed-count-among-crossed-modular-relations.md) cease to orient all sites. Require common physical representatives, complementary offsets, both capacities and survival at the fourteenth free site. Reopen supplied-address decoding if it changes acquisition. The [guarded image test](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) excludes the proposed distance-eight construction by incidence and integral floor odds. The quantitative separation outside the ambiguous band exceeds 0.002 and gives no quarter-error impossibility. Park further contact variations and isolated Hall cases.
+
 ## December 13, 21:10 UTC · Charge real retention together with projected size
 
 [Condition the kernel count](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) on the proposed genuine selector hitting zero. Pairwise independence suffices for this change. Under unconditional difference bounds alone, intersect the row deficiency and retention events without multiplying their probabilities. The distinction survives full expansion into guarded SAT labels.
