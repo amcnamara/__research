@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:43 UTC · Six occurrences already give the one-sixth threshold
+
+[Two forced paths](branches/two-directed-choices-at-the-six-regular-guarded-prism.md) make nonconstant satisfiability NP-complete on connected simple mixed triples with six uses per name. Every singleton change at either constant fails exactly one clause. At both physical names an inverse-polynomial improvement over $1/6$ is equivalent to SAT in BQP on these guards. At maximum degree five the existing classical reader gets inverse-polynomial accuracy. The improved sampler at six remains open.
+
 ## December 13, 06:37 UTC · Every pinned component extension survives
 
 [Direct service incidence counts](branches/when-a-pinned-primary-disappears-from-the-guard.md) agree with the original half-excess rule for all 18,468 partial pin requests across twenty accepted programs. Freezing disappeared names during enumeration would change one 1,224-label floor probability from $4/5$ to $1/2$. Both tap polarities preserve the correct words.

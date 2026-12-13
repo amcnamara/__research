@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:43 UTC · Use the two clauses that forbid the individual changes
+
+Give each color its own decreasing order [outside a ten-clause lock](branches/two-directed-choices-at-the-six-regular-guarded-prism.md#ten-clauses-force-the-entrances). Any nonconstant assignment forces terminal values $10$. A path of ones chooses a literal per clause and a path of zeros visits all false occurrences of a chosen assignment. Their disjointness certifies a satisfying word. Private arms multiply only nonconstant solutions. [Lean](lean/SixRegularPrism.lean) checks the orientation and the local propagation implications with both ranks supplied.
+
 ## December 13, 06:37 UTC · Keep the parent support at each guard split
 
 [The pinned audit](branches/when-a-pinned-primary-disappears-from-the-guard.md) assigns a free factor to each primary absent from every surviving component, except for a specified pin. Multiplying disjoint supports and summing disjoint signs at small size recovers the complete truth set. A feasibility solver can defer those bits until it restores the requested pins.

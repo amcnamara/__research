@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two forced paths](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) attain the [one-sixth comparison](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) at exactly six occurrences with every single change blocked once. The sign of the marked edge is corrected by the same two physical names on both calibrated controls.
+
 [A disappearing variable in a signed guard](../branches/when-a-pinned-primary-disappears-from-the-guard.md) verifies component joins against whole incidence covers at both tap signs and proves seven names are necessary and sufficient for a ternary refusal of the original rule.
 
 [Translations of a forced SAT phase](../branches/spreading-a-forced-sat-comparison-over-reached-syndromes.md) preserve both legal query schedules and the measurable relative sign. A uniform reversible disclosure for syndrome entropy at least $0.063N$ on the original layout, or $0.13N$ on the enlarged one, suffices for ordinary quantum SAT. Each floor is absolute.

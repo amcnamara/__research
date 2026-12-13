@@ -13912,3 +13912,10 @@ branches/when-a-pinned-primary-disappears-from-the-guard.md	947
 experiments/check_every_pinned_word_in_a_split_prism_guard.py	947
 decision/when-a-pinned-primary-disappears-from-the-guard	947
 passage/4d53ba17d775316a	947
+branches/two-directed-choices-at-the-six-regular-guarded-prism.md	947
+experiments/two_directed_choices_at_a_six_regular_mixed_prism_guard.py	947
+experiments/check_the_two_paths_in_a_six_regular_prism_guard.py	947
+experiments/packed_names_for_both_paths_on_the_six_regular_guard.py	947
+lean/SixRegularPrism.lean	947
+decision/testing-the-six-occurrence-bound-at-a-guard-with-two-constant-solutions	947
+passage/97607cf38006454d	947

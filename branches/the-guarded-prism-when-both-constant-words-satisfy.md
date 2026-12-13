@@ -1,5 +1,7 @@
 # The guarded prism when both constant words satisfy
 
+[Two directed choices](two-directed-choices-at-the-six-regular-guarded-prism.md) now give the same one-sixth threshold on connected simple guards with exactly six occurrences per primary. Their two constant assignments each survive only one way when the extra variable arms are added.
+
 December 13 UTC. Family 947. [Pair reader and reduction](../experiments/two_constant_words_at_the_signed_prism_marker.py) · [Original controls](../experiments/check_the_one_sixth_guarded_prism_marker.py) · [Two cyclic orders in Lean](../lean/TwoConstantPrism.lean)
 
 **Decision.** On the genuine signed guard with both constant primary words satisfying, the two physical names have a uniform classical polynomial-time sampler with total variation strictly below $1/6$ on each finite input. The slack can be exponentially small. Improving the worst-case error to $1/6$ minus a positive inverse polynomial would put SAT in BQP for a uniform quantum sampler, even for connected, simple, seven-regular mixed ternary guards. Conversely SAT in BQP suffices for arbitrary inverse-polynomial error here. At most five occurrences per primary give arbitrary inverse-polynomial accuracy classically. These degrees are on the recovered proper clauses. The physical readout has the original, much larger incidence counts.

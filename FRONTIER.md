@@ -1107,6 +1107,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 06:43 UTC · Leave one individual change possible
+
+In the [six-regular guard](branches/two-directed-choices-at-the-six-regular-guarded-prism.md) the terminal pair is $00$ or $11$ on the two constants and $10$ on every other solution. At one clause below twice the variable count the earlier certificate already gives error strictly below $1/8$ on each finite input. Test whether a new primary attached to both terminals retains the corresponding lower comparison, including the single physical default.
+
 ## December 13, 06:21 UTC · Check simultaneous saturation at degree six
 
 [Two cyclic orders](branches/the-guarded-prism-when-both-constant-words-satisfy.md#make-every-occurrence-count-exactly-seven) enforce an equality bank at cost six occurrences per site. A seventh use carries a general clause. At six, the case with only two solutions must block every single change about both constants exactly once. Test whether propagation along the two corresponding directed graphs still allows a general decision with no unintended markers. The measured input distinguishes additional mass against a single default.
