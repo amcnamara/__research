@@ -17,10 +17,13 @@ When asked to **start supervision**, inspect the project's existing scheduler an
 
 > Use $supervisor in [checkout] for this invocation’s scheduled UTC timestamp. Run the hourly audit at :00, alignment at :30 or a ticket reserve check at :15 and :45. Use [destination] for actionable findings.
 
-Use the scheduled timestamp, even when delivery is late. At setup or on a scheduled tick, the [slot helper](scripts/audit_slot.py) shares leases across linked worktrees:
+Run the [slot helper](scripts/audit_slot.py) from the project root. Use the project's copy for every operation on a lease when available, with the installed copy as the fallback. Linked worktrees share leases. Pass the scheduled timestamp even when delivery is late.
 
 ```sh
-slot="${CODEX_HOME:-$HOME/.codex}/skills/supervisor/scripts/audit_slot.py"
+slot=skills/supervisor/scripts/audit_slot.py
+if [ ! -f "$slot" ]; then
+  slot="${CODEX_HOME:-$HOME/.codex}/skills/supervisor/scripts/audit_slot.py"
+fi
 python3 "$slot" claim "$scheduled_utc"
 ```
 
