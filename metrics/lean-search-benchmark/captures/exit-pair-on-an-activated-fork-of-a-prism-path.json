@@ -1,0 +1,13 @@
+{
+  "id": "exit-pair-on-an-activated-fork-of-a-prism-path",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem fork (x y a b z : Nat) (entrance : x+y=1) (exit : a+b≤1)\n    (first : x≤a) (second : y≤b) (outA : a≤z) (outB : b≤z) (bit : z≤1) :\n    x=a ∧ y=b ∧ a+b=1 ∧ z=1\nCan one prevent additional partial suffixes in a directed choice construction merely by forbidding the pair of final flags? Need to use the result on both nested and single decision branches.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-reciprocal-prism-copies-on-cycles-of-paired-contacts",
+    "captured_at": "2026-12-13T05:32:41+00:00",
+    "head": "7f5bb0edbfd772c6246820c5fb79491b0bcd8ec3"
+  }
+}
