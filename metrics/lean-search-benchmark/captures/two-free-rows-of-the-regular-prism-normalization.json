@@ -1,0 +1,13 @@
+{
+  "id": "two-free-rows-of-the-regular-prism-normalization",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given M : Mask n → Mask m linear, two possible syndrome rows i,j, all other rows pinned zero on first address. One short unit e gives nonzero mate shift; equal rows i,j forced on pinned syndromes. Prove distinct paired support exactly {0} plus normalized two-row mask on YES from a short solution with one bit of spare cost, exclusion on NO from no short normalized solution. Reusable theorem if i=j?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/leaving-only-two-unpinned-rows-of-a-paired-syndrome",
+    "captured_at": "2026-12-13T08:37:02+00:00",
+    "head": "b150add18820e4b4c602da05dde04ae793811590"
+  }
+}
