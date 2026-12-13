@@ -1,0 +1,13 @@
+{
+  "id": "repetition-and-complement-on-hidden-demand-labels",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A degree-five symbol is printed by five singleton flags, three proper prefix ORs, ten padded exclusions, three disjoint ORs with four records per branch and a final padded complement. Each large proper event is copied at most six times in one group. Two shifted groups share that event and two banks of padded switches test equal or consecutive colors. Prove the joint bound of thirteen by distinguishing the five-fold complements from consecutive-pair complements and charging the shifted prefix overlap.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled",
+    "captured_at": "2026-12-13T20:32:26+00:00",
+    "head": "2919b1bb98de7c638743ae80898ad602087a849b"
+  }
+}
