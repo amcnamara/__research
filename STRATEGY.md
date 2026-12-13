@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:09 UTC · Charge both sides of a matching decomposition
+
+[Center edge labels on a spanning tree](branches/joining-public-token-matchings-across-small-residue-intersections.md#actual-component-images) in each allowed component. Use a projected determinant on the local span to find actual matchings. Check the prefix and suffix intersections in the recovered order before building the lists. Keep one full predecessor for each attainable residual inside the suffix span. Each of the two costs needs its own bound.
+
 ## December 13, 22:03 UTC · Use the discrepancy on a single shift
 
 [The last five-color indicators](branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md) split into portions on the two halves of a control. A semantically empty difference can still occur as an affine label. Accept either that unmated form or zero. The opposite half would give an impossible conditional mass of two fifths. Then group the token leaves by their membership across constant XORs.

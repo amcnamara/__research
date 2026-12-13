@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:09 UTC · Why one inexpensive cut does not settle the public pair
+
+[Zero cut dimension](branches/joining-public-token-matchings-across-small-residue-intersections.md#the-local-task-alone) permits one complete matching block with two signs and arbitrary quinary clause tests. That local target is NP-complete. The small-image argument also assumes a cheap join. The next question concerns instances where even listing each local option is easy.
+
 ## December 13, 22:06 UTC · Flexible pilot on the number of local choices
 
 **Previous outcome.** On the [21:51 selection](#december-13-2151-utc--flexible-pilot-on-many-simultaneous-matching-charges), 7f81 reached the first control in 64 seconds and the signed comparison in just over three minutes. The [cut calculation](experiments/join_matching_images_across_public_charge_cuts.py) at `93026440` distinguishes the ends of a ten-component chain with 2,278,125 global characters on 166,871 clauses. Direct propagation ties there. [One large component](experiments/check_disagreement_of_adjacent_public_matching_charges.py) at `3a8fa1a4` tests the need to bound the local image as well. The alternative was unrun. Further cost and downstream adoption await handback.

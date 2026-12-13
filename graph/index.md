@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Join attainable signed matching sums along an acquired order](../branches/joining-public-token-matchings-across-small-residue-intersections.md), family 947. The small-group calculation is local. Prefix and suffix intersections bound the number of live joint residues, even after the two prime systems are mixed separately. A single component already makes image membership NP-complete if local spans are unrestricted.
+
 Family 947. [The last shifted indicator](../branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md) distinguishes the zero half of each control. On the true normalized layout the anonymous diagonal forms determine both token banks and the bounded integer with all conflict edges withheld.
 
 Family 947. [Find the group signs by probing only the first eligible integer](../branches/how-many-sites-can-a-gram-measurement-omit.md) with a fixed list at the polynomial omission threshold, then pay separately for the final exclusion.

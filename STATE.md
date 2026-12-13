@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:09 UTC · Local images and their intersections
+
+[Small local spans and narrow joins](branches/joining-public-token-matchings-across-small-residue-intersections.md) suffice for a polynomial public-pair trial on shuffled signed clauses, even at linear effective charge rank. In ten components each local span of fifteen contains only two attainable sums. The joint table would have 2278125 entries while the acquired order uses at most five live residues. One unrestricted component at zero cut dimension already encodes proper 3SAT.
+
 ## December 13, 22:03 UTC · The normalized columns give the signed common integer
 
 [On the true charge layout](branches/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased.md), a shuffled list of normalized diagonal forms with all multiplicities and the marker determines both signs of the varying demands, the fixed shift and both token banks. With every pair conflict withheld the 43-site test identified all 1,290 leaves and returned 28 or 15 at the genuine marker and nothing at the opposite one. The 14-site control still keeps both markers.

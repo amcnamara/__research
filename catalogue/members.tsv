@@ -15079,3 +15079,9 @@ experiments/check_both_charges_after_every_conflict_pair_is_erased.py	947
 lean/UnmatedShiftEvents.lean	947
 decision/testing-what-normalized-diagonals-preserve-with-all-conflict-edges-erased	947
 passage/3bdbd4c12c2376a6	947
+branches/joining-public-token-matchings-across-small-residue-intersections.md	947
+experiments/join_matching_images_across_public_charge_cuts.py	947
+experiments/check_disagreement_of_adjacent_public_matching_charges.py	947
+lean/JointMatchingResidues.lean	947
+decision/joining-public-token-matchings-across-small-residue-intersections	947
+passage/6de8f597f946c259	947
