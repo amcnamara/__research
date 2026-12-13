@@ -1,0 +1,13 @@
+{
+  "id": "first-visible-layer-of-a-hidden-trigger-space",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]\ntheorem layer_block (H R U : Submodule K V) (W : Submodule K (Module.Dual K V))\n    (acts : ∀ f ∈ W, ∀ h ∈ H, ∀ v ∈ U, f v • h ∈ U)\n    (sees : ∃ v ∈ U, ∃ f ∈ W, f v ≠ 0)\n    (early : ∀ f ∈ W, ∀ v ∈ R, f v = 0)\n    (hr : ∀ h ∈ H, (∀ f ∈ W, f h = 0) → ∀ f ∈ W, ∀ v ∈ U, f v • h ∈ R)\n    (wr : ∀ f ∈ W, (∀ h ∈ H, f h = 0) → ∀ h ∈ H, ∀ v ∈ U, f v • h ∈ R)\n    (nontriv : ∃ h ∈ H, ∃ f ∈ W, f h ≠ 0) :\n    H ≤ U ∧ H ⊓ W.dualCoannihilator ≤ R ∧ U ≤ H ⊔ W.dualCoannihilator",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-public-word-from-many-hidden-triggers-without-a-separating-mask",
+    "captured_at": "2026-12-13T22:49:58+00:00",
+    "head": "d5fc70da069116d41d3542a85aeb6613c35382d5"
+  }
+}

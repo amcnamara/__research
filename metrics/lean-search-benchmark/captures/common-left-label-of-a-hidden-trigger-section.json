@@ -1,0 +1,13 @@
+{
+  "id": "common-left-label-of-a-hidden-trigger-section",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\ntheorem shared_label {ι T : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup T] [Module K T]\n    (L : V →ₗ[K] T) (D : ι → V →ₗ[K] T) (M : ι → Module.End K V)\n    (a : ι → K) (q : Module.Dual K V) (test : ι → Module.Dual K T)\n    (section_eq : ∀ x, (∑ j, D j (M j x)) = L x)\n    (polar : ∀ i j x, test i (D j x) = if i = j then q x else 0)\n    (affine : ∀ i x, test i (L x) = a i * q x) :\n    ∀ i, q.comp (M i) = a i • q",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-public-word-from-many-hidden-triggers-without-a-separating-mask",
+    "captured_at": "2026-12-13T22:52:16+00:00",
+    "head": "1430292f20b5b437eaef53dc0137f52b0c0e42a2"
+  }
+}
