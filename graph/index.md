@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Protecting a forced prism sign](../branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) follows the explicit affine file switch. Degree three yields length Q⁶ and delay B/8. The proof compares independent suffix purifications on one prefix state per offset. Under global distance, reversible uniform synthesis permits whole-word Walsh decoding, with candidate verification on unreachable syndromes.
+
 Family 947. [Switching a uniform affine prism file](../branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) at full error 1/10 is equivalent to SAT in BQP for uniformly generated explicit circuits. Interfering two controlled disclosures reads a syndrome phase. A forced-label adaptation of the Kudria–Luo tensor bounds eliminates witness isolation. Tagged rings separate the cost of this phase from finding a short representative.
 
 Family 947. [Recover and contract three-edge matching attachments](../branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md). The recovered split handles signed and zero entries beyond every two-edge chain. Both original compact layouts exchange 27 and 9 after one sign change.

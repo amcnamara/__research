@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Protecting a forced prism sign](../branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md), family 947. Signed 2cf9a2b7, eff2816f and 07c55192. Binary forced offset weight 512,184,156,160 below the obstruction threshold of 549,755,813,888. Cubic false diagonal survives compatibility but exceeds the weight budget on a second control. Verified 64 entangled transcripts, 696 relative signs, 58 valid Walsh cases and 22 absent small syndromes. Three Lean arithmetic checks at trust zero.
+
 December 13, 01:38 UTC · [Affine switching](../branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md). Signed 2a44aef7, 00b11e1f, 4a1ca9c3, da48f75c and 197df160. The ten-minute test reproduced 235,520 integer amplitudes and all 300 signals at 16,705 positions despite a different direct representative each time. The tensor control checked 81 complete 65,536-bit words and 90,053 legal fibers per false orientation. Both printers checked 64 sign files and 3,584 history phases each. One raw and four repaired words passed by exact multiplicity. About 16 leased minutes after two minutes of archive checks.
 
 December 13, 01:35 UTC · [PR-COMP reuse](../branches/product-readout.md#december-13-triangular-product-reuse-check). Prior `69937c1d` found at 1.2 minutes. The `d76620b5` archive verified the existing 108 component bases and 96 field covers, and independently counted 960 masks with no forcing target and 2,880 with one. Closed as duplicate in about 3.5 minutes.

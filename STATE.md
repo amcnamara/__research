@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · An affine delay of one eighth
+
+[The independent affine switch review](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) lowers the tensor order needed to protect one forced SAT variable from four to three. A uniform explicit compiler with full interaction error 1/10 at t = B/8 would give quantum polynomial-time SAT by adaptive restriction. The parent equivalences carry over. An opaque device alone does not supply the required inverse. There is no general compiler yet, so the conditional P versus NP objective remains open.
+
 ## December 13, 01:38 UTC · An ordinary decision equivalence for private file synthesis
 
 [Switching a uniform affine file after a hidden prefix](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) is equivalent to SAT in BQP for explicit uniform polynomial circuits at full error 1/10. This holds even for B/16 queries followed by one disclosure of the whole file. Exact synthesis is equivalent to SAT in EQP. Deterministic evaluation of the promised syndrome phase is equivalent to P = NP. An absent label in the fourth-order encoding of a Boolean circuit protects the next forced bit even with multiple witnesses. Flexible bits permit either answer, so the reduction decides ordinary SAT without randomized isolation. A general compiler remains unknown. P = BQP alone has yet to resolve the conditional objective.

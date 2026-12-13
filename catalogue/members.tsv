@@ -13321,3 +13321,9 @@ experiments/check_exact_syndrome_switches_on_tagged_rings.py	947
 experiments/check_the_syndrome_phase_at_original_prism_signs.py	947
 decision/decide-ordinary-sat-from-explicit-affine-prism-delay-circuits	947
 passage/74af1aa15ff48b46	947
+branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md	947
+experiments/check_entangled_affine_disclosure_and_walsh_extraction.py	947
+lean/CubicPrismOffset.lean	947
+experiments/check_protected_offsets_by_full_binary_prism_tensors.py	947
+decision/protecting-a-forced-prism-sign-with-three-tensor-indices	947
+passage/d79262fbba54718d	947

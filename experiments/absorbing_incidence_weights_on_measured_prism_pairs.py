@@ -20,7 +20,7 @@ from scaling_conflicting_ports_in_the_numbered_prism import select_frame
 class AbsorbedShore:
     """All constants are logical multiplicities. The caller need not identify a single graph edge."""
 
-    def __init__(self,law,old,logical,*,opposed_only=False):
+    def __init__(self,law,old,logical,*,opposed_only=False,prepare_draw=True):
         self.old,self.n=old,law.n
         size,raw=port_tables(law,old,logical)
         self.fixed,self.tables=remove_forced(raw)
@@ -58,7 +58,8 @@ class AbsorbedShore:
             activity[index[u]]*=F(c,a)
             activity[index[v]]*=F(b,a)
         self.activity=tuple(activity)
-        self.sectors=ExceptionalHardCore(self.graph,self.activity)
+        if prepare_draw:
+            self.sectors=ExceptionalHardCore(self.graph,self.activity)
 
     restore=PrivateGateShore.restore
 

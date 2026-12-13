@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13 UTC · One offset or all offsets
+
+[The independent affine switch review](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) uses symmetry to find many encoded slices that each have an active impossible row, forcing rank at least two twice. A single protected sign suffices for a forced variable. Reserve simultaneous Walsh extraction of an entire small error for the global minimum-distance promise.
+
 For [deferred affine signs](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md), test a representative in superposition with the idle history, then kick a character back through two reversible disclosures of the written circuit. This extracts one phase without naming the representative. For the SAT reduction measure only odd directions at an absent label, since short even directions can survive. Separate this operation from evaluating a complete file and from simulating a known caller that might be rewound.
 
 Find [three-edge matching interfaces](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) by adding pairs of fundamental cycle columns. Test each occurring shore size and price private equations modulo degrees before counting. For any nonzero odd signed table, turn its chosen nonzero entry to the triple by two leg subdivisions if needed. Lean verifies the common square scale.
