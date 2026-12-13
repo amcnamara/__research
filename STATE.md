@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:50 UTC · Querying a prism measurement by name
+
+On [the switched cylinder](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) all signed observation targets can be zero in one public gauge. Even knowing the layout and every name, a quarter-error reader needs all $L$ switches classically or $\lceil L/2\rceil$ coherent individual reads in the worst case. This scales as $n/\log n$ in recovered vertices. A low-probability exact parity branch nearly attains the best expected cost. The complete wiring remains polynomially readable.
+
 ## December 13, 04:46 UTC · One useful parity and one written link
 
 [The hidden support comparison](branches/learning-one-long-parity-at-a-colored-matching-boundary.md) gives a sharp sample and query tradeoff for the marker law. With $s$ uniform live boundary draws and $s\le m-10$, classical and coherent readers need order $2^{m-s}$ and $2^{(m-s)/2}$ exact parity counts respectively. One numbered link directly gives the answer. The broad physical sampler remains open.

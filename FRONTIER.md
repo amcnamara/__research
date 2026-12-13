@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:50 UTC · Individual wiring costs
+
+[The two-lane test](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) charges individual partner accesses even in a public layout. Each independent sign controls logarithmically many contacts. The next comparison tests separate constant-size graphs with the same root vacancy and different counts at two nearby central Hamming weights.
+
 ## December 13, 04:45 UTC · Test the rooted Hall product below price six
 
 [The free two-block question](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) is settled. For two aligned doubles ff77, the remaining test is whether returns can save one run at 13 against a priority cost of 14. Before adding any singleton permissions to cross 16, account for a report that stays legal when a different slice would already change its word.

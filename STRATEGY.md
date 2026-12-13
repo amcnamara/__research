@@ -1,5 +1,7 @@
 # Research strategy
 
+When testing [access to measurements](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md), keep the token ID, its sign, the indexed partner and the inverse position together. A fixed four-cycle gauge can remove target leakage. Use the gap between the two actual normalized laws to price early stopping. A parity question on an entire boundary has different power.
+
 ## December 13, 04:46 UTC · Check the link that implements the parity
 
 A [right-side parity query](branches/learning-one-long-parity-at-a-colored-matching-boundary.md) has only one informative frequency on the new family. The inverse from the written program exposes the sign before any counts. Test measurement access and alternative joint summaries separately before charging a physical sampler for the frequency search.

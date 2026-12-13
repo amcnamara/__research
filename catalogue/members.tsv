@@ -13608,3 +13608,10 @@ lean/HiddenColorParityQueries.lean	947
 branches/learning-one-long-parity-at-a-colored-matching-boundary.md	947
 decision/price-guarded-long-parity-queries-after-sampling-colored-matching-incidences	947
 passage/6be278913ff116df	947
+experiments/individually_addressed_seams_in_the_two_lane_prism.py	947
+experiments/check_the_signed_partner_oracle_on_both_prism_layouts.py	947
+experiments/check_parity_queries_on_the_calibrated_prism_lanes.py	947
+branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md	947
+lean/PrismPartnerQueries.lean	947
+decision/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker	947
+passage/ea14b7cfd3cc251c	947

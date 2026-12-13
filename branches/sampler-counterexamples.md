@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Individual measurements of a prism cylinder](pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) force the parity query threshold despite public names. This concerns a worst-case cap. A random-length sampler can share the same cheap output mass across both parity classes, using the full query budget only on a rare branch.
+
 [Adaptive parity counts on a fixed cut](learning-one-long-parity-at-a-colored-matching-boundary.md) require order $2^{m-s}$ classical or $2^{(m-s)/2}$ coherent calls after $s\le m-10$ independent live observations of the right incidences. A single specified ordered prism link gives the sign and hence a quarter-accurate pair law. This connected example restricts only the cut messages.
 
 On the [four-common-neighbor comparison](testing-the-both-absent-marker-on-two-routed-prism-colors.md), the signed midpoint of the two-route range reader is about $0.388889$ on both 8,073-cell ordered programs. The two errors exceed $0.275$ before the negligible registered temperature change. Exact twin and pendant pruning also stops. The nine-cell numbered pair independently checks the two addresses and the common default, but both previous algorithms suffice there.
