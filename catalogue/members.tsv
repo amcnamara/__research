@@ -14495,7 +14495,6 @@ passage/27c2bf36db7006c4	040
 experiments/reading_the_repeated_tensor_incidence_on_two_permuted_shores.py	947
 experiments/check_the_unordered_tensor_certificate_at_both_prescribed_bits.py	947
 lean/PermutedCubicRankPrice.lean	947
-metrics/lean-search-benchmark/captures/permuted-cubic-rank-price.json	947
 branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md	947
 decision/recovering-the-prescribed-prism-bit-after-permuting-both-shores	947
 passage/4f536a34db53c023	947
@@ -14643,3 +14642,4 @@ experiments/testing_rigidity_of_paired_affine_observations.py	947
 lean/SharedMaskCubicRigidity.lean	947
 decision/testing-rigidity-of-paired-affine-observations-on-growing-cubic-charts	947
 passage/8406fdc1cc833e10	947
+experiments/nine_contacts_at_two_untouched_prism_targets.py	947
