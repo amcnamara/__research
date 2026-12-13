@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:00 UTC · When five middle planes are inconsistent
+
+[Linear-sized joint tests](branches/pinning-linear-sized-records-before-the-first-public-pair.md#making-the-pins-consistent) can survive on a negative input while a public center calculation solves its positive companion. If every positive word needs many off-center rows, this calculation can fail. Finding such a word without knowing its offsets is a separate production test.
+
 ## December 13, 21:58 UTC · A single saturation for all hidden binary classes
 
 [A shear can preserve all graph edges and lose a literal](branches/one-saturation-for-hidden-classes-of-binary-clauses.md#a-shear-can-preserve-the-graph-while-losing-a-literal). The single-saturation algorithm avoids requiring those literals. A further quadratic equation can eliminate every extension of an otherwise valid prefix. Its location and the test for a compatible continuation both matter.

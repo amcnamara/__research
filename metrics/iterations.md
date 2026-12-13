@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:00 UTC · Family 947. [Linear-sized pins before public production](../branches/pinning-linear-sized-records-before-the-first-public-pair.md). About fourteen active minutes including two on prior work. Signed 597a2549, 9cd78696 and 97493aca. Clean replay verified 16,100 local pins, 8,575 supported words and 2,048 projected sums. Two actual million-clause inputs, two compressed positive symbols and four shortened verifier checks. The growing fixed-prime gap is analytical. Two Lean 4.19 lemmas at trust zero.
+
 December 13, 21:58 UTC · Family 947. [One saturation for hidden classes](../branches/one-saturation-for-hidden-classes-of-binary-clauses.md). About nine active minutes including one on prior work. Signed c8314df8, e3b0aff8, e54102e7 and cc4e9ee2. All 36 graph edges recovered, 17 direct lifts failed on 5,477 rows. Twin cycles used one saturation against three to seven. Clean archive, original order-twenty probe, 4,636 controls and Lean 4.19 with no axioms passed. 13ec accepted the bounded computation change.
 
 December 13, 21:58 UTC · Family 947. [Hidden slack groups](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md), d0741837, 1011e892, e32fe03a. Twelve active minutes including one prior. Signed archive passed 960 two-group cases, numerical three-bit maxima, both 3,366,104-clause signings and eight full miniature trials. At 487 sites the field rank is 123. Large maxima use the support law. Five Lean 4.19 trust-zero declarations. The direct token grouping also works.

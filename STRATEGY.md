@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:00 UTC · Unit weights before conditioning on records
+
+[Adjust an alternating cube](branches/pinning-linear-sized-records-before-the-first-public-pair.md#giving-any-one-triple-integer-weight-one) to give any one allowed record weight one without changing its pair marginals. A private group eliminates each extra triple of a sparse closure. The full pin then has signed weight a unit. Recognition of the central plane uses the joint lists of allowed letters.
+
 ## December 13, 21:58 UTC · A single saturation for all hidden binary classes
 
 Compute [the kernels of successive powers of the trace radical](branches/one-saturation-for-hidden-classes-of-binary-clauses.md#recover-every-layer-at-once) and split the action within each layer. Elimination by the latest variable exposes each prefix. The support induction is checked in Lean at `e54102e7` without axioms. Signed choices on each whole class extend under the binary promise.

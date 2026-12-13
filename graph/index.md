@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A public pair from five parallel planes](../branches/pinning-linear-sized-records-before-the-first-public-pair.md) extends [individual damaged-table pins](../branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) to linear-width joint pins. [Lean](../lean/PinnedPrimeClosure.lean) checks the private vertex and signed cancellation used to transport the weights.
+
 Family 947. [Read every hidden binary class after a single saturation](../branches/one-saturation-for-hidden-classes-of-binary-clauses.md). A fixed sequence of subspaces suffices even when the polar graph fails to lift edge by edge.
 
 Family 947. [One-step changes of a maximum](../branches/one-step-changes-of-the-maximum-on-hidden-demand-intervals.md) recover hidden groups with slack and relative signs. Two independently split groups give the same bounded count in both fields. The width obstruction only applies to scalar maxima.

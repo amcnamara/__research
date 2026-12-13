@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:00 UTC · Linear-sized joint pins on public formulas
+
+[Five consecutive prime planes](branches/pinning-linear-sized-records-before-the-first-public-pair.md) admit consistent rational and signed integer weights after any surviving joint pin through linear width, even when every Boolean word fails more than $n/600$ of $40801n+7$ clauses. The same signed pair counts allow a full-rank positive instance. Reading the middle of each five-letter window produces its first verified public pair.
+
 ## December 13, 21:58 UTC · A single saturation for all hidden binary classes
 
 A recovered polar graph can give the wrong signed lift on 17 of 36 edges. [One fixed sequence of coordinate spaces](branches/one-saturation-for-hidden-classes-of-binary-clauses.md) still recovers a verified word from the 5,477 shuffled clauses. Repeated degree-three closure and preserver calculations in the binary problem reduce to one each under the existing promise.

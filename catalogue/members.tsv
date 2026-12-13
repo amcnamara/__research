@@ -15059,3 +15059,9 @@ experiments/checking_one_pass_over_hidden_literal_classes.py	947
 lean/HiddenLiteralRadicalLayers.lean	947
 decision/lifting-a-recovered-graph-basis-to-signed-public-binary-clauses	947
 passage/cdaf52c1a013cfbf	947
+branches/pinning-linear-sized-records-before-the-first-public-pair.md	947
+experiments/recover_a_public_pair_from_five_parallel_planes.py	947
+experiments/check_signed_joint_pins_on_five_parallel_planes.py	947
+lean/PinnedPrimeClosure.lean	947
+decision/testing-joint-consistency-beyond-the-nine-site-public-charge	947
+passage/e523481b3ff887c5	947
