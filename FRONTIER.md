@@ -8,6 +8,14 @@ In the original two-name problem, [matching every required clique while leaving 
 
 The [one-mark comparison](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) prices local gate substitution against both oracle controls. An evolving private parity register can defer selecting an answer class until call ⌈B/2⌉. For two further classes test which moments force the first different coherent transcript, whether one private operation suffices for every continuation and how to implement it uniformly. Keep one-field marginal sampling separate from fixed-file access.
 
+## December 13, 00:30 UTC · Where the matching comparison stops
+
+The [general matching reader](experiments/signed_prism_ports_as_general_perfect_matchings.py) at `5447bbec` accepts a binary table with three legal pairs. It fills the third choice with a private vacancy. On the earlier [single-parity example](branches/sampling-two-names-by-the-surviving-prism-syndromes.md#comparison-at-the-same-signs), `cf35a915` confirms that it recovers both counts. The branching test must therefore address repeated uses after equalities and complements have been merged.
+
+For `recovering-mixed-shared-port-blocks-from-numbered-prism-observations`, the alignment replay checked the logical inputs of the four K4 controls. Each of six edges has a private bit linked by one binary table to each endpoint. On all four inputs `choices_for` accepted all twelve tables. After merging there were no residual XOR rows, six private bits of degree two and four endpoint bits of degree three. `PortGraph.finish` rejected the four endpoints. The owner has the revised comparison for the growing family. This checks the matching reader on the recovered inputs only.
+
+The [exact draw at `17861207`](branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) takes the oriented rational tables as input. For one surviving shore, test whether undoing the private choices gives independent uniform logical ground words as required by its thermal correction. With two surviving shores the sampler must also select between them in proportion to their masses. Exact draws within each shore alone leave that step open.
+
 ## December 13, 00:29 UTC · Acquiring an order for the two-name distribution
 
 [Surviving prism syndromes](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) admit a width-two order despite extensive measurement rank. The disjoint physical matching enforces one parity on arbitrarily many old edges, so the signed comparison parser and the two earlier matching and conflict samplers decline. For the next test compare against every order of the restricted columns. Require a recovered tree with logarithmic intersection dimensions, both old-shore weights and actual named samples.
