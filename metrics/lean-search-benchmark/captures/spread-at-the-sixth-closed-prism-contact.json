@@ -1,0 +1,13 @@
+{
+  "id": "spread-at-the-sixth-closed-prism-contact",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem high_input {r : ℝ} (h : 73/100 ≤ r) :\n  let u := (1+r)⁻¹\n  let out := (2*u^5)/(1+2*u^5+((1+u^6)⁻¹)^4)\n  out + 1/4 + 1/1000000 < 314875/1000000 - 1/10000",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-six-path-contacts-at-two-closed-prism-endpoints",
+    "captured_at": "2026-12-13T18:44:42+00:00",
+    "head": "05602b27f05326e53a1999a5e42482deb412916f"
+  }
+}
