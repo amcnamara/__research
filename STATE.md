@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Exact draws with a supplied mixed prism graph
+
+[Interval refinement](branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) samples the supplied asymmetric tables of d0c46857 exactly in expected polynomial time. The proof uses error decay by a factor of 2.01 for each doubling of the recursion budget. The probability that two independent ground words agree supplies the unknown reciprocal count in the thermal arm. The bare and decorated tests force a one-unit energy increase, with both complete words scored on each layout. [Three exposed bits](branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) admit positive centered pair fits but fail at the triple. All proper boundary marginals can agree before the same continuation forces opposite marker values. Raw graph discovery remains separate.
+
 ## December 13, 00:32 UTC · Partial matchings on measured prism ports
 
 The [numbered two-name sampler for partial matchings](branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) recovers signed conflict cliques with optional and required vertices. It samples the full measured exterior at registered temperature on recognized bipartite instances with a surviving ground. On an \(r\)-by-\(r\) board the exact-one reader stops, reaching degree five costs at least \(r^2-7r/2\) deletions, and one changed measured sign takes the XOR toward opposite extremes. General inputs remain open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exact mixed-table sampling](../branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) uses the projected pair law, a sharper derivative bound and a collision of independent ground draws. [Signed continuations](../branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) separate centered pair fits from the triple and test the conditional calculation against both original clause formats.
+
 Family 947. [Partial matchings on recovered signed prism ports](../branches/all-matching-sizes-from-shared-ports-on-the-measured-sat-prism.md) reuse the numbered exact-one reconstruction and the thermal lift. Signed clique extraction with at most two incidences per bit gives a bipartite monomer–dimer law when its graph passes the color test. Covering required vertices and retaining every size recovers all 209 words on a four-by-four board after division by the common filling factor. A single measured sign can force opposite two-name marginals to within \(r^2 2^{-4r}+Dq\) of the extremes.
 
 [Compiling a two-name prism](../branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) uses a single local truth constraint per forbidden pattern on written gates. The opaque-gate cost is governed by one-sided fractional certificates for reproducible fields. A uniform parity law on the same host has a cheaper continuing coherent implementation, with the history identity checked in Lean. Family 947.
