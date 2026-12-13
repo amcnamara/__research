@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Compare vacancies at two adjacent closed targets among six path contacts](../branches/six-path-contacts-at-two-closed-prism-endpoints.md), family 947. With both targets touched, a quarter-accurate quantum sampler for the two names would suffice for NP containment in BQP. The sharp comparison uses the full thermal bound and 34 disjoint signal copies.
+
 Family 947. [Intersect signed attachments on each selector triple](../branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md). The recovered tables give a checked parity system and permit selector-first enumeration. A repeated sign changes the marked mass at fixed support. Both the adaptive conflict comparison and the numbered tests retain their earlier positive cases.
 
 Family 947. [Exact two-name sampling after one merge](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) combines [the recovered equality](../branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md) with [delayed fork search](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md). One post-edit survival decision suffices at the original heat. [The finite count identity](../lean/MergedPrismSignals.lean) keeps distinct local patterns of the same core separate.

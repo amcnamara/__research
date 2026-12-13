@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 18:53 UTC · Two adjacent closed targets at six contacts
+
+[One full suffix and one empty suffix](branches/six-path-contacts-at-two-closed-prism-endpoints.md) turn quarter-accurate sampling into a relative counting algorithm at six contacts, even with a single exceptional triangle and maximum closed degree six. A uniform polynomial quantum sampler for the two named bits or the XOR on this promise exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. Both marked endpoints are among the six contacts. At five there is a classical draw. The sampler at six and both project objectives remain open.
+
 ## December 13 · Cubic edge-coloring objective for the next window
 
 A retrospective through the `dd441a94` closeout combined the signed guard's equal-weight even triples with an older cubic coloring reduction. The resulting family alone is sufficient for the conditional objective if its sampler can be built. The matched primary controls have 904 names and 2,940 clauses each, with 36 and zero colorings. On the separate $K_4$ control, the default and six marked representatives passed the numbered services under both signs. The registered compiler supplies the finite-temperature step. A uniform efficient quantum draw remains open. The [worked retrospective](metrics/reuse-trial.md#two-binary-flows-at-the-three-cycle-marker) also records the two classical comparators and the trellis obstruction for the protected-bit fallback. The [next-window objective](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker) carries these findings forward from the completed run.

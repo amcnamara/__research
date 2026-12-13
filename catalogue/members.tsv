@@ -14349,3 +14349,10 @@ lean/IntersectionPrismGuard.lean	947
 decision/intersecting-signed-attachments-on-the-same-three-guard-selectors	947
 passage/7d21e0b57ecca374	947
 archive/two-bit-sampling/2026-12-12-joint-color-parity.md	045
+branches/six-path-contacts-at-two-closed-prism-endpoints.md	947
+experiments/six_path_contacts_at_two_closed_prism_endpoints.py	947
+experiments/check_six_path_contacts_at_two_closed_prism_endpoints.py	947
+experiments/check_named_targets_at_six_closed_prism_contacts.py	947
+lean/SixClosedPrismContacts.lean	947
+decision/six-path-contacts-at-two-closed-prism-endpoints	947
+passage/f78c51390f8ccbd9	947

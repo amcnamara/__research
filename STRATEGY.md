@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 18:53 UTC · Weigh both occupations and the forced vacancy
+
+[Put five branches on each endpoint and six on each other contact](branches/six-path-contacts-at-two-closed-prism-endpoints.md). In the empty suffix all six can be occupied subject to one edge. In the full suffix all six must be vacant. The changing weights reinforce each other, separating the true XOR means by more than 0.50022. The old coarse heat allowance loses this gap. Use the registered tail.
+
 ## December 13 · Read both parity layers at one marker
 
 The five-hour investigation opens with one iteration on the cubic edge-coloring subfamily. Admit tickets for four hours and use the remaining hour for evidence checks, handbacks and publication. Holyer's reduction makes a quarter-error quantum draw on its whole encoded image sufficient under the external premise $P=\mathrm{BQP}$. Grant known layer recovery, the cographic and quadratic solvers, a perfect matching, and the published coloring algorithms on the projective plane and torus within their scope. Spend the first constructive effort on the cost of obtaining the joint signal after those steps. If the first substantive review leaves exponential rejection or the unknown sector weight in place without a new mechanism, redirect the next constructive handback to the protected bit at a prescribed syndrome. [Objective and review criteria](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker)

@@ -449,7 +449,9 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Mixed marker at six contacts.** [The passive center](branches/a-passive-star-at-a-six-contact-prism-marker.md) gives a gap above half with thermal slack, while five mixed contacts admit quarter accuracy.
 
-**Two closed targets at five contacts.** [The two unit levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) allow repeated path meetings and either target forced vacant on some suffixes. The six-contact mixed comparison uses a path position at the mark. A comparison at two closed targets would have to price both occupations on the inactive branch.
+**Two closed targets at five contacts.** [The two unit levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) allow repeated path meetings and either target forced vacant on some suffixes.
+
+**Two closed targets at six contacts.** [Forcing both targets vacant together](branches/six-path-contacts-at-two-closed-prism-endpoints.md) gives an actual XOR separation above half using all six contacts on one path. The five-contact upper estimate had allowed a wider interval even without this joint touch. Check the legal suffixes and the common occupation weights with at least one endpoint untouched.
 
 **Forced matching exchanges.** [Pin the mark before looking for a trade](branches/switching-a-forced-part-of-a-three-color-prism-matching.md). A local change in one direction supplies a classical quarter-error coin. When no fixed forced exchange works, a choice among replacements indexed by a few exterior labels would need disjoint images, or a charge for overlap.
 
